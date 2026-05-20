@@ -1,0 +1,108 @@
+"use client";
+
+import { create } from "zustand";
+import type { MatchedProduct, ScanResponse, Store } from "@/types/api";
+
+interface ScanSessionState {
+  // Set after OCR
+  sessionId: string | null;
+  snapshotDate: string | null;
+  store: Store | null;
+  paidTotal: number | null;
+  fairTotal: number | null;
+  frayerTax: number | null;
+  frayerTaxPct: number | null;
+  itemCount: number | null;
+  outlierCount: number | null;
+  topOutliers: Array<{ id: string; name: string; diff: number }>;
+  annualProjection: number | null;
+  products: MatchedProduct[];
+
+  // Chat pagination
+  currentPage: number;
+  totalPages: number;
+  revealedProducts: MatchedProduct[];
+
+  // Upload preview (in-memory only — never persisted)
+  uploadPreviewUrl: string | null;
+
+  // Actions
+  setUploadPreview: (url: string | null) => void;
+  setScanResult: (result: ScanResponse) => void;
+  appendRevealedProducts: (products: MatchedProduct[]) => void;
+  setPagination: (page: number, totalPages: number) => void;
+  reset: () => void;
+}
+
+const initialState = {
+  sessionId: null,
+  snapshotDate: null,
+  store: null,
+  paidTotal: null,
+  fairTotal: null,
+  frayerTax: null,
+  frayerTaxPct: null,
+  itemCount: null,
+  outlierCount: null,
+  topOutliers: [],
+  annualProjection: null,
+  products: [],
+  currentPage: 0,
+  totalPages: 0,
+  revealedProducts: [],
+  uploadPreviewUrl: null,
+} satisfies Omit<
+  ScanSessionState,
+  | "setUploadPreview"
+  | "setScanResult"
+  | "appendRevealedProducts"
+  | "setPagination"
+  | "reset"
+>;
+
+export const useScanSession = create<ScanSessionState>((set, get) => ({
+  ...initialState,
+
+  setUploadPreview: (url) => {
+    // Revoke the previous blob URL to prevent memory leak.
+    const prev = get().uploadPreviewUrl;
+    if (prev && prev.startsWith("blob:")) {
+      URL.revokeObjectURL(prev);
+    }
+    set({ uploadPreviewUrl: url });
+  },
+
+  setScanResult: (result) =>
+    set({
+      sessionId: result.sessionId,
+      snapshotDate: result.snapshotDate,
+      store: result.store,
+      paidTotal: result.summary.paidTotal,
+      fairTotal: result.summary.fairTotal,
+      frayerTax: result.summary.frayerTax,
+      frayerTaxPct: result.summary.frayerTaxPct,
+      itemCount: result.summary.itemCount,
+      outlierCount: result.summary.outlierCount,
+      topOutliers: result.summary.topOutliers,
+      annualProjection: result.summary.annualProjection,
+      products: result.products,
+      currentPage: 0,
+      totalPages: 0,
+      revealedProducts: [],
+    }),
+
+  appendRevealedProducts: (products) =>
+    set((s) => ({
+      revealedProducts: [...s.revealedProducts, ...products],
+    })),
+
+  setPagination: (page, totalPages) => set({ currentPage: page, totalPages }),
+
+  reset: () => {
+    const prev = get().uploadPreviewUrl;
+    if (prev && prev.startsWith("blob:")) {
+      URL.revokeObjectURL(prev);
+    }
+    set({ ...initialState });
+  },
+}));

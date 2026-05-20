@@ -1,0 +1,249 @@
+{
+  "sessionId": "sess_happy_2026-05-06_001",
+  "snapshotDate": "2026-05-01",
+  "store": {
+    "name": "שופרסל דיל",
+    "chain": "שופרסל",
+    "city": "רמת גן"
+  },
+  "summary": {
+    "paidTotal": 247.8,
+    "fairTotal": 194.2,
+    "frayerTax": 53.6,
+    "frayerTaxPct": 21.6,
+    "itemCount": 14,
+    "outlierCount": 5,
+    "topOutliers": [
+      {
+        "id": "p_001",
+        "name": "קורנפלקס תלמה 750ג׳",
+        "diff": 9.2
+      },
+      {
+        "id": "p_002",
+        "name": "שמן זית קולומלה 750מ\"ל",
+        "diff": 14.5
+      },
+      {
+        "id": "p_003",
+        "name": "שמפו הד אנד שולדרס",
+        "diff": 8.3
+      },
+      {
+        "id": "p_004",
+        "name": "פסטה ברילה",
+        "diff": 6.1
+      },
+      {
+        "id": "p_005",
+        "name": "גבינה צהובה תנובה",
+        "diff": 5.4
+      }
+    ],
+    "annualProjection": 2787.2
+  },
+  "products": [
+    {
+      "id": "p_001",
+      "name": "קורנפלקס תלמה 750ג׳",
+      "barcode": "7290000123456",
+      "pricePaid": 22.9,
+      "priceFair": 13.7,
+      "diff": 9.2,
+      "cheapestChain": "אושר עד",
+      "cheapestStore": "אושר עד",
+      "cheapestCity": "בני ברק",
+      "matchType": "barcode",
+      "hasInsight": true,
+      "insight": {
+        "category": "מונופול ייבוא",
+        "text": "למה זה ככה? כי בישראל יש יבואן בלעדי לקורנפלקס הזה, ויש לו מונופול דה־פקטו. בארה\"ב אותו מוצר עולה $3.20. כאן? תכפילי בשלוש."
+      }
+    },
+    {
+      "id": "p_002",
+      "name": "שמן זית קולומלה 750מ\"ל",
+      "barcode": "7290000234567",
+      "pricePaid": 49.9,
+      "priceFair": 35.4,
+      "diff": 14.5,
+      "cheapestChain": "רמי לוי",
+      "cheapestStore": "רמי לוי",
+      "cheapestCity": "גבעת שמואל",
+      "matchType": "barcode",
+      "hasInsight": true,
+      "insight": {
+        "category": "מס ייבוא",
+        "text": "מס ייבוא של 12% ועוד אגרת תקנים שמייקרת כל בקבוק ב־3 שקלים. אותו מוצר באיטליה עולה €4.50."
+      }
+    },
+    {
+      "id": "p_003",
+      "name": "שמפו הד אנד שולדרס 400מ\"ל",
+      "barcode": "7290000345678",
+      "pricePaid": 32.9,
+      "priceFair": 24.6,
+      "diff": 8.3,
+      "cheapestChain": "ויקטורי",
+      "cheapestStore": "ויקטורי",
+      "cheapestCity": "תל אביב",
+      "matchType": "barcode",
+      "hasInsight": true,
+      "insight": {
+        "category": "מותגים בינלאומיים",
+        "text": "פרוקטר אנד גמבל מוכרים את אותו מוצר ב־$5 בארה\"ב. כאן זה ₪33. ברוכה הבאה למיתוג ישראלי."
+      }
+    },
+    {
+      "id": "p_004",
+      "name": "פסטה ברילה 500ג׳",
+      "barcode": "8076809520010",
+      "pricePaid": 14.5,
+      "priceFair": 8.4,
+      "diff": 6.1,
+      "cheapestChain": "יוחננוף",
+      "cheapestStore": "יוחננוף",
+      "cheapestCity": "תל אביב",
+      "matchType": "barcode",
+      "hasInsight": true,
+      "insight": {
+        "category": "מס יבוא",
+        "text": "פסטה אטליה זה אטליה. אבל המחיר אצלנו זה לא אטליה."
+      }
+    },
+    {
+      "id": "p_005",
+      "name": "גבינה צהובה תנובה 400ג׳",
+      "barcode": "7290000456789",
+      "pricePaid": 27.9,
+      "priceFair": 22.5,
+      "diff": 5.4,
+      "cheapestChain": "אושר עד",
+      "cheapestStore": "אושר עד",
+      "cheapestCity": "בני ברק",
+      "matchType": "barcode",
+      "hasInsight": true,
+      "insight": {
+        "category": "מונופול חלב",
+        "text": "תנובה. שם המשפחה של הריכוזיות הישראלית. גבינה צהובה היא הסמל המובהק שלה."
+      }
+    },
+    {
+      "id": "p_006",
+      "name": "קוטג׳ תנובה 250ג׳",
+      "barcode": "7290000567890",
+      "pricePaid": 7.9,
+      "priceFair": 5.5,
+      "diff": 2.4,
+      "cheapestChain": "רמי לוי",
+      "cheapestStore": "רמי לוי",
+      "cheapestCity": "גבעת שמואל",
+      "matchType": "barcode",
+      "hasInsight": false
+    },
+    {
+      "id": "p_007",
+      "name": "במבה אסם 80ג׳",
+      "barcode": "7290000678901",
+      "pricePaid": 5.2,
+      "priceFair": 3.9,
+      "diff": 1.3,
+      "cheapestChain": "יוחננוף",
+      "cheapestStore": "יוחננוף",
+      "cheapestCity": "תל אביב",
+      "matchType": "barcode",
+      "hasInsight": false
+    },
+    {
+      "id": "p_008",
+      "name": "נייר טואלט סופט 32 גלילים",
+      "barcode": "7290000789012",
+      "pricePaid": 38.9,
+      "priceFair": 34.8,
+      "diff": 4.1,
+      "cheapestChain": "רמי לוי",
+      "cheapestStore": "רמי לוי",
+      "cheapestCity": "גבעת שמואל",
+      "matchType": "barcode",
+      "hasInsight": false
+    },
+    {
+      "id": "p_009",
+      "name": "חלב תנובה 3% ליטר",
+      "barcode": "7290000890123",
+      "pricePaid": 6.9,
+      "priceFair": 6.4,
+      "diff": 0.5,
+      "cheapestChain": "ויקטורי",
+      "cheapestStore": "ויקטורי",
+      "cheapestCity": "תל אביב",
+      "matchType": "barcode",
+      "hasInsight": false
+    },
+    {
+      "id": "p_010",
+      "name": "ביצים L 12 יחידות",
+      "barcode": "7290000901234",
+      "pricePaid": 18.9,
+      "priceFair": 17.5,
+      "diff": 1.4,
+      "cheapestChain": "רמי לוי",
+      "cheapestStore": "רמי לוי",
+      "cheapestCity": "גבעת שמואל",
+      "matchType": "barcode",
+      "hasInsight": false
+    },
+    {
+      "id": "p_011",
+      "name": "לחם פרוס דובק",
+      "barcode": "7290000012345",
+      "pricePaid": 8.9,
+      "priceFair": 7.9,
+      "diff": 1,
+      "cheapestChain": "יוחננוף",
+      "cheapestStore": "יוחננוף",
+      "cheapestCity": "תל אביב",
+      "matchType": "barcode",
+      "hasInsight": false
+    },
+    {
+      "id": "p_012",
+      "name": "טונה סטארקיסט 160ג׳",
+      "barcode": "7290000098765",
+      "pricePaid": 11.9,
+      "priceFair": 8.9,
+      "diff": 3,
+      "cheapestChain": "אושר עד",
+      "cheapestStore": "אושר עד",
+      "cheapestCity": "בני ברק",
+      "matchType": "barcode",
+      "hasInsight": false
+    },
+    {
+      "id": "p_013",
+      "name": "מלפפונים אגוזיים ק\"ג",
+      "barcode": null,
+      "pricePaid": 8.9,
+      "priceFair": 6.9,
+      "diff": 2,
+      "cheapestChain": "רמי לוי",
+      "cheapestStore": "רמי לוי",
+      "cheapestCity": "גבעת שמואל",
+      "matchType": "fuzzy",
+      "hasInsight": false
+    },
+    {
+      "id": "p_014",
+      "name": "בננות ק\"ג",
+      "barcode": null,
+      "pricePaid": 6.9,
+      "priceFair": 5.4,
+      "diff": 1.5,
+      "cheapestChain": "ויקטורי",
+      "cheapestStore": "ויקטורי",
+      "cheapestCity": "תל אביב",
+      "matchType": "fuzzy",
+      "hasInsight": false
+    }
+  ]
+}

@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Meital · Final Screens</title>
+<style>
+  html, body { margin: 0; padding: 0; background: #f0eee9; font-family: -apple-system, system-ui, sans-serif; }
+  #root { width: 100vw; height: 100vh; }
+</style>
+</head>
+<body>
+<div id="root"></div>
+
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+
+<script type="text/babel" src="design-canvas.jsx"></script>
+<script type="text/babel" src="final-primitives.jsx"></script>
+<script type="text/babel" src="final-screens-1-entry.jsx"></script>
+<script type="text/babel" src="final-screens-2-chat.jsx"></script>
+<script type="text/babel" src="final-screens-3-summary.jsx"></script>
+<script type="text/babel" src="final-screens-4-errors.jsx"></script>
+
+<script type="text/babel">
+function App() {
+  return (
+    <DesignCanvas>
+
+      {/* ─── 1. Entry & Upload ────────────────────────────── */}
+      <DCSection
+        id="entry"
+        title="1 · Entry & Upload"
+        subtitle="Landing → camera/gallery → preview → OCR processing"
+      >
+        <DCArtboard id="landing" label="A · Landing (composer-as-CTA)" width={340} height={700}>
+          <FinLanding />
+        </DCArtboard>
+        <DCArtboard id="upload" label="B · Upload picker" width={340} height={700}>
+          <FinUpload />
+        </DCArtboard>
+        <DCArtboard id="preview" label="C · Preview / confirm" width={340} height={700}>
+          <FinPreview />
+        </DCArtboard>
+        <DCArtboard id="ocr" label="D · OCR processing" width={340} height={700}>
+          <FinOCR />
+        </DCArtboard>
+      </DCSection>
+
+      {/* ─── 2. Chat with Meital ──────────────────────────── */}
+      <DCSection
+        id="chat"
+        title="2 · Chat with Meital"
+        subtitle="Progressive reveal · each variant = one branch from the product-decision diamond"
+      >
+        <DCArtboard id="chat-intro" label="A · Intro + Frayer summary" width={340} height={700}>
+          <FinChatIntro />
+        </DCArtboard>
+        <DCArtboard id="chat-progressive" label="B · Progressive (page 2/6)" width={340} height={700}>
+          <FinChatProgressive />
+        </DCArtboard>
+        <DCArtboard id="chat-insight" label="C · Product WITH insight" width={340} height={700}>
+          <FinChatInsight />
+        </DCArtboard>
+        <DCArtboard id="chat-no-insight" label="D · Product WITHOUT insight (chain compare)" width={340} height={700}>
+          <FinChatNoInsight />
+        </DCArtboard>
+      </DCSection>
+
+      {/* ─── 3. Summary & Share ───────────────────────────── */}
+      <DCSection
+        id="summary"
+        title="3 · Summary & Share"
+        subtitle="Final Frayer Tax → share patterns → restart"
+      >
+        <DCArtboard id="frayer" label="A · Frayer Tax final summary" width={340} height={700}>
+          <FinFrayerSummary />
+        </DCArtboard>
+        <DCArtboard id="share-inline" label="B · Share — inline as Meital message" width={340} height={700}>
+          <FinShareInline />
+        </DCArtboard>
+        <DCArtboard id="share-modal" label="C · Share — bottom sheet" width={340} height={700}>
+          <FinShareModal />
+        </DCArtboard>
+        <DCArtboard id="png" label="D · The PNG (1080×1350)" width={340} height={440}>
+          <FinPNGShare />
+        </DCArtboard>
+        <DCArtboard id="restart" label="E · Restart / scan another" width={340} height={700}>
+          <FinRestart />
+        </DCArtboard>
+      </DCSection>
+
+      {/* ─── 4. Errors & Edge Cases ───────────────────────── */}
+      <DCSection
+        id="errors"
+        title="4 · Errors & Edge Cases"
+        subtitle="One reusable template (FinErrorScreen) covers most. UnrecognizedItem is inline-in-chat."
+      >
+        <DCArtboard id="err-badphoto" label="A · Bad photo / blurry" width={340} height={700}>
+          <FinErrBadPhoto />
+        </DCArtboard>
+        <DCArtboard id="err-noprod" label="B · No products extracted" width={340} height={700}>
+          <FinErrNoProducts />
+        </DCArtboard>
+        <DCArtboard id="err-ocr" label="C · OCR API failed" width={340} height={700}>
+          <FinErrOCRFailed />
+        </DCArtboard>
+        <DCArtboard id="err-ratelimit" label="D · Rate limited" width={340} height={700}>
+          <FinErrRateLimit />
+        </DCArtboard>
+        <DCArtboard id="err-png" label="E · PNG render failed" width={340} height={700}>
+          <FinErrPNGRender />
+        </DCArtboard>
+        <DCArtboard id="err-offline" label="F · Offline / no network" width={340} height={700}>
+          <FinErrOffline />
+        </DCArtboard>
+        <DCArtboard id="err-filesize" label="G · File too large" width={340} height={700}>
+          <FinErrFileTooLarge />
+        </DCArtboard>
+        <DCArtboard id="err-session" label="H · Session expired" width={340} height={700}>
+          <FinErrSessionLost />
+        </DCArtboard>
+        <DCArtboard id="err-unrecognized" label="I · Unrecognized item (inline)" width={340} height={700}>
+          <FinErrUnrecognizedItem />
+        </DCArtboard>
+      </DCSection>
+
+    </DesignCanvas>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+</script>
+</body>
+</html>

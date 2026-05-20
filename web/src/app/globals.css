@@ -1,0 +1,110 @@
+@import "tailwindcss";
+
+/*
+ * Meital 2.0 — "Friend with Receipts" (Round 4) design tokens.
+ * Mirrors docs/final-screens/final-primitives.jsx FIN object 1:1.
+ */
+@theme {
+  /* Surfaces */
+  --color-cream: #fbf8f1;
+  --color-cream-deep: #f0ebdf;
+  --color-paper: #ffffff;
+  --color-ink: #1d1d1f;
+
+  /* Ink alphas — text + borders */
+  --color-ink-85: rgba(29, 29, 31, 0.85);
+  --color-ink-70: rgba(29, 29, 31, 0.65);
+  --color-ink-50: rgba(29, 29, 31, 0.45);
+  --color-ink-30: rgba(29, 29, 31, 0.28);
+  --color-ink-15: rgba(29, 29, 31, 0.12);
+  --color-ink-08: rgba(29, 29, 31, 0.06);
+
+  /* Accents — use sparingly */
+  --color-mustard: #e8a93c;
+  --color-mustard-soft: #fce9bc;
+  --color-red: #c44536;
+  --color-green: #3a7d44;
+
+  /* Legacy aliases kept for incremental migration */
+  --color-bg: #fbf8f1;
+  --color-panel: #f0ebdf;
+
+  /* Typography */
+  --font-sans: var(--font-heebo), "Arial Hebrew", -apple-system, system-ui, sans-serif;
+  --font-display: var(--font-heebo), "Arial Hebrew", -apple-system, system-ui, sans-serif;
+  --font-latin: var(--font-sora), var(--font-heebo), -apple-system, system-ui, sans-serif;
+  --font-mono: var(--font-dm-mono), ui-monospace, "JetBrains Mono", "SF Mono", Menlo, monospace;
+
+  /* Radii */
+  --radius-bubble: 18px;
+  --radius-card: 16px;
+  --radius-button: 999px;
+  --radius-pill: 999px;
+}
+
+:root {
+  color-scheme: light;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  background: var(--color-cream);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overscroll-behavior-y: none;
+}
+
+/* Phone shell shadow used at >= tablet — at mobile widths the app is edge-to-edge */
+@media (min-width: 480px) {
+  .phone-shell {
+    box-shadow:
+      0 8px 24px rgba(0, 0, 0, 0.12),
+      0 2px 6px rgba(0, 0, 0, 0.08);
+    border-radius: 36px;
+  }
+}
+
+/* Numbers should always render LTR even inside RTL containers */
+.num {
+  direction: ltr;
+  unicode-bidi: embed;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Hide scrollbar but keep scroll behavior */
+.scroll-hide::-webkit-scrollbar {
+  display: none;
+}
+.scroll-hide {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+/* Hatched fill — loading / placeholder rectangles */
+.hatch {
+  background-image: repeating-linear-gradient(
+    45deg,
+    transparent 0,
+    transparent 4px,
+    var(--color-ink-08) 4px,
+    var(--color-ink-08) 5px
+  );
+}
+
+/* Respect user preference for reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

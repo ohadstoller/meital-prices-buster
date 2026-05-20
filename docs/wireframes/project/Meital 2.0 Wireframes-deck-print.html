@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Meital 2.0 — Wireframes (Deck)</title>
+<style>
+  html, body { margin: 0; padding: 0; background: #1a1a1a; font-family: "Inter", -apple-system, system-ui, sans-serif; }
+  deck-stage { background: #1a1a1a; }
+  deck-stage > section {
+    background: #f0eee9;
+    color: #1a1a1a;
+    padding: 60px 80px;
+    box-sizing: border-box;
+    display: flex; flex-direction: column;
+    overflow: hidden;
+  }
+  .slide-title {
+    font-size: 38px; font-weight: 700; color: #1a1a1a;
+    letter-spacing: -0.5px; margin: 0 0 8px;
+  }
+  .slide-subtitle {
+    font-size: 18px; font-weight: 500; color: rgba(26,26,26,0.55);
+    font-family: "JetBrains Mono", ui-monospace, monospace;
+    margin: 0 0 36px;
+  }
+  .grid { display: grid; gap: 36px 48px; justify-content: center; align-items: start; flex: 1; align-content: center; }
+  .grid-4 { grid-template-columns: repeat(4, max-content); }
+  .grid-3 { grid-template-columns: repeat(3, max-content); }
+  .grid-2 { grid-template-columns: repeat(2, max-content); }
+  .item { display: flex; flex-direction: column; gap: 10px; }
+  .item-label { font-size: 14px; font-weight: 500; color: rgba(26,26,26,0.7); font-family: "JetBrains Mono", ui-monospace, monospace; }
+  .card-wrap {
+    background: #fff;
+    box-shadow: 0 1px 3px rgba(0,0,0,.08), 0 4px 16px rgba(0,0,0,.06);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+  .graph-wrap {
+    background: #fff;
+    box-shadow: 0 1px 3px rgba(0,0,0,.08), 0 4px 16px rgba(0,0,0,.06);
+    border-radius: 2px;
+    overflow: hidden;
+    width: 100%;
+    flex: 1;
+    aspect-ratio: 1400 / 720;
+    margin: 0 auto;
+    max-width: 1700px;
+  }
+  .graph-wrap > * { width: 100%; height: 100%; }
+  .cover { justify-content: center; align-items: flex-start; }
+  .cover h1 { font-size: 96px; font-weight: 800; letter-spacing: -3px; margin: 0 0 16px; color: #1a1a1a; line-height: 1; }
+  .cover h2 { font-size: 32px; font-weight: 500; margin: 0 0 48px; color: rgba(26,26,26,0.65); }
+  .cover .meta { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 16px; color: rgba(26,26,26,0.55); line-height: 1.8; }
+  .cover .toc { margin-top: 56px; display: grid; grid-template-columns: 1fr 1fr; gap: 12px 56px; max-width: 1100px; }
+  .cover .toc div { font-size: 18px; color: #1a1a1a; padding: 10px 0; border-bottom: 1px solid rgba(26,26,26,0.13); display: flex; justify-content: space-between; }
+  .cover .toc span:last-child { font-family: "JetBrains Mono", ui-monospace, monospace; color: rgba(26,26,26,0.5); }
+</style>
+</head>
+<body>
+<deck-stage></deck-stage>
+
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+
+<script type="text/babel" src="wf-primitives.jsx"></script>
+<script type="text/babel" src="wf-screens-1.jsx"></script>
+<script type="text/babel" src="wf-screens-2.jsx"></script>
+<script type="text/babel" src="wf-screens-3.jsx"></script>
+<script type="text/babel" src="wf-screens-4.jsx"></script>
+
+<script src="deck-stage.js"></script>
+
+<script type="text/babel">
+const Item = ({ label, children }) => (
+  <div className="item">
+    <div className="item-label">{label}</div>
+    <div className="card-wrap">{children}</div>
+  </div>
+);
+
+function DeckApp() {
+  return (
+    <>
+      {/* 0 — Cover */}
+      <section className="cover">
+        <h1>Meital 2.0</h1>
+        <h2>Wireframes — full flow + logic graph</h2>
+        <div className="meta">
+          Mid-fi grayscale · Mobile · Hebrew RTL chat · English UI annotations<br/>
+          24 screens across 5 sections
+        </div>
+        <div className="toc">
+          <div><span>1 · Entry & Upload</span><span>4 screens</span></div>
+          <div><span>2 · Chat with Meital</span><span>3 screens</span></div>
+          <div><span>3 · Summary & Share</span><span>6 screens</span></div>
+          <div><span>4 · Errors & Edge Cases</span><span>8 screens</span></div>
+          <div><span>5 · Logic Graph</span><span>1 reference diagram</span></div>
+        </div>
+      </section>
+
+      {/* 1 — Entry & Upload */}
+      <section>
+        <div className="slide-title">1 · Entry & Upload</div>
+        <div className="slide-subtitle">Landing → Camera/Gallery → Preview → OCR processing</div>
+        <div className="grid grid-4">
+          <Item label="A · Landing (SEO + CTA)"><ScreenLanding /></Item>
+          <Item label="B · Upload picker"><ScreenUpload /></Item>
+          <Item label="C · Preview / confirm"><ScreenUploadPreview /></Item>
+          <Item label="D · OCR processing"><ScreenOCR /></Item>
+        </div>
+      </section>
+
+      {/* 2 — Chat */}
+      <section>
+        <div className="slide-title">2 · Chat with Meital</div>
+        <div className="slide-subtitle">Progressive reveal · branches from product-decision diamond</div>
+        <div className="grid grid-3">
+          <Item label="A · Intro + Frayer Tax summary"><ScreenChatIntro /></Item>
+          <Item label="B · Progressive reveal (2/6)"><ScreenChatProgressive /></Item>
+          <Item label="C · Product WITH editorial insight"><ScreenChatInsight /></Item>
+        </div>
+      </section>
+
+      {/* 3a — Summary & Share */}
+      <section>
+        <div className="slide-title">3 · Summary & Share</div>
+        <div className="slide-subtitle">Final Frayer Tax → 3 share patterns → restart</div>
+        <div className="grid grid-4">
+          <Item label="A · Frayer Tax final summary"><ScreenFrayerSummary /></Item>
+          <Item label="B · Share — inline as Meital msg"><ScreenShareInline /></Item>
+        </div>
+      </section>
+
+      {/* 3b — cont. */}
+      <section>
+        <div className="slide-title">3 · Summary & Share <span style={{fontSize:22,fontWeight:500,color:'rgba(26,26,26,0.5)'}}>(cont.)</span></div>
+        <div className="slide-subtitle">The shareable artifact + restart loop</div>
+        <div className="grid grid-2">
+          <Item label="E · The PNG itself (1080×1350)"><PNGInfographic /></Item>
+          <Item label="F · Scan another receipt"><ScreenRestart /></Item>
+        </div>
+      </section>
+
+      {/* 4a — Errors */}
+      <section>
+        <div className="slide-title">4 · Errors & Edge Cases</div>
+        <div className="slide-subtitle">Comprehensive — every realistic failure point with recovery path (1/2)</div>
+        <div className="grid grid-4">
+          <Item label="A · Bad photo / blurry"><ErrBadPhoto /></Item>
+          <Item label="B · No products extracted"><ErrNoProducts /></Item>
+          <Item label="C · OCR API failed"><ErrOCRFailed /></Item>
+          <Item label="D · Rate limited"><ErrRateLimit /></Item>
+        </div>
+      </section>
+
+      {/* 4b — Errors cont. */}
+      <section>
+        <div className="slide-title">4 · Errors & Edge Cases <span style={{fontSize:22,fontWeight:500,color:'rgba(26,26,26,0.5)'}}>(cont.)</span></div>
+        <div className="slide-subtitle">2/2</div>
+        <div className="grid grid-4">
+          <Item label="E · PNG render failed"><ErrPNGRender /></Item>
+          <Item label="F · Offline / no network"><ErrOffline /></Item>
+          <Item label="G · File too large"><ErrFileTooLarge /></Item>
+          <Item label="H · Session expired"><ErrSessionLost /></Item>
+        </div>
+      </section>
+
+      {/* 5 — Logic graph */}
+      <section>
+        <div className="slide-title">5 · Logic Graph</div>
+        <div className="slide-subtitle">Full a→b flow with all branches and recovery paths — reference</div>
+        <div className="graph-wrap"><LogicGraph /></div>
+      </section>
+    </>
+  );
+}
+
+ReactDOM.createRoot(document.querySelector('deck-stage')).render(<DeckApp />);
+</script>
+<script>
+(async () => {
+  try { await customElements.whenDefined('deck-stage'); } catch (e) {}
+  try { await document.fonts.ready; } catch (e) {}
+  setTimeout(() => { try { window.print(); } catch (e) {} }, 500);
+})();
+</script>
+</body>
+</html>

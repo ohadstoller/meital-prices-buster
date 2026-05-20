@@ -1,0 +1,20 @@
+# macOS
+.DS_Store
+
+# OMC session state (transient — not source)
+.omc/
+
+# Editor / IDE
+.vscode/
+.idea/
+
+# Logs
+*.log
+
+# Loose PDF specs in the repo root (designs live in docs/)
+/*.pdf
+
+# Environment files — never commit secrets
+.env
+.env.*
+!web/.env.example

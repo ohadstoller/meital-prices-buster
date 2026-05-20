@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Meital 2.0 — Wireframes</title>
+<style>
+  html, body { margin: 0; padding: 0; background: #f0eee9; font-family: -apple-system, system-ui, sans-serif; }
+  #root { width: 100vw; height: 100vh; }
+</style>
+</head>
+<body>
+<div id="root"></div>
+
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+
+<script type="text/babel" src="design-canvas.jsx"></script>
+<script type="text/babel" src="wf-primitives.jsx"></script>
+<script type="text/babel" src="wf-screens-1.jsx"></script>
+<script type="text/babel" src="wf-screens-2.jsx"></script>
+<script type="text/babel" src="wf-screens-3.jsx"></script>
+<script type="text/babel" src="wf-screens-4.jsx"></script>
+
+<script type="text/babel">
+function App() {
+  return (
+    <DesignCanvas>
+      {/* ─── 1. Entry & Upload ─── */}
+      <DCSection id="entry" title="1 · Entry & Upload" subtitle="Landing → Camera/Gallery → Preview → OCR processing">
+        <DCArtboard id="landing" label="A · Landing (SEO + CTA)" width={320} height={640}>
+          <ScreenLanding />
+        </DCArtboard>
+        <DCArtboard id="upload" label="B · Upload picker" width={320} height={640}>
+          <ScreenUpload />
+        </DCArtboard>
+        <DCArtboard id="preview" label="C · Preview / confirm" width={320} height={640}>
+          <ScreenUploadPreview />
+        </DCArtboard>
+        <DCArtboard id="ocr" label="D · OCR processing" width={320} height={640}>
+          <ScreenOCR />
+        </DCArtboard>
+      </DCSection>
+
+      {/* ─── 2. Chat with Meital ─── */}
+      <DCSection id="chat" title="2 · Chat with Meital" subtitle="Progressive reveal. Each variant = one branch from product-decision diamond">
+        <DCArtboard id="intro" label="A · Intro + Frayer Tax summary" width={320} height={640}>
+          <ScreenChatIntro />
+        </DCArtboard>
+        <DCArtboard id="paged" label="B · Progressive reveal (page 2/6)" width={320} height={640}>
+          <ScreenChatProgressive />
+        </DCArtboard>
+        <DCArtboard id="insight" label="C · Product WITH editorial insight" width={320} height={640}>
+          <ScreenChatInsight />
+        </DCArtboard>
+      </DCSection>
+
+      {/* ─── 3. Summary & Share ─── */}
+      <DCSection id="summary" title="3 · Summary & Share" subtitle="Final Frayer Tax → 3 share patterns to compare → restart">
+        <DCArtboard id="frayer" label="A · Frayer Tax final summary" width={320} height={640}>
+          <ScreenFrayerSummary />
+        </DCArtboard>
+        <DCArtboard id="share-inline" label="B · Share — inline as Meital message" width={320} height={640}>
+          <ScreenShareInline />
+        </DCArtboard>
+        <DCArtboard id="png" label="C · The PNG itself (1080×1350)" width={320} height={400}>
+          <PNGInfographic />
+        </DCArtboard>
+        <DCArtboard id="restart" label="D · Scan another receipt" width={320} height={640}>
+          <ScreenRestart />
+        </DCArtboard>
+      </DCSection>
+
+      {/* ─── 4. Errors & edge cases ─── */}
+      <DCSection id="errors" title="4 · Errors & Edge Cases" subtitle="Comprehensive — every realistic failure with recovery path">
+        <DCArtboard id="badphoto" label="A · Bad photo / blurry" width={320} height={640}>
+          <ErrBadPhoto />
+        </DCArtboard>
+        <DCArtboard id="noprod" label="B · No products extracted" width={320} height={640}>
+          <ErrNoProducts />
+        </DCArtboard>
+        <DCArtboard id="ocrfail" label="C · OCR API failed" width={320} height={640}>
+          <ErrOCRFailed />
+        </DCArtboard>
+        <DCArtboard id="ratelimit" label="D · Rate limited" width={320} height={640}>
+          <ErrRateLimit />
+        </DCArtboard>
+        <DCArtboard id="pngfail" label="E · PNG render failed" width={320} height={640}>
+          <ErrPNGRender />
+        </DCArtboard>
+        <DCArtboard id="offline" label="F · Offline / no network" width={320} height={640}>
+          <ErrOffline />
+        </DCArtboard>
+        <DCArtboard id="filesize" label="G · File too large" width={320} height={640}>
+          <ErrFileTooLarge />
+        </DCArtboard>
+        <DCArtboard id="session" label="H · Session expired" width={320} height={640}>
+          <ErrSessionLost />
+        </DCArtboard>
+      </DCSection>
+
+      {/* ─── 5. Logic Graph (reference, last) ─── */}
+      <DCSection id="logic" title="5 · Logic Graph" subtitle="Full a→b flow with all branches and recovery paths — reference">
+        <DCArtboard id="graph" label="Full flow diagram" width={1400} height={720}>
+          <LogicGraph />
+        </DCArtboard>
+      </DCSection>
+    </DesignCanvas>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+</script>
+</body>
+</html>

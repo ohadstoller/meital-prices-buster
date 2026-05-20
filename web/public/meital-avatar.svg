@@ -1,0 +1,80 @@
+<?xml version="1.0"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
+  
+
+  <defs>
+    <clipPath id="meital-circle">
+      <circle cx="60" cy="60" r="60"></circle>
+    </clipPath>
+    <linearGradient id="meital-bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f1ba48"></stop>
+      <stop offset="100%" stop-color="#e8a93c"></stop>
+    </linearGradient>
+    <linearGradient id="meital-skin" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#e2b18a"></stop>
+      <stop offset="100%" stop-color="#cc9670"></stop>
+    </linearGradient>
+    <linearGradient id="meital-hair" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#3a2418"></stop>
+      <stop offset="100%" stop-color="#1f140c"></stop>
+    </linearGradient>
+  </defs>
+
+  <g clip-path="url(#meital-circle)">
+    
+    <rect x="0" y="0" width="120" height="120" fill="url(#meital-bg)"></rect>
+
+    
+    <ellipse cx="60" cy="58" rx="46" ry="48" fill="#fce9bc" opacity="0.45"></ellipse>
+
+    
+    <path d="M 4 120 Q 8 92 30 84 Q 45 96 60 96 Q 75 96 90 84 Q 112 92 116 120 Z" fill="#fbf8f1"></path>
+    
+    <path d="M 46 86 Q 60 98 74 86 L 74 92 Q 60 100 46 92 Z" fill="#f0ebdf"></path>
+
+    
+    <path d="M 22 70&#xA;             Q 18 38 38 24&#xA;             Q 60 14 82 24&#xA;             Q 102 38 98 70&#xA;             Q 96 84 90 90&#xA;             L 86 70 Q 86 50 60 48 Q 34 50 34 70&#xA;             L 30 90&#xA;             Q 24 84 22 70 Z" fill="url(#meital-hair)"></path>
+
+    
+    <path d="M 51 76 L 51 90 Q 60 96 69 90 L 69 76 Z" fill="#cc9670"></path>
+    
+    <path d="M 51 76 Q 60 82 69 76 L 69 80 Q 60 86 51 80 Z" fill="#a8744f" opacity="0.6"></path>
+
+    
+    <ellipse cx="60" cy="56" rx="23" ry="27" fill="url(#meital-skin)"></ellipse>
+
+    
+    <ellipse cx="44" cy="66" rx="5" ry="3.5" fill="#d97560" opacity="0.28"></ellipse>
+    <ellipse cx="76" cy="66" rx="5" ry="3.5" fill="#d97560" opacity="0.28"></ellipse>
+
+    
+    <path d="M 38 48&#xA;             Q 36 28 60 24&#xA;             Q 86 24 84 50&#xA;             Q 78 40 68 40&#xA;             Q 62 44 56 42&#xA;             Q 48 40 42 44&#xA;             Q 40 46 38 48 Z" fill="url(#meital-hair)"></path>
+    
+    <path d="M 37 52 Q 32 64 36 80 Q 40 72 41 62 Q 40 56 37 52 Z" fill="#2a1810"></path>
+    <path d="M 83 52 Q 88 64 84 80 Q 80 72 79 62 Q 80 56 83 52 Z" fill="#2a1810"></path>
+    
+    <path d="M 50 40 Q 58 38 68 42" stroke="#1f140c" stroke-width="1.5" stroke-linecap="round" fill="none" opacity="0.5"></path>
+
+    
+    <path d="M 44 53 Q 49 50 54 53" stroke="#1f140c" stroke-width="2.2" stroke-linecap="round" fill="none"></path>
+    <path d="M 66 53 Q 71 50 76 53" stroke="#1f140c" stroke-width="2.2" stroke-linecap="round" fill="none"></path>
+
+    
+    <ellipse cx="49" cy="59" rx="2.4" ry="2.8" fill="#1d1d1f"></ellipse>
+    <ellipse cx="71" cy="59" rx="2.4" ry="2.8" fill="#1d1d1f"></ellipse>
+    
+    <circle cx="49.7" cy="58.2" r="0.7" fill="#fbf8f1"></circle>
+    <circle cx="71.7" cy="58.2" r="0.7" fill="#fbf8f1"></circle>
+
+    
+    <path d="M 59 62 Q 58 68 60 71 Q 62 68 61 62" stroke="#a8744f" stroke-width="1.2" stroke-linecap="round" fill="none" opacity="0.55"></path>
+
+    
+    <path d="M 53 76 Q 60 79 68 76.5" stroke="#7a3525" stroke-width="2" stroke-linecap="round" fill="none"></path>
+    
+    <path d="M 54 76.5 Q 60 78.4 67 76.7" stroke="#c44536" stroke-width="0.8" stroke-linecap="round" fill="none" opacity="0.55"></path>
+
+    
+    <circle cx="34" cy="62" r="1.6" fill="#e8a93c"></circle>
+  </g>
+</svg>
