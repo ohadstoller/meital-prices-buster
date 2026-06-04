@@ -24,6 +24,8 @@ Meital 2.0 is a mobile-first Hebrew web application that analyzes supermarket re
 
 ## Companion Documents
 
+> **Tracking what's done vs. open:** [`../STATUS.md`](../STATUS.md) is the master TODO. Update it whenever a slice ships or plans change.
+
 | # | Document | Covers |
 |---|----------|--------|
 | 01 | [Frontend Plan](./01-frontend-plan.md) | Next.js 15 app structure, RTL, components, mocking strategy |

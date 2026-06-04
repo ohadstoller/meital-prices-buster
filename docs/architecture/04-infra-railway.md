@@ -4,13 +4,41 @@
 
 ---
 
-## Services
+## Current Deployment State (live)
 
-Three services deployed on a single Railway project:
+> Source of truth for what's actually running. Update this section whenever infra state changes. Last verified: 2026-06-04.
+
+| Field | Value |
+|-------|-------|
+| Workspace | Ohad Mark Stoller's Projects (`ad2cc62c-1448-46c5-9bc4-5e9643844570`) |
+| Project | `meital-prices-buster` (`15f4fe4c-7b4d-4512-a212-7ac22cf4fbe8`) |
+| Environment | `production` (`9243732f-cd8d-407b-ad91-82aad25580f4`) |
+| Live URL | https://web-production-a3b3d.up.railway.app |
+| Custom domain | _none yet_ |
+| Services deployed | `web` only (`93cccf89-d67b-48ba-8b1b-0e835f7e2aa3`) |
+| Last successful deploy | `ffc6f4db-f547-47c5-8258-93b1fc3e93fa` — 2026-05-26T20:30:44Z, status SUCCESS / RUNNING |
+| Builder | **Railpack** (Railway has migrated away from Nixpacks; auto-detected for Next.js) |
+| Region | `sfo` (single replica) — re-evaluate vs `europe-west4` once traffic is real |
+| Deploy mechanism | **Manual `railway up` from local** — service has no GitHub repo connected (`source.repo: null`). See "Deployment Operations" below |
+
+### Services NOT yet provisioned
+
+These are part of the v1 plan but have not been created in the Railway project yet. Provision them when their corresponding workstream starts (see [`08-development-roadmap.md`](./08-development-roadmap.md)).
+
+| Service | When to provision | Why |
+|---------|-------------------|-----|
+| `db` (Postgres v16) | Start of week 3 (data import) | Price database, scan sessions |
+| `analytics` (Umami container) | Start of week 3 (after `db`) | Self-hosted analytics, shares Postgres |
+
+---
+
+## Services (target architecture)
+
+Three services on a single Railway project once fully provisioned:
 
 | Service | Type | Image / Builder | Purpose |
 |---------|------|----------------|---------|
-| `web` | Web Service | Nixpacks (auto-detected from `package.json`) | Next.js 15 full-stack app |
+| `web` | Web Service | Railpack (auto-detected from `package.json`) | Next.js 15 full-stack app |
 | `db` | PostgreSQL | Railway managed Postgres (v16) | Price database, scan sessions, analytics events |
 | `analytics` | Docker | `ghcr.io/umami-software/umami:postgresql-latest` | Self-hosted Umami analytics (Postgres-native) |
 
@@ -87,25 +115,41 @@ TRACKER_SCRIPT_NAME=script.js                      # Default tracker script name
 
 ## Deploy Flow
 
+### Current (manual CLI)
+
 ```
-Developer pushes to main
+Developer is on a clean `main` checkout
+        |
+        v
+`railway up --detach -m "<summary>"` from repo root
+  - Builds via Railpack (auto-detects Next.js from web/package.json)
+  - Streams build logs; returns when build is queued
+        |
+        v
+Railway builds and deploys to the `web` service / `production` environment
+        |
+        v
+Traffic switches to new deployment (zero-downtime via Railway rolling deploy)
+```
+
+**Why manual:** the `web` service was created without linking a GitHub repo (`source.repo: null`). Until that's wired up, the rule is **only deploy from a clean `main`** so prod always corresponds to a commit you can `git checkout`.
+
+### Target (GitHub auto-deploy on main)
+
+```
+Developer merges feature branch to main on GitHub
         |
         v
 GitHub webhook triggers Railway
         |
         v
-Railway builds via Nixpacks
-  - Detects Next.js (package.json has "next" dependency)
-  - Runs: npm install → npm run build → npm start
+Railway builds via Railpack
         |
         v
-Health check: GET /api/health
-  - Railway polls until 200 response
-  - If no 200 within 5 minutes: deploy fails, previous version stays live
-        |
-        v
-Traffic switches to new deployment (zero-downtime via Railway rolling deploy)
+Health check (when /api/health lands) → traffic switch
 ```
+
+**To migrate:** Railway dashboard → `web` service → Settings → Source → Connect repo `ohadstoller/meital-prices-buster` → branch `main`. Once connected, `railway up` should only be used for ad-hoc previews from non-main branches.
 
 ### PR Previews
 
@@ -117,17 +161,78 @@ Railway supports "Preview Environments" on Pro plan:
 
 ### Build Configuration
 
-```json
-// railway.toml (optional, Nixpacks auto-detects most settings)
+```toml
+# railway.toml (optional — Railpack auto-detects most settings)
 [build]
-builder = "nixpacks"
+builder = "railpack"
 
 [deploy]
-healthcheckPath = "/api/health"
+healthcheckPath = "/api/health"   # add once the endpoint exists
 healthcheckTimeout = 300
 restartPolicyType = "ON_FAILURE"
 restartPolicyMaxRetries = 3
 ```
+
+> The healthcheck endpoint is referenced in [`03-api-surface.md`](./03-api-surface.md) but not yet implemented. Until then, `healthcheckPath` is unset and Railway uses TCP readiness only.
+
+---
+
+## Deployment Operations
+
+Day-to-day Railway operations go through the `use-railway` skill (auto-loaded when this repo is opened in Claude Code; lives at `.agents/skills/use-railway/SKILL.md`). The skill handles auth, context resolution, deploy, logs, metrics, rollback, and Agent chat. Prefer it over hand-rolled CLI in most cases — but for muscle memory, the commands below are the ones you'll use most.
+
+### One-time setup on a new machine
+
+```bash
+# Install
+brew install railway              # macOS
+# or: bash <(curl -fsSL https://railway.com/install.sh)
+
+# Auth + link
+railway login
+railway link \
+  --project 15f4fe4c-7b4d-4512-a212-7ac22cf4fbe8 \
+  --environment production \
+  --service web
+```
+
+### Deploy from local
+
+```bash
+# From repo root, on a clean main:
+git checkout main && git pull
+railway up --detach -m "deploy: <short summary>"
+
+# Tail logs as it boots:
+railway logs --service web --lines 200
+```
+
+### Inspect / debug
+
+```bash
+railway status --json                          # current linked context
+railway deployment list --json | head -50      # recent deploys
+railway variable list --service web --json     # env vars
+railway metrics --service web --since 1h --json
+railway logs --service web --lines 200 --json
+```
+
+### Rollback
+
+```bash
+# List deployments, find a known-good ID, then:
+railway redeploy --deployment <DEPLOYMENT_ID>
+# Or via dashboard: web service → Deployments → "Rollback" on the desired entry.
+```
+
+### Set / unset env vars
+
+```bash
+railway variable set ANTHROPIC_API_KEY=sk-... --service web
+railway variable unset OLD_VAR --service web
+```
+
+> **Reminder:** never commit real secrets. Use `railway variable set` (encrypted at rest) and keep `web/.env.example` updated with placeholder names.
 
 ---
 

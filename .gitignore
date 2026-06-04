@@ -4,6 +4,14 @@
 # OMC session state (transient — not source)
 .omc/
 
+# Agent skill caches (Railway skill bundle, etc. — pulled, not authored here)
+.agents/
+.codex/
+skills-lock.json
+
+# Legacy reference project — kept locally for learning, not part of this repo
+meital-raz-petel/
+
 # Editor / IDE
 .vscode/
 .idea/

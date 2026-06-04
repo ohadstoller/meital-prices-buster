@@ -1,36 +1,61 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Meital 2.0 — Web App
 
-## Getting Started
+The Next.js full-stack app for Meital 2.0 (Israeli supermarket receipt analyzer). For project background, locked decisions, and the broader plan, start at [`../docs/architecture/00-overview.md`](../docs/architecture/00-overview.md). For current status (what's done, what's open), see [`../docs/STATUS.md`](../docs/STATUS.md).
 
-First, run the development server:
+**Stack:** Next.js 16 (App Router) · React 19 · TypeScript · Tailwind v4 · Motion 12 · Zustand · MSW · Vitest
+
+**Hosting:** Single Railway service. **Not Vercel.** See [`../docs/architecture/04-infra-railway.md`](../docs/architecture/04-infra-railway.md).
+
+---
+
+## Local development
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
+# From the repo root, then:
+cd web
+pnpm install
 pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000. The app runs in `dir="rtl"` with Hebrew copy by default.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Environment
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Copy `.env.example` to `.env.local` and fill in any keys you need locally. During the frontend-only phase, MSW serves all backend responses from `src/mocks/`, so most env vars aren't required to run the UI.
 
-## Learn More
+| Var | Purpose |
+|-----|---------|
+| `NEXT_PUBLIC_ENABLE_MOCKS` | `true` to route fetches through MSW (current default in prod too) |
+| `ANTHROPIC_API_KEY` | Chat orchestration (Claude Haiku) — not yet wired |
+| `ZHIPU_API_KEY` | OCR (GLM) — not yet wired |
+| `DATABASE_URL` | Postgres on Railway — not yet provisioned |
+| `NEXT_PUBLIC_SENTRY_DSN` | Error tracking — not yet wired |
 
-To learn more about Next.js, take a look at the following resources:
+## Scripts
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```bash
+pnpm dev          # next dev
+pnpm build        # next build (production)
+pnpm start        # next start (after build)
+pnpm lint         # eslint
+pnpm test         # vitest run
+pnpm test:watch   # vitest in watch mode
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Tests
 
-## Deploy on Vercel
+22 Vitest specs cover components (`src/components/__tests__/`), utilities (`src/lib/__tests__/`), and the scan-session store (`src/store/__tests__/`). MSW is wired via `src/mocks/` and the `MswProvider` component.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Deploy
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Production is at https://web-production-a3b3d.up.railway.app — single Railway service, region `sfo`, builder Railpack. **Deploys are currently manual.** From a clean `main` checkout:
+
+```bash
+railway up --detach -m "deploy: <short summary>"
+```
+
+Full runbook (link, rollback, logs, env vars, GitHub auto-deploy migration) lives in [`../docs/architecture/04-infra-railway.md`](../docs/architecture/04-infra-railway.md#deployment-operations).
+
+## Important: this is NOT the Next.js you know
+
+See [`AGENTS.md`](./AGENTS.md). Next.js 16 ships breaking changes vs. older docs. When in doubt, read the relevant guide under `node_modules/next/dist/docs/` before writing code.
