@@ -3,10 +3,10 @@
 **Single source of truth for "what's done, what's open, what's deployed."** Update at the end of every working session. If something changes in reality, change it here first, then propagate to the relevant architecture doc.
 
 - **Plan source of truth:** [`architecture/00-overview.md`](./architecture/00-overview.md) and its companion docs (01–08)
-- **Live URL:** https://web-production-a3b3d.up.railway.app
-- **Branch model:** feature/infra branches → PR → merge to `main` → deploy
-- **Deploy mechanism:** manual `railway up` from a clean `main` (no GitHub auto-deploy yet — see [open infra items](#open--infrastructure))
-- **Last updated:** 2026-06-04
+- **Live URL:** https://meital.up.railway.app
+- **Branch model:** feature/infra branches → PR → merge to `main` → Railway auto-deploys
+- **Deploy mechanism:** GitHub push to `main` → Railway webhook → Railpack build from `/web` (live since 2026-06-05)
+- **Last updated:** 2026-06-05
 
 ---
 
@@ -47,8 +47,9 @@ The rest of the plan (OCR, chat orchestration, database, scrape, observability) 
 ### Deploy (early Week 2 slice from `08`)
 - [x] Railway project created (`meital-prices-buster`)
 - [x] `web` service running on `production` environment
-- [x] Public URL live (`web-production-a3b3d.up.railway.app`)
+- [x] Public URL live at `meital.up.railway.app` (renamed from `web-production-a3b3d.up.railway.app` on 2026-06-05)
 - [x] HTTPS via Railway (Let's Encrypt)
+- [x] **GitHub auto-deploy on `main` wired** (2026-06-05) — branch `main`, root directory `/web`, Railpack builder; old manual `railway up` flow is now fallback only
 
 ---
 
@@ -56,7 +57,6 @@ The rest of the plan (OCR, chat orchestration, database, scrape, observability) 
 
 > Most of these are in [`04-infra-railway.md`](./architecture/04-infra-railway.md) but worth tracking explicitly here since they unblock everything backend.
 
-- [ ] Connect `web` service to GitHub repo so `main` auto-deploys (today it doesn't — `source.repo` is `null`)
 - [ ] Decide whether to keep region `sfo` or move to `europe-west4` (closer to IL users)
 - [ ] Provision `db` service (Postgres v16) when week-3 work starts
 - [ ] Provision `analytics` service (Umami container) after `db` is up

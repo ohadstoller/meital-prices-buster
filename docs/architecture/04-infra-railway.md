@@ -6,20 +6,21 @@
 
 ## Current Deployment State (live)
 
-> Source of truth for what's actually running. Update this section whenever infra state changes. Last verified: 2026-06-04.
+> Source of truth for what's actually running. Update this section whenever infra state changes. Last verified: 2026-06-05.
 
 | Field | Value |
 |-------|-------|
 | Workspace | Ohad Mark Stoller's Projects (`ad2cc62c-1448-46c5-9bc4-5e9643844570`) |
 | Project | `meital-prices-buster` (`15f4fe4c-7b4d-4512-a212-7ac22cf4fbe8`) |
 | Environment | `production` (`9243732f-cd8d-407b-ad91-82aad25580f4`) |
-| Live URL | https://web-production-a3b3d.up.railway.app |
-| Custom domain | _none yet_ |
+| Live URL | https://meital.up.railway.app |
+| Custom domain | _none yet_ (the `meital.up.railway.app` subdomain is a Railway-managed alias) |
 | Services deployed | `web` only (`93cccf89-d67b-48ba-8b1b-0e835f7e2aa3`) |
-| Last successful deploy | `ffc6f4db-f547-47c5-8258-93b1fc3e93fa` — 2026-05-26T20:30:44Z, status SUCCESS / RUNNING |
+| Last successful deploy | `ab3bcb4a` — 2026-06-05T18:42:34Z, status SUCCESS / RUNNING (commit `a0e2465`) |
 | Builder | **Railpack** (Railway has migrated away from Nixpacks; auto-detected for Next.js) |
 | Region | `sfo` (single replica) — re-evaluate vs `europe-west4` once traffic is real |
-| Deploy mechanism | **Manual `railway up` from local** — service has no GitHub repo connected (`source.repo: null`). See "Deployment Operations" below |
+| Source | GitHub: `ohadstoller/meital-prices-buster` · branch `main` · root directory `/web` |
+| Deploy mechanism | **GitHub auto-deploy on push to `main`** (live since 2026-06-05). Manual `railway up` still available for ad-hoc / non-main builds |
 
 ### Services NOT yet provisioned
 
@@ -115,41 +116,30 @@ TRACKER_SCRIPT_NAME=script.js                      # Default tracker script name
 
 ## Deploy Flow
 
-### Current (manual CLI)
-
-```
-Developer is on a clean `main` checkout
-        |
-        v
-`railway up --detach -m "<summary>"` from repo root
-  - Builds via Railpack (auto-detects Next.js from web/package.json)
-  - Streams build logs; returns when build is queued
-        |
-        v
-Railway builds and deploys to the `web` service / `production` environment
-        |
-        v
-Traffic switches to new deployment (zero-downtime via Railway rolling deploy)
-```
-
-**Why manual:** the `web` service was created without linking a GitHub repo (`source.repo: null`). Until that's wired up, the rule is **only deploy from a clean `main`** so prod always corresponds to a commit you can `git checkout`.
-
-### Target (GitHub auto-deploy on main)
+### Current (GitHub auto-deploy)
 
 ```
 Developer merges feature branch to main on GitHub
         |
         v
-GitHub webhook triggers Railway
+Railway receives push webhook (source: ohadstoller/meital-prices-buster, branch main)
         |
         v
-Railway builds via Railpack
+Railway builds via Railpack, scoped to rootDirectory=/web
+  - Auto-detects Next.js from web/package.json
+  - Build duration: ~3-4 min for a doc-only commit (first successful run took ~4 min wall clock)
         |
         v
-Health check (when /api/health lands) → traffic switch
+Traffic switches to new deployment (zero-downtime via Railway rolling deploy)
 ```
 
-**To migrate:** Railway dashboard → `web` service → Settings → Source → Connect repo `ohadstoller/meital-prices-buster` → branch `main`. Once connected, `railway up` should only be used for ad-hoc previews from non-main branches.
+**Workflow rule:** all work happens on feature/infra branches → PR → merge to `main`. Merging to `main` is the deploy. Don't `railway up` from a dirty branch unless you specifically want an out-of-band build.
+
+### Fallback (manual CLI)
+
+`railway up --detach -m "<summary>"` from repo root still works and bypasses the GitHub webhook. Use it for:
+- Hotfixes when GitHub is unreachable
+- One-off previews from a non-main branch (not recommended once PR previews are wired)
 
 ### PR Previews
 
