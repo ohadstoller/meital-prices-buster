@@ -2,7 +2,7 @@
 
 **Status:** Read-only partial source inspection; locked primary stores source-resolved
 **Scope:** Shufersal + Rami Levy locked MVP proof scope in [mvp-proof-scope.md](./mvp-proof-scope.md)
-**Updated:** 2026-06-09T20:31:47Z
+**Updated:** 2026-06-09T21:00:30Z
 
 This log records what was actually inspected and accepted. It does not authorize scraping/imports, seed DB writes, OCR, runtime matching, API/frontend changes, Railway/Postgres changes, or broad product matching.
 
@@ -45,12 +45,12 @@ Rami Levy selected-store `PriceFull7290058140886-055-202606091800.gz` was also c
 
 - Accepted selected product row coverage for the 24 canonical products in either chain.
 - Real source barcode replacements for the 8 proof-only barcode placeholders.
-- Four redacted matching-demo receipts or approved manual-demo receipt line fixtures.
+- Four redacted matching-demo receipts or approved manual-demo receipt line fixtures. Collection criteria are documented in [mvp-receipt-input-collection-contract.md](./mvp-receipt-input-collection-contract.md), but no receipt input evidence has been collected.
 - Human-reviewed 52-case gold-set labels.
 - Any seed/import/evaluator/API/frontend/deployment readiness.
 
 ## Handoff
 
-The next allowed backend slice can collect receipt inputs for the now-stable Shufersal + Rami Levy proof stores or continue selected-product row evidence. Seed/import/evaluator implementation remains blocked until both chains have accepted selected-product row coverage, barcode placeholder replacements where available, receipt inputs, and reviewed gold labels.
+The next allowed backend slice can collect receipt inputs against [mvp-receipt-input-collection-contract.md](./mvp-receipt-input-collection-contract.md) for the now-stable Shufersal + Rami Levy proof stores or continue selected-product row evidence. The receipt contract is collection criteria only, not accepted receipt evidence. Seed/import/evaluator implementation remains blocked until both chains have accepted selected-product row coverage, barcode placeholder replacements where available, receipt inputs, and reviewed gold labels.
 
 Barcode placeholder replacement must be treated as a schema transition, not a quiet data edit. The current v1.1 artifact intentionally keeps every placeholder unresolved and non-live; a later approved barcode evidence slice should bump the evidence/schema version and add accepted source rows in the same change that permits resolved barcodes.

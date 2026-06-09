@@ -3,8 +3,9 @@
 **Status:** DB-independent partial source evidence collected; seed/import/evaluator still blocked
 **Source plan:** [../../.omx/plans/backend-mvp-source-resolution-evidence-slice-20260609T020645Z.md](../../.omx/plans/backend-mvp-source-resolution-evidence-slice-20260609T020645Z.md)
 **Scope artifact:** [mvp-proof-scope.md](./mvp-proof-scope.md)
+**Receipt collection contract:** [mvp-receipt-input-collection-contract.md](./mvp-receipt-input-collection-contract.md)
 **Evidence log:** [mvp-source-resolution-inspection-log.md](./mvp-source-resolution-inspection-log.md)
-**Updated:** 2026-06-09T20:31:47Z
+**Updated:** 2026-06-09T21:00:30Z
 
 This artifact records the source-resolution evidence collected for the locked Shufersal + Rami Levy MVP proof scope. It remains DB-independent and does not implement scraping, import, OCR, runtime matching, seed writes, API/frontend work, DB migrations, Railway/Postgres changes, or broad product matching.
 
@@ -18,7 +19,7 @@ This artifact records the source-resolution evidence collected for the locked Sh
 | Fallback registry | Shufersal fallback row observed, no fallback promoted |
 | Canonical product coverage | Shufersal candidate probe and Rami Levy PriceFull availability only; 24 accepted slots still pending |
 | Barcode replacements | 8 proof-only placeholders still unresolved |
-| Receipt inputs | 4 required inputs still missing |
+| Receipt inputs | 4 required inputs still missing; collection criteria contract exists but is not accepted receipt evidence |
 | Gold-set ledger | 52 rows still draft, review-required, evaluator-blocked |
 | Handoff readiness | blocked_pending_rami_product_receipt_evidence |
 
@@ -74,7 +75,7 @@ The Rami Levy PriceFull row count proves selected-store source-file availability
 - `selected_product_coverage`: all 24 canonical candidates remain pending for accepted coverage. A bounded Shufersal PriceFull token probe found candidate hits for 20 of 24 MVP products, but it also produced obvious false/near-miss candidates such as `חלב תנובה 3% 1 ליטר` hitting 2L milk and cottage/cheese rows, `קוקה קולה 1.5 ליטר` hitting a `6*1.5` multipack, and `פריגת תפוזים 1 ליטר` hitting a 1.5L variant. Rami Levy selected-store PriceFull availability was confirmed with 9943 item rows, but no row was reviewed as an exact selected-product identity match. These rows are not accepted identity proof and do not trigger seed/import/evaluator readiness.
 - `barcode_replacements`: all 8 proof-only valid-checksum placeholders remain unresolved and `live_proof_allowed=false`.
 - Future barcode evidence must be a separate schema/artifact version bump. Do not relax `resolved_source_item_code`, `evidence_rows`, or `live_proof_allowed` in this v1.1 artifact without collecting accepted source product rows for both chains in the same approved slice.
-- `receipt_inputs`: all 4 matching-demo receipt placeholders remain missing and `ocr_benchmark_eligible=false`.
+- `receipt_inputs`: all 4 matching-demo receipt placeholders remain missing and `ocr_benchmark_eligible=false`. The collection criteria are now documented in [mvp-receipt-input-collection-contract.md](./mvp-receipt-input-collection-contract.md), but that contract is not accepted receipt evidence and does not change schema v1.1 missing-input semantics.
 - `gold_set_cases`: all 52 cases remain `review_required=true`, `auto_accept_allowed=false`, `ready_for_evaluator=false`, and `ready_for_live_proof=false`.
 - `fallback_promotions`: empty. No fallback store is promoted because both locked primary stores are source-resolved, and artifact/schema v1.1 cannot encode fallback promotions.
 
@@ -87,4 +88,4 @@ The Rami Levy PriceFull row count proves selected-store source-file availability
 | allowed_next_steps | `continue_source_resolution_evidence`, `collect_receipt_inputs` |
 | blocked_next_steps | `seed_db_writes`, `import_db_writes`, `runtime_matching`, `evaluator_live_proof`, `frontend_changes`, `deployment_changes` |
 
-The `handoff_readiness` enum remains `blocked_pending_rami_product_receipt_evidence` because product and receipt proof is still missing, not because the Rami Levy store row remains unresolved. The next backend slice can collect receipt inputs for the now-stable Shufersal + Rami Levy proof stores or continue selected-product row evidence. Seed/import/evaluator implementation remains blocked until accepted selected product row coverage exists for both chains, replacement evidence exists for the 8 barcode placeholders where available, 4 receipt inputs or explicitly labeled manual-demo lines are provided, and the 52-case gold set is reviewed.
+The `handoff_readiness` enum remains `blocked_pending_rami_product_receipt_evidence` because product and receipt proof is still missing, not because the Rami Levy store row remains unresolved. Receipt collection is contract-ready through [mvp-receipt-input-collection-contract.md](./mvp-receipt-input-collection-contract.md), but no real redacted receipts or approved manual-demo lines have been collected. The next backend slice can collect receipt inputs against that contract for the now-stable Shufersal + Rami Levy proof stores or continue selected-product row evidence. Seed/import/evaluator implementation remains blocked until accepted selected product row coverage exists for both chains, replacement evidence exists for the 8 barcode placeholders where available, 4 receipt inputs or explicitly labeled manual-demo lines are provided, and the 52-case gold set is reviewed.
