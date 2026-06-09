@@ -1,0 +1,3451 @@
+{
+  "artifact_version": "1.0",
+  "generated_at": "2026-06-09T03:00:40Z",
+  "scope_ref": "docs/data/mvp-proof-scope.md",
+  "source_plan_ref": "../../.omx/plans/backend-mvp-source-resolution-evidence-slice-20260609T020645Z.md",
+  "scope_status": "contract_ready",
+  "source_candidates": [
+    {
+      "source_candidate_id": "source_kaggle_israeli_supermarkets",
+      "source_kind": "kaggle",
+      "source_name": "Kaggle Israeli supermarkets dataset",
+      "source_url_or_path": "external_source_candidate_not_inspected",
+      "inspection_status": "not_started",
+      "snapshot_date": null,
+      "published_at": null,
+      "freshness_days": null,
+      "freshness_status": "unknown",
+      "notes": "Primary later inspection candidate for selected-chain files and freshness metadata."
+    },
+    {
+      "source_candidate_id": "source_openisraeli_scrapers_reference",
+      "source_kind": "openisraeli_parser",
+      "source_name": "OpenIsraeliSupermarkets/israeli-supermarket-scrapers",
+      "source_url_or_path": "https://github.com/OpenIsraeliSupermarkets/israeli-supermarket-scrapers",
+      "inspection_status": "not_started",
+      "snapshot_date": null,
+      "published_at": null,
+      "freshness_days": null,
+      "freshness_status": "unknown",
+      "notes": "Later parser/reference candidate only; no repository inspection performed in this scaffold slice."
+    },
+    {
+      "source_candidate_id": "source_openisraeli_daily_publish_reference",
+      "source_kind": "daily_publish_reference",
+      "source_name": "OpenIsraeliSupermarkets/daily-publish-supermarket-data",
+      "source_url_or_path": "https://github.com/OpenIsraeliSupermarkets/daily-publish-supermarket-data",
+      "inspection_status": "not_started",
+      "snapshot_date": null,
+      "published_at": null,
+      "freshness_days": null,
+      "freshness_status": "unknown",
+      "notes": "Later freshness/publication-pattern reference only."
+    },
+    {
+      "source_candidate_id": "source_official_price_portals",
+      "source_kind": "official_portal",
+      "source_name": "Official chain/government supermarket price portals",
+      "source_url_or_path": "external_source_candidate_not_inspected",
+      "inspection_status": "not_started",
+      "snapshot_date": null,
+      "published_at": null,
+      "freshness_days": null,
+      "freshness_status": "unknown",
+      "notes": "Fallback authority for store/source-row presence and selected-product rows when primary source data is stale or incomplete."
+    },
+    {
+      "source_candidate_id": "source_manual_receipt_inputs",
+      "source_kind": "manual_receipt",
+      "source_name": "Manual or real redacted matching-demo receipt inputs",
+      "source_url_or_path": "local_receipt_inputs_not_provided",
+      "inspection_status": "not_started",
+      "snapshot_date": null,
+      "published_at": null,
+      "freshness_days": null,
+      "freshness_status": "unknown",
+      "notes": "Receipt inputs are missing in this scaffold and must be provided in a later approved slice."
+    }
+  ],
+  "store_resolutions": [
+    {
+      "store_ref": "store_shufersal_express_ramat_gan_haraa_152",
+      "chain_key": "shufersal",
+      "required_role": "primary",
+      "candidate_store_name": "שופרסל אקספרס רמת גן - הרא\"ה 152",
+      "candidate_address": "הרא\"ה 152",
+      "candidate_city": "Ramat Gan",
+      "chain_code": null,
+      "chain_code_evidence_status": "pending",
+      "external_store_id": null,
+      "external_store_id_evidence_status": "pending",
+      "source_row_presence": "pending",
+      "source_candidate_id": null,
+      "source_row_ref": null,
+      "source_row_name": null,
+      "source_row_address": null,
+      "source_row_city": null,
+      "address_match_status": "pending",
+      "freshness_status": "unknown",
+      "freshness_days": null,
+      "selected_product_rows_found": null,
+      "selected_product_rows_required": 24,
+      "barcode_rows_found": null,
+      "barcode_rows_required": 8,
+      "usable_for_import": false,
+      "promotion_blockers": [
+        "source_evidence_not_collected"
+      ]
+    },
+    {
+      "store_ref": "store_rami_levy_ramat_hahayal_dvora_127",
+      "chain_key": "rami_levy",
+      "required_role": "primary",
+      "candidate_store_name": "רמת החייל דבורה הנביאה 127",
+      "candidate_address": "דבורה הנביאה 127",
+      "candidate_city": "Tel Aviv-Yafo",
+      "chain_code": null,
+      "chain_code_evidence_status": "pending",
+      "external_store_id": null,
+      "external_store_id_evidence_status": "pending",
+      "source_row_presence": "pending",
+      "source_candidate_id": null,
+      "source_row_ref": null,
+      "source_row_name": null,
+      "source_row_address": null,
+      "source_row_city": null,
+      "address_match_status": "pending",
+      "freshness_status": "unknown",
+      "freshness_days": null,
+      "selected_product_rows_found": null,
+      "selected_product_rows_required": 24,
+      "barcode_rows_found": null,
+      "barcode_rows_required": 8,
+      "usable_for_import": false,
+      "promotion_blockers": [
+        "source_evidence_not_collected"
+      ]
+    }
+  ],
+  "fallback_registry": [
+    {
+      "store_ref": "store_shufersal_sheli_hayarden_90",
+      "chain_key": "shufersal",
+      "fallback_candidate": "שופרסל שלי הירדן 90, רמת גן",
+      "trigger": "Primary Shufersal candidate is absent from source rows or lacks usable selected-product coverage",
+      "status": "fallback_only"
+    },
+    {
+      "store_ref": "store_rami_levy_nearby_source_resolved_metro",
+      "chain_key": "rami_levy",
+      "fallback_candidate": "Later promotion record must name exactly one source-resolved Rami Levy branch in the Tel Aviv/Ramat Gan/Givat Shmuel metro area",
+      "trigger": "Primary Rami Levy candidate is absent from source rows or lacks usable selected-product coverage",
+      "status": "fallback_only"
+    }
+  ],
+  "selected_product_coverage": [
+    {
+      "canonical_key": "cp_tnuva_milk_3pct_1l",
+      "canonical_name": "חלב תנובה 3% 1 ליטר",
+      "normalized_name": "חלב תנובה 3% 1 ליטר",
+      "expected_brand": "תנובה",
+      "expected_manufacturer_name": "תנובה",
+      "category": "dairy_chilled",
+      "quantity_value": 1,
+      "quantity_unit": "ליטר",
+      "pack_count": 1,
+      "per_store": [
+        {
+          "store_ref": "store_shufersal_express_ramat_gan_haraa_152",
+          "chain_key": "shufersal",
+          "source_candidate_id": null,
+          "source_row_ref": null,
+          "source_item_code": null,
+          "barcode_kind": "unknown",
+          "source_item_name": null,
+          "normalized_source_item_name": null,
+          "brand": null,
+          "manufacturer_name": null,
+          "quantity_value": null,
+          "quantity_unit": null,
+          "pack_count": null,
+          "price_update_date": null,
+          "identity_field_status": "pending"
+        },
+        {
+          "store_ref": "store_rami_levy_ramat_hahayal_dvora_127",
+          "chain_key": "rami_levy",
+          "source_candidate_id": null,
+          "source_row_ref": null,
+          "source_item_code": null,
+          "barcode_kind": "unknown",
+          "source_item_name": null,
+          "normalized_source_item_name": null,
+          "brand": null,
+          "manufacturer_name": null,
+          "quantity_value": null,
+          "quantity_unit": null,
+          "pack_count": null,
+          "price_update_date": null,
+          "identity_field_status": "pending"
+        }
+      ],
+      "candidate_source_rows_found": 0,
+      "exact_identity_rows_found": 0,
+      "usable_rows_found": 0,
+      "missing_required_identity_fields": [
+        "chain_code",
+        "external_store_id",
+        "source_row_presence",
+        "source_item_code",
+        "source_item_name",
+        "price_update_date"
+      ],
+      "coverage_status": "pending"
+    },
+    {
+      "canonical_key": "cp_tara_milk_3pct_1l",
+      "canonical_name": "חלב טרה 3% 1 ליטר",
+      "normalized_name": "חלב טרה 3% 1 ליטר",
+      "expected_brand": "טרה",
+      "expected_manufacturer_name": "טרה",
+      "category": "dairy_chilled",
+      "quantity_value": 1,
+      "quantity_unit": "ליטר",
+      "pack_count": 1,
+      "per_store": [
+        {
+          "store_ref": "store_shufersal_express_ramat_gan_haraa_152",
+          "chain_key": "shufersal",
+          "source_candidate_id": null,
+          "source_row_ref": null,
+          "source_item_code": null,
+          "barcode_kind": "unknown",
+          "source_item_name": null,
+          "normalized_source_item_name": null,
+          "brand": null,
+          "manufacturer_name": null,
+          "quantity_value": null,
+          "quantity_unit": null,
+          "pack_count": null,
+          "price_update_date": null,
+          "identity_field_status": "pending"
+        },
+        {
+          "store_ref": "store_rami_levy_ramat_hahayal_dvora_127",
+          "chain_key": "rami_levy",
+          "source_candidate_id": null,
+          "source_row_ref": null,
+          "source_item_code": null,
+          "barcode_kind": "unknown",
+          "source_item_name": null,
+          "normalized_source_item_name": null,
+          "brand": null,
+          "manufacturer_name": null,
+          "quantity_value": null,
+          "quantity_unit": null,
+          "pack_count": null,
+          "price_update_date": null,
+          "identity_field_status": "pending"
+        }
+      ],
+      "candidate_source_rows_found": 0,
+      "exact_identity_rows_found": 0,
+      "usable_rows_found": 0,
+      "missing_required_identity_fields": [
+        "chain_code",
+        "external_store_id",
+        "source_row_presence",
+        "source_item_code",
+        "source_item_name",
+        "price_update_date"
+      ],
+      "coverage_status": "pending"
+    },
+    {
+      "canonical_key": "cp_tnuva_cottage_5pct_250g",
+      "canonical_name": "קוטג תנובה 5% 250 גרם",
+      "normalized_name": "קוטג תנובה 5% 250 גרם",
+      "expected_brand": "תנובה",
+      "expected_manufacturer_name": "תנובה",
+      "category": "dairy_chilled",
+      "quantity_value": 250,
+      "quantity_unit": "גרם",
+      "pack_count": 1,
+      "per_store": [
+        {
+          "store_ref": "store_shufersal_express_ramat_gan_haraa_152",
+          "chain_key": "shufersal",
+          "source_candidate_id": null,
+          "source_row_ref": null,
+          "source_item_code": null,
+          "barcode_kind": "unknown",
+          "source_item_name": null,
+          "normalized_source_item_name": null,
+          "brand": null,
+          "manufacturer_name": null,
+          "quantity_value": null,
+          "quantity_unit": null,
+          "pack_count": null,
+          "price_update_date": null,
+          "identity_field_status": "pending"
+        },
+        {
+          "store_ref": "store_rami_levy_ramat_hahayal_dvora_127",
+          "chain_key": "rami_levy",
+          "source_candidate_id": null,
+          "source_row_ref": null,
+          "source_item_code": null,
+          "barcode_kind": "unknown",
+          "source_item_name": null,
+          "normalized_source_item_name": null,
+          "brand": null,
+          "manufacturer_name": null,
+          "quantity_value": null,
+          "quantity_unit": null,
+          "pack_count": null,
+          "price_update_date": null,
+          "identity_field_status": "pending"
+        }
+      ],
+      "candidate_source_rows_found": 0,
+      "exact_identity_rows_found": 0,
+      "usable_rows_found": 0,
+      "missing_required_identity_fields": [
+        "chain_code",
+        "external_store_id",
+        "source_row_presence",
+        "source_item_code",
+        "source_item_name",
+        "price_update_date"
+      ],
+      "coverage_status": "pending"
+    },
+    {
+      "canonical_key": "cp_tara_cottage_5pct_250g",
+      "canonical_name": "קוטג טרה 5% 250 גרם",
+      "normalized_name": "קוטג טרה 5% 250 גרם",
+      "expected_brand": "טרה",
+      "expected_manufacturer_name": "טרה",
+      "category": "dairy_chilled",
+      "quantity_value": 250,
+      "quantity_unit": "גרם",
+      "pack_count": 1,
+      "per_store": [
+        {
+          "store_ref": "store_shufersal_express_ramat_gan_haraa_152",
+          "chain_key": "shufersal",
+          "source_candidate_id": null,
+          "source_row_ref": null,
+          "source_item_code": null,
+          "barcode_kind": "unknown",
+          "source_item_name": null,
+          "normalized_source_item_name": null,
+          "brand": null,
+          "manufacturer_name": null,
+          "quantity_value": null,
+          "quantity_unit": null,
+          "pack_count": null,
+          "price_update_date": null,
+          "identity_field_status": "pending"
+        },
+        {
+          "store_ref": "store_rami_levy_ramat_hahayal_dvora_127",
+          "chain_key": "rami_levy",
+          "source_candidate_id": null,
+          "source_row_ref": null,
+          "source_item_code": null,
+          "barcode_kind": "unknown",
+          "source_item_name": null,
+          "normalized_source_item_name": null,
+          "brand": null,
+          "manufacturer_name": null,
+          "quantity_value": null,
+          "quantity_unit": null,
+          "pack_count": null,
+          "price_update_date": null,
+          "identity_field_status": "pending"
+        }
+      ],
+      "candidate_source_rows_found": 0,
+      "exact_identity_rows_found": 0,
+      "usable_rows_found": 0,
+      "missing_required_identity_fields": [
+        "chain_code",
+        "external_store_id",
+        "source_row_presence",
+        "source_item_code",
+        "source_item_name",
+        "price_update_date"
+      ],
+      "coverage_status": "pending"
+    },
+    {
+      "canonical_key": "cp_tnuva_white_cheese_5pct_250g",
+      "canonical_name": "גבינה לבנה תנובה 5% 250 גרם",
+      "normalized_name": "גבינה לבנה תנובה 5% 250 גרם",
+      "expected_brand": "תנובה",
+      "expected_manufacturer_name": "תנובה",
+      "category": "dairy_chilled",
+      "quantity_value": 250,
+      "quantity_unit": "גרם",
+      "pack_count": 1,
+      "per_store": [
+        {
+          "store_ref": "store_shufersal_express_ramat_gan_haraa_152",
+          "chain_key": "shufersal",
+          "source_candidate_id": null,
+          "source_row_ref": null,
+          "source_item_code": null,
+          "barcode_kind": "unknown",
+          "source_item_name": null,
+          "normalized_source_item_name": null,
+          "brand": null,
+          "manufacturer_name": null,
+          "quantity_value": null,
+          "quantity_unit": null,
+          "pack_count": null,
+          "price_update_date": null,
+          "identity_field_status": "pending"
+        },
+        {
+          "store_ref": "store_rami_levy_ramat_hahayal_dvora_127",
+          "chain_key": "rami_levy",
+          "source_candidate_id": null,
+          "source_row_ref": null,
+          "source_item_code": null,
+          "barcode_kind": "unknown",
+          "source_item_name": null,
+          "normalized_source_item_name": null,
+          "brand": null,
+          "manufacturer_name": null,
+          "quantity_value": null,
+          "quantity_unit": null,
+          "pack_count": null,
+          "price_update_date": null,
+          "identity_field_status": "pending"
+        }
+      ],
+      "candidate_source_rows_found": 0,
+      "exact_identity_rows_found": 0,
+      "usable_rows_found": 0,
+      "missing_required_identity_fields": [
+        "chain_code",
+        "external_store_id",
+        "source_row_presence",
+        "source_item_code",
+        "source_item_name",
+        "price_update_date"
+      ],
+      "coverage_status": "pending"
+    },
+    {
+      "canonical_key": "cp_tnuva_sour_cream_15pct_200ml",
+      "canonical_name": "שמנת חמוצה תנובה 15% 200 מל",
+      "normalized_name": "שמנת חמוצה תנובה 15% 200 מל",
+      "expected_brand": "תנובה",
+      "expected_manufacturer_name": "תנובה",
+      "category": "dairy_chilled",
+      "quantity_value": 200,
+      "quantity_unit": "מל",
+      "pack_count": 1,
+      "per_store": [
+        {
+          "store_ref": "store_shufersal_express_ramat_gan_haraa_152",
+          "chain_key": "shufersal",
+          "source_candidate_id": null,
+          "source_row_ref": null,
+          "source_item_code": null,
+          "barcode_kind": "unknown",
+          "source_item_name": null,
+          "normalized_source_item_name": null,
+          "brand": null,
+          "manufacturer_name": null,
+          "quantity_value": null,
+          "quantity_unit": null,
+          "pack_count": null,
+          "price_update_date": null,
+          "identity_field_status": "pending"
+        },
+        {
+          "store_ref": "store_rami_levy_ramat_hahayal_dvora_127",
+          "chain_key": "rami_levy",
+          "source_candidate_id": null,
+          "source_row_ref": null,
+          "source_item_code": null,
+          "barcode_kind": "unknown",
+          "source_item_name": null,
+          "normalized_source_item_name": null,
+          "brand": null,
+          "manufacturer_name": null,
+          "quantity_value": null,
+          "quantity_unit": null,
+          "pack_count": null,
+          "price_update_date": null,
+          "identity_field_status": "pending"
+        }
+      ],
+      "candidate_source_rows_found": 0,
+      "exact_identity_rows_found": 0,
+      "usable_rows_found": 0,
+      "missing_required_identity_fields": [
+        "chain_code",
+        "external_store_id",
+        "source_row_presence",
+        "source_item_code",
+        "source_item_name",
+        "price_update_date"
+      ],
+      "coverage_status": "pending"
+    },
+    {
+      "canonical_key": "cp_tnuva_butter_200g",
+      "canonical_name": "חמאה תנובה 200 גרם",
+      "normalized_name": "חמאה תנובה 200 גרם",
+      "expected_brand": "תנובה",
+      "expected_manufacturer_name": "תנובה",
+      "category": "dairy_chilled",
+      "quantity_value": 200,
+      "quantity_unit": "גרם",
+      "pack_count": 1,
+      "per_store": [
+        {
+          "store_ref": "store_shufersal_express_ramat_gan_haraa_152",
+          "chain_key": "shufersal",
+          "source_candidate_id": null,
+          "source_row_ref": null,
+          "source_item_code": null,
+          "barcode_kind": "unknown",
+          "source_item_name": null,
+          "normalized_source_item_name": null,
+          "brand": null,
+          "manufacturer_name": null,
+          "quantity_value": null,
+          "quantity_unit": null,
+          "pack_count": null,
+          "price_update_date": null,
+          "identity_field_status": "pending"
+        },
+        {
+          "store_ref": "store_rami_levy_ramat_hahayal_dvora_127",
+          "chain_key": "rami_levy",
+          "source_candidate_id": null,
+          "source_row_ref": null,
+          "source_item_code": null,
+          "barcode_kind": "unknown",
+          "source_item_name": null,
+          "normalized_source_item_name": null,
+          "brand": null,
+          "manufacturer_name": null,
+          "quantity_value": null,
+          "quantity_unit": null,
+          "pack_count": null,
+          "price_update_date": null,
+          "identity_field_status": "pending"
+        }
+      ],
+      "candidate_source_rows_found": 0,
+      "exact_identity_rows_found": 0,
+      "usable_rows_found": 0,
+      "missing_required_identity_fields": [
+        "chain_code",
+        "external_store_id",
+        "source_row_presence",
+        "source_item_code",
+        "source_item_name",
+        "price_update_date"
+      ],
+      "coverage_status": "pending"
+    },
+    {
+      "canonical_key": "cp_large_eggs_12",
+      "canonical_name": "ביצים L מארז 12 יחידות",
+      "normalized_name": "ביצים l מארז 12 יחידות",
+      "expected_brand": "unknown",
+      "expected_manufacturer_name": "unknown",
+      "category": "eggs_bread",
+      "quantity_value": 12,
+      "quantity_unit": "unit",
+      "pack_count": 12,
+      "per_store": [
+        {
+          "store_ref": "store_shufersal_express_ramat_gan_haraa_152",
+          "chain_key": "shufersal",
+          "source_candidate_id": null,
+          "source_row_ref": null,
+          "source_item_code": null,
+          "barcode_kind": "unknown",
+          "source_item_name": null,
+          "normalized_source_item_name": null,
+          "brand": null,
+          "manufacturer_name": null,
+          "quantity_value": null,
+          "quantity_unit": null,
+          "pack_count": null,
+          "price_update_date": null,
+          "identity_field_status": "pending"
+        },
+        {
+          "store_ref": "store_rami_levy_ramat_hahayal_dvora_127",
+          "chain_key": "rami_levy",
+          "source_candidate_id": null,
+          "source_row_ref": null,
+          "source_item_code": null,
+          "barcode_kind": "unknown",
+          "source_item_name": null,
+          "normalized_source_item_name": null,
+          "brand": null,
+          "manufacturer_name": null,
+          "quantity_value": null,
+          "quantity_unit": null,
+          "pack_count": null,
+          "price_update_date": null,
+          "identity_field_status": "pending"
+        }
+      ],
+      "candidate_source_rows_found": 0,
+      "exact_identity_rows_found": 0,
+      "usable_rows_found": 0,
+      "missing_required_identity_fields": [
+        "chain_code",
+        "external_store_id",
+        "source_row_presence",
+        "source_item_code",
+        "source_item_name",
+        "price_update_date"
+      ],
+      "coverage_status": "pending"
+    },
+    {
+      "canonical_key": "cp_angel_sliced_bread_750g",
+      "canonical_name": "לחם פרוס אנג'ל 750 גרם",
+      "normalized_name": "לחם פרוס אנגל 750 גרם",
+      "expected_brand": "אנג'ל",
+      "expected_manufacturer_name": "מאפיית אנג'ל",
+      "category": "eggs_bread",
+      "quantity_value": 750,
+      "quantity_unit": "גרם",
+      "pack_count": 1,
+      "per_store": [
+        {
+          "store_ref": "store_shufersal_express_ramat_gan_haraa_152",
+          "chain_key": "shufersal",
+          "source_candidate_id": null,
+          "source_row_ref": null,
+          "source_item_code": null,
+          "barcode_kind": "unknown",
+          "source_item_name": null,
+          "normalized_source_item_name": null,
+          "brand": null,
+          "manufacturer_name": null,
+          "quantity_value": null,
+          "quantity_unit": null,
+          "pack_count": null,
+          "price_update_date": null,
+          "identity_field_status": "pending"
+        },
+        {
+          "store_ref": "store_rami_levy_ramat_hahayal_dvora_127",
+          "chain_key": "rami_levy",
+          "source_candidate_id": null,
+          "source_row_ref": null,
+          "source_item_code": null,
+          "barcode_kind": "unknown",
+          "source_item_name": null,
+          "normalized_source_item_name": null,
+          "brand": null,
+          "manufacturer_name": null,
+          "quantity_value": null,
+          "quantity_unit": null,
+          "pack_count": null,
+          "price_update_date": null,
+          "identity_field_status": "pending"
+        }
+      ],
+      "candidate_source_rows_found": 0,
+      "exact_identity_rows_found": 0,
+      "usable_rows_found": 0,
+      "missing_required_identity_fields": [
+        "chain_code",
+        "external_store_id",
+        "source_row_presence",
+        "source_item_code",
+        "source_item_name",
+        "price_update_date"
+      ],
+      "coverage_status": "pending"
+    },
+    {
+      "canonical_key": "cp_osem_spaghetti_500g",
+      "canonical_name": "ספגטי אסם 500 גרם",
+      "normalized_name": "ספגטי אסם 500 גרם",
+      "expected_brand": "אסם",
+      "expected_manufacturer_name": "אסם",
+      "category": "pantry_staples",
+      "quantity_value": 500,
+      "quantity_unit": "גרם",
+      "pack_count": 1,
+      "per_store": [
+        {
+          "store_ref": "store_shufersal_express_ramat_gan_haraa_152",
+          "chain_key": "shufersal",
+          "source_candidate_id": null,
+          "source_row_ref": null,
+          "source_item_code": null,
+          "barcode_kind": "unknown",
+          "source_item_name": null,
+          "normalized_source_item_name": null,
+          "brand": null,
+          "manufacturer_name": null,
+          "quantity_value": null,
+          "quantity_unit": null,
+          "pack_count": null,
+          "price_update_date": null,
+          "identity_field_status": "pending"
+        },
+        {
+          "store_ref": "store_rami_levy_ramat_hahayal_dvora_127",
+          "chain_key": "rami_levy",
+          "source_candidate_id": null,
+          "source_row_ref": null,
+          "source_item_code": null,
+          "barcode_kind": "unknown",
+          "source_item_name": null,
+          "normalized_source_item_name": null,
+          "brand": null,
+          "manufacturer_name": null,
+          "quantity_value": null,
+          "quantity_unit": null,
+          "pack_count": null,
+          "price_update_date": null,
+          "identity_field_status": "pending"
+        }
+      ],
+      "candidate_source_rows_found": 0,
+      "exact_identity_rows_found": 0,
+      "usable_rows_found": 0,
+      "missing_required_identity_fields": [
+        "chain_code",
+        "external_store_id",
+        "source_row_presence",
+        "source_item_code",
+        "source_item_name",
+        "price_update_date"
+      ],
+      "coverage_status": "pending"
+    },
+    {
+      "canonical_key": "cp_sugat_rice_1kg",
+      "canonical_name": "אורז סוגת 1 קג",
+      "normalized_name": "אורז סוגת 1 קג",
+      "expected_brand": "סוגת",
+      "expected_manufacturer_name": "סוגת",
+      "category": "pantry_staples",
+      "quantity_value": 1,
+      "quantity_unit": "קג",
+      "pack_count": 1,
+      "per_store": [
+        {
+          "store_ref": "store_shufersal_express_ramat_gan_haraa_152",
+          "chain_key": "shufersal",
+          "source_candidate_id": null,
+          "source_row_ref": null,
+          "source_item_code": null,
+          "barcode_kind": "unknown",
+          "source_item_name": null,
+          "normalized_source_item_name": null,
+          "brand": null,
+          "manufacturer_name": null,
+          "quantity_value": null,
+          "quantity_unit": null,
+          "pack_count": null,
+          "price_update_date": null,
+          "identity_field_status": "pending"
+        },
+        {
+          "store_ref": "store_rami_levy_ramat_hahayal_dvora_127",
+          "chain_key": "rami_levy",
+          "source_candidate_id": null,
+          "source_row_ref": null,
+          "source_item_code": null,
+          "barcode_kind": "unknown",
+          "source_item_name": null,
+          "normalized_source_item_name": null,
+          "brand": null,
+          "manufacturer_name": null,
+          "quantity_value": null,
+          "quantity_unit": null,
+          "pack_count": null,
+          "price_update_date": null,
+          "identity_field_status": "pending"
+        }
+      ],
+      "candidate_source_rows_found": 0,
+      "exact_identity_rows_found": 0,
+      "usable_rows_found": 0,
+      "missing_required_identity_fields": [
+        "chain_code",
+        "external_store_id",
+        "source_row_presence",
+        "source_item_code",
+        "source_item_name",
+        "price_update_date"
+      ],
+      "coverage_status": "pending"
+    },
+    {
+      "canonical_key": "cp_sugat_sugar_1kg",
+      "canonical_name": "סוכר לבן סוגת 1 קג",
+      "normalized_name": "סוכר לבן סוגת 1 קג",
+      "expected_brand": "סוגת",
+      "expected_manufacturer_name": "סוגת",
+      "category": "pantry_staples",
+      "quantity_value": 1,
+      "quantity_unit": "קג",
+      "pack_count": 1,
+      "per_store": [
+        {
+          "store_ref": "store_shufersal_express_ramat_gan_haraa_152",
+          "chain_key": "shufersal",
+          "source_candidate_id": null,
+          "source_row_ref": null,
+          "source_item_code": null,
+          "barcode_kind": "unknown",
+          "source_item_name": null,
+          "normalized_source_item_name": null,
+          "brand": null,
+          "manufacturer_name": null,
+          "quantity_value": null,
+          "quantity_unit": null,
+          "pack_count": null,
+          "price_update_date": null,
+          "identity_field_status": "pending"
+        },
+        {
+          "store_ref": "store_rami_levy_ramat_hahayal_dvora_127",
+          "chain_key": "rami_levy",
+          "source_candidate_id": null,
+          "source_row_ref": null,
+          "source_item_code": null,
+          "barcode_kind": "unknown",
+          "source_item_name": null,
+          "normalized_source_item_name": null,
+          "brand": null,
+          "manufacturer_name": null,
+          "quantity_value": null,
+          "quantity_unit": null,
+          "pack_count": null,
+          "price_update_date": null,
+          "identity_field_status": "pending"
+        }
+      ],
+      "candidate_source_rows_found": 0,
+      "exact_identity_rows_found": 0,
+      "usable_rows_found": 0,
+      "missing_required_identity_fields": [
+        "chain_code",
+        "external_store_id",
+        "source_row_presence",
+        "source_item_code",
+        "source_item_name",
+        "price_update_date"
+      ],
+      "coverage_status": "pending"
+    },
+    {
+      "canonical_key": "cp_flour_1kg",
+      "canonical_name": "קמח לבן הטחנות הגדולות 1 קג",
+      "normalized_name": "קמח לבן הטחנות הגדולות 1 קג",
+      "expected_brand": "הטחנות הגדולות",
+      "expected_manufacturer_name": "הטחנות הגדולות",
+      "category": "pantry_staples",
+      "quantity_value": 1,
+      "quantity_unit": "קג",
+      "pack_count": 1,
+      "per_store": [
+        {
+          "store_ref": "store_shufersal_express_ramat_gan_haraa_152",
+          "chain_key": "shufersal",
+          "source_candidate_id": null,
+          "source_row_ref": null,
+          "source_item_code": null,
+          "barcode_kind": "unknown",
+          "source_item_name": null,
+          "normalized_source_item_name": null,
+          "brand": null,
+          "manufacturer_name": null,
+          "quantity_value": null,
+          "quantity_unit": null,
+          "pack_count": null,
+          "price_update_date": null,
+          "identity_field_status": "pending"
+        },
+        {
+          "store_ref": "store_rami_levy_ramat_hahayal_dvora_127",
+          "chain_key": "rami_levy",
+          "source_candidate_id": null,
+          "source_row_ref": null,
+          "source_item_code": null,
+          "barcode_kind": "unknown",
+          "source_item_name": null,
+          "normalized_source_item_name": null,
+          "brand": null,
+          "manufacturer_name": null,
+          "quantity_value": null,
+          "quantity_unit": null,
+          "pack_count": null,
+          "price_update_date": null,
+          "identity_field_status": "pending"
+        }
+      ],
+      "candidate_source_rows_found": 0,
+      "exact_identity_rows_found": 0,
+      "usable_rows_found": 0,
+      "missing_required_identity_fields": [
+        "chain_code",
+        "external_store_id",
+        "source_row_presence",
+        "source_item_code",
+        "source_item_name",
+        "price_update_date"
+      ],
+      "coverage_status": "pending"
+    },
+    {
+      "canonical_key": "cp_canola_oil_1l",
+      "canonical_name": "שמן קנולה עץ הזית 1 ליטר",
+      "normalized_name": "שמן קנולה עץ הזית 1 ליטר",
+      "expected_brand": "עץ הזית",
+      "expected_manufacturer_name": "עץ הזית",
+      "category": "pantry_staples",
+      "quantity_value": 1,
+      "quantity_unit": "ליטר",
+      "pack_count": 1,
+      "per_store": [
+        {
+          "store_ref": "store_shufersal_express_ramat_gan_haraa_152",
+          "chain_key": "shufersal",
+          "source_candidate_id": null,
+          "source_row_ref": null,
+          "source_item_code": null,
+          "barcode_kind": "unknown",
+          "source_item_name": null,
+          "normalized_source_item_name": null,
+          "brand": null,
+          "manufacturer_name": null,
+          "quantity_value": null,
+          "quantity_unit": null,
+          "pack_count": null,
+          "price_update_date": null,
+          "identity_field_status": "pending"
+        },
+        {
+          "store_ref": "store_rami_levy_ramat_hahayal_dvora_127",
+          "chain_key": "rami_levy",
+          "source_candidate_id": null,
+          "source_row_ref": null,
+          "source_item_code": null,
+          "barcode_kind": "unknown",
+          "source_item_name": null,
+          "normalized_source_item_name": null,
+          "brand": null,
+          "manufacturer_name": null,
+          "quantity_value": null,
+          "quantity_unit": null,
+          "pack_count": null,
+          "price_update_date": null,
+          "identity_field_status": "pending"
+        }
+      ],
+      "candidate_source_rows_found": 0,
+      "exact_identity_rows_found": 0,
+      "usable_rows_found": 0,
+      "missing_required_identity_fields": [
+        "chain_code",
+        "external_store_id",
+        "source_row_presence",
+        "source_item_code",
+        "source_item_name",
+        "price_update_date"
+      ],
+      "coverage_status": "pending"
+    },
+    {
+      "canonical_key": "cp_neviot_water_1_5l",
+      "canonical_name": "מים נביעות 1.5 ליטר",
+      "normalized_name": "מים נביעות 1.5 ליטר",
+      "expected_brand": "נביעות",
+      "expected_manufacturer_name": "נביעות",
+      "category": "beverages",
+      "quantity_value": 1.5,
+      "quantity_unit": "ליטר",
+      "pack_count": 1,
+      "per_store": [
+        {
+          "store_ref": "store_shufersal_express_ramat_gan_haraa_152",
+          "chain_key": "shufersal",
+          "source_candidate_id": null,
+          "source_row_ref": null,
+          "source_item_code": null,
+          "barcode_kind": "unknown",
+          "source_item_name": null,
+          "normalized_source_item_name": null,
+          "brand": null,
+          "manufacturer_name": null,
+          "quantity_value": null,
+          "quantity_unit": null,
+          "pack_count": null,
+          "price_update_date": null,
+          "identity_field_status": "pending"
+        },
+        {
+          "store_ref": "store_rami_levy_ramat_hahayal_dvora_127",
+          "chain_key": "rami_levy",
+          "source_candidate_id": null,
+          "source_row_ref": null,
+          "source_item_code": null,
+          "barcode_kind": "unknown",
+          "source_item_name": null,
+          "normalized_source_item_name": null,
+          "brand": null,
+          "manufacturer_name": null,
+          "quantity_value": null,
+          "quantity_unit": null,
+          "pack_count": null,
+          "price_update_date": null,
+          "identity_field_status": "pending"
+        }
+      ],
+      "candidate_source_rows_found": 0,
+      "exact_identity_rows_found": 0,
+      "usable_rows_found": 0,
+      "missing_required_identity_fields": [
+        "chain_code",
+        "external_store_id",
+        "source_row_presence",
+        "source_item_code",
+        "source_item_name",
+        "price_update_date"
+      ],
+      "coverage_status": "pending"
+    },
+    {
+      "canonical_key": "cp_ein_gedi_water_1_5l",
+      "canonical_name": "מים עין גדי 1.5 ליטר",
+      "normalized_name": "מים עין גדי 1.5 ליטר",
+      "expected_brand": "עין גדי",
+      "expected_manufacturer_name": "עין גדי",
+      "category": "beverages",
+      "quantity_value": 1.5,
+      "quantity_unit": "ליטר",
+      "pack_count": 1,
+      "per_store": [
+        {
+          "store_ref": "store_shufersal_express_ramat_gan_haraa_152",
+          "chain_key": "shufersal",
+          "source_candidate_id": null,
+          "source_row_ref": null,
+          "source_item_code": null,
+          "barcode_kind": "unknown",
+          "source_item_name": null,
+          "normalized_source_item_name": null,
+          "brand": null,
+          "manufacturer_name": null,
+          "quantity_value": null,
+          "quantity_unit": null,
+          "pack_count": null,
+          "price_update_date": null,
+          "identity_field_status": "pending"
+        },
+        {
+          "store_ref": "store_rami_levy_ramat_hahayal_dvora_127",
+          "chain_key": "rami_levy",
+          "source_candidate_id": null,
+          "source_row_ref": null,
+          "source_item_code": null,
+          "barcode_kind": "unknown",
+          "source_item_name": null,
+          "normalized_source_item_name": null,
+          "brand": null,
+          "manufacturer_name": null,
+          "quantity_value": null,
+          "quantity_unit": null,
+          "pack_count": null,
+          "price_update_date": null,
+          "identity_field_status": "pending"
+        }
+      ],
+      "candidate_source_rows_found": 0,
+      "exact_identity_rows_found": 0,
+      "usable_rows_found": 0,
+      "missing_required_identity_fields": [
+        "chain_code",
+        "external_store_id",
+        "source_row_presence",
+        "source_item_code",
+        "source_item_name",
+        "price_update_date"
+      ],
+      "coverage_status": "pending"
+    },
+    {
+      "canonical_key": "cp_coca_cola_1_5l",
+      "canonical_name": "קוקה קולה 1.5 ליטר",
+      "normalized_name": "קוקה קולה 1.5 ליטר",
+      "expected_brand": "קוקה קולה",
+      "expected_manufacturer_name": "החברה המרכזית",
+      "category": "beverages",
+      "quantity_value": 1.5,
+      "quantity_unit": "ליטר",
+      "pack_count": 1,
+      "per_store": [
+        {
+          "store_ref": "store_shufersal_express_ramat_gan_haraa_152",
+          "chain_key": "shufersal",
+          "source_candidate_id": null,
+          "source_row_ref": null,
+          "source_item_code": null,
+          "barcode_kind": "unknown",
+          "source_item_name": null,
+          "normalized_source_item_name": null,
+          "brand": null,
+          "manufacturer_name": null,
+          "quantity_value": null,
+          "quantity_unit": null,
+          "pack_count": null,
+          "price_update_date": null,
+          "identity_field_status": "pending"
+        },
+        {
+          "store_ref": "store_rami_levy_ramat_hahayal_dvora_127",
+          "chain_key": "rami_levy",
+          "source_candidate_id": null,
+          "source_row_ref": null,
+          "source_item_code": null,
+          "barcode_kind": "unknown",
+          "source_item_name": null,
+          "normalized_source_item_name": null,
+          "brand": null,
+          "manufacturer_name": null,
+          "quantity_value": null,
+          "quantity_unit": null,
+          "pack_count": null,
+          "price_update_date": null,
+          "identity_field_status": "pending"
+        }
+      ],
+      "candidate_source_rows_found": 0,
+      "exact_identity_rows_found": 0,
+      "usable_rows_found": 0,
+      "missing_required_identity_fields": [
+        "chain_code",
+        "external_store_id",
+        "source_row_presence",
+        "source_item_code",
+        "source_item_name",
+        "price_update_date"
+      ],
+      "coverage_status": "pending"
+    },
+    {
+      "canonical_key": "cp_prigat_orange_1l",
+      "canonical_name": "פריגת תפוזים 1 ליטר",
+      "normalized_name": "פריגת תפוזים 1 ליטר",
+      "expected_brand": "פריגת",
+      "expected_manufacturer_name": "החברה המרכזית",
+      "category": "beverages",
+      "quantity_value": 1,
+      "quantity_unit": "ליטר",
+      "pack_count": 1,
+      "per_store": [
+        {
+          "store_ref": "store_shufersal_express_ramat_gan_haraa_152",
+          "chain_key": "shufersal",
+          "source_candidate_id": null,
+          "source_row_ref": null,
+          "source_item_code": null,
+          "barcode_kind": "unknown",
+          "source_item_name": null,
+          "normalized_source_item_name": null,
+          "brand": null,
+          "manufacturer_name": null,
+          "quantity_value": null,
+          "quantity_unit": null,
+          "pack_count": null,
+          "price_update_date": null,
+          "identity_field_status": "pending"
+        },
+        {
+          "store_ref": "store_rami_levy_ramat_hahayal_dvora_127",
+          "chain_key": "rami_levy",
+          "source_candidate_id": null,
+          "source_row_ref": null,
+          "source_item_code": null,
+          "barcode_kind": "unknown",
+          "source_item_name": null,
+          "normalized_source_item_name": null,
+          "brand": null,
+          "manufacturer_name": null,
+          "quantity_value": null,
+          "quantity_unit": null,
+          "pack_count": null,
+          "price_update_date": null,
+          "identity_field_status": "pending"
+        }
+      ],
+      "candidate_source_rows_found": 0,
+      "exact_identity_rows_found": 0,
+      "usable_rows_found": 0,
+      "missing_required_identity_fields": [
+        "chain_code",
+        "external_store_id",
+        "source_row_presence",
+        "source_item_code",
+        "source_item_name",
+        "price_update_date"
+      ],
+      "coverage_status": "pending"
+    },
+    {
+      "canonical_key": "cp_starkist_tuna_oil_160g",
+      "canonical_name": "טונה סטארקיסט בשמן 160 גרם",
+      "normalized_name": "טונה סטארקיסט בשמן 160 גרם",
+      "expected_brand": "סטארקיסט",
+      "expected_manufacturer_name": "סטארקיסט",
+      "category": "canned_spreads_snacks",
+      "quantity_value": 160,
+      "quantity_unit": "גרם",
+      "pack_count": 1,
+      "per_store": [
+        {
+          "store_ref": "store_shufersal_express_ramat_gan_haraa_152",
+          "chain_key": "shufersal",
+          "source_candidate_id": null,
+          "source_row_ref": null,
+          "source_item_code": null,
+          "barcode_kind": "unknown",
+          "source_item_name": null,
+          "normalized_source_item_name": null,
+          "brand": null,
+          "manufacturer_name": null,
+          "quantity_value": null,
+          "quantity_unit": null,
+          "pack_count": null,
+          "price_update_date": null,
+          "identity_field_status": "pending"
+        },
+        {
+          "store_ref": "store_rami_levy_ramat_hahayal_dvora_127",
+          "chain_key": "rami_levy",
+          "source_candidate_id": null,
+          "source_row_ref": null,
+          "source_item_code": null,
+          "barcode_kind": "unknown",
+          "source_item_name": null,
+          "normalized_source_item_name": null,
+          "brand": null,
+          "manufacturer_name": null,
+          "quantity_value": null,
+          "quantity_unit": null,
+          "pack_count": null,
+          "price_update_date": null,
+          "identity_field_status": "pending"
+        }
+      ],
+      "candidate_source_rows_found": 0,
+      "exact_identity_rows_found": 0,
+      "usable_rows_found": 0,
+      "missing_required_identity_fields": [
+        "chain_code",
+        "external_store_id",
+        "source_row_presence",
+        "source_item_code",
+        "source_item_name",
+        "price_update_date"
+      ],
+      "coverage_status": "pending"
+    },
+    {
+      "canonical_key": "cp_hashachar_spread_500g",
+      "canonical_name": "ממרח השחר 500 גרם",
+      "normalized_name": "ממרח השחר 500 גרם",
+      "expected_brand": "השחר",
+      "expected_manufacturer_name": "השחר העולה",
+      "category": "canned_spreads_snacks",
+      "quantity_value": 500,
+      "quantity_unit": "גרם",
+      "pack_count": 1,
+      "per_store": [
+        {
+          "store_ref": "store_shufersal_express_ramat_gan_haraa_152",
+          "chain_key": "shufersal",
+          "source_candidate_id": null,
+          "source_row_ref": null,
+          "source_item_code": null,
+          "barcode_kind": "unknown",
+          "source_item_name": null,
+          "normalized_source_item_name": null,
+          "brand": null,
+          "manufacturer_name": null,
+          "quantity_value": null,
+          "quantity_unit": null,
+          "pack_count": null,
+          "price_update_date": null,
+          "identity_field_status": "pending"
+        },
+        {
+          "store_ref": "store_rami_levy_ramat_hahayal_dvora_127",
+          "chain_key": "rami_levy",
+          "source_candidate_id": null,
+          "source_row_ref": null,
+          "source_item_code": null,
+          "barcode_kind": "unknown",
+          "source_item_name": null,
+          "normalized_source_item_name": null,
+          "brand": null,
+          "manufacturer_name": null,
+          "quantity_value": null,
+          "quantity_unit": null,
+          "pack_count": null,
+          "price_update_date": null,
+          "identity_field_status": "pending"
+        }
+      ],
+      "candidate_source_rows_found": 0,
+      "exact_identity_rows_found": 0,
+      "usable_rows_found": 0,
+      "missing_required_identity_fields": [
+        "chain_code",
+        "external_store_id",
+        "source_row_presence",
+        "source_item_code",
+        "source_item_name",
+        "price_update_date"
+      ],
+      "coverage_status": "pending"
+    },
+    {
+      "canonical_key": "cp_elite_turkish_coffee_100g",
+      "canonical_name": "קפה טורקי עלית 100 גרם",
+      "normalized_name": "קפה טורקי עלית 100 גרם",
+      "expected_brand": "עלית",
+      "expected_manufacturer_name": "שטראוס",
+      "category": "canned_spreads_snacks",
+      "quantity_value": 100,
+      "quantity_unit": "גרם",
+      "pack_count": 1,
+      "per_store": [
+        {
+          "store_ref": "store_shufersal_express_ramat_gan_haraa_152",
+          "chain_key": "shufersal",
+          "source_candidate_id": null,
+          "source_row_ref": null,
+          "source_item_code": null,
+          "barcode_kind": "unknown",
+          "source_item_name": null,
+          "normalized_source_item_name": null,
+          "brand": null,
+          "manufacturer_name": null,
+          "quantity_value": null,
+          "quantity_unit": null,
+          "pack_count": null,
+          "price_update_date": null,
+          "identity_field_status": "pending"
+        },
+        {
+          "store_ref": "store_rami_levy_ramat_hahayal_dvora_127",
+          "chain_key": "rami_levy",
+          "source_candidate_id": null,
+          "source_row_ref": null,
+          "source_item_code": null,
+          "barcode_kind": "unknown",
+          "source_item_name": null,
+          "normalized_source_item_name": null,
+          "brand": null,
+          "manufacturer_name": null,
+          "quantity_value": null,
+          "quantity_unit": null,
+          "pack_count": null,
+          "price_update_date": null,
+          "identity_field_status": "pending"
+        }
+      ],
+      "candidate_source_rows_found": 0,
+      "exact_identity_rows_found": 0,
+      "usable_rows_found": 0,
+      "missing_required_identity_fields": [
+        "chain_code",
+        "external_store_id",
+        "source_row_presence",
+        "source_item_code",
+        "source_item_name",
+        "price_update_date"
+      ],
+      "coverage_status": "pending"
+    },
+    {
+      "canonical_key": "cp_osem_bamba_80g",
+      "canonical_name": "במבה אסם 80 גרם",
+      "normalized_name": "במבה אסם 80 גרם",
+      "expected_brand": "אסם",
+      "expected_manufacturer_name": "אסם",
+      "category": "canned_spreads_snacks",
+      "quantity_value": 80,
+      "quantity_unit": "גרם",
+      "pack_count": 1,
+      "per_store": [
+        {
+          "store_ref": "store_shufersal_express_ramat_gan_haraa_152",
+          "chain_key": "shufersal",
+          "source_candidate_id": null,
+          "source_row_ref": null,
+          "source_item_code": null,
+          "barcode_kind": "unknown",
+          "source_item_name": null,
+          "normalized_source_item_name": null,
+          "brand": null,
+          "manufacturer_name": null,
+          "quantity_value": null,
+          "quantity_unit": null,
+          "pack_count": null,
+          "price_update_date": null,
+          "identity_field_status": "pending"
+        },
+        {
+          "store_ref": "store_rami_levy_ramat_hahayal_dvora_127",
+          "chain_key": "rami_levy",
+          "source_candidate_id": null,
+          "source_row_ref": null,
+          "source_item_code": null,
+          "barcode_kind": "unknown",
+          "source_item_name": null,
+          "normalized_source_item_name": null,
+          "brand": null,
+          "manufacturer_name": null,
+          "quantity_value": null,
+          "quantity_unit": null,
+          "pack_count": null,
+          "price_update_date": null,
+          "identity_field_status": "pending"
+        }
+      ],
+      "candidate_source_rows_found": 0,
+      "exact_identity_rows_found": 0,
+      "usable_rows_found": 0,
+      "missing_required_identity_fields": [
+        "chain_code",
+        "external_store_id",
+        "source_row_presence",
+        "source_item_code",
+        "source_item_name",
+        "price_update_date"
+      ],
+      "coverage_status": "pending"
+    },
+    {
+      "canonical_key": "cp_sano_dish_soap_1l",
+      "canonical_name": "נוזל כלים סנו 1 ליטר",
+      "normalized_name": "נוזל כלים סנו 1 ליטר",
+      "expected_brand": "סנו",
+      "expected_manufacturer_name": "סנו",
+      "category": "household_paper",
+      "quantity_value": 1,
+      "quantity_unit": "ליטר",
+      "pack_count": 1,
+      "per_store": [
+        {
+          "store_ref": "store_shufersal_express_ramat_gan_haraa_152",
+          "chain_key": "shufersal",
+          "source_candidate_id": null,
+          "source_row_ref": null,
+          "source_item_code": null,
+          "barcode_kind": "unknown",
+          "source_item_name": null,
+          "normalized_source_item_name": null,
+          "brand": null,
+          "manufacturer_name": null,
+          "quantity_value": null,
+          "quantity_unit": null,
+          "pack_count": null,
+          "price_update_date": null,
+          "identity_field_status": "pending"
+        },
+        {
+          "store_ref": "store_rami_levy_ramat_hahayal_dvora_127",
+          "chain_key": "rami_levy",
+          "source_candidate_id": null,
+          "source_row_ref": null,
+          "source_item_code": null,
+          "barcode_kind": "unknown",
+          "source_item_name": null,
+          "normalized_source_item_name": null,
+          "brand": null,
+          "manufacturer_name": null,
+          "quantity_value": null,
+          "quantity_unit": null,
+          "pack_count": null,
+          "price_update_date": null,
+          "identity_field_status": "pending"
+        }
+      ],
+      "candidate_source_rows_found": 0,
+      "exact_identity_rows_found": 0,
+      "usable_rows_found": 0,
+      "missing_required_identity_fields": [
+        "chain_code",
+        "external_store_id",
+        "source_row_presence",
+        "source_item_code",
+        "source_item_name",
+        "price_update_date"
+      ],
+      "coverage_status": "pending"
+    },
+    {
+      "canonical_key": "cp_lily_toilet_paper_32",
+      "canonical_name": "נייר טואלט לילי 32 גלילים",
+      "normalized_name": "נייר טואלט לילי 32 גלילים",
+      "expected_brand": "לילי",
+      "expected_manufacturer_name": "חוגלה קימברלי",
+      "category": "household_paper",
+      "quantity_value": 32,
+      "quantity_unit": "unit",
+      "pack_count": 32,
+      "per_store": [
+        {
+          "store_ref": "store_shufersal_express_ramat_gan_haraa_152",
+          "chain_key": "shufersal",
+          "source_candidate_id": null,
+          "source_row_ref": null,
+          "source_item_code": null,
+          "barcode_kind": "unknown",
+          "source_item_name": null,
+          "normalized_source_item_name": null,
+          "brand": null,
+          "manufacturer_name": null,
+          "quantity_value": null,
+          "quantity_unit": null,
+          "pack_count": null,
+          "price_update_date": null,
+          "identity_field_status": "pending"
+        },
+        {
+          "store_ref": "store_rami_levy_ramat_hahayal_dvora_127",
+          "chain_key": "rami_levy",
+          "source_candidate_id": null,
+          "source_row_ref": null,
+          "source_item_code": null,
+          "barcode_kind": "unknown",
+          "source_item_name": null,
+          "normalized_source_item_name": null,
+          "brand": null,
+          "manufacturer_name": null,
+          "quantity_value": null,
+          "quantity_unit": null,
+          "pack_count": null,
+          "price_update_date": null,
+          "identity_field_status": "pending"
+        }
+      ],
+      "candidate_source_rows_found": 0,
+      "exact_identity_rows_found": 0,
+      "usable_rows_found": 0,
+      "missing_required_identity_fields": [
+        "chain_code",
+        "external_store_id",
+        "source_row_presence",
+        "source_item_code",
+        "source_item_name",
+        "price_update_date"
+      ],
+      "coverage_status": "pending"
+    }
+  ],
+  "barcode_replacements": [
+    {
+      "case_id": "GC-B01",
+      "placeholder_source_item_code": "9990000000012",
+      "canonical_key": "cp_tnuva_milk_3pct_1l",
+      "expected_barcode_kind": "global_ean13",
+      "resolved_source_item_code": null,
+      "resolved_barcode_kind": "unknown",
+      "replacement_status": "unresolved_keep_placeholder_for_tests_only",
+      "evidence_rows": [],
+      "cross_chain_evidence_status": "not_started",
+      "supporting_fields_match": null,
+      "supporting_field_mismatches": [],
+      "live_proof_allowed": false,
+      "source_evidence_status": "proof_placeholder_valid_checksum",
+      "notes": "Proof-only valid-checksum placeholder retained for scaffold; not source evidence and not live-proof eligible."
+    },
+    {
+      "case_id": "GC-B02",
+      "placeholder_source_item_code": "9990000000029",
+      "canonical_key": "cp_tnuva_cottage_5pct_250g",
+      "expected_barcode_kind": "global_ean13",
+      "resolved_source_item_code": null,
+      "resolved_barcode_kind": "unknown",
+      "replacement_status": "unresolved_keep_placeholder_for_tests_only",
+      "evidence_rows": [],
+      "cross_chain_evidence_status": "not_started",
+      "supporting_fields_match": null,
+      "supporting_field_mismatches": [],
+      "live_proof_allowed": false,
+      "source_evidence_status": "proof_placeholder_valid_checksum",
+      "notes": "Proof-only valid-checksum placeholder retained for scaffold; not source evidence and not live-proof eligible."
+    },
+    {
+      "case_id": "GC-B03",
+      "placeholder_source_item_code": "9990000000036",
+      "canonical_key": "cp_osem_spaghetti_500g",
+      "expected_barcode_kind": "global_ean13",
+      "resolved_source_item_code": null,
+      "resolved_barcode_kind": "unknown",
+      "replacement_status": "unresolved_keep_placeholder_for_tests_only",
+      "evidence_rows": [],
+      "cross_chain_evidence_status": "not_started",
+      "supporting_fields_match": null,
+      "supporting_field_mismatches": [],
+      "live_proof_allowed": false,
+      "source_evidence_status": "proof_placeholder_valid_checksum",
+      "notes": "Proof-only valid-checksum placeholder retained for scaffold; not source evidence and not live-proof eligible."
+    },
+    {
+      "case_id": "GC-B04",
+      "placeholder_source_item_code": "9990000000043",
+      "canonical_key": "cp_sugat_rice_1kg",
+      "expected_barcode_kind": "global_ean13",
+      "resolved_source_item_code": null,
+      "resolved_barcode_kind": "unknown",
+      "replacement_status": "unresolved_keep_placeholder_for_tests_only",
+      "evidence_rows": [],
+      "cross_chain_evidence_status": "not_started",
+      "supporting_fields_match": null,
+      "supporting_field_mismatches": [],
+      "live_proof_allowed": false,
+      "source_evidence_status": "proof_placeholder_valid_checksum",
+      "notes": "Proof-only valid-checksum placeholder retained for scaffold; not source evidence and not live-proof eligible."
+    },
+    {
+      "case_id": "GC-B05",
+      "placeholder_source_item_code": "9990000000050",
+      "canonical_key": "cp_coca_cola_1_5l",
+      "expected_barcode_kind": "global_ean13",
+      "resolved_source_item_code": null,
+      "resolved_barcode_kind": "unknown",
+      "replacement_status": "unresolved_keep_placeholder_for_tests_only",
+      "evidence_rows": [],
+      "cross_chain_evidence_status": "not_started",
+      "supporting_fields_match": null,
+      "supporting_field_mismatches": [],
+      "live_proof_allowed": false,
+      "source_evidence_status": "proof_placeholder_valid_checksum",
+      "notes": "Proof-only valid-checksum placeholder retained for scaffold; not source evidence and not live-proof eligible."
+    },
+    {
+      "case_id": "GC-B06",
+      "placeholder_source_item_code": "9990000000067",
+      "canonical_key": "cp_starkist_tuna_oil_160g",
+      "expected_barcode_kind": "global_ean13",
+      "resolved_source_item_code": null,
+      "resolved_barcode_kind": "unknown",
+      "replacement_status": "unresolved_keep_placeholder_for_tests_only",
+      "evidence_rows": [],
+      "cross_chain_evidence_status": "not_started",
+      "supporting_fields_match": null,
+      "supporting_field_mismatches": [],
+      "live_proof_allowed": false,
+      "source_evidence_status": "proof_placeholder_valid_checksum",
+      "notes": "Proof-only valid-checksum placeholder retained for scaffold; not source evidence and not live-proof eligible."
+    },
+    {
+      "case_id": "GC-B07",
+      "placeholder_source_item_code": "9990000000074",
+      "canonical_key": "cp_elite_turkish_coffee_100g",
+      "expected_barcode_kind": "global_ean13",
+      "resolved_source_item_code": null,
+      "resolved_barcode_kind": "unknown",
+      "replacement_status": "unresolved_keep_placeholder_for_tests_only",
+      "evidence_rows": [],
+      "cross_chain_evidence_status": "not_started",
+      "supporting_fields_match": null,
+      "supporting_field_mismatches": [],
+      "live_proof_allowed": false,
+      "source_evidence_status": "proof_placeholder_valid_checksum",
+      "notes": "Proof-only valid-checksum placeholder retained for scaffold; not source evidence and not live-proof eligible."
+    },
+    {
+      "case_id": "GC-B08",
+      "placeholder_source_item_code": "9990000000081",
+      "canonical_key": "cp_osem_bamba_80g",
+      "expected_barcode_kind": "global_ean13",
+      "resolved_source_item_code": null,
+      "resolved_barcode_kind": "unknown",
+      "replacement_status": "unresolved_keep_placeholder_for_tests_only",
+      "evidence_rows": [],
+      "cross_chain_evidence_status": "not_started",
+      "supporting_fields_match": null,
+      "supporting_field_mismatches": [],
+      "live_proof_allowed": false,
+      "source_evidence_status": "proof_placeholder_valid_checksum",
+      "notes": "Proof-only valid-checksum placeholder retained for scaffold; not source evidence and not live-proof eligible."
+    }
+  ],
+  "receipt_inputs": [
+    {
+      "receipt_ref": "receipt_shufersal_demo_01",
+      "chain_key": "shufersal",
+      "store_ref": "store_shufersal_express_ramat_gan_haraa_152",
+      "input_kind": "missing",
+      "image_status": "not_available",
+      "privacy_status": "blocked",
+      "line_count": null,
+      "canonical_overlap_count": null,
+      "canonical_overlap_min": 8,
+      "required_lines_min": 12,
+      "required_lines_max": 20,
+      "required_near_miss_pressure": "dairy percent or package-size conflict",
+      "near_miss_pressure_present": false,
+      "near_miss_pressure_type": "dairy percent or package-size conflict",
+      "verbatim_hebrew_preserved": false,
+      "ocr_benchmark_eligible": false,
+      "receipt_line_refs": [],
+      "blockers": [
+        "receipt_input_missing",
+        "privacy_redaction_not_verified",
+        "canonical_overlap_not_verified"
+      ],
+      "notes": "Real receipt preferred; manual lines allowed only for matching proof"
+    },
+    {
+      "receipt_ref": "receipt_shufersal_demo_02",
+      "chain_key": "shufersal",
+      "store_ref": "store_shufersal_express_ramat_gan_haraa_152",
+      "input_kind": "missing",
+      "image_status": "not_available",
+      "privacy_status": "blocked",
+      "line_count": null,
+      "canonical_overlap_count": null,
+      "canonical_overlap_min": 8,
+      "required_lines_min": 12,
+      "required_lines_max": 20,
+      "required_near_miss_pressure": "private-label, variant, or multipack conflict",
+      "near_miss_pressure_present": false,
+      "near_miss_pressure_type": "private-label, variant, or multipack conflict",
+      "verbatim_hebrew_preserved": false,
+      "ocr_benchmark_eligible": false,
+      "receipt_line_refs": [],
+      "blockers": [
+        "receipt_input_missing",
+        "privacy_redaction_not_verified",
+        "canonical_overlap_not_verified"
+      ],
+      "notes": "Strip payment, loyalty, and personal data"
+    },
+    {
+      "receipt_ref": "receipt_rami_levy_demo_01",
+      "chain_key": "rami_levy",
+      "store_ref": "store_rami_levy_ramat_hahayal_dvora_127",
+      "input_kind": "missing",
+      "image_status": "not_available",
+      "privacy_status": "blocked",
+      "line_count": null,
+      "canonical_overlap_count": null,
+      "canonical_overlap_min": 8,
+      "required_lines_min": 12,
+      "required_lines_max": 20,
+      "required_near_miss_pressure": "dairy percent or package-size conflict",
+      "near_miss_pressure_present": false,
+      "near_miss_pressure_type": "dairy percent or package-size conflict",
+      "verbatim_hebrew_preserved": false,
+      "ocr_benchmark_eligible": false,
+      "receipt_line_refs": [],
+      "blockers": [
+        "receipt_input_missing",
+        "privacy_redaction_not_verified",
+        "canonical_overlap_not_verified"
+      ],
+      "notes": "Preserve Hebrew product names verbatim"
+    },
+    {
+      "receipt_ref": "receipt_rami_levy_demo_02",
+      "chain_key": "rami_levy",
+      "store_ref": "store_rami_levy_ramat_hahayal_dvora_127",
+      "input_kind": "missing",
+      "image_status": "not_available",
+      "privacy_status": "blocked",
+      "line_count": null,
+      "canonical_overlap_count": null,
+      "canonical_overlap_min": 8,
+      "required_lines_min": 12,
+      "required_lines_max": 20,
+      "required_near_miss_pressure": "private-label, weighted/internal, or multipack conflict",
+      "near_miss_pressure_present": false,
+      "near_miss_pressure_type": "private-label, weighted/internal, or multipack conflict",
+      "verbatim_hebrew_preserved": false,
+      "ocr_benchmark_eligible": false,
+      "receipt_line_refs": [],
+      "blockers": [
+        "receipt_input_missing",
+        "privacy_redaction_not_verified",
+        "canonical_overlap_not_verified"
+      ],
+      "notes": "Manual/demo fixture lines do not satisfy OCR benchmark"
+    }
+  ],
+  "gold_set_cases": [
+    {
+      "case_id": "GC-P01",
+      "case_type": "positive_alias",
+      "chain_key": "shufersal",
+      "store_ref": "store_shufersal_express_ramat_gan_haraa_152",
+      "comparison_chain_key": null,
+      "comparison_store_ref": null,
+      "receipt_ref": "receipt_shufersal_demo_01",
+      "canonical_key": "cp_tnuva_milk_3pct_1l",
+      "expected_canonical_key": "cp_tnuva_milk_3pct_1l",
+      "source_evidence_status": "receipt_placeholder_pending",
+      "label_status": "draft",
+      "review_required": true,
+      "auto_accept_allowed": false,
+      "evidence_refs": [
+        "store:store_shufersal_express_ramat_gan_haraa_152",
+        "canonical:cp_tnuva_milk_3pct_1l",
+        "receipt:receipt_shufersal_demo_01"
+      ],
+      "blockers": [
+        "source_evidence_not_collected",
+        "human_review_pending",
+        "receipt_input_missing"
+      ],
+      "ready_for_evaluator": false,
+      "ready_for_live_proof": false,
+      "notes": null
+    },
+    {
+      "case_id": "GC-P02",
+      "case_type": "positive_alias",
+      "chain_key": "rami_levy",
+      "store_ref": "store_rami_levy_ramat_hahayal_dvora_127",
+      "comparison_chain_key": null,
+      "comparison_store_ref": null,
+      "receipt_ref": "receipt_rami_levy_demo_01",
+      "canonical_key": "cp_tnuva_milk_3pct_1l",
+      "expected_canonical_key": "cp_tnuva_milk_3pct_1l",
+      "source_evidence_status": "receipt_placeholder_pending",
+      "label_status": "draft",
+      "review_required": true,
+      "auto_accept_allowed": false,
+      "evidence_refs": [
+        "store:store_rami_levy_ramat_hahayal_dvora_127",
+        "canonical:cp_tnuva_milk_3pct_1l",
+        "receipt:receipt_rami_levy_demo_01"
+      ],
+      "blockers": [
+        "source_evidence_not_collected",
+        "human_review_pending",
+        "receipt_input_missing"
+      ],
+      "ready_for_evaluator": false,
+      "ready_for_live_proof": false,
+      "notes": null
+    },
+    {
+      "case_id": "GC-P03",
+      "case_type": "positive_alias",
+      "chain_key": "shufersal",
+      "store_ref": "store_shufersal_express_ramat_gan_haraa_152",
+      "comparison_chain_key": null,
+      "comparison_store_ref": null,
+      "receipt_ref": "receipt_shufersal_demo_01",
+      "canonical_key": "cp_tara_milk_3pct_1l",
+      "expected_canonical_key": "cp_tara_milk_3pct_1l",
+      "source_evidence_status": "receipt_placeholder_pending",
+      "label_status": "draft",
+      "review_required": true,
+      "auto_accept_allowed": false,
+      "evidence_refs": [
+        "store:store_shufersal_express_ramat_gan_haraa_152",
+        "canonical:cp_tara_milk_3pct_1l",
+        "receipt:receipt_shufersal_demo_01"
+      ],
+      "blockers": [
+        "source_evidence_not_collected",
+        "human_review_pending",
+        "receipt_input_missing"
+      ],
+      "ready_for_evaluator": false,
+      "ready_for_live_proof": false,
+      "notes": null
+    },
+    {
+      "case_id": "GC-P04",
+      "case_type": "positive_alias",
+      "chain_key": "rami_levy",
+      "store_ref": "store_rami_levy_ramat_hahayal_dvora_127",
+      "comparison_chain_key": null,
+      "comparison_store_ref": null,
+      "receipt_ref": "receipt_rami_levy_demo_01",
+      "canonical_key": "cp_tara_milk_3pct_1l",
+      "expected_canonical_key": "cp_tara_milk_3pct_1l",
+      "source_evidence_status": "receipt_placeholder_pending",
+      "label_status": "draft",
+      "review_required": true,
+      "auto_accept_allowed": false,
+      "evidence_refs": [
+        "store:store_rami_levy_ramat_hahayal_dvora_127",
+        "canonical:cp_tara_milk_3pct_1l",
+        "receipt:receipt_rami_levy_demo_01"
+      ],
+      "blockers": [
+        "source_evidence_not_collected",
+        "human_review_pending",
+        "receipt_input_missing"
+      ],
+      "ready_for_evaluator": false,
+      "ready_for_live_proof": false,
+      "notes": null
+    },
+    {
+      "case_id": "GC-P05",
+      "case_type": "positive_alias",
+      "chain_key": "shufersal",
+      "store_ref": "store_shufersal_express_ramat_gan_haraa_152",
+      "comparison_chain_key": null,
+      "comparison_store_ref": null,
+      "receipt_ref": "receipt_shufersal_demo_01",
+      "canonical_key": "cp_tnuva_cottage_5pct_250g",
+      "expected_canonical_key": "cp_tnuva_cottage_5pct_250g",
+      "source_evidence_status": "receipt_placeholder_pending",
+      "label_status": "draft",
+      "review_required": true,
+      "auto_accept_allowed": false,
+      "evidence_refs": [
+        "store:store_shufersal_express_ramat_gan_haraa_152",
+        "canonical:cp_tnuva_cottage_5pct_250g",
+        "receipt:receipt_shufersal_demo_01"
+      ],
+      "blockers": [
+        "source_evidence_not_collected",
+        "human_review_pending",
+        "receipt_input_missing"
+      ],
+      "ready_for_evaluator": false,
+      "ready_for_live_proof": false,
+      "notes": null
+    },
+    {
+      "case_id": "GC-P06",
+      "case_type": "positive_alias",
+      "chain_key": "rami_levy",
+      "store_ref": "store_rami_levy_ramat_hahayal_dvora_127",
+      "comparison_chain_key": null,
+      "comparison_store_ref": null,
+      "receipt_ref": "receipt_rami_levy_demo_01",
+      "canonical_key": "cp_tnuva_cottage_5pct_250g",
+      "expected_canonical_key": "cp_tnuva_cottage_5pct_250g",
+      "source_evidence_status": "receipt_placeholder_pending",
+      "label_status": "draft",
+      "review_required": true,
+      "auto_accept_allowed": false,
+      "evidence_refs": [
+        "store:store_rami_levy_ramat_hahayal_dvora_127",
+        "canonical:cp_tnuva_cottage_5pct_250g",
+        "receipt:receipt_rami_levy_demo_01"
+      ],
+      "blockers": [
+        "source_evidence_not_collected",
+        "human_review_pending",
+        "receipt_input_missing"
+      ],
+      "ready_for_evaluator": false,
+      "ready_for_live_proof": false,
+      "notes": null
+    },
+    {
+      "case_id": "GC-P07",
+      "case_type": "positive_alias",
+      "chain_key": "shufersal",
+      "store_ref": "store_shufersal_express_ramat_gan_haraa_152",
+      "comparison_chain_key": null,
+      "comparison_store_ref": null,
+      "receipt_ref": "receipt_shufersal_demo_02",
+      "canonical_key": "cp_tara_cottage_5pct_250g",
+      "expected_canonical_key": "cp_tara_cottage_5pct_250g",
+      "source_evidence_status": "receipt_placeholder_pending",
+      "label_status": "draft",
+      "review_required": true,
+      "auto_accept_allowed": false,
+      "evidence_refs": [
+        "store:store_shufersal_express_ramat_gan_haraa_152",
+        "canonical:cp_tara_cottage_5pct_250g",
+        "receipt:receipt_shufersal_demo_02"
+      ],
+      "blockers": [
+        "source_evidence_not_collected",
+        "human_review_pending",
+        "receipt_input_missing"
+      ],
+      "ready_for_evaluator": false,
+      "ready_for_live_proof": false,
+      "notes": null
+    },
+    {
+      "case_id": "GC-P08",
+      "case_type": "positive_alias",
+      "chain_key": "rami_levy",
+      "store_ref": "store_rami_levy_ramat_hahayal_dvora_127",
+      "comparison_chain_key": null,
+      "comparison_store_ref": null,
+      "receipt_ref": "receipt_rami_levy_demo_02",
+      "canonical_key": "cp_tara_cottage_5pct_250g",
+      "expected_canonical_key": "cp_tara_cottage_5pct_250g",
+      "source_evidence_status": "receipt_placeholder_pending",
+      "label_status": "draft",
+      "review_required": true,
+      "auto_accept_allowed": false,
+      "evidence_refs": [
+        "store:store_rami_levy_ramat_hahayal_dvora_127",
+        "canonical:cp_tara_cottage_5pct_250g",
+        "receipt:receipt_rami_levy_demo_02"
+      ],
+      "blockers": [
+        "source_evidence_not_collected",
+        "human_review_pending",
+        "receipt_input_missing",
+        "manual_review_required"
+      ],
+      "ready_for_evaluator": false,
+      "ready_for_live_proof": false,
+      "notes": null
+    },
+    {
+      "case_id": "GC-P09",
+      "case_type": "positive_alias",
+      "chain_key": "shufersal",
+      "store_ref": "store_shufersal_express_ramat_gan_haraa_152",
+      "comparison_chain_key": null,
+      "comparison_store_ref": null,
+      "receipt_ref": "receipt_shufersal_demo_02",
+      "canonical_key": "cp_tnuva_white_cheese_5pct_250g",
+      "expected_canonical_key": "cp_tnuva_white_cheese_5pct_250g",
+      "source_evidence_status": "receipt_placeholder_pending",
+      "label_status": "draft",
+      "review_required": true,
+      "auto_accept_allowed": false,
+      "evidence_refs": [
+        "store:store_shufersal_express_ramat_gan_haraa_152",
+        "canonical:cp_tnuva_white_cheese_5pct_250g",
+        "receipt:receipt_shufersal_demo_02"
+      ],
+      "blockers": [
+        "source_evidence_not_collected",
+        "human_review_pending",
+        "receipt_input_missing"
+      ],
+      "ready_for_evaluator": false,
+      "ready_for_live_proof": false,
+      "notes": null
+    },
+    {
+      "case_id": "GC-P10",
+      "case_type": "positive_alias",
+      "chain_key": "rami_levy",
+      "store_ref": "store_rami_levy_ramat_hahayal_dvora_127",
+      "comparison_chain_key": null,
+      "comparison_store_ref": null,
+      "receipt_ref": "receipt_rami_levy_demo_02",
+      "canonical_key": "cp_tnuva_white_cheese_5pct_250g",
+      "expected_canonical_key": "cp_tnuva_white_cheese_5pct_250g",
+      "source_evidence_status": "receipt_placeholder_pending",
+      "label_status": "draft",
+      "review_required": true,
+      "auto_accept_allowed": false,
+      "evidence_refs": [
+        "store:store_rami_levy_ramat_hahayal_dvora_127",
+        "canonical:cp_tnuva_white_cheese_5pct_250g",
+        "receipt:receipt_rami_levy_demo_02"
+      ],
+      "blockers": [
+        "source_evidence_not_collected",
+        "human_review_pending",
+        "receipt_input_missing"
+      ],
+      "ready_for_evaluator": false,
+      "ready_for_live_proof": false,
+      "notes": null
+    },
+    {
+      "case_id": "GC-P11",
+      "case_type": "positive_alias",
+      "chain_key": "shufersal",
+      "store_ref": "store_shufersal_express_ramat_gan_haraa_152",
+      "comparison_chain_key": null,
+      "comparison_store_ref": null,
+      "receipt_ref": "receipt_shufersal_demo_01",
+      "canonical_key": "cp_tnuva_sour_cream_15pct_200ml",
+      "expected_canonical_key": "cp_tnuva_sour_cream_15pct_200ml",
+      "source_evidence_status": "receipt_placeholder_pending",
+      "label_status": "draft",
+      "review_required": true,
+      "auto_accept_allowed": false,
+      "evidence_refs": [
+        "store:store_shufersal_express_ramat_gan_haraa_152",
+        "canonical:cp_tnuva_sour_cream_15pct_200ml",
+        "receipt:receipt_shufersal_demo_01"
+      ],
+      "blockers": [
+        "source_evidence_not_collected",
+        "human_review_pending",
+        "receipt_input_missing"
+      ],
+      "ready_for_evaluator": false,
+      "ready_for_live_proof": false,
+      "notes": null
+    },
+    {
+      "case_id": "GC-P12",
+      "case_type": "positive_alias",
+      "chain_key": "rami_levy",
+      "store_ref": "store_rami_levy_ramat_hahayal_dvora_127",
+      "comparison_chain_key": null,
+      "comparison_store_ref": null,
+      "receipt_ref": "receipt_rami_levy_demo_01",
+      "canonical_key": "cp_tnuva_butter_200g",
+      "expected_canonical_key": "cp_tnuva_butter_200g",
+      "source_evidence_status": "receipt_placeholder_pending",
+      "label_status": "draft",
+      "review_required": true,
+      "auto_accept_allowed": false,
+      "evidence_refs": [
+        "store:store_rami_levy_ramat_hahayal_dvora_127",
+        "canonical:cp_tnuva_butter_200g",
+        "receipt:receipt_rami_levy_demo_01"
+      ],
+      "blockers": [
+        "source_evidence_not_collected",
+        "human_review_pending",
+        "receipt_input_missing"
+      ],
+      "ready_for_evaluator": false,
+      "ready_for_live_proof": false,
+      "notes": null
+    },
+    {
+      "case_id": "GC-P13",
+      "case_type": "positive_alias",
+      "chain_key": "shufersal",
+      "store_ref": "store_shufersal_express_ramat_gan_haraa_152",
+      "comparison_chain_key": null,
+      "comparison_store_ref": null,
+      "receipt_ref": "receipt_shufersal_demo_02",
+      "canonical_key": "cp_large_eggs_12",
+      "expected_canonical_key": "cp_large_eggs_12",
+      "source_evidence_status": "receipt_placeholder_pending",
+      "label_status": "draft",
+      "review_required": true,
+      "auto_accept_allowed": false,
+      "evidence_refs": [
+        "store:store_shufersal_express_ramat_gan_haraa_152",
+        "canonical:cp_large_eggs_12",
+        "receipt:receipt_shufersal_demo_02"
+      ],
+      "blockers": [
+        "source_evidence_not_collected",
+        "human_review_pending",
+        "receipt_input_missing",
+        "manual_review_required"
+      ],
+      "ready_for_evaluator": false,
+      "ready_for_live_proof": false,
+      "notes": null
+    },
+    {
+      "case_id": "GC-P14",
+      "case_type": "positive_alias",
+      "chain_key": "rami_levy",
+      "store_ref": "store_rami_levy_ramat_hahayal_dvora_127",
+      "comparison_chain_key": null,
+      "comparison_store_ref": null,
+      "receipt_ref": "receipt_rami_levy_demo_02",
+      "canonical_key": "cp_large_eggs_12",
+      "expected_canonical_key": "cp_large_eggs_12",
+      "source_evidence_status": "receipt_placeholder_pending",
+      "label_status": "draft",
+      "review_required": true,
+      "auto_accept_allowed": false,
+      "evidence_refs": [
+        "store:store_rami_levy_ramat_hahayal_dvora_127",
+        "canonical:cp_large_eggs_12",
+        "receipt:receipt_rami_levy_demo_02"
+      ],
+      "blockers": [
+        "source_evidence_not_collected",
+        "human_review_pending",
+        "receipt_input_missing",
+        "manual_review_required"
+      ],
+      "ready_for_evaluator": false,
+      "ready_for_live_proof": false,
+      "notes": null
+    },
+    {
+      "case_id": "GC-P15",
+      "case_type": "positive_alias",
+      "chain_key": "shufersal",
+      "store_ref": "store_shufersal_express_ramat_gan_haraa_152",
+      "comparison_chain_key": null,
+      "comparison_store_ref": null,
+      "receipt_ref": "receipt_shufersal_demo_01",
+      "canonical_key": "cp_angel_sliced_bread_750g",
+      "expected_canonical_key": "cp_angel_sliced_bread_750g",
+      "source_evidence_status": "receipt_placeholder_pending",
+      "label_status": "draft",
+      "review_required": true,
+      "auto_accept_allowed": false,
+      "evidence_refs": [
+        "store:store_shufersal_express_ramat_gan_haraa_152",
+        "canonical:cp_angel_sliced_bread_750g",
+        "receipt:receipt_shufersal_demo_01"
+      ],
+      "blockers": [
+        "source_evidence_not_collected",
+        "human_review_pending",
+        "receipt_input_missing"
+      ],
+      "ready_for_evaluator": false,
+      "ready_for_live_proof": false,
+      "notes": null
+    },
+    {
+      "case_id": "GC-P16",
+      "case_type": "positive_alias",
+      "chain_key": "rami_levy",
+      "store_ref": "store_rami_levy_ramat_hahayal_dvora_127",
+      "comparison_chain_key": null,
+      "comparison_store_ref": null,
+      "receipt_ref": "receipt_rami_levy_demo_01",
+      "canonical_key": "cp_osem_spaghetti_500g",
+      "expected_canonical_key": "cp_osem_spaghetti_500g",
+      "source_evidence_status": "receipt_placeholder_pending",
+      "label_status": "draft",
+      "review_required": true,
+      "auto_accept_allowed": false,
+      "evidence_refs": [
+        "store:store_rami_levy_ramat_hahayal_dvora_127",
+        "canonical:cp_osem_spaghetti_500g",
+        "receipt:receipt_rami_levy_demo_01"
+      ],
+      "blockers": [
+        "source_evidence_not_collected",
+        "human_review_pending",
+        "receipt_input_missing"
+      ],
+      "ready_for_evaluator": false,
+      "ready_for_live_proof": false,
+      "notes": null
+    },
+    {
+      "case_id": "GC-P17",
+      "case_type": "positive_alias",
+      "chain_key": "shufersal",
+      "store_ref": "store_shufersal_express_ramat_gan_haraa_152",
+      "comparison_chain_key": null,
+      "comparison_store_ref": null,
+      "receipt_ref": "receipt_shufersal_demo_02",
+      "canonical_key": "cp_sugat_rice_1kg",
+      "expected_canonical_key": "cp_sugat_rice_1kg",
+      "source_evidence_status": "receipt_placeholder_pending",
+      "label_status": "draft",
+      "review_required": true,
+      "auto_accept_allowed": false,
+      "evidence_refs": [
+        "store:store_shufersal_express_ramat_gan_haraa_152",
+        "canonical:cp_sugat_rice_1kg",
+        "receipt:receipt_shufersal_demo_02"
+      ],
+      "blockers": [
+        "source_evidence_not_collected",
+        "human_review_pending",
+        "receipt_input_missing"
+      ],
+      "ready_for_evaluator": false,
+      "ready_for_live_proof": false,
+      "notes": null
+    },
+    {
+      "case_id": "GC-P18",
+      "case_type": "positive_alias",
+      "chain_key": "rami_levy",
+      "store_ref": "store_rami_levy_ramat_hahayal_dvora_127",
+      "comparison_chain_key": null,
+      "comparison_store_ref": null,
+      "receipt_ref": "receipt_rami_levy_demo_02",
+      "canonical_key": "cp_sugat_sugar_1kg",
+      "expected_canonical_key": "cp_sugat_sugar_1kg",
+      "source_evidence_status": "receipt_placeholder_pending",
+      "label_status": "draft",
+      "review_required": true,
+      "auto_accept_allowed": false,
+      "evidence_refs": [
+        "store:store_rami_levy_ramat_hahayal_dvora_127",
+        "canonical:cp_sugat_sugar_1kg",
+        "receipt:receipt_rami_levy_demo_02"
+      ],
+      "blockers": [
+        "source_evidence_not_collected",
+        "human_review_pending",
+        "receipt_input_missing"
+      ],
+      "ready_for_evaluator": false,
+      "ready_for_live_proof": false,
+      "notes": null
+    },
+    {
+      "case_id": "GC-P19",
+      "case_type": "positive_alias",
+      "chain_key": "shufersal",
+      "store_ref": "store_shufersal_express_ramat_gan_haraa_152",
+      "comparison_chain_key": null,
+      "comparison_store_ref": null,
+      "receipt_ref": "receipt_shufersal_demo_01",
+      "canonical_key": "cp_flour_1kg",
+      "expected_canonical_key": "cp_flour_1kg",
+      "source_evidence_status": "receipt_placeholder_pending",
+      "label_status": "draft",
+      "review_required": true,
+      "auto_accept_allowed": false,
+      "evidence_refs": [
+        "store:store_shufersal_express_ramat_gan_haraa_152",
+        "canonical:cp_flour_1kg",
+        "receipt:receipt_shufersal_demo_01"
+      ],
+      "blockers": [
+        "source_evidence_not_collected",
+        "human_review_pending",
+        "receipt_input_missing"
+      ],
+      "ready_for_evaluator": false,
+      "ready_for_live_proof": false,
+      "notes": "generic_flour_covered_by_GC-A01"
+    },
+    {
+      "case_id": "GC-P20",
+      "case_type": "positive_alias",
+      "chain_key": "rami_levy",
+      "store_ref": "store_rami_levy_ramat_hahayal_dvora_127",
+      "comparison_chain_key": null,
+      "comparison_store_ref": null,
+      "receipt_ref": "receipt_rami_levy_demo_01",
+      "canonical_key": "cp_canola_oil_1l",
+      "expected_canonical_key": "cp_canola_oil_1l",
+      "source_evidence_status": "receipt_placeholder_pending",
+      "label_status": "draft",
+      "review_required": true,
+      "auto_accept_allowed": false,
+      "evidence_refs": [
+        "store:store_rami_levy_ramat_hahayal_dvora_127",
+        "canonical:cp_canola_oil_1l",
+        "receipt:receipt_rami_levy_demo_01"
+      ],
+      "blockers": [
+        "source_evidence_not_collected",
+        "human_review_pending",
+        "receipt_input_missing"
+      ],
+      "ready_for_evaluator": false,
+      "ready_for_live_proof": false,
+      "notes": "generic_oil_covered_by_GC-A02"
+    },
+    {
+      "case_id": "GC-P21",
+      "case_type": "positive_alias",
+      "chain_key": "shufersal",
+      "store_ref": "store_shufersal_express_ramat_gan_haraa_152",
+      "comparison_chain_key": null,
+      "comparison_store_ref": null,
+      "receipt_ref": "receipt_shufersal_demo_02",
+      "canonical_key": "cp_neviot_water_1_5l",
+      "expected_canonical_key": "cp_neviot_water_1_5l",
+      "source_evidence_status": "receipt_placeholder_pending",
+      "label_status": "draft",
+      "review_required": true,
+      "auto_accept_allowed": false,
+      "evidence_refs": [
+        "store:store_shufersal_express_ramat_gan_haraa_152",
+        "canonical:cp_neviot_water_1_5l",
+        "receipt:receipt_shufersal_demo_02"
+      ],
+      "blockers": [
+        "source_evidence_not_collected",
+        "human_review_pending",
+        "receipt_input_missing"
+      ],
+      "ready_for_evaluator": false,
+      "ready_for_live_proof": false,
+      "notes": null
+    },
+    {
+      "case_id": "GC-P22",
+      "case_type": "positive_alias",
+      "chain_key": "rami_levy",
+      "store_ref": "store_rami_levy_ramat_hahayal_dvora_127",
+      "comparison_chain_key": null,
+      "comparison_store_ref": null,
+      "receipt_ref": "receipt_rami_levy_demo_02",
+      "canonical_key": "cp_ein_gedi_water_1_5l",
+      "expected_canonical_key": "cp_ein_gedi_water_1_5l",
+      "source_evidence_status": "receipt_placeholder_pending",
+      "label_status": "draft",
+      "review_required": true,
+      "auto_accept_allowed": false,
+      "evidence_refs": [
+        "store:store_rami_levy_ramat_hahayal_dvora_127",
+        "canonical:cp_ein_gedi_water_1_5l",
+        "receipt:receipt_rami_levy_demo_02"
+      ],
+      "blockers": [
+        "source_evidence_not_collected",
+        "human_review_pending",
+        "receipt_input_missing"
+      ],
+      "ready_for_evaluator": false,
+      "ready_for_live_proof": false,
+      "notes": null
+    },
+    {
+      "case_id": "GC-P23",
+      "case_type": "positive_alias",
+      "chain_key": "shufersal",
+      "store_ref": "store_shufersal_express_ramat_gan_haraa_152",
+      "comparison_chain_key": null,
+      "comparison_store_ref": null,
+      "receipt_ref": "receipt_shufersal_demo_01",
+      "canonical_key": "cp_coca_cola_1_5l",
+      "expected_canonical_key": "cp_coca_cola_1_5l",
+      "source_evidence_status": "receipt_placeholder_pending",
+      "label_status": "draft",
+      "review_required": true,
+      "auto_accept_allowed": false,
+      "evidence_refs": [
+        "store:store_shufersal_express_ramat_gan_haraa_152",
+        "canonical:cp_coca_cola_1_5l",
+        "receipt:receipt_shufersal_demo_01"
+      ],
+      "blockers": [
+        "source_evidence_not_collected",
+        "human_review_pending",
+        "receipt_input_missing"
+      ],
+      "ready_for_evaluator": false,
+      "ready_for_live_proof": false,
+      "notes": null
+    },
+    {
+      "case_id": "GC-P24",
+      "case_type": "positive_alias",
+      "chain_key": "rami_levy",
+      "store_ref": "store_rami_levy_ramat_hahayal_dvora_127",
+      "comparison_chain_key": null,
+      "comparison_store_ref": null,
+      "receipt_ref": "receipt_rami_levy_demo_01",
+      "canonical_key": "cp_prigat_orange_1l",
+      "expected_canonical_key": "cp_prigat_orange_1l",
+      "source_evidence_status": "receipt_placeholder_pending",
+      "label_status": "draft",
+      "review_required": true,
+      "auto_accept_allowed": false,
+      "evidence_refs": [
+        "store:store_rami_levy_ramat_hahayal_dvora_127",
+        "canonical:cp_prigat_orange_1l",
+        "receipt:receipt_rami_levy_demo_01"
+      ],
+      "blockers": [
+        "source_evidence_not_collected",
+        "human_review_pending",
+        "receipt_input_missing"
+      ],
+      "ready_for_evaluator": false,
+      "ready_for_live_proof": false,
+      "notes": null
+    },
+    {
+      "case_id": "GC-P25",
+      "case_type": "positive_alias",
+      "chain_key": "shufersal",
+      "store_ref": "store_shufersal_express_ramat_gan_haraa_152",
+      "comparison_chain_key": null,
+      "comparison_store_ref": null,
+      "receipt_ref": "receipt_shufersal_demo_02",
+      "canonical_key": "cp_starkist_tuna_oil_160g",
+      "expected_canonical_key": "cp_starkist_tuna_oil_160g",
+      "source_evidence_status": "receipt_placeholder_pending",
+      "label_status": "draft",
+      "review_required": true,
+      "auto_accept_allowed": false,
+      "evidence_refs": [
+        "store:store_shufersal_express_ramat_gan_haraa_152",
+        "canonical:cp_starkist_tuna_oil_160g",
+        "receipt:receipt_shufersal_demo_02"
+      ],
+      "blockers": [
+        "source_evidence_not_collected",
+        "human_review_pending",
+        "receipt_input_missing"
+      ],
+      "ready_for_evaluator": false,
+      "ready_for_live_proof": false,
+      "notes": null
+    },
+    {
+      "case_id": "GC-P26",
+      "case_type": "positive_alias",
+      "chain_key": "rami_levy",
+      "store_ref": "store_rami_levy_ramat_hahayal_dvora_127",
+      "comparison_chain_key": null,
+      "comparison_store_ref": null,
+      "receipt_ref": "receipt_rami_levy_demo_02",
+      "canonical_key": "cp_hashachar_spread_500g",
+      "expected_canonical_key": "cp_hashachar_spread_500g",
+      "source_evidence_status": "receipt_placeholder_pending",
+      "label_status": "draft",
+      "review_required": true,
+      "auto_accept_allowed": false,
+      "evidence_refs": [
+        "store:store_rami_levy_ramat_hahayal_dvora_127",
+        "canonical:cp_hashachar_spread_500g",
+        "receipt:receipt_rami_levy_demo_02"
+      ],
+      "blockers": [
+        "source_evidence_not_collected",
+        "human_review_pending",
+        "receipt_input_missing"
+      ],
+      "ready_for_evaluator": false,
+      "ready_for_live_proof": false,
+      "notes": null
+    },
+    {
+      "case_id": "GC-P27",
+      "case_type": "positive_alias",
+      "chain_key": "shufersal",
+      "store_ref": "store_shufersal_express_ramat_gan_haraa_152",
+      "comparison_chain_key": null,
+      "comparison_store_ref": null,
+      "receipt_ref": "receipt_shufersal_demo_01",
+      "canonical_key": "cp_elite_turkish_coffee_100g",
+      "expected_canonical_key": "cp_elite_turkish_coffee_100g",
+      "source_evidence_status": "receipt_placeholder_pending",
+      "label_status": "draft",
+      "review_required": true,
+      "auto_accept_allowed": false,
+      "evidence_refs": [
+        "store:store_shufersal_express_ramat_gan_haraa_152",
+        "canonical:cp_elite_turkish_coffee_100g",
+        "receipt:receipt_shufersal_demo_01"
+      ],
+      "blockers": [
+        "source_evidence_not_collected",
+        "human_review_pending",
+        "receipt_input_missing"
+      ],
+      "ready_for_evaluator": false,
+      "ready_for_live_proof": false,
+      "notes": null
+    },
+    {
+      "case_id": "GC-P28",
+      "case_type": "positive_alias",
+      "chain_key": "rami_levy",
+      "store_ref": "store_rami_levy_ramat_hahayal_dvora_127",
+      "comparison_chain_key": null,
+      "comparison_store_ref": null,
+      "receipt_ref": "receipt_rami_levy_demo_01",
+      "canonical_key": "cp_osem_bamba_80g",
+      "expected_canonical_key": "cp_osem_bamba_80g",
+      "source_evidence_status": "receipt_placeholder_pending",
+      "label_status": "draft",
+      "review_required": true,
+      "auto_accept_allowed": false,
+      "evidence_refs": [
+        "store:store_rami_levy_ramat_hahayal_dvora_127",
+        "canonical:cp_osem_bamba_80g",
+        "receipt:receipt_rami_levy_demo_01"
+      ],
+      "blockers": [
+        "source_evidence_not_collected",
+        "human_review_pending",
+        "receipt_input_missing"
+      ],
+      "ready_for_evaluator": false,
+      "ready_for_live_proof": false,
+      "notes": null
+    },
+    {
+      "case_id": "GC-P29",
+      "case_type": "positive_alias",
+      "chain_key": "shufersal",
+      "store_ref": "store_shufersal_express_ramat_gan_haraa_152",
+      "comparison_chain_key": null,
+      "comparison_store_ref": null,
+      "receipt_ref": "receipt_shufersal_demo_02",
+      "canonical_key": "cp_sano_dish_soap_1l",
+      "expected_canonical_key": "cp_sano_dish_soap_1l",
+      "source_evidence_status": "receipt_placeholder_pending",
+      "label_status": "draft",
+      "review_required": true,
+      "auto_accept_allowed": false,
+      "evidence_refs": [
+        "store:store_shufersal_express_ramat_gan_haraa_152",
+        "canonical:cp_sano_dish_soap_1l",
+        "receipt:receipt_shufersal_demo_02"
+      ],
+      "blockers": [
+        "source_evidence_not_collected",
+        "human_review_pending",
+        "receipt_input_missing"
+      ],
+      "ready_for_evaluator": false,
+      "ready_for_live_proof": false,
+      "notes": null
+    },
+    {
+      "case_id": "GC-P30",
+      "case_type": "positive_alias",
+      "chain_key": "rami_levy",
+      "store_ref": "store_rami_levy_ramat_hahayal_dvora_127",
+      "comparison_chain_key": null,
+      "comparison_store_ref": null,
+      "receipt_ref": "receipt_rami_levy_demo_02",
+      "canonical_key": "cp_lily_toilet_paper_32",
+      "expected_canonical_key": "cp_lily_toilet_paper_32",
+      "source_evidence_status": "receipt_placeholder_pending",
+      "label_status": "draft",
+      "review_required": true,
+      "auto_accept_allowed": false,
+      "evidence_refs": [
+        "store:store_rami_levy_ramat_hahayal_dvora_127",
+        "canonical:cp_lily_toilet_paper_32",
+        "receipt:receipt_rami_levy_demo_02"
+      ],
+      "blockers": [
+        "source_evidence_not_collected",
+        "human_review_pending",
+        "receipt_input_missing"
+      ],
+      "ready_for_evaluator": false,
+      "ready_for_live_proof": false,
+      "notes": null
+    },
+    {
+      "case_id": "GC-B01",
+      "case_type": "barcode_positive",
+      "chain_key": "shufersal",
+      "store_ref": "store_shufersal_express_ramat_gan_haraa_152",
+      "comparison_chain_key": "rami_levy",
+      "comparison_store_ref": "store_rami_levy_ramat_hahayal_dvora_127",
+      "receipt_ref": "source_only",
+      "canonical_key": "cp_tnuva_milk_3pct_1l",
+      "expected_canonical_key": "cp_tnuva_milk_3pct_1l",
+      "source_evidence_status": "proof_placeholder_valid_checksum",
+      "label_status": "draft",
+      "review_required": true,
+      "auto_accept_allowed": false,
+      "evidence_refs": [
+        "store:store_shufersal_express_ramat_gan_haraa_152",
+        "canonical:cp_tnuva_milk_3pct_1l",
+        "barcode_replacement:GC-B01",
+        "comparison_store:store_rami_levy_ramat_hahayal_dvora_127"
+      ],
+      "blockers": [
+        "source_evidence_not_collected",
+        "human_review_pending",
+        "proof_barcode_placeholder_not_source_evidence"
+      ],
+      "ready_for_evaluator": false,
+      "ready_for_live_proof": false,
+      "notes": "proof_ean13_placeholder_replace_before_live; comparison_side_rami_levy_primary"
+    },
+    {
+      "case_id": "GC-B02",
+      "case_type": "barcode_positive",
+      "chain_key": "shufersal",
+      "store_ref": "store_shufersal_express_ramat_gan_haraa_152",
+      "comparison_chain_key": "rami_levy",
+      "comparison_store_ref": "store_rami_levy_ramat_hahayal_dvora_127",
+      "receipt_ref": "source_only",
+      "canonical_key": "cp_tnuva_cottage_5pct_250g",
+      "expected_canonical_key": "cp_tnuva_cottage_5pct_250g",
+      "source_evidence_status": "proof_placeholder_valid_checksum",
+      "label_status": "draft",
+      "review_required": true,
+      "auto_accept_allowed": false,
+      "evidence_refs": [
+        "store:store_shufersal_express_ramat_gan_haraa_152",
+        "canonical:cp_tnuva_cottage_5pct_250g",
+        "barcode_replacement:GC-B02",
+        "comparison_store:store_rami_levy_ramat_hahayal_dvora_127"
+      ],
+      "blockers": [
+        "source_evidence_not_collected",
+        "human_review_pending",
+        "proof_barcode_placeholder_not_source_evidence"
+      ],
+      "ready_for_evaluator": false,
+      "ready_for_live_proof": false,
+      "notes": "proof_ean13_placeholder_replace_before_live; comparison_side_rami_levy_primary"
+    },
+    {
+      "case_id": "GC-B03",
+      "case_type": "barcode_positive",
+      "chain_key": "shufersal",
+      "store_ref": "store_shufersal_express_ramat_gan_haraa_152",
+      "comparison_chain_key": "rami_levy",
+      "comparison_store_ref": "store_rami_levy_ramat_hahayal_dvora_127",
+      "receipt_ref": "source_only",
+      "canonical_key": "cp_osem_spaghetti_500g",
+      "expected_canonical_key": "cp_osem_spaghetti_500g",
+      "source_evidence_status": "proof_placeholder_valid_checksum",
+      "label_status": "draft",
+      "review_required": true,
+      "auto_accept_allowed": false,
+      "evidence_refs": [
+        "store:store_shufersal_express_ramat_gan_haraa_152",
+        "canonical:cp_osem_spaghetti_500g",
+        "barcode_replacement:GC-B03",
+        "comparison_store:store_rami_levy_ramat_hahayal_dvora_127"
+      ],
+      "blockers": [
+        "source_evidence_not_collected",
+        "human_review_pending",
+        "proof_barcode_placeholder_not_source_evidence"
+      ],
+      "ready_for_evaluator": false,
+      "ready_for_live_proof": false,
+      "notes": "proof_ean13_placeholder_replace_before_live; comparison_side_rami_levy_primary"
+    },
+    {
+      "case_id": "GC-B04",
+      "case_type": "barcode_positive",
+      "chain_key": "shufersal",
+      "store_ref": "store_shufersal_express_ramat_gan_haraa_152",
+      "comparison_chain_key": "rami_levy",
+      "comparison_store_ref": "store_rami_levy_ramat_hahayal_dvora_127",
+      "receipt_ref": "source_only",
+      "canonical_key": "cp_sugat_rice_1kg",
+      "expected_canonical_key": "cp_sugat_rice_1kg",
+      "source_evidence_status": "proof_placeholder_valid_checksum",
+      "label_status": "draft",
+      "review_required": true,
+      "auto_accept_allowed": false,
+      "evidence_refs": [
+        "store:store_shufersal_express_ramat_gan_haraa_152",
+        "canonical:cp_sugat_rice_1kg",
+        "barcode_replacement:GC-B04",
+        "comparison_store:store_rami_levy_ramat_hahayal_dvora_127"
+      ],
+      "blockers": [
+        "source_evidence_not_collected",
+        "human_review_pending",
+        "proof_barcode_placeholder_not_source_evidence"
+      ],
+      "ready_for_evaluator": false,
+      "ready_for_live_proof": false,
+      "notes": "proof_ean13_placeholder_replace_before_live; comparison_side_rami_levy_primary"
+    },
+    {
+      "case_id": "GC-B05",
+      "case_type": "barcode_positive",
+      "chain_key": "shufersal",
+      "store_ref": "store_shufersal_express_ramat_gan_haraa_152",
+      "comparison_chain_key": "rami_levy",
+      "comparison_store_ref": "store_rami_levy_ramat_hahayal_dvora_127",
+      "receipt_ref": "source_only",
+      "canonical_key": "cp_coca_cola_1_5l",
+      "expected_canonical_key": "cp_coca_cola_1_5l",
+      "source_evidence_status": "proof_placeholder_valid_checksum",
+      "label_status": "draft",
+      "review_required": true,
+      "auto_accept_allowed": false,
+      "evidence_refs": [
+        "store:store_shufersal_express_ramat_gan_haraa_152",
+        "canonical:cp_coca_cola_1_5l",
+        "barcode_replacement:GC-B05",
+        "comparison_store:store_rami_levy_ramat_hahayal_dvora_127"
+      ],
+      "blockers": [
+        "source_evidence_not_collected",
+        "human_review_pending",
+        "proof_barcode_placeholder_not_source_evidence"
+      ],
+      "ready_for_evaluator": false,
+      "ready_for_live_proof": false,
+      "notes": "proof_ean13_placeholder_replace_before_live; comparison_side_rami_levy_primary"
+    },
+    {
+      "case_id": "GC-B06",
+      "case_type": "barcode_positive",
+      "chain_key": "shufersal",
+      "store_ref": "store_shufersal_express_ramat_gan_haraa_152",
+      "comparison_chain_key": "rami_levy",
+      "comparison_store_ref": "store_rami_levy_ramat_hahayal_dvora_127",
+      "receipt_ref": "source_only",
+      "canonical_key": "cp_starkist_tuna_oil_160g",
+      "expected_canonical_key": "cp_starkist_tuna_oil_160g",
+      "source_evidence_status": "proof_placeholder_valid_checksum",
+      "label_status": "draft",
+      "review_required": true,
+      "auto_accept_allowed": false,
+      "evidence_refs": [
+        "store:store_shufersal_express_ramat_gan_haraa_152",
+        "canonical:cp_starkist_tuna_oil_160g",
+        "barcode_replacement:GC-B06",
+        "comparison_store:store_rami_levy_ramat_hahayal_dvora_127"
+      ],
+      "blockers": [
+        "source_evidence_not_collected",
+        "human_review_pending",
+        "proof_barcode_placeholder_not_source_evidence"
+      ],
+      "ready_for_evaluator": false,
+      "ready_for_live_proof": false,
+      "notes": "proof_ean13_placeholder_replace_before_live; comparison_side_rami_levy_primary"
+    },
+    {
+      "case_id": "GC-B07",
+      "case_type": "barcode_positive",
+      "chain_key": "shufersal",
+      "store_ref": "store_shufersal_express_ramat_gan_haraa_152",
+      "comparison_chain_key": "rami_levy",
+      "comparison_store_ref": "store_rami_levy_ramat_hahayal_dvora_127",
+      "receipt_ref": "source_only",
+      "canonical_key": "cp_elite_turkish_coffee_100g",
+      "expected_canonical_key": "cp_elite_turkish_coffee_100g",
+      "source_evidence_status": "proof_placeholder_valid_checksum",
+      "label_status": "draft",
+      "review_required": true,
+      "auto_accept_allowed": false,
+      "evidence_refs": [
+        "store:store_shufersal_express_ramat_gan_haraa_152",
+        "canonical:cp_elite_turkish_coffee_100g",
+        "barcode_replacement:GC-B07",
+        "comparison_store:store_rami_levy_ramat_hahayal_dvora_127"
+      ],
+      "blockers": [
+        "source_evidence_not_collected",
+        "human_review_pending",
+        "proof_barcode_placeholder_not_source_evidence"
+      ],
+      "ready_for_evaluator": false,
+      "ready_for_live_proof": false,
+      "notes": "proof_ean13_placeholder_replace_before_live; comparison_side_rami_levy_primary"
+    },
+    {
+      "case_id": "GC-B08",
+      "case_type": "barcode_positive",
+      "chain_key": "shufersal",
+      "store_ref": "store_shufersal_express_ramat_gan_haraa_152",
+      "comparison_chain_key": "rami_levy",
+      "comparison_store_ref": "store_rami_levy_ramat_hahayal_dvora_127",
+      "receipt_ref": "source_only",
+      "canonical_key": "cp_osem_bamba_80g",
+      "expected_canonical_key": "cp_osem_bamba_80g",
+      "source_evidence_status": "proof_placeholder_valid_checksum",
+      "label_status": "draft",
+      "review_required": true,
+      "auto_accept_allowed": false,
+      "evidence_refs": [
+        "store:store_shufersal_express_ramat_gan_haraa_152",
+        "canonical:cp_osem_bamba_80g",
+        "barcode_replacement:GC-B08",
+        "comparison_store:store_rami_levy_ramat_hahayal_dvora_127"
+      ],
+      "blockers": [
+        "source_evidence_not_collected",
+        "human_review_pending",
+        "proof_barcode_placeholder_not_source_evidence"
+      ],
+      "ready_for_evaluator": false,
+      "ready_for_live_proof": false,
+      "notes": "proof_ean13_placeholder_replace_before_live; comparison_side_rami_levy_primary"
+    },
+    {
+      "case_id": "GC-N01",
+      "case_type": "negative_near_miss",
+      "chain_key": "shufersal",
+      "store_ref": "store_shufersal_express_ramat_gan_haraa_152",
+      "comparison_chain_key": "rami_levy",
+      "comparison_store_ref": "store_rami_levy_ramat_hahayal_dvora_127",
+      "receipt_ref": "source_only",
+      "canonical_key": "cp_tnuva_milk_3pct_1l",
+      "expected_canonical_key": null,
+      "source_evidence_status": "source_resolution_pending",
+      "label_status": "draft",
+      "review_required": true,
+      "auto_accept_allowed": false,
+      "evidence_refs": [
+        "store:store_shufersal_express_ramat_gan_haraa_152",
+        "canonical:cp_tnuva_milk_3pct_1l",
+        "comparison_store:store_rami_levy_ramat_hahayal_dvora_127"
+      ],
+      "blockers": [
+        "source_evidence_not_collected",
+        "human_review_pending"
+      ],
+      "ready_for_evaluator": false,
+      "ready_for_live_proof": false,
+      "notes": "comparison_side_rami_levy_primary"
+    },
+    {
+      "case_id": "GC-N02",
+      "case_type": "negative_near_miss",
+      "chain_key": "shufersal",
+      "store_ref": "store_shufersal_express_ramat_gan_haraa_152",
+      "comparison_chain_key": "rami_levy",
+      "comparison_store_ref": "store_rami_levy_ramat_hahayal_dvora_127",
+      "receipt_ref": "source_only",
+      "canonical_key": "cp_tnuva_cottage_5pct_250g",
+      "expected_canonical_key": null,
+      "source_evidence_status": "source_resolution_pending",
+      "label_status": "draft",
+      "review_required": true,
+      "auto_accept_allowed": false,
+      "evidence_refs": [
+        "store:store_shufersal_express_ramat_gan_haraa_152",
+        "canonical:cp_tnuva_cottage_5pct_250g",
+        "comparison_store:store_rami_levy_ramat_hahayal_dvora_127"
+      ],
+      "blockers": [
+        "source_evidence_not_collected",
+        "human_review_pending"
+      ],
+      "ready_for_evaluator": false,
+      "ready_for_live_proof": false,
+      "notes": "comparison_side_rami_levy_primary"
+    },
+    {
+      "case_id": "GC-N03",
+      "case_type": "negative_near_miss",
+      "chain_key": "shufersal",
+      "store_ref": "store_shufersal_express_ramat_gan_haraa_152",
+      "comparison_chain_key": "rami_levy",
+      "comparison_store_ref": "store_rami_levy_ramat_hahayal_dvora_127",
+      "receipt_ref": "source_only",
+      "canonical_key": "cp_tara_milk_3pct_1l",
+      "expected_canonical_key": null,
+      "source_evidence_status": "source_resolution_pending",
+      "label_status": "draft",
+      "review_required": true,
+      "auto_accept_allowed": false,
+      "evidence_refs": [
+        "store:store_shufersal_express_ramat_gan_haraa_152",
+        "canonical:cp_tara_milk_3pct_1l",
+        "comparison_store:store_rami_levy_ramat_hahayal_dvora_127"
+      ],
+      "blockers": [
+        "source_evidence_not_collected",
+        "human_review_pending"
+      ],
+      "ready_for_evaluator": false,
+      "ready_for_live_proof": false,
+      "notes": "comparison_side_rami_levy_primary"
+    },
+    {
+      "case_id": "GC-N04",
+      "case_type": "negative_near_miss",
+      "chain_key": "shufersal",
+      "store_ref": "store_shufersal_express_ramat_gan_haraa_152",
+      "comparison_chain_key": "rami_levy",
+      "comparison_store_ref": "store_rami_levy_ramat_hahayal_dvora_127",
+      "receipt_ref": "source_only",
+      "canonical_key": "cp_tara_cottage_5pct_250g",
+      "expected_canonical_key": null,
+      "source_evidence_status": "source_resolution_pending",
+      "label_status": "draft",
+      "review_required": true,
+      "auto_accept_allowed": false,
+      "evidence_refs": [
+        "store:store_shufersal_express_ramat_gan_haraa_152",
+        "canonical:cp_tara_cottage_5pct_250g",
+        "comparison_store:store_rami_levy_ramat_hahayal_dvora_127"
+      ],
+      "blockers": [
+        "source_evidence_not_collected",
+        "human_review_pending"
+      ],
+      "ready_for_evaluator": false,
+      "ready_for_live_proof": false,
+      "notes": "comparison_side_rami_levy_primary"
+    },
+    {
+      "case_id": "GC-N05",
+      "case_type": "negative_near_miss",
+      "chain_key": "shufersal",
+      "store_ref": "store_shufersal_express_ramat_gan_haraa_152",
+      "comparison_chain_key": "rami_levy",
+      "comparison_store_ref": "store_rami_levy_ramat_hahayal_dvora_127",
+      "receipt_ref": "source_only",
+      "canonical_key": "cp_tnuva_cottage_5pct_250g",
+      "expected_canonical_key": null,
+      "source_evidence_status": "source_resolution_pending",
+      "label_status": "draft",
+      "review_required": true,
+      "auto_accept_allowed": false,
+      "evidence_refs": [
+        "store:store_shufersal_express_ramat_gan_haraa_152",
+        "canonical:cp_tnuva_cottage_5pct_250g",
+        "comparison_store:store_rami_levy_ramat_hahayal_dvora_127"
+      ],
+      "blockers": [
+        "source_evidence_not_collected",
+        "human_review_pending"
+      ],
+      "ready_for_evaluator": false,
+      "ready_for_live_proof": false,
+      "notes": "comparison_side_rami_levy_primary"
+    },
+    {
+      "case_id": "GC-N06",
+      "case_type": "negative_near_miss",
+      "chain_key": "shufersal",
+      "store_ref": "store_shufersal_express_ramat_gan_haraa_152",
+      "comparison_chain_key": "rami_levy",
+      "comparison_store_ref": "store_rami_levy_ramat_hahayal_dvora_127",
+      "receipt_ref": "source_only",
+      "canonical_key": "cp_neviot_water_1_5l",
+      "expected_canonical_key": null,
+      "source_evidence_status": "source_resolution_pending",
+      "label_status": "draft",
+      "review_required": true,
+      "auto_accept_allowed": false,
+      "evidence_refs": [
+        "store:store_shufersal_express_ramat_gan_haraa_152",
+        "canonical:cp_neviot_water_1_5l",
+        "comparison_store:store_rami_levy_ramat_hahayal_dvora_127"
+      ],
+      "blockers": [
+        "source_evidence_not_collected",
+        "human_review_pending"
+      ],
+      "ready_for_evaluator": false,
+      "ready_for_live_proof": false,
+      "notes": "comparison_side_rami_levy_primary"
+    },
+    {
+      "case_id": "GC-N07",
+      "case_type": "negative_near_miss",
+      "chain_key": "shufersal",
+      "store_ref": "store_shufersal_express_ramat_gan_haraa_152",
+      "comparison_chain_key": "rami_levy",
+      "comparison_store_ref": "store_rami_levy_ramat_hahayal_dvora_127",
+      "receipt_ref": "source_only",
+      "canonical_key": "cp_coca_cola_1_5l",
+      "expected_canonical_key": null,
+      "source_evidence_status": "source_resolution_pending",
+      "label_status": "draft",
+      "review_required": true,
+      "auto_accept_allowed": false,
+      "evidence_refs": [
+        "store:store_shufersal_express_ramat_gan_haraa_152",
+        "canonical:cp_coca_cola_1_5l",
+        "comparison_store:store_rami_levy_ramat_hahayal_dvora_127"
+      ],
+      "blockers": [
+        "source_evidence_not_collected",
+        "human_review_pending"
+      ],
+      "ready_for_evaluator": false,
+      "ready_for_live_proof": false,
+      "notes": "comparison_side_rami_levy_primary"
+    },
+    {
+      "case_id": "GC-N08",
+      "case_type": "negative_near_miss",
+      "chain_key": "shufersal",
+      "store_ref": "store_shufersal_express_ramat_gan_haraa_152",
+      "comparison_chain_key": "rami_levy",
+      "comparison_store_ref": "store_rami_levy_ramat_hahayal_dvora_127",
+      "receipt_ref": "source_only",
+      "canonical_key": "cp_starkist_tuna_oil_160g",
+      "expected_canonical_key": null,
+      "source_evidence_status": "source_resolution_pending",
+      "label_status": "draft",
+      "review_required": true,
+      "auto_accept_allowed": false,
+      "evidence_refs": [
+        "store:store_shufersal_express_ramat_gan_haraa_152",
+        "canonical:cp_starkist_tuna_oil_160g",
+        "comparison_store:store_rami_levy_ramat_hahayal_dvora_127"
+      ],
+      "blockers": [
+        "source_evidence_not_collected",
+        "human_review_pending"
+      ],
+      "ready_for_evaluator": false,
+      "ready_for_live_proof": false,
+      "notes": "comparison_side_rami_levy_primary"
+    },
+    {
+      "case_id": "GC-N09",
+      "case_type": "negative_near_miss",
+      "chain_key": "shufersal",
+      "store_ref": "store_shufersal_express_ramat_gan_haraa_152",
+      "comparison_chain_key": null,
+      "comparison_store_ref": null,
+      "receipt_ref": "receipt_shufersal_demo_02",
+      "canonical_key": "cp_tnuva_milk_3pct_1l",
+      "expected_canonical_key": null,
+      "source_evidence_status": "receipt_placeholder_pending",
+      "label_status": "draft",
+      "review_required": true,
+      "auto_accept_allowed": false,
+      "evidence_refs": [
+        "store:store_shufersal_express_ramat_gan_haraa_152",
+        "canonical:cp_tnuva_milk_3pct_1l",
+        "receipt:receipt_shufersal_demo_02"
+      ],
+      "blockers": [
+        "source_evidence_not_collected",
+        "human_review_pending",
+        "receipt_input_missing"
+      ],
+      "ready_for_evaluator": false,
+      "ready_for_live_proof": false,
+      "notes": null
+    },
+    {
+      "case_id": "GC-N10",
+      "case_type": "negative_near_miss",
+      "chain_key": "rami_levy",
+      "store_ref": "store_rami_levy_ramat_hahayal_dvora_127",
+      "comparison_chain_key": null,
+      "comparison_store_ref": null,
+      "receipt_ref": "receipt_rami_levy_demo_02",
+      "canonical_key": null,
+      "expected_canonical_key": null,
+      "source_evidence_status": "receipt_placeholder_pending",
+      "label_status": "draft",
+      "review_required": true,
+      "auto_accept_allowed": false,
+      "evidence_refs": [
+        "store:store_rami_levy_ramat_hahayal_dvora_127",
+        "receipt:receipt_rami_levy_demo_02"
+      ],
+      "blockers": [
+        "source_evidence_not_collected",
+        "human_review_pending",
+        "receipt_input_missing"
+      ],
+      "ready_for_evaluator": false,
+      "ready_for_live_proof": false,
+      "notes": null
+    },
+    {
+      "case_id": "GC-N11",
+      "case_type": "negative_near_miss",
+      "chain_key": "shufersal",
+      "store_ref": "store_shufersal_express_ramat_gan_haraa_152",
+      "comparison_chain_key": "rami_levy",
+      "comparison_store_ref": "store_rami_levy_ramat_hahayal_dvora_127",
+      "receipt_ref": "source_only",
+      "canonical_key": "cp_prigat_orange_1l",
+      "expected_canonical_key": null,
+      "source_evidence_status": "source_resolution_pending",
+      "label_status": "draft",
+      "review_required": true,
+      "auto_accept_allowed": false,
+      "evidence_refs": [
+        "store:store_shufersal_express_ramat_gan_haraa_152",
+        "canonical:cp_prigat_orange_1l",
+        "comparison_store:store_rami_levy_ramat_hahayal_dvora_127"
+      ],
+      "blockers": [
+        "source_evidence_not_collected",
+        "human_review_pending"
+      ],
+      "ready_for_evaluator": false,
+      "ready_for_live_proof": false,
+      "notes": "comparison_side_rami_levy_primary"
+    },
+    {
+      "case_id": "GC-N12",
+      "case_type": "negative_near_miss",
+      "chain_key": "shufersal",
+      "store_ref": "store_shufersal_express_ramat_gan_haraa_152",
+      "comparison_chain_key": "rami_levy",
+      "comparison_store_ref": "store_rami_levy_ramat_hahayal_dvora_127",
+      "receipt_ref": "source_only",
+      "canonical_key": "cp_lily_toilet_paper_32",
+      "expected_canonical_key": null,
+      "source_evidence_status": "source_resolution_pending",
+      "label_status": "draft",
+      "review_required": true,
+      "auto_accept_allowed": false,
+      "evidence_refs": [
+        "store:store_shufersal_express_ramat_gan_haraa_152",
+        "canonical:cp_lily_toilet_paper_32",
+        "comparison_store:store_rami_levy_ramat_hahayal_dvora_127"
+      ],
+      "blockers": [
+        "source_evidence_not_collected",
+        "human_review_pending"
+      ],
+      "ready_for_evaluator": false,
+      "ready_for_live_proof": false,
+      "notes": "comparison_side_rami_levy_primary"
+    },
+    {
+      "case_id": "GC-A01",
+      "case_type": "ambiguous_no_auto_match",
+      "chain_key": "shufersal",
+      "store_ref": "store_shufersal_express_ramat_gan_haraa_152",
+      "comparison_chain_key": "rami_levy",
+      "comparison_store_ref": "store_rami_levy_ramat_hahayal_dvora_127",
+      "receipt_ref": "source_only",
+      "canonical_key": "cp_flour_1kg",
+      "expected_canonical_key": null,
+      "source_evidence_status": "source_resolution_pending",
+      "label_status": "draft",
+      "review_required": true,
+      "auto_accept_allowed": false,
+      "evidence_refs": [
+        "store:store_shufersal_express_ramat_gan_haraa_152",
+        "canonical:cp_flour_1kg",
+        "comparison_store:store_rami_levy_ramat_hahayal_dvora_127"
+      ],
+      "blockers": [
+        "source_evidence_not_collected",
+        "human_review_pending",
+        "manual_review_required"
+      ],
+      "ready_for_evaluator": false,
+      "ready_for_live_proof": false,
+      "notes": "generic_name_without_brand_is_not_auto_accept; comparison_side_rami_levy_primary"
+    },
+    {
+      "case_id": "GC-A02",
+      "case_type": "ambiguous_no_auto_match",
+      "chain_key": "shufersal",
+      "store_ref": "store_shufersal_express_ramat_gan_haraa_152",
+      "comparison_chain_key": "rami_levy",
+      "comparison_store_ref": "store_rami_levy_ramat_hahayal_dvora_127",
+      "receipt_ref": "source_only",
+      "canonical_key": "cp_canola_oil_1l",
+      "expected_canonical_key": null,
+      "source_evidence_status": "source_resolution_pending",
+      "label_status": "draft",
+      "review_required": true,
+      "auto_accept_allowed": false,
+      "evidence_refs": [
+        "store:store_shufersal_express_ramat_gan_haraa_152",
+        "canonical:cp_canola_oil_1l",
+        "comparison_store:store_rami_levy_ramat_hahayal_dvora_127"
+      ],
+      "blockers": [
+        "source_evidence_not_collected",
+        "human_review_pending",
+        "manual_review_required"
+      ],
+      "ready_for_evaluator": false,
+      "ready_for_live_proof": false,
+      "notes": "generic_name_without_brand_is_not_auto_accept; comparison_side_rami_levy_primary"
+    }
+  ],
+  "fallback_promotions": [],
+  "validation_summary": {
+    "overall_status": "contract_ready",
+    "handoff_readiness": "contract_ready_for_evidence_collection",
+    "allowed_next_steps": [
+      "source_evidence_collection"
+    ],
+    "blocked_next_steps": [
+      "seed_db_writes",
+      "import_db_writes",
+      "runtime_matching",
+      "evaluator_live_proof",
+      "frontend_changes",
+      "deployment_changes"
+    ],
+    "gates": [
+      {
+        "gate_name": "source_candidates_declared",
+        "gate_status": "pass",
+        "evidence_refs": [
+          "docs/data/mvp-source-resolution-evidence.json"
+        ],
+        "blockers": [],
+        "notes": "Scaffold contract field is present."
+      },
+      {
+        "gate_name": "primary_store_contracts_present",
+        "gate_status": "pass",
+        "evidence_refs": [
+          "docs/data/mvp-source-resolution-evidence.json"
+        ],
+        "blockers": [],
+        "notes": "Scaffold contract field is present."
+      },
+      {
+        "gate_name": "fallback_registry_present",
+        "gate_status": "pass",
+        "evidence_refs": [
+          "docs/data/mvp-source-resolution-evidence.json"
+        ],
+        "blockers": [],
+        "notes": "Scaffold contract field is present."
+      },
+      {
+        "gate_name": "selected_product_contracts_present",
+        "gate_status": "pass",
+        "evidence_refs": [
+          "docs/data/mvp-source-resolution-evidence.json"
+        ],
+        "blockers": [],
+        "notes": "Scaffold contract field is present."
+      },
+      {
+        "gate_name": "barcode_placeholder_contracts_present",
+        "gate_status": "pass",
+        "evidence_refs": [
+          "docs/data/mvp-source-resolution-evidence.json"
+        ],
+        "blockers": [],
+        "notes": "Scaffold contract field is present."
+      },
+      {
+        "gate_name": "receipt_input_contracts_present",
+        "gate_status": "pass",
+        "evidence_refs": [
+          "docs/data/mvp-source-resolution-evidence.json"
+        ],
+        "blockers": [],
+        "notes": "Scaffold contract field is present."
+      },
+      {
+        "gate_name": "gold_case_ledger_present",
+        "gate_status": "pass",
+        "evidence_refs": [
+          "docs/data/mvp-source-resolution-evidence.json"
+        ],
+        "blockers": [],
+        "notes": "Scaffold contract field is present."
+      },
+      {
+        "gate_name": "fallback_promotions_array_present",
+        "gate_status": "pass",
+        "evidence_refs": [
+          "docs/data/mvp-source-resolution-evidence.json"
+        ],
+        "blockers": [],
+        "notes": "Scaffold contract field is present."
+      },
+      {
+        "gate_name": "db_independence",
+        "gate_status": "pass",
+        "evidence_refs": [
+          "docs/data/mvp-source-resolution-evidence.json"
+        ],
+        "blockers": [],
+        "notes": "Scaffold contract field is present."
+      },
+      {
+        "gate_name": "scope_exclusions_preserved",
+        "gate_status": "pass",
+        "evidence_refs": [
+          "docs/data/mvp-source-resolution-evidence.json"
+        ],
+        "blockers": [],
+        "notes": "Scaffold contract field is present."
+      },
+      {
+        "gate_name": "chain_code_resolution",
+        "gate_status": "pending_not_collected",
+        "evidence_refs": [],
+        "blockers": [
+          "source_evidence_not_collected"
+        ],
+        "notes": "Future evidence gate; intentionally pending in this contract-only scaffold."
+      },
+      {
+        "gate_name": "external_store_id_resolution",
+        "gate_status": "pending_not_collected",
+        "evidence_refs": [],
+        "blockers": [
+          "source_evidence_not_collected"
+        ],
+        "notes": "Future evidence gate; intentionally pending in this contract-only scaffold."
+      },
+      {
+        "gate_name": "source_row_presence",
+        "gate_status": "pending_not_collected",
+        "evidence_refs": [],
+        "blockers": [
+          "source_evidence_not_collected"
+        ],
+        "notes": "Future evidence gate; intentionally pending in this contract-only scaffold."
+      },
+      {
+        "gate_name": "freshness",
+        "gate_status": "pending_not_collected",
+        "evidence_refs": [],
+        "blockers": [
+          "source_evidence_not_collected"
+        ],
+        "notes": "Future evidence gate; intentionally pending in this contract-only scaffold."
+      },
+      {
+        "gate_name": "selected_product_coverage",
+        "gate_status": "pending_not_collected",
+        "evidence_refs": [],
+        "blockers": [
+          "source_evidence_not_collected"
+        ],
+        "notes": "Future evidence gate; intentionally pending in this contract-only scaffold."
+      },
+      {
+        "gate_name": "barcode_replacement",
+        "gate_status": "pending_not_collected",
+        "evidence_refs": [],
+        "blockers": [
+          "source_evidence_not_collected"
+        ],
+        "notes": "Future evidence gate; intentionally pending in this contract-only scaffold."
+      },
+      {
+        "gate_name": "receipt_inputs",
+        "gate_status": "pending_not_collected",
+        "evidence_refs": [],
+        "blockers": [
+          "source_evidence_not_collected"
+        ],
+        "notes": "Future evidence gate; intentionally pending in this contract-only scaffold."
+      },
+      {
+        "gate_name": "fallback_promotion_review",
+        "gate_status": "pending_not_collected",
+        "evidence_refs": [],
+        "blockers": [
+          "source_evidence_not_collected"
+        ],
+        "notes": "Future evidence gate; intentionally pending in this contract-only scaffold."
+      },
+      {
+        "gate_name": "gold_case_human_review",
+        "gate_status": "pending_not_collected",
+        "evidence_refs": [],
+        "blockers": [
+          "source_evidence_not_collected"
+        ],
+        "notes": "Future evidence gate; intentionally pending in this contract-only scaffold."
+      },
+      {
+        "gate_name": "seed_import_evaluator_handoff",
+        "gate_status": "pending_not_collected",
+        "evidence_refs": [],
+        "blockers": [
+          "source_evidence_not_collected"
+        ],
+        "notes": "Future evidence gate; intentionally pending in this contract-only scaffold."
+      }
+    ]
+  }
+}

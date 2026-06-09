@@ -1,0 +1,169 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "MVP source-resolution evidence contract scaffold",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "artifact_version",
+    "generated_at",
+    "scope_ref",
+    "source_plan_ref",
+    "scope_status",
+    "source_candidates",
+    "store_resolutions",
+    "fallback_registry",
+    "selected_product_coverage",
+    "barcode_replacements",
+    "receipt_inputs",
+    "gold_set_cases",
+    "fallback_promotions",
+    "validation_summary"
+  ],
+  "properties": {
+    "artifact_version": {
+      "type": "string"
+    },
+    "generated_at": {
+      "type": "string"
+    },
+    "scope_ref": {
+      "const": "docs/data/mvp-proof-scope.md"
+    },
+    "source_plan_ref": {
+      "type": "string"
+    },
+    "scope_status": {
+      "enum": [
+        "contract_ready",
+        "evidence_pending",
+        "evidence_validated",
+        "degraded",
+        "failed"
+      ]
+    },
+    "source_candidates": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "source_candidate_id",
+          "source_kind",
+          "inspection_status",
+          "freshness_status"
+        ]
+      }
+    },
+    "store_resolutions": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "items": {
+        "type": "object",
+        "required": [
+          "store_ref",
+          "chain_key",
+          "chain_code",
+          "external_store_id",
+          "source_row_presence",
+          "selected_product_rows_found",
+          "barcode_rows_found",
+          "usable_for_import"
+        ]
+      }
+    },
+    "fallback_registry": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "items": {
+        "type": "object",
+        "required": [
+          "store_ref",
+          "chain_key",
+          "status"
+        ]
+      }
+    },
+    "selected_product_coverage": {
+      "type": "array",
+      "minItems": 24,
+      "maxItems": 24,
+      "items": {
+        "type": "object",
+        "required": [
+          "canonical_key",
+          "canonical_name",
+          "per_store",
+          "coverage_status"
+        ]
+      }
+    },
+    "barcode_replacements": {
+      "type": "array",
+      "minItems": 8,
+      "maxItems": 8,
+      "items": {
+        "type": "object",
+        "required": [
+          "case_id",
+          "placeholder_source_item_code",
+          "canonical_key",
+          "replacement_status",
+          "cross_chain_evidence_status",
+          "live_proof_allowed"
+        ]
+      }
+    },
+    "receipt_inputs": {
+      "type": "array",
+      "minItems": 4,
+      "maxItems": 4,
+      "items": {
+        "type": "object",
+        "required": [
+          "receipt_ref",
+          "chain_key",
+          "store_ref",
+          "input_kind",
+          "image_status",
+          "ocr_benchmark_eligible"
+        ]
+      }
+    },
+    "gold_set_cases": {
+      "type": "array",
+      "minItems": 52,
+      "maxItems": 52,
+      "items": {
+        "type": "object",
+        "required": [
+          "case_id",
+          "case_type",
+          "chain_key",
+          "store_ref",
+          "comparison_chain_key",
+          "comparison_store_ref",
+          "source_evidence_status",
+          "review_required",
+          "auto_accept_allowed",
+          "ready_for_evaluator",
+          "ready_for_live_proof"
+        ]
+      }
+    },
+    "fallback_promotions": {
+      "type": "array"
+    },
+    "validation_summary": {
+      "type": "object",
+      "required": [
+        "overall_status",
+        "handoff_readiness",
+        "allowed_next_steps",
+        "blocked_next_steps",
+        "gates"
+      ]
+    }
+  }
+}
