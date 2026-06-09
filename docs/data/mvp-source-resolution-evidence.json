@@ -1,6 +1,6 @@
 {
   "artifact_version": "1.1",
-  "generated_at": "2026-06-09T18:42:33Z",
+  "generated_at": "2026-06-09T19:23:16Z",
   "scope_ref": "docs/data/mvp-proof-scope.md",
   "source_plan_ref": "../../.omx/plans/backend-mvp-source-resolution-evidence-slice-20260609T020645Z.md",
   "scope_status": "partial_source_evidence_collected",
@@ -12,10 +12,10 @@
       "source_url_or_path": "https://www.kaggle.com/datasets/erlichsefi/israeli-supermarkets-2024",
       "inspection_status": "metadata_only",
       "snapshot_date": "2026-06-09",
-      "published_at": null,
-      "freshness_days": null,
-      "freshness_status": "unknown",
-      "notes": "Linked by the OpenIsraeli daily-publish README. Direct unauthenticated HEAD inspection returned 404 in this environment, so no row freshness or coverage evidence was accepted."
+      "published_at": "Kaggle JSON-LD dateModified=2026-06-09T02:36:50.593Z; dataset version=577; contentSize=2307091934 bytes",
+      "freshness_days": 0,
+      "freshness_status": "partial",
+      "notes": "Kaggle public metadata page was reachable and current on 2026-06-09, but accepted row proof was not collected because the dataset download is a broad 2.3GB archive path and this slice is bounded/read-only evidence only."
     },
     {
       "source_candidate_id": "source_openisraeli_scrapers_reference",
@@ -48,10 +48,10 @@
       "source_url_or_path": "https://prices.shufersal.co.il/ ; https://url.publishedprices.co.il/login",
       "inspection_status": "partially_inspected",
       "snapshot_date": "2026-06-09",
-      "published_at": "Shufersal Stores7290027600007-000-20260609-020 LastUpdateDate=2026-06-09 LastUpdateTime=02:01:07; Rami Levy portal reachable but curl login/listing did not expose rows",
+      "published_at": "Shufersal Stores7290027600007-000-20260609-020 LastUpdateDate=2026-06-09 LastUpdateTime=02:01:07; Shufersal PriceFull7290027600007-007-179-20260609-030000 blob Last-Modified=2026-06-09T10:11:34Z; Rami Levy public file route redirects to login and anonymous FTP is not accepted",
       "freshness_days": 0,
       "freshness_status": "partial",
-      "notes": "Official Shufersal Stores file confirmed the locked store row and fallback row. Rami Levy Cerberus endpoint was reachable, but source-row listing was not verified because public curl login attempts failed CSRF checks and FTP listing returned no rows."
+      "notes": "Official Shufersal portal confirmed the locked store row and exposed a current PriceFull file for StoreID 179. A bounded automated token probe found candidate Shufersal rows for 20 of 24 MVP products, but the probe also produced obvious near misses and is not accepted identity coverage. Rami Levy remained blocked under public unauthenticated access: /file redirects to login, plain anonymous FTP returns 530 access denied, and FTPS failed certificate hostname verification before any listing."
     },
     {
       "source_candidate_id": "source_manual_receipt_inputs",
@@ -93,7 +93,7 @@
       "barcode_rows_required": 8,
       "usable_for_import": false,
       "promotion_blockers": [
-        "selected_product_rows_not_collected",
+        "selected_product_rows_not_accepted_candidate_probe_only",
         "barcode_replacements_unresolved",
         "receipt_inputs_missing",
         "rami_levy_primary_store_unresolved"
@@ -110,14 +110,14 @@
       "chain_code_evidence_status": "reference_resolved",
       "external_store_id": null,
       "external_store_id_evidence_status": "blocked_by_source_access",
-      "source_row_presence": "not_confirmed",
+      "source_row_presence": "blocked_by_source_access",
       "source_candidate_id": "source_official_price_portals",
       "source_row_ref": null,
       "source_row_name": null,
       "source_row_address": null,
       "source_row_city": null,
       "address_match_status": "not_confirmed",
-      "freshness_status": "unknown",
+      "freshness_status": "blocked",
       "freshness_days": null,
       "selected_product_rows_found": null,
       "selected_product_rows_required": 24,
@@ -125,10 +125,12 @@
       "barcode_rows_required": 8,
       "usable_for_import": false,
       "promotion_blockers": [
-        "rami_levy_cerberus_login_csrf_failed_under_curl",
+        "rami_levy_public_file_route_redirects_to_login",
+        "rami_levy_anonymous_ftp_access_denied_530",
+        "rami_levy_ftps_certificate_hostname_mismatch",
         "external_store_id_not_resolved",
         "source_row_presence_not_confirmed",
-        "selected_product_rows_not_collected",
+        "selected_product_rows_not_accepted",
         "receipt_inputs_missing"
       ]
     }
@@ -3390,7 +3392,7 @@
           "docs/data/mvp-source-resolution-inspection-log.md"
         ],
         "blockers": [],
-        "notes": "Five source candidates remain declared; inspected/reference status is now recorded per candidate."
+        "notes": "Five source candidates remain declared. Kaggle metadata and the official Shufersal PriceFull listing were inspected further; Rami Levy public unauthenticated paths remain blocked."
       },
       {
         "gate_name": "primary_store_contracts_present",
@@ -3420,7 +3422,7 @@
           "docs/data/mvp-source-resolution-inspection-log.md"
         ],
         "blockers": [],
-        "notes": "The 24 canonical product coverage slots remain present; no product-row source evidence was collected."
+        "notes": "The 24 canonical product coverage slots remain present. Shufersal candidate product rows were probed, but no accepted product-row coverage was collected."
       },
       {
         "gate_name": "barcode_placeholder_contracts_present",
@@ -3470,7 +3472,7 @@
           "docs/data/mvp-source-resolution-inspection-log.md"
         ],
         "blockers": [],
-        "notes": "All source inspection was read-only and outside the repo DB/runtime; no seed/import/write work was performed."
+        "notes": "All inspection remained read-only and outside repo DB/runtime paths. No seed/import/scraper/OCR/API/frontend/deployment work was performed."
       },
       {
         "gate_name": "scope_exclusions_preserved",
@@ -3480,7 +3482,7 @@
           "docs/data/mvp-source-resolution-inspection-log.md"
         ],
         "blockers": [],
-        "notes": "Scraping/import/OCR/runtime matching/API/frontend/DB/Railway work remains excluded."
+        "notes": "Scraping/import/OCR/runtime matching/API/frontend/DB/Railway work remains excluded. The Shufersal product probe is documentation-only and not accepted coverage."
       },
       {
         "gate_name": "chain_code_resolution",
@@ -3500,9 +3502,10 @@
           "docs/data/mvp-source-resolution-inspection-log.md"
         ],
         "blockers": [
-          "rami_levy_external_store_id_not_resolved"
+          "rami_levy_external_store_id_not_resolved",
+          "rami_levy_public_source_access_blocked"
         ],
-        "notes": "Shufersal external_store_id StoreID=179 was resolved; Rami Levy external_store_id remains unresolved."
+        "notes": "Shufersal external_store_id StoreID=179 remains resolved. Rami Levy external_store_id remains unresolved because public /file access redirects to login and anonymous FTP did not expose rows."
       },
       {
         "gate_name": "source_row_presence",
@@ -3511,9 +3514,9 @@
           "docs/data/mvp-source-resolution-inspection-log.md"
         ],
         "blockers": [
-          "rami_levy_source_row_presence_not_confirmed"
+          "rami_levy_source_row_presence_blocked_by_public_access"
         ],
-        "notes": "Shufersal locked store row was confirmed in the current official Stores file; Rami Levy row presence remains unconfirmed."
+        "notes": "Shufersal locked store row remains confirmed. Rami Levy row presence is blocked under public unauthenticated access; no selected-store row for Dvora HaNevi'ah 127 was accepted."
       },
       {
         "gate_name": "freshness",
@@ -3522,21 +3525,22 @@
           "docs/data/mvp-source-resolution-inspection-log.md"
         ],
         "blockers": [
-          "rami_levy_freshness_unknown",
-          "kaggle_freshness_unknown"
+          "rami_levy_freshness_blocked_by_public_access"
         ],
-        "notes": "Shufersal Stores file is current for the 2026-06-09 snapshot; Rami Levy and Kaggle freshness were not accepted."
+        "notes": "Shufersal Stores and PriceFull files are current for the 2026-06-09 snapshot. Kaggle metadata is current but row-level proof was not downloaded. Rami Levy row freshness remains blocked."
       },
       {
         "gate_name": "selected_product_coverage",
-        "gate_status": "pending_not_collected",
+        "gate_status": "partial",
         "evidence_refs": [
           "docs/data/mvp-source-resolution-inspection-log.md"
         ],
         "blockers": [
-          "selected_product_rows_not_collected"
+          "shufersal_candidate_probe_not_accepted_identity_proof",
+          "rami_levy_primary_store_unresolved",
+          "cross_chain_identity_evidence_missing"
         ],
-        "notes": "No PriceFull/product rows were collected; selected-product coverage remains pending."
+        "notes": "A bounded Shufersal PriceFull token probe found candidate hits for 20 of 24 MVP products, but it also produced obvious false/near-miss candidates such as 3% milk matching 2L milk and cottage/cheese rows. The 24 product coverage records remain pending and no rows are accepted for seed/import/evaluator use."
       },
       {
         "gate_name": "barcode_replacement",
@@ -3545,10 +3549,10 @@
           "docs/data/mvp-source-resolution-inspection-log.md"
         ],
         "blockers": [
-          "selected_product_rows_not_collected",
+          "accepted_cross_chain_product_rows_missing",
           "barcode_replacements_unresolved"
         ],
-        "notes": "Barcode replacements require source product rows from both chains and remain unresolved."
+        "notes": "Barcode replacements still require accepted source product rows from both chains. Shufersal-only candidate rows do not resolve the 8 proof-only placeholders."
       },
       {
         "gate_name": "receipt_inputs",
@@ -3570,9 +3574,9 @@
         ],
         "blockers": [
           "rami_levy_primary_unresolved",
-          "selected_product_coverage_not_collected"
+          "selected_product_coverage_not_accepted"
         ],
-        "notes": "Shufersal fallback candidate Hayarden 90 was source-observed but not promoted; no fallback promotion is allowed until coverage gates pass."
+        "notes": "Shufersal fallback candidate Hayarden 90 remains fallback-only. Rami Levy has no selected fallback row and no fallback promotion is allowed while product/store evidence is blocked."
       },
       {
         "gate_name": "gold_case_human_review",
@@ -3594,12 +3598,12 @@
         ],
         "blockers": [
           "rami_levy_store_unresolved",
-          "selected_product_rows_not_collected",
+          "selected_product_rows_not_accepted",
           "barcode_replacements_unresolved",
           "receipt_inputs_missing",
           "gold_case_review_pending"
         ],
-        "notes": "Seed/import/evaluator handoff remains blocked despite Shufersal store-row resolution."
+        "notes": "Seed/import/evaluator handoff remains blocked. The new Shufersal PriceFull probe is useful source evidence but not accepted canonical coverage."
       }
     ]
   }
