@@ -1,92 +1,79 @@
-# MVP Source-Resolution Evidence Contract Scaffold
+# MVP Source-Resolution Evidence Contract
 
-**Status:** DB-independent contract scaffold, source evidence pending
+**Status:** DB-independent partial source evidence collected; seed/import/evaluator still blocked
 **Source plan:** [../../.omx/plans/backend-mvp-source-resolution-evidence-slice-20260609T020645Z.md](../../.omx/plans/backend-mvp-source-resolution-evidence-slice-20260609T020645Z.md)
 **Scope artifact:** [mvp-proof-scope.md](./mvp-proof-scope.md)
-**Generated:** 2026-06-09T03:00:40Z
+**Evidence log:** [mvp-source-resolution-inspection-log.md](./mvp-source-resolution-inspection-log.md)
+**Updated:** 2026-06-09T18:42:33Z
 
-This artifact set defines the evidence shape required before seed, import, evaluator, OCR, runtime matching, frontend, deployment, or Railway/Postgres work. It intentionally does not inspect external sources, download files, scrape, import data, or claim source evidence.
+This artifact records the source-resolution evidence collected for the locked Shufersal + Rami Levy MVP proof scope. It remains DB-independent and does not implement scraping, import, OCR, runtime matching, seed writes, API/frontend work, DB migrations, Railway/Postgres changes, or broad product matching.
 
-## Scaffold Summary
+## Evidence Summary
 
 | gate | status |
 |---|---|
-| Primary store contracts | 2 present, source-derived values pending |
-| Fallback registry | 2 fallback-only refs present |
-| Canonical product coverage slots | 24 present, per-store rows pending |
-| Barcode replacement slots | 8 present, all live-proof blocked |
-| Receipt input placeholders | 4 present, all missing |
-| Gold-set evidence ledger | 52 rows present, all review/source evidence pending |
-| Fallback promotions | Empty array; no fallback triggered |
-| Handoff readiness | contract_ready_for_evidence_collection |
+| Source candidates | Partially inspected |
+| Shufersal locked store | Resolved from official current Stores file |
+| Rami Levy locked store | Chain code reference-resolved, source row still unconfirmed |
+| Fallback registry | Shufersal fallback row observed, no fallback promoted |
+| Canonical product coverage | 24 slots still pending product source rows |
+| Barcode replacements | 8 proof-only placeholders still unresolved |
+| Receipt inputs | 4 required inputs still missing |
+| Gold-set ledger | 52 rows still draft, review-required, evaluator-blocked |
+| Handoff readiness | blocked_pending_rami_product_receipt_evidence |
 
-## Source Candidates To Inspect Later
+## Source Candidates
 
-| source_candidate_id | source_kind | inspection_status | freshness_status | notes |
+| source_candidate_id | source_kind | inspection_status | freshness_status | accepted evidence |
 |---|---|---|---|---|
-| source_kaggle_israeli_supermarkets | kaggle | not_started | unknown | Primary later inspection candidate for selected-chain files and freshness metadata. |
-| source_openisraeli_scrapers_reference | openisraeli_parser | not_started | unknown | Later parser/reference candidate only; no repository inspection performed in this scaffold slice. |
-| source_openisraeli_daily_publish_reference | daily_publish_reference | not_started | unknown | Later freshness/publication-pattern reference only. |
-| source_official_price_portals | official_portal | not_started | unknown | Fallback authority for store/source-row presence and selected-product rows when primary source data is stale or incomplete. |
-| source_manual_receipt_inputs | manual_receipt | not_started | unknown | Receipt inputs are missing in this scaffold and must be provided in a later approved slice. |
+| `source_kaggle_israeli_supermarkets` | `kaggle` | `metadata_only` | `unknown` | OpenIsraeli daily-publish README links the Kaggle dataset; unauthenticated direct inspection did not provide accepted row/freshness proof. |
+| `source_openisraeli_scrapers_reference` | `openisraeli_scraper_reference` | `inspected` | `reference_only` | Reference repo supports `SHUFERSAL` and `RAMI_LEVY`, with chain ids `7290027600007` and `7290058140886`. |
+| `source_openisraeli_daily_publish_reference` | `daily_publish_reference` | `inspected` | `reference_only` | Reference repo documents daily scrape, Kaggle publish, and serving API patterns. |
+| `source_official_price_portals` | `official_portal` | `partially_inspected` | `partial` | Shufersal current Stores file confirmed the locked Shufersal store row; Rami Levy portal was reachable but did not expose rows under bounded curl inspection. |
+| `source_manual_receipt_inputs` | `manual_receipt` | `not_started` | `not_applicable` | No real redacted receipts or manual-demo receipt lines were provided. |
 
-## Primary Store Contracts
+## Primary Store Resolution
 
 | store_ref | chain_key | chain_code | external_store_id | source_row_presence | freshness_status | usable_for_import |
 |---|---|---|---|---|---|---|
-| store_shufersal_express_ramat_gan_haraa_152 | shufersal | pending | pending | pending | unknown | false |
-| store_rami_levy_ramat_hahayal_dvora_127 | rami_levy | pending | pending | pending | unknown | false |
+| `store_shufersal_express_ramat_gan_haraa_152` | `shufersal` | `7290027600007` | `179` | `confirmed` | `current` | false |
+| `store_rami_levy_ramat_hahayal_dvora_127` | `rami_levy` | `7290058140886` | pending | `not_confirmed` | `unknown` | false |
+
+Shufersal source row accepted:
+
+| field | value |
+|---|---|
+| source_row_ref | `Stores7290027600007-000-20260609-020.gz#SubChainID=7&StoreID=179&BikoretNo=7` |
+| source_row_name | `שופרסל אקספרס הרוא"ה רמת גן` |
+| source_row_address | `רח' הרוא"ה 152` |
+| source_row_city | `8600` |
+| source_timestamp | `LastUpdateDate=2026-06-09`, `LastUpdateTime=02:01:07` |
+
+Rami Levy remains blocked because the bounded public source inspection could confirm only the reference chain code and portal reachability, not the selected store row or product rows.
 
 ## Fallback Registry
 
-| store_ref | chain_key | status | trigger |
+| store_ref | chain_key | status | evidence |
 |---|---|---|---|
-| store_shufersal_sheli_hayarden_90 | shufersal | fallback_only | Primary Shufersal candidate is absent from source rows or lacks usable selected-product coverage |
-| store_rami_levy_nearby_source_resolved_metro | rami_levy | fallback_only | Primary Rami Levy candidate is absent from source rows or lacks usable selected-product coverage |
+| `store_shufersal_sheli_hayarden_90` | `shufersal` | `fallback_only` | Current Shufersal Stores file contains `StoreID=32`, `SubChainID=1`, `שלי רמת גן- קסם`, address `הירדן 90`. Not promoted. |
+| `store_rami_levy_nearby_source_resolved_metro` | `rami_levy` | `fallback_only` | No Rami Levy fallback source row was selected. |
 
-## Coverage And Evidence Slots
+## Product, Barcode, Receipt Gates
 
-- selected_product_coverage: 24 canonical candidates. Every per-store source row is pending and every product has coverage_status=pending.
-- barcode_replacements: 8 proof-only placeholder cases. Every row has replacement_status=unresolved_keep_placeholder_for_tests_only, cross_chain_evidence_status=not_started, and live_proof_allowed=false.
-- receipt_inputs: 4 receipt placeholders. Every row has input_kind=missing, image_status=not_available, and ocr_benchmark_eligible=false.
-- gold_set_cases: 52 case ledger rows. Every row has review_required=true, auto_accept_allowed=false, ready_for_evaluator=false, and ready_for_live_proof=false.
-- fallback_promotions: empty. Fallback stores remain inactive until a later evidence-collection slice justifies promotion.
-
-## Barcode Placeholder Slots
-
-| case_id | placeholder_source_item_code | canonical_key | replacement_status | cross_chain_evidence_status | live_proof_allowed |
-|---|---|---|---|---|---|
-| GC-B01 | 9990000000012 | cp_tnuva_milk_3pct_1l | unresolved_keep_placeholder_for_tests_only | not_started | false |
-| GC-B02 | 9990000000029 | cp_tnuva_cottage_5pct_250g | unresolved_keep_placeholder_for_tests_only | not_started | false |
-| GC-B03 | 9990000000036 | cp_osem_spaghetti_500g | unresolved_keep_placeholder_for_tests_only | not_started | false |
-| GC-B04 | 9990000000043 | cp_sugat_rice_1kg | unresolved_keep_placeholder_for_tests_only | not_started | false |
-| GC-B05 | 9990000000050 | cp_coca_cola_1_5l | unresolved_keep_placeholder_for_tests_only | not_started | false |
-| GC-B06 | 9990000000067 | cp_starkist_tuna_oil_160g | unresolved_keep_placeholder_for_tests_only | not_started | false |
-| GC-B07 | 9990000000074 | cp_elite_turkish_coffee_100g | unresolved_keep_placeholder_for_tests_only | not_started | false |
-| GC-B08 | 9990000000081 | cp_osem_bamba_80g | unresolved_keep_placeholder_for_tests_only | not_started | false |
-
-## Receipt Input Placeholders
-
-| receipt_ref | chain_key | store_ref | input_kind | required_lines | canonical_overlap_min | ocr_benchmark_eligible |
-|---|---|---|---|---:|---:|---|
-| receipt_shufersal_demo_01 | shufersal | store_shufersal_express_ramat_gan_haraa_152 | missing | 12-20 | 8 | false |
-| receipt_shufersal_demo_02 | shufersal | store_shufersal_express_ramat_gan_haraa_152 | missing | 12-20 | 8 | false |
-| receipt_rami_levy_demo_01 | rami_levy | store_rami_levy_ramat_hahayal_dvora_127 | missing | 12-20 | 8 | false |
-| receipt_rami_levy_demo_02 | rami_levy | store_rami_levy_ramat_hahayal_dvora_127 | missing | 12-20 | 8 | false |
+- `selected_product_coverage`: all 24 canonical candidates remain pending because no PriceFull/product rows were collected in this slice.
+- `barcode_replacements`: all 8 proof-only valid-checksum placeholders remain unresolved and `live_proof_allowed=false`.
+- Future barcode evidence must be a separate schema/artifact version bump. Do not relax `resolved_source_item_code`, `evidence_rows`, or `live_proof_allowed` in this v1.1 artifact without collecting accepted source product rows for both chains in the same approved slice.
+- `receipt_inputs`: all 4 matching-demo receipt placeholders remain missing and `ocr_benchmark_eligible=false`.
+- `gold_set_cases`: all 52 cases remain `review_required=true`, `auto_accept_allowed=false`, `ready_for_evaluator=false`, and `ready_for_live_proof=false`.
+- `fallback_promotions`: empty. No fallback store can be used until source row, freshness, and selected-product coverage gates pass.
 
 ## Validation Summary
 
 | field | value |
 |---|---|
-| overall_status | contract_ready |
-| handoff_readiness | contract_ready_for_evidence_collection |
-| allowed_next_steps | source_evidence_collection |
-| blocked_next_steps | seed_db_writes, import_db_writes, runtime_matching, evaluator_live_proof, frontend_changes, deployment_changes |
+| overall_status | `partial_source_evidence_collected` |
+| handoff_readiness | `blocked_pending_rami_product_receipt_evidence` |
+| allowed_next_steps | `continue_source_resolution_evidence`, `collect_receipt_inputs` |
+| blocked_next_steps | `seed_db_writes`, `import_db_writes`, `runtime_matching`, `evaluator_live_proof`, `frontend_changes`, `deployment_changes` |
 
-The only allowed next step is a separate read-only source evidence collection slice. Seed DB writes, import DB writes, runtime matching, evaluator live proof, frontend changes, and deployment changes remain blocked.
-
-`overall_status` and `scope_status` only mean the contract scaffold is ready. Downstream seed/import/evaluator work must stay keyed to `validation_summary.handoff_readiness` and remain blocked until a later approved evidence slice explicitly changes the handoff state.
-
-## Future Evidence Collection Requirements
-
-A later slice may fill the pending fields only after approved read-only source inspection. It must resolve chain_code, external_store_id, source-row presence, freshness, selected-product row counts, barcode replacement evidence, receipt input evidence, fallback promotion evidence when triggered, and gold-set human review. Until then, this scaffold remains a contract only.
+The next backend work should continue read-only source evidence before any seed/import/evaluator implementation. The minimum remaining proof is Rami Levy external store/source-row resolution, selected product row coverage for both chains, replacement evidence for the 8 barcode placeholders where available, and 4 receipt inputs or explicitly labeled manual-demo lines.

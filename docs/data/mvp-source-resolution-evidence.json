@@ -1,57 +1,57 @@
 {
-  "artifact_version": "1.0",
-  "generated_at": "2026-06-09T03:00:40Z",
+  "artifact_version": "1.1",
+  "generated_at": "2026-06-09T18:42:33Z",
   "scope_ref": "docs/data/mvp-proof-scope.md",
   "source_plan_ref": "../../.omx/plans/backend-mvp-source-resolution-evidence-slice-20260609T020645Z.md",
-  "scope_status": "contract_ready",
+  "scope_status": "partial_source_evidence_collected",
   "source_candidates": [
     {
       "source_candidate_id": "source_kaggle_israeli_supermarkets",
       "source_kind": "kaggle",
       "source_name": "Kaggle Israeli supermarkets dataset",
-      "source_url_or_path": "external_source_candidate_not_inspected",
-      "inspection_status": "not_started",
-      "snapshot_date": null,
+      "source_url_or_path": "https://www.kaggle.com/datasets/erlichsefi/israeli-supermarkets-2024",
+      "inspection_status": "metadata_only",
+      "snapshot_date": "2026-06-09",
       "published_at": null,
       "freshness_days": null,
       "freshness_status": "unknown",
-      "notes": "Primary later inspection candidate for selected-chain files and freshness metadata."
+      "notes": "Linked by the OpenIsraeli daily-publish README. Direct unauthenticated HEAD inspection returned 404 in this environment, so no row freshness or coverage evidence was accepted."
     },
     {
       "source_candidate_id": "source_openisraeli_scrapers_reference",
-      "source_kind": "openisraeli_parser",
-      "source_name": "OpenIsraeliSupermarkets/israeli-supermarket-scrapers",
-      "source_url_or_path": "https://github.com/OpenIsraeliSupermarkets/israeli-supermarket-scrapers",
-      "inspection_status": "not_started",
-      "snapshot_date": null,
+      "source_kind": "openisraeli_scraper_reference",
+      "source_name": "OpenIsraeliSupermarkets/israeli-supermarket-scarpers",
+      "source_url_or_path": "https://github.com/OpenIsraeliSupermarkets/israeli-supermarket-scarpers/tree/3f596f333829342f3fdf439ea487f448c0accca4",
+      "inspection_status": "inspected",
+      "snapshot_date": "2026-06-09",
       "published_at": null,
       "freshness_days": null,
-      "freshness_status": "unknown",
-      "notes": "Later parser/reference candidate only; no repository inspection performed in this scaffold slice."
+      "freshness_status": "reference_only",
+      "notes": "Reference repo inspected at 3f596f333829342f3fdf439ea487f448c0accca4. It supports SHUFERSAL and RAMI_LEVY scrapers and exposes chain ids 7290027600007 and 7290058140886 plus source endpoint patterns."
     },
     {
       "source_candidate_id": "source_openisraeli_daily_publish_reference",
       "source_kind": "daily_publish_reference",
       "source_name": "OpenIsraeliSupermarkets/daily-publish-supermarket-data",
-      "source_url_or_path": "https://github.com/OpenIsraeliSupermarkets/daily-publish-supermarket-data",
-      "inspection_status": "not_started",
-      "snapshot_date": null,
+      "source_url_or_path": "https://github.com/OpenIsraeliSupermarkets/daily-publish-supermarket-data/tree/61598d2c92a50d47c4f160bd4ae0e3346d6ccb52",
+      "inspection_status": "inspected",
+      "snapshot_date": "2026-06-09",
       "published_at": null,
       "freshness_days": null,
-      "freshness_status": "unknown",
-      "notes": "Later freshness/publication-pattern reference only."
+      "freshness_status": "reference_only",
+      "notes": "Reference repo inspected at 61598d2c92a50d47c4f160bd4ae0e3346d6ccb52. It documents daily scraping, Kaggle publishing, and serving API patterns; no current MVP row proof was taken from it in this slice."
     },
     {
       "source_candidate_id": "source_official_price_portals",
       "source_kind": "official_portal",
       "source_name": "Official chain/government supermarket price portals",
-      "source_url_or_path": "external_source_candidate_not_inspected",
-      "inspection_status": "not_started",
-      "snapshot_date": null,
-      "published_at": null,
-      "freshness_days": null,
-      "freshness_status": "unknown",
-      "notes": "Fallback authority for store/source-row presence and selected-product rows when primary source data is stale or incomplete."
+      "source_url_or_path": "https://prices.shufersal.co.il/ ; https://url.publishedprices.co.il/login",
+      "inspection_status": "partially_inspected",
+      "snapshot_date": "2026-06-09",
+      "published_at": "Shufersal Stores7290027600007-000-20260609-020 LastUpdateDate=2026-06-09 LastUpdateTime=02:01:07; Rami Levy portal reachable but curl login/listing did not expose rows",
+      "freshness_days": 0,
+      "freshness_status": "partial",
+      "notes": "Official Shufersal Stores file confirmed the locked store row and fallback row. Rami Levy Cerberus endpoint was reachable, but source-row listing was not verified because public curl login attempts failed CSRF checks and FTP listing returned no rows."
     },
     {
       "source_candidate_id": "source_manual_receipt_inputs",
@@ -62,8 +62,8 @@
       "snapshot_date": null,
       "published_at": null,
       "freshness_days": null,
-      "freshness_status": "unknown",
-      "notes": "Receipt inputs are missing in this scaffold and must be provided in a later approved slice."
+      "freshness_status": "not_applicable",
+      "notes": "No real redacted receipts or manual-demo line fixtures were provided in this slice. Receipt inputs remain a hard blocker for OCR/evaluator/live proof."
     }
   ],
   "store_resolutions": [
@@ -74,26 +74,29 @@
       "candidate_store_name": "שופרסל אקספרס רמת גן - הרא\"ה 152",
       "candidate_address": "הרא\"ה 152",
       "candidate_city": "Ramat Gan",
-      "chain_code": null,
-      "chain_code_evidence_status": "pending",
-      "external_store_id": null,
-      "external_store_id_evidence_status": "pending",
-      "source_row_presence": "pending",
-      "source_candidate_id": null,
-      "source_row_ref": null,
-      "source_row_name": null,
-      "source_row_address": null,
-      "source_row_city": null,
-      "address_match_status": "pending",
-      "freshness_status": "unknown",
-      "freshness_days": null,
+      "chain_code": "7290027600007",
+      "chain_code_evidence_status": "source_resolved",
+      "external_store_id": "179",
+      "external_store_id_evidence_status": "source_resolved",
+      "source_row_presence": "confirmed",
+      "source_candidate_id": "source_official_price_portals",
+      "source_row_ref": "Stores7290027600007-000-20260609-020.gz#SubChainID=7&StoreID=179&BikoretNo=7",
+      "source_row_name": "שופרסל אקספרס הרוא\"ה רמת גן",
+      "source_row_address": "רח' הרוא\"ה 152",
+      "source_row_city": "8600",
+      "address_match_status": "confirmed_exact_after_quote_normalization",
+      "freshness_status": "current",
+      "freshness_days": 0,
       "selected_product_rows_found": null,
       "selected_product_rows_required": 24,
       "barcode_rows_found": null,
       "barcode_rows_required": 8,
       "usable_for_import": false,
       "promotion_blockers": [
-        "source_evidence_not_collected"
+        "selected_product_rows_not_collected",
+        "barcode_replacements_unresolved",
+        "receipt_inputs_missing",
+        "rami_levy_primary_store_unresolved"
       ]
     },
     {
@@ -103,17 +106,17 @@
       "candidate_store_name": "רמת החייל דבורה הנביאה 127",
       "candidate_address": "דבורה הנביאה 127",
       "candidate_city": "Tel Aviv-Yafo",
-      "chain_code": null,
-      "chain_code_evidence_status": "pending",
+      "chain_code": "7290058140886",
+      "chain_code_evidence_status": "reference_resolved",
       "external_store_id": null,
-      "external_store_id_evidence_status": "pending",
-      "source_row_presence": "pending",
-      "source_candidate_id": null,
+      "external_store_id_evidence_status": "blocked_by_source_access",
+      "source_row_presence": "not_confirmed",
+      "source_candidate_id": "source_official_price_portals",
       "source_row_ref": null,
       "source_row_name": null,
       "source_row_address": null,
       "source_row_city": null,
-      "address_match_status": "pending",
+      "address_match_status": "not_confirmed",
       "freshness_status": "unknown",
       "freshness_days": null,
       "selected_product_rows_found": null,
@@ -122,7 +125,11 @@
       "barcode_rows_required": 8,
       "usable_for_import": false,
       "promotion_blockers": [
-        "source_evidence_not_collected"
+        "rami_levy_cerberus_login_csrf_failed_under_curl",
+        "external_store_id_not_resolved",
+        "source_row_presence_not_confirmed",
+        "selected_product_rows_not_collected",
+        "receipt_inputs_missing"
       ]
     }
   ],
@@ -193,12 +200,12 @@
       "exact_identity_rows_found": 0,
       "usable_rows_found": 0,
       "missing_required_identity_fields": [
-        "chain_code",
-        "external_store_id",
-        "source_row_presence",
+        "external_store_id_for_rami_levy",
+        "source_row_presence_for_rami_levy",
         "source_item_code",
         "source_item_name",
-        "price_update_date"
+        "price_update_date",
+        "cross_chain_identity_evidence"
       ],
       "coverage_status": "pending"
     },
@@ -252,12 +259,12 @@
       "exact_identity_rows_found": 0,
       "usable_rows_found": 0,
       "missing_required_identity_fields": [
-        "chain_code",
-        "external_store_id",
-        "source_row_presence",
+        "external_store_id_for_rami_levy",
+        "source_row_presence_for_rami_levy",
         "source_item_code",
         "source_item_name",
-        "price_update_date"
+        "price_update_date",
+        "cross_chain_identity_evidence"
       ],
       "coverage_status": "pending"
     },
@@ -311,12 +318,12 @@
       "exact_identity_rows_found": 0,
       "usable_rows_found": 0,
       "missing_required_identity_fields": [
-        "chain_code",
-        "external_store_id",
-        "source_row_presence",
+        "external_store_id_for_rami_levy",
+        "source_row_presence_for_rami_levy",
         "source_item_code",
         "source_item_name",
-        "price_update_date"
+        "price_update_date",
+        "cross_chain_identity_evidence"
       ],
       "coverage_status": "pending"
     },
@@ -370,12 +377,12 @@
       "exact_identity_rows_found": 0,
       "usable_rows_found": 0,
       "missing_required_identity_fields": [
-        "chain_code",
-        "external_store_id",
-        "source_row_presence",
+        "external_store_id_for_rami_levy",
+        "source_row_presence_for_rami_levy",
         "source_item_code",
         "source_item_name",
-        "price_update_date"
+        "price_update_date",
+        "cross_chain_identity_evidence"
       ],
       "coverage_status": "pending"
     },
@@ -429,12 +436,12 @@
       "exact_identity_rows_found": 0,
       "usable_rows_found": 0,
       "missing_required_identity_fields": [
-        "chain_code",
-        "external_store_id",
-        "source_row_presence",
+        "external_store_id_for_rami_levy",
+        "source_row_presence_for_rami_levy",
         "source_item_code",
         "source_item_name",
-        "price_update_date"
+        "price_update_date",
+        "cross_chain_identity_evidence"
       ],
       "coverage_status": "pending"
     },
@@ -488,12 +495,12 @@
       "exact_identity_rows_found": 0,
       "usable_rows_found": 0,
       "missing_required_identity_fields": [
-        "chain_code",
-        "external_store_id",
-        "source_row_presence",
+        "external_store_id_for_rami_levy",
+        "source_row_presence_for_rami_levy",
         "source_item_code",
         "source_item_name",
-        "price_update_date"
+        "price_update_date",
+        "cross_chain_identity_evidence"
       ],
       "coverage_status": "pending"
     },
@@ -547,12 +554,12 @@
       "exact_identity_rows_found": 0,
       "usable_rows_found": 0,
       "missing_required_identity_fields": [
-        "chain_code",
-        "external_store_id",
-        "source_row_presence",
+        "external_store_id_for_rami_levy",
+        "source_row_presence_for_rami_levy",
         "source_item_code",
         "source_item_name",
-        "price_update_date"
+        "price_update_date",
+        "cross_chain_identity_evidence"
       ],
       "coverage_status": "pending"
     },
@@ -606,12 +613,12 @@
       "exact_identity_rows_found": 0,
       "usable_rows_found": 0,
       "missing_required_identity_fields": [
-        "chain_code",
-        "external_store_id",
-        "source_row_presence",
+        "external_store_id_for_rami_levy",
+        "source_row_presence_for_rami_levy",
         "source_item_code",
         "source_item_name",
-        "price_update_date"
+        "price_update_date",
+        "cross_chain_identity_evidence"
       ],
       "coverage_status": "pending"
     },
@@ -665,12 +672,12 @@
       "exact_identity_rows_found": 0,
       "usable_rows_found": 0,
       "missing_required_identity_fields": [
-        "chain_code",
-        "external_store_id",
-        "source_row_presence",
+        "external_store_id_for_rami_levy",
+        "source_row_presence_for_rami_levy",
         "source_item_code",
         "source_item_name",
-        "price_update_date"
+        "price_update_date",
+        "cross_chain_identity_evidence"
       ],
       "coverage_status": "pending"
     },
@@ -724,12 +731,12 @@
       "exact_identity_rows_found": 0,
       "usable_rows_found": 0,
       "missing_required_identity_fields": [
-        "chain_code",
-        "external_store_id",
-        "source_row_presence",
+        "external_store_id_for_rami_levy",
+        "source_row_presence_for_rami_levy",
         "source_item_code",
         "source_item_name",
-        "price_update_date"
+        "price_update_date",
+        "cross_chain_identity_evidence"
       ],
       "coverage_status": "pending"
     },
@@ -783,12 +790,12 @@
       "exact_identity_rows_found": 0,
       "usable_rows_found": 0,
       "missing_required_identity_fields": [
-        "chain_code",
-        "external_store_id",
-        "source_row_presence",
+        "external_store_id_for_rami_levy",
+        "source_row_presence_for_rami_levy",
         "source_item_code",
         "source_item_name",
-        "price_update_date"
+        "price_update_date",
+        "cross_chain_identity_evidence"
       ],
       "coverage_status": "pending"
     },
@@ -842,12 +849,12 @@
       "exact_identity_rows_found": 0,
       "usable_rows_found": 0,
       "missing_required_identity_fields": [
-        "chain_code",
-        "external_store_id",
-        "source_row_presence",
+        "external_store_id_for_rami_levy",
+        "source_row_presence_for_rami_levy",
         "source_item_code",
         "source_item_name",
-        "price_update_date"
+        "price_update_date",
+        "cross_chain_identity_evidence"
       ],
       "coverage_status": "pending"
     },
@@ -901,12 +908,12 @@
       "exact_identity_rows_found": 0,
       "usable_rows_found": 0,
       "missing_required_identity_fields": [
-        "chain_code",
-        "external_store_id",
-        "source_row_presence",
+        "external_store_id_for_rami_levy",
+        "source_row_presence_for_rami_levy",
         "source_item_code",
         "source_item_name",
-        "price_update_date"
+        "price_update_date",
+        "cross_chain_identity_evidence"
       ],
       "coverage_status": "pending"
     },
@@ -960,12 +967,12 @@
       "exact_identity_rows_found": 0,
       "usable_rows_found": 0,
       "missing_required_identity_fields": [
-        "chain_code",
-        "external_store_id",
-        "source_row_presence",
+        "external_store_id_for_rami_levy",
+        "source_row_presence_for_rami_levy",
         "source_item_code",
         "source_item_name",
-        "price_update_date"
+        "price_update_date",
+        "cross_chain_identity_evidence"
       ],
       "coverage_status": "pending"
     },
@@ -1019,12 +1026,12 @@
       "exact_identity_rows_found": 0,
       "usable_rows_found": 0,
       "missing_required_identity_fields": [
-        "chain_code",
-        "external_store_id",
-        "source_row_presence",
+        "external_store_id_for_rami_levy",
+        "source_row_presence_for_rami_levy",
         "source_item_code",
         "source_item_name",
-        "price_update_date"
+        "price_update_date",
+        "cross_chain_identity_evidence"
       ],
       "coverage_status": "pending"
     },
@@ -1078,12 +1085,12 @@
       "exact_identity_rows_found": 0,
       "usable_rows_found": 0,
       "missing_required_identity_fields": [
-        "chain_code",
-        "external_store_id",
-        "source_row_presence",
+        "external_store_id_for_rami_levy",
+        "source_row_presence_for_rami_levy",
         "source_item_code",
         "source_item_name",
-        "price_update_date"
+        "price_update_date",
+        "cross_chain_identity_evidence"
       ],
       "coverage_status": "pending"
     },
@@ -1137,12 +1144,12 @@
       "exact_identity_rows_found": 0,
       "usable_rows_found": 0,
       "missing_required_identity_fields": [
-        "chain_code",
-        "external_store_id",
-        "source_row_presence",
+        "external_store_id_for_rami_levy",
+        "source_row_presence_for_rami_levy",
         "source_item_code",
         "source_item_name",
-        "price_update_date"
+        "price_update_date",
+        "cross_chain_identity_evidence"
       ],
       "coverage_status": "pending"
     },
@@ -1196,12 +1203,12 @@
       "exact_identity_rows_found": 0,
       "usable_rows_found": 0,
       "missing_required_identity_fields": [
-        "chain_code",
-        "external_store_id",
-        "source_row_presence",
+        "external_store_id_for_rami_levy",
+        "source_row_presence_for_rami_levy",
         "source_item_code",
         "source_item_name",
-        "price_update_date"
+        "price_update_date",
+        "cross_chain_identity_evidence"
       ],
       "coverage_status": "pending"
     },
@@ -1255,12 +1262,12 @@
       "exact_identity_rows_found": 0,
       "usable_rows_found": 0,
       "missing_required_identity_fields": [
-        "chain_code",
-        "external_store_id",
-        "source_row_presence",
+        "external_store_id_for_rami_levy",
+        "source_row_presence_for_rami_levy",
         "source_item_code",
         "source_item_name",
-        "price_update_date"
+        "price_update_date",
+        "cross_chain_identity_evidence"
       ],
       "coverage_status": "pending"
     },
@@ -1314,12 +1321,12 @@
       "exact_identity_rows_found": 0,
       "usable_rows_found": 0,
       "missing_required_identity_fields": [
-        "chain_code",
-        "external_store_id",
-        "source_row_presence",
+        "external_store_id_for_rami_levy",
+        "source_row_presence_for_rami_levy",
         "source_item_code",
         "source_item_name",
-        "price_update_date"
+        "price_update_date",
+        "cross_chain_identity_evidence"
       ],
       "coverage_status": "pending"
     },
@@ -1373,12 +1380,12 @@
       "exact_identity_rows_found": 0,
       "usable_rows_found": 0,
       "missing_required_identity_fields": [
-        "chain_code",
-        "external_store_id",
-        "source_row_presence",
+        "external_store_id_for_rami_levy",
+        "source_row_presence_for_rami_levy",
         "source_item_code",
         "source_item_name",
-        "price_update_date"
+        "price_update_date",
+        "cross_chain_identity_evidence"
       ],
       "coverage_status": "pending"
     },
@@ -1432,12 +1439,12 @@
       "exact_identity_rows_found": 0,
       "usable_rows_found": 0,
       "missing_required_identity_fields": [
-        "chain_code",
-        "external_store_id",
-        "source_row_presence",
+        "external_store_id_for_rami_levy",
+        "source_row_presence_for_rami_levy",
         "source_item_code",
         "source_item_name",
-        "price_update_date"
+        "price_update_date",
+        "cross_chain_identity_evidence"
       ],
       "coverage_status": "pending"
     },
@@ -1491,12 +1498,12 @@
       "exact_identity_rows_found": 0,
       "usable_rows_found": 0,
       "missing_required_identity_fields": [
-        "chain_code",
-        "external_store_id",
-        "source_row_presence",
+        "external_store_id_for_rami_levy",
+        "source_row_presence_for_rami_levy",
         "source_item_code",
         "source_item_name",
-        "price_update_date"
+        "price_update_date",
+        "cross_chain_identity_evidence"
       ],
       "coverage_status": "pending"
     },
@@ -1550,12 +1557,12 @@
       "exact_identity_rows_found": 0,
       "usable_rows_found": 0,
       "missing_required_identity_fields": [
-        "chain_code",
-        "external_store_id",
-        "source_row_presence",
+        "external_store_id_for_rami_levy",
+        "source_row_presence_for_rami_levy",
         "source_item_code",
         "source_item_name",
-        "price_update_date"
+        "price_update_date",
+        "cross_chain_identity_evidence"
       ],
       "coverage_status": "pending"
     }
@@ -1575,7 +1582,7 @@
       "supporting_field_mismatches": [],
       "live_proof_allowed": false,
       "source_evidence_status": "proof_placeholder_valid_checksum",
-      "notes": "Proof-only valid-checksum placeholder retained for scaffold; not source evidence and not live-proof eligible."
+      "notes": "Proof-only valid-checksum placeholder retained. No selected-product source rows were collected in this slice, so replacement remains unresolved and not live-proof eligible."
     },
     {
       "case_id": "GC-B02",
@@ -1591,7 +1598,7 @@
       "supporting_field_mismatches": [],
       "live_proof_allowed": false,
       "source_evidence_status": "proof_placeholder_valid_checksum",
-      "notes": "Proof-only valid-checksum placeholder retained for scaffold; not source evidence and not live-proof eligible."
+      "notes": "Proof-only valid-checksum placeholder retained. No selected-product source rows were collected in this slice, so replacement remains unresolved and not live-proof eligible."
     },
     {
       "case_id": "GC-B03",
@@ -1607,7 +1614,7 @@
       "supporting_field_mismatches": [],
       "live_proof_allowed": false,
       "source_evidence_status": "proof_placeholder_valid_checksum",
-      "notes": "Proof-only valid-checksum placeholder retained for scaffold; not source evidence and not live-proof eligible."
+      "notes": "Proof-only valid-checksum placeholder retained. No selected-product source rows were collected in this slice, so replacement remains unresolved and not live-proof eligible."
     },
     {
       "case_id": "GC-B04",
@@ -1623,7 +1630,7 @@
       "supporting_field_mismatches": [],
       "live_proof_allowed": false,
       "source_evidence_status": "proof_placeholder_valid_checksum",
-      "notes": "Proof-only valid-checksum placeholder retained for scaffold; not source evidence and not live-proof eligible."
+      "notes": "Proof-only valid-checksum placeholder retained. No selected-product source rows were collected in this slice, so replacement remains unresolved and not live-proof eligible."
     },
     {
       "case_id": "GC-B05",
@@ -1639,7 +1646,7 @@
       "supporting_field_mismatches": [],
       "live_proof_allowed": false,
       "source_evidence_status": "proof_placeholder_valid_checksum",
-      "notes": "Proof-only valid-checksum placeholder retained for scaffold; not source evidence and not live-proof eligible."
+      "notes": "Proof-only valid-checksum placeholder retained. No selected-product source rows were collected in this slice, so replacement remains unresolved and not live-proof eligible."
     },
     {
       "case_id": "GC-B06",
@@ -1655,7 +1662,7 @@
       "supporting_field_mismatches": [],
       "live_proof_allowed": false,
       "source_evidence_status": "proof_placeholder_valid_checksum",
-      "notes": "Proof-only valid-checksum placeholder retained for scaffold; not source evidence and not live-proof eligible."
+      "notes": "Proof-only valid-checksum placeholder retained. No selected-product source rows were collected in this slice, so replacement remains unresolved and not live-proof eligible."
     },
     {
       "case_id": "GC-B07",
@@ -1671,7 +1678,7 @@
       "supporting_field_mismatches": [],
       "live_proof_allowed": false,
       "source_evidence_status": "proof_placeholder_valid_checksum",
-      "notes": "Proof-only valid-checksum placeholder retained for scaffold; not source evidence and not live-proof eligible."
+      "notes": "Proof-only valid-checksum placeholder retained. No selected-product source rows were collected in this slice, so replacement remains unresolved and not live-proof eligible."
     },
     {
       "case_id": "GC-B08",
@@ -1687,7 +1694,7 @@
       "supporting_field_mismatches": [],
       "live_proof_allowed": false,
       "source_evidence_status": "proof_placeholder_valid_checksum",
-      "notes": "Proof-only valid-checksum placeholder retained for scaffold; not source evidence and not live-proof eligible."
+      "notes": "Proof-only valid-checksum placeholder retained. No selected-product source rows were collected in this slice, so replacement remains unresolved and not live-proof eligible."
     }
   ],
   "receipt_inputs": [
@@ -1712,7 +1719,8 @@
       "blockers": [
         "receipt_input_missing",
         "privacy_redaction_not_verified",
-        "canonical_overlap_not_verified"
+        "canonical_overlap_not_verified",
+        "source_resolution_partial"
       ],
       "notes": "Real receipt preferred; manual lines allowed only for matching proof"
     },
@@ -1737,7 +1745,8 @@
       "blockers": [
         "receipt_input_missing",
         "privacy_redaction_not_verified",
-        "canonical_overlap_not_verified"
+        "canonical_overlap_not_verified",
+        "source_resolution_partial"
       ],
       "notes": "Strip payment, loyalty, and personal data"
     },
@@ -1762,7 +1771,8 @@
       "blockers": [
         "receipt_input_missing",
         "privacy_redaction_not_verified",
-        "canonical_overlap_not_verified"
+        "canonical_overlap_not_verified",
+        "source_resolution_partial"
       ],
       "notes": "Preserve Hebrew product names verbatim"
     },
@@ -1787,7 +1797,8 @@
       "blockers": [
         "receipt_input_missing",
         "privacy_redaction_not_verified",
-        "canonical_overlap_not_verified"
+        "canonical_overlap_not_verified",
+        "source_resolution_partial"
       ],
       "notes": "Manual/demo fixture lines do not satisfy OCR benchmark"
     }
@@ -1810,12 +1821,14 @@
       "evidence_refs": [
         "store:store_shufersal_express_ramat_gan_haraa_152",
         "canonical:cp_tnuva_milk_3pct_1l",
-        "receipt:receipt_shufersal_demo_01"
+        "receipt:receipt_shufersal_demo_01",
+        "docs/data/mvp-source-resolution-inspection-log.md"
       ],
       "blockers": [
         "source_evidence_not_collected",
         "human_review_pending",
-        "receipt_input_missing"
+        "receipt_input_missing",
+        "source_resolution_partial"
       ],
       "ready_for_evaluator": false,
       "ready_for_live_proof": false,
@@ -1838,12 +1851,14 @@
       "evidence_refs": [
         "store:store_rami_levy_ramat_hahayal_dvora_127",
         "canonical:cp_tnuva_milk_3pct_1l",
-        "receipt:receipt_rami_levy_demo_01"
+        "receipt:receipt_rami_levy_demo_01",
+        "docs/data/mvp-source-resolution-inspection-log.md"
       ],
       "blockers": [
         "source_evidence_not_collected",
         "human_review_pending",
-        "receipt_input_missing"
+        "receipt_input_missing",
+        "source_resolution_partial"
       ],
       "ready_for_evaluator": false,
       "ready_for_live_proof": false,
@@ -1866,12 +1881,14 @@
       "evidence_refs": [
         "store:store_shufersal_express_ramat_gan_haraa_152",
         "canonical:cp_tara_milk_3pct_1l",
-        "receipt:receipt_shufersal_demo_01"
+        "receipt:receipt_shufersal_demo_01",
+        "docs/data/mvp-source-resolution-inspection-log.md"
       ],
       "blockers": [
         "source_evidence_not_collected",
         "human_review_pending",
-        "receipt_input_missing"
+        "receipt_input_missing",
+        "source_resolution_partial"
       ],
       "ready_for_evaluator": false,
       "ready_for_live_proof": false,
@@ -1894,12 +1911,14 @@
       "evidence_refs": [
         "store:store_rami_levy_ramat_hahayal_dvora_127",
         "canonical:cp_tara_milk_3pct_1l",
-        "receipt:receipt_rami_levy_demo_01"
+        "receipt:receipt_rami_levy_demo_01",
+        "docs/data/mvp-source-resolution-inspection-log.md"
       ],
       "blockers": [
         "source_evidence_not_collected",
         "human_review_pending",
-        "receipt_input_missing"
+        "receipt_input_missing",
+        "source_resolution_partial"
       ],
       "ready_for_evaluator": false,
       "ready_for_live_proof": false,
@@ -1922,12 +1941,14 @@
       "evidence_refs": [
         "store:store_shufersal_express_ramat_gan_haraa_152",
         "canonical:cp_tnuva_cottage_5pct_250g",
-        "receipt:receipt_shufersal_demo_01"
+        "receipt:receipt_shufersal_demo_01",
+        "docs/data/mvp-source-resolution-inspection-log.md"
       ],
       "blockers": [
         "source_evidence_not_collected",
         "human_review_pending",
-        "receipt_input_missing"
+        "receipt_input_missing",
+        "source_resolution_partial"
       ],
       "ready_for_evaluator": false,
       "ready_for_live_proof": false,
@@ -1950,12 +1971,14 @@
       "evidence_refs": [
         "store:store_rami_levy_ramat_hahayal_dvora_127",
         "canonical:cp_tnuva_cottage_5pct_250g",
-        "receipt:receipt_rami_levy_demo_01"
+        "receipt:receipt_rami_levy_demo_01",
+        "docs/data/mvp-source-resolution-inspection-log.md"
       ],
       "blockers": [
         "source_evidence_not_collected",
         "human_review_pending",
-        "receipt_input_missing"
+        "receipt_input_missing",
+        "source_resolution_partial"
       ],
       "ready_for_evaluator": false,
       "ready_for_live_proof": false,
@@ -1978,12 +2001,14 @@
       "evidence_refs": [
         "store:store_shufersal_express_ramat_gan_haraa_152",
         "canonical:cp_tara_cottage_5pct_250g",
-        "receipt:receipt_shufersal_demo_02"
+        "receipt:receipt_shufersal_demo_02",
+        "docs/data/mvp-source-resolution-inspection-log.md"
       ],
       "blockers": [
         "source_evidence_not_collected",
         "human_review_pending",
-        "receipt_input_missing"
+        "receipt_input_missing",
+        "source_resolution_partial"
       ],
       "ready_for_evaluator": false,
       "ready_for_live_proof": false,
@@ -2006,13 +2031,15 @@
       "evidence_refs": [
         "store:store_rami_levy_ramat_hahayal_dvora_127",
         "canonical:cp_tara_cottage_5pct_250g",
-        "receipt:receipt_rami_levy_demo_02"
+        "receipt:receipt_rami_levy_demo_02",
+        "docs/data/mvp-source-resolution-inspection-log.md"
       ],
       "blockers": [
         "source_evidence_not_collected",
         "human_review_pending",
         "receipt_input_missing",
-        "manual_review_required"
+        "manual_review_required",
+        "source_resolution_partial"
       ],
       "ready_for_evaluator": false,
       "ready_for_live_proof": false,
@@ -2035,12 +2062,14 @@
       "evidence_refs": [
         "store:store_shufersal_express_ramat_gan_haraa_152",
         "canonical:cp_tnuva_white_cheese_5pct_250g",
-        "receipt:receipt_shufersal_demo_02"
+        "receipt:receipt_shufersal_demo_02",
+        "docs/data/mvp-source-resolution-inspection-log.md"
       ],
       "blockers": [
         "source_evidence_not_collected",
         "human_review_pending",
-        "receipt_input_missing"
+        "receipt_input_missing",
+        "source_resolution_partial"
       ],
       "ready_for_evaluator": false,
       "ready_for_live_proof": false,
@@ -2063,12 +2092,14 @@
       "evidence_refs": [
         "store:store_rami_levy_ramat_hahayal_dvora_127",
         "canonical:cp_tnuva_white_cheese_5pct_250g",
-        "receipt:receipt_rami_levy_demo_02"
+        "receipt:receipt_rami_levy_demo_02",
+        "docs/data/mvp-source-resolution-inspection-log.md"
       ],
       "blockers": [
         "source_evidence_not_collected",
         "human_review_pending",
-        "receipt_input_missing"
+        "receipt_input_missing",
+        "source_resolution_partial"
       ],
       "ready_for_evaluator": false,
       "ready_for_live_proof": false,
@@ -2091,12 +2122,14 @@
       "evidence_refs": [
         "store:store_shufersal_express_ramat_gan_haraa_152",
         "canonical:cp_tnuva_sour_cream_15pct_200ml",
-        "receipt:receipt_shufersal_demo_01"
+        "receipt:receipt_shufersal_demo_01",
+        "docs/data/mvp-source-resolution-inspection-log.md"
       ],
       "blockers": [
         "source_evidence_not_collected",
         "human_review_pending",
-        "receipt_input_missing"
+        "receipt_input_missing",
+        "source_resolution_partial"
       ],
       "ready_for_evaluator": false,
       "ready_for_live_proof": false,
@@ -2119,12 +2152,14 @@
       "evidence_refs": [
         "store:store_rami_levy_ramat_hahayal_dvora_127",
         "canonical:cp_tnuva_butter_200g",
-        "receipt:receipt_rami_levy_demo_01"
+        "receipt:receipt_rami_levy_demo_01",
+        "docs/data/mvp-source-resolution-inspection-log.md"
       ],
       "blockers": [
         "source_evidence_not_collected",
         "human_review_pending",
-        "receipt_input_missing"
+        "receipt_input_missing",
+        "source_resolution_partial"
       ],
       "ready_for_evaluator": false,
       "ready_for_live_proof": false,
@@ -2147,13 +2182,15 @@
       "evidence_refs": [
         "store:store_shufersal_express_ramat_gan_haraa_152",
         "canonical:cp_large_eggs_12",
-        "receipt:receipt_shufersal_demo_02"
+        "receipt:receipt_shufersal_demo_02",
+        "docs/data/mvp-source-resolution-inspection-log.md"
       ],
       "blockers": [
         "source_evidence_not_collected",
         "human_review_pending",
         "receipt_input_missing",
-        "manual_review_required"
+        "manual_review_required",
+        "source_resolution_partial"
       ],
       "ready_for_evaluator": false,
       "ready_for_live_proof": false,
@@ -2176,13 +2213,15 @@
       "evidence_refs": [
         "store:store_rami_levy_ramat_hahayal_dvora_127",
         "canonical:cp_large_eggs_12",
-        "receipt:receipt_rami_levy_demo_02"
+        "receipt:receipt_rami_levy_demo_02",
+        "docs/data/mvp-source-resolution-inspection-log.md"
       ],
       "blockers": [
         "source_evidence_not_collected",
         "human_review_pending",
         "receipt_input_missing",
-        "manual_review_required"
+        "manual_review_required",
+        "source_resolution_partial"
       ],
       "ready_for_evaluator": false,
       "ready_for_live_proof": false,
@@ -2205,12 +2244,14 @@
       "evidence_refs": [
         "store:store_shufersal_express_ramat_gan_haraa_152",
         "canonical:cp_angel_sliced_bread_750g",
-        "receipt:receipt_shufersal_demo_01"
+        "receipt:receipt_shufersal_demo_01",
+        "docs/data/mvp-source-resolution-inspection-log.md"
       ],
       "blockers": [
         "source_evidence_not_collected",
         "human_review_pending",
-        "receipt_input_missing"
+        "receipt_input_missing",
+        "source_resolution_partial"
       ],
       "ready_for_evaluator": false,
       "ready_for_live_proof": false,
@@ -2233,12 +2274,14 @@
       "evidence_refs": [
         "store:store_rami_levy_ramat_hahayal_dvora_127",
         "canonical:cp_osem_spaghetti_500g",
-        "receipt:receipt_rami_levy_demo_01"
+        "receipt:receipt_rami_levy_demo_01",
+        "docs/data/mvp-source-resolution-inspection-log.md"
       ],
       "blockers": [
         "source_evidence_not_collected",
         "human_review_pending",
-        "receipt_input_missing"
+        "receipt_input_missing",
+        "source_resolution_partial"
       ],
       "ready_for_evaluator": false,
       "ready_for_live_proof": false,
@@ -2261,12 +2304,14 @@
       "evidence_refs": [
         "store:store_shufersal_express_ramat_gan_haraa_152",
         "canonical:cp_sugat_rice_1kg",
-        "receipt:receipt_shufersal_demo_02"
+        "receipt:receipt_shufersal_demo_02",
+        "docs/data/mvp-source-resolution-inspection-log.md"
       ],
       "blockers": [
         "source_evidence_not_collected",
         "human_review_pending",
-        "receipt_input_missing"
+        "receipt_input_missing",
+        "source_resolution_partial"
       ],
       "ready_for_evaluator": false,
       "ready_for_live_proof": false,
@@ -2289,12 +2334,14 @@
       "evidence_refs": [
         "store:store_rami_levy_ramat_hahayal_dvora_127",
         "canonical:cp_sugat_sugar_1kg",
-        "receipt:receipt_rami_levy_demo_02"
+        "receipt:receipt_rami_levy_demo_02",
+        "docs/data/mvp-source-resolution-inspection-log.md"
       ],
       "blockers": [
         "source_evidence_not_collected",
         "human_review_pending",
-        "receipt_input_missing"
+        "receipt_input_missing",
+        "source_resolution_partial"
       ],
       "ready_for_evaluator": false,
       "ready_for_live_proof": false,
@@ -2317,12 +2364,14 @@
       "evidence_refs": [
         "store:store_shufersal_express_ramat_gan_haraa_152",
         "canonical:cp_flour_1kg",
-        "receipt:receipt_shufersal_demo_01"
+        "receipt:receipt_shufersal_demo_01",
+        "docs/data/mvp-source-resolution-inspection-log.md"
       ],
       "blockers": [
         "source_evidence_not_collected",
         "human_review_pending",
-        "receipt_input_missing"
+        "receipt_input_missing",
+        "source_resolution_partial"
       ],
       "ready_for_evaluator": false,
       "ready_for_live_proof": false,
@@ -2345,12 +2394,14 @@
       "evidence_refs": [
         "store:store_rami_levy_ramat_hahayal_dvora_127",
         "canonical:cp_canola_oil_1l",
-        "receipt:receipt_rami_levy_demo_01"
+        "receipt:receipt_rami_levy_demo_01",
+        "docs/data/mvp-source-resolution-inspection-log.md"
       ],
       "blockers": [
         "source_evidence_not_collected",
         "human_review_pending",
-        "receipt_input_missing"
+        "receipt_input_missing",
+        "source_resolution_partial"
       ],
       "ready_for_evaluator": false,
       "ready_for_live_proof": false,
@@ -2373,12 +2424,14 @@
       "evidence_refs": [
         "store:store_shufersal_express_ramat_gan_haraa_152",
         "canonical:cp_neviot_water_1_5l",
-        "receipt:receipt_shufersal_demo_02"
+        "receipt:receipt_shufersal_demo_02",
+        "docs/data/mvp-source-resolution-inspection-log.md"
       ],
       "blockers": [
         "source_evidence_not_collected",
         "human_review_pending",
-        "receipt_input_missing"
+        "receipt_input_missing",
+        "source_resolution_partial"
       ],
       "ready_for_evaluator": false,
       "ready_for_live_proof": false,
@@ -2401,12 +2454,14 @@
       "evidence_refs": [
         "store:store_rami_levy_ramat_hahayal_dvora_127",
         "canonical:cp_ein_gedi_water_1_5l",
-        "receipt:receipt_rami_levy_demo_02"
+        "receipt:receipt_rami_levy_demo_02",
+        "docs/data/mvp-source-resolution-inspection-log.md"
       ],
       "blockers": [
         "source_evidence_not_collected",
         "human_review_pending",
-        "receipt_input_missing"
+        "receipt_input_missing",
+        "source_resolution_partial"
       ],
       "ready_for_evaluator": false,
       "ready_for_live_proof": false,
@@ -2429,12 +2484,14 @@
       "evidence_refs": [
         "store:store_shufersal_express_ramat_gan_haraa_152",
         "canonical:cp_coca_cola_1_5l",
-        "receipt:receipt_shufersal_demo_01"
+        "receipt:receipt_shufersal_demo_01",
+        "docs/data/mvp-source-resolution-inspection-log.md"
       ],
       "blockers": [
         "source_evidence_not_collected",
         "human_review_pending",
-        "receipt_input_missing"
+        "receipt_input_missing",
+        "source_resolution_partial"
       ],
       "ready_for_evaluator": false,
       "ready_for_live_proof": false,
@@ -2457,12 +2514,14 @@
       "evidence_refs": [
         "store:store_rami_levy_ramat_hahayal_dvora_127",
         "canonical:cp_prigat_orange_1l",
-        "receipt:receipt_rami_levy_demo_01"
+        "receipt:receipt_rami_levy_demo_01",
+        "docs/data/mvp-source-resolution-inspection-log.md"
       ],
       "blockers": [
         "source_evidence_not_collected",
         "human_review_pending",
-        "receipt_input_missing"
+        "receipt_input_missing",
+        "source_resolution_partial"
       ],
       "ready_for_evaluator": false,
       "ready_for_live_proof": false,
@@ -2485,12 +2544,14 @@
       "evidence_refs": [
         "store:store_shufersal_express_ramat_gan_haraa_152",
         "canonical:cp_starkist_tuna_oil_160g",
-        "receipt:receipt_shufersal_demo_02"
+        "receipt:receipt_shufersal_demo_02",
+        "docs/data/mvp-source-resolution-inspection-log.md"
       ],
       "blockers": [
         "source_evidence_not_collected",
         "human_review_pending",
-        "receipt_input_missing"
+        "receipt_input_missing",
+        "source_resolution_partial"
       ],
       "ready_for_evaluator": false,
       "ready_for_live_proof": false,
@@ -2513,12 +2574,14 @@
       "evidence_refs": [
         "store:store_rami_levy_ramat_hahayal_dvora_127",
         "canonical:cp_hashachar_spread_500g",
-        "receipt:receipt_rami_levy_demo_02"
+        "receipt:receipt_rami_levy_demo_02",
+        "docs/data/mvp-source-resolution-inspection-log.md"
       ],
       "blockers": [
         "source_evidence_not_collected",
         "human_review_pending",
-        "receipt_input_missing"
+        "receipt_input_missing",
+        "source_resolution_partial"
       ],
       "ready_for_evaluator": false,
       "ready_for_live_proof": false,
@@ -2541,12 +2604,14 @@
       "evidence_refs": [
         "store:store_shufersal_express_ramat_gan_haraa_152",
         "canonical:cp_elite_turkish_coffee_100g",
-        "receipt:receipt_shufersal_demo_01"
+        "receipt:receipt_shufersal_demo_01",
+        "docs/data/mvp-source-resolution-inspection-log.md"
       ],
       "blockers": [
         "source_evidence_not_collected",
         "human_review_pending",
-        "receipt_input_missing"
+        "receipt_input_missing",
+        "source_resolution_partial"
       ],
       "ready_for_evaluator": false,
       "ready_for_live_proof": false,
@@ -2569,12 +2634,14 @@
       "evidence_refs": [
         "store:store_rami_levy_ramat_hahayal_dvora_127",
         "canonical:cp_osem_bamba_80g",
-        "receipt:receipt_rami_levy_demo_01"
+        "receipt:receipt_rami_levy_demo_01",
+        "docs/data/mvp-source-resolution-inspection-log.md"
       ],
       "blockers": [
         "source_evidence_not_collected",
         "human_review_pending",
-        "receipt_input_missing"
+        "receipt_input_missing",
+        "source_resolution_partial"
       ],
       "ready_for_evaluator": false,
       "ready_for_live_proof": false,
@@ -2597,12 +2664,14 @@
       "evidence_refs": [
         "store:store_shufersal_express_ramat_gan_haraa_152",
         "canonical:cp_sano_dish_soap_1l",
-        "receipt:receipt_shufersal_demo_02"
+        "receipt:receipt_shufersal_demo_02",
+        "docs/data/mvp-source-resolution-inspection-log.md"
       ],
       "blockers": [
         "source_evidence_not_collected",
         "human_review_pending",
-        "receipt_input_missing"
+        "receipt_input_missing",
+        "source_resolution_partial"
       ],
       "ready_for_evaluator": false,
       "ready_for_live_proof": false,
@@ -2625,12 +2694,14 @@
       "evidence_refs": [
         "store:store_rami_levy_ramat_hahayal_dvora_127",
         "canonical:cp_lily_toilet_paper_32",
-        "receipt:receipt_rami_levy_demo_02"
+        "receipt:receipt_rami_levy_demo_02",
+        "docs/data/mvp-source-resolution-inspection-log.md"
       ],
       "blockers": [
         "source_evidence_not_collected",
         "human_review_pending",
-        "receipt_input_missing"
+        "receipt_input_missing",
+        "source_resolution_partial"
       ],
       "ready_for_evaluator": false,
       "ready_for_live_proof": false,
@@ -2654,12 +2725,14 @@
         "store:store_shufersal_express_ramat_gan_haraa_152",
         "canonical:cp_tnuva_milk_3pct_1l",
         "barcode_replacement:GC-B01",
-        "comparison_store:store_rami_levy_ramat_hahayal_dvora_127"
+        "comparison_store:store_rami_levy_ramat_hahayal_dvora_127",
+        "docs/data/mvp-source-resolution-inspection-log.md"
       ],
       "blockers": [
         "source_evidence_not_collected",
         "human_review_pending",
-        "proof_barcode_placeholder_not_source_evidence"
+        "proof_barcode_placeholder_not_source_evidence",
+        "source_resolution_partial"
       ],
       "ready_for_evaluator": false,
       "ready_for_live_proof": false,
@@ -2683,12 +2756,14 @@
         "store:store_shufersal_express_ramat_gan_haraa_152",
         "canonical:cp_tnuva_cottage_5pct_250g",
         "barcode_replacement:GC-B02",
-        "comparison_store:store_rami_levy_ramat_hahayal_dvora_127"
+        "comparison_store:store_rami_levy_ramat_hahayal_dvora_127",
+        "docs/data/mvp-source-resolution-inspection-log.md"
       ],
       "blockers": [
         "source_evidence_not_collected",
         "human_review_pending",
-        "proof_barcode_placeholder_not_source_evidence"
+        "proof_barcode_placeholder_not_source_evidence",
+        "source_resolution_partial"
       ],
       "ready_for_evaluator": false,
       "ready_for_live_proof": false,
@@ -2712,12 +2787,14 @@
         "store:store_shufersal_express_ramat_gan_haraa_152",
         "canonical:cp_osem_spaghetti_500g",
         "barcode_replacement:GC-B03",
-        "comparison_store:store_rami_levy_ramat_hahayal_dvora_127"
+        "comparison_store:store_rami_levy_ramat_hahayal_dvora_127",
+        "docs/data/mvp-source-resolution-inspection-log.md"
       ],
       "blockers": [
         "source_evidence_not_collected",
         "human_review_pending",
-        "proof_barcode_placeholder_not_source_evidence"
+        "proof_barcode_placeholder_not_source_evidence",
+        "source_resolution_partial"
       ],
       "ready_for_evaluator": false,
       "ready_for_live_proof": false,
@@ -2741,12 +2818,14 @@
         "store:store_shufersal_express_ramat_gan_haraa_152",
         "canonical:cp_sugat_rice_1kg",
         "barcode_replacement:GC-B04",
-        "comparison_store:store_rami_levy_ramat_hahayal_dvora_127"
+        "comparison_store:store_rami_levy_ramat_hahayal_dvora_127",
+        "docs/data/mvp-source-resolution-inspection-log.md"
       ],
       "blockers": [
         "source_evidence_not_collected",
         "human_review_pending",
-        "proof_barcode_placeholder_not_source_evidence"
+        "proof_barcode_placeholder_not_source_evidence",
+        "source_resolution_partial"
       ],
       "ready_for_evaluator": false,
       "ready_for_live_proof": false,
@@ -2770,12 +2849,14 @@
         "store:store_shufersal_express_ramat_gan_haraa_152",
         "canonical:cp_coca_cola_1_5l",
         "barcode_replacement:GC-B05",
-        "comparison_store:store_rami_levy_ramat_hahayal_dvora_127"
+        "comparison_store:store_rami_levy_ramat_hahayal_dvora_127",
+        "docs/data/mvp-source-resolution-inspection-log.md"
       ],
       "blockers": [
         "source_evidence_not_collected",
         "human_review_pending",
-        "proof_barcode_placeholder_not_source_evidence"
+        "proof_barcode_placeholder_not_source_evidence",
+        "source_resolution_partial"
       ],
       "ready_for_evaluator": false,
       "ready_for_live_proof": false,
@@ -2799,12 +2880,14 @@
         "store:store_shufersal_express_ramat_gan_haraa_152",
         "canonical:cp_starkist_tuna_oil_160g",
         "barcode_replacement:GC-B06",
-        "comparison_store:store_rami_levy_ramat_hahayal_dvora_127"
+        "comparison_store:store_rami_levy_ramat_hahayal_dvora_127",
+        "docs/data/mvp-source-resolution-inspection-log.md"
       ],
       "blockers": [
         "source_evidence_not_collected",
         "human_review_pending",
-        "proof_barcode_placeholder_not_source_evidence"
+        "proof_barcode_placeholder_not_source_evidence",
+        "source_resolution_partial"
       ],
       "ready_for_evaluator": false,
       "ready_for_live_proof": false,
@@ -2828,12 +2911,14 @@
         "store:store_shufersal_express_ramat_gan_haraa_152",
         "canonical:cp_elite_turkish_coffee_100g",
         "barcode_replacement:GC-B07",
-        "comparison_store:store_rami_levy_ramat_hahayal_dvora_127"
+        "comparison_store:store_rami_levy_ramat_hahayal_dvora_127",
+        "docs/data/mvp-source-resolution-inspection-log.md"
       ],
       "blockers": [
         "source_evidence_not_collected",
         "human_review_pending",
-        "proof_barcode_placeholder_not_source_evidence"
+        "proof_barcode_placeholder_not_source_evidence",
+        "source_resolution_partial"
       ],
       "ready_for_evaluator": false,
       "ready_for_live_proof": false,
@@ -2857,12 +2942,14 @@
         "store:store_shufersal_express_ramat_gan_haraa_152",
         "canonical:cp_osem_bamba_80g",
         "barcode_replacement:GC-B08",
-        "comparison_store:store_rami_levy_ramat_hahayal_dvora_127"
+        "comparison_store:store_rami_levy_ramat_hahayal_dvora_127",
+        "docs/data/mvp-source-resolution-inspection-log.md"
       ],
       "blockers": [
         "source_evidence_not_collected",
         "human_review_pending",
-        "proof_barcode_placeholder_not_source_evidence"
+        "proof_barcode_placeholder_not_source_evidence",
+        "source_resolution_partial"
       ],
       "ready_for_evaluator": false,
       "ready_for_live_proof": false,
@@ -2885,11 +2972,13 @@
       "evidence_refs": [
         "store:store_shufersal_express_ramat_gan_haraa_152",
         "canonical:cp_tnuva_milk_3pct_1l",
-        "comparison_store:store_rami_levy_ramat_hahayal_dvora_127"
+        "comparison_store:store_rami_levy_ramat_hahayal_dvora_127",
+        "docs/data/mvp-source-resolution-inspection-log.md"
       ],
       "blockers": [
         "source_evidence_not_collected",
-        "human_review_pending"
+        "human_review_pending",
+        "source_resolution_partial"
       ],
       "ready_for_evaluator": false,
       "ready_for_live_proof": false,
@@ -2912,11 +3001,13 @@
       "evidence_refs": [
         "store:store_shufersal_express_ramat_gan_haraa_152",
         "canonical:cp_tnuva_cottage_5pct_250g",
-        "comparison_store:store_rami_levy_ramat_hahayal_dvora_127"
+        "comparison_store:store_rami_levy_ramat_hahayal_dvora_127",
+        "docs/data/mvp-source-resolution-inspection-log.md"
       ],
       "blockers": [
         "source_evidence_not_collected",
-        "human_review_pending"
+        "human_review_pending",
+        "source_resolution_partial"
       ],
       "ready_for_evaluator": false,
       "ready_for_live_proof": false,
@@ -2939,11 +3030,13 @@
       "evidence_refs": [
         "store:store_shufersal_express_ramat_gan_haraa_152",
         "canonical:cp_tara_milk_3pct_1l",
-        "comparison_store:store_rami_levy_ramat_hahayal_dvora_127"
+        "comparison_store:store_rami_levy_ramat_hahayal_dvora_127",
+        "docs/data/mvp-source-resolution-inspection-log.md"
       ],
       "blockers": [
         "source_evidence_not_collected",
-        "human_review_pending"
+        "human_review_pending",
+        "source_resolution_partial"
       ],
       "ready_for_evaluator": false,
       "ready_for_live_proof": false,
@@ -2966,11 +3059,13 @@
       "evidence_refs": [
         "store:store_shufersal_express_ramat_gan_haraa_152",
         "canonical:cp_tara_cottage_5pct_250g",
-        "comparison_store:store_rami_levy_ramat_hahayal_dvora_127"
+        "comparison_store:store_rami_levy_ramat_hahayal_dvora_127",
+        "docs/data/mvp-source-resolution-inspection-log.md"
       ],
       "blockers": [
         "source_evidence_not_collected",
-        "human_review_pending"
+        "human_review_pending",
+        "source_resolution_partial"
       ],
       "ready_for_evaluator": false,
       "ready_for_live_proof": false,
@@ -2993,11 +3088,13 @@
       "evidence_refs": [
         "store:store_shufersal_express_ramat_gan_haraa_152",
         "canonical:cp_tnuva_cottage_5pct_250g",
-        "comparison_store:store_rami_levy_ramat_hahayal_dvora_127"
+        "comparison_store:store_rami_levy_ramat_hahayal_dvora_127",
+        "docs/data/mvp-source-resolution-inspection-log.md"
       ],
       "blockers": [
         "source_evidence_not_collected",
-        "human_review_pending"
+        "human_review_pending",
+        "source_resolution_partial"
       ],
       "ready_for_evaluator": false,
       "ready_for_live_proof": false,
@@ -3020,11 +3117,13 @@
       "evidence_refs": [
         "store:store_shufersal_express_ramat_gan_haraa_152",
         "canonical:cp_neviot_water_1_5l",
-        "comparison_store:store_rami_levy_ramat_hahayal_dvora_127"
+        "comparison_store:store_rami_levy_ramat_hahayal_dvora_127",
+        "docs/data/mvp-source-resolution-inspection-log.md"
       ],
       "blockers": [
         "source_evidence_not_collected",
-        "human_review_pending"
+        "human_review_pending",
+        "source_resolution_partial"
       ],
       "ready_for_evaluator": false,
       "ready_for_live_proof": false,
@@ -3047,11 +3146,13 @@
       "evidence_refs": [
         "store:store_shufersal_express_ramat_gan_haraa_152",
         "canonical:cp_coca_cola_1_5l",
-        "comparison_store:store_rami_levy_ramat_hahayal_dvora_127"
+        "comparison_store:store_rami_levy_ramat_hahayal_dvora_127",
+        "docs/data/mvp-source-resolution-inspection-log.md"
       ],
       "blockers": [
         "source_evidence_not_collected",
-        "human_review_pending"
+        "human_review_pending",
+        "source_resolution_partial"
       ],
       "ready_for_evaluator": false,
       "ready_for_live_proof": false,
@@ -3074,11 +3175,13 @@
       "evidence_refs": [
         "store:store_shufersal_express_ramat_gan_haraa_152",
         "canonical:cp_starkist_tuna_oil_160g",
-        "comparison_store:store_rami_levy_ramat_hahayal_dvora_127"
+        "comparison_store:store_rami_levy_ramat_hahayal_dvora_127",
+        "docs/data/mvp-source-resolution-inspection-log.md"
       ],
       "blockers": [
         "source_evidence_not_collected",
-        "human_review_pending"
+        "human_review_pending",
+        "source_resolution_partial"
       ],
       "ready_for_evaluator": false,
       "ready_for_live_proof": false,
@@ -3101,12 +3204,14 @@
       "evidence_refs": [
         "store:store_shufersal_express_ramat_gan_haraa_152",
         "canonical:cp_tnuva_milk_3pct_1l",
-        "receipt:receipt_shufersal_demo_02"
+        "receipt:receipt_shufersal_demo_02",
+        "docs/data/mvp-source-resolution-inspection-log.md"
       ],
       "blockers": [
         "source_evidence_not_collected",
         "human_review_pending",
-        "receipt_input_missing"
+        "receipt_input_missing",
+        "source_resolution_partial"
       ],
       "ready_for_evaluator": false,
       "ready_for_live_proof": false,
@@ -3128,12 +3233,14 @@
       "auto_accept_allowed": false,
       "evidence_refs": [
         "store:store_rami_levy_ramat_hahayal_dvora_127",
-        "receipt:receipt_rami_levy_demo_02"
+        "receipt:receipt_rami_levy_demo_02",
+        "docs/data/mvp-source-resolution-inspection-log.md"
       ],
       "blockers": [
         "source_evidence_not_collected",
         "human_review_pending",
-        "receipt_input_missing"
+        "receipt_input_missing",
+        "source_resolution_partial"
       ],
       "ready_for_evaluator": false,
       "ready_for_live_proof": false,
@@ -3156,11 +3263,13 @@
       "evidence_refs": [
         "store:store_shufersal_express_ramat_gan_haraa_152",
         "canonical:cp_prigat_orange_1l",
-        "comparison_store:store_rami_levy_ramat_hahayal_dvora_127"
+        "comparison_store:store_rami_levy_ramat_hahayal_dvora_127",
+        "docs/data/mvp-source-resolution-inspection-log.md"
       ],
       "blockers": [
         "source_evidence_not_collected",
-        "human_review_pending"
+        "human_review_pending",
+        "source_resolution_partial"
       ],
       "ready_for_evaluator": false,
       "ready_for_live_proof": false,
@@ -3183,11 +3292,13 @@
       "evidence_refs": [
         "store:store_shufersal_express_ramat_gan_haraa_152",
         "canonical:cp_lily_toilet_paper_32",
-        "comparison_store:store_rami_levy_ramat_hahayal_dvora_127"
+        "comparison_store:store_rami_levy_ramat_hahayal_dvora_127",
+        "docs/data/mvp-source-resolution-inspection-log.md"
       ],
       "blockers": [
         "source_evidence_not_collected",
-        "human_review_pending"
+        "human_review_pending",
+        "source_resolution_partial"
       ],
       "ready_for_evaluator": false,
       "ready_for_live_proof": false,
@@ -3210,12 +3321,14 @@
       "evidence_refs": [
         "store:store_shufersal_express_ramat_gan_haraa_152",
         "canonical:cp_flour_1kg",
-        "comparison_store:store_rami_levy_ramat_hahayal_dvora_127"
+        "comparison_store:store_rami_levy_ramat_hahayal_dvora_127",
+        "docs/data/mvp-source-resolution-inspection-log.md"
       ],
       "blockers": [
         "source_evidence_not_collected",
         "human_review_pending",
-        "manual_review_required"
+        "manual_review_required",
+        "source_resolution_partial"
       ],
       "ready_for_evaluator": false,
       "ready_for_live_proof": false,
@@ -3238,12 +3351,14 @@
       "evidence_refs": [
         "store:store_shufersal_express_ramat_gan_haraa_152",
         "canonical:cp_canola_oil_1l",
-        "comparison_store:store_rami_levy_ramat_hahayal_dvora_127"
+        "comparison_store:store_rami_levy_ramat_hahayal_dvora_127",
+        "docs/data/mvp-source-resolution-inspection-log.md"
       ],
       "blockers": [
         "source_evidence_not_collected",
         "human_review_pending",
-        "manual_review_required"
+        "manual_review_required",
+        "source_resolution_partial"
       ],
       "ready_for_evaluator": false,
       "ready_for_live_proof": false,
@@ -3252,10 +3367,11 @@
   ],
   "fallback_promotions": [],
   "validation_summary": {
-    "overall_status": "contract_ready",
-    "handoff_readiness": "contract_ready_for_evidence_collection",
+    "overall_status": "partial_source_evidence_collected",
+    "handoff_readiness": "blocked_pending_rami_product_receipt_evidence",
     "allowed_next_steps": [
-      "source_evidence_collection"
+      "continue_source_resolution_evidence",
+      "collect_receipt_inputs"
     ],
     "blocked_next_steps": [
       "seed_db_writes",
@@ -3270,181 +3386,220 @@
         "gate_name": "source_candidates_declared",
         "gate_status": "pass",
         "evidence_refs": [
-          "docs/data/mvp-source-resolution-evidence.json"
+          "docs/data/mvp-source-resolution-evidence.json",
+          "docs/data/mvp-source-resolution-inspection-log.md"
         ],
         "blockers": [],
-        "notes": "Scaffold contract field is present."
+        "notes": "Five source candidates remain declared; inspected/reference status is now recorded per candidate."
       },
       {
         "gate_name": "primary_store_contracts_present",
         "gate_status": "pass",
         "evidence_refs": [
-          "docs/data/mvp-source-resolution-evidence.json"
+          "docs/data/mvp-source-resolution-evidence.json",
+          "docs/data/mvp-source-resolution-inspection-log.md"
         ],
         "blockers": [],
-        "notes": "Scaffold contract field is present."
+        "notes": "Both primary proof-store contracts remain present. Shufersal now has a source row; Rami Levy remains unresolved."
       },
       {
         "gate_name": "fallback_registry_present",
         "gate_status": "pass",
         "evidence_refs": [
-          "docs/data/mvp-source-resolution-evidence.json"
+          "docs/data/mvp-source-resolution-evidence.json",
+          "docs/data/mvp-source-resolution-inspection-log.md"
         ],
         "blockers": [],
-        "notes": "Scaffold contract field is present."
+        "notes": "Fallback registry remains present. Shufersal Hayarden 90 was observed as StoreID 32 but remains fallback-only."
       },
       {
         "gate_name": "selected_product_contracts_present",
         "gate_status": "pass",
         "evidence_refs": [
-          "docs/data/mvp-source-resolution-evidence.json"
+          "docs/data/mvp-source-resolution-evidence.json",
+          "docs/data/mvp-source-resolution-inspection-log.md"
         ],
         "blockers": [],
-        "notes": "Scaffold contract field is present."
+        "notes": "The 24 canonical product coverage slots remain present; no product-row source evidence was collected."
       },
       {
         "gate_name": "barcode_placeholder_contracts_present",
         "gate_status": "pass",
         "evidence_refs": [
-          "docs/data/mvp-source-resolution-evidence.json"
+          "docs/data/mvp-source-resolution-evidence.json",
+          "docs/data/mvp-source-resolution-inspection-log.md"
         ],
         "blockers": [],
-        "notes": "Scaffold contract field is present."
+        "notes": "The 8 proof-only barcode placeholder slots remain present and blocked from live proof."
       },
       {
         "gate_name": "receipt_input_contracts_present",
         "gate_status": "pass",
         "evidence_refs": [
-          "docs/data/mvp-source-resolution-evidence.json"
+          "docs/data/mvp-source-resolution-evidence.json",
+          "docs/data/mvp-source-resolution-inspection-log.md"
         ],
         "blockers": [],
-        "notes": "Scaffold contract field is present."
+        "notes": "The 4 receipt input placeholders remain present and missing."
       },
       {
         "gate_name": "gold_case_ledger_present",
         "gate_status": "pass",
         "evidence_refs": [
-          "docs/data/mvp-source-resolution-evidence.json"
+          "docs/data/mvp-source-resolution-evidence.json",
+          "docs/data/mvp-source-resolution-inspection-log.md"
         ],
         "blockers": [],
-        "notes": "Scaffold contract field is present."
+        "notes": "The 52-case gold ledger remains present and blocked from evaluator/live proof."
       },
       {
         "gate_name": "fallback_promotions_array_present",
         "gate_status": "pass",
         "evidence_refs": [
-          "docs/data/mvp-source-resolution-evidence.json"
+          "docs/data/mvp-source-resolution-evidence.json",
+          "docs/data/mvp-source-resolution-inspection-log.md"
         ],
         "blockers": [],
-        "notes": "Scaffold contract field is present."
+        "notes": "No fallback promotion was created; the array remains empty."
       },
       {
         "gate_name": "db_independence",
         "gate_status": "pass",
         "evidence_refs": [
-          "docs/data/mvp-source-resolution-evidence.json"
+          "docs/data/mvp-source-resolution-evidence.json",
+          "docs/data/mvp-source-resolution-inspection-log.md"
         ],
         "blockers": [],
-        "notes": "Scaffold contract field is present."
+        "notes": "All source inspection was read-only and outside the repo DB/runtime; no seed/import/write work was performed."
       },
       {
         "gate_name": "scope_exclusions_preserved",
         "gate_status": "pass",
         "evidence_refs": [
-          "docs/data/mvp-source-resolution-evidence.json"
+          "docs/data/mvp-source-resolution-evidence.json",
+          "docs/data/mvp-source-resolution-inspection-log.md"
         ],
         "blockers": [],
-        "notes": "Scaffold contract field is present."
+        "notes": "Scraping/import/OCR/runtime matching/API/frontend/DB/Railway work remains excluded."
       },
       {
         "gate_name": "chain_code_resolution",
-        "gate_status": "pending_not_collected",
-        "evidence_refs": [],
-        "blockers": [
-          "source_evidence_not_collected"
+        "gate_status": "partial",
+        "evidence_refs": [
+          "docs/data/mvp-source-resolution-inspection-log.md"
         ],
-        "notes": "Future evidence gate; intentionally pending in this contract-only scaffold."
+        "blockers": [
+          "rami_levy_chain_code_reference_only"
+        ],
+        "notes": "Shufersal chain_code was source-resolved; Rami Levy chain_code was reference-resolved from OpenIsraeli scraper code but not current source-row verified."
       },
       {
         "gate_name": "external_store_id_resolution",
-        "gate_status": "pending_not_collected",
-        "evidence_refs": [],
-        "blockers": [
-          "source_evidence_not_collected"
+        "gate_status": "partial",
+        "evidence_refs": [
+          "docs/data/mvp-source-resolution-inspection-log.md"
         ],
-        "notes": "Future evidence gate; intentionally pending in this contract-only scaffold."
+        "blockers": [
+          "rami_levy_external_store_id_not_resolved"
+        ],
+        "notes": "Shufersal external_store_id StoreID=179 was resolved; Rami Levy external_store_id remains unresolved."
       },
       {
         "gate_name": "source_row_presence",
-        "gate_status": "pending_not_collected",
-        "evidence_refs": [],
-        "blockers": [
-          "source_evidence_not_collected"
+        "gate_status": "partial",
+        "evidence_refs": [
+          "docs/data/mvp-source-resolution-inspection-log.md"
         ],
-        "notes": "Future evidence gate; intentionally pending in this contract-only scaffold."
+        "blockers": [
+          "rami_levy_source_row_presence_not_confirmed"
+        ],
+        "notes": "Shufersal locked store row was confirmed in the current official Stores file; Rami Levy row presence remains unconfirmed."
       },
       {
         "gate_name": "freshness",
-        "gate_status": "pending_not_collected",
-        "evidence_refs": [],
-        "blockers": [
-          "source_evidence_not_collected"
+        "gate_status": "partial",
+        "evidence_refs": [
+          "docs/data/mvp-source-resolution-inspection-log.md"
         ],
-        "notes": "Future evidence gate; intentionally pending in this contract-only scaffold."
+        "blockers": [
+          "rami_levy_freshness_unknown",
+          "kaggle_freshness_unknown"
+        ],
+        "notes": "Shufersal Stores file is current for the 2026-06-09 snapshot; Rami Levy and Kaggle freshness were not accepted."
       },
       {
         "gate_name": "selected_product_coverage",
         "gate_status": "pending_not_collected",
-        "evidence_refs": [],
-        "blockers": [
-          "source_evidence_not_collected"
+        "evidence_refs": [
+          "docs/data/mvp-source-resolution-inspection-log.md"
         ],
-        "notes": "Future evidence gate; intentionally pending in this contract-only scaffold."
+        "blockers": [
+          "selected_product_rows_not_collected"
+        ],
+        "notes": "No PriceFull/product rows were collected; selected-product coverage remains pending."
       },
       {
         "gate_name": "barcode_replacement",
         "gate_status": "pending_not_collected",
-        "evidence_refs": [],
-        "blockers": [
-          "source_evidence_not_collected"
+        "evidence_refs": [
+          "docs/data/mvp-source-resolution-inspection-log.md"
         ],
-        "notes": "Future evidence gate; intentionally pending in this contract-only scaffold."
+        "blockers": [
+          "selected_product_rows_not_collected",
+          "barcode_replacements_unresolved"
+        ],
+        "notes": "Barcode replacements require source product rows from both chains and remain unresolved."
       },
       {
         "gate_name": "receipt_inputs",
-        "gate_status": "pending_not_collected",
-        "evidence_refs": [],
-        "blockers": [
-          "source_evidence_not_collected"
+        "gate_status": "blocked",
+        "evidence_refs": [
+          "docs/data/mvp-source-resolution-inspection-log.md"
         ],
-        "notes": "Future evidence gate; intentionally pending in this contract-only scaffold."
+        "blockers": [
+          "receipt_input_missing",
+          "privacy_redaction_not_verified"
+        ],
+        "notes": "No real receipts or manual-demo line fixtures were provided."
       },
       {
         "gate_name": "fallback_promotion_review",
-        "gate_status": "pending_not_collected",
-        "evidence_refs": [],
-        "blockers": [
-          "source_evidence_not_collected"
+        "gate_status": "partial",
+        "evidence_refs": [
+          "docs/data/mvp-source-resolution-inspection-log.md"
         ],
-        "notes": "Future evidence gate; intentionally pending in this contract-only scaffold."
+        "blockers": [
+          "rami_levy_primary_unresolved",
+          "selected_product_coverage_not_collected"
+        ],
+        "notes": "Shufersal fallback candidate Hayarden 90 was source-observed but not promoted; no fallback promotion is allowed until coverage gates pass."
       },
       {
         "gate_name": "gold_case_human_review",
-        "gate_status": "pending_not_collected",
-        "evidence_refs": [],
-        "blockers": [
-          "source_evidence_not_collected"
+        "gate_status": "blocked",
+        "evidence_refs": [
+          "docs/data/mvp-source-resolution-inspection-log.md"
         ],
-        "notes": "Future evidence gate; intentionally pending in this contract-only scaffold."
+        "blockers": [
+          "human_review_pending",
+          "source_resolution_partial"
+        ],
+        "notes": "Gold-set labels remain draft/review-required and are not evaluator-ready."
       },
       {
         "gate_name": "seed_import_evaluator_handoff",
-        "gate_status": "pending_not_collected",
-        "evidence_refs": [],
-        "blockers": [
-          "source_evidence_not_collected"
+        "gate_status": "blocked",
+        "evidence_refs": [
+          "docs/data/mvp-source-resolution-inspection-log.md"
         ],
-        "notes": "Future evidence gate; intentionally pending in this contract-only scaffold."
+        "blockers": [
+          "rami_levy_store_unresolved",
+          "selected_product_rows_not_collected",
+          "barcode_replacements_unresolved",
+          "receipt_inputs_missing",
+          "gold_case_review_pending"
+        ],
+        "notes": "Seed/import/evaluator handoff remains blocked despite Shufersal store-row resolution."
       }
     ]
   }
