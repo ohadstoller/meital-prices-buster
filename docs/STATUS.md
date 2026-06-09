@@ -1,137 +1,154 @@
 # Meital 2.0 — Master Status & TODO
 
-**Single source of truth for "what's done, what's open, what's deployed."** Update at the end of every working session. If something changes in reality, change it here first, then propagate to the relevant architecture doc.
+**Single source of truth for what is done, what is open, and what is deployed.**
 
-- **Plan source of truth:** [`architecture/00-overview.md`](./architecture/00-overview.md) and its companion docs (01–08)
+- **Plan source of truth:** [`architecture/00-overview.md`](./architecture/00-overview.md) and companion docs `01`-`08`
+- **Archived pre-replan docs:** [`archive/backend-replan-2026-06-05/`](./archive/backend-replan-2026-06-05/)
 - **Live URL:** https://meital.up.railway.app
-- **Branch model:** feature/infra branches → PR → merge to `main` → Railway auto-deploys
-- **Deploy mechanism:** GitHub push to `main` → Railway webhook → Railpack build from `/web` (live since 2026-06-05)
-- **Last updated:** 2026-06-05
+- **Branch model:** feature/infra branches -> PR -> merge to `main` -> Railway auto-deploys
+- **Deploy mechanism:** GitHub push to `main` -> Railway webhook -> Railpack build from `/web`
+- **Last updated:** 2026-06-09
 
 ---
 
-## Where we are
+## Where We Are
 
-Week 1 of the roadmap (frontend prototype, 21 screens, MSW mocks) is **shipped and live in prod on Railway**. The single commit on `main` (`316c212` — "Round-4 Friend with Receipts design") is what's deployed (deployment id `ffc6f4db`, 2026-05-26). Production currently serves MSW-mocked data (`NEXT_PUBLIC_ENABLE_MOCKS=true`), which is correct for the frontend-only phase.
+The frontend prototype is shipped and live on Railway with MSW mock data. The deployment approach remains stable and should stay intact.
 
-The rest of the plan (OCR, chat orchestration, database, scrape, observability) is **not started**.
+The backend database, scraping/import, and product matching plan was replanned on 2026-06-05. The active backend plan now uses:
 
----
+- `source_products` for chain/source rows,
+- `canonical_products` for trusted comparable products,
+- `product_aliases` for accepted aliases,
+- `store_prices` tied to source products and optionally canonical products,
+- conservative offline matching with unmatched as the safe fallback.
+
+The old backend assumptions are archived for reference only. Do not implement the old global `products.item_code` model.
+
+The active backend implementation target is now a constrained proof-of-concept MVP: 2 selected chains, selected stores/products, real OCR, real imported prices, conservative matching, and a queryable canonical product truth set. Broader scraping/import coverage comes after the MVP proof works end to end.
 
 ## Done
 
-### Architecture & planning
-- [x] Deep interview, locked decisions captured in [`architecture/00-overview.md`](./architecture/00-overview.md) (10 ADRs, pre-mortem, test plan)
-- [x] Frontend plan ([`01`](./architecture/01-frontend-plan.md))
-- [x] Data model ([`02`](./architecture/02-data-model.md))
-- [x] API surface ([`03`](./architecture/03-api-surface.md))
-- [x] Infra plan ([`04`](./architecture/04-infra-railway.md))
-- [x] Security & privacy ([`05`](./architecture/05-security-privacy.md))
-- [x] Observability ([`06`](./architecture/06-observability.md))
-- [x] Data pipeline ([`07`](./architecture/07-data-pipeline.md))
-- [x] Development roadmap ([`08`](./architecture/08-development-roadmap.md))
-- [x] Wireframes (mid-fi grayscale) in [`wireframes/`](./wireframes/)
+### Architecture & Planning
+
+- [x] Frontend plan remains active: [`architecture/01-frontend-plan.md`](./architecture/01-frontend-plan.md)
+- [x] Railway deployment plan remains active: [`architecture/04-infra-railway.md`](./architecture/04-infra-railway.md)
+- [x] Backend replan completed and captured in [`architecture/00-overview.md`](./architecture/00-overview.md)
+- [x] Data model replanned around source/canonical/alias identity: [`architecture/02-data-model.md`](./architecture/02-data-model.md)
+- [x] API surface updated with deterministic match semantics: [`architecture/03-api-surface.md`](./architecture/03-api-surface.md)
+- [x] Security/privacy updated for receipt text, matching logs, and import data: [`architecture/05-security-privacy.md`](./architecture/05-security-privacy.md)
+- [x] Observability updated for import and match quality metrics: [`architecture/06-observability.md`](./architecture/06-observability.md)
+- [x] Data pipeline replanned for Kaggle/OpenIsraeli ingestion plus offline matching: [`architecture/07-data-pipeline.md`](./architecture/07-data-pipeline.md)
+- [x] Roadmap reset around actual current state: [`architecture/08-development-roadmap.md`](./architecture/08-development-roadmap.md)
+- [x] Previous docs archived under [`archive/backend-replan-2026-06-05/`](./archive/backend-replan-2026-06-05/)
+- [x] Backend plan review findings applied: 2-chain MVP scope, matched-only summary math, scan-session retention rules, OCR thresholds, and schema constraints
+- [x] Wireframes in [`wireframes/`](./wireframes/)
 - [x] Final-screens design source in [`final-screens/`](./final-screens/)
 
-### Frontend (Week 1 — `08` task list)
-- [x] Next.js 16 + React 19 + Tailwind v4 + Motion 12 + Zustand + MSW bootstrap
-- [x] RTL layout, Hebrew copy
-- [x] All 21 screens via the `fin/` design system (`web/src/components/fin/`)
-- [x] Chat sequence with length-aware typing and stick-to-bottom scrolling
-- [x] Share inline + bottom-sheet
-- [x] 9 error states via shared template
-- [x] Zustand store for scan session state
-- [x] MSW handlers + fixtures (`web/src/mocks/`)
-- [x] 22 Vitest specs passing; lint clean; production build green
+### Frontend
 
-### Deploy (early Week 2 slice from `08`)
+- [x] Next.js + React + Tailwind + Motion + Zustand + MSW app scaffold
+- [x] RTL Hebrew UI
+- [x] Full receipt/chat/share/error flow in mock mode
+- [x] Zustand scan session state
+- [x] MSW handlers and fixtures
+- [x] Existing frontend tests/build were green when the frontend slice shipped
+
+### Deployment
+
 - [x] Railway project created (`meital-prices-buster`)
-- [x] `web` service running on `production` environment
-- [x] Public URL live at `meital.up.railway.app` (renamed from `web-production-a3b3d.up.railway.app` on 2026-06-05)
-- [x] HTTPS via Railway (Let's Encrypt)
-- [x] **GitHub auto-deploy on `main` wired** (2026-06-05) — branch `main`, root directory `/web`, Railpack builder; old manual `railway up` flow is now fallback only
+- [x] `web` service running in production
+- [x] Public URL live at `meital.up.railway.app`
+- [x] HTTPS via Railway
+- [x] GitHub auto-deploy on `main` wired
+- [x] Region moved to Railway EU West (`europe-west4-drams3a`)
+- [x] Latest active Railway deployment verified: `5e66e8a8-5c68-430a-8042-22c64f37edc6`, status SUCCESS / RUNNING
 
----
+### Backend Foundation
 
-## Open — Infrastructure
+- [x] Phase 1a schema/migration foundation implemented: SQL migration runner/status/reset scripts, `schema_migrations` ledger, first Postgres migration with `pg_trgm`/`pgcrypto`, 13 active app tables, required constraints/indexes, static migration test, and DB verification tooling
+- [x] Phase 1a review fixes applied: `db:reset:test` requires `TEST_DATABASE_URL` only, reset never falls back to `DATABASE_URL`, migration runs are serialized with a Postgres advisory lock, and DB TLS verifies certificates by default unless explicitly marked insecure
+- [x] Product identity pure-code foundation implemented: DB-independent source/canonical/alias TypeScript domain types, Hebrew product-name normalizer, barcode/source-code classifier, barrel export, and Vitest coverage under `web/src/lib/product-identity/**`
+- [x] Backend MVP proof-scope plan locked as a candidate plan: Shufersal + Rami Levy, one primary locked-candidate store per chain, fallback-only store registry, 4 matching-demo receipt requirements, 20-24 canonical seed product shape, and 52-case MVP gold-set structure captured in [`../.omx/plans/backend-mvp-proof-scope-20260608T213653Z.md`](../.omx/plans/backend-mvp-proof-scope-20260608T213653Z.md)
+- [x] DB-independent MVP proof-scope artifact materialized in [`data/mvp-proof-scope.md`](./data/mvp-proof-scope.md): locked-candidate stores, fallback-only store registry, 4 matching-demo receipt placeholders, 24 canonical seed product definitions, 52-case MVP gold-set schema/matrix, concrete pairwise store refs, proof-only valid-checksum barcode placeholders, and review/auto-accept overlay rules
 
-> Most of these are in [`04-infra-railway.md`](./architecture/04-infra-railway.md) but worth tracking explicitly here since they unblock everything backend.
+## Open — Backend Foundation
 
-- [ ] Decide whether to keep region `sfo` or move to `europe-west4` (closer to IL users)
-- [ ] Provision `db` service (Postgres v16) when week-3 work starts
-- [ ] Provision `analytics` service (Umami container) after `db` is up
-- [ ] Custom domain (client-provided) — buffer week
-- [ ] Set Anthropic + Zhipu spend caps in provider consoles
-- [ ] Add `/api/health` route and wire `healthcheckPath` in `railway.toml`
-- [ ] Replace `NEXT_PUBLIC_ENABLE_MOCKS=true` with `false` once backend lands
+- [ ] Provision or point to a test/staging Postgres, set `TEST_DATABASE_URL`, then run `pnpm db:migrate` and `pnpm db:verify`; use `DATABASE_URL` only for non-reset migrate/status/verify flows
+- [ ] Configure DB TLS for migration/verification: prefer verified TLS with system roots or `DATABASE_SSL_CA`; use `DATABASE_SSL_INSECURE=true` only for local/private test DBs, never staging/production
+- [ ] Resolve proof-scope external source and receipt inputs for [`data/mvp-proof-scope.md`](./data/mvp-proof-scope.md)
+  - Locked-candidate chains/stores: Shufersal Express Ramat Gan, HaRa'ah 152; Rami Levy Ramat HaHayal, Dvora HaNevi'ah 127
+  - Still pending: source `chain_code`/`external_store_id` resolution, source-row presence, freshness/coverage validation, selected-product row counts, replacement of proof-only barcode placeholders with resolved source barcodes where available, 4 real matching-demo receipts or explicitly labeled manual-demo lines, and human review of gold-set labels before auto-accept rules use them
+  - Source-row presence may be verified by read-only source inspection before import; actual DB import remains out of scope until the later import phase
+- [ ] Add seed canonical/source/alias fixture data for the selected 2-chain MVP after deciding where quantity/unit/pack identity gates persist or are derived
+- [ ] Require any fallback-store promotion to record the selected source row, deterministic distance/tie-break rule, freshness, and selected-product coverage before use
+- [ ] Apply frontend compatibility migration before disabling mocks:
+  `web/src/types/api.ts`, `web/src/store/scan-session.ts`, `web/src/components/ProductCard.tsx`, `web/src/app/chat/page.tsx` if chat-step shape changes, MSW fixtures, unmatched fixture/tests, frontend typecheck/tests/build
 
----
+## Open — OCR & Runtime API
 
-## Open — Week 2 (OCR & LLM Integration)
+- [ ] Benchmark Hebrew OCR providers on at least 10 receipts from the selected 2-chain MVP scope
+- [ ] Require OCR benchmark thresholds: product-line precision >=90%, product-line recall >=80%, exact price extraction >=95%, chain/store extraction good enough for MVP receipts, barcode extraction validated when present
+- [ ] Decide OCR provider and privacy posture
+- [ ] Implement `POST /api/scan` with image validation, EXIF strip, OCR parsing, deterministic matching
+- [ ] Implement runtime matcher against active `product_aliases`; duplicate active `normalized_alias` candidates must resolve to unmatched unless source/chain/review gates disambiguate safely
+- [ ] Implement `POST /api/chat-step` with LLM wording only
+- [ ] Implement `POST /api/share` from matched facts only
+- [ ] Validate summary math uses `matchedPaidTotal`, `unmatchedPaidTotal`, `receiptPaidTotal`, and matched-only `frayerTax`
+- [ ] Validate expired `scan_sessions` return `SESSION_LOST` and are purged
+- [ ] Flip `NEXT_PUBLIC_ENABLE_MOCKS=false` only in staging after backend flow works
 
-> Roadmap source: [`08-development-roadmap.md`](./architecture/08-development-roadmap.md#week-2-ocr--llm-integration-apr-10-16)
+## Open — Price Import & Matching
 
-- [ ] GLM Hebrew OCR benchmark (10 receipts, 3 chains) → lock variant
-- [ ] Decide privacy posture for OCR (China-routed Zhipu vs. Gemini fallback)
-- [ ] `POST /api/scan` — file validation, EXIF strip, OCR call, response parsing
-- [ ] Claude Haiku Meital persona prompt + response formatting
-- [ ] `POST /api/chat-step` — pagination, Claude call per page
-- [ ] Insight bank matching (barcode → category fallback)
-- [ ] `POST /api/share` — Satori PNG (1080×1350), Heebo font bundling
-- [ ] Swap MSW off (`NEXT_PUBLIC_ENABLE_MOCKS=false`) and test end-to-end
-- [ ] Sentry project + DSN + source map upload
-- [ ] Umami service deployed, dashboard accessible, pageview event firing
-- [ ] pino logging with redaction rules
-- [ ] HEIC support validated on Railway Railpack (sharp + libheif)
+- [ ] Verify Kaggle dataset freshness and coverage for the selected 2 MVP chains
+- [ ] Review OpenIsraeliSupermarkets scraper/parser code for import adapters
+- [ ] Build import staging into `staging_price_rows` for the selected 2-chain proof slice
+- [ ] Upsert `chains`, `stores`, `source_products`, and `store_prices` for the MVP slice
+- [ ] Create `import_snapshots` audit/freshness reporting
+- [ ] Create first canonical seed set for selected MVP products
+- [ ] Treat `store_prices.canonical_product_id` as derived/cache data: recompute or clear it from active aliases after imports/reviews, and add consistency verification before runtime price reads depend on it
+- [ ] Build offline candidate scorer and hard gates
+- [ ] Use Hungarian assignment only as a bounded offline helper if it proves useful
+- [ ] Review/approve the 52-case MVP gold set in [`data/mvp-proof-scope.md`](./data/mvp-proof-scope.md), replace proof-only barcode placeholders before live proof, wire the materialized overlay into evaluator tests, and require 0 false positives before live proof
+- [ ] Expand to 100-200 item gold set before top-3/top-6 chain expansion
+- [ ] Auto-accept aliases only after false-positive target is met
 
----
+## Open — Infrastructure & Observability
 
-## Open — Week 3 (Backend, DB, Scrape)
+- [ ] Provision Railway Postgres when backend work starts
+- [ ] Provision Umami service after DB is available
+- [ ] Configure Sentry project, DSN, source maps, and scrubbing
+- [ ] Add pino logs with request/import IDs and redaction
+- [ ] Add `/api/health` DB check and latest snapshot date
+- [ ] Set provider spend caps for OCR and LLM
+- [ ] Validate HEIC support on Railway Railpack or implement client-side fallback
+- [ ] Configure CSP report-only before production backend launch
 
-> Roadmap source: [`08-development-roadmap.md`](./architecture/08-development-roadmap.md#week-3-backend-db-scrape-apr-17-23)
+## Open — Launch
 
-- [ ] Run database migrations on Railway Postgres; enable `pg_trgm`
-- [ ] Write `scripts/import-prices.ts`
-- [ ] Run import for top 6 chains (~8M rows expected)
-- [ ] Tune `pg_trgm` similarity threshold on real OCR output (<5% false-positive rate)
-- [ ] Load insight bank (client CSV or ~50 placeholders)
-- [ ] In-memory rate-limit middleware (token bucket per IP)
-- [ ] Security review (EXIF strip, file validation, headers, Sentry scrubbing)
-- [ ] Israeli Privacy Law compliance review
-- [ ] Smoke test on staging
-
----
-
-## Open — Buffer week (Integration, Testing, Deploy)
-
-> Roadmap source: [`08-development-roadmap.md`](./architecture/08-development-roadmap.md#buffer-week-integration-testing-deploy-apr-24-30)
-
-- [ ] Playwright E2E (happy + error paths)
-- [ ] Client UAT round
-- [ ] Bug-fix pass
-- [ ] Lighthouse mobile ≥ 85
-- [ ] Custom domain + HTTPS
+- [ ] Staging scan works with real receipts and seed data
+- [ ] Staging scan works with imported real price data for the selected 2-chain MVP
+- [ ] Gold-set false-positive rate is at or below target
+- [ ] Client UAT with real receipts
+- [ ] Production env flip from mocks to real backend
 - [ ] Production smoke test
-- [ ] Spend caps confirmed
+- [ ] Custom domain if client provides one
 - [ ] Handoff documentation
-- [ ] CSP report-only
-- [ ] Client sign-off
 
----
+## Deferred
 
-## Deferred (Phase 2+)
-
-- [ ] Persistent rate limiting (Redis) — only if abuse observed
+- [ ] Redis rate limiting
+- [ ] Scheduled ETL worker
+- [ ] pgvector/embeddings
+- [ ] Manual review UI
+- [ ] Top-3/top-6/broader chain coverage beyond first launch set
+- [ ] Receipt history
 - [ ] WhatsApp bot
-- [ ] Activism features
-- [ ] Receipt history / anonymous localStorage sessions
-- [ ] Embeddings / pgvector (only if `pg_trgm` proves insufficient)
+- [ ] Activism/community features
 
----
+## Maintenance Protocol
 
-## Maintenance protocol
-
-1. When you finish a slice of work: tick its boxes here AND update the related architecture doc if reality diverged from the plan.
-2. When plans change: edit the relevant `architecture/*.md` first, then mirror in this file.
-3. When infra state changes (new service, new env var, new domain): update [`04-infra-railway.md`](./architecture/04-infra-railway.md#current-deployment-state-live) — its "Current Deployment State" table is the canonical inventory.
-4. Bump "Last updated" at the top of this file every time.
+1. When implementation reality changes, update this status file and the relevant `architecture/*.md`.
+2. Backend work must follow the source/canonical/alias model unless a new ADR replaces it.
+3. Archived docs are reference-only; do not use them as active implementation instructions.
+4. Keep [`architecture/01-frontend-plan.md`](./architecture/01-frontend-plan.md) and [`architecture/04-infra-railway.md`](./architecture/04-infra-railway.md) intact unless a concrete integration/deployment issue requires a targeted update.
