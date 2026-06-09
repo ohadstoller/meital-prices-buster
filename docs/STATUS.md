@@ -2,7 +2,7 @@
 
 **Single source of truth for what is done, what is open, and what is deployed.**
 
-- **Plan source of truth:** [`architecture/00-overview.md`](./architecture/00-overview.md) and companion docs `01`-`08`
+- **Plan source of truth:** [`architecture/00-overview.md`](./architecture/00-overview.md) and companion docs `01`-`09`
 - **Archived pre-replan docs:** [`archive/backend-replan-2026-06-05/`](./archive/backend-replan-2026-06-05/)
 - **Live URL:** https://meital.up.railway.app
 - **Branch model:** feature/infra branches -> PR -> merge to `main` -> Railway auto-deploys
@@ -72,6 +72,7 @@ The active backend implementation target is now a constrained proof-of-concept M
 - [x] Backend MVP proof-scope plan locked as a candidate plan: Shufersal + Rami Levy, one primary locked-candidate store per chain, fallback-only store registry, 4 matching-demo receipt requirements, 20-24 canonical seed product shape, and 52-case MVP gold-set structure captured in [`../.omx/plans/backend-mvp-proof-scope-20260608T213653Z.md`](../.omx/plans/backend-mvp-proof-scope-20260608T213653Z.md)
 - [x] DB-independent MVP proof-scope artifact materialized in [`data/mvp-proof-scope.md`](./data/mvp-proof-scope.md): locked-candidate stores, fallback-only store registry, 4 matching-demo receipt placeholders, 24 canonical seed product definitions, 52-case MVP gold-set schema/matrix, concrete pairwise store refs, proof-only valid-checksum barcode placeholders, and review/auto-accept overlay rules
 - [x] Backend MVP source-resolution evidence contract/scaffold plan approved: contract-only, DB-independent source candidates, store/source ID fields, product coverage slots, barcode replacement evidence slots, receipt-input placeholders, 52-case evidence ledger, fallback promotion array, and validation/handoff gates captured in [`../.omx/plans/backend-mvp-source-resolution-evidence-slice-20260609T020645Z.md`](../.omx/plans/backend-mvp-source-resolution-evidence-slice-20260609T020645Z.md)
+- [x] Backend testing checkpoint plan added in [`architecture/09-backend-testing-checkpoints.md`](./architecture/09-backend-testing-checkpoints.md): source-resolution evidence first, backend source-of-truth evaluator before API smoke, frontend staging E2E only after API behavior is proven
 
 ## Open — Backend Foundation
 
@@ -110,6 +111,7 @@ The active backend implementation target is now a constrained proof-of-concept M
 - [ ] Create first canonical seed set for selected MVP products
 - [ ] Treat `store_prices.canonical_product_id` as derived/cache data: recompute or clear it from active aliases after imports/reviews, and add consistency verification before runtime price reads depend on it
 - [ ] Build offline candidate scorer and hard gates
+- [ ] Add/run the backend source-of-truth evaluator before API/frontend integration: prove the selected MVP gold set has 0 false positives, aliases/barcodes resolve to the intended canonical products, near misses stay unmatched, and canonical matches fetch the correct Shufersal/Rami Levy `source_products` and `store_prices` rows
 - [ ] Use Hungarian assignment only as a bounded offline helper if it proves useful
 - [ ] Review/approve the 52-case MVP gold set in [`data/mvp-proof-scope.md`](./data/mvp-proof-scope.md), replace proof-only barcode placeholders before live proof, wire the materialized overlay into evaluator tests, and require 0 false positives before live proof
 - [ ] Expand to 100-200 item gold set before top-3/top-6 chain expansion
