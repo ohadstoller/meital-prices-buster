@@ -1,6 +1,6 @@
 {
   "artifact_version": "1.1",
-  "generated_at": "2026-06-09T19:23:16Z",
+  "generated_at": "2026-06-09T20:31:47Z",
   "scope_ref": "docs/data/mvp-proof-scope.md",
   "source_plan_ref": "../../.omx/plans/backend-mvp-source-resolution-evidence-slice-20260609T020645Z.md",
   "scope_status": "partial_source_evidence_collected",
@@ -48,10 +48,10 @@
       "source_url_or_path": "https://prices.shufersal.co.il/ ; https://url.publishedprices.co.il/login",
       "inspection_status": "partially_inspected",
       "snapshot_date": "2026-06-09",
-      "published_at": "Shufersal Stores7290027600007-000-20260609-020 LastUpdateDate=2026-06-09 LastUpdateTime=02:01:07; Shufersal PriceFull7290027600007-007-179-20260609-030000 blob Last-Modified=2026-06-09T10:11:34Z; Rami Levy public file route redirects to login and anonymous FTP is not accepted",
+      "published_at": "Shufersal Stores7290027600007-000-20260609-020 LastUpdateDate=2026-06-09 LastUpdateTime=02:01:07; Shufersal PriceFull7290027600007-007-179-20260609-030000 blob Last-Modified=2026-06-09T10:11:34Z; Rami Levy Stores7290058140886-000-20260609-050500 LastUpdateDate=2026-06-09 LastUpdateTime=05:05:00.373 Last-Modified=2026-06-09T02:04:24Z; Rami Levy PriceFull7290058140886-055-202606091800.gz Last-Modified=2026-06-09T14:59:44Z; Cerberus root listing rows=2453",
       "freshness_days": 0,
       "freshness_status": "partial",
-      "notes": "Official Shufersal portal confirmed the locked store row and exposed a current PriceFull file for StoreID 179. A bounded automated token probe found candidate Shufersal rows for 20 of 24 MVP products, but the probe also produced obvious near misses and is not accepted identity coverage. Rami Levy remained blocked under public unauthenticated access: /file redirects to login, plain anonymous FTP returns 530 access denied, and FTPS failed certificate hostname verification before any listing."
+      "notes": "Official Shufersal portal confirmed the locked StoreID 179 row and exposed a current PriceFull file. Official Rami Levy price transparency instructions identify Cerberus username RamiLevi with no password; verified-TLS login through https://url.publishedprices.co.il/login exposed the current Stores file, confirmed locked StoreID 055/BikoretNo 7 at דבורה הנביאה 127, and exposed selected-store PriceFull with 9943 item rows. Product identity coverage remains unaccepted because bounded source-file availability is not reviewed selected-product proof."
     },
     {
       "source_candidate_id": "source_manual_receipt_inputs",
@@ -96,7 +96,7 @@
         "selected_product_rows_not_accepted_candidate_probe_only",
         "barcode_replacements_unresolved",
         "receipt_inputs_missing",
-        "rami_levy_primary_store_unresolved"
+        "gold_case_review_pending"
       ]
     },
     {
@@ -107,31 +107,29 @@
       "candidate_address": "דבורה הנביאה 127",
       "candidate_city": "Tel Aviv-Yafo",
       "chain_code": "7290058140886",
-      "chain_code_evidence_status": "reference_resolved",
-      "external_store_id": null,
-      "external_store_id_evidence_status": "blocked_by_source_access",
-      "source_row_presence": "blocked_by_source_access",
+      "chain_code_evidence_status": "source_resolved",
+      "external_store_id": "055",
+      "external_store_id_evidence_status": "source_resolved",
+      "source_row_presence": "confirmed",
       "source_candidate_id": "source_official_price_portals",
-      "source_row_ref": null,
-      "source_row_name": null,
-      "source_row_address": null,
-      "source_row_city": null,
-      "address_match_status": "not_confirmed",
-      "freshness_status": "blocked",
-      "freshness_days": null,
+      "source_row_ref": "Stores7290058140886-000-20260609-050500.xml#SubChainID=001&StoreID=055&BikoretNo=7",
+      "source_row_name": "רמת החייל",
+      "source_row_address": "דבורה הנביאה 127",
+      "source_row_city": "5000",
+      "address_match_status": "confirmed_exact_after_quote_normalization",
+      "freshness_status": "current",
+      "freshness_days": 0,
       "selected_product_rows_found": null,
       "selected_product_rows_required": 24,
       "barcode_rows_found": null,
       "barcode_rows_required": 8,
       "usable_for_import": false,
       "promotion_blockers": [
-        "rami_levy_public_file_route_redirects_to_login",
-        "rami_levy_anonymous_ftp_access_denied_530",
-        "rami_levy_ftps_certificate_hostname_mismatch",
-        "external_store_id_not_resolved",
-        "source_row_presence_not_confirmed",
-        "selected_product_rows_not_accepted",
-        "receipt_inputs_missing"
+        "selected_store_pricefull_available_but_selected_product_rows_not_accepted",
+        "barcode_replacements_unresolved",
+        "receipt_inputs_missing",
+        "gold_case_review_pending",
+        "import_not_implemented"
       ]
     }
   ],
@@ -202,8 +200,6 @@
       "exact_identity_rows_found": 0,
       "usable_rows_found": 0,
       "missing_required_identity_fields": [
-        "external_store_id_for_rami_levy",
-        "source_row_presence_for_rami_levy",
         "source_item_code",
         "source_item_name",
         "price_update_date",
@@ -261,8 +257,6 @@
       "exact_identity_rows_found": 0,
       "usable_rows_found": 0,
       "missing_required_identity_fields": [
-        "external_store_id_for_rami_levy",
-        "source_row_presence_for_rami_levy",
         "source_item_code",
         "source_item_name",
         "price_update_date",
@@ -320,8 +314,6 @@
       "exact_identity_rows_found": 0,
       "usable_rows_found": 0,
       "missing_required_identity_fields": [
-        "external_store_id_for_rami_levy",
-        "source_row_presence_for_rami_levy",
         "source_item_code",
         "source_item_name",
         "price_update_date",
@@ -379,8 +371,6 @@
       "exact_identity_rows_found": 0,
       "usable_rows_found": 0,
       "missing_required_identity_fields": [
-        "external_store_id_for_rami_levy",
-        "source_row_presence_for_rami_levy",
         "source_item_code",
         "source_item_name",
         "price_update_date",
@@ -438,8 +428,6 @@
       "exact_identity_rows_found": 0,
       "usable_rows_found": 0,
       "missing_required_identity_fields": [
-        "external_store_id_for_rami_levy",
-        "source_row_presence_for_rami_levy",
         "source_item_code",
         "source_item_name",
         "price_update_date",
@@ -497,8 +485,6 @@
       "exact_identity_rows_found": 0,
       "usable_rows_found": 0,
       "missing_required_identity_fields": [
-        "external_store_id_for_rami_levy",
-        "source_row_presence_for_rami_levy",
         "source_item_code",
         "source_item_name",
         "price_update_date",
@@ -556,8 +542,6 @@
       "exact_identity_rows_found": 0,
       "usable_rows_found": 0,
       "missing_required_identity_fields": [
-        "external_store_id_for_rami_levy",
-        "source_row_presence_for_rami_levy",
         "source_item_code",
         "source_item_name",
         "price_update_date",
@@ -615,8 +599,6 @@
       "exact_identity_rows_found": 0,
       "usable_rows_found": 0,
       "missing_required_identity_fields": [
-        "external_store_id_for_rami_levy",
-        "source_row_presence_for_rami_levy",
         "source_item_code",
         "source_item_name",
         "price_update_date",
@@ -674,8 +656,6 @@
       "exact_identity_rows_found": 0,
       "usable_rows_found": 0,
       "missing_required_identity_fields": [
-        "external_store_id_for_rami_levy",
-        "source_row_presence_for_rami_levy",
         "source_item_code",
         "source_item_name",
         "price_update_date",
@@ -733,8 +713,6 @@
       "exact_identity_rows_found": 0,
       "usable_rows_found": 0,
       "missing_required_identity_fields": [
-        "external_store_id_for_rami_levy",
-        "source_row_presence_for_rami_levy",
         "source_item_code",
         "source_item_name",
         "price_update_date",
@@ -792,8 +770,6 @@
       "exact_identity_rows_found": 0,
       "usable_rows_found": 0,
       "missing_required_identity_fields": [
-        "external_store_id_for_rami_levy",
-        "source_row_presence_for_rami_levy",
         "source_item_code",
         "source_item_name",
         "price_update_date",
@@ -851,8 +827,6 @@
       "exact_identity_rows_found": 0,
       "usable_rows_found": 0,
       "missing_required_identity_fields": [
-        "external_store_id_for_rami_levy",
-        "source_row_presence_for_rami_levy",
         "source_item_code",
         "source_item_name",
         "price_update_date",
@@ -910,8 +884,6 @@
       "exact_identity_rows_found": 0,
       "usable_rows_found": 0,
       "missing_required_identity_fields": [
-        "external_store_id_for_rami_levy",
-        "source_row_presence_for_rami_levy",
         "source_item_code",
         "source_item_name",
         "price_update_date",
@@ -969,8 +941,6 @@
       "exact_identity_rows_found": 0,
       "usable_rows_found": 0,
       "missing_required_identity_fields": [
-        "external_store_id_for_rami_levy",
-        "source_row_presence_for_rami_levy",
         "source_item_code",
         "source_item_name",
         "price_update_date",
@@ -1028,8 +998,6 @@
       "exact_identity_rows_found": 0,
       "usable_rows_found": 0,
       "missing_required_identity_fields": [
-        "external_store_id_for_rami_levy",
-        "source_row_presence_for_rami_levy",
         "source_item_code",
         "source_item_name",
         "price_update_date",
@@ -1087,8 +1055,6 @@
       "exact_identity_rows_found": 0,
       "usable_rows_found": 0,
       "missing_required_identity_fields": [
-        "external_store_id_for_rami_levy",
-        "source_row_presence_for_rami_levy",
         "source_item_code",
         "source_item_name",
         "price_update_date",
@@ -1146,8 +1112,6 @@
       "exact_identity_rows_found": 0,
       "usable_rows_found": 0,
       "missing_required_identity_fields": [
-        "external_store_id_for_rami_levy",
-        "source_row_presence_for_rami_levy",
         "source_item_code",
         "source_item_name",
         "price_update_date",
@@ -1205,8 +1169,6 @@
       "exact_identity_rows_found": 0,
       "usable_rows_found": 0,
       "missing_required_identity_fields": [
-        "external_store_id_for_rami_levy",
-        "source_row_presence_for_rami_levy",
         "source_item_code",
         "source_item_name",
         "price_update_date",
@@ -1264,8 +1226,6 @@
       "exact_identity_rows_found": 0,
       "usable_rows_found": 0,
       "missing_required_identity_fields": [
-        "external_store_id_for_rami_levy",
-        "source_row_presence_for_rami_levy",
         "source_item_code",
         "source_item_name",
         "price_update_date",
@@ -1323,8 +1283,6 @@
       "exact_identity_rows_found": 0,
       "usable_rows_found": 0,
       "missing_required_identity_fields": [
-        "external_store_id_for_rami_levy",
-        "source_row_presence_for_rami_levy",
         "source_item_code",
         "source_item_name",
         "price_update_date",
@@ -1382,8 +1340,6 @@
       "exact_identity_rows_found": 0,
       "usable_rows_found": 0,
       "missing_required_identity_fields": [
-        "external_store_id_for_rami_levy",
-        "source_row_presence_for_rami_levy",
         "source_item_code",
         "source_item_name",
         "price_update_date",
@@ -1441,8 +1397,6 @@
       "exact_identity_rows_found": 0,
       "usable_rows_found": 0,
       "missing_required_identity_fields": [
-        "external_store_id_for_rami_levy",
-        "source_row_presence_for_rami_levy",
         "source_item_code",
         "source_item_name",
         "price_update_date",
@@ -1500,8 +1454,6 @@
       "exact_identity_rows_found": 0,
       "usable_rows_found": 0,
       "missing_required_identity_fields": [
-        "external_store_id_for_rami_levy",
-        "source_row_presence_for_rami_levy",
         "source_item_code",
         "source_item_name",
         "price_update_date",
@@ -1559,8 +1511,6 @@
       "exact_identity_rows_found": 0,
       "usable_rows_found": 0,
       "missing_required_identity_fields": [
-        "external_store_id_for_rami_levy",
-        "source_row_presence_for_rami_levy",
         "source_item_code",
         "source_item_name",
         "price_update_date",
@@ -3392,7 +3342,7 @@
           "docs/data/mvp-source-resolution-inspection-log.md"
         ],
         "blockers": [],
-        "notes": "Five source candidates remain declared. Kaggle metadata and the official Shufersal PriceFull listing were inspected further; Rami Levy public unauthenticated paths remain blocked."
+        "notes": "Five source candidates remain declared. Kaggle metadata, official Shufersal StoreID 179 evidence, and official Rami Levy StoreID 055 evidence were inspected; product identity coverage remains unaccepted."
       },
       {
         "gate_name": "primary_store_contracts_present",
@@ -3402,7 +3352,7 @@
           "docs/data/mvp-source-resolution-inspection-log.md"
         ],
         "blockers": [],
-        "notes": "Both primary proof-store contracts remain present. Shufersal now has a source row; Rami Levy remains unresolved."
+        "notes": "Both primary proof-store contracts remain present and source-resolved: Shufersal StoreID 179 and Rami Levy StoreID 055."
       },
       {
         "gate_name": "fallback_registry_present",
@@ -3422,7 +3372,7 @@
           "docs/data/mvp-source-resolution-inspection-log.md"
         ],
         "blockers": [],
-        "notes": "The 24 canonical product coverage slots remain present. Shufersal candidate product rows were probed, but no accepted product-row coverage was collected."
+        "notes": "The 24 canonical product coverage slots remain present and pending. Shufersal token probes and Rami Levy selected-store PriceFull availability are not accepted selected-product identity coverage."
       },
       {
         "gate_name": "barcode_placeholder_contracts_present",
@@ -3462,7 +3412,7 @@
           "docs/data/mvp-source-resolution-inspection-log.md"
         ],
         "blockers": [],
-        "notes": "No fallback promotion was created; the array remains empty."
+        "notes": "No fallback promotion was created; the array remains empty because the locked Rami Levy primary store is source-resolved and v1.1 cannot encode fallback promotions."
       },
       {
         "gate_name": "db_independence",
@@ -3482,52 +3432,43 @@
           "docs/data/mvp-source-resolution-inspection-log.md"
         ],
         "blockers": [],
-        "notes": "Scraping/import/OCR/runtime matching/API/frontend/DB/Railway work remains excluded. The Shufersal product probe is documentation-only and not accepted coverage."
+        "notes": "Scraping/import/OCR/runtime matching/API/frontend/DB/Railway work remains excluded. Source-file evidence is documentation-only and not accepted selected-product coverage."
       },
       {
         "gate_name": "chain_code_resolution",
-        "gate_status": "partial",
+        "gate_status": "pass",
         "evidence_refs": [
           "docs/data/mvp-source-resolution-inspection-log.md"
         ],
-        "blockers": [
-          "rami_levy_chain_code_reference_only"
-        ],
-        "notes": "Shufersal chain_code was source-resolved; Rami Levy chain_code was reference-resolved from OpenIsraeli scraper code but not current source-row verified."
+        "blockers": [],
+        "notes": "Both proof-store chain codes are source-resolved from current Stores files: Shufersal 7290027600007 and Rami Levy 7290058140886."
       },
       {
         "gate_name": "external_store_id_resolution",
-        "gate_status": "partial",
+        "gate_status": "pass",
         "evidence_refs": [
           "docs/data/mvp-source-resolution-inspection-log.md"
         ],
-        "blockers": [
-          "rami_levy_external_store_id_not_resolved",
-          "rami_levy_public_source_access_blocked"
-        ],
-        "notes": "Shufersal external_store_id StoreID=179 remains resolved. Rami Levy external_store_id remains unresolved because public /file access redirects to login and anonymous FTP did not expose rows."
+        "blockers": [],
+        "notes": "Both primary external store ids are source-resolved: Shufersal StoreID=179 and Rami Levy StoreID=055."
       },
       {
         "gate_name": "source_row_presence",
-        "gate_status": "partial",
+        "gate_status": "pass",
         "evidence_refs": [
           "docs/data/mvp-source-resolution-inspection-log.md"
         ],
-        "blockers": [
-          "rami_levy_source_row_presence_blocked_by_public_access"
-        ],
-        "notes": "Shufersal locked store row remains confirmed. Rami Levy row presence is blocked under public unauthenticated access; no selected-store row for Dvora HaNevi'ah 127 was accepted."
+        "blockers": [],
+        "notes": "Both locked store rows are confirmed in current Stores files, including Rami Levy StoreID=055/BikoretNo=7 for דבורה הנביאה 127."
       },
       {
         "gate_name": "freshness",
-        "gate_status": "partial",
+        "gate_status": "pass",
         "evidence_refs": [
           "docs/data/mvp-source-resolution-inspection-log.md"
         ],
-        "blockers": [
-          "rami_levy_freshness_blocked_by_public_access"
-        ],
-        "notes": "Shufersal Stores and PriceFull files are current for the 2026-06-09 snapshot. Kaggle metadata is current but row-level proof was not downloaded. Rami Levy row freshness remains blocked."
+        "blockers": [],
+        "notes": "Both locked proof-store rows and selected-store PriceFull files are current for the 2026-06-09 snapshot. Kaggle remains metadata-only and product identity coverage remains unaccepted."
       },
       {
         "gate_name": "selected_product_coverage",
@@ -3537,10 +3478,10 @@
         ],
         "blockers": [
           "shufersal_candidate_probe_not_accepted_identity_proof",
-          "rami_levy_primary_store_unresolved",
+          "rami_levy_pricefull_row_count_not_identity_coverage",
           "cross_chain_identity_evidence_missing"
         ],
-        "notes": "A bounded Shufersal PriceFull token probe found candidate hits for 20 of 24 MVP products, but it also produced obvious false/near-miss candidates such as 3% milk matching 2L milk and cottage/cheese rows. The 24 product coverage records remain pending and no rows are accepted for seed/import/evaluator use."
+        "notes": "Shufersal token probing found candidate hits and Rami Levy selected-store PriceFull availability was confirmed with 9943 item rows, but neither is accepted reviewed product identity coverage. The 24 product coverage records remain pending with zero accepted rows."
       },
       {
         "gate_name": "barcode_replacement",
@@ -3568,15 +3509,12 @@
       },
       {
         "gate_name": "fallback_promotion_review",
-        "gate_status": "partial",
+        "gate_status": "pass",
         "evidence_refs": [
           "docs/data/mvp-source-resolution-inspection-log.md"
         ],
-        "blockers": [
-          "rami_levy_primary_unresolved",
-          "selected_product_coverage_not_accepted"
-        ],
-        "notes": "Shufersal fallback candidate Hayarden 90 remains fallback-only. Rami Levy has no selected fallback row and no fallback promotion is allowed while product/store evidence is blocked."
+        "blockers": [],
+        "notes": "No fallback promotion is needed or allowed in this slice because both locked primary stores are source-resolved and fallback_promotions remains empty in v1.1."
       },
       {
         "gate_name": "gold_case_human_review",
@@ -3586,9 +3524,9 @@
         ],
         "blockers": [
           "human_review_pending",
-          "source_resolution_partial"
+          "product_source_resolution_partial"
         ],
-        "notes": "Gold-set labels remain draft/review-required and are not evaluator-ready."
+        "notes": "Gold-set labels remain draft/review-required and are not evaluator-ready because selected product source rows are still unaccepted."
       },
       {
         "gate_name": "seed_import_evaluator_handoff",
@@ -3597,13 +3535,12 @@
           "docs/data/mvp-source-resolution-inspection-log.md"
         ],
         "blockers": [
-          "rami_levy_store_unresolved",
           "selected_product_rows_not_accepted",
           "barcode_replacements_unresolved",
           "receipt_inputs_missing",
           "gold_case_review_pending"
         ],
-        "notes": "Seed/import/evaluator handoff remains blocked. The new Shufersal PriceFull probe is useful source evidence but not accepted canonical coverage."
+        "notes": "Seed/import/evaluator handoff remains blocked. Both proof stores are now source-resolved, but selected product rows, barcode replacements, receipt inputs, and gold-set review are still missing."
       }
     ]
   }

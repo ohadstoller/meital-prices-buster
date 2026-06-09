@@ -1,8 +1,8 @@
 # MVP Source-Resolution Inspection Log
 
-**Status:** Read-only partial source inspection
+**Status:** Read-only partial source inspection; locked primary stores source-resolved
 **Scope:** Shufersal + Rami Levy locked MVP proof scope in [mvp-proof-scope.md](./mvp-proof-scope.md)
-**Updated:** 2026-06-09T19:23:16Z
+**Updated:** 2026-06-09T20:31:47Z
 
 This log records what was actually inspected and accepted. It does not authorize scraping/imports, seed DB writes, OCR, runtime matching, API/frontend changes, Railway/Postgres changes, or broad product matching.
 
@@ -14,7 +14,7 @@ This log records what was actually inspected and accepted. It does not authorize
 | [OpenIsraeliSupermarkets/daily-publish-supermarket-data](https://github.com/OpenIsraeliSupermarkets/daily-publish-supermarket-data) | Inspected at `61598d2c92a50d47c4f160bd4ae0e3346d6ccb52` | Daily scrape/publish pattern, Kaggle publishing, and serving API reference. No current MVP source row was accepted from this repo. |
 | [OpenIsraeliSupermarkets/israeli-supermarket-parsers](https://github.com/OpenIsraeliSupermarkets/israeli-supermarket-parsers) | Inspected at `e4c8511dd757be8c892abab46ed69aa46b977a87` | Parser factory contains `SHUFERSAL` and `RAMI_LEVY`; parser docs describe XML store/price/promo row conversion. Used as reference only. |
 | [Shufersal official price portal](https://prices.shufersal.co.il/) | Current Stores and PriceFull files inspected | `Stores7290027600007-000-20260609-020.gz`, `LastUpdateDate=2026-06-09`, `LastUpdateTime=02:01:07`; `PriceFull7290027600007-007-179-20260609-030000.gz`, blob `Last-Modified=2026-06-09T10:11:34Z`. |
-| [Rami Levy Cerberus portal](https://url.publishedprices.co.il/login) | Reachable, source rows not accepted | Login page returned 200. Public `/file` redirected to login, plain anonymous FTP returned `530 Access denied`, and FTPS failed certificate hostname verification before any listing. |
+| [Rami Levy Cerberus portal](https://url.publishedprices.co.il/login) | Verified-TLS login accepted with published `RamiLevi` username and no password | Root `/file/json/dir` returned 2453 rows. Accepted files: `Stores7290058140886-000-20260609-050500.xml`, `LastUpdateDate=2026-06-09`, `LastUpdateTime=05:05:00.373`; `PriceFull7290058140886-055-202606091800.gz`, `Last-Modified=2026-06-09T14:59:44Z`, 9943 item rows. Prior anonymous FTP and hostname-mismatched FTPS attempts are superseded historical context only. |
 | [Kaggle Israeli supermarkets dataset](https://www.kaggle.com/datasets/erlichsefi/israeli-supermarkets-2024) | Metadata-only | Public page exposed dataset version `577`, `dateModified=2026-06-09T02:36:50.593Z`, and a 2.3GB archive path. No row proof accepted because broad dataset download/import is out of scope. |
 
 ## Accepted Store Evidence
@@ -23,7 +23,7 @@ This log records what was actually inspected and accepted. It does not authorize
 |---|---|
 | Shufersal locked store | Chain `7290027600007`, `SubChainID=7`, `SubChainName=שופרסל אקספרס`, `StoreID=179`, `BikoretNo=7`, `StoreName=שופרסל אקספרס הרוא"ה רמת גן`, `Address=רח' הרוא"ה 152`, `City=8600`, `ZIPCode=5234302`. |
 | Shufersal fallback store | Chain `7290027600007`, `SubChainID=1`, `SubChainName=שופרסל שלי`, `StoreID=32`, `StoreName=שלי רמת גן- קסם`, `Address=הירדן 90`, `City=8600`, `ZIPCode=5224701`. This remains fallback-only and is not promoted. |
-| Rami Levy locked store | Chain code `7290058140886` is reference-resolved from OpenIsraeli scraper code. External store id and source-row presence remain unconfirmed. |
+| Rami Levy locked store | Chain `7290058140886`, `SubChainID=001`, `StoreID=055`, `BikoretNo=7`, `StoreName=רמת החייל`, `Address=דבורה הנביאה 127`, `City=5000`. |
 
 ## Product Candidate Probe
 
@@ -39,9 +39,10 @@ The Shufersal PriceFull probe was intentionally candidate-only. It used the curr
 
 This probe is useful evidence that the source file is reachable and that naive product-name matching will create false positives. It does not replace the later source-product import, accepted barcode replacement, or evaluator gold-set review.
 
+Rami Levy selected-store `PriceFull7290058140886-055-202606091800.gz` was also confirmed reachable and current, with 9943 item rows for StoreID `055`. This is source-file availability evidence only. No row was reviewed as accepted identity coverage for the 24 canonical MVP products.
+
 ## Still Not Proven
 
-- Rami Levy external store id and current source-row presence for `דבורה הנביאה 127`.
 - Accepted selected product row coverage for the 24 canonical products in either chain.
 - Real source barcode replacements for the 8 proof-only barcode placeholders.
 - Four redacted matching-demo receipts or approved manual-demo receipt line fixtures.
@@ -50,6 +51,6 @@ This probe is useful evidence that the source file is reachable and that naive p
 
 ## Handoff
 
-The next allowed backend slice is the read-only Rami Levy access/fallback decision. Receipt-input collection may proceed only for stable proof stores or explicitly labeled manual-demo lines; Rami-specific receipt collection waits until the selected Rami Levy store or fallback is resolved. Seed/import/evaluator implementation remains blocked until both chains have usable store/source rows, selected-product row coverage, barcode placeholder replacements where available, receipt inputs, and reviewed gold labels.
+The next allowed backend slice can collect receipt inputs for the now-stable Shufersal + Rami Levy proof stores or continue selected-product row evidence. Seed/import/evaluator implementation remains blocked until both chains have accepted selected-product row coverage, barcode placeholder replacements where available, receipt inputs, and reviewed gold labels.
 
 Barcode placeholder replacement must be treated as a schema transition, not a quiet data edit. The current v1.1 artifact intentionally keeps every placeholder unresolved and non-live; a later approved barcode evidence slice should bump the evidence/schema version and add accepted source rows in the same change that permits resolved barcodes.
