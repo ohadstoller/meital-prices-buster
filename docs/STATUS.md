@@ -71,6 +71,7 @@ The active backend implementation target is now a constrained proof-of-concept M
 - [x] Product identity pure-code foundation implemented: DB-independent source/canonical/alias TypeScript domain types, Hebrew product-name normalizer, barcode/source-code classifier, barrel export, and Vitest coverage under `web/src/lib/product-identity/**`
 - [x] Backend MVP proof-scope plan locked as a candidate plan: Shufersal + Rami Levy, one primary locked-candidate store per chain, fallback-only store registry, 4 matching-demo receipt requirements, 20-24 canonical seed product shape, and 52-case MVP gold-set structure captured in [`../.omx/plans/backend-mvp-proof-scope-20260608T213653Z.md`](../.omx/plans/backend-mvp-proof-scope-20260608T213653Z.md)
 - [x] DB-independent MVP proof-scope artifact materialized in [`data/mvp-proof-scope.md`](./data/mvp-proof-scope.md): locked-candidate stores, fallback-only store registry, 4 matching-demo receipt placeholders, 24 canonical seed product definitions, 52-case MVP gold-set schema/matrix, concrete pairwise store refs, proof-only valid-checksum barcode placeholders, and review/auto-accept overlay rules
+- [x] Backend MVP source-resolution evidence contract/scaffold plan approved: contract-only, DB-independent source candidates, store/source ID fields, product coverage slots, barcode replacement evidence slots, receipt-input placeholders, 52-case evidence ledger, fallback promotion array, and validation/handoff gates captured in [`../.omx/plans/backend-mvp-source-resolution-evidence-slice-20260609T020645Z.md`](../.omx/plans/backend-mvp-source-resolution-evidence-slice-20260609T020645Z.md)
 
 ## Open — Backend Foundation
 
@@ -79,6 +80,7 @@ The active backend implementation target is now a constrained proof-of-concept M
 - [ ] Resolve proof-scope external source and receipt inputs for [`data/mvp-proof-scope.md`](./data/mvp-proof-scope.md)
   - Locked-candidate chains/stores: Shufersal Express Ramat Gan, HaRa'ah 152; Rami Levy Ramat HaHayal, Dvora HaNevi'ah 127
   - Still pending: source `chain_code`/`external_store_id` resolution, source-row presence, freshness/coverage validation, selected-product row counts, replacement of proof-only barcode placeholders with resolved source barcodes where available, 4 real matching-demo receipts or explicitly labeled manual-demo lines, and human review of gold-set labels before auto-accept rules use them
+  - Next immediate slice is the DB-independent evidence contract/scaffold; actual source inspection and evidence collection remain separate later work before seed/import/evaluator implementation
   - Source-row presence may be verified by read-only source inspection before import; actual DB import remains out of scope until the later import phase
 - [ ] Add seed canonical/source/alias fixture data for the selected 2-chain MVP after deciding where quantity/unit/pack identity gates persist or are derived
 - [ ] Require any fallback-store promotion to record the selected source row, deterministic distance/tie-break rule, freshness, and selected-product coverage before use
