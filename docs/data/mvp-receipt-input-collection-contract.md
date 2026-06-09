@@ -4,6 +4,7 @@
 **Source plan:** [../../.omx/plans/backend-mvp-receipt-input-collection-contract-20260609T205446Z.md](../../.omx/plans/backend-mvp-receipt-input-collection-contract-20260609T205446Z.md)
 **Proof scope:** [mvp-proof-scope.md](./mvp-proof-scope.md)
 **Current evidence artifact:** [mvp-source-resolution-evidence.md](./mvp-source-resolution-evidence.md)
+**OCR decision plan:** [mvp-ocr-evaluation-and-receipt-intake-plan.md](./mvp-ocr-evaluation-and-receipt-intake-plan.md)
 **Created:** 2026-06-09T21:00:30Z
 
 This artifact defines how the four MVP matching-demo receipt inputs may be collected later. It is collection criteria only and not accepted receipt evidence. It does not collect receipt images, receipt lines, OCR output, source-product rows, barcode replacements, evaluator fixtures, seed data, or import data.
@@ -86,6 +87,8 @@ Set `ocr_benchmark_eligible=false` unless all of these are true:
 
 Passing this contract does not start OCR work. OCR provider benchmarking remains a later slice.
 
+The OCR decision plan is now captured in [mvp-ocr-evaluation-and-receipt-intake-plan.md](./mvp-ocr-evaluation-and-receipt-intake-plan.md). Manual-demo lines remain matching-proof inputs only; real redacted receipt images are required before OCR benchmark evidence can exist.
+
 ## Canonical Overlap And Near-Miss Requirements
 
 - Each receipt needs 12-20 product lines.
@@ -134,3 +137,5 @@ The next data-bearing receipt slice can use this contract to accept either:
 - Four explicitly labeled user-provided manual-demo line sets for matching proof only.
 
 That future slice must decide whether to bump the source-resolution evidence schema/artifact to represent accepted receipt inputs. Until then, seed/import/evaluator/API/frontend/deployment work remains blocked by missing receipt evidence, missing accepted selected-product row coverage, unresolved barcode placeholders, and unreviewed gold-set labels.
+
+OCR remains a separate image-intake gate. Even if manual-demo lines are accepted for matching proof, image-based `/api/scan` is not MVP-ready until an OCR provider/parser passes the benchmark gates in [mvp-ocr-evaluation-and-receipt-intake-plan.md](./mvp-ocr-evaluation-and-receipt-intake-plan.md).
