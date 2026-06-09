@@ -85,7 +85,8 @@ This artifact set defines the evidence shape required before seed, import, evalu
 
 The only allowed next step is a separate read-only source evidence collection slice. Seed DB writes, import DB writes, runtime matching, evaluator live proof, frontend changes, and deployment changes remain blocked.
 
+`overall_status` and `scope_status` only mean the contract scaffold is ready. Downstream seed/import/evaluator work must stay keyed to `validation_summary.handoff_readiness` and remain blocked until a later approved evidence slice explicitly changes the handoff state.
+
 ## Future Evidence Collection Requirements
 
 A later slice may fill the pending fields only after approved read-only source inspection. It must resolve chain_code, external_store_id, source-row presence, freshness, selected-product row counts, barcode replacement evidence, receipt input evidence, fallback promotion evidence when triggered, and gold-set human review. Until then, this scaffold remains a contract only.
-

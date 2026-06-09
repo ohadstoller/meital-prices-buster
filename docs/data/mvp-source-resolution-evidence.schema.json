@@ -1,6 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "MVP source-resolution evidence contract scaffold",
+  "description": "Strict scaffold schema for the DB-independent source-resolution contract. This validates contract readiness only; it does not validate collected source evidence.",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -21,37 +22,27 @@
   ],
   "properties": {
     "artifact_version": {
-      "type": "string"
+      "const": "1.0"
     },
     "generated_at": {
-      "type": "string"
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$"
     },
     "scope_ref": {
       "const": "docs/data/mvp-proof-scope.md"
     },
     "source_plan_ref": {
-      "type": "string"
+      "const": "../../.omx/plans/backend-mvp-source-resolution-evidence-slice-20260609T020645Z.md"
     },
     "scope_status": {
-      "enum": [
-        "contract_ready",
-        "evidence_pending",
-        "evidence_validated",
-        "degraded",
-        "failed"
-      ]
+      "const": "contract_ready"
     },
     "source_candidates": {
       "type": "array",
-      "minItems": 1,
+      "minItems": 5,
+      "maxItems": 5,
       "items": {
-        "type": "object",
-        "required": [
-          "source_candidate_id",
-          "source_kind",
-          "inspection_status",
-          "freshness_status"
-        ]
+        "$ref": "#/$defs/sourceCandidate"
       }
     },
     "store_resolutions": {
@@ -59,17 +50,7 @@
       "minItems": 2,
       "maxItems": 2,
       "items": {
-        "type": "object",
-        "required": [
-          "store_ref",
-          "chain_key",
-          "chain_code",
-          "external_store_id",
-          "source_row_presence",
-          "selected_product_rows_found",
-          "barcode_rows_found",
-          "usable_for_import"
-        ]
+        "$ref": "#/$defs/storeResolution"
       }
     },
     "fallback_registry": {
@@ -77,12 +58,7 @@
       "minItems": 2,
       "maxItems": 2,
       "items": {
-        "type": "object",
-        "required": [
-          "store_ref",
-          "chain_key",
-          "status"
-        ]
+        "$ref": "#/$defs/fallbackRegistryItem"
       }
     },
     "selected_product_coverage": {
@@ -90,13 +66,7 @@
       "minItems": 24,
       "maxItems": 24,
       "items": {
-        "type": "object",
-        "required": [
-          "canonical_key",
-          "canonical_name",
-          "per_store",
-          "coverage_status"
-        ]
+        "$ref": "#/$defs/productCoverage"
       }
     },
     "barcode_replacements": {
@@ -104,15 +74,7 @@
       "minItems": 8,
       "maxItems": 8,
       "items": {
-        "type": "object",
-        "required": [
-          "case_id",
-          "placeholder_source_item_code",
-          "canonical_key",
-          "replacement_status",
-          "cross_chain_evidence_status",
-          "live_proof_allowed"
-        ]
+        "$ref": "#/$defs/barcodeReplacement"
       }
     },
     "receipt_inputs": {
@@ -120,15 +82,7 @@
       "minItems": 4,
       "maxItems": 4,
       "items": {
-        "type": "object",
-        "required": [
-          "receipt_ref",
-          "chain_key",
-          "store_ref",
-          "input_kind",
-          "image_status",
-          "ocr_benchmark_eligible"
-        ]
+        "$ref": "#/$defs/receiptInput"
       }
     },
     "gold_set_cases": {
@@ -136,34 +90,1009 @@
       "minItems": 52,
       "maxItems": 52,
       "items": {
-        "type": "object",
-        "required": [
-          "case_id",
-          "case_type",
-          "chain_key",
-          "store_ref",
-          "comparison_chain_key",
-          "comparison_store_ref",
-          "source_evidence_status",
-          "review_required",
-          "auto_accept_allowed",
-          "ready_for_evaluator",
-          "ready_for_live_proof"
-        ]
+        "$ref": "#/$defs/goldCase"
       }
     },
     "fallback_promotions": {
-      "type": "array"
+      "type": "array",
+      "maxItems": 0
     },
     "validation_summary": {
+      "$ref": "#/$defs/validationSummary"
+    }
+  },
+  "$defs": {
+    "sourceCandidate": {
       "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source_candidate_id",
+        "source_kind",
+        "source_name",
+        "source_url_or_path",
+        "inspection_status",
+        "snapshot_date",
+        "published_at",
+        "freshness_days",
+        "freshness_status",
+        "notes"
+      ],
+      "properties": {
+        "source_candidate_id": {
+          "enum": [
+            "source_kaggle_israeli_supermarkets",
+            "source_openisraeli_scrapers_reference",
+            "source_openisraeli_daily_publish_reference",
+            "source_official_price_portals",
+            "source_manual_receipt_inputs"
+          ]
+        },
+        "source_kind": {
+          "enum": [
+            "kaggle",
+            "openisraeli_parser",
+            "daily_publish_reference",
+            "official_portal",
+            "manual_receipt"
+          ]
+        },
+        "source_name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_url_or_path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "inspection_status": {
+          "const": "not_started"
+        },
+        "snapshot_date": {
+          "type": "null"
+        },
+        "published_at": {
+          "type": "null"
+        },
+        "freshness_days": {
+          "type": "null"
+        },
+        "freshness_status": {
+          "const": "unknown"
+        },
+        "notes": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "storeResolution": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "store_ref",
+        "chain_key",
+        "required_role",
+        "candidate_store_name",
+        "candidate_address",
+        "candidate_city",
+        "chain_code",
+        "chain_code_evidence_status",
+        "external_store_id",
+        "external_store_id_evidence_status",
+        "source_row_presence",
+        "source_candidate_id",
+        "source_row_ref",
+        "source_row_name",
+        "source_row_address",
+        "source_row_city",
+        "address_match_status",
+        "freshness_status",
+        "freshness_days",
+        "selected_product_rows_found",
+        "selected_product_rows_required",
+        "barcode_rows_found",
+        "barcode_rows_required",
+        "usable_for_import",
+        "promotion_blockers"
+      ],
+      "properties": {
+        "store_ref": {
+          "enum": [
+            "store_shufersal_express_ramat_gan_haraa_152",
+            "store_rami_levy_ramat_hahayal_dvora_127"
+          ]
+        },
+        "chain_key": {
+          "enum": [
+            "shufersal",
+            "rami_levy"
+          ]
+        },
+        "required_role": {
+          "const": "primary"
+        },
+        "candidate_store_name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "candidate_address": {
+          "type": "string",
+          "minLength": 1
+        },
+        "candidate_city": {
+          "type": "string",
+          "minLength": 1
+        },
+        "chain_code": {
+          "type": "null"
+        },
+        "chain_code_evidence_status": {
+          "const": "pending"
+        },
+        "external_store_id": {
+          "type": "null"
+        },
+        "external_store_id_evidence_status": {
+          "const": "pending"
+        },
+        "source_row_presence": {
+          "const": "pending"
+        },
+        "source_candidate_id": {
+          "type": "null"
+        },
+        "source_row_ref": {
+          "type": "null"
+        },
+        "source_row_name": {
+          "type": "null"
+        },
+        "source_row_address": {
+          "type": "null"
+        },
+        "source_row_city": {
+          "type": "null"
+        },
+        "address_match_status": {
+          "const": "pending"
+        },
+        "freshness_status": {
+          "const": "unknown"
+        },
+        "freshness_days": {
+          "type": "null"
+        },
+        "selected_product_rows_found": {
+          "type": "null"
+        },
+        "selected_product_rows_required": {
+          "const": 24
+        },
+        "barcode_rows_found": {
+          "type": "null"
+        },
+        "barcode_rows_required": {
+          "const": 8
+        },
+        "usable_for_import": {
+          "const": false
+        },
+        "promotion_blockers": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "fallbackRegistryItem": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "store_ref",
+        "chain_key",
+        "fallback_candidate",
+        "trigger",
+        "status"
+      ],
+      "properties": {
+        "store_ref": {
+          "enum": [
+            "store_shufersal_sheli_hayarden_90",
+            "store_rami_levy_nearby_source_resolved_metro"
+          ]
+        },
+        "chain_key": {
+          "enum": [
+            "shufersal",
+            "rami_levy"
+          ]
+        },
+        "fallback_candidate": {
+          "type": "string",
+          "minLength": 1
+        },
+        "trigger": {
+          "type": "string",
+          "minLength": 1
+        },
+        "status": {
+          "const": "fallback_only"
+        }
+      }
+    },
+    "productCoverage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "canonical_key",
+        "canonical_name",
+        "normalized_name",
+        "expected_brand",
+        "expected_manufacturer_name",
+        "category",
+        "quantity_value",
+        "quantity_unit",
+        "pack_count",
+        "per_store",
+        "candidate_source_rows_found",
+        "exact_identity_rows_found",
+        "usable_rows_found",
+        "missing_required_identity_fields",
+        "coverage_status"
+      ],
+      "properties": {
+        "canonical_key": {
+          "enum": [
+            "cp_tnuva_milk_3pct_1l",
+            "cp_tara_milk_3pct_1l",
+            "cp_tnuva_cottage_5pct_250g",
+            "cp_tara_cottage_5pct_250g",
+            "cp_tnuva_white_cheese_5pct_250g",
+            "cp_tnuva_sour_cream_15pct_200ml",
+            "cp_tnuva_butter_200g",
+            "cp_large_eggs_12",
+            "cp_angel_sliced_bread_750g",
+            "cp_osem_spaghetti_500g",
+            "cp_sugat_rice_1kg",
+            "cp_sugat_sugar_1kg",
+            "cp_flour_1kg",
+            "cp_canola_oil_1l",
+            "cp_neviot_water_1_5l",
+            "cp_ein_gedi_water_1_5l",
+            "cp_coca_cola_1_5l",
+            "cp_prigat_orange_1l",
+            "cp_starkist_tuna_oil_160g",
+            "cp_hashachar_spread_500g",
+            "cp_elite_turkish_coffee_100g",
+            "cp_osem_bamba_80g",
+            "cp_sano_dish_soap_1l",
+            "cp_lily_toilet_paper_32"
+          ]
+        },
+        "canonical_name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "normalized_name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "expected_brand": {
+          "type": "string",
+          "minLength": 1
+        },
+        "expected_manufacturer_name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "category": {
+          "type": "string",
+          "minLength": 1
+        },
+        "quantity_value": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "quantity_unit": {
+          "type": "string",
+          "minLength": 1
+        },
+        "pack_count": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "per_store": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": {
+            "$ref": "#/$defs/perStoreProduct"
+          }
+        },
+        "candidate_source_rows_found": {
+          "const": 0
+        },
+        "exact_identity_rows_found": {
+          "const": 0
+        },
+        "usable_rows_found": {
+          "const": 0
+        },
+        "missing_required_identity_fields": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string"
+          }
+        },
+        "coverage_status": {
+          "const": "pending"
+        }
+      }
+    },
+    "perStoreProduct": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "store_ref",
+        "chain_key",
+        "source_candidate_id",
+        "source_row_ref",
+        "source_item_code",
+        "barcode_kind",
+        "source_item_name",
+        "normalized_source_item_name",
+        "brand",
+        "manufacturer_name",
+        "quantity_value",
+        "quantity_unit",
+        "pack_count",
+        "price_update_date",
+        "identity_field_status"
+      ],
+      "properties": {
+        "store_ref": {
+          "enum": [
+            "store_shufersal_express_ramat_gan_haraa_152",
+            "store_rami_levy_ramat_hahayal_dvora_127"
+          ]
+        },
+        "chain_key": {
+          "enum": [
+            "shufersal",
+            "rami_levy"
+          ]
+        },
+        "source_candidate_id": {
+          "type": "null"
+        },
+        "source_row_ref": {
+          "type": "null"
+        },
+        "source_item_code": {
+          "type": "null"
+        },
+        "barcode_kind": {
+          "const": "unknown"
+        },
+        "source_item_name": {
+          "type": "null"
+        },
+        "normalized_source_item_name": {
+          "type": "null"
+        },
+        "brand": {
+          "type": "null"
+        },
+        "manufacturer_name": {
+          "type": "null"
+        },
+        "quantity_value": {
+          "type": "null"
+        },
+        "quantity_unit": {
+          "type": "null"
+        },
+        "pack_count": {
+          "type": "null"
+        },
+        "price_update_date": {
+          "type": "null"
+        },
+        "identity_field_status": {
+          "const": "pending"
+        }
+      }
+    },
+    "barcodeReplacement": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "case_id",
+        "placeholder_source_item_code",
+        "canonical_key",
+        "expected_barcode_kind",
+        "resolved_source_item_code",
+        "resolved_barcode_kind",
+        "replacement_status",
+        "evidence_rows",
+        "cross_chain_evidence_status",
+        "supporting_fields_match",
+        "supporting_field_mismatches",
+        "live_proof_allowed",
+        "source_evidence_status",
+        "notes"
+      ],
+      "properties": {
+        "case_id": {
+          "enum": [
+            "GC-B01",
+            "GC-B02",
+            "GC-B03",
+            "GC-B04",
+            "GC-B05",
+            "GC-B06",
+            "GC-B07",
+            "GC-B08"
+          ]
+        },
+        "placeholder_source_item_code": {
+          "type": "string",
+          "pattern": "^\\d{13}$"
+        },
+        "canonical_key": {
+          "enum": [
+            "cp_tnuva_milk_3pct_1l",
+            "cp_tara_milk_3pct_1l",
+            "cp_tnuva_cottage_5pct_250g",
+            "cp_tara_cottage_5pct_250g",
+            "cp_tnuva_white_cheese_5pct_250g",
+            "cp_tnuva_sour_cream_15pct_200ml",
+            "cp_tnuva_butter_200g",
+            "cp_large_eggs_12",
+            "cp_angel_sliced_bread_750g",
+            "cp_osem_spaghetti_500g",
+            "cp_sugat_rice_1kg",
+            "cp_sugat_sugar_1kg",
+            "cp_flour_1kg",
+            "cp_canola_oil_1l",
+            "cp_neviot_water_1_5l",
+            "cp_ein_gedi_water_1_5l",
+            "cp_coca_cola_1_5l",
+            "cp_prigat_orange_1l",
+            "cp_starkist_tuna_oil_160g",
+            "cp_hashachar_spread_500g",
+            "cp_elite_turkish_coffee_100g",
+            "cp_osem_bamba_80g",
+            "cp_sano_dish_soap_1l",
+            "cp_lily_toilet_paper_32"
+          ]
+        },
+        "expected_barcode_kind": {
+          "const": "global_ean13"
+        },
+        "resolved_source_item_code": {
+          "type": "null"
+        },
+        "resolved_barcode_kind": {
+          "const": "unknown"
+        },
+        "replacement_status": {
+          "const": "unresolved_keep_placeholder_for_tests_only"
+        },
+        "evidence_rows": {
+          "type": "array",
+          "maxItems": 0,
+          "items": {
+            "type": "string"
+          }
+        },
+        "cross_chain_evidence_status": {
+          "const": "not_started"
+        },
+        "supporting_fields_match": {
+          "type": "null"
+        },
+        "supporting_field_mismatches": {
+          "type": "array",
+          "maxItems": 0,
+          "items": {
+            "type": "string"
+          }
+        },
+        "live_proof_allowed": {
+          "const": false
+        },
+        "source_evidence_status": {
+          "const": "proof_placeholder_valid_checksum"
+        },
+        "notes": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "receiptInput": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "receipt_ref",
+        "chain_key",
+        "store_ref",
+        "input_kind",
+        "image_status",
+        "privacy_status",
+        "line_count",
+        "canonical_overlap_count",
+        "canonical_overlap_min",
+        "required_lines_min",
+        "required_lines_max",
+        "required_near_miss_pressure",
+        "near_miss_pressure_present",
+        "near_miss_pressure_type",
+        "verbatim_hebrew_preserved",
+        "ocr_benchmark_eligible",
+        "receipt_line_refs",
+        "blockers",
+        "notes"
+      ],
+      "properties": {
+        "receipt_ref": {
+          "enum": [
+            "receipt_shufersal_demo_01",
+            "receipt_shufersal_demo_02",
+            "receipt_rami_levy_demo_01",
+            "receipt_rami_levy_demo_02"
+          ]
+        },
+        "chain_key": {
+          "enum": [
+            "shufersal",
+            "rami_levy"
+          ]
+        },
+        "store_ref": {
+          "enum": [
+            "store_shufersal_express_ramat_gan_haraa_152",
+            "store_rami_levy_ramat_hahayal_dvora_127"
+          ]
+        },
+        "input_kind": {
+          "const": "missing"
+        },
+        "image_status": {
+          "const": "not_available"
+        },
+        "privacy_status": {
+          "const": "blocked"
+        },
+        "line_count": {
+          "type": "null"
+        },
+        "canonical_overlap_count": {
+          "type": "null"
+        },
+        "canonical_overlap_min": {
+          "const": 8
+        },
+        "required_lines_min": {
+          "const": 12
+        },
+        "required_lines_max": {
+          "const": 20
+        },
+        "required_near_miss_pressure": {
+          "type": "string",
+          "minLength": 1
+        },
+        "near_miss_pressure_present": {
+          "const": false
+        },
+        "near_miss_pressure_type": {
+          "type": "string",
+          "minLength": 1
+        },
+        "verbatim_hebrew_preserved": {
+          "const": false
+        },
+        "ocr_benchmark_eligible": {
+          "const": false
+        },
+        "receipt_line_refs": {
+          "type": "array",
+          "maxItems": 0,
+          "items": {
+            "type": "string"
+          }
+        },
+        "blockers": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string"
+          }
+        },
+        "notes": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "goldCase": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "case_id",
+        "case_type",
+        "chain_key",
+        "store_ref",
+        "comparison_chain_key",
+        "comparison_store_ref",
+        "receipt_ref",
+        "canonical_key",
+        "expected_canonical_key",
+        "source_evidence_status",
+        "label_status",
+        "review_required",
+        "auto_accept_allowed",
+        "evidence_refs",
+        "blockers",
+        "ready_for_evaluator",
+        "ready_for_live_proof",
+        "notes"
+      ],
+      "properties": {
+        "case_id": {
+          "enum": [
+            "GC-P01",
+            "GC-P02",
+            "GC-P03",
+            "GC-P04",
+            "GC-P05",
+            "GC-P06",
+            "GC-P07",
+            "GC-P08",
+            "GC-P09",
+            "GC-P10",
+            "GC-P11",
+            "GC-P12",
+            "GC-P13",
+            "GC-P14",
+            "GC-P15",
+            "GC-P16",
+            "GC-P17",
+            "GC-P18",
+            "GC-P19",
+            "GC-P20",
+            "GC-P21",
+            "GC-P22",
+            "GC-P23",
+            "GC-P24",
+            "GC-P25",
+            "GC-P26",
+            "GC-P27",
+            "GC-P28",
+            "GC-P29",
+            "GC-P30",
+            "GC-B01",
+            "GC-B02",
+            "GC-B03",
+            "GC-B04",
+            "GC-B05",
+            "GC-B06",
+            "GC-B07",
+            "GC-B08",
+            "GC-N01",
+            "GC-N02",
+            "GC-N03",
+            "GC-N04",
+            "GC-N05",
+            "GC-N06",
+            "GC-N07",
+            "GC-N08",
+            "GC-N09",
+            "GC-N10",
+            "GC-N11",
+            "GC-N12",
+            "GC-A01",
+            "GC-A02"
+          ]
+        },
+        "case_type": {
+          "enum": [
+            "positive_alias",
+            "barcode_positive",
+            "negative_near_miss",
+            "ambiguous_no_auto_match"
+          ]
+        },
+        "chain_key": {
+          "enum": [
+            "shufersal",
+            "rami_levy"
+          ]
+        },
+        "store_ref": {
+          "enum": [
+            "store_shufersal_express_ramat_gan_haraa_152",
+            "store_rami_levy_ramat_hahayal_dvora_127"
+          ]
+        },
+        "comparison_chain_key": {
+          "enum": [
+            "rami_levy",
+            null
+          ]
+        },
+        "comparison_store_ref": {
+          "enum": [
+            "store_rami_levy_ramat_hahayal_dvora_127",
+            null
+          ]
+        },
+        "receipt_ref": {
+          "type": "string"
+        },
+        "canonical_key": {
+          "enum": [
+            "cp_tnuva_milk_3pct_1l",
+            "cp_tara_milk_3pct_1l",
+            "cp_tnuva_cottage_5pct_250g",
+            "cp_tara_cottage_5pct_250g",
+            "cp_tnuva_white_cheese_5pct_250g",
+            "cp_tnuva_sour_cream_15pct_200ml",
+            "cp_tnuva_butter_200g",
+            "cp_large_eggs_12",
+            "cp_angel_sliced_bread_750g",
+            "cp_osem_spaghetti_500g",
+            "cp_sugat_rice_1kg",
+            "cp_sugat_sugar_1kg",
+            "cp_flour_1kg",
+            "cp_canola_oil_1l",
+            "cp_neviot_water_1_5l",
+            "cp_ein_gedi_water_1_5l",
+            "cp_coca_cola_1_5l",
+            "cp_prigat_orange_1l",
+            "cp_starkist_tuna_oil_160g",
+            "cp_hashachar_spread_500g",
+            "cp_elite_turkish_coffee_100g",
+            "cp_osem_bamba_80g",
+            "cp_sano_dish_soap_1l",
+            "cp_lily_toilet_paper_32",
+            null
+          ]
+        },
+        "expected_canonical_key": {
+          "enum": [
+            "cp_tnuva_milk_3pct_1l",
+            "cp_tara_milk_3pct_1l",
+            "cp_tnuva_cottage_5pct_250g",
+            "cp_tara_cottage_5pct_250g",
+            "cp_tnuva_white_cheese_5pct_250g",
+            "cp_tnuva_sour_cream_15pct_200ml",
+            "cp_tnuva_butter_200g",
+            "cp_large_eggs_12",
+            "cp_angel_sliced_bread_750g",
+            "cp_osem_spaghetti_500g",
+            "cp_sugat_rice_1kg",
+            "cp_sugat_sugar_1kg",
+            "cp_flour_1kg",
+            "cp_canola_oil_1l",
+            "cp_neviot_water_1_5l",
+            "cp_ein_gedi_water_1_5l",
+            "cp_coca_cola_1_5l",
+            "cp_prigat_orange_1l",
+            "cp_starkist_tuna_oil_160g",
+            "cp_hashachar_spread_500g",
+            "cp_elite_turkish_coffee_100g",
+            "cp_osem_bamba_80g",
+            "cp_sano_dish_soap_1l",
+            "cp_lily_toilet_paper_32",
+            null
+          ]
+        },
+        "source_evidence_status": {
+          "enum": [
+            "source_resolution_pending",
+            "proof_placeholder_valid_checksum",
+            "receipt_placeholder_pending",
+            "source_resolved"
+          ]
+        },
+        "label_status": {
+          "const": "draft"
+        },
+        "review_required": {
+          "const": true
+        },
+        "auto_accept_allowed": {
+          "const": false
+        },
+        "evidence_refs": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string"
+          }
+        },
+        "blockers": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string"
+          }
+        },
+        "ready_for_evaluator": {
+          "const": false
+        },
+        "ready_for_live_proof": {
+          "const": false
+        },
+        "notes": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "comparison_chain_key": {
+                "const": "rami_levy"
+              }
+            },
+            "required": [
+              "comparison_chain_key"
+            ]
+          },
+          "then": {
+            "properties": {
+              "comparison_store_ref": {
+                "const": "store_rami_levy_ramat_hahayal_dvora_127"
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "comparison_store_ref": {
+                "type": "null"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "validationSummary": {
+      "type": "object",
+      "additionalProperties": false,
       "required": [
         "overall_status",
         "handoff_readiness",
         "allowed_next_steps",
         "blocked_next_steps",
         "gates"
-      ]
+      ],
+      "properties": {
+        "overall_status": {
+          "const": "contract_ready"
+        },
+        "handoff_readiness": {
+          "const": "contract_ready_for_evidence_collection"
+        },
+        "allowed_next_steps": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 1,
+          "prefixItems": [
+            {
+              "const": "source_evidence_collection"
+            }
+          ]
+        },
+        "blocked_next_steps": {
+          "type": "array",
+          "minItems": 6,
+          "maxItems": 6,
+          "prefixItems": [
+            {
+              "const": "seed_db_writes"
+            },
+            {
+              "const": "import_db_writes"
+            },
+            {
+              "const": "runtime_matching"
+            },
+            {
+              "const": "evaluator_live_proof"
+            },
+            {
+              "const": "frontend_changes"
+            },
+            {
+              "const": "deployment_changes"
+            }
+          ]
+        },
+        "gates": {
+          "type": "array",
+          "minItems": 20,
+          "maxItems": 20,
+          "items": {
+            "$ref": "#/$defs/gate"
+          }
+        }
+      }
+    },
+    "gate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "gate_name",
+        "gate_status",
+        "evidence_refs",
+        "blockers",
+        "notes"
+      ],
+      "properties": {
+        "gate_name": {
+          "enum": [
+            "source_candidates_declared",
+            "primary_store_contracts_present",
+            "fallback_registry_present",
+            "selected_product_contracts_present",
+            "barcode_placeholder_contracts_present",
+            "receipt_input_contracts_present",
+            "gold_case_ledger_present",
+            "fallback_promotions_array_present",
+            "db_independence",
+            "scope_exclusions_preserved",
+            "chain_code_resolution",
+            "external_store_id_resolution",
+            "source_row_presence",
+            "freshness",
+            "selected_product_coverage",
+            "barcode_replacement",
+            "receipt_inputs",
+            "fallback_promotion_review",
+            "gold_case_human_review",
+            "seed_import_evaluator_handoff"
+          ]
+        },
+        "gate_status": {
+          "enum": [
+            "pass",
+            "pending_not_collected",
+            "blocked",
+            "fail",
+            "not_applicable"
+          ]
+        },
+        "evidence_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "blockers": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "notes": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
     }
   }
 }
