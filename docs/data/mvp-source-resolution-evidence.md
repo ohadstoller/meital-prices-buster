@@ -1,11 +1,11 @@
 # MVP Source-Resolution Evidence Contract
 
-**Status:** DB-independent selected-product source evidence partially collected; seed/import/evaluator still blocked
-**Source plan:** [../../.omx/plans/backend-selected-product-row-evidence-20260610T053834Z.md](../../.omx/plans/backend-selected-product-row-evidence-20260610T053834Z.md)
+**Status:** DB-independent selected-product and barcode source evidence partially collected; seed/import/evaluator still blocked
+**Source plan:** [../../.omx/plans/backend-barcode-replacement-evidence-20260610T062246Z.md](../../.omx/plans/backend-barcode-replacement-evidence-20260610T062246Z.md)
 **Scope artifact:** [mvp-proof-scope.md](./mvp-proof-scope.md)
 **Receipt collection contract:** [mvp-receipt-input-collection-contract.md](./mvp-receipt-input-collection-contract.md)
 **Evidence log:** [mvp-source-resolution-inspection-log.md](./mvp-source-resolution-inspection-log.md)
-**Updated:** 2026-06-10T05:55:29Z
+**Updated:** 2026-06-10T06:39:18Z
 
 This artifact records the source-resolution evidence collected for the locked Shufersal + Rami Levy MVP proof scope. It remains DB-independent and does not implement scraping, import, OCR, runtime matching, seed writes, API/frontend work, DB migrations, Railway/Postgres changes, or broad product matching.
 
@@ -18,7 +18,7 @@ This artifact records the source-resolution evidence collected for the locked Sh
 | Rami Levy locked store | Resolved from official current Stores file through verified-TLS Cerberus login |
 | Fallback registry | Shufersal fallback row observed, no fallback promoted |
 | Canonical product coverage | 24 products reviewed; 10/24 Shufersal rows accepted, 12/24 Rami Levy rows accepted, 8 products accepted in both stores |
-| Barcode replacements | 8 proof-only placeholders still unresolved |
+| Barcode replacements | 6 non-live source item-code replacements recorded; 2 proof-only placeholders remain unresolved |
 | Receipt inputs | 4 required inputs still missing; collection criteria contract exists but is not accepted receipt evidence |
 | Gold-set ledger | 52 rows still draft, review-required, evaluator-blocked |
 | Handoff readiness | blocked_pending_product_barcode_receipt_gold_evidence |
@@ -61,18 +61,18 @@ Rami Levy source row accepted:
 | source_timestamp | `LastUpdateDate=2026-06-10`, `LastUpdateTime=05:05:00.123`, `Last-Modified=2026-06-10T02:04:23Z` |
 | selected_store_pricefull | `PriceFull7290058140886-055-202606100010.gz`, `Last-Modified=2026-06-09T21:09:36Z`, 9943 item rows |
 
-The Rami Levy PriceFull row count proves selected-store source-file availability. The v1.2 artifact also reviews selected-product rows, but accepted rows remain evidence only and do not trigger seed/import/evaluator readiness.
+The Rami Levy PriceFull row count proves selected-store source-file availability. The v1.3 artifact also records selected-product and barcode replacement evidence, but accepted rows remain evidence only and do not trigger seed/import/evaluator readiness.
 
 ## Fallback Registry
 
 | store_ref | chain_key | status | evidence |
 |---|---|---|---|
 | `store_shufersal_sheli_hayarden_90` | `shufersal` | `fallback_only` | Current Shufersal Stores file contains `StoreID=32`, `SubChainID=1`, `שלי רמת גן- קסם`, address `הירדן 90`. Not promoted. |
-| `store_rami_levy_nearby_source_resolved_metro` | `rami_levy` | `fallback_only` | No fallback promoted because the locked Rami Levy primary store is source-resolved and artifact/schema v1.2 keeps `fallback_promotions` empty. |
+| `store_rami_levy_nearby_source_resolved_metro` | `rami_levy` | `fallback_only` | No fallback promoted because the locked Rami Levy primary store is source-resolved and artifact/schema v1.3 keeps `fallback_promotions` empty. |
 
 ## Selected Product Evidence
 
-The v1.2 artifact reviews the 24 canonical MVP products against current selected-store PriceFull files. It accepts only rows with enough chain/source identity evidence for this planning artifact. Conservative misses are intentional: ambiguous variant, pack, brand, or quantity evidence stays `insufficient`, `conflict`, or `missing` rather than creating a false match.
+The v1.2 selected-product review covered the 24 canonical MVP products against current selected-store PriceFull files. It accepted only rows with enough chain/source identity evidence for this planning artifact. Conservative misses are intentional: ambiguous variant, pack, brand, or quantity evidence stays `insufficient`, `conflict`, or `missing` rather than creating a false match.
 
 | canonical_key | Shufersal StoreID `179` | Rami Levy StoreID `055` | coverage |
 |---|---|---|---|
@@ -105,16 +105,31 @@ Summary counts:
 
 - Accepted source rows: 22 total, split as 10 Shufersal rows and 12 Rami Levy rows.
 - Product coverage: 8 resolved in both stores, 6 partial, 5 conflict, and 5 missing/insufficient.
-- Accepted rows expose real source item codes, but the 8 proof-only barcode placeholders remain unresolved until a dedicated barcode replacement evidence slice.
+- Accepted rows expose real source item codes. The v1.3 barcode slice records 6 non-live replacements and leaves 2 placeholders unresolved.
+
+## Barcode Replacement Evidence
+
+The v1.3 artifact replaces proof-only placeholders only where accepted selected-product rows support a real source item code. This is still not live proof: every row keeps `live_proof_allowed=false`, and conflict/insufficient rows are preserved as evidence rather than used as matches.
+
+| case_id | canonical_key | replacement_status | resolved_source_item_code | evidence summary |
+|---|---|---|---|---|
+| `GC-B01` | `cp_tnuva_milk_3pct_1l` | `resolved_from_accepted_source_evidence_non_live` | `7290004131074` | Shufersal and Rami Levy accepted the same code. |
+| `GC-B02` | `cp_tnuva_cottage_5pct_250g` | `partially_resolved_one_chain_non_live` | `7290000041445` | Rami Levy accepted; Shufersal has the same code but remains insufficient because brand is not explicit. |
+| `GC-B03` | `cp_osem_spaghetti_500g` | `resolved_from_accepted_source_evidence_non_live` | `7290000060880` | Shufersal and Rami Levy accepted the same code. |
+| `GC-B04` | `cp_sugat_rice_1kg` | `unresolved_variant_ambiguity_keep_placeholder` | null | Both rows remain insufficient because the canonical product lacks a rice-variant decision. |
+| `GC-B05` | `cp_coca_cola_1_5l` | `partially_resolved_one_chain_non_live` | `7290110115845` | Rami Levy accepted a single bottle; Shufersal conflict is a six-pack and is not used as proof. |
+| `GC-B06` | `cp_starkist_tuna_oil_160g` | `unresolved_no_accepted_row_keep_placeholder` | null | No accepted row exists; conflict/insufficient evidence is retained for later review. |
+| `GC-B07` | `cp_elite_turkish_coffee_100g` | `partially_resolved_one_chain_non_live` | `7290000176062` | Shufersal accepted plain coffee; Rami Levy conflict is cardamom and is not used as proof. |
+| `GC-B08` | `cp_osem_bamba_80g` | `resolved_from_accepted_source_evidence_non_live` | `7290000066318` | Shufersal and Rami Levy accepted the same code. |
 
 ## Product, Barcode, Receipt Gates
 
 - `selected_product_coverage`: partially collected. Accepted selected-product source rows now exist for 8 products in both stores and 6 products in one store only. The remaining products are blocked by missing rows or variant/pack/quantity/brand ambiguity.
-- `barcode_replacements`: all 8 proof-only valid-checksum placeholders remain unresolved and `live_proof_allowed=false`.
-- Future barcode evidence must be a separate schema/artifact version bump or explicit v1.2 continuation. Do not relax `resolved_source_item_code`, `evidence_rows`, or `live_proof_allowed` without collecting accepted source item-code evidence for the specific placeholder cases.
+- `barcode_replacements`: 6 proof-only placeholders now have non-live resolved source item codes from accepted evidence; `GC-B04` and `GC-B06` remain unresolved. `live_proof_allowed=false` for all 8.
+- Future barcode work must not promote any case to live proof without receipt/gold/evaluator gates and explicit runtime-readiness review.
 - `receipt_inputs`: all 4 matching-demo receipt placeholders remain missing and `ocr_benchmark_eligible=false`. The collection criteria are documented in [mvp-receipt-input-collection-contract.md](./mvp-receipt-input-collection-contract.md), but that contract is not accepted receipt evidence.
 - `gold_set_cases`: all 52 cases remain `review_required=true`, `auto_accept_allowed=false`, `ready_for_evaluator=false`, and `ready_for_live_proof=false`.
-- `fallback_promotions`: empty. No fallback store is promoted because both locked primary stores are source-resolved, and v1.2 keeps fallback promotion out of scope.
+- `fallback_promotions`: empty. No fallback store is promoted because both locked primary stores are source-resolved, and v1.3 keeps fallback promotion out of scope.
 
 ## Validation Summary
 
@@ -125,4 +140,4 @@ Summary counts:
 | allowed_next_steps | `continue_source_resolution_evidence`, `collect_receipt_inputs` |
 | blocked_next_steps | `seed_db_writes`, `import_db_writes`, `runtime_matching`, `evaluator_live_proof`, `frontend_changes`, `deployment_changes` |
 
-The handoff remains blocked because selected-product coverage is still incomplete, barcode placeholders are unresolved, receipt inputs are missing, and the gold-set labels are still review-required. Receipt collection is contract-ready through [mvp-receipt-input-collection-contract.md](./mvp-receipt-input-collection-contract.md), but no real redacted receipts or approved manual-demo lines have been collected. The next backend slice should convert accepted source item codes into explicit barcode replacement evidence where they correspond to proof-only placeholders, then collect receipt inputs and review the 52-case gold set before seed/import/evaluator work.
+The handoff remains blocked because selected-product coverage is still incomplete, two barcode placeholders remain unresolved, receipt inputs are missing, and the gold-set labels are still review-required. Receipt collection is contract-ready through [mvp-receipt-input-collection-contract.md](./mvp-receipt-input-collection-contract.md), but no real redacted receipts or approved manual-demo lines have been collected. The next backend slice should collect receipt inputs against the contract, then review the 52-case gold set before seed/import/evaluator work.

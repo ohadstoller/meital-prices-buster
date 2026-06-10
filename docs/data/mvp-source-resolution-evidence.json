@@ -1,8 +1,8 @@
 {
-  "artifact_version": "1.2",
-  "generated_at": "2026-06-10T05:55:29Z",
+  "artifact_version": "1.3",
+  "generated_at": "2026-06-10T06:39:18Z",
   "scope_ref": "docs/data/mvp-proof-scope.md",
-  "source_plan_ref": "../../.omx/plans/backend-selected-product-row-evidence-20260610T053834Z.md",
+  "source_plan_ref": "../../.omx/plans/backend-barcode-replacement-evidence-20260610T062246Z.md",
   "scope_status": "partial_source_evidence_collected",
   "source_candidates": [
     {
@@ -51,7 +51,7 @@
       "published_at": "Shufersal PriceFull7290027600007-007-179-20260610-030000 listed 2026-06-10 03:00 portal time with 3501 item rows; Rami Levy Stores7290058140886-000-20260610-050500.xml last-modified 2026-06-10T02:04:23Z and PriceFull7290058140886-055-202606100010.gz last-modified 2026-06-09T21:09:36Z with 9943 item rows.",
       "freshness_days": 0,
       "freshness_status": "current",
-      "notes": "Selected-product evidence v1.2 reviewed official selected-store PriceFull rows for all 24 canonical MVP products. Accepted rows are evidence-only and do not trigger DB import, seed writes, runtime matching, or frontend changes."
+      "notes": "Selected-product evidence reviewed official selected-store PriceFull rows for all 24 canonical MVP products, and v1.3 records non-live barcode replacement evidence for 6 proof-only placeholders. Accepted rows are evidence-only and do not trigger DB import, seed writes, runtime matching, or frontend changes."
     },
     {
       "source_candidate_id": "source_manual_receipt_inputs",
@@ -94,7 +94,7 @@
       "usable_for_import": false,
       "promotion_blockers": [
         "seed_import_not_implemented",
-        "barcode_replacements_unresolved",
+        "barcode_replacements_partially_unresolved",
         "receipt_inputs_missing",
         "gold_set_review_pending",
         "selected_product_coverage_partial"
@@ -128,7 +128,7 @@
       "usable_for_import": false,
       "promotion_blockers": [
         "seed_import_not_implemented",
-        "barcode_replacements_unresolved",
+        "barcode_replacements_partially_unresolved",
         "receipt_inputs_missing",
         "gold_set_review_pending",
         "selected_product_coverage_partial"
@@ -1563,48 +1563,125 @@
       "placeholder_source_item_code": "9990000000012",
       "canonical_key": "cp_tnuva_milk_3pct_1l",
       "expected_barcode_kind": "global_ean13",
-      "resolved_source_item_code": null,
-      "resolved_barcode_kind": "unknown",
-      "replacement_status": "unresolved_keep_placeholder_for_tests_only",
-      "evidence_rows": [],
-      "cross_chain_evidence_status": "not_started",
-      "supporting_fields_match": null,
+      "resolved_source_item_code": "7290004131074",
+      "resolved_barcode_kind": "global_ean13",
+      "replacement_status": "resolved_from_accepted_source_evidence_non_live",
+      "evidence_rows": [
+        {
+          "store_ref": "store_shufersal_express_ramat_gan_haraa_152",
+          "chain_key": "shufersal",
+          "source_candidate_id": "source_official_price_portals",
+          "source_row_ref": "PriceFull7290027600007-007-179-20260610-030000.gz#row=1007&ItemCode=7290004131074",
+          "source_item_code": "7290004131074",
+          "barcode_kind": "global_ean13",
+          "source_item_name": "חלב בקרטון 3% שומן 1 ל'",
+          "identity_field_status": "accepted",
+          "evidence_role": "accepted_supporting",
+          "evidence_notes": "Accepted: brand, 3% fat, 1L package, and global item code are compatible with the canonical target."
+        },
+        {
+          "store_ref": "store_rami_levy_ramat_hahayal_dvora_127",
+          "chain_key": "rami_levy",
+          "source_candidate_id": "source_official_price_portals",
+          "source_row_ref": "PriceFull7290058140886-055-202606100010.gz#row=4080&ItemCode=7290004131074",
+          "source_item_code": "7290004131074",
+          "barcode_kind": "global_ean13",
+          "source_item_name": "חלב טרי 3% בקרטון",
+          "identity_field_status": "accepted",
+          "evidence_role": "accepted_supporting",
+          "evidence_notes": "Accepted: same global item code as the accepted Shufersal row, with compatible brand and 3% 1L identity evidence."
+        }
+      ],
+      "cross_chain_evidence_status": "accepted_both_same_code",
+      "supporting_fields_match": true,
       "supporting_field_mismatches": [],
       "live_proof_allowed": false,
-      "source_evidence_status": "proof_placeholder_valid_checksum",
-      "notes": "Proof-only valid-checksum placeholder retained. Selected-product rows exist in v1.2, but no barcode replacement evidence has been accepted for this placeholder, so replacement remains unresolved and not live-proof eligible."
+      "source_evidence_status": "accepted_source_item_code",
+      "notes": "Non-live replacement recorded from accepted Shufersal and Rami Levy selected-product rows with the same global item code. Live proof remains blocked."
     },
     {
       "case_id": "GC-B02",
       "placeholder_source_item_code": "9990000000029",
       "canonical_key": "cp_tnuva_cottage_5pct_250g",
       "expected_barcode_kind": "global_ean13",
-      "resolved_source_item_code": null,
-      "resolved_barcode_kind": "unknown",
-      "replacement_status": "unresolved_keep_placeholder_for_tests_only",
-      "evidence_rows": [],
-      "cross_chain_evidence_status": "not_started",
-      "supporting_fields_match": null,
-      "supporting_field_mismatches": [],
+      "resolved_source_item_code": "7290000041445",
+      "resolved_barcode_kind": "global_ean13",
+      "replacement_status": "partially_resolved_one_chain_non_live",
+      "evidence_rows": [
+        {
+          "store_ref": "store_shufersal_express_ramat_gan_haraa_152",
+          "chain_key": "shufersal",
+          "source_candidate_id": "source_official_price_portals",
+          "source_row_ref": "PriceFull7290027600007-007-179-20260610-030000.gz#row=381&ItemCode=7290000041445",
+          "source_item_code": "7290000041445",
+          "barcode_kind": "global_ean13",
+          "source_item_name": "גבינת קוטג5'%מהדרין250גר",
+          "identity_field_status": "insufficient",
+          "evidence_role": "insufficient_same_code",
+          "evidence_notes": "Not auto-accepted: quantity and fat percentage match, and the code matches the Rami Levy accepted row, but the Shufersal row does not explicitly carry the Tnuva brand."
+        },
+        {
+          "store_ref": "store_rami_levy_ramat_hahayal_dvora_127",
+          "chain_key": "rami_levy",
+          "source_candidate_id": "source_official_price_portals",
+          "source_row_ref": "PriceFull7290058140886-055-202606100010.gz#row=3943&ItemCode=7290000041445",
+          "source_item_code": "7290000041445",
+          "barcode_kind": "global_ean13",
+          "source_item_name": "קוטג' תנובה 5% שומן",
+          "identity_field_status": "accepted",
+          "evidence_role": "accepted_supporting",
+          "evidence_notes": "Accepted: brand, 5% fat, 250g package, and global item code match the canonical target."
+        }
+      ],
+      "cross_chain_evidence_status": "accepted_one_chain_other_insufficient_same_code",
+      "supporting_fields_match": false,
+      "supporting_field_mismatches": [
+        "shufersal_source_row_brand_not_explicit"
+      ],
       "live_proof_allowed": false,
-      "source_evidence_status": "proof_placeholder_valid_checksum",
-      "notes": "Proof-only valid-checksum placeholder retained. Selected-product rows exist in v1.2, but no barcode replacement evidence has been accepted for this placeholder, so replacement remains unresolved and not live-proof eligible."
+      "source_evidence_status": "partial_accepted_source_item_code",
+      "notes": "Non-live partial replacement recorded from the accepted Rami Levy row. The Shufersal row has the same code but remains insufficient because the source row does not explicitly carry the Tnuva brand."
     },
     {
       "case_id": "GC-B03",
       "placeholder_source_item_code": "9990000000036",
       "canonical_key": "cp_osem_spaghetti_500g",
       "expected_barcode_kind": "global_ean13",
-      "resolved_source_item_code": null,
-      "resolved_barcode_kind": "unknown",
-      "replacement_status": "unresolved_keep_placeholder_for_tests_only",
-      "evidence_rows": [],
-      "cross_chain_evidence_status": "not_started",
-      "supporting_fields_match": null,
+      "resolved_source_item_code": "7290000060880",
+      "resolved_barcode_kind": "global_ean13",
+      "replacement_status": "resolved_from_accepted_source_evidence_non_live",
+      "evidence_rows": [
+        {
+          "store_ref": "store_shufersal_express_ramat_gan_haraa_152",
+          "chain_key": "shufersal",
+          "source_candidate_id": "source_official_price_portals",
+          "source_row_ref": "PriceFull7290027600007-007-179-20260610-030000.gz#row=423&ItemCode=7290000060880",
+          "source_item_code": "7290000060880",
+          "barcode_kind": "global_ean13",
+          "source_item_name": "פסטה ספגטי מס 8 אסם 500ג",
+          "identity_field_status": "accepted",
+          "evidence_role": "accepted_supporting",
+          "evidence_notes": "Accepted: source row is Osem spaghetti number 8 in a 500g package."
+        },
+        {
+          "store_ref": "store_rami_levy_ramat_hahayal_dvora_127",
+          "chain_key": "rami_levy",
+          "source_candidate_id": "source_official_price_portals",
+          "source_row_ref": "PriceFull7290058140886-055-202606100010.gz#row=5000&ItemCode=7290000060880",
+          "source_item_code": "7290000060880",
+          "barcode_kind": "global_ean13",
+          "source_item_name": "ספגטי מספר 8 אסם 500",
+          "identity_field_status": "accepted",
+          "evidence_role": "accepted_supporting",
+          "evidence_notes": "Accepted: same global item code as Shufersal with matching Osem spaghetti 500g evidence."
+        }
+      ],
+      "cross_chain_evidence_status": "accepted_both_same_code",
+      "supporting_fields_match": true,
       "supporting_field_mismatches": [],
       "live_proof_allowed": false,
-      "source_evidence_status": "proof_placeholder_valid_checksum",
-      "notes": "Proof-only valid-checksum placeholder retained. Selected-product rows exist in v1.2, but no barcode replacement evidence has been accepted for this placeholder, so replacement remains unresolved and not live-proof eligible."
+      "source_evidence_status": "accepted_source_item_code",
+      "notes": "Non-live replacement recorded from accepted Shufersal and Rami Levy Osem spaghetti rows with the same global item code. Live proof remains blocked."
     },
     {
       "case_id": "GC-B04",
@@ -1613,30 +1690,85 @@
       "expected_barcode_kind": "global_ean13",
       "resolved_source_item_code": null,
       "resolved_barcode_kind": "unknown",
-      "replacement_status": "unresolved_keep_placeholder_for_tests_only",
-      "evidence_rows": [],
-      "cross_chain_evidence_status": "not_started",
-      "supporting_fields_match": null,
-      "supporting_field_mismatches": [],
+      "replacement_status": "unresolved_variant_ambiguity_keep_placeholder",
+      "evidence_rows": [
+        {
+          "store_ref": "store_shufersal_express_ramat_gan_haraa_152",
+          "chain_key": "shufersal",
+          "source_candidate_id": "source_official_price_portals",
+          "source_row_ref": "PriceFull7290027600007-007-179-20260610-030000.gz#row=601&ItemCode=7290000385228",
+          "source_item_code": "7290000385228",
+          "barcode_kind": "global_ean13",
+          "source_item_name": "אורז תאילנדי סוגת 1קג",
+          "identity_field_status": "insufficient",
+          "evidence_role": "insufficient_review_needed",
+          "evidence_notes": "Not auto-accepted: the source file contains multiple 1kg Sugat rice variants; the canonical target does not specify the variant."
+        },
+        {
+          "store_ref": "store_rami_levy_ramat_hahayal_dvora_127",
+          "chain_key": "rami_levy",
+          "source_candidate_id": "source_official_price_portals",
+          "source_row_ref": "PriceFull7290058140886-055-202606100010.gz#row=5500&ItemCode=7290000385228",
+          "source_item_code": "7290000385228",
+          "barcode_kind": "global_ean13",
+          "source_item_name": "אורז תאילנדי סוגת 1קג",
+          "identity_field_status": "insufficient",
+          "evidence_role": "insufficient_review_needed",
+          "evidence_notes": "Not auto-accepted: matching this generic canonical target would require a variant decision across multiple Sugat 1kg rice rows."
+        }
+      ],
+      "cross_chain_evidence_status": "unresolved_variant_ambiguity",
+      "supporting_fields_match": false,
+      "supporting_field_mismatches": [
+        "canonical_rice_variant_unspecified",
+        "multiple_sugat_1kg_rice_variants"
+      ],
       "live_proof_allowed": false,
-      "source_evidence_status": "proof_placeholder_valid_checksum",
-      "notes": "Proof-only valid-checksum placeholder retained. Selected-product rows exist in v1.2, but no barcode replacement evidence has been accepted for this placeholder, so replacement remains unresolved and not live-proof eligible."
+      "source_evidence_status": "unresolved_insufficient_or_conflict",
+      "notes": "Placeholder retained. Both selected-store rows remain insufficient because the canonical product does not select a Sugat rice variant."
     },
     {
       "case_id": "GC-B05",
       "placeholder_source_item_code": "9990000000050",
       "canonical_key": "cp_coca_cola_1_5l",
       "expected_barcode_kind": "global_ean13",
-      "resolved_source_item_code": null,
-      "resolved_barcode_kind": "unknown",
-      "replacement_status": "unresolved_keep_placeholder_for_tests_only",
-      "evidence_rows": [],
-      "cross_chain_evidence_status": "not_started",
-      "supporting_fields_match": null,
-      "supporting_field_mismatches": [],
+      "resolved_source_item_code": "7290110115845",
+      "resolved_barcode_kind": "global_ean13",
+      "replacement_status": "partially_resolved_one_chain_non_live",
+      "evidence_rows": [
+        {
+          "store_ref": "store_shufersal_express_ramat_gan_haraa_152",
+          "chain_key": "shufersal",
+          "source_candidate_id": "source_official_price_portals",
+          "source_row_ref": "PriceFull7290027600007-007-179-20260610-030000.gz#row=2040&ItemCode=7290110115807",
+          "source_item_code": "7290110115807",
+          "barcode_kind": "global_ean13",
+          "source_item_name": "קוקה קולה 6*1.5 ליטר",
+          "identity_field_status": "conflict",
+          "evidence_role": "rejected_conflict",
+          "evidence_notes": "Rejected: candidate is a six-pack, not the single-bottle canonical target."
+        },
+        {
+          "store_ref": "store_rami_levy_ramat_hahayal_dvora_127",
+          "chain_key": "rami_levy",
+          "source_candidate_id": "source_official_price_portals",
+          "source_row_ref": "PriceFull7290058140886-055-202606100010.gz#row=400&ItemCode=7290110115845",
+          "source_item_code": "7290110115845",
+          "barcode_kind": "global_ean13",
+          "source_item_name": "קוקה קולה מוגז 1.5 ל",
+          "identity_field_status": "accepted",
+          "evidence_role": "accepted_supporting",
+          "evidence_notes": "Accepted: source name matches Coca-Cola 1.5L single-bottle identity evidence."
+        }
+      ],
+      "cross_chain_evidence_status": "accepted_one_chain_other_conflict_rejected",
+      "supporting_fields_match": false,
+      "supporting_field_mismatches": [
+        "shufersal_source_row_is_6_pack_not_single_bottle"
+      ],
       "live_proof_allowed": false,
-      "source_evidence_status": "proof_placeholder_valid_checksum",
-      "notes": "Proof-only valid-checksum placeholder retained. Selected-product rows exist in v1.2, but no barcode replacement evidence has been accepted for this placeholder, so replacement remains unresolved and not live-proof eligible."
+      "source_evidence_status": "partial_accepted_source_item_code",
+      "notes": "Non-live partial replacement recorded from the accepted Rami Levy single-bottle row. The Shufersal row is preserved as a rejected six-pack conflict."
     },
     {
       "case_id": "GC-B06",
@@ -1645,46 +1777,127 @@
       "expected_barcode_kind": "global_ean13",
       "resolved_source_item_code": null,
       "resolved_barcode_kind": "unknown",
-      "replacement_status": "unresolved_keep_placeholder_for_tests_only",
-      "evidence_rows": [],
-      "cross_chain_evidence_status": "not_started",
-      "supporting_fields_match": null,
-      "supporting_field_mismatches": [],
+      "replacement_status": "unresolved_no_accepted_row_keep_placeholder",
+      "evidence_rows": [
+        {
+          "store_ref": "store_shufersal_express_ramat_gan_haraa_152",
+          "chain_key": "shufersal",
+          "source_candidate_id": "source_official_price_portals",
+          "source_row_ref": "PriceFull7290027600007-007-179-20260610-030000.gz#row=1500&ItemCode=7290002646075",
+          "source_item_code": "7290002646075",
+          "barcode_kind": "global_ean13",
+          "source_item_name": "סטארק.שמ.סויה120*2ג",
+          "identity_field_status": "conflict",
+          "evidence_role": "rejected_conflict",
+          "evidence_notes": "Rejected: candidate is a two-pack/120g form and does not match the single 160g canonical can."
+        },
+        {
+          "store_ref": "store_rami_levy_ramat_hahayal_dvora_127",
+          "chain_key": "rami_levy",
+          "source_candidate_id": "source_official_price_portals",
+          "source_row_ref": "PriceFull7290058140886-055-202606100010.gz#row=6508&ItemCode=7290002551003",
+          "source_item_code": "7290002551003",
+          "barcode_kind": "global_ean13",
+          "source_item_name": "טונה סטארקיסט בשמן 1",
+          "identity_field_status": "insufficient",
+          "evidence_role": "insufficient_review_needed",
+          "evidence_notes": "Not auto-accepted: description references 160g, but source quantity fields expose 112g drained-weight style evidence; needs barcode/field review before aliasing."
+        }
+      ],
+      "cross_chain_evidence_status": "unresolved_no_accepted_row",
+      "supporting_fields_match": false,
+      "supporting_field_mismatches": [
+        "no_accepted_source_row",
+        "shufersal_source_row_is_two_pack_or_wrong_size",
+        "rami_levy_quantity_field_requires_review"
+      ],
       "live_proof_allowed": false,
-      "source_evidence_status": "proof_placeholder_valid_checksum",
-      "notes": "Proof-only valid-checksum placeholder retained. Selected-product rows exist in v1.2, but no barcode replacement evidence has been accepted for this placeholder, so replacement remains unresolved and not live-proof eligible."
+      "source_evidence_status": "unresolved_insufficient_or_conflict",
+      "notes": "Placeholder retained. No accepted selected-product row exists; conflict and insufficient evidence are preserved for later barcode/field review."
     },
     {
       "case_id": "GC-B07",
       "placeholder_source_item_code": "9990000000074",
       "canonical_key": "cp_elite_turkish_coffee_100g",
       "expected_barcode_kind": "global_ean13",
-      "resolved_source_item_code": null,
-      "resolved_barcode_kind": "unknown",
-      "replacement_status": "unresolved_keep_placeholder_for_tests_only",
-      "evidence_rows": [],
-      "cross_chain_evidence_status": "not_started",
-      "supporting_fields_match": null,
-      "supporting_field_mismatches": [],
+      "resolved_source_item_code": "7290000176062",
+      "resolved_barcode_kind": "global_ean13",
+      "replacement_status": "partially_resolved_one_chain_non_live",
+      "evidence_rows": [
+        {
+          "store_ref": "store_shufersal_express_ramat_gan_haraa_152",
+          "chain_key": "shufersal",
+          "source_candidate_id": "source_official_price_portals",
+          "source_row_ref": "PriceFull7290027600007-007-179-20260610-030000.gz#row=551&ItemCode=7290000176062",
+          "source_item_code": "7290000176062",
+          "barcode_kind": "global_ean13",
+          "source_item_name": "קפה טורקי צלופן100ג עלית",
+          "identity_field_status": "accepted",
+          "evidence_role": "accepted_supporting",
+          "evidence_notes": "Accepted: plain Elite Turkish coffee in a 100g package."
+        },
+        {
+          "store_ref": "store_rami_levy_ramat_hahayal_dvora_127",
+          "chain_key": "rami_levy",
+          "source_candidate_id": "source_official_price_portals",
+          "source_row_ref": "PriceFull7290058140886-055-202606100010.gz#row=4843&ItemCode=7290000176079",
+          "source_item_code": "7290000176079",
+          "barcode_kind": "global_ean13",
+          "source_item_name": "קפה טורקי עם הל 100",
+          "identity_field_status": "conflict",
+          "evidence_role": "rejected_conflict",
+          "evidence_notes": "Rejected: source row is Turkish coffee with cardamom, not the plain canonical target."
+        }
+      ],
+      "cross_chain_evidence_status": "accepted_one_chain_other_conflict_rejected",
+      "supporting_fields_match": false,
+      "supporting_field_mismatches": [
+        "rami_levy_source_row_is_cardamom_variant"
+      ],
       "live_proof_allowed": false,
-      "source_evidence_status": "proof_placeholder_valid_checksum",
-      "notes": "Proof-only valid-checksum placeholder retained. Selected-product rows exist in v1.2, but no barcode replacement evidence has been accepted for this placeholder, so replacement remains unresolved and not live-proof eligible."
+      "source_evidence_status": "partial_accepted_source_item_code",
+      "notes": "Non-live partial replacement recorded from the accepted Shufersal plain coffee row. The Rami Levy cardamom row is preserved as a rejected conflict."
     },
     {
       "case_id": "GC-B08",
       "placeholder_source_item_code": "9990000000081",
       "canonical_key": "cp_osem_bamba_80g",
       "expected_barcode_kind": "global_ean13",
-      "resolved_source_item_code": null,
-      "resolved_barcode_kind": "unknown",
-      "replacement_status": "unresolved_keep_placeholder_for_tests_only",
-      "evidence_rows": [],
-      "cross_chain_evidence_status": "not_started",
-      "supporting_fields_match": null,
+      "resolved_source_item_code": "7290000066318",
+      "resolved_barcode_kind": "global_ean13",
+      "replacement_status": "resolved_from_accepted_source_evidence_non_live",
+      "evidence_rows": [
+        {
+          "store_ref": "store_shufersal_express_ramat_gan_haraa_152",
+          "chain_key": "shufersal",
+          "source_candidate_id": "source_official_price_portals",
+          "source_row_ref": "PriceFull7290027600007-007-179-20260610-030000.gz#row=443&ItemCode=7290000066318",
+          "source_item_code": "7290000066318",
+          "barcode_kind": "global_ean13",
+          "source_item_name": "במבה 80 גרם אסם",
+          "identity_field_status": "accepted",
+          "evidence_role": "accepted_supporting",
+          "evidence_notes": "Accepted: brand, Bamba identity, 80g package, and global item code match the canonical target."
+        },
+        {
+          "store_ref": "store_rami_levy_ramat_hahayal_dvora_127",
+          "chain_key": "rami_levy",
+          "source_candidate_id": "source_official_price_portals",
+          "source_row_ref": "PriceFull7290058140886-055-202606100010.gz#row=5025&ItemCode=7290000066318",
+          "source_item_code": "7290000066318",
+          "barcode_kind": "global_ean13",
+          "source_item_name": "במבה חטיף בוטנים אסם",
+          "identity_field_status": "accepted",
+          "evidence_role": "accepted_supporting",
+          "evidence_notes": "Accepted: same global item code as Shufersal, with matching Osem Bamba 80g evidence."
+        }
+      ],
+      "cross_chain_evidence_status": "accepted_both_same_code",
+      "supporting_fields_match": true,
       "supporting_field_mismatches": [],
       "live_proof_allowed": false,
-      "source_evidence_status": "proof_placeholder_valid_checksum",
-      "notes": "Proof-only valid-checksum placeholder retained. Selected-product rows exist in v1.2, but no barcode replacement evidence has been accepted for this placeholder, so replacement remains unresolved and not live-proof eligible."
+      "source_evidence_status": "accepted_source_item_code",
+      "notes": "Non-live replacement recorded from accepted Shufersal and Rami Levy Osem Bamba rows with the same global item code. Live proof remains blocked."
     }
   ],
   "receipt_inputs": [
@@ -3380,7 +3593,7 @@
           "docs/data/mvp-source-resolution-inspection-log.md"
         ],
         "blockers": [],
-        "notes": "Official portal source evidence is current for the selected stores. v1.2 adds reviewed selected-product rows from Shufersal and Rami Levy PriceFull files dated 2026-06-10."
+        "notes": "Official portal source evidence is current for the selected stores. v1.3 includes selected-product row review and non-live barcode replacement evidence from Shufersal and Rami Levy PriceFull files dated 2026-06-10."
       },
       {
         "gate_name": "primary_store_contracts_present",
@@ -3411,7 +3624,7 @@
         ],
         "blockers": [
           "selected_product_coverage_partial",
-          "barcode_replacements_unresolved",
+          "barcode_replacements_partially_unresolved",
           "receipt_inputs_missing",
           "gold_set_review_pending"
         ],
@@ -3455,7 +3668,7 @@
           "docs/data/mvp-source-resolution-inspection-log.md"
         ],
         "blockers": [],
-        "notes": "fallback_promotions remains an empty array in v1.2; no fallback store was promoted."
+        "notes": "fallback_promotions remains an empty array in v1.3; no fallback store was promoted."
       },
       {
         "gate_name": "db_independence",
@@ -3522,7 +3735,7 @@
         ],
         "blockers": [
           "selected_product_coverage_partial",
-          "barcode_replacements_unresolved",
+          "barcode_replacements_partially_unresolved",
           "receipt_inputs_missing",
           "gold_set_review_pending"
         ],
@@ -3530,15 +3743,18 @@
       },
       {
         "gate_name": "barcode_replacement",
-        "gate_status": "blocked",
+        "gate_status": "partial",
         "evidence_refs": [
-          "docs/data/mvp-source-resolution-inspection-log.md"
+          "barcode_replacements[8]",
+          "docs/data/mvp-source-resolution-evidence.md#barcode-replacement-evidence"
         ],
         "blockers": [
-          "accepted_cross_chain_product_rows_missing",
-          "barcode_replacements_unresolved"
+          "barcode_replacements_partially_unresolved",
+          "receipt_inputs_missing",
+          "gold_set_review_pending",
+          "seed_import_not_implemented"
         ],
-        "notes": "Accepted source rows expose real source item codes, but the 8 proof-only barcode placeholders remain unresolved until a dedicated barcode replacement evidence slice updates them."
+        "notes": "v1.3 records 6 non-live barcode replacements from accepted selected-product rows and keeps GC-B04/GC-B06 unresolved. live_proof_allowed remains false for all 8 cases."
       },
       {
         "gate_name": "receipt_inputs",
@@ -3559,7 +3775,7 @@
           "docs/data/mvp-source-resolution-inspection-log.md"
         ],
         "blockers": [],
-        "notes": "No fallback promotion is needed or allowed in this slice because both locked primary stores are source-resolved and fallback_promotions remains empty in v1.2."
+        "notes": "No fallback promotion is needed or allowed in this slice because both locked primary stores are source-resolved and fallback_promotions remains empty in v1.3."
       },
       {
         "gate_name": "gold_case_human_review",
@@ -3581,12 +3797,12 @@
         ],
         "blockers": [
           "selected_product_coverage_partial",
-          "barcode_replacements_unresolved",
+          "barcode_replacements_partially_unresolved",
           "receipt_inputs_missing",
           "gold_set_review_pending",
           "seed_import_not_implemented"
         ],
-        "notes": "v1.2 selected-product row evidence improves source proof but remains a planning/data artifact only. Seed, import, evaluator, runtime matching, API, frontend, and deployment work stay blocked."
+        "notes": "v1.3 barcode evidence records non-live source item codes for 6 placeholders, but seed, import, evaluator, runtime matching, API, frontend, and deployment work stay blocked."
       }
     ]
   }

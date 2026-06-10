@@ -1,8 +1,8 @@
 # MVP Source-Resolution Inspection Log
 
-**Status:** Read-only partial source inspection; locked primary stores source-resolved and selected-product row evidence partially collected
+**Status:** Read-only partial source inspection; locked primary stores source-resolved, selected-product rows reviewed, and barcode evidence partially recorded
 **Scope:** Shufersal + Rami Levy locked MVP proof scope in [mvp-proof-scope.md](./mvp-proof-scope.md)
-**Updated:** 2026-06-10T05:55:29Z
+**Updated:** 2026-06-10T06:39:18Z
 
 This log records what was actually inspected and accepted. It does not authorize scraping/imports, seed DB writes, OCR, runtime matching, API/frontend changes, Railway/Postgres changes, or broad product matching.
 
@@ -61,16 +61,34 @@ Notable rejected or insufficient candidates:
 
 This review confirms the product-matching risk that shaped the backend replan: token/name matching alone would create false positives. The artifact therefore records accepted, missing, conflict, and insufficient statuses separately.
 
+## Barcode Replacement Evidence
+
+The v1.3 barcode review converted accepted selected-product source item codes into non-live replacement evidence for 6 of the 8 proof-only placeholders. It did not collect new source files and did not promote any row to live proof.
+
+| result | cases |
+|---|---|
+| Both-chain accepted same-code, non-live replacement | `GC-B01`, `GC-B03`, `GC-B08` |
+| One-chain accepted, non-live partial replacement | `GC-B02`, `GC-B05`, `GC-B07` |
+| Still unresolved | `GC-B04`, `GC-B06` |
+
+Unresolved and partial caveats:
+
+- `GC-B04` / Sugat rice remains unresolved because both selected-store rows are insufficient until the canonical rice variant is chosen.
+- `GC-B06` / Starkist tuna remains unresolved because no accepted selected-product source row exists.
+- `GC-B05` uses the accepted Rami Levy Coca-Cola single-bottle code only; the Shufersal six-pack row remains a rejected conflict.
+- `GC-B07` uses the accepted Shufersal plain Turkish coffee code only; the Rami Levy cardamom row remains a rejected conflict.
+- `live_proof_allowed=false` for all 8 barcode rows.
+
 ## Still Not Proven
 
 - Complete accepted selected-product row coverage for all 24 canonical products in both chains.
-- Real source barcode replacements for the 8 proof-only barcode placeholders, even where accepted rows now expose source item codes.
+- Complete barcode replacement coverage: 6 non-live source item-code replacements are recorded, but `GC-B04` and `GC-B06` remain unresolved and all 8 remain non-live.
 - Four redacted matching-demo receipts or approved manual-demo receipt line fixtures. Collection criteria are documented in [mvp-receipt-input-collection-contract.md](./mvp-receipt-input-collection-contract.md), but no receipt input evidence has been collected.
 - Human-reviewed 52-case gold-set labels.
 - Any seed/import/evaluator/API/frontend/deployment readiness.
 
 ## Handoff
 
-The next allowed backend slice should convert accepted source item-code evidence into explicit barcode replacement evidence where it corresponds to the 8 proof-only placeholders. Receipt input collection against [mvp-receipt-input-collection-contract.md](./mvp-receipt-input-collection-contract.md) can follow or run as its own later slice. The receipt contract is collection criteria only, not accepted receipt evidence. Seed/import/evaluator implementation remains blocked until both chains have enough accepted selected-product row coverage, barcode placeholder replacements where available, receipt inputs, and reviewed gold labels.
+The next allowed backend slice should collect receipt inputs against [mvp-receipt-input-collection-contract.md](./mvp-receipt-input-collection-contract.md). The receipt contract is collection criteria only, not accepted receipt evidence. Seed/import/evaluator implementation remains blocked until selected-product and barcode gaps are accepted or explicitly scoped around, receipt inputs are collected, and gold labels are reviewed.
 
-Barcode placeholder replacement must be treated as explicit evidence, not a quiet data edit. The current v1.2 artifact intentionally keeps every placeholder unresolved and non-live; a later approved barcode evidence slice should update the replacement rows only where the accepted source evidence supports them.
+Barcode placeholder replacement remains explicit evidence, not runtime permission. The current v1.3 artifact records 6 non-live replacements and keeps 2 unresolved placeholders; later work must not use these rows for live proof until receipt and evaluator gates pass.

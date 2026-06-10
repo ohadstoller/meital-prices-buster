@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "MVP source-resolution evidence contract",
-  "description": "Strict schema for the DB-independent source-resolution contract and partial evidence record. Version 1.1 permits partial store/source evidence while intentionally pinning barcode placeholders as unresolved and non-live; a future resolved-barcode slice must bump the artifact/schema version. Import/evaluator/frontend/deployment gates stay blocked until all proof requirements pass.",
+  "description": "Strict schema for the DB-independent source-resolution contract and partial evidence record. Version 1.3 records selected-product evidence plus 6 non-live barcode replacements while keeping 2 barcode placeholders unresolved; import/evaluator/frontend/deployment gates stay blocked until all proof requirements pass.",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -22,7 +22,7 @@
   ],
   "properties": {
     "artifact_version": {
-      "const": "1.2"
+      "const": "1.3"
     },
     "generated_at": {
       "type": "string",
@@ -32,7 +32,7 @@
       "const": "docs/data/mvp-proof-scope.md"
     },
     "source_plan_ref": {
-      "const": "../../.omx/plans/backend-selected-product-row-evidence-20260610T053834Z.md"
+      "const": "../../.omx/plans/backend-barcode-replacement-evidence-20260610T062246Z.md"
     },
     "scope_status": {
       "enum": [
@@ -76,9 +76,33 @@
       "type": "array",
       "minItems": 8,
       "maxItems": 8,
-      "items": {
-        "$ref": "#/$defs/barcodeReplacement"
-      }
+      "prefixItems": [
+        {
+          "$ref": "#/$defs/barcodeReplacementCases/GC-B01"
+        },
+        {
+          "$ref": "#/$defs/barcodeReplacementCases/GC-B02"
+        },
+        {
+          "$ref": "#/$defs/barcodeReplacementCases/GC-B03"
+        },
+        {
+          "$ref": "#/$defs/barcodeReplacementCases/GC-B04"
+        },
+        {
+          "$ref": "#/$defs/barcodeReplacementCases/GC-B05"
+        },
+        {
+          "$ref": "#/$defs/barcodeReplacementCases/GC-B06"
+        },
+        {
+          "$ref": "#/$defs/barcodeReplacementCases/GC-B07"
+        },
+        {
+          "$ref": "#/$defs/barcodeReplacementCases/GC-B08"
+        }
+      ],
+      "items": false
     },
     "receipt_inputs": {
       "type": "array",
@@ -687,112 +711,32 @@
       }
     },
     "barcodeReplacement": {
-      "type": "object",
-      "additionalProperties": false,
-      "required": [
-        "case_id",
-        "placeholder_source_item_code",
-        "canonical_key",
-        "expected_barcode_kind",
-        "resolved_source_item_code",
-        "resolved_barcode_kind",
-        "replacement_status",
-        "evidence_rows",
-        "cross_chain_evidence_status",
-        "supporting_fields_match",
-        "supporting_field_mismatches",
-        "live_proof_allowed",
-        "source_evidence_status",
-        "notes"
-      ],
-      "properties": {
-        "case_id": {
-          "enum": [
-            "GC-B01",
-            "GC-B02",
-            "GC-B03",
-            "GC-B04",
-            "GC-B05",
-            "GC-B06",
-            "GC-B07",
-            "GC-B08"
-          ]
+      "oneOf": [
+        {
+          "$ref": "#/$defs/barcodeReplacementCases/GC-B01"
         },
-        "placeholder_source_item_code": {
-          "type": "string",
-          "pattern": "^\\d{13}$"
+        {
+          "$ref": "#/$defs/barcodeReplacementCases/GC-B02"
         },
-        "canonical_key": {
-          "enum": [
-            "cp_tnuva_milk_3pct_1l",
-            "cp_tara_milk_3pct_1l",
-            "cp_tnuva_cottage_5pct_250g",
-            "cp_tara_cottage_5pct_250g",
-            "cp_tnuva_white_cheese_5pct_250g",
-            "cp_tnuva_sour_cream_15pct_200ml",
-            "cp_tnuva_butter_200g",
-            "cp_large_eggs_12",
-            "cp_angel_sliced_bread_750g",
-            "cp_osem_spaghetti_500g",
-            "cp_sugat_rice_1kg",
-            "cp_sugat_sugar_1kg",
-            "cp_flour_1kg",
-            "cp_canola_oil_1l",
-            "cp_neviot_water_1_5l",
-            "cp_ein_gedi_water_1_5l",
-            "cp_coca_cola_1_5l",
-            "cp_prigat_orange_1l",
-            "cp_starkist_tuna_oil_160g",
-            "cp_hashachar_spread_500g",
-            "cp_elite_turkish_coffee_100g",
-            "cp_osem_bamba_80g",
-            "cp_sano_dish_soap_1l",
-            "cp_lily_toilet_paper_32"
-          ]
+        {
+          "$ref": "#/$defs/barcodeReplacementCases/GC-B03"
         },
-        "expected_barcode_kind": {
-          "const": "global_ean13"
+        {
+          "$ref": "#/$defs/barcodeReplacementCases/GC-B04"
         },
-        "resolved_source_item_code": {
-          "type": "null"
+        {
+          "$ref": "#/$defs/barcodeReplacementCases/GC-B05"
         },
-        "resolved_barcode_kind": {
-          "const": "unknown"
+        {
+          "$ref": "#/$defs/barcodeReplacementCases/GC-B06"
         },
-        "replacement_status": {
-          "const": "unresolved_keep_placeholder_for_tests_only"
+        {
+          "$ref": "#/$defs/barcodeReplacementCases/GC-B07"
         },
-        "evidence_rows": {
-          "type": "array",
-          "maxItems": 0,
-          "items": {
-            "type": "string"
-          }
-        },
-        "cross_chain_evidence_status": {
-          "const": "not_started"
-        },
-        "supporting_fields_match": {
-          "type": "null"
-        },
-        "supporting_field_mismatches": {
-          "type": "array",
-          "maxItems": 0,
-          "items": {
-            "type": "string"
-          }
-        },
-        "live_proof_allowed": {
-          "const": false
-        },
-        "source_evidence_status": {
-          "const": "proof_placeholder_valid_checksum"
-        },
-        "notes": {
-          "type": "string",
-          "minLength": 1
+        {
+          "$ref": "#/$defs/barcodeReplacementCases/GC-B08"
         }
-      }
+      ]
     },
     "receiptInput": {
       "type": "object",
@@ -1277,6 +1221,1432 @@
         "notes": {
           "type": "string",
           "minLength": 1
+        }
+      }
+    },
+    "barcodeEvidenceRow": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "store_ref",
+        "chain_key",
+        "source_candidate_id",
+        "source_row_ref",
+        "source_item_code",
+        "barcode_kind",
+        "source_item_name",
+        "identity_field_status",
+        "evidence_role",
+        "evidence_notes"
+      ],
+      "properties": {
+        "store_ref": {
+          "enum": [
+            "store_shufersal_express_ramat_gan_haraa_152",
+            "store_rami_levy_ramat_hahayal_dvora_127"
+          ]
+        },
+        "chain_key": {
+          "enum": [
+            "shufersal",
+            "rami_levy"
+          ]
+        },
+        "source_candidate_id": {
+          "const": "source_official_price_portals"
+        },
+        "source_row_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_item_code": {
+          "type": "string",
+          "pattern": "^\\d{13}$"
+        },
+        "barcode_kind": {
+          "const": "global_ean13"
+        },
+        "source_item_name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "identity_field_status": {
+          "enum": [
+            "accepted",
+            "insufficient",
+            "conflict"
+          ]
+        },
+        "evidence_role": {
+          "enum": [
+            "accepted_supporting",
+            "insufficient_same_code",
+            "rejected_conflict",
+            "insufficient_review_needed"
+          ]
+        },
+        "evidence_notes": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "barcodeReplacementCases": {
+      "GC-B01": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "case_id",
+          "placeholder_source_item_code",
+          "canonical_key",
+          "expected_barcode_kind",
+          "resolved_source_item_code",
+          "resolved_barcode_kind",
+          "replacement_status",
+          "evidence_rows",
+          "cross_chain_evidence_status",
+          "supporting_fields_match",
+          "supporting_field_mismatches",
+          "live_proof_allowed",
+          "source_evidence_status",
+          "notes"
+        ],
+        "properties": {
+          "case_id": {
+            "const": "GC-B01"
+          },
+          "placeholder_source_item_code": {
+            "const": "9990000000012"
+          },
+          "canonical_key": {
+            "const": "cp_tnuva_milk_3pct_1l"
+          },
+          "expected_barcode_kind": {
+            "const": "global_ean13"
+          },
+          "resolved_source_item_code": {
+            "const": "7290004131074"
+          },
+          "resolved_barcode_kind": {
+            "const": "global_ean13"
+          },
+          "replacement_status": {
+            "const": "resolved_from_accepted_source_evidence_non_live"
+          },
+          "evidence_rows": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2,
+            "prefixItems": [
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "store_ref",
+                  "chain_key",
+                  "source_candidate_id",
+                  "source_row_ref",
+                  "source_item_code",
+                  "barcode_kind",
+                  "source_item_name",
+                  "identity_field_status",
+                  "evidence_role",
+                  "evidence_notes"
+                ],
+                "properties": {
+                  "store_ref": {
+                    "const": "store_shufersal_express_ramat_gan_haraa_152"
+                  },
+                  "chain_key": {
+                    "const": "shufersal"
+                  },
+                  "source_candidate_id": {
+                    "const": "source_official_price_portals"
+                  },
+                  "source_row_ref": {
+                    "const": "PriceFull7290027600007-007-179-20260610-030000.gz#row=1007&ItemCode=7290004131074"
+                  },
+                  "source_item_code": {
+                    "const": "7290004131074"
+                  },
+                  "barcode_kind": {
+                    "const": "global_ean13"
+                  },
+                  "source_item_name": {
+                    "const": "חלב בקרטון 3% שומן 1 ל'"
+                  },
+                  "identity_field_status": {
+                    "const": "accepted"
+                  },
+                  "evidence_role": {
+                    "const": "accepted_supporting"
+                  },
+                  "evidence_notes": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "store_ref",
+                  "chain_key",
+                  "source_candidate_id",
+                  "source_row_ref",
+                  "source_item_code",
+                  "barcode_kind",
+                  "source_item_name",
+                  "identity_field_status",
+                  "evidence_role",
+                  "evidence_notes"
+                ],
+                "properties": {
+                  "store_ref": {
+                    "const": "store_rami_levy_ramat_hahayal_dvora_127"
+                  },
+                  "chain_key": {
+                    "const": "rami_levy"
+                  },
+                  "source_candidate_id": {
+                    "const": "source_official_price_portals"
+                  },
+                  "source_row_ref": {
+                    "const": "PriceFull7290058140886-055-202606100010.gz#row=4080&ItemCode=7290004131074"
+                  },
+                  "source_item_code": {
+                    "const": "7290004131074"
+                  },
+                  "barcode_kind": {
+                    "const": "global_ean13"
+                  },
+                  "source_item_name": {
+                    "const": "חלב טרי 3% בקרטון"
+                  },
+                  "identity_field_status": {
+                    "const": "accepted"
+                  },
+                  "evidence_role": {
+                    "const": "accepted_supporting"
+                  },
+                  "evidence_notes": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              }
+            ],
+            "items": false
+          },
+          "cross_chain_evidence_status": {
+            "const": "accepted_both_same_code"
+          },
+          "supporting_fields_match": {
+            "const": true
+          },
+          "supporting_field_mismatches": {
+            "const": []
+          },
+          "live_proof_allowed": {
+            "const": false
+          },
+          "source_evidence_status": {
+            "const": "accepted_source_item_code"
+          },
+          "notes": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "GC-B02": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "case_id",
+          "placeholder_source_item_code",
+          "canonical_key",
+          "expected_barcode_kind",
+          "resolved_source_item_code",
+          "resolved_barcode_kind",
+          "replacement_status",
+          "evidence_rows",
+          "cross_chain_evidence_status",
+          "supporting_fields_match",
+          "supporting_field_mismatches",
+          "live_proof_allowed",
+          "source_evidence_status",
+          "notes"
+        ],
+        "properties": {
+          "case_id": {
+            "const": "GC-B02"
+          },
+          "placeholder_source_item_code": {
+            "const": "9990000000029"
+          },
+          "canonical_key": {
+            "const": "cp_tnuva_cottage_5pct_250g"
+          },
+          "expected_barcode_kind": {
+            "const": "global_ean13"
+          },
+          "resolved_source_item_code": {
+            "const": "7290000041445"
+          },
+          "resolved_barcode_kind": {
+            "const": "global_ean13"
+          },
+          "replacement_status": {
+            "const": "partially_resolved_one_chain_non_live"
+          },
+          "evidence_rows": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2,
+            "prefixItems": [
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "store_ref",
+                  "chain_key",
+                  "source_candidate_id",
+                  "source_row_ref",
+                  "source_item_code",
+                  "barcode_kind",
+                  "source_item_name",
+                  "identity_field_status",
+                  "evidence_role",
+                  "evidence_notes"
+                ],
+                "properties": {
+                  "store_ref": {
+                    "const": "store_shufersal_express_ramat_gan_haraa_152"
+                  },
+                  "chain_key": {
+                    "const": "shufersal"
+                  },
+                  "source_candidate_id": {
+                    "const": "source_official_price_portals"
+                  },
+                  "source_row_ref": {
+                    "const": "PriceFull7290027600007-007-179-20260610-030000.gz#row=381&ItemCode=7290000041445"
+                  },
+                  "source_item_code": {
+                    "const": "7290000041445"
+                  },
+                  "barcode_kind": {
+                    "const": "global_ean13"
+                  },
+                  "source_item_name": {
+                    "const": "גבינת קוטג5'%מהדרין250גר"
+                  },
+                  "identity_field_status": {
+                    "const": "insufficient"
+                  },
+                  "evidence_role": {
+                    "const": "insufficient_same_code"
+                  },
+                  "evidence_notes": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "store_ref",
+                  "chain_key",
+                  "source_candidate_id",
+                  "source_row_ref",
+                  "source_item_code",
+                  "barcode_kind",
+                  "source_item_name",
+                  "identity_field_status",
+                  "evidence_role",
+                  "evidence_notes"
+                ],
+                "properties": {
+                  "store_ref": {
+                    "const": "store_rami_levy_ramat_hahayal_dvora_127"
+                  },
+                  "chain_key": {
+                    "const": "rami_levy"
+                  },
+                  "source_candidate_id": {
+                    "const": "source_official_price_portals"
+                  },
+                  "source_row_ref": {
+                    "const": "PriceFull7290058140886-055-202606100010.gz#row=3943&ItemCode=7290000041445"
+                  },
+                  "source_item_code": {
+                    "const": "7290000041445"
+                  },
+                  "barcode_kind": {
+                    "const": "global_ean13"
+                  },
+                  "source_item_name": {
+                    "const": "קוטג' תנובה 5% שומן"
+                  },
+                  "identity_field_status": {
+                    "const": "accepted"
+                  },
+                  "evidence_role": {
+                    "const": "accepted_supporting"
+                  },
+                  "evidence_notes": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              }
+            ],
+            "items": false
+          },
+          "cross_chain_evidence_status": {
+            "const": "accepted_one_chain_other_insufficient_same_code"
+          },
+          "supporting_fields_match": {
+            "const": false
+          },
+          "supporting_field_mismatches": {
+            "const": [
+              "shufersal_source_row_brand_not_explicit"
+            ]
+          },
+          "live_proof_allowed": {
+            "const": false
+          },
+          "source_evidence_status": {
+            "const": "partial_accepted_source_item_code"
+          },
+          "notes": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "GC-B03": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "case_id",
+          "placeholder_source_item_code",
+          "canonical_key",
+          "expected_barcode_kind",
+          "resolved_source_item_code",
+          "resolved_barcode_kind",
+          "replacement_status",
+          "evidence_rows",
+          "cross_chain_evidence_status",
+          "supporting_fields_match",
+          "supporting_field_mismatches",
+          "live_proof_allowed",
+          "source_evidence_status",
+          "notes"
+        ],
+        "properties": {
+          "case_id": {
+            "const": "GC-B03"
+          },
+          "placeholder_source_item_code": {
+            "const": "9990000000036"
+          },
+          "canonical_key": {
+            "const": "cp_osem_spaghetti_500g"
+          },
+          "expected_barcode_kind": {
+            "const": "global_ean13"
+          },
+          "resolved_source_item_code": {
+            "const": "7290000060880"
+          },
+          "resolved_barcode_kind": {
+            "const": "global_ean13"
+          },
+          "replacement_status": {
+            "const": "resolved_from_accepted_source_evidence_non_live"
+          },
+          "evidence_rows": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2,
+            "prefixItems": [
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "store_ref",
+                  "chain_key",
+                  "source_candidate_id",
+                  "source_row_ref",
+                  "source_item_code",
+                  "barcode_kind",
+                  "source_item_name",
+                  "identity_field_status",
+                  "evidence_role",
+                  "evidence_notes"
+                ],
+                "properties": {
+                  "store_ref": {
+                    "const": "store_shufersal_express_ramat_gan_haraa_152"
+                  },
+                  "chain_key": {
+                    "const": "shufersal"
+                  },
+                  "source_candidate_id": {
+                    "const": "source_official_price_portals"
+                  },
+                  "source_row_ref": {
+                    "const": "PriceFull7290027600007-007-179-20260610-030000.gz#row=423&ItemCode=7290000060880"
+                  },
+                  "source_item_code": {
+                    "const": "7290000060880"
+                  },
+                  "barcode_kind": {
+                    "const": "global_ean13"
+                  },
+                  "source_item_name": {
+                    "const": "פסטה ספגטי מס 8 אסם 500ג"
+                  },
+                  "identity_field_status": {
+                    "const": "accepted"
+                  },
+                  "evidence_role": {
+                    "const": "accepted_supporting"
+                  },
+                  "evidence_notes": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "store_ref",
+                  "chain_key",
+                  "source_candidate_id",
+                  "source_row_ref",
+                  "source_item_code",
+                  "barcode_kind",
+                  "source_item_name",
+                  "identity_field_status",
+                  "evidence_role",
+                  "evidence_notes"
+                ],
+                "properties": {
+                  "store_ref": {
+                    "const": "store_rami_levy_ramat_hahayal_dvora_127"
+                  },
+                  "chain_key": {
+                    "const": "rami_levy"
+                  },
+                  "source_candidate_id": {
+                    "const": "source_official_price_portals"
+                  },
+                  "source_row_ref": {
+                    "const": "PriceFull7290058140886-055-202606100010.gz#row=5000&ItemCode=7290000060880"
+                  },
+                  "source_item_code": {
+                    "const": "7290000060880"
+                  },
+                  "barcode_kind": {
+                    "const": "global_ean13"
+                  },
+                  "source_item_name": {
+                    "const": "ספגטי מספר 8 אסם 500"
+                  },
+                  "identity_field_status": {
+                    "const": "accepted"
+                  },
+                  "evidence_role": {
+                    "const": "accepted_supporting"
+                  },
+                  "evidence_notes": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              }
+            ],
+            "items": false
+          },
+          "cross_chain_evidence_status": {
+            "const": "accepted_both_same_code"
+          },
+          "supporting_fields_match": {
+            "const": true
+          },
+          "supporting_field_mismatches": {
+            "const": []
+          },
+          "live_proof_allowed": {
+            "const": false
+          },
+          "source_evidence_status": {
+            "const": "accepted_source_item_code"
+          },
+          "notes": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "GC-B04": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "case_id",
+          "placeholder_source_item_code",
+          "canonical_key",
+          "expected_barcode_kind",
+          "resolved_source_item_code",
+          "resolved_barcode_kind",
+          "replacement_status",
+          "evidence_rows",
+          "cross_chain_evidence_status",
+          "supporting_fields_match",
+          "supporting_field_mismatches",
+          "live_proof_allowed",
+          "source_evidence_status",
+          "notes"
+        ],
+        "properties": {
+          "case_id": {
+            "const": "GC-B04"
+          },
+          "placeholder_source_item_code": {
+            "const": "9990000000043"
+          },
+          "canonical_key": {
+            "const": "cp_sugat_rice_1kg"
+          },
+          "expected_barcode_kind": {
+            "const": "global_ean13"
+          },
+          "resolved_source_item_code": {
+            "const": null
+          },
+          "resolved_barcode_kind": {
+            "const": "unknown"
+          },
+          "replacement_status": {
+            "const": "unresolved_variant_ambiguity_keep_placeholder"
+          },
+          "evidence_rows": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2,
+            "prefixItems": [
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "store_ref",
+                  "chain_key",
+                  "source_candidate_id",
+                  "source_row_ref",
+                  "source_item_code",
+                  "barcode_kind",
+                  "source_item_name",
+                  "identity_field_status",
+                  "evidence_role",
+                  "evidence_notes"
+                ],
+                "properties": {
+                  "store_ref": {
+                    "const": "store_shufersal_express_ramat_gan_haraa_152"
+                  },
+                  "chain_key": {
+                    "const": "shufersal"
+                  },
+                  "source_candidate_id": {
+                    "const": "source_official_price_portals"
+                  },
+                  "source_row_ref": {
+                    "const": "PriceFull7290027600007-007-179-20260610-030000.gz#row=601&ItemCode=7290000385228"
+                  },
+                  "source_item_code": {
+                    "const": "7290000385228"
+                  },
+                  "barcode_kind": {
+                    "const": "global_ean13"
+                  },
+                  "source_item_name": {
+                    "const": "אורז תאילנדי סוגת 1קג"
+                  },
+                  "identity_field_status": {
+                    "const": "insufficient"
+                  },
+                  "evidence_role": {
+                    "const": "insufficient_review_needed"
+                  },
+                  "evidence_notes": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "store_ref",
+                  "chain_key",
+                  "source_candidate_id",
+                  "source_row_ref",
+                  "source_item_code",
+                  "barcode_kind",
+                  "source_item_name",
+                  "identity_field_status",
+                  "evidence_role",
+                  "evidence_notes"
+                ],
+                "properties": {
+                  "store_ref": {
+                    "const": "store_rami_levy_ramat_hahayal_dvora_127"
+                  },
+                  "chain_key": {
+                    "const": "rami_levy"
+                  },
+                  "source_candidate_id": {
+                    "const": "source_official_price_portals"
+                  },
+                  "source_row_ref": {
+                    "const": "PriceFull7290058140886-055-202606100010.gz#row=5500&ItemCode=7290000385228"
+                  },
+                  "source_item_code": {
+                    "const": "7290000385228"
+                  },
+                  "barcode_kind": {
+                    "const": "global_ean13"
+                  },
+                  "source_item_name": {
+                    "const": "אורז תאילנדי סוגת 1קג"
+                  },
+                  "identity_field_status": {
+                    "const": "insufficient"
+                  },
+                  "evidence_role": {
+                    "const": "insufficient_review_needed"
+                  },
+                  "evidence_notes": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              }
+            ],
+            "items": false
+          },
+          "cross_chain_evidence_status": {
+            "const": "unresolved_variant_ambiguity"
+          },
+          "supporting_fields_match": {
+            "const": false
+          },
+          "supporting_field_mismatches": {
+            "const": [
+              "canonical_rice_variant_unspecified",
+              "multiple_sugat_1kg_rice_variants"
+            ]
+          },
+          "live_proof_allowed": {
+            "const": false
+          },
+          "source_evidence_status": {
+            "const": "unresolved_insufficient_or_conflict"
+          },
+          "notes": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "GC-B05": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "case_id",
+          "placeholder_source_item_code",
+          "canonical_key",
+          "expected_barcode_kind",
+          "resolved_source_item_code",
+          "resolved_barcode_kind",
+          "replacement_status",
+          "evidence_rows",
+          "cross_chain_evidence_status",
+          "supporting_fields_match",
+          "supporting_field_mismatches",
+          "live_proof_allowed",
+          "source_evidence_status",
+          "notes"
+        ],
+        "properties": {
+          "case_id": {
+            "const": "GC-B05"
+          },
+          "placeholder_source_item_code": {
+            "const": "9990000000050"
+          },
+          "canonical_key": {
+            "const": "cp_coca_cola_1_5l"
+          },
+          "expected_barcode_kind": {
+            "const": "global_ean13"
+          },
+          "resolved_source_item_code": {
+            "const": "7290110115845"
+          },
+          "resolved_barcode_kind": {
+            "const": "global_ean13"
+          },
+          "replacement_status": {
+            "const": "partially_resolved_one_chain_non_live"
+          },
+          "evidence_rows": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2,
+            "prefixItems": [
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "store_ref",
+                  "chain_key",
+                  "source_candidate_id",
+                  "source_row_ref",
+                  "source_item_code",
+                  "barcode_kind",
+                  "source_item_name",
+                  "identity_field_status",
+                  "evidence_role",
+                  "evidence_notes"
+                ],
+                "properties": {
+                  "store_ref": {
+                    "const": "store_shufersal_express_ramat_gan_haraa_152"
+                  },
+                  "chain_key": {
+                    "const": "shufersal"
+                  },
+                  "source_candidate_id": {
+                    "const": "source_official_price_portals"
+                  },
+                  "source_row_ref": {
+                    "const": "PriceFull7290027600007-007-179-20260610-030000.gz#row=2040&ItemCode=7290110115807"
+                  },
+                  "source_item_code": {
+                    "const": "7290110115807"
+                  },
+                  "barcode_kind": {
+                    "const": "global_ean13"
+                  },
+                  "source_item_name": {
+                    "const": "קוקה קולה 6*1.5 ליטר"
+                  },
+                  "identity_field_status": {
+                    "const": "conflict"
+                  },
+                  "evidence_role": {
+                    "const": "rejected_conflict"
+                  },
+                  "evidence_notes": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "store_ref",
+                  "chain_key",
+                  "source_candidate_id",
+                  "source_row_ref",
+                  "source_item_code",
+                  "barcode_kind",
+                  "source_item_name",
+                  "identity_field_status",
+                  "evidence_role",
+                  "evidence_notes"
+                ],
+                "properties": {
+                  "store_ref": {
+                    "const": "store_rami_levy_ramat_hahayal_dvora_127"
+                  },
+                  "chain_key": {
+                    "const": "rami_levy"
+                  },
+                  "source_candidate_id": {
+                    "const": "source_official_price_portals"
+                  },
+                  "source_row_ref": {
+                    "const": "PriceFull7290058140886-055-202606100010.gz#row=400&ItemCode=7290110115845"
+                  },
+                  "source_item_code": {
+                    "const": "7290110115845"
+                  },
+                  "barcode_kind": {
+                    "const": "global_ean13"
+                  },
+                  "source_item_name": {
+                    "const": "קוקה קולה מוגז 1.5 ל"
+                  },
+                  "identity_field_status": {
+                    "const": "accepted"
+                  },
+                  "evidence_role": {
+                    "const": "accepted_supporting"
+                  },
+                  "evidence_notes": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              }
+            ],
+            "items": false
+          },
+          "cross_chain_evidence_status": {
+            "const": "accepted_one_chain_other_conflict_rejected"
+          },
+          "supporting_fields_match": {
+            "const": false
+          },
+          "supporting_field_mismatches": {
+            "const": [
+              "shufersal_source_row_is_6_pack_not_single_bottle"
+            ]
+          },
+          "live_proof_allowed": {
+            "const": false
+          },
+          "source_evidence_status": {
+            "const": "partial_accepted_source_item_code"
+          },
+          "notes": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "GC-B06": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "case_id",
+          "placeholder_source_item_code",
+          "canonical_key",
+          "expected_barcode_kind",
+          "resolved_source_item_code",
+          "resolved_barcode_kind",
+          "replacement_status",
+          "evidence_rows",
+          "cross_chain_evidence_status",
+          "supporting_fields_match",
+          "supporting_field_mismatches",
+          "live_proof_allowed",
+          "source_evidence_status",
+          "notes"
+        ],
+        "properties": {
+          "case_id": {
+            "const": "GC-B06"
+          },
+          "placeholder_source_item_code": {
+            "const": "9990000000067"
+          },
+          "canonical_key": {
+            "const": "cp_starkist_tuna_oil_160g"
+          },
+          "expected_barcode_kind": {
+            "const": "global_ean13"
+          },
+          "resolved_source_item_code": {
+            "const": null
+          },
+          "resolved_barcode_kind": {
+            "const": "unknown"
+          },
+          "replacement_status": {
+            "const": "unresolved_no_accepted_row_keep_placeholder"
+          },
+          "evidence_rows": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2,
+            "prefixItems": [
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "store_ref",
+                  "chain_key",
+                  "source_candidate_id",
+                  "source_row_ref",
+                  "source_item_code",
+                  "barcode_kind",
+                  "source_item_name",
+                  "identity_field_status",
+                  "evidence_role",
+                  "evidence_notes"
+                ],
+                "properties": {
+                  "store_ref": {
+                    "const": "store_shufersal_express_ramat_gan_haraa_152"
+                  },
+                  "chain_key": {
+                    "const": "shufersal"
+                  },
+                  "source_candidate_id": {
+                    "const": "source_official_price_portals"
+                  },
+                  "source_row_ref": {
+                    "const": "PriceFull7290027600007-007-179-20260610-030000.gz#row=1500&ItemCode=7290002646075"
+                  },
+                  "source_item_code": {
+                    "const": "7290002646075"
+                  },
+                  "barcode_kind": {
+                    "const": "global_ean13"
+                  },
+                  "source_item_name": {
+                    "const": "סטארק.שמ.סויה120*2ג"
+                  },
+                  "identity_field_status": {
+                    "const": "conflict"
+                  },
+                  "evidence_role": {
+                    "const": "rejected_conflict"
+                  },
+                  "evidence_notes": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "store_ref",
+                  "chain_key",
+                  "source_candidate_id",
+                  "source_row_ref",
+                  "source_item_code",
+                  "barcode_kind",
+                  "source_item_name",
+                  "identity_field_status",
+                  "evidence_role",
+                  "evidence_notes"
+                ],
+                "properties": {
+                  "store_ref": {
+                    "const": "store_rami_levy_ramat_hahayal_dvora_127"
+                  },
+                  "chain_key": {
+                    "const": "rami_levy"
+                  },
+                  "source_candidate_id": {
+                    "const": "source_official_price_portals"
+                  },
+                  "source_row_ref": {
+                    "const": "PriceFull7290058140886-055-202606100010.gz#row=6508&ItemCode=7290002551003"
+                  },
+                  "source_item_code": {
+                    "const": "7290002551003"
+                  },
+                  "barcode_kind": {
+                    "const": "global_ean13"
+                  },
+                  "source_item_name": {
+                    "const": "טונה סטארקיסט בשמן 1"
+                  },
+                  "identity_field_status": {
+                    "const": "insufficient"
+                  },
+                  "evidence_role": {
+                    "const": "insufficient_review_needed"
+                  },
+                  "evidence_notes": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              }
+            ],
+            "items": false
+          },
+          "cross_chain_evidence_status": {
+            "const": "unresolved_no_accepted_row"
+          },
+          "supporting_fields_match": {
+            "const": false
+          },
+          "supporting_field_mismatches": {
+            "const": [
+              "no_accepted_source_row",
+              "shufersal_source_row_is_two_pack_or_wrong_size",
+              "rami_levy_quantity_field_requires_review"
+            ]
+          },
+          "live_proof_allowed": {
+            "const": false
+          },
+          "source_evidence_status": {
+            "const": "unresolved_insufficient_or_conflict"
+          },
+          "notes": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "GC-B07": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "case_id",
+          "placeholder_source_item_code",
+          "canonical_key",
+          "expected_barcode_kind",
+          "resolved_source_item_code",
+          "resolved_barcode_kind",
+          "replacement_status",
+          "evidence_rows",
+          "cross_chain_evidence_status",
+          "supporting_fields_match",
+          "supporting_field_mismatches",
+          "live_proof_allowed",
+          "source_evidence_status",
+          "notes"
+        ],
+        "properties": {
+          "case_id": {
+            "const": "GC-B07"
+          },
+          "placeholder_source_item_code": {
+            "const": "9990000000074"
+          },
+          "canonical_key": {
+            "const": "cp_elite_turkish_coffee_100g"
+          },
+          "expected_barcode_kind": {
+            "const": "global_ean13"
+          },
+          "resolved_source_item_code": {
+            "const": "7290000176062"
+          },
+          "resolved_barcode_kind": {
+            "const": "global_ean13"
+          },
+          "replacement_status": {
+            "const": "partially_resolved_one_chain_non_live"
+          },
+          "evidence_rows": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2,
+            "prefixItems": [
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "store_ref",
+                  "chain_key",
+                  "source_candidate_id",
+                  "source_row_ref",
+                  "source_item_code",
+                  "barcode_kind",
+                  "source_item_name",
+                  "identity_field_status",
+                  "evidence_role",
+                  "evidence_notes"
+                ],
+                "properties": {
+                  "store_ref": {
+                    "const": "store_shufersal_express_ramat_gan_haraa_152"
+                  },
+                  "chain_key": {
+                    "const": "shufersal"
+                  },
+                  "source_candidate_id": {
+                    "const": "source_official_price_portals"
+                  },
+                  "source_row_ref": {
+                    "const": "PriceFull7290027600007-007-179-20260610-030000.gz#row=551&ItemCode=7290000176062"
+                  },
+                  "source_item_code": {
+                    "const": "7290000176062"
+                  },
+                  "barcode_kind": {
+                    "const": "global_ean13"
+                  },
+                  "source_item_name": {
+                    "const": "קפה טורקי צלופן100ג עלית"
+                  },
+                  "identity_field_status": {
+                    "const": "accepted"
+                  },
+                  "evidence_role": {
+                    "const": "accepted_supporting"
+                  },
+                  "evidence_notes": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "store_ref",
+                  "chain_key",
+                  "source_candidate_id",
+                  "source_row_ref",
+                  "source_item_code",
+                  "barcode_kind",
+                  "source_item_name",
+                  "identity_field_status",
+                  "evidence_role",
+                  "evidence_notes"
+                ],
+                "properties": {
+                  "store_ref": {
+                    "const": "store_rami_levy_ramat_hahayal_dvora_127"
+                  },
+                  "chain_key": {
+                    "const": "rami_levy"
+                  },
+                  "source_candidate_id": {
+                    "const": "source_official_price_portals"
+                  },
+                  "source_row_ref": {
+                    "const": "PriceFull7290058140886-055-202606100010.gz#row=4843&ItemCode=7290000176079"
+                  },
+                  "source_item_code": {
+                    "const": "7290000176079"
+                  },
+                  "barcode_kind": {
+                    "const": "global_ean13"
+                  },
+                  "source_item_name": {
+                    "const": "קפה טורקי עם הל 100"
+                  },
+                  "identity_field_status": {
+                    "const": "conflict"
+                  },
+                  "evidence_role": {
+                    "const": "rejected_conflict"
+                  },
+                  "evidence_notes": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              }
+            ],
+            "items": false
+          },
+          "cross_chain_evidence_status": {
+            "const": "accepted_one_chain_other_conflict_rejected"
+          },
+          "supporting_fields_match": {
+            "const": false
+          },
+          "supporting_field_mismatches": {
+            "const": [
+              "rami_levy_source_row_is_cardamom_variant"
+            ]
+          },
+          "live_proof_allowed": {
+            "const": false
+          },
+          "source_evidence_status": {
+            "const": "partial_accepted_source_item_code"
+          },
+          "notes": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "GC-B08": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "case_id",
+          "placeholder_source_item_code",
+          "canonical_key",
+          "expected_barcode_kind",
+          "resolved_source_item_code",
+          "resolved_barcode_kind",
+          "replacement_status",
+          "evidence_rows",
+          "cross_chain_evidence_status",
+          "supporting_fields_match",
+          "supporting_field_mismatches",
+          "live_proof_allowed",
+          "source_evidence_status",
+          "notes"
+        ],
+        "properties": {
+          "case_id": {
+            "const": "GC-B08"
+          },
+          "placeholder_source_item_code": {
+            "const": "9990000000081"
+          },
+          "canonical_key": {
+            "const": "cp_osem_bamba_80g"
+          },
+          "expected_barcode_kind": {
+            "const": "global_ean13"
+          },
+          "resolved_source_item_code": {
+            "const": "7290000066318"
+          },
+          "resolved_barcode_kind": {
+            "const": "global_ean13"
+          },
+          "replacement_status": {
+            "const": "resolved_from_accepted_source_evidence_non_live"
+          },
+          "evidence_rows": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2,
+            "prefixItems": [
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "store_ref",
+                  "chain_key",
+                  "source_candidate_id",
+                  "source_row_ref",
+                  "source_item_code",
+                  "barcode_kind",
+                  "source_item_name",
+                  "identity_field_status",
+                  "evidence_role",
+                  "evidence_notes"
+                ],
+                "properties": {
+                  "store_ref": {
+                    "const": "store_shufersal_express_ramat_gan_haraa_152"
+                  },
+                  "chain_key": {
+                    "const": "shufersal"
+                  },
+                  "source_candidate_id": {
+                    "const": "source_official_price_portals"
+                  },
+                  "source_row_ref": {
+                    "const": "PriceFull7290027600007-007-179-20260610-030000.gz#row=443&ItemCode=7290000066318"
+                  },
+                  "source_item_code": {
+                    "const": "7290000066318"
+                  },
+                  "barcode_kind": {
+                    "const": "global_ean13"
+                  },
+                  "source_item_name": {
+                    "const": "במבה 80 גרם אסם"
+                  },
+                  "identity_field_status": {
+                    "const": "accepted"
+                  },
+                  "evidence_role": {
+                    "const": "accepted_supporting"
+                  },
+                  "evidence_notes": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "store_ref",
+                  "chain_key",
+                  "source_candidate_id",
+                  "source_row_ref",
+                  "source_item_code",
+                  "barcode_kind",
+                  "source_item_name",
+                  "identity_field_status",
+                  "evidence_role",
+                  "evidence_notes"
+                ],
+                "properties": {
+                  "store_ref": {
+                    "const": "store_rami_levy_ramat_hahayal_dvora_127"
+                  },
+                  "chain_key": {
+                    "const": "rami_levy"
+                  },
+                  "source_candidate_id": {
+                    "const": "source_official_price_portals"
+                  },
+                  "source_row_ref": {
+                    "const": "PriceFull7290058140886-055-202606100010.gz#row=5025&ItemCode=7290000066318"
+                  },
+                  "source_item_code": {
+                    "const": "7290000066318"
+                  },
+                  "barcode_kind": {
+                    "const": "global_ean13"
+                  },
+                  "source_item_name": {
+                    "const": "במבה חטיף בוטנים אסם"
+                  },
+                  "identity_field_status": {
+                    "const": "accepted"
+                  },
+                  "evidence_role": {
+                    "const": "accepted_supporting"
+                  },
+                  "evidence_notes": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              }
+            ],
+            "items": false
+          },
+          "cross_chain_evidence_status": {
+            "const": "accepted_both_same_code"
+          },
+          "supporting_fields_match": {
+            "const": true
+          },
+          "supporting_field_mismatches": {
+            "const": []
+          },
+          "live_proof_allowed": {
+            "const": false
+          },
+          "source_evidence_status": {
+            "const": "accepted_source_item_code"
+          },
+          "notes": {
+            "type": "string",
+            "minLength": 1
+          }
         }
       }
     }
