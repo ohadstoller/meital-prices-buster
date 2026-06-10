@@ -1,8 +1,8 @@
 {
-  "artifact_version": "1.1",
-  "generated_at": "2026-06-09T20:31:47Z",
+  "artifact_version": "1.2",
+  "generated_at": "2026-06-10T05:55:29Z",
   "scope_ref": "docs/data/mvp-proof-scope.md",
-  "source_plan_ref": "../../.omx/plans/backend-mvp-source-resolution-evidence-slice-20260609T020645Z.md",
+  "source_plan_ref": "../../.omx/plans/backend-selected-product-row-evidence-20260610T053834Z.md",
   "scope_status": "partial_source_evidence_collected",
   "source_candidates": [
     {
@@ -47,11 +47,11 @@
       "source_name": "Official chain/government supermarket price portals",
       "source_url_or_path": "https://prices.shufersal.co.il/ ; https://url.publishedprices.co.il/login",
       "inspection_status": "partially_inspected",
-      "snapshot_date": "2026-06-09",
-      "published_at": "Shufersal Stores7290027600007-000-20260609-020 LastUpdateDate=2026-06-09 LastUpdateTime=02:01:07; Shufersal PriceFull7290027600007-007-179-20260609-030000 blob Last-Modified=2026-06-09T10:11:34Z; Rami Levy Stores7290058140886-000-20260609-050500 LastUpdateDate=2026-06-09 LastUpdateTime=05:05:00.373 Last-Modified=2026-06-09T02:04:24Z; Rami Levy PriceFull7290058140886-055-202606091800.gz Last-Modified=2026-06-09T14:59:44Z; Cerberus root listing rows=2453",
+      "snapshot_date": "2026-06-10",
+      "published_at": "Shufersal PriceFull7290027600007-007-179-20260610-030000 listed 2026-06-10 03:00 portal time with 3501 item rows; Rami Levy Stores7290058140886-000-20260610-050500.xml last-modified 2026-06-10T02:04:23Z and PriceFull7290058140886-055-202606100010.gz last-modified 2026-06-09T21:09:36Z with 9943 item rows.",
       "freshness_days": 0,
-      "freshness_status": "partial",
-      "notes": "Official Shufersal portal confirmed the locked StoreID 179 row and exposed a current PriceFull file. Official Rami Levy price transparency instructions identify Cerberus username RamiLevi with no password; verified-TLS login through https://url.publishedprices.co.il/login exposed the current Stores file, confirmed locked StoreID 055/BikoretNo 7 at דבורה הנביאה 127, and exposed selected-store PriceFull with 9943 item rows. Product identity coverage remains unaccepted because bounded source-file availability is not reviewed selected-product proof."
+      "freshness_status": "current",
+      "notes": "Selected-product evidence v1.2 reviewed official selected-store PriceFull rows for all 24 canonical MVP products. Accepted rows are evidence-only and do not trigger DB import, seed writes, runtime matching, or frontend changes."
     },
     {
       "source_candidate_id": "source_manual_receipt_inputs",
@@ -87,17 +87,19 @@
       "address_match_status": "confirmed_exact_after_quote_normalization",
       "freshness_status": "current",
       "freshness_days": 0,
-      "selected_product_rows_found": null,
+      "selected_product_rows_found": 10,
       "selected_product_rows_required": 24,
       "barcode_rows_found": null,
       "barcode_rows_required": 8,
       "usable_for_import": false,
       "promotion_blockers": [
-        "selected_product_rows_not_accepted_candidate_probe_only",
+        "seed_import_not_implemented",
         "barcode_replacements_unresolved",
         "receipt_inputs_missing",
-        "gold_case_review_pending"
-      ]
+        "gold_set_review_pending",
+        "selected_product_coverage_partial"
+      ],
+      "notes": "Selected-product row evidence accepted 10 of 24 canonical products for StoreID 179 from the 2026-06-10 PriceFull file. Usable import remains false until barcode, receipt, gold-set, and import gates are implemented."
     },
     {
       "store_ref": "store_rami_levy_ramat_hahayal_dvora_127",
@@ -112,25 +114,27 @@
       "external_store_id_evidence_status": "source_resolved",
       "source_row_presence": "confirmed",
       "source_candidate_id": "source_official_price_portals",
-      "source_row_ref": "Stores7290058140886-000-20260609-050500.xml#SubChainID=001&StoreID=055&BikoretNo=7",
+      "source_row_ref": "Stores7290058140886-000-20260610-050500.xml#SubChainID=001&StoreID=055&BikoretNo=7",
       "source_row_name": "רמת החייל",
       "source_row_address": "דבורה הנביאה 127",
       "source_row_city": "5000",
       "address_match_status": "confirmed_exact_after_quote_normalization",
       "freshness_status": "current",
       "freshness_days": 0,
-      "selected_product_rows_found": null,
+      "selected_product_rows_found": 12,
       "selected_product_rows_required": 24,
       "barcode_rows_found": null,
       "barcode_rows_required": 8,
       "usable_for_import": false,
       "promotion_blockers": [
-        "selected_store_pricefull_available_but_selected_product_rows_not_accepted",
+        "seed_import_not_implemented",
         "barcode_replacements_unresolved",
         "receipt_inputs_missing",
-        "gold_case_review_pending",
-        "import_not_implemented"
-      ]
+        "gold_set_review_pending",
+        "selected_product_coverage_partial"
+      ],
+      "source_timestamp": "LastUpdateDate=2026-06-10; LastUpdateTime=05:05:00.123; Last-Modified=2026-06-10T02:04:23Z",
+      "notes": "Selected-product row evidence accepted 12 of 24 canonical products for StoreID 055 from the 2026-06-10 PriceFull file. Usable import remains false until barcode, receipt, gold-set, and import gates are implemented."
     }
   ],
   "fallback_registry": [
@@ -164,48 +168,47 @@
         {
           "store_ref": "store_shufersal_express_ramat_gan_haraa_152",
           "chain_key": "shufersal",
-          "source_candidate_id": null,
-          "source_row_ref": null,
-          "source_item_code": null,
-          "barcode_kind": "unknown",
-          "source_item_name": null,
-          "normalized_source_item_name": null,
-          "brand": null,
-          "manufacturer_name": null,
-          "quantity_value": null,
-          "quantity_unit": null,
-          "pack_count": null,
-          "price_update_date": null,
-          "identity_field_status": "pending"
+          "source_candidate_id": "source_official_price_portals",
+          "source_row_ref": "PriceFull7290027600007-007-179-20260610-030000.gz#row=1007&ItemCode=7290004131074",
+          "source_item_code": "7290004131074",
+          "barcode_kind": "global_ean13",
+          "source_item_name": "חלב בקרטון 3% שומן 1 ל'",
+          "normalized_source_item_name": "חלב בקרטון 3% שומן 1 ל",
+          "brand": "תנובה",
+          "manufacturer_name": "תנובה בעמ",
+          "quantity_value": 1,
+          "quantity_unit": "ליטר",
+          "pack_count": 1,
+          "price_update_date": "2026-04-30T13:35:00",
+          "identity_field_status": "accepted",
+          "identity_evidence_notes": "Accepted: brand, 3% fat, 1L package, and global item code are compatible with the canonical target.",
+          "candidate_rank": 1
         },
         {
           "store_ref": "store_rami_levy_ramat_hahayal_dvora_127",
           "chain_key": "rami_levy",
-          "source_candidate_id": null,
-          "source_row_ref": null,
-          "source_item_code": null,
-          "barcode_kind": "unknown",
-          "source_item_name": null,
-          "normalized_source_item_name": null,
-          "brand": null,
-          "manufacturer_name": null,
-          "quantity_value": null,
-          "quantity_unit": null,
-          "pack_count": null,
-          "price_update_date": null,
-          "identity_field_status": "pending"
+          "source_candidate_id": "source_official_price_portals",
+          "source_row_ref": "PriceFull7290058140886-055-202606100010.gz#row=4080&ItemCode=7290004131074",
+          "source_item_code": "7290004131074",
+          "barcode_kind": "global_ean13",
+          "source_item_name": "חלב טרי 3% בקרטון",
+          "normalized_source_item_name": "חלב טרי 3% בקרטון",
+          "brand": "תנובה",
+          "manufacturer_name": "תנובה",
+          "quantity_value": 1,
+          "quantity_unit": "ליטר",
+          "pack_count": 1,
+          "price_update_date": "2026-04-30T13:35:04",
+          "identity_field_status": "accepted",
+          "identity_evidence_notes": "Accepted: same global item code as the accepted Shufersal row, with compatible brand and 3% 1L identity evidence.",
+          "candidate_rank": 1
         }
       ],
-      "candidate_source_rows_found": 0,
-      "exact_identity_rows_found": 0,
-      "usable_rows_found": 0,
-      "missing_required_identity_fields": [
-        "source_item_code",
-        "source_item_name",
-        "price_update_date",
-        "cross_chain_identity_evidence"
-      ],
-      "coverage_status": "pending"
+      "candidate_source_rows_found": 2,
+      "exact_identity_rows_found": 2,
+      "usable_rows_found": 2,
+      "missing_required_identity_fields": [],
+      "coverage_status": "resolved"
     },
     {
       "canonical_key": "cp_tara_milk_3pct_1l",
@@ -233,36 +236,39 @@
           "quantity_unit": null,
           "pack_count": null,
           "price_update_date": null,
-          "identity_field_status": "pending"
+          "identity_field_status": "missing",
+          "identity_evidence_notes": "Missing: no reviewed StoreID 179 row matched Tara 3% 1L milk without quantity or brand ambiguity.",
+          "candidate_rank": null
         },
         {
           "store_ref": "store_rami_levy_ramat_hahayal_dvora_127",
           "chain_key": "rami_levy",
-          "source_candidate_id": null,
-          "source_row_ref": null,
-          "source_item_code": null,
-          "barcode_kind": "unknown",
-          "source_item_name": null,
-          "normalized_source_item_name": null,
-          "brand": null,
-          "manufacturer_name": null,
-          "quantity_value": null,
-          "quantity_unit": null,
-          "pack_count": null,
-          "price_update_date": null,
-          "identity_field_status": "pending"
+          "source_candidate_id": "source_official_price_portals",
+          "source_row_ref": "PriceFull7290058140886-055-202606100010.gz#row=2767&ItemCode=7290004131067",
+          "source_item_code": "7290004131067",
+          "barcode_kind": "global_ean13",
+          "source_item_name": "חלב טרה 3% 2 ליטר",
+          "normalized_source_item_name": "חלב טרה 3% 2 ליטר",
+          "brand": "טרה",
+          "manufacturer_name": "טרה",
+          "quantity_value": 2,
+          "quantity_unit": "ליטר",
+          "pack_count": 1,
+          "price_update_date": "2026-04-30T13:35:05",
+          "identity_field_status": "conflict",
+          "identity_evidence_notes": "Rejected: the strongest Tara 3% candidate is 2L, not the canonical 1L target.",
+          "candidate_rank": 1
         }
       ],
-      "candidate_source_rows_found": 0,
+      "candidate_source_rows_found": 1,
       "exact_identity_rows_found": 0,
       "usable_rows_found": 0,
       "missing_required_identity_fields": [
-        "source_item_code",
-        "source_item_name",
-        "price_update_date",
-        "cross_chain_identity_evidence"
+        "shufersal_missing_identity_evidence",
+        "rami_levy_conflict_identity_evidence",
+        "cross_chain_complete_identity_evidence"
       ],
-      "coverage_status": "pending"
+      "coverage_status": "conflict"
     },
     {
       "canonical_key": "cp_tnuva_cottage_5pct_250g",
@@ -278,48 +284,50 @@
         {
           "store_ref": "store_shufersal_express_ramat_gan_haraa_152",
           "chain_key": "shufersal",
-          "source_candidate_id": null,
-          "source_row_ref": null,
-          "source_item_code": null,
-          "barcode_kind": "unknown",
-          "source_item_name": null,
-          "normalized_source_item_name": null,
+          "source_candidate_id": "source_official_price_portals",
+          "source_row_ref": "PriceFull7290027600007-007-179-20260610-030000.gz#row=381&ItemCode=7290000041445",
+          "source_item_code": "7290000041445",
+          "barcode_kind": "global_ean13",
+          "source_item_name": "גבינת קוטג5'%מהדרין250גר",
+          "normalized_source_item_name": "גבינת קוטג5%מהדרין250גר",
           "brand": null,
-          "manufacturer_name": null,
-          "quantity_value": null,
-          "quantity_unit": null,
-          "pack_count": null,
-          "price_update_date": null,
-          "identity_field_status": "pending"
+          "manufacturer_name": "מחלבת אלון תבור",
+          "quantity_value": 250,
+          "quantity_unit": "גרם",
+          "pack_count": 1,
+          "price_update_date": "2025-05-11T08:37:00",
+          "identity_field_status": "insufficient",
+          "identity_evidence_notes": "Not auto-accepted: quantity and fat percentage match, and the code matches the Rami Levy accepted row, but the Shufersal row does not explicitly carry the Tnuva brand.",
+          "candidate_rank": 1
         },
         {
           "store_ref": "store_rami_levy_ramat_hahayal_dvora_127",
           "chain_key": "rami_levy",
-          "source_candidate_id": null,
-          "source_row_ref": null,
-          "source_item_code": null,
-          "barcode_kind": "unknown",
-          "source_item_name": null,
-          "normalized_source_item_name": null,
-          "brand": null,
-          "manufacturer_name": null,
-          "quantity_value": null,
-          "quantity_unit": null,
-          "pack_count": null,
-          "price_update_date": null,
-          "identity_field_status": "pending"
+          "source_candidate_id": "source_official_price_portals",
+          "source_row_ref": "PriceFull7290058140886-055-202606100010.gz#row=3943&ItemCode=7290000041445",
+          "source_item_code": "7290000041445",
+          "barcode_kind": "global_ean13",
+          "source_item_name": "קוטג' תנובה 5% שומן",
+          "normalized_source_item_name": "קוטג תנובה 5% שומן",
+          "brand": "תנובה",
+          "manufacturer_name": "תנובה",
+          "quantity_value": 250,
+          "quantity_unit": "גרם",
+          "pack_count": 1,
+          "price_update_date": "2025-02-12T07:56:18",
+          "identity_field_status": "accepted",
+          "identity_evidence_notes": "Accepted: brand, 5% fat, 250g package, and global item code match the canonical target.",
+          "candidate_rank": 1
         }
       ],
-      "candidate_source_rows_found": 0,
-      "exact_identity_rows_found": 0,
-      "usable_rows_found": 0,
+      "candidate_source_rows_found": 2,
+      "exact_identity_rows_found": 1,
+      "usable_rows_found": 1,
       "missing_required_identity_fields": [
-        "source_item_code",
-        "source_item_name",
-        "price_update_date",
-        "cross_chain_identity_evidence"
+        "shufersal_insufficient_identity_evidence",
+        "cross_chain_complete_identity_evidence"
       ],
-      "coverage_status": "pending"
+      "coverage_status": "partial"
     },
     {
       "canonical_key": "cp_tara_cottage_5pct_250g",
@@ -335,48 +343,47 @@
         {
           "store_ref": "store_shufersal_express_ramat_gan_haraa_152",
           "chain_key": "shufersal",
-          "source_candidate_id": null,
-          "source_row_ref": null,
-          "source_item_code": null,
-          "barcode_kind": "unknown",
-          "source_item_name": null,
-          "normalized_source_item_name": null,
-          "brand": null,
+          "source_candidate_id": "source_official_price_portals",
+          "source_row_ref": "PriceFull7290027600007-007-179-20260610-030000.gz#row=903&ItemCode=7290002868996",
+          "source_item_code": "7290002868996",
+          "barcode_kind": "global_ean13",
+          "source_item_name": "קוטג 5% שומן 250ג טרה",
+          "normalized_source_item_name": "קוטג 5% שומן 250ג טרה",
+          "brand": "טרה",
           "manufacturer_name": null,
-          "quantity_value": null,
-          "quantity_unit": null,
-          "pack_count": null,
-          "price_update_date": null,
-          "identity_field_status": "pending"
+          "quantity_value": 250,
+          "quantity_unit": "גרם",
+          "pack_count": 1,
+          "price_update_date": "2025-07-15T10:39:00",
+          "identity_field_status": "accepted",
+          "identity_evidence_notes": "Accepted: brand appears in the source name with matching 5% fat and 250g package.",
+          "candidate_rank": 1
         },
         {
           "store_ref": "store_rami_levy_ramat_hahayal_dvora_127",
           "chain_key": "rami_levy",
-          "source_candidate_id": null,
-          "source_row_ref": null,
-          "source_item_code": null,
-          "barcode_kind": "unknown",
-          "source_item_name": null,
-          "normalized_source_item_name": null,
-          "brand": null,
-          "manufacturer_name": null,
-          "quantity_value": null,
-          "quantity_unit": null,
-          "pack_count": null,
-          "price_update_date": null,
-          "identity_field_status": "pending"
+          "source_candidate_id": "source_official_price_portals",
+          "source_row_ref": "PriceFull7290058140886-055-202606100010.gz#row=2297&ItemCode=7290002868996",
+          "source_item_code": "7290002868996",
+          "barcode_kind": "global_ean13",
+          "source_item_name": "גבינת קוטג' מועשר 5%",
+          "normalized_source_item_name": "גבינת קוטג מועשר 5%",
+          "brand": "טרה",
+          "manufacturer_name": "טרה",
+          "quantity_value": 250,
+          "quantity_unit": "גרם",
+          "pack_count": 1,
+          "price_update_date": "2025-06-24T14:57:40",
+          "identity_field_status": "accepted",
+          "identity_evidence_notes": "Accepted: manufacturer, 5% fat, 250g package, and global item code match the Shufersal accepted row.",
+          "candidate_rank": 1
         }
       ],
-      "candidate_source_rows_found": 0,
-      "exact_identity_rows_found": 0,
-      "usable_rows_found": 0,
-      "missing_required_identity_fields": [
-        "source_item_code",
-        "source_item_name",
-        "price_update_date",
-        "cross_chain_identity_evidence"
-      ],
-      "coverage_status": "pending"
+      "candidate_source_rows_found": 2,
+      "exact_identity_rows_found": 2,
+      "usable_rows_found": 2,
+      "missing_required_identity_fields": [],
+      "coverage_status": "resolved"
     },
     {
       "canonical_key": "cp_tnuva_white_cheese_5pct_250g",
@@ -392,48 +399,47 @@
         {
           "store_ref": "store_shufersal_express_ramat_gan_haraa_152",
           "chain_key": "shufersal",
-          "source_candidate_id": null,
-          "source_row_ref": null,
-          "source_item_code": null,
-          "barcode_kind": "unknown",
-          "source_item_name": null,
-          "normalized_source_item_name": null,
-          "brand": null,
-          "manufacturer_name": null,
-          "quantity_value": null,
-          "quantity_unit": null,
-          "pack_count": null,
-          "price_update_date": null,
-          "identity_field_status": "pending"
+          "source_candidate_id": "source_official_price_portals",
+          "source_row_ref": "PriceFull7290027600007-007-179-20260610-030000.gz#row=393&ItemCode=7290000047621",
+          "source_item_code": "7290000047621",
+          "barcode_kind": "global_ean13",
+          "source_item_name": "גבינה לבנה 5% 250ג תנובה",
+          "normalized_source_item_name": "גבינה לבנה 5% 250ג תנובה",
+          "brand": "תנובה",
+          "manufacturer_name": "מחלבת אלון תבור",
+          "quantity_value": 250,
+          "quantity_unit": "גרם",
+          "pack_count": 1,
+          "price_update_date": "2026-04-30T13:35:00",
+          "identity_field_status": "accepted",
+          "identity_evidence_notes": "Accepted: brand, 5% fat, 250g package, and global item code match the canonical target.",
+          "candidate_rank": 1
         },
         {
           "store_ref": "store_rami_levy_ramat_hahayal_dvora_127",
           "chain_key": "rami_levy",
-          "source_candidate_id": null,
-          "source_row_ref": null,
-          "source_item_code": null,
-          "barcode_kind": "unknown",
-          "source_item_name": null,
-          "normalized_source_item_name": null,
-          "brand": null,
-          "manufacturer_name": null,
-          "quantity_value": null,
-          "quantity_unit": null,
-          "pack_count": null,
-          "price_update_date": null,
-          "identity_field_status": "pending"
+          "source_candidate_id": "source_official_price_portals",
+          "source_row_ref": "PriceFull7290058140886-055-202606100010.gz#row=3989&ItemCode=7290000047621",
+          "source_item_code": "7290000047621",
+          "barcode_kind": "global_ean13",
+          "source_item_name": "גבינה לבנה תנובה 5%",
+          "normalized_source_item_name": "גבינה לבנה תנובה 5%",
+          "brand": "תנובה",
+          "manufacturer_name": "תנובה",
+          "quantity_value": 250,
+          "quantity_unit": "גרם",
+          "pack_count": 1,
+          "price_update_date": "2025-06-03T10:32:42",
+          "identity_field_status": "accepted",
+          "identity_evidence_notes": "Accepted: same global item code as Shufersal, with compatible brand, fat percentage, and 250g evidence.",
+          "candidate_rank": 1
         }
       ],
-      "candidate_source_rows_found": 0,
-      "exact_identity_rows_found": 0,
-      "usable_rows_found": 0,
-      "missing_required_identity_fields": [
-        "source_item_code",
-        "source_item_name",
-        "price_update_date",
-        "cross_chain_identity_evidence"
-      ],
-      "coverage_status": "pending"
+      "candidate_source_rows_found": 2,
+      "exact_identity_rows_found": 2,
+      "usable_rows_found": 2,
+      "missing_required_identity_fields": [],
+      "coverage_status": "resolved"
     },
     {
       "canonical_key": "cp_tnuva_sour_cream_15pct_200ml",
@@ -449,48 +455,47 @@
         {
           "store_ref": "store_shufersal_express_ramat_gan_haraa_152",
           "chain_key": "shufersal",
-          "source_candidate_id": null,
-          "source_row_ref": null,
-          "source_item_code": null,
-          "barcode_kind": "unknown",
-          "source_item_name": null,
-          "normalized_source_item_name": null,
-          "brand": null,
-          "manufacturer_name": null,
-          "quantity_value": null,
-          "quantity_unit": null,
-          "pack_count": null,
-          "price_update_date": null,
-          "identity_field_status": "pending"
+          "source_candidate_id": "source_official_price_portals",
+          "source_row_ref": "PriceFull7290027600007-007-179-20260610-030000.gz#row=988&ItemCode=7290004125455",
+          "source_item_code": "7290004125455",
+          "barcode_kind": "global_ean13",
+          "source_item_name": "שמנת חמוצה15% 200מ תנובה",
+          "normalized_source_item_name": "שמנת חמוצה15% 200מ תנובה",
+          "brand": "תנובה",
+          "manufacturer_name": "תנובה בעמ",
+          "quantity_value": 200,
+          "quantity_unit": "מיליליטר",
+          "pack_count": 1,
+          "price_update_date": "2026-04-30T13:35:00",
+          "identity_field_status": "accepted",
+          "identity_evidence_notes": "Accepted: brand, sour cream wording, 15% fat, 200ml package, and global item code match the target.",
+          "candidate_rank": 1
         },
         {
           "store_ref": "store_rami_levy_ramat_hahayal_dvora_127",
           "chain_key": "rami_levy",
-          "source_candidate_id": null,
-          "source_row_ref": null,
-          "source_item_code": null,
-          "barcode_kind": "unknown",
-          "source_item_name": null,
-          "normalized_source_item_name": null,
-          "brand": null,
-          "manufacturer_name": null,
-          "quantity_value": null,
-          "quantity_unit": null,
-          "pack_count": null,
-          "price_update_date": null,
-          "identity_field_status": "pending"
+          "source_candidate_id": "source_official_price_portals",
+          "source_row_ref": "PriceFull7290058140886-055-202606100010.gz#row=4040&ItemCode=7290004125455",
+          "source_item_code": "7290004125455",
+          "barcode_kind": "global_ean13",
+          "source_item_name": "שמנת אורגינל 15% 200",
+          "normalized_source_item_name": "שמנת אורגינל 15% 200",
+          "brand": "תנובה",
+          "manufacturer_name": "תנובה",
+          "quantity_value": 200,
+          "quantity_unit": "מיליליטר",
+          "pack_count": 1,
+          "price_update_date": "2025-06-03T10:32:43",
+          "identity_field_status": "accepted",
+          "identity_evidence_notes": "Accepted: same global item code as Shufersal with compatible Tnuva, 15%, and 200ml evidence.",
+          "candidate_rank": 1
         }
       ],
-      "candidate_source_rows_found": 0,
-      "exact_identity_rows_found": 0,
-      "usable_rows_found": 0,
-      "missing_required_identity_fields": [
-        "source_item_code",
-        "source_item_name",
-        "price_update_date",
-        "cross_chain_identity_evidence"
-      ],
-      "coverage_status": "pending"
+      "candidate_source_rows_found": 2,
+      "exact_identity_rows_found": 2,
+      "usable_rows_found": 2,
+      "missing_required_identity_fields": [],
+      "coverage_status": "resolved"
     },
     {
       "canonical_key": "cp_tnuva_butter_200g",
@@ -506,48 +511,47 @@
         {
           "store_ref": "store_shufersal_express_ramat_gan_haraa_152",
           "chain_key": "shufersal",
-          "source_candidate_id": null,
-          "source_row_ref": null,
-          "source_item_code": null,
-          "barcode_kind": "unknown",
-          "source_item_name": null,
-          "normalized_source_item_name": null,
-          "brand": null,
-          "manufacturer_name": null,
-          "quantity_value": null,
-          "quantity_unit": null,
-          "pack_count": null,
-          "price_update_date": null,
-          "identity_field_status": "pending"
+          "source_candidate_id": "source_official_price_portals",
+          "source_row_ref": "PriceFull7290027600007-007-179-20260610-030000.gz#row=2422&ItemCode=7290116932033",
+          "source_item_code": "7290116932033",
+          "barcode_kind": "global_ean13",
+          "source_item_name": "חמאה מהדרין 200ג תנובה",
+          "normalized_source_item_name": "חמאה מהדרין 200ג תנובה",
+          "brand": "תנובה",
+          "manufacturer_name": "תנובה בעמ",
+          "quantity_value": 200,
+          "quantity_unit": "גרם",
+          "pack_count": 1,
+          "price_update_date": "2025-05-11T08:37:00",
+          "identity_field_status": "accepted",
+          "identity_evidence_notes": "Accepted: brand, butter identity, 200g package, and global item code match the target.",
+          "candidate_rank": 1
         },
         {
           "store_ref": "store_rami_levy_ramat_hahayal_dvora_127",
           "chain_key": "rami_levy",
-          "source_candidate_id": null,
-          "source_row_ref": null,
-          "source_item_code": null,
-          "barcode_kind": "unknown",
-          "source_item_name": null,
-          "normalized_source_item_name": null,
-          "brand": null,
+          "source_candidate_id": "source_official_price_portals",
+          "source_row_ref": "PriceFull7290058140886-055-202606100010.gz#row=3309&ItemCode=7290116932033",
+          "source_item_code": "7290116932033",
+          "barcode_kind": "global_ean13",
+          "source_item_name": "חמאה תנובה 200 גרם מ",
+          "normalized_source_item_name": "חמאה תנובה 200 גרם מ",
+          "brand": "תנובה",
           "manufacturer_name": null,
-          "quantity_value": null,
-          "quantity_unit": null,
-          "pack_count": null,
-          "price_update_date": null,
-          "identity_field_status": "pending"
+          "quantity_value": 200,
+          "quantity_unit": "גרם",
+          "pack_count": 1,
+          "price_update_date": "2025-02-12T07:56:41",
+          "identity_field_status": "accepted",
+          "identity_evidence_notes": "Accepted: same global item code as Shufersal, with brand in name and 200g package.",
+          "candidate_rank": 1
         }
       ],
-      "candidate_source_rows_found": 0,
-      "exact_identity_rows_found": 0,
-      "usable_rows_found": 0,
-      "missing_required_identity_fields": [
-        "source_item_code",
-        "source_item_name",
-        "price_update_date",
-        "cross_chain_identity_evidence"
-      ],
-      "coverage_status": "pending"
+      "candidate_source_rows_found": 2,
+      "exact_identity_rows_found": 2,
+      "usable_rows_found": 2,
+      "missing_required_identity_fields": [],
+      "coverage_status": "resolved"
     },
     {
       "canonical_key": "cp_large_eggs_12",
@@ -563,48 +567,50 @@
         {
           "store_ref": "store_shufersal_express_ramat_gan_haraa_152",
           "chain_key": "shufersal",
-          "source_candidate_id": null,
-          "source_row_ref": null,
-          "source_item_code": null,
-          "barcode_kind": "unknown",
-          "source_item_name": null,
-          "normalized_source_item_name": null,
+          "source_candidate_id": "source_official_price_portals",
+          "source_row_ref": "PriceFull7290027600007-007-179-20260610-030000.gz#row=791&ItemCode=7290001201596",
+          "source_item_code": "7290001201596",
+          "barcode_kind": "global_ean13",
+          "source_item_name": "ביצים ארוזות XL 12יחידות",
+          "normalized_source_item_name": "ביצים ארוזות XL 12יחידות",
           "brand": null,
-          "manufacturer_name": null,
-          "quantity_value": null,
-          "quantity_unit": null,
-          "pack_count": null,
-          "price_update_date": null,
-          "identity_field_status": "pending"
+          "manufacturer_name": "מ. לסר",
+          "quantity_value": 12,
+          "quantity_unit": "יחידות",
+          "pack_count": 12,
+          "price_update_date": "2026-02-01T16:06:00",
+          "identity_field_status": "conflict",
+          "identity_evidence_notes": "Rejected: source row is XL eggs, while the canonical target is L eggs.",
+          "candidate_rank": 1
         },
         {
           "store_ref": "store_rami_levy_ramat_hahayal_dvora_127",
           "chain_key": "rami_levy",
-          "source_candidate_id": null,
-          "source_row_ref": null,
-          "source_item_code": null,
-          "barcode_kind": "unknown",
-          "source_item_name": null,
-          "normalized_source_item_name": null,
+          "source_candidate_id": "source_official_price_portals",
+          "source_row_ref": "PriceFull7290058140886-055-202606100010.gz#row=6267&ItemCode=7290001201589",
+          "source_item_code": "7290001201589",
+          "barcode_kind": "global_ean13",
+          "source_item_name": "ביצים 12 יח L",
+          "normalized_source_item_name": "ביצים 12 יח L",
           "brand": null,
           "manufacturer_name": null,
-          "quantity_value": null,
-          "quantity_unit": null,
-          "pack_count": null,
-          "price_update_date": null,
-          "identity_field_status": "pending"
+          "quantity_value": 12,
+          "quantity_unit": "יחידות",
+          "pack_count": 12,
+          "price_update_date": "2025-11-02T07:40:36",
+          "identity_field_status": "accepted",
+          "identity_evidence_notes": "Accepted: source name explicitly matches L eggs in a 12-unit pack.",
+          "candidate_rank": 1
         }
       ],
-      "candidate_source_rows_found": 0,
-      "exact_identity_rows_found": 0,
-      "usable_rows_found": 0,
+      "candidate_source_rows_found": 2,
+      "exact_identity_rows_found": 1,
+      "usable_rows_found": 1,
       "missing_required_identity_fields": [
-        "source_item_code",
-        "source_item_name",
-        "price_update_date",
-        "cross_chain_identity_evidence"
+        "shufersal_conflict_identity_evidence",
+        "cross_chain_complete_identity_evidence"
       ],
-      "coverage_status": "pending"
+      "coverage_status": "partial"
     },
     {
       "canonical_key": "cp_angel_sliced_bread_750g",
@@ -632,36 +638,39 @@
           "quantity_unit": null,
           "pack_count": null,
           "price_update_date": null,
-          "identity_field_status": "pending"
+          "identity_field_status": "missing",
+          "identity_evidence_notes": "Missing: no reviewed StoreID 179 row matched Angel 750g sliced bread.",
+          "candidate_rank": null
         },
         {
           "store_ref": "store_rami_levy_ramat_hahayal_dvora_127",
           "chain_key": "rami_levy",
-          "source_candidate_id": null,
-          "source_row_ref": null,
-          "source_item_code": null,
-          "barcode_kind": "unknown",
-          "source_item_name": null,
-          "normalized_source_item_name": null,
-          "brand": null,
-          "manufacturer_name": null,
-          "quantity_value": null,
-          "quantity_unit": null,
-          "pack_count": null,
-          "price_update_date": null,
-          "identity_field_status": "pending"
+          "source_candidate_id": "source_official_price_portals",
+          "source_row_ref": "PriceFull7290058140886-055-202606100010.gz#row=4501&ItemCode=7290000379623",
+          "source_item_code": "7290000379623",
+          "barcode_kind": "global_ean13",
+          "source_item_name": "לחם אחיד אנג'ל 750 ג",
+          "normalized_source_item_name": "לחם אחיד אנגל 750 ג",
+          "brand": "אנג'ל",
+          "manufacturer_name": "אנג'ל",
+          "quantity_value": 750,
+          "quantity_unit": "גרם",
+          "pack_count": 1,
+          "price_update_date": "2025-06-02T15:26:10",
+          "identity_field_status": "insufficient",
+          "identity_evidence_notes": "Not auto-accepted: brand and 750g match, but the row does not prove sliced bread and may be a different bread variant.",
+          "candidate_rank": 1
         }
       ],
-      "candidate_source_rows_found": 0,
+      "candidate_source_rows_found": 1,
       "exact_identity_rows_found": 0,
       "usable_rows_found": 0,
       "missing_required_identity_fields": [
-        "source_item_code",
-        "source_item_name",
-        "price_update_date",
-        "cross_chain_identity_evidence"
+        "shufersal_missing_identity_evidence",
+        "rami_levy_insufficient_identity_evidence",
+        "cross_chain_complete_identity_evidence"
       ],
-      "coverage_status": "pending"
+      "coverage_status": "missing"
     },
     {
       "canonical_key": "cp_osem_spaghetti_500g",
@@ -677,48 +686,47 @@
         {
           "store_ref": "store_shufersal_express_ramat_gan_haraa_152",
           "chain_key": "shufersal",
-          "source_candidate_id": null,
-          "source_row_ref": null,
-          "source_item_code": null,
-          "barcode_kind": "unknown",
-          "source_item_name": null,
-          "normalized_source_item_name": null,
-          "brand": null,
-          "manufacturer_name": null,
-          "quantity_value": null,
-          "quantity_unit": null,
-          "pack_count": null,
-          "price_update_date": null,
-          "identity_field_status": "pending"
+          "source_candidate_id": "source_official_price_portals",
+          "source_row_ref": "PriceFull7290027600007-007-179-20260610-030000.gz#row=423&ItemCode=7290000060880",
+          "source_item_code": "7290000060880",
+          "barcode_kind": "global_ean13",
+          "source_item_name": "פסטה ספגטי מס 8 אסם 500ג",
+          "normalized_source_item_name": "פסטה ספגטי מס 8 אסם 500ג",
+          "brand": "אסם",
+          "manufacturer_name": "פסטה זארה",
+          "quantity_value": 500,
+          "quantity_unit": "גרם",
+          "pack_count": 1,
+          "price_update_date": "2024-09-15T10:33:00",
+          "identity_field_status": "accepted",
+          "identity_evidence_notes": "Accepted: source row is Osem spaghetti number 8 in a 500g package.",
+          "candidate_rank": 1
         },
         {
           "store_ref": "store_rami_levy_ramat_hahayal_dvora_127",
           "chain_key": "rami_levy",
-          "source_candidate_id": null,
-          "source_row_ref": null,
-          "source_item_code": null,
-          "barcode_kind": "unknown",
-          "source_item_name": null,
-          "normalized_source_item_name": null,
-          "brand": null,
-          "manufacturer_name": null,
-          "quantity_value": null,
-          "quantity_unit": null,
-          "pack_count": null,
-          "price_update_date": null,
-          "identity_field_status": "pending"
+          "source_candidate_id": "source_official_price_portals",
+          "source_row_ref": "PriceFull7290058140886-055-202606100010.gz#row=5000&ItemCode=7290000060880",
+          "source_item_code": "7290000060880",
+          "barcode_kind": "global_ean13",
+          "source_item_name": "ספגטי מספר 8 אסם 500",
+          "normalized_source_item_name": "ספגטי מספר 8 אסם 500",
+          "brand": "אסם",
+          "manufacturer_name": "אסם",
+          "quantity_value": 500,
+          "quantity_unit": "גרם",
+          "pack_count": 1,
+          "price_update_date": "2026-04-07T14:50:43",
+          "identity_field_status": "accepted",
+          "identity_evidence_notes": "Accepted: same global item code as Shufersal with matching Osem spaghetti 500g evidence.",
+          "candidate_rank": 1
         }
       ],
-      "candidate_source_rows_found": 0,
-      "exact_identity_rows_found": 0,
-      "usable_rows_found": 0,
-      "missing_required_identity_fields": [
-        "source_item_code",
-        "source_item_name",
-        "price_update_date",
-        "cross_chain_identity_evidence"
-      ],
-      "coverage_status": "pending"
+      "candidate_source_rows_found": 2,
+      "exact_identity_rows_found": 2,
+      "usable_rows_found": 2,
+      "missing_required_identity_fields": [],
+      "coverage_status": "resolved"
     },
     {
       "canonical_key": "cp_sugat_rice_1kg",
@@ -734,48 +742,51 @@
         {
           "store_ref": "store_shufersal_express_ramat_gan_haraa_152",
           "chain_key": "shufersal",
-          "source_candidate_id": null,
-          "source_row_ref": null,
-          "source_item_code": null,
-          "barcode_kind": "unknown",
-          "source_item_name": null,
-          "normalized_source_item_name": null,
-          "brand": null,
-          "manufacturer_name": null,
-          "quantity_value": null,
-          "quantity_unit": null,
-          "pack_count": null,
-          "price_update_date": null,
-          "identity_field_status": "pending"
+          "source_candidate_id": "source_official_price_portals",
+          "source_row_ref": "PriceFull7290027600007-007-179-20260610-030000.gz#row=601&ItemCode=7290000385228",
+          "source_item_code": "7290000385228",
+          "barcode_kind": "global_ean13",
+          "source_item_name": "אורז תאילנדי סוגת 1קג",
+          "normalized_source_item_name": "אורז תאילנדי סוגת 1קג",
+          "brand": "סוגת",
+          "manufacturer_name": "סוגת",
+          "quantity_value": 1,
+          "quantity_unit": "קילוגרם",
+          "pack_count": 1,
+          "price_update_date": "2025-04-16T13:01:00",
+          "identity_field_status": "insufficient",
+          "identity_evidence_notes": "Not auto-accepted: the source file contains multiple 1kg Sugat rice variants; the canonical target does not specify the variant.",
+          "candidate_rank": 1
         },
         {
           "store_ref": "store_rami_levy_ramat_hahayal_dvora_127",
           "chain_key": "rami_levy",
-          "source_candidate_id": null,
-          "source_row_ref": null,
-          "source_item_code": null,
-          "barcode_kind": "unknown",
-          "source_item_name": null,
-          "normalized_source_item_name": null,
-          "brand": null,
-          "manufacturer_name": null,
-          "quantity_value": null,
-          "quantity_unit": null,
-          "pack_count": null,
-          "price_update_date": null,
-          "identity_field_status": "pending"
+          "source_candidate_id": "source_official_price_portals",
+          "source_row_ref": "PriceFull7290058140886-055-202606100010.gz#row=5500&ItemCode=7290000385228",
+          "source_item_code": "7290000385228",
+          "barcode_kind": "global_ean13",
+          "source_item_name": "אורז תאילנדי סוגת 1קג",
+          "normalized_source_item_name": "אורז תאילנדי סוגת 1קג",
+          "brand": "סוגת",
+          "manufacturer_name": "סוגת",
+          "quantity_value": 1,
+          "quantity_unit": "קילוגרם",
+          "pack_count": 1,
+          "price_update_date": "2026-04-09T12:30:58",
+          "identity_field_status": "insufficient",
+          "identity_evidence_notes": "Not auto-accepted: matching this generic canonical target would require a variant decision across multiple Sugat 1kg rice rows.",
+          "candidate_rank": 1
         }
       ],
-      "candidate_source_rows_found": 0,
+      "candidate_source_rows_found": 2,
       "exact_identity_rows_found": 0,
       "usable_rows_found": 0,
       "missing_required_identity_fields": [
-        "source_item_code",
-        "source_item_name",
-        "price_update_date",
-        "cross_chain_identity_evidence"
+        "shufersal_insufficient_identity_evidence",
+        "rami_levy_insufficient_identity_evidence",
+        "cross_chain_complete_identity_evidence"
       ],
-      "coverage_status": "pending"
+      "coverage_status": "conflict"
     },
     {
       "canonical_key": "cp_sugat_sugar_1kg",
@@ -791,48 +802,51 @@
         {
           "store_ref": "store_shufersal_express_ramat_gan_haraa_152",
           "chain_key": "shufersal",
-          "source_candidate_id": null,
-          "source_row_ref": null,
-          "source_item_code": null,
-          "barcode_kind": "unknown",
-          "source_item_name": null,
-          "normalized_source_item_name": null,
-          "brand": null,
-          "manufacturer_name": null,
-          "quantity_value": null,
-          "quantity_unit": null,
-          "pack_count": null,
-          "price_update_date": null,
-          "identity_field_status": "pending"
+          "source_candidate_id": "source_official_price_portals",
+          "source_row_ref": "PriceFull7290027600007-007-179-20260610-030000.gz#row=938&ItemCode=7290003643387",
+          "source_item_code": "7290003643387",
+          "barcode_kind": "global_ean13",
+          "source_item_name": "סוכר לבן צנצנת 1ק סוגת",
+          "normalized_source_item_name": "סוכר לבן צנצנת 1ק סוגת",
+          "brand": "סוגת",
+          "manufacturer_name": "סוגת",
+          "quantity_value": 1,
+          "quantity_unit": "קילוגרם",
+          "pack_count": 1,
+          "price_update_date": "2023-08-15T09:53:00",
+          "identity_field_status": "insufficient",
+          "identity_evidence_notes": "Not auto-accepted: source row is a jar package; canonical target does not specify jar packaging.",
+          "candidate_rank": 1
         },
         {
           "store_ref": "store_rami_levy_ramat_hahayal_dvora_127",
           "chain_key": "rami_levy",
-          "source_candidate_id": null,
-          "source_row_ref": null,
-          "source_item_code": null,
-          "barcode_kind": "unknown",
-          "source_item_name": null,
-          "normalized_source_item_name": null,
-          "brand": null,
-          "manufacturer_name": null,
-          "quantity_value": null,
-          "quantity_unit": null,
-          "pack_count": null,
-          "price_update_date": null,
-          "identity_field_status": "pending"
+          "source_candidate_id": "source_official_price_portals",
+          "source_row_ref": "PriceFull7290058140886-055-202606100010.gz#row=5511&ItemCode=7290003643387",
+          "source_item_code": "7290003643387",
+          "barcode_kind": "global_ean13",
+          "source_item_name": "סוכר לבן צנצנת סוגת",
+          "normalized_source_item_name": "סוכר לבן צנצנת סוגת",
+          "brand": "סוגת",
+          "manufacturer_name": "סוגת",
+          "quantity_value": 1,
+          "quantity_unit": "קילוגרם",
+          "pack_count": 1,
+          "price_update_date": "2026-03-24T13:01:31",
+          "identity_field_status": "insufficient",
+          "identity_evidence_notes": "Not auto-accepted: source row is a jar package; canonical target needs packaging clarified before aliasing.",
+          "candidate_rank": 1
         }
       ],
-      "candidate_source_rows_found": 0,
+      "candidate_source_rows_found": 2,
       "exact_identity_rows_found": 0,
       "usable_rows_found": 0,
       "missing_required_identity_fields": [
-        "source_item_code",
-        "source_item_name",
-        "price_update_date",
-        "cross_chain_identity_evidence"
+        "shufersal_insufficient_identity_evidence",
+        "rami_levy_insufficient_identity_evidence",
+        "cross_chain_complete_identity_evidence"
       ],
-      "coverage_status": "pending"
+      "coverage_status": "missing"
     },
     {
       "canonical_key": "cp_flour_1kg",
@@ -860,7 +874,9 @@
           "quantity_unit": null,
           "pack_count": null,
           "price_update_date": null,
-          "identity_field_status": "pending"
+          "identity_field_status": "missing",
+          "identity_evidence_notes": "Missing: no reviewed StoreID 179 row matched הטחנות הגדולות white flour 1kg.",
+          "candidate_rank": null
         },
         {
           "store_ref": "store_rami_levy_ramat_hahayal_dvora_127",
@@ -877,19 +893,20 @@
           "quantity_unit": null,
           "pack_count": null,
           "price_update_date": null,
-          "identity_field_status": "pending"
+          "identity_field_status": "missing",
+          "identity_evidence_notes": "Missing: no reviewed StoreID 055 row matched הטחנות הגדולות white flour 1kg.",
+          "candidate_rank": null
         }
       ],
       "candidate_source_rows_found": 0,
       "exact_identity_rows_found": 0,
       "usable_rows_found": 0,
       "missing_required_identity_fields": [
-        "source_item_code",
-        "source_item_name",
-        "price_update_date",
-        "cross_chain_identity_evidence"
+        "shufersal_missing_identity_evidence",
+        "rami_levy_missing_identity_evidence",
+        "cross_chain_complete_identity_evidence"
       ],
-      "coverage_status": "pending"
+      "coverage_status": "missing"
     },
     {
       "canonical_key": "cp_canola_oil_1l",
@@ -917,36 +934,39 @@
           "quantity_unit": null,
           "pack_count": null,
           "price_update_date": null,
-          "identity_field_status": "pending"
+          "identity_field_status": "missing",
+          "identity_evidence_notes": "Missing: reviewed StoreID 179 candidates did not include עץ הזית canola oil 1L; nearby rows were spray or other brands.",
+          "candidate_rank": null
         },
         {
           "store_ref": "store_rami_levy_ramat_hahayal_dvora_127",
           "chain_key": "rami_levy",
-          "source_candidate_id": null,
-          "source_row_ref": null,
-          "source_item_code": null,
-          "barcode_kind": "unknown",
-          "source_item_name": null,
-          "normalized_source_item_name": null,
-          "brand": null,
-          "manufacturer_name": null,
-          "quantity_value": null,
-          "quantity_unit": null,
-          "pack_count": null,
-          "price_update_date": null,
-          "identity_field_status": "pending"
+          "source_candidate_id": "source_official_price_portals",
+          "source_row_ref": "PriceFull7290058140886-055-202606100010.gz#row=6231&ItemCode=7290000144474",
+          "source_item_code": "7290000144474",
+          "barcode_kind": "global_ean13",
+          "source_item_name": "שמן בריאות קנולה עץ",
+          "normalized_source_item_name": "שמן בריאות קנולה עץ",
+          "brand": "עץ הזית",
+          "manufacturer_name": "עץ הזית",
+          "quantity_value": 1,
+          "quantity_unit": "ליטר",
+          "pack_count": 1,
+          "price_update_date": "2026-02-16T15:28:53",
+          "identity_field_status": "insufficient",
+          "identity_evidence_notes": "Not auto-accepted: Rami Levy has multiple 1L עץ הזית canola variants, and the canonical target does not select a variant.",
+          "candidate_rank": 1
         }
       ],
-      "candidate_source_rows_found": 0,
+      "candidate_source_rows_found": 1,
       "exact_identity_rows_found": 0,
       "usable_rows_found": 0,
       "missing_required_identity_fields": [
-        "source_item_code",
-        "source_item_name",
-        "price_update_date",
-        "cross_chain_identity_evidence"
+        "shufersal_missing_identity_evidence",
+        "rami_levy_insufficient_identity_evidence",
+        "cross_chain_complete_identity_evidence"
       ],
-      "coverage_status": "pending"
+      "coverage_status": "missing"
     },
     {
       "canonical_key": "cp_neviot_water_1_5l",
@@ -962,48 +982,50 @@
         {
           "store_ref": "store_shufersal_express_ramat_gan_haraa_152",
           "chain_key": "shufersal",
-          "source_candidate_id": null,
-          "source_row_ref": null,
-          "source_item_code": null,
-          "barcode_kind": "unknown",
-          "source_item_name": null,
-          "normalized_source_item_name": null,
-          "brand": null,
-          "manufacturer_name": null,
-          "quantity_value": null,
-          "quantity_unit": null,
-          "pack_count": null,
-          "price_update_date": null,
-          "identity_field_status": "pending"
+          "source_candidate_id": "source_official_price_portals",
+          "source_row_ref": "PriceFull7290027600007-007-179-20260610-030000.gz#row=2023&ItemCode=7290011017873",
+          "source_item_code": "7290011017873",
+          "barcode_kind": "global_ean13",
+          "source_item_name": "נביעות+טעמים 6*1.5ליטר",
+          "normalized_source_item_name": "נביעות+טעמים 6*15ליטר",
+          "brand": "נביעות",
+          "manufacturer_name": "נביעות",
+          "quantity_value": 1.5,
+          "quantity_unit": "ליטר",
+          "pack_count": 6,
+          "price_update_date": "2025-11-19T08:47:00",
+          "identity_field_status": "conflict",
+          "identity_evidence_notes": "Rejected: candidate is flavored water in a six-pack, not plain single 1.5L water.",
+          "candidate_rank": 1
         },
         {
           "store_ref": "store_rami_levy_ramat_hahayal_dvora_127",
           "chain_key": "rami_levy",
-          "source_candidate_id": null,
-          "source_row_ref": null,
-          "source_item_code": null,
-          "barcode_kind": "unknown",
-          "source_item_name": null,
-          "normalized_source_item_name": null,
-          "brand": null,
+          "source_candidate_id": "source_official_price_portals",
+          "source_row_ref": "PriceFull7290058140886-055-202606100010.gz#row=2727&ItemCode=7290110115180",
+          "source_item_code": "7290110115180",
+          "barcode_kind": "global_ean13",
+          "source_item_name": "מים מינרליים נביעות",
+          "normalized_source_item_name": "מים מינרליים נביעות",
+          "brand": "נביעות",
           "manufacturer_name": null,
-          "quantity_value": null,
-          "quantity_unit": null,
-          "pack_count": null,
-          "price_update_date": null,
-          "identity_field_status": "pending"
+          "quantity_value": 1.5,
+          "quantity_unit": "ליטר",
+          "pack_count": 1,
+          "price_update_date": "2025-03-20T13:13:41",
+          "identity_field_status": "accepted",
+          "identity_evidence_notes": "Accepted: plain Neviot mineral water row with 1.5L quantity evidence and no flavor or multipack conflict.",
+          "candidate_rank": 1
         }
       ],
-      "candidate_source_rows_found": 0,
-      "exact_identity_rows_found": 0,
-      "usable_rows_found": 0,
+      "candidate_source_rows_found": 2,
+      "exact_identity_rows_found": 1,
+      "usable_rows_found": 1,
       "missing_required_identity_fields": [
-        "source_item_code",
-        "source_item_name",
-        "price_update_date",
-        "cross_chain_identity_evidence"
+        "shufersal_conflict_identity_evidence",
+        "cross_chain_complete_identity_evidence"
       ],
-      "coverage_status": "pending"
+      "coverage_status": "partial"
     },
     {
       "canonical_key": "cp_ein_gedi_water_1_5l",
@@ -1019,48 +1041,51 @@
         {
           "store_ref": "store_shufersal_express_ramat_gan_haraa_152",
           "chain_key": "shufersal",
-          "source_candidate_id": null,
-          "source_row_ref": null,
-          "source_item_code": null,
-          "barcode_kind": "unknown",
-          "source_item_name": null,
-          "normalized_source_item_name": null,
-          "brand": null,
-          "manufacturer_name": null,
-          "quantity_value": null,
-          "quantity_unit": null,
-          "pack_count": null,
-          "price_update_date": null,
-          "identity_field_status": "pending"
+          "source_candidate_id": "source_official_price_portals",
+          "source_row_ref": "PriceFull7290027600007-007-179-20260610-030000.gz#row=1596&ItemCode=7290000644073",
+          "source_item_code": "7290000644073",
+          "barcode_kind": "global_ean13",
+          "source_item_name": "מי עין גדי 2*6 ליטר",
+          "normalized_source_item_name": "מי עין גדי 2*6 ליטר",
+          "brand": "עין גדי",
+          "manufacturer_name": "יפאורה",
+          "quantity_value": 12,
+          "quantity_unit": "ליטר",
+          "pack_count": 2,
+          "price_update_date": "2026-03-17T11:56:00",
+          "identity_field_status": "conflict",
+          "identity_evidence_notes": "Rejected: candidate is a 2x6L package, not a single 1.5L bottle.",
+          "candidate_rank": 1
         },
         {
           "store_ref": "store_rami_levy_ramat_hahayal_dvora_127",
           "chain_key": "rami_levy",
-          "source_candidate_id": null,
-          "source_row_ref": null,
-          "source_item_code": null,
-          "barcode_kind": "unknown",
-          "source_item_name": null,
-          "normalized_source_item_name": null,
-          "brand": null,
+          "source_candidate_id": "source_official_price_portals",
+          "source_row_ref": "PriceFull7290058140886-055-202606100010.gz#row=9912&ItemCode=7290108118407",
+          "source_item_code": "7290108118407",
+          "barcode_kind": "global_ean13",
+          "source_item_name": "מים מינרלים עין גדי 2",
+          "normalized_source_item_name": "מים מינרלים עין גדי 2",
+          "brand": "עין גדי",
           "manufacturer_name": null,
-          "quantity_value": null,
-          "quantity_unit": null,
-          "pack_count": null,
-          "price_update_date": null,
-          "identity_field_status": "pending"
+          "quantity_value": 2,
+          "quantity_unit": "ליטר",
+          "pack_count": 1,
+          "price_update_date": "2025-07-20T11:22:20",
+          "identity_field_status": "conflict",
+          "identity_evidence_notes": "Rejected: strongest candidate is 2L, not the canonical 1.5L target.",
+          "candidate_rank": 1
         }
       ],
-      "candidate_source_rows_found": 0,
+      "candidate_source_rows_found": 2,
       "exact_identity_rows_found": 0,
       "usable_rows_found": 0,
       "missing_required_identity_fields": [
-        "source_item_code",
-        "source_item_name",
-        "price_update_date",
-        "cross_chain_identity_evidence"
+        "shufersal_conflict_identity_evidence",
+        "rami_levy_conflict_identity_evidence",
+        "cross_chain_complete_identity_evidence"
       ],
-      "coverage_status": "pending"
+      "coverage_status": "conflict"
     },
     {
       "canonical_key": "cp_coca_cola_1_5l",
@@ -1076,48 +1101,50 @@
         {
           "store_ref": "store_shufersal_express_ramat_gan_haraa_152",
           "chain_key": "shufersal",
-          "source_candidate_id": null,
-          "source_row_ref": null,
-          "source_item_code": null,
-          "barcode_kind": "unknown",
-          "source_item_name": null,
-          "normalized_source_item_name": null,
-          "brand": null,
-          "manufacturer_name": null,
-          "quantity_value": null,
-          "quantity_unit": null,
-          "pack_count": null,
-          "price_update_date": null,
-          "identity_field_status": "pending"
+          "source_candidate_id": "source_official_price_portals",
+          "source_row_ref": "PriceFull7290027600007-007-179-20260610-030000.gz#row=2040&ItemCode=7290110115807",
+          "source_item_code": "7290110115807",
+          "barcode_kind": "global_ean13",
+          "source_item_name": "קוקה קולה 6*1.5 ליטר",
+          "normalized_source_item_name": "קוקה קולה 6*15 ליטר",
+          "brand": "קוקה קולה",
+          "manufacturer_name": "קוקה קולה",
+          "quantity_value": 1.5,
+          "quantity_unit": "ליטר",
+          "pack_count": 6,
+          "price_update_date": "2026-04-30T13:35:00",
+          "identity_field_status": "conflict",
+          "identity_evidence_notes": "Rejected: candidate is a six-pack, not the single-bottle canonical target.",
+          "candidate_rank": 1
         },
         {
           "store_ref": "store_rami_levy_ramat_hahayal_dvora_127",
           "chain_key": "rami_levy",
-          "source_candidate_id": null,
-          "source_row_ref": null,
-          "source_item_code": null,
-          "barcode_kind": "unknown",
-          "source_item_name": null,
-          "normalized_source_item_name": null,
-          "brand": null,
+          "source_candidate_id": "source_official_price_portals",
+          "source_row_ref": "PriceFull7290058140886-055-202606100010.gz#row=400&ItemCode=7290110115845",
+          "source_item_code": "7290110115845",
+          "barcode_kind": "global_ean13",
+          "source_item_name": "קוקה קולה מוגז 1.5 ל",
+          "normalized_source_item_name": "קוקה קולה מוגז 15 ל",
+          "brand": "קוקה קולה",
           "manufacturer_name": null,
-          "quantity_value": null,
-          "quantity_unit": null,
-          "pack_count": null,
-          "price_update_date": null,
-          "identity_field_status": "pending"
+          "quantity_value": 1.5,
+          "quantity_unit": "ליטר",
+          "pack_count": 1,
+          "price_update_date": "2026-04-30T13:35:05",
+          "identity_field_status": "accepted",
+          "identity_evidence_notes": "Accepted: source name matches Coca-Cola 1.5L single-bottle identity evidence.",
+          "candidate_rank": 1
         }
       ],
-      "candidate_source_rows_found": 0,
-      "exact_identity_rows_found": 0,
-      "usable_rows_found": 0,
+      "candidate_source_rows_found": 2,
+      "exact_identity_rows_found": 1,
+      "usable_rows_found": 1,
       "missing_required_identity_fields": [
-        "source_item_code",
-        "source_item_name",
-        "price_update_date",
-        "cross_chain_identity_evidence"
+        "shufersal_conflict_identity_evidence",
+        "cross_chain_complete_identity_evidence"
       ],
-      "coverage_status": "pending"
+      "coverage_status": "partial"
     },
     {
       "canonical_key": "cp_prigat_orange_1l",
@@ -1133,48 +1160,51 @@
         {
           "store_ref": "store_shufersal_express_ramat_gan_haraa_152",
           "chain_key": "shufersal",
-          "source_candidate_id": null,
-          "source_row_ref": null,
-          "source_item_code": null,
-          "barcode_kind": "unknown",
-          "source_item_name": null,
-          "normalized_source_item_name": null,
-          "brand": null,
-          "manufacturer_name": null,
-          "quantity_value": null,
-          "quantity_unit": null,
-          "pack_count": null,
-          "price_update_date": null,
-          "identity_field_status": "pending"
+          "source_candidate_id": "source_official_price_portals",
+          "source_row_ref": "PriceFull7290027600007-007-179-20260610-030000.gz#row=2025&ItemCode=7290000139623",
+          "source_item_code": "7290000139623",
+          "barcode_kind": "global_ean13",
+          "source_item_name": "פריגת תפוזים 1.5 ליטר",
+          "normalized_source_item_name": "פריגת תפוזים 15 ליטר",
+          "brand": "פריגת",
+          "manufacturer_name": "גת",
+          "quantity_value": 1.5,
+          "quantity_unit": "ליטר",
+          "pack_count": 1,
+          "price_update_date": "2023-11-16T12:43:00",
+          "identity_field_status": "conflict",
+          "identity_evidence_notes": "Rejected: source candidate is 1.5L, not the canonical 1L target.",
+          "candidate_rank": 1
         },
         {
           "store_ref": "store_rami_levy_ramat_hahayal_dvora_127",
           "chain_key": "rami_levy",
-          "source_candidate_id": null,
-          "source_row_ref": null,
-          "source_item_code": null,
-          "barcode_kind": "unknown",
-          "source_item_name": null,
-          "normalized_source_item_name": null,
-          "brand": null,
-          "manufacturer_name": null,
-          "quantity_value": null,
-          "quantity_unit": null,
-          "pack_count": null,
-          "price_update_date": null,
-          "identity_field_status": "pending"
+          "source_candidate_id": "source_official_price_portals",
+          "source_row_ref": "PriceFull7290058140886-055-202606100010.gz#row=2299&ItemCode=7290003009640",
+          "source_item_code": "7290003009640",
+          "barcode_kind": "global_ean13",
+          "source_item_name": "מיץ תפוזים סחוט רכיב",
+          "normalized_source_item_name": "מיץ תפוזים סחוט רכיב",
+          "brand": "פריגת",
+          "manufacturer_name": "פריגת",
+          "quantity_value": 1,
+          "quantity_unit": "ליטר",
+          "pack_count": 1,
+          "price_update_date": "2025-02-16T16:03:44",
+          "identity_field_status": "insufficient",
+          "identity_evidence_notes": "Not auto-accepted: 1L and manufacturer fit, but the row appears to be a squeezed-juice variant and needs canonical variant confirmation.",
+          "candidate_rank": 1
         }
       ],
-      "candidate_source_rows_found": 0,
+      "candidate_source_rows_found": 2,
       "exact_identity_rows_found": 0,
       "usable_rows_found": 0,
       "missing_required_identity_fields": [
-        "source_item_code",
-        "source_item_name",
-        "price_update_date",
-        "cross_chain_identity_evidence"
+        "shufersal_conflict_identity_evidence",
+        "rami_levy_insufficient_identity_evidence",
+        "cross_chain_complete_identity_evidence"
       ],
-      "coverage_status": "pending"
+      "coverage_status": "conflict"
     },
     {
       "canonical_key": "cp_starkist_tuna_oil_160g",
@@ -1190,48 +1220,51 @@
         {
           "store_ref": "store_shufersal_express_ramat_gan_haraa_152",
           "chain_key": "shufersal",
-          "source_candidate_id": null,
-          "source_row_ref": null,
-          "source_item_code": null,
-          "barcode_kind": "unknown",
-          "source_item_name": null,
-          "normalized_source_item_name": null,
-          "brand": null,
-          "manufacturer_name": null,
-          "quantity_value": null,
-          "quantity_unit": null,
-          "pack_count": null,
-          "price_update_date": null,
-          "identity_field_status": "pending"
+          "source_candidate_id": "source_official_price_portals",
+          "source_row_ref": "PriceFull7290027600007-007-179-20260610-030000.gz#row=1500&ItemCode=7290002646075",
+          "source_item_code": "7290002646075",
+          "barcode_kind": "global_ean13",
+          "source_item_name": "סטארק.שמ.סויה120*2ג",
+          "normalized_source_item_name": "סטארקשמסויה120*2ג",
+          "brand": "סטארקיסט",
+          "manufacturer_name": "סטארקיסט",
+          "quantity_value": 120,
+          "quantity_unit": "גרם",
+          "pack_count": 2,
+          "price_update_date": "2026-04-30T13:35:00",
+          "identity_field_status": "conflict",
+          "identity_evidence_notes": "Rejected: candidate is a two-pack/120g form and does not match the single 160g canonical can.",
+          "candidate_rank": 1
         },
         {
           "store_ref": "store_rami_levy_ramat_hahayal_dvora_127",
           "chain_key": "rami_levy",
-          "source_candidate_id": null,
-          "source_row_ref": null,
-          "source_item_code": null,
-          "barcode_kind": "unknown",
-          "source_item_name": null,
-          "normalized_source_item_name": null,
-          "brand": null,
-          "manufacturer_name": null,
-          "quantity_value": null,
-          "quantity_unit": null,
-          "pack_count": null,
-          "price_update_date": null,
-          "identity_field_status": "pending"
+          "source_candidate_id": "source_official_price_portals",
+          "source_row_ref": "PriceFull7290058140886-055-202606100010.gz#row=6508&ItemCode=7290002551003",
+          "source_item_code": "7290002551003",
+          "barcode_kind": "global_ean13",
+          "source_item_name": "טונה סטארקיסט בשמן 1",
+          "normalized_source_item_name": "טונה סטארקיסט בשמן 1",
+          "brand": "סטארקיסט",
+          "manufacturer_name": "סטארקיסט",
+          "quantity_value": 160,
+          "quantity_unit": "גרם",
+          "pack_count": 1,
+          "price_update_date": "2026-05-18T17:01:43",
+          "identity_field_status": "insufficient",
+          "identity_evidence_notes": "Not auto-accepted: description references 160g, but source quantity fields expose 112g drained-weight style evidence; needs barcode/field review before aliasing.",
+          "candidate_rank": 1
         }
       ],
-      "candidate_source_rows_found": 0,
+      "candidate_source_rows_found": 2,
       "exact_identity_rows_found": 0,
       "usable_rows_found": 0,
       "missing_required_identity_fields": [
-        "source_item_code",
-        "source_item_name",
-        "price_update_date",
-        "cross_chain_identity_evidence"
+        "shufersal_conflict_identity_evidence",
+        "rami_levy_insufficient_identity_evidence",
+        "cross_chain_complete_identity_evidence"
       ],
-      "coverage_status": "pending"
+      "coverage_status": "conflict"
     },
     {
       "canonical_key": "cp_hashachar_spread_500g",
@@ -1247,48 +1280,47 @@
         {
           "store_ref": "store_shufersal_express_ramat_gan_haraa_152",
           "chain_key": "shufersal",
-          "source_candidate_id": null,
-          "source_row_ref": null,
-          "source_item_code": null,
-          "barcode_kind": "unknown",
-          "source_item_name": null,
-          "normalized_source_item_name": null,
-          "brand": null,
-          "manufacturer_name": null,
-          "quantity_value": null,
-          "quantity_unit": null,
-          "pack_count": null,
-          "price_update_date": null,
-          "identity_field_status": "pending"
+          "source_candidate_id": "source_official_price_portals",
+          "source_row_ref": "PriceFull7290027600007-007-179-20260610-030000.gz#row=660&ItemCode=7290000416021",
+          "source_item_code": "7290000416021",
+          "barcode_kind": "global_ean13",
+          "source_item_name": "ממרח השחר העולה 500גר",
+          "normalized_source_item_name": "ממרח השחר העולה 500גר",
+          "brand": "השחר העולה",
+          "manufacturer_name": "השחר",
+          "quantity_value": 500,
+          "quantity_unit": "גרם",
+          "pack_count": 1,
+          "price_update_date": "2025-05-11T08:37:00",
+          "identity_field_status": "accepted",
+          "identity_evidence_notes": "Accepted: brand, chocolate spread identity, 500g package, and global item code match the target.",
+          "candidate_rank": 1
         },
         {
           "store_ref": "store_rami_levy_ramat_hahayal_dvora_127",
           "chain_key": "rami_levy",
-          "source_candidate_id": null,
-          "source_row_ref": null,
-          "source_item_code": null,
-          "barcode_kind": "unknown",
-          "source_item_name": null,
-          "normalized_source_item_name": null,
-          "brand": null,
-          "manufacturer_name": null,
-          "quantity_value": null,
-          "quantity_unit": null,
-          "pack_count": null,
-          "price_update_date": null,
-          "identity_field_status": "pending"
+          "source_candidate_id": "source_official_price_portals",
+          "source_row_ref": "PriceFull7290058140886-055-202606100010.gz#row=6366&ItemCode=7290000416021",
+          "source_item_code": "7290000416021",
+          "barcode_kind": "global_ean13",
+          "source_item_name": "השחר ממרח שוקולד חלב",
+          "normalized_source_item_name": "השחר ממרח שוקולד חלב",
+          "brand": "השחר העולה",
+          "manufacturer_name": "השחר",
+          "quantity_value": 500,
+          "quantity_unit": "גרם",
+          "pack_count": 1,
+          "price_update_date": "2026-04-07T14:50:43",
+          "identity_field_status": "accepted",
+          "identity_evidence_notes": "Accepted: same global item code as Shufersal, with matching brand and 500g evidence.",
+          "candidate_rank": 1
         }
       ],
-      "candidate_source_rows_found": 0,
-      "exact_identity_rows_found": 0,
-      "usable_rows_found": 0,
-      "missing_required_identity_fields": [
-        "source_item_code",
-        "source_item_name",
-        "price_update_date",
-        "cross_chain_identity_evidence"
-      ],
-      "coverage_status": "pending"
+      "candidate_source_rows_found": 2,
+      "exact_identity_rows_found": 2,
+      "usable_rows_found": 2,
+      "missing_required_identity_fields": [],
+      "coverage_status": "resolved"
     },
     {
       "canonical_key": "cp_elite_turkish_coffee_100g",
@@ -1304,48 +1336,50 @@
         {
           "store_ref": "store_shufersal_express_ramat_gan_haraa_152",
           "chain_key": "shufersal",
-          "source_candidate_id": null,
-          "source_row_ref": null,
-          "source_item_code": null,
-          "barcode_kind": "unknown",
-          "source_item_name": null,
-          "normalized_source_item_name": null,
-          "brand": null,
-          "manufacturer_name": null,
-          "quantity_value": null,
-          "quantity_unit": null,
-          "pack_count": null,
-          "price_update_date": null,
-          "identity_field_status": "pending"
+          "source_candidate_id": "source_official_price_portals",
+          "source_row_ref": "PriceFull7290027600007-007-179-20260610-030000.gz#row=551&ItemCode=7290000176062",
+          "source_item_code": "7290000176062",
+          "barcode_kind": "global_ean13",
+          "source_item_name": "קפה טורקי צלופן100ג עלית",
+          "normalized_source_item_name": "קפה טורקי צלופן100ג עלית",
+          "brand": "עלית",
+          "manufacturer_name": "שטראוס קפה",
+          "quantity_value": 100,
+          "quantity_unit": "גרם",
+          "pack_count": 1,
+          "price_update_date": "2024-07-23T14:28:00",
+          "identity_field_status": "accepted",
+          "identity_evidence_notes": "Accepted: plain Elite Turkish coffee in a 100g package.",
+          "candidate_rank": 1
         },
         {
           "store_ref": "store_rami_levy_ramat_hahayal_dvora_127",
           "chain_key": "rami_levy",
-          "source_candidate_id": null,
-          "source_row_ref": null,
-          "source_item_code": null,
-          "barcode_kind": "unknown",
-          "source_item_name": null,
-          "normalized_source_item_name": null,
-          "brand": null,
-          "manufacturer_name": null,
-          "quantity_value": null,
-          "quantity_unit": null,
-          "pack_count": null,
-          "price_update_date": null,
-          "identity_field_status": "pending"
+          "source_candidate_id": "source_official_price_portals",
+          "source_row_ref": "PriceFull7290058140886-055-202606100010.gz#row=4843&ItemCode=7290000176079",
+          "source_item_code": "7290000176079",
+          "barcode_kind": "global_ean13",
+          "source_item_name": "קפה טורקי עם הל 100",
+          "normalized_source_item_name": "קפה טורקי עם הל 100",
+          "brand": "עלית",
+          "manufacturer_name": "עלית",
+          "quantity_value": 100,
+          "quantity_unit": "גרם",
+          "pack_count": 1,
+          "price_update_date": "2025-02-12T07:56:56",
+          "identity_field_status": "conflict",
+          "identity_evidence_notes": "Rejected: source row is Turkish coffee with cardamom, not the plain canonical target.",
+          "candidate_rank": 1
         }
       ],
-      "candidate_source_rows_found": 0,
-      "exact_identity_rows_found": 0,
-      "usable_rows_found": 0,
+      "candidate_source_rows_found": 2,
+      "exact_identity_rows_found": 1,
+      "usable_rows_found": 1,
       "missing_required_identity_fields": [
-        "source_item_code",
-        "source_item_name",
-        "price_update_date",
-        "cross_chain_identity_evidence"
+        "rami_levy_conflict_identity_evidence",
+        "cross_chain_complete_identity_evidence"
       ],
-      "coverage_status": "pending"
+      "coverage_status": "partial"
     },
     {
       "canonical_key": "cp_osem_bamba_80g",
@@ -1361,48 +1395,47 @@
         {
           "store_ref": "store_shufersal_express_ramat_gan_haraa_152",
           "chain_key": "shufersal",
-          "source_candidate_id": null,
-          "source_row_ref": null,
-          "source_item_code": null,
-          "barcode_kind": "unknown",
-          "source_item_name": null,
-          "normalized_source_item_name": null,
-          "brand": null,
-          "manufacturer_name": null,
-          "quantity_value": null,
-          "quantity_unit": null,
-          "pack_count": null,
-          "price_update_date": null,
-          "identity_field_status": "pending"
+          "source_candidate_id": "source_official_price_portals",
+          "source_row_ref": "PriceFull7290027600007-007-179-20260610-030000.gz#row=443&ItemCode=7290000066318",
+          "source_item_code": "7290000066318",
+          "barcode_kind": "global_ean13",
+          "source_item_name": "במבה 80 גרם אסם",
+          "normalized_source_item_name": "במבה 80 גרם אסם",
+          "brand": "אסם",
+          "manufacturer_name": "אסם",
+          "quantity_value": 80,
+          "quantity_unit": "גרם",
+          "pack_count": 1,
+          "price_update_date": "2026-04-30T13:35:00",
+          "identity_field_status": "accepted",
+          "identity_evidence_notes": "Accepted: brand, Bamba identity, 80g package, and global item code match the canonical target.",
+          "candidate_rank": 1
         },
         {
           "store_ref": "store_rami_levy_ramat_hahayal_dvora_127",
           "chain_key": "rami_levy",
-          "source_candidate_id": null,
-          "source_row_ref": null,
-          "source_item_code": null,
-          "barcode_kind": "unknown",
-          "source_item_name": null,
-          "normalized_source_item_name": null,
-          "brand": null,
-          "manufacturer_name": null,
-          "quantity_value": null,
-          "quantity_unit": null,
-          "pack_count": null,
-          "price_update_date": null,
-          "identity_field_status": "pending"
+          "source_candidate_id": "source_official_price_portals",
+          "source_row_ref": "PriceFull7290058140886-055-202606100010.gz#row=5025&ItemCode=7290000066318",
+          "source_item_code": "7290000066318",
+          "barcode_kind": "global_ean13",
+          "source_item_name": "במבה חטיף בוטנים אסם",
+          "normalized_source_item_name": "במבה חטיף בוטנים אסם",
+          "brand": "אסם",
+          "manufacturer_name": "אסם",
+          "quantity_value": 80,
+          "quantity_unit": "גרם",
+          "pack_count": 1,
+          "price_update_date": "2026-04-07T14:50:43",
+          "identity_field_status": "accepted",
+          "identity_evidence_notes": "Accepted: same global item code as Shufersal, with matching Osem Bamba 80g evidence.",
+          "candidate_rank": 1
         }
       ],
-      "candidate_source_rows_found": 0,
-      "exact_identity_rows_found": 0,
-      "usable_rows_found": 0,
-      "missing_required_identity_fields": [
-        "source_item_code",
-        "source_item_name",
-        "price_update_date",
-        "cross_chain_identity_evidence"
-      ],
-      "coverage_status": "pending"
+      "candidate_source_rows_found": 2,
+      "exact_identity_rows_found": 2,
+      "usable_rows_found": 2,
+      "missing_required_identity_fields": [],
+      "coverage_status": "resolved"
     },
     {
       "canonical_key": "cp_sano_dish_soap_1l",
@@ -1430,7 +1463,9 @@
           "quantity_unit": null,
           "pack_count": null,
           "price_update_date": null,
-          "identity_field_status": "pending"
+          "identity_field_status": "missing",
+          "identity_evidence_notes": "Missing: no reviewed StoreID 179 row matched Sano dishwashing liquid 1L; nearby rows were other brands or non-dish cleaners.",
+          "candidate_rank": null
         },
         {
           "store_ref": "store_rami_levy_ramat_hahayal_dvora_127",
@@ -1447,19 +1482,20 @@
           "quantity_unit": null,
           "pack_count": null,
           "price_update_date": null,
-          "identity_field_status": "pending"
+          "identity_field_status": "missing",
+          "identity_evidence_notes": "Missing: no reviewed StoreID 055 row matched Sano dishwashing liquid 1L without cleaner-category ambiguity.",
+          "candidate_rank": null
         }
       ],
       "candidate_source_rows_found": 0,
       "exact_identity_rows_found": 0,
       "usable_rows_found": 0,
       "missing_required_identity_fields": [
-        "source_item_code",
-        "source_item_name",
-        "price_update_date",
-        "cross_chain_identity_evidence"
+        "shufersal_missing_identity_evidence",
+        "rami_levy_missing_identity_evidence",
+        "cross_chain_complete_identity_evidence"
       ],
-      "coverage_status": "pending"
+      "coverage_status": "missing"
     },
     {
       "canonical_key": "cp_lily_toilet_paper_32",
@@ -1475,19 +1511,21 @@
         {
           "store_ref": "store_shufersal_express_ramat_gan_haraa_152",
           "chain_key": "shufersal",
-          "source_candidate_id": null,
-          "source_row_ref": null,
-          "source_item_code": null,
-          "barcode_kind": "unknown",
-          "source_item_name": null,
-          "normalized_source_item_name": null,
-          "brand": null,
-          "manufacturer_name": null,
-          "quantity_value": null,
-          "quantity_unit": null,
-          "pack_count": null,
-          "price_update_date": null,
-          "identity_field_status": "pending"
+          "source_candidate_id": "source_official_price_portals",
+          "source_row_ref": "PriceFull7290027600007-007-179-20260610-030000.gz#row=561&ItemCode=7290000187938",
+          "source_item_code": "7290000187938",
+          "barcode_kind": "global_ean13",
+          "source_item_name": "נייר טואלט לילי פסטל32גל",
+          "normalized_source_item_name": "נייר טואלט לילי פסטל32גל",
+          "brand": "לילי",
+          "manufacturer_name": "חוגלה קימברלי",
+          "quantity_value": 32,
+          "quantity_unit": "יחידות",
+          "pack_count": 32,
+          "price_update_date": "2026-04-30T13:35:00",
+          "identity_field_status": "accepted",
+          "identity_evidence_notes": "Accepted: source name confirms Lily toilet paper in a 32-roll pack.",
+          "candidate_rank": 1
         },
         {
           "store_ref": "store_rami_levy_ramat_hahayal_dvora_127",
@@ -1504,19 +1542,19 @@
           "quantity_unit": null,
           "pack_count": null,
           "price_update_date": null,
-          "identity_field_status": "pending"
+          "identity_field_status": "missing",
+          "identity_evidence_notes": "Missing: reviewed StoreID 055 rows did not include Lily toilet paper 32 rolls; nearby rows used other pack counts.",
+          "candidate_rank": null
         }
       ],
-      "candidate_source_rows_found": 0,
-      "exact_identity_rows_found": 0,
-      "usable_rows_found": 0,
+      "candidate_source_rows_found": 1,
+      "exact_identity_rows_found": 1,
+      "usable_rows_found": 1,
       "missing_required_identity_fields": [
-        "source_item_code",
-        "source_item_name",
-        "price_update_date",
-        "cross_chain_identity_evidence"
+        "rami_levy_missing_identity_evidence",
+        "cross_chain_complete_identity_evidence"
       ],
-      "coverage_status": "pending"
+      "coverage_status": "partial"
     }
   ],
   "barcode_replacements": [
@@ -1534,7 +1572,7 @@
       "supporting_field_mismatches": [],
       "live_proof_allowed": false,
       "source_evidence_status": "proof_placeholder_valid_checksum",
-      "notes": "Proof-only valid-checksum placeholder retained. No selected-product source rows were collected in this slice, so replacement remains unresolved and not live-proof eligible."
+      "notes": "Proof-only valid-checksum placeholder retained. Selected-product rows exist in v1.2, but no barcode replacement evidence has been accepted for this placeholder, so replacement remains unresolved and not live-proof eligible."
     },
     {
       "case_id": "GC-B02",
@@ -1550,7 +1588,7 @@
       "supporting_field_mismatches": [],
       "live_proof_allowed": false,
       "source_evidence_status": "proof_placeholder_valid_checksum",
-      "notes": "Proof-only valid-checksum placeholder retained. No selected-product source rows were collected in this slice, so replacement remains unresolved and not live-proof eligible."
+      "notes": "Proof-only valid-checksum placeholder retained. Selected-product rows exist in v1.2, but no barcode replacement evidence has been accepted for this placeholder, so replacement remains unresolved and not live-proof eligible."
     },
     {
       "case_id": "GC-B03",
@@ -1566,7 +1604,7 @@
       "supporting_field_mismatches": [],
       "live_proof_allowed": false,
       "source_evidence_status": "proof_placeholder_valid_checksum",
-      "notes": "Proof-only valid-checksum placeholder retained. No selected-product source rows were collected in this slice, so replacement remains unresolved and not live-proof eligible."
+      "notes": "Proof-only valid-checksum placeholder retained. Selected-product rows exist in v1.2, but no barcode replacement evidence has been accepted for this placeholder, so replacement remains unresolved and not live-proof eligible."
     },
     {
       "case_id": "GC-B04",
@@ -1582,7 +1620,7 @@
       "supporting_field_mismatches": [],
       "live_proof_allowed": false,
       "source_evidence_status": "proof_placeholder_valid_checksum",
-      "notes": "Proof-only valid-checksum placeholder retained. No selected-product source rows were collected in this slice, so replacement remains unresolved and not live-proof eligible."
+      "notes": "Proof-only valid-checksum placeholder retained. Selected-product rows exist in v1.2, but no barcode replacement evidence has been accepted for this placeholder, so replacement remains unresolved and not live-proof eligible."
     },
     {
       "case_id": "GC-B05",
@@ -1598,7 +1636,7 @@
       "supporting_field_mismatches": [],
       "live_proof_allowed": false,
       "source_evidence_status": "proof_placeholder_valid_checksum",
-      "notes": "Proof-only valid-checksum placeholder retained. No selected-product source rows were collected in this slice, so replacement remains unresolved and not live-proof eligible."
+      "notes": "Proof-only valid-checksum placeholder retained. Selected-product rows exist in v1.2, but no barcode replacement evidence has been accepted for this placeholder, so replacement remains unresolved and not live-proof eligible."
     },
     {
       "case_id": "GC-B06",
@@ -1614,7 +1652,7 @@
       "supporting_field_mismatches": [],
       "live_proof_allowed": false,
       "source_evidence_status": "proof_placeholder_valid_checksum",
-      "notes": "Proof-only valid-checksum placeholder retained. No selected-product source rows were collected in this slice, so replacement remains unresolved and not live-proof eligible."
+      "notes": "Proof-only valid-checksum placeholder retained. Selected-product rows exist in v1.2, but no barcode replacement evidence has been accepted for this placeholder, so replacement remains unresolved and not live-proof eligible."
     },
     {
       "case_id": "GC-B07",
@@ -1630,7 +1668,7 @@
       "supporting_field_mismatches": [],
       "live_proof_allowed": false,
       "source_evidence_status": "proof_placeholder_valid_checksum",
-      "notes": "Proof-only valid-checksum placeholder retained. No selected-product source rows were collected in this slice, so replacement remains unresolved and not live-proof eligible."
+      "notes": "Proof-only valid-checksum placeholder retained. Selected-product rows exist in v1.2, but no barcode replacement evidence has been accepted for this placeholder, so replacement remains unresolved and not live-proof eligible."
     },
     {
       "case_id": "GC-B08",
@@ -1646,7 +1684,7 @@
       "supporting_field_mismatches": [],
       "live_proof_allowed": false,
       "source_evidence_status": "proof_placeholder_valid_checksum",
-      "notes": "Proof-only valid-checksum placeholder retained. No selected-product source rows were collected in this slice, so replacement remains unresolved and not live-proof eligible."
+      "notes": "Proof-only valid-checksum placeholder retained. Selected-product rows exist in v1.2, but no barcode replacement evidence has been accepted for this placeholder, so replacement remains unresolved and not live-proof eligible."
     }
   ],
   "receipt_inputs": [
@@ -3320,7 +3358,7 @@
   "fallback_promotions": [],
   "validation_summary": {
     "overall_status": "partial_source_evidence_collected",
-    "handoff_readiness": "blocked_pending_rami_product_receipt_evidence",
+    "handoff_readiness": "blocked_pending_product_barcode_receipt_gold_evidence",
     "allowed_next_steps": [
       "continue_source_resolution_evidence",
       "collect_receipt_inputs"
@@ -3336,13 +3374,13 @@
     "gates": [
       {
         "gate_name": "source_candidates_declared",
-        "gate_status": "pass",
+        "gate_status": "partial",
         "evidence_refs": [
           "docs/data/mvp-source-resolution-evidence.json",
           "docs/data/mvp-source-resolution-inspection-log.md"
         ],
         "blockers": [],
-        "notes": "Five source candidates remain declared. Kaggle metadata, official Shufersal StoreID 179 evidence, and official Rami Levy StoreID 055 evidence were inspected; product identity coverage remains unaccepted."
+        "notes": "Official portal source evidence is current for the selected stores. v1.2 adds reviewed selected-product rows from Shufersal and Rami Levy PriceFull files dated 2026-06-10."
       },
       {
         "gate_name": "primary_store_contracts_present",
@@ -3366,13 +3404,18 @@
       },
       {
         "gate_name": "selected_product_contracts_present",
-        "gate_status": "pass",
+        "gate_status": "partial",
         "evidence_refs": [
-          "docs/data/mvp-source-resolution-evidence.json",
-          "docs/data/mvp-source-resolution-inspection-log.md"
+          "selected_product_coverage[24]",
+          "docs/data/mvp-source-resolution-evidence.md#selected-product-evidence"
         ],
-        "blockers": [],
-        "notes": "The 24 canonical product coverage slots remain present and pending. Shufersal token probes and Rami Levy selected-store PriceFull availability are not accepted selected-product identity coverage."
+        "blockers": [
+          "selected_product_coverage_partial",
+          "barcode_replacements_unresolved",
+          "receipt_inputs_missing",
+          "gold_set_review_pending"
+        ],
+        "notes": "24 canonical product records present. Reviewed rows accepted 10/24 Shufersal rows and 12/24 Rami Levy rows; 8 products are accepted in both stores."
       },
       {
         "gate_name": "barcode_placeholder_contracts_present",
@@ -3412,7 +3455,7 @@
           "docs/data/mvp-source-resolution-inspection-log.md"
         ],
         "blockers": [],
-        "notes": "No fallback promotion was created; the array remains empty because the locked Rami Levy primary store is source-resolved and v1.1 cannot encode fallback promotions."
+        "notes": "fallback_promotions remains an empty array in v1.2; no fallback store was promoted."
       },
       {
         "gate_name": "db_independence",
@@ -3432,7 +3475,7 @@
           "docs/data/mvp-source-resolution-inspection-log.md"
         ],
         "blockers": [],
-        "notes": "Scraping/import/OCR/runtime matching/API/frontend/DB/Railway work remains excluded. Source-file evidence is documentation-only and not accepted selected-product coverage."
+        "notes": "No scraping framework, source download artifact, DB write, seed import, OCR, runtime matching, API/frontend, Railway/Postgres, or broad matching implementation was added."
       },
       {
         "gate_name": "chain_code_resolution",
@@ -3463,29 +3506,31 @@
       },
       {
         "gate_name": "freshness",
-        "gate_status": "pass",
+        "gate_status": "partial",
         "evidence_refs": [
           "docs/data/mvp-source-resolution-inspection-log.md"
         ],
         "blockers": [],
-        "notes": "Both locked proof-store rows and selected-store PriceFull files are current for the 2026-06-09 snapshot. Kaggle remains metadata-only and product identity coverage remains unaccepted."
+        "notes": "Selected-store PriceFull evidence uses 2026-06-10 Shufersal and Rami Levy files. Store source evidence remains DB-independent and read-only."
       },
       {
         "gate_name": "selected_product_coverage",
         "gate_status": "partial",
         "evidence_refs": [
-          "docs/data/mvp-source-resolution-inspection-log.md"
+          "selected_product_coverage[24]",
+          "docs/data/mvp-source-resolution-inspection-log.md#selected-product-row-review"
         ],
         "blockers": [
-          "shufersal_candidate_probe_not_accepted_identity_proof",
-          "rami_levy_pricefull_row_count_not_identity_coverage",
-          "cross_chain_identity_evidence_missing"
+          "selected_product_coverage_partial",
+          "barcode_replacements_unresolved",
+          "receipt_inputs_missing",
+          "gold_set_review_pending"
         ],
-        "notes": "Shufersal token probing found candidate hits and Rami Levy selected-store PriceFull availability was confirmed with 9943 item rows, but neither is accepted reviewed product identity coverage. The 24 product coverage records remain pending with zero accepted rows."
+        "notes": "Selected-product row review found 8 resolved products, 6 partial products, 5 conflict products, and 5 missing/insufficient products. False negatives were preferred over false matches."
       },
       {
         "gate_name": "barcode_replacement",
-        "gate_status": "pending_not_collected",
+        "gate_status": "blocked",
         "evidence_refs": [
           "docs/data/mvp-source-resolution-inspection-log.md"
         ],
@@ -3493,7 +3538,7 @@
           "accepted_cross_chain_product_rows_missing",
           "barcode_replacements_unresolved"
         ],
-        "notes": "Barcode replacements still require accepted source product rows from both chains. Shufersal-only candidate rows do not resolve the 8 proof-only placeholders."
+        "notes": "Accepted source rows expose real source item codes, but the 8 proof-only barcode placeholders remain unresolved until a dedicated barcode replacement evidence slice updates them."
       },
       {
         "gate_name": "receipt_inputs",
@@ -3514,7 +3559,7 @@
           "docs/data/mvp-source-resolution-inspection-log.md"
         ],
         "blockers": [],
-        "notes": "No fallback promotion is needed or allowed in this slice because both locked primary stores are source-resolved and fallback_promotions remains empty in v1.1."
+        "notes": "No fallback promotion is needed or allowed in this slice because both locked primary stores are source-resolved and fallback_promotions remains empty in v1.2."
       },
       {
         "gate_name": "gold_case_human_review",
@@ -3526,7 +3571,7 @@
           "human_review_pending",
           "product_source_resolution_partial"
         ],
-        "notes": "Gold-set labels remain draft/review-required and are not evaluator-ready because selected product source rows are still unaccepted."
+        "notes": "Gold-set labels remain draft/review-required and are not evaluator-ready because selected-product coverage is partial and human review is still pending."
       },
       {
         "gate_name": "seed_import_evaluator_handoff",
@@ -3535,12 +3580,13 @@
           "docs/data/mvp-source-resolution-inspection-log.md"
         ],
         "blockers": [
-          "selected_product_rows_not_accepted",
+          "selected_product_coverage_partial",
           "barcode_replacements_unresolved",
           "receipt_inputs_missing",
-          "gold_case_review_pending"
+          "gold_set_review_pending",
+          "seed_import_not_implemented"
         ],
-        "notes": "Seed/import/evaluator handoff remains blocked. Both proof stores are now source-resolved, but selected product rows, barcode replacements, receipt inputs, and gold-set review are still missing."
+        "notes": "v1.2 selected-product row evidence improves source proof but remains a planning/data artifact only. Seed, import, evaluator, runtime matching, API, frontend, and deployment work stay blocked."
       }
     ]
   }

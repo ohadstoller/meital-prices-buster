@@ -22,7 +22,7 @@
   ],
   "properties": {
     "artifact_version": {
-      "const": "1.1"
+      "const": "1.2"
     },
     "generated_at": {
       "type": "string",
@@ -32,7 +32,7 @@
       "const": "docs/data/mvp-proof-scope.md"
     },
     "source_plan_ref": {
-      "const": "../../.omx/plans/backend-mvp-source-resolution-evidence-slice-20260609T020645Z.md"
+      "const": "../../.omx/plans/backend-selected-product-row-evidence-20260610T053834Z.md"
     },
     "scope_status": {
       "enum": [
@@ -382,6 +382,16 @@
           "items": {
             "type": "string"
           }
+        },
+        "notes": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_timestamp": {
+          "type": [
+            "string",
+            "null"
+          ]
         }
       }
     },
@@ -515,23 +525,32 @@
           }
         },
         "candidate_source_rows_found": {
-          "const": 0
+          "type": "integer",
+          "minimum": 0
         },
         "exact_identity_rows_found": {
-          "const": 0
+          "type": "integer",
+          "minimum": 0
         },
         "usable_rows_found": {
-          "const": 0
+          "type": "integer",
+          "minimum": 0
         },
         "missing_required_identity_fields": {
           "type": "array",
-          "minItems": 1,
+          "minItems": 0,
           "items": {
             "type": "string"
           }
         },
         "coverage_status": {
-          "const": "pending"
+          "enum": [
+            "resolved",
+            "partial",
+            "missing",
+            "conflict",
+            "pending"
+          ]
         }
       }
     },
@@ -553,7 +572,9 @@
         "quantity_unit",
         "pack_count",
         "price_update_date",
-        "identity_field_status"
+        "identity_field_status",
+        "identity_evidence_notes",
+        "candidate_rank"
       ],
       "properties": {
         "store_ref": {
@@ -569,43 +590,99 @@
           ]
         },
         "source_candidate_id": {
-          "type": "null"
+          "type": [
+            "string",
+            "null"
+          ]
         },
         "source_row_ref": {
-          "type": "null"
+          "type": [
+            "string",
+            "null"
+          ]
         },
         "source_item_code": {
-          "type": "null"
+          "type": [
+            "string",
+            "null"
+          ]
         },
         "barcode_kind": {
-          "const": "unknown"
+          "enum": [
+            "global_ean13",
+            "internal_chain_code",
+            "unknown"
+          ]
         },
         "source_item_name": {
-          "type": "null"
+          "type": [
+            "string",
+            "null"
+          ]
         },
         "normalized_source_item_name": {
-          "type": "null"
+          "type": [
+            "string",
+            "null"
+          ]
         },
         "brand": {
-          "type": "null"
+          "type": [
+            "string",
+            "null"
+          ]
         },
         "manufacturer_name": {
-          "type": "null"
+          "type": [
+            "string",
+            "null"
+          ]
         },
         "quantity_value": {
-          "type": "null"
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
         },
         "quantity_unit": {
-          "type": "null"
+          "type": [
+            "string",
+            "null"
+          ]
         },
         "pack_count": {
-          "type": "null"
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1
         },
         "price_update_date": {
-          "type": "null"
+          "type": [
+            "string",
+            "null"
+          ]
         },
         "identity_field_status": {
-          "const": "pending"
+          "enum": [
+            "accepted",
+            "missing",
+            "conflict",
+            "insufficient",
+            "pending"
+          ]
+        },
+        "identity_evidence_notes": {
+          "type": "string",
+          "minLength": 1
+        },
+        "candidate_rank": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1
         }
       }
     },
@@ -1089,7 +1166,8 @@
         "handoff_readiness": {
           "enum": [
             "contract_ready_for_evidence_collection",
-            "blocked_pending_rami_product_receipt_evidence"
+            "blocked_pending_rami_product_receipt_evidence",
+            "blocked_pending_product_barcode_receipt_gold_evidence"
           ]
         },
         "allowed_next_steps": {
