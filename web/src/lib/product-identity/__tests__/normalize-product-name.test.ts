@@ -1,0 +1,67 @@
+import { describe, expect, it } from "vitest";
+import { normalizeProductName } from "..";
+
+describe("normalizeProductName", () => {
+  it("normalizes Hebrew quote variants, percent spelling, and gram units", () => {
+    expect(normalizeProductName("קוטג׳ תנובה 5 אחוז 250 גרם")).toBe(
+      "קוטג תנובה 5% 250 גרם",
+    );
+    expect(normalizeProductName("קוטג'  תנובה 5% 250 ג'")).toBe(
+      "קוטג תנובה 5% 250 גרם",
+    );
+  });
+
+  it("normalizes dashes, underscores, punctuation, and repeated whitespace", () => {
+    expect(normalizeProductName("  חלב-תנובה_3%   1 ליטר!!! ")).toBe(
+      "חלב תנובה 3% 1 ליטר",
+    );
+    expect(normalizeProductName("מילקי-שוקולד")).toBe("מילקי שוקולד");
+  });
+
+  it("normalizes common unit variants", () => {
+    expect(normalizeProductName('שמפו לבנדר 700 מ"ל')).toBe(
+      "שמפו לבנדר 700 מל",
+    );
+    expect(normalizeProductName("שמפו לבנדר 700 ml")).toBe(
+      "שמפו לבנדר 700 מל",
+    );
+    expect(normalizeProductName("אורז 1 קילו")).toBe("אורז 1 קג");
+    expect(normalizeProductName('אורז 1 ק"ג')).toBe("אורז 1 קג");
+    expect(normalizeProductName("מים 1L")).toBe("מים 1 ליטר");
+  });
+
+  it("normalizes adjacent unit variants without changing decimals", () => {
+    expect(normalizeProductName("חלב 1.5 ליטר")).toBe("חלב 1.5 ליטר");
+    expect(normalizeProductName("קוטג 250גרם")).toBe("קוטג 250 גרם");
+    expect(normalizeProductName("קוטג 250g")).toBe("קוטג 250 גרם");
+    expect(normalizeProductName("קוטג 250 g")).toBe("קוטג 250 גרם");
+    expect(normalizeProductName("קוטג 250 ג'")).toBe("קוטג 250 גרם");
+  });
+
+  it("lowercases Latin text without dropping numeric or unit facts", () => {
+    expect(normalizeProductName("Shufersal MILK 3% 1L")).toBe(
+      "shufersal milk 3% 1 ליטר",
+    );
+  });
+
+  it("preserves product-distinguishing tokens", () => {
+    expect(normalizeProductName('שמפו לבנדר 700 מ"ל')).toContain("לבנדר");
+    expect(normalizeProductName("מצות לפסח 500 גרם")).toBe(
+      "מצות לפסח 500 גרם",
+    );
+    expect(normalizeProductName("חלב תנובה 3%")).not.toBe(
+      normalizeProductName("חלב תנובה 5%"),
+    );
+    expect(normalizeProductName("יוגורט וניל 500 גרם")).not.toBe(
+      normalizeProductName("יוגורט שוקולד 500 גרם"),
+    );
+    expect(normalizeProductName("אורז 500 גרם")).not.toBe(
+      normalizeProductName("אורז 1 קג"),
+    );
+  });
+
+  it("is deterministic and idempotent", () => {
+    const normalized = normalizeProductName("  קוטג׳-תנובה 5 אחוז 250 ג' ");
+    expect(normalizeProductName(normalized)).toBe(normalized);
+  });
+});
