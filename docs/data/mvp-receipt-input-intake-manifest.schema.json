@@ -1,0 +1,482 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "MVP Receipt Input Intake Manifest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "artifact_version",
+    "status",
+    "evidence_state",
+    "source_resolution_evidence_ref",
+    "source_resolution_schema_ref",
+    "collection_contract_ref",
+    "surrogate_ref",
+    "source_resolution_evidence_update_allowed",
+    "source_resolution_schema_update_allowed",
+    "receipt_input_data_present",
+    "agent_invention_allowed",
+    "accepted_input_kinds",
+    "global_requirements",
+    "official_receipt_placeholders",
+    "collection_blockers",
+    "blocked_next_steps"
+  ],
+  "properties": {
+    "artifact_version": {
+      "const": "1.0"
+    },
+    "status": {
+      "const": "collection_ready_no_inputs"
+    },
+    "evidence_state": {
+      "const": "all_receipt_inputs_missing"
+    },
+    "source_resolution_evidence_ref": {
+      "const": "docs/data/mvp-source-resolution-evidence.json"
+    },
+    "source_resolution_schema_ref": {
+      "const": "docs/data/mvp-source-resolution-evidence.schema.json"
+    },
+    "collection_contract_ref": {
+      "const": "docs/data/mvp-receipt-input-collection-contract.md"
+    },
+    "surrogate_ref": {
+      "const": "docs/data/mvp-receipt-test-surrogates.json"
+    },
+    "source_resolution_evidence_update_allowed": {
+      "const": false
+    },
+    "source_resolution_schema_update_allowed": {
+      "const": false
+    },
+    "receipt_input_data_present": {
+      "const": false
+    },
+    "agent_invention_allowed": {
+      "const": false
+    },
+    "accepted_input_kinds": {
+      "$ref": "#/$defs/acceptedInputKinds"
+    },
+    "global_requirements": {
+      "$ref": "#/$defs/globalRequirements"
+    },
+    "official_receipt_placeholders": {
+      "type": "array",
+      "prefixItems": [
+        {
+          "allOf": [
+            {
+              "$ref": "#/$defs/receiptPlaceholder"
+            },
+            {
+              "properties": {
+                "receipt_ref": {
+                  "const": "receipt_shufersal_demo_01"
+                },
+                "chain_key": {
+                  "const": "shufersal"
+                },
+                "store_ref": {
+                  "const": "store_shufersal_express_ramat_gan_haraa_152"
+                },
+                "required_near_miss_pressure": {
+                  "const": "dairy percent or package-size conflict"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "allOf": [
+            {
+              "$ref": "#/$defs/receiptPlaceholder"
+            },
+            {
+              "properties": {
+                "receipt_ref": {
+                  "const": "receipt_shufersal_demo_02"
+                },
+                "chain_key": {
+                  "const": "shufersal"
+                },
+                "store_ref": {
+                  "const": "store_shufersal_express_ramat_gan_haraa_152"
+                },
+                "required_near_miss_pressure": {
+                  "const": "private-label, variant, or multipack conflict"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "allOf": [
+            {
+              "$ref": "#/$defs/receiptPlaceholder"
+            },
+            {
+              "properties": {
+                "receipt_ref": {
+                  "const": "receipt_rami_levy_demo_01"
+                },
+                "chain_key": {
+                  "const": "rami_levy"
+                },
+                "store_ref": {
+                  "const": "store_rami_levy_ramat_hahayal_dvora_127"
+                },
+                "required_near_miss_pressure": {
+                  "const": "dairy percent or package-size conflict"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "allOf": [
+            {
+              "$ref": "#/$defs/receiptPlaceholder"
+            },
+            {
+              "properties": {
+                "receipt_ref": {
+                  "const": "receipt_rami_levy_demo_02"
+                },
+                "chain_key": {
+                  "const": "rami_levy"
+                },
+                "store_ref": {
+                  "const": "store_rami_levy_ramat_hahayal_dvora_127"
+                },
+                "required_near_miss_pressure": {
+                  "const": "private-label, weighted/internal, or multipack conflict"
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "minItems": 4,
+      "maxItems": 4
+    },
+    "collection_blockers": {
+      "$ref": "#/$defs/collectionBlockers"
+    },
+    "blocked_next_steps": {
+      "$ref": "#/$defs/blockedNextSteps"
+    }
+  },
+  "$defs": {
+    "acceptedInputKinds": {
+      "type": "array",
+      "prefixItems": [
+        {
+          "const": "real_redacted_receipt"
+        },
+        {
+          "const": "manual_demo_lines"
+        }
+      ],
+      "minItems": 2,
+      "maxItems": 2
+    },
+    "globalRequirements": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "required_lines_min",
+        "required_lines_max",
+        "canonical_overlap_min",
+        "real_receipt_requirements",
+        "manual_demo_requirements"
+      ],
+      "properties": {
+        "required_lines_min": {
+          "const": 12
+        },
+        "required_lines_max": {
+          "const": 20
+        },
+        "canonical_overlap_min": {
+          "const": 8
+        },
+        "real_receipt_requirements": {
+          "$ref": "#/$defs/realReceiptRequirements"
+        },
+        "manual_demo_requirements": {
+          "$ref": "#/$defs/manualDemoRequirements"
+        }
+      }
+    },
+    "realReceiptRequirements": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "redaction_required",
+        "metadata_stripping_required",
+        "raw_unredacted_receipt_commit_allowed",
+        "product_area_must_remain_readable"
+      ],
+      "properties": {
+        "redaction_required": {
+          "const": true
+        },
+        "metadata_stripping_required": {
+          "const": true
+        },
+        "raw_unredacted_receipt_commit_allowed": {
+          "const": false
+        },
+        "product_area_must_remain_readable": {
+          "const": true
+        }
+      }
+    },
+    "manualDemoRequirements": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "manual_demo_allowed",
+        "manual_demo_must_be_user_provided",
+        "agent_may_generate_manual_demo_lines",
+        "verbatim_hebrew_required",
+        "manual_demo_ocr_benchmark_eligible"
+      ],
+      "properties": {
+        "manual_demo_allowed": {
+          "const": true
+        },
+        "manual_demo_must_be_user_provided": {
+          "const": true
+        },
+        "agent_may_generate_manual_demo_lines": {
+          "const": false
+        },
+        "verbatim_hebrew_required": {
+          "const": true
+        },
+        "manual_demo_ocr_benchmark_eligible": {
+          "const": false
+        }
+      }
+    },
+    "receiptPlaceholder": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "receipt_ref",
+        "chain_key",
+        "store_ref",
+        "accepted_input_kinds",
+        "collection_status",
+        "input_present",
+        "input_kind",
+        "image_status",
+        "privacy_gate_status",
+        "redaction_required",
+        "matching_demo_eligible",
+        "ocr_benchmark_eligible",
+        "ready_for_evaluator",
+        "ready_for_live_proof",
+        "receipt_line_refs",
+        "line_count",
+        "canonical_overlap_count",
+        "near_miss_pressure_present",
+        "required_lines_min",
+        "required_lines_max",
+        "canonical_overlap_min",
+        "required_near_miss_pressure",
+        "manual_demo_allowed",
+        "manual_demo_must_be_user_provided",
+        "agent_may_generate_manual_demo_lines",
+        "verbatim_hebrew_required",
+        "manual_demo_ocr_benchmark_eligible",
+        "source_resolution_receipt_state",
+        "blockers",
+        "notes"
+      ],
+      "properties": {
+        "receipt_ref": {
+          "enum": [
+            "receipt_shufersal_demo_01",
+            "receipt_shufersal_demo_02",
+            "receipt_rami_levy_demo_01",
+            "receipt_rami_levy_demo_02"
+          ]
+        },
+        "chain_key": {
+          "enum": [
+            "shufersal",
+            "rami_levy"
+          ]
+        },
+        "store_ref": {
+          "enum": [
+            "store_shufersal_express_ramat_gan_haraa_152",
+            "store_rami_levy_ramat_hahayal_dvora_127"
+          ]
+        },
+        "accepted_input_kinds": {
+          "$ref": "#/$defs/acceptedInputKinds"
+        },
+        "collection_status": {
+          "const": "not_collected"
+        },
+        "input_present": {
+          "const": false
+        },
+        "input_kind": {
+          "const": "missing"
+        },
+        "image_status": {
+          "const": "not_available"
+        },
+        "privacy_gate_status": {
+          "const": "blocked_until_redaction_review"
+        },
+        "redaction_required": {
+          "const": true
+        },
+        "matching_demo_eligible": {
+          "const": false
+        },
+        "ocr_benchmark_eligible": {
+          "const": false
+        },
+        "ready_for_evaluator": {
+          "const": false
+        },
+        "ready_for_live_proof": {
+          "const": false
+        },
+        "receipt_line_refs": {
+          "type": "array",
+          "maxItems": 0
+        },
+        "line_count": {
+          "type": "null"
+        },
+        "canonical_overlap_count": {
+          "type": "null"
+        },
+        "near_miss_pressure_present": {
+          "const": false
+        },
+        "required_lines_min": {
+          "const": 12
+        },
+        "required_lines_max": {
+          "const": 20
+        },
+        "canonical_overlap_min": {
+          "const": 8
+        },
+        "required_near_miss_pressure": {
+          "type": "string",
+          "minLength": 1
+        },
+        "manual_demo_allowed": {
+          "const": true
+        },
+        "manual_demo_must_be_user_provided": {
+          "const": true
+        },
+        "agent_may_generate_manual_demo_lines": {
+          "const": false
+        },
+        "verbatim_hebrew_required": {
+          "const": true
+        },
+        "manual_demo_ocr_benchmark_eligible": {
+          "const": false
+        },
+        "source_resolution_receipt_state": {
+          "const": "missing"
+        },
+        "blockers": {
+          "type": "array",
+          "prefixItems": [
+            {
+              "const": "receipt_input_missing"
+            },
+            {
+              "const": "privacy_redaction_not_verified"
+            },
+            {
+              "const": "canonical_overlap_not_verified"
+            },
+            {
+              "const": "near_miss_pressure_not_verified"
+            },
+            {
+              "const": "manual_demo_lines_not_user_provided"
+            }
+          ],
+          "minItems": 5,
+          "maxItems": 5
+        },
+        "notes": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "collectionBlockers": {
+      "type": "array",
+      "prefixItems": [
+        {
+          "const": "receipt_inputs_missing"
+        },
+        {
+          "const": "privacy_redaction_not_verified"
+        },
+        {
+          "const": "canonical_overlap_not_verified"
+        },
+        {
+          "const": "near_miss_pressure_not_verified"
+        },
+        {
+          "const": "manual_demo_lines_not_user_provided"
+        },
+        {
+          "const": "source_resolution_evidence_version_not_updated_for_accepted_inputs"
+        },
+        {
+          "const": "gold_labels_not_reviewed"
+        },
+        {
+          "const": "evaluator_and_live_proof_blocked"
+        }
+      ],
+      "minItems": 8,
+      "maxItems": 8
+    },
+    "blockedNextSteps": {
+      "type": "array",
+      "prefixItems": [
+        {
+          "const": "source_resolution_evidence_promotion"
+        },
+        {
+          "const": "ocr_provider_integration"
+        },
+        {
+          "const": "seed_or_import_db_writes"
+        },
+        {
+          "const": "evaluator_or_live_proof_use"
+        },
+        {
+          "const": "api_frontend_runtime_matching"
+        },
+        {
+          "const": "railway_or_deployment_changes"
+        }
+      ],
+      "minItems": 6,
+      "maxItems": 6
+    }
+  }
+}

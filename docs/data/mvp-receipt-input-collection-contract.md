@@ -4,12 +4,15 @@
 **Source plan:** [../../.omx/plans/backend-mvp-receipt-input-collection-contract-20260609T205446Z.md](../../.omx/plans/backend-mvp-receipt-input-collection-contract-20260609T205446Z.md)
 **Proof scope:** [mvp-proof-scope.md](./mvp-proof-scope.md)
 **Current evidence artifact:** [mvp-source-resolution-evidence.md](./mvp-source-resolution-evidence.md)
+**Machine-readable intake manifest:** [mvp-receipt-input-intake-manifest.json](./mvp-receipt-input-intake-manifest.json)
 **OCR decision plan:** [mvp-ocr-evaluation-and-receipt-intake-plan.md](./mvp-ocr-evaluation-and-receipt-intake-plan.md)
 **Created:** 2026-06-09T21:00:30Z
 
 This artifact defines how the four MVP matching-demo receipt inputs may be collected later. It is collection criteria only and not accepted receipt evidence. It does not collect receipt images, receipt lines, OCR output, source-product rows, barcode replacements, evaluator fixtures, seed data, or import data.
 
-The current source-resolution evidence schema v1.1 intentionally keeps all receipt inputs as `input_kind="missing"`, `image_status="not_available"`, `privacy_status="blocked"`, `receipt_line_refs=[]`, and `ocr_benchmark_eligible=false`. Keep that evidence state unchanged until a future approved data-bearing slice receives real redacted receipts or explicitly labeled manual-demo lines.
+The current source-resolution evidence schema v1.3 intentionally keeps all receipt inputs as `input_kind="missing"`, `image_status="not_available"`, `privacy_status="blocked"`, `receipt_line_refs=[]`, and `ocr_benchmark_eligible=false`. Keep that evidence state unchanged until a future approved data-bearing slice receives real redacted receipts or explicitly labeled manual-demo lines.
+
+[mvp-receipt-input-intake-manifest.json](./mvp-receipt-input-intake-manifest.json) is the machine-readable no-input companion for this contract. It records collection readiness only and does not accept receipt evidence.
 
 ## Scope Boundaries
 
@@ -116,8 +119,9 @@ A future receipt input can pass this contract only when:
 
 - This file exists and covers all four receipt placeholders.
 - This file remains collection criteria only and not accepted receipt evidence.
-- `docs/data/mvp-source-resolution-evidence.schema.json` remains at schema v1.1.
+- `docs/data/mvp-source-resolution-evidence.schema.json` remains unchanged at the current source-resolution schema version.
 - `docs/data/mvp-source-resolution-evidence.json` remains unchanged, with all receipt inputs still missing.
+- `docs/data/mvp-receipt-input-intake-manifest.json` may point to this contract as collection readiness only, without claiming receipt inputs were collected.
 - Status and handoff docs can point to this contract without claiming receipt inputs were collected.
 
 ## Future Evidence Mapping Gate
