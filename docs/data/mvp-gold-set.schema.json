@@ -1,0 +1,458 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "MVP gold-set materialized draft artifact",
+  "description": "Strict DB-independent draft gold-set artifact. It is not human-approved, evaluator-ready, runtime-ready, or live-proof evidence.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "artifact_version",
+    "generated_at",
+    "scope_ref",
+    "source_evidence_ref",
+    "source_evidence_version",
+    "status",
+    "cases",
+    "validation_summary",
+    "blocked_next_steps"
+  ],
+  "properties": {
+    "artifact_version": {
+      "const": "1.0"
+    },
+    "generated_at": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$"
+    },
+    "scope_ref": {
+      "const": "docs/data/mvp-proof-scope.md"
+    },
+    "source_evidence_ref": {
+      "const": "docs/data/mvp-source-resolution-evidence.json"
+    },
+    "source_evidence_version": {
+      "const": "1.3"
+    },
+    "status": {
+      "const": "draft_review_required"
+    },
+    "cases": {
+      "type": "array",
+      "minItems": 52,
+      "maxItems": 52,
+      "items": {
+        "$ref": "#/$defs/goldCase"
+      }
+    },
+    "validation_summary": {
+      "$ref": "#/$defs/validationSummary"
+    },
+    "blocked_next_steps": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    }
+  },
+  "$defs": {
+    "nullableString": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "evidenceRefs": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "barcodeEvidence": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "additionalProperties": false,
+      "required": [
+        "placeholder_source_item_code",
+        "resolved_source_item_code",
+        "expected_barcode_kind",
+        "resolved_barcode_kind",
+        "replacement_status",
+        "cross_chain_evidence_status",
+        "supporting_fields_match",
+        "supporting_field_mismatches",
+        "evidence_row_refs",
+        "live_proof_allowed",
+        "source_evidence_status_from_v1_3",
+        "notes"
+      ],
+      "properties": {
+        "placeholder_source_item_code": {
+          "type": "string",
+          "pattern": "^99900000000\\d{2}$"
+        },
+        "resolved_source_item_code": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "expected_barcode_kind": {
+          "const": "global_ean13"
+        },
+        "resolved_barcode_kind": {
+          "enum": [
+            "global_ean13",
+            "unknown"
+          ]
+        },
+        "replacement_status": {
+          "enum": [
+            "resolved_from_accepted_source_evidence_non_live",
+            "partially_resolved_one_chain_non_live",
+            "unresolved_variant_ambiguity_keep_placeholder",
+            "unresolved_no_accepted_row_keep_placeholder"
+          ]
+        },
+        "cross_chain_evidence_status": {
+          "type": "string",
+          "minLength": 1
+        },
+        "supporting_fields_match": {
+          "type": "boolean"
+        },
+        "supporting_field_mismatches": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "evidence_row_refs": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "live_proof_allowed": {
+          "const": false
+        },
+        "source_evidence_status_from_v1_3": {
+          "enum": [
+            "accepted_source_item_code",
+            "partial_accepted_source_item_code",
+            "unresolved_insufficient_or_conflict"
+          ]
+        },
+        "notes": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "goldCase": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "case_id",
+        "case_type",
+        "chain_key",
+        "store_ref",
+        "comparison_chain_key",
+        "comparison_store_ref",
+        "receipt_ref",
+        "raw_name",
+        "normalized_name",
+        "source_item_code",
+        "barcode_kind",
+        "canonical_key",
+        "expected_canonical_key",
+        "expected_decision",
+        "expected_match_type",
+        "expected_runtime_match_method",
+        "expected_confidence_band",
+        "expected_unmatched_reason",
+        "reason_category",
+        "quantity_value",
+        "quantity_unit",
+        "pack_count",
+        "brand",
+        "manufacturer_name",
+        "category",
+        "label_status",
+        "labeler",
+        "reviewed_by",
+        "label_date",
+        "source_evidence_status",
+        "source_evidence_refs",
+        "barcode_evidence",
+        "review_required",
+        "auto_accept_allowed",
+        "ready_for_evaluator",
+        "ready_for_live_proof",
+        "blockers",
+        "notes"
+      ],
+      "properties": {
+        "case_id": {
+          "type": "string",
+          "pattern": "^GC-[PBNA]\\d{2}$"
+        },
+        "case_type": {
+          "enum": [
+            "positive_alias",
+            "barcode_positive",
+            "negative_near_miss",
+            "ambiguous_no_auto_match"
+          ]
+        },
+        "chain_key": {
+          "enum": [
+            "shufersal",
+            "rami_levy"
+          ]
+        },
+        "store_ref": {
+          "enum": [
+            "store_shufersal_express_ramat_gan_haraa_152",
+            "store_rami_levy_ramat_hahayal_dvora_127"
+          ]
+        },
+        "comparison_chain_key": {
+          "enum": [
+            "rami_levy",
+            null
+          ]
+        },
+        "comparison_store_ref": {
+          "enum": [
+            "store_rami_levy_ramat_hahayal_dvora_127",
+            null
+          ]
+        },
+        "receipt_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "raw_name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "normalized_name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_item_code": {
+          "type": "string",
+          "minLength": 1
+        },
+        "barcode_kind": {
+          "enum": [
+            "global_ean13",
+            "chain_private",
+            "weighted_internal",
+            "invalid",
+            "unknown"
+          ]
+        },
+        "canonical_key": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "expected_canonical_key": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "expected_decision": {
+          "enum": [
+            "accept",
+            "reject",
+            "unmatched",
+            "needs_review"
+          ]
+        },
+        "expected_match_type": {
+          "enum": [
+            "barcode",
+            "fuzzy",
+            "unmatched"
+          ]
+        },
+        "expected_runtime_match_method": {
+          "enum": [
+            "barcode_global",
+            "alias_exact",
+            "alias_fuzzy",
+            "unmatched"
+          ]
+        },
+        "expected_confidence_band": {
+          "enum": [
+            "exact",
+            "high",
+            "review",
+            "none"
+          ]
+        },
+        "expected_unmatched_reason": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "reason_category": {
+          "type": "string",
+          "minLength": 1
+        },
+        "quantity_value": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "quantity_unit": {
+          "type": "string",
+          "minLength": 1
+        },
+        "pack_count": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "brand": {
+          "type": "string",
+          "minLength": 1
+        },
+        "manufacturer_name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "category": {
+          "type": "string",
+          "minLength": 1
+        },
+        "label_status": {
+          "const": "draft"
+        },
+        "labeler": {
+          "const": "artifact_draft"
+        },
+        "reviewed_by": {
+          "const": "review_pending"
+        },
+        "label_date": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "source_evidence_status": {
+          "enum": [
+            "source_resolution_pending",
+            "proof_placeholder_valid_checksum",
+            "receipt_placeholder_pending",
+            "source_resolved"
+          ]
+        },
+        "source_evidence_refs": {
+          "$ref": "#/$defs/evidenceRefs"
+        },
+        "barcode_evidence": {
+          "$ref": "#/$defs/barcodeEvidence"
+        },
+        "review_required": {
+          "const": true
+        },
+        "auto_accept_allowed": {
+          "const": false
+        },
+        "ready_for_evaluator": {
+          "const": false
+        },
+        "ready_for_live_proof": {
+          "const": false
+        },
+        "blockers": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "notes": {
+          "$ref": "#/$defs/nullableString"
+        }
+      }
+    },
+    "validationSummary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "case_count",
+        "case_type_counts",
+        "review_required_count",
+        "auto_accept_allowed_count",
+        "ready_for_evaluator_count",
+        "ready_for_live_proof_count",
+        "barcode_replacement_counts"
+      ],
+      "properties": {
+        "case_count": {
+          "const": 52
+        },
+        "case_type_counts": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "positive_alias",
+            "barcode_positive",
+            "negative_near_miss",
+            "ambiguous_no_auto_match"
+          ],
+          "properties": {
+            "positive_alias": {
+              "const": 30
+            },
+            "barcode_positive": {
+              "const": 8
+            },
+            "negative_near_miss": {
+              "const": 12
+            },
+            "ambiguous_no_auto_match": {
+              "const": 2
+            }
+          }
+        },
+        "review_required_count": {
+          "const": 52
+        },
+        "auto_accept_allowed_count": {
+          "const": 0
+        },
+        "ready_for_evaluator_count": {
+          "const": 0
+        },
+        "ready_for_live_proof_count": {
+          "const": 0
+        },
+        "barcode_replacement_counts": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "both_chain_non_live",
+            "partial_one_chain_non_live",
+            "unresolved_keep_placeholder"
+          ],
+          "properties": {
+            "both_chain_non_live": {
+              "const": 3
+            },
+            "partial_one_chain_non_live": {
+              "const": 3
+            },
+            "unresolved_keep_placeholder": {
+              "const": 2
+            }
+          }
+        }
+      }
+    }
+  }
+}
