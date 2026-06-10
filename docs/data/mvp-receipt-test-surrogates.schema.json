@@ -39,11 +39,16 @@
     },
     "surrogates": {
       "type": "array",
-      "minItems": 1,
-      "maxItems": 1,
-      "items": {
-        "$ref": "#/$defs/surrogate"
-      }
+      "prefixItems": [
+        {
+          "$ref": "#/$defs/lineLevelSurrogate"
+        },
+        {
+          "$ref": "#/$defs/totalOnlySurrogate"
+        }
+      ],
+      "minItems": 2,
+      "maxItems": 2
     },
     "validation_summary": {
       "$ref": "#/$defs/validationSummary"
@@ -75,7 +80,7 @@
     }
   },
   "$defs": {
-    "surrogate": {
+    "lineLevelSurrogate": {
       "type": "object",
       "additionalProperties": false,
       "required": [
@@ -245,6 +250,169 @@
         }
       }
     },
+    "totalOnlySurrogate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "surrogate_id",
+        "chain_key",
+        "input_kind",
+        "intended_use",
+        "observed_store_label",
+        "observed_store_confidence",
+        "store_scope_status",
+        "locked_store_ref_for_test_context",
+        "locked_store_treatment",
+        "mvp_evidence_eligible",
+        "matching_demo_eligible",
+        "ocr_benchmark_eligible",
+        "ready_for_evaluator",
+        "ready_for_live_proof",
+        "line_count_status",
+        "line_transcription_status",
+        "visible_line_count",
+        "required_lines_min",
+        "required_lines_max",
+        "canonical_overlap_status",
+        "canonical_overlap_count",
+        "canonical_overlap_min",
+        "near_miss_pressure_status",
+        "required_near_miss_pressure",
+        "privacy_status",
+        "image_storage_status",
+        "transcription_source",
+        "receipt_total_observed",
+        "paid_total_observed",
+        "visible_lines",
+        "evidence_rejection_reasons",
+        "notes"
+      ],
+      "properties": {
+        "surrogate_id": {
+          "const": "receipt_surrogate_shufersal_uploaded_20260610_02"
+        },
+        "chain_key": {
+          "const": "shufersal"
+        },
+        "input_kind": {
+          "const": "uploaded_receipt_image_surrogate"
+        },
+        "intended_use": {
+          "const": "test_only_fixture"
+        },
+        "observed_store_label": {
+          "type": "string",
+          "minLength": 1
+        },
+        "observed_store_confidence": {
+          "const": "low"
+        },
+        "store_scope_status": {
+          "const": "outside_locked_proof_scope"
+        },
+        "locked_store_ref_for_test_context": {
+          "const": "store_shufersal_express_ramat_gan_haraa_152"
+        },
+        "locked_store_treatment": {
+          "const": "surrogate_only_do_not_accept_as_store_evidence"
+        },
+        "mvp_evidence_eligible": {
+          "const": false
+        },
+        "matching_demo_eligible": {
+          "const": false
+        },
+        "ocr_benchmark_eligible": {
+          "const": false
+        },
+        "ready_for_evaluator": {
+          "const": false
+        },
+        "ready_for_live_proof": {
+          "const": false
+        },
+        "line_count_status": {
+          "const": "not_transcribed_total_observed_only"
+        },
+        "line_transcription_status": {
+          "const": "not_transcribed_total_observed_only"
+        },
+        "visible_line_count": {
+          "const": 0
+        },
+        "required_lines_min": {
+          "const": 12
+        },
+        "required_lines_max": {
+          "const": 20
+        },
+        "canonical_overlap_status": {
+          "const": "not_verified"
+        },
+        "canonical_overlap_count": {
+          "type": "null"
+        },
+        "canonical_overlap_min": {
+          "const": 8
+        },
+        "near_miss_pressure_status": {
+          "const": "not_verified"
+        },
+        "required_near_miss_pressure": {
+          "type": "string",
+          "minLength": 1
+        },
+        "privacy_status": {
+          "const": "redaction_observed_but_not_reviewed"
+        },
+        "image_storage_status": {
+          "const": "raw_image_not_committed"
+        },
+        "transcription_source": {
+          "const": "manual_visual_inspection"
+        },
+        "receipt_total_observed": {
+          "const": 691.71
+        },
+        "paid_total_observed": {
+          "const": 691.71
+        },
+        "visible_lines": {
+          "type": "array",
+          "minItems": 0,
+          "maxItems": 0
+        },
+        "evidence_rejection_reasons": {
+          "type": "array",
+          "prefixItems": [
+            {
+              "const": "outside_locked_proof_scope"
+            },
+            {
+              "const": "line_items_not_transcribed"
+            },
+            {
+              "const": "canonical_overlap_not_verified"
+            },
+            {
+              "const": "near_miss_pressure_not_verified"
+            },
+            {
+              "const": "privacy_redaction_not_formally_reviewed"
+            },
+            {
+              "const": "test_surrogate_only"
+            }
+          ],
+          "minItems": 6,
+          "maxItems": 6
+        },
+        "notes": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
     "visibleLine": {
       "type": "object",
       "additionalProperties": false,
@@ -328,7 +496,7 @@
       ],
       "properties": {
         "surrogate_count": {
-          "const": 1
+          "const": 2
         },
         "mvp_evidence_eligible_count": {
           "const": 0

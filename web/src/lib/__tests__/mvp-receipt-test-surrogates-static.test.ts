@@ -31,7 +31,8 @@ interface ReceiptSurrogate {
   ocr_benchmark_eligible: false;
   ready_for_evaluator: false;
   ready_for_live_proof: false;
-  line_count_status: "below_contract_visible_count";
+  line_count_status: "below_contract_visible_count" | "not_transcribed_total_observed_only";
+  line_transcription_status?: "not_transcribed_total_observed_only";
   visible_line_count: number;
   required_lines_min: 12;
   required_lines_max: 20;
@@ -60,7 +61,7 @@ interface ReceiptSurrogateArtifact {
   raw_image_path_persisted: false;
   surrogates: ReceiptSurrogate[];
   validation_summary: {
-    surrogate_count: 1;
+    surrogate_count: 2;
     mvp_evidence_eligible_count: 0;
     matching_demo_eligible_count: 0;
     ocr_benchmark_eligible_count: 0;
@@ -90,6 +91,11 @@ const surrogateSchemaPath = path.join(
   "docs/data/mvp-receipt-test-surrogates.schema.json",
 );
 const sourceEvidencePath = path.join(repoRoot, "docs/data/mvp-source-resolution-evidence.json");
+const touchedDocPaths = [
+  "docs/data/mvp-source-resolution-evidence.md",
+  "docs/data/mvp-source-resolution-inspection-log.md",
+  "docs/STATUS.md",
+].map((docPath) => path.join(repoRoot, docPath));
 
 const surrogateText = readFileSync(surrogatePath, "utf8");
 const surrogateSchemaText = readFileSync(surrogateSchemaPath, "utf8");
@@ -106,8 +112,22 @@ const expectedReceiptRefs = [
   "receipt_rami_levy_demo_02",
 ];
 
+const expectedSurrogateIds = [
+  "receipt_surrogate_shufersal_uploaded_20260610_01",
+  "receipt_surrogate_shufersal_uploaded_20260610_02",
+];
+
 function sumVisibleLineTotals(surrogate: ReceiptSurrogate) {
   return surrogate.visible_lines.reduce((total, line) => total + line.line_total, 0);
+}
+
+function getSurrogate(surrogateId: string) {
+  const surrogate = receiptSurrogates.surrogates.find(
+    (candidate) => candidate.surrogate_id === surrogateId,
+  );
+
+  expect(surrogate).toBeDefined();
+  return surrogate as ReceiptSurrogate;
 }
 
 describe("MVP receipt test surrogate artifact", () => {
@@ -122,7 +142,7 @@ describe("MVP receipt test surrogate artifact", () => {
       raw_image_path_persisted: false,
     });
     expect(receiptSurrogates.validation_summary).toEqual({
-      surrogate_count: 1,
+      surrogate_count: 2,
       mvp_evidence_eligible_count: 0,
       matching_demo_eligible_count: 0,
       ocr_benchmark_eligible_count: 0,
@@ -142,7 +162,14 @@ describe("MVP receipt test surrogate artifact", () => {
 
   it("keeps the schema strict at every machine-readable boundary", () => {
     expect(surrogateSchema.additionalProperties).toBe(false);
-    expect(surrogateSchema).toHaveProperty("$defs.surrogate.additionalProperties", false);
+    expect(surrogateSchema).toHaveProperty(
+      "$defs.lineLevelSurrogate.additionalProperties",
+      false,
+    );
+    expect(surrogateSchema).toHaveProperty(
+      "$defs.totalOnlySurrogate.additionalProperties",
+      false,
+    );
     expect(surrogateSchema).toHaveProperty("$defs.visibleLine.additionalProperties", false);
     expect(surrogateSchema).toHaveProperty(
       "$defs.validationSummary.additionalProperties",
@@ -156,24 +183,67 @@ describe("MVP receipt test surrogate artifact", () => {
       "properties.source_resolution_evidence_update_allowed.const",
       false,
     );
+    expect(surrogateSchema).toHaveProperty("properties.surrogates.minItems", 2);
+    expect(surrogateSchema).toHaveProperty("properties.surrogates.maxItems", 2);
+    expect(surrogateSchema).toHaveProperty(
+      "properties.surrogates.prefixItems.0.$ref",
+      "#/$defs/lineLevelSurrogate",
+    );
+    expect(surrogateSchema).toHaveProperty(
+      "properties.surrogates.prefixItems.1.$ref",
+      "#/$defs/totalOnlySurrogate",
+    );
     expect(surrogateSchema).toHaveProperty("properties.raw_image_committed.const", false);
     expect(surrogateSchema).toHaveProperty("properties.raw_image_path_persisted.const", false);
     expect(surrogateSchema).toHaveProperty(
-      "$defs.surrogate.properties.store_scope_status.const",
+      "$defs.lineLevelSurrogate.properties.surrogate_id.const",
+      "receipt_surrogate_shufersal_uploaded_20260610_01",
+    );
+    expect(surrogateSchema).toHaveProperty(
+      "$defs.totalOnlySurrogate.properties.surrogate_id.const",
+      "receipt_surrogate_shufersal_uploaded_20260610_02",
+    );
+    expect(surrogateSchema).toHaveProperty(
+      "$defs.lineLevelSurrogate.properties.store_scope_status.const",
       "outside_locked_proof_scope",
     );
     expect(surrogateSchema).toHaveProperty(
-      "$defs.surrogate.properties.locked_store_treatment.const",
+      "$defs.totalOnlySurrogate.properties.store_scope_status.const",
+      "outside_locked_proof_scope",
+    );
+    expect(surrogateSchema).toHaveProperty(
+      "$defs.lineLevelSurrogate.properties.locked_store_treatment.const",
       "surrogate_only_do_not_accept_as_store_evidence",
+    );
+    expect(surrogateSchema).toHaveProperty(
+      "$defs.totalOnlySurrogate.properties.locked_store_treatment.const",
+      "surrogate_only_do_not_accept_as_store_evidence",
+    );
+    expect(surrogateSchema).toHaveProperty(
+      "$defs.totalOnlySurrogate.properties.line_transcription_status.const",
+      "not_transcribed_total_observed_only",
+    );
+    expect(surrogateSchema).toHaveProperty(
+      "$defs.totalOnlySurrogate.properties.visible_line_count.const",
+      0,
+    );
+    expect(surrogateSchema).toHaveProperty(
+      "$defs.totalOnlySurrogate.properties.receipt_total_observed.const",
+      691.71,
     );
   });
 
-  it("quarantines the uploaded receipt from evidence, OCR, evaluator, and live proof use", () => {
-    expect(receiptSurrogates.surrogates).toHaveLength(1);
+  it("quarantines both uploaded receipts from evidence, OCR, evaluator, and live proof use", () => {
+    expect(receiptSurrogates.surrogates).toHaveLength(2);
+    expect(receiptSurrogates.surrogates.map((surrogate) => surrogate.surrogate_id)).toEqual(
+      expectedSurrogateIds,
+    );
+    expect(
+      new Set(receiptSurrogates.surrogates.map((surrogate) => surrogate.surrogate_id)).size,
+    ).toBe(expectedSurrogateIds.length);
 
     for (const surrogate of receiptSurrogates.surrogates) {
       expect(surrogate).toMatchObject({
-        surrogate_id: "receipt_surrogate_shufersal_uploaded_20260610_01",
         chain_key: "shufersal",
         input_kind: "uploaded_receipt_image_surrogate",
         intended_use: "test_only_fixture",
@@ -185,8 +255,6 @@ describe("MVP receipt test surrogate artifact", () => {
         ocr_benchmark_eligible: false,
         ready_for_evaluator: false,
         ready_for_live_proof: false,
-        line_count_status: "below_contract_visible_count",
-        visible_line_count: 4,
         required_lines_min: 12,
         required_lines_max: 20,
         canonical_overlap_status: "not_verified",
@@ -200,33 +268,67 @@ describe("MVP receipt test surrogate artifact", () => {
       expect(surrogate.evidence_rejection_reasons).toEqual(
         expect.arrayContaining([
           "outside_locked_proof_scope",
-          "below_contract_visible_line_count",
           "canonical_overlap_not_verified",
           "near_miss_pressure_not_verified",
           "privacy_redaction_not_formally_reviewed",
           "test_surrogate_only",
         ]),
       );
-      expect(surrogate.visible_lines).toHaveLength(surrogate.visible_line_count);
-      expect(sumVisibleLineTotals(surrogate)).toBeCloseTo(surrogate.receipt_total_observed, 2);
-      expect(surrogate.receipt_total_observed).toBeCloseTo(surrogate.paid_total_observed, 2);
     }
   });
 
+  it("keeps the first uploaded receipt as the original line-level surrogate", () => {
+    const surrogate = getSurrogate("receipt_surrogate_shufersal_uploaded_20260610_01");
+
+    expect(surrogate).toMatchObject({
+      line_count_status: "below_contract_visible_count",
+      visible_line_count: 4,
+      receipt_total_observed: 18.36,
+      paid_total_observed: 18.36,
+    });
+    expect(surrogate.evidence_rejection_reasons).toContain(
+      "below_contract_visible_line_count",
+    );
+    expect(surrogate.visible_lines).toHaveLength(surrogate.visible_line_count);
+    expect(sumVisibleLineTotals(surrogate)).toBeCloseTo(surrogate.receipt_total_observed, 2);
+    expect(surrogate.receipt_total_observed).toBeCloseTo(surrogate.paid_total_observed, 2);
+  });
+
+  it("keeps the second uploaded receipt total-only until reviewed transcription exists", () => {
+    const surrogate = getSurrogate("receipt_surrogate_shufersal_uploaded_20260610_02");
+
+    expect(surrogate).toMatchObject({
+      line_count_status: "not_transcribed_total_observed_only",
+      line_transcription_status: "not_transcribed_total_observed_only",
+      visible_line_count: 0,
+      receipt_total_observed: 691.71,
+      paid_total_observed: 691.71,
+    });
+    expect(surrogate.evidence_rejection_reasons).toContain("line_items_not_transcribed");
+    expect(surrogate.visible_lines).toEqual([]);
+    expect(surrogate.receipt_total_observed).toBeCloseTo(surrogate.paid_total_observed, 2);
+  });
+
   it("does not persist raw uploaded image paths or image artifact references", () => {
-    const surrogateSearchText = surrogateText.toLowerCase();
-    const surrogateSchemaSearchText = surrogateSchemaText.toLowerCase();
+    const searchableTexts = [
+      surrogateText,
+      surrogateSchemaText,
+      ...touchedDocPaths.map((docPath) => readFileSync(docPath, "utf8")),
+    ].map((content) => content.toLowerCase());
     const forbiddenFragments = [
       "/" + "tmp" + "/",
       "codex-" + "remote-attachments",
+      "receipt-" + "sample",
+      "receipts" + "/",
       "." + "jpg",
       "." + "jpeg",
       "." + "png",
     ];
 
-    for (const forbidden of forbiddenFragments) {
-      expect(surrogateSearchText).not.toContain(forbidden);
-      expect(surrogateSchemaSearchText).not.toContain(forbidden);
+    for (const searchText of searchableTexts) {
+      for (const forbidden of forbiddenFragments) {
+        expect(searchText).not.toContain(forbidden);
+      }
     }
   });
 

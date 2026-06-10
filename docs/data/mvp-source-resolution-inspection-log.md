@@ -84,7 +84,7 @@ Unresolved and partial caveats:
 - Complete accepted selected-product row coverage for all 24 canonical products in both chains.
 - Complete barcode replacement coverage: 6 non-live source item-code replacements are recorded, but `GC-B04` and `GC-B06` remain unresolved and all 8 remain non-live.
 - Four redacted matching-demo receipts or approved manual-demo receipt line fixtures. Collection criteria are documented in [mvp-receipt-input-collection-contract.md](./mvp-receipt-input-collection-contract.md), but no receipt input evidence has been collected.
-- One uploaded Shufersal receipt is documented as a test-only surrogate in [mvp-receipt-test-surrogates.json](./mvp-receipt-test-surrogates.json). It is not counted as receipt input evidence because it is outside locked-store proof scope and below the collection contract gates.
+- Two uploaded Shufersal receipts are documented as test-only surrogates in [mvp-receipt-test-surrogates.json](./mvp-receipt-test-surrogates.json). They are not counted as receipt input evidence because they are outside locked-store proof scope; one remains below the collection contract gates and one is total-only without reviewed line transcription.
 - Human-reviewed 52-case gold-set labels.
 - Any seed/import/evaluator/API/frontend/deployment readiness.
 
