@@ -84,6 +84,7 @@ The active backend implementation target is now a constrained proof-of-concept M
 - [x] Backend MVP OCR evaluation and receipt-intake decision plan added in [`data/mvp-ocr-evaluation-and-receipt-intake-plan.md`](./data/mvp-ocr-evaluation-and-receipt-intake-plan.md): OCR remains required before image-based `/api/scan` MVP readiness, manual-demo lines remain matching-proof only, and provider selection stays blocked until a real redacted Hebrew receipt benchmark passes
 - [x] Backend receipt test-only surrogate artifact added in [`data/mvp-receipt-test-surrogates.json`](./data/mvp-receipt-test-surrogates.json) with schema/static validation: two uploaded Shufersal receipts are quarantined for receipt-shaped/OCR-smoke testing only and remain outside MVP receipt evidence, OCR benchmark evidence, matching-demo evidence, evaluator input, and live proof
 - [x] Backend receipt-input intake manifest added in [`data/mvp-receipt-input-intake-manifest.json`](./data/mvp-receipt-input-intake-manifest.json) with schema/static validation: all four locked proof receipt placeholders are machine-readable collection readiness only, no receipt input data is collected, and source-resolution evidence/schema remain unchanged
+- [x] Backend local OCR smoke readiness harness added with static validation: the ignored local receipt folder can now be inventoried and deduped for tool-readiness only, output stays sanitized with corpus-mode provenance, OCR is not attempted, and the current local blocker is missing Hebrew traineddata
 
 ## Open — Backend Foundation
 
@@ -109,6 +110,7 @@ The active backend implementation target is now a constrained proof-of-concept M
 ## Open — OCR & Runtime API
 
 - [ ] Benchmark Hebrew OCR providers on at least 10 receipts from the selected 2-chain MVP scope
+- [ ] Install or provide a Hebrew OCR-capable local/provider candidate before running receipt text extraction; the local smoke harness currently reports missing Hebrew traineddata and does not attempt OCR
 - [ ] Use [`data/mvp-ocr-evaluation-and-receipt-intake-plan.md`](./data/mvp-ocr-evaluation-and-receipt-intake-plan.md) as the OCR decision gate: manual-demo lines may support matching proof only; real redacted receipt images are required for OCR benchmark evidence and image-based `/api/scan` readiness
 - [ ] Benchmark active Hebrew OCR candidates on at least 10 real redacted receipts from the selected 2-chain MVP scope: Tesseract Hebrew as local baseline and Google Cloud Vision as cloud candidate; screen Azure AI Vision Read for exact Hebrew OCR support before inclusion; keep Amazon Textract and local Apple Vision excluded unless support changes
 - [ ] Require OCR benchmark thresholds: product-line precision >=90%, product-line recall >=80%, exact price extraction >=95%, receipt total detection >=95% or exact on at least 9 of 10 primary benchmark receipts, chain/store extraction good enough for MVP receipts, barcode extraction validated when present, and parser row-pairing false positives = 0 for lines allowed to feed matching

@@ -71,6 +71,16 @@ Redaction and storage:
 - Do not commit raw unredacted receipt images.
 - Store benchmark artifacts only in a future approved data-bearing slice.
 
+## Local OCR Smoke Readiness
+
+Because the near-term receipt supply is limited, the ignored local `receipts/` folder may be used as a smoke-readiness corpus for developer tooling only. This corpus is useful for checking local file discovery, duplicate detection, tool availability, and future OCR harness plumbing, but it is not accepted MVP proof evidence, OCR benchmark evidence, matching-demo input, evaluator input, source-resolution input, or live-proof evidence.
+
+The local smoke harness must emit sanitized JSON only. It may report aggregate counts, unique image counts, duplicate groups by ordinal, hash prefixes, Tesseract availability, installed language codes, readiness status, and a sanitized corpus mode that distinguishes the default ignored local folder from an operator override. It must not persist OCR output, raw receipt text, raw local paths, child file names, source image metadata, or provider output.
+
+The current local environment has Tesseract installed, but Hebrew traineddata is missing. The first local smoke run is therefore expected to report `blocked_missing_hebrew_traineddata` with `ocr_attempted=false`. That status is a readiness blocker, not an OCR result and not a provider benchmark.
+
+Even if Hebrew traineddata is installed later, local smoke readiness remains separate from OCR benchmarking. Provider selection and image-based `/api/scan` readiness still require the benchmark receipt set, redaction review, parser scoring, and the OCR-to-matching gates below.
+
 ## OCR Metrics
 
 OCR benchmark pass criteria:
