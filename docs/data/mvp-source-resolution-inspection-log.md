@@ -84,11 +84,12 @@ Unresolved and partial caveats:
 - Complete accepted selected-product row coverage for all 24 canonical products in both chains.
 - Complete barcode replacement coverage: 6 non-live source item-code replacements are recorded, but `GC-B04` and `GC-B06` remain unresolved and all 8 remain non-live.
 - Four redacted matching-demo receipts or approved manual-demo receipt line fixtures. Collection criteria are documented in [mvp-receipt-input-collection-contract.md](./mvp-receipt-input-collection-contract.md), but no receipt input evidence has been collected.
+- One uploaded Shufersal receipt is documented as a test-only surrogate in [mvp-receipt-test-surrogates.json](./mvp-receipt-test-surrogates.json). It is not counted as receipt input evidence because it is outside locked-store proof scope and below the collection contract gates.
 - Human-reviewed 52-case gold-set labels.
 - Any seed/import/evaluator/API/frontend/deployment readiness.
 
 ## Handoff
 
-The next allowed backend slice should collect receipt inputs against [mvp-receipt-input-collection-contract.md](./mvp-receipt-input-collection-contract.md). The receipt contract is collection criteria only, not accepted receipt evidence. Seed/import/evaluator implementation remains blocked until selected-product and barcode gaps are accepted or explicitly scoped around, receipt inputs are collected, and gold labels are reviewed.
+The next allowed backend slice should collect receipt inputs against [mvp-receipt-input-collection-contract.md](./mvp-receipt-input-collection-contract.md). The receipt contract is collection criteria only, and [mvp-receipt-test-surrogates.json](./mvp-receipt-test-surrogates.json) is only a receipt-shaped testing fixture, not accepted receipt evidence. Seed/import/evaluator implementation remains blocked until selected-product and barcode gaps are accepted or explicitly scoped around, receipt inputs are collected, and gold labels are reviewed.
 
 Barcode placeholder replacement remains explicit evidence, not runtime permission. The current v1.3 artifact records 6 non-live replacements and keeps 2 unresolved placeholders; later work must not use these rows for live proof until receipt and evaluator gates pass.

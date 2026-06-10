@@ -1,0 +1,117 @@
+{
+  "artifact_version": "1.0",
+  "status": "test_only_not_evidence",
+  "source_resolution_evidence_ref": "docs/data/mvp-source-resolution-evidence.json",
+  "receipt_collection_contract_ref": "docs/data/mvp-receipt-input-collection-contract.md",
+  "source_resolution_evidence_update_allowed": false,
+  "raw_image_committed": false,
+  "raw_image_path_persisted": false,
+  "surrogates": [
+    {
+      "surrogate_id": "receipt_surrogate_shufersal_uploaded_20260610_01",
+      "chain_key": "shufersal",
+      "input_kind": "uploaded_receipt_image_surrogate",
+      "intended_use": "test_only_fixture",
+      "observed_store_label": "שופרסל שלי / נווה אפק ראש העין",
+      "observed_store_confidence": "medium",
+      "store_scope_status": "outside_locked_proof_scope",
+      "locked_store_ref_for_test_context": "store_shufersal_express_ramat_gan_haraa_152",
+      "locked_store_treatment": "surrogate_only_do_not_accept_as_store_evidence",
+      "mvp_evidence_eligible": false,
+      "matching_demo_eligible": false,
+      "ocr_benchmark_eligible": false,
+      "ready_for_evaluator": false,
+      "ready_for_live_proof": false,
+      "line_count_status": "below_contract_visible_count",
+      "visible_line_count": 4,
+      "required_lines_min": 12,
+      "required_lines_max": 20,
+      "canonical_overlap_status": "not_verified",
+      "canonical_overlap_count": null,
+      "canonical_overlap_min": 8,
+      "near_miss_pressure_status": "not_verified",
+      "required_near_miss_pressure": "dairy percent or package-size conflict",
+      "privacy_status": "redaction_observed_but_not_reviewed",
+      "image_storage_status": "raw_image_not_committed",
+      "transcription_source": "manual_visual_inspection",
+      "receipt_total_observed": 18.36,
+      "paid_total_observed": 18.36,
+      "visible_lines": [
+        {
+          "line_id": "surrogate_line_01",
+          "raw_name": "פירות אפרסמון",
+          "normalized_hint": "פירות אפרסמון",
+          "line_type": "product_or_produce",
+          "item_code": "7296073515357",
+          "quantity": null,
+          "unit": null,
+          "unit_price": null,
+          "line_total": 10.0,
+          "transcription_confidence": "low"
+        },
+        {
+          "line_id": "surrogate_line_02",
+          "raw_name": "עגבניה",
+          "normalized_hint": "עגבניה",
+          "line_type": "weighted_produce",
+          "item_code": "22",
+          "quantity": 0.41,
+          "unit": "קג",
+          "unit_price": 11.9,
+          "line_total": 4.88,
+          "transcription_confidence": "medium"
+        },
+        {
+          "line_id": "surrogate_line_03",
+          "raw_name": "מלפפון",
+          "normalized_hint": "מלפפון",
+          "line_type": "weighted_produce",
+          "item_code": "46",
+          "quantity": 0.31,
+          "unit": "קג",
+          "unit_price": 10.9,
+          "line_total": 3.38,
+          "transcription_confidence": "medium"
+        },
+        {
+          "line_id": "surrogate_line_04",
+          "raw_name": "שקית קופה",
+          "normalized_hint": "שקית קופה",
+          "line_type": "checkout_bag",
+          "item_code": "7296073271260",
+          "quantity": 1,
+          "unit": "unit",
+          "unit_price": 0.1,
+          "line_total": 0.1,
+          "transcription_confidence": "medium"
+        }
+      ],
+      "evidence_rejection_reasons": [
+        "outside_locked_proof_scope",
+        "below_contract_visible_line_count",
+        "canonical_overlap_not_verified",
+        "near_miss_pressure_not_verified",
+        "privacy_redaction_not_formally_reviewed",
+        "test_surrogate_only"
+      ],
+      "notes": "Uploaded receipt is useful for receipt-shaped parsing tests only. It is not accepted receipt evidence for the locked MVP proof stores."
+    }
+  ],
+  "validation_summary": {
+    "surrogate_count": 1,
+    "mvp_evidence_eligible_count": 0,
+    "matching_demo_eligible_count": 0,
+    "ocr_benchmark_eligible_count": 0,
+    "ready_for_evaluator_count": 0,
+    "ready_for_live_proof_count": 0,
+    "source_resolution_receipt_inputs_remain_missing": true
+  },
+  "blocked_next_steps": [
+    "source_resolution_evidence_promotion",
+    "ocr_provider_integration",
+    "seed_or_import_db_writes",
+    "evaluator_or_live_proof_use",
+    "api_frontend_runtime_matching",
+    "railway_or_deployment_changes"
+  ]
+}
