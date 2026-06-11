@@ -1,0 +1,525 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "MVP Canonical Seed Import Mapping Contract",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "artifact_version",
+    "generated_at",
+    "artifact_kind",
+    "status",
+    "refs",
+    "readiness",
+    "source_contract",
+    "chain_store_prerequisites",
+    "target_column_classifications",
+    "table_mappings",
+    "field_rules",
+    "promotion_gates",
+    "validation_summary",
+    "blocked_next_steps"
+  ],
+  "properties": {
+    "artifact_version": {
+      "const": "1.0"
+    },
+    "generated_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "artifact_kind": {
+      "const": "db_independent_mapping_contract"
+    },
+    "status": {
+      "const": "draft_mapping_not_seed_ready"
+    },
+    "refs": {
+      "$ref": "#/$defs/refs"
+    },
+    "readiness": {
+      "$ref": "#/$defs/readiness"
+    },
+    "source_contract": {
+      "$ref": "#/$defs/sourceContract"
+    },
+    "chain_store_prerequisites": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/chainStorePrerequisite"
+      },
+      "minItems": 2,
+      "maxItems": 2
+    },
+    "target_column_classifications": {
+      "type": "array",
+      "prefixItems": [
+        {
+          "const": "sourced"
+        },
+        {
+          "const": "prerequisite_resolved"
+        },
+        {
+          "const": "blocked"
+        },
+        {
+          "const": "constant_inactive"
+        }
+      ],
+      "minItems": 4,
+      "maxItems": 4
+    },
+    "table_mappings": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/tableMapping"
+      },
+      "minItems": 6,
+      "maxItems": 6
+    },
+    "field_rules": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/fieldRule"
+      },
+      "minItems": 3,
+      "maxItems": 3
+    },
+    "promotion_gates": {
+      "$ref": "#/$defs/promotionGates"
+    },
+    "validation_summary": {
+      "$ref": "#/$defs/validationSummary"
+    },
+    "blocked_next_steps": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 7,
+      "maxItems": 7
+    }
+  },
+  "$defs": {
+    "refs": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "canonical_seed_fixture",
+        "canonical_seed_fixture_schema",
+        "source_resolution_evidence",
+        "proof_scope",
+        "data_model",
+        "phase1a_migration"
+      ],
+      "properties": {
+        "canonical_seed_fixture": {
+          "const": "docs/data/mvp-canonical-seed-fixture.json"
+        },
+        "canonical_seed_fixture_schema": {
+          "const": "docs/data/mvp-canonical-seed-fixture.schema.json"
+        },
+        "source_resolution_evidence": {
+          "const": "docs/data/mvp-source-resolution-evidence.json"
+        },
+        "proof_scope": {
+          "const": "docs/data/mvp-proof-scope.md"
+        },
+        "data_model": {
+          "const": "docs/architecture/02-data-model.md"
+        },
+        "phase1a_migration": {
+          "const": "web/db/migrations/001_phase1a_schema.sql"
+        }
+      }
+    },
+    "readiness": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "ready_for_db_seed",
+        "ready_for_import_script",
+        "ready_for_alias_activation",
+        "ready_for_runtime_matching",
+        "ready_for_evaluator",
+        "ready_for_live_proof"
+      ],
+      "properties": {
+        "ready_for_db_seed": {
+          "const": false
+        },
+        "ready_for_import_script": {
+          "const": false
+        },
+        "ready_for_alias_activation": {
+          "const": false
+        },
+        "ready_for_runtime_matching": {
+          "const": false
+        },
+        "ready_for_evaluator": {
+          "const": false
+        },
+        "ready_for_live_proof": {
+          "const": false
+        }
+      }
+    },
+    "sourceContract": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "canonical_seed_fixture_status",
+        "source_evidence_version",
+        "fixture_counts",
+        "source_resolution_required_for_prerequisites",
+        "proof_scope_required_for_locked_store_refs",
+        "status_doc_allowed_as_evidence_source"
+      ],
+      "properties": {
+        "canonical_seed_fixture_status": {
+          "const": "draft_seed_fixture_not_import_ready"
+        },
+        "source_evidence_version": {
+          "const": "1.3"
+        },
+        "fixture_counts": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "canonical_products",
+            "source_product_rows",
+            "barcode_alias_candidates"
+          ],
+          "properties": {
+            "canonical_products": {
+              "const": 8
+            },
+            "source_product_rows": {
+              "const": 16
+            },
+            "barcode_alias_candidates": {
+              "const": 8
+            }
+          }
+        },
+        "source_resolution_required_for_prerequisites": {
+          "const": true
+        },
+        "proof_scope_required_for_locked_store_refs": {
+          "const": true
+        },
+        "status_doc_allowed_as_evidence_source": {
+          "const": false
+        }
+      }
+    },
+    "chainStorePrerequisite": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "chain_key",
+        "chain_name",
+        "store_ref",
+        "chain_code",
+        "external_store_id",
+        "source_candidate_id",
+        "source_row_ref",
+        "evidence_source",
+        "proof_scope_required",
+        "write_readiness"
+      ],
+      "properties": {
+        "chain_key": {
+          "enum": [
+            "shufersal",
+            "rami_levy"
+          ]
+        },
+        "chain_name": {
+          "enum": [
+            "Shufersal",
+            "Rami Levy"
+          ]
+        },
+        "store_ref": {
+          "enum": [
+            "store_shufersal_express_ramat_gan_haraa_152",
+            "store_rami_levy_ramat_hahayal_dvora_127"
+          ]
+        },
+        "chain_code": {
+          "pattern": "^[0-9]{13}$",
+          "type": "string"
+        },
+        "external_store_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_candidate_id": {
+          "const": "source_official_price_portals"
+        },
+        "source_row_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "evidence_source": {
+          "const": "source_resolution_evidence.store_resolutions"
+        },
+        "proof_scope_required": {
+          "const": true
+        },
+        "write_readiness": {
+          "const": "prerequisite_only_not_seed_ready"
+        }
+      }
+    },
+    "classification": {
+      "enum": [
+        "sourced",
+        "prerequisite_resolved",
+        "blocked",
+        "constant_inactive"
+      ]
+    },
+    "tableName": {
+      "enum": [
+        "chains",
+        "stores",
+        "canonical_products",
+        "source_products",
+        "product_aliases",
+        "store_prices"
+      ]
+    },
+    "targetColumn": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "column",
+        "classification",
+        "mapping_operation",
+        "source_input",
+        "source_field",
+        "write_policy"
+      ],
+      "properties": {
+        "column": {
+          "type": "string",
+          "minLength": 1
+        },
+        "classification": {
+          "$ref": "#/$defs/classification"
+        },
+        "mapping_operation": {
+          "$ref": "#/$defs/mappingOperation"
+        },
+        "source_input": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "source_field": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "constant_value": {
+          "const": false
+        },
+        "write_policy": {
+          "type": "string",
+          "minLength": 1
+        },
+        "blocked_reason": {
+          "type": "string",
+          "minLength": 1
+        },
+        "notes": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "mappingOperation": {
+      "enum": [
+        "direct_copy",
+        "fk_lookup",
+        "lookup_via_canonical_key",
+        "constant",
+        "blocked",
+        "derived_cache"
+      ]
+    },
+    "tableMapping": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "table_name",
+        "mapping_status",
+        "expected_rows",
+        "row_source",
+        "identity_rule",
+        "target_columns",
+        "blocked_until"
+      ],
+      "properties": {
+        "table_name": {
+          "$ref": "#/$defs/tableName"
+        },
+        "mapping_status": {
+          "type": "string",
+          "minLength": 1
+        },
+        "expected_rows": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "row_source": {
+          "type": "string",
+          "minLength": 1
+        },
+        "identity_rule": {
+          "type": "string",
+          "minLength": 1
+        },
+        "target_columns": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/targetColumn"
+          },
+          "minItems": 1
+        },
+        "blocked_until": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1
+        }
+      }
+    },
+    "fieldRule": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "field_group",
+        "treatment",
+        "applies_to_tables",
+        "notes"
+      ],
+      "properties": {
+        "field_group": {
+          "enum": [
+            "quantity_unit_pack",
+            "barcode_aliases",
+            "store_prices"
+          ]
+        },
+        "treatment": {
+          "type": "string",
+          "minLength": 1
+        },
+        "applies_to_tables": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/tableName"
+          },
+          "minItems": 1
+        },
+        "notes": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "promotionGates": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "seed_writes",
+        "alias_activation",
+        "store_price_canonicalization",
+        "runtime_matching"
+      ],
+      "properties": {
+        "seed_writes": {
+          "$ref": "#/$defs/stringList"
+        },
+        "alias_activation": {
+          "$ref": "#/$defs/stringList"
+        },
+        "store_price_canonicalization": {
+          "$ref": "#/$defs/stringList"
+        },
+        "runtime_matching": {
+          "$ref": "#/$defs/stringList"
+        }
+      }
+    },
+    "stringList": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 1
+    },
+    "validationSummary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "mapped_table_count",
+        "canonical_product_rows_expected",
+        "source_product_rows_expected",
+        "inactive_alias_rows_expected",
+        "store_price_rows_expected",
+        "ready_for_db_seed_count",
+        "ready_for_import_script_count",
+        "ready_for_alias_activation_count",
+        "ready_for_runtime_matching_count",
+        "ready_for_evaluator_count",
+        "ready_for_live_proof_count"
+      ],
+      "properties": {
+        "mapped_table_count": {
+          "const": 6
+        },
+        "canonical_product_rows_expected": {
+          "const": 8
+        },
+        "source_product_rows_expected": {
+          "const": 16
+        },
+        "inactive_alias_rows_expected": {
+          "const": 8
+        },
+        "store_price_rows_expected": {
+          "const": 0
+        },
+        "ready_for_db_seed_count": {
+          "const": 0
+        },
+        "ready_for_import_script_count": {
+          "const": 0
+        },
+        "ready_for_alias_activation_count": {
+          "const": 0
+        },
+        "ready_for_runtime_matching_count": {
+          "const": 0
+        },
+        "ready_for_evaluator_count": {
+          "const": 0
+        },
+        "ready_for_live_proof_count": {
+          "const": 0
+        }
+      }
+    }
+  }
+}

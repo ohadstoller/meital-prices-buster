@@ -1,0 +1,676 @@
+{
+  "artifact_version": "1.0",
+  "generated_at": "2026-06-11T06:28:42Z",
+  "artifact_kind": "db_independent_mapping_contract",
+  "status": "draft_mapping_not_seed_ready",
+  "refs": {
+    "canonical_seed_fixture": "docs/data/mvp-canonical-seed-fixture.json",
+    "canonical_seed_fixture_schema": "docs/data/mvp-canonical-seed-fixture.schema.json",
+    "source_resolution_evidence": "docs/data/mvp-source-resolution-evidence.json",
+    "proof_scope": "docs/data/mvp-proof-scope.md",
+    "data_model": "docs/architecture/02-data-model.md",
+    "phase1a_migration": "web/db/migrations/001_phase1a_schema.sql"
+  },
+  "readiness": {
+    "ready_for_db_seed": false,
+    "ready_for_import_script": false,
+    "ready_for_alias_activation": false,
+    "ready_for_runtime_matching": false,
+    "ready_for_evaluator": false,
+    "ready_for_live_proof": false
+  },
+  "source_contract": {
+    "canonical_seed_fixture_status": "draft_seed_fixture_not_import_ready",
+    "source_evidence_version": "1.3",
+    "fixture_counts": {
+      "canonical_products": 8,
+      "source_product_rows": 16,
+      "barcode_alias_candidates": 8
+    },
+    "source_resolution_required_for_prerequisites": true,
+    "proof_scope_required_for_locked_store_refs": true,
+    "status_doc_allowed_as_evidence_source": false
+  },
+  "chain_store_prerequisites": [
+    {
+      "chain_key": "shufersal",
+      "chain_name": "Shufersal",
+      "store_ref": "store_shufersal_express_ramat_gan_haraa_152",
+      "chain_code": "7290027600007",
+      "external_store_id": "179",
+      "source_candidate_id": "source_official_price_portals",
+      "source_row_ref": "Stores7290027600007-000-20260609-020.gz#SubChainID=7&StoreID=179&BikoretNo=7",
+      "evidence_source": "source_resolution_evidence.store_resolutions",
+      "proof_scope_required": true,
+      "write_readiness": "prerequisite_only_not_seed_ready"
+    },
+    {
+      "chain_key": "rami_levy",
+      "chain_name": "Rami Levy",
+      "store_ref": "store_rami_levy_ramat_hahayal_dvora_127",
+      "chain_code": "7290058140886",
+      "external_store_id": "055",
+      "source_candidate_id": "source_official_price_portals",
+      "source_row_ref": "Stores7290058140886-000-20260610-050500.xml#SubChainID=001&StoreID=055&BikoretNo=7",
+      "evidence_source": "source_resolution_evidence.store_resolutions",
+      "proof_scope_required": true,
+      "write_readiness": "prerequisite_only_not_seed_ready"
+    }
+  ],
+  "target_column_classifications": [
+    "sourced",
+    "prerequisite_resolved",
+    "blocked",
+    "constant_inactive"
+  ],
+  "table_mappings": [
+    {
+      "table_name": "chains",
+      "mapping_status": "prerequisite_mapping_only_not_seed_ready",
+      "expected_rows": 2,
+      "row_source": "source_resolution_evidence.store_resolutions",
+      "identity_rule": "chain_code must be unique and sourced from source-resolution evidence before any seed write",
+      "target_columns": [
+        {
+          "column": "name",
+          "classification": "prerequisite_resolved",
+          "source_input": "source_resolution_evidence.store_resolutions",
+          "source_field": "chain_key",
+          "write_policy": "future_seed_only",
+          "notes": "Use chain_key as the stable seed name unless a later chain display-name policy explicitly replaces it.",
+          "mapping_operation": "direct_copy"
+        },
+        {
+          "column": "chain_code",
+          "classification": "prerequisite_resolved",
+          "source_input": "source_resolution_evidence.store_resolutions",
+          "source_field": "chain_code",
+          "write_policy": "future_seed_only",
+          "notes": "Use source-resolved chain_code only; do not source this from status summaries.",
+          "mapping_operation": "direct_copy"
+        }
+      ],
+      "blocked_until": [
+        "db_seed_script_implementation",
+        "test_database_verification"
+      ]
+    },
+    {
+      "table_name": "stores",
+      "mapping_status": "prerequisite_mapping_only_not_seed_ready",
+      "expected_rows": 2,
+      "row_source": "source_resolution_evidence.store_resolutions",
+      "identity_rule": "future seed must resolve stores by unique(chain_id, external_store_id)",
+      "target_columns": [
+        {
+          "column": "chain_id",
+          "classification": "prerequisite_resolved",
+          "source_input": "source_resolution_evidence.store_resolutions",
+          "source_field": "chain_key",
+          "write_policy": "future_seed_only",
+          "notes": "Resolve through the seeded chains.chain_code row.",
+          "mapping_operation": "fk_lookup"
+        },
+        {
+          "column": "external_store_id",
+          "classification": "prerequisite_resolved",
+          "source_input": "source_resolution_evidence.store_resolutions",
+          "source_field": "external_store_id",
+          "write_policy": "future_seed_only",
+          "notes": "Use source-resolved external_store_id only.",
+          "mapping_operation": "direct_copy"
+        },
+        {
+          "column": "name",
+          "classification": "prerequisite_resolved",
+          "source_input": "source_resolution_evidence.store_resolutions",
+          "source_field": "source_row_name",
+          "write_policy": "future_seed_only",
+          "notes": "Prefer source row name after locked proof-scope store is resolved.",
+          "mapping_operation": "direct_copy"
+        },
+        {
+          "column": "address",
+          "classification": "prerequisite_resolved",
+          "source_input": "source_resolution_evidence.store_resolutions",
+          "source_field": "source_row_address",
+          "write_policy": "future_seed_only",
+          "notes": "Use source row address only after source-resolution gate remains confirmed.",
+          "mapping_operation": "direct_copy"
+        },
+        {
+          "column": "city",
+          "classification": "prerequisite_resolved",
+          "source_input": "source_resolution_evidence.store_resolutions",
+          "source_field": "candidate_city",
+          "write_policy": "future_seed_only",
+          "notes": "City display normalization remains future seed responsibility.",
+          "mapping_operation": "direct_copy"
+        },
+        {
+          "column": "raw",
+          "classification": "prerequisite_resolved",
+          "source_input": "source_resolution_evidence.store_resolutions",
+          "source_field": "source_row_ref",
+          "write_policy": "future_seed_only",
+          "notes": "Future seed should preserve source row evidence in raw metadata.",
+          "mapping_operation": "direct_copy"
+        }
+      ],
+      "blocked_until": [
+        "db_seed_script_implementation",
+        "test_database_verification"
+      ]
+    },
+    {
+      "table_name": "canonical_products",
+      "mapping_status": "fixture_mapping_only_not_seed_ready",
+      "expected_rows": 8,
+      "row_source": "canonical_seed_fixture.canonical_products",
+      "identity_rule": "one canonical row per fixture canonical_key, with canonical_key stored only in future raw metadata unless a later migration adds a first-class key",
+      "target_columns": [
+        {
+          "column": "canonical_name",
+          "classification": "sourced",
+          "source_input": "canonical_seed_fixture.canonical_products",
+          "source_field": "canonical_name",
+          "write_policy": "future_seed_only",
+          "notes": "Copy evidence value without re-normalizing in this mapping contract.",
+          "mapping_operation": "direct_copy"
+        },
+        {
+          "column": "normalized_name",
+          "classification": "sourced",
+          "source_input": "canonical_seed_fixture.canonical_products",
+          "source_field": "normalized_name",
+          "write_policy": "future_seed_only",
+          "notes": "Already normalized by prior identity foundation.",
+          "mapping_operation": "direct_copy"
+        },
+        {
+          "column": "brand",
+          "classification": "sourced",
+          "source_input": "canonical_seed_fixture.canonical_products",
+          "source_field": "brand",
+          "write_policy": "future_seed_only",
+          "notes": "Copied evidence only.",
+          "mapping_operation": "direct_copy"
+        },
+        {
+          "column": "manufacturer_name",
+          "classification": "sourced",
+          "source_input": "canonical_seed_fixture.canonical_products",
+          "source_field": "manufacturer_name",
+          "write_policy": "future_seed_only",
+          "notes": "Copied evidence only.",
+          "mapping_operation": "direct_copy"
+        },
+        {
+          "column": "category",
+          "classification": "sourced",
+          "source_input": "canonical_seed_fixture.canonical_products",
+          "source_field": "category",
+          "write_policy": "future_seed_only",
+          "notes": "Category remains proof-scope category, not broader taxonomy proof.",
+          "mapping_operation": "direct_copy"
+        },
+        {
+          "column": "quantity_value",
+          "classification": "sourced",
+          "source_input": "canonical_seed_fixture.canonical_products",
+          "source_field": "quantity_value",
+          "write_policy": "future_seed_only",
+          "notes": "Copied evidence only; DB identity gate still needs explicit promotion.",
+          "mapping_operation": "direct_copy"
+        },
+        {
+          "column": "quantity_unit",
+          "classification": "sourced",
+          "source_input": "canonical_seed_fixture.canonical_products",
+          "source_field": "quantity_unit",
+          "write_policy": "future_seed_only",
+          "notes": "Copied evidence only; do not infer unit equivalence beyond fixture.",
+          "mapping_operation": "direct_copy"
+        },
+        {
+          "column": "pack_count",
+          "classification": "sourced",
+          "source_input": "canonical_seed_fixture.canonical_products",
+          "source_field": "pack_count",
+          "write_policy": "future_seed_only",
+          "notes": "Copied evidence only.",
+          "mapping_operation": "direct_copy"
+        },
+        {
+          "column": "review_status",
+          "classification": "blocked",
+          "source_input": null,
+          "source_field": null,
+          "write_policy": "later_promotion_required",
+          "blocked_reason": "review_status must be decided by a later seed/import promotion slice; do not silently use the DB default auto status.",
+          "mapping_operation": "blocked"
+        }
+      ],
+      "blocked_until": [
+        "review_status_policy_decision",
+        "db_seed_script_implementation",
+        "test_database_verification"
+      ]
+    },
+    {
+      "table_name": "source_products",
+      "mapping_status": "fixture_mapping_only_not_seed_ready",
+      "expected_rows": 16,
+      "row_source": "canonical_seed_fixture.source_product_rows",
+      "identity_rule": "source_item_code is unique only within chain_id; never treat it as globally unique unless barcode_kind is reviewed for global identity",
+      "target_columns": [
+        {
+          "column": "chain_id",
+          "classification": "prerequisite_resolved",
+          "source_input": "canonical_seed_fixture.source_product_rows",
+          "source_field": "chain_key",
+          "write_policy": "future_seed_only",
+          "notes": "Resolve through source-resolution chain prerequisites.",
+          "mapping_operation": "fk_lookup"
+        },
+        {
+          "column": "source_item_code",
+          "classification": "sourced",
+          "source_input": "canonical_seed_fixture.source_product_rows",
+          "source_field": "source_item_code",
+          "write_policy": "future_seed_only",
+          "notes": "Unique only within chain.",
+          "mapping_operation": "direct_copy"
+        },
+        {
+          "column": "source_item_name",
+          "classification": "sourced",
+          "source_input": "canonical_seed_fixture.source_product_rows",
+          "source_field": "source_item_name",
+          "write_policy": "future_seed_only",
+          "notes": "Exact source row name.",
+          "mapping_operation": "direct_copy"
+        },
+        {
+          "column": "normalized_name",
+          "classification": "sourced",
+          "source_input": "canonical_seed_fixture.source_product_rows",
+          "source_field": "normalized_source_item_name",
+          "write_policy": "future_seed_only",
+          "notes": "Fixture source row normalized name maps to source_products.normalized_name.",
+          "mapping_operation": "direct_copy"
+        },
+        {
+          "column": "manufacturer_name",
+          "classification": "sourced",
+          "source_input": "canonical_seed_fixture.source_product_rows",
+          "source_field": "manufacturer_name",
+          "write_policy": "future_seed_only",
+          "notes": "May be null where source evidence is null.",
+          "mapping_operation": "direct_copy"
+        },
+        {
+          "column": "brand",
+          "classification": "sourced",
+          "source_input": "canonical_seed_fixture.source_product_rows",
+          "source_field": "brand",
+          "write_policy": "future_seed_only",
+          "notes": "Copied evidence only.",
+          "mapping_operation": "direct_copy"
+        },
+        {
+          "column": "category",
+          "classification": "sourced",
+          "source_input": "canonical_seed_fixture.source_product_rows",
+          "source_field": "canonical_key",
+          "write_policy": "future_seed_only",
+          "notes": "Future seed must resolve source row canonical_key to canonical_seed_fixture.canonical_products.category; never write the canonical_key value into category.",
+          "mapping_operation": "lookup_via_canonical_key"
+        },
+        {
+          "column": "quantity_value",
+          "classification": "sourced",
+          "source_input": "canonical_seed_fixture.source_product_rows",
+          "source_field": "quantity_value",
+          "write_policy": "future_seed_only",
+          "notes": "Copied evidence only.",
+          "mapping_operation": "direct_copy"
+        },
+        {
+          "column": "quantity_unit",
+          "classification": "sourced",
+          "source_input": "canonical_seed_fixture.source_product_rows",
+          "source_field": "quantity_unit",
+          "write_policy": "future_seed_only",
+          "notes": "Copied evidence only.",
+          "mapping_operation": "direct_copy"
+        },
+        {
+          "column": "pack_count",
+          "classification": "sourced",
+          "source_input": "canonical_seed_fixture.source_product_rows",
+          "source_field": "pack_count",
+          "write_policy": "future_seed_only",
+          "notes": "Copied evidence only.",
+          "mapping_operation": "direct_copy"
+        },
+        {
+          "column": "barcode_kind",
+          "classification": "sourced",
+          "source_input": "canonical_seed_fixture.source_product_rows",
+          "source_field": "barcode_kind",
+          "write_policy": "future_seed_only",
+          "notes": "All fixture rows are accepted global_ean13 rows.",
+          "mapping_operation": "direct_copy"
+        },
+        {
+          "column": "first_snapshot_date",
+          "classification": "blocked",
+          "source_input": null,
+          "source_field": null,
+          "write_policy": "later_import_required",
+          "blocked_reason": "Requires import snapshot/date policy; fixture has source price_update_date strings but no import snapshot.",
+          "mapping_operation": "blocked"
+        },
+        {
+          "column": "last_snapshot_date",
+          "classification": "blocked",
+          "source_input": null,
+          "source_field": null,
+          "write_policy": "later_import_required",
+          "blocked_reason": "Requires import snapshot/date policy; fixture has source price_update_date strings but no import snapshot.",
+          "mapping_operation": "blocked"
+        },
+        {
+          "column": "raw",
+          "classification": "sourced",
+          "source_input": "canonical_seed_fixture.source_product_rows",
+          "source_field": "source_row_ref",
+          "write_policy": "future_seed_only",
+          "notes": "Future seed should preserve source_row_ref and identity_evidence_notes in raw metadata.",
+          "mapping_operation": "direct_copy"
+        }
+      ],
+      "blocked_until": [
+        "db_seed_script_implementation",
+        "import_snapshot_policy_decision",
+        "test_database_verification"
+      ]
+    },
+    {
+      "table_name": "product_aliases",
+      "mapping_status": "inactive_alias_contract_only_not_seed_ready",
+      "expected_rows": 8,
+      "row_source": "canonical_seed_fixture.barcode_alias_candidates",
+      "identity_rule": "barcode aliases remain inactive and are not runtime lookup proof until a later promotion slice reviews and activates them",
+      "target_columns": [
+        {
+          "column": "canonical_product_id",
+          "classification": "prerequisite_resolved",
+          "source_input": "canonical_seed_fixture.barcode_alias_candidates",
+          "source_field": "canonical_key",
+          "write_policy": "future_seed_only",
+          "notes": "Resolve through seeded canonical_products row.",
+          "mapping_operation": "fk_lookup"
+        },
+        {
+          "column": "source_product_id",
+          "classification": "blocked",
+          "source_input": null,
+          "source_field": null,
+          "write_policy": "later_promotion_required",
+          "mapping_operation": "blocked",
+          "blocked_reason": "Backing source_product_id selection is unresolved because each canonical product has two accepted source rows; later alias promotion must choose or omit the source row intentionally."
+        },
+        {
+          "column": "alias_name",
+          "classification": "sourced",
+          "source_input": "canonical_seed_fixture.barcode_alias_candidates",
+          "source_field": "normalized_alias",
+          "write_policy": "future_seed_only",
+          "notes": "Barcode alias name equals normalized barcode string for this fixture.",
+          "mapping_operation": "direct_copy"
+        },
+        {
+          "column": "normalized_alias",
+          "classification": "sourced",
+          "source_input": "canonical_seed_fixture.barcode_alias_candidates",
+          "source_field": "normalized_alias",
+          "write_policy": "future_seed_only",
+          "notes": "Barcode alias stays exact.",
+          "mapping_operation": "direct_copy"
+        },
+        {
+          "column": "alias_type",
+          "classification": "sourced",
+          "source_input": "canonical_seed_fixture.barcode_alias_candidates",
+          "source_field": "alias_type",
+          "write_policy": "future_seed_only",
+          "notes": "Expected barcode.",
+          "mapping_operation": "direct_copy"
+        },
+        {
+          "column": "alias_creation_method",
+          "classification": "sourced",
+          "source_input": "canonical_seed_fixture.barcode_alias_candidates",
+          "source_field": "alias_creation_method",
+          "write_policy": "future_seed_only",
+          "notes": "Expected barcode_global.",
+          "mapping_operation": "direct_copy"
+        },
+        {
+          "column": "confidence",
+          "classification": "blocked",
+          "source_input": null,
+          "source_field": null,
+          "write_policy": "later_promotion_required",
+          "blocked_reason": "No alias confidence is approved; later alias promotion must decide confidence.",
+          "mapping_operation": "blocked"
+        },
+        {
+          "column": "active",
+          "classification": "constant_inactive",
+          "source_input": null,
+          "source_field": null,
+          "constant_value": false,
+          "write_policy": "future_seed_must_override_db_default",
+          "notes": "DB default is active=true, so any future seed must explicitly write active=false until promotion.",
+          "mapping_operation": "constant"
+        },
+        {
+          "column": "reasons",
+          "classification": "blocked",
+          "source_input": null,
+          "source_field": null,
+          "write_policy": "later_promotion_required",
+          "blocked_reason": "Reasons JSON must be decided by alias promotion; fixture blockers are not runtime reasons.",
+          "mapping_operation": "blocked"
+        },
+        {
+          "column": "reviewed_at",
+          "classification": "blocked",
+          "source_input": null,
+          "source_field": null,
+          "write_policy": "later_promotion_required",
+          "blocked_reason": "No alias review has occurred.",
+          "mapping_operation": "blocked"
+        }
+      ],
+      "blocked_until": [
+        "alias_review_not_promoted",
+        "gold_set_review_pending",
+        "receipt_inputs_missing",
+        "evaluator_live_proof_pending"
+      ]
+    },
+    {
+      "table_name": "store_prices",
+      "mapping_status": "blocked_no_fixture_price_or_snapshot_data",
+      "expected_rows": 0,
+      "row_source": "none_in_canonical_seed_fixture",
+      "identity_rule": "store price rows require imported price and snapshot data; canonical_product_id is derived/cache after alias promotion",
+      "target_columns": [
+        {
+          "column": "store_id",
+          "classification": "blocked",
+          "source_input": null,
+          "source_field": null,
+          "write_policy": "later_import_required",
+          "blocked_reason": "Requires seeded stores and imported price rows.",
+          "mapping_operation": "blocked"
+        },
+        {
+          "column": "source_product_id",
+          "classification": "blocked",
+          "source_input": null,
+          "source_field": null,
+          "write_policy": "later_import_required",
+          "blocked_reason": "Requires seeded source_products and imported price rows.",
+          "mapping_operation": "blocked"
+        },
+        {
+          "column": "canonical_product_id",
+          "classification": "blocked",
+          "source_input": null,
+          "source_field": null,
+          "write_policy": "later_alias_promotion_required",
+          "blocked_reason": "Derived/cache field; populate only after active alias review/evaluator gates.",
+          "mapping_operation": "derived_cache"
+        },
+        {
+          "column": "import_snapshot_id",
+          "classification": "blocked",
+          "source_input": null,
+          "source_field": null,
+          "write_policy": "later_import_required",
+          "blocked_reason": "No import snapshot exists in fixture.",
+          "mapping_operation": "blocked"
+        },
+        {
+          "column": "price",
+          "classification": "blocked",
+          "source_input": null,
+          "source_field": null,
+          "write_policy": "later_import_required",
+          "blocked_reason": "Fixture does not carry item prices.",
+          "mapping_operation": "blocked"
+        },
+        {
+          "column": "unit_price",
+          "classification": "blocked",
+          "source_input": null,
+          "source_field": null,
+          "write_policy": "later_import_required",
+          "blocked_reason": "Fixture does not carry unit prices.",
+          "mapping_operation": "blocked"
+        },
+        {
+          "column": "price_update_date",
+          "classification": "blocked",
+          "source_input": null,
+          "source_field": null,
+          "write_policy": "later_import_required",
+          "blocked_reason": "Requires import date normalization.",
+          "mapping_operation": "blocked"
+        },
+        {
+          "column": "snapshot_date",
+          "classification": "blocked",
+          "source_input": null,
+          "source_field": null,
+          "write_policy": "later_import_required",
+          "blocked_reason": "No import snapshot date exists in fixture.",
+          "mapping_operation": "blocked"
+        },
+        {
+          "column": "source",
+          "classification": "blocked",
+          "source_input": null,
+          "source_field": null,
+          "write_policy": "later_import_required",
+          "blocked_reason": "No import source run exists in fixture.",
+          "mapping_operation": "blocked"
+        }
+      ],
+      "blocked_until": [
+        "import_pipeline_implementation",
+        "import_snapshot_policy_decision",
+        "alias_review_not_promoted",
+        "source_of_truth_evaluator_live_proof"
+      ]
+    }
+  ],
+  "field_rules": [
+    {
+      "field_group": "quantity_unit_pack",
+      "treatment": "copied_evidence_only_not_identity_final",
+      "applies_to_tables": [
+        "canonical_products",
+        "source_products"
+      ],
+      "notes": "Do not use copied quantity/unit/pack fields to auto-activate aliases or resolve near misses before gold/evaluator promotion."
+    },
+    {
+      "field_group": "barcode_aliases",
+      "treatment": "inactive_until_promoted",
+      "applies_to_tables": [
+        "product_aliases"
+      ],
+      "notes": "Barcode aliases are useful seed candidates but not runtime lookup proof until active=true is approved later."
+    },
+    {
+      "field_group": "store_prices",
+      "treatment": "not_present_in_fixture",
+      "applies_to_tables": [
+        "store_prices"
+      ],
+      "notes": "Price rows require the later import pipeline."
+    }
+  ],
+  "promotion_gates": {
+    "seed_writes": [
+      "test_database_available",
+      "db_seed_script_approved",
+      "review_status_policy_decided"
+    ],
+    "alias_activation": [
+      "receipt_inputs_collected",
+      "gold_set_human_review_complete",
+      "source_of_truth_evaluator_zero_false_positives",
+      "alias_confidence_policy_decided"
+    ],
+    "store_price_canonicalization": [
+      "import_pipeline_available",
+      "store_prices_imported",
+      "active_aliases_promoted",
+      "consistency_verification_passed"
+    ],
+    "runtime_matching": [
+      "active_aliases_promoted",
+      "near_miss_negative_gold_cases_pass",
+      "ambiguous_duplicate_aliases_return_unmatched"
+    ]
+  },
+  "validation_summary": {
+    "mapped_table_count": 6,
+    "canonical_product_rows_expected": 8,
+    "source_product_rows_expected": 16,
+    "inactive_alias_rows_expected": 8,
+    "store_price_rows_expected": 0,
+    "ready_for_db_seed_count": 0,
+    "ready_for_import_script_count": 0,
+    "ready_for_alias_activation_count": 0,
+    "ready_for_runtime_matching_count": 0,
+    "ready_for_evaluator_count": 0,
+    "ready_for_live_proof_count": 0
+  },
+  "blocked_next_steps": [
+    "db_seed_script_implementation",
+    "test_database_verification",
+    "import_pipeline_implementation",
+    "receipt_inputs_collection",
+    "gold_set_human_review",
+    "alias_activation_promotion",
+    "source_of_truth_evaluator_live_proof"
+  ]
+}
