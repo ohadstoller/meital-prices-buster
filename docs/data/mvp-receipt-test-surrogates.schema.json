@@ -11,13 +11,14 @@
     "source_resolution_evidence_update_allowed",
     "raw_image_committed",
     "raw_image_path_persisted",
+    "local_corpus_summary",
     "surrogates",
     "validation_summary",
     "blocked_next_steps"
   ],
   "properties": {
     "artifact_version": {
-      "const": "1.0"
+      "const": "1.1"
     },
     "status": {
       "const": "test_only_not_evidence"
@@ -37,18 +38,115 @@
     "raw_image_path_persisted": {
       "const": false
     },
+    "local_corpus_summary": {
+      "$ref": "#/$defs/localCorpusSummary"
+    },
     "surrogates": {
       "type": "array",
       "prefixItems": [
         {
-          "$ref": "#/$defs/lineLevelSurrogate"
+          "allOf": [
+            {
+              "$ref": "#/$defs/lineLevelSurrogate"
+            },
+            {
+              "properties": {
+                "surrogate_id": {
+                  "const": "receipt_surrogate_shufersal_uploaded_20260610_01"
+                },
+                "chain_key": {
+                  "const": "shufersal"
+                },
+                "locked_store_ref_for_test_context": {
+                  "const": "store_shufersal_express_ramat_gan_haraa_152"
+                }
+              }
+            }
+          ]
         },
         {
-          "$ref": "#/$defs/totalOnlySurrogate"
+          "allOf": [
+            {
+              "$ref": "#/$defs/totalOnlySurrogate"
+            },
+            {
+              "properties": {
+                "surrogate_id": {
+                  "const": "receipt_surrogate_shufersal_uploaded_20260610_02"
+                },
+                "chain_key": {
+                  "const": "shufersal"
+                },
+                "locked_store_ref_for_test_context": {
+                  "const": "store_shufersal_express_ramat_gan_haraa_152"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "allOf": [
+            {
+              "$ref": "#/$defs/totalOnlySurrogate"
+            },
+            {
+              "properties": {
+                "surrogate_id": {
+                  "const": "receipt_surrogate_unknown_uploaded_20260610_03"
+                },
+                "chain_key": {
+                  "const": "unknown_other"
+                },
+                "locked_store_ref_for_test_context": {
+                  "const": "store_shufersal_express_ramat_gan_haraa_152"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "allOf": [
+            {
+              "$ref": "#/$defs/totalOnlySurrogate"
+            },
+            {
+              "properties": {
+                "surrogate_id": {
+                  "const": "receipt_surrogate_rami_levy_uploaded_20260610_04"
+                },
+                "chain_key": {
+                  "const": "rami_levy"
+                },
+                "locked_store_ref_for_test_context": {
+                  "const": "store_rami_levy_ramat_hahayal_dvora_127"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "allOf": [
+            {
+              "$ref": "#/$defs/totalOnlySurrogate"
+            },
+            {
+              "properties": {
+                "surrogate_id": {
+                  "const": "receipt_surrogate_rami_levy_uploaded_20260610_05"
+                },
+                "chain_key": {
+                  "const": "rami_levy"
+                },
+                "locked_store_ref_for_test_context": {
+                  "const": "store_rami_levy_ramat_hahayal_dvora_127"
+                }
+              }
+            }
+          ]
         }
       ],
-      "minItems": 2,
-      "maxItems": 2
+      "minItems": 5,
+      "maxItems": 5
     },
     "validation_summary": {
       "$ref": "#/$defs/validationSummary"
@@ -80,6 +178,50 @@
     }
   },
   "$defs": {
+    "localCorpusSummary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "coverage_basis",
+        "unique_local_image_surrogate_count",
+        "surrogate_count",
+        "line_level_surrogate_count",
+        "total_only_surrogate_count",
+        "raw_image_references_persisted",
+        "path_or_filename_persisted",
+        "hash_or_dimension_persisted",
+        "source_resolution_receipt_inputs_remain_missing"
+      ],
+      "properties": {
+        "coverage_basis": {
+          "const": "ignored_local_receipt_corpus_unique_images"
+        },
+        "unique_local_image_surrogate_count": {
+          "const": 5
+        },
+        "surrogate_count": {
+          "const": 5
+        },
+        "line_level_surrogate_count": {
+          "const": 1
+        },
+        "total_only_surrogate_count": {
+          "const": 4
+        },
+        "raw_image_references_persisted": {
+          "const": false
+        },
+        "path_or_filename_persisted": {
+          "const": false
+        },
+        "hash_or_dimension_persisted": {
+          "const": false
+        },
+        "source_resolution_receipt_inputs_remain_missing": {
+          "const": true
+        }
+      }
+    },
     "lineLevelSurrogate": {
       "type": "object",
       "additionalProperties": false,
@@ -118,10 +260,15 @@
       ],
       "properties": {
         "surrogate_id": {
-          "const": "receipt_surrogate_shufersal_uploaded_20260610_01"
+          "type": "string",
+          "minLength": 1
         },
         "chain_key": {
-          "const": "shufersal"
+          "enum": [
+            "shufersal",
+            "rami_levy",
+            "unknown_other"
+          ]
         },
         "input_kind": {
           "const": "uploaded_receipt_image_surrogate"
@@ -144,7 +291,10 @@
           "const": "outside_locked_proof_scope"
         },
         "locked_store_ref_for_test_context": {
-          "const": "store_shufersal_express_ramat_gan_haraa_152"
+          "enum": [
+            "store_shufersal_express_ramat_gan_haraa_152",
+            "store_rami_levy_ramat_hahayal_dvora_127"
+          ]
         },
         "locked_store_treatment": {
           "const": "surrogate_only_do_not_accept_as_store_evidence"
@@ -197,7 +347,10 @@
           "minLength": 1
         },
         "privacy_status": {
-          "const": "redaction_observed_but_not_reviewed"
+          "enum": [
+            "redaction_observed_but_not_reviewed",
+            "privacy_not_formally_reviewed"
+          ]
         },
         "image_storage_status": {
           "const": "raw_image_not_committed"
@@ -289,10 +442,15 @@
       ],
       "properties": {
         "surrogate_id": {
-          "const": "receipt_surrogate_shufersal_uploaded_20260610_02"
+          "type": "string",
+          "minLength": 1
         },
         "chain_key": {
-          "const": "shufersal"
+          "enum": [
+            "shufersal",
+            "rami_levy",
+            "unknown_other"
+          ]
         },
         "input_kind": {
           "const": "uploaded_receipt_image_surrogate"
@@ -305,13 +463,20 @@
           "minLength": 1
         },
         "observed_store_confidence": {
-          "const": "low"
+          "enum": [
+            "low",
+            "medium",
+            "high"
+          ]
         },
         "store_scope_status": {
           "const": "outside_locked_proof_scope"
         },
         "locked_store_ref_for_test_context": {
-          "const": "store_shufersal_express_ramat_gan_haraa_152"
+          "enum": [
+            "store_shufersal_express_ramat_gan_haraa_152",
+            "store_rami_levy_ramat_hahayal_dvora_127"
+          ]
         },
         "locked_store_treatment": {
           "const": "surrogate_only_do_not_accept_as_store_evidence"
@@ -363,19 +528,22 @@
           "minLength": 1
         },
         "privacy_status": {
-          "const": "redaction_observed_but_not_reviewed"
+          "enum": [
+            "redaction_observed_but_not_reviewed",
+            "privacy_not_formally_reviewed"
+          ]
         },
         "image_storage_status": {
           "const": "raw_image_not_committed"
         },
         "transcription_source": {
-          "const": "manual_visual_inspection"
+          "const": "not_transcribed"
         },
         "receipt_total_observed": {
-          "const": 691.71
+          "type": "number"
         },
         "paid_total_observed": {
-          "const": 691.71
+          "type": "number"
         },
         "visible_lines": {
           "type": "array",
@@ -496,7 +664,7 @@
       ],
       "properties": {
         "surrogate_count": {
-          "const": 2
+          "const": 5
         },
         "mvp_evidence_eligible_count": {
           "const": 0
