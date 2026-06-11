@@ -1,0 +1,556 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "MVP Receipt Line Surrogate Fixtures",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "artifact_version",
+    "status",
+    "fixture_kind",
+    "surrogate_ref",
+    "receipt_input_manifest_ref",
+    "source_resolution_evidence_ref",
+    "raw_image_committed",
+    "raw_image_locator_persisted",
+    "official_receipt_input_update_allowed",
+    "source_resolution_evidence_update_allowed",
+    "official_receipt_ref_present",
+    "manual_demo_lines_present",
+    "user_provided_manual_demo",
+    "accepted_receipt_evidence",
+    "allowed_uses",
+    "forbidden_uses",
+    "source_surrogate_classification_contract",
+    "fixture_receipts",
+    "validation_summary",
+    "blocked_next_steps"
+  ],
+  "properties": {
+    "artifact_version": {
+      "const": "1.0"
+    },
+    "status": {
+      "const": "test_only_not_evidence"
+    },
+    "fixture_kind": {
+      "const": "derived_test_fixture_only"
+    },
+    "surrogate_ref": {
+      "const": "docs/data/mvp-receipt-test-surrogates.json"
+    },
+    "receipt_input_manifest_ref": {
+      "const": "docs/data/mvp-receipt-input-intake-manifest.json"
+    },
+    "source_resolution_evidence_ref": {
+      "const": "docs/data/mvp-source-resolution-evidence.json"
+    },
+    "raw_image_committed": {
+      "const": false
+    },
+    "raw_image_locator_persisted": {
+      "const": false
+    },
+    "official_receipt_input_update_allowed": {
+      "const": false
+    },
+    "source_resolution_evidence_update_allowed": {
+      "const": false
+    },
+    "official_receipt_ref_present": {
+      "const": false
+    },
+    "manual_demo_lines_present": {
+      "const": false
+    },
+    "user_provided_manual_demo": {
+      "const": false
+    },
+    "accepted_receipt_evidence": {
+      "const": false
+    },
+    "allowed_uses": {
+      "type": "array",
+      "prefixItems": [
+        {
+          "const": "parser_shape_tests"
+        },
+        {
+          "const": "local_fixture_regression_tests"
+        },
+        {
+          "const": "future_local_ocr_smoke_comparison"
+        }
+      ],
+      "minItems": 3,
+      "maxItems": 3
+    },
+    "forbidden_uses": {
+      "type": "array",
+      "prefixItems": [
+        {
+          "const": "official_receipt_input"
+        },
+        {
+          "const": "source_resolution_evidence"
+        },
+        {
+          "const": "matching_demo_evidence"
+        },
+        {
+          "const": "ocr_benchmark_evidence"
+        },
+        {
+          "const": "evaluator_input"
+        },
+        {
+          "const": "live_proof"
+        },
+        {
+          "const": "alias_activation"
+        },
+        {
+          "const": "canonical_product_promotion"
+        },
+        {
+          "const": "api_or_frontend_runtime_matching"
+        }
+      ],
+      "minItems": 9,
+      "maxItems": 9
+    },
+    "source_surrogate_classification_contract": {
+      "$ref": "#/$defs/sourceSurrogateClassificationContract"
+    },
+    "fixture_receipts": {
+      "type": "array",
+      "prefixItems": [
+        {
+          "allOf": [
+            {
+              "$ref": "#/$defs/fixtureReceipt"
+            },
+            {
+              "properties": {
+                "fixture_receipt_id": {
+                  "const": "line_fixture_shufersal_uploaded_20260610_01"
+                },
+                "surrogate_id": {
+                  "const": "receipt_surrogate_shufersal_uploaded_20260610_01"
+                },
+                "chain_key": {
+                  "const": "shufersal"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "allOf": [
+            {
+              "$ref": "#/$defs/fixtureReceipt"
+            },
+            {
+              "properties": {
+                "fixture_receipt_id": {
+                  "const": "line_fixture_shufersal_uploaded_20260610_02"
+                },
+                "surrogate_id": {
+                  "const": "receipt_surrogate_shufersal_uploaded_20260610_02"
+                },
+                "chain_key": {
+                  "const": "shufersal"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "allOf": [
+            {
+              "$ref": "#/$defs/fixtureReceipt"
+            },
+            {
+              "properties": {
+                "fixture_receipt_id": {
+                  "const": "line_fixture_unknown_uploaded_20260610_03"
+                },
+                "surrogate_id": {
+                  "const": "receipt_surrogate_unknown_uploaded_20260610_03"
+                },
+                "chain_key": {
+                  "const": "unknown_other"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "allOf": [
+            {
+              "$ref": "#/$defs/fixtureReceipt"
+            },
+            {
+              "properties": {
+                "fixture_receipt_id": {
+                  "const": "line_fixture_rami_levy_uploaded_20260610_04"
+                },
+                "surrogate_id": {
+                  "const": "receipt_surrogate_rami_levy_uploaded_20260610_04"
+                },
+                "chain_key": {
+                  "const": "rami_levy"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "allOf": [
+            {
+              "$ref": "#/$defs/fixtureReceipt"
+            },
+            {
+              "properties": {
+                "fixture_receipt_id": {
+                  "const": "line_fixture_rami_levy_uploaded_20260610_05"
+                },
+                "surrogate_id": {
+                  "const": "receipt_surrogate_rami_levy_uploaded_20260610_05"
+                },
+                "chain_key": {
+                  "const": "rami_levy"
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "minItems": 5,
+      "maxItems": 5
+    },
+    "validation_summary": {
+      "$ref": "#/$defs/validationSummary"
+    },
+    "blocked_next_steps": {
+      "type": "array",
+      "prefixItems": [
+        {
+          "const": "official_receipt_input_collection"
+        },
+        {
+          "const": "source_resolution_evidence_promotion"
+        },
+        {
+          "const": "ocr_provider_integration"
+        },
+        {
+          "const": "seed_or_import_db_writes"
+        },
+        {
+          "const": "evaluator_or_live_proof_use"
+        },
+        {
+          "const": "api_frontend_runtime_matching"
+        },
+        {
+          "const": "railway_or_deployment_changes"
+        }
+      ],
+      "minItems": 7,
+      "maxItems": 7
+    }
+  },
+  "$defs": {
+    "sourceSurrogateClassificationContract": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "surrogate_count",
+        "line_level_surrogate_count",
+        "total_only_surrogate_count",
+        "derived_rows_do_not_change_surrogate_classifications"
+      ],
+      "properties": {
+        "surrogate_count": {
+          "const": 5
+        },
+        "line_level_surrogate_count": {
+          "const": 1
+        },
+        "total_only_surrogate_count": {
+          "const": 4
+        },
+        "derived_rows_do_not_change_surrogate_classifications": {
+          "const": true
+        }
+      }
+    },
+    "fixtureReceipt": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "fixture_receipt_id",
+        "surrogate_id",
+        "chain_key",
+        "store_scope_status",
+        "locked_store_ref_for_test_context",
+        "source_kind",
+        "official_input_kind",
+        "user_provided_manual_demo",
+        "accepted_receipt_evidence",
+        "line_fixture_status",
+        "derived_from_total_only_surrogate",
+        "mvp_evidence_eligible",
+        "matching_demo_eligible",
+        "ocr_benchmark_eligible",
+        "ready_for_evaluator",
+        "ready_for_live_proof",
+        "receipt_total_observed",
+        "paid_total_observed",
+        "line_count",
+        "contract_line_count_status",
+        "canonical_overlap_status",
+        "near_miss_pressure_status",
+        "line_total_sum_status",
+        "blockers",
+        "lines"
+      ],
+      "properties": {
+        "fixture_receipt_id": {
+          "type": "string",
+          "pattern": "^line_fixture_"
+        },
+        "surrogate_id": {
+          "type": "string",
+          "pattern": "^receipt_surrogate_"
+        },
+        "chain_key": {
+          "enum": ["shufersal", "rami_levy", "unknown_other"]
+        },
+        "store_scope_status": {
+          "const": "outside_locked_proof_scope"
+        },
+        "locked_store_ref_for_test_context": {
+          "type": "string"
+        },
+        "source_kind": {
+          "enum": ["manual_visual_transcription", "not_transcribed"]
+        },
+        "official_input_kind": {
+          "const": "none"
+        },
+        "user_provided_manual_demo": {
+          "const": false
+        },
+        "accepted_receipt_evidence": {
+          "const": false
+        },
+        "line_fixture_status": {
+          "enum": [
+            "complete_visible_fixture_below_contract",
+            "derived_complete_visible_fixture_below_contract",
+            "total_only_no_line_fixture"
+          ]
+        },
+        "derived_from_total_only_surrogate": {
+          "type": "boolean"
+        },
+        "mvp_evidence_eligible": {
+          "const": false
+        },
+        "matching_demo_eligible": {
+          "const": false
+        },
+        "ocr_benchmark_eligible": {
+          "const": false
+        },
+        "ready_for_evaluator": {
+          "const": false
+        },
+        "ready_for_live_proof": {
+          "const": false
+        },
+        "receipt_total_observed": {
+          "type": "number"
+        },
+        "paid_total_observed": {
+          "type": "number"
+        },
+        "line_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "contract_line_count_status": {
+          "enum": ["below_required_minimum", "not_transcribed"]
+        },
+        "canonical_overlap_status": {
+          "const": "not_verified"
+        },
+        "near_miss_pressure_status": {
+          "const": "not_verified"
+        },
+        "line_total_sum_status": {
+          "enum": [
+            "fixture_sum_matches_observed_paid_total",
+            "not_applicable_total_only"
+          ]
+        },
+        "blockers": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "lines": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/fixtureLine"
+          }
+        }
+      }
+    },
+    "fixtureLine": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "line_id",
+        "raw_name",
+        "normalized_hint",
+        "line_type",
+        "item_code",
+        "quantity",
+        "unit",
+        "unit_price",
+        "line_total",
+        "transcription_confidence",
+        "matching_hint_allowed",
+        "canonical_product_key",
+        "evidence_use_allowed",
+        "official_receipt_line_ref"
+      ],
+      "properties": {
+        "line_id": {
+          "type": "string",
+          "pattern": "^line_fixture_"
+        },
+        "raw_name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "normalized_hint": {
+          "type": "string",
+          "minLength": 1
+        },
+        "line_type": {
+          "enum": ["product", "product_or_produce", "weighted_produce", "checkout_bag"]
+        },
+        "item_code": {
+          "type": "string"
+        },
+        "quantity": {
+          "type": ["number", "null"]
+        },
+        "unit": {
+          "type": ["string", "null"]
+        },
+        "unit_price": {
+          "type": ["number", "null"]
+        },
+        "line_total": {
+          "type": "number"
+        },
+        "transcription_confidence": {
+          "enum": ["low", "medium"]
+        },
+        "matching_hint_allowed": {
+          "const": false
+        },
+        "canonical_product_key": {
+          "const": null
+        },
+        "evidence_use_allowed": {
+          "const": false
+        },
+        "official_receipt_line_ref": {
+          "const": null
+        }
+      }
+    },
+    "validationSummary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "fixture_receipt_count",
+        "line_fixture_receipt_count",
+        "total_only_fixture_receipt_count",
+        "total_line_count",
+        "derived_from_total_only_surrogate_receipt_count",
+        "derived_from_total_only_surrogate_line_count",
+        "mvp_evidence_eligible_count",
+        "matching_demo_eligible_count",
+        "ocr_benchmark_eligible_count",
+        "ready_for_evaluator_count",
+        "ready_for_live_proof_count",
+        "official_receipt_ref_count",
+        "manual_demo_line_count",
+        "accepted_receipt_evidence_count",
+        "source_resolution_receipt_inputs_remain_missing",
+        "surrogate_line_level_count_still",
+        "surrogate_total_only_count_still"
+      ],
+      "properties": {
+        "fixture_receipt_count": {
+          "const": 5
+        },
+        "line_fixture_receipt_count": {
+          "const": 3
+        },
+        "total_only_fixture_receipt_count": {
+          "const": 2
+        },
+        "total_line_count": {
+          "const": 16
+        },
+        "derived_from_total_only_surrogate_receipt_count": {
+          "const": 2
+        },
+        "derived_from_total_only_surrogate_line_count": {
+          "const": 12
+        },
+        "mvp_evidence_eligible_count": {
+          "const": 0
+        },
+        "matching_demo_eligible_count": {
+          "const": 0
+        },
+        "ocr_benchmark_eligible_count": {
+          "const": 0
+        },
+        "ready_for_evaluator_count": {
+          "const": 0
+        },
+        "ready_for_live_proof_count": {
+          "const": 0
+        },
+        "official_receipt_ref_count": {
+          "const": 0
+        },
+        "manual_demo_line_count": {
+          "const": 0
+        },
+        "accepted_receipt_evidence_count": {
+          "const": 0
+        },
+        "source_resolution_receipt_inputs_remain_missing": {
+          "const": true
+        },
+        "surrogate_line_level_count_still": {
+          "const": 1
+        },
+        "surrogate_total_only_count_still": {
+          "const": 4
+        }
+      }
+    }
+  }
+}
