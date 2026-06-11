@@ -1,0 +1,484 @@
+import { readFileSync } from "node:fs";
+import path from "node:path";
+import { describe, expect, it } from "vitest";
+
+type ChainKey = "shufersal" | "rami_levy";
+type CoverageStatus = "resolved" | "partial" | "conflict" | "missing" | "pending";
+
+interface SourceStoreRow {
+  store_ref: string;
+  chain_key: ChainKey;
+  source_candidate_id: string;
+  source_row_ref: string;
+  source_item_code: string;
+  barcode_kind: string;
+  source_item_name: string;
+  normalized_source_item_name: string;
+  brand: string;
+  manufacturer_name: string | null;
+  quantity_value: number;
+  quantity_unit: string;
+  pack_count: number;
+  price_update_date: string | null;
+  identity_field_status: string;
+  identity_evidence_notes: string;
+  candidate_rank: number;
+}
+
+interface SourceProductCoverage {
+  canonical_key: string;
+  canonical_name: string;
+  normalized_name: string;
+  expected_brand: string;
+  expected_manufacturer_name: string;
+  category: string;
+  quantity_value: number;
+  quantity_unit: string;
+  pack_count: number;
+  coverage_status: CoverageStatus;
+  usable_rows_found: number;
+  per_store: SourceStoreRow[];
+}
+
+interface SourceResolutionEvidence {
+  artifact_version: "1.3";
+  selected_product_coverage: SourceProductCoverage[];
+}
+
+interface CanonicalProduct {
+  canonical_key: string;
+  canonical_name: string;
+  normalized_name: string;
+  category: string;
+  brand: string;
+  manufacturer_name: string;
+  quantity_value: number;
+  quantity_unit: string;
+  pack_count: number;
+  evidence_field_treatment: "copied_evidence_only_not_db_mapping";
+  shared_global_barcode: string;
+  source_row_refs: string[];
+  seed_readiness: "fixture_only_not_import_ready";
+}
+
+interface SourceProductRow extends SourceStoreRow {
+  canonical_key: string;
+  row_readiness: "fixture_only_not_import_ready";
+}
+
+interface BarcodeAliasCandidate {
+  canonical_key: string;
+  alias_type: "barcode";
+  alias_creation_method: "barcode_global";
+  normalized_alias: string;
+  barcode_kind: "global_ean13";
+  supporting_store_refs: string[];
+  runtime_active: false;
+  activation_blockers: string[];
+}
+
+interface CanonicalSeedFixture {
+  artifact_version: "1.0";
+  artifact_kind: "derived_static_fixture";
+  status: "draft_seed_fixture_not_import_ready";
+  scope_ref: "docs/data/mvp-proof-scope.md";
+  source_of_truth_ref: "docs/data/mvp-source-resolution-evidence.json";
+  source_evidence_version: "1.3";
+  derivation_contract: {
+    source_collection: "selected_product_coverage";
+    filter: {
+      coverage_status: "resolved";
+      usable_rows_found: 2;
+      per_store_length: 2;
+      required_store_refs: string[];
+      required_identity_field_status: "accepted";
+      required_barcode_kind: "global_ean13";
+      require_identical_source_item_code_across_stores: true;
+    };
+    regenerable_from_source_of_truth: true;
+    regeneration_mode: "manual_static_derivation_no_checked_in_generator";
+    quantity_unit_pack_treatment: "copied_evidence_only_not_db_mapping";
+  };
+  readiness: {
+    ready_for_db_seed: false;
+    ready_for_alias_activation: false;
+    ready_for_runtime_matching: false;
+    ready_for_evaluator: false;
+    ready_for_live_proof: false;
+  };
+  seed_policy: {
+    inclusion: "resolved_both_store_accepted_global_ean13_only";
+    excluded_coverage_statuses: CoverageStatus[];
+    alias_candidates_are_runtime_active: false;
+    source_rows_are_import_writes: false;
+    false_positive_policy: string;
+  };
+  canonical_products: CanonicalProduct[];
+  source_product_rows: SourceProductRow[];
+  barcode_alias_candidates: BarcodeAliasCandidate[];
+  blocked_seed_candidates_summary: {
+    reviewed_canonical_product_count: 24;
+    seed_fixture_product_count: 8;
+    excluded_product_count: 16;
+    excluded_by_coverage_status: Record<"partial" | "conflict" | "missing" | "pending", number>;
+    excluded_policy: string;
+  };
+  validation_summary: {
+    canonical_product_count: 8;
+    source_product_row_count: 16;
+    barcode_alias_candidate_count: 8;
+    resolved_source_coverage_count: 8;
+    partial_source_coverage_excluded_count: 6;
+    conflict_source_coverage_excluded_count: 5;
+    missing_source_coverage_excluded_count: 5;
+    db_seed_ready_count: 0;
+    alias_activation_ready_count: 0;
+    runtime_matching_ready_count: 0;
+    evaluator_ready_count: 0;
+    live_proof_ready_count: 0;
+  };
+  blocked_next_steps: string[];
+}
+
+const repoRoot = path.join(process.cwd(), "..");
+const fixturePath = path.join(repoRoot, "docs/data/mvp-canonical-seed-fixture.json");
+const fixtureSchemaPath = path.join(repoRoot, "docs/data/mvp-canonical-seed-fixture.schema.json");
+const sourceEvidencePath = path.join(repoRoot, "docs/data/mvp-source-resolution-evidence.json");
+const sourceEvidenceDocPath = path.join(repoRoot, "docs/data/mvp-source-resolution-evidence.md");
+const statusPath = path.join(repoRoot, "docs/STATUS.md");
+
+const expectedStoreRefs = [
+  "store_shufersal_express_ramat_gan_haraa_152",
+  "store_rami_levy_ramat_hahayal_dvora_127",
+];
+
+const expectedSeedableCanonicalKeys = [
+  "cp_tnuva_milk_3pct_1l",
+  "cp_tara_cottage_5pct_250g",
+  "cp_tnuva_white_cheese_5pct_250g",
+  "cp_tnuva_sour_cream_15pct_200ml",
+  "cp_tnuva_butter_200g",
+  "cp_osem_spaghetti_500g",
+  "cp_hashachar_spread_500g",
+  "cp_osem_bamba_80g",
+];
+
+const fixtureText = readFileSync(fixturePath, "utf8");
+const fixtureSchema = JSON.parse(readFileSync(fixtureSchemaPath, "utf8")) as Record<
+  string,
+  unknown
+>;
+const fixture = JSON.parse(fixtureText) as CanonicalSeedFixture;
+const sourceEvidence = JSON.parse(
+  readFileSync(sourceEvidencePath, "utf8"),
+) as SourceResolutionEvidence;
+const sourceEvidenceDoc = readFileSync(sourceEvidenceDocPath, "utf8");
+const statusDoc = readFileSync(statusPath, "utf8");
+
+function coverageStatusCounts() {
+  return sourceEvidence.selected_product_coverage.reduce(
+    (counts, product) => {
+      counts[product.coverage_status] += 1;
+      return counts;
+    },
+    {
+      resolved: 0,
+      partial: 0,
+      conflict: 0,
+      missing: 0,
+      pending: 0,
+    } satisfies Record<CoverageStatus, number>,
+  );
+}
+
+function hasRequiredStores(product: SourceProductCoverage) {
+  const storeRefs = product.per_store.map((row) => row.store_ref);
+  return (
+    product.per_store.length === expectedStoreRefs.length &&
+    expectedStoreRefs.every((storeRef) => storeRefs.includes(storeRef))
+  );
+}
+
+function hasOnlyAcceptedGlobalBarcodes(product: SourceProductCoverage) {
+  return product.per_store.every(
+    (row) => row.identity_field_status === "accepted" && row.barcode_kind === "global_ean13",
+  );
+}
+
+function hasIdenticalSourceItemCode(product: SourceProductCoverage) {
+  return new Set(product.per_store.map((row) => row.source_item_code)).size === 1;
+}
+
+function derivedSeedableProducts() {
+  return sourceEvidence.selected_product_coverage.filter(
+    (product) =>
+      product.coverage_status === "resolved" &&
+      product.usable_rows_found === 2 &&
+      hasRequiredStores(product) &&
+      hasOnlyAcceptedGlobalBarcodes(product) &&
+      hasIdenticalSourceItemCode(product),
+  );
+}
+
+function productByKey(products: CanonicalProduct[], canonicalKey: string) {
+  const product = products.find((candidate) => candidate.canonical_key === canonicalKey);
+
+  if (!product) {
+    throw new Error(`Missing canonical product ${canonicalKey}.`);
+  }
+
+  return product;
+}
+
+function sourceRowsByKey(canonicalKey: string) {
+  return fixture.source_product_rows.filter((row) => row.canonical_key === canonicalKey);
+}
+
+function aliasByKey(canonicalKey: string) {
+  const alias = fixture.barcode_alias_candidates.find(
+    (candidate) => candidate.canonical_key === canonicalKey,
+  );
+
+  if (!alias) {
+    throw new Error(`Missing barcode alias candidate ${canonicalKey}.`);
+  }
+
+  return alias;
+}
+
+describe("MVP canonical seed fixture artifact", () => {
+  it("keeps the top-level contract derived, draft-only, and not import-ready", () => {
+    expect(fixture).toMatchObject({
+      artifact_version: "1.0",
+      artifact_kind: "derived_static_fixture",
+      status: "draft_seed_fixture_not_import_ready",
+      scope_ref: "docs/data/mvp-proof-scope.md",
+      source_of_truth_ref: "docs/data/mvp-source-resolution-evidence.json",
+      source_evidence_version: "1.3",
+      readiness: {
+        ready_for_db_seed: false,
+        ready_for_alias_activation: false,
+        ready_for_runtime_matching: false,
+        ready_for_evaluator: false,
+        ready_for_live_proof: false,
+      },
+    });
+    expect(fixture.derivation_contract).toEqual({
+      source_collection: "selected_product_coverage",
+      filter: {
+        coverage_status: "resolved",
+        usable_rows_found: 2,
+        per_store_length: 2,
+        required_store_refs: expectedStoreRefs,
+        required_identity_field_status: "accepted",
+        required_barcode_kind: "global_ean13",
+        require_identical_source_item_code_across_stores: true,
+      },
+      regenerable_from_source_of_truth: true,
+      regeneration_mode: "manual_static_derivation_no_checked_in_generator",
+      quantity_unit_pack_treatment: "copied_evidence_only_not_db_mapping",
+    });
+    expect(fixture.seed_policy).toMatchObject({
+      inclusion: "resolved_both_store_accepted_global_ean13_only",
+      excluded_coverage_statuses: ["partial", "conflict", "missing", "pending"],
+      alias_candidates_are_runtime_active: false,
+      source_rows_are_import_writes: false,
+    });
+    expect(fixture.blocked_next_steps).toEqual([
+      "quantity_unit_pack_db_mapping_decision",
+      "receipt_inputs_collection",
+      "gold_set_human_review",
+      "db_seed_script_implementation",
+      "import_pipeline_implementation",
+      "runtime_alias_activation",
+      "source_of_truth_evaluator_live_proof",
+    ]);
+  });
+
+  it("keeps the schema strict at each machine-readable boundary", () => {
+    expect(fixtureSchema.additionalProperties).toBe(false);
+    expect(fixtureSchema).toHaveProperty("$defs.derivationContract.additionalProperties", false);
+    expect(fixtureSchema).toHaveProperty("$defs.readiness.additionalProperties", false);
+    expect(fixtureSchema).toHaveProperty("$defs.seedPolicy.additionalProperties", false);
+    expect(fixtureSchema).toHaveProperty("$defs.canonicalProduct.additionalProperties", false);
+    expect(fixtureSchema).toHaveProperty("$defs.sourceProductRow.additionalProperties", false);
+    expect(fixtureSchema).toHaveProperty(
+      "$defs.barcodeAliasCandidate.additionalProperties",
+      false,
+    );
+    expect(fixtureSchema).toHaveProperty(
+      "$defs.blockedSeedCandidatesSummary.additionalProperties",
+      false,
+    );
+    expect(fixtureSchema).toHaveProperty("$defs.validationSummary.additionalProperties", false);
+    expect(fixtureSchema).toHaveProperty(
+      "properties.status.const",
+      "draft_seed_fixture_not_import_ready",
+    );
+    expect(fixtureSchema).toHaveProperty("properties.canonical_products.minItems", 8);
+    expect(fixtureSchema).toHaveProperty("properties.source_product_rows.minItems", 16);
+    expect(fixtureSchema).toHaveProperty("properties.barcode_alias_candidates.minItems", 8);
+    expect(fixtureSchema).toHaveProperty("$defs.readiness.properties.ready_for_db_seed.const", false);
+    expect(fixtureSchema).toHaveProperty(
+      "$defs.barcodeAliasCandidate.properties.runtime_active.const",
+      false,
+    );
+  });
+
+  it("materializes exactly the products derivable from accepted both-store source evidence", () => {
+    const seedableProducts = derivedSeedableProducts();
+    const canonicalKeys = fixture.canonical_products.map((product) => product.canonical_key);
+
+    expect(sourceEvidence.artifact_version).toBe("1.3");
+    expect(seedableProducts).toHaveLength(8);
+    expect(canonicalKeys).toEqual(expectedSeedableCanonicalKeys);
+    expect(canonicalKeys).toEqual(seedableProducts.map((product) => product.canonical_key));
+
+    for (const sourceProduct of seedableProducts) {
+      const fixtureProduct = productByKey(fixture.canonical_products, sourceProduct.canonical_key);
+      const sharedBarcode = sourceProduct.per_store[0]?.source_item_code;
+
+      expect(fixtureProduct).toMatchObject({
+        canonical_name: sourceProduct.canonical_name,
+        normalized_name: sourceProduct.normalized_name,
+        category: sourceProduct.category,
+        brand: sourceProduct.expected_brand,
+        manufacturer_name: sourceProduct.expected_manufacturer_name,
+        quantity_value: sourceProduct.quantity_value,
+        quantity_unit: sourceProduct.quantity_unit,
+        pack_count: sourceProduct.pack_count,
+        evidence_field_treatment: "copied_evidence_only_not_db_mapping",
+        shared_global_barcode: sharedBarcode,
+        source_row_refs: sourceProduct.per_store.map((row) => row.source_row_ref),
+        seed_readiness: "fixture_only_not_import_ready",
+      });
+    }
+  });
+
+  it("preserves exactly two accepted source rows per canonical product", () => {
+    expect(fixture.source_product_rows).toHaveLength(16);
+
+    for (const sourceProduct of derivedSeedableProducts()) {
+      const fixtureRows = sourceRowsByKey(sourceProduct.canonical_key);
+      const fixtureStoreRefs = fixtureRows.map((row) => row.store_ref);
+      const sourceRowsByRef = new Map(sourceProduct.per_store.map((row) => [row.source_row_ref, row]));
+
+      expect(fixtureRows).toHaveLength(2);
+      expect(fixtureStoreRefs).toEqual(expectedStoreRefs);
+      expect(new Set(fixtureRows.map((row) => row.source_item_code)).size).toBe(1);
+
+      for (const fixtureRow of fixtureRows) {
+        const sourceRow = sourceRowsByRef.get(fixtureRow.source_row_ref);
+
+        expect(sourceRow).toBeDefined();
+        expect(fixtureRow).toMatchObject({
+          ...sourceRow,
+          canonical_key: sourceProduct.canonical_key,
+          identity_field_status: "accepted",
+          barcode_kind: "global_ean13",
+          row_readiness: "fixture_only_not_import_ready",
+        });
+      }
+    }
+  });
+
+  it("keeps barcode alias candidates inactive and tied to shared global codes only", () => {
+    const aliases = fixture.barcode_alias_candidates;
+
+    expect(aliases).toHaveLength(8);
+    expect(new Set(aliases.map((alias) => alias.normalized_alias)).size).toBe(8);
+
+    for (const sourceProduct of derivedSeedableProducts()) {
+      const alias = aliasByKey(sourceProduct.canonical_key);
+      const sharedBarcode = sourceProduct.per_store[0]?.source_item_code;
+
+      expect(alias).toEqual({
+        canonical_key: sourceProduct.canonical_key,
+        alias_type: "barcode",
+        alias_creation_method: "barcode_global",
+        normalized_alias: sharedBarcode,
+        barcode_kind: "global_ean13",
+        supporting_store_refs: expectedStoreRefs,
+        runtime_active: false,
+        activation_blockers: [
+          "db_seed_not_implemented",
+          "alias_review_not_promoted",
+          "gold_set_review_pending",
+          "receipt_inputs_missing",
+          "evaluator_live_proof_pending",
+        ],
+      });
+    }
+  });
+
+  it("excludes partial, conflict, missing, and pending products from fixture rows and aliases", () => {
+    const counts = coverageStatusCounts();
+    const fixtureCanonicalKeys = new Set(fixture.canonical_products.map((product) => product.canonical_key));
+    const fixtureSourceRowKeys = new Set(fixture.source_product_rows.map((row) => row.canonical_key));
+    const fixtureAliasKeys = new Set(
+      fixture.barcode_alias_candidates.map((alias) => alias.canonical_key),
+    );
+    const excludedProducts = sourceEvidence.selected_product_coverage.filter(
+      (product) => product.coverage_status !== "resolved",
+    );
+
+    expect(counts).toEqual({
+      resolved: 8,
+      partial: 6,
+      conflict: 5,
+      missing: 5,
+      pending: 0,
+    });
+    expect(fixture.blocked_seed_candidates_summary).toEqual({
+      reviewed_canonical_product_count: 24,
+      seed_fixture_product_count: 8,
+      excluded_product_count: 16,
+      excluded_by_coverage_status: {
+        partial: 6,
+        conflict: 5,
+        missing: 5,
+        pending: 0,
+      },
+      excluded_policy: "partial_conflict_missing_or_pending_products_are_not_seed_ready",
+    });
+    expect(fixture.validation_summary).toMatchObject({
+      canonical_product_count: 8,
+      source_product_row_count: 16,
+      barcode_alias_candidate_count: 8,
+      resolved_source_coverage_count: 8,
+      partial_source_coverage_excluded_count: 6,
+      conflict_source_coverage_excluded_count: 5,
+      missing_source_coverage_excluded_count: 5,
+      db_seed_ready_count: 0,
+      alias_activation_ready_count: 0,
+      runtime_matching_ready_count: 0,
+      evaluator_ready_count: 0,
+      live_proof_ready_count: 0,
+    });
+
+    for (const product of excludedProducts) {
+      expect(fixtureCanonicalKeys.has(product.canonical_key)).toBe(false);
+      expect(fixtureSourceRowKeys.has(product.canonical_key)).toBe(false);
+      expect(fixtureAliasKeys.has(product.canonical_key)).toBe(false);
+    }
+  });
+
+  it("updates stale receipt-surrogate wording without promoting local receipts to evidence", () => {
+    expect(sourceEvidenceDoc).not.toContain("2 uploaded Shufersal receipts");
+    expect(sourceEvidenceDoc).not.toContain("two uploaded Shufersal receipts");
+    expect(sourceEvidenceDoc).not.toContain("two receipt-shaped test fixtures");
+    expect(sourceEvidenceDoc).toContain("five ignored local receipt images");
+    expect(sourceEvidenceDoc).toContain("source-resolution `receipt_inputs` remain missing");
+    expect(sourceEvidenceDoc).toContain("mvp-receipt-test-surrogates.json");
+  });
+
+  it("documents the fixture as blocked before seed, evaluator, API, or frontend use", () => {
+    expect(fixtureText).not.toContain('"ready_for_db_seed": true');
+    expect(fixtureText).not.toContain('"ready_for_alias_activation": true');
+    expect(fixtureText).not.toContain('"ready_for_runtime_matching": true');
+    expect(fixtureText).not.toContain('"ready_for_evaluator": true');
+    expect(fixtureText).not.toContain('"ready_for_live_proof": true');
+    expect(statusDoc).toContain("draft/non-import-ready handoff");
+    expect(statusDoc).toContain("DB seed/import/runtime/evaluator/live-proof readiness remains blocked");
+  });
+});

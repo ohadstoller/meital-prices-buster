@@ -1,0 +1,634 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "MVP Canonical Seed Fixture",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "artifact_version",
+    "generated_at",
+    "artifact_kind",
+    "status",
+    "scope_ref",
+    "source_of_truth_ref",
+    "source_evidence_version",
+    "derivation_contract",
+    "readiness",
+    "seed_policy",
+    "canonical_products",
+    "source_product_rows",
+    "barcode_alias_candidates",
+    "blocked_seed_candidates_summary",
+    "validation_summary",
+    "blocked_next_steps"
+  ],
+  "properties": {
+    "artifact_version": {
+      "const": "1.0"
+    },
+    "generated_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "artifact_kind": {
+      "const": "derived_static_fixture"
+    },
+    "status": {
+      "const": "draft_seed_fixture_not_import_ready"
+    },
+    "scope_ref": {
+      "const": "docs/data/mvp-proof-scope.md"
+    },
+    "source_of_truth_ref": {
+      "const": "docs/data/mvp-source-resolution-evidence.json"
+    },
+    "source_evidence_version": {
+      "const": "1.3"
+    },
+    "derivation_contract": {
+      "$ref": "#/$defs/derivationContract"
+    },
+    "readiness": {
+      "$ref": "#/$defs/readiness"
+    },
+    "seed_policy": {
+      "$ref": "#/$defs/seedPolicy"
+    },
+    "canonical_products": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/canonicalProduct"
+      },
+      "minItems": 8,
+      "maxItems": 8
+    },
+    "source_product_rows": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/sourceProductRow"
+      },
+      "minItems": 16,
+      "maxItems": 16
+    },
+    "barcode_alias_candidates": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/barcodeAliasCandidate"
+      },
+      "minItems": 8,
+      "maxItems": 8
+    },
+    "blocked_seed_candidates_summary": {
+      "$ref": "#/$defs/blockedSeedCandidatesSummary"
+    },
+    "validation_summary": {
+      "$ref": "#/$defs/validationSummary"
+    },
+    "blocked_next_steps": {
+      "type": "array",
+      "prefixItems": [
+        {
+          "const": "quantity_unit_pack_db_mapping_decision"
+        },
+        {
+          "const": "receipt_inputs_collection"
+        },
+        {
+          "const": "gold_set_human_review"
+        },
+        {
+          "const": "db_seed_script_implementation"
+        },
+        {
+          "const": "import_pipeline_implementation"
+        },
+        {
+          "const": "runtime_alias_activation"
+        },
+        {
+          "const": "source_of_truth_evaluator_live_proof"
+        }
+      ],
+      "minItems": 7,
+      "maxItems": 7
+    }
+  },
+  "$defs": {
+    "canonicalKey": {
+      "enum": [
+        "cp_tnuva_milk_3pct_1l",
+        "cp_tara_cottage_5pct_250g",
+        "cp_tnuva_white_cheese_5pct_250g",
+        "cp_tnuva_sour_cream_15pct_200ml",
+        "cp_tnuva_butter_200g",
+        "cp_osem_spaghetti_500g",
+        "cp_hashachar_spread_500g",
+        "cp_osem_bamba_80g"
+      ]
+    },
+    "storeRef": {
+      "enum": [
+        "store_shufersal_express_ramat_gan_haraa_152",
+        "store_rami_levy_ramat_hahayal_dvora_127"
+      ]
+    },
+    "chainKey": {
+      "enum": [
+        "shufersal",
+        "rami_levy"
+      ]
+    },
+    "derivationContract": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source_collection",
+        "filter",
+        "regenerable_from_source_of_truth",
+        "regeneration_mode",
+        "quantity_unit_pack_treatment"
+      ],
+      "properties": {
+        "source_collection": {
+          "const": "selected_product_coverage"
+        },
+        "filter": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "coverage_status",
+            "usable_rows_found",
+            "per_store_length",
+            "required_store_refs",
+            "required_identity_field_status",
+            "required_barcode_kind",
+            "require_identical_source_item_code_across_stores"
+          ],
+          "properties": {
+            "coverage_status": {
+              "const": "resolved"
+            },
+            "usable_rows_found": {
+              "const": 2
+            },
+            "per_store_length": {
+              "const": 2
+            },
+            "required_store_refs": {
+              "type": "array",
+              "prefixItems": [
+                {
+                  "const": "store_shufersal_express_ramat_gan_haraa_152"
+                },
+                {
+                  "const": "store_rami_levy_ramat_hahayal_dvora_127"
+                }
+              ],
+              "minItems": 2,
+              "maxItems": 2
+            },
+            "required_identity_field_status": {
+              "const": "accepted"
+            },
+            "required_barcode_kind": {
+              "const": "global_ean13"
+            },
+            "require_identical_source_item_code_across_stores": {
+              "const": true
+            }
+          }
+        },
+        "regenerable_from_source_of_truth": {
+          "const": true
+        },
+        "regeneration_mode": {
+          "const": "manual_static_derivation_no_checked_in_generator"
+        },
+        "quantity_unit_pack_treatment": {
+          "const": "copied_evidence_only_not_db_mapping"
+        }
+      }
+    },
+    "readiness": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "ready_for_db_seed",
+        "ready_for_alias_activation",
+        "ready_for_runtime_matching",
+        "ready_for_evaluator",
+        "ready_for_live_proof"
+      ],
+      "properties": {
+        "ready_for_db_seed": {
+          "const": false
+        },
+        "ready_for_alias_activation": {
+          "const": false
+        },
+        "ready_for_runtime_matching": {
+          "const": false
+        },
+        "ready_for_evaluator": {
+          "const": false
+        },
+        "ready_for_live_proof": {
+          "const": false
+        }
+      }
+    },
+    "seedPolicy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "inclusion",
+        "excluded_coverage_statuses",
+        "alias_candidates_are_runtime_active",
+        "source_rows_are_import_writes",
+        "false_positive_policy"
+      ],
+      "properties": {
+        "inclusion": {
+          "const": "resolved_both_store_accepted_global_ean13_only"
+        },
+        "excluded_coverage_statuses": {
+          "type": "array",
+          "prefixItems": [
+            {
+              "const": "partial"
+            },
+            {
+              "const": "conflict"
+            },
+            {
+              "const": "missing"
+            },
+            {
+              "const": "pending"
+            }
+          ],
+          "minItems": 4,
+          "maxItems": 4
+        },
+        "alias_candidates_are_runtime_active": {
+          "const": false
+        },
+        "source_rows_are_import_writes": {
+          "const": false
+        },
+        "false_positive_policy": {
+          "const": "exclude_uncertain_products_even_when_it_reduces_catalog_coverage"
+        }
+      }
+    },
+    "canonicalProduct": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "canonical_key",
+        "canonical_name",
+        "normalized_name",
+        "category",
+        "brand",
+        "manufacturer_name",
+        "quantity_value",
+        "quantity_unit",
+        "pack_count",
+        "evidence_field_treatment",
+        "shared_global_barcode",
+        "source_row_refs",
+        "seed_readiness"
+      ],
+      "properties": {
+        "canonical_key": {
+          "$ref": "#/$defs/canonicalKey"
+        },
+        "canonical_name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "normalized_name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "category": {
+          "type": "string",
+          "minLength": 1
+        },
+        "brand": {
+          "type": "string",
+          "minLength": 1
+        },
+        "manufacturer_name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "quantity_value": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "quantity_unit": {
+          "type": "string",
+          "minLength": 1
+        },
+        "pack_count": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "evidence_field_treatment": {
+          "const": "copied_evidence_only_not_db_mapping"
+        },
+        "shared_global_barcode": {
+          "type": "string",
+          "pattern": "^[0-9]{13}$"
+        },
+        "source_row_refs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "seed_readiness": {
+          "const": "fixture_only_not_import_ready"
+        }
+      }
+    },
+    "sourceProductRow": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "canonical_key",
+        "store_ref",
+        "chain_key",
+        "source_candidate_id",
+        "source_row_ref",
+        "source_item_code",
+        "barcode_kind",
+        "source_item_name",
+        "normalized_source_item_name",
+        "brand",
+        "manufacturer_name",
+        "quantity_value",
+        "quantity_unit",
+        "pack_count",
+        "price_update_date",
+        "identity_field_status",
+        "identity_evidence_notes",
+        "candidate_rank",
+        "row_readiness"
+      ],
+      "properties": {
+        "canonical_key": {
+          "$ref": "#/$defs/canonicalKey"
+        },
+        "store_ref": {
+          "$ref": "#/$defs/storeRef"
+        },
+        "chain_key": {
+          "$ref": "#/$defs/chainKey"
+        },
+        "source_candidate_id": {
+          "const": "source_official_price_portals"
+        },
+        "source_row_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_item_code": {
+          "type": "string",
+          "pattern": "^[0-9]{13}$"
+        },
+        "barcode_kind": {
+          "const": "global_ean13"
+        },
+        "source_item_name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "normalized_source_item_name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "brand": {
+          "type": "string",
+          "minLength": 1
+        },
+        "manufacturer_name": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "quantity_value": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "quantity_unit": {
+          "type": "string",
+          "minLength": 1
+        },
+        "pack_count": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "price_update_date": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "identity_field_status": {
+          "const": "accepted"
+        },
+        "identity_evidence_notes": {
+          "type": "string",
+          "minLength": 1
+        },
+        "candidate_rank": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "row_readiness": {
+          "const": "fixture_only_not_import_ready"
+        }
+      }
+    },
+    "barcodeAliasCandidate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "canonical_key",
+        "alias_type",
+        "alias_creation_method",
+        "normalized_alias",
+        "barcode_kind",
+        "supporting_store_refs",
+        "runtime_active",
+        "activation_blockers"
+      ],
+      "properties": {
+        "canonical_key": {
+          "$ref": "#/$defs/canonicalKey"
+        },
+        "alias_type": {
+          "const": "barcode"
+        },
+        "alias_creation_method": {
+          "const": "barcode_global"
+        },
+        "normalized_alias": {
+          "type": "string",
+          "pattern": "^[0-9]{13}$"
+        },
+        "barcode_kind": {
+          "const": "global_ean13"
+        },
+        "supporting_store_refs": {
+          "type": "array",
+          "prefixItems": [
+            {
+              "const": "store_shufersal_express_ramat_gan_haraa_152"
+            },
+            {
+              "const": "store_rami_levy_ramat_hahayal_dvora_127"
+            }
+          ],
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "runtime_active": {
+          "const": false
+        },
+        "activation_blockers": {
+          "type": "array",
+          "prefixItems": [
+            {
+              "const": "db_seed_not_implemented"
+            },
+            {
+              "const": "alias_review_not_promoted"
+            },
+            {
+              "const": "gold_set_review_pending"
+            },
+            {
+              "const": "receipt_inputs_missing"
+            },
+            {
+              "const": "evaluator_live_proof_pending"
+            }
+          ],
+          "minItems": 5,
+          "maxItems": 5
+        }
+      }
+    },
+    "blockedSeedCandidatesSummary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reviewed_canonical_product_count",
+        "seed_fixture_product_count",
+        "excluded_product_count",
+        "excluded_by_coverage_status",
+        "excluded_policy"
+      ],
+      "properties": {
+        "reviewed_canonical_product_count": {
+          "const": 24
+        },
+        "seed_fixture_product_count": {
+          "const": 8
+        },
+        "excluded_product_count": {
+          "const": 16
+        },
+        "excluded_by_coverage_status": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "partial",
+            "conflict",
+            "missing",
+            "pending"
+          ],
+          "properties": {
+            "partial": {
+              "const": 6
+            },
+            "conflict": {
+              "const": 5
+            },
+            "missing": {
+              "const": 5
+            },
+            "pending": {
+              "const": 0
+            }
+          }
+        },
+        "excluded_policy": {
+          "const": "partial_conflict_missing_or_pending_products_are_not_seed_ready"
+        }
+      }
+    },
+    "validationSummary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "canonical_product_count",
+        "source_product_row_count",
+        "barcode_alias_candidate_count",
+        "resolved_source_coverage_count",
+        "partial_source_coverage_excluded_count",
+        "conflict_source_coverage_excluded_count",
+        "missing_source_coverage_excluded_count",
+        "db_seed_ready_count",
+        "alias_activation_ready_count",
+        "runtime_matching_ready_count",
+        "evaluator_ready_count",
+        "live_proof_ready_count"
+      ],
+      "properties": {
+        "canonical_product_count": {
+          "const": 8
+        },
+        "source_product_row_count": {
+          "const": 16
+        },
+        "barcode_alias_candidate_count": {
+          "const": 8
+        },
+        "resolved_source_coverage_count": {
+          "const": 8
+        },
+        "partial_source_coverage_excluded_count": {
+          "const": 6
+        },
+        "conflict_source_coverage_excluded_count": {
+          "const": 5
+        },
+        "missing_source_coverage_excluded_count": {
+          "const": 5
+        },
+        "db_seed_ready_count": {
+          "const": 0
+        },
+        "alias_activation_ready_count": {
+          "const": 0
+        },
+        "runtime_matching_ready_count": {
+          "const": 0
+        },
+        "evaluator_ready_count": {
+          "const": 0
+        },
+        "live_proof_ready_count": {
+          "const": 0
+        }
+      }
+    }
+  }
+}
