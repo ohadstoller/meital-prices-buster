@@ -22,6 +22,36 @@ interface SmokeReport {
       file_ordinals: number[];
     }>;
   };
+  preprocessing_readiness: {
+    schema_version: "1.0";
+    analysis_attempted: true;
+    image_header_profile_count: number;
+    supported_header_count: number;
+    unsupported_header_count: number;
+    small_file_count: number;
+    large_file_count: number;
+    byte_size_bucket_counts: {
+      small_under_100kb: number;
+      medium_100kb_to_under_2mb: number;
+      large_2mb_or_more: number;
+    };
+    preprocessing_candidate_profiles: Array<{
+      profile_ordinal: number;
+      profile:
+        | "jpeg_binary"
+        | "png_binary"
+        | "webp_binary"
+        | "heic_binary"
+        | "unsupported_or_unknown_binary";
+      image_count: number;
+    }>;
+    recommended_next_local_action:
+      | "add_local_receipt_images_before_preprocessing_smoke"
+      | "review_local_image_formats_before_preprocessing_smoke"
+      | "install_tesseract_before_local_ocr_readiness"
+      | "install_hebrew_traineddata_before_ocr"
+      | "ready_for_non_text_preprocessing_smoke";
+  };
   ocr_prerequisites: {
     tesseract_available: boolean;
     tesseract_version: string | null;
@@ -96,6 +126,28 @@ describe("local receipt OCR smoke readiness harness", () => {
           file_ordinals: [1, 2],
         },
       ]);
+      expect(report.preprocessing_readiness).toEqual({
+        schema_version: "1.0",
+        analysis_attempted: true,
+        image_header_profile_count: 1,
+        supported_header_count: 0,
+        unsupported_header_count: 3,
+        small_file_count: 3,
+        large_file_count: 0,
+        byte_size_bucket_counts: {
+          small_under_100kb: 3,
+          medium_100kb_to_under_2mb: 0,
+          large_2mb_or_more: 0,
+        },
+        preprocessing_candidate_profiles: [
+          {
+            profile_ordinal: 1,
+            profile: "unsupported_or_unknown_binary",
+            image_count: 3,
+          },
+        ],
+        recommended_next_local_action: "review_local_image_formats_before_preprocessing_smoke",
+      });
       expect(Object.values(report.evidence_boundaries)).toEqual([
         false,
         false,
@@ -112,6 +164,48 @@ describe("local receipt OCR smoke readiness harness", () => {
       expect(output).not.toContain("raw_text");
       expect(output).not.toContain("raw_path");
       expect(output).not.toContain("image_path");
+    } finally {
+      fixture.cleanup();
+    }
+  });
+
+  it("keeps preprocessing readiness aggregate-only and non-identifying", () => {
+    const fixture = createFixtureCorpus();
+
+    try {
+      const { report } = runSmoke(fixture.receiptsDir);
+      const preprocessingText = JSON.stringify(report.preprocessing_readiness);
+      const forbiddenFragments = [
+        "hash",
+        "exact",
+        "path",
+        "filename",
+        "basename",
+        "header_bytes",
+        "exif",
+        "dimension",
+        "width",
+        "height",
+        "crop",
+        "rotation",
+        "ocr_text",
+        "raw_text",
+        "provider",
+        "benchmark_ready",
+        "api_ready",
+        "mvp_ready",
+      ];
+
+      for (const forbidden of forbiddenFragments) {
+        expect(preprocessingText).not.toContain(forbidden);
+      }
+      expect(report.preprocessing_readiness.preprocessing_candidate_profiles).toEqual([
+        {
+          profile_ordinal: 1,
+          profile: "unsupported_or_unknown_binary",
+          image_count: 3,
+        },
+      ]);
     } finally {
       fixture.cleanup();
     }

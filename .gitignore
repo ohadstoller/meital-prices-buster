@@ -22,6 +22,9 @@ meital-raz-petel/
 # Loose PDF specs in the repo root (designs live in docs/)
 /*.pdf
 
+# Local receipt images for OCR smoke tests — never commit raw receipts
+/receipts/
+
 # Environment files — never commit secrets
 .env
 .env.*
