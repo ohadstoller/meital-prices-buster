@@ -1,0 +1,182 @@
+import { spawnSync, type SpawnSyncReturns } from "node:child_process";
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import path from "node:path";
+import { describe, expect, it } from "vitest";
+
+import type { StaticBackendMvpReadinessReport } from "../types";
+
+const repoRoot = path.join(process.cwd(), "..");
+const receiptFixturePath = path.join(
+  repoRoot,
+  "docs/data/mvp-receipt-line-surrogate-fixtures.json",
+);
+const receiptFixture = JSON.parse(readFileSync(receiptFixturePath, "utf8")) as Record<
+  string,
+  unknown
+>;
+
+function runCli(
+  args: string[] = [],
+  envOverrides: Record<string, string | undefined> = {},
+): SpawnSyncReturns<string> {
+  const env = { ...process.env, ...envOverrides };
+
+  for (const [key, value] of Object.entries(envOverrides)) {
+    if (value === undefined) {
+      delete env[key];
+    }
+  }
+
+  return spawnSync(
+    path.join(process.cwd(), "node_modules/.bin/tsx"),
+    ["scripts/backend-readiness/static-mvp-readiness-report.ts", ...args],
+    {
+      cwd: process.cwd(),
+      encoding: "utf8",
+      env,
+    },
+  );
+}
+
+function parseReport(stdout: string): StaticBackendMvpReadinessReport {
+  return JSON.parse(stdout) as StaticBackendMvpReadinessReport;
+}
+
+function cloneReceiptFixture(): Record<string, unknown> {
+  return JSON.parse(JSON.stringify(receiptFixture)) as Record<string, unknown>;
+}
+
+function withTempJson<T>(
+  fileName: string,
+  value: unknown,
+  callback: (filePath: string) => T,
+): T {
+  const tempDir = mkdtempSync(path.join(tmpdir(), "static-mvp-readiness-cli-"));
+  const filePath = path.join(tempDir, fileName);
+
+  try {
+    writeFileSync(filePath, JSON.stringify(value), "utf8");
+
+    return callback(filePath);
+  } finally {
+    rmSync(tempDir, { recursive: true, force: true });
+  }
+}
+
+describe("static backend MVP readiness report CLI", () => {
+  it("emits the current blocked-valid report as JSON with exit zero", () => {
+    const result = runCli();
+
+    expect(result.status).toBe(0);
+    expect(result.stderr).toBe("");
+
+    const report = parseReport(result.stdout);
+
+    expect(report).toMatchObject({
+      status: "blocked_static_backend_mvp_readiness",
+      aggregateCounts: {
+        canonicalProducts: 8,
+        sourceProductRows: 16,
+        inactiveBarcodeAliasCandidates: 8,
+        goldSetCases: 52,
+        receiptFixtureReceipts: 5,
+        receiptFixtureLines: 16,
+      },
+      exitPolicy: {
+        expectedCurrentState: "blocked_valid_static_backend_mvp_readiness",
+        exitCode: 0,
+        failureReasons: [],
+      },
+    });
+  }, 10_000);
+
+  it("is deterministic and does not require database environment variables", () => {
+    const env = {
+      DATABASE_URL: undefined,
+      TEST_DATABASE_URL: undefined,
+    };
+    const first = runCli([], env);
+    const second = runCli([], env);
+
+    expect(first.status).toBe(0);
+    expect(second.status).toBe(0);
+    expect(first.stderr).toBe("");
+    expect(second.stderr).toBe("");
+    expect(first.stdout).toBe(second.stdout);
+    expect(parseReport(first.stdout)).toEqual(parseReport(second.stdout));
+  }, 10_000);
+
+  it("supports receipt-line fixture override and emits semantic invalid JSON with exit one", () => {
+    const fixture = cloneReceiptFixture();
+    fixture.official_receipt_input_update_allowed = true;
+
+    withTempJson("promoted-receipt-fixture.json", fixture, (receiptLineFixturesPath) => {
+      const result = runCli(["--receipt-line-fixtures", receiptLineFixturesPath]);
+
+      expect(result.status).toBe(1);
+      expect(result.stderr).toBe("");
+
+      const report = parseReport(result.stdout);
+
+      expect(report.status).toBe("invalid_static_backend_mvp_readiness");
+      expect(report.exitPolicy.exitCode).toBe(1);
+      expect(report.invalidReasons).toContain(
+        "receipt_line_fixture_artifact:top_level_gate_must_be_false:official_receipt_input_update_allowed",
+      );
+    });
+  }, 10_000);
+
+  it("supports exact source and gold override flags", () => {
+    const result = runCli([
+      "--fixture",
+      path.join(repoRoot, "docs/data/mvp-canonical-seed-fixture.json"),
+      "--mapping-contract",
+      path.join(repoRoot, "docs/data/mvp-canonical-seed-import-mapping-contract.json"),
+      "--gold-set",
+      path.join(repoRoot, "docs/data/mvp-gold-set.json"),
+      "--receipt-line-fixtures",
+      receiptFixturePath,
+      "--format",
+      "json",
+    ]);
+
+    expect(result.status).toBe(0);
+    expect(result.stderr).toBe("");
+    expect(parseReport(result.stdout).status).toBe("blocked_static_backend_mvp_readiness");
+  }, 10_000);
+
+  it("uses stderr-only exit one for argument and bootstrap failures", () => {
+    const unsupported = runCli(["--unknown"]);
+    const missingValue = runCli(["--receipt-line-fixtures"]);
+    const missingFile = runCli(["--receipt-line-fixtures", "/tmp/not-a-real-receipt-fixture.json"]);
+
+    expect(unsupported.status).toBe(1);
+    expect(unsupported.stdout).toBe("");
+    expect(unsupported.stderr).toContain("Unsupported argument: --unknown");
+
+    expect(missingValue.status).toBe(1);
+    expect(missingValue.stdout).toBe("");
+    expect(missingValue.stderr).toContain("Missing value for --receipt-line-fixtures");
+
+    expect(missingFile.status).toBe(1);
+    expect(missingFile.stdout).toBe("");
+    expect(missingFile.stderr).toContain("ENOENT");
+  }, 10_000);
+
+  it("uses stderr-only exit one for malformed receipt fixture JSON", () => {
+    const tempDir = mkdtempSync(path.join(tmpdir(), "static-mvp-readiness-cli-bad-json-"));
+    const filePath = path.join(tempDir, "bad.json");
+
+    try {
+      writeFileSync(filePath, "{", "utf8");
+      const result = runCli(["--receipt-line-fixtures", filePath]);
+
+      expect(result.status).toBe(1);
+      expect(result.stdout).toBe("");
+      expect(result.stderr).toContain("Invalid receipt-line fixture JSON");
+    } finally {
+      rmSync(tempDir, { recursive: true, force: true });
+    }
+  }, 10_000);
+});

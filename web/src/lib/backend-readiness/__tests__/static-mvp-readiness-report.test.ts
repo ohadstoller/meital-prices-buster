@@ -1,0 +1,301 @@
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import path from "node:path";
+import { describe, expect, it } from "vitest";
+
+import {
+  buildStaticSourceOfTruthIndex,
+  evaluateGoldSetStaticCoverage,
+  evaluateStaticSourceOfTruthReadiness,
+} from "../../product-identity";
+import { loadGoldSetArtifact } from "../../product-identity/gold-set-artifact-node";
+import { loadStaticSourceOfTruthArtifacts } from "../../product-identity/source-of-truth-artifact-node";
+import {
+  buildStaticBackendMvpReadinessReport,
+  buildStaticBackendMvpReadinessReportFromComponents,
+} from "../static-mvp-readiness-report";
+import { loadReceiptLineFixtureArtifact } from "../receipt-line-fixture-loader";
+
+const repoRoot = path.join(process.cwd(), "..");
+const receiptFixturePath = path.join(
+  repoRoot,
+  "docs/data/mvp-receipt-line-surrogate-fixtures.json",
+);
+const moduleRoot = path.join(repoRoot, "web/src/lib/backend-readiness");
+const scriptPath = path.join(
+  repoRoot,
+  "web/scripts/backend-readiness/static-mvp-readiness-report.ts",
+);
+const receiptFixture = JSON.parse(readFileSync(receiptFixturePath, "utf8")) as Record<
+  string,
+  unknown
+>;
+
+function withTempJson<T>(
+  fileName: string,
+  value: unknown,
+  callback: (filePath: string) => T,
+): T {
+  const tempDir = mkdtempSync(path.join(tmpdir(), "static-mvp-readiness-"));
+  const filePath = path.join(tempDir, fileName);
+
+  try {
+    writeFileSync(filePath, JSON.stringify(value), "utf8");
+
+    return callback(filePath);
+  } finally {
+    rmSync(tempDir, { recursive: true, force: true });
+  }
+}
+
+function cloneReceiptFixture(): Record<string, unknown> {
+  return JSON.parse(JSON.stringify(receiptFixture)) as Record<string, unknown>;
+}
+
+function currentComponents() {
+  const sourceArtifacts = loadStaticSourceOfTruthArtifacts();
+  const sourceIndex = buildStaticSourceOfTruthIndex(sourceArtifacts);
+  const goldSet = loadGoldSetArtifact();
+
+  return {
+    sourceOfTruth: evaluateStaticSourceOfTruthReadiness(sourceIndex),
+    goldSetStaticCoverage: evaluateGoldSetStaticCoverage(goldSet, sourceIndex),
+    receiptLineFixtures: loadReceiptLineFixtureArtifact(),
+  };
+}
+
+describe("static backend MVP readiness report", () => {
+  it("aggregates the current artifacts as blocked-valid with all readiness flags false", () => {
+    const report = buildStaticBackendMvpReadinessReport();
+
+    expect(report).toMatchObject({
+      status: "blocked_static_backend_mvp_readiness",
+      aggregateReadiness: {
+        maySeedDb: false,
+        mayRunImportScript: false,
+        mayActivateAliases: false,
+        mayMatchRuntime: false,
+        mayEvaluateRuntime: false,
+        mayUseReceiptFixturesForMatching: false,
+        mayUseReceiptFixturesForOcrBenchmark: false,
+        mayUpdateSourceResolution: false,
+        mayPromoteLiveProof: false,
+      },
+      aggregateCounts: {
+        canonicalProducts: 8,
+        sourceProductRows: 16,
+        inactiveBarcodeAliasCandidates: 8,
+        goldSetCases: 52,
+        goldSetPositiveAndBarcodeCases: 38,
+        goldSetCoveredStaticPositives: 11,
+        receiptFixtureReceipts: 5,
+        receiptFixtureLines: 16,
+        receiptFixtureLineReceipts: 3,
+        receiptFixtureTotalOnlyReceipts: 2,
+        receiptFixtureArithmeticPasses: 3,
+        receiptFixtureArithmeticFailures: 0,
+      },
+      invalidReasons: [],
+      exitPolicy: {
+        expectedCurrentState: "blocked_valid_static_backend_mvp_readiness",
+        exitCode: 0,
+        failureReasons: [],
+      },
+    });
+    expect(report.components.sourceOfTruth.status).toBe("blocked_static_fixture_scaffold");
+    expect(report.components.goldSetStaticCoverage.status).toBe(
+      "blocked_static_gold_set_coverage",
+    );
+    expect(report.components.receiptLineFixtures).toMatchObject({
+      status: "blocked_receipt_intake_fixture_only",
+      artifact: {
+        artifactVersion: "1.0",
+        status: "test_only_not_evidence",
+        fixtureKind: "derived_test_fixture_only",
+        sourceResolutionReceiptInputsRemainMissing: true,
+      },
+      artifactValidation: {
+        fixtureReceiptCount: 5,
+        lineFixtureReceiptCount: 3,
+        totalOnlyFixtureReceiptCount: 2,
+        totalLineCount: 16,
+        summaryMatchesRows: true,
+        receiptLineCountsMatchRows: true,
+        nonEvidenceGatesValid: true,
+      },
+    });
+    expect(report.blockers).toEqual(
+      expect.arrayContaining([
+        "accepted_receipt_inputs_missing",
+        "gold_set_human_review_pending",
+        "alias_promotion_import_blocked",
+        "runtime_matcher_not_implemented",
+        "live_proof_blocked",
+        "static_report_only_not_evaluator_ready",
+      ]),
+    );
+  });
+
+  it("returns invalid JSON report shape for receipt artifact top-level evidence drift", () => {
+    const fixture = cloneReceiptFixture();
+    fixture.accepted_receipt_evidence = true;
+
+    withTempJson("receipt-fixture-drift.json", fixture, (receiptLineFixturesPath) => {
+      const report = buildStaticBackendMvpReadinessReport({ receiptLineFixturesPath });
+
+      expect(report.status).toBe("invalid_static_backend_mvp_readiness");
+      expect(report.exitPolicy.exitCode).toBe(1);
+      expect(report.components.receiptLineFixtures.status).toBe(
+        "invalid_receipt_line_fixture_artifact",
+      );
+      expect(report.invalidReasons).toContain(
+        "receipt_line_fixture_artifact:top_level_gate_must_be_false:accepted_receipt_evidence",
+      );
+      expect(report.components.receiptLineFixtures.totals.receiptCount).toBe(0);
+      expect(report.aggregateReadiness.mayUseReceiptFixturesForMatching).toBe(false);
+    });
+  });
+
+  it("invalidates receipt artifact forbidden-use, summary, and line-count drift", () => {
+    const driftCases: Array<{
+      expectedFailure: string;
+      label: string;
+      mutate: (fixture: Record<string, unknown>) => void;
+    }> = [
+      {
+        label: "missing live proof forbidden use",
+        expectedFailure: "receipt_line_fixture_artifact:missing_forbidden_use:live_proof",
+        mutate: (fixture) => {
+          fixture.forbidden_uses = (fixture.forbidden_uses as string[]).filter(
+            (forbiddenUse) => forbiddenUse !== "live_proof",
+          );
+        },
+      },
+      {
+        label: "summary total line count drift",
+        expectedFailure:
+          "receipt_line_fixture_artifact:validation_summary.total_line_count_mismatch",
+        mutate: (fixture) => {
+          const summary = fixture.validation_summary as Record<string, unknown>;
+          summary.total_line_count = 99;
+        },
+      },
+      {
+        label: "receipt line count drift",
+        expectedFailure:
+          "receipt_line_fixture_artifact:receipt_line_count_mismatch:line_fixture_shufersal_uploaded_20260610_01",
+        mutate: (fixture) => {
+          const receipts = fixture.fixture_receipts as Array<Record<string, unknown>>;
+          receipts[0].line_count = 99;
+        },
+      },
+      {
+        label: "source resolution receipt inputs promoted",
+        expectedFailure:
+          "receipt_line_fixture_artifact:source_resolution_receipt_inputs_must_remain_missing",
+        mutate: (fixture) => {
+          const summary = fixture.validation_summary as Record<string, unknown>;
+          summary.source_resolution_receipt_inputs_remain_missing = false;
+        },
+      },
+      {
+        label: "missing receipt lines array",
+        expectedFailure:
+          "receipt_line_fixture_artifact:receipt_lines_must_be_array:line_fixture_shufersal_uploaded_20260610_02",
+        mutate: (fixture) => {
+          const receipts = fixture.fixture_receipts as Array<Record<string, unknown>>;
+          delete receipts[1].lines;
+        },
+      },
+    ];
+
+    for (const { expectedFailure, label, mutate } of driftCases) {
+      const fixture = cloneReceiptFixture();
+      mutate(fixture);
+
+      withTempJson(`${label.replaceAll(" ", "-")}.json`, fixture, (receiptLineFixturesPath) => {
+        const report = buildStaticBackendMvpReadinessReport({ receiptLineFixturesPath });
+
+        expect(report.status).toBe("invalid_static_backend_mvp_readiness");
+        expect(report.exitPolicy.failureReasons).toContain(expectedFailure);
+      });
+    }
+  });
+
+  it("keeps semantic invalid source and gold components as JSON invalid reports", () => {
+    const components = currentComponents();
+    const report = buildStaticBackendMvpReadinessReportFromComponents({
+      ...components,
+      sourceOfTruth: {
+        ...components.sourceOfTruth,
+        status: "invalid_fixture",
+        integrityFailures: ["synthetic integrity drift"],
+      },
+      goldSetStaticCoverage: {
+        ...components.goldSetStaticCoverage,
+        status: "invalid_static_gold_set_coverage",
+        totals: {
+          ...components.goldSetStaticCoverage.totals,
+          invalidGoldCaseContracts: 1,
+        },
+      },
+    });
+
+    expect(report.status).toBe("invalid_static_backend_mvp_readiness");
+    expect(report.exitPolicy.exitCode).toBe(1);
+    expect(report.invalidReasons).toEqual(
+      expect.arrayContaining([
+        "source_of_truth_status:invalid_fixture",
+        "source_of_truth_integrity:synthetic integrity drift",
+        "gold_set_static_coverage_invalid",
+        "gold_set_invalid_case_contracts_present",
+      ]),
+    );
+    expect(report.aggregateReadiness.mayPromoteLiveProof).toBe(false);
+  });
+
+  it("does not import DB, OCR provider, API, frontend, mock, or matching implementation surfaces", () => {
+    const sourceText = [
+      "types.ts",
+      "receipt-line-fixture-loader.ts",
+      "static-mvp-readiness-report.ts",
+      "index.ts",
+    ]
+      .map((fileName) => readFileSync(path.join(moduleRoot, fileName), "utf8").toLowerCase())
+      .concat(readFileSync(scriptPath, "utf8").toLowerCase())
+      .join("\n");
+    const forbiddenFragments = [
+      "from \"pg\"",
+      "require(\"pg\")",
+      "database_url",
+      "scripts/db",
+      "web/db",
+      "db:migrate",
+      "db:verify",
+      "tesseract",
+      "azure",
+      "textract",
+      "sharp",
+      "exif",
+      "next/server",
+      "@/app",
+      "@/components",
+      "@/store",
+      "mockserviceworker",
+      "msw",
+      "fetch(",
+      "axios",
+      "hungarian",
+      "munkres",
+      "linear-sum-assignment",
+    ];
+
+    for (const forbidden of forbiddenFragments) {
+      expect(sourceText).not.toContain(forbidden);
+    }
+    expect(sourceText).toContain("mayrunimportscript");
+    expect(sourceText).toContain("mayusereceiptfixturesformatching");
+    expect(sourceText).toContain("mayusereceiptfixturesforocrbenchmark");
+    expect(sourceText).toContain("alias_promotion_import_blocked");
+  });
+});

@@ -1,0 +1,143 @@
+import type {
+  GoldSetStaticCoverageReport,
+  StaticSourceOfTruthReadinessReport,
+} from "../product-identity";
+import type {
+  ReceiptIntakeEvaluationReport,
+  ReceiptIntakeInput,
+} from "../receipt-intake";
+
+export type StaticBackendMvpReadinessStatus =
+  | "blocked_static_backend_mvp_readiness"
+  | "invalid_static_backend_mvp_readiness";
+
+export interface ReceiptLineFixtureArtifactsPaths {
+  receiptLineFixturesPath?: string;
+}
+
+export interface StaticBackendMvpReadinessArtifactPaths
+  extends ReceiptLineFixtureArtifactsPaths {
+  fixturePath?: string;
+  mappingContractPath?: string;
+  goldSetPath?: string;
+}
+
+export interface ReceiptLineFixtureLoadSuccess {
+  status: "loaded";
+  artifact: ReceiptLineFixtureArtifactSummary;
+  artifactValidation: ReceiptLineFixtureArtifactValidation;
+  blockedNextSteps: string[];
+  intakeReceipts: ReceiptIntakeInput[];
+  validationFailures: [];
+}
+
+export interface ReceiptLineFixtureLoadFailure {
+  status: "invalid";
+  artifact: ReceiptLineFixtureArtifactSummary;
+  artifactValidation: ReceiptLineFixtureArtifactValidation;
+  blockedNextSteps: string[];
+  intakeReceipts: [];
+  validationFailures: string[];
+}
+
+export type ReceiptLineFixtureLoadResult =
+  | ReceiptLineFixtureLoadSuccess
+  | ReceiptLineFixtureLoadFailure;
+
+export interface ReceiptLineFixtureArtifactSummary {
+  artifactVersion: "1.0" | string;
+  status: "test_only_not_evidence" | string;
+  fixtureKind: "derived_test_fixture_only" | string;
+  sourceResolutionReceiptInputsRemainMissing: boolean;
+}
+
+export interface ReceiptLineFixtureArtifactValidation {
+  fixtureReceiptCount: number;
+  lineFixtureReceiptCount: number;
+  totalOnlyFixtureReceiptCount: number;
+  totalLineCount: number;
+  summaryMatchesRows: boolean;
+  receiptLineCountsMatchRows: boolean;
+  nonEvidenceGatesValid: boolean;
+}
+
+export interface SourceOfTruthComponentSummary {
+  status: StaticSourceOfTruthReadinessReport["status"];
+  counts: StaticSourceOfTruthReadinessReport["counts"];
+  fixtureReadiness: StaticSourceOfTruthReadinessReport["fixtureReadiness"];
+  mappingReadiness: StaticSourceOfTruthReadinessReport["mappingReadiness"];
+  promotionGates: StaticSourceOfTruthReadinessReport["promotionGates"];
+  blockedReasons: string[];
+  integrityFailures: string[];
+  maySeedDb: false;
+  mayRunImportScript: false;
+  mayActivateAliases: false;
+  mayMatchRuntime: false;
+  mayEvaluate: false;
+  mayPromoteLiveProof: false;
+}
+
+export interface GoldSetStaticCoverageComponentSummary {
+  status: GoldSetStaticCoverageReport["status"];
+  totals: GoldSetStaticCoverageReport["totals"];
+  coverageBlockers: string[];
+  promotionGates: GoldSetStaticCoverageReport["promotionGates"];
+  mayEvaluateRuntime: false;
+  mayActivateAliases: false;
+  mayPromoteLiveProof: false;
+  mayAutoAccept: false;
+}
+
+export interface ReceiptLineFixturesComponentSummary {
+  artifact: ReceiptLineFixtureArtifactSummary;
+  totals: ReceiptIntakeEvaluationReport["totals"];
+  artifactValidation: ReceiptLineFixtureArtifactValidation;
+  blockedNextSteps: string[];
+  status: ReceiptIntakeEvaluationReport["status"] | "invalid_receipt_line_fixture_artifact";
+  mayUseForMatching: false;
+  mayUseForOcrBenchmark: false;
+  mayUseForEvaluator: false;
+  mayUseForLiveProof: false;
+  mayUpdateSourceResolution: false;
+}
+
+export interface StaticBackendMvpReadinessReport {
+  status: StaticBackendMvpReadinessStatus;
+  components: {
+    sourceOfTruth: SourceOfTruthComponentSummary;
+    goldSetStaticCoverage: GoldSetStaticCoverageComponentSummary;
+    receiptLineFixtures: ReceiptLineFixturesComponentSummary;
+  };
+  aggregateReadiness: {
+    maySeedDb: false;
+    mayRunImportScript: false;
+    mayActivateAliases: false;
+    mayMatchRuntime: false;
+    mayEvaluateRuntime: false;
+    mayUseReceiptFixturesForMatching: false;
+    mayUseReceiptFixturesForOcrBenchmark: false;
+    mayUpdateSourceResolution: false;
+    mayPromoteLiveProof: false;
+  };
+  aggregateCounts: {
+    canonicalProducts: number;
+    sourceProductRows: number;
+    inactiveBarcodeAliasCandidates: number;
+    goldSetCases: number;
+    goldSetPositiveAndBarcodeCases: number;
+    goldSetCoveredStaticPositives: number;
+    receiptFixtureReceipts: number;
+    receiptFixtureLines: number;
+    receiptFixtureLineReceipts: number;
+    receiptFixtureTotalOnlyReceipts: number;
+    receiptFixtureArithmeticPasses: number;
+    receiptFixtureArithmeticFailures: number;
+  };
+  blockers: string[];
+  invalidReasons: string[];
+  exitPolicy: {
+    expectedCurrentState: "blocked_valid_static_backend_mvp_readiness";
+    exitCode: 0 | 1;
+    failureReasons: string[];
+  };
+}
