@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
+    "identity:gold-set:coverage-report": "tsx scripts/product-identity/gold-set-coverage-report.ts",
     "identity:source-of-truth:report": "tsx scripts/product-identity/source-of-truth-report.ts",
     "start": "next start",
     "lint": "eslint",

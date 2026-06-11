@@ -3,6 +3,7 @@ export {
   classifyGoldSetExpectation,
   evaluateGoldSetReadiness,
 } from "./gold-set-evaluator";
+export { evaluateGoldSetStaticCoverage } from "./gold-set-static-coverage";
 export { normalizeProductName } from "./normalize-product-name";
 export {
   buildStaticSourceOfTruthIndex,
@@ -24,6 +25,11 @@ export type {
   GoldSetExpectedRuntimeMatchMethod,
   GoldSetExpectationKind,
 } from "./gold-set-evaluator";
+export type {
+  GoldSetStaticCaseCoverage,
+  GoldSetStaticCoverageReport,
+  GoldSetStaticCoverageStatus,
+} from "./gold-set-static-coverage";
 export type {
   StaticBarcodeAliasCandidate,
   StaticBarcodeAliasInspectionResult,
