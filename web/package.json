@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
+    "backend:receipt-input-contract-report": "tsx scripts/backend-readiness/receipt-input-contract-report.ts",
     "backend:static-mvp-readiness-report": "tsx scripts/backend-readiness/static-mvp-readiness-report.ts",
     "identity:gold-set:coverage-report": "tsx scripts/product-identity/gold-set-coverage-report.ts",
     "identity:gold-set:review-triage": "tsx scripts/product-identity/gold-set-review-triage-report.ts",

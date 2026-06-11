@@ -11,8 +11,20 @@ export type StaticBackendMvpReadinessStatus =
   | "blocked_static_backend_mvp_readiness"
   | "invalid_static_backend_mvp_readiness";
 
+export type ReceiptInputContractReadinessStatus =
+  | "blocked_receipt_input_contract_readiness"
+  | "invalid_receipt_input_contract_readiness";
+
 export interface ReceiptLineFixtureArtifactsPaths {
   receiptLineFixturesPath?: string;
+}
+
+export interface ReceiptInputContractArtifactPaths
+  extends ReceiptLineFixtureArtifactsPaths {
+  manifestPath?: string;
+  surrogatesPath?: string;
+  sourceResolutionEvidencePath?: string;
+  sourceResolutionSchemaPath?: string;
 }
 
 export interface StaticBackendMvpReadinessArtifactPaths
@@ -99,6 +111,117 @@ export interface ReceiptLineFixturesComponentSummary {
   mayUseForEvaluator: false;
   mayUseForLiveProof: false;
   mayUpdateSourceResolution: false;
+}
+
+export interface OfficialReceiptInputsComponentSummary {
+  artifactVersion: string;
+  status: string;
+  evidenceState: string;
+  placeholderCount: number;
+  missingInputCount: number;
+  acceptedInputCount: number;
+  matchingDemoEligibleCount: number;
+  ocrBenchmarkEligibleCount: number;
+  evaluatorReadyCount: number;
+  liveProofReadyCount: number;
+  sourceResolutionUpdateAllowed: boolean;
+  sourceResolutionSchemaUpdateAllowed: boolean;
+  receiptInputDataPresent: boolean;
+  agentInventionAllowed: boolean;
+  collectionBlockers: string[];
+  blockedNextSteps: string[];
+  validationFailures: string[];
+}
+
+export interface SurrogateQuarantineComponentSummary {
+  artifactVersion: string;
+  status: string;
+  surrogateCount: number;
+  lineLevelSurrogateCount: number;
+  totalOnlySurrogateCount: number;
+  evidenceEligibleCount: number;
+  matchingDemoEligibleCount: number;
+  ocrBenchmarkEligibleCount: number;
+  evaluatorReadyCount: number;
+  liveProofReadyCount: number;
+  sourceResolutionUpdateAllowed: boolean;
+  rawImageCommitted: boolean;
+  rawImagePathPersisted: boolean;
+  rawImageReferencesPersisted: boolean;
+  pathOrFilenamePersisted: boolean;
+  hashOrDimensionPersisted: boolean;
+  sourceResolutionReceiptInputsRemainMissing: boolean;
+  blockedNextSteps: string[];
+  validationFailures: string[];
+}
+
+export interface ReceiptLineFixtureDiagnosticsComponentSummary {
+  artifact: ReceiptLineFixtureArtifactSummary;
+  totals: ReceiptIntakeEvaluationReport["totals"];
+  artifactValidation: ReceiptLineFixtureArtifactValidation;
+  blockedNextSteps: string[];
+  status: ReceiptIntakeEvaluationReport["status"] | "invalid_receipt_line_fixture_artifact";
+  validationFailures: string[];
+  mayUseForMatching: false;
+  mayUseForOcrBenchmark: false;
+  mayUseForEvaluator: false;
+  mayUseForLiveProof: false;
+  mayUpdateSourceResolution: false;
+}
+
+export interface SourceResolutionReceiptStateComponentSummary {
+  artifactVersion: string;
+  scopeStatus: string;
+  receiptInputCount: number;
+  missingReceiptInputCount: number;
+  acceptedReceiptInputCount: number;
+  ocrBenchmarkEligibleCount: number;
+  receiptLineRefCount: number;
+  schemaHasReceiptInputDefinition: boolean;
+  schemaRequiredFields: string[];
+  schemaInputKindConst: unknown;
+  schemaImageStatusConst: unknown;
+  schemaOcrBenchmarkEligibleConst: unknown;
+  schemaReceiptLineRefsMaxItems: unknown;
+  validationFailures: string[];
+}
+
+export interface ReceiptInputContractReadinessReport {
+  status: ReceiptInputContractReadinessStatus;
+  components: {
+    officialReceiptInputs: OfficialReceiptInputsComponentSummary;
+    surrogateQuarantine: SurrogateQuarantineComponentSummary;
+    receiptLineFixtures: ReceiptLineFixtureDiagnosticsComponentSummary;
+    sourceResolutionReceiptState: SourceResolutionReceiptStateComponentSummary;
+  };
+  aggregateReadiness: {
+    mayAcceptReceipts: false;
+    mayUpdateSourceResolution: false;
+    mayRunOcr: false;
+    mayUseForRuntimeMatching: false;
+    mayUseForEvaluator: false;
+    mayPromoteLiveProof: false;
+  };
+  aggregateCounts: {
+    officialReceiptPlaceholders: number;
+    missingOfficialReceiptInputs: number;
+    surrogateReceipts: number;
+    surrogateLineLevelReceipts: number;
+    surrogateTotalOnlyReceipts: number;
+    lineFixtureReceipts: number;
+    lineFixtureLineReceipts: number;
+    lineFixtureTotalOnlyReceipts: number;
+    lineFixtureLines: number;
+    sourceResolutionReceiptInputs: number;
+    sourceResolutionMissingReceiptInputs: number;
+  };
+  blockers: string[];
+  invalidReasons: string[];
+  exitPolicy: {
+    expectedCurrentState: "blocked_valid_receipt_input_contract_readiness";
+    exitCode: 0 | 1;
+    failureReasons: string[];
+  };
 }
 
 export interface StaticBackendMvpReadinessReport {
