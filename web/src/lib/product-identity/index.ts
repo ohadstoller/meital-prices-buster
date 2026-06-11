@@ -4,6 +4,13 @@ export {
   evaluateGoldSetReadiness,
 } from "./gold-set-evaluator";
 export { normalizeProductName } from "./normalize-product-name";
+export {
+  buildStaticSourceOfTruthIndex,
+  evaluateStaticSourceOfTruthReadiness,
+  inspectInactiveBarcodeAliasCandidate,
+  lookupCanonicalProductByKey,
+  lookupSourceRow,
+} from "./source-of-truth-evaluator";
 export type {
   BarcodeEvidence,
   GoldSetArtifact,
@@ -17,6 +24,24 @@ export type {
   GoldSetExpectedRuntimeMatchMethod,
   GoldSetExpectationKind,
 } from "./gold-set-evaluator";
+export type {
+  StaticBarcodeAliasCandidate,
+  StaticBarcodeAliasInspectionResult,
+  StaticCanonicalLookupResult,
+  StaticCanonicalProduct,
+  StaticCanonicalSeedFixture,
+  StaticLookupMiss,
+  StaticLookupStatus,
+  StaticSourceOfTruthArtifacts,
+  StaticSourceOfTruthFixtureReadiness,
+  StaticSourceOfTruthIndex,
+  StaticSourceOfTruthMappingContract,
+  StaticSourceOfTruthMappingReadiness,
+  StaticSourceOfTruthReadinessReport,
+  StaticSourceProductRow,
+  StaticSourceRowLookupQuery,
+  StaticSourceRowLookupResult,
+} from "./source-of-truth-evaluator";
 export type {
   AliasCreationMethod,
   AliasType,
