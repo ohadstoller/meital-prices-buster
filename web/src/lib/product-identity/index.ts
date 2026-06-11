@@ -3,6 +3,7 @@ export {
   classifyGoldSetExpectation,
   evaluateGoldSetReadiness,
 } from "./gold-set-evaluator";
+export { buildGoldSetReviewTriagePacket } from "./gold-set-review-triage";
 export { evaluateGoldSetStaticCoverage } from "./gold-set-static-coverage";
 export { normalizeProductName } from "./normalize-product-name";
 export {
@@ -25,6 +26,14 @@ export type {
   GoldSetExpectedRuntimeMatchMethod,
   GoldSetExpectationKind,
 } from "./gold-set-evaluator";
+export type {
+  GoldSetReviewAction,
+  GoldSetReviewQueueId,
+  GoldSetReviewQueueItem,
+  GoldSetReviewQueues,
+  GoldSetReviewTriagePacket,
+  GoldSetReviewTriageStatus,
+} from "./gold-set-review-triage";
 export type {
   GoldSetStaticCaseCoverage,
   GoldSetStaticCoverageReport,

@@ -8,6 +8,7 @@
     "build": "next build",
     "backend:static-mvp-readiness-report": "tsx scripts/backend-readiness/static-mvp-readiness-report.ts",
     "identity:gold-set:coverage-report": "tsx scripts/product-identity/gold-set-coverage-report.ts",
+    "identity:gold-set:review-triage": "tsx scripts/product-identity/gold-set-review-triage-report.ts",
     "identity:source-of-truth:report": "tsx scripts/product-identity/source-of-truth-report.ts",
     "start": "next start",
     "lint": "eslint",
