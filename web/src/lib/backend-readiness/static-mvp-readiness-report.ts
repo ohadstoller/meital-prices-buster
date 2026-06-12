@@ -1,8 +1,10 @@
 import {
+  buildSeedImportDryRunReport,
   buildStaticSourceOfTruthIndex,
   evaluateGoldSetStaticCoverage,
   evaluateStaticSourceOfTruthReadiness,
   type GoldSetStaticCoverageReport,
+  type SeedImportDryRunReport,
   type StaticSourceOfTruthReadinessReport,
 } from "../product-identity";
 import { loadGoldSetArtifact } from "../product-identity/gold-set-artifact-node";
@@ -16,6 +18,7 @@ import type {
   GoldSetStaticCoverageComponentSummary,
   ReceiptLineFixtureLoadResult,
   ReceiptLineFixturesComponentSummary,
+  SeedImportDryRunComponentSummary,
   SourceOfTruthComponentSummary,
   StaticBackendMvpReadinessArtifactPaths,
   StaticBackendMvpReadinessReport,
@@ -37,10 +40,19 @@ const NORMALIZED_AGGREGATE_BLOCKERS = [
   "accepted_receipt_inputs_missing",
   "gold_set_human_review_pending",
   "alias_promotion_import_blocked",
+  "seed_import_dry_run_not_seed_payload",
+  "db_seed_not_implemented",
+  "import_script_not_implemented",
+  "store_prices_blocked",
   "runtime_matcher_not_implemented",
   "live_proof_blocked",
   "static_report_only_not_evaluator_ready",
 ] as const;
+
+const EXPECTED_SEED_IMPORT_DRY_RUN_ROLE =
+  "policy_resolution_artifact_not_seed_payload" as const;
+const EXPECTED_SEED_IMPORT_DRY_RUN_STATE =
+  "blocked_valid_seed_import_dry_run" as const;
 
 const ZERO_RECEIPT_TOTALS: ReceiptIntakeEvaluationReport["totals"] = {
   receiptCount: 0,
@@ -58,6 +70,7 @@ export interface StaticBackendMvpReadinessComponents {
   sourceOfTruth: StaticSourceOfTruthReadinessReport;
   goldSetStaticCoverage: GoldSetStaticCoverageReport;
   receiptLineFixtures: ReceiptLineFixtureLoadResult;
+  seedImportDryRun: SeedImportDryRunReport;
 }
 
 export function buildStaticBackendMvpReadinessReport(
@@ -69,6 +82,7 @@ export function buildStaticBackendMvpReadinessReport(
   });
   const sourceOfTruthIndex = buildStaticSourceOfTruthIndex(sourceArtifacts);
   const sourceOfTruth = evaluateStaticSourceOfTruthReadiness(sourceOfTruthIndex);
+  const seedImportDryRun = buildSeedImportDryRunReport(sourceArtifacts);
   const goldSet = loadGoldSetArtifact(paths.goldSetPath);
   const goldSetStaticCoverage = evaluateGoldSetStaticCoverage(
     goldSet,
@@ -82,6 +96,7 @@ export function buildStaticBackendMvpReadinessReport(
     sourceOfTruth,
     goldSetStaticCoverage,
     receiptLineFixtures,
+    seedImportDryRun,
   });
 }
 
@@ -95,11 +110,15 @@ export function buildStaticBackendMvpReadinessReportFromComponents(
   const receiptLineFixtures = summarizeReceiptLineFixtures(
     components.receiptLineFixtures,
   );
+  const seedImportDryRun = summarizeSeedImportDryRun(
+    components.seedImportDryRun,
+  );
   const invalidReasons = collectInvalidReasons({
     sourceOfTruth,
     goldSetStaticCoverage,
     receiptLineFixtures,
     receiptLoadResult: components.receiptLineFixtures,
+    seedImportDryRun,
   });
   const status =
     invalidReasons.length > 0
@@ -112,6 +131,7 @@ export function buildStaticBackendMvpReadinessReportFromComponents(
       sourceOfTruth,
       goldSetStaticCoverage,
       receiptLineFixtures,
+      seedImportDryRun,
     },
     aggregateReadiness: { ...BLOCKED_FLAGS },
     aggregateCounts: {
@@ -133,12 +153,22 @@ export function buildStaticBackendMvpReadinessReportFromComponents(
         receiptLineFixtures.totals.arithmeticPassCount,
       receiptFixtureArithmeticFailures:
         receiptLineFixtures.totals.arithmeticFailureCount,
+      seedImportDryRunChains: seedImportDryRun.targetCounts.chains,
+      seedImportDryRunStores: seedImportDryRun.targetCounts.stores,
+      seedImportDryRunCanonicalProducts:
+        seedImportDryRun.targetCounts.canonicalProducts,
+      seedImportDryRunSourceProducts:
+        seedImportDryRun.targetCounts.sourceProducts,
+      seedImportDryRunInactiveProductAliases:
+        seedImportDryRun.targetCounts.inactiveProductAliases,
+      seedImportDryRunStorePrices: seedImportDryRun.targetCounts.storePrices,
     },
     blockers: collectBlockers({
       sourceOfTruth,
       goldSetStaticCoverage,
       receiptLineFixtures,
       receiptLoadResult: components.receiptLineFixtures,
+      seedImportDryRun,
     }),
     invalidReasons,
     exitPolicy: {
@@ -218,11 +248,43 @@ function summarizeReceiptLineFixtures(
   };
 }
 
+function summarizeSeedImportDryRun(
+  report: SeedImportDryRunReport,
+): SeedImportDryRunComponentSummary {
+  return {
+    artifactKind: report.artifactKind,
+    artifactVersion: report.artifactVersion,
+    artifactRole: report.artifactRole,
+    status: report.status,
+    executable: report.executable,
+    mayConnectToDatabase: report.mayConnectToDatabase,
+    maySeedDb: report.maySeedDb,
+    mayRunImportScript: report.mayRunImportScript,
+    mayActivateAliases: report.mayActivateAliases,
+    mayWriteStorePrices: report.mayWriteStorePrices,
+    mayMatchRuntime: report.mayMatchRuntime,
+    mayEvaluate: report.mayEvaluate,
+    mayPromoteLiveProof: report.mayPromoteLiveProof,
+    sourceCounts: report.sourceCounts,
+    targetCounts: report.targetCounts,
+    readiness: report.readiness,
+    blockedTargets: report.blockedTargets,
+    blockedReasons: [...report.blockedReasons],
+    integrityFailures: [...report.integrityFailures],
+    exitPolicy: {
+      expectedCurrentState: report.exitPolicy.expectedCurrentState,
+      exitCode: report.exitPolicy.exitCode,
+      failureReasons: [...report.exitPolicy.failureReasons],
+    },
+  };
+}
+
 function collectInvalidReasons(input: {
   sourceOfTruth: SourceOfTruthComponentSummary;
   goldSetStaticCoverage: GoldSetStaticCoverageComponentSummary;
   receiptLineFixtures: ReceiptLineFixturesComponentSummary;
   receiptLoadResult: ReceiptLineFixtureLoadResult;
+  seedImportDryRun: SeedImportDryRunComponentSummary;
 }): string[] {
   const invalidReasons: string[] = [];
 
@@ -274,6 +336,55 @@ function collectInvalidReasons(input: {
     invalidReasons,
   );
 
+  if (input.seedImportDryRun.status !== "blocked_valid_dry_run") {
+    invalidReasons.push(
+      `seed_import_dry_run_status:${input.seedImportDryRun.status}`,
+    );
+  }
+  if (
+    input.seedImportDryRun.artifactRole !== EXPECTED_SEED_IMPORT_DRY_RUN_ROLE
+  ) {
+    invalidReasons.push(
+      `seed_import_dry_run_artifact_role:${input.seedImportDryRun.artifactRole}`,
+    );
+  }
+  if (input.seedImportDryRun.executable !== false) {
+    invalidReasons.push("seed_import_dry_run_executable_promoted");
+  }
+  invalidReasons.push(
+    ...input.seedImportDryRun.integrityFailures.map(
+      (failure) => `seed_import_dry_run_integrity:${failure}`,
+    ),
+  );
+  if (
+    input.seedImportDryRun.exitPolicy.expectedCurrentState !==
+    EXPECTED_SEED_IMPORT_DRY_RUN_STATE
+  ) {
+    invalidReasons.push(
+      `seed_import_dry_run_exit_policy_expected_state:${input.seedImportDryRun.exitPolicy.expectedCurrentState}`,
+    );
+  }
+  if (input.seedImportDryRun.exitPolicy.exitCode !== 0) {
+    invalidReasons.push(
+      `seed_import_dry_run_exit_policy_exit_code:${input.seedImportDryRun.exitPolicy.exitCode}`,
+    );
+  }
+  invalidReasons.push(
+    ...input.seedImportDryRun.exitPolicy.failureReasons.map(
+      (failure) => `seed_import_dry_run_exit_policy_failure:${failure}`,
+    ),
+  );
+  collectPromotedFlags(
+    input.seedImportDryRun,
+    "seedImportDryRun",
+    invalidReasons,
+  );
+  collectPromotedFlags(
+    input.seedImportDryRun.readiness,
+    "seedImportDryRun.readiness",
+    invalidReasons,
+  );
+
   return uniqueStrings(invalidReasons);
 }
 
@@ -282,6 +393,7 @@ function collectBlockers(input: {
   goldSetStaticCoverage: GoldSetStaticCoverageComponentSummary;
   receiptLineFixtures: ReceiptLineFixturesComponentSummary;
   receiptLoadResult: ReceiptLineFixtureLoadResult;
+  seedImportDryRun: SeedImportDryRunComponentSummary;
 }): string[] {
   return uniqueStrings([
     ...input.sourceOfTruth.blockedReasons.map((blocker) => `source_of_truth:${blocker}`),
@@ -293,6 +405,14 @@ function collectBlockers(input: {
     ),
     ...input.receiptLoadResult.validationFailures.map(
       (failure) => `receipt_line_fixture_artifact:${failure}`,
+    ),
+    ...input.seedImportDryRun.blockedReasons.map(
+      (blocker) => `seed_import_dry_run:${blocker}`,
+    ),
+    ...input.seedImportDryRun.blockedTargets.flatMap((target) =>
+      target.blockedReasons.map(
+        (blocker) => `seed_import_dry_run_target:${target.targetTable}:${blocker}`,
+      ),
     ),
     ...NORMALIZED_AGGREGATE_BLOCKERS,
   ]);

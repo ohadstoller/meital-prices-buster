@@ -21,6 +21,7 @@ export type {
   ReceiptLineFixtureLoadResult,
   ReceiptLineFixtureLoadSuccess,
   ReceiptLineFixturesComponentSummary,
+  SeedImportDryRunComponentSummary,
   SourceOfTruthComponentSummary,
   SourceResolutionReceiptStateComponentSummary,
   StaticBackendMvpReadinessArtifactPaths,

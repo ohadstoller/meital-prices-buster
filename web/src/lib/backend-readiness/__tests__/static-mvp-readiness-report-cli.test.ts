@@ -82,11 +82,30 @@ describe("static backend MVP readiness report CLI", () => {
         goldSetCases: 52,
         receiptFixtureReceipts: 5,
         receiptFixtureLines: 16,
+        seedImportDryRunChains: 2,
+        seedImportDryRunStores: 2,
+        seedImportDryRunCanonicalProducts: 9,
+        seedImportDryRunSourceProducts: 18,
+        seedImportDryRunInactiveProductAliases: 9,
+        seedImportDryRunStorePrices: 0,
       },
       exitPolicy: {
         expectedCurrentState: "blocked_valid_static_backend_mvp_readiness",
         exitCode: 0,
         failureReasons: [],
+      },
+    });
+    expect(report.components.seedImportDryRun).toMatchObject({
+      artifactRole: "policy_resolution_artifact_not_seed_payload",
+      status: "blocked_valid_dry_run",
+      executable: false,
+      targetCounts: {
+        chains: 2,
+        stores: 2,
+        canonicalProducts: 9,
+        sourceProducts: 18,
+        inactiveProductAliases: 9,
+        storePrices: 0,
       },
     });
   }, 10_000);

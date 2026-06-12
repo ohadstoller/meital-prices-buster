@@ -4,6 +4,7 @@ import path from "node:path";
 import { describe, expect, it } from "vitest";
 
 import {
+  buildSeedImportDryRunReport,
   buildStaticSourceOfTruthIndex,
   evaluateGoldSetStaticCoverage,
   evaluateStaticSourceOfTruthReadiness,
@@ -61,6 +62,7 @@ function currentComponents() {
     sourceOfTruth: evaluateStaticSourceOfTruthReadiness(sourceIndex),
     goldSetStaticCoverage: evaluateGoldSetStaticCoverage(goldSet, sourceIndex),
     receiptLineFixtures: loadReceiptLineFixtureArtifact(),
+    seedImportDryRun: buildSeedImportDryRunReport(sourceArtifacts),
   };
 }
 
@@ -94,10 +96,52 @@ describe("static backend MVP readiness report", () => {
         receiptFixtureTotalOnlyReceipts: 2,
         receiptFixtureArithmeticPasses: 3,
         receiptFixtureArithmeticFailures: 0,
+        seedImportDryRunChains: 2,
+        seedImportDryRunStores: 2,
+        seedImportDryRunCanonicalProducts: 9,
+        seedImportDryRunSourceProducts: 18,
+        seedImportDryRunInactiveProductAliases: 9,
+        seedImportDryRunStorePrices: 0,
       },
       invalidReasons: [],
       exitPolicy: {
         expectedCurrentState: "blocked_valid_static_backend_mvp_readiness",
+        exitCode: 0,
+        failureReasons: [],
+      },
+    });
+    expect(report.components.seedImportDryRun).toMatchObject({
+      artifactKind: "db_independent_seed_import_dry_run",
+      artifactVersion: "1.0",
+      artifactRole: "policy_resolution_artifact_not_seed_payload",
+      status: "blocked_valid_dry_run",
+      executable: false,
+      mayConnectToDatabase: false,
+      maySeedDb: false,
+      mayRunImportScript: false,
+      mayActivateAliases: false,
+      mayWriteStorePrices: false,
+      mayMatchRuntime: false,
+      mayEvaluate: false,
+      mayPromoteLiveProof: false,
+      targetCounts: {
+        chains: 2,
+        stores: 2,
+        canonicalProducts: 9,
+        sourceProducts: 18,
+        inactiveProductAliases: 9,
+        storePrices: 0,
+      },
+      readiness: {
+        readyForDbSeed: false,
+        readyForImportScript: false,
+        readyForAliasActivation: false,
+        readyForRuntimeMatching: false,
+        readyForEvaluator: false,
+        readyForLiveProof: false,
+      },
+      exitPolicy: {
+        expectedCurrentState: "blocked_valid_seed_import_dry_run",
         exitCode: 0,
         failureReasons: [],
       },
@@ -129,6 +173,10 @@ describe("static backend MVP readiness report", () => {
         "accepted_receipt_inputs_missing",
         "gold_set_human_review_pending",
         "alias_promotion_import_blocked",
+        "seed_import_dry_run_not_seed_payload",
+        "db_seed_not_implemented",
+        "import_script_not_implemented",
+        "store_prices_blocked",
         "runtime_matcher_not_implemented",
         "live_proof_blocked",
         "static_report_only_not_evaluator_ready",
@@ -254,6 +302,49 @@ describe("static backend MVP readiness report", () => {
     expect(report.aggregateReadiness.mayPromoteLiveProof).toBe(false);
   });
 
+  it("keeps semantic invalid dry-run component drift as an invalid JSON report", () => {
+    const components = currentComponents();
+    const report = buildStaticBackendMvpReadinessReportFromComponents({
+      ...components,
+      seedImportDryRun: {
+        ...components.seedImportDryRun,
+        artifactRole: "seed_payload" as typeof components.seedImportDryRun.artifactRole,
+        status: "invalid_fixture",
+        executable: true as false,
+        maySeedDb: true as false,
+        readiness: {
+          ...components.seedImportDryRun.readiness,
+          readyForDbSeed: true as false,
+        },
+        integrityFailures: ["synthetic dry-run integrity drift"],
+        exitPolicy: {
+          expectedCurrentState:
+            "unexpected_seed_state" as typeof components.seedImportDryRun.exitPolicy.expectedCurrentState,
+          exitCode: 1,
+          failureReasons: ["synthetic dry-run failure"],
+        },
+      },
+    });
+
+    expect(report.status).toBe("invalid_static_backend_mvp_readiness");
+    expect(report.exitPolicy.exitCode).toBe(1);
+    expect(report.invalidReasons).toEqual(
+      expect.arrayContaining([
+        "seed_import_dry_run_status:invalid_fixture",
+        "seed_import_dry_run_artifact_role:seed_payload",
+        "seed_import_dry_run_executable_promoted",
+        "seed_import_dry_run_integrity:synthetic dry-run integrity drift",
+        "seed_import_dry_run_exit_policy_expected_state:unexpected_seed_state",
+        "seed_import_dry_run_exit_policy_exit_code:1",
+        "seed_import_dry_run_exit_policy_failure:synthetic dry-run failure",
+        "promoted_flag:seedImportDryRun.executable",
+        "promoted_flag:seedImportDryRun.maySeedDb",
+        "promoted_flag:seedImportDryRun.readiness.readyForDbSeed",
+      ]),
+    );
+    expect(report.aggregateReadiness.mayRunImportScript).toBe(false);
+  });
+
   it("does not import DB, OCR provider, API, frontend, mock, or matching implementation surfaces", () => {
     const sourceText = [
       "types.ts",
@@ -262,6 +353,12 @@ describe("static backend MVP readiness report", () => {
       "index.ts",
     ]
       .map((fileName) => readFileSync(path.join(moduleRoot, fileName), "utf8").toLowerCase())
+      .concat(
+        readFileSync(
+          path.join(repoRoot, "web/src/lib/product-identity/seed-import-dry-run.ts"),
+          "utf8",
+        ).toLowerCase(),
+      )
       .concat(readFileSync(scriptPath, "utf8").toLowerCase())
       .join("\n");
     const forbiddenFragments = [

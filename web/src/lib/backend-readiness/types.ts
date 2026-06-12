@@ -1,5 +1,6 @@
 import type {
   GoldSetStaticCoverageReport,
+  SeedImportDryRunReport,
   StaticSourceOfTruthReadinessReport,
 } from "../product-identity";
 import type {
@@ -111,6 +112,29 @@ export interface ReceiptLineFixturesComponentSummary {
   mayUseForEvaluator: false;
   mayUseForLiveProof: false;
   mayUpdateSourceResolution: false;
+}
+
+export interface SeedImportDryRunComponentSummary {
+  artifactKind: SeedImportDryRunReport["artifactKind"];
+  artifactVersion: SeedImportDryRunReport["artifactVersion"];
+  artifactRole: SeedImportDryRunReport["artifactRole"];
+  status: SeedImportDryRunReport["status"];
+  executable: false;
+  mayConnectToDatabase: false;
+  maySeedDb: false;
+  mayRunImportScript: false;
+  mayActivateAliases: false;
+  mayWriteStorePrices: false;
+  mayMatchRuntime: false;
+  mayEvaluate: false;
+  mayPromoteLiveProof: false;
+  sourceCounts: SeedImportDryRunReport["sourceCounts"];
+  targetCounts: SeedImportDryRunReport["targetCounts"];
+  readiness: SeedImportDryRunReport["readiness"];
+  blockedTargets: SeedImportDryRunReport["blockedTargets"];
+  blockedReasons: string[];
+  integrityFailures: string[];
+  exitPolicy: SeedImportDryRunReport["exitPolicy"];
 }
 
 export interface OfficialReceiptInputsComponentSummary {
@@ -230,6 +254,7 @@ export interface StaticBackendMvpReadinessReport {
     sourceOfTruth: SourceOfTruthComponentSummary;
     goldSetStaticCoverage: GoldSetStaticCoverageComponentSummary;
     receiptLineFixtures: ReceiptLineFixturesComponentSummary;
+    seedImportDryRun: SeedImportDryRunComponentSummary;
   };
   aggregateReadiness: {
     maySeedDb: false;
@@ -255,6 +280,12 @@ export interface StaticBackendMvpReadinessReport {
     receiptFixtureTotalOnlyReceipts: number;
     receiptFixtureArithmeticPasses: number;
     receiptFixtureArithmeticFailures: number;
+    seedImportDryRunChains: number;
+    seedImportDryRunStores: number;
+    seedImportDryRunCanonicalProducts: number;
+    seedImportDryRunSourceProducts: number;
+    seedImportDryRunInactiveProductAliases: number;
+    seedImportDryRunStorePrices: number;
   };
   blockers: string[];
   invalidReasons: string[];
