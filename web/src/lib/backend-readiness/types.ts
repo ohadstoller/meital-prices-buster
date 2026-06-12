@@ -255,6 +255,7 @@ export interface StaticBackendMvpReadinessReport {
     goldSetStaticCoverage: GoldSetStaticCoverageComponentSummary;
     receiptLineFixtures: ReceiptLineFixturesComponentSummary;
     seedImportDryRun: SeedImportDryRunComponentSummary;
+    receiptInputContract: ReceiptInputContractReadinessReport;
   };
   aggregateReadiness: {
     maySeedDb: false;
@@ -286,6 +287,13 @@ export interface StaticBackendMvpReadinessReport {
     seedImportDryRunSourceProducts: number;
     seedImportDryRunInactiveProductAliases: number;
     seedImportDryRunStorePrices: number;
+    receiptInputOfficialPlaceholders: number;
+    receiptInputMissingOfficialInputs: number;
+    receiptInputSurrogateReceipts: number;
+    receiptInputSurrogateLineLevelReceipts: number;
+    receiptInputSurrogateTotalOnlyReceipts: number;
+    receiptInputSourceResolutionRows: number;
+    receiptInputSourceResolutionMissingRows: number;
   };
   blockers: string[];
   invalidReasons: string[];

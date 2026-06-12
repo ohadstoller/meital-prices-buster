@@ -15,6 +15,7 @@ import {
   buildStaticBackendMvpReadinessReport,
   buildStaticBackendMvpReadinessReportFromComponents,
 } from "../static-mvp-readiness-report";
+import { buildReceiptInputContractReadinessReport } from "../receipt-input-contract-report";
 import { loadReceiptLineFixtureArtifact } from "../receipt-line-fixture-loader";
 
 const repoRoot = path.join(process.cwd(), "..");
@@ -63,6 +64,7 @@ function currentComponents() {
     goldSetStaticCoverage: evaluateGoldSetStaticCoverage(goldSet, sourceIndex),
     receiptLineFixtures: loadReceiptLineFixtureArtifact(),
     seedImportDryRun: buildSeedImportDryRunReport(sourceArtifacts),
+    receiptInputContract: buildReceiptInputContractReadinessReport(),
   };
 }
 
@@ -102,10 +104,52 @@ describe("static backend MVP readiness report", () => {
         seedImportDryRunSourceProducts: 18,
         seedImportDryRunInactiveProductAliases: 9,
         seedImportDryRunStorePrices: 0,
+        receiptInputOfficialPlaceholders: 4,
+        receiptInputMissingOfficialInputs: 4,
+        receiptInputSurrogateReceipts: 5,
+        receiptInputSurrogateLineLevelReceipts: 1,
+        receiptInputSurrogateTotalOnlyReceipts: 4,
+        receiptInputSourceResolutionRows: 4,
+        receiptInputSourceResolutionMissingRows: 4,
       },
       invalidReasons: [],
       exitPolicy: {
         expectedCurrentState: "blocked_valid_static_backend_mvp_readiness",
+        exitCode: 0,
+        failureReasons: [],
+      },
+    });
+    expect(
+      Object.keys(report.aggregateCounts).filter((key) =>
+        key.startsWith("receiptInputLineFixture"),
+      ),
+    ).toEqual([]);
+    expect(report.components.receiptInputContract).toMatchObject({
+      status: "blocked_receipt_input_contract_readiness",
+      aggregateReadiness: {
+        mayAcceptReceipts: false,
+        mayUpdateSourceResolution: false,
+        mayRunOcr: false,
+        mayUseForRuntimeMatching: false,
+        mayUseForEvaluator: false,
+        mayPromoteLiveProof: false,
+      },
+      aggregateCounts: {
+        officialReceiptPlaceholders: 4,
+        missingOfficialReceiptInputs: 4,
+        surrogateReceipts: 5,
+        surrogateLineLevelReceipts: 1,
+        surrogateTotalOnlyReceipts: 4,
+        lineFixtureReceipts: 5,
+        lineFixtureLineReceipts: 3,
+        lineFixtureTotalOnlyReceipts: 2,
+        lineFixtureLines: 16,
+        sourceResolutionReceiptInputs: 4,
+        sourceResolutionMissingReceiptInputs: 4,
+      },
+      invalidReasons: [],
+      exitPolicy: {
+        expectedCurrentState: "blocked_valid_receipt_input_contract_readiness",
         exitCode: 0,
         failureReasons: [],
       },
@@ -177,6 +221,13 @@ describe("static backend MVP readiness report", () => {
         "db_seed_not_implemented",
         "import_script_not_implemented",
         "store_prices_blocked",
+        "receipt_input_contract:official_receipt_inputs_missing",
+        "receipt_input_contract:surrogate_receipts_quarantined",
+        "receipt_input_contract:receipt_line_fixtures_test_only",
+        "receipt_input_contract:source_resolution_receipt_inputs_missing",
+        "receipt_input_contract:ocr_benchmark_blocked",
+        "receipt_input_contract:runtime_matching_blocked",
+        "receipt_input_contract:evaluator_and_live_proof_blocked",
         "runtime_matcher_not_implemented",
         "live_proof_blocked",
         "static_report_only_not_evaluator_ready",
@@ -345,6 +396,45 @@ describe("static backend MVP readiness report", () => {
     expect(report.aggregateReadiness.mayRunImportScript).toBe(false);
   });
 
+  it("keeps semantic invalid receipt-input contract drift as an invalid JSON report", () => {
+    const components = currentComponents();
+    const report = buildStaticBackendMvpReadinessReportFromComponents({
+      ...components,
+      receiptInputContract: {
+        ...components.receiptInputContract,
+        status:
+          "invalid_receipt_input_contract_readiness" as typeof components.receiptInputContract.status,
+        aggregateReadiness: {
+          ...components.receiptInputContract.aggregateReadiness,
+          mayAcceptReceipts: true as false,
+          mayRunOcr: true as false,
+        },
+        invalidReasons: ["synthetic receipt-input drift"],
+        exitPolicy: {
+          expectedCurrentState:
+            "unexpected_receipt_state" as typeof components.receiptInputContract.exitPolicy.expectedCurrentState,
+          exitCode: 1,
+          failureReasons: ["synthetic receipt-input failure"],
+        },
+      },
+    });
+
+    expect(report.status).toBe("invalid_static_backend_mvp_readiness");
+    expect(report.exitPolicy.exitCode).toBe(1);
+    expect(report.invalidReasons).toEqual(
+      expect.arrayContaining([
+        "receipt_input_contract_status:invalid_receipt_input_contract_readiness",
+        "receipt_input_contract:synthetic receipt-input drift",
+        "receipt_input_contract_exit_policy_expected_state:unexpected_receipt_state",
+        "receipt_input_contract_exit_policy_exit_code:1",
+        "receipt_input_contract_exit_policy:synthetic receipt-input failure",
+        "promoted_flag:receiptInputContract.aggregateReadiness.mayAcceptReceipts",
+        "promoted_flag:receiptInputContract.aggregateReadiness.mayRunOcr",
+      ]),
+    );
+    expect(report.aggregateReadiness.mayUseReceiptFixturesForMatching).toBe(false);
+  });
+
   it("does not import DB, OCR provider, API, frontend, mock, or matching implementation surfaces", () => {
     const sourceText = [
       "types.ts",
@@ -356,6 +446,12 @@ describe("static backend MVP readiness report", () => {
       .concat(
         readFileSync(
           path.join(repoRoot, "web/src/lib/product-identity/seed-import-dry-run.ts"),
+          "utf8",
+        ).toLowerCase(),
+      )
+      .concat(
+        readFileSync(
+          path.join(repoRoot, "web/src/lib/backend-readiness/receipt-input-contract-report.ts"),
           "utf8",
         ).toLowerCase(),
       )

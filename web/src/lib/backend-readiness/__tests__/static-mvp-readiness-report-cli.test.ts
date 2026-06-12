@@ -88,6 +88,13 @@ describe("static backend MVP readiness report CLI", () => {
         seedImportDryRunSourceProducts: 18,
         seedImportDryRunInactiveProductAliases: 9,
         seedImportDryRunStorePrices: 0,
+        receiptInputOfficialPlaceholders: 4,
+        receiptInputMissingOfficialInputs: 4,
+        receiptInputSurrogateReceipts: 5,
+        receiptInputSurrogateLineLevelReceipts: 1,
+        receiptInputSurrogateTotalOnlyReceipts: 4,
+        receiptInputSourceResolutionRows: 4,
+        receiptInputSourceResolutionMissingRows: 4,
       },
       exitPolicy: {
         expectedCurrentState: "blocked_valid_static_backend_mvp_readiness",
@@ -106,6 +113,30 @@ describe("static backend MVP readiness report CLI", () => {
         sourceProducts: 18,
         inactiveProductAliases: 9,
         storePrices: 0,
+      },
+    });
+    expect(report.components.receiptInputContract).toMatchObject({
+      status: "blocked_receipt_input_contract_readiness",
+      aggregateReadiness: {
+        mayAcceptReceipts: false,
+        mayUpdateSourceResolution: false,
+        mayRunOcr: false,
+        mayUseForRuntimeMatching: false,
+        mayUseForEvaluator: false,
+        mayPromoteLiveProof: false,
+      },
+      aggregateCounts: {
+        officialReceiptPlaceholders: 4,
+        missingOfficialReceiptInputs: 4,
+        surrogateReceipts: 5,
+        surrogateLineLevelReceipts: 1,
+        surrogateTotalOnlyReceipts: 4,
+        lineFixtureReceipts: 5,
+        lineFixtureLineReceipts: 3,
+        lineFixtureTotalOnlyReceipts: 2,
+        lineFixtureLines: 16,
+        sourceResolutionReceiptInputs: 4,
+        sourceResolutionMissingReceiptInputs: 4,
       },
     });
   }, 10_000);
@@ -142,6 +173,12 @@ describe("static backend MVP readiness report CLI", () => {
       expect(report.exitPolicy.exitCode).toBe(1);
       expect(report.invalidReasons).toContain(
         "receipt_line_fixture_artifact:top_level_gate_must_be_false:official_receipt_input_update_allowed",
+      );
+      expect(report.invalidReasons).toContain(
+        "receipt_input_contract:receipt_line_fixtures:top_level_gate_must_be_false:official_receipt_input_update_allowed",
+      );
+      expect(report.components.receiptInputContract.status).toBe(
+        "invalid_receipt_input_contract_readiness",
       );
     });
   }, 10_000);

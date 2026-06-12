@@ -13,9 +13,11 @@ import {
   evaluateReceiptIntakeFixtures,
   type ReceiptIntakeEvaluationReport,
 } from "../receipt-intake";
+import { buildReceiptInputContractReadinessReport } from "./receipt-input-contract-report";
 import { loadReceiptLineFixtureArtifact } from "./receipt-line-fixture-loader";
 import type {
   GoldSetStaticCoverageComponentSummary,
+  ReceiptInputContractReadinessReport,
   ReceiptLineFixtureLoadResult,
   ReceiptLineFixturesComponentSummary,
   SeedImportDryRunComponentSummary,
@@ -53,6 +55,8 @@ const EXPECTED_SEED_IMPORT_DRY_RUN_ROLE =
   "policy_resolution_artifact_not_seed_payload" as const;
 const EXPECTED_SEED_IMPORT_DRY_RUN_STATE =
   "blocked_valid_seed_import_dry_run" as const;
+const EXPECTED_RECEIPT_INPUT_CONTRACT_STATE =
+  "blocked_valid_receipt_input_contract_readiness" as const;
 
 const ZERO_RECEIPT_TOTALS: ReceiptIntakeEvaluationReport["totals"] = {
   receiptCount: 0,
@@ -71,6 +75,7 @@ export interface StaticBackendMvpReadinessComponents {
   goldSetStaticCoverage: GoldSetStaticCoverageReport;
   receiptLineFixtures: ReceiptLineFixtureLoadResult;
   seedImportDryRun: SeedImportDryRunReport;
+  receiptInputContract: ReceiptInputContractReadinessReport;
 }
 
 export function buildStaticBackendMvpReadinessReport(
@@ -91,12 +96,16 @@ export function buildStaticBackendMvpReadinessReport(
   const receiptLineFixtures = loadReceiptLineFixtureArtifact(
     paths.receiptLineFixturesPath,
   );
+  const receiptInputContract = buildReceiptInputContractReadinessReport({
+    receiptLineFixturesPath: paths.receiptLineFixturesPath,
+  });
 
   return buildStaticBackendMvpReadinessReportFromComponents({
     sourceOfTruth,
     goldSetStaticCoverage,
     receiptLineFixtures,
     seedImportDryRun,
+    receiptInputContract,
   });
 }
 
@@ -119,6 +128,7 @@ export function buildStaticBackendMvpReadinessReportFromComponents(
     receiptLineFixtures,
     receiptLoadResult: components.receiptLineFixtures,
     seedImportDryRun,
+    receiptInputContract: components.receiptInputContract,
   });
   const status =
     invalidReasons.length > 0
@@ -132,6 +142,7 @@ export function buildStaticBackendMvpReadinessReportFromComponents(
       goldSetStaticCoverage,
       receiptLineFixtures,
       seedImportDryRun,
+      receiptInputContract: components.receiptInputContract,
     },
     aggregateReadiness: { ...BLOCKED_FLAGS },
     aggregateCounts: {
@@ -162,6 +173,21 @@ export function buildStaticBackendMvpReadinessReportFromComponents(
       seedImportDryRunInactiveProductAliases:
         seedImportDryRun.targetCounts.inactiveProductAliases,
       seedImportDryRunStorePrices: seedImportDryRun.targetCounts.storePrices,
+      receiptInputOfficialPlaceholders:
+        components.receiptInputContract.aggregateCounts.officialReceiptPlaceholders,
+      receiptInputMissingOfficialInputs:
+        components.receiptInputContract.aggregateCounts.missingOfficialReceiptInputs,
+      receiptInputSurrogateReceipts:
+        components.receiptInputContract.aggregateCounts.surrogateReceipts,
+      receiptInputSurrogateLineLevelReceipts:
+        components.receiptInputContract.aggregateCounts.surrogateLineLevelReceipts,
+      receiptInputSurrogateTotalOnlyReceipts:
+        components.receiptInputContract.aggregateCounts.surrogateTotalOnlyReceipts,
+      receiptInputSourceResolutionRows:
+        components.receiptInputContract.aggregateCounts.sourceResolutionReceiptInputs,
+      receiptInputSourceResolutionMissingRows:
+        components.receiptInputContract.aggregateCounts
+          .sourceResolutionMissingReceiptInputs,
     },
     blockers: collectBlockers({
       sourceOfTruth,
@@ -169,6 +195,7 @@ export function buildStaticBackendMvpReadinessReportFromComponents(
       receiptLineFixtures,
       receiptLoadResult: components.receiptLineFixtures,
       seedImportDryRun,
+      receiptInputContract: components.receiptInputContract,
     }),
     invalidReasons,
     exitPolicy: {
@@ -285,6 +312,7 @@ function collectInvalidReasons(input: {
   receiptLineFixtures: ReceiptLineFixturesComponentSummary;
   receiptLoadResult: ReceiptLineFixtureLoadResult;
   seedImportDryRun: SeedImportDryRunComponentSummary;
+  receiptInputContract: ReceiptInputContractReadinessReport;
 }): string[] {
   const invalidReasons: string[] = [];
 
@@ -385,6 +413,43 @@ function collectInvalidReasons(input: {
     invalidReasons,
   );
 
+  if (
+    input.receiptInputContract.status !==
+    "blocked_receipt_input_contract_readiness"
+  ) {
+    invalidReasons.push(
+      `receipt_input_contract_status:${input.receiptInputContract.status}`,
+    );
+  }
+  invalidReasons.push(
+    ...input.receiptInputContract.invalidReasons.map(
+      (reason) => `receipt_input_contract:${reason}`,
+    ),
+  );
+  if (
+    input.receiptInputContract.exitPolicy.expectedCurrentState !==
+    EXPECTED_RECEIPT_INPUT_CONTRACT_STATE
+  ) {
+    invalidReasons.push(
+      `receipt_input_contract_exit_policy_expected_state:${input.receiptInputContract.exitPolicy.expectedCurrentState}`,
+    );
+  }
+  if (input.receiptInputContract.exitPolicy.exitCode !== 0) {
+    invalidReasons.push(
+      `receipt_input_contract_exit_policy_exit_code:${input.receiptInputContract.exitPolicy.exitCode}`,
+    );
+  }
+  invalidReasons.push(
+    ...input.receiptInputContract.exitPolicy.failureReasons.map(
+      (reason) => `receipt_input_contract_exit_policy:${reason}`,
+    ),
+  );
+  collectPromotedFlags(
+    input.receiptInputContract.aggregateReadiness,
+    "receiptInputContract.aggregateReadiness",
+    invalidReasons,
+  );
+
   return uniqueStrings(invalidReasons);
 }
 
@@ -394,6 +459,7 @@ function collectBlockers(input: {
   receiptLineFixtures: ReceiptLineFixturesComponentSummary;
   receiptLoadResult: ReceiptLineFixtureLoadResult;
   seedImportDryRun: SeedImportDryRunComponentSummary;
+  receiptInputContract: ReceiptInputContractReadinessReport;
 }): string[] {
   return uniqueStrings([
     ...input.sourceOfTruth.blockedReasons.map((blocker) => `source_of_truth:${blocker}`),
@@ -413,6 +479,9 @@ function collectBlockers(input: {
       target.blockedReasons.map(
         (blocker) => `seed_import_dry_run_target:${target.targetTable}:${blocker}`,
       ),
+    ),
+    ...input.receiptInputContract.blockers.map(
+      (blocker) => `receipt_input_contract:${blocker}`,
     ),
     ...NORMALIZED_AGGREGATE_BLOCKERS,
   ]);
