@@ -11,6 +11,20 @@ export interface StaticSourceOfTruthMappingReadiness
   ready_for_import_script: false;
 }
 
+export type StaticSourceOfTruthTargetColumnClassification =
+  | "sourced"
+  | "prerequisite_resolved"
+  | "blocked"
+  | "constant_inactive";
+
+export type StaticSourceOfTruthMappingOperation =
+  | "direct_copy"
+  | "fk_lookup"
+  | "lookup_via_canonical_key"
+  | "blocked"
+  | "constant"
+  | "derived_cache";
+
 export interface StaticCanonicalProduct {
   canonical_key: string;
   canonical_name: string;
@@ -78,11 +92,77 @@ export interface StaticCanonicalSeedFixture {
   blocked_next_steps: string[];
 }
 
+export interface StaticChainStorePrerequisite {
+  chain_key: string;
+  chain_name: string;
+  store_ref: string;
+  chain_code: string;
+  external_store_id: string;
+  source_candidate_id: string;
+  source_row_ref: string;
+  evidence_source: string;
+  proof_scope_required: true;
+  write_readiness: "prerequisite_only_not_seed_ready";
+}
+
+export interface StaticSourceOfTruthFieldRule {
+  field_group: string;
+  treatment: string;
+  applies_to_tables: string[];
+  notes: string;
+}
+
+export interface StaticSourceOfTruthSourceContract {
+  canonical_seed_fixture_status: "draft_seed_fixture_not_import_ready";
+  source_evidence_version: string;
+  fixture_counts: {
+    canonical_products: number;
+    source_product_rows: number;
+    barcode_alias_candidates: number;
+  };
+  source_resolution_required_for_prerequisites: true;
+  proof_scope_required_for_locked_store_refs: true;
+  status_doc_allowed_as_evidence_source: false;
+}
+
+export interface StaticSourceOfTruthTargetColumnMapping {
+  column: string;
+  classification: StaticSourceOfTruthTargetColumnClassification;
+  source_input: string | null;
+  source_field: string | null;
+  write_policy: string;
+  notes?: string;
+  mapping_operation: StaticSourceOfTruthMappingOperation;
+  blocked_reason?: string;
+  constant_value?: false;
+}
+
+export interface StaticSourceOfTruthTableMapping {
+  table_name:
+    | "chains"
+    | "stores"
+    | "canonical_products"
+    | "source_products"
+    | "product_aliases"
+    | "store_prices";
+  mapping_status: string;
+  expected_rows: number;
+  row_source: string;
+  identity_rule: string;
+  target_columns: StaticSourceOfTruthTargetColumnMapping[];
+  blocked_until: string[];
+}
+
 export interface StaticSourceOfTruthMappingContract {
   artifact_version: "1.0";
   artifact_kind: "db_independent_mapping_contract";
   status: "draft_mapping_not_seed_ready";
   readiness: StaticSourceOfTruthMappingReadiness;
+  source_contract: StaticSourceOfTruthSourceContract;
+  chain_store_prerequisites: StaticChainStorePrerequisite[];
+  target_column_classifications: StaticSourceOfTruthTargetColumnClassification[];
+  field_rules: StaticSourceOfTruthFieldRule[];
+  table_mappings: StaticSourceOfTruthTableMapping[];
   promotion_gates: Record<string, string[]>;
   validation_summary: {
     canonical_product_rows_expected: number;

@@ -7,6 +7,10 @@ export { buildGoldSetReviewTriagePacket } from "./gold-set-review-triage";
 export { evaluateGoldSetStaticCoverage } from "./gold-set-static-coverage";
 export { normalizeProductName } from "./normalize-product-name";
 export {
+  buildSeedImportDryRunReport,
+  validateDryRunMappingContract,
+} from "./seed-import-dry-run";
+export {
   buildStaticSourceOfTruthIndex,
   evaluateStaticSourceOfTruthReadiness,
   inspectInactiveBarcodeAliasCandidate,
@@ -45,18 +49,36 @@ export type {
   StaticCanonicalLookupResult,
   StaticCanonicalProduct,
   StaticCanonicalSeedFixture,
+  StaticChainStorePrerequisite,
   StaticLookupMiss,
   StaticLookupStatus,
   StaticSourceOfTruthArtifacts,
+  StaticSourceOfTruthFieldRule,
   StaticSourceOfTruthFixtureReadiness,
   StaticSourceOfTruthIndex,
   StaticSourceOfTruthMappingContract,
+  StaticSourceOfTruthMappingOperation,
   StaticSourceOfTruthMappingReadiness,
   StaticSourceOfTruthReadinessReport,
+  StaticSourceOfTruthSourceContract,
+  StaticSourceOfTruthTableMapping,
+  StaticSourceOfTruthTargetColumnClassification,
+  StaticSourceOfTruthTargetColumnMapping,
   StaticSourceProductRow,
   StaticSourceRowLookupQuery,
   StaticSourceRowLookupResult,
 } from "./source-of-truth-evaluator";
+export type {
+  SeedImportDryRunBlockedColumn,
+  SeedImportDryRunBlockedTarget,
+  SeedImportDryRunColumnPolicy,
+  SeedImportDryRunReport,
+  SeedImportDryRunResolutionStatus,
+  SeedImportDryRunRow,
+  SeedImportDryRunRowGroup,
+  SeedImportDryRunStatus,
+  SeedImportDryRunTargetTable,
+} from "./seed-import-dry-run";
 export type {
   AliasCreationMethod,
   AliasType,

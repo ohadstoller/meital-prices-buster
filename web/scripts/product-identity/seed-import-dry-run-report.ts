@@ -1,0 +1,90 @@
+import {
+  buildSeedImportDryRunReport,
+  type SeedImportDryRunReport,
+} from "../../src/lib/product-identity";
+import { loadStaticSourceOfTruthArtifacts } from "../../src/lib/product-identity/source-of-truth-artifact-node";
+
+type ReportFormat = "json";
+
+interface CliOptions {
+  format: ReportFormat;
+  fixturePath?: string;
+  mappingContractPath?: string;
+}
+
+function parseArgs(argv: string[]): CliOptions {
+  const options: CliOptions = { format: "json" };
+
+  for (let index = 0; index < argv.length; index += 1) {
+    const arg = argv[index];
+
+    if (arg === "--format=json") {
+      options.format = "json";
+      continue;
+    }
+
+    if (arg === "--format") {
+      const value = argv[index + 1];
+
+      if (value !== "json") {
+        throw new Error(`Unsupported --format value: ${value ?? "<missing>"}`);
+      }
+
+      options.format = "json";
+      index += 1;
+      continue;
+    }
+
+    if (arg === "--fixture") {
+      options.fixturePath = requireNextArg(argv, index, arg);
+      index += 1;
+      continue;
+    }
+
+    if (arg === "--mapping-contract") {
+      options.mappingContractPath = requireNextArg(argv, index, arg);
+      index += 1;
+      continue;
+    }
+
+    throw new Error(`Unsupported argument: ${arg}`);
+  }
+
+  return options;
+}
+
+function requireNextArg(argv: string[], index: number, flag: string): string {
+  const value = argv[index + 1];
+
+  if (!value || value.startsWith("--")) {
+    throw new Error(`Missing value for ${flag}`);
+  }
+
+  return value;
+}
+
+function run(options: CliOptions): SeedImportDryRunReport {
+  const artifacts = loadStaticSourceOfTruthArtifacts({
+    fixturePath: options.fixturePath,
+    mappingContractPath: options.mappingContractPath,
+  });
+
+  return buildSeedImportDryRunReport(artifacts);
+}
+
+function main(): void {
+  try {
+    const options = parseArgs(process.argv.slice(2));
+    const report = run(options);
+
+    process.stdout.write(`${JSON.stringify(report, null, 2)}\n`);
+    process.exitCode = report.exitPolicy.exitCode;
+  } catch (error) {
+    process.stderr.write(
+      `${error instanceof Error ? error.message : String(error)}\n`,
+    );
+    process.exitCode = 1;
+  }
+}
+
+main();
