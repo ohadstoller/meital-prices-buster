@@ -1,6 +1,6 @@
 {
   "artifact_version": "1.0",
-  "generated_at": "2026-06-11T05:58:37Z",
+  "generated_at": "2026-06-11T11:24:08Z",
   "artifact_kind": "derived_static_fixture",
   "status": "draft_seed_fixture_not_import_ready",
   "scope_ref": "docs/data/mvp-proof-scope.md",
@@ -131,6 +131,24 @@
       "source_row_refs": [
         "PriceFull7290027600007-007-179-20260610-030000.gz#row=2422&ItemCode=7290116932033",
         "PriceFull7290058140886-055-202606100010.gz#row=3309&ItemCode=7290116932033"
+      ],
+      "seed_readiness": "fixture_only_not_import_ready"
+    },
+    {
+      "canonical_key": "cp_large_eggs_12",
+      "canonical_name": "ביצים L מארז 12 יחידות",
+      "normalized_name": "ביצים l מארז 12 יחידות",
+      "category": "eggs_bread",
+      "brand": "unknown",
+      "manufacturer_name": "unknown",
+      "quantity_value": 12,
+      "quantity_unit": "unit",
+      "pack_count": 12,
+      "evidence_field_treatment": "copied_evidence_only_not_db_mapping",
+      "shared_global_barcode": "7290001201589",
+      "source_row_refs": [
+        "PriceFull7290027600007-007-179-20260611-030000.gz#row=794&ItemCode=7290001201589",
+        "PriceFull7290058140886-055-202606100010.gz#row=6267&ItemCode=7290001201589"
       ],
       "seed_readiness": "fixture_only_not_import_ready"
     },
@@ -401,6 +419,48 @@
       "row_readiness": "fixture_only_not_import_ready"
     },
     {
+      "canonical_key": "cp_large_eggs_12",
+      "store_ref": "store_shufersal_express_ramat_gan_haraa_152",
+      "chain_key": "shufersal",
+      "source_candidate_id": "source_official_price_portals",
+      "source_row_ref": "PriceFull7290027600007-007-179-20260611-030000.gz#row=794&ItemCode=7290001201589",
+      "source_item_code": "7290001201589",
+      "barcode_kind": "global_ean13",
+      "source_item_name": "12 ביצי משק טריות L לסר",
+      "normalized_source_item_name": "12 ביצי משק טריות L לסר",
+      "brand": null,
+      "manufacturer_name": "מ.לסר",
+      "quantity_value": 12,
+      "quantity_unit": "יחידות",
+      "pack_count": 12,
+      "price_update_date": "2025-11-02T07:45:00",
+      "identity_field_status": "accepted",
+      "identity_evidence_notes": "Accepted: current Shufersal StoreID 179 row explicitly matches L eggs in a 12-unit pack and shares the accepted Rami Levy global item code.",
+      "candidate_rank": 1,
+      "row_readiness": "fixture_only_not_import_ready"
+    },
+    {
+      "canonical_key": "cp_large_eggs_12",
+      "store_ref": "store_rami_levy_ramat_hahayal_dvora_127",
+      "chain_key": "rami_levy",
+      "source_candidate_id": "source_official_price_portals",
+      "source_row_ref": "PriceFull7290058140886-055-202606100010.gz#row=6267&ItemCode=7290001201589",
+      "source_item_code": "7290001201589",
+      "barcode_kind": "global_ean13",
+      "source_item_name": "ביצים 12 יח L",
+      "normalized_source_item_name": "ביצים 12 יח L",
+      "brand": null,
+      "manufacturer_name": null,
+      "quantity_value": 12,
+      "quantity_unit": "יחידות",
+      "pack_count": 12,
+      "price_update_date": "2025-11-02T07:40:36",
+      "identity_field_status": "accepted",
+      "identity_evidence_notes": "Accepted: source name explicitly matches L eggs in a 12-unit pack.",
+      "candidate_rank": 1,
+      "row_readiness": "fixture_only_not_import_ready"
+    },
+    {
       "canonical_key": "cp_osem_spaghetti_500g",
       "store_ref": "store_shufersal_express_ramat_gan_haraa_152",
       "chain_key": "shufersal",
@@ -624,6 +684,25 @@
       ]
     },
     {
+      "canonical_key": "cp_large_eggs_12",
+      "alias_type": "barcode",
+      "alias_creation_method": "barcode_global",
+      "normalized_alias": "7290001201589",
+      "barcode_kind": "global_ean13",
+      "supporting_store_refs": [
+        "store_shufersal_express_ramat_gan_haraa_152",
+        "store_rami_levy_ramat_hahayal_dvora_127"
+      ],
+      "runtime_active": false,
+      "activation_blockers": [
+        "db_seed_not_implemented",
+        "alias_review_not_promoted",
+        "gold_set_review_pending",
+        "receipt_inputs_missing",
+        "evaluator_live_proof_pending"
+      ]
+    },
+    {
       "canonical_key": "cp_osem_spaghetti_500g",
       "alias_type": "barcode",
       "alias_creation_method": "barcode_global",
@@ -683,10 +762,10 @@
   ],
   "blocked_seed_candidates_summary": {
     "reviewed_canonical_product_count": 24,
-    "seed_fixture_product_count": 8,
-    "excluded_product_count": 16,
+    "seed_fixture_product_count": 9,
+    "excluded_product_count": 15,
     "excluded_by_coverage_status": {
-      "partial": 6,
+      "partial": 5,
       "conflict": 5,
       "missing": 5,
       "pending": 0
@@ -694,11 +773,11 @@
     "excluded_policy": "partial_conflict_missing_or_pending_products_are_not_seed_ready"
   },
   "validation_summary": {
-    "canonical_product_count": 8,
-    "source_product_row_count": 16,
-    "barcode_alias_candidate_count": 8,
-    "resolved_source_coverage_count": 8,
-    "partial_source_coverage_excluded_count": 6,
+    "canonical_product_count": 9,
+    "source_product_row_count": 18,
+    "barcode_alias_candidate_count": 9,
+    "resolved_source_coverage_count": 9,
+    "partial_source_coverage_excluded_count": 5,
     "conflict_source_coverage_excluded_count": 5,
     "missing_source_coverage_excluded_count": 5,
     "db_seed_ready_count": 0,

@@ -58,24 +58,24 @@
       "items": {
         "$ref": "#/$defs/canonicalProduct"
       },
-      "minItems": 8,
-      "maxItems": 8
+      "minItems": 9,
+      "maxItems": 9
     },
     "source_product_rows": {
       "type": "array",
       "items": {
         "$ref": "#/$defs/sourceProductRow"
       },
-      "minItems": 16,
-      "maxItems": 16
+      "minItems": 18,
+      "maxItems": 18
     },
     "barcode_alias_candidates": {
       "type": "array",
       "items": {
         "$ref": "#/$defs/barcodeAliasCandidate"
       },
-      "minItems": 8,
-      "maxItems": 8
+      "minItems": 9,
+      "maxItems": 9
     },
     "blocked_seed_candidates_summary": {
       "$ref": "#/$defs/blockedSeedCandidatesSummary"
@@ -120,6 +120,7 @@
         "cp_tnuva_white_cheese_5pct_250g",
         "cp_tnuva_sour_cream_15pct_200ml",
         "cp_tnuva_butter_200g",
+        "cp_large_eggs_12",
         "cp_osem_spaghetti_500g",
         "cp_hashachar_spread_500g",
         "cp_osem_bamba_80g"
@@ -412,7 +413,10 @@
           "minLength": 1
         },
         "brand": {
-          "type": "string",
+          "type": [
+            "string",
+            "null"
+          ],
           "minLength": 1
         },
         "manufacturer_name": {
@@ -540,10 +544,10 @@
           "const": 24
         },
         "seed_fixture_product_count": {
-          "const": 8
+          "const": 9
         },
         "excluded_product_count": {
-          "const": 16
+          "const": 15
         },
         "excluded_by_coverage_status": {
           "type": "object",
@@ -556,7 +560,7 @@
           ],
           "properties": {
             "partial": {
-              "const": 6
+              "const": 5
             },
             "conflict": {
               "const": 5
@@ -593,19 +597,19 @@
       ],
       "properties": {
         "canonical_product_count": {
-          "const": 8
+          "const": 9
         },
         "source_product_row_count": {
-          "const": 16
+          "const": 18
         },
         "barcode_alias_candidate_count": {
-          "const": 8
+          "const": 9
         },
         "resolved_source_coverage_count": {
-          "const": 8
+          "const": 9
         },
         "partial_source_coverage_excluded_count": {
-          "const": 6
+          "const": 5
         },
         "conflict_source_coverage_excluded_count": {
           "const": 5

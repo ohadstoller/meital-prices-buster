@@ -1,6 +1,6 @@
 {
   "artifact_version": "1.3",
-  "generated_at": "2026-06-10T06:39:18Z",
+  "generated_at": "2026-06-11T11:24:08Z",
   "scope_ref": "docs/data/mvp-proof-scope.md",
   "source_plan_ref": "../../.omx/plans/backend-barcode-replacement-evidence-20260610T062246Z.md",
   "scope_status": "partial_source_evidence_collected",
@@ -47,11 +47,11 @@
       "source_name": "Official chain/government supermarket price portals",
       "source_url_or_path": "https://prices.shufersal.co.il/ ; https://url.publishedprices.co.il/login",
       "inspection_status": "partially_inspected",
-      "snapshot_date": "2026-06-10",
-      "published_at": "Shufersal PriceFull7290027600007-007-179-20260610-030000 listed 2026-06-10 03:00 portal time with 3501 item rows; Rami Levy Stores7290058140886-000-20260610-050500.xml last-modified 2026-06-10T02:04:23Z and PriceFull7290058140886-055-202606100010.gz last-modified 2026-06-09T21:09:36Z with 9943 item rows.",
+      "snapshot_date": "2026-06-11",
+      "published_at": "Baseline selected-product evidence used Shufersal PriceFull7290027600007-007-179-20260610-030000.gz with 3501 item rows and Rami Levy PriceFull7290058140886-055-202606100010.gz with 9943 item rows. The 2026-06-11 continuation inspected Shufersal PriceFull7290027600007-007-179-20260611-030000.gz, Last-Modified=2026-06-11T10:21:10Z, 3510 item rows, and Rami Levy PriceFull7290058140886-055-202606111200.gz, Last-Modified=2026-06-11T09:00:13Z, 10008 item rows.",
       "freshness_days": 0,
       "freshness_status": "current",
-      "notes": "Selected-product evidence reviewed official selected-store PriceFull rows for all 24 canonical MVP products, and v1.3 records non-live barcode replacement evidence for 6 proof-only placeholders. Accepted rows are evidence-only and do not trigger DB import, seed writes, runtime matching, or frontend changes."
+      "notes": "Selected-product evidence remains DB-independent and non-live. The 2026-06-11 continuation accepted only the Shufersal L-size 12-egg row; rice, tuna, bread, sugar, canola, water, Prigat, and Sano blockers stayed conservative. Accepted rows remain evidence-only and do not trigger DB import, seed writes, runtime matching, or frontend changes."
     },
     {
       "source_candidate_id": "source_manual_receipt_inputs",
@@ -87,7 +87,7 @@
       "address_match_status": "confirmed_exact_after_quote_normalization",
       "freshness_status": "current",
       "freshness_days": 0,
-      "selected_product_rows_found": 10,
+      "selected_product_rows_found": 11,
       "selected_product_rows_required": 24,
       "barcode_rows_found": null,
       "barcode_rows_required": 8,
@@ -99,7 +99,7 @@
         "gold_set_review_pending",
         "selected_product_coverage_partial"
       ],
-      "notes": "Selected-product row evidence accepted 10 of 24 canonical products for StoreID 179 from the 2026-06-10 PriceFull file. Usable import remains false until barcode, receipt, gold-set, and import gates are implemented."
+      "notes": "Selected-product row evidence accepted 11 of 24 canonical products for StoreID 179 after the 2026-06-11 continuation accepted the current L-size 12-egg row. Usable import remains false until barcode, receipt, gold-set, and import gates are implemented."
     },
     {
       "store_ref": "store_rami_levy_ramat_hahayal_dvora_127",
@@ -134,7 +134,7 @@
         "selected_product_coverage_partial"
       ],
       "source_timestamp": "LastUpdateDate=2026-06-10; LastUpdateTime=05:05:00.123; Last-Modified=2026-06-10T02:04:23Z",
-      "notes": "Selected-product row evidence accepted 12 of 24 canonical products for StoreID 055 from the 2026-06-10 PriceFull file. Usable import remains false until barcode, receipt, gold-set, and import gates are implemented."
+      "notes": "Selected-product row evidence remains 12 of 24 accepted canonical products for StoreID 055. The 2026-06-11 continuation inspected PriceFull7290058140886-055-202606111200.gz and did not promote any additional ambiguous rows. Usable import remains false until barcode, receipt, gold-set, and import gates are implemented."
     }
   ],
   "fallback_registry": [
@@ -568,19 +568,19 @@
           "store_ref": "store_shufersal_express_ramat_gan_haraa_152",
           "chain_key": "shufersal",
           "source_candidate_id": "source_official_price_portals",
-          "source_row_ref": "PriceFull7290027600007-007-179-20260610-030000.gz#row=791&ItemCode=7290001201596",
-          "source_item_code": "7290001201596",
+          "source_row_ref": "PriceFull7290027600007-007-179-20260611-030000.gz#row=794&ItemCode=7290001201589",
+          "source_item_code": "7290001201589",
           "barcode_kind": "global_ean13",
-          "source_item_name": "ביצים ארוזות XL 12יחידות",
-          "normalized_source_item_name": "ביצים ארוזות XL 12יחידות",
+          "source_item_name": "12 ביצי משק טריות L לסר",
+          "normalized_source_item_name": "12 ביצי משק טריות L לסר",
           "brand": null,
-          "manufacturer_name": "מ. לסר",
+          "manufacturer_name": "מ.לסר",
           "quantity_value": 12,
           "quantity_unit": "יחידות",
           "pack_count": 12,
-          "price_update_date": "2026-02-01T16:06:00",
-          "identity_field_status": "conflict",
-          "identity_evidence_notes": "Rejected: source row is XL eggs, while the canonical target is L eggs.",
+          "price_update_date": "2025-11-02T07:45:00",
+          "identity_field_status": "accepted",
+          "identity_evidence_notes": "Accepted: current Shufersal StoreID 179 row explicitly matches L eggs in a 12-unit pack and shares the accepted Rami Levy global item code.",
           "candidate_rank": 1
         },
         {
@@ -604,13 +604,10 @@
         }
       ],
       "candidate_source_rows_found": 2,
-      "exact_identity_rows_found": 1,
-      "usable_rows_found": 1,
-      "missing_required_identity_fields": [
-        "shufersal_conflict_identity_evidence",
-        "cross_chain_complete_identity_evidence"
-      ],
-      "coverage_status": "partial"
+      "exact_identity_rows_found": 2,
+      "usable_rows_found": 2,
+      "missing_required_identity_fields": [],
+      "coverage_status": "resolved"
     },
     {
       "canonical_key": "cp_angel_sliced_bread_750g",
@@ -3593,7 +3590,7 @@
           "docs/data/mvp-source-resolution-inspection-log.md"
         ],
         "blockers": [],
-        "notes": "Official portal source evidence is current for the selected stores. v1.3 includes selected-product row review and non-live barcode replacement evidence from Shufersal and Rami Levy PriceFull files dated 2026-06-10."
+        "notes": "Official portal source evidence is current for the selected stores. v1.3 includes selected-product row review, the 2026-06-11 Shufersal egg continuation, and non-live barcode replacement evidence from Shufersal and Rami Levy PriceFull files."
       },
       {
         "gate_name": "primary_store_contracts_present",
@@ -3628,7 +3625,7 @@
           "receipt_inputs_missing",
           "gold_set_review_pending"
         ],
-        "notes": "24 canonical product records present. Reviewed rows accepted 10/24 Shufersal rows and 12/24 Rami Levy rows; 8 products are accepted in both stores."
+        "notes": "24 canonical product records present. Reviewed rows accepted 11/24 Shufersal rows and 12/24 Rami Levy rows; 9 products are accepted in both stores."
       },
       {
         "gate_name": "barcode_placeholder_contracts_present",
@@ -3724,7 +3721,7 @@
           "docs/data/mvp-source-resolution-inspection-log.md"
         ],
         "blockers": [],
-        "notes": "Selected-store PriceFull evidence uses 2026-06-10 Shufersal and Rami Levy files. Store source evidence remains DB-independent and read-only."
+        "notes": "Selected-product evidence uses the 2026-06-10 baseline selected-store PriceFull files plus a 2026-06-11 continuation over Shufersal StoreID 179 and Rami Levy StoreID 055. Store source evidence remains DB-independent and read-only."
       },
       {
         "gate_name": "selected_product_coverage",
@@ -3739,7 +3736,7 @@
           "receipt_inputs_missing",
           "gold_set_review_pending"
         ],
-        "notes": "Selected-product row review found 8 resolved products, 6 partial products, 5 conflict products, and 5 missing/insufficient products. False negatives were preferred over false matches."
+        "notes": "Selected-product row review found 9 resolved products, 5 partial products, 5 conflict products, and 5 missing/insufficient products. False negatives were preferred over false matches."
       },
       {
         "gate_name": "barcode_replacement",

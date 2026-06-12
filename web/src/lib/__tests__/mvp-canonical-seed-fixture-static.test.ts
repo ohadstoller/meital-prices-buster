@@ -14,7 +14,7 @@ interface SourceStoreRow {
   barcode_kind: string;
   source_item_name: string;
   normalized_source_item_name: string;
-  brand: string;
+  brand: string | null;
   manufacturer_name: string | null;
   quantity_value: number;
   quantity_unit: string;
@@ -118,17 +118,17 @@ interface CanonicalSeedFixture {
   barcode_alias_candidates: BarcodeAliasCandidate[];
   blocked_seed_candidates_summary: {
     reviewed_canonical_product_count: 24;
-    seed_fixture_product_count: 8;
-    excluded_product_count: 16;
+    seed_fixture_product_count: 9;
+    excluded_product_count: 15;
     excluded_by_coverage_status: Record<"partial" | "conflict" | "missing" | "pending", number>;
     excluded_policy: string;
   };
   validation_summary: {
-    canonical_product_count: 8;
-    source_product_row_count: 16;
-    barcode_alias_candidate_count: 8;
-    resolved_source_coverage_count: 8;
-    partial_source_coverage_excluded_count: 6;
+    canonical_product_count: 9;
+    source_product_row_count: 18;
+    barcode_alias_candidate_count: 9;
+    resolved_source_coverage_count: 9;
+    partial_source_coverage_excluded_count: 5;
     conflict_source_coverage_excluded_count: 5;
     missing_source_coverage_excluded_count: 5;
     db_seed_ready_count: 0;
@@ -158,6 +158,7 @@ const expectedSeedableCanonicalKeys = [
   "cp_tnuva_white_cheese_5pct_250g",
   "cp_tnuva_sour_cream_15pct_200ml",
   "cp_tnuva_butter_200g",
+  "cp_large_eggs_12",
   "cp_osem_spaghetti_500g",
   "cp_hashachar_spread_500g",
   "cp_osem_bamba_80g",
@@ -315,9 +316,9 @@ describe("MVP canonical seed fixture artifact", () => {
       "properties.status.const",
       "draft_seed_fixture_not_import_ready",
     );
-    expect(fixtureSchema).toHaveProperty("properties.canonical_products.minItems", 8);
-    expect(fixtureSchema).toHaveProperty("properties.source_product_rows.minItems", 16);
-    expect(fixtureSchema).toHaveProperty("properties.barcode_alias_candidates.minItems", 8);
+    expect(fixtureSchema).toHaveProperty("properties.canonical_products.minItems", 9);
+    expect(fixtureSchema).toHaveProperty("properties.source_product_rows.minItems", 18);
+    expect(fixtureSchema).toHaveProperty("properties.barcode_alias_candidates.minItems", 9);
     expect(fixtureSchema).toHaveProperty("$defs.readiness.properties.ready_for_db_seed.const", false);
     expect(fixtureSchema).toHaveProperty(
       "$defs.barcodeAliasCandidate.properties.runtime_active.const",
@@ -330,7 +331,7 @@ describe("MVP canonical seed fixture artifact", () => {
     const canonicalKeys = fixture.canonical_products.map((product) => product.canonical_key);
 
     expect(sourceEvidence.artifact_version).toBe("1.3");
-    expect(seedableProducts).toHaveLength(8);
+    expect(seedableProducts).toHaveLength(9);
     expect(canonicalKeys).toEqual(expectedSeedableCanonicalKeys);
     expect(canonicalKeys).toEqual(seedableProducts.map((product) => product.canonical_key));
 
@@ -356,7 +357,7 @@ describe("MVP canonical seed fixture artifact", () => {
   });
 
   it("preserves exactly two accepted source rows per canonical product", () => {
-    expect(fixture.source_product_rows).toHaveLength(16);
+    expect(fixture.source_product_rows).toHaveLength(18);
 
     for (const sourceProduct of derivedSeedableProducts()) {
       const fixtureRows = sourceRowsByKey(sourceProduct.canonical_key);
@@ -385,8 +386,8 @@ describe("MVP canonical seed fixture artifact", () => {
   it("keeps barcode alias candidates inactive and tied to shared global codes only", () => {
     const aliases = fixture.barcode_alias_candidates;
 
-    expect(aliases).toHaveLength(8);
-    expect(new Set(aliases.map((alias) => alias.normalized_alias)).size).toBe(8);
+    expect(aliases).toHaveLength(9);
+    expect(new Set(aliases.map((alias) => alias.normalized_alias)).size).toBe(9);
 
     for (const sourceProduct of derivedSeedableProducts()) {
       const alias = aliasByKey(sourceProduct.canonical_key);
@@ -423,18 +424,18 @@ describe("MVP canonical seed fixture artifact", () => {
     );
 
     expect(counts).toEqual({
-      resolved: 8,
-      partial: 6,
+      resolved: 9,
+      partial: 5,
       conflict: 5,
       missing: 5,
       pending: 0,
     });
     expect(fixture.blocked_seed_candidates_summary).toEqual({
       reviewed_canonical_product_count: 24,
-      seed_fixture_product_count: 8,
-      excluded_product_count: 16,
+      seed_fixture_product_count: 9,
+      excluded_product_count: 15,
       excluded_by_coverage_status: {
-        partial: 6,
+        partial: 5,
         conflict: 5,
         missing: 5,
         pending: 0,
@@ -442,11 +443,11 @@ describe("MVP canonical seed fixture artifact", () => {
       excluded_policy: "partial_conflict_missing_or_pending_products_are_not_seed_ready",
     });
     expect(fixture.validation_summary).toMatchObject({
-      canonical_product_count: 8,
-      source_product_row_count: 16,
-      barcode_alias_candidate_count: 8,
-      resolved_source_coverage_count: 8,
-      partial_source_coverage_excluded_count: 6,
+      canonical_product_count: 9,
+      source_product_row_count: 18,
+      barcode_alias_candidate_count: 9,
+      resolved_source_coverage_count: 9,
+      partial_source_coverage_excluded_count: 5,
       conflict_source_coverage_excluded_count: 5,
       missing_source_coverage_excluded_count: 5,
       db_seed_ready_count: 0,

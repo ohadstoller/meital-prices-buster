@@ -76,9 +76,9 @@ describe("static backend MVP readiness report CLI", () => {
     expect(report).toMatchObject({
       status: "blocked_static_backend_mvp_readiness",
       aggregateCounts: {
-        canonicalProducts: 8,
-        sourceProductRows: 16,
-        inactiveBarcodeAliasCandidates: 8,
+        canonicalProducts: 9,
+        sourceProductRows: 18,
+        inactiveBarcodeAliasCandidates: 9,
         goldSetCases: 52,
         receiptFixtureReceipts: 5,
         receiptFixtureLines: 16,

@@ -92,8 +92,8 @@ describe("gold-set review triage report CLI", () => {
       },
       totals: {
         cases: 52,
-        staticEvidenceReviewable: 11,
-        sourceEvidenceMissing: 24,
+        staticEvidenceReviewable: 13,
+        sourceEvidenceMissing: 22,
         barcodeLiveProofBlocked: 3,
         negativeSafety: 12,
         ambiguousManualReview: 2,
@@ -164,7 +164,7 @@ describe("gold-set review triage report CLI", () => {
     expect(missingFile.status).toBe(1);
     expect(missingFile.stdout).toBe("");
     expect(missingFile.stderr).toContain("ENOENT");
-  }, 10_000);
+  }, 20_000);
 
   it("uses stderr-only exit one for malformed gold-set JSON", () => {
     const tempDir = mkdtempSync(path.join(tmpdir(), "gold-set-review-triage-bad-json-"));

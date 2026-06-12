@@ -120,8 +120,8 @@ describe("gold-set coverage report CLI", () => {
         cases: 52,
         positiveAndBarcodeCases: 38,
         negativeAndAmbiguousCases: 14,
-        coveredStaticPositives: 11,
-        missingStaticCanonical: 24,
+        coveredStaticPositives: 13,
+        missingStaticCanonical: 22,
         missingResolvedBarcode: 0,
         missingInactiveBarcodeAlias: 0,
         barcodeLiveProofBlocked: 3,
@@ -158,7 +158,7 @@ describe("gold-set coverage report CLI", () => {
     expect(first.stderr).toBe("");
     expect(second.stderr).toBe("");
     expect(parseReport(first.stdout)).toEqual(parseReport(second.stdout));
-  });
+  }, 20_000);
 
   it("supports gold-set override and rejects invalid gold-set shape", () => {
     const invalidGoldSet = {

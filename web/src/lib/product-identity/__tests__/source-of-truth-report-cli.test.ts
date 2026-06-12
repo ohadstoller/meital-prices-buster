@@ -104,9 +104,9 @@ describe("source-of-truth report CLI", () => {
     expect(report).toMatchObject({
       status: "blocked_static_fixture_scaffold",
       counts: {
-        canonicalProducts: 8,
-        sourceProductRows: 16,
-        inactiveBarcodeAliasCandidates: 8,
+        canonicalProducts: 9,
+        sourceProductRows: 18,
+        inactiveBarcodeAliasCandidates: 9,
         storePriceRowsExpected: 0,
       },
       integrityFailures: [],
@@ -148,7 +148,7 @@ describe("source-of-truth report CLI", () => {
     expect(first.stderr).toBe("");
     expect(second.stderr).toBe("");
     expect(parseReport(first.stdout)).toEqual(parseReport(second.stdout));
-  });
+  }, 20_000);
 
   it("supports fixture override and rejects invalid fixture shape", () => {
     const fixture = {

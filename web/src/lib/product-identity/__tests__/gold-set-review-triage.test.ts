@@ -63,8 +63,8 @@ describe("buildGoldSetReviewTriagePacket", () => {
       },
       totals: {
         cases: 52,
-        staticEvidenceReviewable: 11,
-        sourceEvidenceMissing: 24,
+        staticEvidenceReviewable: 13,
+        sourceEvidenceMissing: 22,
         barcodeLiveProofBlocked: 3,
         negativeSafety: 12,
         ambiguousManualReview: 2,
@@ -92,8 +92,8 @@ describe("buildGoldSetReviewTriagePacket", () => {
         failureReasons: [],
       },
     });
-    expect(packet.queues.static_evidence_reviewable).toHaveLength(11);
-    expect(packet.queues.source_evidence_missing).toHaveLength(24);
+    expect(packet.queues.static_evidence_reviewable).toHaveLength(13);
+    expect(packet.queues.source_evidence_missing).toHaveLength(22);
     expect(packet.queues.barcode_live_proof_blocked).toHaveLength(3);
     expect(packet.queues.negative_safety).toHaveLength(12);
     expect(packet.queues.ambiguous_manual_review).toHaveLength(2);
