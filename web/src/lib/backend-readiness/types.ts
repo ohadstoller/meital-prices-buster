@@ -16,8 +16,17 @@ export type ReceiptInputContractReadinessStatus =
   | "blocked_receipt_input_contract_readiness"
   | "invalid_receipt_input_contract_readiness";
 
+export type ImportReadinessPreflightStatus =
+  | "blocked_valid_import_readiness_preflight"
+  | "invalid_import_readiness_preflight";
+
 export interface ReceiptLineFixtureArtifactsPaths {
   receiptLineFixturesPath?: string;
+}
+
+export interface ImportReadinessPreflightArtifactPaths {
+  fixturePath?: string;
+  mappingContractPath?: string;
 }
 
 export interface ReceiptInputContractArtifactPaths
@@ -135,6 +144,51 @@ export interface SeedImportDryRunComponentSummary {
   blockedReasons: string[];
   integrityFailures: string[];
   exitPolicy: SeedImportDryRunReport["exitPolicy"];
+}
+
+export interface ImportReadinessPreflightReport {
+  artifactKind: "db_independent_import_readiness_preflight";
+  artifactVersion: "1.0";
+  status: ImportReadinessPreflightStatus;
+  consumedArtifact: {
+    artifactKind: "db_independent_seed_import_dry_run";
+    artifactVersion: "1.0";
+    artifactRole: "policy_resolution_artifact_not_seed_payload";
+    expectedCurrentState: "blocked_valid_seed_import_dry_run";
+    executable: false;
+  };
+  aggregateReadiness: {
+    mayConnectToDatabase: false;
+    maySeedDb: false;
+    mayRunImportScript: false;
+    mayReadSeedPayload: false;
+    mayUseDryRunAsSeedPayload: false;
+    mayActivateAliases: false;
+    mayWriteStorePrices: false;
+    mayMatchRuntime: false;
+    mayEvaluateRuntime: false;
+    mayRunOcr: false;
+    mayPromoteLiveProof: false;
+  };
+  prerequisiteGates: {
+    testDatabaseUrlApproved: false;
+    reviewStatusPolicyApproved: false;
+    importSnapshotDatePolicyApproved: false;
+    aliasActivationPolicyApproved: false;
+    sourceResolutionPrerequisitesAccepted: false;
+    storePriceImportAvailable: false;
+  };
+  sourceCounts: SeedImportDryRunReport["sourceCounts"];
+  targetCounts: SeedImportDryRunReport["targetCounts"];
+  dryRunReadiness: SeedImportDryRunReport["readiness"];
+  blockedTargets: SeedImportDryRunReport["blockedTargets"];
+  blockers: string[];
+  invalidReasons: string[];
+  exitPolicy: {
+    expectedCurrentState: "blocked_valid_import_readiness_preflight";
+    exitCode: 0 | 1;
+    failureReasons: string[];
+  };
 }
 
 export interface OfficialReceiptInputsComponentSummary {

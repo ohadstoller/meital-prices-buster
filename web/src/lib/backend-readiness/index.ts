@@ -6,9 +6,16 @@ export {
   buildReceiptInputContractReadinessReport,
   buildReceiptInputContractReadinessReportFromArtifacts,
 } from "./receipt-input-contract-report";
+export {
+  buildImportReadinessPreflightReport,
+  buildImportReadinessPreflightReportFromDryRun,
+} from "./import-readiness-preflight-report";
 export { loadReceiptLineFixtureArtifact } from "./receipt-line-fixture-loader";
 export type {
   GoldSetStaticCoverageComponentSummary,
+  ImportReadinessPreflightArtifactPaths,
+  ImportReadinessPreflightReport,
+  ImportReadinessPreflightStatus,
   OfficialReceiptInputsComponentSummary,
   ReceiptInputContractArtifactPaths,
   ReceiptInputContractReadinessReport,
