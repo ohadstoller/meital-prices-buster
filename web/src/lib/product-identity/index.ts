@@ -11,6 +11,10 @@ export {
   validateDryRunMappingContract,
 } from "./seed-import-dry-run";
 export {
+  scoreOfflineProductCandidatePair,
+  scoreOfflineProductCandidatePairs,
+} from "./offline-match-scorer";
+export {
   buildStaticSourceOfTruthIndex,
   evaluateStaticSourceOfTruthReadiness,
   inspectInactiveBarcodeAliasCandidate,
@@ -68,6 +72,21 @@ export type {
   StaticSourceRowLookupQuery,
   StaticSourceRowLookupResult,
 } from "./source-of-truth-evaluator";
+export type {
+  OfflineMatchBatchScoreReport,
+  OfflineMatchBlockerKey,
+  OfflineMatchComponentKey,
+  OfflineMatchComponentScore,
+  OfflineMatchEntityKind,
+  OfflineMatchHardGate,
+  OfflineMatchHardGateKey,
+  OfflineMatchPairKind,
+  OfflineMatchProductIdentity,
+  OfflineMatchScoreBand,
+  OfflineMatchScoringOptions,
+  OfflineProductCandidatePair,
+  OfflineProductCandidatePairScore,
+} from "./offline-match-scorer";
 export type {
   SeedImportDryRunBlockedColumn,
   SeedImportDryRunBlockedTarget,
