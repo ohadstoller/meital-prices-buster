@@ -27,6 +27,8 @@ The old backend assumptions are archived for reference only. Do not implement th
 
 The active backend implementation target is now a constrained proof-of-concept MVP: 2 selected chains, selected stores/products, real OCR, real imported prices, conservative matching, and a queryable canonical product truth set. Broader scraping/import coverage comes after the MVP proof works end to end.
 
+Current next active lane: stabilize the existing CLI-spawn report test harness so `pnpm --dir web test` becomes a reliable full-suite gate. The new static evaluator-readiness report is targeted-green and reviewed, but the full suite still has pre-existing timeout-only failures in older report CLI tests.
+
 ## Done
 
 ### Architecture & Planning
@@ -102,6 +104,7 @@ The active backend implementation target is now a constrained proof-of-concept M
 
 ## Open — Backend Foundation
 
+- [ ] Stabilize existing CLI-spawn report tests so `pnpm --dir web test` is a reliable full-suite gate; current known failures are timeout-only in older source-of-truth, gold-set coverage, gold-set review-triage, seed/import dry-run, and import-readiness CLI tests, while the static evaluator-readiness report passes its exact tests
 - [ ] Provision or point to a test/staging Postgres, set `TEST_DATABASE_URL`, then run `pnpm db:migrate` and `pnpm db:verify`; use `DATABASE_URL` only for non-reset migrate/status/verify flows
 - [ ] Configure DB TLS for migration/verification: prefer verified TLS with system roots or `DATABASE_SSL_CA`; use `DATABASE_SSL_INSECURE=true` only for local/private test DBs, never staging/production
 - [ ] Resolve proof-scope external source and receipt inputs for [`data/mvp-proof-scope.md`](./data/mvp-proof-scope.md)
@@ -128,7 +131,7 @@ The active backend implementation target is now a constrained proof-of-concept M
   - Completed offline matcher scoring scaffold: `web/src/lib/product-identity/offline-match-scorer.ts` scores in-memory candidate pairs only, records hard gates/ambiguity/soft blockers, and cannot accept matches, activate aliases, promote gold labels, persist rows, or serve runtime matching
   - Completed static evaluator-readiness report: `pnpm --silent --dir web exec tsx scripts/product-identity/gold-set-evaluator-readiness-report.ts` projects static coverage, review triage, source-of-truth readiness, and offline-scorer metadata into a case-level blocked-valid evaluator handoff without scoring candidates, approving labels, activating aliases, persisting rows, or enabling runtime/live proof
   - Still pending: complete accepted selected-product row coverage where the MVP needs it, resolution or explicit scoping around the 2 unresolved barcode placeholders, 4 real matching-demo receipts or explicitly labeled manual-demo lines accepted against the collection contract, and human review of gold-set labels using the triage packet as a handoff aid before auto-accept rules use them
-  - Next immediate autonomous data-bearing backend slice remains receipt-input collection against the contract for the now-stable Shufersal + Rami Levy proof stores; the static source-of-truth lookup scaffold is in place but still blocked from runtime matching until receipt, gold-label, alias-promotion, import, and live-proof gates pass
+  - Next immediate autonomous backend lane is CLI test-harness stabilization for existing report timeout tests; the next data-bearing backend slice remains receipt-input collection/gold-label source-review against the contract for the now-stable Shufersal + Rami Levy proof stores when accepted inputs are available
   - Source-row presence may be verified by read-only source inspection before import; actual DB import remains out of scope until the later import phase
 - [ ] Implement DB seed/import scripts from [`data/mvp-canonical-seed-import-mapping-contract.json`](./data/mvp-canonical-seed-import-mapping-contract.json) only after `TEST_DATABASE_URL`, review-status policy, import snapshot/date policy, alias promotion gates, and the import readiness preflight are approved; use the seed/import dry-run report as a non-executable handoff only, explicitly reject its `policy_resolution_artifact_not_seed_payload` role in any future importer, keep quantity/unit/pack fields copied evidence only, and keep aliases inactive until promotion
 - [ ] Require any fallback-store promotion to record the selected source row, deterministic distance/tie-break rule, freshness, and selected-product coverage before use
