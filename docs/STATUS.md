@@ -27,7 +27,7 @@ The old backend assumptions are archived for reference only. Do not implement th
 
 The active backend implementation target is now a constrained proof-of-concept MVP: 2 selected chains, selected stores/products, real OCR, real imported prices, conservative matching, and a queryable canonical product truth set. Broader scraping/import coverage comes after the MVP proof works end to end.
 
-Current next active lane: plan mocked browser E2E smoke using existing mock mode and local receipt-image fixtures only; this must not claim real OCR, real backend matching, DB import, evaluator readiness, or live proof.
+Current next active lane: return to the backend data-bearing proof path: receipt/gold-label source review, import readiness, evaluator/API proof, and only then real backend/frontend integration. The mocked browser smoke is now a local mock-only frontend wiring gate and does not prove real OCR, backend matching, DB import, evaluator readiness, or live proof.
 
 ## Done
 
@@ -54,6 +54,7 @@ Current next active lane: plan mocked browser E2E smoke using existing mock mode
 - [x] Full receipt/chat/share/error flow in mock mode
 - [x] Zustand scan session state
 - [x] MSW handlers and fixtures
+- [x] Local Playwright mocked browser flow smoke added in [`../web/e2e/mock-receipt-flow.spec.ts`](../web/e2e/mock-receipt-flow.spec.ts) with evidence in [`data/mocked-browser-flow-smoke-2026-06-13.md`](./data/mocked-browser-flow-smoke-2026-06-13.md): one ignored local receipt image can drive the existing mock upload -> preview -> processing -> chat flow, while real OCR/backend matching/source-of-truth/DB/API readiness remains unproven
 - [x] Existing frontend tests/build were green when the frontend slice shipped
 
 ### Deployment
@@ -132,7 +133,7 @@ Current next active lane: plan mocked browser E2E smoke using existing mock mode
   - Completed offline matcher scoring scaffold: `web/src/lib/product-identity/offline-match-scorer.ts` scores in-memory candidate pairs only, records hard gates/ambiguity/soft blockers, and cannot accept matches, activate aliases, promote gold labels, persist rows, or serve runtime matching
   - Completed static evaluator-readiness report: `pnpm --silent --dir web exec tsx scripts/product-identity/gold-set-evaluator-readiness-report.ts` projects static coverage, review triage, source-of-truth readiness, and offline-scorer metadata into a case-level blocked-valid evaluator handoff without scoring candidates, approving labels, activating aliases, persisting rows, or enabling runtime/live proof
   - Still pending: complete accepted selected-product row coverage where the MVP needs it, resolution or explicit scoping around the 2 unresolved barcode placeholders, 4 real matching-demo receipts or explicitly labeled manual-demo lines accepted against the collection contract, and human review of gold-set labels using the triage packet as a handoff aid before auto-accept rules use them
-  - Next immediate autonomous lane is mocked browser E2E smoke planning/implementation using existing mock mode and local receipt-image fixtures only; the next data-bearing backend slice remains receipt-input collection/gold-label source-review against the contract for the now-stable Shufersal + Rami Levy proof stores when accepted inputs are available
+  - Mocked browser flow smoke is complete as a local frontend wiring gate only; the next data-bearing backend slice remains receipt-input collection/gold-label source-review against the contract for the now-stable Shufersal + Rami Levy proof stores when accepted inputs are available
   - Source-row presence may be verified by read-only source inspection before import; actual DB import remains out of scope until the later import phase
 - [ ] Implement DB seed/import scripts from [`data/mvp-canonical-seed-import-mapping-contract.json`](./data/mvp-canonical-seed-import-mapping-contract.json) only after `TEST_DATABASE_URL`, review-status policy, import snapshot/date policy, alias promotion gates, and the import readiness preflight are approved; use the seed/import dry-run report as a non-executable handoff only, explicitly reject its `policy_resolution_artifact_not_seed_payload` role in any future importer, keep quantity/unit/pack fields copied evidence only, and keep aliases inactive until promotion
 - [ ] Require any fallback-store promotion to record the selected source row, deterministic distance/tie-break rule, freshness, and selected-product coverage before use

@@ -4,6 +4,9 @@
 # OMC session state (transient — not source)
 .omc/
 
+# OMX transient runtime/test output. Durable plans may still be force-added.
+.omx/tmp/
+
 # Agent skill caches (Railway skill bundle, etc. — pulled, not authored here)
 .agents/
 .codex/
