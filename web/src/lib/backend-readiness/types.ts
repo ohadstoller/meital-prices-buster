@@ -1,4 +1,9 @@
 import type {
+  GoldSetEvaluatorReadinessBucket,
+  GoldSetEvaluatorReadinessReport,
+  GoldSetReviewQueueId,
+  GoldSetSourceReviewEvidenceStatus,
+  GoldSetSourceReviewPacket,
   GoldSetStaticCoverageReport,
   SeedImportDryRunReport,
   StaticSourceOfTruthReadinessReport,
@@ -20,6 +25,21 @@ export type ImportReadinessPreflightStatus =
   | "blocked_valid_import_readiness_preflight"
   | "invalid_import_readiness_preflight";
 
+export type GoldSetEvaluatorReadyGateContractStatus =
+  | "blocked_gold_set_evaluator_ready_gate_contract"
+  | "invalid_gold_set_evaluator_ready_gate_contract";
+
+export type GoldSetEvaluatorReadyGateStatus = "blocked" | "invalid";
+
+export type GoldSetEvaluatorReadyGateId =
+  | "human_gold_label_review_recorded"
+  | "source_review_decisions_recorded"
+  | "static_source_evidence_complete_or_scoped"
+  | "receipt_inputs_accepted_for_matching_demo"
+  | "barcode_placeholders_resolved_or_scoped"
+  | "import_readiness_policy_approved"
+  | "false_positive_evaluator_target_defined";
+
 export interface ReceiptLineFixtureArtifactsPaths {
   receiptLineFixturesPath?: string;
 }
@@ -39,6 +59,13 @@ export interface ReceiptInputContractArtifactPaths
 
 export interface StaticBackendMvpReadinessArtifactPaths
   extends ReceiptLineFixtureArtifactsPaths {
+  fixturePath?: string;
+  mappingContractPath?: string;
+  goldSetPath?: string;
+}
+
+export interface GoldSetEvaluatorReadyGateContractArtifactPaths
+  extends ReceiptInputContractArtifactPaths {
   fixturePath?: string;
   mappingContractPath?: string;
   goldSetPath?: string;
@@ -297,6 +324,82 @@ export interface ReceiptInputContractReadinessReport {
   invalidReasons: string[];
   exitPolicy: {
     expectedCurrentState: "blocked_valid_receipt_input_contract_readiness";
+    exitCode: 0 | 1;
+    failureReasons: string[];
+  };
+}
+
+export interface GoldSetEvaluatorReadyGate {
+  gateId: GoldSetEvaluatorReadyGateId;
+  status: GoldSetEvaluatorReadyGateStatus;
+  requiredEvidence: string[];
+  currentEvidence: string[];
+  blockers: string[];
+}
+
+export interface GoldSetEvaluatorReadyGateCase {
+  caseId: string;
+  caseType: GoldSetEvaluatorReadinessReport["cases"][number]["caseType"];
+  expectedCanonicalKey: string | null;
+  reviewQueue: GoldSetReviewQueueId | "missing_from_source_review_packet";
+  evaluatorBucket: GoldSetEvaluatorReadinessBucket;
+  sourceEvidenceStatus: GoldSetSourceReviewEvidenceStatus | "missing_source_review_case";
+  barcodeAliasStatus:
+    | GoldSetSourceReviewPacket["queues"][GoldSetReviewQueueId][number]["barcodeAliasEvidence"]["status"]
+    | "missing_source_review_case";
+  promotionAllowed: false;
+  requiredGates: GoldSetEvaluatorReadyGateId[];
+  blockers: string[];
+  readinessFlags: {
+    readyForEvaluator: false;
+    readyForLiveProof: false;
+    mayEvaluateRuntime: false;
+    mayActivateAliases: false;
+    mayMatchRuntime: false;
+    mayAutoAccept: false;
+    mayPromoteGoldSet: false;
+  };
+}
+
+export interface GoldSetEvaluatorReadyGateContractReport {
+  artifactKind: "db_independent_gold_set_evaluator_ready_gate_contract";
+  artifactVersion: "1.0";
+  status: GoldSetEvaluatorReadyGateContractStatus;
+  sourceReports: {
+    evaluatorReadinessStatus: GoldSetEvaluatorReadinessReport["status"];
+    sourceReviewPacketStatus: GoldSetSourceReviewPacket["status"];
+    receiptInputContractStatus: ReceiptInputContractReadinessReport["status"];
+  };
+  aggregateReadiness: {
+    mayPromoteEvaluatorReady: false;
+    mayWriteGoldSet: false;
+    mayActivateAliases: false;
+    mayRunRuntimeMatcher: false;
+    mayUseDatabase: false;
+    mayRunOcr: false;
+    mayUseApiOrFrontend: false;
+    mayUseRailway: false;
+    mayRunImport: false;
+    mayPromoteLiveProof: false;
+  };
+  totals: {
+    cases: number;
+    promotionAllowed: 0;
+    gatesBlocked: number;
+    gatesInvalid: number;
+    staticEvidenceReviewable: number;
+    sourceEvidenceMissing: number;
+    barcodeLiveProofBlocked: number;
+    negativeSafety: number;
+    ambiguousManualReview: number;
+    invalidContracts: number;
+  };
+  gates: GoldSetEvaluatorReadyGate[];
+  cases: GoldSetEvaluatorReadyGateCase[];
+  blockers: string[];
+  invalidReasons: string[];
+  exitPolicy: {
+    expectedCurrentState: "blocked_valid_gold_set_evaluator_ready_gate_contract";
     exitCode: 0 | 1;
     failureReasons: string[];
   };
