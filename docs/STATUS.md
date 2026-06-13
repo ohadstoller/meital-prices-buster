@@ -7,7 +7,7 @@
 - **Live URL:** https://meital.up.railway.app
 - **Branch model:** feature/infra branches -> PR -> merge to `main` -> Railway auto-deploys
 - **Deploy mechanism:** GitHub push to `main` -> Railway webhook -> Railpack build from `/web`
-- **Last updated:** 2026-06-10
+- **Last updated:** 2026-06-13
 
 ---
 
@@ -27,7 +27,7 @@ The old backend assumptions are archived for reference only. Do not implement th
 
 The active backend implementation target is now a constrained proof-of-concept MVP: 2 selected chains, selected stores/products, real OCR, real imported prices, conservative matching, and a queryable canonical product truth set. Broader scraping/import coverage comes after the MVP proof works end to end.
 
-Current next active lane: run the backend static readiness verification pass now that the CLI report test harness is stable and `pnpm --dir web test` is a reliable full-suite gate.
+Current next active lane: plan mocked browser E2E smoke using existing mock mode and local receipt-image fixtures only; this must not claim real OCR, real backend matching, DB import, evaluator readiness, or live proof.
 
 ## Done
 
@@ -102,10 +102,10 @@ Current next active lane: run the backend static readiness verification pass now
 - [x] Backend offline matcher scoring scaffold added under `web/src/lib/product-identity/offline-match-scorer.ts`: candidate pairs now get deterministic score components, conservative hard gates, ambiguity markers, and literal false capability flags for later evaluator/import-review handoff only; runtime matching, alias activation, Hungarian assignment, gold-set promotion, DB/import, API/frontend, OCR, and Railway work remain blocked
 - [x] Backend static evaluator-readiness report added via `pnpm --silent --dir web exec tsx scripts/product-identity/gold-set-evaluator-readiness-report.ts`: the 52 draft cases now have an explicit blocked-valid evaluator-readiness ledger (13 static-evidence reviewable, 22 source-evidence missing, 3 barcode/live-proof blocked, 12 negative safety, 2 ambiguous manual-review, 0 invalid), with all evaluator/runtime/alias/DB/import/API/frontend/OCR/Railway permissions false and offline scorer metadata kept non-decisional
 - [x] Backend CLI report test harness stabilized: report CLI Vitest coverage now uses a shared direct-`tsx` runner with centralized env override handling and bounded child-process timeouts; targeted report CLI tests, full `pnpm --dir web test`, typecheck, and lint all pass as the reliable suite gate for the next backend slices
+- [x] Backend static readiness verification pass completed in [`data/backend-static-readiness-verification-2026-06-13.md`](./data/backend-static-readiness-verification-2026-06-13.md): all eight static report smokes exited 0 with parseable JSON and empty stderr, aggregate readiness remains `blocked_static_backend_mvp_readiness`, and all DB/import/alias/runtime/OCR/evaluator/live-proof promotion flags remain false
 
 ## Open — Backend Foundation
 
-- [ ] Run the backend static readiness verification pass: execute the current static report smoke commands, record evidence, and keep the backend blocked-valid readiness state explicit before moving to mocked browser smoke work
 - [ ] Provision or point to a test/staging Postgres, set `TEST_DATABASE_URL`, then run `pnpm db:migrate` and `pnpm db:verify`; use `DATABASE_URL` only for non-reset migrate/status/verify flows
 - [ ] Configure DB TLS for migration/verification: prefer verified TLS with system roots or `DATABASE_SSL_CA`; use `DATABASE_SSL_INSECURE=true` only for local/private test DBs, never staging/production
 - [ ] Resolve proof-scope external source and receipt inputs for [`data/mvp-proof-scope.md`](./data/mvp-proof-scope.md)
@@ -132,7 +132,7 @@ Current next active lane: run the backend static readiness verification pass now
   - Completed offline matcher scoring scaffold: `web/src/lib/product-identity/offline-match-scorer.ts` scores in-memory candidate pairs only, records hard gates/ambiguity/soft blockers, and cannot accept matches, activate aliases, promote gold labels, persist rows, or serve runtime matching
   - Completed static evaluator-readiness report: `pnpm --silent --dir web exec tsx scripts/product-identity/gold-set-evaluator-readiness-report.ts` projects static coverage, review triage, source-of-truth readiness, and offline-scorer metadata into a case-level blocked-valid evaluator handoff without scoring candidates, approving labels, activating aliases, persisting rows, or enabling runtime/live proof
   - Still pending: complete accepted selected-product row coverage where the MVP needs it, resolution or explicit scoping around the 2 unresolved barcode placeholders, 4 real matching-demo receipts or explicitly labeled manual-demo lines accepted against the collection contract, and human review of gold-set labels using the triage packet as a handoff aid before auto-accept rules use them
-  - Next immediate autonomous backend lane is static readiness verification using the stabilized report CLI harness; the next data-bearing backend slice remains receipt-input collection/gold-label source-review against the contract for the now-stable Shufersal + Rami Levy proof stores when accepted inputs are available
+  - Next immediate autonomous lane is mocked browser E2E smoke planning/implementation using existing mock mode and local receipt-image fixtures only; the next data-bearing backend slice remains receipt-input collection/gold-label source-review against the contract for the now-stable Shufersal + Rami Levy proof stores when accepted inputs are available
   - Source-row presence may be verified by read-only source inspection before import; actual DB import remains out of scope until the later import phase
 - [ ] Implement DB seed/import scripts from [`data/mvp-canonical-seed-import-mapping-contract.json`](./data/mvp-canonical-seed-import-mapping-contract.json) only after `TEST_DATABASE_URL`, review-status policy, import snapshot/date policy, alias promotion gates, and the import readiness preflight are approved; use the seed/import dry-run report as a non-executable handoff only, explicitly reject its `policy_resolution_artifact_not_seed_payload` role in any future importer, keep quantity/unit/pack fields copied evidence only, and keep aliases inactive until promotion
 - [ ] Require any fallback-store promotion to record the selected source row, deterministic distance/tie-break rule, freshness, and selected-product coverage before use
