@@ -5,6 +5,7 @@ export {
 } from "./gold-set-evaluator";
 export { buildGoldSetReviewTriagePacket } from "./gold-set-review-triage";
 export { buildGoldSetSourceReviewPacket } from "./gold-set-source-review-packet";
+export { buildBarcodeBlockerResolutionReport } from "./barcode-blocker-resolution";
 export { buildGoldSetEvaluatorReadinessReport } from "./gold-set-evaluator-readiness-report";
 export { evaluateGoldSetStaticCoverage } from "./gold-set-static-coverage";
 export { normalizeProductName } from "./normalize-product-name";
@@ -51,6 +52,17 @@ export type {
   GoldSetReviewTriagePacket,
   GoldSetReviewTriageStatus,
 } from "./gold-set-review-triage";
+export type {
+  BarcodeBlockerAliasCandidateEvidence,
+  BarcodeBlockerResolutionCase,
+  BarcodeBlockerResolutionInputs,
+  BarcodeBlockerResolutionReport,
+  BarcodeBlockerResolutionStatus,
+  SourceResolutionBarcodeEvidenceRow,
+  SourceResolutionBarcodeReplacement,
+  SourceResolutionBarcodeReplacementStatus,
+  SourceResolutionEvidenceArtifact,
+} from "./barcode-blocker-resolution";
 export type {
   GoldSetSourceReviewAllowedOutcome,
   GoldSetSourceReviewBarcodeAliasEvidence,
