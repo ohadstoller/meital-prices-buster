@@ -1,0 +1,26 @@
+# Backend Mocked Browser Flow Smoke Context
+
+- Task: plan a mocked browser smoke for the current receipt upload flow before adding the implementation.
+- Desired outcome: an implementation-ready plan for a local Playwright smoke that proves the existing frontend mock flow can upload a receipt image, preview it, process it through mocked/stubbed scan APIs, and land in the chat result.
+- Current state:
+  - `NEXT_PUBLIC_ENABLE_MOCKS=true` enables `web/src/components/MswProvider.tsx` and `web/src/mocks/browser.ts`.
+  - `web/src/mocks/handlers.ts` returns `web/src/mocks/fixtures/scan-happy.json` for `/api/scan`, `/api/chat-step`, and `/api/share`.
+  - Direct API stubs in `web/src/app/api/scan/route.ts`, `web/src/app/api/chat-step/route.ts`, and `web/src/app/api/share/route.ts` also return fixture data; the smoke must not treat that as real OCR/backend matching readiness.
+  - The existing app flow is `/` -> `/scan` -> `/scan/preview` -> `/scan/processing` -> `/chat`.
+  - Local receipt images exist under ignored `/receipts/`; raw receipt images and local receipt child filenames must remain untracked and out of committed evidence.
+  - Playwright is already installed in `web/package.json` devDependencies, but no Playwright config or E2E test suite exists yet.
+- Constraints:
+  - Do not implement real OCR, real matching, DB import, API/backend behavior, source-of-truth evaluator work, frontend product UI changes, Railway changes, package/dependency changes, or broad E2E coverage.
+  - Keep the smoke local/mock-only and explicit about the proof boundary.
+  - Do not commit raw receipt images.
+  - Keep Playwright trace, video, and screenshot capture off by default because generated browser artifacts can contain receipt previews.
+  - Avoid editing `web/package.json` in this slice because it already has unrelated working-tree changes.
+- Likely touchpoints for implementation:
+  - `web/playwright.config.ts`
+  - `web/e2e/mock-receipt-flow.spec.ts`
+  - optional evidence artifact under `docs/data/`
+  - `docs/STATUS.md`
+- Unknowns/risk:
+  - Playwright browser binaries may not be installed locally; implementation may need a non-committed `pnpm --dir web exec playwright install chromium` setup step.
+  - The committed smoke needs a fallback or skip strategy if ignored `/receipts/` files are unavailable outside this local workspace.
+  - Receipt input selection should use `MEITAL_E2E_RECEIPT_PATH` or runtime discovery of a valid ignored local image from repo-root `receipts/` without persisting the selected child path/name.
