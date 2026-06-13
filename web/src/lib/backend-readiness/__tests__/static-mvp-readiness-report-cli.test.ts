@@ -1,9 +1,12 @@
-import { spawnSync, type SpawnSyncReturns } from "node:child_process";
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 
+import {
+  createReportCliRunner,
+  REPORT_CLI_TEST_TIMEOUT_MS,
+} from "../../../../test-utils/report-cli";
 import type { StaticBackendMvpReadinessReport } from "../types";
 
 const repoRoot = path.join(process.cwd(), "..");
@@ -15,29 +18,9 @@ const receiptFixture = JSON.parse(readFileSync(receiptFixturePath, "utf8")) as R
   string,
   unknown
 >;
-
-function runCli(
-  args: string[] = [],
-  envOverrides: Record<string, string | undefined> = {},
-): SpawnSyncReturns<string> {
-  const env = { ...process.env, ...envOverrides };
-
-  for (const [key, value] of Object.entries(envOverrides)) {
-    if (value === undefined) {
-      delete env[key];
-    }
-  }
-
-  return spawnSync(
-    path.join(process.cwd(), "node_modules/.bin/tsx"),
-    ["scripts/backend-readiness/static-mvp-readiness-report.ts", ...args],
-    {
-      cwd: process.cwd(),
-      encoding: "utf8",
-      env,
-    },
-  );
-}
+const runCli = createReportCliRunner(
+  "scripts/backend-readiness/static-mvp-readiness-report.ts",
+);
 
 function parseReport(stdout: string): StaticBackendMvpReadinessReport {
   return JSON.parse(stdout) as StaticBackendMvpReadinessReport;
@@ -64,7 +47,7 @@ function withTempJson<T>(
   }
 }
 
-describe("static backend MVP readiness report CLI", () => {
+describe("static backend MVP readiness report CLI", { timeout: REPORT_CLI_TEST_TIMEOUT_MS }, () => {
   it("emits the current blocked-valid report as JSON with exit zero", () => {
     const result = runCli();
 
@@ -139,7 +122,7 @@ describe("static backend MVP readiness report CLI", () => {
         sourceResolutionMissingReceiptInputs: 4,
       },
     });
-  }, 10_000);
+  }, REPORT_CLI_TEST_TIMEOUT_MS);
 
   it("is deterministic and does not require database environment variables", () => {
     const env = {
@@ -155,7 +138,7 @@ describe("static backend MVP readiness report CLI", () => {
     expect(second.stderr).toBe("");
     expect(first.stdout).toBe(second.stdout);
     expect(parseReport(first.stdout)).toEqual(parseReport(second.stdout));
-  }, 10_000);
+  }, REPORT_CLI_TEST_TIMEOUT_MS);
 
   it("supports receipt-line fixture override and emits semantic invalid JSON with exit one", () => {
     const fixture = cloneReceiptFixture();
@@ -181,7 +164,7 @@ describe("static backend MVP readiness report CLI", () => {
         "invalid_receipt_input_contract_readiness",
       );
     });
-  }, 10_000);
+  }, REPORT_CLI_TEST_TIMEOUT_MS);
 
   it("supports exact source and gold override flags", () => {
     const result = runCli([
@@ -200,7 +183,7 @@ describe("static backend MVP readiness report CLI", () => {
     expect(result.status).toBe(0);
     expect(result.stderr).toBe("");
     expect(parseReport(result.stdout).status).toBe("blocked_static_backend_mvp_readiness");
-  }, 10_000);
+  }, REPORT_CLI_TEST_TIMEOUT_MS);
 
   it("uses stderr-only exit one for argument and bootstrap failures", () => {
     const unsupported = runCli(["--unknown"]);
@@ -218,7 +201,7 @@ describe("static backend MVP readiness report CLI", () => {
     expect(missingFile.status).toBe(1);
     expect(missingFile.stdout).toBe("");
     expect(missingFile.stderr).toContain("ENOENT");
-  }, 10_000);
+  }, REPORT_CLI_TEST_TIMEOUT_MS);
 
   it("uses stderr-only exit one for malformed receipt fixture JSON", () => {
     const tempDir = mkdtempSync(path.join(tmpdir(), "static-mvp-readiness-cli-bad-json-"));
@@ -234,5 +217,5 @@ describe("static backend MVP readiness report CLI", () => {
     } finally {
       rmSync(tempDir, { recursive: true, force: true });
     }
-  }, 10_000);
+  }, REPORT_CLI_TEST_TIMEOUT_MS);
 });

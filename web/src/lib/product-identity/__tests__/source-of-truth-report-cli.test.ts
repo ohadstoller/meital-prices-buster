@@ -1,9 +1,12 @@
 import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
-import { spawnSync, type SpawnSyncReturns } from "node:child_process";
 import { describe, expect, it } from "vitest";
 
+import {
+  createReportCliRunner,
+  REPORT_CLI_TEST_TIMEOUT_MS,
+} from "../../../../test-utils/report-cli";
 import type {
   StaticCanonicalSeedFixture,
   StaticSourceOfTruthMappingContract,
@@ -31,35 +34,9 @@ interface SourceOfTruthCliReport {
 }
 
 const artifacts = loadStaticSourceOfTruthArtifacts();
-
-function runCli(
-  args: string[] = [],
-  envOverrides: Record<string, string | undefined> = {},
-): SpawnSyncReturns<string> {
-  const env = { ...process.env, ...envOverrides };
-
-  for (const [key, value] of Object.entries(envOverrides)) {
-    if (value === undefined) {
-      delete env[key];
-    }
-  }
-
-  return spawnSync(
-    "pnpm",
-    [
-      "--silent",
-      "exec",
-      "tsx",
-      "scripts/product-identity/source-of-truth-report.ts",
-      ...args,
-    ],
-    {
-      cwd: process.cwd(),
-      encoding: "utf8",
-      env,
-    },
-  );
-}
+const runCli = createReportCliRunner(
+  "scripts/product-identity/source-of-truth-report.ts",
+);
 
 function parseReport(stdout: string): SourceOfTruthCliReport {
   return JSON.parse(stdout) as SourceOfTruthCliReport;
@@ -92,7 +69,7 @@ function withTempJson<T>(
   }
 }
 
-describe("source-of-truth report CLI", () => {
+describe("source-of-truth report CLI", { timeout: REPORT_CLI_TEST_TIMEOUT_MS }, () => {
   it("emits the current blocked-valid static report with exit zero", () => {
     const result = runCli();
 
@@ -148,7 +125,7 @@ describe("source-of-truth report CLI", () => {
     expect(first.stderr).toBe("");
     expect(second.stderr).toBe("");
     expect(parseReport(first.stdout)).toEqual(parseReport(second.stdout));
-  }, 20_000);
+  }, REPORT_CLI_TEST_TIMEOUT_MS);
 
   it("supports fixture override and rejects invalid fixture shape", () => {
     const fixture = {

@@ -1,9 +1,12 @@
-import { spawnSync, type SpawnSyncReturns } from "node:child_process";
 import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 
+import {
+  createReportCliRunner,
+  REPORT_CLI_TEST_TIMEOUT_MS,
+} from "../../../../test-utils/report-cli";
 import type { GoldSetArtifact } from "../gold-set-evaluator";
 import type { GoldSetEvaluatorReadinessReport } from "../gold-set-evaluator-readiness-report";
 import { loadGoldSetArtifact } from "../gold-set-artifact-node";
@@ -15,35 +18,9 @@ import type { StaticCanonicalSeedFixture } from "../source-of-truth-evaluator";
 const repoRoot = path.join(process.cwd(), "..");
 const goldSet = loadGoldSetArtifact();
 const sourceTruthArtifacts = loadStaticSourceOfTruthArtifacts();
-
-function runCli(
-  args: string[] = [],
-  envOverrides: Record<string, string | undefined> = {},
-): SpawnSyncReturns<string> {
-  const env = { ...process.env, ...envOverrides };
-
-  for (const [key, value] of Object.entries(envOverrides)) {
-    if (value === undefined) {
-      delete env[key];
-    }
-  }
-
-  return spawnSync(
-    "pnpm",
-    [
-      "--silent",
-      "exec",
-      "tsx",
-      "scripts/product-identity/gold-set-evaluator-readiness-report.ts",
-      ...args,
-    ],
-    {
-      cwd: process.cwd(),
-      encoding: "utf8",
-      env,
-    },
-  );
-}
+const runCli = createReportCliRunner(
+  "scripts/product-identity/gold-set-evaluator-readiness-report.ts",
+);
 
 function parseReport(stdout: string): GoldSetEvaluatorReadinessReport {
   return JSON.parse(stdout) as GoldSetEvaluatorReadinessReport;
@@ -78,7 +55,7 @@ function withTempJson<T>(
   }
 }
 
-describe("gold-set evaluator-readiness report CLI", () => {
+describe("gold-set evaluator-readiness report CLI", { timeout: REPORT_CLI_TEST_TIMEOUT_MS }, () => {
   it("emits the current blocked-valid evaluator-readiness report with exit zero", () => {
     const result = runCli();
 
@@ -112,7 +89,7 @@ describe("gold-set evaluator-readiness report CLI", () => {
         failureReasons: [],
       },
     });
-  }, 30_000);
+  }, REPORT_CLI_TEST_TIMEOUT_MS);
 
   it("is deterministic and does not require database environment variables", () => {
     const env = {
@@ -128,7 +105,7 @@ describe("gold-set evaluator-readiness report CLI", () => {
     expect(second.stderr).toBe("");
     expect(first.stdout).toBe(second.stdout);
     expect(parseReport(first.stdout)).toEqual(parseReport(second.stdout));
-  }, 30_000);
+  }, REPORT_CLI_TEST_TIMEOUT_MS);
 
   it("supports exact source and gold override flags", () => {
     const result = runCli([
@@ -147,7 +124,7 @@ describe("gold-set evaluator-readiness report CLI", () => {
     expect(parseReport(result.stdout).status).toBe(
       "blocked_static_gold_set_evaluator_readiness",
     );
-  }, 10_000);
+  }, REPORT_CLI_TEST_TIMEOUT_MS);
 
   it("uses stderr-only exit one for argument and bootstrap failures", () => {
     const unsupported = runCli(["--unknown"]);
@@ -170,7 +147,7 @@ describe("gold-set evaluator-readiness report CLI", () => {
     expect(missingFile.status).toBe(1);
     expect(missingFile.stdout).toBe("");
     expect(missingFile.stderr).toContain("ENOENT");
-  }, 60_000);
+  }, REPORT_CLI_TEST_TIMEOUT_MS);
 
   it("uses stderr-only exit one for malformed gold-set JSON", () => {
     const tempDir = mkdtempSync(
@@ -188,7 +165,7 @@ describe("gold-set evaluator-readiness report CLI", () => {
     } finally {
       rmSync(tempDir, { recursive: true, force: true });
     }
-  }, 10_000);
+  }, REPORT_CLI_TEST_TIMEOUT_MS);
 
   it("emits semantic invalid JSON when the gold-set contract is promoted", () => {
     const promotedGoldSet = cloneGoldSet();
@@ -220,7 +197,7 @@ describe("gold-set evaluator-readiness report CLI", () => {
         ]),
       });
     });
-  }, 10_000);
+  }, REPORT_CLI_TEST_TIMEOUT_MS);
 
   it("rejects invalid source-truth overrides before emitting JSON", () => {
     const invalidFixture = {
@@ -235,5 +212,5 @@ describe("gold-set evaluator-readiness report CLI", () => {
       expect(result.stdout).toBe("");
       expect(result.stderr).toContain("Unsupported canonical seed fixture status");
     });
-  }, 10_000);
+  }, REPORT_CLI_TEST_TIMEOUT_MS);
 });

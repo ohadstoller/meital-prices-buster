@@ -1,9 +1,12 @@
-import { spawnSync, type SpawnSyncReturns } from "node:child_process";
 import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 
+import {
+  createReportCliRunner,
+  REPORT_CLI_TEST_TIMEOUT_MS,
+} from "../../../../test-utils/report-cli";
 import type {
   SeedImportDryRunReport,
   StaticCanonicalSeedFixture,
@@ -12,35 +15,9 @@ import type {
 import { loadStaticSourceOfTruthArtifacts } from "../source-of-truth-artifact-node";
 
 const artifacts = loadStaticSourceOfTruthArtifacts();
-
-function runCli(
-  args: string[] = [],
-  envOverrides: Record<string, string | undefined> = {},
-): SpawnSyncReturns<string> {
-  const env = { ...process.env, ...envOverrides };
-
-  for (const [key, value] of Object.entries(envOverrides)) {
-    if (value === undefined) {
-      delete env[key];
-    }
-  }
-
-  return spawnSync(
-    "pnpm",
-    [
-      "--silent",
-      "exec",
-      "tsx",
-      "scripts/product-identity/seed-import-dry-run-report.ts",
-      ...args,
-    ],
-    {
-      cwd: process.cwd(),
-      encoding: "utf8",
-      env,
-    },
-  );
-}
+const runCli = createReportCliRunner(
+  "scripts/product-identity/seed-import-dry-run-report.ts",
+);
 
 function parseReport(stdout: string): SeedImportDryRunReport {
   return JSON.parse(stdout) as SeedImportDryRunReport;
@@ -73,7 +50,7 @@ function withTempJson<T>(
   }
 }
 
-describe("seed/import dry-run report CLI", () => {
+describe("seed/import dry-run report CLI", { timeout: REPORT_CLI_TEST_TIMEOUT_MS }, () => {
   it("emits blocked-valid deterministic JSON with exit zero", () => {
     const first = runCli();
     const second = runCli();
@@ -105,7 +82,7 @@ describe("seed/import dry-run report CLI", () => {
         failureReasons: [],
       },
     });
-  }, 20_000);
+  }, REPORT_CLI_TEST_TIMEOUT_MS);
 
   it("does not require database environment variables", () => {
     const result = runCli([], {
@@ -116,7 +93,7 @@ describe("seed/import dry-run report CLI", () => {
     expect(result.status).toBe(0);
     expect(result.stderr).toBe("");
     expect(parseReport(result.stdout).exitPolicy.exitCode).toBe(0);
-  }, 20_000);
+  }, REPORT_CLI_TEST_TIMEOUT_MS);
 
   it("keeps unresolved store display fields out of projected store values", () => {
     const result = runCli();

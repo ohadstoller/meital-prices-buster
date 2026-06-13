@@ -1,9 +1,12 @@
-import { spawnSync, type SpawnSyncReturns } from "node:child_process";
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 
+import {
+  createReportCliRunner,
+  REPORT_CLI_TEST_TIMEOUT_MS,
+} from "../../../../test-utils/report-cli";
 import type { ReceiptInputContractReadinessReport } from "../types";
 
 const repoRoot = path.join(process.cwd(), "..");
@@ -28,29 +31,9 @@ const manifest = JSON.parse(readFileSync(manifestPath, "utf8")) as Record<
   string,
   unknown
 >;
-
-function runCli(
-  args: string[] = [],
-  envOverrides: Record<string, string | undefined> = {},
-): SpawnSyncReturns<string> {
-  const env = { ...process.env, ...envOverrides };
-
-  for (const [key, value] of Object.entries(envOverrides)) {
-    if (value === undefined) {
-      delete env[key];
-    }
-  }
-
-  return spawnSync(
-    path.join(process.cwd(), "node_modules/.bin/tsx"),
-    ["scripts/backend-readiness/receipt-input-contract-report.ts", ...args],
-    {
-      cwd: process.cwd(),
-      encoding: "utf8",
-      env,
-    },
-  );
-}
+const runCli = createReportCliRunner(
+  "scripts/backend-readiness/receipt-input-contract-report.ts",
+);
 
 function parseReport(stdout: string): ReceiptInputContractReadinessReport {
   return JSON.parse(stdout) as ReceiptInputContractReadinessReport;
@@ -77,7 +60,7 @@ function withTempJson<T>(
   }
 }
 
-describe("receipt-input contract readiness report CLI", () => {
+describe("receipt-input contract readiness report CLI", { timeout: REPORT_CLI_TEST_TIMEOUT_MS }, () => {
   it("emits the current blocked-valid report as JSON with exit zero", () => {
     const result = runCli(["--format=json"]);
 
@@ -105,7 +88,7 @@ describe("receipt-input contract readiness report CLI", () => {
         failureReasons: [],
       },
     });
-  }, 10_000);
+  }, REPORT_CLI_TEST_TIMEOUT_MS);
 
   it("is deterministic and does not require database environment variables", () => {
     const env = {
@@ -121,7 +104,7 @@ describe("receipt-input contract readiness report CLI", () => {
     expect(second.stderr).toBe("");
     expect(first.stdout).toBe(second.stdout);
     expect(parseReport(first.stdout)).toEqual(parseReport(second.stdout));
-  }, 10_000);
+  }, REPORT_CLI_TEST_TIMEOUT_MS);
 
   it("supports exact artifact override flags", () => {
     const result = runCli([
@@ -144,7 +127,7 @@ describe("receipt-input contract readiness report CLI", () => {
     expect(parseReport(result.stdout).status).toBe(
       "blocked_receipt_input_contract_readiness",
     );
-  }, 10_000);
+  }, REPORT_CLI_TEST_TIMEOUT_MS);
 
   it("emits semantic invalid JSON with exit one for readiness drift", () => {
     const promotedManifest = clone(manifest);
@@ -170,7 +153,7 @@ describe("receipt-input contract readiness report CLI", () => {
         ]),
       );
     });
-  }, 10_000);
+  }, REPORT_CLI_TEST_TIMEOUT_MS);
 
   it("uses stderr-only exit one for argument and bootstrap failures", () => {
     const unsupported = runCli(["--unknown"]);
@@ -188,7 +171,7 @@ describe("receipt-input contract readiness report CLI", () => {
     expect(missingFile.status).toBe(1);
     expect(missingFile.stdout).toBe("");
     expect(missingFile.stderr).toContain("ENOENT");
-  }, 10_000);
+  }, REPORT_CLI_TEST_TIMEOUT_MS);
 
   it("uses stderr-only exit one for malformed artifact JSON", () => {
     const tempDir = mkdtempSync(path.join(tmpdir(), "receipt-contract-cli-bad-json-"));
@@ -204,5 +187,5 @@ describe("receipt-input contract readiness report CLI", () => {
     } finally {
       rmSync(tempDir, { recursive: true, force: true });
     }
-  }, 10_000);
+  }, REPORT_CLI_TEST_TIMEOUT_MS);
 });

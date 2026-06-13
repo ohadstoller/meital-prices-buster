@@ -1,9 +1,12 @@
-import { spawnSync, type SpawnSyncReturns } from "node:child_process";
 import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 
+import {
+  createReportCliRunner,
+  REPORT_CLI_TEST_TIMEOUT_MS,
+} from "../../../../test-utils/report-cli";
 import type {
   GoldSetArtifact,
   GoldSetReviewTriagePacket,
@@ -15,35 +18,9 @@ import { loadStaticSourceOfTruthArtifacts } from "../source-of-truth-artifact-no
 const repoRoot = path.join(process.cwd(), "..");
 const goldSet = loadGoldSetArtifact();
 const sourceTruthArtifacts = loadStaticSourceOfTruthArtifacts();
-
-function runCli(
-  args: string[] = [],
-  envOverrides: Record<string, string | undefined> = {},
-): SpawnSyncReturns<string> {
-  const env = { ...process.env, ...envOverrides };
-
-  for (const [key, value] of Object.entries(envOverrides)) {
-    if (value === undefined) {
-      delete env[key];
-    }
-  }
-
-  return spawnSync(
-    "pnpm",
-    [
-      "--silent",
-      "exec",
-      "tsx",
-      "scripts/product-identity/gold-set-review-triage-report.ts",
-      ...args,
-    ],
-    {
-      cwd: process.cwd(),
-      encoding: "utf8",
-      env,
-    },
-  );
-}
+const runCli = createReportCliRunner(
+  "scripts/product-identity/gold-set-review-triage-report.ts",
+);
 
 function parseReport(stdout: string): GoldSetReviewTriagePacket {
   return JSON.parse(stdout) as GoldSetReviewTriagePacket;
@@ -76,7 +53,7 @@ function withTempJson<T>(
   }
 }
 
-describe("gold-set review triage report CLI", () => {
+describe("gold-set review triage report CLI", { timeout: REPORT_CLI_TEST_TIMEOUT_MS }, () => {
   it("emits the current blocked-valid triage packet with exit zero", () => {
     const result = runCli();
 
@@ -113,7 +90,7 @@ describe("gold-set review triage report CLI", () => {
         failureReasons: [],
       },
     });
-  }, 10_000);
+  }, REPORT_CLI_TEST_TIMEOUT_MS);
 
   it("is deterministic and does not require database environment variables", () => {
     const env = {
@@ -129,7 +106,7 @@ describe("gold-set review triage report CLI", () => {
     expect(second.stderr).toBe("");
     expect(first.stdout).toBe(second.stdout);
     expect(parseReport(first.stdout)).toEqual(parseReport(second.stdout));
-  }, 10_000);
+  }, REPORT_CLI_TEST_TIMEOUT_MS);
 
   it("supports exact source and gold override flags", () => {
     const result = runCli([
@@ -146,7 +123,7 @@ describe("gold-set review triage report CLI", () => {
     expect(result.status).toBe(0);
     expect(result.stderr).toBe("");
     expect(parseReport(result.stdout).status).toBe("blocked_gold_set_review_triage");
-  }, 10_000);
+  }, REPORT_CLI_TEST_TIMEOUT_MS);
 
   it("uses stderr-only exit one for argument and bootstrap failures", () => {
     const unsupported = runCli(["--unknown"]);
@@ -164,7 +141,7 @@ describe("gold-set review triage report CLI", () => {
     expect(missingFile.status).toBe(1);
     expect(missingFile.stdout).toBe("");
     expect(missingFile.stderr).toContain("ENOENT");
-  }, 20_000);
+  }, REPORT_CLI_TEST_TIMEOUT_MS);
 
   it("uses stderr-only exit one for malformed gold-set JSON", () => {
     const tempDir = mkdtempSync(path.join(tmpdir(), "gold-set-review-triage-bad-json-"));
@@ -180,7 +157,7 @@ describe("gold-set review triage report CLI", () => {
     } finally {
       rmSync(tempDir, { recursive: true, force: true });
     }
-  }, 10_000);
+  }, REPORT_CLI_TEST_TIMEOUT_MS);
 
   it("emits semantic invalid JSON when the gold-set contract is promoted", () => {
     const promotedGoldSet = cloneGoldSet();
@@ -210,7 +187,7 @@ describe("gold-set review triage report CLI", () => {
         ]),
       });
     });
-  }, 10_000);
+  }, REPORT_CLI_TEST_TIMEOUT_MS);
 
   it("rejects invalid source-truth overrides before emitting JSON", () => {
     const invalidFixture = {
@@ -225,5 +202,5 @@ describe("gold-set review triage report CLI", () => {
       expect(result.stdout).toBe("");
       expect(result.stderr).toContain("Unsupported canonical seed fixture status");
     });
-  }, 10_000);
+  }, REPORT_CLI_TEST_TIMEOUT_MS);
 });
