@@ -24,12 +24,14 @@ import { buildFalsePositiveEvaluatorTargetContract } from "./false-positive-eval
 import { buildGoldSetDecisionIntakeArtifact } from "./gold-set-decision-intake-artifact";
 import { buildGoldSetEvaluatorReadyGateContract } from "./gold-set-evaluator-ready-gate-contract";
 import { buildGoldSetReviewDecisionContract } from "./gold-set-review-decision-contract";
+import { buildHumanGoldSetReviewIntakeReport } from "./human-gold-set-review-intake";
 import { buildReceiptInputContractReadinessReport } from "./receipt-input-contract-report";
 import { loadReceiptLineFixtureArtifact } from "./receipt-line-fixture-loader";
 import {
   STATIC_MVP_EXPECTED_BARCODE_SCOPE_FINALIZATION,
   STATIC_MVP_EXPECTED_BARCODE_SCOPE_SUCCESSOR,
   STATIC_MVP_EXPECTED_GOLD_SET_REVIEW_CASES,
+  STATIC_MVP_EXPECTED_HUMAN_GOLD_SET_REVIEW,
 } from "./static-readiness-contract";
 import type {
   BarcodeScopeFinalizationHandoffReport,
@@ -37,6 +39,7 @@ import type {
   FalsePositiveEvaluatorTargetContractReport,
   GoldSetDecisionIntakeArtifactReport,
   GoldSetStaticCoverageComponentSummary,
+  HumanGoldSetReviewIntakeReport,
   ReceiptInputContractReadinessReport,
   ReceiptLineFixtureLoadResult,
   ReceiptLineFixturesComponentSummary,
@@ -79,6 +82,8 @@ const EXPECTED_RECEIPT_INPUT_CONTRACT_STATE =
   "blocked_valid_receipt_input_contract_readiness" as const;
 const EXPECTED_DECISION_INTAKE_STATE =
   "blocked_valid_gold_set_decision_intake_artifact" as const;
+const EXPECTED_HUMAN_GOLD_SET_REVIEW_INTAKE_STATE =
+  "blocked_valid_human_gold_set_review_intake" as const;
 const EXPECTED_FALSE_POSITIVE_TARGET_STATE =
   "blocked_valid_false_positive_evaluator_target_contract" as const;
 const STATIC_MVP_EXPECTED_BARCODE_SCOPE_FINALIZATION_STATE =
@@ -105,6 +110,7 @@ export interface StaticBackendMvpReadinessComponents {
   seedImportDryRun: SeedImportDryRunReport;
   receiptInputContract: ReceiptInputContractReadinessReport;
   decisionIntake: GoldSetDecisionIntakeArtifactReport;
+  humanGoldSetReviewIntake: HumanGoldSetReviewIntakeReport;
   falsePositiveTarget: FalsePositiveEvaluatorTargetContractReport;
   barcodeScopeFinalization: BarcodeScopeFinalizationHandoffReport;
   barcodeScopeSuccessorDecision: BarcodeScopeSuccessorDecisionReport;
@@ -150,6 +156,10 @@ export function buildStaticBackendMvpReadinessReport(
   const decisionIntake = buildGoldSetDecisionIntakeArtifact({
     reviewDecisionContract,
   });
+  const humanGoldSetReviewIntake = buildHumanGoldSetReviewIntakeReport({
+    goldSetPath: paths.goldSetPath,
+    humanReviewPath: paths.humanReviewPath,
+  });
   const falsePositiveTarget = buildFalsePositiveEvaluatorTargetContract({
     evaluatorReadyGateContract,
     reviewDecisionContract,
@@ -175,6 +185,7 @@ export function buildStaticBackendMvpReadinessReport(
     seedImportDryRun,
     receiptInputContract,
     decisionIntake,
+    humanGoldSetReviewIntake,
     falsePositiveTarget,
     barcodeScopeFinalization,
     barcodeScopeSuccessorDecision,
@@ -202,6 +213,7 @@ export function buildStaticBackendMvpReadinessReportFromComponents(
     seedImportDryRun,
     receiptInputContract: components.receiptInputContract,
     decisionIntake: components.decisionIntake,
+    humanGoldSetReviewIntake: components.humanGoldSetReviewIntake,
     falsePositiveTarget: components.falsePositiveTarget,
     barcodeScopeFinalization: components.barcodeScopeFinalization,
     barcodeScopeSuccessorDecision: components.barcodeScopeSuccessorDecision,
@@ -220,6 +232,7 @@ export function buildStaticBackendMvpReadinessReportFromComponents(
       seedImportDryRun,
       receiptInputContract: components.receiptInputContract,
       decisionIntake: components.decisionIntake,
+      humanGoldSetReviewIntake: components.humanGoldSetReviewIntake,
       falsePositiveTarget: components.falsePositiveTarget,
       barcodeScopeFinalization: components.barcodeScopeFinalization,
       barcodeScopeSuccessorDecision: components.barcodeScopeSuccessorDecision,
@@ -283,6 +296,32 @@ export function buildStaticBackendMvpReadinessReportFromComponents(
         components.decisionIntake.totals.acceptedSourceReviewDecisions,
       decisionIntakePromotionAllowed:
         components.decisionIntake.totals.promotionAllowed,
+      humanReviewGoldSetCases:
+        components.humanGoldSetReviewIntake.totals.goldSetCases,
+      humanReviewDecisions:
+        components.humanGoldSetReviewIntake.totals.humanReviewDecisions,
+      humanReviewRecordedGoldLabelDecisions:
+        components.humanGoldSetReviewIntake.totals.recordedHumanGoldLabelDecisions,
+      humanReviewMissingGoldLabelDecisions:
+        components.humanGoldSetReviewIntake.totals.missingHumanGoldLabelDecisions,
+      humanReviewRecordedSourceReviewDecisions:
+        components.humanGoldSetReviewIntake.totals.recordedSourceReviewDecisions,
+      humanReviewNullSourceReviewDecisions:
+        components.humanGoldSetReviewIntake.totals.nullSourceReviewDecisions,
+      humanReviewOpenQuestions:
+        components.humanGoldSetReviewIntake.totals.openQuestions,
+      humanReviewPositiveAliasApproved:
+        components.humanGoldSetReviewIntake.totals.positiveAliasApproved,
+      humanReviewBarcodePositiveApprovedKeepBlocked:
+        components.humanGoldSetReviewIntake.totals
+          .barcodePositiveApprovedKeepBlocked,
+      humanReviewNegativeNearMissConfirmedNoAutoMatch:
+        components.humanGoldSetReviewIntake.totals
+          .negativeNearMissConfirmedNoAutoMatch,
+      humanReviewAmbiguousKeptReviewRequired:
+        components.humanGoldSetReviewIntake.totals.ambiguousKeptReviewRequired,
+      humanReviewPromotionAllowed:
+        components.humanGoldSetReviewIntake.totals.promotionAllowed,
       falsePositiveTargetCases: components.falsePositiveTarget.totals.cases,
       falsePositiveTargetAllowedFalsePositives:
         components.falsePositiveTarget.totals.allowedFalsePositives,
@@ -336,6 +375,7 @@ export function buildStaticBackendMvpReadinessReportFromComponents(
       seedImportDryRun,
       receiptInputContract: components.receiptInputContract,
       decisionIntake: components.decisionIntake,
+      humanGoldSetReviewIntake: components.humanGoldSetReviewIntake,
       falsePositiveTarget: components.falsePositiveTarget,
       barcodeScopeFinalization: components.barcodeScopeFinalization,
       barcodeScopeSuccessorDecision: components.barcodeScopeSuccessorDecision,
@@ -457,6 +497,7 @@ function collectInvalidReasons(input: {
   seedImportDryRun: SeedImportDryRunComponentSummary;
   receiptInputContract: ReceiptInputContractReadinessReport;
   decisionIntake: GoldSetDecisionIntakeArtifactReport;
+  humanGoldSetReviewIntake: HumanGoldSetReviewIntakeReport;
   falsePositiveTarget: FalsePositiveEvaluatorTargetContractReport;
   barcodeScopeFinalization: BarcodeScopeFinalizationHandoffReport;
   barcodeScopeSuccessorDecision: BarcodeScopeSuccessorDecisionReport;
@@ -635,6 +676,54 @@ function collectInvalidReasons(input: {
   );
 
   if (
+    input.humanGoldSetReviewIntake.status !==
+    "blocked_human_gold_set_review_intake"
+  ) {
+    invalidReasons.push(
+      `human_gold_set_review_intake_status:${input.humanGoldSetReviewIntake.status}`,
+    );
+  }
+  invalidReasons.push(
+    ...input.humanGoldSetReviewIntake.invalidReasons.map(
+      (reason) => `human_gold_set_review_intake:${reason}`,
+    ),
+  );
+  if (
+    input.humanGoldSetReviewIntake.exitPolicy.expectedCurrentState !==
+    EXPECTED_HUMAN_GOLD_SET_REVIEW_INTAKE_STATE
+  ) {
+    invalidReasons.push(
+      `human_gold_set_review_intake_exit_policy_expected_state:${input.humanGoldSetReviewIntake.exitPolicy.expectedCurrentState}`,
+    );
+  }
+  if (input.humanGoldSetReviewIntake.exitPolicy.exitCode !== 0) {
+    invalidReasons.push(
+      `human_gold_set_review_intake_exit_policy_exit_code:${input.humanGoldSetReviewIntake.exitPolicy.exitCode}`,
+    );
+  }
+  invalidReasons.push(
+    ...input.humanGoldSetReviewIntake.exitPolicy.failureReasons.map(
+      (reason) => `human_gold_set_review_intake_exit_policy:${reason}`,
+    ),
+  );
+  collectHumanGoldSetReviewIntakeInvariants(
+    input.humanGoldSetReviewIntake,
+    invalidReasons,
+  );
+  collectPromotedFlags(
+    input.humanGoldSetReviewIntake.aggregateReadiness,
+    "humanGoldSetReviewIntake.aggregateReadiness",
+    invalidReasons,
+  );
+  for (const goldCase of input.humanGoldSetReviewIntake.cases) {
+    collectPromotedFlags(
+      goldCase.approvalFlags,
+      `humanGoldSetReviewIntake.cases.${goldCase.caseId}.approvalFlags`,
+      invalidReasons,
+    );
+  }
+
+  if (
     input.falsePositiveTarget.status !==
     "blocked_false_positive_evaluator_target_contract"
   ) {
@@ -792,6 +881,7 @@ function collectBlockers(input: {
   seedImportDryRun: SeedImportDryRunComponentSummary;
   receiptInputContract: ReceiptInputContractReadinessReport;
   decisionIntake: GoldSetDecisionIntakeArtifactReport;
+  humanGoldSetReviewIntake: HumanGoldSetReviewIntakeReport;
   falsePositiveTarget: FalsePositiveEvaluatorTargetContractReport;
   barcodeScopeFinalization: BarcodeScopeFinalizationHandoffReport;
   barcodeScopeSuccessorDecision: BarcodeScopeSuccessorDecisionReport;
@@ -820,6 +910,9 @@ function collectBlockers(input: {
     ),
     ...input.decisionIntake.blockers.map(
       (blocker) => `decision_intake:${blocker}`,
+    ),
+    ...input.humanGoldSetReviewIntake.blockers.map(
+      (blocker) => `human_gold_set_review_intake:${blocker}`,
     ),
     ...input.falsePositiveTarget.blockers.map(
       (blocker) => `false_positive_target:${blocker}`,
@@ -894,6 +987,148 @@ function collectDecisionIntakeInvariants(
     invalidReasons.push(
       `decision_intake_promotion_allowed:${report.totals.promotionAllowed}`,
     );
+  }
+}
+
+function collectHumanGoldSetReviewIntakeInvariants(
+  report: HumanGoldSetReviewIntakeReport,
+  invalidReasons: string[],
+): void {
+  const expected = STATIC_MVP_EXPECTED_HUMAN_GOLD_SET_REVIEW;
+
+  if (report.totals.goldSetCases !== expected.cases) {
+    invalidReasons.push(
+      `human_gold_set_review_gold_set_cases:${report.totals.goldSetCases}`,
+    );
+  }
+  if (report.totals.humanReviewDecisions !== expected.humanReviewDecisions) {
+    invalidReasons.push(
+      `human_gold_set_review_decisions:${report.totals.humanReviewDecisions}`,
+    );
+  }
+  if (
+    report.totals.recordedHumanGoldLabelDecisions !==
+    expected.recordedHumanGoldLabelDecisions
+  ) {
+    invalidReasons.push(
+      `human_gold_set_review_recorded_human_gold_label_decisions:${report.totals.recordedHumanGoldLabelDecisions}`,
+    );
+  }
+  if (
+    report.totals.missingHumanGoldLabelDecisions !==
+    expected.missingHumanGoldLabelDecisions
+  ) {
+    invalidReasons.push(
+      `human_gold_set_review_missing_human_gold_label_decisions:${report.totals.missingHumanGoldLabelDecisions}`,
+    );
+  }
+  if (
+    report.totals.recordedSourceReviewDecisions !==
+    expected.recordedSourceReviewDecisions
+  ) {
+    invalidReasons.push(
+      `human_gold_set_review_recorded_source_review_decisions:${report.totals.recordedSourceReviewDecisions}`,
+    );
+  }
+  if (
+    report.totals.nullSourceReviewDecisions !==
+    expected.nullSourceReviewDecisions
+  ) {
+    invalidReasons.push(
+      `human_gold_set_review_null_source_review_decisions:${report.totals.nullSourceReviewDecisions}`,
+    );
+  }
+  if (report.totals.openQuestions !== expected.openQuestions) {
+    invalidReasons.push(
+      `human_gold_set_review_open_questions:${report.totals.openQuestions}`,
+    );
+  }
+  if (report.totals.positiveAliasApproved !== expected.positiveAliasApproved) {
+    invalidReasons.push(
+      `human_gold_set_review_positive_alias_approved:${report.totals.positiveAliasApproved}`,
+    );
+  }
+  if (
+    report.totals.barcodePositiveApprovedKeepBlocked !==
+    expected.barcodePositiveApprovedKeepBlocked
+  ) {
+    invalidReasons.push(
+      `human_gold_set_review_barcode_positive_approved_keep_blocked:${report.totals.barcodePositiveApprovedKeepBlocked}`,
+    );
+  }
+  if (
+    report.totals.negativeNearMissConfirmedNoAutoMatch !==
+    expected.negativeNearMissConfirmedNoAutoMatch
+  ) {
+    invalidReasons.push(
+      `human_gold_set_review_negative_near_miss_confirmed_no_auto_match:${report.totals.negativeNearMissConfirmedNoAutoMatch}`,
+    );
+  }
+  if (
+    report.totals.ambiguousKeptReviewRequired !==
+    expected.ambiguousKeptReviewRequired
+  ) {
+    invalidReasons.push(
+      `human_gold_set_review_ambiguous_kept_review_required:${report.totals.ambiguousKeptReviewRequired}`,
+    );
+  }
+  if (report.totals.duplicateCaseIds > 0) {
+    invalidReasons.push(
+      `human_gold_set_review_duplicate_case_ids:${report.duplicateCaseIds.join(",")}`,
+    );
+  }
+  if (report.totals.missingCaseIds > 0) {
+    invalidReasons.push(
+      `human_gold_set_review_missing_case_ids:${report.missingCaseIds.join(",")}`,
+    );
+  }
+  if (report.totals.extraCaseIds > 0) {
+    invalidReasons.push(
+      `human_gold_set_review_extra_case_ids:${report.extraCaseIds.join(",")}`,
+    );
+  }
+  if (report.totals.caseTypeMismatches > 0) {
+    invalidReasons.push(
+      `human_gold_set_review_case_type_mismatches:${report.totals.caseTypeMismatches}`,
+    );
+  }
+  if (report.totals.humanDecisionMismatches > 0) {
+    invalidReasons.push(
+      `human_gold_set_review_human_decision_mismatches:${report.totals.humanDecisionMismatches}`,
+    );
+  }
+  if (report.totals.sourceReviewDecisionViolations > 0) {
+    invalidReasons.push(
+      `human_gold_set_review_source_review_decision_violations:${report.totals.sourceReviewDecisionViolations}`,
+    );
+  }
+  if (report.totals.promotionAllowed !== expected.promotionAllowed) {
+    invalidReasons.push(
+      `human_gold_set_review_promotion_allowed:${report.totals.promotionAllowed}`,
+    );
+  }
+
+  for (const goldCase of report.cases) {
+    if (goldCase.humanGoldLabelRecorded !== true) {
+      invalidReasons.push(
+        `human_gold_set_review_case_label_not_recorded:${goldCase.caseId}`,
+      );
+    }
+    if (goldCase.sourceReviewRecorded !== false) {
+      invalidReasons.push(
+        `human_gold_set_review_case_source_review_recorded:${goldCase.caseId}`,
+      );
+    }
+    if (goldCase.sourceEvidenceApproval !== false) {
+      invalidReasons.push(
+        `human_gold_set_review_case_source_evidence_approved:${goldCase.caseId}`,
+      );
+    }
+    if (goldCase.promotionAllowed !== false) {
+      invalidReasons.push(
+        `human_gold_set_review_case_promotion_allowed:${goldCase.caseId}`,
+      );
+    }
   }
 }
 

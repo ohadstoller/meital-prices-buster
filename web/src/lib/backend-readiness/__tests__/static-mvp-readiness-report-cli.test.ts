@@ -18,6 +18,10 @@ const sourceResolutionEvidencePath = path.join(
   repoRoot,
   "docs/data/mvp-source-resolution-evidence.json",
 );
+const humanReviewPath = path.join(
+  repoRoot,
+  "docs/data/human-review/mvp-gold-set-review-ohad-20260614.json",
+);
 const receiptFixture = JSON.parse(readFileSync(receiptFixturePath, "utf8")) as Record<
   string,
   unknown
@@ -89,6 +93,18 @@ describe("static backend MVP readiness report CLI", { timeout: REPORT_CLI_TEST_T
         receiptInputSurrogateTotalOnlyReceipts: 4,
         receiptInputSourceResolutionRows: 4,
         receiptInputSourceResolutionMissingRows: 4,
+        humanReviewGoldSetCases: 52,
+        humanReviewDecisions: 52,
+        humanReviewRecordedGoldLabelDecisions: 52,
+        humanReviewMissingGoldLabelDecisions: 0,
+        humanReviewRecordedSourceReviewDecisions: 0,
+        humanReviewNullSourceReviewDecisions: 52,
+        humanReviewOpenQuestions: 0,
+        humanReviewPositiveAliasApproved: 30,
+        humanReviewBarcodePositiveApprovedKeepBlocked: 8,
+        humanReviewNegativeNearMissConfirmedNoAutoMatch: 12,
+        humanReviewAmbiguousKeptReviewRequired: 2,
+        humanReviewPromotionAllowed: 0,
         falsePositiveTargetCases: 52,
         falsePositiveTargetAllowedFalsePositives: 0,
         falsePositiveTargetExecutedEvaluatorRuns: 0,
@@ -154,6 +170,20 @@ describe("static backend MVP readiness report CLI", { timeout: REPORT_CLI_TEST_T
         lineFixtureLines: 16,
         sourceResolutionReceiptInputs: 4,
         sourceResolutionMissingReceiptInputs: 4,
+      },
+    });
+    expect(report.components.humanGoldSetReviewIntake).toMatchObject({
+      status: "blocked_human_gold_set_review_intake",
+      totals: {
+        humanReviewDecisions: 52,
+        recordedHumanGoldLabelDecisions: 52,
+        recordedSourceReviewDecisions: 0,
+        promotionAllowed: 0,
+      },
+      aggregateReadiness: {
+        mayTreatAsSourceEvidence: false,
+        mayApproveGoldLabels: false,
+        mayPromoteEvaluatorReady: false,
       },
     });
     expect(report.components.falsePositiveTarget).toMatchObject({
@@ -317,6 +347,8 @@ describe("static backend MVP readiness report CLI", { timeout: REPORT_CLI_TEST_T
       path.join(repoRoot, "docs/data/mvp-canonical-seed-import-mapping-contract.json"),
       "--gold-set",
       path.join(repoRoot, "docs/data/mvp-gold-set.json"),
+      "--human-review",
+      humanReviewPath,
       "--receipt-line-fixtures",
       receiptFixturePath,
       "--source-resolution-evidence",

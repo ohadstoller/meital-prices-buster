@@ -1,0 +1,430 @@
+{
+  "artifact_kind": "human_mvp_gold_set_review",
+  "reviewer_id": "ohad",
+  "review_status": "complete",
+  "created_at": "2026-06-14T21:58:51+03:00",
+  "updated_at": "2026-06-14T22:30:30+03:00",
+  "source_refs": [
+    "docs/data/mvp-gold-set.json",
+    "docs/data/mvp-review-decision-inputs.json"
+  ],
+  "decisions": [
+    {
+      "case_id": "GC-P01",
+      "case_type": "positive_alias",
+      "human_decision": "approve_gold_label_after_review",
+      "source_review_decision": null,
+      "confidence": "high",
+      "notes": "Human selected A for batch 1: alias should match expected canonical product."
+    },
+    {
+      "case_id": "GC-P02",
+      "case_type": "positive_alias",
+      "human_decision": "approve_gold_label_after_review",
+      "source_review_decision": null,
+      "confidence": "high",
+      "notes": "Human selected A for batch 1: alias should match expected canonical product."
+    },
+    {
+      "case_id": "GC-P03",
+      "case_type": "positive_alias",
+      "human_decision": "approve_gold_label_after_review",
+      "source_review_decision": null,
+      "confidence": "high",
+      "notes": "Human selected A for batch 1: alias should match expected canonical product."
+    },
+    {
+      "case_id": "GC-P04",
+      "case_type": "positive_alias",
+      "human_decision": "approve_gold_label_after_review",
+      "source_review_decision": null,
+      "confidence": "high",
+      "notes": "Human selected A for batch 1: alias should match expected canonical product."
+    },
+    {
+      "case_id": "GC-P05",
+      "case_type": "positive_alias",
+      "human_decision": "approve_gold_label_after_review",
+      "source_review_decision": null,
+      "confidence": "high",
+      "notes": "Human selected A for batch 1: alias should match expected canonical product."
+    },
+    {
+      "case_id": "GC-P06",
+      "case_type": "positive_alias",
+      "human_decision": "approve_gold_label_after_review",
+      "source_review_decision": null,
+      "confidence": "high",
+      "notes": "Human selected A for batch 1: alias should match expected canonical product."
+    },
+    {
+      "case_id": "GC-P07",
+      "case_type": "positive_alias",
+      "human_decision": "approve_gold_label_after_review",
+      "source_review_decision": null,
+      "confidence": "high",
+      "notes": "Human selected A for batch 1: alias should match expected canonical product."
+    },
+    {
+      "case_id": "GC-P08",
+      "case_type": "positive_alias",
+      "human_decision": "approve_gold_label_after_review",
+      "source_review_decision": null,
+      "confidence": "high",
+      "notes": "Human selected A for batch 2: alias should match expected canonical product."
+    },
+    {
+      "case_id": "GC-P09",
+      "case_type": "positive_alias",
+      "human_decision": "approve_gold_label_after_review",
+      "source_review_decision": null,
+      "confidence": "high",
+      "notes": "Human selected A for batch 2: alias should match expected canonical product."
+    },
+    {
+      "case_id": "GC-P10",
+      "case_type": "positive_alias",
+      "human_decision": "approve_gold_label_after_review",
+      "source_review_decision": null,
+      "confidence": "high",
+      "notes": "Human selected A for batch 2: alias should match expected canonical product."
+    },
+    {
+      "case_id": "GC-P11",
+      "case_type": "positive_alias",
+      "human_decision": "approve_gold_label_after_review",
+      "source_review_decision": null,
+      "confidence": "high",
+      "notes": "Human selected A for batch 2: alias should match expected canonical product."
+    },
+    {
+      "case_id": "GC-P12",
+      "case_type": "positive_alias",
+      "human_decision": "approve_gold_label_after_review",
+      "source_review_decision": null,
+      "confidence": "high",
+      "notes": "Human selected A for batch 2: alias should match expected canonical product."
+    },
+    {
+      "case_id": "GC-P13",
+      "case_type": "positive_alias",
+      "human_decision": "approve_gold_label_after_review",
+      "source_review_decision": null,
+      "confidence": "high",
+      "notes": "Human selected A for batch 2: alias should match expected canonical product."
+    },
+    {
+      "case_id": "GC-P14",
+      "case_type": "positive_alias",
+      "human_decision": "approve_gold_label_after_review",
+      "source_review_decision": null,
+      "confidence": "high",
+      "notes": "Human selected A for batch 2: alias should match expected canonical product."
+    },
+    {
+      "case_id": "GC-P15",
+      "case_type": "positive_alias",
+      "human_decision": "approve_gold_label_after_review",
+      "source_review_decision": null,
+      "confidence": "high",
+      "notes": "Human selected A for batch 2: alias should match expected canonical product."
+    },
+    {
+      "case_id": "GC-P16",
+      "case_type": "positive_alias",
+      "human_decision": "approve_gold_label_after_review",
+      "source_review_decision": null,
+      "confidence": "high",
+      "notes": "Human selected A for batch 3: alias should match expected canonical product."
+    },
+    {
+      "case_id": "GC-P17",
+      "case_type": "positive_alias",
+      "human_decision": "approve_gold_label_after_review",
+      "source_review_decision": null,
+      "confidence": "high",
+      "notes": "Human selected A for batch 3: alias should match expected canonical product."
+    },
+    {
+      "case_id": "GC-P18",
+      "case_type": "positive_alias",
+      "human_decision": "approve_gold_label_after_review",
+      "source_review_decision": null,
+      "confidence": "high",
+      "notes": "Human selected A for batch 3: alias should match expected canonical product."
+    },
+    {
+      "case_id": "GC-P19",
+      "case_type": "positive_alias",
+      "human_decision": "approve_gold_label_after_review",
+      "source_review_decision": null,
+      "confidence": "high",
+      "notes": "Human selected A for batch 3: alias should match expected canonical product."
+    },
+    {
+      "case_id": "GC-P20",
+      "case_type": "positive_alias",
+      "human_decision": "approve_gold_label_after_review",
+      "source_review_decision": null,
+      "confidence": "high",
+      "notes": "Human selected A for batch 3: alias should match expected canonical product."
+    },
+    {
+      "case_id": "GC-P21",
+      "case_type": "positive_alias",
+      "human_decision": "approve_gold_label_after_review",
+      "source_review_decision": null,
+      "confidence": "high",
+      "notes": "Human selected A for batch 3: alias should match expected canonical product."
+    },
+    {
+      "case_id": "GC-P22",
+      "case_type": "positive_alias",
+      "human_decision": "approve_gold_label_after_review",
+      "source_review_decision": null,
+      "confidence": "high",
+      "notes": "Human selected A for batch 3: alias should match expected canonical product."
+    },
+    {
+      "case_id": "GC-P23",
+      "case_type": "positive_alias",
+      "human_decision": "approve_gold_label_after_review",
+      "source_review_decision": null,
+      "confidence": "high",
+      "notes": "Human selected A for batch 3: alias should match expected canonical product."
+    },
+    {
+      "case_id": "GC-P24",
+      "case_type": "positive_alias",
+      "human_decision": "approve_gold_label_after_review",
+      "source_review_decision": null,
+      "confidence": "high",
+      "notes": "Human selected A for batch 4: alias should match expected canonical product."
+    },
+    {
+      "case_id": "GC-P25",
+      "case_type": "positive_alias",
+      "human_decision": "approve_gold_label_after_review",
+      "source_review_decision": null,
+      "confidence": "high",
+      "notes": "Human selected A for batch 4: alias should match expected canonical product."
+    },
+    {
+      "case_id": "GC-P26",
+      "case_type": "positive_alias",
+      "human_decision": "approve_gold_label_after_review",
+      "source_review_decision": null,
+      "confidence": "high",
+      "notes": "Human selected A for batch 4: alias should match expected canonical product."
+    },
+    {
+      "case_id": "GC-P27",
+      "case_type": "positive_alias",
+      "human_decision": "approve_gold_label_after_review",
+      "source_review_decision": null,
+      "confidence": "high",
+      "notes": "Human selected A for batch 4: alias should match expected canonical product."
+    },
+    {
+      "case_id": "GC-P28",
+      "case_type": "positive_alias",
+      "human_decision": "approve_gold_label_after_review",
+      "source_review_decision": null,
+      "confidence": "high",
+      "notes": "Human selected A for batch 4: alias should match expected canonical product."
+    },
+    {
+      "case_id": "GC-P29",
+      "case_type": "positive_alias",
+      "human_decision": "approve_gold_label_after_review",
+      "source_review_decision": null,
+      "confidence": "high",
+      "notes": "Human selected A for batch 4: alias should match expected canonical product."
+    },
+    {
+      "case_id": "GC-P30",
+      "case_type": "positive_alias",
+      "human_decision": "approve_gold_label_after_review",
+      "source_review_decision": null,
+      "confidence": "high",
+      "notes": "Human selected A for batch 4: alias should match expected canonical product."
+    },
+    {
+      "case_id": "GC-B01",
+      "case_type": "barcode_positive",
+      "human_decision": "approve_label_keep_barcode_blocked",
+      "source_review_decision": null,
+      "confidence": "high",
+      "notes": "Human selected A for batch 5: label semantics approved, barcode/live proof remains blocked pending stronger source evidence."
+    },
+    {
+      "case_id": "GC-B02",
+      "case_type": "barcode_positive",
+      "human_decision": "approve_label_keep_barcode_blocked",
+      "source_review_decision": null,
+      "confidence": "high",
+      "notes": "Human selected A for batch 5: label semantics approved, barcode/live proof remains blocked pending stronger source evidence."
+    },
+    {
+      "case_id": "GC-B03",
+      "case_type": "barcode_positive",
+      "human_decision": "approve_label_keep_barcode_blocked",
+      "source_review_decision": null,
+      "confidence": "high",
+      "notes": "Human selected A for batch 5: label semantics approved, barcode/live proof remains blocked pending stronger source evidence."
+    },
+    {
+      "case_id": "GC-B04",
+      "case_type": "barcode_positive",
+      "human_decision": "approve_label_keep_barcode_blocked",
+      "source_review_decision": null,
+      "confidence": "high",
+      "notes": "Human selected A for batch 5: label semantics approved, barcode/live proof remains blocked pending stronger source evidence."
+    },
+    {
+      "case_id": "GC-B05",
+      "case_type": "barcode_positive",
+      "human_decision": "approve_label_keep_barcode_blocked",
+      "source_review_decision": null,
+      "confidence": "high",
+      "notes": "Human selected A for batch 5: label semantics approved, barcode/live proof remains blocked pending stronger source evidence."
+    },
+    {
+      "case_id": "GC-B06",
+      "case_type": "barcode_positive",
+      "human_decision": "approve_label_keep_barcode_blocked",
+      "source_review_decision": null,
+      "confidence": "high",
+      "notes": "Human selected A for batch 5: label semantics approved, barcode/live proof remains blocked pending stronger source evidence."
+    },
+    {
+      "case_id": "GC-B07",
+      "case_type": "barcode_positive",
+      "human_decision": "approve_label_keep_barcode_blocked",
+      "source_review_decision": null,
+      "confidence": "high",
+      "notes": "Human selected A for batch 5: label semantics approved, barcode/live proof remains blocked pending stronger source evidence."
+    },
+    {
+      "case_id": "GC-B08",
+      "case_type": "barcode_positive",
+      "human_decision": "approve_label_keep_barcode_blocked",
+      "source_review_decision": null,
+      "confidence": "high",
+      "notes": "Human selected A for batch 5: label semantics approved, barcode/live proof remains blocked pending stronger source evidence."
+    },
+    {
+      "case_id": "GC-N01",
+      "case_type": "negative_near_miss",
+      "human_decision": "confirm_no_auto_match",
+      "source_review_decision": null,
+      "confidence": "high",
+      "notes": "Human selected A for batch 6: these must not auto-match."
+    },
+    {
+      "case_id": "GC-N02",
+      "case_type": "negative_near_miss",
+      "human_decision": "confirm_no_auto_match",
+      "source_review_decision": null,
+      "confidence": "high",
+      "notes": "Human selected A for batch 6: these must not auto-match."
+    },
+    {
+      "case_id": "GC-N03",
+      "case_type": "negative_near_miss",
+      "human_decision": "confirm_no_auto_match",
+      "source_review_decision": null,
+      "confidence": "high",
+      "notes": "Human selected A for batch 6: these must not auto-match."
+    },
+    {
+      "case_id": "GC-N04",
+      "case_type": "negative_near_miss",
+      "human_decision": "confirm_no_auto_match",
+      "source_review_decision": null,
+      "confidence": "high",
+      "notes": "Human selected A for batch 6: these must not auto-match."
+    },
+    {
+      "case_id": "GC-N05",
+      "case_type": "negative_near_miss",
+      "human_decision": "confirm_no_auto_match",
+      "source_review_decision": null,
+      "confidence": "high",
+      "notes": "Human selected A for batch 6: these must not auto-match."
+    },
+    {
+      "case_id": "GC-N06",
+      "case_type": "negative_near_miss",
+      "human_decision": "confirm_no_auto_match",
+      "source_review_decision": null,
+      "confidence": "high",
+      "notes": "Human selected A for batch 6: these must not auto-match."
+    },
+    {
+      "case_id": "GC-N07",
+      "case_type": "negative_near_miss",
+      "human_decision": "confirm_no_auto_match",
+      "source_review_decision": null,
+      "confidence": "high",
+      "notes": "Human selected A for batch 6: these must not auto-match."
+    },
+    {
+      "case_id": "GC-N08",
+      "case_type": "negative_near_miss",
+      "human_decision": "confirm_no_auto_match",
+      "source_review_decision": null,
+      "confidence": "high",
+      "notes": "Human selected A for batch 6: these must not auto-match."
+    },
+    {
+      "case_id": "GC-N09",
+      "case_type": "negative_near_miss",
+      "human_decision": "confirm_no_auto_match",
+      "source_review_decision": null,
+      "confidence": "high",
+      "notes": "Human selected A for batch 7: these must not auto-match."
+    },
+    {
+      "case_id": "GC-N10",
+      "case_type": "negative_near_miss",
+      "human_decision": "confirm_no_auto_match",
+      "source_review_decision": null,
+      "confidence": "high",
+      "notes": "Human selected A for batch 7: these must not auto-match."
+    },
+    {
+      "case_id": "GC-N11",
+      "case_type": "negative_near_miss",
+      "human_decision": "confirm_no_auto_match",
+      "source_review_decision": null,
+      "confidence": "high",
+      "notes": "Human selected A for batch 7: these must not auto-match."
+    },
+    {
+      "case_id": "GC-N12",
+      "case_type": "negative_near_miss",
+      "human_decision": "confirm_no_auto_match",
+      "source_review_decision": null,
+      "confidence": "high",
+      "notes": "Human selected A for batch 7: these must not auto-match."
+    },
+    {
+      "case_id": "GC-A01",
+      "case_type": "ambiguous_no_auto_match",
+      "human_decision": "keep_review_required",
+      "source_review_decision": null,
+      "confidence": "high",
+      "notes": "Human selected no-auto-match intent for batch 7; ambiguous generic item remains manual review only."
+    },
+    {
+      "case_id": "GC-A02",
+      "case_type": "ambiguous_no_auto_match",
+      "human_decision": "keep_review_required",
+      "source_review_decision": null,
+      "confidence": "high",
+      "notes": "Human selected no-auto-match intent for batch 7; ambiguous generic item remains manual review only."
+    }
+  ],
+  "open_questions": []
+}

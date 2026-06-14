@@ -16,6 +16,7 @@ import {
   STATIC_MVP_EXPECTED_BARCODE_SCOPE_SUCCESSOR,
   STATIC_MVP_EXPECTED_GOLD_SET_REVIEW_CASES,
   STATIC_MVP_EXPECTED_GOLD_SET_REVIEW_QUEUE_TOTALS,
+  STATIC_MVP_EXPECTED_HUMAN_GOLD_SET_REVIEW,
   STATIC_MVP_GOLD_SET_EVALUATOR_READY_GATE_IDS,
   STATIC_MVP_GOLD_SET_REVIEW_QUEUE_IDS,
 } from "../static-readiness-contract";
@@ -130,6 +131,18 @@ describe("static readiness shared contract", () => {
     );
     expect(report.aggregateCounts.falsePositiveTargetCases).toBe(
       STATIC_MVP_EXPECTED_GOLD_SET_REVIEW_CASES,
+    );
+    expect(report.aggregateCounts.humanReviewGoldSetCases).toBe(
+      STATIC_MVP_EXPECTED_HUMAN_GOLD_SET_REVIEW.cases,
+    );
+    expect(report.aggregateCounts.humanReviewRecordedGoldLabelDecisions).toBe(
+      STATIC_MVP_EXPECTED_HUMAN_GOLD_SET_REVIEW.recordedHumanGoldLabelDecisions,
+    );
+    expect(report.aggregateCounts.humanReviewRecordedSourceReviewDecisions).toBe(
+      STATIC_MVP_EXPECTED_HUMAN_GOLD_SET_REVIEW.recordedSourceReviewDecisions,
+    );
+    expect(report.aggregateCounts.humanReviewPromotionAllowed).toBe(
+      STATIC_MVP_EXPECTED_HUMAN_GOLD_SET_REVIEW.promotionAllowed,
     );
     expect(report.components.decisionIntake.decisionQueues.map((queue) => queue.queueId)).toEqual(
       [...STATIC_MVP_GOLD_SET_REVIEW_QUEUE_IDS],

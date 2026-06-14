@@ -26,6 +26,7 @@ import { buildFalsePositiveEvaluatorTargetContract } from "../false-positive-eva
 import { buildGoldSetDecisionIntakeArtifact } from "../gold-set-decision-intake-artifact";
 import { buildGoldSetEvaluatorReadyGateContract } from "../gold-set-evaluator-ready-gate-contract";
 import { buildGoldSetReviewDecisionContract } from "../gold-set-review-decision-contract";
+import { buildHumanGoldSetReviewIntakeReport } from "../human-gold-set-review-intake";
 import { buildReceiptInputContractReadinessReport } from "../receipt-input-contract-report";
 import { loadReceiptLineFixtureArtifact } from "../receipt-line-fixture-loader";
 
@@ -109,6 +110,7 @@ function currentComponents() {
     seedImportDryRun: buildSeedImportDryRunReport(sourceArtifacts),
     receiptInputContract,
     decisionIntake,
+    humanGoldSetReviewIntake: buildHumanGoldSetReviewIntakeReport(),
     falsePositiveTarget: buildFalsePositiveEvaluatorTargetContract({
       evaluatorReadyGateContract,
       reviewDecisionContract,
@@ -171,6 +173,18 @@ describe("static backend MVP readiness report", () => {
         decisionIntakeAcceptedHumanGoldLabelDecisions: 0,
         decisionIntakeAcceptedSourceReviewDecisions: 0,
         decisionIntakePromotionAllowed: 0,
+        humanReviewGoldSetCases: 52,
+        humanReviewDecisions: 52,
+        humanReviewRecordedGoldLabelDecisions: 52,
+        humanReviewMissingGoldLabelDecisions: 0,
+        humanReviewRecordedSourceReviewDecisions: 0,
+        humanReviewNullSourceReviewDecisions: 52,
+        humanReviewOpenQuestions: 0,
+        humanReviewPositiveAliasApproved: 30,
+        humanReviewBarcodePositiveApprovedKeepBlocked: 8,
+        humanReviewNegativeNearMissConfirmedNoAutoMatch: 12,
+        humanReviewAmbiguousKeptReviewRequired: 2,
+        humanReviewPromotionAllowed: 0,
         falsePositiveTargetCases: 52,
         falsePositiveTargetAllowedFalsePositives: 0,
         falsePositiveTargetExecutedEvaluatorRuns: 0,
@@ -200,6 +214,22 @@ describe("static backend MVP readiness report", () => {
         expectedCurrentState: "blocked_valid_static_backend_mvp_readiness",
         exitCode: 0,
         failureReasons: [],
+      },
+    });
+    expect(report.components.humanGoldSetReviewIntake).toMatchObject({
+      status: "blocked_human_gold_set_review_intake",
+      totals: {
+        humanReviewDecisions: 52,
+        recordedHumanGoldLabelDecisions: 52,
+        recordedSourceReviewDecisions: 0,
+        promotionAllowed: 0,
+      },
+      aggregateReadiness: {
+        mayTreatAsSourceEvidence: false,
+        mayApproveGoldLabels: false,
+        mayPromoteEvaluatorReady: false,
+        mayActivateAliases: false,
+        mayRunRuntimeMatcher: false,
       },
     });
     expect(

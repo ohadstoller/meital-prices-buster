@@ -8,6 +8,7 @@ import type {
   GoldSetSourceReviewEvidenceStatus,
   GoldSetSourceReviewPacket,
   GoldSetStaticCoverageReport,
+  GoldSetCaseType,
   SeedImportDryRunReport,
   SourceResolutionBarcodeReplacementStatus,
   StaticSourceOfTruthReadinessReport,
@@ -56,6 +57,10 @@ export type ReviewDecisionInputContractStatus =
 export type ReviewDecisionInputArtifactStatus =
   | "blocked_review_decision_input_artifact"
   | "invalid_review_decision_input_artifact";
+
+export type HumanGoldSetReviewIntakeStatus =
+  | "blocked_human_gold_set_review_intake"
+  | "invalid_human_gold_set_review_intake";
 
 export type FalsePositiveEvaluatorTargetContractStatus =
   | "blocked_false_positive_evaluator_target_contract"
@@ -109,6 +114,7 @@ export interface StaticBackendMvpReadinessArtifactPaths
   fixturePath?: string;
   mappingContractPath?: string;
   goldSetPath?: string;
+  humanReviewPath?: string;
   sourceResolutionEvidencePath?: string;
 }
 
@@ -131,6 +137,11 @@ export type ReviewDecisionInputContractArtifactPaths =
 export interface ReviewDecisionInputArtifactPaths
   extends ReviewDecisionInputContractArtifactPaths {
   reviewDecisionInputsPath?: string;
+}
+
+export interface HumanGoldSetReviewIntakeArtifactPaths {
+  goldSetPath?: string;
+  humanReviewPath?: string;
 }
 
 export type FalsePositiveEvaluatorTargetContractArtifactPaths =
@@ -1322,6 +1333,114 @@ export interface ReviewDecisionInputArtifactReport {
   };
 }
 
+export type HumanGoldSetReviewDecisionOutcome =
+  | "approve_gold_label_after_review"
+  | "approve_label_keep_barcode_blocked"
+  | "confirm_no_auto_match"
+  | "keep_review_required";
+
+export interface HumanGoldSetReviewArtifactDecision {
+  case_id: string;
+  case_type: GoldSetCaseType;
+  human_decision: HumanGoldSetReviewDecisionOutcome;
+  source_review_decision: null;
+  confidence: string;
+  notes: string;
+}
+
+export interface HumanGoldSetReviewArtifact {
+  artifact_kind: "human_mvp_gold_set_review";
+  review_status: "complete";
+  reviewer_id: string;
+  created_at: string;
+  updated_at: string;
+  source_refs: string[];
+  decisions: HumanGoldSetReviewArtifactDecision[];
+  open_questions: [];
+}
+
+export interface HumanGoldSetReviewIntakeCase {
+  caseId: string;
+  caseType: GoldSetCaseType;
+  expectedHumanDecision: HumanGoldSetReviewDecisionOutcome;
+  humanDecision: HumanGoldSetReviewDecisionOutcome;
+  sourceReviewDecision: null;
+  confidence: string;
+  notes: string;
+  humanGoldLabelRecorded: boolean;
+  sourceReviewRecorded: false;
+  sourceEvidenceApproval: false;
+  promotionAllowed: false;
+  approvalFlags: {
+    goldLabelApproved: false;
+    sourceReviewAccepted: false;
+    evaluatorReady: false;
+    aliasActivationAllowed: false;
+    autoAcceptAllowed: false;
+    runtimeMatchAllowed: false;
+    liveProofAllowed: false;
+  };
+  blockers: string[];
+}
+
+export interface HumanGoldSetReviewIntakeReport {
+  artifactKind: "db_independent_human_gold_set_review_intake";
+  artifactVersion: "1.0";
+  status: HumanGoldSetReviewIntakeStatus;
+  sourceReports: {
+    goldSetArtifactStatus: "draft_review_required" | string;
+    humanReviewArtifactKind: "human_mvp_gold_set_review" | string;
+    humanReviewStatus: "complete" | string;
+    reviewerId: string | null;
+    sourceReviewDecisionMode: "intentionally_null";
+  };
+  aggregateReadiness: {
+    mayTreatAsSourceEvidence: false;
+    mayApproveGoldLabels: false;
+    mayAcceptSourceReviewDecisions: false;
+    mayPromoteEvaluatorReady: false;
+    mayActivateAliases: false;
+    mayRunRuntimeMatcher: false;
+    mayUseDatabase: false;
+    mayRunImport: false;
+    mayRunOcr: false;
+    mayUseApiOrFrontend: false;
+    mayUseRailway: false;
+    mayPromoteLiveProof: false;
+  };
+  totals: {
+    goldSetCases: number;
+    humanReviewDecisions: number;
+    recordedHumanGoldLabelDecisions: number;
+    missingHumanGoldLabelDecisions: number;
+    recordedSourceReviewDecisions: number;
+    nullSourceReviewDecisions: number;
+    openQuestions: number;
+    positiveAliasApproved: number;
+    barcodePositiveApprovedKeepBlocked: number;
+    negativeNearMissConfirmedNoAutoMatch: number;
+    ambiguousKeptReviewRequired: number;
+    duplicateCaseIds: number;
+    missingCaseIds: number;
+    extraCaseIds: number;
+    caseTypeMismatches: number;
+    humanDecisionMismatches: number;
+    sourceReviewDecisionViolations: number;
+    promotionAllowed: number;
+  };
+  duplicateCaseIds: string[];
+  missingCaseIds: string[];
+  extraCaseIds: string[];
+  cases: HumanGoldSetReviewIntakeCase[];
+  blockers: string[];
+  invalidReasons: string[];
+  exitPolicy: {
+    expectedCurrentState: "blocked_valid_human_gold_set_review_intake";
+    exitCode: 0 | 1;
+    failureReasons: string[];
+  };
+}
+
 export type FalsePositiveEvaluatorSafetyBucket =
   | "positive_alias_after_review_required"
   | "barcode_live_proof_blocked"
@@ -1608,6 +1727,7 @@ export interface StaticBackendMvpReadinessReport {
     seedImportDryRun: SeedImportDryRunComponentSummary;
     receiptInputContract: ReceiptInputContractReadinessReport;
     decisionIntake: GoldSetDecisionIntakeArtifactReport;
+    humanGoldSetReviewIntake: HumanGoldSetReviewIntakeReport;
     falsePositiveTarget: FalsePositiveEvaluatorTargetContractReport;
     barcodeScopeFinalization: BarcodeScopeFinalizationHandoffReport;
     barcodeScopeSuccessorDecision: BarcodeScopeSuccessorDecisionReport;
@@ -1657,6 +1777,18 @@ export interface StaticBackendMvpReadinessReport {
     decisionIntakeAcceptedHumanGoldLabelDecisions: number;
     decisionIntakeAcceptedSourceReviewDecisions: number;
     decisionIntakePromotionAllowed: number;
+    humanReviewGoldSetCases: number;
+    humanReviewDecisions: number;
+    humanReviewRecordedGoldLabelDecisions: number;
+    humanReviewMissingGoldLabelDecisions: number;
+    humanReviewRecordedSourceReviewDecisions: number;
+    humanReviewNullSourceReviewDecisions: number;
+    humanReviewOpenQuestions: number;
+    humanReviewPositiveAliasApproved: number;
+    humanReviewBarcodePositiveApprovedKeepBlocked: number;
+    humanReviewNegativeNearMissConfirmedNoAutoMatch: number;
+    humanReviewAmbiguousKeptReviewRequired: number;
+    humanReviewPromotionAllowed: number;
     falsePositiveTargetCases: number;
     falsePositiveTargetAllowedFalsePositives: number;
     falsePositiveTargetExecutedEvaluatorRuns: number;

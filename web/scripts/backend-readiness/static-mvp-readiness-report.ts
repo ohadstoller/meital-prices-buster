@@ -50,6 +50,12 @@ function parseArgs(argv: string[]): CliOptions {
       continue;
     }
 
+    if (arg === "--human-review") {
+      options.humanReviewPath = requireNextArg(argv, index, arg);
+      index += 1;
+      continue;
+    }
+
     if (arg === "--receipt-line-fixtures") {
       options.receiptLineFixturesPath = requireNextArg(argv, index, arg);
       index += 1;

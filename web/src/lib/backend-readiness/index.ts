@@ -32,6 +32,12 @@ export {
   loadReviewDecisionInputArtifact,
   reviewDecisionInputsArtifactPath,
 } from "./review-decision-input-artifact";
+export {
+  buildHumanGoldSetReviewIntakeReport,
+  buildHumanGoldSetReviewIntakeReportFromArtifacts,
+  humanGoldSetReviewArtifactPath,
+  loadHumanGoldSetReviewArtifact,
+} from "./human-gold-set-review-intake";
 export { buildFalsePositiveEvaluatorTargetContract } from "./false-positive-evaluator-target-contract";
 export { buildBarcodeScopeFinalizationHandoff } from "./barcode-scope-finalization-handoff";
 export { buildBarcodeScopeSuccessorDecision } from "./barcode-scope-successor-decision";
@@ -68,6 +74,13 @@ export type {
   GoldSetDecisionIntakeMissingSourceDecision,
   GoldSetDecisionIntakeQueue,
   GoldSetHumanGoldLabelDecisionOutcome,
+  HumanGoldSetReviewArtifact,
+  HumanGoldSetReviewArtifactDecision,
+  HumanGoldSetReviewDecisionOutcome,
+  HumanGoldSetReviewIntakeArtifactPaths,
+  HumanGoldSetReviewIntakeCase,
+  HumanGoldSetReviewIntakeReport,
+  HumanGoldSetReviewIntakeStatus,
   ReviewDecisionInputContractArtifactPaths,
   ReviewDecisionInputContractCase,
   ReviewDecisionInputContractQueue,

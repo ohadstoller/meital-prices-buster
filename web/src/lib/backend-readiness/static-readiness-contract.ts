@@ -5,6 +5,21 @@ import type { GoldSetEvaluatorReadyGateId } from "./types";
 // Product-identity remains responsible for computing queue membership and totals.
 export const STATIC_MVP_EXPECTED_GOLD_SET_REVIEW_CASES = 52;
 
+export const STATIC_MVP_EXPECTED_HUMAN_GOLD_SET_REVIEW = {
+  cases: 52,
+  humanReviewDecisions: 52,
+  recordedHumanGoldLabelDecisions: 52,
+  missingHumanGoldLabelDecisions: 0,
+  recordedSourceReviewDecisions: 0,
+  nullSourceReviewDecisions: 52,
+  openQuestions: 0,
+  positiveAliasApproved: 30,
+  barcodePositiveApprovedKeepBlocked: 8,
+  negativeNearMissConfirmedNoAutoMatch: 12,
+  ambiguousKeptReviewRequired: 2,
+  promotionAllowed: 0,
+} as const;
+
 export const STATIC_MVP_GOLD_SET_REVIEW_QUEUE_IDS = [
   "static_evidence_reviewable",
   "source_evidence_missing",
