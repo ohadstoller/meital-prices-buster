@@ -15,6 +15,7 @@ export {
   buildImportReadinessPreflightReportFromDryRun,
 } from "./import-readiness-preflight-report";
 export { buildGoldSetEvaluatorReadyGateContract } from "./gold-set-evaluator-ready-gate-contract";
+export { buildGoldSetReviewDecisionContract } from "./gold-set-review-decision-contract";
 export { loadReceiptLineFixtureArtifact } from "./receipt-line-fixture-loader";
 export type {
   GoldSetEvaluatorReadyGate,
@@ -24,6 +25,11 @@ export type {
   GoldSetEvaluatorReadyGateContractStatus,
   GoldSetEvaluatorReadyGateId,
   GoldSetEvaluatorReadyGateStatus,
+  GoldSetReviewDecisionContractArtifactPaths,
+  GoldSetReviewDecisionContractCase,
+  GoldSetReviewDecisionContractQueue,
+  GoldSetReviewDecisionContractReport,
+  GoldSetReviewDecisionContractStatus,
   GoldSetStaticCoverageComponentSummary,
   ImportReadinessPreflightArtifactPaths,
   ImportReadinessPreflightReport,
