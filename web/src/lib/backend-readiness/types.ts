@@ -825,6 +825,7 @@ export interface StaticBackendMvpReadinessReport {
     receiptLineFixtures: ReceiptLineFixturesComponentSummary;
     seedImportDryRun: SeedImportDryRunComponentSummary;
     receiptInputContract: ReceiptInputContractReadinessReport;
+    decisionIntake: GoldSetDecisionIntakeArtifactReport;
     falsePositiveTarget: FalsePositiveEvaluatorTargetContractReport;
   };
   aggregateReadiness: {
@@ -864,6 +865,14 @@ export interface StaticBackendMvpReadinessReport {
     receiptInputSurrogateTotalOnlyReceipts: number;
     receiptInputSourceResolutionRows: number;
     receiptInputSourceResolutionMissingRows: number;
+    decisionIntakeCases: number;
+    decisionIntakeMissingHumanGoldLabelDecisions: number;
+    decisionIntakeRecordedHumanGoldLabelDecisions: number;
+    decisionIntakeMissingSourceReviewDecisions: number;
+    decisionIntakeRecordedSourceReviewDecisions: number;
+    decisionIntakeAcceptedHumanGoldLabelDecisions: number;
+    decisionIntakeAcceptedSourceReviewDecisions: number;
+    decisionIntakePromotionAllowed: number;
     falsePositiveTargetCases: number;
     falsePositiveTargetAllowedFalsePositives: number;
     falsePositiveTargetExecutedEvaluatorRuns: number;

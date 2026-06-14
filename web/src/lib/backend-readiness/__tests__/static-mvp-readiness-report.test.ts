@@ -19,6 +19,7 @@ import {
   buildStaticBackendMvpReadinessReportFromComponents,
 } from "../static-mvp-readiness-report";
 import { buildFalsePositiveEvaluatorTargetContract } from "../false-positive-evaluator-target-contract";
+import { buildGoldSetDecisionIntakeArtifact } from "../gold-set-decision-intake-artifact";
 import { buildGoldSetEvaluatorReadyGateContract } from "../gold-set-evaluator-ready-gate-contract";
 import { buildGoldSetReviewDecisionContract } from "../gold-set-review-decision-contract";
 import { buildReceiptInputContractReadinessReport } from "../receipt-input-contract-report";
@@ -86,6 +87,9 @@ function currentComponents() {
     sourceReviewPacket,
     evaluatorReadyGateContract,
   });
+  const decisionIntake = buildGoldSetDecisionIntakeArtifact({
+    reviewDecisionContract,
+  });
 
   return {
     sourceOfTruth: evaluateStaticSourceOfTruthReadiness(sourceIndex),
@@ -93,6 +97,7 @@ function currentComponents() {
     receiptLineFixtures: loadReceiptLineFixtureArtifact(),
     seedImportDryRun: buildSeedImportDryRunReport(sourceArtifacts),
     receiptInputContract,
+    decisionIntake,
     falsePositiveTarget: buildFalsePositiveEvaluatorTargetContract({
       evaluatorReadyGateContract,
       reviewDecisionContract,
@@ -143,6 +148,14 @@ describe("static backend MVP readiness report", () => {
         receiptInputSurrogateTotalOnlyReceipts: 4,
         receiptInputSourceResolutionRows: 4,
         receiptInputSourceResolutionMissingRows: 4,
+        decisionIntakeCases: 52,
+        decisionIntakeMissingHumanGoldLabelDecisions: 52,
+        decisionIntakeRecordedHumanGoldLabelDecisions: 0,
+        decisionIntakeMissingSourceReviewDecisions: 52,
+        decisionIntakeRecordedSourceReviewDecisions: 0,
+        decisionIntakeAcceptedHumanGoldLabelDecisions: 0,
+        decisionIntakeAcceptedSourceReviewDecisions: 0,
+        decisionIntakePromotionAllowed: 0,
         falsePositiveTargetCases: 52,
         falsePositiveTargetAllowedFalsePositives: 0,
         falsePositiveTargetExecutedEvaluatorRuns: 0,
@@ -187,6 +200,46 @@ describe("static backend MVP readiness report", () => {
       invalidReasons: [],
       exitPolicy: {
         expectedCurrentState: "blocked_valid_receipt_input_contract_readiness",
+        exitCode: 0,
+        failureReasons: [],
+      },
+    });
+    expect(report.components.decisionIntake).toMatchObject({
+      status: "blocked_gold_set_decision_intake_artifact",
+      sourceReports: {
+        reviewDecisionContractStatus: "blocked_gold_set_review_decision_contract",
+        reviewDecisionContractExpectedState:
+          "blocked_valid_gold_set_review_decision_contract",
+        reviewDecisionContractExitCode: 0,
+        reviewDecisionContractInvalidReasonCount: 0,
+      },
+      aggregateReadiness: {
+        mayRecordHumanDecisions: false,
+        mayApproveGoldLabels: false,
+        mayAcceptSourceReviewDecisions: false,
+        mayPromoteEvaluatorReady: false,
+        mayActivateAliases: false,
+        mayRunRuntimeMatcher: false,
+        mayUseDatabase: false,
+        mayRunImport: false,
+        mayRunOcr: false,
+        mayUseApiOrFrontend: false,
+        mayUseRailway: false,
+        mayPromoteLiveProof: false,
+      },
+      totals: {
+        cases: 52,
+        missingHumanGoldLabelDecisions: 52,
+        recordedHumanGoldLabelDecisions: 0,
+        missingSourceReviewDecisions: 52,
+        recordedSourceReviewDecisions: 0,
+        acceptedHumanGoldLabelDecisions: 0,
+        acceptedSourceReviewDecisions: 0,
+        promotionAllowed: 0,
+      },
+      invalidReasons: [],
+      exitPolicy: {
+        expectedCurrentState: "blocked_valid_gold_set_decision_intake_artifact",
         exitCode: 0,
         failureReasons: [],
       },
@@ -309,6 +362,9 @@ describe("static backend MVP readiness report", () => {
         "receipt_input_contract:ocr_benchmark_blocked",
         "receipt_input_contract:runtime_matching_blocked",
         "receipt_input_contract:evaluator_and_live_proof_blocked",
+        "decision_intake:gold_set_decision_intake_missing",
+        "decision_intake:human_gold_label_decisions_missing",
+        "decision_intake:source_review_decisions_missing",
         "false_positive_target:false_positive_evaluator_target_static_only",
         "false_positive_target:false_positive_evaluator_gate_remains_blocked",
         "false_positive_target:false_positive_evaluator_target_not_gate_satisfaction",
@@ -519,6 +575,54 @@ describe("static backend MVP readiness report", () => {
     expect(report.aggregateReadiness.mayUseReceiptFixturesForMatching).toBe(false);
   });
 
+  it("keeps semantic invalid decision-intake drift as an invalid JSON report", () => {
+    const components = currentComponents();
+    const decisionIntake = clone(components.decisionIntake);
+
+    decisionIntake.status = "invalid_gold_set_decision_intake_artifact";
+    decisionIntake.invalidReasons = ["synthetic decision-intake drift"];
+    decisionIntake.exitPolicy.expectedCurrentState =
+      "unexpected_decision_intake_state" as typeof decisionIntake.exitPolicy.expectedCurrentState;
+    decisionIntake.exitPolicy.exitCode = 1;
+    decisionIntake.exitPolicy.failureReasons = [
+      "synthetic decision-intake failure",
+    ];
+    decisionIntake.aggregateReadiness.mayRecordHumanDecisions = true as false;
+    decisionIntake.totals.missingHumanGoldLabelDecisions = 51;
+    decisionIntake.totals.recordedHumanGoldLabelDecisions = 1;
+    decisionIntake.totals.missingSourceReviewDecisions = 51;
+    decisionIntake.totals.recordedSourceReviewDecisions = 1;
+    decisionIntake.totals.acceptedHumanGoldLabelDecisions = 1;
+    decisionIntake.totals.acceptedSourceReviewDecisions = 1;
+    decisionIntake.totals.promotionAllowed = 1;
+
+    const report = buildStaticBackendMvpReadinessReportFromComponents({
+      ...components,
+      decisionIntake,
+    });
+
+    expect(report.status).toBe("invalid_static_backend_mvp_readiness");
+    expect(report.exitPolicy.exitCode).toBe(1);
+    expect(report.aggregateReadiness.mayEvaluateRuntime).toBe(false);
+    expect(report.invalidReasons).toEqual(
+      expect.arrayContaining([
+        "decision_intake_status:invalid_gold_set_decision_intake_artifact",
+        "decision_intake:synthetic decision-intake drift",
+        "decision_intake_exit_policy_expected_state:unexpected_decision_intake_state",
+        "decision_intake_exit_policy_exit_code:1",
+        "decision_intake_exit_policy:synthetic decision-intake failure",
+        "decision_intake_missing_human_gold_label_decisions:51",
+        "decision_intake_recorded_human_gold_label_decisions:1",
+        "decision_intake_missing_source_review_decisions:51",
+        "decision_intake_recorded_source_review_decisions:1",
+        "decision_intake_accepted_human_gold_label_decisions:1",
+        "decision_intake_accepted_source_review_decisions:1",
+        "decision_intake_promotion_allowed:1",
+        "promoted_flag:decisionIntake.aggregateReadiness.mayRecordHumanDecisions",
+      ]),
+    );
+  });
+
   it("keeps semantic invalid false-positive target drift as an invalid JSON report", () => {
     const components = currentComponents();
     const falsePositiveTarget = clone(components.falsePositiveTarget);
@@ -573,6 +677,7 @@ describe("static backend MVP readiness report", () => {
 	      "static-mvp-readiness-report.ts",
 	      "gold-set-evaluator-ready-gate-contract.ts",
 	      "gold-set-review-decision-contract.ts",
+	      "gold-set-decision-intake-artifact.ts",
 	      "false-positive-evaluator-target-contract.ts",
 	      "index.ts",
 	    ]
