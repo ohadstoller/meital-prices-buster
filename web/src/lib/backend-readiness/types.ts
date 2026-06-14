@@ -701,6 +701,7 @@ export interface StaticBackendMvpReadinessReport {
     receiptLineFixtures: ReceiptLineFixturesComponentSummary;
     seedImportDryRun: SeedImportDryRunComponentSummary;
     receiptInputContract: ReceiptInputContractReadinessReport;
+    falsePositiveTarget: FalsePositiveEvaluatorTargetContractReport;
   };
   aggregateReadiness: {
     maySeedDb: false;
@@ -739,6 +740,11 @@ export interface StaticBackendMvpReadinessReport {
     receiptInputSurrogateTotalOnlyReceipts: number;
     receiptInputSourceResolutionRows: number;
     receiptInputSourceResolutionMissingRows: number;
+    falsePositiveTargetCases: number;
+    falsePositiveTargetAllowedFalsePositives: number;
+    falsePositiveTargetExecutedEvaluatorRuns: number;
+    falsePositiveTargetAcceptedAutoMatches: number;
+    falsePositiveTargetGateSatisfied: number;
   };
   blockers: string[];
   invalidReasons: string[];

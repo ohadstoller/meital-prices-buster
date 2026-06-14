@@ -1,4 +1,7 @@
 import {
+  buildGoldSetEvaluatorReadinessReport,
+  buildGoldSetReviewTriagePacket,
+  buildGoldSetSourceReviewPacket,
   buildSeedImportDryRunReport,
   buildStaticSourceOfTruthIndex,
   evaluateGoldSetStaticCoverage,
@@ -13,9 +16,13 @@ import {
   evaluateReceiptIntakeFixtures,
   type ReceiptIntakeEvaluationReport,
 } from "../receipt-intake";
+import { buildFalsePositiveEvaluatorTargetContract } from "./false-positive-evaluator-target-contract";
+import { buildGoldSetEvaluatorReadyGateContract } from "./gold-set-evaluator-ready-gate-contract";
+import { buildGoldSetReviewDecisionContract } from "./gold-set-review-decision-contract";
 import { buildReceiptInputContractReadinessReport } from "./receipt-input-contract-report";
 import { loadReceiptLineFixtureArtifact } from "./receipt-line-fixture-loader";
 import type {
+  FalsePositiveEvaluatorTargetContractReport,
   GoldSetStaticCoverageComponentSummary,
   ReceiptInputContractReadinessReport,
   ReceiptLineFixtureLoadResult,
@@ -57,6 +64,8 @@ const EXPECTED_SEED_IMPORT_DRY_RUN_STATE =
   "blocked_valid_seed_import_dry_run" as const;
 const EXPECTED_RECEIPT_INPUT_CONTRACT_STATE =
   "blocked_valid_receipt_input_contract_readiness" as const;
+const EXPECTED_FALSE_POSITIVE_TARGET_STATE =
+  "blocked_valid_false_positive_evaluator_target_contract" as const;
 
 const ZERO_RECEIPT_TOTALS: ReceiptIntakeEvaluationReport["totals"] = {
   receiptCount: 0,
@@ -76,6 +85,7 @@ export interface StaticBackendMvpReadinessComponents {
   receiptLineFixtures: ReceiptLineFixtureLoadResult;
   seedImportDryRun: SeedImportDryRunReport;
   receiptInputContract: ReceiptInputContractReadinessReport;
+  falsePositiveTarget: FalsePositiveEvaluatorTargetContractReport;
 }
 
 export function buildStaticBackendMvpReadinessReport(
@@ -99,6 +109,26 @@ export function buildStaticBackendMvpReadinessReport(
   const receiptInputContract = buildReceiptInputContractReadinessReport({
     receiptLineFixturesPath: paths.receiptLineFixturesPath,
   });
+  const sourceReviewPacket = buildGoldSetSourceReviewPacket(
+    buildGoldSetReviewTriagePacket(goldSetStaticCoverage),
+    sourceOfTruthIndex,
+  );
+  const evaluatorReadyGateContract = buildGoldSetEvaluatorReadyGateContract({
+    evaluatorReadinessReport: buildGoldSetEvaluatorReadinessReport(
+      goldSet,
+      sourceOfTruthIndex,
+    ),
+    sourceReviewPacket,
+    receiptInputContract,
+  });
+  const reviewDecisionContract = buildGoldSetReviewDecisionContract({
+    sourceReviewPacket,
+    evaluatorReadyGateContract,
+  });
+  const falsePositiveTarget = buildFalsePositiveEvaluatorTargetContract({
+    evaluatorReadyGateContract,
+    reviewDecisionContract,
+  });
 
   return buildStaticBackendMvpReadinessReportFromComponents({
     sourceOfTruth,
@@ -106,6 +136,7 @@ export function buildStaticBackendMvpReadinessReport(
     receiptLineFixtures,
     seedImportDryRun,
     receiptInputContract,
+    falsePositiveTarget,
   });
 }
 
@@ -129,6 +160,7 @@ export function buildStaticBackendMvpReadinessReportFromComponents(
     receiptLoadResult: components.receiptLineFixtures,
     seedImportDryRun,
     receiptInputContract: components.receiptInputContract,
+    falsePositiveTarget: components.falsePositiveTarget,
   });
   const status =
     invalidReasons.length > 0
@@ -143,6 +175,7 @@ export function buildStaticBackendMvpReadinessReportFromComponents(
       receiptLineFixtures,
       seedImportDryRun,
       receiptInputContract: components.receiptInputContract,
+      falsePositiveTarget: components.falsePositiveTarget,
     },
     aggregateReadiness: { ...BLOCKED_FLAGS },
     aggregateCounts: {
@@ -188,6 +221,15 @@ export function buildStaticBackendMvpReadinessReportFromComponents(
       receiptInputSourceResolutionMissingRows:
         components.receiptInputContract.aggregateCounts
           .sourceResolutionMissingReceiptInputs,
+      falsePositiveTargetCases: components.falsePositiveTarget.totals.cases,
+      falsePositiveTargetAllowedFalsePositives:
+        components.falsePositiveTarget.totals.allowedFalsePositives,
+      falsePositiveTargetExecutedEvaluatorRuns:
+        components.falsePositiveTarget.totals.executedEvaluatorRuns,
+      falsePositiveTargetAcceptedAutoMatches:
+        components.falsePositiveTarget.totals.acceptedAutoMatches,
+      falsePositiveTargetGateSatisfied:
+        components.falsePositiveTarget.totals.falsePositiveGateSatisfied,
     },
     blockers: collectBlockers({
       sourceOfTruth,
@@ -196,6 +238,7 @@ export function buildStaticBackendMvpReadinessReportFromComponents(
       receiptLoadResult: components.receiptLineFixtures,
       seedImportDryRun,
       receiptInputContract: components.receiptInputContract,
+      falsePositiveTarget: components.falsePositiveTarget,
     }),
     invalidReasons,
     exitPolicy: {
@@ -313,6 +356,7 @@ function collectInvalidReasons(input: {
   receiptLoadResult: ReceiptLineFixtureLoadResult;
   seedImportDryRun: SeedImportDryRunComponentSummary;
   receiptInputContract: ReceiptInputContractReadinessReport;
+  falsePositiveTarget: FalsePositiveEvaluatorTargetContractReport;
 }): string[] {
   const invalidReasons: string[] = [];
 
@@ -450,6 +494,47 @@ function collectInvalidReasons(input: {
     invalidReasons,
   );
 
+  if (
+    input.falsePositiveTarget.status !==
+    "blocked_false_positive_evaluator_target_contract"
+  ) {
+    invalidReasons.push(
+      `false_positive_target_status:${input.falsePositiveTarget.status}`,
+    );
+  }
+  invalidReasons.push(
+    ...input.falsePositiveTarget.invalidReasons.map(
+      (reason) => `false_positive_target:${reason}`,
+    ),
+  );
+  if (
+    input.falsePositiveTarget.exitPolicy.expectedCurrentState !==
+    EXPECTED_FALSE_POSITIVE_TARGET_STATE
+  ) {
+    invalidReasons.push(
+      `false_positive_target_exit_policy_expected_state:${input.falsePositiveTarget.exitPolicy.expectedCurrentState}`,
+    );
+  }
+  if (input.falsePositiveTarget.exitPolicy.exitCode !== 0) {
+    invalidReasons.push(
+      `false_positive_target_exit_policy_exit_code:${input.falsePositiveTarget.exitPolicy.exitCode}`,
+    );
+  }
+  invalidReasons.push(
+    ...input.falsePositiveTarget.exitPolicy.failureReasons.map(
+      (reason) => `false_positive_target_exit_policy:${reason}`,
+    ),
+  );
+  collectFalsePositiveTargetInvariants(
+    input.falsePositiveTarget,
+    invalidReasons,
+  );
+  collectPromotedFlags(
+    input.falsePositiveTarget.aggregateReadiness,
+    "falsePositiveTarget.aggregateReadiness",
+    invalidReasons,
+  );
+
   return uniqueStrings(invalidReasons);
 }
 
@@ -460,6 +545,7 @@ function collectBlockers(input: {
   receiptLoadResult: ReceiptLineFixtureLoadResult;
   seedImportDryRun: SeedImportDryRunComponentSummary;
   receiptInputContract: ReceiptInputContractReadinessReport;
+  falsePositiveTarget: FalsePositiveEvaluatorTargetContractReport;
 }): string[] {
   return uniqueStrings([
     ...input.sourceOfTruth.blockedReasons.map((blocker) => `source_of_truth:${blocker}`),
@@ -483,8 +569,55 @@ function collectBlockers(input: {
     ...input.receiptInputContract.blockers.map(
       (blocker) => `receipt_input_contract:${blocker}`,
     ),
+    ...input.falsePositiveTarget.blockers.map(
+      (blocker) => `false_positive_target:${blocker}`,
+    ),
     ...NORMALIZED_AGGREGATE_BLOCKERS,
   ]);
+}
+
+function collectFalsePositiveTargetInvariants(
+  report: FalsePositiveEvaluatorTargetContractReport,
+  invalidReasons: string[],
+): void {
+  if (report.totals.cases !== 52) {
+    invalidReasons.push(`false_positive_target_cases:${report.totals.cases}`);
+  }
+  if (report.totals.allowedFalsePositives !== 0) {
+    invalidReasons.push(
+      `false_positive_target_allowed_false_positives:${report.totals.allowedFalsePositives}`,
+    );
+  }
+  if (report.totals.executedEvaluatorRuns !== 0) {
+    invalidReasons.push(
+      `false_positive_target_executed_evaluator_runs:${report.totals.executedEvaluatorRuns}`,
+    );
+  }
+  if (report.totals.acceptedAutoMatches !== 0) {
+    invalidReasons.push(
+      `false_positive_target_accepted_auto_matches:${report.totals.acceptedAutoMatches}`,
+    );
+  }
+  if (report.totals.falsePositiveGateSatisfied !== 0) {
+    invalidReasons.push(
+      `false_positive_target_gate_satisfied:${report.totals.falsePositiveGateSatisfied}`,
+    );
+  }
+  if (report.targetPolicy.allowedFalsePositives !== 0) {
+    invalidReasons.push(
+      `false_positive_target_policy_allowed_false_positives:${report.targetPolicy.allowedFalsePositives}`,
+    );
+  }
+  if (report.targetPolicy.autoAcceptWithoutReviewAllowed) {
+    invalidReasons.push(
+      "false_positive_target_policy_auto_accept_without_review_allowed",
+    );
+  }
+  if (report.targetPolicy.matchingExecutionAllowed) {
+    invalidReasons.push(
+      "false_positive_target_policy_matching_execution_allowed",
+    );
+  }
 }
 
 function collectPromotedFlags(

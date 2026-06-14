@@ -4,6 +4,9 @@ import path from "node:path";
 import { describe, expect, it } from "vitest";
 
 import {
+  buildGoldSetEvaluatorReadinessReport,
+  buildGoldSetReviewTriagePacket,
+  buildGoldSetSourceReviewPacket,
   buildSeedImportDryRunReport,
   buildStaticSourceOfTruthIndex,
   evaluateGoldSetStaticCoverage,
@@ -15,6 +18,9 @@ import {
   buildStaticBackendMvpReadinessReport,
   buildStaticBackendMvpReadinessReportFromComponents,
 } from "../static-mvp-readiness-report";
+import { buildFalsePositiveEvaluatorTargetContract } from "../false-positive-evaluator-target-contract";
+import { buildGoldSetEvaluatorReadyGateContract } from "../gold-set-evaluator-ready-gate-contract";
+import { buildGoldSetReviewDecisionContract } from "../gold-set-review-decision-contract";
 import { buildReceiptInputContractReadinessReport } from "../receipt-input-contract-report";
 import { loadReceiptLineFixtureArtifact } from "../receipt-line-fixture-loader";
 
@@ -54,17 +60,43 @@ function cloneReceiptFixture(): Record<string, unknown> {
   return JSON.parse(JSON.stringify(receiptFixture)) as Record<string, unknown>;
 }
 
+function clone<T>(value: T): T {
+  return JSON.parse(JSON.stringify(value)) as T;
+}
+
 function currentComponents() {
   const sourceArtifacts = loadStaticSourceOfTruthArtifacts();
   const sourceIndex = buildStaticSourceOfTruthIndex(sourceArtifacts);
   const goldSet = loadGoldSetArtifact();
+  const goldSetStaticCoverage = evaluateGoldSetStaticCoverage(goldSet, sourceIndex);
+  const receiptInputContract = buildReceiptInputContractReadinessReport();
+  const sourceReviewPacket = buildGoldSetSourceReviewPacket(
+    buildGoldSetReviewTriagePacket(goldSetStaticCoverage),
+    sourceIndex,
+  );
+  const evaluatorReadyGateContract = buildGoldSetEvaluatorReadyGateContract({
+    evaluatorReadinessReport: buildGoldSetEvaluatorReadinessReport(
+      goldSet,
+      sourceIndex,
+    ),
+    sourceReviewPacket,
+    receiptInputContract,
+  });
+  const reviewDecisionContract = buildGoldSetReviewDecisionContract({
+    sourceReviewPacket,
+    evaluatorReadyGateContract,
+  });
 
   return {
     sourceOfTruth: evaluateStaticSourceOfTruthReadiness(sourceIndex),
-    goldSetStaticCoverage: evaluateGoldSetStaticCoverage(goldSet, sourceIndex),
+    goldSetStaticCoverage,
     receiptLineFixtures: loadReceiptLineFixtureArtifact(),
     seedImportDryRun: buildSeedImportDryRunReport(sourceArtifacts),
-    receiptInputContract: buildReceiptInputContractReadinessReport(),
+    receiptInputContract,
+    falsePositiveTarget: buildFalsePositiveEvaluatorTargetContract({
+      evaluatorReadyGateContract,
+      reviewDecisionContract,
+    }),
   };
 }
 
@@ -111,6 +143,11 @@ describe("static backend MVP readiness report", () => {
         receiptInputSurrogateTotalOnlyReceipts: 4,
         receiptInputSourceResolutionRows: 4,
         receiptInputSourceResolutionMissingRows: 4,
+        falsePositiveTargetCases: 52,
+        falsePositiveTargetAllowedFalsePositives: 0,
+        falsePositiveTargetExecutedEvaluatorRuns: 0,
+        falsePositiveTargetAcceptedAutoMatches: 0,
+        falsePositiveTargetGateSatisfied: 0,
       },
       invalidReasons: [],
       exitPolicy: {
@@ -190,6 +227,50 @@ describe("static backend MVP readiness report", () => {
         failureReasons: [],
       },
     });
+    expect(report.components.falsePositiveTarget).toMatchObject({
+      status: "blocked_false_positive_evaluator_target_contract",
+      sourceReports: {
+        evaluatorReadyGateContractStatus:
+          "blocked_gold_set_evaluator_ready_gate_contract",
+        reviewDecisionContractStatus: "blocked_gold_set_review_decision_contract",
+        falsePositiveGateStatus: "blocked",
+        falsePositiveGateCurrentEvidenceCount: 0,
+      },
+      aggregateReadiness: {
+        mayClearEvaluatorGate: false,
+        mayRunEvaluator: false,
+        mayAcceptAutoMatches: false,
+        mayPromoteEvaluatorReady: false,
+        mayActivateAliases: false,
+        mayRunRuntimeMatcher: false,
+        mayUseDatabase: false,
+        mayRunImport: false,
+        mayRunOcr: false,
+        mayUseApiOrFrontend: false,
+        mayUseRailway: false,
+        mayPromoteLiveProof: false,
+      },
+      targetPolicy: {
+        allowedFalsePositives: 0,
+        matchingExecutionAllowed: false,
+        autoAcceptWithoutReviewAllowed: false,
+      },
+      totals: {
+        cases: 52,
+        barcodePositiveCases: 8,
+        allowedFalsePositives: 0,
+        executedEvaluatorRuns: 0,
+        acceptedAutoMatches: 0,
+        falsePositiveGateSatisfied: 0,
+      },
+      invalidReasons: [],
+      exitPolicy: {
+        expectedCurrentState:
+          "blocked_valid_false_positive_evaluator_target_contract",
+        exitCode: 0,
+        failureReasons: [],
+      },
+    });
     expect(report.components.sourceOfTruth.status).toBe("blocked_static_fixture_scaffold");
     expect(report.components.goldSetStaticCoverage.status).toBe(
       "blocked_static_gold_set_coverage",
@@ -228,6 +309,9 @@ describe("static backend MVP readiness report", () => {
         "receipt_input_contract:ocr_benchmark_blocked",
         "receipt_input_contract:runtime_matching_blocked",
         "receipt_input_contract:evaluator_and_live_proof_blocked",
+        "false_positive_target:false_positive_evaluator_target_static_only",
+        "false_positive_target:false_positive_evaluator_gate_remains_blocked",
+        "false_positive_target:false_positive_evaluator_target_not_gate_satisfaction",
         "runtime_matcher_not_implemented",
         "live_proof_blocked",
         "static_report_only_not_evaluator_ready",
@@ -435,20 +519,81 @@ describe("static backend MVP readiness report", () => {
     expect(report.aggregateReadiness.mayUseReceiptFixturesForMatching).toBe(false);
   });
 
+  it("keeps semantic invalid false-positive target drift as an invalid JSON report", () => {
+    const components = currentComponents();
+    const falsePositiveTarget = clone(components.falsePositiveTarget);
+
+    falsePositiveTarget.status =
+      "invalid_false_positive_evaluator_target_contract";
+    falsePositiveTarget.invalidReasons = ["synthetic false-positive drift"];
+    falsePositiveTarget.exitPolicy.expectedCurrentState =
+      "unexpected_false_positive_state" as typeof falsePositiveTarget.exitPolicy.expectedCurrentState;
+    falsePositiveTarget.exitPolicy.exitCode = 1;
+    falsePositiveTarget.exitPolicy.failureReasons = [
+      "synthetic false-positive failure",
+    ];
+    falsePositiveTarget.aggregateReadiness.mayRunEvaluator = true as false;
+    falsePositiveTarget.totals.allowedFalsePositives = 1;
+    falsePositiveTarget.totals.executedEvaluatorRuns = 1;
+    falsePositiveTarget.totals.acceptedAutoMatches = 1;
+    falsePositiveTarget.totals.falsePositiveGateSatisfied = 1;
+    falsePositiveTarget.targetPolicy.allowedFalsePositives = 1;
+    falsePositiveTarget.targetPolicy.matchingExecutionAllowed = true;
+
+    const report = buildStaticBackendMvpReadinessReportFromComponents({
+      ...components,
+      falsePositiveTarget,
+    });
+
+    expect(report.status).toBe("invalid_static_backend_mvp_readiness");
+    expect(report.exitPolicy.exitCode).toBe(1);
+    expect(report.aggregateReadiness.mayEvaluateRuntime).toBe(false);
+    expect(report.invalidReasons).toEqual(
+      expect.arrayContaining([
+        "false_positive_target_status:invalid_false_positive_evaluator_target_contract",
+        "false_positive_target:synthetic false-positive drift",
+        "false_positive_target_exit_policy_expected_state:unexpected_false_positive_state",
+        "false_positive_target_exit_policy_exit_code:1",
+        "false_positive_target_exit_policy:synthetic false-positive failure",
+        "false_positive_target_allowed_false_positives:1",
+        "false_positive_target_executed_evaluator_runs:1",
+        "false_positive_target_accepted_auto_matches:1",
+        "false_positive_target_gate_satisfied:1",
+        "false_positive_target_policy_allowed_false_positives:1",
+        "false_positive_target_policy_matching_execution_allowed",
+        "promoted_flag:falsePositiveTarget.aggregateReadiness.mayRunEvaluator",
+      ]),
+    );
+  });
+
   it("does not import DB, OCR provider, API, frontend, mock, or matching implementation surfaces", () => {
-    const sourceText = [
-      "types.ts",
-      "receipt-line-fixture-loader.ts",
-      "static-mvp-readiness-report.ts",
-      "index.ts",
-    ]
-      .map((fileName) => readFileSync(path.join(moduleRoot, fileName), "utf8").toLowerCase())
-      .concat(
-        readFileSync(
-          path.join(repoRoot, "web/src/lib/product-identity/seed-import-dry-run.ts"),
-          "utf8",
-        ).toLowerCase(),
-      )
+	    const sourceText = [
+	      "types.ts",
+	      "receipt-line-fixture-loader.ts",
+	      "static-mvp-readiness-report.ts",
+	      "gold-set-evaluator-ready-gate-contract.ts",
+	      "gold-set-review-decision-contract.ts",
+	      "false-positive-evaluator-target-contract.ts",
+	      "index.ts",
+	    ]
+	      .map((fileName) => readFileSync(path.join(moduleRoot, fileName), "utf8").toLowerCase())
+	      .concat(
+	        [
+	          "gold-set-evaluator-readiness-report.ts",
+	          "gold-set-evaluator.ts",
+	          "gold-set-static-coverage.ts",
+	          "gold-set-review-triage.ts",
+	          "gold-set-source-review-packet.ts",
+	          "source-of-truth-evaluator.ts",
+	          "offline-match-scorer.ts",
+	          "seed-import-dry-run.ts",
+	        ].map((fileName) =>
+	          readFileSync(
+	            path.join(repoRoot, "web/src/lib/product-identity", fileName),
+	            "utf8",
+	          ).toLowerCase(),
+	        ),
+	      )
       .concat(
         readFileSync(
           path.join(repoRoot, "web/src/lib/backend-readiness/receipt-input-contract-report.ts"),

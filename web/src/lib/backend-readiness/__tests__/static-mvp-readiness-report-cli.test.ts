@@ -78,6 +78,11 @@ describe("static backend MVP readiness report CLI", { timeout: REPORT_CLI_TEST_T
         receiptInputSurrogateTotalOnlyReceipts: 4,
         receiptInputSourceResolutionRows: 4,
         receiptInputSourceResolutionMissingRows: 4,
+        falsePositiveTargetCases: 52,
+        falsePositiveTargetAllowedFalsePositives: 0,
+        falsePositiveTargetExecutedEvaluatorRuns: 0,
+        falsePositiveTargetAcceptedAutoMatches: 0,
+        falsePositiveTargetGateSatisfied: 0,
       },
       exitPolicy: {
         expectedCurrentState: "blocked_valid_static_backend_mvp_readiness",
@@ -120,6 +125,27 @@ describe("static backend MVP readiness report CLI", { timeout: REPORT_CLI_TEST_T
         lineFixtureLines: 16,
         sourceResolutionReceiptInputs: 4,
         sourceResolutionMissingReceiptInputs: 4,
+      },
+    });
+    expect(report.components.falsePositiveTarget).toMatchObject({
+      status: "blocked_false_positive_evaluator_target_contract",
+      sourceReports: {
+        evaluatorReadyGateContractStatus:
+          "blocked_gold_set_evaluator_ready_gate_contract",
+        reviewDecisionContractStatus: "blocked_gold_set_review_decision_contract",
+        falsePositiveGateStatus: "blocked",
+        falsePositiveGateCurrentEvidenceCount: 0,
+      },
+      targetPolicy: {
+        allowedFalsePositives: 0,
+        matchingExecutionAllowed: false,
+      },
+      totals: {
+        cases: 52,
+        allowedFalsePositives: 0,
+        executedEvaluatorRuns: 0,
+        acceptedAutoMatches: 0,
+        falsePositiveGateSatisfied: 0,
       },
     });
   }, REPORT_CLI_TEST_TIMEOUT_MS);
