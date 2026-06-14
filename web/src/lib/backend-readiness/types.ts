@@ -65,6 +65,10 @@ export type BarcodeScopeFinalizationHandoffStatus =
   | "blocked_barcode_scope_finalization_handoff"
   | "invalid_barcode_scope_finalization_handoff";
 
+export type BarcodeScopeSuccessorDecisionStatus =
+  | "blocked_barcode_scope_successor_decision"
+  | "invalid_barcode_scope_successor_decision";
+
 export type GoldSetEvaluatorReadyGateStatus = "blocked" | "invalid";
 
 export type GoldSetEvaluatorReadyGateId =
@@ -138,6 +142,9 @@ export interface BarcodeScopeFinalizationHandoffArtifactPaths {
   fixturePath?: string;
   mappingContractPath?: string;
 }
+
+export type BarcodeScopeSuccessorDecisionArtifactPaths =
+  BarcodeScopeFinalizationHandoffArtifactPaths;
 
 export interface ReceiptLineFixtureLoadSuccess {
   status: "loaded";
@@ -1370,6 +1377,94 @@ export interface BarcodeScopeFinalizationHandoffReport {
   invalidReasons: string[];
   exitPolicy: {
     expectedCurrentState: "blocked_valid_barcode_scope_finalization_handoff";
+    exitCode: 0 | 1;
+    failureReasons: string[];
+  };
+}
+
+export type BarcodeScopeSuccessorDisposition =
+  | "keep_blocked_candidate_for_future_evaluator_preflight"
+  | "requires_more_source_evidence_before_scope_decision"
+  | "excluded_from_mvp_live_proof_until_replaced_or_scoped";
+
+export type BarcodeScopeSuccessorLiveProofScope =
+  | "candidate_blocked_not_live_proof_ready"
+  | "not_in_mvp_live_proof_requires_more_evidence"
+  | "excluded_from_mvp_live_proof";
+
+export type BarcodeScopeSuccessorRequiredNextAction =
+  | "await_human_source_receipt_import_and_false_positive_gates"
+  | "collect_second_chain_evidence_or_future_human_scope_decision"
+  | "keep_out_of_mvp_live_proof_until_source_replacement_or_scope_decision";
+
+export interface BarcodeScopeSuccessorDecisionCase {
+  caseId: string;
+  canonicalKey: string;
+  placeholderSourceItemCode: string;
+  resolvedSourceItemCode: string | null;
+  replacementStatus: SourceResolutionBarcodeReplacementStatus;
+  scopeBucket: BarcodeScopeFinalizationBucket;
+  successorDisposition: BarcodeScopeSuccessorDisposition;
+  liveProofScope: BarcodeScopeSuccessorLiveProofScope;
+  requiredNextAction: BarcodeScopeSuccessorRequiredNextAction;
+  gateClearAllowed: false;
+  downstreamCapabilityFlags: {
+    mayClearBarcodeGate: false;
+    mayPromoteEvaluatorReady: false;
+    mayActivateAliases: false;
+    mayRunRuntimeMatcher: false;
+    mayUseDatabase: false;
+    mayRunImport: false;
+    mayRunOcr: false;
+    mayUseApiOrFrontend: false;
+    mayUseRailway: false;
+    mayPromoteLiveProof: false;
+  };
+  nextRequiredEvidence: string[];
+  blockers: string[];
+}
+
+export interface BarcodeScopeSuccessorDecisionReport {
+  artifactKind: "db_independent_barcode_scope_successor_decision";
+  artifactVersion: "1.0";
+  status: BarcodeScopeSuccessorDecisionStatus;
+  sourceReports: {
+    barcodeScopeFinalizationStatus: BarcodeScopeFinalizationHandoffReport["status"];
+    barcodeScopeFinalizationExpectedState: BarcodeScopeFinalizationHandoffReport["exitPolicy"]["expectedCurrentState"];
+    barcodeScopeFinalizationExitCode: 0 | 1;
+    barcodeScopeFinalizationFailureReasonCount: number;
+  };
+  aggregateReadiness: {
+    mayClearBarcodeGate: false;
+    mayPromoteEvaluatorReady: false;
+    mayActivateAliases: false;
+    mayRunRuntimeMatcher: false;
+    mayUseDatabase: false;
+    mayRunImport: false;
+    mayRunOcr: false;
+    mayUseApiOrFrontend: false;
+    mayUseRailway: false;
+    mayPromoteLiveProof: false;
+  };
+  totals: {
+    barcodeCases: number;
+    keptBlockedCandidateCases: number;
+    requiresMoreEvidenceCases: number;
+    excludedFromMvpLiveProofCases: number;
+    gateClearableCases: number;
+    aliasActivationReady: number;
+    runtimeMatchReady: number;
+    evaluatorReady: number;
+    liveProofReady: number;
+  };
+  keptBlockedCandidateCaseIds: string[];
+  requiresMoreEvidenceCaseIds: string[];
+  excludedFromMvpLiveProofCaseIds: string[];
+  cases: BarcodeScopeSuccessorDecisionCase[];
+  blockers: string[];
+  invalidReasons: string[];
+  exitPolicy: {
+    expectedCurrentState: "blocked_valid_barcode_scope_successor_decision";
     exitCode: 0 | 1;
     failureReasons: string[];
   };

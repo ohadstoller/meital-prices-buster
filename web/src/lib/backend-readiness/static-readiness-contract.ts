@@ -46,3 +46,18 @@ export const STATIC_MVP_EXPECTED_BARCODE_SCOPE_FINALIZATION = {
   liveProofReady: 0,
   unresolvedCaseIds: ["GC-B04", "GC-B06"],
 } as const;
+
+export const STATIC_MVP_EXPECTED_BARCODE_SCOPE_SUCCESSOR = {
+  barcodeCases: 8,
+  keptBlockedCandidateCases: 3,
+  requiresMoreEvidenceCases: 3,
+  excludedFromMvpLiveProofCases: 2,
+  gateClearableCases: 0,
+  aliasActivationReady: 0,
+  runtimeMatchReady: 0,
+  evaluatorReady: 0,
+  liveProofReady: 0,
+  keptBlockedCandidateCaseIds: ["GC-B01", "GC-B03", "GC-B08"],
+  requiresMoreEvidenceCaseIds: ["GC-B02", "GC-B05", "GC-B07"],
+  excludedFromMvpLiveProofCaseIds: ["GC-B04", "GC-B06"],
+} as const;
