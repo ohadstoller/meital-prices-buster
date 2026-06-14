@@ -13,6 +13,7 @@ import { buildGoldSetEvaluatorReadyGateContract } from "../gold-set-evaluator-re
 import { buildReceiptInputContractReadinessReport } from "../receipt-input-contract-report";
 import {
   STATIC_MVP_EXPECTED_BARCODE_SCOPE_FINALIZATION,
+  STATIC_MVP_EXPECTED_BARCODE_SCOPE_SUCCESSOR,
   STATIC_MVP_EXPECTED_GOLD_SET_REVIEW_CASES,
   STATIC_MVP_EXPECTED_GOLD_SET_REVIEW_QUEUE_TOTALS,
   STATIC_MVP_GOLD_SET_EVALUATOR_READY_GATE_IDS,
@@ -95,6 +96,20 @@ describe("static readiness shared contract", () => {
       liveProofReady: 0,
       unresolvedCaseIds: ["GC-B04", "GC-B06"],
     });
+    expect(STATIC_MVP_EXPECTED_BARCODE_SCOPE_SUCCESSOR).toEqual({
+      barcodeCases: 8,
+      keptBlockedCandidateCases: 3,
+      requiresMoreEvidenceCases: 3,
+      excludedFromMvpLiveProofCases: 2,
+      gateClearableCases: 0,
+      aliasActivationReady: 0,
+      runtimeMatchReady: 0,
+      evaluatorReady: 0,
+      liveProofReady: 0,
+      keptBlockedCandidateCaseIds: ["GC-B01", "GC-B03", "GC-B08"],
+      requiresMoreEvidenceCaseIds: ["GC-B02", "GC-B05", "GC-B07"],
+      excludedFromMvpLiveProofCaseIds: ["GC-B04", "GC-B06"],
+    });
   });
 
   it("keeps backend readiness report output aligned with the shared contract", () => {
@@ -106,6 +121,7 @@ describe("static readiness shared contract", () => {
       ]),
     );
     const barcodeScope = report.components.barcodeScopeFinalization;
+    const barcodeScopeSuccessor = report.components.barcodeScopeSuccessorDecision;
 
     expect(report.status).toBe("blocked_static_backend_mvp_readiness");
     expect(report.invalidReasons).toEqual([]);
@@ -139,6 +155,34 @@ describe("static readiness shared contract", () => {
     );
     expect(barcodeScope.unresolvedCaseIds).toEqual(
       STATIC_MVP_EXPECTED_BARCODE_SCOPE_FINALIZATION.unresolvedCaseIds,
+    );
+    expect(barcodeScopeSuccessor.totals).toEqual(
+      expect.objectContaining({
+        barcodeCases: STATIC_MVP_EXPECTED_BARCODE_SCOPE_SUCCESSOR.barcodeCases,
+        keptBlockedCandidateCases:
+          STATIC_MVP_EXPECTED_BARCODE_SCOPE_SUCCESSOR.keptBlockedCandidateCases,
+        requiresMoreEvidenceCases:
+          STATIC_MVP_EXPECTED_BARCODE_SCOPE_SUCCESSOR.requiresMoreEvidenceCases,
+        excludedFromMvpLiveProofCases:
+          STATIC_MVP_EXPECTED_BARCODE_SCOPE_SUCCESSOR.excludedFromMvpLiveProofCases,
+        gateClearableCases:
+          STATIC_MVP_EXPECTED_BARCODE_SCOPE_SUCCESSOR.gateClearableCases,
+        aliasActivationReady:
+          STATIC_MVP_EXPECTED_BARCODE_SCOPE_SUCCESSOR.aliasActivationReady,
+        runtimeMatchReady:
+          STATIC_MVP_EXPECTED_BARCODE_SCOPE_SUCCESSOR.runtimeMatchReady,
+        evaluatorReady: STATIC_MVP_EXPECTED_BARCODE_SCOPE_SUCCESSOR.evaluatorReady,
+        liveProofReady: STATIC_MVP_EXPECTED_BARCODE_SCOPE_SUCCESSOR.liveProofReady,
+      }),
+    );
+    expect(barcodeScopeSuccessor.keptBlockedCandidateCaseIds).toEqual(
+      STATIC_MVP_EXPECTED_BARCODE_SCOPE_SUCCESSOR.keptBlockedCandidateCaseIds,
+    );
+    expect(barcodeScopeSuccessor.requiresMoreEvidenceCaseIds).toEqual(
+      STATIC_MVP_EXPECTED_BARCODE_SCOPE_SUCCESSOR.requiresMoreEvidenceCaseIds,
+    );
+    expect(barcodeScopeSuccessor.excludedFromMvpLiveProofCaseIds).toEqual(
+      STATIC_MVP_EXPECTED_BARCODE_SCOPE_SUCCESSOR.excludedFromMvpLiveProofCaseIds,
     );
   });
 

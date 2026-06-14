@@ -19,6 +19,7 @@ import {
   type ReceiptIntakeEvaluationReport,
 } from "../receipt-intake";
 import { buildBarcodeScopeFinalizationHandoff } from "./barcode-scope-finalization-handoff";
+import { buildBarcodeScopeSuccessorDecision } from "./barcode-scope-successor-decision";
 import { buildFalsePositiveEvaluatorTargetContract } from "./false-positive-evaluator-target-contract";
 import { buildGoldSetDecisionIntakeArtifact } from "./gold-set-decision-intake-artifact";
 import { buildGoldSetEvaluatorReadyGateContract } from "./gold-set-evaluator-ready-gate-contract";
@@ -27,10 +28,12 @@ import { buildReceiptInputContractReadinessReport } from "./receipt-input-contra
 import { loadReceiptLineFixtureArtifact } from "./receipt-line-fixture-loader";
 import {
   STATIC_MVP_EXPECTED_BARCODE_SCOPE_FINALIZATION,
+  STATIC_MVP_EXPECTED_BARCODE_SCOPE_SUCCESSOR,
   STATIC_MVP_EXPECTED_GOLD_SET_REVIEW_CASES,
 } from "./static-readiness-contract";
 import type {
   BarcodeScopeFinalizationHandoffReport,
+  BarcodeScopeSuccessorDecisionReport,
   FalsePositiveEvaluatorTargetContractReport,
   GoldSetDecisionIntakeArtifactReport,
   GoldSetStaticCoverageComponentSummary,
@@ -80,6 +83,8 @@ const EXPECTED_FALSE_POSITIVE_TARGET_STATE =
   "blocked_valid_false_positive_evaluator_target_contract" as const;
 const STATIC_MVP_EXPECTED_BARCODE_SCOPE_FINALIZATION_STATE =
   "blocked_valid_barcode_scope_finalization_handoff" as const;
+const STATIC_MVP_EXPECTED_BARCODE_SCOPE_SUCCESSOR_STATE =
+  "blocked_valid_barcode_scope_successor_decision" as const;
 
 const ZERO_RECEIPT_TOTALS: ReceiptIntakeEvaluationReport["totals"] = {
   receiptCount: 0,
@@ -102,6 +107,7 @@ export interface StaticBackendMvpReadinessComponents {
   decisionIntake: GoldSetDecisionIntakeArtifactReport;
   falsePositiveTarget: FalsePositiveEvaluatorTargetContractReport;
   barcodeScopeFinalization: BarcodeScopeFinalizationHandoffReport;
+  barcodeScopeSuccessorDecision: BarcodeScopeSuccessorDecisionReport;
 }
 
 export function buildStaticBackendMvpReadinessReport(
@@ -158,6 +164,9 @@ export function buildStaticBackendMvpReadinessReport(
       sourceOfTruthIndex,
     }),
   });
+  const barcodeScopeSuccessorDecision = buildBarcodeScopeSuccessorDecision({
+    barcodeScopeFinalization,
+  });
 
   return buildStaticBackendMvpReadinessReportFromComponents({
     sourceOfTruth,
@@ -168,6 +177,7 @@ export function buildStaticBackendMvpReadinessReport(
     decisionIntake,
     falsePositiveTarget,
     barcodeScopeFinalization,
+    barcodeScopeSuccessorDecision,
   });
 }
 
@@ -194,6 +204,7 @@ export function buildStaticBackendMvpReadinessReportFromComponents(
     decisionIntake: components.decisionIntake,
     falsePositiveTarget: components.falsePositiveTarget,
     barcodeScopeFinalization: components.barcodeScopeFinalization,
+    barcodeScopeSuccessorDecision: components.barcodeScopeSuccessorDecision,
   });
   const status =
     invalidReasons.length > 0
@@ -211,6 +222,7 @@ export function buildStaticBackendMvpReadinessReportFromComponents(
       decisionIntake: components.decisionIntake,
       falsePositiveTarget: components.falsePositiveTarget,
       barcodeScopeFinalization: components.barcodeScopeFinalization,
+      barcodeScopeSuccessorDecision: components.barcodeScopeSuccessorDecision,
     },
     aggregateReadiness: { ...BLOCKED_FLAGS },
     aggregateCounts: {
@@ -297,6 +309,24 @@ export function buildStaticBackendMvpReadinessReportFromComponents(
         components.barcodeScopeFinalization.totals.evaluatorReady,
       barcodeScopeLiveProofReady:
         components.barcodeScopeFinalization.totals.liveProofReady,
+      barcodeScopeSuccessorCases:
+        components.barcodeScopeSuccessorDecision.totals.barcodeCases,
+      barcodeScopeSuccessorKeptBlockedCandidateCases:
+        components.barcodeScopeSuccessorDecision.totals.keptBlockedCandidateCases,
+      barcodeScopeSuccessorRequiresMoreEvidenceCases:
+        components.barcodeScopeSuccessorDecision.totals.requiresMoreEvidenceCases,
+      barcodeScopeSuccessorExcludedFromMvpLiveProofCases:
+        components.barcodeScopeSuccessorDecision.totals.excludedFromMvpLiveProofCases,
+      barcodeScopeSuccessorGateClearableCases:
+        components.barcodeScopeSuccessorDecision.totals.gateClearableCases,
+      barcodeScopeSuccessorAliasActivationReady:
+        components.barcodeScopeSuccessorDecision.totals.aliasActivationReady,
+      barcodeScopeSuccessorRuntimeMatchReady:
+        components.barcodeScopeSuccessorDecision.totals.runtimeMatchReady,
+      barcodeScopeSuccessorEvaluatorReady:
+        components.barcodeScopeSuccessorDecision.totals.evaluatorReady,
+      barcodeScopeSuccessorLiveProofReady:
+        components.barcodeScopeSuccessorDecision.totals.liveProofReady,
     },
     blockers: collectBlockers({
       sourceOfTruth,
@@ -308,6 +338,7 @@ export function buildStaticBackendMvpReadinessReportFromComponents(
       decisionIntake: components.decisionIntake,
       falsePositiveTarget: components.falsePositiveTarget,
       barcodeScopeFinalization: components.barcodeScopeFinalization,
+      barcodeScopeSuccessorDecision: components.barcodeScopeSuccessorDecision,
     }),
     invalidReasons,
     exitPolicy: {
@@ -428,6 +459,7 @@ function collectInvalidReasons(input: {
   decisionIntake: GoldSetDecisionIntakeArtifactReport;
   falsePositiveTarget: FalsePositiveEvaluatorTargetContractReport;
   barcodeScopeFinalization: BarcodeScopeFinalizationHandoffReport;
+  barcodeScopeSuccessorDecision: BarcodeScopeSuccessorDecisionReport;
 }): string[] {
   const invalidReasons: string[] = [];
 
@@ -691,6 +723,64 @@ function collectInvalidReasons(input: {
     );
   }
 
+  if (
+    input.barcodeScopeSuccessorDecision.status !==
+    "blocked_barcode_scope_successor_decision"
+  ) {
+    invalidReasons.push(
+      `barcode_scope_successor_status:${input.barcodeScopeSuccessorDecision.status}`,
+    );
+  }
+  invalidReasons.push(
+    ...input.barcodeScopeSuccessorDecision.invalidReasons.map(
+      (reason) => `barcode_scope_successor:${reason}`,
+    ),
+  );
+  if (
+    input.barcodeScopeSuccessorDecision.exitPolicy.expectedCurrentState !==
+    STATIC_MVP_EXPECTED_BARCODE_SCOPE_SUCCESSOR_STATE
+  ) {
+    invalidReasons.push(
+      `barcode_scope_successor_exit_policy_expected_state:${input.barcodeScopeSuccessorDecision.exitPolicy.expectedCurrentState}`,
+    );
+  }
+  if (input.barcodeScopeSuccessorDecision.exitPolicy.exitCode !== 0) {
+    invalidReasons.push(
+      `barcode_scope_successor_exit_policy_exit_code:${input.barcodeScopeSuccessorDecision.exitPolicy.exitCode}`,
+    );
+  }
+  invalidReasons.push(
+    ...input.barcodeScopeSuccessorDecision.exitPolicy.failureReasons.map(
+      (reason) => `barcode_scope_successor_exit_policy:${reason}`,
+    ),
+  );
+  collectBarcodeScopeSuccessorInvariants(
+    input.barcodeScopeSuccessorDecision,
+    invalidReasons,
+  );
+  collectBarcodeScopeSuccessorSourceAlignment(
+    input.barcodeScopeFinalization,
+    input.barcodeScopeSuccessorDecision,
+    invalidReasons,
+  );
+  collectPromotedFlags(
+    input.barcodeScopeSuccessorDecision.aggregateReadiness,
+    "barcodeScopeSuccessorDecision.aggregateReadiness",
+    invalidReasons,
+  );
+  for (const scopeCase of input.barcodeScopeSuccessorDecision.cases) {
+    if (scopeCase.gateClearAllowed !== false) {
+      invalidReasons.push(
+        `barcode_scope_successor_case_gate_clear_allowed:${scopeCase.caseId}`,
+      );
+    }
+    collectPromotedFlags(
+      scopeCase.downstreamCapabilityFlags,
+      `barcodeScopeSuccessorDecision.cases.${scopeCase.caseId}.downstreamCapabilityFlags`,
+      invalidReasons,
+    );
+  }
+
   return uniqueStrings(invalidReasons);
 }
 
@@ -704,6 +794,7 @@ function collectBlockers(input: {
   decisionIntake: GoldSetDecisionIntakeArtifactReport;
   falsePositiveTarget: FalsePositiveEvaluatorTargetContractReport;
   barcodeScopeFinalization: BarcodeScopeFinalizationHandoffReport;
+  barcodeScopeSuccessorDecision: BarcodeScopeSuccessorDecisionReport;
 }): string[] {
   return uniqueStrings([
     ...input.sourceOfTruth.blockedReasons.map((blocker) => `source_of_truth:${blocker}`),
@@ -736,6 +827,12 @@ function collectBlockers(input: {
     ...input.barcodeScopeFinalization.blockers.map(
       (blocker) => `barcode_scope:${blocker}`,
     ),
+    ...input.barcodeScopeSuccessorDecision.blockers.map(
+      (blocker) => `barcode_scope_successor:${blocker}`,
+    ),
+    "barcode_scope_successor_component_blocked",
+    "barcode_scope_successor_cli_success_not_readiness",
+    "barcode_scope_successor_flags_and_blockers_must_be_inspected",
     ...NORMALIZED_AGGREGATE_BLOCKERS,
   ]);
 }
@@ -941,6 +1038,187 @@ function collectBarcodeScopeFinalizationInvariants(
     if (scopeCase.gateClearAllowed !== false) {
       invalidReasons.push(`barcode_scope_case_gate_clear_allowed:${scopeCase.caseId}`);
     }
+  }
+}
+
+function collectBarcodeScopeSuccessorInvariants(
+  report: BarcodeScopeSuccessorDecisionReport,
+  invalidReasons: string[],
+): void {
+  const expected = STATIC_MVP_EXPECTED_BARCODE_SCOPE_SUCCESSOR;
+  const expectedCaseIds = [
+    ...expected.keptBlockedCandidateCaseIds,
+    ...expected.requiresMoreEvidenceCaseIds,
+    ...expected.excludedFromMvpLiveProofCaseIds,
+  ].sort();
+  const actualCaseIds = report.cases.map((scopeCase) => scopeCase.caseId).sort();
+
+  if (report.totals.barcodeCases !== expected.barcodeCases) {
+    invalidReasons.push(
+      `barcode_scope_successor_case_count_drift:${report.totals.barcodeCases}`,
+    );
+  }
+  if (report.cases.length !== expected.barcodeCases) {
+    invalidReasons.push(
+      `barcode_scope_successor_case_rows_count_drift:${report.cases.length}`,
+    );
+  }
+  if (!sameStringArray(actualCaseIds, expectedCaseIds)) {
+    invalidReasons.push(
+      `barcode_scope_successor_case_ids_drift:${actualCaseIds.join(",")}`,
+    );
+  }
+  if (
+    report.totals.keptBlockedCandidateCases !==
+    expected.keptBlockedCandidateCases
+  ) {
+    invalidReasons.push(
+      `barcode_scope_successor_kept_blocked_count_drift:${report.totals.keptBlockedCandidateCases}`,
+    );
+  }
+  if (
+    report.totals.requiresMoreEvidenceCases !==
+    expected.requiresMoreEvidenceCases
+  ) {
+    invalidReasons.push(
+      `barcode_scope_successor_more_evidence_count_drift:${report.totals.requiresMoreEvidenceCases}`,
+    );
+  }
+  if (
+    report.totals.excludedFromMvpLiveProofCases !==
+    expected.excludedFromMvpLiveProofCases
+  ) {
+    invalidReasons.push(
+      `barcode_scope_successor_excluded_count_drift:${report.totals.excludedFromMvpLiveProofCases}`,
+    );
+  }
+  if (
+    !sameStringArray(
+      report.keptBlockedCandidateCaseIds,
+      expected.keptBlockedCandidateCaseIds,
+    )
+  ) {
+    invalidReasons.push(
+      `barcode_scope_successor_kept_blocked_ids_drift:${report.keptBlockedCandidateCaseIds.join(",")}`,
+    );
+  }
+  if (
+    !sameStringArray(
+      report.requiresMoreEvidenceCaseIds,
+      expected.requiresMoreEvidenceCaseIds,
+    )
+  ) {
+    invalidReasons.push(
+      `barcode_scope_successor_more_evidence_ids_drift:${report.requiresMoreEvidenceCaseIds.join(",")}`,
+    );
+  }
+  if (
+    !sameStringArray(
+      report.excludedFromMvpLiveProofCaseIds,
+      expected.excludedFromMvpLiveProofCaseIds,
+    )
+  ) {
+    invalidReasons.push(
+      `barcode_scope_successor_excluded_ids_drift:${report.excludedFromMvpLiveProofCaseIds.join(",")}`,
+    );
+  }
+  collectBarcodeScopeSuccessorDispositionRowInvariants(report, invalidReasons);
+  if (report.totals.gateClearableCases !== expected.gateClearableCases) {
+    invalidReasons.push(
+      `barcode_scope_successor_gate_clearable_count_promoted:${report.totals.gateClearableCases}`,
+    );
+  }
+  if (
+    report.totals.aliasActivationReady !== expected.aliasActivationReady ||
+    report.totals.runtimeMatchReady !== expected.runtimeMatchReady ||
+    report.totals.evaluatorReady !== expected.evaluatorReady ||
+    report.totals.liveProofReady !== expected.liveProofReady
+  ) {
+    invalidReasons.push("barcode_scope_successor_capability_totals_promoted");
+  }
+}
+
+function collectBarcodeScopeSuccessorDispositionRowInvariants(
+  report: BarcodeScopeSuccessorDecisionReport,
+  invalidReasons: string[],
+): void {
+  const keptBlockedCaseIds = report.cases
+    .filter(
+      (scopeCase) =>
+        scopeCase.successorDisposition ===
+        "keep_blocked_candidate_for_future_evaluator_preflight",
+    )
+    .map((scopeCase) => scopeCase.caseId)
+    .sort();
+  const moreEvidenceCaseIds = report.cases
+    .filter(
+      (scopeCase) =>
+        scopeCase.successorDisposition ===
+        "requires_more_source_evidence_before_scope_decision",
+    )
+    .map((scopeCase) => scopeCase.caseId)
+    .sort();
+  const excludedCaseIds = report.cases
+    .filter(
+      (scopeCase) =>
+        scopeCase.successorDisposition ===
+        "excluded_from_mvp_live_proof_until_replaced_or_scoped",
+    )
+    .map((scopeCase) => scopeCase.caseId)
+    .sort();
+
+  if (!sameStringArray(keptBlockedCaseIds, report.keptBlockedCandidateCaseIds)) {
+    invalidReasons.push(
+      `barcode_scope_successor_case_kept_blocked_rows_drift:${keptBlockedCaseIds.join(",")}`,
+    );
+  }
+  if (!sameStringArray(moreEvidenceCaseIds, report.requiresMoreEvidenceCaseIds)) {
+    invalidReasons.push(
+      `barcode_scope_successor_case_more_evidence_rows_drift:${moreEvidenceCaseIds.join(",")}`,
+    );
+  }
+  if (!sameStringArray(excludedCaseIds, report.excludedFromMvpLiveProofCaseIds)) {
+    invalidReasons.push(
+      `barcode_scope_successor_case_excluded_rows_drift:${excludedCaseIds.join(",")}`,
+    );
+  }
+}
+
+function collectBarcodeScopeSuccessorSourceAlignment(
+  finalization: BarcodeScopeFinalizationHandoffReport,
+  successor: BarcodeScopeSuccessorDecisionReport,
+  invalidReasons: string[],
+): void {
+  if (
+    successor.sourceReports.barcodeScopeFinalizationStatus !== finalization.status
+  ) {
+    invalidReasons.push(
+      `barcode_scope_successor_source_status_mismatch:${successor.sourceReports.barcodeScopeFinalizationStatus}:${finalization.status}`,
+    );
+  }
+  if (
+    successor.sourceReports.barcodeScopeFinalizationExpectedState !==
+    finalization.exitPolicy.expectedCurrentState
+  ) {
+    invalidReasons.push(
+      `barcode_scope_successor_source_expected_state_mismatch:${successor.sourceReports.barcodeScopeFinalizationExpectedState}:${finalization.exitPolicy.expectedCurrentState}`,
+    );
+  }
+  if (
+    successor.sourceReports.barcodeScopeFinalizationExitCode !==
+    finalization.exitPolicy.exitCode
+  ) {
+    invalidReasons.push(
+      `barcode_scope_successor_source_exit_code_mismatch:${successor.sourceReports.barcodeScopeFinalizationExitCode}:${finalization.exitPolicy.exitCode}`,
+    );
+  }
+  if (
+    successor.sourceReports.barcodeScopeFinalizationFailureReasonCount !==
+    finalization.exitPolicy.failureReasons.length
+  ) {
+    invalidReasons.push(
+      `barcode_scope_successor_source_failure_count_mismatch:${successor.sourceReports.barcodeScopeFinalizationFailureReasonCount}:${finalization.exitPolicy.failureReasons.length}`,
+    );
   }
 }
 

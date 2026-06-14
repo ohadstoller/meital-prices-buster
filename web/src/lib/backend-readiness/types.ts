@@ -1481,6 +1481,7 @@ export interface StaticBackendMvpReadinessReport {
     decisionIntake: GoldSetDecisionIntakeArtifactReport;
     falsePositiveTarget: FalsePositiveEvaluatorTargetContractReport;
     barcodeScopeFinalization: BarcodeScopeFinalizationHandoffReport;
+    barcodeScopeSuccessorDecision: BarcodeScopeSuccessorDecisionReport;
   };
   aggregateReadiness: {
     maySeedDb: false;
@@ -1541,6 +1542,15 @@ export interface StaticBackendMvpReadinessReport {
     barcodeScopeRuntimeMatchReady: number;
     barcodeScopeEvaluatorReady: number;
     barcodeScopeLiveProofReady: number;
+    barcodeScopeSuccessorCases: number;
+    barcodeScopeSuccessorKeptBlockedCandidateCases: number;
+    barcodeScopeSuccessorRequiresMoreEvidenceCases: number;
+    barcodeScopeSuccessorExcludedFromMvpLiveProofCases: number;
+    barcodeScopeSuccessorGateClearableCases: number;
+    barcodeScopeSuccessorAliasActivationReady: number;
+    barcodeScopeSuccessorRuntimeMatchReady: number;
+    barcodeScopeSuccessorEvaluatorReady: number;
+    barcodeScopeSuccessorLiveProofReady: number;
   };
   blockers: string[];
   invalidReasons: string[];

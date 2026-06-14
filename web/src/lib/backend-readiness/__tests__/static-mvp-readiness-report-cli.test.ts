@@ -103,6 +103,15 @@ describe("static backend MVP readiness report CLI", { timeout: REPORT_CLI_TEST_T
         barcodeScopeRuntimeMatchReady: 0,
         barcodeScopeEvaluatorReady: 0,
         barcodeScopeLiveProofReady: 0,
+        barcodeScopeSuccessorCases: 8,
+        barcodeScopeSuccessorKeptBlockedCandidateCases: 3,
+        barcodeScopeSuccessorRequiresMoreEvidenceCases: 3,
+        barcodeScopeSuccessorExcludedFromMvpLiveProofCases: 2,
+        barcodeScopeSuccessorGateClearableCases: 0,
+        barcodeScopeSuccessorAliasActivationReady: 0,
+        barcodeScopeSuccessorRuntimeMatchReady: 0,
+        barcodeScopeSuccessorEvaluatorReady: 0,
+        barcodeScopeSuccessorLiveProofReady: 0,
       },
       exitPolicy: {
         expectedCurrentState: "blocked_valid_static_backend_mvp_readiness",
@@ -190,6 +199,30 @@ describe("static backend MVP readiness report CLI", { timeout: REPORT_CLI_TEST_T
         failureReasons: [],
       },
     });
+    expect(report.components.barcodeScopeSuccessorDecision).toMatchObject({
+      artifactKind: "db_independent_barcode_scope_successor_decision",
+      status: "blocked_barcode_scope_successor_decision",
+      totals: {
+        barcodeCases: 8,
+        keptBlockedCandidateCases: 3,
+        requiresMoreEvidenceCases: 3,
+        excludedFromMvpLiveProofCases: 2,
+        gateClearableCases: 0,
+        aliasActivationReady: 0,
+        runtimeMatchReady: 0,
+        evaluatorReady: 0,
+        liveProofReady: 0,
+      },
+      keptBlockedCandidateCaseIds: ["GC-B01", "GC-B03", "GC-B08"],
+      requiresMoreEvidenceCaseIds: ["GC-B02", "GC-B05", "GC-B07"],
+      excludedFromMvpLiveProofCaseIds: ["GC-B04", "GC-B06"],
+      exitPolicy: {
+        expectedCurrentState:
+          "blocked_valid_barcode_scope_successor_decision",
+        exitCode: 0,
+        failureReasons: [],
+      },
+    });
   }, REPORT_CLI_TEST_TIMEOUT_MS);
 
   it("is deterministic and does not require database environment variables", () => {
@@ -258,8 +291,20 @@ describe("static backend MVP readiness report CLI", { timeout: REPORT_CLI_TEST_T
       expect(report.invalidReasons).toContain(
         "barcode_scope_exit_policy:barcode_blocker_resolution_failure:source_live_proof_promoted:GC-B01",
       );
+      expect(report.invalidReasons).toContain(
+        "barcode_scope_successor_status:invalid_barcode_scope_successor_decision",
+      );
+      expect(report.invalidReasons).toContain(
+        "barcode_scope_successor:barcode_scope_finalization_failure:barcode_blocker_resolution_failure:source_live_proof_promoted:GC-B01",
+      );
+      expect(report.invalidReasons).toContain(
+        "barcode_scope_successor_exit_policy:barcode_scope_finalization_failure:barcode_blocker_resolution_failure:source_live_proof_promoted:GC-B01",
+      );
       expect(report.components.barcodeScopeFinalization.status).toBe(
         "invalid_barcode_scope_finalization_handoff",
+      );
+      expect(report.components.barcodeScopeSuccessorDecision.status).toBe(
+        "invalid_barcode_scope_successor_decision",
       );
     });
   }, REPORT_CLI_TEST_TIMEOUT_MS);

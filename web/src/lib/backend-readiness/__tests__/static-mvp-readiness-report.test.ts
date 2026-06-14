@@ -17,6 +17,7 @@ import { loadGoldSetArtifact } from "../../product-identity/gold-set-artifact-no
 import { loadSourceResolutionEvidenceArtifact } from "../../product-identity/source-resolution-evidence-artifact-node";
 import { loadStaticSourceOfTruthArtifacts } from "../../product-identity/source-of-truth-artifact-node";
 import { buildBarcodeScopeFinalizationHandoff } from "../barcode-scope-finalization-handoff";
+import { buildBarcodeScopeSuccessorDecision } from "../barcode-scope-successor-decision";
 import {
   buildStaticBackendMvpReadinessReport,
   buildStaticBackendMvpReadinessReportFromComponents,
@@ -93,6 +94,13 @@ function currentComponents() {
   const decisionIntake = buildGoldSetDecisionIntakeArtifact({
     reviewDecisionContract,
   });
+  const barcodeScopeFinalization = buildBarcodeScopeFinalizationHandoff({
+    barcodeBlockerResolution: buildBarcodeBlockerResolutionReport({
+      sourceResolutionEvidence: loadSourceResolutionEvidenceArtifact(),
+      goldSet,
+      sourceOfTruthIndex: sourceIndex,
+    }),
+  });
 
   return {
     sourceOfTruth: evaluateStaticSourceOfTruthReadiness(sourceIndex),
@@ -105,12 +113,9 @@ function currentComponents() {
       evaluatorReadyGateContract,
       reviewDecisionContract,
     }),
-    barcodeScopeFinalization: buildBarcodeScopeFinalizationHandoff({
-      barcodeBlockerResolution: buildBarcodeBlockerResolutionReport({
-        sourceResolutionEvidence: loadSourceResolutionEvidenceArtifact(),
-        goldSet,
-        sourceOfTruthIndex: sourceIndex,
-      }),
+    barcodeScopeFinalization,
+    barcodeScopeSuccessorDecision: buildBarcodeScopeSuccessorDecision({
+      barcodeScopeFinalization,
     }),
   };
 }
@@ -180,6 +185,15 @@ describe("static backend MVP readiness report", () => {
         barcodeScopeRuntimeMatchReady: 0,
         barcodeScopeEvaluatorReady: 0,
         barcodeScopeLiveProofReady: 0,
+        barcodeScopeSuccessorCases: 8,
+        barcodeScopeSuccessorKeptBlockedCandidateCases: 3,
+        barcodeScopeSuccessorRequiresMoreEvidenceCases: 3,
+        barcodeScopeSuccessorExcludedFromMvpLiveProofCases: 2,
+        barcodeScopeSuccessorGateClearableCases: 0,
+        barcodeScopeSuccessorAliasActivationReady: 0,
+        barcodeScopeSuccessorRuntimeMatchReady: 0,
+        barcodeScopeSuccessorEvaluatorReady: 0,
+        barcodeScopeSuccessorLiveProofReady: 0,
       },
       invalidReasons: [],
       exitPolicy: {
@@ -387,6 +401,52 @@ describe("static backend MVP readiness report", () => {
         failureReasons: [],
       },
     });
+    expect(report.components.barcodeScopeSuccessorDecision).toMatchObject({
+      artifactKind: "db_independent_barcode_scope_successor_decision",
+      artifactVersion: "1.0",
+      status: "blocked_barcode_scope_successor_decision",
+      sourceReports: {
+        barcodeScopeFinalizationStatus:
+          "blocked_barcode_scope_finalization_handoff",
+        barcodeScopeFinalizationExpectedState:
+          "blocked_valid_barcode_scope_finalization_handoff",
+        barcodeScopeFinalizationExitCode: 0,
+        barcodeScopeFinalizationFailureReasonCount: 0,
+      },
+      aggregateReadiness: {
+        mayClearBarcodeGate: false,
+        mayPromoteEvaluatorReady: false,
+        mayActivateAliases: false,
+        mayRunRuntimeMatcher: false,
+        mayUseDatabase: false,
+        mayRunImport: false,
+        mayRunOcr: false,
+        mayUseApiOrFrontend: false,
+        mayUseRailway: false,
+        mayPromoteLiveProof: false,
+      },
+      totals: {
+        barcodeCases: 8,
+        keptBlockedCandidateCases: 3,
+        requiresMoreEvidenceCases: 3,
+        excludedFromMvpLiveProofCases: 2,
+        gateClearableCases: 0,
+        aliasActivationReady: 0,
+        runtimeMatchReady: 0,
+        evaluatorReady: 0,
+        liveProofReady: 0,
+      },
+      keptBlockedCandidateCaseIds: ["GC-B01", "GC-B03", "GC-B08"],
+      requiresMoreEvidenceCaseIds: ["GC-B02", "GC-B05", "GC-B07"],
+      excludedFromMvpLiveProofCaseIds: ["GC-B04", "GC-B06"],
+      invalidReasons: [],
+      exitPolicy: {
+        expectedCurrentState:
+          "blocked_valid_barcode_scope_successor_decision",
+        exitCode: 0,
+        failureReasons: [],
+      },
+    });
     expect(report.components.sourceOfTruth.status).toBe("blocked_static_fixture_scaffold");
     expect(report.components.goldSetStaticCoverage.status).toBe(
       "blocked_static_gold_set_coverage",
@@ -432,6 +492,11 @@ describe("static backend MVP readiness report", () => {
         "false_positive_target:false_positive_evaluator_gate_remains_blocked",
         "false_positive_target:false_positive_evaluator_target_not_gate_satisfaction",
         "barcode_scope:barcode_scope_finalization_blocked",
+        "barcode_scope_successor:barcode_scope_successor_decision_blocked",
+        "barcode_scope_successor:barcode_scope_successor_does_not_clear_gate",
+        "barcode_scope_successor_component_blocked",
+        "barcode_scope_successor_cli_success_not_readiness",
+        "barcode_scope_successor_flags_and_blockers_must_be_inspected",
         "runtime_matcher_not_implemented",
         "live_proof_blocked",
         "static_report_only_not_evaluator_ready",
@@ -789,10 +854,101 @@ describe("static backend MVP readiness report", () => {
         "barcode_scope_evaluator_ready:1",
         "barcode_scope_live_proof_ready:1",
         "barcode_scope_case_gate_clear_allowed:GC-B01",
+        "barcode_scope_successor_source_status_mismatch:blocked_barcode_scope_finalization_handoff:invalid_barcode_scope_finalization_handoff",
+        "barcode_scope_successor_source_expected_state_mismatch:blocked_valid_barcode_scope_finalization_handoff:unexpected_barcode_scope_state",
+        "barcode_scope_successor_source_exit_code_mismatch:0:1",
+        "barcode_scope_successor_source_failure_count_mismatch:0:1",
         "promoted_flag:barcodeScopeFinalization.aggregateReadiness.mayClearBarcodeGate",
         "promoted_flag:barcodeScopeFinalization.cases.GC-B01.downstreamCapabilityFlags.mayActivateAliases",
       ]),
     );
+  });
+
+  it("keeps semantic invalid barcode-scope successor drift as an invalid JSON report", () => {
+    const components = currentComponents();
+    const barcodeScopeSuccessorDecision = clone(
+      components.barcodeScopeSuccessorDecision,
+    );
+
+    barcodeScopeSuccessorDecision.status =
+      "invalid_barcode_scope_successor_decision";
+    barcodeScopeSuccessorDecision.invalidReasons = [
+      "synthetic barcode-scope successor drift",
+    ];
+    barcodeScopeSuccessorDecision.exitPolicy.expectedCurrentState =
+      "unexpected_barcode_scope_successor_state" as typeof barcodeScopeSuccessorDecision.exitPolicy.expectedCurrentState;
+    barcodeScopeSuccessorDecision.exitPolicy.exitCode = 1;
+    barcodeScopeSuccessorDecision.exitPolicy.failureReasons = [
+      "synthetic barcode-scope successor failure",
+    ];
+    barcodeScopeSuccessorDecision.aggregateReadiness.mayRunImport =
+      true as false;
+    barcodeScopeSuccessorDecision.totals.keptBlockedCandidateCases = 2;
+    barcodeScopeSuccessorDecision.totals.gateClearableCases = 1;
+    barcodeScopeSuccessorDecision.totals.aliasActivationReady = 1;
+    barcodeScopeSuccessorDecision.totals.runtimeMatchReady = 1;
+    barcodeScopeSuccessorDecision.totals.evaluatorReady = 1;
+    barcodeScopeSuccessorDecision.totals.liveProofReady = 1;
+    barcodeScopeSuccessorDecision.keptBlockedCandidateCaseIds = [
+      "GC-B03",
+      "GC-B08",
+    ];
+    barcodeScopeSuccessorDecision.cases[0].gateClearAllowed = true as false;
+    barcodeScopeSuccessorDecision.cases[0].downstreamCapabilityFlags.mayActivateAliases =
+      true as false;
+
+    const report = buildStaticBackendMvpReadinessReportFromComponents({
+      ...components,
+      barcodeScopeSuccessorDecision,
+    });
+
+    expect(report.status).toBe("invalid_static_backend_mvp_readiness");
+    expect(report.exitPolicy.exitCode).toBe(1);
+    expect(report.aggregateReadiness.mayEvaluateRuntime).toBe(false);
+    expect(report.invalidReasons).toEqual(
+      expect.arrayContaining([
+        "barcode_scope_successor_status:invalid_barcode_scope_successor_decision",
+        "barcode_scope_successor:synthetic barcode-scope successor drift",
+        "barcode_scope_successor_exit_policy_expected_state:unexpected_barcode_scope_successor_state",
+        "barcode_scope_successor_exit_policy_exit_code:1",
+        "barcode_scope_successor_exit_policy:synthetic barcode-scope successor failure",
+        "barcode_scope_successor_kept_blocked_count_drift:2",
+        "barcode_scope_successor_kept_blocked_ids_drift:GC-B03,GC-B08",
+        "barcode_scope_successor_gate_clearable_count_promoted:1",
+        "barcode_scope_successor_capability_totals_promoted",
+        "barcode_scope_successor_case_gate_clear_allowed:GC-B01",
+        "promoted_flag:barcodeScopeSuccessorDecision.aggregateReadiness.mayRunImport",
+        "promoted_flag:barcodeScopeSuccessorDecision.cases.GC-B01.downstreamCapabilityFlags.mayActivateAliases",
+      ]),
+    );
+  });
+
+  it("invalidates barcode-scope successor row coverage drift even when summaries stay unchanged", () => {
+    const components = currentComponents();
+    const barcodeScopeSuccessorDecision = clone(
+      components.barcodeScopeSuccessorDecision,
+    );
+
+    barcodeScopeSuccessorDecision.cases =
+      barcodeScopeSuccessorDecision.cases.filter(
+        (scopeCase) => scopeCase.caseId !== "GC-B06",
+      );
+
+    const report = buildStaticBackendMvpReadinessReportFromComponents({
+      ...components,
+      barcodeScopeSuccessorDecision,
+    });
+
+    expect(report.status).toBe("invalid_static_backend_mvp_readiness");
+    expect(report.exitPolicy.exitCode).toBe(1);
+    expect(report.invalidReasons).toEqual(
+      expect.arrayContaining([
+        "barcode_scope_successor_case_rows_count_drift:7",
+        "barcode_scope_successor_case_ids_drift:GC-B01,GC-B02,GC-B03,GC-B04,GC-B05,GC-B07,GC-B08",
+        "barcode_scope_successor_case_excluded_rows_drift:GC-B04",
+      ]),
+    );
+    expect(report.aggregateReadiness.mayPromoteLiveProof).toBe(false);
   });
 
   it("does not import DB, OCR provider, API, frontend, mock, or matching implementation surfaces", () => {
@@ -805,6 +961,7 @@ describe("static backend MVP readiness report", () => {
       "gold-set-decision-intake-artifact.ts",
       "false-positive-evaluator-target-contract.ts",
       "barcode-scope-finalization-handoff.ts",
+      "barcode-scope-successor-decision.ts",
       "index.ts",
     ]
       .map((fileName) => readFileSync(path.join(moduleRoot, fileName), "utf8").toLowerCase())
