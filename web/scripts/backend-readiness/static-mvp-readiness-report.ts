@@ -56,6 +56,12 @@ function parseArgs(argv: string[]): CliOptions {
       continue;
     }
 
+    if (arg === "--source-resolution-evidence") {
+      options.sourceResolutionEvidencePath = requireNextArg(argv, index, arg);
+      index += 1;
+      continue;
+    }
+
     throw new Error(`Unsupported argument: ${arg}`);
   }
 

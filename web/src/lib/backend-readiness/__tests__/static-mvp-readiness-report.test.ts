@@ -4,6 +4,7 @@ import path from "node:path";
 import { describe, expect, it } from "vitest";
 
 import {
+  buildBarcodeBlockerResolutionReport,
   buildGoldSetEvaluatorReadinessReport,
   buildGoldSetReviewTriagePacket,
   buildGoldSetSourceReviewPacket,
@@ -13,7 +14,9 @@ import {
   evaluateStaticSourceOfTruthReadiness,
 } from "../../product-identity";
 import { loadGoldSetArtifact } from "../../product-identity/gold-set-artifact-node";
+import { loadSourceResolutionEvidenceArtifact } from "../../product-identity/source-resolution-evidence-artifact-node";
 import { loadStaticSourceOfTruthArtifacts } from "../../product-identity/source-of-truth-artifact-node";
+import { buildBarcodeScopeFinalizationHandoff } from "../barcode-scope-finalization-handoff";
 import {
   buildStaticBackendMvpReadinessReport,
   buildStaticBackendMvpReadinessReportFromComponents,
@@ -102,6 +105,13 @@ function currentComponents() {
       evaluatorReadyGateContract,
       reviewDecisionContract,
     }),
+    barcodeScopeFinalization: buildBarcodeScopeFinalizationHandoff({
+      barcodeBlockerResolution: buildBarcodeBlockerResolutionReport({
+        sourceResolutionEvidence: loadSourceResolutionEvidenceArtifact(),
+        goldSet,
+        sourceOfTruthIndex: sourceIndex,
+      }),
+    }),
   };
 }
 
@@ -161,6 +171,15 @@ describe("static backend MVP readiness report", () => {
         falsePositiveTargetExecutedEvaluatorRuns: 0,
         falsePositiveTargetAcceptedAutoMatches: 0,
         falsePositiveTargetGateSatisfied: 0,
+        barcodeScopeCases: 8,
+        barcodeScopeTwoStoreNonLiveCandidates: 3,
+        barcodeScopePartialOneChainCases: 3,
+        barcodeScopeUnresolvedCases: 2,
+        barcodeScopeGateClearableCases: 0,
+        barcodeScopeAliasActivationReady: 0,
+        barcodeScopeRuntimeMatchReady: 0,
+        barcodeScopeEvaluatorReady: 0,
+        barcodeScopeLiveProofReady: 0,
       },
       invalidReasons: [],
       exitPolicy: {
@@ -324,6 +343,50 @@ describe("static backend MVP readiness report", () => {
         failureReasons: [],
       },
     });
+    expect(report.components.barcodeScopeFinalization).toMatchObject({
+      artifactKind: "db_independent_barcode_scope_finalization_handoff",
+      artifactVersion: "1.0",
+      status: "blocked_barcode_scope_finalization_handoff",
+      sourceReports: {
+        barcodeBlockerResolutionStatus: "blocked_barcode_blocker_resolution",
+        barcodeBlockerResolutionExpectedState:
+          "blocked_valid_barcode_blocker_resolution",
+        barcodeBlockerResolutionExitCode: 0,
+        barcodeBlockerResolutionFailureReasonCount: 0,
+      },
+      aggregateReadiness: {
+        mayClearBarcodeGate: false,
+        mayPromoteEvaluatorReady: false,
+        mayActivateAliases: false,
+        mayRunRuntimeMatcher: false,
+        mayUseDatabase: false,
+        mayRunImport: false,
+        mayRunOcr: false,
+        mayUseApiOrFrontend: false,
+        mayUseRailway: false,
+        mayPromoteLiveProof: false,
+      },
+      totals: {
+        barcodeCases: 8,
+        twoStoreNonLiveCandidates: 3,
+        partialOneChainCases: 3,
+        unresolvedCases: 2,
+        scopedOutCases: 0,
+        gateClearableCases: 0,
+        aliasActivationReady: 0,
+        runtimeMatchReady: 0,
+        evaluatorReady: 0,
+        liveProofReady: 0,
+      },
+      unresolvedCaseIds: ["GC-B04", "GC-B06"],
+      invalidReasons: [],
+      exitPolicy: {
+        expectedCurrentState:
+          "blocked_valid_barcode_scope_finalization_handoff",
+        exitCode: 0,
+        failureReasons: [],
+      },
+    });
     expect(report.components.sourceOfTruth.status).toBe("blocked_static_fixture_scaffold");
     expect(report.components.goldSetStaticCoverage.status).toBe(
       "blocked_static_gold_set_coverage",
@@ -368,6 +431,7 @@ describe("static backend MVP readiness report", () => {
         "false_positive_target:false_positive_evaluator_target_static_only",
         "false_positive_target:false_positive_evaluator_gate_remains_blocked",
         "false_positive_target:false_positive_evaluator_target_not_gate_satisfaction",
+        "barcode_scope:barcode_scope_finalization_blocked",
         "runtime_matcher_not_implemented",
         "live_proof_blocked",
         "static_report_only_not_evaluator_ready",
@@ -670,35 +734,99 @@ describe("static backend MVP readiness report", () => {
     );
   });
 
+  it("keeps semantic invalid barcode-scope drift as an invalid JSON report", () => {
+    const components = currentComponents();
+    const barcodeScopeFinalization = clone(components.barcodeScopeFinalization);
+
+    barcodeScopeFinalization.status =
+      "invalid_barcode_scope_finalization_handoff";
+    barcodeScopeFinalization.invalidReasons = ["synthetic barcode-scope drift"];
+    barcodeScopeFinalization.exitPolicy.expectedCurrentState =
+      "unexpected_barcode_scope_state" as typeof barcodeScopeFinalization.exitPolicy.expectedCurrentState;
+    barcodeScopeFinalization.exitPolicy.exitCode = 1;
+    barcodeScopeFinalization.exitPolicy.failureReasons = [
+      "synthetic barcode-scope failure",
+    ];
+    barcodeScopeFinalization.aggregateReadiness.mayClearBarcodeGate =
+      true as false;
+    barcodeScopeFinalization.totals.twoStoreNonLiveCandidates = 2;
+    barcodeScopeFinalization.totals.partialOneChainCases = 4;
+    barcodeScopeFinalization.totals.unresolvedCases = 1;
+    barcodeScopeFinalization.totals.scopedOutCases = 1;
+    barcodeScopeFinalization.totals.gateClearableCases = 1;
+    barcodeScopeFinalization.totals.aliasActivationReady = 1;
+    barcodeScopeFinalization.totals.runtimeMatchReady = 1;
+    barcodeScopeFinalization.totals.evaluatorReady = 1;
+    barcodeScopeFinalization.totals.liveProofReady = 1;
+    barcodeScopeFinalization.unresolvedCaseIds = ["GC-B04"];
+    barcodeScopeFinalization.cases[0].gateClearAllowed = true as false;
+    barcodeScopeFinalization.cases[0].downstreamCapabilityFlags.mayActivateAliases =
+      true as false;
+
+    const report = buildStaticBackendMvpReadinessReportFromComponents({
+      ...components,
+      barcodeScopeFinalization,
+    });
+
+    expect(report.status).toBe("invalid_static_backend_mvp_readiness");
+    expect(report.exitPolicy.exitCode).toBe(1);
+    expect(report.aggregateReadiness.mayEvaluateRuntime).toBe(false);
+    expect(report.invalidReasons).toEqual(
+      expect.arrayContaining([
+        "barcode_scope_status:invalid_barcode_scope_finalization_handoff",
+        "barcode_scope:synthetic barcode-scope drift",
+        "barcode_scope_exit_policy_expected_state:unexpected_barcode_scope_state",
+        "barcode_scope_exit_policy_exit_code:1",
+        "barcode_scope_exit_policy:synthetic barcode-scope failure",
+        "barcode_scope_two_store_non_live_candidates:2",
+        "barcode_scope_partial_one_chain_cases:4",
+        "barcode_scope_unresolved_cases:1",
+        "barcode_scope_unresolved_ids:GC-B04",
+        "barcode_scope_scoped_out_cases:1",
+        "barcode_scope_gate_clearable_cases:1",
+        "barcode_scope_alias_activation_ready:1",
+        "barcode_scope_runtime_match_ready:1",
+        "barcode_scope_evaluator_ready:1",
+        "barcode_scope_live_proof_ready:1",
+        "barcode_scope_case_gate_clear_allowed:GC-B01",
+        "promoted_flag:barcodeScopeFinalization.aggregateReadiness.mayClearBarcodeGate",
+        "promoted_flag:barcodeScopeFinalization.cases.GC-B01.downstreamCapabilityFlags.mayActivateAliases",
+      ]),
+    );
+  });
+
   it("does not import DB, OCR provider, API, frontend, mock, or matching implementation surfaces", () => {
-	    const sourceText = [
-	      "types.ts",
-	      "receipt-line-fixture-loader.ts",
-	      "static-mvp-readiness-report.ts",
-	      "gold-set-evaluator-ready-gate-contract.ts",
-	      "gold-set-review-decision-contract.ts",
-	      "gold-set-decision-intake-artifact.ts",
-	      "false-positive-evaluator-target-contract.ts",
-	      "index.ts",
-	    ]
-	      .map((fileName) => readFileSync(path.join(moduleRoot, fileName), "utf8").toLowerCase())
-	      .concat(
-	        [
-	          "gold-set-evaluator-readiness-report.ts",
-	          "gold-set-evaluator.ts",
-	          "gold-set-static-coverage.ts",
-	          "gold-set-review-triage.ts",
-	          "gold-set-source-review-packet.ts",
-	          "source-of-truth-evaluator.ts",
-	          "offline-match-scorer.ts",
-	          "seed-import-dry-run.ts",
-	        ].map((fileName) =>
-	          readFileSync(
-	            path.join(repoRoot, "web/src/lib/product-identity", fileName),
-	            "utf8",
-	          ).toLowerCase(),
-	        ),
-	      )
+    const sourceText = [
+      "types.ts",
+      "receipt-line-fixture-loader.ts",
+      "static-mvp-readiness-report.ts",
+      "gold-set-evaluator-ready-gate-contract.ts",
+      "gold-set-review-decision-contract.ts",
+      "gold-set-decision-intake-artifact.ts",
+      "false-positive-evaluator-target-contract.ts",
+      "barcode-scope-finalization-handoff.ts",
+      "index.ts",
+    ]
+      .map((fileName) => readFileSync(path.join(moduleRoot, fileName), "utf8").toLowerCase())
+      .concat(
+        [
+          "barcode-blocker-resolution.ts",
+          "gold-set-evaluator-readiness-report.ts",
+          "gold-set-evaluator.ts",
+          "gold-set-static-coverage.ts",
+          "gold-set-review-triage.ts",
+          "gold-set-source-review-packet.ts",
+          "source-of-truth-evaluator.ts",
+          "source-resolution-evidence-artifact-node.ts",
+          "offline-match-scorer.ts",
+          "seed-import-dry-run.ts",
+        ].map((fileName) =>
+          readFileSync(
+            path.join(repoRoot, "web/src/lib/product-identity", fileName),
+            "utf8",
+          ).toLowerCase(),
+        ),
+      )
       .concat(
         readFileSync(
           path.join(repoRoot, "web/src/lib/backend-readiness/receipt-input-contract-report.ts"),

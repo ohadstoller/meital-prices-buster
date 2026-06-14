@@ -88,6 +88,7 @@ export interface StaticBackendMvpReadinessArtifactPaths
   fixturePath?: string;
   mappingContractPath?: string;
   goldSetPath?: string;
+  sourceResolutionEvidencePath?: string;
 }
 
 export interface GoldSetEvaluatorReadyGateContractArtifactPaths
@@ -926,6 +927,7 @@ export interface StaticBackendMvpReadinessReport {
     receiptInputContract: ReceiptInputContractReadinessReport;
     decisionIntake: GoldSetDecisionIntakeArtifactReport;
     falsePositiveTarget: FalsePositiveEvaluatorTargetContractReport;
+    barcodeScopeFinalization: BarcodeScopeFinalizationHandoffReport;
   };
   aggregateReadiness: {
     maySeedDb: false;
@@ -977,6 +979,15 @@ export interface StaticBackendMvpReadinessReport {
     falsePositiveTargetExecutedEvaluatorRuns: number;
     falsePositiveTargetAcceptedAutoMatches: number;
     falsePositiveTargetGateSatisfied: number;
+    barcodeScopeCases: number;
+    barcodeScopeTwoStoreNonLiveCandidates: number;
+    barcodeScopePartialOneChainCases: number;
+    barcodeScopeUnresolvedCases: number;
+    barcodeScopeGateClearableCases: number;
+    barcodeScopeAliasActivationReady: number;
+    barcodeScopeRuntimeMatchReady: number;
+    barcodeScopeEvaluatorReady: number;
+    barcodeScopeLiveProofReady: number;
   };
   blockers: string[];
   invalidReasons: string[];

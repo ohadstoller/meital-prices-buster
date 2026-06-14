@@ -1,4 +1,5 @@
 import {
+  buildBarcodeBlockerResolutionReport,
   buildGoldSetEvaluatorReadinessReport,
   buildGoldSetReviewTriagePacket,
   buildGoldSetSourceReviewPacket,
@@ -11,11 +12,13 @@ import {
   type StaticSourceOfTruthReadinessReport,
 } from "../product-identity";
 import { loadGoldSetArtifact } from "../product-identity/gold-set-artifact-node";
+import { loadSourceResolutionEvidenceArtifact } from "../product-identity/source-resolution-evidence-artifact-node";
 import { loadStaticSourceOfTruthArtifacts } from "../product-identity/source-of-truth-artifact-node";
 import {
   evaluateReceiptIntakeFixtures,
   type ReceiptIntakeEvaluationReport,
 } from "../receipt-intake";
+import { buildBarcodeScopeFinalizationHandoff } from "./barcode-scope-finalization-handoff";
 import { buildFalsePositiveEvaluatorTargetContract } from "./false-positive-evaluator-target-contract";
 import { buildGoldSetDecisionIntakeArtifact } from "./gold-set-decision-intake-artifact";
 import { buildGoldSetEvaluatorReadyGateContract } from "./gold-set-evaluator-ready-gate-contract";
@@ -23,6 +26,7 @@ import { buildGoldSetReviewDecisionContract } from "./gold-set-review-decision-c
 import { buildReceiptInputContractReadinessReport } from "./receipt-input-contract-report";
 import { loadReceiptLineFixtureArtifact } from "./receipt-line-fixture-loader";
 import type {
+  BarcodeScopeFinalizationHandoffReport,
   FalsePositiveEvaluatorTargetContractReport,
   GoldSetDecisionIntakeArtifactReport,
   GoldSetStaticCoverageComponentSummary,
@@ -70,6 +74,9 @@ const EXPECTED_DECISION_INTAKE_STATE =
   "blocked_valid_gold_set_decision_intake_artifact" as const;
 const EXPECTED_FALSE_POSITIVE_TARGET_STATE =
   "blocked_valid_false_positive_evaluator_target_contract" as const;
+const EXPECTED_BARCODE_SCOPE_FINALIZATION_STATE =
+  "blocked_valid_barcode_scope_finalization_handoff" as const;
+const EXPECTED_BARCODE_SCOPE_UNRESOLVED_IDS = ["GC-B04", "GC-B06"] as const;
 
 const ZERO_RECEIPT_TOTALS: ReceiptIntakeEvaluationReport["totals"] = {
   receiptCount: 0,
@@ -91,6 +98,7 @@ export interface StaticBackendMvpReadinessComponents {
   receiptInputContract: ReceiptInputContractReadinessReport;
   decisionIntake: GoldSetDecisionIntakeArtifactReport;
   falsePositiveTarget: FalsePositiveEvaluatorTargetContractReport;
+  barcodeScopeFinalization: BarcodeScopeFinalizationHandoffReport;
 }
 
 export function buildStaticBackendMvpReadinessReport(
@@ -137,6 +145,16 @@ export function buildStaticBackendMvpReadinessReport(
     evaluatorReadyGateContract,
     reviewDecisionContract,
   });
+  const sourceResolutionEvidence = loadSourceResolutionEvidenceArtifact(
+    paths.sourceResolutionEvidencePath,
+  );
+  const barcodeScopeFinalization = buildBarcodeScopeFinalizationHandoff({
+    barcodeBlockerResolution: buildBarcodeBlockerResolutionReport({
+      sourceResolutionEvidence,
+      goldSet,
+      sourceOfTruthIndex,
+    }),
+  });
 
   return buildStaticBackendMvpReadinessReportFromComponents({
     sourceOfTruth,
@@ -146,6 +164,7 @@ export function buildStaticBackendMvpReadinessReport(
     receiptInputContract,
     decisionIntake,
     falsePositiveTarget,
+    barcodeScopeFinalization,
   });
 }
 
@@ -171,6 +190,7 @@ export function buildStaticBackendMvpReadinessReportFromComponents(
     receiptInputContract: components.receiptInputContract,
     decisionIntake: components.decisionIntake,
     falsePositiveTarget: components.falsePositiveTarget,
+    barcodeScopeFinalization: components.barcodeScopeFinalization,
   });
   const status =
     invalidReasons.length > 0
@@ -187,6 +207,7 @@ export function buildStaticBackendMvpReadinessReportFromComponents(
       receiptInputContract: components.receiptInputContract,
       decisionIntake: components.decisionIntake,
       falsePositiveTarget: components.falsePositiveTarget,
+      barcodeScopeFinalization: components.barcodeScopeFinalization,
     },
     aggregateReadiness: { ...BLOCKED_FLAGS },
     aggregateCounts: {
@@ -256,6 +277,23 @@ export function buildStaticBackendMvpReadinessReportFromComponents(
         components.falsePositiveTarget.totals.acceptedAutoMatches,
       falsePositiveTargetGateSatisfied:
         components.falsePositiveTarget.totals.falsePositiveGateSatisfied,
+      barcodeScopeCases: components.barcodeScopeFinalization.totals.barcodeCases,
+      barcodeScopeTwoStoreNonLiveCandidates:
+        components.barcodeScopeFinalization.totals.twoStoreNonLiveCandidates,
+      barcodeScopePartialOneChainCases:
+        components.barcodeScopeFinalization.totals.partialOneChainCases,
+      barcodeScopeUnresolvedCases:
+        components.barcodeScopeFinalization.totals.unresolvedCases,
+      barcodeScopeGateClearableCases:
+        components.barcodeScopeFinalization.totals.gateClearableCases,
+      barcodeScopeAliasActivationReady:
+        components.barcodeScopeFinalization.totals.aliasActivationReady,
+      barcodeScopeRuntimeMatchReady:
+        components.barcodeScopeFinalization.totals.runtimeMatchReady,
+      barcodeScopeEvaluatorReady:
+        components.barcodeScopeFinalization.totals.evaluatorReady,
+      barcodeScopeLiveProofReady:
+        components.barcodeScopeFinalization.totals.liveProofReady,
     },
     blockers: collectBlockers({
       sourceOfTruth,
@@ -266,6 +304,7 @@ export function buildStaticBackendMvpReadinessReportFromComponents(
       receiptInputContract: components.receiptInputContract,
       decisionIntake: components.decisionIntake,
       falsePositiveTarget: components.falsePositiveTarget,
+      barcodeScopeFinalization: components.barcodeScopeFinalization,
     }),
     invalidReasons,
     exitPolicy: {
@@ -385,6 +424,7 @@ function collectInvalidReasons(input: {
   receiptInputContract: ReceiptInputContractReadinessReport;
   decisionIntake: GoldSetDecisionIntakeArtifactReport;
   falsePositiveTarget: FalsePositiveEvaluatorTargetContractReport;
+  barcodeScopeFinalization: BarcodeScopeFinalizationHandoffReport;
 }): string[] {
   const invalidReasons: string[] = [];
 
@@ -600,6 +640,54 @@ function collectInvalidReasons(input: {
     invalidReasons,
   );
 
+  if (
+    input.barcodeScopeFinalization.status !==
+    "blocked_barcode_scope_finalization_handoff"
+  ) {
+    invalidReasons.push(
+      `barcode_scope_status:${input.barcodeScopeFinalization.status}`,
+    );
+  }
+  invalidReasons.push(
+    ...input.barcodeScopeFinalization.invalidReasons.map(
+      (reason) => `barcode_scope:${reason}`,
+    ),
+  );
+  if (
+    input.barcodeScopeFinalization.exitPolicy.expectedCurrentState !==
+    EXPECTED_BARCODE_SCOPE_FINALIZATION_STATE
+  ) {
+    invalidReasons.push(
+      `barcode_scope_exit_policy_expected_state:${input.barcodeScopeFinalization.exitPolicy.expectedCurrentState}`,
+    );
+  }
+  if (input.barcodeScopeFinalization.exitPolicy.exitCode !== 0) {
+    invalidReasons.push(
+      `barcode_scope_exit_policy_exit_code:${input.barcodeScopeFinalization.exitPolicy.exitCode}`,
+    );
+  }
+  invalidReasons.push(
+    ...input.barcodeScopeFinalization.exitPolicy.failureReasons.map(
+      (reason) => `barcode_scope_exit_policy:${reason}`,
+    ),
+  );
+  collectBarcodeScopeFinalizationInvariants(
+    input.barcodeScopeFinalization,
+    invalidReasons,
+  );
+  collectPromotedFlags(
+    input.barcodeScopeFinalization.aggregateReadiness,
+    "barcodeScopeFinalization.aggregateReadiness",
+    invalidReasons,
+  );
+  for (const scopeCase of input.barcodeScopeFinalization.cases) {
+    collectPromotedFlags(
+      scopeCase.downstreamCapabilityFlags,
+      `barcodeScopeFinalization.cases.${scopeCase.caseId}.downstreamCapabilityFlags`,
+      invalidReasons,
+    );
+  }
+
   return uniqueStrings(invalidReasons);
 }
 
@@ -612,6 +700,7 @@ function collectBlockers(input: {
   receiptInputContract: ReceiptInputContractReadinessReport;
   decisionIntake: GoldSetDecisionIntakeArtifactReport;
   falsePositiveTarget: FalsePositiveEvaluatorTargetContractReport;
+  barcodeScopeFinalization: BarcodeScopeFinalizationHandoffReport;
 }): string[] {
   return uniqueStrings([
     ...input.sourceOfTruth.blockedReasons.map((blocker) => `source_of_truth:${blocker}`),
@@ -640,6 +729,9 @@ function collectBlockers(input: {
     ),
     ...input.falsePositiveTarget.blockers.map(
       (blocker) => `false_positive_target:${blocker}`,
+    ),
+    ...input.barcodeScopeFinalization.blockers.map(
+      (blocker) => `barcode_scope:${blocker}`,
     ),
     ...NORMALIZED_AGGREGATE_BLOCKERS,
   ]);
@@ -743,6 +835,76 @@ function collectFalsePositiveTargetInvariants(
   }
 }
 
+function collectBarcodeScopeFinalizationInvariants(
+  report: BarcodeScopeFinalizationHandoffReport,
+  invalidReasons: string[],
+): void {
+  if (report.totals.barcodeCases !== 8) {
+    invalidReasons.push(`barcode_scope_cases:${report.totals.barcodeCases}`);
+  }
+  if (report.totals.twoStoreNonLiveCandidates !== 3) {
+    invalidReasons.push(
+      `barcode_scope_two_store_non_live_candidates:${report.totals.twoStoreNonLiveCandidates}`,
+    );
+  }
+  if (report.totals.partialOneChainCases !== 3) {
+    invalidReasons.push(
+      `barcode_scope_partial_one_chain_cases:${report.totals.partialOneChainCases}`,
+    );
+  }
+  if (report.totals.unresolvedCases !== 2) {
+    invalidReasons.push(
+      `barcode_scope_unresolved_cases:${report.totals.unresolvedCases}`,
+    );
+  }
+  if (
+    !sameStringArray(
+      report.unresolvedCaseIds,
+      [...EXPECTED_BARCODE_SCOPE_UNRESOLVED_IDS],
+    )
+  ) {
+    invalidReasons.push(
+      `barcode_scope_unresolved_ids:${report.unresolvedCaseIds.join(",")}`,
+    );
+  }
+  if (report.totals.scopedOutCases !== 0) {
+    invalidReasons.push(
+      `barcode_scope_scoped_out_cases:${report.totals.scopedOutCases}`,
+    );
+  }
+  if (report.totals.gateClearableCases !== 0) {
+    invalidReasons.push(
+      `barcode_scope_gate_clearable_cases:${report.totals.gateClearableCases}`,
+    );
+  }
+  if (report.totals.aliasActivationReady !== 0) {
+    invalidReasons.push(
+      `barcode_scope_alias_activation_ready:${report.totals.aliasActivationReady}`,
+    );
+  }
+  if (report.totals.runtimeMatchReady !== 0) {
+    invalidReasons.push(
+      `barcode_scope_runtime_match_ready:${report.totals.runtimeMatchReady}`,
+    );
+  }
+  if (report.totals.evaluatorReady !== 0) {
+    invalidReasons.push(
+      `barcode_scope_evaluator_ready:${report.totals.evaluatorReady}`,
+    );
+  }
+  if (report.totals.liveProofReady !== 0) {
+    invalidReasons.push(
+      `barcode_scope_live_proof_ready:${report.totals.liveProofReady}`,
+    );
+  }
+
+  for (const scopeCase of report.cases) {
+    if (scopeCase.gateClearAllowed !== false) {
+      invalidReasons.push(`barcode_scope_case_gate_clear_allowed:${scopeCase.caseId}`);
+    }
+  }
+}
+
 function collectPromotedFlags(
   value: object,
   prefix: string,
@@ -753,6 +915,14 @@ function collectPromotedFlags(
       invalidReasons.push(`promoted_flag:${prefix}.${key}`);
     }
   }
+}
+
+function sameStringArray(left: readonly string[], right: readonly string[]): boolean {
+  if (left.length !== right.length) {
+    return false;
+  }
+
+  return left.every((value, index) => value === right[index]);
 }
 
 function uniqueStrings(values: readonly string[]): string[] {

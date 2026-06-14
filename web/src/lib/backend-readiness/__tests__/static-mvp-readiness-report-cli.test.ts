@@ -14,10 +14,17 @@ const receiptFixturePath = path.join(
   repoRoot,
   "docs/data/mvp-receipt-line-surrogate-fixtures.json",
 );
+const sourceResolutionEvidencePath = path.join(
+  repoRoot,
+  "docs/data/mvp-source-resolution-evidence.json",
+);
 const receiptFixture = JSON.parse(readFileSync(receiptFixturePath, "utf8")) as Record<
   string,
   unknown
 >;
+const sourceResolutionEvidence = JSON.parse(
+  readFileSync(sourceResolutionEvidencePath, "utf8"),
+) as Record<string, unknown>;
 const runCli = createReportCliRunner(
   "scripts/backend-readiness/static-mvp-readiness-report.ts",
 );
@@ -26,8 +33,12 @@ function parseReport(stdout: string): StaticBackendMvpReadinessReport {
   return JSON.parse(stdout) as StaticBackendMvpReadinessReport;
 }
 
+function clone<T>(value: T): T {
+  return JSON.parse(JSON.stringify(value)) as T;
+}
+
 function cloneReceiptFixture(): Record<string, unknown> {
-  return JSON.parse(JSON.stringify(receiptFixture)) as Record<string, unknown>;
+  return clone(receiptFixture);
 }
 
 function withTempJson<T>(
@@ -83,6 +94,15 @@ describe("static backend MVP readiness report CLI", { timeout: REPORT_CLI_TEST_T
         falsePositiveTargetExecutedEvaluatorRuns: 0,
         falsePositiveTargetAcceptedAutoMatches: 0,
         falsePositiveTargetGateSatisfied: 0,
+        barcodeScopeCases: 8,
+        barcodeScopeTwoStoreNonLiveCandidates: 3,
+        barcodeScopePartialOneChainCases: 3,
+        barcodeScopeUnresolvedCases: 2,
+        barcodeScopeGateClearableCases: 0,
+        barcodeScopeAliasActivationReady: 0,
+        barcodeScopeRuntimeMatchReady: 0,
+        barcodeScopeEvaluatorReady: 0,
+        barcodeScopeLiveProofReady: 0,
       },
       exitPolicy: {
         expectedCurrentState: "blocked_valid_static_backend_mvp_readiness",
@@ -148,6 +168,28 @@ describe("static backend MVP readiness report CLI", { timeout: REPORT_CLI_TEST_T
         falsePositiveGateSatisfied: 0,
       },
     });
+    expect(report.components.barcodeScopeFinalization).toMatchObject({
+      artifactKind: "db_independent_barcode_scope_finalization_handoff",
+      status: "blocked_barcode_scope_finalization_handoff",
+      totals: {
+        barcodeCases: 8,
+        twoStoreNonLiveCandidates: 3,
+        partialOneChainCases: 3,
+        unresolvedCases: 2,
+        gateClearableCases: 0,
+        aliasActivationReady: 0,
+        runtimeMatchReady: 0,
+        evaluatorReady: 0,
+        liveProofReady: 0,
+      },
+      unresolvedCaseIds: ["GC-B04", "GC-B06"],
+      exitPolicy: {
+        expectedCurrentState:
+          "blocked_valid_barcode_scope_finalization_handoff",
+        exitCode: 0,
+        failureReasons: [],
+      },
+    });
   }, REPORT_CLI_TEST_TIMEOUT_MS);
 
   it("is deterministic and does not require database environment variables", () => {
@@ -192,6 +234,36 @@ describe("static backend MVP readiness report CLI", { timeout: REPORT_CLI_TEST_T
     });
   }, REPORT_CLI_TEST_TIMEOUT_MS);
 
+  it("supports source-resolution evidence override and emits semantic invalid JSON with exit one", () => {
+    const promotedSourceEvidence = clone(sourceResolutionEvidence);
+    const replacements = promotedSourceEvidence.barcode_replacements as Array<
+      Record<string, unknown>
+    >;
+
+    replacements[0].live_proof_allowed = true;
+
+    withTempJson("promoted-source-resolution.json", promotedSourceEvidence, (sourcePath) => {
+      const result = runCli(["--source-resolution-evidence", sourcePath]);
+
+      expect(result.status).toBe(1);
+      expect(result.stderr).toBe("");
+
+      const report = parseReport(result.stdout);
+
+      expect(report.status).toBe("invalid_static_backend_mvp_readiness");
+      expect(report.exitPolicy.exitCode).toBe(1);
+      expect(report.invalidReasons).toContain(
+        "barcode_scope:barcode_blocker_resolution_failure:source_live_proof_promoted:GC-B01",
+      );
+      expect(report.invalidReasons).toContain(
+        "barcode_scope_exit_policy:barcode_blocker_resolution_failure:source_live_proof_promoted:GC-B01",
+      );
+      expect(report.components.barcodeScopeFinalization.status).toBe(
+        "invalid_barcode_scope_finalization_handoff",
+      );
+    });
+  }, REPORT_CLI_TEST_TIMEOUT_MS);
+
   it("supports exact source and gold override flags", () => {
     const result = runCli([
       "--fixture",
@@ -202,6 +274,8 @@ describe("static backend MVP readiness report CLI", { timeout: REPORT_CLI_TEST_T
       path.join(repoRoot, "docs/data/mvp-gold-set.json"),
       "--receipt-line-fixtures",
       receiptFixturePath,
+      "--source-resolution-evidence",
+      sourceResolutionEvidencePath,
       "--format",
       "json",
     ]);
