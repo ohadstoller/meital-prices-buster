@@ -13,25 +13,11 @@ import type {
   GoldSetEvaluatorReadyGateStatus,
   ReceiptInputContractReadinessReport,
 } from "./types";
-
-const QUEUE_IDS: GoldSetReviewQueueId[] = [
-  "static_evidence_reviewable",
-  "source_evidence_missing",
-  "barcode_live_proof_blocked",
-  "negative_safety",
-  "ambiguous_manual_review",
-  "invalid_contracts",
-];
-
-const GATE_IDS: GoldSetEvaluatorReadyGateId[] = [
-  "human_gold_label_review_recorded",
-  "source_review_decisions_recorded",
-  "static_source_evidence_complete_or_scoped",
-  "receipt_inputs_accepted_for_matching_demo",
-  "barcode_placeholders_resolved_or_scoped",
-  "import_readiness_policy_approved",
-  "false_positive_evaluator_target_defined",
-];
+import {
+  STATIC_MVP_EXPECTED_GOLD_SET_REVIEW_CASES,
+  STATIC_MVP_GOLD_SET_EVALUATOR_READY_GATE_IDS,
+  STATIC_MVP_GOLD_SET_REVIEW_QUEUE_IDS,
+} from "./static-readiness-contract";
 
 const QUEUE_BUCKET_ALIGNMENT: Record<
   GoldSetReviewQueueId,
@@ -66,6 +52,30 @@ const FALSE_CASE_READINESS_FLAGS: GoldSetEvaluatorReadyGateContractReport["cases
   mayMatchRuntime: false,
   mayAutoAccept: false,
   mayPromoteGoldSet: false,
+};
+
+const GATE_REQUIRED_EVIDENCE: Record<GoldSetEvaluatorReadyGateId, string[]> = {
+  human_gold_label_review_recorded: [
+    `human-reviewed gold-label decision artifact for all ${STATIC_MVP_EXPECTED_GOLD_SET_REVIEW_CASES} cases`,
+  ],
+  source_review_decisions_recorded: [
+    "manual source-review decisions recorded for all source-review queues",
+  ],
+  static_source_evidence_complete_or_scoped: [
+    "accepted static source evidence or explicit out-of-scope decision per positive case",
+  ],
+  receipt_inputs_accepted_for_matching_demo: [
+    "four official matching-demo receipt inputs accepted after privacy/redaction review",
+  ],
+  barcode_placeholders_resolved_or_scoped: [
+    "proof-only barcode placeholders replaced, resolved, or explicitly scoped out",
+  ],
+  import_readiness_policy_approved: [
+    "seed/import dry-run policy approved for evaluator use without DB writes",
+  ],
+  false_positive_evaluator_target_defined: [
+    "false-positive evaluator target and near-miss handling policy approved",
+  ],
 };
 
 export interface GoldSetEvaluatorReadyGateContractInput {
@@ -140,29 +150,9 @@ export type { GoldSetEvaluatorReadyGateContractArtifactPaths };
 function buildGates(
   status: GoldSetEvaluatorReadyGateStatus,
 ): GoldSetEvaluatorReadyGate[] {
-  return [
-    gate("human_gold_label_review_recorded", status, [
-      "human-reviewed gold-label decision artifact for all 52 cases",
-    ]),
-    gate("source_review_decisions_recorded", status, [
-      "manual source-review decisions recorded for all source-review queues",
-    ]),
-    gate("static_source_evidence_complete_or_scoped", status, [
-      "accepted static source evidence or explicit out-of-scope decision per positive case",
-    ]),
-    gate("receipt_inputs_accepted_for_matching_demo", status, [
-      "four official matching-demo receipt inputs accepted after privacy/redaction review",
-    ]),
-    gate("barcode_placeholders_resolved_or_scoped", status, [
-      "proof-only barcode placeholders replaced, resolved, or explicitly scoped out",
-    ]),
-    gate("import_readiness_policy_approved", status, [
-      "seed/import dry-run policy approved for evaluator use without DB writes",
-    ]),
-    gate("false_positive_evaluator_target_defined", status, [
-      "false-positive evaluator target and near-miss handling policy approved",
-    ]),
-  ];
+  return STATIC_MVP_GOLD_SET_EVALUATOR_READY_GATE_IDS.map((gateId) =>
+    gate(gateId, status, GATE_REQUIRED_EVIDENCE[gateId]),
+  );
 }
 
 function gate(
@@ -244,7 +234,7 @@ function requiredGatesForCase(
         "false_positive_evaluator_target_defined",
       ];
     case "invalid_contract":
-      return GATE_IDS;
+      return [...STATIC_MVP_GOLD_SET_EVALUATOR_READY_GATE_IDS];
   }
 }
 
@@ -275,7 +265,7 @@ function buildSourceReviewAssignments(
 ): Map<string, SourceReviewAssignment> {
   const assignments = new Map<string, SourceReviewAssignment>();
 
-  for (const queueId of QUEUE_IDS) {
+  for (const queueId of STATIC_MVP_GOLD_SET_REVIEW_QUEUE_IDS) {
     for (const item of packet.queues[queueId]) {
       assignments.set(item.caseId, { queueId, item });
     }
@@ -439,7 +429,7 @@ function collectPromotedFlagReasons(
     reasons,
   );
 
-  for (const queueId of QUEUE_IDS) {
+  for (const queueId of STATIC_MVP_GOLD_SET_REVIEW_QUEUE_IDS) {
     for (const item of sourceReviewPacket.queues[queueId]) {
       collectTrueFlags(
         item.safetyFlags,
@@ -496,11 +486,11 @@ function collectCaseIdMismatchReasons(
   const duplicateEvaluatorIds = duplicateIds(evaluatorIds);
   const duplicateSourceIds = duplicateIds(sourceIds);
 
-  if (evaluatorIds.length !== 52) {
+  if (evaluatorIds.length !== STATIC_MVP_EXPECTED_GOLD_SET_REVIEW_CASES) {
     reasons.push(`coherence_evaluator_case_count:${evaluatorIds.length}`);
   }
 
-  if (sourceIds.length !== 52) {
+  if (sourceIds.length !== STATIC_MVP_EXPECTED_GOLD_SET_REVIEW_CASES) {
     reasons.push(`coherence_source_review_case_count:${sourceIds.length}`);
   }
 
@@ -528,7 +518,7 @@ function collectCaseIdMismatchReasons(
 }
 
 function sourceReviewCaseIds(packet: GoldSetSourceReviewPacket): string[] {
-  return QUEUE_IDS.flatMap((queueId) =>
+  return STATIC_MVP_GOLD_SET_REVIEW_QUEUE_IDS.flatMap((queueId) =>
     packet.queues[queueId].map((item) => item.caseId),
   );
 }

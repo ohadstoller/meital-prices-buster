@@ -10,15 +10,11 @@ import type {
   GoldSetReviewDecisionContractQueue,
   GoldSetReviewDecisionContractReport,
 } from "./types";
-
-const QUEUE_IDS: GoldSetReviewQueueId[] = [
-  "static_evidence_reviewable",
-  "source_evidence_missing",
-  "barcode_live_proof_blocked",
-  "negative_safety",
-  "ambiguous_manual_review",
-  "invalid_contracts",
-];
+import {
+  STATIC_MVP_EXPECTED_GOLD_SET_REVIEW_CASES,
+  STATIC_MVP_EXPECTED_GOLD_SET_REVIEW_QUEUE_TOTALS,
+  STATIC_MVP_GOLD_SET_REVIEW_QUEUE_IDS,
+} from "./static-readiness-contract";
 
 const REQUIRED_DISALLOWED_OUTCOMES: GoldSetSourceReviewDisallowedOutcome[] = [
   "approve_gold_label",
@@ -118,7 +114,7 @@ export function buildGoldSetReviewDecisionContract(
 function buildDecisionQueues(
   sourceReviewPacket: GoldSetSourceReviewPacket,
 ): GoldSetReviewDecisionContractQueue[] {
-  return QUEUE_IDS.map((queueId) => {
+  return STATIC_MVP_GOLD_SET_REVIEW_QUEUE_IDS.map((queueId) => {
     const items = sourceReviewPacket.queues[queueId];
 
     return {
@@ -273,17 +269,41 @@ function collectCountAndCoherenceReasons(
   const sourceIds = sourceReviewCaseIds(input.sourceReviewPacket);
   const gateIds = input.evaluatorReadyGateContract.cases.map((goldCase) => goldCase.caseId);
 
-  if (input.totals.cases !== 52) {
+  if (input.totals.cases !== STATIC_MVP_EXPECTED_GOLD_SET_REVIEW_CASES) {
     reasons.push(`review_decision_case_count:${input.totals.cases}`);
   }
 
   for (const [name, value, expected] of [
-    ["staticEvidenceReviewable", input.totals.staticEvidenceReviewable, 13],
-    ["sourceEvidenceMissing", input.totals.sourceEvidenceMissing, 22],
-    ["barcodeLiveProofBlocked", input.totals.barcodeLiveProofBlocked, 3],
-    ["negativeSafety", input.totals.negativeSafety, 12],
-    ["ambiguousManualReview", input.totals.ambiguousManualReview, 2],
-    ["invalidContracts", input.totals.invalidContracts, 0],
+    [
+      "staticEvidenceReviewable",
+      input.totals.staticEvidenceReviewable,
+      STATIC_MVP_EXPECTED_GOLD_SET_REVIEW_QUEUE_TOTALS.staticEvidenceReviewable,
+    ],
+    [
+      "sourceEvidenceMissing",
+      input.totals.sourceEvidenceMissing,
+      STATIC_MVP_EXPECTED_GOLD_SET_REVIEW_QUEUE_TOTALS.sourceEvidenceMissing,
+    ],
+    [
+      "barcodeLiveProofBlocked",
+      input.totals.barcodeLiveProofBlocked,
+      STATIC_MVP_EXPECTED_GOLD_SET_REVIEW_QUEUE_TOTALS.barcodeLiveProofBlocked,
+    ],
+    [
+      "negativeSafety",
+      input.totals.negativeSafety,
+      STATIC_MVP_EXPECTED_GOLD_SET_REVIEW_QUEUE_TOTALS.negativeSafety,
+    ],
+    [
+      "ambiguousManualReview",
+      input.totals.ambiguousManualReview,
+      STATIC_MVP_EXPECTED_GOLD_SET_REVIEW_QUEUE_TOTALS.ambiguousManualReview,
+    ],
+    [
+      "invalidContracts",
+      input.totals.invalidContracts,
+      STATIC_MVP_EXPECTED_GOLD_SET_REVIEW_QUEUE_TOTALS.invalidContracts,
+    ],
   ] as const) {
     if (value !== expected) {
       reasons.push(`review_decision_total_drift:${name}`);
@@ -307,7 +327,7 @@ function collectCountAndCoherenceReasons(
     }
   }
 
-  if (input.decisionQueues.length !== QUEUE_IDS.length) {
+  if (input.decisionQueues.length !== STATIC_MVP_GOLD_SET_REVIEW_QUEUE_IDS.length) {
     reasons.push(`review_decision_queue_count:${input.decisionQueues.length}`);
   }
 }
@@ -357,7 +377,7 @@ function collectOutcomeReasons(
 ): void {
   const decisionCaseById = new Map(input.cases.map((goldCase) => [goldCase.caseId, goldCase]));
 
-  for (const queueId of QUEUE_IDS) {
+  for (const queueId of STATIC_MVP_GOLD_SET_REVIEW_QUEUE_IDS) {
     for (const sourceItem of input.sourceReviewPacket.queues[queueId]) {
       const decisionCase = decisionCaseById.get(sourceItem.caseId);
 
@@ -499,7 +519,7 @@ function buildSourceAssignments(
 ): Map<string, SourceReviewAssignment> {
   const assignments = new Map<string, SourceReviewAssignment>();
 
-  for (const queueId of QUEUE_IDS) {
+  for (const queueId of STATIC_MVP_GOLD_SET_REVIEW_QUEUE_IDS) {
     for (const item of packet.queues[queueId]) {
       assignments.set(item.caseId, { queueId, item });
     }
@@ -509,7 +529,7 @@ function buildSourceAssignments(
 }
 
 function sourceReviewCaseIds(packet: GoldSetSourceReviewPacket): string[] {
-  return QUEUE_IDS.flatMap((queueId) =>
+  return STATIC_MVP_GOLD_SET_REVIEW_QUEUE_IDS.flatMap((queueId) =>
     packet.queues[queueId].map((item) => item.caseId),
   );
 }

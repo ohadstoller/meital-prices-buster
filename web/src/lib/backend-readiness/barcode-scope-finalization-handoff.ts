@@ -9,12 +9,7 @@ import type {
   BarcodeScopeFinalizationHandoffCase,
   BarcodeScopeFinalizationHandoffReport,
 } from "./types";
-
-const EXPECTED_BARCODE_CASES = 8;
-const EXPECTED_TWO_STORE_NON_LIVE = 3;
-const EXPECTED_PARTIAL_ONE_CHAIN = 3;
-const EXPECTED_UNRESOLVED = 2;
-const EXPECTED_UNRESOLVED_IDS = ["GC-B04", "GC-B06"] as const;
+import { STATIC_MVP_EXPECTED_BARCODE_SCOPE_FINALIZATION } from "./static-readiness-contract";
 
 const FALSE_AGGREGATE_READINESS = {
   mayClearBarcodeGate: false,
@@ -210,47 +205,74 @@ function collectCountReasons(
   },
   reasons: string[],
 ): void {
-  if (input.totals.barcodeCases !== EXPECTED_BARCODE_CASES) {
+  if (
+    input.totals.barcodeCases !==
+    STATIC_MVP_EXPECTED_BARCODE_SCOPE_FINALIZATION.barcodeCases
+  ) {
     reasons.push(`barcode_scope_case_count_drift:${input.totals.barcodeCases}`);
   }
 
-  if (input.totals.twoStoreNonLiveCandidates !== EXPECTED_TWO_STORE_NON_LIVE) {
+  if (
+    input.totals.twoStoreNonLiveCandidates !==
+    STATIC_MVP_EXPECTED_BARCODE_SCOPE_FINALIZATION.twoStoreNonLiveCandidates
+  ) {
     reasons.push(
       `barcode_scope_two_store_count_drift:${input.totals.twoStoreNonLiveCandidates}`,
     );
   }
 
-  if (input.totals.partialOneChainCases !== EXPECTED_PARTIAL_ONE_CHAIN) {
+  if (
+    input.totals.partialOneChainCases !==
+    STATIC_MVP_EXPECTED_BARCODE_SCOPE_FINALIZATION.partialOneChainCases
+  ) {
     reasons.push(
       `barcode_scope_partial_count_drift:${input.totals.partialOneChainCases}`,
     );
   }
 
-  if (input.totals.unresolvedCases !== EXPECTED_UNRESOLVED) {
+  if (
+    input.totals.unresolvedCases !==
+    STATIC_MVP_EXPECTED_BARCODE_SCOPE_FINALIZATION.unresolvedCases
+  ) {
     reasons.push(`barcode_scope_unresolved_count_drift:${input.totals.unresolvedCases}`);
   }
 
-  if (!sameStringArray(input.unresolvedCaseIds, [...EXPECTED_UNRESOLVED_IDS])) {
+  if (
+    !sameStringArray(
+      input.unresolvedCaseIds,
+      STATIC_MVP_EXPECTED_BARCODE_SCOPE_FINALIZATION.unresolvedCaseIds,
+    )
+  ) {
     reasons.push(
       `barcode_scope_unresolved_ids_drift:${input.unresolvedCaseIds.join(",")}`,
     );
   }
 
-  if (input.totals.scopedOutCases !== 0) {
+  if (
+    input.totals.scopedOutCases !==
+    STATIC_MVP_EXPECTED_BARCODE_SCOPE_FINALIZATION.scopedOutCases
+  ) {
     reasons.push(`barcode_scope_scoped_out_count_promoted:${input.totals.scopedOutCases}`);
   }
 
-  if (input.totals.gateClearableCases !== 0) {
+  if (
+    input.totals.gateClearableCases !==
+    STATIC_MVP_EXPECTED_BARCODE_SCOPE_FINALIZATION.gateClearableCases
+  ) {
     reasons.push(
       `barcode_scope_gate_clearable_count_promoted:${input.totals.gateClearableCases}`,
     );
   }
 
   if (
-    input.totals.aliasActivationReady !== 0 ||
-    input.totals.runtimeMatchReady !== 0 ||
-    input.totals.evaluatorReady !== 0 ||
-    input.totals.liveProofReady !== 0
+    input.totals.aliasActivationReady !==
+      STATIC_MVP_EXPECTED_BARCODE_SCOPE_FINALIZATION.aliasActivationReady ||
+    input.totals.runtimeMatchReady !==
+      STATIC_MVP_EXPECTED_BARCODE_SCOPE_FINALIZATION.runtimeMatchReady ||
+    input.totals.evaluatorReady !==
+      STATIC_MVP_EXPECTED_BARCODE_SCOPE_FINALIZATION.evaluatorReady ||
+    input.totals.liveProofReady !==
+      STATIC_MVP_EXPECTED_BARCODE_SCOPE_FINALIZATION.liveProofReady
   ) {
     reasons.push("barcode_scope_capability_totals_promoted");
   }
@@ -357,7 +379,7 @@ function countByBucket(
   return cases.filter((goldCase) => goldCase.scopeBucket === bucket).length;
 }
 
-function sameStringArray(left: string[], right: string[]): boolean {
+function sameStringArray(left: readonly string[], right: readonly string[]): boolean {
   if (left.length !== right.length) {
     return false;
   }

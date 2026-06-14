@@ -6,6 +6,11 @@ import type {
   GoldSetReviewDecisionContractReport,
 } from "./types";
 import type { GoldSetSourceReviewDisallowedOutcome } from "../product-identity";
+import {
+  STATIC_MVP_EXPECTED_GOLD_SET_REVIEW_CASES,
+  STATIC_MVP_EXPECTED_GOLD_SET_REVIEW_QUEUE_TOTALS,
+  STATIC_MVP_GOLD_SET_REVIEW_QUEUE_IDS,
+} from "./static-readiness-contract";
 
 const HUMAN_GOLD_LABEL_FUTURE_OUTCOMES: GoldSetHumanGoldLabelDecisionOutcome[] =
   [
@@ -27,15 +32,6 @@ const FALSE_AGGREGATE_READINESS = {
   mayUseApiOrFrontend: false,
   mayUseRailway: false,
   mayPromoteLiveProof: false,
-} as const;
-
-const EXPECTED_QUEUE_TOTALS = {
-  staticEvidenceReviewable: 13,
-  sourceEvidenceMissing: 22,
-  barcodeLiveProofBlocked: 3,
-  negativeSafety: 12,
-  ambiguousManualReview: 2,
-  invalidContracts: 0,
 } as const;
 
 const REQUIRED_DISALLOWED_OUTCOMES: GoldSetSourceReviewDisallowedOutcome[] = [
@@ -289,7 +285,7 @@ function collectCountReasons(
   },
   reasons: string[],
 ): void {
-  if (input.totals.cases !== 52) {
+  if (input.totals.cases !== STATIC_MVP_EXPECTED_GOLD_SET_REVIEW_CASES) {
     reasons.push(`decision_intake_case_count:${input.totals.cases}`);
   }
 
@@ -297,32 +293,40 @@ function collectCountReasons(
     [
       "staticEvidenceReviewable",
       input.totals.staticEvidenceReviewable,
-      EXPECTED_QUEUE_TOTALS.staticEvidenceReviewable,
+      STATIC_MVP_EXPECTED_GOLD_SET_REVIEW_QUEUE_TOTALS.staticEvidenceReviewable,
     ],
     [
       "sourceEvidenceMissing",
       input.totals.sourceEvidenceMissing,
-      EXPECTED_QUEUE_TOTALS.sourceEvidenceMissing,
+      STATIC_MVP_EXPECTED_GOLD_SET_REVIEW_QUEUE_TOTALS.sourceEvidenceMissing,
     ],
     [
       "barcodeLiveProofBlocked",
       input.totals.barcodeLiveProofBlocked,
-      EXPECTED_QUEUE_TOTALS.barcodeLiveProofBlocked,
+      STATIC_MVP_EXPECTED_GOLD_SET_REVIEW_QUEUE_TOTALS.barcodeLiveProofBlocked,
     ],
-    ["negativeSafety", input.totals.negativeSafety, EXPECTED_QUEUE_TOTALS.negativeSafety],
+    [
+      "negativeSafety",
+      input.totals.negativeSafety,
+      STATIC_MVP_EXPECTED_GOLD_SET_REVIEW_QUEUE_TOTALS.negativeSafety,
+    ],
     [
       "ambiguousManualReview",
       input.totals.ambiguousManualReview,
-      EXPECTED_QUEUE_TOTALS.ambiguousManualReview,
+      STATIC_MVP_EXPECTED_GOLD_SET_REVIEW_QUEUE_TOTALS.ambiguousManualReview,
     ],
-    ["invalidContracts", input.totals.invalidContracts, EXPECTED_QUEUE_TOTALS.invalidContracts],
+    [
+      "invalidContracts",
+      input.totals.invalidContracts,
+      STATIC_MVP_EXPECTED_GOLD_SET_REVIEW_QUEUE_TOTALS.invalidContracts,
+    ],
   ] as const) {
     if (value !== expected) {
       reasons.push(`decision_intake_total_drift:${name}`);
     }
   }
 
-  if (input.decisionQueues.length !== 6) {
+  if (input.decisionQueues.length !== STATIC_MVP_GOLD_SET_REVIEW_QUEUE_IDS.length) {
     reasons.push(`decision_intake_queue_count:${input.decisionQueues.length}`);
   }
 
