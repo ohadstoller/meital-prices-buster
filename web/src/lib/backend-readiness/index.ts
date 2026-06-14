@@ -17,6 +17,11 @@ export {
   receiptInputAcceptanceScaffoldPath,
 } from "./receipt-input-acceptance-scaffold";
 export {
+  buildSelectedProductEvidenceGapReport,
+  buildSelectedProductEvidenceGapReportFromArtifact,
+  type SelectedProductEvidenceGapArtifactPaths,
+} from "./selected-product-evidence-gap-report";
+export {
   buildImportReadinessPreflightReport,
   buildImportReadinessPreflightReportFromDryRun,
 } from "./import-readiness-preflight-report";
@@ -105,6 +110,7 @@ export type {
   ReceiptInputAcceptanceScaffoldReadiness,
   ReceiptInputAcceptanceScaffoldReport,
   ReceiptInputAcceptanceScaffoldStatus,
+  ReceiptInputAcceptanceLocalCorpusObservation,
   ReceiptInputContractArtifactPaths,
   ReceiptInputContractReadinessReport,
   ReceiptInputContractReadinessStatus,
@@ -121,6 +127,13 @@ export type {
   ReceiptLineFixtureLoadSuccess,
   ReceiptLineFixturesComponentSummary,
   SeedImportDryRunComponentSummary,
+  SelectedProductCoverageStatus,
+  SelectedProductEvidenceGapBarcodeCase,
+  SelectedProductEvidenceGapProduct,
+  SelectedProductEvidenceGapReport,
+  SelectedProductEvidenceGapReportStatus,
+  SelectedProductEvidenceGapStoreRow,
+  SelectedProductStoreIdentityStatus,
   SourceOfTruthComponentSummary,
   SourceResolutionReceiptStateComponentSummary,
   StaticBackendMvpReadinessArtifactPaths,

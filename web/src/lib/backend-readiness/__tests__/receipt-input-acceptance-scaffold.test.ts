@@ -115,6 +115,20 @@ describe("receipt input acceptance scaffold report", () => {
         sourceResolutionReceiptInputs: 4,
         sourceResolutionMissingReceiptInputs: 4,
       },
+      localCorpusObservation: {
+        status: "local_only_not_evidence_observation",
+        corpus_mode: "default_ignored_local_folder",
+        receipt_file_count: 23,
+        unique_image_count: 23,
+        duplicate_group_count: 0,
+        supported_header_count: 23,
+        unsupported_header_count: 0,
+        ocr_attempted: false,
+        output_sanitized: true,
+        accepted_as_receipt_evidence: false,
+        accepted_as_matching_demo_input: false,
+        accepted_as_ocr_benchmark: false,
+      },
       sourceResolutionUpdateGate: {
         evidenceUpdateAllowed: false,
         schemaUpdateAllowed: false,
@@ -151,6 +165,27 @@ describe("receipt input acceptance scaffold report", () => {
       },
     ]);
     expect(report.invalidReasons).toEqual([]);
+  });
+
+  it("fails closed if the local corpus observation is promoted into evidence", () => {
+    const promoted = clone(scaffold);
+    const observation = record(promoted.local_corpus_observation);
+
+    observation.accepted_as_matching_demo_input = true;
+    observation.ocr_attempted = true;
+    observation.supported_header_count = 1;
+    observation.unsupported_header_count = 1;
+
+    const report = currentReport(promoted);
+
+    expect(report.status).toBe("invalid_receipt_input_acceptance_scaffold");
+    expect(report.invalidReasons).toEqual(
+      expect.arrayContaining([
+        "receipt_acceptance_local_corpus_header_count_mismatch",
+        "receipt_acceptance_promoted_flag:local_corpus_observation.ocr_attempted",
+        "receipt_acceptance_promoted_flag:local_corpus_observation.accepted_as_matching_demo_input",
+      ]),
+    );
   });
 
   it("fails closed if candidate rows accept manual, OCR, or readiness data", () => {

@@ -19,6 +19,7 @@
     "agent_invention_allowed",
     "summary",
     "aggregate_readiness",
+    "local_corpus_observation",
     "candidate_rows",
     "excluded_local_surrogates",
     "blocked_next_steps"
@@ -65,6 +66,9 @@
     },
     "aggregate_readiness": {
       "$ref": "#/$defs/aggregate_readiness"
+    },
+    "local_corpus_observation": {
+      "$ref": "#/$defs/local_corpus_observation"
     },
     "candidate_rows": {
       "type": "array",
@@ -180,6 +184,83 @@
         },
         "may_use_railway": {
           "const": false
+        }
+      }
+    },
+    "local_corpus_observation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "observation_date",
+        "observation_source",
+        "status",
+        "corpus_mode",
+        "receipt_file_count",
+        "unique_image_count",
+        "duplicate_group_count",
+        "supported_header_count",
+        "unsupported_header_count",
+        "ocr_attempted",
+        "output_sanitized",
+        "hebrew_traineddata_available",
+        "accepted_as_receipt_evidence",
+        "accepted_as_matching_demo_input",
+        "accepted_as_ocr_benchmark",
+        "notes"
+      ],
+      "properties": {
+        "observation_date": {
+          "type": "string"
+        },
+        "observation_source": {
+          "const": "web/scripts/ocr/local-receipt-smoke.mjs"
+        },
+        "status": {
+          "const": "local_only_not_evidence_observation"
+        },
+        "corpus_mode": {
+          "const": "default_ignored_local_folder"
+        },
+        "receipt_file_count": {
+          "type": "integer",
+          "minimum": 5
+        },
+        "unique_image_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "duplicate_group_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "supported_header_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "unsupported_header_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "ocr_attempted": {
+          "const": false
+        },
+        "output_sanitized": {
+          "const": true
+        },
+        "hebrew_traineddata_available": {
+          "type": "boolean"
+        },
+        "accepted_as_receipt_evidence": {
+          "const": false
+        },
+        "accepted_as_matching_demo_input": {
+          "const": false
+        },
+        "accepted_as_ocr_benchmark": {
+          "const": false
+        },
+        "notes": {
+          "type": "string"
         }
       }
     },

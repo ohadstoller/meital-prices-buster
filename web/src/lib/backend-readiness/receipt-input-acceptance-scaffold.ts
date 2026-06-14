@@ -77,6 +77,7 @@ const EXPECTED_ARTIFACT_KEYS = [
   "agent_invention_allowed",
   "summary",
   "aggregate_readiness",
+  "local_corpus_observation",
   "candidate_rows",
   "excluded_local_surrogates",
   "blocked_next_steps",
@@ -175,6 +176,25 @@ const EXPECTED_EXCLUDED_KEYS = [
   "chain_key",
   "exclusion_reason",
   "may_use_for_official_receipt_input",
+] as const;
+
+const EXPECTED_LOCAL_CORPUS_OBSERVATION_KEYS = [
+  "observation_date",
+  "observation_source",
+  "status",
+  "corpus_mode",
+  "receipt_file_count",
+  "unique_image_count",
+  "duplicate_group_count",
+  "supported_header_count",
+  "unsupported_header_count",
+  "ocr_attempted",
+  "output_sanitized",
+  "hebrew_traineddata_available",
+  "accepted_as_receipt_evidence",
+  "accepted_as_matching_demo_input",
+  "accepted_as_ocr_benchmark",
+  "notes",
 ] as const;
 
 const FORBIDDEN_LOCATOR_KEYS = new Set([
@@ -337,6 +357,9 @@ export function buildReceiptInputAcceptanceScaffoldReportFromArtifacts(input: {
         input.receiptInputContract.components.sourceResolutionReceiptState
           .missingReceiptInputCount,
     },
+    localCorpusObservation: recordValue(
+      artifact.local_corpus_observation,
+    ) as unknown as ReceiptInputAcceptanceScaffoldArtifact["local_corpus_observation"],
     candidateRows,
     excludedLocalSurrogates,
     sourceResolutionUpdateGate: {
@@ -441,6 +464,7 @@ function collectInvalidReasons(input: {
   validateArtifactRoot(input.artifact, failures);
   validateSummary(input.summaryRecord, input.summary, failures);
   validateAggregateReadiness(input.artifact.aggregate_readiness, failures);
+  validateLocalCorpusObservation(input.artifact.local_corpus_observation, failures);
   validateCandidateRows(
     input.candidateRows,
     input.surrogateArtifact,
@@ -514,6 +538,81 @@ function validateArtifactRoot(
     "agent_invention_allowed",
   ] as const) {
     expectFalse(artifact[key], key, failures);
+  }
+}
+
+function validateLocalCorpusObservation(value: unknown, failures: string[]): void {
+  const observation = recordValue(value);
+
+  expectExactKeys(
+    observation,
+    EXPECTED_LOCAL_CORPUS_OBSERVATION_KEYS,
+    "local_corpus_observation",
+    failures,
+  );
+  expectValue(
+    observation.status,
+    "local_only_not_evidence_observation",
+    "local_corpus_observation.status",
+    failures,
+  );
+  expectValue(
+    observation.observation_source,
+    "web/scripts/ocr/local-receipt-smoke.mjs",
+    "local_corpus_observation.observation_source",
+    failures,
+  );
+  expectValue(
+    observation.corpus_mode,
+    "default_ignored_local_folder",
+    "local_corpus_observation.corpus_mode",
+    failures,
+  );
+
+  for (const key of [
+    "receipt_file_count",
+    "unique_image_count",
+    "duplicate_group_count",
+    "supported_header_count",
+    "unsupported_header_count",
+  ] as const) {
+    if (typeof observation[key] !== "number" || !Number.isFinite(observation[key])) {
+      failures.push(`receipt_acceptance_local_corpus_non_number:${key}`);
+    }
+  }
+
+  if (numberValue(observation.receipt_file_count) < 5) {
+    failures.push("receipt_acceptance_local_corpus_count_below_known_surrogates");
+  }
+  if (numberValue(observation.unique_image_count) > numberValue(observation.receipt_file_count)) {
+    failures.push("receipt_acceptance_local_corpus_unique_count_exceeds_files");
+  }
+  if (
+    numberValue(observation.supported_header_count) +
+      numberValue(observation.unsupported_header_count) !==
+    numberValue(observation.receipt_file_count)
+  ) {
+    failures.push("receipt_acceptance_local_corpus_header_count_mismatch");
+  }
+
+  expectFalse(
+    observation.ocr_attempted,
+    "local_corpus_observation.ocr_attempted",
+    failures,
+  );
+  expectValue(
+    observation.output_sanitized,
+    true,
+    "local_corpus_observation.output_sanitized",
+    failures,
+  );
+
+  for (const key of [
+    "accepted_as_receipt_evidence",
+    "accepted_as_matching_demo_input",
+    "accepted_as_ocr_benchmark",
+  ] as const) {
+    expectFalse(observation[key], `local_corpus_observation.${key}`, failures);
   }
 }
 

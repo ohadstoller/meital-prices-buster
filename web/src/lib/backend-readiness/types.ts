@@ -566,6 +566,25 @@ export interface ReceiptInputAcceptanceScaffoldExcludedSurrogate {
   may_use_for_official_receipt_input: false;
 }
 
+export interface ReceiptInputAcceptanceLocalCorpusObservation {
+  observation_date: string;
+  observation_source: string;
+  status: "local_only_not_evidence_observation";
+  corpus_mode: "default_ignored_local_folder" | string;
+  receipt_file_count: number;
+  unique_image_count: number;
+  duplicate_group_count: number;
+  supported_header_count: number;
+  unsupported_header_count: number;
+  ocr_attempted: false;
+  output_sanitized: true;
+  hebrew_traineddata_available: boolean;
+  accepted_as_receipt_evidence: false;
+  accepted_as_matching_demo_input: false;
+  accepted_as_ocr_benchmark: false;
+  notes: string;
+}
+
 export interface ReceiptInputAcceptanceScaffoldArtifact {
   artifact_version: "1.0";
   artifact_kind: "db_independent_receipt_input_acceptance_scaffold";
@@ -602,6 +621,7 @@ export interface ReceiptInputAcceptanceScaffoldArtifact {
     may_use_database: false;
     may_use_railway: false;
   };
+  local_corpus_observation: ReceiptInputAcceptanceLocalCorpusObservation;
   candidate_rows: ReceiptInputAcceptanceScaffoldCandidateRow[];
   excluded_local_surrogates: ReceiptInputAcceptanceScaffoldExcludedSurrogate[];
   blocked_next_steps: string[];
@@ -647,6 +667,7 @@ export interface ReceiptInputAcceptanceScaffoldReport {
     sourceResolutionReceiptInputs: number;
     sourceResolutionMissingReceiptInputs: number;
   };
+  localCorpusObservation: ReceiptInputAcceptanceLocalCorpusObservation;
   candidateRows: ReceiptInputAcceptanceScaffoldCandidateRow[];
   excludedLocalSurrogates: ReceiptInputAcceptanceScaffoldExcludedSurrogate[];
   sourceResolutionUpdateGate: {
@@ -668,6 +689,114 @@ export interface ReceiptInputAcceptanceScaffoldReport {
   invalidReasons: string[];
   exitPolicy: {
     expectedCurrentState: "blocked_valid_receipt_input_acceptance_scaffold";
+    exitCode: 0 | 1;
+    failureReasons: string[];
+  };
+}
+
+export type SelectedProductEvidenceGapReportStatus =
+  | "blocked_selected_product_evidence_gap_report"
+  | "invalid_selected_product_evidence_gap_report";
+
+export type SelectedProductCoverageStatus =
+  | "resolved"
+  | "partial"
+  | "conflict"
+  | "missing"
+  | string;
+
+export type SelectedProductStoreIdentityStatus =
+  | "accepted"
+  | "insufficient"
+  | "conflict"
+  | "missing"
+  | string;
+
+export interface SelectedProductEvidenceGapStoreRow {
+  chainKey: string;
+  storeRef: string;
+  identityFieldStatus: SelectedProductStoreIdentityStatus;
+  sourceItemCode: string | null;
+  sourceRowRef: string | null;
+  sourceItemName: string | null;
+  priceUpdateDate: string | null;
+  blocker: string | null;
+}
+
+export interface SelectedProductEvidenceGapProduct {
+  canonicalKey: string;
+  canonicalName: string;
+  coverageStatus: SelectedProductCoverageStatus;
+  usableRowsFound: number;
+  candidateSourceRowsFound: number;
+  exactIdentityRowsFound: number;
+  acceptedChainCount: number;
+  blockingCategory:
+    | "none_resolved"
+    | "partial_one_chain_or_insufficient"
+    | "conflict_requires_source_review"
+    | "missing_or_insufficient_source_rows";
+  missingRequiredIdentityFields: string[];
+  perStore: SelectedProductEvidenceGapStoreRow[];
+  blocksEvaluatorReadiness: boolean;
+  nextRequiredEvidence: string[];
+}
+
+export interface SelectedProductEvidenceGapBarcodeCase {
+  caseId: string;
+  canonicalKey: string;
+  replacementStatus: SourceResolutionBarcodeReplacementStatus;
+  resolvedSourceItemCode: string | null;
+  bucket:
+    | "two_store_non_live_candidate_blocked"
+    | "partial_one_chain_requires_more_evidence"
+    | "unresolved_or_excluded_from_mvp_live_proof";
+  gateClearAllowed: false;
+  nextRequiredEvidence: string[];
+}
+
+export interface SelectedProductEvidenceGapReport {
+  artifactKind: "db_independent_selected_product_evidence_gap_report";
+  artifactVersion: "1.0";
+  status: SelectedProductEvidenceGapReportStatus;
+  sourceReports: {
+    sourceResolutionArtifactVersion: string;
+    sourceResolutionScopeStatus: string;
+    sourceResolutionHandoffReadiness: string;
+  };
+  aggregateReadiness: {
+    mayPromoteEvaluatorReady: false;
+    mayUseForRuntimeMatching: false;
+    mayActivateAliases: false;
+    maySeedDb: false;
+    mayRunImport: false;
+    mayRunOcr: false;
+    mayUseApiOrFrontend: false;
+    mayUseRailway: false;
+    mayPromoteLiveProof: false;
+  };
+  totals: {
+    canonicalProducts: number;
+    resolvedProducts: number;
+    partialProducts: number;
+    conflictProducts: number;
+    missingOrInsufficientProducts: number;
+    evaluatorBlockingProducts: number;
+    acceptedSourceRowsTotal: number;
+    acceptedShufersalRows: number;
+    acceptedRamiLevyRows: number;
+    barcodeCases: number;
+    barcodeTwoStoreNonLiveCandidates: number;
+    barcodePartialOneChainCases: number;
+    barcodeUnresolvedOrExcludedCases: number;
+    barcodeGateClearableCases: 0;
+  };
+  products: SelectedProductEvidenceGapProduct[];
+  barcodeCases: SelectedProductEvidenceGapBarcodeCase[];
+  blockers: string[];
+  invalidReasons: string[];
+  exitPolicy: {
+    expectedCurrentState: "blocked_valid_selected_product_evidence_gap_report";
     exitCode: 0 | 1;
     failureReasons: string[];
   };

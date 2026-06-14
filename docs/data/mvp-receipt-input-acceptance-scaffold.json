@@ -34,6 +34,24 @@
     "may_use_database": false,
     "may_use_railway": false
   },
+  "local_corpus_observation": {
+    "observation_date": "2026-06-14",
+    "observation_source": "web/scripts/ocr/local-receipt-smoke.mjs",
+    "status": "local_only_not_evidence_observation",
+    "corpus_mode": "default_ignored_local_folder",
+    "receipt_file_count": 23,
+    "unique_image_count": 23,
+    "duplicate_group_count": 0,
+    "supported_header_count": 23,
+    "unsupported_header_count": 0,
+    "ocr_attempted": false,
+    "output_sanitized": true,
+    "hebrew_traineddata_available": false,
+    "accepted_as_receipt_evidence": false,
+    "accepted_as_matching_demo_input": false,
+    "accepted_as_ocr_benchmark": false,
+    "notes": "Aggregate local-only observation from the ignored receipt image folder. It records no raw image locators and does not satisfy official receipt input, OCR benchmark, evaluator, runtime, source-resolution, or live-proof evidence."
+  },
   "candidate_rows": [
     {
       "receipt_ref": "receipt_shufersal_demo_01",

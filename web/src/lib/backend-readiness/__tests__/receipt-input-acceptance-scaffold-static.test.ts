@@ -38,6 +38,9 @@ describe("receipt input acceptance scaffold static shape", () => {
     expect(artifact.excluded_local_surrogates).toEqual(
       report.excludedLocalSurrogates,
     );
+    expect(artifact.local_corpus_observation).toEqual(
+      report.localCorpusObservation,
+    );
     expect(report.exitPolicy.exitCode).toBe(0);
   });
 
@@ -79,6 +82,7 @@ describe("receipt input acceptance scaffold static shape", () => {
     for (const definitionName of [
       "summary",
       "aggregate_readiness",
+      "local_corpus_observation",
       "candidate_row",
       "future_real_receipt_input",
       "future_manual_demo_input",
@@ -89,6 +93,9 @@ describe("receipt input acceptance scaffold static shape", () => {
     ]) {
       expect(defs[definitionName].additionalProperties).toBe(false);
     }
+
+    expect(schema.required).toContain("local_corpus_observation");
+    expect(schema.properties).toHaveProperty("local_corpus_observation");
   });
 
   it("does not persist raw receipt locators, OCR output, provider output, or readiness claims", () => {
