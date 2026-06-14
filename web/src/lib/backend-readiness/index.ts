@@ -7,6 +7,10 @@ export {
   buildReceiptInputContractReadinessReportFromArtifacts,
 } from "./receipt-input-contract-report";
 export {
+  buildReceiptInputGapHandoffReport,
+  buildReceiptInputGapHandoffReportFromContract,
+} from "./receipt-input-gap-handoff";
+export {
   buildImportReadinessPreflightReport,
   buildImportReadinessPreflightReportFromDryRun,
 } from "./import-readiness-preflight-report";
@@ -28,6 +32,10 @@ export type {
   ReceiptInputContractArtifactPaths,
   ReceiptInputContractReadinessReport,
   ReceiptInputContractReadinessStatus,
+  ReceiptInputGapHandoffArtifactPaths,
+  ReceiptInputGapHandoffReport,
+  ReceiptInputGapHandoffRow,
+  ReceiptInputGapHandoffStatus,
   ReceiptLineFixtureDiagnosticsComponentSummary,
   ReceiptLineFixtureArtifactSummary,
   ReceiptLineFixtureArtifactValidation,

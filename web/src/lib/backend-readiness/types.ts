@@ -21,6 +21,10 @@ export type ReceiptInputContractReadinessStatus =
   | "blocked_receipt_input_contract_readiness"
   | "invalid_receipt_input_contract_readiness";
 
+export type ReceiptInputGapHandoffStatus =
+  | "blocked_receipt_input_gap_handoff"
+  | "invalid_receipt_input_gap_handoff";
+
 export type ImportReadinessPreflightStatus =
   | "blocked_valid_import_readiness_preflight"
   | "invalid_import_readiness_preflight";
@@ -56,6 +60,8 @@ export interface ReceiptInputContractArtifactPaths
   sourceResolutionEvidencePath?: string;
   sourceResolutionSchemaPath?: string;
 }
+
+export type ReceiptInputGapHandoffArtifactPaths = ReceiptInputContractArtifactPaths;
 
 export interface StaticBackendMvpReadinessArtifactPaths
   extends ReceiptLineFixtureArtifactsPaths {
@@ -324,6 +330,94 @@ export interface ReceiptInputContractReadinessReport {
   invalidReasons: string[];
   exitPolicy: {
     expectedCurrentState: "blocked_valid_receipt_input_contract_readiness";
+    exitCode: 0 | 1;
+    failureReasons: string[];
+  };
+}
+
+export interface ReceiptInputGapHandoffRow {
+  receiptRef: string;
+  chainKey: string;
+  storeRef: string;
+  currentInputKind: "missing" | string;
+  currentCollectionStatus: "not_collected" | string;
+  acceptedFutureInputKinds: string[];
+  requiredLinesMin: number;
+  requiredLinesMax: number;
+  canonicalOverlapMin: number;
+  requiredNearMissPressure: string;
+  redactionRequired: true;
+  manualDemoMustBeUserProvided: true;
+  agentMayGenerateManualDemoLines: false;
+  ocrBenchmarkEligible: false;
+  matchingDemoEligible: false;
+  readyForEvaluator: false;
+  readyForLiveProof: false;
+  nextRequiredEvidence: string[];
+  blockers: string[];
+}
+
+export interface ReceiptInputGapHandoffReport {
+  artifactKind: "db_independent_receipt_input_gap_handoff";
+  artifactVersion: "1.0";
+  status: ReceiptInputGapHandoffStatus;
+  sourceReports: {
+    receiptInputContractStatus: ReceiptInputContractReadinessReport["status"];
+    officialReceiptInputsStatus: OfficialReceiptInputsComponentSummary["status"];
+    surrogateQuarantineStatus: SurrogateQuarantineComponentSummary["status"];
+    receiptLineFixturesStatus: ReceiptLineFixtureDiagnosticsComponentSummary["status"];
+    sourceResolutionReceiptInputCount: number;
+    sourceResolutionMissingReceiptInputCount: number;
+  };
+  aggregateReadiness: {
+    mayAcceptReceiptEvidence: false;
+    mayUseLocalSurrogatesAsEvidence: false;
+    mayGenerateManualDemoLines: false;
+    mayUpdateSourceResolution: false;
+    mayRunOcr: false;
+    mayUseForRuntimeMatching: false;
+    mayUseForEvaluator: false;
+    mayPromoteLiveProof: false;
+    mayUseApiOrFrontend: false;
+    mayUseDatabase: false;
+    mayUseRailway: false;
+  };
+  totals: {
+    officialReceiptPlaceholders: number;
+    missingOfficialReceiptInputs: number;
+    acceptedOfficialReceiptInputs: number;
+    shufersalReceiptGaps: number;
+    ramiLevyReceiptGaps: number;
+    localSurrogateReceipts: number;
+    localSurrogatesAcceptedAsEvidence: number;
+    lineFixtureReceipts: number;
+    userProvidedManualDemoInputs: number;
+    ocrBenchmarkEligibleInputs: number;
+    evaluatorReadyInputs: number;
+    liveProofReadyInputs: number;
+  };
+  receiptGaps: ReceiptInputGapHandoffRow[];
+  surrogateBoundary: {
+    surrogateReceipts: number;
+    lineLevelSurrogates: number;
+    totalOnlySurrogates: number;
+    acceptedAsEvidence: 0;
+    matchingDemoEligible: 0;
+    ocrBenchmarkEligible: 0;
+    sourceResolutionInputsRemainMissing: boolean;
+    mayUseForOfficialReceiptInput: false;
+  };
+  sourceResolutionUpdateGate: {
+    evidenceUpdateAllowed: false;
+    schemaUpdateAllowed: false;
+    schemaAcceptsOnlyMissingInputs: boolean;
+    schemaAllowsReceiptLineRefs: boolean;
+    currentReceiptInputsMissing: boolean;
+  };
+  blockers: string[];
+  invalidReasons: string[];
+  exitPolicy: {
+    expectedCurrentState: "blocked_valid_receipt_input_gap_handoff";
     exitCode: 0 | 1;
     failureReasons: string[];
   };
