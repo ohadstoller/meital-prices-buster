@@ -27,7 +27,7 @@ The old backend assumptions are archived for reference only. Do not implement th
 
 The active backend implementation target is now a constrained proof-of-concept MVP: 2 selected chains, selected stores/products, real OCR, real imported prices, conservative matching, and a queryable canonical product truth set. Broader scraping/import coverage comes after the MVP proof works end to end.
 
-Current next active lane: return to the backend data-bearing proof path: receipt/gold-label source review, import readiness, evaluator/API proof, and only then real backend/frontend integration. The mocked browser smoke is now a local mock-only frontend wiring gate and does not prove real OCR, backend matching, DB import, evaluator readiness, or live proof.
+Current next active lane: harden and verify the now-aggregated static backend readiness reports, then move to explicit human/source-review and receipt-input acceptance gates. Do not start DB import, runtime matching, OCR provider integration, API/frontend migration, or live proof until those gates move. The mocked browser smoke remains a local mock-only frontend wiring gate and does not prove real OCR, backend matching, DB import, evaluator readiness, or live proof.
 
 ## Done
 
