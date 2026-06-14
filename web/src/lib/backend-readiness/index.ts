@@ -16,10 +16,18 @@ export {
 } from "./import-readiness-preflight-report";
 export { buildGoldSetDecisionIntakeArtifact } from "./gold-set-decision-intake-artifact";
 export { buildFalsePositiveEvaluatorTargetContract } from "./false-positive-evaluator-target-contract";
+export { buildBarcodeScopeFinalizationHandoff } from "./barcode-scope-finalization-handoff";
 export { buildGoldSetEvaluatorReadyGateContract } from "./gold-set-evaluator-ready-gate-contract";
 export { buildGoldSetReviewDecisionContract } from "./gold-set-review-decision-contract";
 export { loadReceiptLineFixtureArtifact } from "./receipt-line-fixture-loader";
 export type {
+  BarcodeScopeEvaluatorPreflightAction,
+  BarcodeScopeFinalizationBucket,
+  BarcodeScopeFinalizationDecisionState,
+  BarcodeScopeFinalizationHandoffArtifactPaths,
+  BarcodeScopeFinalizationHandoffCase,
+  BarcodeScopeFinalizationHandoffReport,
+  BarcodeScopeFinalizationHandoffStatus,
   GoldSetEvaluatorReadyGate,
   GoldSetEvaluatorReadyGateCase,
   GoldSetEvaluatorReadyGateContractArtifactPaths,

@@ -1,4 +1,5 @@
 import type {
+  BarcodeBlockerResolutionReport,
   GoldSetEvaluatorReadinessBucket,
   GoldSetEvaluatorReadinessReport,
   GoldSetReviewQueueId,
@@ -8,6 +9,7 @@ import type {
   GoldSetSourceReviewPacket,
   GoldSetStaticCoverageReport,
   SeedImportDryRunReport,
+  SourceResolutionBarcodeReplacementStatus,
   StaticSourceOfTruthReadinessReport,
 } from "../product-identity";
 import type {
@@ -46,6 +48,10 @@ export type GoldSetDecisionIntakeArtifactStatus =
 export type FalsePositiveEvaluatorTargetContractStatus =
   | "blocked_false_positive_evaluator_target_contract"
   | "invalid_false_positive_evaluator_target_contract";
+
+export type BarcodeScopeFinalizationHandoffStatus =
+  | "blocked_barcode_scope_finalization_handoff"
+  | "invalid_barcode_scope_finalization_handoff";
 
 export type GoldSetEvaluatorReadyGateStatus = "blocked" | "invalid";
 
@@ -99,6 +105,13 @@ export type GoldSetDecisionIntakeArtifactPaths =
 
 export type FalsePositiveEvaluatorTargetContractArtifactPaths =
   GoldSetReviewDecisionContractArtifactPaths;
+
+export interface BarcodeScopeFinalizationHandoffArtifactPaths {
+  sourceResolutionEvidencePath?: string;
+  goldSetPath?: string;
+  fixturePath?: string;
+  mappingContractPath?: string;
+}
 
 export interface ReceiptLineFixtureLoadSuccess {
   status: "loaded";
@@ -812,6 +825,92 @@ export interface FalsePositiveEvaluatorTargetContractReport {
   invalidReasons: string[];
   exitPolicy: {
     expectedCurrentState: "blocked_valid_false_positive_evaluator_target_contract";
+    exitCode: 0 | 1;
+    failureReasons: string[];
+  };
+}
+
+export type BarcodeScopeFinalizationBucket =
+  | "two_store_non_live_candidate"
+  | "partial_one_chain_needs_scope_decision"
+  | "unresolved_placeholder_scope_blocked";
+
+export type BarcodeScopeFinalizationDecisionState = "missing";
+
+export type BarcodeScopeEvaluatorPreflightAction =
+  | "await_human_source_receipt_import_and_false_positive_gates"
+  | "collect_second_chain_evidence_or_explicit_scope_decision"
+  | "keep_out_of_live_proof_until_source_or_scope_decision";
+
+export interface BarcodeScopeFinalizationHandoffCase {
+  caseId: string;
+  canonicalKey: string;
+  placeholderSourceItemCode: string;
+  resolvedSourceItemCode: string | null;
+  replacementStatus: SourceResolutionBarcodeReplacementStatus;
+  sourceEvidenceStatus: BarcodeBlockerResolutionReport["cases"][number]["sourceEvidenceStatus"];
+  crossChainEvidenceStatus: string;
+  staticAliasCandidateStatus: BarcodeBlockerResolutionReport["cases"][number]["staticAliasCandidate"]["status"];
+  scopeBucket: BarcodeScopeFinalizationBucket;
+  finalScopeDecisionState: BarcodeScopeFinalizationDecisionState;
+  evaluatorPreflightAction: BarcodeScopeEvaluatorPreflightAction;
+  gateClearAllowed: false;
+  downstreamCapabilityFlags: {
+    mayClearBarcodeGate: false;
+    mayPromoteEvaluatorReady: false;
+    mayActivateAliases: false;
+    mayRunRuntimeMatcher: false;
+    mayUseDatabase: false;
+    mayRunImport: false;
+    mayRunOcr: false;
+    mayUseApiOrFrontend: false;
+    mayUseRailway: false;
+    mayPromoteLiveProof: false;
+  };
+  nextRequiredEvidence: string[];
+  blockers: string[];
+}
+
+export interface BarcodeScopeFinalizationHandoffReport {
+  artifactKind: "db_independent_barcode_scope_finalization_handoff";
+  artifactVersion: "1.0";
+  status: BarcodeScopeFinalizationHandoffStatus;
+  sourceReports: {
+    barcodeBlockerResolutionStatus: BarcodeBlockerResolutionReport["status"];
+    barcodeBlockerResolutionExpectedState: BarcodeBlockerResolutionReport["exitPolicy"]["expectedCurrentState"];
+    barcodeBlockerResolutionExitCode: 0 | 1;
+    barcodeBlockerResolutionFailureReasonCount: number;
+  };
+  aggregateReadiness: {
+    mayClearBarcodeGate: false;
+    mayPromoteEvaluatorReady: false;
+    mayActivateAliases: false;
+    mayRunRuntimeMatcher: false;
+    mayUseDatabase: false;
+    mayRunImport: false;
+    mayRunOcr: false;
+    mayUseApiOrFrontend: false;
+    mayUseRailway: false;
+    mayPromoteLiveProof: false;
+  };
+  totals: {
+    barcodeCases: number;
+    twoStoreNonLiveCandidates: number;
+    partialOneChainCases: number;
+    unresolvedCases: number;
+    scopedOutCases: number;
+    gateClearableCases: number;
+    aliasActivationReady: number;
+    runtimeMatchReady: number;
+    evaluatorReady: number;
+    liveProofReady: number;
+  };
+  unresolvedCaseIds: string[];
+  cases: BarcodeScopeFinalizationHandoffCase[];
+  blockers: string[];
+  invalidReasons: string[];
+  exitPolicy: {
+    expectedCurrentState: "blocked_valid_barcode_scope_finalization_handoff";
     exitCode: 0 | 1;
     failureReasons: string[];
   };
