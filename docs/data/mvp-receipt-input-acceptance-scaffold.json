@@ -1,0 +1,324 @@
+{
+  "artifact_version": "1.0",
+  "artifact_kind": "db_independent_receipt_input_acceptance_scaffold",
+  "status": "blocked_acceptance_scaffold_no_receipts_accepted",
+  "receipt_collection_contract_ref": "docs/data/mvp-receipt-input-collection-contract.md",
+  "receipt_input_manifest_ref": "docs/data/mvp-receipt-input-intake-manifest.json",
+  "surrogate_artifact_ref": "docs/data/mvp-receipt-test-surrogates.json",
+  "source_resolution_evidence_ref": "docs/data/mvp-source-resolution-evidence.json",
+  "source_resolution_schema_ref": "docs/data/mvp-source-resolution-evidence.schema.json",
+  "source_resolution_evidence_update_allowed": false,
+  "source_resolution_schema_update_allowed": false,
+  "raw_image_locator_persisted": false,
+  "agent_invention_allowed": false,
+  "summary": {
+    "official_receipt_placeholders": 4,
+    "candidate_rows": 4,
+    "proof_chain_candidate_surrogates": 4,
+    "excluded_local_surrogates": 1,
+    "accepted_receipt_inputs": 0,
+    "accepted_real_receipt_inputs": 0,
+    "accepted_manual_demo_inputs": 0,
+    "manual_demo_line_items": 0,
+    "ocr_line_items": 0
+  },
+  "aggregate_readiness": {
+    "may_accept_receipt_evidence": false,
+    "may_use_local_surrogates_as_evidence": false,
+    "may_generate_manual_demo_lines": false,
+    "may_run_ocr": false,
+    "may_use_for_runtime_matching": false,
+    "may_use_for_evaluator": false,
+    "may_promote_live_proof": false,
+    "may_use_api_or_frontend": false,
+    "may_use_database": false,
+    "may_use_railway": false
+  },
+  "candidate_rows": [
+    {
+      "receipt_ref": "receipt_shufersal_demo_01",
+      "chain_key": "shufersal",
+      "store_ref": "store_shufersal_express_ramat_gan_haraa_152",
+      "candidate_surrogate_id": "receipt_surrogate_shufersal_uploaded_20260610_01",
+      "candidate_chain_key": "shufersal",
+      "candidate_scope_status": "test_only_not_evidence_candidate",
+      "acceptance_state": "blocked_not_accepted",
+      "current_input_kind": "missing",
+      "future_allowed_input_kinds": [
+        "real_redacted_receipt",
+        "manual_demo_lines"
+      ],
+      "required_lines_min": 12,
+      "required_lines_max": 20,
+      "canonical_overlap_min": 8,
+      "required_near_miss_pressure": "dairy percent or package-size conflict",
+      "future_real_receipt_input": {
+        "state": "missing",
+        "redaction_review_passed": false,
+        "metadata_stripped": false,
+        "image_storage_allowed": false,
+        "raw_image_locator_present": false,
+        "product_area_readable": null,
+        "accepted_line_count": null
+      },
+      "future_manual_demo_input": {
+        "state": "missing",
+        "user_provided": false,
+        "agent_generated": false,
+        "line_items": []
+      },
+      "future_ocr_input": {
+        "state": "not_run",
+        "provider": null,
+        "line_items": []
+      },
+      "gates": {
+        "privacy_redaction_review_passed": false,
+        "metadata_stripping_review_passed": false,
+        "line_count_passed": false,
+        "canonical_overlap_passed": false,
+        "near_miss_pressure_passed": false,
+        "human_review_passed": false,
+        "source_resolution_update_allowed": false
+      },
+      "readiness": {
+        "ready_for_receipt_evidence": false,
+        "ready_for_matching_demo": false,
+        "ready_for_ocr_benchmark": false,
+        "ready_for_evaluator": false,
+        "ready_for_runtime_matching": false,
+        "ready_for_api_frontend": false,
+        "ready_for_db_import": false,
+        "ready_for_railway": false,
+        "ready_for_live_proof": false
+      },
+      "blocked_next_steps": [
+        "receipt_input_missing",
+        "privacy_redaction_not_verified",
+        "line_count_not_verified",
+        "canonical_overlap_not_verified",
+        "near_miss_pressure_not_verified",
+        "manual_demo_lines_not_user_provided",
+        "source_resolution_update_not_allowed"
+      ]
+    },
+    {
+      "receipt_ref": "receipt_shufersal_demo_02",
+      "chain_key": "shufersal",
+      "store_ref": "store_shufersal_express_ramat_gan_haraa_152",
+      "candidate_surrogate_id": "receipt_surrogate_shufersal_uploaded_20260610_02",
+      "candidate_chain_key": "shufersal",
+      "candidate_scope_status": "test_only_not_evidence_candidate",
+      "acceptance_state": "blocked_not_accepted",
+      "current_input_kind": "missing",
+      "future_allowed_input_kinds": [
+        "real_redacted_receipt",
+        "manual_demo_lines"
+      ],
+      "required_lines_min": 12,
+      "required_lines_max": 20,
+      "canonical_overlap_min": 8,
+      "required_near_miss_pressure": "private-label, variant, or multipack conflict",
+      "future_real_receipt_input": {
+        "state": "missing",
+        "redaction_review_passed": false,
+        "metadata_stripped": false,
+        "image_storage_allowed": false,
+        "raw_image_locator_present": false,
+        "product_area_readable": null,
+        "accepted_line_count": null
+      },
+      "future_manual_demo_input": {
+        "state": "missing",
+        "user_provided": false,
+        "agent_generated": false,
+        "line_items": []
+      },
+      "future_ocr_input": {
+        "state": "not_run",
+        "provider": null,
+        "line_items": []
+      },
+      "gates": {
+        "privacy_redaction_review_passed": false,
+        "metadata_stripping_review_passed": false,
+        "line_count_passed": false,
+        "canonical_overlap_passed": false,
+        "near_miss_pressure_passed": false,
+        "human_review_passed": false,
+        "source_resolution_update_allowed": false
+      },
+      "readiness": {
+        "ready_for_receipt_evidence": false,
+        "ready_for_matching_demo": false,
+        "ready_for_ocr_benchmark": false,
+        "ready_for_evaluator": false,
+        "ready_for_runtime_matching": false,
+        "ready_for_api_frontend": false,
+        "ready_for_db_import": false,
+        "ready_for_railway": false,
+        "ready_for_live_proof": false
+      },
+      "blocked_next_steps": [
+        "receipt_input_missing",
+        "privacy_redaction_not_verified",
+        "line_count_not_verified",
+        "canonical_overlap_not_verified",
+        "near_miss_pressure_not_verified",
+        "manual_demo_lines_not_user_provided",
+        "source_resolution_update_not_allowed"
+      ]
+    },
+    {
+      "receipt_ref": "receipt_rami_levy_demo_01",
+      "chain_key": "rami_levy",
+      "store_ref": "store_rami_levy_ramat_hahayal_dvora_127",
+      "candidate_surrogate_id": "receipt_surrogate_rami_levy_uploaded_20260610_04",
+      "candidate_chain_key": "rami_levy",
+      "candidate_scope_status": "test_only_not_evidence_candidate",
+      "acceptance_state": "blocked_not_accepted",
+      "current_input_kind": "missing",
+      "future_allowed_input_kinds": [
+        "real_redacted_receipt",
+        "manual_demo_lines"
+      ],
+      "required_lines_min": 12,
+      "required_lines_max": 20,
+      "canonical_overlap_min": 8,
+      "required_near_miss_pressure": "dairy percent or package-size conflict",
+      "future_real_receipt_input": {
+        "state": "missing",
+        "redaction_review_passed": false,
+        "metadata_stripped": false,
+        "image_storage_allowed": false,
+        "raw_image_locator_present": false,
+        "product_area_readable": null,
+        "accepted_line_count": null
+      },
+      "future_manual_demo_input": {
+        "state": "missing",
+        "user_provided": false,
+        "agent_generated": false,
+        "line_items": []
+      },
+      "future_ocr_input": {
+        "state": "not_run",
+        "provider": null,
+        "line_items": []
+      },
+      "gates": {
+        "privacy_redaction_review_passed": false,
+        "metadata_stripping_review_passed": false,
+        "line_count_passed": false,
+        "canonical_overlap_passed": false,
+        "near_miss_pressure_passed": false,
+        "human_review_passed": false,
+        "source_resolution_update_allowed": false
+      },
+      "readiness": {
+        "ready_for_receipt_evidence": false,
+        "ready_for_matching_demo": false,
+        "ready_for_ocr_benchmark": false,
+        "ready_for_evaluator": false,
+        "ready_for_runtime_matching": false,
+        "ready_for_api_frontend": false,
+        "ready_for_db_import": false,
+        "ready_for_railway": false,
+        "ready_for_live_proof": false
+      },
+      "blocked_next_steps": [
+        "receipt_input_missing",
+        "privacy_redaction_not_verified",
+        "line_count_not_verified",
+        "canonical_overlap_not_verified",
+        "near_miss_pressure_not_verified",
+        "manual_demo_lines_not_user_provided",
+        "source_resolution_update_not_allowed"
+      ]
+    },
+    {
+      "receipt_ref": "receipt_rami_levy_demo_02",
+      "chain_key": "rami_levy",
+      "store_ref": "store_rami_levy_ramat_hahayal_dvora_127",
+      "candidate_surrogate_id": "receipt_surrogate_rami_levy_uploaded_20260610_05",
+      "candidate_chain_key": "rami_levy",
+      "candidate_scope_status": "test_only_not_evidence_candidate",
+      "acceptance_state": "blocked_not_accepted",
+      "current_input_kind": "missing",
+      "future_allowed_input_kinds": [
+        "real_redacted_receipt",
+        "manual_demo_lines"
+      ],
+      "required_lines_min": 12,
+      "required_lines_max": 20,
+      "canonical_overlap_min": 8,
+      "required_near_miss_pressure": "private-label, weighted/internal, or multipack conflict",
+      "future_real_receipt_input": {
+        "state": "missing",
+        "redaction_review_passed": false,
+        "metadata_stripped": false,
+        "image_storage_allowed": false,
+        "raw_image_locator_present": false,
+        "product_area_readable": null,
+        "accepted_line_count": null
+      },
+      "future_manual_demo_input": {
+        "state": "missing",
+        "user_provided": false,
+        "agent_generated": false,
+        "line_items": []
+      },
+      "future_ocr_input": {
+        "state": "not_run",
+        "provider": null,
+        "line_items": []
+      },
+      "gates": {
+        "privacy_redaction_review_passed": false,
+        "metadata_stripping_review_passed": false,
+        "line_count_passed": false,
+        "canonical_overlap_passed": false,
+        "near_miss_pressure_passed": false,
+        "human_review_passed": false,
+        "source_resolution_update_allowed": false
+      },
+      "readiness": {
+        "ready_for_receipt_evidence": false,
+        "ready_for_matching_demo": false,
+        "ready_for_ocr_benchmark": false,
+        "ready_for_evaluator": false,
+        "ready_for_runtime_matching": false,
+        "ready_for_api_frontend": false,
+        "ready_for_db_import": false,
+        "ready_for_railway": false,
+        "ready_for_live_proof": false
+      },
+      "blocked_next_steps": [
+        "receipt_input_missing",
+        "privacy_redaction_not_verified",
+        "line_count_not_verified",
+        "canonical_overlap_not_verified",
+        "near_miss_pressure_not_verified",
+        "manual_demo_lines_not_user_provided",
+        "source_resolution_update_not_allowed"
+      ]
+    }
+  ],
+  "excluded_local_surrogates": [
+    {
+      "surrogate_id": "receipt_surrogate_unknown_uploaded_20260610_03",
+      "chain_key": "unknown_other",
+      "exclusion_reason": "outside_selected_2_chain_proof_scope",
+      "may_use_for_official_receipt_input": false
+    }
+  ],
+  "blocked_next_steps": [
+    "collect_real_redacted_receipt_or_user_provided_manual_demo_lines",
+    "review_privacy_redaction_and_metadata_stripping",
+    "verify_12_to_20_lines_per_receipt",
+    "verify_at_least_8_canonical_overlaps_per_receipt",
+    "verify_required_near_miss_pressure_per_receipt",
+    "record_accepted_inputs_in_a_future_source_resolution_evidence_slice",
+    "keep_ocr_runtime_evaluator_api_db_railway_blocked_until_evidence_promotes"
+  ]
+}

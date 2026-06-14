@@ -1,0 +1,490 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "mvp-receipt-input-acceptance-scaffold.schema.json",
+  "title": "MVP Receipt Input Acceptance Scaffold",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "artifact_version",
+    "artifact_kind",
+    "status",
+    "receipt_collection_contract_ref",
+    "receipt_input_manifest_ref",
+    "surrogate_artifact_ref",
+    "source_resolution_evidence_ref",
+    "source_resolution_schema_ref",
+    "source_resolution_evidence_update_allowed",
+    "source_resolution_schema_update_allowed",
+    "raw_image_locator_persisted",
+    "agent_invention_allowed",
+    "summary",
+    "aggregate_readiness",
+    "candidate_rows",
+    "excluded_local_surrogates",
+    "blocked_next_steps"
+  ],
+  "properties": {
+    "artifact_version": {
+      "const": "1.0"
+    },
+    "artifact_kind": {
+      "const": "db_independent_receipt_input_acceptance_scaffold"
+    },
+    "status": {
+      "const": "blocked_acceptance_scaffold_no_receipts_accepted"
+    },
+    "receipt_collection_contract_ref": {
+      "const": "docs/data/mvp-receipt-input-collection-contract.md"
+    },
+    "receipt_input_manifest_ref": {
+      "const": "docs/data/mvp-receipt-input-intake-manifest.json"
+    },
+    "surrogate_artifact_ref": {
+      "const": "docs/data/mvp-receipt-test-surrogates.json"
+    },
+    "source_resolution_evidence_ref": {
+      "const": "docs/data/mvp-source-resolution-evidence.json"
+    },
+    "source_resolution_schema_ref": {
+      "const": "docs/data/mvp-source-resolution-evidence.schema.json"
+    },
+    "source_resolution_evidence_update_allowed": {
+      "const": false
+    },
+    "source_resolution_schema_update_allowed": {
+      "const": false
+    },
+    "raw_image_locator_persisted": {
+      "const": false
+    },
+    "agent_invention_allowed": {
+      "const": false
+    },
+    "summary": {
+      "$ref": "#/$defs/summary"
+    },
+    "aggregate_readiness": {
+      "$ref": "#/$defs/aggregate_readiness"
+    },
+    "candidate_rows": {
+      "type": "array",
+      "minItems": 4,
+      "maxItems": 4,
+      "items": {
+        "$ref": "#/$defs/candidate_row"
+      }
+    },
+    "excluded_local_surrogates": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 1,
+      "items": {
+        "$ref": "#/$defs/excluded_surrogate"
+      }
+    },
+    "blocked_next_steps": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1
+    }
+  },
+  "$defs": {
+    "summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "official_receipt_placeholders",
+        "candidate_rows",
+        "proof_chain_candidate_surrogates",
+        "excluded_local_surrogates",
+        "accepted_receipt_inputs",
+        "accepted_real_receipt_inputs",
+        "accepted_manual_demo_inputs",
+        "manual_demo_line_items",
+        "ocr_line_items"
+      ],
+      "properties": {
+        "official_receipt_placeholders": {
+          "const": 4
+        },
+        "candidate_rows": {
+          "const": 4
+        },
+        "proof_chain_candidate_surrogates": {
+          "const": 4
+        },
+        "excluded_local_surrogates": {
+          "const": 1
+        },
+        "accepted_receipt_inputs": {
+          "const": 0
+        },
+        "accepted_real_receipt_inputs": {
+          "const": 0
+        },
+        "accepted_manual_demo_inputs": {
+          "const": 0
+        },
+        "manual_demo_line_items": {
+          "const": 0
+        },
+        "ocr_line_items": {
+          "const": 0
+        }
+      }
+    },
+    "aggregate_readiness": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "may_accept_receipt_evidence",
+        "may_use_local_surrogates_as_evidence",
+        "may_generate_manual_demo_lines",
+        "may_run_ocr",
+        "may_use_for_runtime_matching",
+        "may_use_for_evaluator",
+        "may_promote_live_proof",
+        "may_use_api_or_frontend",
+        "may_use_database",
+        "may_use_railway"
+      ],
+      "properties": {
+        "may_accept_receipt_evidence": {
+          "const": false
+        },
+        "may_use_local_surrogates_as_evidence": {
+          "const": false
+        },
+        "may_generate_manual_demo_lines": {
+          "const": false
+        },
+        "may_run_ocr": {
+          "const": false
+        },
+        "may_use_for_runtime_matching": {
+          "const": false
+        },
+        "may_use_for_evaluator": {
+          "const": false
+        },
+        "may_promote_live_proof": {
+          "const": false
+        },
+        "may_use_api_or_frontend": {
+          "const": false
+        },
+        "may_use_database": {
+          "const": false
+        },
+        "may_use_railway": {
+          "const": false
+        }
+      }
+    },
+    "candidate_row": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "receipt_ref",
+        "chain_key",
+        "store_ref",
+        "candidate_surrogate_id",
+        "candidate_chain_key",
+        "candidate_scope_status",
+        "acceptance_state",
+        "current_input_kind",
+        "future_allowed_input_kinds",
+        "required_lines_min",
+        "required_lines_max",
+        "canonical_overlap_min",
+        "required_near_miss_pressure",
+        "future_real_receipt_input",
+        "future_manual_demo_input",
+        "future_ocr_input",
+        "gates",
+        "readiness",
+        "blocked_next_steps"
+      ],
+      "properties": {
+        "receipt_ref": {
+          "enum": [
+            "receipt_shufersal_demo_01",
+            "receipt_shufersal_demo_02",
+            "receipt_rami_levy_demo_01",
+            "receipt_rami_levy_demo_02"
+          ]
+        },
+        "chain_key": {
+          "enum": [
+            "shufersal",
+            "rami_levy"
+          ]
+        },
+        "store_ref": {
+          "enum": [
+            "store_shufersal_express_ramat_gan_haraa_152",
+            "store_rami_levy_ramat_hahayal_dvora_127"
+          ]
+        },
+        "candidate_surrogate_id": {
+          "enum": [
+            "receipt_surrogate_shufersal_uploaded_20260610_01",
+            "receipt_surrogate_shufersal_uploaded_20260610_02",
+            "receipt_surrogate_rami_levy_uploaded_20260610_04",
+            "receipt_surrogate_rami_levy_uploaded_20260610_05"
+          ]
+        },
+        "candidate_chain_key": {
+          "enum": [
+            "shufersal",
+            "rami_levy"
+          ]
+        },
+        "candidate_scope_status": {
+          "const": "test_only_not_evidence_candidate"
+        },
+        "acceptance_state": {
+          "const": "blocked_not_accepted"
+        },
+        "current_input_kind": {
+          "const": "missing"
+        },
+        "future_allowed_input_kinds": {
+          "type": "array",
+          "prefixItems": [
+            {
+              "const": "real_redacted_receipt"
+            },
+            {
+              "const": "manual_demo_lines"
+            }
+          ],
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "required_lines_min": {
+          "const": 12
+        },
+        "required_lines_max": {
+          "const": 20
+        },
+        "canonical_overlap_min": {
+          "const": 8
+        },
+        "required_near_miss_pressure": {
+          "type": "string"
+        },
+        "future_real_receipt_input": {
+          "$ref": "#/$defs/future_real_receipt_input"
+        },
+        "future_manual_demo_input": {
+          "$ref": "#/$defs/future_manual_demo_input"
+        },
+        "future_ocr_input": {
+          "$ref": "#/$defs/future_ocr_input"
+        },
+        "gates": {
+          "$ref": "#/$defs/gates"
+        },
+        "readiness": {
+          "$ref": "#/$defs/readiness"
+        },
+        "blocked_next_steps": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1
+        }
+      }
+    },
+    "future_real_receipt_input": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "state",
+        "redaction_review_passed",
+        "metadata_stripped",
+        "image_storage_allowed",
+        "raw_image_locator_present",
+        "product_area_readable",
+        "accepted_line_count"
+      ],
+      "properties": {
+        "state": {
+          "const": "missing"
+        },
+        "redaction_review_passed": {
+          "const": false
+        },
+        "metadata_stripped": {
+          "const": false
+        },
+        "image_storage_allowed": {
+          "const": false
+        },
+        "raw_image_locator_present": {
+          "const": false
+        },
+        "product_area_readable": {
+          "type": "null"
+        },
+        "accepted_line_count": {
+          "type": "null"
+        }
+      }
+    },
+    "future_manual_demo_input": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "state",
+        "user_provided",
+        "agent_generated",
+        "line_items"
+      ],
+      "properties": {
+        "state": {
+          "const": "missing"
+        },
+        "user_provided": {
+          "const": false
+        },
+        "agent_generated": {
+          "const": false
+        },
+        "line_items": {
+          "type": "array",
+          "maxItems": 0
+        }
+      }
+    },
+    "future_ocr_input": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "state",
+        "provider",
+        "line_items"
+      ],
+      "properties": {
+        "state": {
+          "const": "not_run"
+        },
+        "provider": {
+          "type": "null"
+        },
+        "line_items": {
+          "type": "array",
+          "maxItems": 0
+        }
+      }
+    },
+    "gates": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "privacy_redaction_review_passed",
+        "metadata_stripping_review_passed",
+        "line_count_passed",
+        "canonical_overlap_passed",
+        "near_miss_pressure_passed",
+        "human_review_passed",
+        "source_resolution_update_allowed"
+      ],
+      "properties": {
+        "privacy_redaction_review_passed": {
+          "const": false
+        },
+        "metadata_stripping_review_passed": {
+          "const": false
+        },
+        "line_count_passed": {
+          "const": false
+        },
+        "canonical_overlap_passed": {
+          "const": false
+        },
+        "near_miss_pressure_passed": {
+          "const": false
+        },
+        "human_review_passed": {
+          "const": false
+        },
+        "source_resolution_update_allowed": {
+          "const": false
+        }
+      }
+    },
+    "readiness": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "ready_for_receipt_evidence",
+        "ready_for_matching_demo",
+        "ready_for_ocr_benchmark",
+        "ready_for_evaluator",
+        "ready_for_runtime_matching",
+        "ready_for_api_frontend",
+        "ready_for_db_import",
+        "ready_for_railway",
+        "ready_for_live_proof"
+      ],
+      "properties": {
+        "ready_for_receipt_evidence": {
+          "const": false
+        },
+        "ready_for_matching_demo": {
+          "const": false
+        },
+        "ready_for_ocr_benchmark": {
+          "const": false
+        },
+        "ready_for_evaluator": {
+          "const": false
+        },
+        "ready_for_runtime_matching": {
+          "const": false
+        },
+        "ready_for_api_frontend": {
+          "const": false
+        },
+        "ready_for_db_import": {
+          "const": false
+        },
+        "ready_for_railway": {
+          "const": false
+        },
+        "ready_for_live_proof": {
+          "const": false
+        }
+      }
+    },
+    "excluded_surrogate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "surrogate_id",
+        "chain_key",
+        "exclusion_reason",
+        "may_use_for_official_receipt_input"
+      ],
+      "properties": {
+        "surrogate_id": {
+          "const": "receipt_surrogate_unknown_uploaded_20260610_03"
+        },
+        "chain_key": {
+          "const": "unknown_other"
+        },
+        "exclusion_reason": {
+          "const": "outside_selected_2_chain_proof_scope"
+        },
+        "may_use_for_official_receipt_input": {
+          "const": false
+        }
+      }
+    }
+  }
+}

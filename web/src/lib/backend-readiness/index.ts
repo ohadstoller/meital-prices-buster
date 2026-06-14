@@ -11,6 +11,12 @@ export {
   buildReceiptInputGapHandoffReportFromContract,
 } from "./receipt-input-gap-handoff";
 export {
+  buildReceiptInputAcceptanceScaffoldReport,
+  buildReceiptInputAcceptanceScaffoldReportFromArtifacts,
+  loadReceiptInputAcceptanceScaffold,
+  receiptInputAcceptanceScaffoldPath,
+} from "./receipt-input-acceptance-scaffold";
+export {
   buildImportReadinessPreflightReport,
   buildImportReadinessPreflightReportFromDryRun,
 } from "./import-readiness-preflight-report";
@@ -80,6 +86,17 @@ export type {
   ImportReadinessPreflightReport,
   ImportReadinessPreflightStatus,
   OfficialReceiptInputsComponentSummary,
+  ReceiptInputAcceptanceFutureManualDemoInput,
+  ReceiptInputAcceptanceFutureOcrInput,
+  ReceiptInputAcceptanceFutureRealReceiptInput,
+  ReceiptInputAcceptanceScaffoldArtifact,
+  ReceiptInputAcceptanceScaffoldArtifactPaths,
+  ReceiptInputAcceptanceScaffoldCandidateRow,
+  ReceiptInputAcceptanceScaffoldExcludedSurrogate,
+  ReceiptInputAcceptanceScaffoldGates,
+  ReceiptInputAcceptanceScaffoldReadiness,
+  ReceiptInputAcceptanceScaffoldReport,
+  ReceiptInputAcceptanceScaffoldStatus,
   ReceiptInputContractArtifactPaths,
   ReceiptInputContractReadinessReport,
   ReceiptInputContractReadinessStatus,

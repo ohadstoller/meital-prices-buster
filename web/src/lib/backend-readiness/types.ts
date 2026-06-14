@@ -29,6 +29,10 @@ export type ReceiptInputGapHandoffStatus =
   | "blocked_receipt_input_gap_handoff"
   | "invalid_receipt_input_gap_handoff";
 
+export type ReceiptInputAcceptanceScaffoldStatus =
+  | "blocked_receipt_input_acceptance_scaffold"
+  | "invalid_receipt_input_acceptance_scaffold";
+
 export type ImportReadinessPreflightStatus =
   | "blocked_valid_import_readiness_preflight"
   | "invalid_import_readiness_preflight";
@@ -90,6 +94,11 @@ export interface ReceiptInputContractArtifactPaths
 }
 
 export type ReceiptInputGapHandoffArtifactPaths = ReceiptInputContractArtifactPaths;
+
+export interface ReceiptInputAcceptanceScaffoldArtifactPaths
+  extends ReceiptInputContractArtifactPaths {
+  acceptanceScaffoldPath?: string;
+}
 
 export interface StaticBackendMvpReadinessArtifactPaths
   extends ReceiptLineFixtureArtifactsPaths {
@@ -471,6 +480,187 @@ export interface ReceiptInputGapHandoffReport {
   invalidReasons: string[];
   exitPolicy: {
     expectedCurrentState: "blocked_valid_receipt_input_gap_handoff";
+    exitCode: 0 | 1;
+    failureReasons: string[];
+  };
+}
+
+export interface ReceiptInputAcceptanceFutureRealReceiptInput {
+  state: "missing";
+  redaction_review_passed: false;
+  metadata_stripped: false;
+  image_storage_allowed: false;
+  raw_image_locator_present: false;
+  product_area_readable: null;
+  accepted_line_count: null;
+}
+
+export interface ReceiptInputAcceptanceFutureManualDemoInput {
+  state: "missing";
+  user_provided: false;
+  agent_generated: false;
+  line_items: [];
+}
+
+export interface ReceiptInputAcceptanceFutureOcrInput {
+  state: "not_run";
+  provider: null;
+  line_items: [];
+}
+
+export interface ReceiptInputAcceptanceScaffoldGates {
+  privacy_redaction_review_passed: false;
+  metadata_stripping_review_passed: false;
+  line_count_passed: false;
+  canonical_overlap_passed: false;
+  near_miss_pressure_passed: false;
+  human_review_passed: false;
+  source_resolution_update_allowed: false;
+}
+
+export interface ReceiptInputAcceptanceScaffoldReadiness {
+  ready_for_receipt_evidence: false;
+  ready_for_matching_demo: false;
+  ready_for_ocr_benchmark: false;
+  ready_for_evaluator: false;
+  ready_for_runtime_matching: false;
+  ready_for_api_frontend: false;
+  ready_for_db_import: false;
+  ready_for_railway: false;
+  ready_for_live_proof: false;
+}
+
+export interface ReceiptInputAcceptanceScaffoldCandidateRow {
+  receipt_ref: string;
+  chain_key: string;
+  store_ref: string;
+  candidate_surrogate_id: string;
+  candidate_chain_key: string;
+  candidate_scope_status: "test_only_not_evidence_candidate" | string;
+  acceptance_state: "blocked_not_accepted" | string;
+  current_input_kind: "missing" | string;
+  future_allowed_input_kinds: string[];
+  required_lines_min: number;
+  required_lines_max: number;
+  canonical_overlap_min: number;
+  required_near_miss_pressure: string;
+  future_real_receipt_input: ReceiptInputAcceptanceFutureRealReceiptInput;
+  future_manual_demo_input: ReceiptInputAcceptanceFutureManualDemoInput;
+  future_ocr_input: ReceiptInputAcceptanceFutureOcrInput;
+  gates: ReceiptInputAcceptanceScaffoldGates;
+  readiness: ReceiptInputAcceptanceScaffoldReadiness;
+  blocked_next_steps: string[];
+}
+
+export interface ReceiptInputAcceptanceScaffoldExcludedSurrogate {
+  surrogate_id: string;
+  chain_key: string;
+  exclusion_reason: string;
+  may_use_for_official_receipt_input: false;
+}
+
+export interface ReceiptInputAcceptanceScaffoldArtifact {
+  artifact_version: "1.0";
+  artifact_kind: "db_independent_receipt_input_acceptance_scaffold";
+  status: "blocked_acceptance_scaffold_no_receipts_accepted";
+  receipt_collection_contract_ref: "docs/data/mvp-receipt-input-collection-contract.md";
+  receipt_input_manifest_ref: "docs/data/mvp-receipt-input-intake-manifest.json";
+  surrogate_artifact_ref: "docs/data/mvp-receipt-test-surrogates.json";
+  source_resolution_evidence_ref: "docs/data/mvp-source-resolution-evidence.json";
+  source_resolution_schema_ref: "docs/data/mvp-source-resolution-evidence.schema.json";
+  source_resolution_evidence_update_allowed: false;
+  source_resolution_schema_update_allowed: false;
+  raw_image_locator_persisted: false;
+  agent_invention_allowed: false;
+  summary: {
+    official_receipt_placeholders: number;
+    candidate_rows: number;
+    proof_chain_candidate_surrogates: number;
+    excluded_local_surrogates: number;
+    accepted_receipt_inputs: number;
+    accepted_real_receipt_inputs: number;
+    accepted_manual_demo_inputs: number;
+    manual_demo_line_items: number;
+    ocr_line_items: number;
+  };
+  aggregate_readiness: {
+    may_accept_receipt_evidence: false;
+    may_use_local_surrogates_as_evidence: false;
+    may_generate_manual_demo_lines: false;
+    may_run_ocr: false;
+    may_use_for_runtime_matching: false;
+    may_use_for_evaluator: false;
+    may_promote_live_proof: false;
+    may_use_api_or_frontend: false;
+    may_use_database: false;
+    may_use_railway: false;
+  };
+  candidate_rows: ReceiptInputAcceptanceScaffoldCandidateRow[];
+  excluded_local_surrogates: ReceiptInputAcceptanceScaffoldExcludedSurrogate[];
+  blocked_next_steps: string[];
+}
+
+export interface ReceiptInputAcceptanceScaffoldReport {
+  artifactKind: "db_independent_receipt_input_acceptance_scaffold_report";
+  artifactVersion: "1.0";
+  status: ReceiptInputAcceptanceScaffoldStatus;
+  sourceReports: {
+    receiptInputContractStatus: ReceiptInputContractReadinessReport["status"];
+    receiptInputContractExitCode: 0 | 1;
+    receiptInputGapHandoffStatus: ReceiptInputGapHandoffReport["status"];
+    receiptInputGapHandoffExitCode: 0 | 1;
+    surrogateArtifactStatus: string;
+    sourceResolutionReceiptInputCount: number;
+    sourceResolutionMissingReceiptInputCount: number;
+  };
+  aggregateReadiness: {
+    mayAcceptReceiptEvidence: false;
+    mayUseLocalSurrogatesAsEvidence: false;
+    mayGenerateManualDemoLines: false;
+    mayRunOcr: false;
+    mayUseForRuntimeMatching: false;
+    mayUseForEvaluator: false;
+    mayPromoteLiveProof: false;
+    mayUseApiOrFrontend: false;
+    mayUseDatabase: false;
+    mayUseRailway: false;
+  };
+  totals: {
+    officialReceiptPlaceholders: number;
+    candidateRows: number;
+    proofChainCandidateSurrogates: number;
+    excludedLocalSurrogates: number;
+    acceptedReceiptInputs: number;
+    acceptedRealReceiptInputs: number;
+    acceptedManualDemoInputs: number;
+    manualDemoLineItems: number;
+    ocrLineItems: number;
+    localSurrogateReceipts: number;
+    localSurrogatesAcceptedAsEvidence: number;
+    sourceResolutionReceiptInputs: number;
+    sourceResolutionMissingReceiptInputs: number;
+  };
+  candidateRows: ReceiptInputAcceptanceScaffoldCandidateRow[];
+  excludedLocalSurrogates: ReceiptInputAcceptanceScaffoldExcludedSurrogate[];
+  sourceResolutionUpdateGate: {
+    evidenceUpdateAllowed: false;
+    schemaUpdateAllowed: false;
+    currentReceiptInputsMissing: boolean;
+    schemaAcceptsOnlyMissingInputs: boolean;
+  };
+  surrogateBoundary: {
+    localSurrogateReceipts: number;
+    proofChainCandidateSurrogates: number;
+    excludedLocalSurrogates: number;
+    acceptedAsEvidence: 0;
+    matchingDemoEligible: 0;
+    ocrBenchmarkEligible: 0;
+    mayUseForOfficialReceiptInput: false;
+  };
+  blockers: string[];
+  invalidReasons: string[];
+  exitPolicy: {
+    expectedCurrentState: "blocked_valid_receipt_input_acceptance_scaffold";
     exitCode: 0 | 1;
     failureReasons: string[];
   };
