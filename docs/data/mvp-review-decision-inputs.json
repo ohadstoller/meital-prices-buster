@@ -1,0 +1,3572 @@
+{
+  "artifact_version": "1.0",
+  "artifact_kind": "db_independent_review_decision_inputs",
+  "status": "pending_review_decision_inputs_empty",
+  "source_contract_ref": "docs/data/mvp-review-decision-input-contract.md",
+  "source_contract_command": "pnpm --dir web exec tsx scripts/backend-readiness/review-decision-input-contract-report.ts",
+  "readiness": {
+    "ready_for_gold_label_approval": false,
+    "ready_for_source_review_acceptance": false,
+    "ready_for_evaluator": false,
+    "ready_for_alias_activation": false,
+    "ready_for_runtime_matching": false,
+    "ready_for_db_import": false,
+    "ready_for_ocr": false,
+    "ready_for_api_frontend": false,
+    "ready_for_railway": false,
+    "ready_for_live_proof": false
+  },
+  "summary": {
+    "case_count": 52,
+    "pending_human_gold_label_inputs": 52,
+    "recorded_human_gold_label_inputs": 0,
+    "accepted_human_gold_label_inputs": 0,
+    "rejected_human_gold_label_inputs": 0,
+    "pending_source_review_inputs": 52,
+    "recorded_source_review_inputs": 0,
+    "accepted_source_review_inputs": 0,
+    "rejected_source_review_inputs": 0,
+    "promotion_allowed": 0
+  },
+  "review_queues": [
+    {
+      "queue_id": "static_evidence_reviewable",
+      "item_count": 13,
+      "pending_human_gold_label_inputs": 13,
+      "pending_source_review_inputs": 13,
+      "recorded_human_gold_label_inputs": 0,
+      "recorded_source_review_inputs": 0
+    },
+    {
+      "queue_id": "source_evidence_missing",
+      "item_count": 22,
+      "pending_human_gold_label_inputs": 22,
+      "pending_source_review_inputs": 22,
+      "recorded_human_gold_label_inputs": 0,
+      "recorded_source_review_inputs": 0
+    },
+    {
+      "queue_id": "barcode_live_proof_blocked",
+      "item_count": 3,
+      "pending_human_gold_label_inputs": 3,
+      "pending_source_review_inputs": 3,
+      "recorded_human_gold_label_inputs": 0,
+      "recorded_source_review_inputs": 0
+    },
+    {
+      "queue_id": "negative_safety",
+      "item_count": 12,
+      "pending_human_gold_label_inputs": 12,
+      "pending_source_review_inputs": 12,
+      "recorded_human_gold_label_inputs": 0,
+      "recorded_source_review_inputs": 0
+    },
+    {
+      "queue_id": "ambiguous_manual_review",
+      "item_count": 2,
+      "pending_human_gold_label_inputs": 2,
+      "pending_source_review_inputs": 2,
+      "recorded_human_gold_label_inputs": 0,
+      "recorded_source_review_inputs": 0
+    },
+    {
+      "queue_id": "invalid_contracts",
+      "item_count": 0,
+      "pending_human_gold_label_inputs": 0,
+      "pending_source_review_inputs": 0,
+      "recorded_human_gold_label_inputs": 0,
+      "recorded_source_review_inputs": 0
+    }
+  ],
+  "rows": [
+    {
+      "case_id": "GC-P01",
+      "case_type": "positive_alias",
+      "expected_canonical_key": "cp_tnuva_milk_3pct_1l",
+      "review_queue": "static_evidence_reviewable",
+      "evaluator_bucket": "static_evidence_reviewable_not_evaluator_ready",
+      "source_evidence_status": "static_source_evidence_present",
+      "barcode_alias_status": "inactive_barcode_alias_not_required",
+      "human_gold_label_input": {
+        "state": "pending",
+        "current_outcome": null,
+        "allowed_future_outcomes": [
+          "approve_gold_label_after_review",
+          "reject_gold_label",
+          "keep_review_required"
+        ],
+        "reviewer_id": null,
+        "reviewed_at": null,
+        "evidence_refs": [],
+        "notes": null
+      },
+      "source_review_input": {
+        "state": "pending",
+        "current_outcome": null,
+        "allowed_future_outcomes": [
+          "confirm_static_source_evidence_only",
+          "request_more_source_evidence"
+        ],
+        "disallowed_outcomes": [
+          "approve_gold_label",
+          "auto_accept_match",
+          "activate_alias",
+          "run_runtime_match",
+          "seed_database",
+          "promote_live_proof"
+        ],
+        "reviewer_id": null,
+        "reviewed_at": null,
+        "evidence_refs": [],
+        "notes": null
+      },
+      "promotion_flags": {
+        "gold_label_approved": false,
+        "source_review_accepted": false,
+        "evaluator_ready": false,
+        "alias_activation_allowed": false,
+        "auto_accept_allowed": false,
+        "runtime_match_allowed": false,
+        "live_proof_allowed": false
+      },
+      "blocked_next_steps": [
+        "human_gold_label_input_pending",
+        "source_review_input_pending",
+        "review_decision_input_artifact_records_no_current_decisions",
+        "human_gold_label_input_pending",
+        "source_review_input_pending",
+        "review_decision_input_contract_records_no_current_decisions",
+        "human_gold_label_decision_missing",
+        "source_review_decision_missing",
+        "decision_intake_artifact_records_no_current_decisions",
+        "human_gold_label_review_recorded",
+        "source_review_decisions_recorded",
+        "receipt_inputs_accepted_for_matching_demo",
+        "import_readiness_policy_approved",
+        "false_positive_evaluator_target_defined",
+        "static_coverage_only_not_runtime_ready"
+      ]
+    },
+    {
+      "case_id": "GC-P02",
+      "case_type": "positive_alias",
+      "expected_canonical_key": "cp_tnuva_milk_3pct_1l",
+      "review_queue": "static_evidence_reviewable",
+      "evaluator_bucket": "static_evidence_reviewable_not_evaluator_ready",
+      "source_evidence_status": "static_source_evidence_present",
+      "barcode_alias_status": "inactive_barcode_alias_not_required",
+      "human_gold_label_input": {
+        "state": "pending",
+        "current_outcome": null,
+        "allowed_future_outcomes": [
+          "approve_gold_label_after_review",
+          "reject_gold_label",
+          "keep_review_required"
+        ],
+        "reviewer_id": null,
+        "reviewed_at": null,
+        "evidence_refs": [],
+        "notes": null
+      },
+      "source_review_input": {
+        "state": "pending",
+        "current_outcome": null,
+        "allowed_future_outcomes": [
+          "confirm_static_source_evidence_only",
+          "request_more_source_evidence"
+        ],
+        "disallowed_outcomes": [
+          "approve_gold_label",
+          "auto_accept_match",
+          "activate_alias",
+          "run_runtime_match",
+          "seed_database",
+          "promote_live_proof"
+        ],
+        "reviewer_id": null,
+        "reviewed_at": null,
+        "evidence_refs": [],
+        "notes": null
+      },
+      "promotion_flags": {
+        "gold_label_approved": false,
+        "source_review_accepted": false,
+        "evaluator_ready": false,
+        "alias_activation_allowed": false,
+        "auto_accept_allowed": false,
+        "runtime_match_allowed": false,
+        "live_proof_allowed": false
+      },
+      "blocked_next_steps": [
+        "human_gold_label_input_pending",
+        "source_review_input_pending",
+        "review_decision_input_artifact_records_no_current_decisions",
+        "human_gold_label_input_pending",
+        "source_review_input_pending",
+        "review_decision_input_contract_records_no_current_decisions",
+        "human_gold_label_decision_missing",
+        "source_review_decision_missing",
+        "decision_intake_artifact_records_no_current_decisions",
+        "human_gold_label_review_recorded",
+        "source_review_decisions_recorded",
+        "receipt_inputs_accepted_for_matching_demo",
+        "import_readiness_policy_approved",
+        "false_positive_evaluator_target_defined",
+        "static_coverage_only_not_runtime_ready"
+      ]
+    },
+    {
+      "case_id": "GC-P03",
+      "case_type": "positive_alias",
+      "expected_canonical_key": "cp_tara_milk_3pct_1l",
+      "review_queue": "source_evidence_missing",
+      "evaluator_bucket": "source_evidence_missing",
+      "source_evidence_status": "static_source_evidence_missing",
+      "barcode_alias_status": "inactive_barcode_alias_not_required",
+      "human_gold_label_input": {
+        "state": "pending",
+        "current_outcome": null,
+        "allowed_future_outcomes": [
+          "approve_gold_label_after_review",
+          "reject_gold_label",
+          "keep_review_required"
+        ],
+        "reviewer_id": null,
+        "reviewed_at": null,
+        "evidence_refs": [],
+        "notes": null
+      },
+      "source_review_input": {
+        "state": "pending",
+        "current_outcome": null,
+        "allowed_future_outcomes": [
+          "request_more_source_evidence",
+          "keep_missing_source_blocker"
+        ],
+        "disallowed_outcomes": [
+          "approve_gold_label",
+          "auto_accept_match",
+          "activate_alias",
+          "run_runtime_match",
+          "seed_database",
+          "promote_live_proof"
+        ],
+        "reviewer_id": null,
+        "reviewed_at": null,
+        "evidence_refs": [],
+        "notes": null
+      },
+      "promotion_flags": {
+        "gold_label_approved": false,
+        "source_review_accepted": false,
+        "evaluator_ready": false,
+        "alias_activation_allowed": false,
+        "auto_accept_allowed": false,
+        "runtime_match_allowed": false,
+        "live_proof_allowed": false
+      },
+      "blocked_next_steps": [
+        "human_gold_label_input_pending",
+        "source_review_input_pending",
+        "review_decision_input_artifact_records_no_current_decisions",
+        "human_gold_label_input_pending",
+        "source_review_input_pending",
+        "review_decision_input_contract_records_no_current_decisions",
+        "human_gold_label_decision_missing",
+        "source_review_decision_missing",
+        "decision_intake_artifact_records_no_current_decisions",
+        "human_gold_label_review_recorded",
+        "source_review_decisions_recorded",
+        "static_source_evidence_complete_or_scoped",
+        "false_positive_evaluator_target_defined",
+        "static_canonical_missing:cp_tara_milk_3pct_1l"
+      ]
+    },
+    {
+      "case_id": "GC-P04",
+      "case_type": "positive_alias",
+      "expected_canonical_key": "cp_tara_milk_3pct_1l",
+      "review_queue": "source_evidence_missing",
+      "evaluator_bucket": "source_evidence_missing",
+      "source_evidence_status": "static_source_evidence_missing",
+      "barcode_alias_status": "inactive_barcode_alias_not_required",
+      "human_gold_label_input": {
+        "state": "pending",
+        "current_outcome": null,
+        "allowed_future_outcomes": [
+          "approve_gold_label_after_review",
+          "reject_gold_label",
+          "keep_review_required"
+        ],
+        "reviewer_id": null,
+        "reviewed_at": null,
+        "evidence_refs": [],
+        "notes": null
+      },
+      "source_review_input": {
+        "state": "pending",
+        "current_outcome": null,
+        "allowed_future_outcomes": [
+          "request_more_source_evidence",
+          "keep_missing_source_blocker"
+        ],
+        "disallowed_outcomes": [
+          "approve_gold_label",
+          "auto_accept_match",
+          "activate_alias",
+          "run_runtime_match",
+          "seed_database",
+          "promote_live_proof"
+        ],
+        "reviewer_id": null,
+        "reviewed_at": null,
+        "evidence_refs": [],
+        "notes": null
+      },
+      "promotion_flags": {
+        "gold_label_approved": false,
+        "source_review_accepted": false,
+        "evaluator_ready": false,
+        "alias_activation_allowed": false,
+        "auto_accept_allowed": false,
+        "runtime_match_allowed": false,
+        "live_proof_allowed": false
+      },
+      "blocked_next_steps": [
+        "human_gold_label_input_pending",
+        "source_review_input_pending",
+        "review_decision_input_artifact_records_no_current_decisions",
+        "human_gold_label_input_pending",
+        "source_review_input_pending",
+        "review_decision_input_contract_records_no_current_decisions",
+        "human_gold_label_decision_missing",
+        "source_review_decision_missing",
+        "decision_intake_artifact_records_no_current_decisions",
+        "human_gold_label_review_recorded",
+        "source_review_decisions_recorded",
+        "static_source_evidence_complete_or_scoped",
+        "false_positive_evaluator_target_defined",
+        "static_canonical_missing:cp_tara_milk_3pct_1l"
+      ]
+    },
+    {
+      "case_id": "GC-P05",
+      "case_type": "positive_alias",
+      "expected_canonical_key": "cp_tnuva_cottage_5pct_250g",
+      "review_queue": "source_evidence_missing",
+      "evaluator_bucket": "source_evidence_missing",
+      "source_evidence_status": "static_source_evidence_missing",
+      "barcode_alias_status": "inactive_barcode_alias_not_required",
+      "human_gold_label_input": {
+        "state": "pending",
+        "current_outcome": null,
+        "allowed_future_outcomes": [
+          "approve_gold_label_after_review",
+          "reject_gold_label",
+          "keep_review_required"
+        ],
+        "reviewer_id": null,
+        "reviewed_at": null,
+        "evidence_refs": [],
+        "notes": null
+      },
+      "source_review_input": {
+        "state": "pending",
+        "current_outcome": null,
+        "allowed_future_outcomes": [
+          "request_more_source_evidence",
+          "keep_missing_source_blocker"
+        ],
+        "disallowed_outcomes": [
+          "approve_gold_label",
+          "auto_accept_match",
+          "activate_alias",
+          "run_runtime_match",
+          "seed_database",
+          "promote_live_proof"
+        ],
+        "reviewer_id": null,
+        "reviewed_at": null,
+        "evidence_refs": [],
+        "notes": null
+      },
+      "promotion_flags": {
+        "gold_label_approved": false,
+        "source_review_accepted": false,
+        "evaluator_ready": false,
+        "alias_activation_allowed": false,
+        "auto_accept_allowed": false,
+        "runtime_match_allowed": false,
+        "live_proof_allowed": false
+      },
+      "blocked_next_steps": [
+        "human_gold_label_input_pending",
+        "source_review_input_pending",
+        "review_decision_input_artifact_records_no_current_decisions",
+        "human_gold_label_input_pending",
+        "source_review_input_pending",
+        "review_decision_input_contract_records_no_current_decisions",
+        "human_gold_label_decision_missing",
+        "source_review_decision_missing",
+        "decision_intake_artifact_records_no_current_decisions",
+        "human_gold_label_review_recorded",
+        "source_review_decisions_recorded",
+        "static_source_evidence_complete_or_scoped",
+        "false_positive_evaluator_target_defined",
+        "static_canonical_missing:cp_tnuva_cottage_5pct_250g"
+      ]
+    },
+    {
+      "case_id": "GC-P06",
+      "case_type": "positive_alias",
+      "expected_canonical_key": "cp_tnuva_cottage_5pct_250g",
+      "review_queue": "source_evidence_missing",
+      "evaluator_bucket": "source_evidence_missing",
+      "source_evidence_status": "static_source_evidence_missing",
+      "barcode_alias_status": "inactive_barcode_alias_not_required",
+      "human_gold_label_input": {
+        "state": "pending",
+        "current_outcome": null,
+        "allowed_future_outcomes": [
+          "approve_gold_label_after_review",
+          "reject_gold_label",
+          "keep_review_required"
+        ],
+        "reviewer_id": null,
+        "reviewed_at": null,
+        "evidence_refs": [],
+        "notes": null
+      },
+      "source_review_input": {
+        "state": "pending",
+        "current_outcome": null,
+        "allowed_future_outcomes": [
+          "request_more_source_evidence",
+          "keep_missing_source_blocker"
+        ],
+        "disallowed_outcomes": [
+          "approve_gold_label",
+          "auto_accept_match",
+          "activate_alias",
+          "run_runtime_match",
+          "seed_database",
+          "promote_live_proof"
+        ],
+        "reviewer_id": null,
+        "reviewed_at": null,
+        "evidence_refs": [],
+        "notes": null
+      },
+      "promotion_flags": {
+        "gold_label_approved": false,
+        "source_review_accepted": false,
+        "evaluator_ready": false,
+        "alias_activation_allowed": false,
+        "auto_accept_allowed": false,
+        "runtime_match_allowed": false,
+        "live_proof_allowed": false
+      },
+      "blocked_next_steps": [
+        "human_gold_label_input_pending",
+        "source_review_input_pending",
+        "review_decision_input_artifact_records_no_current_decisions",
+        "human_gold_label_input_pending",
+        "source_review_input_pending",
+        "review_decision_input_contract_records_no_current_decisions",
+        "human_gold_label_decision_missing",
+        "source_review_decision_missing",
+        "decision_intake_artifact_records_no_current_decisions",
+        "human_gold_label_review_recorded",
+        "source_review_decisions_recorded",
+        "static_source_evidence_complete_or_scoped",
+        "false_positive_evaluator_target_defined",
+        "static_canonical_missing:cp_tnuva_cottage_5pct_250g"
+      ]
+    },
+    {
+      "case_id": "GC-P07",
+      "case_type": "positive_alias",
+      "expected_canonical_key": "cp_tara_cottage_5pct_250g",
+      "review_queue": "static_evidence_reviewable",
+      "evaluator_bucket": "static_evidence_reviewable_not_evaluator_ready",
+      "source_evidence_status": "static_source_evidence_present",
+      "barcode_alias_status": "inactive_barcode_alias_not_required",
+      "human_gold_label_input": {
+        "state": "pending",
+        "current_outcome": null,
+        "allowed_future_outcomes": [
+          "approve_gold_label_after_review",
+          "reject_gold_label",
+          "keep_review_required"
+        ],
+        "reviewer_id": null,
+        "reviewed_at": null,
+        "evidence_refs": [],
+        "notes": null
+      },
+      "source_review_input": {
+        "state": "pending",
+        "current_outcome": null,
+        "allowed_future_outcomes": [
+          "confirm_static_source_evidence_only",
+          "request_more_source_evidence"
+        ],
+        "disallowed_outcomes": [
+          "approve_gold_label",
+          "auto_accept_match",
+          "activate_alias",
+          "run_runtime_match",
+          "seed_database",
+          "promote_live_proof"
+        ],
+        "reviewer_id": null,
+        "reviewed_at": null,
+        "evidence_refs": [],
+        "notes": null
+      },
+      "promotion_flags": {
+        "gold_label_approved": false,
+        "source_review_accepted": false,
+        "evaluator_ready": false,
+        "alias_activation_allowed": false,
+        "auto_accept_allowed": false,
+        "runtime_match_allowed": false,
+        "live_proof_allowed": false
+      },
+      "blocked_next_steps": [
+        "human_gold_label_input_pending",
+        "source_review_input_pending",
+        "review_decision_input_artifact_records_no_current_decisions",
+        "human_gold_label_input_pending",
+        "source_review_input_pending",
+        "review_decision_input_contract_records_no_current_decisions",
+        "human_gold_label_decision_missing",
+        "source_review_decision_missing",
+        "decision_intake_artifact_records_no_current_decisions",
+        "human_gold_label_review_recorded",
+        "source_review_decisions_recorded",
+        "receipt_inputs_accepted_for_matching_demo",
+        "import_readiness_policy_approved",
+        "false_positive_evaluator_target_defined",
+        "static_coverage_only_not_runtime_ready"
+      ]
+    },
+    {
+      "case_id": "GC-P08",
+      "case_type": "positive_alias",
+      "expected_canonical_key": "cp_tara_cottage_5pct_250g",
+      "review_queue": "static_evidence_reviewable",
+      "evaluator_bucket": "static_evidence_reviewable_not_evaluator_ready",
+      "source_evidence_status": "static_source_evidence_present",
+      "barcode_alias_status": "inactive_barcode_alias_not_required",
+      "human_gold_label_input": {
+        "state": "pending",
+        "current_outcome": null,
+        "allowed_future_outcomes": [
+          "approve_gold_label_after_review",
+          "reject_gold_label",
+          "keep_review_required"
+        ],
+        "reviewer_id": null,
+        "reviewed_at": null,
+        "evidence_refs": [],
+        "notes": null
+      },
+      "source_review_input": {
+        "state": "pending",
+        "current_outcome": null,
+        "allowed_future_outcomes": [
+          "confirm_static_source_evidence_only",
+          "request_more_source_evidence"
+        ],
+        "disallowed_outcomes": [
+          "approve_gold_label",
+          "auto_accept_match",
+          "activate_alias",
+          "run_runtime_match",
+          "seed_database",
+          "promote_live_proof"
+        ],
+        "reviewer_id": null,
+        "reviewed_at": null,
+        "evidence_refs": [],
+        "notes": null
+      },
+      "promotion_flags": {
+        "gold_label_approved": false,
+        "source_review_accepted": false,
+        "evaluator_ready": false,
+        "alias_activation_allowed": false,
+        "auto_accept_allowed": false,
+        "runtime_match_allowed": false,
+        "live_proof_allowed": false
+      },
+      "blocked_next_steps": [
+        "human_gold_label_input_pending",
+        "source_review_input_pending",
+        "review_decision_input_artifact_records_no_current_decisions",
+        "human_gold_label_input_pending",
+        "source_review_input_pending",
+        "review_decision_input_contract_records_no_current_decisions",
+        "human_gold_label_decision_missing",
+        "source_review_decision_missing",
+        "decision_intake_artifact_records_no_current_decisions",
+        "human_gold_label_review_recorded",
+        "source_review_decisions_recorded",
+        "receipt_inputs_accepted_for_matching_demo",
+        "import_readiness_policy_approved",
+        "false_positive_evaluator_target_defined",
+        "static_coverage_only_not_runtime_ready"
+      ]
+    },
+    {
+      "case_id": "GC-P09",
+      "case_type": "positive_alias",
+      "expected_canonical_key": "cp_tnuva_white_cheese_5pct_250g",
+      "review_queue": "static_evidence_reviewable",
+      "evaluator_bucket": "static_evidence_reviewable_not_evaluator_ready",
+      "source_evidence_status": "static_source_evidence_present",
+      "barcode_alias_status": "inactive_barcode_alias_not_required",
+      "human_gold_label_input": {
+        "state": "pending",
+        "current_outcome": null,
+        "allowed_future_outcomes": [
+          "approve_gold_label_after_review",
+          "reject_gold_label",
+          "keep_review_required"
+        ],
+        "reviewer_id": null,
+        "reviewed_at": null,
+        "evidence_refs": [],
+        "notes": null
+      },
+      "source_review_input": {
+        "state": "pending",
+        "current_outcome": null,
+        "allowed_future_outcomes": [
+          "confirm_static_source_evidence_only",
+          "request_more_source_evidence"
+        ],
+        "disallowed_outcomes": [
+          "approve_gold_label",
+          "auto_accept_match",
+          "activate_alias",
+          "run_runtime_match",
+          "seed_database",
+          "promote_live_proof"
+        ],
+        "reviewer_id": null,
+        "reviewed_at": null,
+        "evidence_refs": [],
+        "notes": null
+      },
+      "promotion_flags": {
+        "gold_label_approved": false,
+        "source_review_accepted": false,
+        "evaluator_ready": false,
+        "alias_activation_allowed": false,
+        "auto_accept_allowed": false,
+        "runtime_match_allowed": false,
+        "live_proof_allowed": false
+      },
+      "blocked_next_steps": [
+        "human_gold_label_input_pending",
+        "source_review_input_pending",
+        "review_decision_input_artifact_records_no_current_decisions",
+        "human_gold_label_input_pending",
+        "source_review_input_pending",
+        "review_decision_input_contract_records_no_current_decisions",
+        "human_gold_label_decision_missing",
+        "source_review_decision_missing",
+        "decision_intake_artifact_records_no_current_decisions",
+        "human_gold_label_review_recorded",
+        "source_review_decisions_recorded",
+        "receipt_inputs_accepted_for_matching_demo",
+        "import_readiness_policy_approved",
+        "false_positive_evaluator_target_defined",
+        "static_coverage_only_not_runtime_ready"
+      ]
+    },
+    {
+      "case_id": "GC-P10",
+      "case_type": "positive_alias",
+      "expected_canonical_key": "cp_tnuva_white_cheese_5pct_250g",
+      "review_queue": "static_evidence_reviewable",
+      "evaluator_bucket": "static_evidence_reviewable_not_evaluator_ready",
+      "source_evidence_status": "static_source_evidence_present",
+      "barcode_alias_status": "inactive_barcode_alias_not_required",
+      "human_gold_label_input": {
+        "state": "pending",
+        "current_outcome": null,
+        "allowed_future_outcomes": [
+          "approve_gold_label_after_review",
+          "reject_gold_label",
+          "keep_review_required"
+        ],
+        "reviewer_id": null,
+        "reviewed_at": null,
+        "evidence_refs": [],
+        "notes": null
+      },
+      "source_review_input": {
+        "state": "pending",
+        "current_outcome": null,
+        "allowed_future_outcomes": [
+          "confirm_static_source_evidence_only",
+          "request_more_source_evidence"
+        ],
+        "disallowed_outcomes": [
+          "approve_gold_label",
+          "auto_accept_match",
+          "activate_alias",
+          "run_runtime_match",
+          "seed_database",
+          "promote_live_proof"
+        ],
+        "reviewer_id": null,
+        "reviewed_at": null,
+        "evidence_refs": [],
+        "notes": null
+      },
+      "promotion_flags": {
+        "gold_label_approved": false,
+        "source_review_accepted": false,
+        "evaluator_ready": false,
+        "alias_activation_allowed": false,
+        "auto_accept_allowed": false,
+        "runtime_match_allowed": false,
+        "live_proof_allowed": false
+      },
+      "blocked_next_steps": [
+        "human_gold_label_input_pending",
+        "source_review_input_pending",
+        "review_decision_input_artifact_records_no_current_decisions",
+        "human_gold_label_input_pending",
+        "source_review_input_pending",
+        "review_decision_input_contract_records_no_current_decisions",
+        "human_gold_label_decision_missing",
+        "source_review_decision_missing",
+        "decision_intake_artifact_records_no_current_decisions",
+        "human_gold_label_review_recorded",
+        "source_review_decisions_recorded",
+        "receipt_inputs_accepted_for_matching_demo",
+        "import_readiness_policy_approved",
+        "false_positive_evaluator_target_defined",
+        "static_coverage_only_not_runtime_ready"
+      ]
+    },
+    {
+      "case_id": "GC-P11",
+      "case_type": "positive_alias",
+      "expected_canonical_key": "cp_tnuva_sour_cream_15pct_200ml",
+      "review_queue": "static_evidence_reviewable",
+      "evaluator_bucket": "static_evidence_reviewable_not_evaluator_ready",
+      "source_evidence_status": "static_source_evidence_present",
+      "barcode_alias_status": "inactive_barcode_alias_not_required",
+      "human_gold_label_input": {
+        "state": "pending",
+        "current_outcome": null,
+        "allowed_future_outcomes": [
+          "approve_gold_label_after_review",
+          "reject_gold_label",
+          "keep_review_required"
+        ],
+        "reviewer_id": null,
+        "reviewed_at": null,
+        "evidence_refs": [],
+        "notes": null
+      },
+      "source_review_input": {
+        "state": "pending",
+        "current_outcome": null,
+        "allowed_future_outcomes": [
+          "confirm_static_source_evidence_only",
+          "request_more_source_evidence"
+        ],
+        "disallowed_outcomes": [
+          "approve_gold_label",
+          "auto_accept_match",
+          "activate_alias",
+          "run_runtime_match",
+          "seed_database",
+          "promote_live_proof"
+        ],
+        "reviewer_id": null,
+        "reviewed_at": null,
+        "evidence_refs": [],
+        "notes": null
+      },
+      "promotion_flags": {
+        "gold_label_approved": false,
+        "source_review_accepted": false,
+        "evaluator_ready": false,
+        "alias_activation_allowed": false,
+        "auto_accept_allowed": false,
+        "runtime_match_allowed": false,
+        "live_proof_allowed": false
+      },
+      "blocked_next_steps": [
+        "human_gold_label_input_pending",
+        "source_review_input_pending",
+        "review_decision_input_artifact_records_no_current_decisions",
+        "human_gold_label_input_pending",
+        "source_review_input_pending",
+        "review_decision_input_contract_records_no_current_decisions",
+        "human_gold_label_decision_missing",
+        "source_review_decision_missing",
+        "decision_intake_artifact_records_no_current_decisions",
+        "human_gold_label_review_recorded",
+        "source_review_decisions_recorded",
+        "receipt_inputs_accepted_for_matching_demo",
+        "import_readiness_policy_approved",
+        "false_positive_evaluator_target_defined",
+        "static_coverage_only_not_runtime_ready"
+      ]
+    },
+    {
+      "case_id": "GC-P12",
+      "case_type": "positive_alias",
+      "expected_canonical_key": "cp_tnuva_butter_200g",
+      "review_queue": "static_evidence_reviewable",
+      "evaluator_bucket": "static_evidence_reviewable_not_evaluator_ready",
+      "source_evidence_status": "static_source_evidence_present",
+      "barcode_alias_status": "inactive_barcode_alias_not_required",
+      "human_gold_label_input": {
+        "state": "pending",
+        "current_outcome": null,
+        "allowed_future_outcomes": [
+          "approve_gold_label_after_review",
+          "reject_gold_label",
+          "keep_review_required"
+        ],
+        "reviewer_id": null,
+        "reviewed_at": null,
+        "evidence_refs": [],
+        "notes": null
+      },
+      "source_review_input": {
+        "state": "pending",
+        "current_outcome": null,
+        "allowed_future_outcomes": [
+          "confirm_static_source_evidence_only",
+          "request_more_source_evidence"
+        ],
+        "disallowed_outcomes": [
+          "approve_gold_label",
+          "auto_accept_match",
+          "activate_alias",
+          "run_runtime_match",
+          "seed_database",
+          "promote_live_proof"
+        ],
+        "reviewer_id": null,
+        "reviewed_at": null,
+        "evidence_refs": [],
+        "notes": null
+      },
+      "promotion_flags": {
+        "gold_label_approved": false,
+        "source_review_accepted": false,
+        "evaluator_ready": false,
+        "alias_activation_allowed": false,
+        "auto_accept_allowed": false,
+        "runtime_match_allowed": false,
+        "live_proof_allowed": false
+      },
+      "blocked_next_steps": [
+        "human_gold_label_input_pending",
+        "source_review_input_pending",
+        "review_decision_input_artifact_records_no_current_decisions",
+        "human_gold_label_input_pending",
+        "source_review_input_pending",
+        "review_decision_input_contract_records_no_current_decisions",
+        "human_gold_label_decision_missing",
+        "source_review_decision_missing",
+        "decision_intake_artifact_records_no_current_decisions",
+        "human_gold_label_review_recorded",
+        "source_review_decisions_recorded",
+        "receipt_inputs_accepted_for_matching_demo",
+        "import_readiness_policy_approved",
+        "false_positive_evaluator_target_defined",
+        "static_coverage_only_not_runtime_ready"
+      ]
+    },
+    {
+      "case_id": "GC-P13",
+      "case_type": "positive_alias",
+      "expected_canonical_key": "cp_large_eggs_12",
+      "review_queue": "static_evidence_reviewable",
+      "evaluator_bucket": "static_evidence_reviewable_not_evaluator_ready",
+      "source_evidence_status": "static_source_evidence_present",
+      "barcode_alias_status": "inactive_barcode_alias_not_required",
+      "human_gold_label_input": {
+        "state": "pending",
+        "current_outcome": null,
+        "allowed_future_outcomes": [
+          "approve_gold_label_after_review",
+          "reject_gold_label",
+          "keep_review_required"
+        ],
+        "reviewer_id": null,
+        "reviewed_at": null,
+        "evidence_refs": [],
+        "notes": null
+      },
+      "source_review_input": {
+        "state": "pending",
+        "current_outcome": null,
+        "allowed_future_outcomes": [
+          "confirm_static_source_evidence_only",
+          "request_more_source_evidence"
+        ],
+        "disallowed_outcomes": [
+          "approve_gold_label",
+          "auto_accept_match",
+          "activate_alias",
+          "run_runtime_match",
+          "seed_database",
+          "promote_live_proof"
+        ],
+        "reviewer_id": null,
+        "reviewed_at": null,
+        "evidence_refs": [],
+        "notes": null
+      },
+      "promotion_flags": {
+        "gold_label_approved": false,
+        "source_review_accepted": false,
+        "evaluator_ready": false,
+        "alias_activation_allowed": false,
+        "auto_accept_allowed": false,
+        "runtime_match_allowed": false,
+        "live_proof_allowed": false
+      },
+      "blocked_next_steps": [
+        "human_gold_label_input_pending",
+        "source_review_input_pending",
+        "review_decision_input_artifact_records_no_current_decisions",
+        "human_gold_label_input_pending",
+        "source_review_input_pending",
+        "review_decision_input_contract_records_no_current_decisions",
+        "human_gold_label_decision_missing",
+        "source_review_decision_missing",
+        "decision_intake_artifact_records_no_current_decisions",
+        "human_gold_label_review_recorded",
+        "source_review_decisions_recorded",
+        "receipt_inputs_accepted_for_matching_demo",
+        "import_readiness_policy_approved",
+        "false_positive_evaluator_target_defined",
+        "static_coverage_only_not_runtime_ready"
+      ]
+    },
+    {
+      "case_id": "GC-P14",
+      "case_type": "positive_alias",
+      "expected_canonical_key": "cp_large_eggs_12",
+      "review_queue": "static_evidence_reviewable",
+      "evaluator_bucket": "static_evidence_reviewable_not_evaluator_ready",
+      "source_evidence_status": "static_source_evidence_present",
+      "barcode_alias_status": "inactive_barcode_alias_not_required",
+      "human_gold_label_input": {
+        "state": "pending",
+        "current_outcome": null,
+        "allowed_future_outcomes": [
+          "approve_gold_label_after_review",
+          "reject_gold_label",
+          "keep_review_required"
+        ],
+        "reviewer_id": null,
+        "reviewed_at": null,
+        "evidence_refs": [],
+        "notes": null
+      },
+      "source_review_input": {
+        "state": "pending",
+        "current_outcome": null,
+        "allowed_future_outcomes": [
+          "confirm_static_source_evidence_only",
+          "request_more_source_evidence"
+        ],
+        "disallowed_outcomes": [
+          "approve_gold_label",
+          "auto_accept_match",
+          "activate_alias",
+          "run_runtime_match",
+          "seed_database",
+          "promote_live_proof"
+        ],
+        "reviewer_id": null,
+        "reviewed_at": null,
+        "evidence_refs": [],
+        "notes": null
+      },
+      "promotion_flags": {
+        "gold_label_approved": false,
+        "source_review_accepted": false,
+        "evaluator_ready": false,
+        "alias_activation_allowed": false,
+        "auto_accept_allowed": false,
+        "runtime_match_allowed": false,
+        "live_proof_allowed": false
+      },
+      "blocked_next_steps": [
+        "human_gold_label_input_pending",
+        "source_review_input_pending",
+        "review_decision_input_artifact_records_no_current_decisions",
+        "human_gold_label_input_pending",
+        "source_review_input_pending",
+        "review_decision_input_contract_records_no_current_decisions",
+        "human_gold_label_decision_missing",
+        "source_review_decision_missing",
+        "decision_intake_artifact_records_no_current_decisions",
+        "human_gold_label_review_recorded",
+        "source_review_decisions_recorded",
+        "receipt_inputs_accepted_for_matching_demo",
+        "import_readiness_policy_approved",
+        "false_positive_evaluator_target_defined",
+        "static_coverage_only_not_runtime_ready"
+      ]
+    },
+    {
+      "case_id": "GC-P15",
+      "case_type": "positive_alias",
+      "expected_canonical_key": "cp_angel_sliced_bread_750g",
+      "review_queue": "source_evidence_missing",
+      "evaluator_bucket": "source_evidence_missing",
+      "source_evidence_status": "static_source_evidence_missing",
+      "barcode_alias_status": "inactive_barcode_alias_not_required",
+      "human_gold_label_input": {
+        "state": "pending",
+        "current_outcome": null,
+        "allowed_future_outcomes": [
+          "approve_gold_label_after_review",
+          "reject_gold_label",
+          "keep_review_required"
+        ],
+        "reviewer_id": null,
+        "reviewed_at": null,
+        "evidence_refs": [],
+        "notes": null
+      },
+      "source_review_input": {
+        "state": "pending",
+        "current_outcome": null,
+        "allowed_future_outcomes": [
+          "request_more_source_evidence",
+          "keep_missing_source_blocker"
+        ],
+        "disallowed_outcomes": [
+          "approve_gold_label",
+          "auto_accept_match",
+          "activate_alias",
+          "run_runtime_match",
+          "seed_database",
+          "promote_live_proof"
+        ],
+        "reviewer_id": null,
+        "reviewed_at": null,
+        "evidence_refs": [],
+        "notes": null
+      },
+      "promotion_flags": {
+        "gold_label_approved": false,
+        "source_review_accepted": false,
+        "evaluator_ready": false,
+        "alias_activation_allowed": false,
+        "auto_accept_allowed": false,
+        "runtime_match_allowed": false,
+        "live_proof_allowed": false
+      },
+      "blocked_next_steps": [
+        "human_gold_label_input_pending",
+        "source_review_input_pending",
+        "review_decision_input_artifact_records_no_current_decisions",
+        "human_gold_label_input_pending",
+        "source_review_input_pending",
+        "review_decision_input_contract_records_no_current_decisions",
+        "human_gold_label_decision_missing",
+        "source_review_decision_missing",
+        "decision_intake_artifact_records_no_current_decisions",
+        "human_gold_label_review_recorded",
+        "source_review_decisions_recorded",
+        "static_source_evidence_complete_or_scoped",
+        "false_positive_evaluator_target_defined",
+        "static_canonical_missing:cp_angel_sliced_bread_750g"
+      ]
+    },
+    {
+      "case_id": "GC-P16",
+      "case_type": "positive_alias",
+      "expected_canonical_key": "cp_osem_spaghetti_500g",
+      "review_queue": "static_evidence_reviewable",
+      "evaluator_bucket": "static_evidence_reviewable_not_evaluator_ready",
+      "source_evidence_status": "static_source_evidence_present",
+      "barcode_alias_status": "inactive_barcode_alias_not_required",
+      "human_gold_label_input": {
+        "state": "pending",
+        "current_outcome": null,
+        "allowed_future_outcomes": [
+          "approve_gold_label_after_review",
+          "reject_gold_label",
+          "keep_review_required"
+        ],
+        "reviewer_id": null,
+        "reviewed_at": null,
+        "evidence_refs": [],
+        "notes": null
+      },
+      "source_review_input": {
+        "state": "pending",
+        "current_outcome": null,
+        "allowed_future_outcomes": [
+          "confirm_static_source_evidence_only",
+          "request_more_source_evidence"
+        ],
+        "disallowed_outcomes": [
+          "approve_gold_label",
+          "auto_accept_match",
+          "activate_alias",
+          "run_runtime_match",
+          "seed_database",
+          "promote_live_proof"
+        ],
+        "reviewer_id": null,
+        "reviewed_at": null,
+        "evidence_refs": [],
+        "notes": null
+      },
+      "promotion_flags": {
+        "gold_label_approved": false,
+        "source_review_accepted": false,
+        "evaluator_ready": false,
+        "alias_activation_allowed": false,
+        "auto_accept_allowed": false,
+        "runtime_match_allowed": false,
+        "live_proof_allowed": false
+      },
+      "blocked_next_steps": [
+        "human_gold_label_input_pending",
+        "source_review_input_pending",
+        "review_decision_input_artifact_records_no_current_decisions",
+        "human_gold_label_input_pending",
+        "source_review_input_pending",
+        "review_decision_input_contract_records_no_current_decisions",
+        "human_gold_label_decision_missing",
+        "source_review_decision_missing",
+        "decision_intake_artifact_records_no_current_decisions",
+        "human_gold_label_review_recorded",
+        "source_review_decisions_recorded",
+        "receipt_inputs_accepted_for_matching_demo",
+        "import_readiness_policy_approved",
+        "false_positive_evaluator_target_defined",
+        "static_coverage_only_not_runtime_ready"
+      ]
+    },
+    {
+      "case_id": "GC-P17",
+      "case_type": "positive_alias",
+      "expected_canonical_key": "cp_sugat_rice_1kg",
+      "review_queue": "source_evidence_missing",
+      "evaluator_bucket": "source_evidence_missing",
+      "source_evidence_status": "static_source_evidence_missing",
+      "barcode_alias_status": "inactive_barcode_alias_not_required",
+      "human_gold_label_input": {
+        "state": "pending",
+        "current_outcome": null,
+        "allowed_future_outcomes": [
+          "approve_gold_label_after_review",
+          "reject_gold_label",
+          "keep_review_required"
+        ],
+        "reviewer_id": null,
+        "reviewed_at": null,
+        "evidence_refs": [],
+        "notes": null
+      },
+      "source_review_input": {
+        "state": "pending",
+        "current_outcome": null,
+        "allowed_future_outcomes": [
+          "request_more_source_evidence",
+          "keep_missing_source_blocker"
+        ],
+        "disallowed_outcomes": [
+          "approve_gold_label",
+          "auto_accept_match",
+          "activate_alias",
+          "run_runtime_match",
+          "seed_database",
+          "promote_live_proof"
+        ],
+        "reviewer_id": null,
+        "reviewed_at": null,
+        "evidence_refs": [],
+        "notes": null
+      },
+      "promotion_flags": {
+        "gold_label_approved": false,
+        "source_review_accepted": false,
+        "evaluator_ready": false,
+        "alias_activation_allowed": false,
+        "auto_accept_allowed": false,
+        "runtime_match_allowed": false,
+        "live_proof_allowed": false
+      },
+      "blocked_next_steps": [
+        "human_gold_label_input_pending",
+        "source_review_input_pending",
+        "review_decision_input_artifact_records_no_current_decisions",
+        "human_gold_label_input_pending",
+        "source_review_input_pending",
+        "review_decision_input_contract_records_no_current_decisions",
+        "human_gold_label_decision_missing",
+        "source_review_decision_missing",
+        "decision_intake_artifact_records_no_current_decisions",
+        "human_gold_label_review_recorded",
+        "source_review_decisions_recorded",
+        "static_source_evidence_complete_or_scoped",
+        "false_positive_evaluator_target_defined",
+        "static_canonical_missing:cp_sugat_rice_1kg"
+      ]
+    },
+    {
+      "case_id": "GC-P18",
+      "case_type": "positive_alias",
+      "expected_canonical_key": "cp_sugat_sugar_1kg",
+      "review_queue": "source_evidence_missing",
+      "evaluator_bucket": "source_evidence_missing",
+      "source_evidence_status": "static_source_evidence_missing",
+      "barcode_alias_status": "inactive_barcode_alias_not_required",
+      "human_gold_label_input": {
+        "state": "pending",
+        "current_outcome": null,
+        "allowed_future_outcomes": [
+          "approve_gold_label_after_review",
+          "reject_gold_label",
+          "keep_review_required"
+        ],
+        "reviewer_id": null,
+        "reviewed_at": null,
+        "evidence_refs": [],
+        "notes": null
+      },
+      "source_review_input": {
+        "state": "pending",
+        "current_outcome": null,
+        "allowed_future_outcomes": [
+          "request_more_source_evidence",
+          "keep_missing_source_blocker"
+        ],
+        "disallowed_outcomes": [
+          "approve_gold_label",
+          "auto_accept_match",
+          "activate_alias",
+          "run_runtime_match",
+          "seed_database",
+          "promote_live_proof"
+        ],
+        "reviewer_id": null,
+        "reviewed_at": null,
+        "evidence_refs": [],
+        "notes": null
+      },
+      "promotion_flags": {
+        "gold_label_approved": false,
+        "source_review_accepted": false,
+        "evaluator_ready": false,
+        "alias_activation_allowed": false,
+        "auto_accept_allowed": false,
+        "runtime_match_allowed": false,
+        "live_proof_allowed": false
+      },
+      "blocked_next_steps": [
+        "human_gold_label_input_pending",
+        "source_review_input_pending",
+        "review_decision_input_artifact_records_no_current_decisions",
+        "human_gold_label_input_pending",
+        "source_review_input_pending",
+        "review_decision_input_contract_records_no_current_decisions",
+        "human_gold_label_decision_missing",
+        "source_review_decision_missing",
+        "decision_intake_artifact_records_no_current_decisions",
+        "human_gold_label_review_recorded",
+        "source_review_decisions_recorded",
+        "static_source_evidence_complete_or_scoped",
+        "false_positive_evaluator_target_defined",
+        "static_canonical_missing:cp_sugat_sugar_1kg"
+      ]
+    },
+    {
+      "case_id": "GC-P19",
+      "case_type": "positive_alias",
+      "expected_canonical_key": "cp_flour_1kg",
+      "review_queue": "source_evidence_missing",
+      "evaluator_bucket": "source_evidence_missing",
+      "source_evidence_status": "static_source_evidence_missing",
+      "barcode_alias_status": "inactive_barcode_alias_not_required",
+      "human_gold_label_input": {
+        "state": "pending",
+        "current_outcome": null,
+        "allowed_future_outcomes": [
+          "approve_gold_label_after_review",
+          "reject_gold_label",
+          "keep_review_required"
+        ],
+        "reviewer_id": null,
+        "reviewed_at": null,
+        "evidence_refs": [],
+        "notes": null
+      },
+      "source_review_input": {
+        "state": "pending",
+        "current_outcome": null,
+        "allowed_future_outcomes": [
+          "request_more_source_evidence",
+          "keep_missing_source_blocker"
+        ],
+        "disallowed_outcomes": [
+          "approve_gold_label",
+          "auto_accept_match",
+          "activate_alias",
+          "run_runtime_match",
+          "seed_database",
+          "promote_live_proof"
+        ],
+        "reviewer_id": null,
+        "reviewed_at": null,
+        "evidence_refs": [],
+        "notes": null
+      },
+      "promotion_flags": {
+        "gold_label_approved": false,
+        "source_review_accepted": false,
+        "evaluator_ready": false,
+        "alias_activation_allowed": false,
+        "auto_accept_allowed": false,
+        "runtime_match_allowed": false,
+        "live_proof_allowed": false
+      },
+      "blocked_next_steps": [
+        "human_gold_label_input_pending",
+        "source_review_input_pending",
+        "review_decision_input_artifact_records_no_current_decisions",
+        "human_gold_label_input_pending",
+        "source_review_input_pending",
+        "review_decision_input_contract_records_no_current_decisions",
+        "human_gold_label_decision_missing",
+        "source_review_decision_missing",
+        "decision_intake_artifact_records_no_current_decisions",
+        "human_gold_label_review_recorded",
+        "source_review_decisions_recorded",
+        "static_source_evidence_complete_or_scoped",
+        "false_positive_evaluator_target_defined",
+        "static_canonical_missing:cp_flour_1kg"
+      ]
+    },
+    {
+      "case_id": "GC-P20",
+      "case_type": "positive_alias",
+      "expected_canonical_key": "cp_canola_oil_1l",
+      "review_queue": "source_evidence_missing",
+      "evaluator_bucket": "source_evidence_missing",
+      "source_evidence_status": "static_source_evidence_missing",
+      "barcode_alias_status": "inactive_barcode_alias_not_required",
+      "human_gold_label_input": {
+        "state": "pending",
+        "current_outcome": null,
+        "allowed_future_outcomes": [
+          "approve_gold_label_after_review",
+          "reject_gold_label",
+          "keep_review_required"
+        ],
+        "reviewer_id": null,
+        "reviewed_at": null,
+        "evidence_refs": [],
+        "notes": null
+      },
+      "source_review_input": {
+        "state": "pending",
+        "current_outcome": null,
+        "allowed_future_outcomes": [
+          "request_more_source_evidence",
+          "keep_missing_source_blocker"
+        ],
+        "disallowed_outcomes": [
+          "approve_gold_label",
+          "auto_accept_match",
+          "activate_alias",
+          "run_runtime_match",
+          "seed_database",
+          "promote_live_proof"
+        ],
+        "reviewer_id": null,
+        "reviewed_at": null,
+        "evidence_refs": [],
+        "notes": null
+      },
+      "promotion_flags": {
+        "gold_label_approved": false,
+        "source_review_accepted": false,
+        "evaluator_ready": false,
+        "alias_activation_allowed": false,
+        "auto_accept_allowed": false,
+        "runtime_match_allowed": false,
+        "live_proof_allowed": false
+      },
+      "blocked_next_steps": [
+        "human_gold_label_input_pending",
+        "source_review_input_pending",
+        "review_decision_input_artifact_records_no_current_decisions",
+        "human_gold_label_input_pending",
+        "source_review_input_pending",
+        "review_decision_input_contract_records_no_current_decisions",
+        "human_gold_label_decision_missing",
+        "source_review_decision_missing",
+        "decision_intake_artifact_records_no_current_decisions",
+        "human_gold_label_review_recorded",
+        "source_review_decisions_recorded",
+        "static_source_evidence_complete_or_scoped",
+        "false_positive_evaluator_target_defined",
+        "static_canonical_missing:cp_canola_oil_1l"
+      ]
+    },
+    {
+      "case_id": "GC-P21",
+      "case_type": "positive_alias",
+      "expected_canonical_key": "cp_neviot_water_1_5l",
+      "review_queue": "source_evidence_missing",
+      "evaluator_bucket": "source_evidence_missing",
+      "source_evidence_status": "static_source_evidence_missing",
+      "barcode_alias_status": "inactive_barcode_alias_not_required",
+      "human_gold_label_input": {
+        "state": "pending",
+        "current_outcome": null,
+        "allowed_future_outcomes": [
+          "approve_gold_label_after_review",
+          "reject_gold_label",
+          "keep_review_required"
+        ],
+        "reviewer_id": null,
+        "reviewed_at": null,
+        "evidence_refs": [],
+        "notes": null
+      },
+      "source_review_input": {
+        "state": "pending",
+        "current_outcome": null,
+        "allowed_future_outcomes": [
+          "request_more_source_evidence",
+          "keep_missing_source_blocker"
+        ],
+        "disallowed_outcomes": [
+          "approve_gold_label",
+          "auto_accept_match",
+          "activate_alias",
+          "run_runtime_match",
+          "seed_database",
+          "promote_live_proof"
+        ],
+        "reviewer_id": null,
+        "reviewed_at": null,
+        "evidence_refs": [],
+        "notes": null
+      },
+      "promotion_flags": {
+        "gold_label_approved": false,
+        "source_review_accepted": false,
+        "evaluator_ready": false,
+        "alias_activation_allowed": false,
+        "auto_accept_allowed": false,
+        "runtime_match_allowed": false,
+        "live_proof_allowed": false
+      },
+      "blocked_next_steps": [
+        "human_gold_label_input_pending",
+        "source_review_input_pending",
+        "review_decision_input_artifact_records_no_current_decisions",
+        "human_gold_label_input_pending",
+        "source_review_input_pending",
+        "review_decision_input_contract_records_no_current_decisions",
+        "human_gold_label_decision_missing",
+        "source_review_decision_missing",
+        "decision_intake_artifact_records_no_current_decisions",
+        "human_gold_label_review_recorded",
+        "source_review_decisions_recorded",
+        "static_source_evidence_complete_or_scoped",
+        "false_positive_evaluator_target_defined",
+        "static_canonical_missing:cp_neviot_water_1_5l"
+      ]
+    },
+    {
+      "case_id": "GC-P22",
+      "case_type": "positive_alias",
+      "expected_canonical_key": "cp_ein_gedi_water_1_5l",
+      "review_queue": "source_evidence_missing",
+      "evaluator_bucket": "source_evidence_missing",
+      "source_evidence_status": "static_source_evidence_missing",
+      "barcode_alias_status": "inactive_barcode_alias_not_required",
+      "human_gold_label_input": {
+        "state": "pending",
+        "current_outcome": null,
+        "allowed_future_outcomes": [
+          "approve_gold_label_after_review",
+          "reject_gold_label",
+          "keep_review_required"
+        ],
+        "reviewer_id": null,
+        "reviewed_at": null,
+        "evidence_refs": [],
+        "notes": null
+      },
+      "source_review_input": {
+        "state": "pending",
+        "current_outcome": null,
+        "allowed_future_outcomes": [
+          "request_more_source_evidence",
+          "keep_missing_source_blocker"
+        ],
+        "disallowed_outcomes": [
+          "approve_gold_label",
+          "auto_accept_match",
+          "activate_alias",
+          "run_runtime_match",
+          "seed_database",
+          "promote_live_proof"
+        ],
+        "reviewer_id": null,
+        "reviewed_at": null,
+        "evidence_refs": [],
+        "notes": null
+      },
+      "promotion_flags": {
+        "gold_label_approved": false,
+        "source_review_accepted": false,
+        "evaluator_ready": false,
+        "alias_activation_allowed": false,
+        "auto_accept_allowed": false,
+        "runtime_match_allowed": false,
+        "live_proof_allowed": false
+      },
+      "blocked_next_steps": [
+        "human_gold_label_input_pending",
+        "source_review_input_pending",
+        "review_decision_input_artifact_records_no_current_decisions",
+        "human_gold_label_input_pending",
+        "source_review_input_pending",
+        "review_decision_input_contract_records_no_current_decisions",
+        "human_gold_label_decision_missing",
+        "source_review_decision_missing",
+        "decision_intake_artifact_records_no_current_decisions",
+        "human_gold_label_review_recorded",
+        "source_review_decisions_recorded",
+        "static_source_evidence_complete_or_scoped",
+        "false_positive_evaluator_target_defined",
+        "static_canonical_missing:cp_ein_gedi_water_1_5l"
+      ]
+    },
+    {
+      "case_id": "GC-P23",
+      "case_type": "positive_alias",
+      "expected_canonical_key": "cp_coca_cola_1_5l",
+      "review_queue": "source_evidence_missing",
+      "evaluator_bucket": "source_evidence_missing",
+      "source_evidence_status": "static_source_evidence_missing",
+      "barcode_alias_status": "inactive_barcode_alias_not_required",
+      "human_gold_label_input": {
+        "state": "pending",
+        "current_outcome": null,
+        "allowed_future_outcomes": [
+          "approve_gold_label_after_review",
+          "reject_gold_label",
+          "keep_review_required"
+        ],
+        "reviewer_id": null,
+        "reviewed_at": null,
+        "evidence_refs": [],
+        "notes": null
+      },
+      "source_review_input": {
+        "state": "pending",
+        "current_outcome": null,
+        "allowed_future_outcomes": [
+          "request_more_source_evidence",
+          "keep_missing_source_blocker"
+        ],
+        "disallowed_outcomes": [
+          "approve_gold_label",
+          "auto_accept_match",
+          "activate_alias",
+          "run_runtime_match",
+          "seed_database",
+          "promote_live_proof"
+        ],
+        "reviewer_id": null,
+        "reviewed_at": null,
+        "evidence_refs": [],
+        "notes": null
+      },
+      "promotion_flags": {
+        "gold_label_approved": false,
+        "source_review_accepted": false,
+        "evaluator_ready": false,
+        "alias_activation_allowed": false,
+        "auto_accept_allowed": false,
+        "runtime_match_allowed": false,
+        "live_proof_allowed": false
+      },
+      "blocked_next_steps": [
+        "human_gold_label_input_pending",
+        "source_review_input_pending",
+        "review_decision_input_artifact_records_no_current_decisions",
+        "human_gold_label_input_pending",
+        "source_review_input_pending",
+        "review_decision_input_contract_records_no_current_decisions",
+        "human_gold_label_decision_missing",
+        "source_review_decision_missing",
+        "decision_intake_artifact_records_no_current_decisions",
+        "human_gold_label_review_recorded",
+        "source_review_decisions_recorded",
+        "static_source_evidence_complete_or_scoped",
+        "false_positive_evaluator_target_defined",
+        "static_canonical_missing:cp_coca_cola_1_5l"
+      ]
+    },
+    {
+      "case_id": "GC-P24",
+      "case_type": "positive_alias",
+      "expected_canonical_key": "cp_prigat_orange_1l",
+      "review_queue": "source_evidence_missing",
+      "evaluator_bucket": "source_evidence_missing",
+      "source_evidence_status": "static_source_evidence_missing",
+      "barcode_alias_status": "inactive_barcode_alias_not_required",
+      "human_gold_label_input": {
+        "state": "pending",
+        "current_outcome": null,
+        "allowed_future_outcomes": [
+          "approve_gold_label_after_review",
+          "reject_gold_label",
+          "keep_review_required"
+        ],
+        "reviewer_id": null,
+        "reviewed_at": null,
+        "evidence_refs": [],
+        "notes": null
+      },
+      "source_review_input": {
+        "state": "pending",
+        "current_outcome": null,
+        "allowed_future_outcomes": [
+          "request_more_source_evidence",
+          "keep_missing_source_blocker"
+        ],
+        "disallowed_outcomes": [
+          "approve_gold_label",
+          "auto_accept_match",
+          "activate_alias",
+          "run_runtime_match",
+          "seed_database",
+          "promote_live_proof"
+        ],
+        "reviewer_id": null,
+        "reviewed_at": null,
+        "evidence_refs": [],
+        "notes": null
+      },
+      "promotion_flags": {
+        "gold_label_approved": false,
+        "source_review_accepted": false,
+        "evaluator_ready": false,
+        "alias_activation_allowed": false,
+        "auto_accept_allowed": false,
+        "runtime_match_allowed": false,
+        "live_proof_allowed": false
+      },
+      "blocked_next_steps": [
+        "human_gold_label_input_pending",
+        "source_review_input_pending",
+        "review_decision_input_artifact_records_no_current_decisions",
+        "human_gold_label_input_pending",
+        "source_review_input_pending",
+        "review_decision_input_contract_records_no_current_decisions",
+        "human_gold_label_decision_missing",
+        "source_review_decision_missing",
+        "decision_intake_artifact_records_no_current_decisions",
+        "human_gold_label_review_recorded",
+        "source_review_decisions_recorded",
+        "static_source_evidence_complete_or_scoped",
+        "false_positive_evaluator_target_defined",
+        "static_canonical_missing:cp_prigat_orange_1l"
+      ]
+    },
+    {
+      "case_id": "GC-P25",
+      "case_type": "positive_alias",
+      "expected_canonical_key": "cp_starkist_tuna_oil_160g",
+      "review_queue": "source_evidence_missing",
+      "evaluator_bucket": "source_evidence_missing",
+      "source_evidence_status": "static_source_evidence_missing",
+      "barcode_alias_status": "inactive_barcode_alias_not_required",
+      "human_gold_label_input": {
+        "state": "pending",
+        "current_outcome": null,
+        "allowed_future_outcomes": [
+          "approve_gold_label_after_review",
+          "reject_gold_label",
+          "keep_review_required"
+        ],
+        "reviewer_id": null,
+        "reviewed_at": null,
+        "evidence_refs": [],
+        "notes": null
+      },
+      "source_review_input": {
+        "state": "pending",
+        "current_outcome": null,
+        "allowed_future_outcomes": [
+          "request_more_source_evidence",
+          "keep_missing_source_blocker"
+        ],
+        "disallowed_outcomes": [
+          "approve_gold_label",
+          "auto_accept_match",
+          "activate_alias",
+          "run_runtime_match",
+          "seed_database",
+          "promote_live_proof"
+        ],
+        "reviewer_id": null,
+        "reviewed_at": null,
+        "evidence_refs": [],
+        "notes": null
+      },
+      "promotion_flags": {
+        "gold_label_approved": false,
+        "source_review_accepted": false,
+        "evaluator_ready": false,
+        "alias_activation_allowed": false,
+        "auto_accept_allowed": false,
+        "runtime_match_allowed": false,
+        "live_proof_allowed": false
+      },
+      "blocked_next_steps": [
+        "human_gold_label_input_pending",
+        "source_review_input_pending",
+        "review_decision_input_artifact_records_no_current_decisions",
+        "human_gold_label_input_pending",
+        "source_review_input_pending",
+        "review_decision_input_contract_records_no_current_decisions",
+        "human_gold_label_decision_missing",
+        "source_review_decision_missing",
+        "decision_intake_artifact_records_no_current_decisions",
+        "human_gold_label_review_recorded",
+        "source_review_decisions_recorded",
+        "static_source_evidence_complete_or_scoped",
+        "false_positive_evaluator_target_defined",
+        "static_canonical_missing:cp_starkist_tuna_oil_160g"
+      ]
+    },
+    {
+      "case_id": "GC-P26",
+      "case_type": "positive_alias",
+      "expected_canonical_key": "cp_hashachar_spread_500g",
+      "review_queue": "static_evidence_reviewable",
+      "evaluator_bucket": "static_evidence_reviewable_not_evaluator_ready",
+      "source_evidence_status": "static_source_evidence_present",
+      "barcode_alias_status": "inactive_barcode_alias_not_required",
+      "human_gold_label_input": {
+        "state": "pending",
+        "current_outcome": null,
+        "allowed_future_outcomes": [
+          "approve_gold_label_after_review",
+          "reject_gold_label",
+          "keep_review_required"
+        ],
+        "reviewer_id": null,
+        "reviewed_at": null,
+        "evidence_refs": [],
+        "notes": null
+      },
+      "source_review_input": {
+        "state": "pending",
+        "current_outcome": null,
+        "allowed_future_outcomes": [
+          "confirm_static_source_evidence_only",
+          "request_more_source_evidence"
+        ],
+        "disallowed_outcomes": [
+          "approve_gold_label",
+          "auto_accept_match",
+          "activate_alias",
+          "run_runtime_match",
+          "seed_database",
+          "promote_live_proof"
+        ],
+        "reviewer_id": null,
+        "reviewed_at": null,
+        "evidence_refs": [],
+        "notes": null
+      },
+      "promotion_flags": {
+        "gold_label_approved": false,
+        "source_review_accepted": false,
+        "evaluator_ready": false,
+        "alias_activation_allowed": false,
+        "auto_accept_allowed": false,
+        "runtime_match_allowed": false,
+        "live_proof_allowed": false
+      },
+      "blocked_next_steps": [
+        "human_gold_label_input_pending",
+        "source_review_input_pending",
+        "review_decision_input_artifact_records_no_current_decisions",
+        "human_gold_label_input_pending",
+        "source_review_input_pending",
+        "review_decision_input_contract_records_no_current_decisions",
+        "human_gold_label_decision_missing",
+        "source_review_decision_missing",
+        "decision_intake_artifact_records_no_current_decisions",
+        "human_gold_label_review_recorded",
+        "source_review_decisions_recorded",
+        "receipt_inputs_accepted_for_matching_demo",
+        "import_readiness_policy_approved",
+        "false_positive_evaluator_target_defined",
+        "static_coverage_only_not_runtime_ready"
+      ]
+    },
+    {
+      "case_id": "GC-P27",
+      "case_type": "positive_alias",
+      "expected_canonical_key": "cp_elite_turkish_coffee_100g",
+      "review_queue": "source_evidence_missing",
+      "evaluator_bucket": "source_evidence_missing",
+      "source_evidence_status": "static_source_evidence_missing",
+      "barcode_alias_status": "inactive_barcode_alias_not_required",
+      "human_gold_label_input": {
+        "state": "pending",
+        "current_outcome": null,
+        "allowed_future_outcomes": [
+          "approve_gold_label_after_review",
+          "reject_gold_label",
+          "keep_review_required"
+        ],
+        "reviewer_id": null,
+        "reviewed_at": null,
+        "evidence_refs": [],
+        "notes": null
+      },
+      "source_review_input": {
+        "state": "pending",
+        "current_outcome": null,
+        "allowed_future_outcomes": [
+          "request_more_source_evidence",
+          "keep_missing_source_blocker"
+        ],
+        "disallowed_outcomes": [
+          "approve_gold_label",
+          "auto_accept_match",
+          "activate_alias",
+          "run_runtime_match",
+          "seed_database",
+          "promote_live_proof"
+        ],
+        "reviewer_id": null,
+        "reviewed_at": null,
+        "evidence_refs": [],
+        "notes": null
+      },
+      "promotion_flags": {
+        "gold_label_approved": false,
+        "source_review_accepted": false,
+        "evaluator_ready": false,
+        "alias_activation_allowed": false,
+        "auto_accept_allowed": false,
+        "runtime_match_allowed": false,
+        "live_proof_allowed": false
+      },
+      "blocked_next_steps": [
+        "human_gold_label_input_pending",
+        "source_review_input_pending",
+        "review_decision_input_artifact_records_no_current_decisions",
+        "human_gold_label_input_pending",
+        "source_review_input_pending",
+        "review_decision_input_contract_records_no_current_decisions",
+        "human_gold_label_decision_missing",
+        "source_review_decision_missing",
+        "decision_intake_artifact_records_no_current_decisions",
+        "human_gold_label_review_recorded",
+        "source_review_decisions_recorded",
+        "static_source_evidence_complete_or_scoped",
+        "false_positive_evaluator_target_defined",
+        "static_canonical_missing:cp_elite_turkish_coffee_100g"
+      ]
+    },
+    {
+      "case_id": "GC-P28",
+      "case_type": "positive_alias",
+      "expected_canonical_key": "cp_osem_bamba_80g",
+      "review_queue": "static_evidence_reviewable",
+      "evaluator_bucket": "static_evidence_reviewable_not_evaluator_ready",
+      "source_evidence_status": "static_source_evidence_present",
+      "barcode_alias_status": "inactive_barcode_alias_not_required",
+      "human_gold_label_input": {
+        "state": "pending",
+        "current_outcome": null,
+        "allowed_future_outcomes": [
+          "approve_gold_label_after_review",
+          "reject_gold_label",
+          "keep_review_required"
+        ],
+        "reviewer_id": null,
+        "reviewed_at": null,
+        "evidence_refs": [],
+        "notes": null
+      },
+      "source_review_input": {
+        "state": "pending",
+        "current_outcome": null,
+        "allowed_future_outcomes": [
+          "confirm_static_source_evidence_only",
+          "request_more_source_evidence"
+        ],
+        "disallowed_outcomes": [
+          "approve_gold_label",
+          "auto_accept_match",
+          "activate_alias",
+          "run_runtime_match",
+          "seed_database",
+          "promote_live_proof"
+        ],
+        "reviewer_id": null,
+        "reviewed_at": null,
+        "evidence_refs": [],
+        "notes": null
+      },
+      "promotion_flags": {
+        "gold_label_approved": false,
+        "source_review_accepted": false,
+        "evaluator_ready": false,
+        "alias_activation_allowed": false,
+        "auto_accept_allowed": false,
+        "runtime_match_allowed": false,
+        "live_proof_allowed": false
+      },
+      "blocked_next_steps": [
+        "human_gold_label_input_pending",
+        "source_review_input_pending",
+        "review_decision_input_artifact_records_no_current_decisions",
+        "human_gold_label_input_pending",
+        "source_review_input_pending",
+        "review_decision_input_contract_records_no_current_decisions",
+        "human_gold_label_decision_missing",
+        "source_review_decision_missing",
+        "decision_intake_artifact_records_no_current_decisions",
+        "human_gold_label_review_recorded",
+        "source_review_decisions_recorded",
+        "receipt_inputs_accepted_for_matching_demo",
+        "import_readiness_policy_approved",
+        "false_positive_evaluator_target_defined",
+        "static_coverage_only_not_runtime_ready"
+      ]
+    },
+    {
+      "case_id": "GC-P29",
+      "case_type": "positive_alias",
+      "expected_canonical_key": "cp_sano_dish_soap_1l",
+      "review_queue": "source_evidence_missing",
+      "evaluator_bucket": "source_evidence_missing",
+      "source_evidence_status": "static_source_evidence_missing",
+      "barcode_alias_status": "inactive_barcode_alias_not_required",
+      "human_gold_label_input": {
+        "state": "pending",
+        "current_outcome": null,
+        "allowed_future_outcomes": [
+          "approve_gold_label_after_review",
+          "reject_gold_label",
+          "keep_review_required"
+        ],
+        "reviewer_id": null,
+        "reviewed_at": null,
+        "evidence_refs": [],
+        "notes": null
+      },
+      "source_review_input": {
+        "state": "pending",
+        "current_outcome": null,
+        "allowed_future_outcomes": [
+          "request_more_source_evidence",
+          "keep_missing_source_blocker"
+        ],
+        "disallowed_outcomes": [
+          "approve_gold_label",
+          "auto_accept_match",
+          "activate_alias",
+          "run_runtime_match",
+          "seed_database",
+          "promote_live_proof"
+        ],
+        "reviewer_id": null,
+        "reviewed_at": null,
+        "evidence_refs": [],
+        "notes": null
+      },
+      "promotion_flags": {
+        "gold_label_approved": false,
+        "source_review_accepted": false,
+        "evaluator_ready": false,
+        "alias_activation_allowed": false,
+        "auto_accept_allowed": false,
+        "runtime_match_allowed": false,
+        "live_proof_allowed": false
+      },
+      "blocked_next_steps": [
+        "human_gold_label_input_pending",
+        "source_review_input_pending",
+        "review_decision_input_artifact_records_no_current_decisions",
+        "human_gold_label_input_pending",
+        "source_review_input_pending",
+        "review_decision_input_contract_records_no_current_decisions",
+        "human_gold_label_decision_missing",
+        "source_review_decision_missing",
+        "decision_intake_artifact_records_no_current_decisions",
+        "human_gold_label_review_recorded",
+        "source_review_decisions_recorded",
+        "static_source_evidence_complete_or_scoped",
+        "false_positive_evaluator_target_defined",
+        "static_canonical_missing:cp_sano_dish_soap_1l"
+      ]
+    },
+    {
+      "case_id": "GC-P30",
+      "case_type": "positive_alias",
+      "expected_canonical_key": "cp_lily_toilet_paper_32",
+      "review_queue": "source_evidence_missing",
+      "evaluator_bucket": "source_evidence_missing",
+      "source_evidence_status": "static_source_evidence_missing",
+      "barcode_alias_status": "inactive_barcode_alias_not_required",
+      "human_gold_label_input": {
+        "state": "pending",
+        "current_outcome": null,
+        "allowed_future_outcomes": [
+          "approve_gold_label_after_review",
+          "reject_gold_label",
+          "keep_review_required"
+        ],
+        "reviewer_id": null,
+        "reviewed_at": null,
+        "evidence_refs": [],
+        "notes": null
+      },
+      "source_review_input": {
+        "state": "pending",
+        "current_outcome": null,
+        "allowed_future_outcomes": [
+          "request_more_source_evidence",
+          "keep_missing_source_blocker"
+        ],
+        "disallowed_outcomes": [
+          "approve_gold_label",
+          "auto_accept_match",
+          "activate_alias",
+          "run_runtime_match",
+          "seed_database",
+          "promote_live_proof"
+        ],
+        "reviewer_id": null,
+        "reviewed_at": null,
+        "evidence_refs": [],
+        "notes": null
+      },
+      "promotion_flags": {
+        "gold_label_approved": false,
+        "source_review_accepted": false,
+        "evaluator_ready": false,
+        "alias_activation_allowed": false,
+        "auto_accept_allowed": false,
+        "runtime_match_allowed": false,
+        "live_proof_allowed": false
+      },
+      "blocked_next_steps": [
+        "human_gold_label_input_pending",
+        "source_review_input_pending",
+        "review_decision_input_artifact_records_no_current_decisions",
+        "human_gold_label_input_pending",
+        "source_review_input_pending",
+        "review_decision_input_contract_records_no_current_decisions",
+        "human_gold_label_decision_missing",
+        "source_review_decision_missing",
+        "decision_intake_artifact_records_no_current_decisions",
+        "human_gold_label_review_recorded",
+        "source_review_decisions_recorded",
+        "static_source_evidence_complete_or_scoped",
+        "false_positive_evaluator_target_defined",
+        "static_canonical_missing:cp_lily_toilet_paper_32"
+      ]
+    },
+    {
+      "case_id": "GC-B01",
+      "case_type": "barcode_positive",
+      "expected_canonical_key": "cp_tnuva_milk_3pct_1l",
+      "review_queue": "barcode_live_proof_blocked",
+      "evaluator_bucket": "barcode_live_proof_blocked",
+      "source_evidence_status": "static_source_evidence_present",
+      "barcode_alias_status": "inactive_barcode_alias_present",
+      "human_gold_label_input": {
+        "state": "pending",
+        "current_outcome": null,
+        "allowed_future_outcomes": [
+          "approve_gold_label_after_review",
+          "reject_gold_label",
+          "keep_review_required"
+        ],
+        "reviewer_id": null,
+        "reviewed_at": null,
+        "evidence_refs": [],
+        "notes": null
+      },
+      "source_review_input": {
+        "state": "pending",
+        "current_outcome": null,
+        "allowed_future_outcomes": [
+          "confirm_static_source_evidence_only",
+          "keep_barcode_live_proof_blocked",
+          "request_more_source_evidence"
+        ],
+        "disallowed_outcomes": [
+          "approve_gold_label",
+          "auto_accept_match",
+          "activate_alias",
+          "run_runtime_match",
+          "seed_database",
+          "promote_live_proof"
+        ],
+        "reviewer_id": null,
+        "reviewed_at": null,
+        "evidence_refs": [],
+        "notes": null
+      },
+      "promotion_flags": {
+        "gold_label_approved": false,
+        "source_review_accepted": false,
+        "evaluator_ready": false,
+        "alias_activation_allowed": false,
+        "auto_accept_allowed": false,
+        "runtime_match_allowed": false,
+        "live_proof_allowed": false
+      },
+      "blocked_next_steps": [
+        "human_gold_label_input_pending",
+        "source_review_input_pending",
+        "review_decision_input_artifact_records_no_current_decisions",
+        "human_gold_label_input_pending",
+        "source_review_input_pending",
+        "review_decision_input_contract_records_no_current_decisions",
+        "human_gold_label_decision_missing",
+        "source_review_decision_missing",
+        "decision_intake_artifact_records_no_current_decisions",
+        "human_gold_label_review_recorded",
+        "source_review_decisions_recorded",
+        "barcode_placeholders_resolved_or_scoped",
+        "receipt_inputs_accepted_for_matching_demo",
+        "import_readiness_policy_approved",
+        "false_positive_evaluator_target_defined",
+        "inactive_barcode_alias_static_coverage_only",
+        "barcode_live_proof_blocked"
+      ]
+    },
+    {
+      "case_id": "GC-B02",
+      "case_type": "barcode_positive",
+      "expected_canonical_key": "cp_tnuva_cottage_5pct_250g",
+      "review_queue": "source_evidence_missing",
+      "evaluator_bucket": "source_evidence_missing",
+      "source_evidence_status": "static_source_evidence_missing",
+      "barcode_alias_status": "inactive_barcode_alias_missing",
+      "human_gold_label_input": {
+        "state": "pending",
+        "current_outcome": null,
+        "allowed_future_outcomes": [
+          "approve_gold_label_after_review",
+          "reject_gold_label",
+          "keep_review_required"
+        ],
+        "reviewer_id": null,
+        "reviewed_at": null,
+        "evidence_refs": [],
+        "notes": null
+      },
+      "source_review_input": {
+        "state": "pending",
+        "current_outcome": null,
+        "allowed_future_outcomes": [
+          "request_more_source_evidence",
+          "keep_missing_source_blocker"
+        ],
+        "disallowed_outcomes": [
+          "approve_gold_label",
+          "auto_accept_match",
+          "activate_alias",
+          "run_runtime_match",
+          "seed_database",
+          "promote_live_proof"
+        ],
+        "reviewer_id": null,
+        "reviewed_at": null,
+        "evidence_refs": [],
+        "notes": null
+      },
+      "promotion_flags": {
+        "gold_label_approved": false,
+        "source_review_accepted": false,
+        "evaluator_ready": false,
+        "alias_activation_allowed": false,
+        "auto_accept_allowed": false,
+        "runtime_match_allowed": false,
+        "live_proof_allowed": false
+      },
+      "blocked_next_steps": [
+        "human_gold_label_input_pending",
+        "source_review_input_pending",
+        "review_decision_input_artifact_records_no_current_decisions",
+        "human_gold_label_input_pending",
+        "source_review_input_pending",
+        "review_decision_input_contract_records_no_current_decisions",
+        "human_gold_label_decision_missing",
+        "source_review_decision_missing",
+        "decision_intake_artifact_records_no_current_decisions",
+        "human_gold_label_review_recorded",
+        "source_review_decisions_recorded",
+        "static_source_evidence_complete_or_scoped",
+        "false_positive_evaluator_target_defined",
+        "static_canonical_missing:cp_tnuva_cottage_5pct_250g"
+      ]
+    },
+    {
+      "case_id": "GC-B03",
+      "case_type": "barcode_positive",
+      "expected_canonical_key": "cp_osem_spaghetti_500g",
+      "review_queue": "barcode_live_proof_blocked",
+      "evaluator_bucket": "barcode_live_proof_blocked",
+      "source_evidence_status": "static_source_evidence_present",
+      "barcode_alias_status": "inactive_barcode_alias_present",
+      "human_gold_label_input": {
+        "state": "pending",
+        "current_outcome": null,
+        "allowed_future_outcomes": [
+          "approve_gold_label_after_review",
+          "reject_gold_label",
+          "keep_review_required"
+        ],
+        "reviewer_id": null,
+        "reviewed_at": null,
+        "evidence_refs": [],
+        "notes": null
+      },
+      "source_review_input": {
+        "state": "pending",
+        "current_outcome": null,
+        "allowed_future_outcomes": [
+          "confirm_static_source_evidence_only",
+          "keep_barcode_live_proof_blocked",
+          "request_more_source_evidence"
+        ],
+        "disallowed_outcomes": [
+          "approve_gold_label",
+          "auto_accept_match",
+          "activate_alias",
+          "run_runtime_match",
+          "seed_database",
+          "promote_live_proof"
+        ],
+        "reviewer_id": null,
+        "reviewed_at": null,
+        "evidence_refs": [],
+        "notes": null
+      },
+      "promotion_flags": {
+        "gold_label_approved": false,
+        "source_review_accepted": false,
+        "evaluator_ready": false,
+        "alias_activation_allowed": false,
+        "auto_accept_allowed": false,
+        "runtime_match_allowed": false,
+        "live_proof_allowed": false
+      },
+      "blocked_next_steps": [
+        "human_gold_label_input_pending",
+        "source_review_input_pending",
+        "review_decision_input_artifact_records_no_current_decisions",
+        "human_gold_label_input_pending",
+        "source_review_input_pending",
+        "review_decision_input_contract_records_no_current_decisions",
+        "human_gold_label_decision_missing",
+        "source_review_decision_missing",
+        "decision_intake_artifact_records_no_current_decisions",
+        "human_gold_label_review_recorded",
+        "source_review_decisions_recorded",
+        "barcode_placeholders_resolved_or_scoped",
+        "receipt_inputs_accepted_for_matching_demo",
+        "import_readiness_policy_approved",
+        "false_positive_evaluator_target_defined",
+        "inactive_barcode_alias_static_coverage_only",
+        "barcode_live_proof_blocked"
+      ]
+    },
+    {
+      "case_id": "GC-B04",
+      "case_type": "barcode_positive",
+      "expected_canonical_key": "cp_sugat_rice_1kg",
+      "review_queue": "source_evidence_missing",
+      "evaluator_bucket": "source_evidence_missing",
+      "source_evidence_status": "static_source_evidence_missing",
+      "barcode_alias_status": "inactive_barcode_alias_not_required",
+      "human_gold_label_input": {
+        "state": "pending",
+        "current_outcome": null,
+        "allowed_future_outcomes": [
+          "approve_gold_label_after_review",
+          "reject_gold_label",
+          "keep_review_required"
+        ],
+        "reviewer_id": null,
+        "reviewed_at": null,
+        "evidence_refs": [],
+        "notes": null
+      },
+      "source_review_input": {
+        "state": "pending",
+        "current_outcome": null,
+        "allowed_future_outcomes": [
+          "request_more_source_evidence",
+          "keep_missing_source_blocker"
+        ],
+        "disallowed_outcomes": [
+          "approve_gold_label",
+          "auto_accept_match",
+          "activate_alias",
+          "run_runtime_match",
+          "seed_database",
+          "promote_live_proof"
+        ],
+        "reviewer_id": null,
+        "reviewed_at": null,
+        "evidence_refs": [],
+        "notes": null
+      },
+      "promotion_flags": {
+        "gold_label_approved": false,
+        "source_review_accepted": false,
+        "evaluator_ready": false,
+        "alias_activation_allowed": false,
+        "auto_accept_allowed": false,
+        "runtime_match_allowed": false,
+        "live_proof_allowed": false
+      },
+      "blocked_next_steps": [
+        "human_gold_label_input_pending",
+        "source_review_input_pending",
+        "review_decision_input_artifact_records_no_current_decisions",
+        "human_gold_label_input_pending",
+        "source_review_input_pending",
+        "review_decision_input_contract_records_no_current_decisions",
+        "human_gold_label_decision_missing",
+        "source_review_decision_missing",
+        "decision_intake_artifact_records_no_current_decisions",
+        "human_gold_label_review_recorded",
+        "source_review_decisions_recorded",
+        "static_source_evidence_complete_or_scoped",
+        "false_positive_evaluator_target_defined",
+        "static_canonical_missing:cp_sugat_rice_1kg"
+      ]
+    },
+    {
+      "case_id": "GC-B05",
+      "case_type": "barcode_positive",
+      "expected_canonical_key": "cp_coca_cola_1_5l",
+      "review_queue": "source_evidence_missing",
+      "evaluator_bucket": "source_evidence_missing",
+      "source_evidence_status": "static_source_evidence_missing",
+      "barcode_alias_status": "inactive_barcode_alias_missing",
+      "human_gold_label_input": {
+        "state": "pending",
+        "current_outcome": null,
+        "allowed_future_outcomes": [
+          "approve_gold_label_after_review",
+          "reject_gold_label",
+          "keep_review_required"
+        ],
+        "reviewer_id": null,
+        "reviewed_at": null,
+        "evidence_refs": [],
+        "notes": null
+      },
+      "source_review_input": {
+        "state": "pending",
+        "current_outcome": null,
+        "allowed_future_outcomes": [
+          "request_more_source_evidence",
+          "keep_missing_source_blocker"
+        ],
+        "disallowed_outcomes": [
+          "approve_gold_label",
+          "auto_accept_match",
+          "activate_alias",
+          "run_runtime_match",
+          "seed_database",
+          "promote_live_proof"
+        ],
+        "reviewer_id": null,
+        "reviewed_at": null,
+        "evidence_refs": [],
+        "notes": null
+      },
+      "promotion_flags": {
+        "gold_label_approved": false,
+        "source_review_accepted": false,
+        "evaluator_ready": false,
+        "alias_activation_allowed": false,
+        "auto_accept_allowed": false,
+        "runtime_match_allowed": false,
+        "live_proof_allowed": false
+      },
+      "blocked_next_steps": [
+        "human_gold_label_input_pending",
+        "source_review_input_pending",
+        "review_decision_input_artifact_records_no_current_decisions",
+        "human_gold_label_input_pending",
+        "source_review_input_pending",
+        "review_decision_input_contract_records_no_current_decisions",
+        "human_gold_label_decision_missing",
+        "source_review_decision_missing",
+        "decision_intake_artifact_records_no_current_decisions",
+        "human_gold_label_review_recorded",
+        "source_review_decisions_recorded",
+        "static_source_evidence_complete_or_scoped",
+        "false_positive_evaluator_target_defined",
+        "static_canonical_missing:cp_coca_cola_1_5l"
+      ]
+    },
+    {
+      "case_id": "GC-B06",
+      "case_type": "barcode_positive",
+      "expected_canonical_key": "cp_starkist_tuna_oil_160g",
+      "review_queue": "source_evidence_missing",
+      "evaluator_bucket": "source_evidence_missing",
+      "source_evidence_status": "static_source_evidence_missing",
+      "barcode_alias_status": "inactive_barcode_alias_not_required",
+      "human_gold_label_input": {
+        "state": "pending",
+        "current_outcome": null,
+        "allowed_future_outcomes": [
+          "approve_gold_label_after_review",
+          "reject_gold_label",
+          "keep_review_required"
+        ],
+        "reviewer_id": null,
+        "reviewed_at": null,
+        "evidence_refs": [],
+        "notes": null
+      },
+      "source_review_input": {
+        "state": "pending",
+        "current_outcome": null,
+        "allowed_future_outcomes": [
+          "request_more_source_evidence",
+          "keep_missing_source_blocker"
+        ],
+        "disallowed_outcomes": [
+          "approve_gold_label",
+          "auto_accept_match",
+          "activate_alias",
+          "run_runtime_match",
+          "seed_database",
+          "promote_live_proof"
+        ],
+        "reviewer_id": null,
+        "reviewed_at": null,
+        "evidence_refs": [],
+        "notes": null
+      },
+      "promotion_flags": {
+        "gold_label_approved": false,
+        "source_review_accepted": false,
+        "evaluator_ready": false,
+        "alias_activation_allowed": false,
+        "auto_accept_allowed": false,
+        "runtime_match_allowed": false,
+        "live_proof_allowed": false
+      },
+      "blocked_next_steps": [
+        "human_gold_label_input_pending",
+        "source_review_input_pending",
+        "review_decision_input_artifact_records_no_current_decisions",
+        "human_gold_label_input_pending",
+        "source_review_input_pending",
+        "review_decision_input_contract_records_no_current_decisions",
+        "human_gold_label_decision_missing",
+        "source_review_decision_missing",
+        "decision_intake_artifact_records_no_current_decisions",
+        "human_gold_label_review_recorded",
+        "source_review_decisions_recorded",
+        "static_source_evidence_complete_or_scoped",
+        "false_positive_evaluator_target_defined",
+        "static_canonical_missing:cp_starkist_tuna_oil_160g"
+      ]
+    },
+    {
+      "case_id": "GC-B07",
+      "case_type": "barcode_positive",
+      "expected_canonical_key": "cp_elite_turkish_coffee_100g",
+      "review_queue": "source_evidence_missing",
+      "evaluator_bucket": "source_evidence_missing",
+      "source_evidence_status": "static_source_evidence_missing",
+      "barcode_alias_status": "inactive_barcode_alias_missing",
+      "human_gold_label_input": {
+        "state": "pending",
+        "current_outcome": null,
+        "allowed_future_outcomes": [
+          "approve_gold_label_after_review",
+          "reject_gold_label",
+          "keep_review_required"
+        ],
+        "reviewer_id": null,
+        "reviewed_at": null,
+        "evidence_refs": [],
+        "notes": null
+      },
+      "source_review_input": {
+        "state": "pending",
+        "current_outcome": null,
+        "allowed_future_outcomes": [
+          "request_more_source_evidence",
+          "keep_missing_source_blocker"
+        ],
+        "disallowed_outcomes": [
+          "approve_gold_label",
+          "auto_accept_match",
+          "activate_alias",
+          "run_runtime_match",
+          "seed_database",
+          "promote_live_proof"
+        ],
+        "reviewer_id": null,
+        "reviewed_at": null,
+        "evidence_refs": [],
+        "notes": null
+      },
+      "promotion_flags": {
+        "gold_label_approved": false,
+        "source_review_accepted": false,
+        "evaluator_ready": false,
+        "alias_activation_allowed": false,
+        "auto_accept_allowed": false,
+        "runtime_match_allowed": false,
+        "live_proof_allowed": false
+      },
+      "blocked_next_steps": [
+        "human_gold_label_input_pending",
+        "source_review_input_pending",
+        "review_decision_input_artifact_records_no_current_decisions",
+        "human_gold_label_input_pending",
+        "source_review_input_pending",
+        "review_decision_input_contract_records_no_current_decisions",
+        "human_gold_label_decision_missing",
+        "source_review_decision_missing",
+        "decision_intake_artifact_records_no_current_decisions",
+        "human_gold_label_review_recorded",
+        "source_review_decisions_recorded",
+        "static_source_evidence_complete_or_scoped",
+        "false_positive_evaluator_target_defined",
+        "static_canonical_missing:cp_elite_turkish_coffee_100g"
+      ]
+    },
+    {
+      "case_id": "GC-B08",
+      "case_type": "barcode_positive",
+      "expected_canonical_key": "cp_osem_bamba_80g",
+      "review_queue": "barcode_live_proof_blocked",
+      "evaluator_bucket": "barcode_live_proof_blocked",
+      "source_evidence_status": "static_source_evidence_present",
+      "barcode_alias_status": "inactive_barcode_alias_present",
+      "human_gold_label_input": {
+        "state": "pending",
+        "current_outcome": null,
+        "allowed_future_outcomes": [
+          "approve_gold_label_after_review",
+          "reject_gold_label",
+          "keep_review_required"
+        ],
+        "reviewer_id": null,
+        "reviewed_at": null,
+        "evidence_refs": [],
+        "notes": null
+      },
+      "source_review_input": {
+        "state": "pending",
+        "current_outcome": null,
+        "allowed_future_outcomes": [
+          "confirm_static_source_evidence_only",
+          "keep_barcode_live_proof_blocked",
+          "request_more_source_evidence"
+        ],
+        "disallowed_outcomes": [
+          "approve_gold_label",
+          "auto_accept_match",
+          "activate_alias",
+          "run_runtime_match",
+          "seed_database",
+          "promote_live_proof"
+        ],
+        "reviewer_id": null,
+        "reviewed_at": null,
+        "evidence_refs": [],
+        "notes": null
+      },
+      "promotion_flags": {
+        "gold_label_approved": false,
+        "source_review_accepted": false,
+        "evaluator_ready": false,
+        "alias_activation_allowed": false,
+        "auto_accept_allowed": false,
+        "runtime_match_allowed": false,
+        "live_proof_allowed": false
+      },
+      "blocked_next_steps": [
+        "human_gold_label_input_pending",
+        "source_review_input_pending",
+        "review_decision_input_artifact_records_no_current_decisions",
+        "human_gold_label_input_pending",
+        "source_review_input_pending",
+        "review_decision_input_contract_records_no_current_decisions",
+        "human_gold_label_decision_missing",
+        "source_review_decision_missing",
+        "decision_intake_artifact_records_no_current_decisions",
+        "human_gold_label_review_recorded",
+        "source_review_decisions_recorded",
+        "barcode_placeholders_resolved_or_scoped",
+        "receipt_inputs_accepted_for_matching_demo",
+        "import_readiness_policy_approved",
+        "false_positive_evaluator_target_defined",
+        "inactive_barcode_alias_static_coverage_only",
+        "barcode_live_proof_blocked"
+      ]
+    },
+    {
+      "case_id": "GC-N01",
+      "case_type": "negative_near_miss",
+      "expected_canonical_key": null,
+      "review_queue": "negative_safety",
+      "evaluator_bucket": "negative_safety_not_evaluator_ready",
+      "source_evidence_status": "static_source_evidence_not_required",
+      "barcode_alias_status": "inactive_barcode_alias_not_required",
+      "human_gold_label_input": {
+        "state": "pending",
+        "current_outcome": null,
+        "allowed_future_outcomes": [
+          "approve_gold_label_after_review",
+          "reject_gold_label",
+          "keep_review_required"
+        ],
+        "reviewer_id": null,
+        "reviewed_at": null,
+        "evidence_refs": [],
+        "notes": null
+      },
+      "source_review_input": {
+        "state": "pending",
+        "current_outcome": null,
+        "allowed_future_outcomes": [
+          "confirm_negative_must_remain_unmatched"
+        ],
+        "disallowed_outcomes": [
+          "approve_gold_label",
+          "auto_accept_match",
+          "activate_alias",
+          "run_runtime_match",
+          "seed_database",
+          "promote_live_proof"
+        ],
+        "reviewer_id": null,
+        "reviewed_at": null,
+        "evidence_refs": [],
+        "notes": null
+      },
+      "promotion_flags": {
+        "gold_label_approved": false,
+        "source_review_accepted": false,
+        "evaluator_ready": false,
+        "alias_activation_allowed": false,
+        "auto_accept_allowed": false,
+        "runtime_match_allowed": false,
+        "live_proof_allowed": false
+      },
+      "blocked_next_steps": [
+        "human_gold_label_input_pending",
+        "source_review_input_pending",
+        "review_decision_input_artifact_records_no_current_decisions",
+        "human_gold_label_input_pending",
+        "source_review_input_pending",
+        "review_decision_input_contract_records_no_current_decisions",
+        "human_gold_label_decision_missing",
+        "source_review_decision_missing",
+        "decision_intake_artifact_records_no_current_decisions",
+        "human_gold_label_review_recorded",
+        "false_positive_evaluator_target_defined",
+        "negative_safety_manual_review_required",
+        "negative_case_must_remain_unmatched"
+      ]
+    },
+    {
+      "case_id": "GC-N02",
+      "case_type": "negative_near_miss",
+      "expected_canonical_key": null,
+      "review_queue": "negative_safety",
+      "evaluator_bucket": "negative_safety_not_evaluator_ready",
+      "source_evidence_status": "static_source_evidence_not_required",
+      "barcode_alias_status": "inactive_barcode_alias_not_required",
+      "human_gold_label_input": {
+        "state": "pending",
+        "current_outcome": null,
+        "allowed_future_outcomes": [
+          "approve_gold_label_after_review",
+          "reject_gold_label",
+          "keep_review_required"
+        ],
+        "reviewer_id": null,
+        "reviewed_at": null,
+        "evidence_refs": [],
+        "notes": null
+      },
+      "source_review_input": {
+        "state": "pending",
+        "current_outcome": null,
+        "allowed_future_outcomes": [
+          "confirm_negative_must_remain_unmatched"
+        ],
+        "disallowed_outcomes": [
+          "approve_gold_label",
+          "auto_accept_match",
+          "activate_alias",
+          "run_runtime_match",
+          "seed_database",
+          "promote_live_proof"
+        ],
+        "reviewer_id": null,
+        "reviewed_at": null,
+        "evidence_refs": [],
+        "notes": null
+      },
+      "promotion_flags": {
+        "gold_label_approved": false,
+        "source_review_accepted": false,
+        "evaluator_ready": false,
+        "alias_activation_allowed": false,
+        "auto_accept_allowed": false,
+        "runtime_match_allowed": false,
+        "live_proof_allowed": false
+      },
+      "blocked_next_steps": [
+        "human_gold_label_input_pending",
+        "source_review_input_pending",
+        "review_decision_input_artifact_records_no_current_decisions",
+        "human_gold_label_input_pending",
+        "source_review_input_pending",
+        "review_decision_input_contract_records_no_current_decisions",
+        "human_gold_label_decision_missing",
+        "source_review_decision_missing",
+        "decision_intake_artifact_records_no_current_decisions",
+        "human_gold_label_review_recorded",
+        "false_positive_evaluator_target_defined",
+        "negative_safety_manual_review_required",
+        "negative_case_must_remain_unmatched"
+      ]
+    },
+    {
+      "case_id": "GC-N03",
+      "case_type": "negative_near_miss",
+      "expected_canonical_key": null,
+      "review_queue": "negative_safety",
+      "evaluator_bucket": "negative_safety_not_evaluator_ready",
+      "source_evidence_status": "static_source_evidence_not_required",
+      "barcode_alias_status": "inactive_barcode_alias_not_required",
+      "human_gold_label_input": {
+        "state": "pending",
+        "current_outcome": null,
+        "allowed_future_outcomes": [
+          "approve_gold_label_after_review",
+          "reject_gold_label",
+          "keep_review_required"
+        ],
+        "reviewer_id": null,
+        "reviewed_at": null,
+        "evidence_refs": [],
+        "notes": null
+      },
+      "source_review_input": {
+        "state": "pending",
+        "current_outcome": null,
+        "allowed_future_outcomes": [
+          "confirm_negative_must_remain_unmatched"
+        ],
+        "disallowed_outcomes": [
+          "approve_gold_label",
+          "auto_accept_match",
+          "activate_alias",
+          "run_runtime_match",
+          "seed_database",
+          "promote_live_proof"
+        ],
+        "reviewer_id": null,
+        "reviewed_at": null,
+        "evidence_refs": [],
+        "notes": null
+      },
+      "promotion_flags": {
+        "gold_label_approved": false,
+        "source_review_accepted": false,
+        "evaluator_ready": false,
+        "alias_activation_allowed": false,
+        "auto_accept_allowed": false,
+        "runtime_match_allowed": false,
+        "live_proof_allowed": false
+      },
+      "blocked_next_steps": [
+        "human_gold_label_input_pending",
+        "source_review_input_pending",
+        "review_decision_input_artifact_records_no_current_decisions",
+        "human_gold_label_input_pending",
+        "source_review_input_pending",
+        "review_decision_input_contract_records_no_current_decisions",
+        "human_gold_label_decision_missing",
+        "source_review_decision_missing",
+        "decision_intake_artifact_records_no_current_decisions",
+        "human_gold_label_review_recorded",
+        "false_positive_evaluator_target_defined",
+        "negative_safety_manual_review_required",
+        "negative_case_must_remain_unmatched"
+      ]
+    },
+    {
+      "case_id": "GC-N04",
+      "case_type": "negative_near_miss",
+      "expected_canonical_key": null,
+      "review_queue": "negative_safety",
+      "evaluator_bucket": "negative_safety_not_evaluator_ready",
+      "source_evidence_status": "static_source_evidence_not_required",
+      "barcode_alias_status": "inactive_barcode_alias_not_required",
+      "human_gold_label_input": {
+        "state": "pending",
+        "current_outcome": null,
+        "allowed_future_outcomes": [
+          "approve_gold_label_after_review",
+          "reject_gold_label",
+          "keep_review_required"
+        ],
+        "reviewer_id": null,
+        "reviewed_at": null,
+        "evidence_refs": [],
+        "notes": null
+      },
+      "source_review_input": {
+        "state": "pending",
+        "current_outcome": null,
+        "allowed_future_outcomes": [
+          "confirm_negative_must_remain_unmatched"
+        ],
+        "disallowed_outcomes": [
+          "approve_gold_label",
+          "auto_accept_match",
+          "activate_alias",
+          "run_runtime_match",
+          "seed_database",
+          "promote_live_proof"
+        ],
+        "reviewer_id": null,
+        "reviewed_at": null,
+        "evidence_refs": [],
+        "notes": null
+      },
+      "promotion_flags": {
+        "gold_label_approved": false,
+        "source_review_accepted": false,
+        "evaluator_ready": false,
+        "alias_activation_allowed": false,
+        "auto_accept_allowed": false,
+        "runtime_match_allowed": false,
+        "live_proof_allowed": false
+      },
+      "blocked_next_steps": [
+        "human_gold_label_input_pending",
+        "source_review_input_pending",
+        "review_decision_input_artifact_records_no_current_decisions",
+        "human_gold_label_input_pending",
+        "source_review_input_pending",
+        "review_decision_input_contract_records_no_current_decisions",
+        "human_gold_label_decision_missing",
+        "source_review_decision_missing",
+        "decision_intake_artifact_records_no_current_decisions",
+        "human_gold_label_review_recorded",
+        "false_positive_evaluator_target_defined",
+        "negative_safety_manual_review_required",
+        "negative_case_must_remain_unmatched"
+      ]
+    },
+    {
+      "case_id": "GC-N05",
+      "case_type": "negative_near_miss",
+      "expected_canonical_key": null,
+      "review_queue": "negative_safety",
+      "evaluator_bucket": "negative_safety_not_evaluator_ready",
+      "source_evidence_status": "static_source_evidence_not_required",
+      "barcode_alias_status": "inactive_barcode_alias_not_required",
+      "human_gold_label_input": {
+        "state": "pending",
+        "current_outcome": null,
+        "allowed_future_outcomes": [
+          "approve_gold_label_after_review",
+          "reject_gold_label",
+          "keep_review_required"
+        ],
+        "reviewer_id": null,
+        "reviewed_at": null,
+        "evidence_refs": [],
+        "notes": null
+      },
+      "source_review_input": {
+        "state": "pending",
+        "current_outcome": null,
+        "allowed_future_outcomes": [
+          "confirm_negative_must_remain_unmatched"
+        ],
+        "disallowed_outcomes": [
+          "approve_gold_label",
+          "auto_accept_match",
+          "activate_alias",
+          "run_runtime_match",
+          "seed_database",
+          "promote_live_proof"
+        ],
+        "reviewer_id": null,
+        "reviewed_at": null,
+        "evidence_refs": [],
+        "notes": null
+      },
+      "promotion_flags": {
+        "gold_label_approved": false,
+        "source_review_accepted": false,
+        "evaluator_ready": false,
+        "alias_activation_allowed": false,
+        "auto_accept_allowed": false,
+        "runtime_match_allowed": false,
+        "live_proof_allowed": false
+      },
+      "blocked_next_steps": [
+        "human_gold_label_input_pending",
+        "source_review_input_pending",
+        "review_decision_input_artifact_records_no_current_decisions",
+        "human_gold_label_input_pending",
+        "source_review_input_pending",
+        "review_decision_input_contract_records_no_current_decisions",
+        "human_gold_label_decision_missing",
+        "source_review_decision_missing",
+        "decision_intake_artifact_records_no_current_decisions",
+        "human_gold_label_review_recorded",
+        "false_positive_evaluator_target_defined",
+        "negative_safety_manual_review_required",
+        "negative_case_must_remain_unmatched"
+      ]
+    },
+    {
+      "case_id": "GC-N06",
+      "case_type": "negative_near_miss",
+      "expected_canonical_key": null,
+      "review_queue": "negative_safety",
+      "evaluator_bucket": "negative_safety_not_evaluator_ready",
+      "source_evidence_status": "static_source_evidence_not_required",
+      "barcode_alias_status": "inactive_barcode_alias_not_required",
+      "human_gold_label_input": {
+        "state": "pending",
+        "current_outcome": null,
+        "allowed_future_outcomes": [
+          "approve_gold_label_after_review",
+          "reject_gold_label",
+          "keep_review_required"
+        ],
+        "reviewer_id": null,
+        "reviewed_at": null,
+        "evidence_refs": [],
+        "notes": null
+      },
+      "source_review_input": {
+        "state": "pending",
+        "current_outcome": null,
+        "allowed_future_outcomes": [
+          "confirm_negative_must_remain_unmatched"
+        ],
+        "disallowed_outcomes": [
+          "approve_gold_label",
+          "auto_accept_match",
+          "activate_alias",
+          "run_runtime_match",
+          "seed_database",
+          "promote_live_proof"
+        ],
+        "reviewer_id": null,
+        "reviewed_at": null,
+        "evidence_refs": [],
+        "notes": null
+      },
+      "promotion_flags": {
+        "gold_label_approved": false,
+        "source_review_accepted": false,
+        "evaluator_ready": false,
+        "alias_activation_allowed": false,
+        "auto_accept_allowed": false,
+        "runtime_match_allowed": false,
+        "live_proof_allowed": false
+      },
+      "blocked_next_steps": [
+        "human_gold_label_input_pending",
+        "source_review_input_pending",
+        "review_decision_input_artifact_records_no_current_decisions",
+        "human_gold_label_input_pending",
+        "source_review_input_pending",
+        "review_decision_input_contract_records_no_current_decisions",
+        "human_gold_label_decision_missing",
+        "source_review_decision_missing",
+        "decision_intake_artifact_records_no_current_decisions",
+        "human_gold_label_review_recorded",
+        "false_positive_evaluator_target_defined",
+        "negative_safety_manual_review_required",
+        "negative_case_must_remain_unmatched"
+      ]
+    },
+    {
+      "case_id": "GC-N07",
+      "case_type": "negative_near_miss",
+      "expected_canonical_key": null,
+      "review_queue": "negative_safety",
+      "evaluator_bucket": "negative_safety_not_evaluator_ready",
+      "source_evidence_status": "static_source_evidence_not_required",
+      "barcode_alias_status": "inactive_barcode_alias_not_required",
+      "human_gold_label_input": {
+        "state": "pending",
+        "current_outcome": null,
+        "allowed_future_outcomes": [
+          "approve_gold_label_after_review",
+          "reject_gold_label",
+          "keep_review_required"
+        ],
+        "reviewer_id": null,
+        "reviewed_at": null,
+        "evidence_refs": [],
+        "notes": null
+      },
+      "source_review_input": {
+        "state": "pending",
+        "current_outcome": null,
+        "allowed_future_outcomes": [
+          "confirm_negative_must_remain_unmatched"
+        ],
+        "disallowed_outcomes": [
+          "approve_gold_label",
+          "auto_accept_match",
+          "activate_alias",
+          "run_runtime_match",
+          "seed_database",
+          "promote_live_proof"
+        ],
+        "reviewer_id": null,
+        "reviewed_at": null,
+        "evidence_refs": [],
+        "notes": null
+      },
+      "promotion_flags": {
+        "gold_label_approved": false,
+        "source_review_accepted": false,
+        "evaluator_ready": false,
+        "alias_activation_allowed": false,
+        "auto_accept_allowed": false,
+        "runtime_match_allowed": false,
+        "live_proof_allowed": false
+      },
+      "blocked_next_steps": [
+        "human_gold_label_input_pending",
+        "source_review_input_pending",
+        "review_decision_input_artifact_records_no_current_decisions",
+        "human_gold_label_input_pending",
+        "source_review_input_pending",
+        "review_decision_input_contract_records_no_current_decisions",
+        "human_gold_label_decision_missing",
+        "source_review_decision_missing",
+        "decision_intake_artifact_records_no_current_decisions",
+        "human_gold_label_review_recorded",
+        "false_positive_evaluator_target_defined",
+        "negative_safety_manual_review_required",
+        "negative_case_must_remain_unmatched"
+      ]
+    },
+    {
+      "case_id": "GC-N08",
+      "case_type": "negative_near_miss",
+      "expected_canonical_key": null,
+      "review_queue": "negative_safety",
+      "evaluator_bucket": "negative_safety_not_evaluator_ready",
+      "source_evidence_status": "static_source_evidence_not_required",
+      "barcode_alias_status": "inactive_barcode_alias_not_required",
+      "human_gold_label_input": {
+        "state": "pending",
+        "current_outcome": null,
+        "allowed_future_outcomes": [
+          "approve_gold_label_after_review",
+          "reject_gold_label",
+          "keep_review_required"
+        ],
+        "reviewer_id": null,
+        "reviewed_at": null,
+        "evidence_refs": [],
+        "notes": null
+      },
+      "source_review_input": {
+        "state": "pending",
+        "current_outcome": null,
+        "allowed_future_outcomes": [
+          "confirm_negative_must_remain_unmatched"
+        ],
+        "disallowed_outcomes": [
+          "approve_gold_label",
+          "auto_accept_match",
+          "activate_alias",
+          "run_runtime_match",
+          "seed_database",
+          "promote_live_proof"
+        ],
+        "reviewer_id": null,
+        "reviewed_at": null,
+        "evidence_refs": [],
+        "notes": null
+      },
+      "promotion_flags": {
+        "gold_label_approved": false,
+        "source_review_accepted": false,
+        "evaluator_ready": false,
+        "alias_activation_allowed": false,
+        "auto_accept_allowed": false,
+        "runtime_match_allowed": false,
+        "live_proof_allowed": false
+      },
+      "blocked_next_steps": [
+        "human_gold_label_input_pending",
+        "source_review_input_pending",
+        "review_decision_input_artifact_records_no_current_decisions",
+        "human_gold_label_input_pending",
+        "source_review_input_pending",
+        "review_decision_input_contract_records_no_current_decisions",
+        "human_gold_label_decision_missing",
+        "source_review_decision_missing",
+        "decision_intake_artifact_records_no_current_decisions",
+        "human_gold_label_review_recorded",
+        "false_positive_evaluator_target_defined",
+        "negative_safety_manual_review_required",
+        "negative_case_must_remain_unmatched"
+      ]
+    },
+    {
+      "case_id": "GC-N09",
+      "case_type": "negative_near_miss",
+      "expected_canonical_key": null,
+      "review_queue": "negative_safety",
+      "evaluator_bucket": "negative_safety_not_evaluator_ready",
+      "source_evidence_status": "static_source_evidence_not_required",
+      "barcode_alias_status": "inactive_barcode_alias_not_required",
+      "human_gold_label_input": {
+        "state": "pending",
+        "current_outcome": null,
+        "allowed_future_outcomes": [
+          "approve_gold_label_after_review",
+          "reject_gold_label",
+          "keep_review_required"
+        ],
+        "reviewer_id": null,
+        "reviewed_at": null,
+        "evidence_refs": [],
+        "notes": null
+      },
+      "source_review_input": {
+        "state": "pending",
+        "current_outcome": null,
+        "allowed_future_outcomes": [
+          "confirm_negative_must_remain_unmatched"
+        ],
+        "disallowed_outcomes": [
+          "approve_gold_label",
+          "auto_accept_match",
+          "activate_alias",
+          "run_runtime_match",
+          "seed_database",
+          "promote_live_proof"
+        ],
+        "reviewer_id": null,
+        "reviewed_at": null,
+        "evidence_refs": [],
+        "notes": null
+      },
+      "promotion_flags": {
+        "gold_label_approved": false,
+        "source_review_accepted": false,
+        "evaluator_ready": false,
+        "alias_activation_allowed": false,
+        "auto_accept_allowed": false,
+        "runtime_match_allowed": false,
+        "live_proof_allowed": false
+      },
+      "blocked_next_steps": [
+        "human_gold_label_input_pending",
+        "source_review_input_pending",
+        "review_decision_input_artifact_records_no_current_decisions",
+        "human_gold_label_input_pending",
+        "source_review_input_pending",
+        "review_decision_input_contract_records_no_current_decisions",
+        "human_gold_label_decision_missing",
+        "source_review_decision_missing",
+        "decision_intake_artifact_records_no_current_decisions",
+        "human_gold_label_review_recorded",
+        "false_positive_evaluator_target_defined",
+        "negative_safety_manual_review_required",
+        "negative_case_must_remain_unmatched"
+      ]
+    },
+    {
+      "case_id": "GC-N10",
+      "case_type": "negative_near_miss",
+      "expected_canonical_key": null,
+      "review_queue": "negative_safety",
+      "evaluator_bucket": "negative_safety_not_evaluator_ready",
+      "source_evidence_status": "static_source_evidence_not_required",
+      "barcode_alias_status": "inactive_barcode_alias_not_required",
+      "human_gold_label_input": {
+        "state": "pending",
+        "current_outcome": null,
+        "allowed_future_outcomes": [
+          "approve_gold_label_after_review",
+          "reject_gold_label",
+          "keep_review_required"
+        ],
+        "reviewer_id": null,
+        "reviewed_at": null,
+        "evidence_refs": [],
+        "notes": null
+      },
+      "source_review_input": {
+        "state": "pending",
+        "current_outcome": null,
+        "allowed_future_outcomes": [
+          "confirm_negative_must_remain_unmatched"
+        ],
+        "disallowed_outcomes": [
+          "approve_gold_label",
+          "auto_accept_match",
+          "activate_alias",
+          "run_runtime_match",
+          "seed_database",
+          "promote_live_proof"
+        ],
+        "reviewer_id": null,
+        "reviewed_at": null,
+        "evidence_refs": [],
+        "notes": null
+      },
+      "promotion_flags": {
+        "gold_label_approved": false,
+        "source_review_accepted": false,
+        "evaluator_ready": false,
+        "alias_activation_allowed": false,
+        "auto_accept_allowed": false,
+        "runtime_match_allowed": false,
+        "live_proof_allowed": false
+      },
+      "blocked_next_steps": [
+        "human_gold_label_input_pending",
+        "source_review_input_pending",
+        "review_decision_input_artifact_records_no_current_decisions",
+        "human_gold_label_input_pending",
+        "source_review_input_pending",
+        "review_decision_input_contract_records_no_current_decisions",
+        "human_gold_label_decision_missing",
+        "source_review_decision_missing",
+        "decision_intake_artifact_records_no_current_decisions",
+        "human_gold_label_review_recorded",
+        "false_positive_evaluator_target_defined",
+        "negative_safety_manual_review_required",
+        "negative_case_must_remain_unmatched"
+      ]
+    },
+    {
+      "case_id": "GC-N11",
+      "case_type": "negative_near_miss",
+      "expected_canonical_key": null,
+      "review_queue": "negative_safety",
+      "evaluator_bucket": "negative_safety_not_evaluator_ready",
+      "source_evidence_status": "static_source_evidence_not_required",
+      "barcode_alias_status": "inactive_barcode_alias_not_required",
+      "human_gold_label_input": {
+        "state": "pending",
+        "current_outcome": null,
+        "allowed_future_outcomes": [
+          "approve_gold_label_after_review",
+          "reject_gold_label",
+          "keep_review_required"
+        ],
+        "reviewer_id": null,
+        "reviewed_at": null,
+        "evidence_refs": [],
+        "notes": null
+      },
+      "source_review_input": {
+        "state": "pending",
+        "current_outcome": null,
+        "allowed_future_outcomes": [
+          "confirm_negative_must_remain_unmatched"
+        ],
+        "disallowed_outcomes": [
+          "approve_gold_label",
+          "auto_accept_match",
+          "activate_alias",
+          "run_runtime_match",
+          "seed_database",
+          "promote_live_proof"
+        ],
+        "reviewer_id": null,
+        "reviewed_at": null,
+        "evidence_refs": [],
+        "notes": null
+      },
+      "promotion_flags": {
+        "gold_label_approved": false,
+        "source_review_accepted": false,
+        "evaluator_ready": false,
+        "alias_activation_allowed": false,
+        "auto_accept_allowed": false,
+        "runtime_match_allowed": false,
+        "live_proof_allowed": false
+      },
+      "blocked_next_steps": [
+        "human_gold_label_input_pending",
+        "source_review_input_pending",
+        "review_decision_input_artifact_records_no_current_decisions",
+        "human_gold_label_input_pending",
+        "source_review_input_pending",
+        "review_decision_input_contract_records_no_current_decisions",
+        "human_gold_label_decision_missing",
+        "source_review_decision_missing",
+        "decision_intake_artifact_records_no_current_decisions",
+        "human_gold_label_review_recorded",
+        "false_positive_evaluator_target_defined",
+        "negative_safety_manual_review_required",
+        "negative_case_must_remain_unmatched"
+      ]
+    },
+    {
+      "case_id": "GC-N12",
+      "case_type": "negative_near_miss",
+      "expected_canonical_key": null,
+      "review_queue": "negative_safety",
+      "evaluator_bucket": "negative_safety_not_evaluator_ready",
+      "source_evidence_status": "static_source_evidence_not_required",
+      "barcode_alias_status": "inactive_barcode_alias_not_required",
+      "human_gold_label_input": {
+        "state": "pending",
+        "current_outcome": null,
+        "allowed_future_outcomes": [
+          "approve_gold_label_after_review",
+          "reject_gold_label",
+          "keep_review_required"
+        ],
+        "reviewer_id": null,
+        "reviewed_at": null,
+        "evidence_refs": [],
+        "notes": null
+      },
+      "source_review_input": {
+        "state": "pending",
+        "current_outcome": null,
+        "allowed_future_outcomes": [
+          "confirm_negative_must_remain_unmatched"
+        ],
+        "disallowed_outcomes": [
+          "approve_gold_label",
+          "auto_accept_match",
+          "activate_alias",
+          "run_runtime_match",
+          "seed_database",
+          "promote_live_proof"
+        ],
+        "reviewer_id": null,
+        "reviewed_at": null,
+        "evidence_refs": [],
+        "notes": null
+      },
+      "promotion_flags": {
+        "gold_label_approved": false,
+        "source_review_accepted": false,
+        "evaluator_ready": false,
+        "alias_activation_allowed": false,
+        "auto_accept_allowed": false,
+        "runtime_match_allowed": false,
+        "live_proof_allowed": false
+      },
+      "blocked_next_steps": [
+        "human_gold_label_input_pending",
+        "source_review_input_pending",
+        "review_decision_input_artifact_records_no_current_decisions",
+        "human_gold_label_input_pending",
+        "source_review_input_pending",
+        "review_decision_input_contract_records_no_current_decisions",
+        "human_gold_label_decision_missing",
+        "source_review_decision_missing",
+        "decision_intake_artifact_records_no_current_decisions",
+        "human_gold_label_review_recorded",
+        "false_positive_evaluator_target_defined",
+        "negative_safety_manual_review_required",
+        "negative_case_must_remain_unmatched"
+      ]
+    },
+    {
+      "case_id": "GC-A01",
+      "case_type": "ambiguous_no_auto_match",
+      "expected_canonical_key": null,
+      "review_queue": "ambiguous_manual_review",
+      "evaluator_bucket": "ambiguous_manual_review_not_evaluator_ready",
+      "source_evidence_status": "static_source_evidence_not_required",
+      "barcode_alias_status": "inactive_barcode_alias_not_required",
+      "human_gold_label_input": {
+        "state": "pending",
+        "current_outcome": null,
+        "allowed_future_outcomes": [
+          "approve_gold_label_after_review",
+          "reject_gold_label",
+          "keep_review_required"
+        ],
+        "reviewer_id": null,
+        "reviewed_at": null,
+        "evidence_refs": [],
+        "notes": null
+      },
+      "source_review_input": {
+        "state": "pending",
+        "current_outcome": null,
+        "allowed_future_outcomes": [
+          "keep_ambiguous_manual_review"
+        ],
+        "disallowed_outcomes": [
+          "approve_gold_label",
+          "auto_accept_match",
+          "activate_alias",
+          "run_runtime_match",
+          "seed_database",
+          "promote_live_proof"
+        ],
+        "reviewer_id": null,
+        "reviewed_at": null,
+        "evidence_refs": [],
+        "notes": null
+      },
+      "promotion_flags": {
+        "gold_label_approved": false,
+        "source_review_accepted": false,
+        "evaluator_ready": false,
+        "alias_activation_allowed": false,
+        "auto_accept_allowed": false,
+        "runtime_match_allowed": false,
+        "live_proof_allowed": false
+      },
+      "blocked_next_steps": [
+        "human_gold_label_input_pending",
+        "source_review_input_pending",
+        "review_decision_input_artifact_records_no_current_decisions",
+        "human_gold_label_input_pending",
+        "source_review_input_pending",
+        "review_decision_input_contract_records_no_current_decisions",
+        "human_gold_label_decision_missing",
+        "source_review_decision_missing",
+        "decision_intake_artifact_records_no_current_decisions",
+        "human_gold_label_review_recorded",
+        "false_positive_evaluator_target_defined",
+        "ambiguous_manual_review_required",
+        "ambiguous_case_requires_manual_review"
+      ]
+    },
+    {
+      "case_id": "GC-A02",
+      "case_type": "ambiguous_no_auto_match",
+      "expected_canonical_key": null,
+      "review_queue": "ambiguous_manual_review",
+      "evaluator_bucket": "ambiguous_manual_review_not_evaluator_ready",
+      "source_evidence_status": "static_source_evidence_not_required",
+      "barcode_alias_status": "inactive_barcode_alias_not_required",
+      "human_gold_label_input": {
+        "state": "pending",
+        "current_outcome": null,
+        "allowed_future_outcomes": [
+          "approve_gold_label_after_review",
+          "reject_gold_label",
+          "keep_review_required"
+        ],
+        "reviewer_id": null,
+        "reviewed_at": null,
+        "evidence_refs": [],
+        "notes": null
+      },
+      "source_review_input": {
+        "state": "pending",
+        "current_outcome": null,
+        "allowed_future_outcomes": [
+          "keep_ambiguous_manual_review"
+        ],
+        "disallowed_outcomes": [
+          "approve_gold_label",
+          "auto_accept_match",
+          "activate_alias",
+          "run_runtime_match",
+          "seed_database",
+          "promote_live_proof"
+        ],
+        "reviewer_id": null,
+        "reviewed_at": null,
+        "evidence_refs": [],
+        "notes": null
+      },
+      "promotion_flags": {
+        "gold_label_approved": false,
+        "source_review_accepted": false,
+        "evaluator_ready": false,
+        "alias_activation_allowed": false,
+        "auto_accept_allowed": false,
+        "runtime_match_allowed": false,
+        "live_proof_allowed": false
+      },
+      "blocked_next_steps": [
+        "human_gold_label_input_pending",
+        "source_review_input_pending",
+        "review_decision_input_artifact_records_no_current_decisions",
+        "human_gold_label_input_pending",
+        "source_review_input_pending",
+        "review_decision_input_contract_records_no_current_decisions",
+        "human_gold_label_decision_missing",
+        "source_review_decision_missing",
+        "decision_intake_artifact_records_no_current_decisions",
+        "human_gold_label_review_recorded",
+        "false_positive_evaluator_target_defined",
+        "ambiguous_manual_review_required",
+        "ambiguous_case_requires_manual_review"
+      ]
+    }
+  ],
+  "blocked_next_steps": [
+    "record_human_gold_label_decisions",
+    "record_source_review_decisions",
+    "accept_receipt_inputs",
+    "resolve_or_scope_barcode_cases",
+    "approve_import_policy",
+    "run_false_positive_evaluator"
+  ]
+}

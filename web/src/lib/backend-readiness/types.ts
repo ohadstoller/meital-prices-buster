@@ -49,6 +49,10 @@ export type ReviewDecisionInputContractStatus =
   | "blocked_review_decision_input_contract"
   | "invalid_review_decision_input_contract";
 
+export type ReviewDecisionInputArtifactStatus =
+  | "blocked_review_decision_input_artifact"
+  | "invalid_review_decision_input_artifact";
+
 export type FalsePositiveEvaluatorTargetContractStatus =
   | "blocked_false_positive_evaluator_target_contract"
   | "invalid_false_positive_evaluator_target_contract";
@@ -110,6 +114,11 @@ export type GoldSetDecisionIntakeArtifactPaths =
 
 export type ReviewDecisionInputContractArtifactPaths =
   GoldSetDecisionIntakeArtifactPaths;
+
+export interface ReviewDecisionInputArtifactPaths
+  extends ReviewDecisionInputContractArtifactPaths {
+  reviewDecisionInputsPath?: string;
+}
 
 export type FalsePositiveEvaluatorTargetContractArtifactPaths =
   GoldSetReviewDecisionContractArtifactPaths;
@@ -859,6 +868,129 @@ export interface ReviewDecisionInputContractReport {
   invalidReasons: string[];
   exitPolicy: {
     expectedCurrentState: "blocked_valid_review_decision_input_contract";
+    exitCode: 0 | 1;
+    failureReasons: string[];
+  };
+}
+
+export interface ReviewDecisionInputArtifactHumanInput {
+  state: "pending";
+  current_outcome: null;
+  allowed_future_outcomes: GoldSetHumanGoldLabelDecisionOutcome[];
+  reviewer_id: null;
+  reviewed_at: null;
+  evidence_refs: [];
+  notes: null;
+}
+
+export interface ReviewDecisionInputArtifactSourceInput {
+  state: "pending";
+  current_outcome: null;
+  allowed_future_outcomes: GoldSetSourceReviewAllowedOutcome[];
+  disallowed_outcomes: GoldSetSourceReviewDisallowedOutcome[];
+  reviewer_id: null;
+  reviewed_at: null;
+  evidence_refs: [];
+  notes: null;
+}
+
+export interface ReviewDecisionInputArtifactPromotionFlags {
+  gold_label_approved: false;
+  source_review_accepted: false;
+  evaluator_ready: false;
+  alias_activation_allowed: false;
+  auto_accept_allowed: false;
+  runtime_match_allowed: false;
+  live_proof_allowed: false;
+}
+
+export interface ReviewDecisionInputArtifactRow {
+  case_id: string;
+  case_type: ReviewDecisionInputContractCase["caseType"];
+  expected_canonical_key: string | null;
+  review_queue: ReviewDecisionInputContractCase["reviewQueue"];
+  evaluator_bucket: GoldSetEvaluatorReadinessBucket;
+  source_evidence_status: ReviewDecisionInputContractCase["sourceEvidenceStatus"];
+  barcode_alias_status: ReviewDecisionInputContractCase["barcodeAliasStatus"];
+  human_gold_label_input: ReviewDecisionInputArtifactHumanInput;
+  source_review_input: ReviewDecisionInputArtifactSourceInput;
+  promotion_flags: ReviewDecisionInputArtifactPromotionFlags;
+  blocked_next_steps: string[];
+}
+
+export interface ReviewDecisionInputArtifact {
+  artifact_version: "1.0";
+  artifact_kind: "db_independent_review_decision_inputs";
+  status: "pending_review_decision_inputs_empty";
+  source_contract_ref: "docs/data/mvp-review-decision-input-contract.md";
+  source_contract_command: "pnpm --dir web exec tsx scripts/backend-readiness/review-decision-input-contract-report.ts";
+  readiness: {
+    ready_for_gold_label_approval: false;
+    ready_for_source_review_acceptance: false;
+    ready_for_evaluator: false;
+    ready_for_alias_activation: false;
+    ready_for_runtime_matching: false;
+    ready_for_db_import: false;
+    ready_for_ocr: false;
+    ready_for_api_frontend: false;
+    ready_for_railway: false;
+    ready_for_live_proof: false;
+  };
+  summary: {
+    case_count: number;
+    pending_human_gold_label_inputs: number;
+    recorded_human_gold_label_inputs: number;
+    accepted_human_gold_label_inputs: number;
+    rejected_human_gold_label_inputs: number;
+    pending_source_review_inputs: number;
+    recorded_source_review_inputs: number;
+    accepted_source_review_inputs: number;
+    rejected_source_review_inputs: number;
+    promotion_allowed: number;
+  };
+  review_queues: Array<{
+    queue_id: GoldSetReviewQueueId;
+    item_count: number;
+    pending_human_gold_label_inputs: number;
+    pending_source_review_inputs: number;
+    recorded_human_gold_label_inputs: 0;
+    recorded_source_review_inputs: 0;
+  }>;
+  rows: ReviewDecisionInputArtifactRow[];
+  blocked_next_steps: string[];
+}
+
+export interface ReviewDecisionInputArtifactReport {
+  artifactKind: "db_independent_review_decision_input_artifact_report";
+  artifactVersion: "1.0";
+  status: ReviewDecisionInputArtifactStatus;
+  sourceReports: {
+    reviewDecisionInputContractStatus: ReviewDecisionInputContractReport["status"];
+    reviewDecisionInputContractExpectedState: ReviewDecisionInputContractReport["exitPolicy"]["expectedCurrentState"];
+    reviewDecisionInputContractExitCode: 0 | 1;
+    reviewDecisionInputContractInvalidReasonCount: number;
+  };
+  aggregateReadiness: {
+    mayRecordHumanInputs: false;
+    mayApproveGoldLabels: false;
+    mayAcceptSourceReviewInputs: false;
+    mayPromoteEvaluatorReady: false;
+    mayActivateAliases: false;
+    mayRunRuntimeMatcher: false;
+    mayUseDatabase: false;
+    mayRunImport: false;
+    mayRunOcr: false;
+    mayUseApiOrFrontend: false;
+    mayUseRailway: false;
+    mayPromoteLiveProof: false;
+  };
+  totals: ReviewDecisionInputArtifact["summary"];
+  queues: ReviewDecisionInputArtifact["review_queues"];
+  rows: ReviewDecisionInputArtifactRow[];
+  blockers: string[];
+  invalidReasons: string[];
+  exitPolicy: {
+    expectedCurrentState: "blocked_valid_review_decision_input_artifact";
     exitCode: 0 | 1;
     failureReasons: string[];
   };

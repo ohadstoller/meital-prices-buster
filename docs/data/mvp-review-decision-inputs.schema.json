@@ -1,0 +1,406 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://meital.local/schemas/mvp-review-decision-inputs.schema.json",
+  "title": "MVP review-decision inputs scaffold",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "artifact_version",
+    "artifact_kind",
+    "status",
+    "source_contract_ref",
+    "source_contract_command",
+    "readiness",
+    "summary",
+    "review_queues",
+    "rows",
+    "blocked_next_steps"
+  ],
+  "properties": {
+    "artifact_version": {
+      "const": "1.0"
+    },
+    "artifact_kind": {
+      "const": "db_independent_review_decision_inputs"
+    },
+    "status": {
+      "const": "pending_review_decision_inputs_empty"
+    },
+    "source_contract_ref": {
+      "const": "docs/data/mvp-review-decision-input-contract.md"
+    },
+    "source_contract_command": {
+      "const": "pnpm --dir web exec tsx scripts/backend-readiness/review-decision-input-contract-report.ts"
+    },
+    "readiness": {
+      "$ref": "#/$defs/readiness"
+    },
+    "summary": {
+      "$ref": "#/$defs/summary"
+    },
+    "review_queues": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/review_queue"
+      }
+    },
+    "rows": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/row"
+      }
+    },
+    "blocked_next_steps": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "$defs": {
+    "readiness": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "ready_for_gold_label_approval",
+        "ready_for_source_review_acceptance",
+        "ready_for_evaluator",
+        "ready_for_alias_activation",
+        "ready_for_runtime_matching",
+        "ready_for_db_import",
+        "ready_for_ocr",
+        "ready_for_api_frontend",
+        "ready_for_railway",
+        "ready_for_live_proof"
+      ],
+      "properties": {
+        "ready_for_gold_label_approval": {
+          "const": false
+        },
+        "ready_for_source_review_acceptance": {
+          "const": false
+        },
+        "ready_for_evaluator": {
+          "const": false
+        },
+        "ready_for_alias_activation": {
+          "const": false
+        },
+        "ready_for_runtime_matching": {
+          "const": false
+        },
+        "ready_for_db_import": {
+          "const": false
+        },
+        "ready_for_ocr": {
+          "const": false
+        },
+        "ready_for_api_frontend": {
+          "const": false
+        },
+        "ready_for_railway": {
+          "const": false
+        },
+        "ready_for_live_proof": {
+          "const": false
+        }
+      }
+    },
+    "summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "case_count",
+        "pending_human_gold_label_inputs",
+        "recorded_human_gold_label_inputs",
+        "accepted_human_gold_label_inputs",
+        "rejected_human_gold_label_inputs",
+        "pending_source_review_inputs",
+        "recorded_source_review_inputs",
+        "accepted_source_review_inputs",
+        "rejected_source_review_inputs",
+        "promotion_allowed"
+      ],
+      "properties": {
+        "case_count": {
+          "type": "integer",
+          "const": 52
+        },
+        "pending_human_gold_label_inputs": {
+          "type": "integer",
+          "const": 52
+        },
+        "recorded_human_gold_label_inputs": {
+          "type": "integer",
+          "const": 0
+        },
+        "accepted_human_gold_label_inputs": {
+          "type": "integer",
+          "const": 0
+        },
+        "rejected_human_gold_label_inputs": {
+          "type": "integer",
+          "const": 0
+        },
+        "pending_source_review_inputs": {
+          "type": "integer",
+          "const": 52
+        },
+        "recorded_source_review_inputs": {
+          "type": "integer",
+          "const": 0
+        },
+        "accepted_source_review_inputs": {
+          "type": "integer",
+          "const": 0
+        },
+        "rejected_source_review_inputs": {
+          "type": "integer",
+          "const": 0
+        },
+        "promotion_allowed": {
+          "type": "integer",
+          "const": 0
+        }
+      }
+    },
+    "review_queue": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "queue_id",
+        "item_count",
+        "pending_human_gold_label_inputs",
+        "pending_source_review_inputs",
+        "recorded_human_gold_label_inputs",
+        "recorded_source_review_inputs"
+      ],
+      "properties": {
+        "queue_id": {
+          "enum": [
+            "static_evidence_reviewable",
+            "source_evidence_missing",
+            "barcode_live_proof_blocked",
+            "negative_safety",
+            "ambiguous_manual_review",
+            "invalid_contracts"
+          ]
+        },
+        "item_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "pending_human_gold_label_inputs": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "pending_source_review_inputs": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "recorded_human_gold_label_inputs": {
+          "type": "integer",
+          "const": 0
+        },
+        "recorded_source_review_inputs": {
+          "type": "integer",
+          "const": 0
+        }
+      }
+    },
+    "row": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "case_id",
+        "case_type",
+        "expected_canonical_key",
+        "review_queue",
+        "evaluator_bucket",
+        "source_evidence_status",
+        "barcode_alias_status",
+        "human_gold_label_input",
+        "source_review_input",
+        "promotion_flags",
+        "blocked_next_steps"
+      ],
+      "properties": {
+        "case_id": {
+          "type": "string",
+          "pattern": "^GC-[A-Z][0-9]{2}$"
+        },
+        "case_type": {
+          "type": "string"
+        },
+        "expected_canonical_key": {
+          "type": ["string", "null"]
+        },
+        "review_queue": {
+          "$ref": "#/$defs/review_queue_id"
+        },
+        "evaluator_bucket": {
+          "type": "string"
+        },
+        "source_evidence_status": {
+          "type": "string"
+        },
+        "barcode_alias_status": {
+          "type": "string"
+        },
+        "human_gold_label_input": {
+          "$ref": "#/$defs/human_gold_label_input"
+        },
+        "source_review_input": {
+          "$ref": "#/$defs/source_review_input"
+        },
+        "promotion_flags": {
+          "$ref": "#/$defs/promotion_flags"
+        },
+        "blocked_next_steps": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "review_queue_id": {
+      "enum": [
+        "static_evidence_reviewable",
+        "source_evidence_missing",
+        "barcode_live_proof_blocked",
+        "negative_safety",
+        "ambiguous_manual_review",
+        "invalid_contracts"
+      ]
+    },
+    "human_gold_label_input": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "state",
+        "current_outcome",
+        "allowed_future_outcomes",
+        "reviewer_id",
+        "reviewed_at",
+        "evidence_refs",
+        "notes"
+      ],
+      "properties": {
+        "state": {
+          "const": "pending"
+        },
+        "current_outcome": {
+          "type": "null"
+        },
+        "allowed_future_outcomes": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string"
+          }
+        },
+        "reviewer_id": {
+          "type": "null"
+        },
+        "reviewed_at": {
+          "type": "null"
+        },
+        "evidence_refs": {
+          "type": "array",
+          "maxItems": 0
+        },
+        "notes": {
+          "type": "null"
+        }
+      }
+    },
+    "source_review_input": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "state",
+        "current_outcome",
+        "allowed_future_outcomes",
+        "disallowed_outcomes",
+        "reviewer_id",
+        "reviewed_at",
+        "evidence_refs",
+        "notes"
+      ],
+      "properties": {
+        "state": {
+          "const": "pending"
+        },
+        "current_outcome": {
+          "type": "null"
+        },
+        "allowed_future_outcomes": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string"
+          }
+        },
+        "disallowed_outcomes": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string"
+          }
+        },
+        "reviewer_id": {
+          "type": "null"
+        },
+        "reviewed_at": {
+          "type": "null"
+        },
+        "evidence_refs": {
+          "type": "array",
+          "maxItems": 0
+        },
+        "notes": {
+          "type": "null"
+        }
+      }
+    },
+    "promotion_flags": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "gold_label_approved",
+        "source_review_accepted",
+        "evaluator_ready",
+        "alias_activation_allowed",
+        "auto_accept_allowed",
+        "runtime_match_allowed",
+        "live_proof_allowed"
+      ],
+      "properties": {
+        "gold_label_approved": {
+          "const": false
+        },
+        "source_review_accepted": {
+          "const": false
+        },
+        "evaluator_ready": {
+          "const": false
+        },
+        "alias_activation_allowed": {
+          "const": false
+        },
+        "auto_accept_allowed": {
+          "const": false
+        },
+        "runtime_match_allowed": {
+          "const": false
+        },
+        "live_proof_allowed": {
+          "const": false
+        }
+      }
+    }
+  }
+}
