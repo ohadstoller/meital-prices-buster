@@ -39,6 +39,10 @@ export type GoldSetReviewDecisionContractStatus =
   | "blocked_gold_set_review_decision_contract"
   | "invalid_gold_set_review_decision_contract";
 
+export type FalsePositiveEvaluatorTargetContractStatus =
+  | "blocked_false_positive_evaluator_target_contract"
+  | "invalid_false_positive_evaluator_target_contract";
+
 export type GoldSetEvaluatorReadyGateStatus = "blocked" | "invalid";
 
 export type GoldSetEvaluatorReadyGateId =
@@ -85,6 +89,9 @@ export interface GoldSetEvaluatorReadyGateContractArtifactPaths
 
 export type GoldSetReviewDecisionContractArtifactPaths =
   GoldSetEvaluatorReadyGateContractArtifactPaths;
+
+export type FalsePositiveEvaluatorTargetContractArtifactPaths =
+  GoldSetReviewDecisionContractArtifactPaths;
 
 export interface ReceiptLineFixtureLoadSuccess {
   status: "loaded";
@@ -578,6 +585,109 @@ export interface GoldSetReviewDecisionContractReport {
   invalidReasons: string[];
   exitPolicy: {
     expectedCurrentState: "blocked_valid_gold_set_review_decision_contract";
+    exitCode: 0 | 1;
+    failureReasons: string[];
+  };
+}
+
+export type FalsePositiveEvaluatorSafetyBucket =
+  | "positive_alias_after_review_required"
+  | "barcode_live_proof_blocked"
+  | "negative_safety_no_match"
+  | "ambiguous_manual_review_no_auto_match";
+
+export interface FalsePositiveEvaluatorTargetPolicy {
+  targetName: "zero_false_positive_mvp_static_contract";
+  allowedFalsePositives: number;
+  falsePositiveRateTarget: number;
+  autoAcceptWithoutReviewAllowed: boolean;
+  matchingExecutionAllowed: boolean;
+  evaluatorExecutionRequired: boolean;
+  requiresHumanGoldLabelDecisions: number;
+  requiresSourceReviewDecisions: number;
+  requiresFullGoldSetCases: number;
+  negativeSafetyCasesMustRemainUnmatched: boolean;
+  ambiguousCasesRequireManualReview: boolean;
+}
+
+export interface FalsePositiveEvaluatorTargetCase {
+  caseId: string;
+  caseType: GoldSetEvaluatorReadyGateCase["caseType"];
+  expectedCanonicalKey: string | null;
+  reviewQueue: GoldSetReviewDecisionContractCase["reviewQueue"];
+  evaluatorBucket: GoldSetEvaluatorReadinessBucket;
+  safetyBucket: FalsePositiveEvaluatorSafetyBucket;
+  expectedEvaluatorOutcome:
+    | "candidate_allowed_after_review_only"
+    | "barcode_blocked_until_live_proof_scope"
+    | "must_remain_unmatched"
+    | "manual_review_only";
+  currentEvaluatorState: "not_run";
+  autoMatchAllowed: false;
+  falsePositiveAllowed: false;
+  promotionAllowed: false;
+  requiredPreconditions: string[];
+  blockers: string[];
+  readinessFlags: {
+    targetDefinedForFutureEvaluator: false;
+    mayClearEvaluatorGate: false;
+    mayRunEvaluator: false;
+    mayAutoAccept: false;
+    mayActivateAliases: false;
+    mayMatchRuntime: false;
+    mayUseDatabase: false;
+    mayPromoteLiveProof: false;
+  };
+}
+
+export interface FalsePositiveEvaluatorTargetContractReport {
+  artifactKind: "db_independent_false_positive_evaluator_target_contract";
+  artifactVersion: "1.0";
+  status: FalsePositiveEvaluatorTargetContractStatus;
+  sourceReports: {
+    evaluatorReadyGateContractStatus: GoldSetEvaluatorReadyGateContractReport["status"];
+    reviewDecisionContractStatus: GoldSetReviewDecisionContractReport["status"];
+    falsePositiveGateStatus: GoldSetEvaluatorReadyGateStatus | "missing";
+    falsePositiveGateCurrentEvidenceCount: number;
+  };
+  aggregateReadiness: {
+    mayClearEvaluatorGate: false;
+    mayRunEvaluator: false;
+    mayAcceptAutoMatches: false;
+    mayPromoteEvaluatorReady: false;
+    mayActivateAliases: false;
+    mayRunRuntimeMatcher: false;
+    mayUseDatabase: false;
+    mayRunImport: false;
+    mayRunOcr: false;
+    mayUseApiOrFrontend: false;
+    mayUseRailway: false;
+    mayPromoteLiveProof: false;
+  };
+  targetPolicy: FalsePositiveEvaluatorTargetPolicy;
+  totals: {
+    cases: number;
+    positiveAliasCases: number;
+    barcodePositiveCases: number;
+    negativeSafetyCases: number;
+    ambiguousManualReviewCases: number;
+    allowedFalsePositives: number;
+    falsePositiveRateTarget: number;
+    executedEvaluatorRuns: number;
+    acceptedAutoMatches: number;
+    promotionAllowed: number;
+    requiredHumanGoldLabelDecisions: number;
+    recordedHumanGoldLabelDecisions: number;
+    requiredSourceReviewDecisions: number;
+    recordedSourceReviewDecisions: number;
+    falsePositiveGateBlocked: number;
+    falsePositiveGateSatisfied: number;
+  };
+  cases: FalsePositiveEvaluatorTargetCase[];
+  blockers: string[];
+  invalidReasons: string[];
+  exitPolicy: {
+    expectedCurrentState: "blocked_valid_false_positive_evaluator_target_contract";
     exitCode: 0 | 1;
     failureReasons: string[];
   };
