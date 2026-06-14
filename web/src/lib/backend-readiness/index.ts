@@ -14,6 +14,7 @@ export {
   buildImportReadinessPreflightReport,
   buildImportReadinessPreflightReportFromDryRun,
 } from "./import-readiness-preflight-report";
+export { buildGoldSetDecisionIntakeArtifact } from "./gold-set-decision-intake-artifact";
 export { buildFalsePositiveEvaluatorTargetContract } from "./false-positive-evaluator-target-contract";
 export { buildGoldSetEvaluatorReadyGateContract } from "./gold-set-evaluator-ready-gate-contract";
 export { buildGoldSetReviewDecisionContract } from "./gold-set-review-decision-contract";
@@ -26,6 +27,14 @@ export type {
   GoldSetEvaluatorReadyGateContractStatus,
   GoldSetEvaluatorReadyGateId,
   GoldSetEvaluatorReadyGateStatus,
+  GoldSetDecisionIntakeArtifactPaths,
+  GoldSetDecisionIntakeArtifactReport,
+  GoldSetDecisionIntakeArtifactStatus,
+  GoldSetDecisionIntakeCase,
+  GoldSetDecisionIntakeMissingHumanDecision,
+  GoldSetDecisionIntakeMissingSourceDecision,
+  GoldSetDecisionIntakeQueue,
+  GoldSetHumanGoldLabelDecisionOutcome,
   FalsePositiveEvaluatorSafetyBucket,
   FalsePositiveEvaluatorTargetCase,
   FalsePositiveEvaluatorTargetContractArtifactPaths,
