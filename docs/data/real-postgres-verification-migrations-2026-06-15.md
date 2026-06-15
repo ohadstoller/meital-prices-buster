@@ -2,7 +2,9 @@
 
 **Date:** 2026-06-15
 **Lane:** Strict
-**Status:** blocked_real_database_target_missing
+**Status:** superseded_by_client_railway_verification
+
+> Supersession note: this document records the earlier missing-local-DB state. It is superseded by [`railway-client-deployment-verification-2026-06-15.md`](./railway-client-deployment-verification-2026-06-15.md), where `db:migrate` and `db:verify` passed against the client-owned Railway Postgres. The remaining blocker is not schema verification; it is running the implemented seed/import CLI after Railway CLI re-auth.
 
 ## Summary
 

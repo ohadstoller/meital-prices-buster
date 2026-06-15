@@ -542,6 +542,6 @@ describe("MVP canonical seed import mapping contract", () => {
     expect(statusDoc).toContain("draft/non-seed-ready");
     expect(statusDoc).toContain("store_prices stay zero-row blocked");
     expect(statusDoc).toContain("DB seed/import/runtime/evaluator/live-proof readiness remains blocked");
-    expect(statusDoc).toContain("Implement DB seed/import scripts from");
+    expect(statusDoc).toContain("Re-auth Railway CLI and run the implemented non-destructive seed/import command");
   });
 });

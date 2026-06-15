@@ -1,12 +1,14 @@
 # MVP Import Policy Approval Artifact
 
-**Status:** blocked policy approval for strict DB planning only
+**Status:** superseded for seed/import execution by `mvp-2chain-seed-import-approval.json`
 **Generated:** 2026-06-15
 **CLI:** `pnpm --dir web exec tsx scripts/backend-readiness/import-policy-approval-artifact-report.ts`
 
 This artifact records the non-destructive import policy for the locked Shufersal + Rami Levy MVP source-of-truth slice. It consumes the import readiness preflight and approves only the policy shape that a later strict DB lane may inspect.
 
 It does not create a seed payload, read a seed payload, connect to Postgres, run an import script, activate aliases, write store prices, run matching, call OCR, touch API/frontend code, change Railway, or promote live proof.
+
+> Supersession note: this remains useful historical policy evidence and still proves the dry-run role is not a seed payload. The executable seed/import lane now uses [`mvp-2chain-seed-import-approval.json`](./mvp-2chain-seed-import-approval.json), which permits only the constrained non-store-price seed script after Phase 1a Railway Postgres verification. Store prices, alias activation, runtime matching, OCR, API/frontend integration, and live proof remain blocked.
 
 ## Current Policy
 
@@ -17,7 +19,7 @@ It does not create a seed payload, read a seed payload, connect to Postgres, run
 | Executable import | Blocked |
 | Dry-run as seed payload | Blocked |
 | Import script reading seed payload | Blocked |
-| Database target | Blocked until `TEST_DATABASE_URL` and real Postgres verification are approved |
+| Database target | Superseded: Phase 1a Railway Postgres verification passed; seed/import DB write is pending Railway CLI re-auth and non-reset count verification |
 | Alias activation | Blocked; projected alias rows are inactive only |
 | Store prices | Blocked at zero rows |
 | Runtime matching | Blocked |
@@ -38,13 +40,12 @@ The future non-store-price row projection is 40 rows. This is policy-projected s
 
 ## Strict-Lane Handoff
 
-The next backend lane is real Postgres verification and migration validation. That lane must prove:
+The historical next backend lane was real Postgres verification and migration validation. That lane has since proved:
 
-- a non-production `TEST_DATABASE_URL` target is configured,
 - migrations apply and verify against real Postgres,
-- any future importer rejects this dry-run role as a seed payload,
-- no production database target is touched,
-- import execution remains disabled until a later seed/import implementation plan.
+- the seed/import successor artifact rejects this dry-run role as a seed payload,
+- no reset-style verification is run against the client Railway Postgres,
+- import execution remains constrained to the later seed/import implementation plan.
 
 ## Validation Criteria
 

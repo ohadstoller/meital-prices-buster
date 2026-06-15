@@ -1,0 +1,92 @@
+{
+  "artifact_version": "1.0",
+  "generated_at": "2026-06-15T17:33:13Z",
+  "artifact_kind": "mvp_2chain_seed_import_approval",
+  "status": "approved_for_phase1a_seed_import",
+  "seed_import_id": "mvp-2chain-proof-scope-seed-v1",
+  "refs": {
+    "plan": ".omx/plans/prd-backend-2chain-seed-import-20260615T173313Z.md",
+    "test_spec": ".omx/plans/test-spec-backend-2chain-seed-import-20260615T173313Z.md",
+    "fixture": "docs/data/mvp-canonical-seed-fixture.json",
+    "mapping_contract": "docs/data/mvp-canonical-seed-import-mapping-contract.json",
+    "source_resolution_evidence": "docs/data/mvp-source-resolution-evidence.json",
+    "phase1a_schema": "web/db/migrations/001_phase1a_schema.sql",
+    "real_postgres_verification": "docs/data/real-postgres-verification-migrations-2026-06-15.md"
+  },
+  "source_fixture_contract": {
+    "fixture_status": "draft_seed_fixture_not_import_ready",
+    "fixture_sha256": "8b2d5da769635fc6bea2b46a0b0e2b86bbf316af61c5ce5d1dabde8e6487e9cb",
+    "fixture_role": "static_source_evidence_fixture_authorized_by_this_successor_artifact",
+    "dry_run_role_rejected_as_seed_payload": "policy_resolution_artifact_not_seed_payload",
+    "approval_authorizes_transform": true,
+    "allowed_transform": "fixture_rows_to_phase1a_seed_rows_only"
+  },
+  "target_db_policy": {
+    "database_target": "TEST_DATABASE_URL_or_DATABASE_URL",
+    "destructive_reset_allowed": false,
+    "non_destructive_idempotent_seed_only": true,
+    "requires_phase1a_schema_verified": true,
+    "requires_transaction": true,
+    "requires_advisory_lock": true
+  },
+  "row_counts": {
+    "chains": 2,
+    "stores": 2,
+    "canonical_products": 9,
+    "source_products": 18,
+    "inactive_product_aliases": 9,
+    "store_prices": 0,
+    "import_snapshots": 1,
+    "total_non_price_seed_rows": 41
+  },
+  "canonical_keys": [
+    "cp_tnuva_milk_3pct_1l",
+    "cp_tara_cottage_5pct_250g",
+    "cp_tnuva_white_cheese_5pct_250g",
+    "cp_tnuva_sour_cream_15pct_200ml",
+    "cp_tnuva_butter_200g",
+    "cp_large_eggs_12",
+    "cp_osem_spaghetti_500g",
+    "cp_hashachar_spread_500g",
+    "cp_osem_bamba_80g"
+  ],
+  "store_refs": [
+    "store_shufersal_express_ramat_gan_haraa_152",
+    "store_rami_levy_ramat_hahayal_dvora_127"
+  ],
+  "table_write_policy": {
+    "chains": "upsert_by_chain_code",
+    "stores": "upsert_by_chain_id_external_store_id",
+    "canonical_products": "insert_or_update_by_exact_seed_identity_with_review_status_needs_review_unless_already_manual",
+    "source_products": "upsert_by_chain_id_source_item_code",
+    "product_aliases": "insert_inactive_barcode_candidates_fail_if_matching_active_alias_exists",
+    "import_snapshots": "upsert_seed_audit_snapshot_by_seed_import_id",
+    "store_prices": "blocked_zero_rows"
+  },
+  "capability_flags": {
+    "may_connect_to_database": true,
+    "may_seed_db": true,
+    "may_run_import_script": true,
+    "may_read_seed_payload": true,
+    "may_use_dry_run_as_seed_payload": false,
+    "may_activate_aliases": false,
+    "may_write_store_prices": false,
+    "may_match_runtime": false,
+    "may_evaluate_runtime": false,
+    "may_run_ocr": false,
+    "may_use_api_or_frontend": false,
+    "may_use_railway_config": false,
+    "may_promote_live_proof": false
+  },
+  "post_import_blockers": [
+    "store_prices_not_imported",
+    "aliases_inactive_until_evaluator_promotion",
+    "barcode_cases_remain_blocked_or_scoped",
+    "receipt_inputs_not_accepted",
+    "false_positive_evaluator_not_run",
+    "runtime_matcher_not_implemented",
+    "ocr_provider_not_selected",
+    "api_frontend_integration_not_started",
+    "live_proof_not_ready"
+  ]
+}
