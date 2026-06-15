@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { Suspense, useEffect, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { motion } from "motion/react";
 import { MeitalAvatar } from "@/components/MeitalAvatar";
@@ -17,6 +17,14 @@ const STEPS = [
 ];
 
 export default function Processing() {
+  return (
+    <Suspense fallback={<ProcessingFallback />}>
+      <ProcessingContent />
+    </Suspense>
+  );
+}
+
+function ProcessingContent() {
   const router = useRouter();
   const search = useSearchParams();
   const setScanResult = useScanSession((s) => s.setScanResult);
@@ -155,6 +163,14 @@ export default function Processing() {
           ~ 5–10 שניות
         </Kicker>
       </main>
+    </div>
+  );
+}
+
+function ProcessingFallback() {
+  return (
+    <div className="flex min-h-0 flex-1 flex-col bg-cream">
+      <ChatHeader subtitle="עובדת על זה..." compact />
     </div>
   );
 }
