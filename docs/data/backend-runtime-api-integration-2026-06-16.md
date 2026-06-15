@@ -98,6 +98,38 @@ The command ran `pnpm --dir web exec playwright test --config playwright.real-ba
 
 Result: 1 Chromium test passed in 31.9 seconds.
 
+Railway production deployment smoke:
+
+```bash
+railway up --project 428884af-5dee-475e-ad1b-a258aa3add80 --environment production --service web --detach -m "Deploy DB-backed manual MVP proof path with Suspense fixes"
+```
+
+Result: deployment `ee5c5047-1894-467d-8240-dc4e06a03559` reached `SUCCESS` for [`web-production-f564a.up.railway.app`](https://web-production-f564a.up.railway.app).
+
+Live health smoke:
+
+```json
+{
+  "configured": true,
+  "reachable": true,
+  "schemaReady": true,
+  "requiredTablesReady": true,
+  "seedReady": true,
+  "seedCounts": {
+    "chains": 2,
+    "stores": 2,
+    "canonicalProducts": 9,
+    "sourceProducts": 18,
+    "inactiveProductAliases": 9,
+    "storePrices": 0
+  }
+}
+```
+
+Live `/api/scan` smoke with an ignored local receipt image returned 5 manual seed-demo products, `ocrAttempted=false`, `livePriceComparisonReady=false`, and the expected OCR/alias/fuzzy/price blockers. Live `/api/chat-step` reloaded the persisted session with page 0, 2 products, and 3 total pages.
+
+Live browser smoke against the Railway URL uploaded the ignored local receipt image through the UI and reached `/chat` with `MVP proof receipt`, `5 מוצרים`, `₪0.00`, and `חלב תנובה 3% 1 ליטר` visible.
+
 ## Non-Claims
 
 - This does not prove real OCR.
