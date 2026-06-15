@@ -1,5 +1,6 @@
 "use client";
 
+import { Suspense } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { ErrorScreen } from "@/components/ErrorScreen";
 import type { ErrorCode } from "@/types/api";
@@ -93,6 +94,14 @@ const CONTENT: Record<ErrorCode, ErrorContent> = {
 };
 
 export default function ErrorPage() {
+  return (
+    <Suspense fallback={<ErrorPageFallback />}>
+      <ErrorPageContent />
+    </Suspense>
+  );
+}
+
+function ErrorPageContent() {
   const router = useRouter();
   const search = useSearchParams();
   const codeParam = (search.get("code") ?? "INTERNAL") as ErrorCode;
@@ -116,6 +125,30 @@ export default function ErrorPage() {
           ? { label: content.secondaryLabel, onClick: () => router.push("/") }
           : undefined
       }
+    />
+  );
+}
+
+function ErrorPageFallback() {
+  return (
+    <ErrorScreen
+      icon={CONTENT.INTERNAL.icon}
+      iconColor={CONTENT.INTERNAL.iconColor}
+      title={CONTENT.INTERNAL.title}
+      body={CONTENT.INTERNAL.body}
+      errorCode="INTERNAL"
+      primaryCta={{
+        label: CONTENT.INTERNAL.primaryLabel,
+        onClick: () => {
+          window.location.href = "/scan";
+        },
+      }}
+      secondaryCta={{
+        label: CONTENT.INTERNAL.secondaryLabel ?? "חזרה למסך הבית",
+        onClick: () => {
+          window.location.href = "/";
+        },
+      }}
     />
   );
 }
