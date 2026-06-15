@@ -54,10 +54,20 @@ export {
 export { buildFalsePositiveEvaluatorTargetContract } from "./false-positive-evaluator-target-contract";
 export { buildBarcodeScopeFinalizationHandoff } from "./barcode-scope-finalization-handoff";
 export { buildBarcodeScopeSuccessorDecision } from "./barcode-scope-successor-decision";
+export {
+  buildBarcodeBlockerMvpScopeDecision,
+  type BarcodeBlockerMvpScopeDecisionArtifactPaths,
+} from "./barcode-blocker-mvp-scope-decision";
 export { buildGoldSetEvaluatorReadyGateContract } from "./gold-set-evaluator-ready-gate-contract";
 export { buildGoldSetReviewDecisionContract } from "./gold-set-review-decision-contract";
 export { loadReceiptLineFixtureArtifact } from "./receipt-line-fixture-loader";
 export type {
+  BarcodeBlockerMvpRequiredNextAction,
+  BarcodeBlockerMvpScopeDecisionCase,
+  BarcodeBlockerMvpScopeDecisionReport,
+  BarcodeBlockerMvpScopeDecisionStatus,
+  BarcodeBlockerMvpScopeDisposition,
+  BarcodeBlockerMvpScopeUse,
   BarcodeScopeEvaluatorPreflightAction,
   BarcodeScopeFinalizationBucket,
   BarcodeScopeFinalizationDecisionState,

@@ -122,3 +122,20 @@ export const STATIC_MVP_EXPECTED_SELECTED_PRODUCT_SCOPE = {
     "cp_sano_dish_soap_1l",
   ],
 } as const;
+
+export const STATIC_MVP_EXPECTED_BARCODE_BLOCKER_MVP_SCOPE = {
+  barcodeCases: 8,
+  blockedCandidateCases: 3,
+  partialOneChainExcludedCases: 3,
+  unresolvedExcludedCases: 2,
+  excludedFromCurrentMvpLiveProofCases: 5,
+  mvpLiveProofIncludedCases: 0,
+  gateClearableCases: 0,
+  aliasActivationReady: 0,
+  runtimeMatchReady: 0,
+  evaluatorReady: 0,
+  liveProofReady: 0,
+  blockedCandidateCaseIds: ["GC-B01", "GC-B03", "GC-B08"],
+  partialOneChainExcludedCaseIds: ["GC-B02", "GC-B05", "GC-B07"],
+  unresolvedExcludedCaseIds: ["GC-B04", "GC-B06"],
+} as const;

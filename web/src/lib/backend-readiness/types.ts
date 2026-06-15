@@ -82,6 +82,10 @@ export type BarcodeScopeSuccessorDecisionStatus =
   | "blocked_barcode_scope_successor_decision"
   | "invalid_barcode_scope_successor_decision";
 
+export type BarcodeBlockerMvpScopeDecisionStatus =
+  | "blocked_barcode_blocker_mvp_scope_decision"
+  | "invalid_barcode_blocker_mvp_scope_decision";
+
 export type GoldSetEvaluatorReadyGateStatus = "blocked" | "invalid";
 
 export type GoldSetEvaluatorReadyGateId =
@@ -2017,6 +2021,94 @@ export interface BarcodeScopeSuccessorDecisionReport {
   invalidReasons: string[];
   exitPolicy: {
     expectedCurrentState: "blocked_valid_barcode_scope_successor_decision";
+    exitCode: 0 | 1;
+    failureReasons: string[];
+  };
+}
+
+export type BarcodeBlockerMvpScopeDisposition =
+  | "keep_blocked_candidate_not_live_proof_ready"
+  | "exclude_from_mvp_live_proof_until_second_chain_evidence_or_scope_decision"
+  | "exclude_from_mvp_live_proof_until_replacement_or_scope_decision";
+
+export type BarcodeBlockerMvpScopeUse =
+  | "blocked_candidate_only_not_live_proof_ready"
+  | "excluded_from_current_mvp_live_proof";
+
+export type BarcodeBlockerMvpRequiredNextAction =
+  | "await_receipt_import_false_positive_and_evaluator_preflight"
+  | "collect_second_chain_evidence_or_future_human_scope_decision"
+  | "keep_out_of_mvp_live_proof_until_source_replacement_or_scope_decision";
+
+export interface BarcodeBlockerMvpScopeDecisionCase {
+  caseId: string;
+  canonicalKey: string;
+  placeholderSourceItemCode: string;
+  resolvedSourceItemCode: string | null;
+  successorDisposition: BarcodeScopeSuccessorDisposition;
+  mvpScopeDisposition: BarcodeBlockerMvpScopeDisposition;
+  mvpProofUse: BarcodeBlockerMvpScopeUse;
+  requiredNextAction: BarcodeBlockerMvpRequiredNextAction;
+  gateClearAllowed: false;
+  downstreamCapabilityFlags: {
+    mayClearBarcodeGate: false;
+    mayPromoteEvaluatorReady: false;
+    mayActivateAliases: false;
+    mayRunRuntimeMatcher: false;
+    mayUseDatabase: false;
+    mayRunImport: false;
+    mayRunOcr: false;
+    mayUseApiOrFrontend: false;
+    mayUseRailway: false;
+    mayPromoteLiveProof: false;
+  };
+  blockers: string[];
+}
+
+export interface BarcodeBlockerMvpScopeDecisionReport {
+  artifactKind: "db_independent_barcode_blocker_mvp_scope_decision";
+  artifactVersion: "1.0";
+  status: BarcodeBlockerMvpScopeDecisionStatus;
+  sourceReports: {
+    barcodeScopeSuccessorStatus: BarcodeScopeSuccessorDecisionReport["status"];
+    barcodeScopeSuccessorExpectedState: BarcodeScopeSuccessorDecisionReport["exitPolicy"]["expectedCurrentState"];
+    barcodeScopeSuccessorExitCode: 0 | 1;
+    barcodeScopeSuccessorFailureReasonCount: number;
+  };
+  aggregateReadiness: {
+    barcodeMvpScopeRecorded: boolean;
+    mayClearBarcodeGate: false;
+    mayPromoteEvaluatorReady: false;
+    mayActivateAliases: false;
+    mayRunRuntimeMatcher: false;
+    mayUseDatabase: false;
+    mayRunImport: false;
+    mayRunOcr: false;
+    mayUseApiOrFrontend: false;
+    mayUseRailway: false;
+    mayPromoteLiveProof: false;
+  };
+  totals: {
+    barcodeCases: number;
+    blockedCandidateCases: number;
+    partialOneChainExcludedCases: number;
+    unresolvedExcludedCases: number;
+    excludedFromCurrentMvpLiveProofCases: number;
+    mvpLiveProofIncludedCases: 0;
+    gateClearableCases: number;
+    aliasActivationReady: number;
+    runtimeMatchReady: number;
+    evaluatorReady: number;
+    liveProofReady: number;
+  };
+  blockedCandidateCaseIds: string[];
+  partialOneChainExcludedCaseIds: string[];
+  unresolvedExcludedCaseIds: string[];
+  cases: BarcodeBlockerMvpScopeDecisionCase[];
+  blockers: string[];
+  invalidReasons: string[];
+  exitPolicy: {
+    expectedCurrentState: "blocked_valid_barcode_blocker_mvp_scope_decision";
     exitCode: 0 | 1;
     failureReasons: string[];
   };
