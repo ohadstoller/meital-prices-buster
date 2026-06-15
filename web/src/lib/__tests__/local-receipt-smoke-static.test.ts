@@ -275,6 +275,10 @@ describe("local receipt OCR smoke readiness harness", () => {
     for (const forbidden of policyDocForbidden) {
       expect(ocrPlanText).not.toContain(forbidden);
     }
+
+    expect(statusText).not.toContain("missing hebrew traineddata");
+    expect(ocrPlanText).not.toContain("hebrew traineddata is missing");
+    expect(ocrPlanText).toContain("ready_for_local_smoke_without_ocr_execution");
   });
 
   it("does not change official source-resolution evidence artifacts", () => {

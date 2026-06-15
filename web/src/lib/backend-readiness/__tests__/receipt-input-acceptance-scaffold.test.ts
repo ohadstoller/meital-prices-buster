@@ -125,6 +125,7 @@ describe("receipt input acceptance scaffold report", () => {
         unsupported_header_count: 0,
         ocr_attempted: false,
         output_sanitized: true,
+        hebrew_traineddata_available: true,
         accepted_as_receipt_evidence: false,
         accepted_as_matching_demo_input: false,
         accepted_as_ocr_benchmark: false,

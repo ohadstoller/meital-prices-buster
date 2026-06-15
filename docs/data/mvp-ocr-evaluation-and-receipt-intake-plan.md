@@ -77,9 +77,9 @@ Because the near-term receipt supply is limited, the ignored local receipt corpu
 
 The local smoke harness must emit sanitized JSON only. It may report aggregate counts, unique image counts, duplicate groups by ordinal, hash prefixes, Tesseract availability, installed language codes, readiness status, a sanitized corpus mode that distinguishes the default ignored local folder from an operator override, and aggregate preprocessing-readiness buckets. Preprocessing-readiness output must stay non-content-addressed: no raw paths, child file names, exact byte sizes, header bytes, EXIF, dimensions, crop/rotation facts, OCR output, source image metadata, or provider output.
 
-The current local environment has Tesseract installed, but Hebrew traineddata is missing. The first local smoke run is therefore expected to report `blocked_missing_hebrew_traineddata` with `ocr_attempted=false`. That status is a readiness blocker, not an OCR result and not a provider benchmark.
+As of the 2026-06-15 local smoke run, the current local environment has Tesseract installed with Hebrew traineddata available. The local smoke harness reports `ready_for_local_smoke_without_ocr_execution` with `ocr_attempted=false`; this clears only the local tooling prerequisite for future non-text preprocessing/OCR harness work. It is not an OCR result, not a provider benchmark, and not proof that image-based `/api/scan` is ready.
 
-Even if Hebrew traineddata is installed later, local smoke readiness remains separate from OCR benchmarking. Provider selection and image-based `/api/scan` readiness still require the benchmark receipt set, redaction review, parser scoring, and the OCR-to-matching gates below.
+Local smoke readiness remains separate from OCR benchmarking. Provider selection and image-based `/api/scan` readiness still require the benchmark receipt set, redaction review, parser scoring, and the OCR-to-matching gates below.
 
 ## OCR Metrics
 
