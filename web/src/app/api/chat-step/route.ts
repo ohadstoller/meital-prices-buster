@@ -1,26 +1,43 @@
-import scanHappy from "@/mocks/fixtures/scan-happy.json";
-import type { ChatStepRequest, ChatStepResponse, ScanResponse } from "@/types/api";
+import { loadScanSession } from "@/lib/server/mvp-catalog-repository";
+import type { ApiError, ChatStepRequest, ChatStepResponse } from "@/types/api";
 
 const PAGE_SIZE = 2;
 
-/**
- * POST /api/chat-step — STUB.
- *
- * Real implementation lands in week 3 with persisted scan_sessions. This stub
- * just paginates the happy fixture for direct-hit smoke tests; MSW intercepts
- * in the browser.
- */
+export const runtime = "nodejs";
+
 export async function POST(request: Request) {
-  const body = (await request.json()) as ChatStepRequest;
-  const happy = scanHappy as ScanResponse;
-  const start = body.page * PAGE_SIZE;
-  const slice = happy.products.slice(start, start + PAGE_SIZE);
-  const totalPages = Math.ceil(happy.products.length / PAGE_SIZE);
-  const response: ChatStepResponse = {
-    page: body.page,
-    totalPages,
-    products: slice,
-    isFinalPage: start + PAGE_SIZE >= happy.products.length,
-  };
-  return Response.json(response);
+  try {
+    const body = (await request.json()) as ChatStepRequest;
+    const session = await loadScanSession(body.sessionId);
+
+    if (!session) {
+      const notFound: ApiError = {
+        error: {
+          code: "SESSION_LOST",
+          message: "הסריקה כבר לא זמינה. נסי להעלות שוב את הקבלה.",
+        },
+      };
+      return Response.json(notFound, { status: 404 });
+    }
+
+    const page = Math.max(0, Number.isFinite(body.page) ? body.page : 0);
+    const start = page * PAGE_SIZE;
+    const slice = session.products.slice(start, start + PAGE_SIZE);
+    const totalPages = Math.max(1, Math.ceil(session.products.length / PAGE_SIZE));
+    const response: ChatStepResponse = {
+      page,
+      totalPages,
+      products: slice,
+      isFinalPage: start + PAGE_SIZE >= session.products.length,
+    };
+    return Response.json(response);
+  } catch {
+    const body: ApiError = {
+      error: {
+        code: "INTERNAL",
+        message: "לא הצלחתי לטעון את המשך השיחה.",
+      },
+    };
+    return Response.json(body, { status: 503 });
+  }
 }

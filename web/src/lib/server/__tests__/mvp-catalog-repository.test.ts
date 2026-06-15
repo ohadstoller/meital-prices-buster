@@ -1,0 +1,55 @@
+import { describe, expect, it } from "vitest";
+import type { ScanResponse } from "@/types/api";
+import { calculateScanSessionTotals } from "../mvp-catalog-repository";
+
+describe("calculateScanSessionTotals", () => {
+  it("separates matched, unmatched, and receipt totals before persistence", () => {
+    const response: ScanResponse = {
+      sessionId: "pending",
+      snapshotDate: "2026-06-16",
+      store: { name: "MVP proof receipt", chain: "manual-demo", city: "Ramat Gan" },
+      summary: {
+        paidTotal: 10,
+        fairTotal: 10,
+        frayerTax: 0,
+        frayerTaxPct: 0,
+        itemCount: 1,
+        receiptLineCount: 2,
+        unmatchedCount: 1,
+        outlierCount: 0,
+        topOutliers: [],
+        annualProjection: 0,
+      },
+      products: [
+        {
+          id: "matched_1",
+          name: "חלב תנובה 3% 1 ליטר",
+          barcode: "7290004131074",
+          pricePaid: 10,
+          priceFair: 10,
+          diff: 0,
+          cheapestChain: "שופרסל",
+          cheapestStore: "שופרסל",
+          cheapestCity: "רמת גן",
+          matchType: "barcode",
+          hasInsight: false,
+        },
+      ],
+      unmatchedProducts: [
+        {
+          id: "unmatched_1",
+          name: "לא ידוע",
+          barcode: null,
+          pricePaid: 4.5,
+          reason: "no_seed_source_match",
+        },
+      ],
+    };
+
+    expect(calculateScanSessionTotals(response)).toEqual({
+      matchedPaidTotal: 10,
+      unmatchedPaidTotal: 4.5,
+      receiptPaidTotal: 14.5,
+    });
+  });
+});

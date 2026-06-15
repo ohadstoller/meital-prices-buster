@@ -43,10 +43,12 @@ Each item gets its own mini-plan because these start crossing into database stat
 
 These tasks can begin after Batch B proves a queryable source of truth and evaluator-safe matching surface.
 
-9. Backend API contract for scan result
-10. Implement `/api/scan`, `/api/chat-step`, and `/api/share` using manual/mock OCR adapter first
-11. Frontend type/store/component migration
-12. Browser E2E with backend API and mocks disabled in staging mode
+9. Backend API contract for scan result — completed for the manual seed-demo proof path on 2026-06-16.
+10. Implement `/api/scan`, `/api/chat-step`, and `/api/share` using manual/mock OCR adapter first — `/api/scan`, `/api/chat-step`, and `/api/health` are implemented for the DB-backed manual seed-demo path; `/api/share` remains the existing placeholder PNG route until matched-fact rendering is needed.
+11. Frontend type/store/component migration — completed for file upload transport, additive API capability flags, unmatched lines, and persisted chat-session pagination.
+12. Browser E2E with backend API and mocks disabled in staging mode — completed locally with Railway Postgres public endpoint and `NEXT_PUBLIC_ENABLE_MOCKS=false`; see [`backend-runtime-api-integration-2026-06-16.md`](./backend-runtime-api-integration-2026-06-16.md).
+
+Remaining Batch C caveat: this is not real OCR, active-alias matching, fuzzy matching, imported store-price comparison, or live proof. Store-price row presence must remain a data fact only until the DB-backed evaluator/live-proof gates explicitly approve price comparison. Those gates stay in later strict lanes.
 
 ## OCR Parallel Lane
 

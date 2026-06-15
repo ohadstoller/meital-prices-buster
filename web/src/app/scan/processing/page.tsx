@@ -10,10 +10,10 @@ import { useScanSession } from "@/store/scan-session";
 import type { ApiError, ScanResponse, ErrorCode } from "@/types/api";
 
 const STEPS = [
-  "קוראת את הקבלה",
-  "מזהה את המוצרים",
-  "משווה ל־32 רשתות",
-  "מחשבת את מס הפראייר",
+  "מעלה את הקבלה",
+  "בודקת את מסלול ה־MVP",
+  "טוענת נתוני מקור",
+  "מכינה סיכום הדגמה",
 ];
 
 export default function Processing() {
@@ -21,6 +21,7 @@ export default function Processing() {
   const search = useSearchParams();
   const setScanResult = useScanSession((s) => s.setScanResult);
   const previewUrl = useScanSession((s) => s.uploadPreviewUrl);
+  const uploadFile = useScanSession((s) => s.uploadFile);
 
   const [activeStep, setActiveStep] = useState(0);
 
@@ -43,12 +44,16 @@ export default function Processing() {
       const scenario = search.get("scenario");
       const headers: Record<string, string> = {};
       if (scenario) headers["x-mock-scenario"] = scenario;
+      const formData = new FormData();
+      if (uploadFile) {
+        formData.append("receiptImage", uploadFile, uploadFile.name);
+      }
 
       try {
         const res = await fetch("/api/scan", {
           method: "POST",
           headers,
-          body: new FormData(),
+          body: formData,
         });
         if (!res.ok) {
           const err = (await res.json()) as ApiError;
@@ -109,12 +114,12 @@ export default function Processing() {
             className="mt-1.5 font-display text-[22px] font-extrabold text-ink"
             style={{ letterSpacing: "-0.5px" }}
           >
-            רגע, אני קוראת...
+            רגע, אני בודקת...
           </h1>
           <p className="mt-2 text-[12px] font-medium leading-relaxed text-ink-70">
-            עוברת על כל פריט בקבלה
+            בודקת את הקלט מול נתוני ההדגמה
             <br />
-            ומשווה מחירים בזמן אמת
+            בלי להפעיל OCR או השוואת מחיר חיה
           </p>
         </div>
 

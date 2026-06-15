@@ -49,8 +49,8 @@ export interface MatchedProduct {
   cheapestChain: string;
   cheapestStore: string;
   cheapestCity: string;
-  /** "barcode" = exact, "fuzzy" = name-based threshold match. */
-  matchType: "barcode" | "fuzzy";
+  /** "barcode" = exact EAN/source code, "source_code" = seed source-code proof, "fuzzy" = name threshold match. */
+  matchType: "barcode" | "source_code" | "fuzzy";
   /** True if an editorial insight matched this product. */
   hasInsight: boolean;
   insight?: {
@@ -67,6 +67,10 @@ export interface ScanSummary {
   frayerTaxPct: number;
   /** Products on the receipt that were extracted. */
   itemCount: number;
+  /** Optional total receipt lines considered before fail-closed matching filters. */
+  receiptLineCount?: number;
+  /** Optional count of extracted lines intentionally left unmatched. */
+  unmatchedCount?: number;
   /** Products with diff > 0 (called "outliers" in the wireframe copy). */
   outlierCount: number;
   /** Top N outliers by diff descending — used for the Frayer Summary list. */
@@ -88,6 +92,28 @@ export interface ScanResponse {
   store: Store;
   summary: ScanSummary;
   products: MatchedProduct[];
+  unmatchedProducts?: Array<{
+    id: string;
+    name: string;
+    barcode: string | null;
+    pricePaid: number;
+    reason: string;
+  }>;
+  intake?: {
+    mode: "manual_request_lines" | "manual_seed_demo_without_ocr";
+    ocrAttempted: boolean;
+    evidenceStatus: "demo_only_not_ocr_or_live_proof";
+    blockers: string[];
+  };
+  capabilityFlags?: {
+    dbSeedRead: boolean;
+    sourceCodeExactMatchingEnabled: boolean;
+    activeAliasMatchingEnabled: boolean;
+    fuzzyMatchingEnabled: boolean;
+    ocrProviderEnabled: boolean;
+    storePricesAvailable: boolean;
+    livePriceComparisonReady: boolean;
+  };
 }
 
 // ────────────────────────────────────────────────────────────────────────────
@@ -125,4 +151,21 @@ export interface ShareRequest {
 export interface HealthResponse {
   status: "ok";
   timestamp: string;
+  database?: {
+    configured: boolean;
+    reachable: boolean;
+    schemaReady: boolean;
+    requiredTablesReady?: boolean;
+    seedReady?: boolean;
+    missingTables?: string[];
+    seedCounts?: {
+      chains: number;
+      stores: number;
+      canonicalProducts: number;
+      sourceProducts: number;
+      inactiveProductAliases: number;
+      storePrices: number;
+    };
+    error?: string;
+  };
 }

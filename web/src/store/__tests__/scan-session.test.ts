@@ -43,6 +43,16 @@ describe("useScanSession", () => {
     expect(s.sessionId).toBeNull();
     expect(s.products).toEqual([]);
     expect(s.revealedProducts).toEqual([]);
+    expect(s.uploadFile).toBeNull();
+  });
+
+  it("keeps the selected receipt file only in memory with the preview URL", () => {
+    const file = new File(["receipt"], "receipt.jpg", { type: "image/jpeg" });
+    useScanSession.getState().setUploadPreview("blob:test", file);
+
+    const s = useScanSession.getState();
+    expect(s.uploadPreviewUrl).toBe("blob:test");
+    expect(s.uploadFile).toBe(file);
   });
 
   it("hydrates from a ScanResponse via setScanResult", () => {
@@ -71,5 +81,6 @@ describe("useScanSession", () => {
     const s = useScanSession.getState();
     expect(s.sessionId).toBeNull();
     expect(s.products).toEqual([]);
+    expect(s.uploadFile).toBeNull();
   });
 });

@@ -7,13 +7,13 @@
 - **Live URL:** https://web-production-f564a.up.railway.app
 - **Branch model:** feature/infra branches -> PR -> merge to `main`; client-owned Railway auto-deploy is pending source connection
 - **Deploy mechanism:** client-owned Railway manual CLI deploy from `/web`; GitHub auto-deploy for the client project is still pending source connection
-- **Last updated:** 2026-06-15
+- **Last updated:** 2026-06-16
 
 ---
 
 ## Where We Are
 
-The frontend prototype is shipped and live on Railway with MSW mock data. The deployment approach remains stable and should stay intact.
+The frontend prototype is shipped and live on Railway. Local browser verification now also proves the frontend can run with MSW disabled against the DB-backed manual seed-demo API path.
 
 The backend database, scraping/import, and product matching plan was replanned on 2026-06-05. The active backend plan now uses:
 
@@ -27,7 +27,7 @@ The old backend assumptions are archived for reference only. Do not implement th
 
 The active backend implementation target is now a constrained proof-of-concept MVP: 2 selected chains, selected stores/products, real OCR, real imported prices, conservative matching, and a queryable canonical product truth set. Broader scraping/import coverage comes after the MVP proof works end to end.
 
-Current next active lane: plan and implement the backend source-of-truth evaluator/preflight against the verified client-owned Railway Postgres seed rows, proving 0 false positives where the current MVP evidence allows and surfacing remaining blocked cases explicitly. Phase 1a migration tooling and the constrained 2-chain seed/import are now applied and verified on the client-owned Railway Postgres: 2 chains, 2 stores, 9 canonical products, 18 source products, 9 inactive aliases, 0 active seed aliases, 0 store prices, and 1 import snapshot. `TEST_DATABASE_URL` is still recommended before destructive reset testing, but it is no longer blocking schema verification, non-reset seed verification, or evaluator read-only work. Local Tesseract Hebrew smoke-readiness now reports the local tooling prerequisite available, but OCR text extraction, provider benchmarking, parser acceptance, and image-based `/api/scan` readiness remain blocked. Receipt-input, barcode/evaluator, false-positive, store-price, and alias-promotion gates remain blocked against the now-hardened static readiness contracts, receipt-demo input acceptance decision, selected-product evidence gap/scope reports, barcode scope successor and MVP-scope decisions, human gold-label review intake, source-review decision input prep, conservative source-review decision recording, import-policy approval artifact, and verified DB seed counts. Ohad's 52-case human gold-label review is consumed as label-review input only, and conservative source-review decisions are recorded for all 52 cases; 0 source-review decisions are accepted for promotion and 0 promotions are allowed. Static report drift hardening, static readiness verification v2, the empty review-decision input contract, the empty review-decision input artifact scaffold, receipt-input acceptance scaffold, receipt-demo input acceptance decision, selected-product evidence gap report, selected-product evidence scope decision, barcode scope successor artifact, barcode blocker MVP scope decision, human gold-set review intake, source-review decision input prep, source-review decision recording, import-policy approval artifact, static barcode-successor readiness aggregation, seed/import CLI implementation, real Railway seed write, and DB count verification are complete; do not start runtime matching, OCR provider integration, API/frontend migration, or live proof until evaluator, receipt-input, barcode, false-positive, store-price, and alias-promotion gates move. The receipt-demo, barcode successor, MVP-scope, and import-policy decisions remain blocked policy evidence only, and future consumers must inspect false capability flags/blockers rather than treating CLI exit 0 as readiness. The mocked browser smoke remains a local mock-only frontend wiring gate and does not prove real OCR, backend matching, evaluator readiness, or live proof.
+Current next active lane: import or verify real `store_prices` rows for the selected 2-chain MVP products, then run the DB-backed source-of-truth evaluator before any alias promotion or real price-comparison claim. Phase 1a migration tooling and the constrained 2-chain seed/import are applied and verified on the client-owned Railway Postgres: 2 chains, 2 stores, 9 canonical products, 18 source products, 9 inactive aliases, 0 active seed aliases, 0 store prices, and 1 import snapshot. A DB-backed manual seed-demo API path is now implemented and locally browser-verified with `NEXT_PUBLIC_ENABLE_MOCKS=false`: `/api/scan` reads the seeded catalog, exact-matches seeded source codes, persists `scan_sessions`, `/api/chat-step` pages through persisted session products, and `/api/health` reports DB readiness. This is documented in [`data/backend-runtime-api-integration-2026-06-16.md`](./data/backend-runtime-api-integration-2026-06-16.md). It is not OCR, not real receipt evidence, not active-alias runtime matching, not fuzzy matching, not store-price-backed comparison, and not live proof. `TEST_DATABASE_URL` is still recommended before destructive reset testing, but it is no longer blocking schema verification, non-reset seed verification, or evaluator read-only work. Local Tesseract Hebrew smoke-readiness reports the local tooling prerequisite available, but Google Vision credentials are not present in the current environment and OCR text extraction, provider benchmarking, parser acceptance, and image-derived `/api/scan` matching remain blocked. Receipt-input, barcode/evaluator, false-positive, store-price, and alias-promotion gates remain blocked against the now-hardened static readiness contracts, receipt-demo input acceptance decision, selected-product evidence gap/scope reports, barcode scope successor and MVP-scope decisions, human gold-label review intake, source-review decision input prep, conservative source-review decision recording, import-policy approval artifact, verified DB seed counts, and the new runtime integration smoke.
 
 ## Done
 
@@ -55,6 +55,7 @@ Current next active lane: plan and implement the backend source-of-truth evaluat
 - [x] Zustand scan session state
 - [x] MSW handlers and fixtures
 - [x] Local Playwright mocked browser flow smoke added in [`../web/e2e/mock-receipt-flow.spec.ts`](../web/e2e/mock-receipt-flow.spec.ts) with evidence in [`data/mocked-browser-flow-smoke-2026-06-13.md`](./data/mocked-browser-flow-smoke-2026-06-13.md): one ignored local receipt image can drive the existing mock upload -> preview -> processing -> chat flow, while real OCR/backend matching/source-of-truth/DB/API readiness remains unproven
+- [x] Local Playwright real-backend browser smoke added in [`../web/e2e/real-backend-receipt-flow.spec.ts`](../web/e2e/real-backend-receipt-flow.spec.ts) with evidence in [`data/backend-runtime-api-integration-2026-06-16.md`](./data/backend-runtime-api-integration-2026-06-16.md): with MSW disabled, an ignored local receipt image reaches the DB-backed manual seed-demo `/api/scan` -> persisted `/api/chat-step` flow; OCR, receipt evidence, active aliases, fuzzy matching, store prices, and live proof remain blocked
 - [x] Existing frontend tests/build were green when the frontend slice shipped
 
 ### Deployment
@@ -67,7 +68,7 @@ Current next active lane: plan and implement the backend source-of-truth evaluat
 - [x] Public client URL live at `https://web-production-f564a.up.railway.app`
 - [x] HTTPS via Railway
 - [x] Latest client-owned Railway web deployment verified: `d84918fe-0017-499f-939e-4d89e2663ddc`, status SUCCESS / RUNNING
-- [x] Client-owned Railway `web` variables verified: `DATABASE_URL` points to the internal Railway Postgres service, `NEXT_PUBLIC_ENABLE_MOCKS=true`
+- [x] Client-owned Railway `web` variables verified: `DATABASE_URL` points to the internal Railway Postgres service; `NEXT_PUBLIC_ENABLE_MOCKS` is the switch between legacy MSW mock mode and the DB-backed manual seed-demo API path
 - [ ] GitHub auto-deploy is still pending for the client-owned Railway project; current client deploy path is manual `railway up` from `/web`
 
 ### Backend Foundation
@@ -102,6 +103,7 @@ Current next active lane: plan and implement the backend source-of-truth evaluat
 - [x] Backend import-policy approval artifact added in [`data/mvp-import-policy-approval-artifact.md`](./data/mvp-import-policy-approval-artifact.md) with CLI support via `pnpm --dir web exec tsx scripts/backend-readiness/import-policy-approval-artifact-report.ts`: the strict DB lane may inspect 40 policy-projected non-store-price rows only after real Postgres verification, while the dry-run remains non-executable, aliases remain inactive, store prices remain zero-row blocked, and all DB/import/runtime/OCR/API/frontend/Railway/live-proof permissions remain false
 - [x] Backend 2-chain seed/import CLI implemented and run with strict successor approval in [`data/mvp-2chain-seed-import-approval.json`](./data/mvp-2chain-seed-import-approval.json), plan/test spec in [`../.omx/plans/prd-backend-2chain-seed-import-20260615T173313Z.md`](../.omx/plans/prd-backend-2chain-seed-import-20260615T173313Z.md) and [`../.omx/plans/test-spec-backend-2chain-seed-import-20260615T173313Z.md`](../.omx/plans/test-spec-backend-2chain-seed-import-20260615T173313Z.md), implementation evidence in [`data/mvp-2chain-seed-import-implementation-2026-06-15.md`](./data/mvp-2chain-seed-import-implementation-2026-06-15.md), and Railway verification evidence in [`data/mvp-2chain-seed-import-railway-verification-2026-06-15.md`](./data/mvp-2chain-seed-import-railway-verification-2026-06-15.md): the client Railway Postgres now verifies 2 chains, 2 stores, 9 canonical products, 18 source products, 9 inactive aliases, 0 active seed aliases, 0 store prices, and 1 audit snapshot
 - [x] Local Tesseract Hebrew smoke-readiness verified in [`data/local-tesseract-hebrew-smoke-2026-06-15.md`](./data/local-tesseract-hebrew-smoke-2026-06-15.md): the local harness reports Tesseract available with Hebrew traineddata and sanitized aggregate corpus counts, while `ocr_attempted=false` and all OCR benchmark, matching-demo, evaluator, source-resolution, live-proof, API, frontend, and DB claims remain false
+- [x] Backend/frontend manual seed-demo integration implemented in [`data/backend-runtime-api-integration-2026-06-16.md`](./data/backend-runtime-api-integration-2026-06-16.md): `/api/scan` now reads the verified Railway seed catalog, runs exact source-code matching for seeded products only, stores `scan_sessions`, `/api/chat-step` pages persisted products, `/api/health` reports DB readiness, frontend upload sends the selected receipt file to the API, and a real-backend Playwright smoke passes with mocks disabled; active aliases, fuzzy matching, OCR provider output, store-price-backed comparison, evaluator/live-proof promotion, and real receipt evidence remain blocked
 - [x] Backend gold-set static coverage report CLI added via `pnpm --silent --dir web identity:gold-set:coverage-report`: the 52-case draft gold set is now cross-checked against the current static source-of-truth fixture, reporting 13 covered positive aliases, 3 covered-but-live-proof-blocked barcode positives, 22 missing static canonical positive/barcode cases, and 14 safe negative/ambiguous cases while evaluator/runtime/live-proof readiness remains blocked
 - [x] Backend receipt-line fixture diagnostic evaluator added under `web/src/lib/receipt-intake/**`: sanitized local receipt-line fixtures can now be checked for shape, arithmetic, and fail-closed non-evidence gates while matching, OCR benchmark, source-resolution updates, evaluator readiness, and live proof remain blocked
 - [x] Backend static MVP readiness report added via `pnpm --silent --dir web backend:static-mvp-readiness-report`: source-of-truth, seed/import dry-run blockers, receipt-input contract readiness, gold-set coverage, receipt-line fixture diagnostics, and false-positive target contract evidence now aggregate into one fail-closed JSON report while DB seed/import, alias activation, runtime matching, evaluator readiness, receipt evidence, OCR benchmark, API/frontend, and live proof remain blocked
@@ -187,8 +189,8 @@ Current next active lane: plan and implement the backend source-of-truth evaluat
 - [ ] Require any fallback-store promotion to record the selected source row, deterministic distance/tie-break rule, freshness, and selected-product coverage before use
 - [ ] Before adding another gold-set report or changing review queues, centralize shared queue descriptors or add generated freshness checks to avoid drift across triage, source-review packet, evaluator-readiness, tests, and docs
 - [ ] Use the static barcode scope successor aggregation in a later evaluator-ready gate promotion slice only after human/source-review decisions, accepted receipt inputs, import policy, and false-positive gates are approved; the current successor is blocked policy evidence only, does not clear `barcode_placeholders_resolved_or_scoped`, and future consumers must inspect false capability flags/blockers rather than treating CLI exit 0 as readiness
-- [ ] Apply frontend compatibility migration before disabling mocks:
-  `web/src/types/api.ts`, `web/src/store/scan-session.ts`, `web/src/components/ProductCard.tsx`, `web/src/app/chat/page.tsx` if chat-step shape changes, MSW fixtures, unmatched fixture/tests, frontend typecheck/tests/build
+- [x] Apply the first frontend compatibility migration for the manual seed-demo API path:
+  `web/src/types/api.ts`, `web/src/store/scan-session.ts`, `/scan/processing`, `/api/scan`, `/api/chat-step`, `/api/health`, real-backend Playwright config, frontend typecheck/tests/build. Remaining frontend work depends on real OCR and store-price response semantics.
 
 ## Open — OCR & Runtime API
 
@@ -198,13 +200,13 @@ Current next active lane: plan and implement the backend source-of-truth evaluat
 - [ ] Benchmark active Hebrew OCR candidates on at least 10 real redacted receipts from the selected 2-chain MVP scope: Tesseract Hebrew as local baseline and Google Cloud Vision as cloud candidate; screen Azure AI Vision Read for exact Hebrew OCR support before inclusion; keep Amazon Textract and local Apple Vision excluded unless support changes
 - [ ] Require OCR benchmark thresholds: product-line precision >=90%, product-line recall >=80%, exact price extraction >=95%, receipt total detection >=95% or exact on at least 9 of 10 primary benchmark receipts, chain/store extraction good enough for MVP receipts, barcode extraction validated when present, and parser row-pairing false positives = 0 for lines allowed to feed matching
 - [ ] Decide OCR provider and privacy posture only after benchmark evidence exists
-- [ ] Implement `POST /api/scan` with image validation, EXIF strip, OCR parsing, deterministic matching
-- [ ] Implement runtime matcher against active `product_aliases`; duplicate active `normalized_alias` candidates must resolve to unmatched unless source/chain/review gates disambiguate safely
-- [ ] Implement `POST /api/chat-step` with LLM wording only
+- [x] Implement the first `POST /api/scan` backend path for the manual seed-demo proof: multipart upload transport, server-side image type/size validation, DB-backed seed catalog read, exact seeded source-code matching, session persistence, and blocked OCR/alias/fuzzy/price/live-proof capability flags. Still pending: EXIF strip, real OCR parsing, and image-derived matching.
+- [ ] Implement runtime matcher against active `product_aliases`; duplicate active `normalized_alias` candidates must resolve to unmatched unless source/chain/review gates disambiguate safely. Current runtime path intentionally does not use active aliases.
+- [x] Implement the first `POST /api/chat-step` backend path from persisted `scan_sessions`. LLM wording remains deferred.
 - [ ] Implement `POST /api/share` from matched facts only
-- [ ] Validate summary math uses `matchedPaidTotal`, `unmatchedPaidTotal`, `receiptPaidTotal`, and matched-only `frayerTax`
+- [x] Validate manual seed-demo session persistence keeps `matchedPaidTotal`, `unmatchedPaidTotal`, and `receiptPaidTotal` separate while keeping matched-only `frayerTax`
 - [ ] Validate expired `scan_sessions` return `SESSION_LOST` and are purged
-- [ ] Flip `NEXT_PUBLIC_ENABLE_MOCKS=false` only in staging after backend flow works
+- [x] Verify `NEXT_PUBLIC_ENABLE_MOCKS=false` locally against the DB-backed manual seed-demo API path. Production/staging env flip remains a deployment decision and does not imply OCR or live price proof.
 
 ## Open — Price Import & Matching
 
@@ -217,7 +219,7 @@ Current next active lane: plan and implement the backend source-of-truth evaluat
 - [ ] Treat `store_prices.canonical_product_id` as derived/cache data: recompute or clear it from active aliases after imports/reviews, and add consistency verification before runtime price reads depend on it
 - [x] Build offline candidate scorer and hard gates scaffold for in-memory review evidence only
 - [ ] Extend the offline scorer into a reviewed evaluator/import-review candidate-generation flow only after source evidence, gold-label review, and alias-promotion gates are approved
-- [ ] Extend the static source-of-truth lookup scaffold into the backend source-of-truth evaluator before API/frontend integration: the DB-independent exact scaffold exists, but live proof still must prove the selected MVP gold set has 0 false positives, aliases/barcodes resolve to the intended canonical products, near misses stay unmatched, and canonical matches fetch the correct Shufersal/Rami Levy `source_products` and `store_prices` rows
+- [ ] Extend the static source-of-truth lookup scaffold into the backend source-of-truth evaluator before enabling live price comparison or active-alias runtime matching: the DB-independent exact scaffold exists, but live proof still must prove the selected MVP gold set has 0 false positives, aliases/barcodes resolve to the intended canonical products, near misses stay unmatched, and canonical matches fetch the correct Shufersal/Rami Levy `source_products` and `store_prices` rows
 - [ ] Use Hungarian assignment only as a bounded offline helper if it proves useful
 - [ ] Use Ohad's completed 52-case human gold-label review only as blocked label-review input; still record source-review decisions, resolve or explicitly scope proof-only barcode placeholders before live proof, promote reviewed cases into evaluator-ready state in a separate slice, and require 0 false positives before live proof
 - [ ] Expand to 100-200 item gold set before top-3/top-6 chain expansion
@@ -234,14 +236,14 @@ Current next active lane: plan and implement the backend source-of-truth evaluat
 - [ ] Provision Umami service after DB is available
 - [ ] Configure Sentry project, DSN, source maps, and scrubbing
 - [ ] Add pino logs with request/import IDs and redaction
-- [ ] Add `/api/health` DB check and latest snapshot date
+- [x] Add `/api/health` DB configured/reachable/schema-ready check. Latest snapshot date remains deferred until store-price/import freshness rows exist.
 - [ ] Set provider spend caps for OCR and LLM
 - [ ] Validate HEIC support on Railway Railpack or implement client-side fallback
 - [ ] Configure CSP report-only before production backend launch
 
 ## Open — Launch
 
-- [ ] Staging scan works with real receipts and seed data
+- [x] Local staging-style scan works with mocks disabled, an ignored local receipt image upload, and DB-backed manual seed-demo data. Real OCR/receipt-evidence scan is still pending.
 - [ ] Staging scan works with imported real price data for the selected 2-chain MVP
 - [ ] Gold-set false-positive rate is at or below target
 - [ ] Client UAT with real receipts

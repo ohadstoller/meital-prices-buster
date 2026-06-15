@@ -28,7 +28,7 @@ export default function UploadPicker() {
       return;
     }
     const url = URL.createObjectURL(file);
-    setUploadPreview(url);
+    setUploadPreview(url, file);
     router.push("/scan/preview");
   }
 

@@ -25,9 +25,10 @@ interface ScanSessionState {
 
   // Upload preview (in-memory only — never persisted)
   uploadPreviewUrl: string | null;
+  uploadFile: File | null;
 
   // Actions
-  setUploadPreview: (url: string | null) => void;
+  setUploadPreview: (url: string | null, file?: File | null) => void;
   setScanResult: (result: ScanResponse) => void;
   appendRevealedProducts: (products: MatchedProduct[]) => void;
   setPagination: (page: number, totalPages: number) => void;
@@ -51,6 +52,7 @@ const initialState = {
   totalPages: 0,
   revealedProducts: [],
   uploadPreviewUrl: null,
+  uploadFile: null,
 } satisfies Omit<
   ScanSessionState,
   | "setUploadPreview"
@@ -63,13 +65,13 @@ const initialState = {
 export const useScanSession = create<ScanSessionState>((set, get) => ({
   ...initialState,
 
-  setUploadPreview: (url) => {
+  setUploadPreview: (url, file = null) => {
     // Revoke the previous blob URL to prevent memory leak.
     const prev = get().uploadPreviewUrl;
     if (prev && prev.startsWith("blob:")) {
       URL.revokeObjectURL(prev);
     }
-    set({ uploadPreviewUrl: url });
+    set({ uploadPreviewUrl: url, uploadFile: file });
   },
 
   setScanResult: (result) =>
