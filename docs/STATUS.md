@@ -4,9 +4,9 @@
 
 - **Plan source of truth:** [`architecture/00-overview.md`](./architecture/00-overview.md) and companion docs `01`-`09`
 - **Archived pre-replan docs:** [`archive/backend-replan-2026-06-05/`](./archive/backend-replan-2026-06-05/)
-- **Live URL:** https://meital.up.railway.app
-- **Branch model:** feature/infra branches -> PR -> merge to `main` -> Railway auto-deploys
-- **Deploy mechanism:** GitHub push to `main` -> Railway webhook -> Railpack build from `/web`
+- **Live URL:** https://web-production-f564a.up.railway.app
+- **Branch model:** feature/infra branches -> PR -> merge to `main`; client-owned Railway auto-deploy is pending source connection
+- **Deploy mechanism:** client-owned Railway manual CLI deploy from `/web`; GitHub auto-deploy for the client project is still pending source connection
 - **Last updated:** 2026-06-15
 
 ---
@@ -27,7 +27,7 @@ The old backend assumptions are archived for reference only. Do not implement th
 
 The active backend implementation target is now a constrained proof-of-concept MVP: 2 selected chains, selected stores/products, real OCR, real imported prices, conservative matching, and a queryable canonical product truth set. Broader scraping/import coverage comes after the MVP proof works end to end.
 
-Current next active lane: real Postgres target configuration and migration validation before any seed/import implementation. The Phase 1a migration tooling and strict evidence artifact are ready, but real `db:migrate`/`db:verify` execution is blocked until a non-production `TEST_DATABASE_URL` is configured. Receipt-input, barcode/evaluator, and false-positive gates remain blocked against the now-hardened static readiness contracts, receipt-demo input acceptance decision, selected-product evidence gap/scope reports, barcode scope successor and MVP-scope decisions, human gold-label review intake, source-review decision input prep, conservative source-review decision recording, and import-policy approval artifact. Ohad's 52-case human gold-label review is consumed as label-review input only, and conservative source-review decisions are recorded for all 52 cases; 0 source-review decisions are accepted for promotion and 0 promotions are allowed. Static report drift hardening, static readiness verification v2, the empty review-decision input contract, the empty review-decision input artifact scaffold, receipt-input acceptance scaffold, receipt-demo input acceptance decision, selected-product evidence gap report, selected-product evidence scope decision, barcode scope successor artifact, barcode blocker MVP scope decision, human gold-set review intake, source-review decision input prep, source-review decision recording, import-policy approval artifact, and static barcode-successor readiness aggregation are complete; do not start seed/import execution, runtime matching, OCR provider integration, API/frontend migration, or live proof until the real Postgres, receipt-input, barcode/evaluator consumption, and false-positive gates move. The receipt-demo, barcode successor, MVP-scope, and import-policy decisions remain blocked policy evidence only, and future consumers must inspect false capability flags/blockers rather than treating CLI exit 0 as readiness. The mocked browser smoke remains a local mock-only frontend wiring gate and does not prove real OCR, backend matching, DB import, evaluator readiness, or live proof.
+Current next active lane: 2-chain seed/import implementation against the verified client-owned Railway Postgres, still constrained by the import-policy approval artifact and blocked readiness flags. Phase 1a migration tooling has now been applied and verified on the client-owned Railway Postgres; `TEST_DATABASE_URL` is still recommended before destructive reset testing, but it is no longer blocking schema verification. Receipt-input, barcode/evaluator, and false-positive gates remain blocked against the now-hardened static readiness contracts, receipt-demo input acceptance decision, selected-product evidence gap/scope reports, barcode scope successor and MVP-scope decisions, human gold-label review intake, source-review decision input prep, conservative source-review decision recording, and import-policy approval artifact. Ohad's 52-case human gold-label review is consumed as label-review input only, and conservative source-review decisions are recorded for all 52 cases; 0 source-review decisions are accepted for promotion and 0 promotions are allowed. Static report drift hardening, static readiness verification v2, the empty review-decision input contract, the empty review-decision input artifact scaffold, receipt-input acceptance scaffold, receipt-demo input acceptance decision, selected-product evidence gap report, selected-product evidence scope decision, barcode scope successor artifact, barcode blocker MVP scope decision, human gold-set review intake, source-review decision input prep, source-review decision recording, import-policy approval artifact, and static barcode-successor readiness aggregation are complete; do not start runtime matching, OCR provider integration, API/frontend migration, or live proof until receipt-input, barcode/evaluator consumption, false-positive, and import execution gates move. The receipt-demo, barcode successor, MVP-scope, and import-policy decisions remain blocked policy evidence only, and future consumers must inspect false capability flags/blockers rather than treating CLI exit 0 as readiness. The mocked browser smoke remains a local mock-only frontend wiring gate and does not prove real OCR, backend matching, DB import, evaluator readiness, or live proof.
 
 ## Done
 
@@ -59,19 +59,22 @@ Current next active lane: real Postgres target configuration and migration valid
 
 ### Deployment
 
-- [x] Railway project created (`meital-prices-buster`)
-- [x] `web` service running in production
-- [x] Public URL live at `meital.up.railway.app`
+- [x] Legacy Ohad-owned Railway project created (`meital-prices-buster`) and still available for reference until decommissioned
+- [x] Daniel/client Railway workspace upgraded to Pro and `ohadstoller@gmail.com` invited as Admin
+- [x] Client-owned Railway project created: `Meital` (`428884af-5dee-475e-ad1b-a258aa3add80`)
+- [x] Client-owned `Postgres` service provisioned and running: `dc03b052-9a18-4865-ae96-71a15e528029`
+- [x] Client-owned `web` service deployed from `/web`: `ba0564ce-d5dd-4055-9fa6-b746003fabe5`
+- [x] Public client URL live at `https://web-production-f564a.up.railway.app`
 - [x] HTTPS via Railway
-- [x] GitHub auto-deploy on `main` wired
-- [x] Region moved to Railway EU West (`europe-west4-drams3a`)
-- [x] Latest active Railway deployment verified: `5e66e8a8-5c68-430a-8042-22c64f37edc6`, status SUCCESS / RUNNING
+- [x] Latest client-owned Railway web deployment verified: `d84918fe-0017-499f-939e-4d89e2663ddc`, status SUCCESS / RUNNING
+- [x] Client-owned Railway `web` variables verified: `DATABASE_URL` points to the internal Railway Postgres service, `NEXT_PUBLIC_ENABLE_MOCKS=true`
+- [ ] GitHub auto-deploy is still pending for the client-owned Railway project; current client deploy path is manual `railway up` from `/web`
 
 ### Backend Foundation
 
 - [x] Phase 1a schema/migration foundation implemented: SQL migration runner/status/reset scripts, `schema_migrations` ledger, first Postgres migration with `pg_trgm`/`pgcrypto`, 13 active app tables, required constraints/indexes, static migration test, and DB verification tooling
 - [x] Phase 1a review fixes applied: `db:reset:test` requires `TEST_DATABASE_URL` only, reset never falls back to `DATABASE_URL`, migration runs are serialized with a Postgres advisory lock, and DB TLS verifies certificates by default unless explicitly marked insecure
-- [x] Phase 1a strict verification plan/evidence recorded in [`data/real-postgres-verification-migrations-plan-2026-06-15.md`](./data/real-postgres-verification-migrations-plan-2026-06-15.md) and [`data/real-postgres-verification-migrations-2026-06-15.md`](./data/real-postgres-verification-migrations-2026-06-15.md): static tooling is ready, missing-env DB commands fail closed, and real `db:migrate`/`db:verify` remain blocked until a non-production `TEST_DATABASE_URL` exists
+- [x] Phase 1a strict verification plan/evidence recorded in [`data/real-postgres-verification-migrations-plan-2026-06-15.md`](./data/real-postgres-verification-migrations-plan-2026-06-15.md), [`data/real-postgres-verification-migrations-2026-06-15.md`](./data/real-postgres-verification-migrations-2026-06-15.md), and [`data/railway-client-deployment-verification-2026-06-15.md`](./data/railway-client-deployment-verification-2026-06-15.md): missing-env DB commands fail closed, `db:migrate` has been applied to the client-owned Railway Postgres, and `db:verify` passed against that real database
 - [x] Product identity pure-code foundation implemented: DB-independent source/canonical/alias TypeScript domain types, Hebrew product-name normalizer, barcode/source-code classifier, barrel export, and Vitest coverage under `web/src/lib/product-identity/**`
 - [x] Backend MVP proof-scope plan locked as a candidate plan: Shufersal + Rami Levy, one primary locked-candidate store per chain, fallback-only store registry, 4 matching-demo receipt requirements, 20-24 canonical seed product shape, and 52-case MVP gold-set structure captured in [`../.omx/plans/backend-mvp-proof-scope-20260608T213653Z.md`](../.omx/plans/backend-mvp-proof-scope-20260608T213653Z.md)
 - [x] DB-independent MVP proof-scope artifact materialized in [`data/mvp-proof-scope.md`](./data/mvp-proof-scope.md): locked-candidate stores, fallback-only store registry, 4 matching-demo receipt placeholders, 24 canonical seed product definitions, 52-case MVP gold-set schema/matrix, concrete pairwise store refs, proof-only valid-checksum barcode placeholders, and review/auto-accept overlay rules
@@ -173,10 +176,10 @@ Current next active lane: real Postgres target configuration and migration valid
   - Completed receipt-input contract readiness report: `pnpm --silent --dir web backend:receipt-input-contract-report` separates official missing placeholders, surrogate quarantine counts, derived line-fixture diagnostics, and source-resolution receipt/schema checks into one fail-closed blocker report; it does not accept receipt evidence or enable OCR/runtime/evaluator/live proof
   - Completed offline matcher scoring scaffold: `web/src/lib/product-identity/offline-match-scorer.ts` scores in-memory candidate pairs only, records hard gates/ambiguity/soft blockers, and cannot accept matches, activate aliases, promote gold labels, persist rows, or serve runtime matching
   - Completed static evaluator-readiness report: `pnpm --silent --dir web exec tsx scripts/product-identity/gold-set-evaluator-readiness-report.ts` projects static coverage, review triage, source-of-truth readiness, and offline-scorer metadata into a case-level blocked-valid evaluator handoff without scoring candidates, approving labels, activating aliases, persisting rows, or enabling runtime/live proof
-  - Still pending: run real Postgres verification/migrations, accept 4 real matching-demo receipts or explicitly labeled manual-demo lines against the collection contract, and run evaluator/promotion checks before auto-accept rules use the reviewed human gold labels or consume barcode/selected-product scope decisions
+  - Still pending: implement the constrained 2-chain seed/import execution against the verified Railway Postgres, accept 4 real matching-demo receipts or explicitly labeled manual-demo lines against the collection contract, and run evaluator/promotion checks before auto-accept rules use the reviewed human gold labels or consume barcode/selected-product scope decisions
   - Mocked browser flow smoke is complete as a local frontend wiring gate only; the next data-bearing backend slice remains receipt-input collection/gold-label source-review decision recording against the contract for the now-stable Shufersal + Rami Levy proof stores when accepted inputs are available
   - Source-row presence may be verified by read-only source inspection before import; actual DB import remains out of scope until the later import phase
-- [ ] Implement DB seed/import scripts from [`data/mvp-canonical-seed-import-mapping-contract.json`](./data/mvp-canonical-seed-import-mapping-contract.json) only after real Postgres verification, `TEST_DATABASE_URL`, review-status policy, import snapshot/date policy, alias promotion gates, and the import-policy approval artifact are approved; use the seed/import dry-run report as a non-executable handoff only, explicitly reject its `policy_resolution_artifact_not_seed_payload` role in any future importer, keep quantity/unit/pack fields copied evidence only, and keep aliases inactive until promotion
+- [ ] Implement DB seed/import scripts from [`data/mvp-canonical-seed-import-mapping-contract.json`](./data/mvp-canonical-seed-import-mapping-contract.json) only after review-status policy, import snapshot/date policy, alias promotion gates, and the import-policy approval artifact are approved; use the seed/import dry-run report as a non-executable handoff only, explicitly reject its `policy_resolution_artifact_not_seed_payload` role in any future importer, keep quantity/unit/pack fields copied evidence only, and keep aliases inactive until promotion. `TEST_DATABASE_URL` remains recommended for destructive reset tests, but the client Railway Postgres has passed real schema verification.
 - [ ] Require any fallback-store promotion to record the selected source row, deterministic distance/tie-break rule, freshness, and selected-product coverage before use
 - [ ] Before adding another gold-set report or changing review queues, centralize shared queue descriptors or add generated freshness checks to avoid drift across triage, source-review packet, evaluator-readiness, tests, and docs
 - [ ] Use the static barcode scope successor aggregation in a later evaluator-ready gate promotion slice only after human/source-review decisions, accepted receipt inputs, import policy, and false-positive gates are approved; the current successor is blocked policy evidence only, does not clear `barcode_placeholders_resolved_or_scoped`, and future consumers must inspect false capability flags/blockers rather than treating CLI exit 0 as readiness
@@ -218,7 +221,12 @@ Current next active lane: real Postgres target configuration and migration valid
 
 ## Open — Infrastructure & Observability
 
-- [ ] Provision Railway Postgres when backend work starts
+- [x] Upgrade Daniel/client Railway workspace (`manager@studiohess.org`) to Pro so workspace invites are enabled
+- [x] Invite `ohadstoller@gmail.com` to the client Railway workspace as Admin
+- [x] Create client-owned Railway project `Meital`, provision `Postgres`, deploy `web`, set `DATABASE_URL`, and verify the live URL plus Phase 1a schema
+- [ ] Confirm Ohad accepted the Railway invite from `ohadstoller@gmail.com` and can manage the client-owned `Meital` project without Daniel's 2FA flow
+- [ ] Connect the client-owned `web` service to GitHub auto-deploy from `ohadstoller/meital-prices-buster` or intentionally keep manual `railway up` as the deploy policy
+- [ ] Decide whether to keep, transfer, or decommission the legacy Ohad-owned Railway project/URL after the client-owned URL is accepted
 - [ ] Provision Umami service after DB is available
 - [ ] Configure Sentry project, DSN, source maps, and scrubbing
 - [ ] Add pino logs with request/import IDs and redaction

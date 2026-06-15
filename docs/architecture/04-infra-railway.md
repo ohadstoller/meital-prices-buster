@@ -6,21 +6,42 @@
 
 ## Current Deployment State (live)
 
-> Source of truth for what's actually running. Update this section whenever infra state changes. Last verified: 2026-06-05.
+> Source of truth for what's actually running. Update this section whenever infra state changes. Last verified: 2026-06-15.
 
 | Field | Value |
 |-------|-------|
-| Workspace | Ohad Mark Stoller's Projects (`ad2cc62c-1448-46c5-9bc4-5e9643844570`) |
-| Project | `meital-prices-buster` (`15f4fe4c-7b4d-4512-a212-7ac22cf4fbe8`) |
-| Environment | `production` (`9243732f-cd8d-407b-ad91-82aad25580f4`) |
-| Live URL | https://meital.up.railway.app |
-| Custom domain | _none yet_ (the `meital.up.railway.app` subdomain is a Railway-managed alias) |
-| Services deployed | `web` only (`93cccf89-d67b-48ba-8b1b-0e835f7e2aa3`) |
-| Last successful deploy | `ab3bcb4a` — 2026-06-05T18:42:34Z, status SUCCESS / RUNNING (commit `a0e2465`) |
+| Workspace | Daniel/client workspace `My Projects` (`1df06df4-dfe8-482e-9b55-14e85aea5724`), account `manager@studiohess.org` |
+| Project | `Meital` (`428884af-5dee-475e-ad1b-a258aa3add80`) |
+| Environment | `production` (`fafab17d-556b-4e30-9fae-2afccc140c1a`) |
+| Live URL | https://web-production-f564a.up.railway.app |
+| Custom domain | _none yet_ (the live URL is a Railway-managed generated service domain) |
+| Services deployed | `web` (`ba0564ce-d5dd-4055-9fa6-b746003fabe5`) and `Postgres` (`dc03b052-9a18-4865-ae96-71a15e528029`) |
+| Active web deployment | `d84918fe-0017-499f-939e-4d89e2663ddc` — 2026-06-15T14:22:00Z, status SUCCESS / RUNNING |
+| Active Postgres deployment | `6adf3b9e-8db0-419f-867d-f61cd5fe45c7` — 2026-06-15T13:29:01Z, status SUCCESS / RUNNING |
 | Builder | **Railpack** (Railway has migrated away from Nixpacks; auto-detected for Next.js) |
-| Region | `sfo` (single replica) — re-evaluate vs `europe-west4` once traffic is real |
-| Source | GitHub: `ohadstoller/meital-prices-buster` · branch `main` · root directory `/web` |
-| Deploy mechanism | **GitHub auto-deploy on push to `main`** (live since 2026-06-05). Manual `railway up` still available for ad-hoc / non-main builds |
+| Region | `sfo` (single replica) — revisit EU region before production traffic if required |
+| Source | Manual `railway up` from local `/web`; GitHub source is not yet connected on the client-owned project |
+| Deploy mechanism | **Manual Railway CLI deploy** for the client-owned project. GitHub auto-deploy remains a follow-up before normal production operations. |
+
+### Ownership migration status
+
+Target owner is the client Railway account `manager@studiohess.org` in a client-owned workspace/project named `Meital`.
+
+Verified 2026-06-15:
+
+- Client workspace is on Pro.
+- `ohadstoller@gmail.com` was invited by the user as Admin; Ohad should still accept/confirm the invitation before Daniel's 2FA flow is no longer needed.
+- A new client-owned Railway project was created instead of transferring the older Ohad-owned project.
+- The client-owned app is live and connected to client-owned Postgres.
+- The older Ohad-owned `meital-prices-buster` Railway project and `https://meital.up.railway.app` URL may still exist as a legacy deployment until intentionally decommissioned or transferred.
+
+Remaining ownership/deploy follow-up:
+
+1. Accept/confirm Ohad's Admin invitation from `ohadstoller@gmail.com`.
+2. Connect the client-owned `web` service to GitHub auto-deploy from `ohadstoller/meital-prices-buster`, branch `main`, root `/web`, or explicitly keep manual CLI deploys as the policy.
+3. Decide whether to keep, transfer, or decommission the older Ohad-owned Railway project/URL.
+4. Add a custom/client domain when ready.
+5. Revisit region selection before production traffic if data-residency or latency requires EU hosting.
 
 ### Services NOT yet provisioned
 
@@ -28,8 +49,7 @@ These are part of the v1 plan but have not been created in the Railway project y
 
 | Service | When to provision | Why |
 |---------|-------------------|-----|
-| `db` (Postgres v16) | Start of week 3 (data import) | Price database, scan sessions |
-| `analytics` (Umami container) | Start of week 3 (after `db`) | Self-hosted analytics, shares Postgres |
+| `analytics` (Umami container) | Start of week 3 (after `Postgres`) | Self-hosted analytics, shares Postgres |
 
 ---
 
@@ -39,8 +59,8 @@ Three services on a single Railway project once fully provisioned:
 
 | Service | Type | Image / Builder | Purpose |
 |---------|------|----------------|---------|
-| `web` | Web Service | Railpack (auto-detected from `package.json`) | Next.js 15 full-stack app |
-| `db` | PostgreSQL | Railway managed Postgres (v16) | Price database, scan sessions, analytics events |
+| `web` | Web Service | Railpack (auto-detected from `package.json`) | Next.js 16 full-stack app |
+| `Postgres` | PostgreSQL | Railway managed Postgres (`ghcr.io/railwayapp-templates/postgres-ssl:18`) | Price database, scan sessions, analytics events |
 | `analytics` | Docker | `ghcr.io/umami-software/umami:postgresql-latest` | Self-hosted Umami analytics (Postgres-native) |
 
 ### Deferred (documented, not deployed in v1)
@@ -57,7 +77,7 @@ Three services on a single Railway project once fully provisioned:
 
 ```env
 # Database
-DATABASE_URL=postgresql://postgres:${DB_PASSWORD}@${DB_HOST}:5432/meital
+DATABASE_URL=${{Postgres.DATABASE_URL}}            # Railway internal reference in the client-owned project
 
 # OCR (GLM / Zhipu)
 ZHIPU_API_KEY=<secret>
@@ -76,7 +96,7 @@ NEXT_PUBLIC_SENTRY_DSN=https://<key>@o<org>.ingest.sentry.io/<project>
 SENTRY_AUTH_TOKEN=<secret>                          # For source map uploads
 
 # App config
-NEXT_PUBLIC_ENABLE_MOCKS=false                      # true in dev/staging
+NEXT_PUBLIC_ENABLE_MOCKS=true                       # keep true until real backend/API flow is ready
 RATE_LIMIT_BUCKET_SIZE=10
 RATE_LIMIT_REFILL_RATE=2
 
@@ -84,7 +104,7 @@ RATE_LIMIT_REFILL_RATE=2
 NODE_ENV=production
 ```
 
-### `db` service
+### `Postgres` service
 
 Railway manages these automatically:
 
@@ -93,7 +113,7 @@ PGHOST=<auto>
 PGPORT=5432
 PGUSER=postgres
 PGPASSWORD=<auto-generated>
-PGDATABASE=meital
+PGDATABASE=railway
 ```
 
 ### `analytics` (Umami) service
@@ -116,28 +136,27 @@ TRACKER_SCRIPT_NAME=script.js                      # Default tracker script name
 
 ## Deploy Flow
 
-### Current (GitHub auto-deploy)
+### Current client-owned deployment (manual CLI)
 
 ```
-Developer merges feature branch to main on GitHub
+Developer deploys from local /web with Railway CLI
         |
         v
-Railway receives push webhook (source: ohadstoller/meital-prices-buster, branch main)
+Railway uploads the /web app to the client-owned web service
         |
         v
-Railway builds via Railpack, scoped to rootDirectory=/web
+Railway builds via Railpack
   - Auto-detects Next.js from web/package.json
-  - Build duration: ~3-4 min for a doc-only commit (first successful run took ~4 min wall clock)
         |
         v
-Traffic switches to new deployment (zero-downtime via Railway rolling deploy)
+Traffic serves from https://web-production-f564a.up.railway.app
 ```
 
-**Workflow rule:** all work happens on feature/infra branches → PR → merge to `main`. Merging to `main` is the deploy. Don't `railway up` from a dirty branch unless you specifically want an out-of-band build.
+**Workflow rule until GitHub auto-deploy is connected:** keep normal code work on feature/infra branches and merge to `main`, then deploy from a clean `/web` checkout with `railway up --detach -m "<summary>"`. Do not treat the current client project as webhook-backed until the Railway source connection is explicitly verified.
 
 ### Fallback (manual CLI)
 
-`railway up --detach -m "<summary>"` from repo root still works and bypasses the GitHub webhook. Use it for:
+`railway up --detach -m "<summary>"` from the `/web` directory is the current client-owned deploy path until GitHub auto-deploy is connected. Use it for:
 - Hotfixes when GitHub is unreachable
 - One-off previews from a non-main branch (not recommended once PR previews are wired)
 
@@ -157,19 +176,25 @@ Railway supports "Preview Environments" on Pro plan:
 builder = "railpack"
 
 [deploy]
-healthcheckPath = "/api/health"   # add once the endpoint exists
+healthcheckPath = "/api/health"   # wire after /api/health includes the planned DB check
 healthcheckTimeout = 300
 restartPolicyType = "ON_FAILURE"
 restartPolicyMaxRetries = 3
 ```
 
-> The healthcheck endpoint is referenced in [`03-api-surface.md`](./03-api-surface.md) but not yet implemented. Until then, `healthcheckPath` is unset and Railway uses TCP readiness only.
+> `/api/health` currently exists as a basic liveness route. Railway `healthcheckPath` is still unset; wire it after the backend lands and the route includes the planned database connectivity check.
 
 ---
 
 ## Deployment Operations
 
-Day-to-day Railway operations go through the `use-railway` skill (auto-loaded when this repo is opened in Claude Code; lives at `.agents/skills/use-railway/SKILL.md`). The skill handles auth, context resolution, deploy, logs, metrics, rollback, and Agent chat. Prefer it over hand-rolled CLI in most cases — but for muscle memory, the commands below are the ones you'll use most.
+Day-to-day Railway operations go through the `use-railway` skill (available to Codex/Claude agents at `.agents/skills/use-railway/SKILL.md`). The skill handles auth, context resolution, deploy, logs, metrics, rollback, and Agent chat. Prefer it over hand-rolled CLI in most cases — but for muscle memory, the commands below are the ones you'll use most.
+
+**Agent tooling preference:** use `use-railway` + Railway CLI as the source of truth for deploy/release operations. Railway MCP is useful for read/status/config checks when authenticated; if MCP returns an auth error, fall back to CLI. For mutations, resolve project/environment/service first and prefer explicit IDs:
+
+- Project: `428884af-5dee-475e-ad1b-a258aa3add80`
+- Environment: `fafab17d-556b-4e30-9fae-2afccc140c1a`
+- Services: `web` / `ba0564ce-d5dd-4055-9fa6-b746003fabe5`; `Postgres` / `dc03b052-9a18-4865-ae96-71a15e528029`
 
 ### One-time setup on a new machine
 
@@ -181,16 +206,16 @@ brew install railway              # macOS
 # Auth + link
 railway login
 railway link \
-  --project 15f4fe4c-7b4d-4512-a212-7ac22cf4fbe8 \
+  --project 428884af-5dee-475e-ad1b-a258aa3add80 \
   --environment production \
   --service web
 ```
 
-### Deploy from local
+### Deploy from local (fallback)
 
 ```bash
-# From repo root, on a clean main:
-git checkout main && git pull
+# Preferred deploy path is PR -> merge to main -> Railway webhook.
+# Use this only for an explicit out-of-band deploy:
 railway up --detach -m "deploy: <short summary>"
 
 # Tail logs as it boots:
@@ -360,8 +385,10 @@ For a solo developer on a 4-week timeline, **PR previews are sufficient** as a s
 
 ## Acceptance Criteria
 
-- [ ] Push to `main` branch triggers Railway build and deploy
-- [ ] Health check (`GET /api/health`) returns 200 with `db: "connected"`
+- [x] Client-owned `web` service is deployed and returns HTTP 200
+- [x] Client-owned Railway Postgres is provisioned and Phase 1a `db:verify` passes
+- [ ] Push to `main` branch triggers client-owned Railway build and deploy
+- [ ] Health check (`GET /api/health`) returns 200 with `db: "connected"` after the health route includes the planned DB check
 - [ ] HTTPS is live on custom domain (no mixed content warnings)
 - [ ] Umami is accessible at analytics subdomain
 - [ ] Environment variables are set and not exposed in build logs
