@@ -124,7 +124,8 @@ Current next active lane: 2-chain seed/import implementation against the verifie
 
 ## Open — Backend Foundation
 
-- [ ] Provision or point to a test/staging Postgres, set `TEST_DATABASE_URL`, then run `pnpm db:migrate` and `pnpm db:verify`; use `DATABASE_URL` only for non-reset migrate/status/verify flows and keep seed/import blocked until [`data/real-postgres-verification-migrations-2026-06-15.md`](./data/real-postgres-verification-migrations-2026-06-15.md) is superseded by passing real DB evidence
+- [x] Client-owned Railway Postgres Phase 1a verification completed: `pnpm db:migrate` and `pnpm db:verify` passed against the real Railway Postgres, superseding the earlier missing-DB blocker in [`data/real-postgres-verification-migrations-2026-06-15.md`](./data/real-postgres-verification-migrations-2026-06-15.md); see [`data/railway-client-deployment-verification-2026-06-15.md`](./data/railway-client-deployment-verification-2026-06-15.md)
+- [ ] Configure a separate non-production `TEST_DATABASE_URL` before destructive reset tests or importer reset tests; do not run `pnpm db:reset:test` or reset-style importer verification against the client Railway Postgres
 - [ ] Configure DB TLS for migration/verification: prefer verified TLS with system roots or `DATABASE_SSL_CA`; use `DATABASE_SSL_INSECURE=true` only for local/private test DBs, never staging/production
 - [ ] Resolve proof-scope external source and receipt inputs for [`data/mvp-proof-scope.md`](./data/mvp-proof-scope.md)
   - Locked-candidate chains/stores: Shufersal Express Ramat Gan, HaRa'ah 152; Rami Levy Ramat HaHayal, Dvora HaNevi'ah 127
