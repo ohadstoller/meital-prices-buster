@@ -73,7 +73,7 @@ Redaction and storage:
 
 ## Local OCR Smoke Readiness
 
-Because the near-term receipt supply is limited, the ignored local `receipts/` folder may be used as a smoke-readiness corpus for developer tooling only. This corpus is useful for checking local file discovery, duplicate detection, tool availability, and future OCR harness plumbing, but it is not accepted MVP proof evidence, OCR benchmark evidence, matching-demo input, evaluator input, source-resolution input, or live-proof evidence.
+Because the near-term receipt supply is limited, the ignored local receipt corpus may be used as a smoke-readiness corpus for developer tooling only. This corpus is useful for checking local file discovery, duplicate detection, tool availability, and future OCR harness plumbing, but it is not accepted MVP proof evidence, OCR benchmark evidence, matching-demo input, evaluator input, source-resolution input, or live-proof evidence.
 
 The local smoke harness must emit sanitized JSON only. It may report aggregate counts, unique image counts, duplicate groups by ordinal, hash prefixes, Tesseract availability, installed language codes, readiness status, a sanitized corpus mode that distinguishes the default ignored local folder from an operator override, and aggregate preprocessing-readiness buckets. Preprocessing-readiness output must stay non-content-addressed: no raw paths, child file names, exact byte sizes, header bytes, EXIF, dimensions, crop/rotation facts, OCR output, source image metadata, or provider output.
 

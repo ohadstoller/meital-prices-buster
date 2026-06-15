@@ -139,3 +139,24 @@ export const STATIC_MVP_EXPECTED_BARCODE_BLOCKER_MVP_SCOPE = {
   partialOneChainExcludedCaseIds: ["GC-B02", "GC-B05", "GC-B07"],
   unresolvedExcludedCaseIds: ["GC-B04", "GC-B06"],
 } as const;
+
+export const STATIC_MVP_EXPECTED_RECEIPT_DEMO_INPUT_ACCEPTANCE = {
+  officialReceiptPlaceholders: 4,
+  scaffoldCandidateRows: 4,
+  acceptedOfficialReceiptInputs: 0,
+  acceptedRealReceiptInputs: 0,
+  acceptedManualDemoInputs: 0,
+  acceptedMatchingDemoInputs: 0,
+  acceptedOcrBenchmarkInputs: 0,
+  acceptedEvaluatorInputs: 0,
+  acceptedLiveProofInputs: 0,
+  sourceResolutionReceiptInputs: 4,
+  sourceResolutionMissingReceiptInputs: 4,
+  fixtureReceiptCount: 5,
+  fixtureLineReceiptCount: 3,
+  fixtureTotalOnlyReceiptCount: 2,
+  fixtureLineCount: 16,
+  fixtureArithmeticPassCount: 3,
+  fixtureArithmeticFailureCount: 0,
+  fixtureInvalidLineCount: 0,
+} as const;

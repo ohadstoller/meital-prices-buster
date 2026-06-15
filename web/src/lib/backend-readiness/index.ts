@@ -58,6 +58,11 @@ export {
   buildBarcodeBlockerMvpScopeDecision,
   type BarcodeBlockerMvpScopeDecisionArtifactPaths,
 } from "./barcode-blocker-mvp-scope-decision";
+export {
+  buildReceiptDemoInputAcceptanceDecision,
+  buildReceiptDemoInputAcceptanceDecisionFromArtifacts,
+  type ReceiptDemoInputAcceptanceDecisionArtifactPaths,
+} from "./receipt-demo-input-acceptance-decision";
 export { buildGoldSetEvaluatorReadyGateContract } from "./gold-set-evaluator-ready-gate-contract";
 export { buildGoldSetReviewDecisionContract } from "./gold-set-review-decision-contract";
 export { loadReceiptLineFixtureArtifact } from "./receipt-line-fixture-loader";
@@ -82,6 +87,10 @@ export type {
   BarcodeScopeSuccessorDisposition,
   BarcodeScopeSuccessorLiveProofScope,
   BarcodeScopeSuccessorRequiredNextAction,
+  ReceiptDemoInputAcceptanceFixtureDiagnostic,
+  ReceiptDemoInputAcceptanceDecisionReport,
+  ReceiptDemoInputAcceptanceDecisionRow,
+  ReceiptDemoInputAcceptanceDecisionStatus,
   GoldSetEvaluatorReadyGate,
   GoldSetEvaluatorReadyGateCase,
   GoldSetEvaluatorReadyGateContractArtifactPaths,

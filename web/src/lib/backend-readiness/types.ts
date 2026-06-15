@@ -34,6 +34,10 @@ export type ReceiptInputAcceptanceScaffoldStatus =
   | "blocked_receipt_input_acceptance_scaffold"
   | "invalid_receipt_input_acceptance_scaffold";
 
+export type ReceiptDemoInputAcceptanceDecisionStatus =
+  | "blocked_receipt_demo_input_acceptance_decision"
+  | "invalid_receipt_demo_input_acceptance_decision";
+
 export type ImportReadinessPreflightStatus =
   | "blocked_valid_import_readiness_preflight"
   | "invalid_import_readiness_preflight";
@@ -120,6 +124,9 @@ export interface ReceiptInputAcceptanceScaffoldArtifactPaths
   extends ReceiptInputContractArtifactPaths {
   acceptanceScaffoldPath?: string;
 }
+
+export type ReceiptDemoInputAcceptanceDecisionArtifactPaths =
+  ReceiptInputAcceptanceScaffoldArtifactPaths;
 
 export interface StaticBackendMvpReadinessArtifactPaths
   extends ReceiptLineFixtureArtifactsPaths {
@@ -719,6 +726,104 @@ export interface ReceiptInputAcceptanceScaffoldReport {
   invalidReasons: string[];
   exitPolicy: {
     expectedCurrentState: "blocked_valid_receipt_input_acceptance_scaffold";
+    exitCode: 0 | 1;
+    failureReasons: string[];
+  };
+}
+
+export interface ReceiptDemoInputAcceptanceDecisionRow {
+  receiptRef: string;
+  chainKey: string;
+  storeRef: string;
+  candidateSurrogateId: string;
+  acceptanceDecision: "blocked_missing_accepted_input";
+  acceptedInputKind: null;
+  localFixtureUse: "local_fixture_diagnostics_only";
+  sourceResolutionUpdateAllowed: false;
+  downstreamCapabilityFlags: {
+    mayAcceptReceiptEvidence: false;
+    mayUseForMatchingDemo: false;
+    mayUseForOcrBenchmark: false;
+    mayUseForEvaluator: false;
+    mayUseForRuntimeMatching: false;
+    mayPromoteLiveProof: false;
+    mayUseApiOrFrontend: false;
+    mayUseDatabase: false;
+    mayUseRailway: false;
+  };
+  requiredNextAction:
+    | "collect_real_redacted_receipt_or_user_manual_demo_lines"
+    | "keep_missing_until_future_receipt_input";
+  blockers: string[];
+}
+
+export interface ReceiptDemoInputAcceptanceFixtureDiagnostic {
+  receiptId: string;
+  status: ReceiptIntakeEvaluationReport["receipts"][number]["status"];
+  lineCount: number;
+  arithmeticMatchesPaidTotal: boolean;
+  mayUseForMatching: false;
+  mayUseForOcrBenchmark: false;
+  mayUseForEvaluator: false;
+  mayUseForLiveProof: false;
+  mayUpdateSourceResolution: false;
+  blockers: string[];
+}
+
+export interface ReceiptDemoInputAcceptanceDecisionReport {
+  artifactKind: "db_independent_receipt_demo_input_acceptance_decision";
+  artifactVersion: "1.0";
+  status: ReceiptDemoInputAcceptanceDecisionStatus;
+  sourceReports: {
+    receiptInputAcceptanceScaffoldStatus: ReceiptInputAcceptanceScaffoldReport["status"];
+    receiptInputAcceptanceScaffoldExpectedState: ReceiptInputAcceptanceScaffoldReport["exitPolicy"]["expectedCurrentState"];
+    receiptInputAcceptanceScaffoldExitCode: 0 | 1;
+    receiptInputAcceptanceScaffoldFailureReasonCount: number;
+    receiptLineFixtureLoadStatus: ReceiptLineFixtureLoadResult["status"];
+    receiptLineFixtureEvaluationStatus: ReceiptIntakeEvaluationReport["status"];
+  };
+  aggregateReadiness: {
+    receiptDemoInputDecisionRecorded: boolean;
+    localFixtureDiagnosticsAvailable: boolean;
+    mayAcceptReceiptEvidence: false;
+    mayUseLocalSurrogatesAsEvidence: false;
+    mayUseManualDemoForMatching: false;
+    mayRunOcr: false;
+    mayUseForMatchingDemo: false;
+    mayUseForOcrBenchmark: false;
+    mayUseForEvaluator: false;
+    mayUseForRuntimeMatching: false;
+    mayPromoteLiveProof: false;
+    mayUseApiOrFrontend: false;
+    mayUseDatabase: false;
+    mayUseRailway: false;
+  };
+  totals: {
+    officialReceiptPlaceholders: number;
+    scaffoldCandidateRows: number;
+    acceptedOfficialReceiptInputs: number;
+    acceptedRealReceiptInputs: number;
+    acceptedManualDemoInputs: number;
+    acceptedMatchingDemoInputs: number;
+    acceptedOcrBenchmarkInputs: number;
+    acceptedEvaluatorInputs: number;
+    acceptedLiveProofInputs: number;
+    sourceResolutionReceiptInputs: number;
+    sourceResolutionMissingReceiptInputs: number;
+    fixtureReceiptCount: number;
+    fixtureLineReceiptCount: number;
+    fixtureTotalOnlyReceiptCount: number;
+    fixtureLineCount: number;
+    fixtureArithmeticPassCount: number;
+    fixtureArithmeticFailureCount: number;
+    fixtureInvalidLineCount: number;
+  };
+  receiptRows: ReceiptDemoInputAcceptanceDecisionRow[];
+  fixtureDiagnostics: ReceiptDemoInputAcceptanceFixtureDiagnostic[];
+  blockers: string[];
+  invalidReasons: string[];
+  exitPolicy: {
+    expectedCurrentState: "blocked_valid_receipt_demo_input_acceptance_decision";
     exitCode: 0 | 1;
     failureReasons: string[];
   };
