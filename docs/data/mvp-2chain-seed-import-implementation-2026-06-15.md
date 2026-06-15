@@ -1,7 +1,7 @@
 # MVP 2-Chain Seed Import Implementation Evidence
 
 **Date:** 2026-06-15
-**Status:** implementation ready; real Railway DB write blocked by Railway CLI re-auth
+**Status:** implemented, run, and verified on client Railway Postgres
 
 ## Implemented
 
@@ -45,13 +45,20 @@ It does not write `store_prices`, activate aliases, run matching/evaluator/OCR, 
 
 ## Real DB Write Status
 
-The real client-owned Railway Postgres write was not run in this pass because the Railway CLI token is stale:
+The real client-owned Railway Postgres write was completed after Railway CLI re-auth. See [mvp-2chain-seed-import-railway-verification-2026-06-15.md](./mvp-2chain-seed-import-railway-verification-2026-06-15.md).
 
-```text
-Unauthorized. Please run `railway login` again.
-```
+Verified database counts:
 
-After re-auth, run the non-destructive seed command against the verified client Railway Postgres and then run `--verify-only`. Do not run reset commands against the client Railway Postgres.
+- 2 chains
+- 2 stores
+- 9 canonical products
+- 18 source products
+- 9 inactive product aliases
+- 0 active seed barcode aliases
+- 0 store prices
+- 1 import snapshot
+
+No reset commands were run against the client Railway Postgres.
 
 ## Remaining Gates
 

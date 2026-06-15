@@ -19,7 +19,7 @@ It does not create a seed payload, read a seed payload, connect to Postgres, run
 | Executable import | Blocked |
 | Dry-run as seed payload | Blocked |
 | Import script reading seed payload | Blocked |
-| Database target | Superseded: Phase 1a Railway Postgres verification passed; seed/import DB write is pending Railway CLI re-auth and non-reset count verification |
+| Database target | Superseded: Phase 1a Railway Postgres verification passed; constrained seed/import DB write and verify-only count checks passed in [`mvp-2chain-seed-import-railway-verification-2026-06-15.md`](./mvp-2chain-seed-import-railway-verification-2026-06-15.md) |
 | Alias activation | Blocked; projected alias rows are inactive only |
 | Store prices | Blocked at zero rows |
 | Runtime matching | Blocked |

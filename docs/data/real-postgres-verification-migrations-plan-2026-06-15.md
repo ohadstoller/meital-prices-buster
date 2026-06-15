@@ -4,7 +4,7 @@
 **Lane:** Strict
 **Status:** superseded by client Railway Postgres verification
 
-> Supersession note: this plan captured the pre-Railway-verification state. It is superseded by [`railway-client-deployment-verification-2026-06-15.md`](./railway-client-deployment-verification-2026-06-15.md), where the client-owned Railway Postgres was created and Phase 1a migration verification passed. Destructive reset tests still require a separate `TEST_DATABASE_URL`; non-reset seed/import verification can use the verified Railway Postgres after Railway CLI re-auth.
+> Supersession note: this plan captured the pre-Railway-verification state. It is superseded by [`railway-client-deployment-verification-2026-06-15.md`](./railway-client-deployment-verification-2026-06-15.md), where the client-owned Railway Postgres was created and Phase 1a migration verification passed, and by [`mvp-2chain-seed-import-railway-verification-2026-06-15.md`](./mvp-2chain-seed-import-railway-verification-2026-06-15.md), where non-reset seed/import verification passed. Destructive reset tests still require a separate `TEST_DATABASE_URL`.
 
 ## Objective
 
