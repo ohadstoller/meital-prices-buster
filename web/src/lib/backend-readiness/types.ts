@@ -62,6 +62,10 @@ export type HumanGoldSetReviewIntakeStatus =
   | "blocked_human_gold_set_review_intake"
   | "invalid_human_gold_set_review_intake";
 
+export type SourceReviewDecisionInputPrepStatus =
+  | "blocked_source_review_decision_input_prep"
+  | "invalid_source_review_decision_input_prep";
+
 export type FalsePositiveEvaluatorTargetContractStatus =
   | "blocked_false_positive_evaluator_target_contract"
   | "invalid_false_positive_evaluator_target_contract";
@@ -143,6 +147,10 @@ export interface HumanGoldSetReviewIntakeArtifactPaths {
   goldSetPath?: string;
   humanReviewPath?: string;
 }
+
+export interface SourceReviewDecisionInputPrepArtifactPaths
+  extends GoldSetReviewDecisionContractArtifactPaths,
+    HumanGoldSetReviewIntakeArtifactPaths {}
 
 export type FalsePositiveEvaluatorTargetContractArtifactPaths =
   GoldSetReviewDecisionContractArtifactPaths;
@@ -1436,6 +1444,116 @@ export interface HumanGoldSetReviewIntakeReport {
   invalidReasons: string[];
   exitPolicy: {
     expectedCurrentState: "blocked_valid_human_gold_set_review_intake";
+    exitCode: 0 | 1;
+    failureReasons: string[];
+  };
+}
+
+export interface SourceReviewDecisionInputPrepQueue {
+  queueId: GoldSetReviewQueueId;
+  itemCount: number;
+  pendingSourceReviewDecisions: number;
+  recordedSourceReviewDecisions: 0;
+  allowedSourceReviewOutcomes: GoldSetSourceReviewAllowedOutcome[];
+  disallowedSourceReviewOutcomes: GoldSetSourceReviewDisallowedOutcome[];
+  blockers: string[];
+}
+
+export interface SourceReviewDecisionInputPrepCase {
+  caseId: string;
+  caseType: GoldSetReviewDecisionContractCase["caseType"];
+  expectedCanonicalKey: string | null;
+  reviewQueue: GoldSetReviewDecisionContractCase["reviewQueue"];
+  evaluatorBucket: GoldSetEvaluatorReadinessBucket;
+  sourceEvidenceStatus: GoldSetReviewDecisionContractCase["sourceEvidenceStatus"];
+  barcodeAliasStatus: GoldSetReviewDecisionContractCase["barcodeAliasStatus"];
+  humanGoldLabelDecision: HumanGoldSetReviewDecisionOutcome | null;
+  humanGoldLabelRecorded: boolean;
+  sourceReviewPrompt: {
+    reviewMode: "manual_only";
+    requiredReview: string;
+  };
+  sourceReviewInput: {
+    state: "pending";
+    currentOutcome: null;
+    allowedOutcomes: GoldSetSourceReviewAllowedOutcome[];
+    disallowedOutcomes: GoldSetSourceReviewDisallowedOutcome[];
+    reviewerId: null;
+    reviewedAt: null;
+    evidenceRefs: [];
+    notes: null;
+  };
+  sourceEvidenceSnapshot: {
+    canonicalKey: string | null;
+    sourceRowRefs: string[];
+    sourceRowCount: number;
+    missingReason: string | null;
+    resolvedBarcode: string | null;
+    barcodeAliasEvidenceStatus:
+      | GoldSetSourceReviewPacket["queues"][GoldSetReviewQueueId][number]["barcodeAliasEvidence"]["status"]
+      | "missing_source_review_case";
+    barcodeActivationBlockers: string[];
+    supportingStoreRefs: string[];
+  };
+  approvalFlags: {
+    sourceReviewAccepted: false;
+    evaluatorReady: false;
+    aliasActivationAllowed: false;
+    autoAcceptAllowed: false;
+    runtimeMatchAllowed: false;
+    liveProofAllowed: false;
+  };
+  promotionAllowed: false;
+  blockers: string[];
+}
+
+export interface SourceReviewDecisionInputPrepReport {
+  artifactKind: "db_independent_source_review_decision_input_prep";
+  artifactVersion: "1.0";
+  status: SourceReviewDecisionInputPrepStatus;
+  sourceReports: {
+    sourceReviewPacketStatus: GoldSetSourceReviewPacket["status"];
+    reviewDecisionContractStatus: GoldSetReviewDecisionContractReport["status"];
+    humanGoldSetReviewIntakeStatus: HumanGoldSetReviewIntakeReport["status"];
+    humanGoldSetReviewRecordedLabels: number;
+    humanGoldSetReviewRecordedSourceReviews: number;
+  };
+  aggregateReadiness: {
+    mayRecordSourceReviewDecisions: false;
+    mayAcceptSourceReviewDecisions: false;
+    mayTreatAsSourceEvidence: false;
+    mayApproveGoldLabels: false;
+    mayPromoteEvaluatorReady: false;
+    mayActivateAliases: false;
+    mayRunRuntimeMatcher: false;
+    mayUseDatabase: false;
+    mayRunImport: false;
+    mayRunOcr: false;
+    mayUseApiOrFrontend: false;
+    mayUseRailway: false;
+    mayPromoteLiveProof: false;
+  };
+  totals: {
+    cases: number;
+    preparedSourceReviewInputs: number;
+    pendingSourceReviewDecisions: number;
+    recordedSourceReviewDecisions: number;
+    linkedHumanGoldLabelDecisions: number;
+    missingHumanGoldLabelContext: number;
+    staticEvidenceReviewable: number;
+    sourceEvidenceMissing: number;
+    barcodeLiveProofBlocked: number;
+    negativeSafety: number;
+    ambiguousManualReview: number;
+    invalidContracts: number;
+    promotionAllowed: number;
+  };
+  queues: SourceReviewDecisionInputPrepQueue[];
+  cases: SourceReviewDecisionInputPrepCase[];
+  blockers: string[];
+  invalidReasons: string[];
+  exitPolicy: {
+    expectedCurrentState: "blocked_valid_source_review_decision_input_prep";
     exitCode: 0 | 1;
     failureReasons: string[];
   };

@@ -38,6 +38,10 @@ export {
   humanGoldSetReviewArtifactPath,
   loadHumanGoldSetReviewArtifact,
 } from "./human-gold-set-review-intake";
+export {
+  buildSourceReviewDecisionInputPrepReport,
+  buildSourceReviewDecisionInputPrepReportFromReports,
+} from "./source-review-decision-input-prep";
 export { buildFalsePositiveEvaluatorTargetContract } from "./false-positive-evaluator-target-contract";
 export { buildBarcodeScopeFinalizationHandoff } from "./barcode-scope-finalization-handoff";
 export { buildBarcodeScopeSuccessorDecision } from "./barcode-scope-successor-decision";
@@ -148,6 +152,11 @@ export type {
   SelectedProductEvidenceGapStoreRow,
   SelectedProductStoreIdentityStatus,
   SourceOfTruthComponentSummary,
+  SourceReviewDecisionInputPrepArtifactPaths,
+  SourceReviewDecisionInputPrepCase,
+  SourceReviewDecisionInputPrepQueue,
+  SourceReviewDecisionInputPrepReport,
+  SourceReviewDecisionInputPrepStatus,
   SourceResolutionReceiptStateComponentSummary,
   StaticBackendMvpReadinessArtifactPaths,
   StaticBackendMvpReadinessReport,
