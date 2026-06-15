@@ -32,3 +32,6 @@ meital-raz-petel/
 .env
 .env.*
 !web/.env.example
+
+# Local credentials — never commit provider secrets
+/.secrets/
