@@ -7,13 +7,31 @@ import {
 export interface ParsedScanRequest {
   receiptLines: ReceiptLineInput[];
   receiptStore: Store;
-  intakeMode: "manual_request_lines" | "manual_seed_demo_without_ocr";
+  intakeMode:
+    | "manual_request_lines"
+    | "manual_seed_demo_without_ocr"
+    | "uploaded_image_pending_ocr";
+  uploadedImage: UploadedReceiptImage | null;
   uploadedImagePresent: boolean;
+}
+
+export interface UploadedReceiptImage {
+  bytes: Buffer;
+  fileName: string;
+  mimeType: string;
+  size: number;
 }
 
 interface JsonScanBody {
   lines?: unknown;
   store?: Partial<Store>;
+}
+
+interface UploadedFormFile {
+  arrayBuffer(): Promise<ArrayBuffer>;
+  name?: string;
+  size: number;
+  type: string;
 }
 
 const MAX_FILE_BYTES = 10 * 1024 * 1024;
@@ -51,13 +69,14 @@ export async function parseScanRequest(request: Request): Promise<ParsedScanRequ
         receiptLines: lines,
         receiptStore: normalizeStore(jsonBody.store),
         intakeMode: "manual_request_lines",
+        uploadedImage: null,
         uploadedImagePresent: false,
       };
     }
   }
 
   if (contentType.includes("multipart/form-data")) {
-    rejectOversizedContentLength(request);
+    validateMultipartContentLength(request);
     const form = await request.formData();
     const linesJson = form.get("linesJson");
     const uploadedImage = form.get("receiptImage");
@@ -69,7 +88,18 @@ export async function parseScanRequest(request: Request): Promise<ParsedScanRequ
         receiptLines: lines,
         receiptStore: normalizeStoreFromForm(form),
         intakeMode: "manual_request_lines",
-        uploadedImagePresent: uploadedImage instanceof File,
+        uploadedImage: null,
+        uploadedImagePresent: isUploadedFile(uploadedImage),
+      };
+    }
+
+    if (isUploadedFile(uploadedImage)) {
+      return {
+        receiptLines: [],
+        receiptStore: normalizeStoreFromForm(form),
+        intakeMode: "uploaded_image_pending_ocr",
+        uploadedImage: await readUploadedImage(uploadedImage),
+        uploadedImagePresent: true,
       };
     }
 
@@ -77,7 +107,8 @@ export async function parseScanRequest(request: Request): Promise<ParsedScanRequ
       receiptLines: buildManualSeedDemoReceiptLines(),
       receiptStore: normalizeStoreFromForm(form),
       intakeMode: "manual_seed_demo_without_ocr",
-      uploadedImagePresent: uploadedImage instanceof File,
+      uploadedImage: null,
+      uploadedImagePresent: isUploadedFile(uploadedImage),
     };
   }
 
@@ -85,7 +116,17 @@ export async function parseScanRequest(request: Request): Promise<ParsedScanRequ
     receiptLines: buildManualSeedDemoReceiptLines(),
     receiptStore: DEFAULT_STORE,
     intakeMode: "manual_seed_demo_without_ocr",
+    uploadedImage: null,
     uploadedImagePresent: false,
+  };
+}
+
+async function readUploadedImage(file: UploadedFormFile): Promise<UploadedReceiptImage> {
+  return {
+    bytes: Buffer.from(await file.arrayBuffer()),
+    fileName: file.name ?? "receipt-image",
+    mimeType: file.type,
+    size: file.size,
   };
 }
 
@@ -112,7 +153,7 @@ function isRecord(value: unknown): value is Record<string, unknown> {
 
 function validateUploadedImage(value: FormDataEntryValue | null) {
   if (value === null) return;
-  if (!(value instanceof File)) {
+  if (!isUploadedFile(value)) {
     throw new ScanRequestValidationError("BAD_PHOTO", "Receipt image must be a file.");
   }
   if (value.size > MAX_FILE_BYTES) {
@@ -123,11 +164,28 @@ function validateUploadedImage(value: FormDataEntryValue | null) {
   }
 }
 
-function rejectOversizedContentLength(request: Request) {
+function isUploadedFile(value: unknown): value is UploadedFormFile {
+  if (!value || typeof value !== "object") return false;
+  const candidate = value as Partial<UploadedFormFile>;
+
+  return (
+    typeof candidate.arrayBuffer === "function" &&
+    typeof candidate.size === "number" &&
+    typeof candidate.type === "string"
+  );
+}
+
+function validateMultipartContentLength(request: Request) {
   const rawLength = request.headers.get("content-length");
-  if (!rawLength) return;
+  if (!rawLength) {
+    throw new ScanRequestValidationError("FILE_TOO_LARGE", "Receipt upload size is unknown.");
+  }
   const length = Number(rawLength);
-  if (Number.isFinite(length) && length > MAX_MULTIPART_REQUEST_BYTES) {
+  if (
+    !Number.isFinite(length) ||
+    length <= 0 ||
+    length > MAX_MULTIPART_REQUEST_BYTES
+  ) {
     throw new ScanRequestValidationError("FILE_TOO_LARGE", "Receipt upload is too large.");
   }
 }

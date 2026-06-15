@@ -51,7 +51,8 @@ export interface RuntimeCapabilityFlags {
   sourceCodeExactMatchingEnabled: boolean;
   activeAliasMatchingEnabled: false;
   fuzzyMatchingEnabled: false;
-  ocrProviderEnabled: false;
+  ocrProviderConfigured: boolean;
+  ocrProviderExecutionAllowed: boolean;
   storePricesAvailable: boolean;
   livePriceComparisonReady: boolean;
 }
@@ -76,7 +77,8 @@ const ZERO_FLAGS: RuntimeCapabilityFlags = {
   sourceCodeExactMatchingEnabled: false,
   activeAliasMatchingEnabled: false,
   fuzzyMatchingEnabled: false,
-  ocrProviderEnabled: false,
+  ocrProviderConfigured: false,
+  ocrProviderExecutionAllowed: false,
   storePricesAvailable: false,
   livePriceComparisonReady: false,
 };
@@ -154,7 +156,8 @@ export function buildRuntimeScanResponse(
         sourceCodeExactMatchingEnabled: true,
         activeAliasMatchingEnabled: false,
         fuzzyMatchingEnabled: false,
-        ocrProviderEnabled: false,
+        ocrProviderConfigured: false,
+        ocrProviderExecutionAllowed: false,
         storePricesAvailable,
         livePriceComparisonReady,
       },

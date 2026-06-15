@@ -1,10 +1,21 @@
-import { buildRuntimeScanResponse } from "@/lib/backend/runtime-matcher";
+import {
+  buildManualSeedDemoReceiptLines,
+  buildRuntimeScanResponse,
+} from "@/lib/backend/runtime-matcher";
 import {
   loadManualSeedDemoCatalog,
   saveScanSession,
 } from "@/lib/server/mvp-catalog-repository";
 import {
+  extractTextWithGoogleVision,
+  GoogleVisionOcrError,
+  isGoogleVisionConfigured,
+  isGoogleVisionOcrExecutionAllowed,
+} from "@/lib/server/ocr/google-vision";
+import { parseHebrewReceiptTextToLines } from "@/lib/server/ocr/parse-hebrew-receipt";
+import {
   parseScanRequest,
+  type ParsedScanRequest,
   ScanRequestValidationError,
 } from "@/lib/server/scan-request";
 import type { ApiError, ScanResponse } from "@/types/api";
@@ -21,10 +32,11 @@ export const runtime = "nodejs";
 export async function POST(request: Request) {
   try {
     const parsedRequest = await parseScanRequest(request);
+    const intake = await resolveReceiptIntake(parsedRequest);
     const catalogRows = await loadManualSeedDemoCatalog();
     const snapshotDate = latestSnapshotDate(catalogRows) ?? currentDate();
     const result = buildRuntimeScanResponse({
-      receiptLines: parsedRequest.receiptLines,
+      receiptLines: intake.receiptLines,
       catalogRows,
       receiptStore: parsedRequest.receiptStore,
       snapshotDate,
@@ -33,16 +45,19 @@ export async function POST(request: Request) {
     const response: ScanResponse = {
       ...result.scanResponse,
       intake: {
-        mode: parsedRequest.intakeMode,
-        ocrAttempted: false,
-        evidenceStatus: "demo_only_not_ocr_or_live_proof",
+        mode: intake.mode,
+        ocrAttempted: intake.ocrAttempted,
+        evidenceStatus: intake.evidenceStatus,
         blockers: [
-          "ocr_provider_not_configured_or_not_benchmarked",
-          "manual_seed_demo_not_receipt_evidence",
+          ...intake.blockers,
           ...result.blockerCodes,
         ],
       },
-      capabilityFlags: result.capabilityFlags,
+      capabilityFlags: {
+        ...result.capabilityFlags,
+        ocrProviderConfigured: intake.ocrProviderConfigured,
+        ocrProviderExecutionAllowed: intake.ocrProviderExecutionAllowed,
+      },
     };
     const sessionId = await saveScanSession(response);
 
@@ -73,6 +88,78 @@ export async function POST(request: Request) {
       },
     };
     return Response.json(body, { status: 503 });
+  }
+}
+
+async function resolveReceiptIntake(parsedRequest: ParsedScanRequest) {
+  if (parsedRequest.intakeMode !== "uploaded_image_pending_ocr") {
+    return {
+      blockers: [
+        "ocr_provider_not_configured_or_not_benchmarked",
+        "manual_seed_demo_not_receipt_evidence",
+      ],
+      evidenceStatus: "demo_only_not_ocr_or_live_proof" as const,
+      mode: parsedRequest.intakeMode,
+      ocrAttempted: false,
+      ocrProviderConfigured: isGoogleVisionConfigured(),
+      ocrProviderExecutionAllowed: false,
+      receiptLines: parsedRequest.receiptLines,
+    };
+  }
+
+  const ocrProviderConfigured = isGoogleVisionConfigured();
+  const ocrProviderExecutionAllowed = isGoogleVisionOcrExecutionAllowed();
+
+  if (!parsedRequest.uploadedImage || !ocrProviderExecutionAllowed) {
+    return {
+      blockers: [
+        ocrProviderConfigured
+          ? "test_only_ocr_execution_not_enabled"
+          : "ocr_provider_not_configured_or_not_benchmarked",
+        "manual_seed_demo_not_receipt_evidence",
+      ],
+      evidenceStatus: "demo_only_not_ocr_or_live_proof" as const,
+      mode: "manual_seed_demo_without_ocr" as const,
+      ocrAttempted: false,
+      ocrProviderConfigured,
+      ocrProviderExecutionAllowed,
+      receiptLines: buildManualSeedDemoReceiptLines(),
+    };
+  }
+
+  try {
+    const ocrResult = await extractTextWithGoogleVision({
+      bytes: parsedRequest.uploadedImage.bytes,
+      mimeType: parsedRequest.uploadedImage.mimeType,
+    });
+    const receiptLines = parseHebrewReceiptTextToLines(ocrResult.text);
+
+    if (receiptLines.length === 0) {
+      throw new ScanRequestValidationError(
+        "NO_PRODUCTS",
+        "OCR did not produce any conservative code+price product lines.",
+      );
+    }
+
+    return {
+      blockers: [
+        "ocr_benchmark_not_passed",
+        "ocr_parser_acceptance_not_passed",
+        "ocr_output_exact_code_price_lines_only",
+      ],
+      evidenceStatus: "ocr_output_test_only_not_benchmark_accepted" as const,
+      mode: "google_vision_ocr_code_price_lines" as const,
+      ocrAttempted: true,
+      ocrProviderConfigured: true,
+      ocrProviderExecutionAllowed: true,
+      receiptLines,
+    };
+  } catch (error) {
+    if (error instanceof ScanRequestValidationError) throw error;
+    if (error instanceof GoogleVisionOcrError) {
+      throw new ScanRequestValidationError("OCR_FAILED", error.message);
+    }
+    throw error;
   }
 }
 

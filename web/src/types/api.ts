@@ -100,9 +100,14 @@ export interface ScanResponse {
     reason: string;
   }>;
   intake?: {
-    mode: "manual_request_lines" | "manual_seed_demo_without_ocr";
+    mode:
+      | "manual_request_lines"
+      | "manual_seed_demo_without_ocr"
+      | "google_vision_ocr_code_price_lines";
     ocrAttempted: boolean;
-    evidenceStatus: "demo_only_not_ocr_or_live_proof";
+    evidenceStatus:
+      | "demo_only_not_ocr_or_live_proof"
+      | "ocr_output_test_only_not_benchmark_accepted";
     blockers: string[];
   };
   capabilityFlags?: {
@@ -110,7 +115,8 @@ export interface ScanResponse {
     sourceCodeExactMatchingEnabled: boolean;
     activeAliasMatchingEnabled: boolean;
     fuzzyMatchingEnabled: boolean;
-    ocrProviderEnabled: boolean;
+    ocrProviderConfigured: boolean;
+    ocrProviderExecutionAllowed: boolean;
     storePricesAvailable: boolean;
     livePriceComparisonReady: boolean;
   };

@@ -55,7 +55,8 @@ describe("buildRuntimeScanResponse", () => {
       sourceCodeExactMatchingEnabled: true,
       activeAliasMatchingEnabled: false,
       fuzzyMatchingEnabled: false,
-      ocrProviderEnabled: false,
+      ocrProviderConfigured: false,
+      ocrProviderExecutionAllowed: false,
       storePricesAvailable: false,
       livePriceComparisonReady: false,
     });

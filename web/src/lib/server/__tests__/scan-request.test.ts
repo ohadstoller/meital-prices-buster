@@ -25,6 +25,7 @@ describe("parseScanRequest", () => {
     );
     const request = new Request("http://localhost/api/scan", {
       method: "POST",
+      headers: { "content-length": "512" },
       body: form,
     });
 
@@ -46,5 +47,50 @@ describe("parseScanRequest", () => {
     await expect(parseScanRequest(request)).rejects.toMatchObject({
       code: "FILE_TOO_LARGE",
     } satisfies Partial<ScanRequestValidationError>);
+  });
+
+  it("rejects multipart requests with unknown content length before buffering form data", async () => {
+    const form = new FormData();
+    form.append(
+      "receiptImage",
+      new Blob(["receipt-bytes"], { type: "image/jpeg" }),
+      "receipt.jpg",
+    );
+    const request = new Request("http://localhost/api/scan", {
+      method: "POST",
+      body: form,
+    });
+
+    await expect(parseScanRequest(request)).rejects.toMatchObject({
+      code: "FILE_TOO_LARGE",
+    } satisfies Partial<ScanRequestValidationError>);
+  });
+
+  it("keeps image-only multipart uploads available for OCR without persisting them", async () => {
+    const form = new FormData();
+    form.append(
+      "receiptImage",
+      new Blob(["receipt-bytes"], { type: "image/jpeg" }),
+      "receipt.jpg",
+    );
+    const request = new Request("http://localhost/api/scan", {
+      method: "POST",
+      headers: { "content-length": "512" },
+      body: form,
+    });
+
+    const parsed = await parseScanRequest(request);
+
+    expect(parsed).toMatchObject({
+      intakeMode: "uploaded_image_pending_ocr",
+      uploadedImagePresent: true,
+      receiptLines: [],
+      uploadedImage: {
+        mimeType: "image/jpeg",
+      },
+    });
+    expect(parsed.uploadedImage?.fileName).toBeTruthy();
+    expect(parsed.uploadedImage?.size).toBeGreaterThan(0);
+    expect(parsed.uploadedImage?.bytes.byteLength).toBeGreaterThan(0);
   });
 });
