@@ -724,6 +724,10 @@ export type SelectedProductEvidenceGapReportStatus =
   | "blocked_selected_product_evidence_gap_report"
   | "invalid_selected_product_evidence_gap_report";
 
+export type SelectedProductEvidenceScopeDecisionStatus =
+  | "blocked_selected_product_evidence_scope_decision"
+  | "invalid_selected_product_evidence_scope_decision";
+
 export type SelectedProductCoverageStatus =
   | "resolved"
   | "partial"
@@ -823,6 +827,94 @@ export interface SelectedProductEvidenceGapReport {
   invalidReasons: string[];
   exitPolicy: {
     expectedCurrentState: "blocked_valid_selected_product_evidence_gap_report";
+    exitCode: 0 | 1;
+    failureReasons: string[];
+  };
+}
+
+export type SelectedProductEvidenceScopeDisposition =
+  | "keep_static_candidate_blocked_until_receipt_import_false_positive_gates"
+  | "keep_one_chain_gap_blocked"
+  | "keep_conflict_blocked_for_source_review"
+  | "keep_missing_or_insufficient_blocked";
+
+export type SelectedProductEvidenceMvpProofUse =
+  | "static_candidate_only_not_evaluator_ready"
+  | "not_in_live_proof_until_second_chain_or_scope_decision"
+  | "not_in_live_proof_until_source_conflict_resolved_or_scoped"
+  | "not_in_live_proof_until_source_rows_collected_or_scoped";
+
+export type SelectedProductEvidenceRequiredNextAction =
+  | "await_receipt_import_policy_false_positive_and_evaluator_preflight"
+  | "collect_second_chain_source_row_or_explicit_scope_decision"
+  | "resolve_source_identity_conflict_or_explicit_scope_out"
+  | "collect_source_rows_or_explicit_scope_out";
+
+export interface SelectedProductEvidenceScopeDecisionProduct {
+  canonicalKey: string;
+  canonicalName: string;
+  coverageStatus: SelectedProductCoverageStatus;
+  acceptedChainCount: number;
+  acceptedSourceRows: number;
+  missingOrRejectedSourceRows: number;
+  scopeDisposition: SelectedProductEvidenceScopeDisposition;
+  mvpProofUse: SelectedProductEvidenceMvpProofUse;
+  requiredNextAction: SelectedProductEvidenceRequiredNextAction;
+  downstreamCapabilityFlags: {
+    evaluatorReady: false;
+    importReady: false;
+    runtimeMatchReady: false;
+    aliasActivationReady: false;
+    liveProofReady: false;
+  };
+  sourceRows: SelectedProductEvidenceGapStoreRow[];
+  blockers: string[];
+}
+
+export interface SelectedProductEvidenceScopeDecisionReport {
+  artifactKind: "db_independent_selected_product_evidence_scope_decision";
+  artifactVersion: "1.0";
+  status: SelectedProductEvidenceScopeDecisionStatus;
+  sourceReports: {
+    selectedProductEvidenceGapStatus: SelectedProductEvidenceGapReport["status"];
+    selectedProductEvidenceGapExpectedState: SelectedProductEvidenceGapReport["exitPolicy"]["expectedCurrentState"];
+    selectedProductEvidenceGapExitCode: SelectedProductEvidenceGapReport["exitPolicy"]["exitCode"];
+    selectedProductEvidenceGapFailureReasonCount: number;
+  };
+  aggregateReadiness: {
+    selectedProductScopeRecorded: boolean;
+    mayPromoteEvaluatorReady: false;
+    mayUseForRuntimeMatching: false;
+    mayActivateAliases: false;
+    maySeedDb: false;
+    mayRunImport: false;
+    mayRunOcr: false;
+    mayUseApiOrFrontend: false;
+    mayUseRailway: false;
+    mayPromoteLiveProof: false;
+  };
+  totals: {
+    canonicalProducts: number;
+    staticCandidateOnlyProducts: number;
+    oneChainGapBlockedProducts: number;
+    conflictBlockedProducts: number;
+    missingOrInsufficientBlockedProducts: number;
+    unresolvedOrBlockedProducts: number;
+    acceptedSourceRowsRetained: number;
+    evaluatorReadyProducts: 0;
+    importReadyProducts: 0;
+    runtimeReadyProducts: 0;
+    liveProofReadyProducts: 0;
+  };
+  staticCandidateOnlyProductKeys: string[];
+  oneChainGapProductKeys: string[];
+  conflictProductKeys: string[];
+  missingOrInsufficientProductKeys: string[];
+  products: SelectedProductEvidenceScopeDecisionProduct[];
+  blockers: string[];
+  invalidReasons: string[];
+  exitPolicy: {
+    expectedCurrentState: "blocked_valid_selected_product_evidence_scope_decision";
     exitCode: 0 | 1;
     failureReasons: string[];
   };

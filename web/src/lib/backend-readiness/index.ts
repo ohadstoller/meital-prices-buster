@@ -22,6 +22,11 @@ export {
   type SelectedProductEvidenceGapArtifactPaths,
 } from "./selected-product-evidence-gap-report";
 export {
+  buildSelectedProductEvidenceScopeDecisionReport,
+  buildSelectedProductEvidenceScopeDecisionReportFromGapReport,
+  type SelectedProductEvidenceScopeDecisionArtifactPaths,
+} from "./selected-product-evidence-scope-decision";
+export {
   buildImportReadinessPreflightReport,
   buildImportReadinessPreflightReportFromDryRun,
 } from "./import-readiness-preflight-report";
@@ -154,6 +159,12 @@ export type {
   SelectedProductEvidenceGapReport,
   SelectedProductEvidenceGapReportStatus,
   SelectedProductEvidenceGapStoreRow,
+  SelectedProductEvidenceMvpProofUse,
+  SelectedProductEvidenceRequiredNextAction,
+  SelectedProductEvidenceScopeDecisionProduct,
+  SelectedProductEvidenceScopeDecisionReport,
+  SelectedProductEvidenceScopeDecisionStatus,
+  SelectedProductEvidenceScopeDisposition,
   SelectedProductStoreIdentityStatus,
   SourceOfTruthComponentSummary,
   SourceReviewDecisionInputPrepArtifactPaths,
