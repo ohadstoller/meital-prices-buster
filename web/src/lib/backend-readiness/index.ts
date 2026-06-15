@@ -30,6 +30,11 @@ export {
   buildImportReadinessPreflightReport,
   buildImportReadinessPreflightReportFromDryRun,
 } from "./import-readiness-preflight-report";
+export {
+  buildImportPolicyApprovalArtifact,
+  buildImportPolicyApprovalArtifactFromPreflight,
+  type ImportPolicyApprovalArtifactPaths,
+} from "./import-policy-approval-artifact";
 export { buildGoldSetDecisionIntakeArtifact } from "./gold-set-decision-intake-artifact";
 export { buildReviewDecisionInputContract } from "./review-decision-input-contract";
 export {
@@ -141,6 +146,10 @@ export type {
   GoldSetReviewDecisionContractStatus,
   GoldSetStaticCoverageComponentSummary,
   ImportReadinessPreflightArtifactPaths,
+  ImportPolicyApprovalArtifactReport,
+  ImportPolicyApprovalArtifactStatus,
+  ImportPolicyApprovalTargetTablePolicy,
+  ImportPolicyApprovalTargetTableState,
   ImportReadinessPreflightReport,
   ImportReadinessPreflightStatus,
   OfficialReceiptInputsComponentSummary,

@@ -12,6 +12,7 @@ import type {
   SeedImportDryRunReport,
   SourceResolutionBarcodeReplacementStatus,
   StaticSourceOfTruthReadinessReport,
+  SeedImportDryRunTargetTable,
 } from "../product-identity";
 import type {
   ReceiptIntakeEvaluationReport,
@@ -41,6 +42,10 @@ export type ReceiptDemoInputAcceptanceDecisionStatus =
 export type ImportReadinessPreflightStatus =
   | "blocked_valid_import_readiness_preflight"
   | "invalid_import_readiness_preflight";
+
+export type ImportPolicyApprovalArtifactStatus =
+  | "blocked_import_policy_approval_artifact"
+  | "invalid_import_policy_approval_artifact";
 
 export type GoldSetEvaluatorReadyGateContractStatus =
   | "blocked_gold_set_evaluator_ready_gate_contract"
@@ -109,6 +114,9 @@ export interface ImportReadinessPreflightArtifactPaths {
   fixturePath?: string;
   mappingContractPath?: string;
 }
+
+export type ImportPolicyApprovalArtifactPaths =
+  ImportReadinessPreflightArtifactPaths;
 
 export interface ReceiptInputContractArtifactPaths
   extends ReceiptLineFixtureArtifactsPaths {
@@ -325,6 +333,88 @@ export interface ImportReadinessPreflightReport {
   invalidReasons: string[];
   exitPolicy: {
     expectedCurrentState: "blocked_valid_import_readiness_preflight";
+    exitCode: 0 | 1;
+    failureReasons: string[];
+  };
+}
+
+export type ImportPolicyApprovalTargetTableState =
+  | "strict_lane_candidate_blocked"
+  | "blocked_current_mvp";
+
+export interface ImportPolicyApprovalTargetTablePolicy {
+  targetTable: SeedImportDryRunTargetTable;
+  projectedRows: number;
+  policyState: ImportPolicyApprovalTargetTableState;
+  futureWritePolicy:
+    | "candidate_after_strict_db_verification"
+    | "blocked_until_store_price_import_available";
+  aliasActivationAllowed: false;
+  runtimeUseAllowed: false;
+  blockers: string[];
+}
+
+export interface ImportPolicyApprovalArtifactReport {
+  artifactKind: "db_independent_import_policy_approval_artifact";
+  artifactVersion: "1.0";
+  status: ImportPolicyApprovalArtifactStatus;
+  sourceReports: {
+    importReadinessPreflightStatus: ImportReadinessPreflightReport["status"];
+    importReadinessPreflightExpectedState: ImportReadinessPreflightReport["exitPolicy"]["expectedCurrentState"];
+    importReadinessPreflightExitCode: 0 | 1;
+    importReadinessPreflightFailureReasonCount: number;
+    dryRunArtifactRole: ImportReadinessPreflightReport["consumedArtifact"]["artifactRole"];
+  };
+  policyDecision: {
+    importPolicyShapeRecorded: boolean;
+    strictDbPlanningHandoffAllowed: boolean;
+    approvedOnlyForStrictPlanning: true;
+    dryRunArtifactRoleAccepted: "policy_resolution_artifact_not_seed_payload";
+    dryRunCanBecomeSeedPayload: false;
+    executableImportApproved: false;
+    importScriptMayReadSeedPayload: false;
+    allowedFutureTargetTables: SeedImportDryRunTargetTable[];
+    blockedCurrentTargetTables: SeedImportDryRunTargetTable[];
+    futureSeedCandidateRows: number;
+    inactiveAliasRows: number;
+    storePriceRows: 0;
+    reviewStatusPolicy: "blocked_requires_explicit_strict_lane_policy";
+    importSnapshotDatePolicy: "blocked_requires_explicit_strict_lane_policy";
+    aliasActivationPolicy: "inactive_only_until_evaluator_promotion";
+    sourceResolutionPrerequisitePolicy: "blocked_requires_strict_lane_reverification";
+    databaseTargetPolicy: "blocked_requires_test_db_url_verification";
+  };
+  downstreamCapabilityFlags: {
+    mayConnectToDatabase: false;
+    maySeedDb: false;
+    mayRunImportScript: false;
+    mayReadSeedPayload: false;
+    mayUseDryRunAsSeedPayload: false;
+    mayActivateAliases: false;
+    mayWriteStorePrices: false;
+    mayMatchRuntime: false;
+    mayEvaluateRuntime: false;
+    mayRunOcr: false;
+    mayUseApiOrFrontend: false;
+    mayUseRailway: false;
+    mayPromoteLiveProof: false;
+  };
+  sourceCounts: ImportReadinessPreflightReport["sourceCounts"];
+  targetCounts: ImportReadinessPreflightReport["targetCounts"];
+  targetTablePolicies: ImportPolicyApprovalTargetTablePolicy[];
+  handoffToStrictLane: {
+    nextTask: "real_db_verification_migrations";
+    requiresTestDatabaseUrl: true;
+    requiresRealDbVerification: true;
+    requiresNonProductionTarget: true;
+    requiresMigrationVerification: true;
+    requiresImporterRejectDryRunAsSeedPayload: true;
+    importExecutionAllowed: false;
+  };
+  blockers: string[];
+  invalidReasons: string[];
+  exitPolicy: {
+    expectedCurrentState: "blocked_valid_import_policy_approval_artifact";
     exitCode: 0 | 1;
     failureReasons: string[];
   };

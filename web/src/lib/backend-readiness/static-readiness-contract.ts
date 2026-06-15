@@ -160,3 +160,35 @@ export const STATIC_MVP_EXPECTED_RECEIPT_DEMO_INPUT_ACCEPTANCE = {
   fixtureArithmeticFailureCount: 0,
   fixtureInvalidLineCount: 0,
 } as const;
+
+export const STATIC_MVP_EXPECTED_IMPORT_POLICY_APPROVAL = {
+  sourceCounts: {
+    chainStorePrerequisites: 2,
+    tableMappings: 6,
+    canonicalProducts: 9,
+    sourceProductRows: 18,
+    inactiveBarcodeAliasCandidates: 9,
+  },
+  targetCounts: {
+    chains: 2,
+    stores: 2,
+    canonicalProducts: 9,
+    sourceProducts: 18,
+    inactiveProductAliases: 9,
+    storePrices: 0,
+  },
+  allowedFutureTargetTables: [
+    "chains",
+    "stores",
+    "canonical_products",
+    "source_products",
+    "product_aliases",
+  ],
+  blockedCurrentTargetTables: ["store_prices"],
+  futureSeedCandidateRows: 40,
+  inactiveAliasRows: 9,
+  storePriceRows: 0,
+  strictCandidateTableCount: 5,
+  blockedCurrentTableCount: 1,
+  downstreamReadyCount: 0,
+} as const;
