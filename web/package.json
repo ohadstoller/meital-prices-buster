@@ -9,6 +9,8 @@
     "db:migrate": "node scripts/db/migrate.mjs up",
     "db:reset:test": "node scripts/db/migrate.mjs reset",
     "db:seed:mvp-proof-scope": "node scripts/db/seed-mvp-proof-scope.mjs",
+    "db:import:mvp-store-prices": "node scripts/db/import-mvp-store-prices.mjs",
+    "db:verify:mvp-store-prices": "node scripts/db/import-mvp-store-prices.mjs --verify-only",
     "db:status": "node scripts/db/migrate.mjs status",
     "db:verify": "node scripts/db/verify-schema.mjs",
     "backend:receipt-input-contract-report": "tsx scripts/backend-readiness/receipt-input-contract-report.ts",
