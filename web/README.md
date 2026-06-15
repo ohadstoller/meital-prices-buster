@@ -29,6 +29,10 @@ Copy `.env.example` to `.env.local` and fill in any keys you need locally. Durin
 | `ANTHROPIC_API_KEY` | Chat orchestration (Claude Haiku) — not yet wired |
 | `ZHIPU_API_KEY` | OCR (GLM) — not yet wired |
 | `DATABASE_URL` | Postgres on Railway — not yet provisioned |
+| `TEST_DATABASE_URL` | Test/staging Postgres for migration verification and `db:reset:test`; reset never uses `DATABASE_URL` |
+| `DATABASE_SSL` | Set `true` to enable verified TLS for DB scripts |
+| `DATABASE_SSL_CA` | Optional CA certificate for verified DB TLS; `\n` escapes are supported |
+| `DATABASE_SSL_INSECURE` | Explicit local/private-test opt-in for unverified DB TLS; do not use for staging or production |
 | `NEXT_PUBLIC_SENTRY_DSN` | Error tracking — not yet wired |
 
 ## Scripts
@@ -40,7 +44,13 @@ pnpm start        # next start (after build)
 pnpm lint         # eslint
 pnpm test         # vitest run
 pnpm test:watch   # vitest in watch mode
+pnpm db:migrate   # apply SQL migrations to TEST_DATABASE_URL, else DATABASE_URL
+pnpm db:status    # print migration ledger status
+pnpm db:verify    # verify migrated schema, constraints, indexes, and extensions
+pnpm db:reset:test # drop/recreate public schema, requires TEST_DATABASE_URL and NODE_ENV=test or ALLOW_DB_RESET=true
 ```
+
+`db:reset:test` is destructive by design and is test-only. It never falls back to `DATABASE_URL`.
 
 ## Tests
 
