@@ -66,6 +66,10 @@ export type SourceReviewDecisionInputPrepStatus =
   | "blocked_source_review_decision_input_prep"
   | "invalid_source_review_decision_input_prep";
 
+export type SourceReviewDecisionRecordingStatus =
+  | "blocked_source_review_decisions_recorded"
+  | "invalid_source_review_decisions_recorded";
+
 export type FalsePositiveEvaluatorTargetContractStatus =
   | "blocked_false_positive_evaluator_target_contract"
   | "invalid_false_positive_evaluator_target_contract";
@@ -151,6 +155,9 @@ export interface HumanGoldSetReviewIntakeArtifactPaths {
 export interface SourceReviewDecisionInputPrepArtifactPaths
   extends GoldSetReviewDecisionContractArtifactPaths,
     HumanGoldSetReviewIntakeArtifactPaths {}
+
+export type SourceReviewDecisionRecordingArtifactPaths =
+  SourceReviewDecisionInputPrepArtifactPaths;
 
 export type FalsePositiveEvaluatorTargetContractArtifactPaths =
   GoldSetReviewDecisionContractArtifactPaths;
@@ -1554,6 +1561,93 @@ export interface SourceReviewDecisionInputPrepReport {
   invalidReasons: string[];
   exitPolicy: {
     expectedCurrentState: "blocked_valid_source_review_decision_input_prep";
+    exitCode: 0 | 1;
+    failureReasons: string[];
+  };
+}
+
+export interface SourceReviewDecisionRecordingQueue {
+  queueId: GoldSetReviewQueueId;
+  itemCount: number;
+  recordedSourceReviewDecisions: number;
+  selectedOutcome: GoldSetSourceReviewAllowedOutcome | null;
+  blockers: string[];
+}
+
+export interface SourceReviewDecisionRecordingCase {
+  caseId: string;
+  caseType: SourceReviewDecisionInputPrepCase["caseType"];
+  expectedCanonicalKey: string | null;
+  reviewQueue: SourceReviewDecisionInputPrepCase["reviewQueue"];
+  sourceEvidenceStatus: SourceReviewDecisionInputPrepCase["sourceEvidenceStatus"];
+  barcodeAliasStatus: SourceReviewDecisionInputPrepCase["barcodeAliasStatus"];
+  humanGoldLabelDecision: SourceReviewDecisionInputPrepCase["humanGoldLabelDecision"];
+  sourceReviewDecision: {
+    state: "recorded_conservative";
+    outcome: GoldSetSourceReviewAllowedOutcome;
+    reviewerId: "system_conservative_source_review";
+    reviewedAt: "2026-06-15";
+    evidenceRefs: string[];
+    notes: string;
+  };
+  sourceEvidenceSnapshot: SourceReviewDecisionInputPrepCase["sourceEvidenceSnapshot"];
+  approvalFlags: {
+    sourceReviewAcceptedForPromotion: false;
+    evaluatorReady: false;
+    aliasActivationAllowed: false;
+    autoAcceptAllowed: false;
+    runtimeMatchAllowed: false;
+    databaseImportAllowed: false;
+    liveProofAllowed: false;
+  };
+  promotionAllowed: false;
+  blockers: string[];
+}
+
+export interface SourceReviewDecisionRecordingReport {
+  artifactKind: "db_independent_source_review_decision_recording";
+  artifactVersion: "1.0";
+  status: SourceReviewDecisionRecordingStatus;
+  sourceReports: {
+    sourceReviewDecisionInputPrepStatus: SourceReviewDecisionInputPrepReport["status"];
+    sourceReviewDecisionInputPrepExpectedState: SourceReviewDecisionInputPrepReport["exitPolicy"]["expectedCurrentState"];
+    sourceReviewDecisionInputPrepExitCode: SourceReviewDecisionInputPrepReport["exitPolicy"]["exitCode"];
+    humanGoldLabelContextRows: number;
+  };
+  aggregateReadiness: {
+    sourceReviewDecisionsRecorded: boolean;
+    mayAcceptSourceReviewForPromotion: false;
+    mayTreatAsCompleteSourceEvidence: false;
+    mayApproveGoldLabels: false;
+    mayPromoteEvaluatorReady: false;
+    mayActivateAliases: false;
+    mayRunRuntimeMatcher: false;
+    mayUseDatabase: false;
+    mayRunImport: false;
+    mayRunOcr: false;
+    mayUseApiOrFrontend: false;
+    mayUseRailway: false;
+    mayPromoteLiveProof: false;
+  };
+  totals: {
+    cases: number;
+    recordedSourceReviewDecisions: number;
+    missingSourceReviewDecisions: number;
+    linkedHumanGoldLabelDecisions: number;
+    confirmedStaticSourceEvidenceOnly: number;
+    keptMissingSourceBlocker: number;
+    keptBarcodeLiveProofBlocked: number;
+    confirmedNegativeNoAutoMatch: number;
+    keptAmbiguousManualReview: number;
+    acceptedSourceReviewForPromotion: number;
+    promotionAllowed: number;
+  };
+  queues: SourceReviewDecisionRecordingQueue[];
+  cases: SourceReviewDecisionRecordingCase[];
+  blockers: string[];
+  invalidReasons: string[];
+  exitPolicy: {
+    expectedCurrentState: "blocked_valid_source_review_decisions_recorded";
     exitCode: 0 | 1;
     failureReasons: string[];
   };

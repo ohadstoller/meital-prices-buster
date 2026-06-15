@@ -42,6 +42,10 @@ export {
   buildSourceReviewDecisionInputPrepReport,
   buildSourceReviewDecisionInputPrepReportFromReports,
 } from "./source-review-decision-input-prep";
+export {
+  buildSourceReviewDecisionRecordingReport,
+  buildSourceReviewDecisionRecordingReportFromPrep,
+} from "./source-review-decision-recording";
 export { buildFalsePositiveEvaluatorTargetContract } from "./false-positive-evaluator-target-contract";
 export { buildBarcodeScopeFinalizationHandoff } from "./barcode-scope-finalization-handoff";
 export { buildBarcodeScopeSuccessorDecision } from "./barcode-scope-successor-decision";
@@ -157,6 +161,11 @@ export type {
   SourceReviewDecisionInputPrepQueue,
   SourceReviewDecisionInputPrepReport,
   SourceReviewDecisionInputPrepStatus,
+  SourceReviewDecisionRecordingArtifactPaths,
+  SourceReviewDecisionRecordingCase,
+  SourceReviewDecisionRecordingQueue,
+  SourceReviewDecisionRecordingReport,
+  SourceReviewDecisionRecordingStatus,
   SourceResolutionReceiptStateComponentSummary,
   StaticBackendMvpReadinessArtifactPaths,
   StaticBackendMvpReadinessReport,
