@@ -8,6 +8,9 @@ import {
   type DbSourceOfTruthCounts,
   type DbSourceOfTruthSnapshot,
   type DbSourceProductSnapshotRow,
+  type DbStorePriceImportSnapshotRow,
+  type DbStorePriceScope,
+  type DbStorePriceSnapshotRow,
 } from "../../src/lib/backend/db-source-of-truth-evaluator";
 import { loadGoldSetArtifact } from "../../src/lib/product-identity/gold-set-artifact-node";
 import { loadStaticSourceOfTruthArtifacts } from "../../src/lib/product-identity/source-of-truth-artifact-node";
@@ -33,6 +36,11 @@ const DEFAULT_SEED_APPROVAL_PATH = path.join(
   "..",
   "docs/data/mvp-2chain-seed-import-approval.json",
 );
+const DEFAULT_STORE_PRICE_APPROVAL_PATH = path.join(
+  process.cwd(),
+  "..",
+  "docs/data/mvp-store-price-import-approval.json",
+);
 
 const MVP_CHAIN_CODES = ["7290027600007", "7290058140886"];
 const SEED_ALIAS_POLICY = "inactive_candidate_only_until_evaluator_promotion";
@@ -44,6 +52,7 @@ interface Options {
   mappingContractPath: string;
   seedApprovalPath: string;
   snapshotPath: string | null;
+  storePriceApprovalPath: string;
 }
 
 interface QueryResult<Row> {
@@ -69,6 +78,7 @@ function parseArgs(argv: string[]): Options {
     mappingContractPath: DEFAULT_MAPPING_CONTRACT_PATH,
     seedApprovalPath: DEFAULT_SEED_APPROVAL_PATH,
     snapshotPath: null,
+    storePriceApprovalPath: DEFAULT_STORE_PRICE_APPROVAL_PATH,
   };
 
   for (let index = 0; index < argv.length; index += 1) {
@@ -113,6 +123,12 @@ function parseArgs(argv: string[]): Options {
 
     if (arg === "--seed-approval") {
       options.seedApprovalPath = requireNextArg(argv, index, arg);
+      index += 1;
+      continue;
+    }
+
+    if (arg === "--store-price-approval") {
+      options.storePriceApprovalPath = requireNextArg(argv, index, arg);
       index += 1;
       continue;
     }
@@ -188,6 +204,10 @@ function loadSnapshotFromFile(snapshotPath: string): DbSourceOfTruthSnapshot {
     counts: normalizeCounts(snapshot.counts),
     sourceRows: snapshot.sourceRows.map(normalizeSourceRow),
     inactiveAliases: snapshot.inactiveAliases.map(normalizeInactiveAlias),
+    portalImportSnapshots: (snapshot.portalImportSnapshots ?? []).map(
+      normalizePortalImportSnapshot,
+    ),
+    storePriceRows: (snapshot.storePriceRows ?? []).map(normalizeStorePriceRow),
   };
 }
 
@@ -210,25 +230,93 @@ function loadSeedImportId(seedApprovalPath: string) {
   return approval.seed_import_id;
 }
 
+function loadStorePriceScope(storePriceApprovalPath: string): DbStorePriceScope {
+  const approval = JSON.parse(readFileSync(storePriceApprovalPath, "utf8")) as {
+    artifact_kind?: unknown;
+    price_import_id?: unknown;
+    store_price_scope?: {
+      excluded_canonical_keys?: unknown;
+      excluded_source_product_rows?: unknown;
+      included_canonical_keys?: unknown;
+      target_store_price_rows?: unknown;
+    };
+  };
+
+  if (approval.artifact_kind !== "mvp_store_price_import_approval") {
+    throw new Error(
+      "Unsupported store-price approval artifact: expected mvp_store_price_import_approval.",
+    );
+  }
+
+  if (typeof approval.price_import_id !== "string" || approval.price_import_id.length === 0) {
+    throw new Error("Invalid store-price approval artifact: missing price_import_id.");
+  }
+
+  const scope = approval.store_price_scope;
+  if (!scope) {
+    throw new Error("Invalid store-price approval artifact: missing store_price_scope.");
+  }
+
+  if (
+    !Array.isArray(scope.included_canonical_keys) ||
+    !Array.isArray(scope.excluded_canonical_keys) ||
+    typeof scope.target_store_price_rows !== "number" ||
+    typeof scope.excluded_source_product_rows !== "number"
+  ) {
+    throw new Error("Invalid store-price approval artifact: malformed store_price_scope.");
+  }
+
+  return {
+    priceImportId: approval.price_import_id,
+    includedCanonicalKeys: stringArray(
+      scope.included_canonical_keys,
+      "store_price_scope.included_canonical_keys",
+    ),
+    excludedCanonicalKeys: stringArray(
+      scope.excluded_canonical_keys,
+      "store_price_scope.excluded_canonical_keys",
+    ),
+    targetStorePriceRows: scope.target_store_price_rows,
+    excludedSourceRows: scope.excluded_source_product_rows,
+  };
+}
+
+function stringArray(values: unknown[], fieldName: string) {
+  if (values.every((value): value is string => typeof value === "string")) {
+    return values;
+  }
+
+  throw new Error(`Invalid store-price approval artifact: malformed ${fieldName}.`);
+}
+
 async function loadSnapshotFromDatabase(
   client: PgClient,
   seedImportId: string,
+  storePriceScope: DbStorePriceScope,
 ): Promise<DbSourceOfTruthSnapshot> {
   const counts = await loadCounts(client, seedImportId);
   const sourceRows = await loadSourceRows(client);
   const inactiveAliases = await loadInactiveAliases(client);
+  const storePriceRows = await loadStorePriceRows(client);
+  const portalImportSnapshots = await loadPortalImportSnapshots(
+    client,
+    storePriceScope.priceImportId,
+  );
 
   return {
     loadedFrom: "database",
     counts,
     sourceRows,
     inactiveAliases,
+    portalImportSnapshots,
+    storePriceRows,
   };
 }
 
 async function loadSnapshot(
   options: Options,
   seedImportId: string,
+  storePriceScope: DbStorePriceScope,
 ): Promise<DbSourceOfTruthSnapshot> {
   if (options.snapshotPath) {
     return loadSnapshotFromFile(options.snapshotPath);
@@ -238,7 +326,7 @@ async function loadSnapshot(
   await client.connect();
 
   try {
-    return await loadSnapshotFromDatabase(client, seedImportId);
+    return await loadSnapshotFromDatabase(client, seedImportId, storePriceScope);
   } finally {
     await client.end();
   }
@@ -423,6 +511,121 @@ async function loadInactiveAliases(client: PgClient): Promise<DbInactiveAliasSna
   );
 }
 
+async function loadStorePriceRows(client: PgClient): Promise<DbStorePriceSnapshotRow[]> {
+  const result = await client.query<{
+    canonical_key: string | null;
+    expected_canonical_product_id: string | null;
+    price: string | null;
+    price_update_date: string | null;
+    source: string | null;
+    source_item_code: string;
+    store_price_canonical_product_id: string | null;
+    store_ref: string | null;
+    snapshot_date: string | null;
+  }>(
+    `
+      SELECT
+        sp.raw->>'canonical_key' AS canonical_key,
+        sp.source_item_code,
+        sp.raw->>'store_ref' AS store_ref,
+        pa.canonical_product_id::text AS expected_canonical_product_id,
+        latest_price.canonical_product_id::text AS store_price_canonical_product_id,
+        latest_price.price::text,
+        latest_price.price_update_date::text,
+        latest_price.snapshot_date::text,
+        latest_price.source
+      FROM source_products sp
+      JOIN chains ON chains.id = sp.chain_id
+      JOIN stores
+        ON stores.chain_id = chains.id
+       AND stores.raw->>'store_ref' = sp.raw->>'store_ref'
+      LEFT JOIN product_aliases pa
+        ON pa.normalized_alias = sp.source_item_code
+       AND pa.alias_type = 'barcode'
+       AND pa.alias_creation_method = 'barcode_global'
+       AND pa.active = false
+       AND pa.source_product_id IS NULL
+       AND pa.reasons->>'seed_policy' = $2
+      LEFT JOIN LATERAL (
+        SELECT *
+        FROM store_prices
+        WHERE store_prices.source_product_id = sp.id
+          AND store_prices.store_id = stores.id
+        ORDER BY store_prices.snapshot_date DESC, store_prices.imported_at DESC
+        LIMIT 1
+      ) latest_price ON true
+      WHERE chains.chain_code = ANY($1::text[])
+      ORDER BY sp.raw->>'canonical_key' ASC, sp.raw->>'store_ref' ASC
+    `,
+    [MVP_CHAIN_CODES, SEED_ALIAS_POLICY],
+  );
+
+  return result.rows.map((row) =>
+    normalizeStorePriceRow({
+      canonicalKey: row.canonical_key,
+      expectedCanonicalProductId: row.expected_canonical_product_id,
+      price: nullableNumber(row.price),
+      priceUpdateDate: row.price_update_date,
+      snapshotDate: row.snapshot_date,
+      source: row.source,
+      sourceItemCode: row.source_item_code,
+      storePriceCanonicalProductId: row.store_price_canonical_product_id,
+      storeRef: row.store_ref,
+    }),
+  );
+}
+
+async function loadPortalImportSnapshots(
+  client: PgClient,
+  priceImportId: string,
+): Promise<DbStorePriceImportSnapshotRow[]> {
+  const result = await client.query<{
+    price_import_id: string | null;
+    row_counts: {
+      selected_source_products?: number | string;
+      source_files?: number | string;
+      store_prices?: number | string;
+    };
+    snapshot_date: string | null;
+    source_files: Array<{ snapshotDate?: string | null }> | null;
+    status: string | null;
+  }>(
+    `
+      SELECT
+        source_metadata->>'price_import_id' AS price_import_id,
+        snapshot_date::text,
+        status,
+        row_counts,
+        source_metadata->'source_files' AS source_files
+      FROM import_snapshots
+      WHERE source = 'portal'
+        AND source_metadata->>'price_import_id' = $1
+      ORDER BY id ASC
+    `,
+    [priceImportId],
+  );
+
+  return result.rows.map((row) =>
+    normalizePortalImportSnapshot({
+      priceImportId: row.price_import_id ?? "",
+      rowCounts: {
+        selectedSourceProducts: nullableNumber(row.row_counts?.selected_source_products),
+        sourceFiles: nullableNumber(row.row_counts?.source_files),
+        storePrices: nullableNumber(row.row_counts?.store_prices),
+      },
+      snapshotDate: row.snapshot_date,
+      sourceFileSnapshotDates: arrayValue(row.source_files)
+        .map((file) => file.snapshotDate)
+        .filter((value): value is string => typeof value === "string"),
+      status: row.status,
+    }),
+  );
+}
+
+function arrayValue<T>(value: T[] | null | undefined) {
+  return Array.isArray(value) ? value : [];
+}
+
 function normalizeCounts(counts: {
   activeProductAliases: number | string;
   canonicalProducts: number | string;
@@ -469,6 +672,42 @@ function normalizeInactiveAlias(row: DbInactiveAliasSnapshotRow): DbInactiveAlia
   };
 }
 
+function normalizePortalImportSnapshot(
+  row: DbStorePriceImportSnapshotRow,
+): DbStorePriceImportSnapshotRow {
+  return {
+    priceImportId: row.priceImportId,
+    rowCounts: {
+      selectedSourceProducts: nullableNumber(row.rowCounts.selectedSourceProducts),
+      sourceFiles: nullableNumber(row.rowCounts.sourceFiles),
+      storePrices: nullableNumber(row.rowCounts.storePrices),
+    },
+    snapshotDate: row.snapshotDate,
+    sourceFileSnapshotDates: [...row.sourceFileSnapshotDates].sort(),
+    status: row.status,
+  };
+}
+
+function normalizeStorePriceRow(row: DbStorePriceSnapshotRow): DbStorePriceSnapshotRow {
+  return {
+    canonicalKey: row.canonicalKey,
+    expectedCanonicalProductId: row.expectedCanonicalProductId,
+    price: nullableNumber(row.price),
+    priceUpdateDate: row.priceUpdateDate,
+    snapshotDate: row.snapshotDate,
+    source: row.source,
+    sourceItemCode: row.sourceItemCode,
+    storePriceCanonicalProductId: row.storePriceCanonicalProductId,
+    storeRef: row.storeRef,
+  };
+}
+
+function nullableNumber(value: number | string | null | undefined) {
+  if (value === null || value === undefined) return null;
+  const parsed = Number(value);
+  return Number.isFinite(parsed) ? parsed : null;
+}
+
 async function main() {
   const options = parseArgs(process.argv.slice(2));
   const goldSet = loadGoldSetArtifact(options.goldSetPath);
@@ -477,11 +716,13 @@ async function main() {
     mappingContractPath: options.mappingContractPath,
   });
   const seedImportId = loadSeedImportId(options.seedApprovalPath);
-  const snapshot = await loadSnapshot(options, seedImportId);
+  const storePriceScope = loadStorePriceScope(options.storePriceApprovalPath);
+  const snapshot = await loadSnapshot(options, seedImportId, storePriceScope);
   const report = buildDbSourceOfTruthEvaluatorReport({
     fixture: sourceArtifacts.fixture,
     goldSet,
     snapshot,
+    storePriceScope,
   });
 
   process.stdout.write(`${JSON.stringify(report, null, 2)}\n`);

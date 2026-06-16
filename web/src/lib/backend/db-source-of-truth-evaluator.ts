@@ -6,6 +6,8 @@ export interface DbSourceOfTruthSnapshot {
   counts: DbSourceOfTruthCounts;
   sourceRows: DbSourceProductSnapshotRow[];
   inactiveAliases: DbInactiveAliasSnapshotRow[];
+  portalImportSnapshots?: DbStorePriceImportSnapshotRow[];
+  storePriceRows?: DbStorePriceSnapshotRow[];
 }
 
 export interface DbSourceOfTruthCounts {
@@ -37,6 +39,65 @@ export interface DbInactiveAliasSnapshotRow {
   aliasType: string;
   aliasCreationMethod: string;
   supportingCanonicalKeys: string[];
+}
+
+export interface DbStorePriceScope {
+  priceImportId: string;
+  includedCanonicalKeys: string[];
+  excludedCanonicalKeys: string[];
+  targetStorePriceRows: number;
+  excludedSourceRows: number;
+}
+
+export interface DbStorePriceImportSnapshotRow {
+  priceImportId: string;
+  rowCounts: {
+    selectedSourceProducts?: number | null;
+    sourceFiles?: number | null;
+    storePrices?: number | null;
+  };
+  snapshotDate: string | null;
+  sourceFileSnapshotDates: string[];
+  status: string | null;
+}
+
+export interface DbStorePriceSnapshotRow {
+  canonicalKey: string | null;
+  storeRef: string | null;
+  sourceItemCode: string;
+  expectedCanonicalProductId: string | null;
+  storePriceCanonicalProductId: string | null;
+  price: number | null;
+  priceUpdateDate: string | null;
+  snapshotDate: string | null;
+  source: string | null;
+}
+
+export interface DbStorePriceProofReport {
+  status:
+    | "not_available_price_import_not_verified"
+    | "verified_first_live_subset"
+    | "invalid_first_live_subset";
+  priceImportId: string | null;
+  counts: {
+    includedSourceRowsFound: number;
+    includedStorePricesFound: number;
+    excludedSourceRowsFound: number;
+    excludedStorePricesFound: number;
+    canonicalCacheMismatches: number;
+    portalImportSnapshots: number;
+  };
+  freshness: {
+    importSnapshotDates: string[];
+    sourceFileSnapshotDates: string[];
+    storePriceSnapshotDates: string[];
+    priceUpdateDateRange: {
+      min: string | null;
+      max: string | null;
+    };
+  };
+  invalidReasons: string[];
+  blockers: string[];
 }
 
 export type DbGoldSetCaseOutcome =
@@ -76,6 +137,7 @@ export interface DbSourceOfTruthEvaluatorReport {
     countExpectations: DbSourceOfTruthCounts;
     countFailures: string[];
   };
+  storePriceProof: DbStorePriceProofReport;
   goldSet: {
     status: GoldSetArtifact["status"];
     cases: number;
@@ -127,6 +189,7 @@ export function buildDbSourceOfTruthEvaluatorReport(input: {
   fixture: StaticCanonicalSeedFixture;
   goldSet: GoldSetArtifact;
   snapshot: DbSourceOfTruthSnapshot;
+  storePriceScope?: DbStorePriceScope;
 }): DbSourceOfTruthEvaluatorReport {
   const countExpectations = expectedCounts(input.fixture, input.snapshot);
   const countFailures = collectCountFailures(input.snapshot.counts, countExpectations);
@@ -135,11 +198,13 @@ export function buildDbSourceOfTruthEvaluatorReport(input: {
     evaluateGoldCase(goldCase, sourceRowsByCode),
   );
   const totals = summarizeCases(cases);
+  const storePriceProof = buildStorePriceProof(input);
   const invalidReasons = collectInvalidReasons({
     countFailures,
     fixture: input.fixture,
     goldSet: input.goldSet,
     snapshot: input.snapshot,
+    storePriceProof,
     totals,
   });
   const status =
@@ -158,6 +223,7 @@ export function buildDbSourceOfTruthEvaluatorReport(input: {
       countExpectations,
       countFailures,
     },
+    storePriceProof,
     goldSet: {
       status: input.goldSet.status,
       cases: input.goldSet.cases.length,
@@ -173,10 +239,10 @@ export function buildDbSourceOfTruthEvaluatorReport(input: {
       mayRunRuntimeMatcher: false,
       mayPromoteGoldSet: false,
       mayPromoteLiveProof: false,
-      storePricesAvailable: input.snapshot.counts.storePrices > 0,
+      storePricesAvailable: storePriceProof.status === "verified_first_live_subset",
       livePriceComparisonReady: false,
     },
-    blockers: buildBlockers(input.snapshot, totals),
+    blockers: buildBlockers(totals, storePriceProof),
     invalidReasons,
     exitPolicy: {
       expectedCurrentState: "blocked_valid_db_source_of_truth_evaluator",
@@ -435,14 +501,281 @@ function countOutcome(
   return cases.filter((goldCase) => goldCase.outcome === outcome).length;
 }
 
+function buildStorePriceProof(input: {
+  fixture: StaticCanonicalSeedFixture;
+  snapshot: DbSourceOfTruthSnapshot;
+  storePriceScope?: DbStorePriceScope;
+}): DbStorePriceProofReport {
+  if (input.snapshot.counts.storePrices === 0) {
+    return {
+      status: "not_available_price_import_not_verified",
+      priceImportId: input.storePriceScope?.priceImportId ?? null,
+      counts: emptyStorePriceProofCounts(),
+      freshness: emptyStorePriceFreshness(),
+      invalidReasons: [],
+      blockers: ["store_prices_missing_price_comparison_blocked"],
+    };
+  }
+
+  if (!input.storePriceScope) {
+    return {
+      status: "invalid_first_live_subset",
+      priceImportId: null,
+      counts: emptyStorePriceProofCounts(),
+      freshness: emptyStorePriceFreshness(),
+      invalidReasons: ["store_price_scope_missing"],
+      blockers: ["store_price_scope_missing"],
+    };
+  }
+
+  const scope = input.storePriceScope;
+  const includedKeys = new Set(scope.includedCanonicalKeys);
+  const excludedKeys = new Set(scope.excludedCanonicalKeys);
+  const includedPlanRows = input.fixture.source_product_rows.filter((row) =>
+    includedKeys.has(row.canonical_key),
+  );
+  const excludedPlanRows = input.fixture.source_product_rows.filter((row) =>
+    excludedKeys.has(row.canonical_key),
+  );
+  const priceRowsByKey = groupStorePriceRowsByPlanKey(input.snapshot.storePriceRows ?? []);
+  const includedRows = rowsForStorePricePlan(includedPlanRows, priceRowsByKey);
+  const excludedRows = rowsForStorePricePlan(excludedPlanRows, priceRowsByKey);
+  const importSnapshots = input.snapshot.portalImportSnapshots ?? [];
+  const invalidReasons = collectStorePriceInvalidReasons({
+    excludedPlanRows,
+    excludedRows,
+    includedPlanRows,
+    includedRows,
+    scope,
+    snapshot: input.snapshot,
+  });
+  const status =
+    invalidReasons.length === 0
+      ? "verified_first_live_subset"
+      : "invalid_first_live_subset";
+
+  return {
+    status,
+    priceImportId: scope.priceImportId,
+    counts: {
+      includedSourceRowsFound: includedRows.filter((row) => row !== null).length,
+      includedStorePricesFound: includedRows.filter((row) => row?.price !== null).length,
+      excludedSourceRowsFound: excludedRows.filter((row) => row !== null).length,
+      excludedStorePricesFound: excludedRows.filter((row) => row?.price !== null).length,
+      canonicalCacheMismatches: includedRows.filter(
+        (row): row is DbStorePriceSnapshotRow =>
+          row !== null &&
+          row.price !== null &&
+          row.storePriceCanonicalProductId !== row.expectedCanonicalProductId,
+      ).length,
+      portalImportSnapshots: importSnapshots.length,
+    },
+    freshness: {
+      importSnapshotDates: uniqueStrings(
+        importSnapshots.map((snapshot) => snapshot.snapshotDate),
+      ),
+      sourceFileSnapshotDates: uniqueStrings(
+        importSnapshots.flatMap((snapshot) => snapshot.sourceFileSnapshotDates),
+      ),
+      storePriceSnapshotDates: uniqueStrings(
+        includedRows.map((row) => row?.snapshotDate),
+      ),
+      priceUpdateDateRange: dateRange(
+        includedRows.map((row) => row?.priceUpdateDate),
+      ),
+    },
+    invalidReasons,
+    blockers: [
+      "store_price_evaluator_read_only_no_promotion",
+      "live_price_comparison_still_blocked",
+      ...(scope.excludedCanonicalKeys.length > 0
+        ? ["some_seeded_products_excluded_from_first_price_proof"]
+        : []),
+    ],
+  };
+}
+
+function emptyStorePriceProofCounts(): DbStorePriceProofReport["counts"] {
+  return {
+    includedSourceRowsFound: 0,
+    includedStorePricesFound: 0,
+    excludedSourceRowsFound: 0,
+    excludedStorePricesFound: 0,
+    canonicalCacheMismatches: 0,
+    portalImportSnapshots: 0,
+  };
+}
+
+function emptyStorePriceFreshness(): DbStorePriceProofReport["freshness"] {
+  return {
+    importSnapshotDates: [],
+    sourceFileSnapshotDates: [],
+    storePriceSnapshotDates: [],
+    priceUpdateDateRange: {
+      min: null,
+      max: null,
+    },
+  };
+}
+
+function collectStorePriceInvalidReasons(input: {
+  excludedPlanRows: StaticCanonicalSeedFixture["source_product_rows"];
+  excludedRows: Array<DbStorePriceSnapshotRow | null>;
+  includedPlanRows: StaticCanonicalSeedFixture["source_product_rows"];
+  includedRows: Array<DbStorePriceSnapshotRow | null>;
+  scope: DbStorePriceScope;
+  snapshot: DbSourceOfTruthSnapshot;
+}) {
+  const reasons: string[] = [];
+  const priceRowsByKey = groupStorePriceRowsByPlanKey(input.snapshot.storePriceRows ?? []);
+
+  if (input.includedPlanRows.length !== input.scope.targetStorePriceRows) {
+    reasons.push(
+      `store_price_scope_target_rows:expected_${input.scope.targetStorePriceRows}:actual_${input.includedPlanRows.length}`,
+    );
+  }
+
+  if (input.excludedPlanRows.length !== input.scope.excludedSourceRows) {
+    reasons.push(
+      `store_price_scope_excluded_rows:expected_${input.scope.excludedSourceRows}:actual_${input.excludedPlanRows.length}`,
+    );
+  }
+
+  if (input.snapshot.counts.storePrices !== input.scope.targetStorePriceRows) {
+    reasons.push(
+      `store_price_count:expected_${input.scope.targetStorePriceRows}:actual_${input.snapshot.counts.storePrices}`,
+    );
+  }
+
+  for (const row of [...input.includedPlanRows, ...input.excludedPlanRows]) {
+    const key = storePricePlanKey(row.store_ref, row.source_item_code);
+    const rows = priceRowsByKey.get(key) ?? [];
+    if (rows.length === 0) {
+      reasons.push(`missing_price_scope_source_row:${key}`);
+    }
+    if (rows.length > 1) {
+      reasons.push(`duplicate_price_scope_source_row:${key}`);
+    }
+  }
+
+  for (const row of input.includedRows) {
+    if (!row) continue;
+    const key = storePricePlanKey(row.storeRef, row.sourceItemCode);
+    if (row.price === null) {
+      reasons.push(`missing_included_store_price:${key}`);
+    }
+    if (row.source !== null && row.source !== "portal") {
+      reasons.push(`unexpected_store_price_source:${key}:${row.source}`);
+    }
+    if (
+      row.price !== null &&
+      row.storePriceCanonicalProductId !== row.expectedCanonicalProductId
+    ) {
+      reasons.push(`canonical_cache_mismatch:${key}`);
+    }
+  }
+
+  for (const row of input.excludedRows) {
+    if (row !== null && row.price !== null) {
+      reasons.push(
+        `excluded_store_price_present:${storePricePlanKey(row.storeRef, row.sourceItemCode)}`,
+      );
+    }
+  }
+
+  const importSnapshots = input.snapshot.portalImportSnapshots ?? [];
+  if (importSnapshots.length !== 1) {
+    reasons.push(`portal_import_snapshot_count:${importSnapshots.length}`);
+  }
+
+  for (const importSnapshot of importSnapshots) {
+    if (importSnapshot.priceImportId !== input.scope.priceImportId) {
+      reasons.push(`portal_import_snapshot_id:${importSnapshot.priceImportId}`);
+    }
+    if (importSnapshot.status !== "completed") {
+      reasons.push(`portal_import_snapshot_status:${importSnapshot.status ?? "missing"}`);
+    }
+    if (importSnapshot.rowCounts.selectedSourceProducts !== input.scope.targetStorePriceRows) {
+      reasons.push(
+        `portal_import_selected_source_count:expected_${input.scope.targetStorePriceRows}:actual_${importSnapshot.rowCounts.selectedSourceProducts ?? "missing"}`,
+      );
+    }
+    if (importSnapshot.rowCounts.storePrices !== input.scope.targetStorePriceRows) {
+      reasons.push(
+        `portal_import_store_price_count:expected_${input.scope.targetStorePriceRows}:actual_${importSnapshot.rowCounts.storePrices ?? "missing"}`,
+      );
+    }
+  }
+
+  const importSnapshotDates = uniqueStrings(
+    importSnapshots.map((snapshot) => snapshot.snapshotDate),
+  );
+  const sourceFileSnapshotDates = uniqueStrings(
+    importSnapshots.flatMap((snapshot) => snapshot.sourceFileSnapshotDates),
+  );
+  const storePriceSnapshotDates = uniqueStrings(
+    input.includedRows.map((row) => row?.snapshotDate),
+  );
+
+  for (const date of sourceFileSnapshotDates) {
+    if (!importSnapshotDates.includes(date)) {
+      reasons.push(`source_file_snapshot_date_not_in_import_snapshot:${date}`);
+    }
+  }
+
+  for (const date of storePriceSnapshotDates) {
+    if (!sourceFileSnapshotDates.includes(date)) {
+      reasons.push(`store_price_snapshot_date_not_in_source_files:${date}`);
+    }
+  }
+
+  return uniqueStrings(reasons);
+}
+
+function groupStorePriceRowsByPlanKey(rows: DbStorePriceSnapshotRow[]) {
+  const grouped = new Map<string, DbStorePriceSnapshotRow[]>();
+
+  for (const row of rows) {
+    const key = storePricePlanKey(row.storeRef, row.sourceItemCode);
+    const existing = grouped.get(key) ?? [];
+    existing.push(row);
+    grouped.set(key, existing);
+  }
+
+  return grouped;
+}
+
+function rowsForStorePricePlan(
+  planRows: StaticCanonicalSeedFixture["source_product_rows"],
+  rowsByKey: ReadonlyMap<string, DbStorePriceSnapshotRow[]>,
+) {
+  return planRows.map((row) => {
+    const rows = rowsByKey.get(storePricePlanKey(row.store_ref, row.source_item_code)) ?? [];
+    return rows.length === 1 ? rows[0] : null;
+  });
+}
+
+function storePricePlanKey(storeRef: string | null, sourceItemCode: string) {
+  return `${storeRef ?? "<missing-store-ref>"}:${sourceItemCode}`;
+}
+
+function dateRange(values: Array<string | null | undefined>) {
+  const sorted = uniqueStrings(values).sort();
+  return {
+    min: sorted[0] ?? null,
+    max: sorted.at(-1) ?? null,
+  };
+}
+
 function collectInvalidReasons(input: {
   countFailures: string[];
   fixture: StaticCanonicalSeedFixture;
   goldSet: GoldSetArtifact;
   snapshot: DbSourceOfTruthSnapshot;
+  storePriceProof: DbStorePriceProofReport;
   totals: DbSourceOfTruthEvaluatorReport["totals"];
 }) {
-  const reasons = [...input.countFailures];
+  const reasons = [...input.countFailures, ...input.storePriceProof.invalidReasons];
   const caseTypeCounts = countGoldSetCaseTypes(input.goldSet);
 
   if (input.goldSet.cases.length !== 52) {
@@ -452,7 +785,9 @@ function collectInvalidReasons(input: {
   for (const [caseType, expectedCount] of Object.entries(EXPECTED_CASE_TYPE_COUNTS)) {
     const actualCount = caseTypeCounts[caseType as GoldSetCaseType] ?? 0;
     if (actualCount !== expectedCount) {
-      reasons.push(`gold_set_case_type_count:${caseType}:expected_${expectedCount}:actual_${actualCount}`);
+      reasons.push(
+        `gold_set_case_type_count:${caseType}:expected_${expectedCount}:actual_${actualCount}`,
+      );
     }
   }
 
@@ -486,8 +821,8 @@ function collectInvalidReasons(input: {
 }
 
 function buildBlockers(
-  snapshot: DbSourceOfTruthSnapshot,
   totals: DbSourceOfTruthEvaluatorReport["totals"],
+  storePriceProof: DbStorePriceProofReport,
 ) {
   return uniqueStrings([
     "db_evaluator_read_only_no_promotion",
@@ -496,9 +831,12 @@ function buildBlockers(
     "receipt_inputs_missing",
     "ocr_benchmark_not_passed",
     "barcode_live_proof_blocked",
-    ...(snapshot.counts.storePrices > 0
+    ...(storePriceProof.status === "verified_first_live_subset"
       ? ["store_prices_available_but_live_comparison_still_blocked"]
-      : ["store_prices_missing_price_comparison_blocked"]),
+      : storePriceProof.status === "invalid_first_live_subset"
+        ? ["store_price_proof_invalid"]
+        : ["store_prices_missing_price_comparison_blocked"]),
+    ...storePriceProof.blockers,
     ...(totals.missingPositiveSourceRows > 0
       ? ["some_positive_barcode_cases_missing_db_source_rows"]
       : []),
@@ -523,6 +861,8 @@ function countGoldSetCaseTypes(goldSet: GoldSetArtifact) {
   return counts;
 }
 
-function uniqueStrings(values: string[]) {
-  return [...new Set(values)];
+function uniqueStrings(values: Array<string | null | undefined>) {
+  return [
+    ...new Set(values.filter((value): value is string => typeof value === "string")),
+  ];
 }

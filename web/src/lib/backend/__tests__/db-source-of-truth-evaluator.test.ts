@@ -1,4 +1,4 @@
-import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 
@@ -8,6 +8,8 @@ import {
   buildDbSourceOfTruthEvaluatorReport,
   type DbSourceOfTruthSnapshot,
   type DbSourceProductSnapshotRow,
+  type DbStorePriceScope,
+  type DbStorePriceSnapshotRow,
 } from "../db-source-of-truth-evaluator";
 import {
   createReportCliRunner,
@@ -19,6 +21,27 @@ import { loadStaticSourceOfTruthArtifacts } from "../../product-identity/source-
 
 const goldSet = loadGoldSetArtifact();
 const sourceTruthArtifacts = loadStaticSourceOfTruthArtifacts();
+const storePriceApproval = JSON.parse(
+  readFileSync(
+    path.join(process.cwd(), "..", "docs/data/mvp-store-price-import-approval.json"),
+    "utf8",
+  ),
+) as {
+  price_import_id: string;
+  store_price_scope: {
+    excluded_canonical_keys: string[];
+    excluded_source_product_rows: number;
+    included_canonical_keys: string[];
+    target_store_price_rows: number;
+  };
+};
+const storePriceScope: DbStorePriceScope = {
+  priceImportId: storePriceApproval.price_import_id,
+  includedCanonicalKeys: storePriceApproval.store_price_scope.included_canonical_keys,
+  excludedCanonicalKeys: storePriceApproval.store_price_scope.excluded_canonical_keys,
+  targetStorePriceRows: storePriceApproval.store_price_scope.target_store_price_rows,
+  excludedSourceRows: storePriceApproval.store_price_scope.excluded_source_product_rows,
+};
 const runCli = createReportCliRunner(
   "scripts/db/evaluate-mvp-source-of-truth.ts",
 );
@@ -64,14 +87,98 @@ function buildSnapshot(
         normalizedAlias: alias.normalized_alias,
         supportingCanonicalKeys: [alias.canonical_key],
       })),
+    portalImportSnapshots: overrides.portalImportSnapshots,
+    storePriceRows: overrides.storePriceRows,
   };
 }
 
-function buildReport(snapshot = buildSnapshot(), artifact = goldSet) {
+function buildStorePriceSnapshot(
+  options: {
+    canonicalCacheMismatch?: boolean;
+    excludedPricePresent?: boolean;
+    missingIncludedPrice?: boolean;
+  } = {},
+) {
+  return buildSnapshot({
+    counts: {
+      activeProductAliases: 0,
+      canonicalProducts: 9,
+      chains: 2,
+      importSnapshots: 1,
+      inactiveProductAliases: 9,
+      sourceProducts: 18,
+      storePrices: 16,
+      stores: 2,
+    },
+    portalImportSnapshots: [
+      {
+        priceImportId: storePriceScope.priceImportId,
+        rowCounts: {
+          selectedSourceProducts: 16,
+          sourceFiles: 2,
+          storePrices: 16,
+        },
+        snapshotDate: "2026-06-16",
+        sourceFileSnapshotDates: ["2026-06-16"],
+        status: "completed",
+      },
+    ],
+    storePriceRows: buildStorePriceRows(options),
+  });
+}
+
+function buildStorePriceRows(options: {
+  canonicalCacheMismatch?: boolean;
+  excludedPricePresent?: boolean;
+  missingIncludedPrice?: boolean;
+}): DbStorePriceSnapshotRow[] {
+  const includedKeys = new Set(storePriceScope.includedCanonicalKeys);
+  const excludedKeys = new Set(storePriceScope.excludedCanonicalKeys);
+
+  return sourceTruthArtifacts.fixture.source_product_rows
+    .filter(
+      (row) => includedKeys.has(row.canonical_key) || excludedKeys.has(row.canonical_key),
+    )
+    .map((row, index) => {
+      const included = includedKeys.has(row.canonical_key);
+      const firstIncluded = included && row.source_item_code === "7290004131074";
+      const excluded = excludedKeys.has(row.canonical_key);
+      const price =
+        (included && !(options.missingIncludedPrice && firstIncluded)) ||
+        (excluded && options.excludedPricePresent)
+          ? Number((5 + index / 10).toFixed(2))
+          : null;
+      const expectedCanonicalProductId = `canonical:${row.canonical_key}`;
+
+      return {
+        canonicalKey: row.canonical_key,
+        expectedCanonicalProductId,
+        price,
+        priceUpdateDate: price === null ? null : "2026-06-16",
+        snapshotDate: price === null ? null : "2026-06-16",
+        source: price === null ? null : "portal",
+        sourceItemCode: row.source_item_code,
+        storePriceCanonicalProductId:
+          price !== null && options.canonicalCacheMismatch && firstIncluded
+            ? "canonical:wrong"
+            : price === null
+              ? null
+              : expectedCanonicalProductId,
+        storeRef: row.store_ref,
+      };
+    });
+}
+
+function buildReport(
+  snapshot = buildSnapshot(),
+  artifact = goldSet,
+  scope?: DbStorePriceScope,
+) {
   return buildDbSourceOfTruthEvaluatorReport({
     fixture: sourceTruthArtifacts.fixture,
     goldSet: artifact,
     snapshot,
+    storePriceScope: scope,
   });
 }
 
@@ -154,6 +261,9 @@ describe("DB-backed source-of-truth evaluator", () => {
         storePricesAvailable: false,
         livePriceComparisonReady: false,
       },
+      storePriceProof: {
+        status: "not_available_price_import_not_verified",
+      },
       exitPolicy: {
         expectedCurrentState: "blocked_valid_db_source_of_truth_evaluator",
         exitCode: 0,
@@ -170,6 +280,95 @@ describe("DB-backed source-of-truth evaluator", () => {
         "some_barcode_cases_unresolved",
       ]),
     );
+  });
+
+  it("verifies the imported store-price subset without promoting live comparison", () => {
+    const report = buildReport(buildStorePriceSnapshot(), goldSet, storePriceScope);
+
+    expect(report.status).toBe("blocked_db_source_of_truth_evaluator");
+    expect(report.storePriceProof).toMatchObject({
+      status: "verified_first_live_subset",
+      priceImportId: "mvp-store-price-import-v1-first-live-subset",
+      counts: {
+        includedSourceRowsFound: 16,
+        includedStorePricesFound: 16,
+        excludedSourceRowsFound: 2,
+        excludedStorePricesFound: 0,
+        canonicalCacheMismatches: 0,
+        portalImportSnapshots: 1,
+      },
+      invalidReasons: [],
+    });
+    expect(report.capabilityFlags).toMatchObject({
+      storePricesAvailable: true,
+      livePriceComparisonReady: false,
+      mayActivateAliases: false,
+      mayRunRuntimeMatcher: false,
+      mayPromoteLiveProof: false,
+    });
+    expect(report.blockers).toEqual(
+      expect.arrayContaining([
+        "store_prices_available_but_live_comparison_still_blocked",
+        "live_price_comparison_still_blocked",
+        "some_seeded_products_excluded_from_first_price_proof",
+      ]),
+    );
+    expect(report.totals.falsePositives).toBe(0);
+    expect(report.exitPolicy.exitCode).toBe(0);
+  });
+
+  it("fails closed when an included store-price row is missing", () => {
+    const report = buildReport(
+      buildStorePriceSnapshot({ missingIncludedPrice: true }),
+      goldSet,
+      storePriceScope,
+    );
+
+    expect(report.status).toBe("invalid_db_source_of_truth_evaluator");
+    expect(report.storePriceProof.status).toBe("invalid_first_live_subset");
+    expect(report.invalidReasons).toEqual(
+      expect.arrayContaining([
+        "missing_included_store_price:store_shufersal_express_ramat_gan_haraa_152:7290004131074",
+      ]),
+    );
+    expect(report.capabilityFlags.storePricesAvailable).toBe(false);
+    expect(report.capabilityFlags.livePriceComparisonReady).toBe(false);
+  });
+
+  it("fails closed when an excluded source row has a store price", () => {
+    const report = buildReport(
+      buildStorePriceSnapshot({ excludedPricePresent: true }),
+      goldSet,
+      storePriceScope,
+    );
+
+    expect(report.status).toBe("invalid_db_source_of_truth_evaluator");
+    expect(report.storePriceProof.status).toBe("invalid_first_live_subset");
+    expect(report.invalidReasons).toEqual(
+      expect.arrayContaining([
+        "excluded_store_price_present:store_shufersal_express_ramat_gan_haraa_152:7290000047621",
+        "excluded_store_price_present:store_rami_levy_ramat_hahayal_dvora_127:7290000047621",
+      ]),
+    );
+    expect(report.capabilityFlags.storePricesAvailable).toBe(false);
+  });
+
+  it("fails closed on store-price canonical cache mismatch", () => {
+    const report = buildReport(
+      buildStorePriceSnapshot({ canonicalCacheMismatch: true }),
+      goldSet,
+      storePriceScope,
+    );
+
+    expect(report.status).toBe("invalid_db_source_of_truth_evaluator");
+    expect(report.storePriceProof.status).toBe("invalid_first_live_subset");
+    expect(report.storePriceProof.counts.canonicalCacheMismatches).toBe(2);
+    expect(report.invalidReasons).toEqual(
+      expect.arrayContaining([
+        "canonical_cache_mismatch:store_shufersal_express_ramat_gan_haraa_152:7290004131074",
+      ]),
+    );
+    expect(report.capabilityFlags.storePricesAvailable).toBe(false);
   });
 
   it("fails closed when a non-accepting gold-set case exactly matches a DB source row", () => {
@@ -321,6 +520,7 @@ describe("DB-backed source-of-truth evaluator CLI", { timeout: REPORT_CLI_TEST_T
         mayActivateAliases: false,
         mayPromoteLiveProof: false,
       });
+      expect(report.storePriceProof.status).toBe("not_available_price_import_not_verified");
     });
   }, REPORT_CLI_TEST_TIMEOUT_MS);
 });
