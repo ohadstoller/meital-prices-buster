@@ -175,7 +175,10 @@ export async function loadScanSession(sessionId: string): Promise<ScanResponse |
   );
 
   const row = result.rows[0];
-  if (!row) return null;
+  if (!row) {
+    await tryPurgeExpiredScanSessionById(sessionId);
+    return null;
+  }
 
   const products = Array.isArray(row.matched_products)
     ? (row.matched_products as ScanResponse["products"])
@@ -233,6 +236,16 @@ export async function loadScanSession(sessionId: string): Promise<ScanResponse |
   };
 }
 
+export async function purgeExpiredScanSessions(): Promise<number> {
+  const result = await queryDatabase(
+    `
+      DELETE FROM scan_sessions
+      WHERE expires_at <= now()
+    `,
+  );
+  return result.rowCount ?? 0;
+}
+
 export function calculateScanSessionTotals(response: ScanResponse) {
   const matchedPaidTotal = roundMoney(
     response.products.reduce((sum, product) => sum + product.pricePaid, 0),
@@ -249,6 +262,21 @@ export function calculateScanSessionTotals(response: ScanResponse) {
     unmatchedPaidTotal,
     receiptPaidTotal: roundMoney(matchedPaidTotal + unmatchedPaidTotal),
   };
+}
+
+async function tryPurgeExpiredScanSessionById(sessionId: string): Promise<void> {
+  try {
+    await queryDatabase(
+      `
+        DELETE FROM scan_sessions
+        WHERE id = $1
+          AND expires_at <= now()
+      `,
+      [sessionId],
+    );
+  } catch {
+    // Session lookup should still fail closed as SESSION_LOST if cleanup fails.
+  }
 }
 
 function parseNullableNumber(value: string | null): number | null {
