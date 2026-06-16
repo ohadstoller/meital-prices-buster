@@ -7,6 +7,7 @@ import { fileURLToPath } from "node:url";
 const DEFAULT_BASE_URL = "https://web-production-f564a.up.railway.app";
 const IMAGE_EXTENSIONS = new Set([".jpg", ".jpeg", ".png", ".heic", ".heif", ".webp"]);
 const OCR_ATTEMPT_ERROR_CODES = new Set(["NO_PRODUCTS", "OCR_FAILED"]);
+const SOURCE_CATALOG_REF = "docs/data/mvp-canonical-seed-fixture.json";
 
 async function main() {
   const options = parseArgs(process.argv.slice(2));
@@ -16,6 +17,7 @@ async function main() {
   const discoveredImagePaths = listReceiptImages(options.receiptsDir);
   const imagePaths = discoveredImagePaths.slice(0, options.limit ?? undefined);
   const health = options.skipHealth ? null : await getHealth(baseUrl);
+  const sourceCatalog = loadSourceCatalog();
   const scans = [];
 
   for (const [index, imagePath] of imagePaths.entries()) {
@@ -27,6 +29,7 @@ async function main() {
     corpusMode: options.corpusMode,
     health,
     scans,
+    sourceCatalog,
     totalImagesDiscovered: discoveredImagePaths.length,
   });
 
@@ -181,6 +184,7 @@ async function scanReceiptImage(baseUrl, imagePath, ordinal) {
     ocrAttempted: body?.intake?.ocrAttempted === true || ocrAttemptedFromError,
     products: products.length,
     unmatched: unmatchedProducts.length,
+    parsedCodes,
     parsedCodeShape: summarizeCodeShape(parsedCodes),
     unmatchedReasonCounts: countBy(
       unmatchedProducts,
@@ -199,7 +203,7 @@ async function readJsonResponse(response) {
   }
 }
 
-function buildReport({ baseUrl, corpusMode, health, scans, totalImagesDiscovered }) {
+function buildReport({ baseUrl, corpusMode, health, scans, sourceCatalog, totalImagesDiscovered }) {
   const statusCounts = countBy(scans, (scan) => String(scan.status));
   const modeCounts = countBy(scans, (scan) => scan.mode ?? "none");
   const evidenceStatusCounts = countBy(scans, (scan) => scan.evidenceStatus ?? "none");
@@ -207,6 +211,12 @@ function buildReport({ baseUrl, corpusMode, health, scans, totalImagesDiscovered
     scans.filter((scan) => scan.errorCode),
     (scan) => scan.errorCode,
   );
+  const unmatchedReasonCounts = mergeCountRecords(
+    scans.map((scan) => scan.unmatchedReasonCounts),
+  );
+  const parsedCodes = scans.flatMap((scan) => scan.parsedCodes);
+  const parsedCodeShape = summarizeAggregateCodeShape(scans);
+  const sourceOverlap = summarizeSourceOverlap(parsedCodes, sourceCatalog.sourceCodeSet);
 
   return {
     artifact: "live_ocr_corpus_smoke",
@@ -218,6 +228,13 @@ function buildReport({ baseUrl, corpusMode, health, scans, totalImagesDiscovered
     provider_text_persisted: false,
     receipt_paths_persisted: false,
     receipt_filenames_persisted: false,
+    source_catalog: {
+      source_catalog_ref: sourceCatalog.ref,
+      fixture_status: sourceCatalog.fixtureStatus,
+      source_product_rows: sourceCatalog.sourceProductRows,
+      unique_source_codes: sourceCatalog.sourceCodeSet.size,
+      code_shape: sourceCatalog.codeShape,
+    },
     total_images_discovered: totalImagesDiscovered,
     images_uploaded: scans.length,
     health,
@@ -232,12 +249,15 @@ function buildReport({ baseUrl, corpusMode, health, scans, totalImagesDiscovered
       scans_with_matched_products: countWhere(scans, (scan) => scan.products > 0),
       scans_with_live_price_comparison: countWhere(scans, (scan) => scan.livePriceComparisonReady),
       scans_with_store_prices_available: countWhere(scans, (scan) => scan.storePricesAvailable),
-      unmatched_reason_counts: mergeCountRecords(
-        scans.map((scan) => scan.unmatchedReasonCounts),
-      ),
-      parsed_code_shape: summarizeAggregateCodeShape(scans),
+      unmatched_reason_counts: unmatchedReasonCounts,
+      parsed_code_shape: parsedCodeShape,
+      parsed_source_overlap: {
+        ...sourceOverlap,
+        unmatched_no_seed_source_match_rows: unmatchedReasonCounts.no_seed_source_match ?? 0,
+        matching_or_proof_ready: false,
+      },
     },
-    scans,
+    scans: scans.map(sanitizeScanForOutput),
     failure_summary: {
       expected_ocr_no_images: false,
       expected_ocr_not_attempted: 0,
@@ -252,6 +272,29 @@ function buildReport({ baseUrl, corpusMode, health, scans, totalImagesDiscovered
       live_proof_input: false,
     },
   };
+}
+
+function loadSourceCatalog() {
+  const fixturePath = path.join(getRepoRoot(), SOURCE_CATALOG_REF);
+  const fixture = JSON.parse(readFileSync(fixturePath, "utf8"));
+  const sourceRows = Array.isArray(fixture?.source_product_rows) ? fixture.source_product_rows : [];
+  const sourceCodes = sourceRows
+    .map((row) => row?.source_item_code)
+    .filter((value) => typeof value === "string" && value.length > 0);
+
+  return {
+    ref: SOURCE_CATALOG_REF,
+    fixtureStatus: typeof fixture?.status === "string" ? fixture.status : "unknown",
+    sourceCodeSet: new Set(sourceCodes),
+    sourceProductRows: sourceRows.length,
+    codeShape: summarizeCodeShape(sourceCodes),
+  };
+}
+
+function sanitizeScanForOutput(scan) {
+  const sanitizedScan = { ...scan };
+  delete sanitizedScan.parsedCodes;
+  return sanitizedScan;
 }
 
 function countBy(values, getKey) {
@@ -278,25 +321,29 @@ function summarizeCodeShape(codes) {
 }
 
 function summarizeAggregateCodeShape(scans) {
-  return scans.reduce(
-    (aggregate, scan) => ({
-      total_codes: aggregate.total_codes + scan.parsedCodeShape.total_codes,
-      sum_unique_codes_per_scan:
-        aggregate.sum_unique_codes_per_scan + scan.parsedCodeShape.unique_codes,
-      global_ean13_codes:
-        aggregate.global_ean13_codes + scan.parsedCodeShape.global_ean13_codes,
-      other_numeric_codes:
-        aggregate.other_numeric_codes + scan.parsedCodeShape.other_numeric_codes,
-      non_numeric_codes: aggregate.non_numeric_codes + scan.parsedCodeShape.non_numeric_codes,
-    }),
-    {
-      total_codes: 0,
-      sum_unique_codes_per_scan: 0,
-      global_ean13_codes: 0,
-      other_numeric_codes: 0,
-      non_numeric_codes: 0,
-    },
-  );
+  const parsedCodes = scans.flatMap((scan) => scan.parsedCodes);
+  return {
+    ...summarizeCodeShape(parsedCodes),
+    sum_unique_codes_per_scan: sum(scans, (scan) => scan.parsedCodeShape.unique_codes),
+  };
+}
+
+function summarizeSourceOverlap(parsedCodes, sourceCodeSet) {
+  const uniqueParsedCodes = new Set(parsedCodes);
+  const matchedParsedCodes = parsedCodes.filter((code) => sourceCodeSet.has(code));
+  const matchedUniqueParsedCodes = new Set(matchedParsedCodes);
+
+  return {
+    total_parsed_code_hits: matchedParsedCodes.length,
+    unique_parsed_code_hits: matchedUniqueParsedCodes.size,
+    total_parsed_code_misses: parsedCodes.length - matchedParsedCodes.length,
+    unique_parsed_code_misses: uniqueParsedCodes.size - matchedUniqueParsedCodes.size,
+    ean13_parsed_code_hits: matchedParsedCodes.filter((code) => /^\d{13}$/u.test(code)).length,
+    other_numeric_parsed_code_hits: matchedParsedCodes.filter(
+      (code) => /^\d+$/u.test(code) && !/^\d{13}$/u.test(code),
+    ).length,
+    non_numeric_parsed_code_hits: matchedParsedCodes.filter((code) => !/^\d+$/u.test(code)).length,
+  };
 }
 
 function mergeCountRecords(records) {

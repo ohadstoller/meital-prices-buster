@@ -22,6 +22,19 @@ interface SmokeReport {
   receipt_paths_persisted: false;
   receipt_filenames_persisted: false;
   images_uploaded: number;
+  source_catalog: {
+    source_catalog_ref: "docs/data/mvp-canonical-seed-fixture.json";
+    fixture_status: string;
+    source_product_rows: number;
+    unique_source_codes: number;
+    code_shape: {
+      total_codes: number;
+      unique_codes: number;
+      global_ean13_codes: number;
+      other_numeric_codes: number;
+      non_numeric_codes: number;
+    };
+  };
   aggregate: {
     ocr_attempted_count: number;
     matched_product_count: number;
@@ -32,10 +45,22 @@ interface SmokeReport {
     unmatched_reason_counts: Record<string, number>;
     parsed_code_shape: {
       total_codes: number;
+      unique_codes: number;
       sum_unique_codes_per_scan: number;
       global_ean13_codes: number;
       other_numeric_codes: number;
       non_numeric_codes: number;
+    };
+    parsed_source_overlap: {
+      total_parsed_code_hits: number;
+      unique_parsed_code_hits: number;
+      total_parsed_code_misses: number;
+      unique_parsed_code_misses: number;
+      ean13_parsed_code_hits: number;
+      other_numeric_parsed_code_hits: number;
+      non_numeric_parsed_code_hits: number;
+      unmatched_no_seed_source_match_rows: number;
+      matching_or_proof_ready: false;
     };
   };
   scans: Array<{
@@ -75,7 +100,7 @@ describe("live OCR corpus smoke harness", () => {
     const api = await startFakeApi({
       scanResponseForOrdinal: (ordinal) => ({
         sessionId: `scan_${ordinal}`,
-        products: ordinal === 1 ? [{ id: "matched", barcode: "7290000000001" }] : [],
+        products: ordinal === 1 ? [{ id: "matched", barcode: "7290004131074" }] : [],
         unmatchedProducts:
           ordinal === 2
             ? [{ id: "unmatched", barcode: "7290000000002", reason: "no_seed_source_match" }]
@@ -120,6 +145,19 @@ describe("live OCR corpus smoke harness", () => {
         receipt_filenames_persisted: false,
         images_uploaded: 2,
       });
+      expect(report.source_catalog).toMatchObject({
+        source_catalog_ref: "docs/data/mvp-canonical-seed-fixture.json",
+        fixture_status: "draft_seed_fixture_not_import_ready",
+        source_product_rows: 18,
+        unique_source_codes: 9,
+        code_shape: {
+          total_codes: 18,
+          unique_codes: 9,
+          global_ean13_codes: 18,
+          other_numeric_codes: 0,
+          non_numeric_codes: 0,
+        },
+      });
       expect(report.aggregate).toMatchObject({
         ocr_attempted_count: 2,
         matched_product_count: 1,
@@ -134,10 +172,22 @@ describe("live OCR corpus smoke harness", () => {
         },
         parsed_code_shape: {
           total_codes: 2,
+          unique_codes: 2,
           sum_unique_codes_per_scan: 2,
           global_ean13_codes: 2,
           other_numeric_codes: 0,
           non_numeric_codes: 0,
+        },
+        parsed_source_overlap: {
+          total_parsed_code_hits: 1,
+          unique_parsed_code_hits: 1,
+          total_parsed_code_misses: 1,
+          unique_parsed_code_misses: 1,
+          ean13_parsed_code_hits: 1,
+          other_numeric_parsed_code_hits: 0,
+          non_numeric_parsed_code_hits: 0,
+          unmatched_no_seed_source_match_rows: 1,
+          matching_or_proof_ready: false,
         },
       });
       expect(report.scans).toEqual([
@@ -188,7 +238,7 @@ describe("live OCR corpus smoke harness", () => {
       expect(stdout).not.toContain("second-visible-name");
       expect(stdout).not.toContain("ocr_text");
       expect(stdout).not.toContain("raw_text");
-      expect(stdout).not.toContain("7290000000001");
+      expect(stdout).not.toContain("7290004131074");
       expect(stdout).not.toContain("7290000000002");
 
       expect(api.scanRequestBodies).toHaveLength(2);
