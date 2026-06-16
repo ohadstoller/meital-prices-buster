@@ -29,6 +29,14 @@ interface SmokeReport {
     scans_with_matched_products: number;
     scans_with_live_price_comparison: number;
     intake_mode_counts: Record<string, number>;
+    unmatched_reason_counts: Record<string, number>;
+    parsed_code_shape: {
+      total_codes: number;
+      sum_unique_codes_per_scan: number;
+      global_ean13_codes: number;
+      other_numeric_codes: number;
+      non_numeric_codes: number;
+    };
   };
   scans: Array<{
     ordinal: number;
@@ -36,6 +44,14 @@ interface SmokeReport {
     ocrAttempted: boolean;
     products: number;
     unmatched: number;
+    unmatchedReasonCounts: Record<string, number>;
+    parsedCodeShape: {
+      total_codes: number;
+      unique_codes: number;
+      global_ean13_codes: number;
+      other_numeric_codes: number;
+      non_numeric_codes: number;
+    };
   }>;
   evidence_boundaries: Record<string, false>;
   failure_summary: {
@@ -59,8 +75,11 @@ describe("live OCR corpus smoke harness", () => {
     const api = await startFakeApi({
       scanResponseForOrdinal: (ordinal) => ({
         sessionId: `scan_${ordinal}`,
-        products: ordinal === 1 ? [{ id: "matched" }] : [],
-        unmatchedProducts: ordinal === 2 ? [{ id: "unmatched" }] : [],
+        products: ordinal === 1 ? [{ id: "matched", barcode: "7290000000001" }] : [],
+        unmatchedProducts:
+          ordinal === 2
+            ? [{ id: "unmatched", barcode: "7290000000002", reason: "no_seed_source_match" }]
+            : [],
         intake: {
           mode: "google_vision_ocr_code_price_lines",
           ocrAttempted: true,
@@ -110,6 +129,16 @@ describe("live OCR corpus smoke harness", () => {
         intake_mode_counts: {
           google_vision_ocr_code_price_lines: 2,
         },
+        unmatched_reason_counts: {
+          no_seed_source_match: 1,
+        },
+        parsed_code_shape: {
+          total_codes: 2,
+          sum_unique_codes_per_scan: 2,
+          global_ean13_codes: 2,
+          other_numeric_codes: 0,
+          non_numeric_codes: 0,
+        },
       });
       expect(report.scans).toEqual([
         expect.objectContaining({
@@ -118,6 +147,14 @@ describe("live OCR corpus smoke harness", () => {
           ocrAttempted: true,
           products: 1,
           unmatched: 0,
+          unmatchedReasonCounts: {},
+          parsedCodeShape: {
+            total_codes: 1,
+            unique_codes: 1,
+            global_ean13_codes: 1,
+            other_numeric_codes: 0,
+            non_numeric_codes: 0,
+          },
         }),
         expect.objectContaining({
           ordinal: 2,
@@ -125,6 +162,16 @@ describe("live OCR corpus smoke harness", () => {
           ocrAttempted: true,
           products: 0,
           unmatched: 1,
+          unmatchedReasonCounts: {
+            no_seed_source_match: 1,
+          },
+          parsedCodeShape: {
+            total_codes: 1,
+            unique_codes: 1,
+            global_ean13_codes: 1,
+            other_numeric_codes: 0,
+            non_numeric_codes: 0,
+          },
         }),
       ]);
       expect(Object.values(report.evidence_boundaries)).toEqual([
@@ -141,6 +188,8 @@ describe("live OCR corpus smoke harness", () => {
       expect(stdout).not.toContain("second-visible-name");
       expect(stdout).not.toContain("ocr_text");
       expect(stdout).not.toContain("raw_text");
+      expect(stdout).not.toContain("7290000000001");
+      expect(stdout).not.toContain("7290000000002");
 
       expect(api.scanRequestBodies).toHaveLength(2);
       for (const body of api.scanRequestBodies) {

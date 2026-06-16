@@ -37,15 +37,23 @@ pnpm --dir web ocr:live-corpus-smoke -- --expect-ocr
 - `google_vision_ocr_no_accepted_lines`: `11`
 - matched products: `0`
 - unmatched parsed products: `41`
+- unmatched reason counts:
+  - `no_seed_source_match`: `41`
+- parsed code shape:
+  - total parsed codes: `41`
+  - summed per-scan unique codes: `33`
+  - EAN-13-shaped codes: `16`
+  - other numeric codes: `25`
+  - non-numeric codes: `0`
 - scans with matched products: `0`
 - scans with live price comparison: `0`
 - scans with store prices available: `12`
 
 ## Interpretation
 
-The deployed OCR credentials and guarded test-only OCR execution path are working across the ignored local corpus. The current parser/source subset is not yet useful for live product matching from these images: 11 images produce no conservative code+price rows, and the 41 parsed rows from the other 12 images do not match the seeded exact-source subset.
+The deployed OCR credentials and guarded test-only OCR execution path are working across the ignored local corpus. The current parser/source subset is not yet useful for live product matching from these images: 11 images produce no conservative code+price rows, and all 41 parsed rows from the other 12 images fail as `no_seed_source_match` against the seeded exact-source subset. The parser produced a mixed code shape: 16 EAN-13-shaped codes and 25 shorter/other numeric codes.
 
-The next OCR/backend work should inspect parser diagnostics and source-product overlap before any claim of real image-based MVP readiness. The current result keeps these gates blocked:
+The next OCR/backend work should inspect source-product coverage and receipt parser/source-code overlap before any claim of real image-based MVP readiness. The current result keeps these gates blocked:
 
 - OCR benchmark acceptance
 - parser acceptance
@@ -57,6 +65,6 @@ The next OCR/backend work should inspect parser diagnostics and source-product o
 
 ## Verification
 
-- `pnpm --dir web exec vitest run src/lib/__tests__/live-ocr-corpus-smoke-static.test.ts --pool=forks --maxWorkers=1` -> passed, 3 tests
+- `pnpm --dir web exec vitest run src/lib/__tests__/live-ocr-corpus-smoke-static.test.ts --pool=forks --maxWorkers=1` -> passed, 4 tests
 - `pnpm --dir web ocr:live-corpus-smoke -- --limit 3 --expect-ocr` -> passed
 - `pnpm --dir web ocr:live-corpus-smoke -- --expect-ocr` -> passed

@@ -162,6 +162,12 @@ async function scanReceiptImage(baseUrl, imagePath, ordinal) {
   const body = await readJsonResponse(response);
   const errorCode = body?.error?.code ?? null;
   const ocrAttemptedFromError = OCR_ATTEMPT_ERROR_CODES.has(errorCode);
+  const products = Array.isArray(body?.products) ? body.products : [];
+  const unmatchedProducts = Array.isArray(body?.unmatchedProducts) ? body.unmatchedProducts : [];
+  const parsedCodes = [
+    ...products.map((product) => product?.barcode),
+    ...unmatchedProducts.map((product) => product?.barcode),
+  ].filter((value) => typeof value === "string" && value.length > 0);
 
   return {
     ordinal,
@@ -173,8 +179,13 @@ async function scanReceiptImage(baseUrl, imagePath, ordinal) {
       body?.intake?.evidenceStatus ??
       (ocrAttemptedFromError ? "ocr_attempted_no_accepted_lines_test_only" : null),
     ocrAttempted: body?.intake?.ocrAttempted === true || ocrAttemptedFromError,
-    products: Array.isArray(body?.products) ? body.products.length : 0,
-    unmatched: Array.isArray(body?.unmatchedProducts) ? body.unmatchedProducts.length : 0,
+    products: products.length,
+    unmatched: unmatchedProducts.length,
+    parsedCodeShape: summarizeCodeShape(parsedCodes),
+    unmatchedReasonCounts: countBy(
+      unmatchedProducts,
+      (product) => product?.reason ?? "unknown",
+    ),
     storePricesAvailable: body?.capabilityFlags?.storePricesAvailable === true,
     livePriceComparisonReady: body?.capabilityFlags?.livePriceComparisonReady === true,
   };
@@ -221,6 +232,10 @@ function buildReport({ baseUrl, corpusMode, health, scans, totalImagesDiscovered
       scans_with_matched_products: countWhere(scans, (scan) => scan.products > 0),
       scans_with_live_price_comparison: countWhere(scans, (scan) => scan.livePriceComparisonReady),
       scans_with_store_prices_available: countWhere(scans, (scan) => scan.storePricesAvailable),
+      unmatched_reason_counts: mergeCountRecords(
+        scans.map((scan) => scan.unmatchedReasonCounts),
+      ),
+      parsed_code_shape: summarizeAggregateCodeShape(scans),
     },
     scans,
     failure_summary: {
@@ -249,6 +264,48 @@ function countBy(values, getKey) {
 
 function countWhere(values, predicate) {
   return values.filter(predicate).length;
+}
+
+function summarizeCodeShape(codes) {
+  const uniqueCodes = new Set(codes);
+  return {
+    total_codes: codes.length,
+    unique_codes: uniqueCodes.size,
+    global_ean13_codes: codes.filter((code) => /^\d{13}$/u.test(code)).length,
+    other_numeric_codes: codes.filter((code) => /^\d+$/u.test(code) && !/^\d{13}$/u.test(code)).length,
+    non_numeric_codes: codes.filter((code) => !/^\d+$/u.test(code)).length,
+  };
+}
+
+function summarizeAggregateCodeShape(scans) {
+  return scans.reduce(
+    (aggregate, scan) => ({
+      total_codes: aggregate.total_codes + scan.parsedCodeShape.total_codes,
+      sum_unique_codes_per_scan:
+        aggregate.sum_unique_codes_per_scan + scan.parsedCodeShape.unique_codes,
+      global_ean13_codes:
+        aggregate.global_ean13_codes + scan.parsedCodeShape.global_ean13_codes,
+      other_numeric_codes:
+        aggregate.other_numeric_codes + scan.parsedCodeShape.other_numeric_codes,
+      non_numeric_codes: aggregate.non_numeric_codes + scan.parsedCodeShape.non_numeric_codes,
+    }),
+    {
+      total_codes: 0,
+      sum_unique_codes_per_scan: 0,
+      global_ean13_codes: 0,
+      other_numeric_codes: 0,
+      non_numeric_codes: 0,
+    },
+  );
+}
+
+function mergeCountRecords(records) {
+  return records.reduce((merged, record) => {
+    for (const [key, count] of Object.entries(record)) {
+      merged[key] = (merged[key] ?? 0) + count;
+    }
+    return merged;
+  }, {});
 }
 
 function sum(values, getValue) {
