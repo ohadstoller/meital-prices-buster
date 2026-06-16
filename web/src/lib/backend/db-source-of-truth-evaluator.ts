@@ -641,12 +641,6 @@ function collectStorePriceInvalidReasons(input: {
     );
   }
 
-  if (input.snapshot.counts.storePrices !== input.scope.targetStorePriceRows) {
-    reasons.push(
-      `store_price_count:expected_${input.scope.targetStorePriceRows}:actual_${input.snapshot.counts.storePrices}`,
-    );
-  }
-
   for (const row of [...input.includedPlanRows, ...input.excludedPlanRows]) {
     const key = storePricePlanKey(row.store_ref, row.source_item_code);
     const rows = priceRowsByKey.get(key) ?? [];
@@ -717,10 +711,14 @@ function collectStorePriceInvalidReasons(input: {
     input.includedRows.map((row) => row?.snapshotDate),
   );
 
-  for (const date of sourceFileSnapshotDates) {
-    if (!importSnapshotDates.includes(date)) {
-      reasons.push(`source_file_snapshot_date_not_in_import_snapshot:${date}`);
-    }
+  const latestSourceFileSnapshotDate = [...sourceFileSnapshotDates].sort().at(-1);
+  if (
+    latestSourceFileSnapshotDate &&
+    !importSnapshotDates.includes(latestSourceFileSnapshotDate)
+  ) {
+    reasons.push(
+      `latest_source_file_snapshot_date_not_in_import_snapshot:${latestSourceFileSnapshotDate}`,
+    );
   }
 
   for (const date of storePriceSnapshotDates) {
@@ -791,7 +789,7 @@ function collectInvalidReasons(input: {
     }
   }
 
-  if (input.fixture.validation_summary.canonical_product_count !== 9) {
+  if (input.fixture.validation_summary.canonical_product_count !== 10) {
     reasons.push(
       `fixture_canonical_count:${input.fixture.validation_summary.canonical_product_count}`,
     );

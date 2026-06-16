@@ -42,6 +42,12 @@ const storePriceScope: DbStorePriceScope = {
   targetStorePriceRows: storePriceApproval.store_price_scope.target_store_price_rows,
   excludedSourceRows: storePriceApproval.store_price_scope.excluded_source_product_rows,
 };
+const expectedSeedCounts = {
+  canonicalProducts: sourceTruthArtifacts.fixture.validation_summary.canonical_product_count,
+  inactiveProductAliases:
+    sourceTruthArtifacts.fixture.validation_summary.barcode_alias_candidate_count,
+  sourceProducts: sourceTruthArtifacts.fixture.validation_summary.source_product_row_count,
+};
 const runCli = createReportCliRunner(
   "scripts/db/evaluate-mvp-source-of-truth.ts",
 );
@@ -68,11 +74,11 @@ function buildSnapshot(
     loadedFrom: "test_snapshot",
     counts: {
       activeProductAliases: 0,
-      canonicalProducts: 9,
+      canonicalProducts: expectedSeedCounts.canonicalProducts,
       chains: 2,
       importSnapshots: 1,
-      inactiveProductAliases: 9,
-      sourceProducts: 18,
+      inactiveProductAliases: expectedSeedCounts.inactiveProductAliases,
+      sourceProducts: expectedSeedCounts.sourceProducts,
       storePrices: 0,
       stores: 2,
       ...overrides.counts,
@@ -102,24 +108,24 @@ function buildStorePriceSnapshot(
   return buildSnapshot({
     counts: {
       activeProductAliases: 0,
-      canonicalProducts: 9,
+      canonicalProducts: expectedSeedCounts.canonicalProducts,
       chains: 2,
       importSnapshots: 1,
-      inactiveProductAliases: 9,
-      sourceProducts: 18,
-      storePrices: 16,
+      inactiveProductAliases: expectedSeedCounts.inactiveProductAliases,
+      sourceProducts: expectedSeedCounts.sourceProducts,
+      storePrices: storePriceScope.targetStorePriceRows,
       stores: 2,
     },
     portalImportSnapshots: [
       {
         priceImportId: storePriceScope.priceImportId,
         rowCounts: {
-          selectedSourceProducts: 16,
+          selectedSourceProducts: storePriceScope.targetStorePriceRows,
           sourceFiles: 2,
-          storePrices: 16,
+          storePrices: storePriceScope.targetStorePriceRows,
         },
-        snapshotDate: "2026-06-16",
-        sourceFileSnapshotDates: ["2026-06-16"],
+        snapshotDate: "2026-06-17",
+        sourceFileSnapshotDates: ["2026-06-16", "2026-06-17"],
         status: "completed",
       },
     ],
@@ -217,9 +223,9 @@ describe("DB-backed source-of-truth evaluator", () => {
         counts: {
           chains: 2,
           stores: 2,
-          canonicalProducts: 9,
-          sourceProducts: 18,
-          inactiveProductAliases: 9,
+          canonicalProducts: expectedSeedCounts.canonicalProducts,
+          sourceProducts: expectedSeedCounts.sourceProducts,
+          inactiveProductAliases: expectedSeedCounts.inactiveProductAliases,
           activeProductAliases: 0,
           storePrices: 0,
           importSnapshots: 1,
@@ -290,8 +296,8 @@ describe("DB-backed source-of-truth evaluator", () => {
       status: "verified_first_live_subset",
       priceImportId: "mvp-store-price-import-v1-first-live-subset",
       counts: {
-        includedSourceRowsFound: 16,
-        includedStorePricesFound: 16,
+        includedSourceRowsFound: storePriceScope.targetStorePriceRows,
+        includedStorePricesFound: storePriceScope.targetStorePriceRows,
         excludedSourceRowsFound: 2,
         excludedStorePricesFound: 0,
         canonicalCacheMismatches: 0,
@@ -405,12 +411,12 @@ describe("DB-backed source-of-truth evaluator", () => {
   it("fails closed on imported count drift and active seed barcode aliases", () => {
     const report = buildReport(
       buildSnapshot({
-        counts: {
-          activeProductAliases: 1,
-          canonicalProducts: 9,
-          chains: 2,
-          importSnapshots: 1,
-          inactiveProductAliases: 8,
+      counts: {
+        activeProductAliases: 1,
+        canonicalProducts: expectedSeedCounts.canonicalProducts,
+        chains: 2,
+        importSnapshots: 1,
+        inactiveProductAliases: 8,
           sourceProducts: 17,
           storePrices: 0,
           stores: 2,
@@ -421,8 +427,8 @@ describe("DB-backed source-of-truth evaluator", () => {
     expect(report.status).toBe("invalid_db_source_of_truth_evaluator");
     expect(report.invalidReasons).toEqual(
       expect.arrayContaining([
-        "count_drift:sourceProducts:expected_18:actual_17",
-        "count_drift:inactiveProductAliases:expected_9:actual_8",
+        "count_drift:sourceProducts:expected_20:actual_17",
+        "count_drift:inactiveProductAliases:expected_10:actual_8",
         "count_drift:activeProductAliases:expected_0:actual_1",
         "active_product_aliases_present:1",
       ]),
