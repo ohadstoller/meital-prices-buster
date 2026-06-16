@@ -62,7 +62,11 @@ export interface RuntimeUnmatchedLine {
   rawName: string;
   itemCode: string | null;
   lineTotal: number;
-  reason: "missing_code" | "ambiguous_source_code" | "no_seed_source_match";
+  reason:
+    | "missing_code"
+    | "invalid_source_code"
+    | "ambiguous_source_code"
+    | "no_seed_source_match";
 }
 
 interface CatalogGroup {
@@ -82,11 +86,13 @@ const ZERO_FLAGS: RuntimeCapabilityFlags = {
   storePricesAvailable: false,
   livePriceComparisonReady: false,
 };
+const RUNTIME_SOURCE_CODE = /^[0-9]{7,14}$/;
 
 export function buildRuntimeScanResponse(
   input: RuntimeMatcherInput,
 ): RuntimeMatcherResult {
   const exactSourceIndex = buildExactSourceCodeIndex(input.catalogRows);
+  const sourceCodeExactMatchingEnabled = hasExactSourceCodeMatches(exactSourceIndex);
   const products: MatchedProduct[] = [];
   const unmatchedLines: RuntimeUnmatchedLine[] = [];
   const storePricesAvailable = input.catalogRows.some((row) => row.price !== null);
@@ -101,7 +107,9 @@ export function buildRuntimeScanResponse(
         rawName: line.rawName,
         itemCode: line.itemCode,
         lineTotal: line.lineTotal,
-        reason: "missing_code",
+        reason: hasProvidedSourceCode(line.itemCode)
+          ? "invalid_source_code"
+          : "missing_code",
       });
       continue;
     }
@@ -153,7 +161,7 @@ export function buildRuntimeScanResponse(
       })),
       capabilityFlags: {
         dbSeedRead: input.catalogRows.length > 0,
-        sourceCodeExactMatchingEnabled: true,
+        sourceCodeExactMatchingEnabled,
         activeAliasMatchingEnabled: false,
         fuzzyMatchingEnabled: false,
         ocrProviderConfigured: false,
@@ -166,7 +174,7 @@ export function buildRuntimeScanResponse(
     capabilityFlags: {
       ...ZERO_FLAGS,
       dbSeedRead: input.catalogRows.length > 0,
-      sourceCodeExactMatchingEnabled: true,
+      sourceCodeExactMatchingEnabled,
       storePricesAvailable,
       livePriceComparisonReady,
     },
@@ -175,6 +183,9 @@ export function buildRuntimeScanResponse(
       "fuzzy_matching_blocked_until_false_positive_evaluator",
       "ocr_provider_blocked_until_benchmark",
       "price_comparison_evaluator_gate_blocked",
+      ...(sourceCodeExactMatchingEnabled
+        ? []
+        : ["source_code_exact_matching_unavailable"]),
       ...(storePricesAvailable ? [] : ["store_prices_missing_price_comparison_blocked"]),
     ],
   };
@@ -212,6 +223,15 @@ function buildExactSourceCodeIndex(catalogRows: RuntimeCatalogRow[]) {
   }
 
   return grouped;
+}
+
+function hasExactSourceCodeMatches(
+  index: Map<string, CatalogGroup | "ambiguous">,
+): boolean {
+  for (const group of index.values()) {
+    if (group !== "ambiguous") return true;
+  }
+  return false;
 }
 
 function toMatchedProduct(
@@ -286,9 +306,16 @@ function buildSummary(products: MatchedProduct[], receiptLineCount: number) {
 }
 
 function normalizeSourceCode(value: string | null | undefined): string | null {
-  if (!value) return null;
-  const normalized = value.trim();
-  return normalized.length > 0 ? normalized : null;
+  const classified = classifySourceCode(value);
+  const normalized = classified.normalizedCode;
+  if (!normalized) return null;
+  if (!RUNTIME_SOURCE_CODE.test(normalized)) return null;
+  if (classified.barcodeKind === "invalid") return null;
+  return normalized;
+}
+
+function hasProvidedSourceCode(value: string | null | undefined): boolean {
+  return Boolean(value?.trim());
 }
 
 export function buildManualSeedDemoReceiptLines(): ReceiptLineInput[] {

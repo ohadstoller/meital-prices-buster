@@ -26,6 +26,29 @@ const baseRow: RuntimeCatalogRow = {
 };
 
 describe("buildRuntimeScanResponse", () => {
+  it("does not advertise exact source-code matching without a usable catalog code", () => {
+    const report = buildRuntimeScanResponse({
+      receiptLines: [
+        {
+          id: "line_1",
+          rawName: "חלב",
+          itemCode: "7290004131074",
+          lineTotal: 6.9,
+        },
+      ],
+      catalogRows: [],
+      receiptStore: { name: "demo", chain: "manual", city: "Ramat Gan" },
+      snapshotDate: "2026-06-10",
+    });
+
+    expect(report.scanResponse.products).toEqual([]);
+    expect(report.capabilityFlags).toMatchObject({
+      dbSeedRead: false,
+      sourceCodeExactMatchingEnabled: false,
+    });
+    expect(report.blockerCodes).toContain("source_code_exact_matching_unavailable");
+  });
+
   it("matches an exact seeded source code without activating aliases or fuzzy matching", () => {
     const report = buildRuntimeScanResponse({
       receiptLines: [
@@ -63,6 +86,69 @@ describe("buildRuntimeScanResponse", () => {
     expect(report.blockerCodes).toContain("store_prices_missing_price_comparison_blocked");
   });
 
+  it("accepts the same exact source code across stores when it resolves to one canonical product", () => {
+    const report = buildRuntimeScanResponse({
+      receiptLines: [
+        {
+          id: "line_1",
+          rawName: "חלב",
+          itemCode: "7290004131074",
+          lineTotal: 6.9,
+        },
+      ],
+      catalogRows: [
+        baseRow,
+        {
+          ...baseRow,
+          sourceProductId: "sp_2",
+          chainName: "rami_levy",
+          chainHebrewName: "רמי לוי",
+          storeName: "רמי לוי רמת החייל",
+          storeCity: "תל אביב",
+        },
+      ],
+      receiptStore: { name: "demo", chain: "manual", city: "Ramat Gan" },
+      snapshotDate: "2026-06-10",
+    });
+
+    expect(report.scanResponse.products).toHaveLength(1);
+    expect(report.scanResponse.products[0]).toMatchObject({
+      name: "חלב תנובה 3% 1 ליטר",
+      barcode: "7290004131074",
+      matchType: "barcode",
+    });
+    expect(report.unmatchedLines).toEqual([]);
+  });
+
+  it("keeps private seeded source codes as source-code matches rather than barcode matches", () => {
+    const report = buildRuntimeScanResponse({
+      receiptLines: [
+        {
+          id: "line_private",
+          rawName: "פרטי",
+          itemCode: "12345678",
+          lineTotal: 4.2,
+        },
+      ],
+      catalogRows: [
+        {
+          ...baseRow,
+          sourceProductId: "sp_private",
+          sourceItemCode: "12345678",
+          barcodeKind: "chain_private",
+        },
+      ],
+      receiptStore: { name: "demo", chain: "manual", city: "Ramat Gan" },
+      snapshotDate: "2026-06-10",
+    });
+
+    expect(report.scanResponse.products).toHaveLength(1);
+    expect(report.scanResponse.products[0]).toMatchObject({
+      barcode: null,
+      matchType: "source_code",
+    });
+  });
+
   it("fails closed when the same source code maps to multiple canonical products", () => {
     const report = buildRuntimeScanResponse({
       receiptLines: [
@@ -95,6 +181,48 @@ describe("buildRuntimeScanResponse", () => {
         lineTotal: 10,
         reason: "ambiguous_source_code",
       },
+    ]);
+  });
+
+  it("fails closed before lookup for unresolved placeholders and short receipt codes", () => {
+    const report = buildRuntimeScanResponse({
+      receiptLines: [
+        {
+          id: "line_pending",
+          rawName: "pending",
+          itemCode: "source_resolution_pending",
+          lineTotal: 10,
+        },
+        {
+          id: "line_short",
+          rawName: "short code",
+          itemCode: "22",
+          lineTotal: 4,
+        },
+        {
+          id: "line_missing",
+          rawName: "missing",
+          itemCode: null,
+          lineTotal: 2,
+        },
+      ],
+      catalogRows: [
+        baseRow,
+        {
+          ...baseRow,
+          sourceProductId: "sp_invalid",
+          sourceItemCode: "source_resolution_pending",
+        },
+      ],
+      receiptStore: { name: "demo", chain: "manual", city: "Ramat Gan" },
+      snapshotDate: "2026-06-10",
+    });
+
+    expect(report.scanResponse.products).toEqual([]);
+    expect(report.unmatchedLines.map((line) => line.reason)).toEqual([
+      "invalid_source_code",
+      "invalid_source_code",
+      "missing_code",
     ]);
   });
 

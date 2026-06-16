@@ -1,3 +1,5 @@
+import { readFileSync } from "node:fs";
+import path from "node:path";
 import { describe, expect, it } from "vitest";
 import type { ScanResponse } from "@/types/api";
 import { calculateScanSessionTotals } from "../mvp-catalog-repository";
@@ -51,5 +53,17 @@ describe("calculateScanSessionTotals", () => {
       unmatchedPaidTotal: 4.5,
       receiptPaidTotal: 14.5,
     });
+  });
+
+  it("keeps the manual seed catalog bridged through inactive seed aliases only", () => {
+    const source = readFileSync(
+      path.join(process.cwd(), "src/lib/server/mvp-catalog-repository.ts"),
+      "utf8",
+    );
+
+    expect(source).toContain("pa.active = false");
+    expect(source).toContain("inactive_candidate_only_until_evaluator_promotion");
+    expect(source).toContain("LEFT JOIN LATERAL");
+    expect(source).not.toContain("pa.active = true");
   });
 });
