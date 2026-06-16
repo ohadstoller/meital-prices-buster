@@ -47,6 +47,8 @@ The next strict backend lane should be a narrow source-expansion decision for OC
 2. Import source rows and store prices only after the candidate has accepted cross-store identity, supported barcode kind, and fail-closed evaluator coverage.
 3. Keep the package-mismatch candidate blocked unless a later human/source review resolves the identity conflict.
 
+Follow-up recorded: [`ocr-demo-upca-source-review-2026-06-17.json`](./ocr-demo-upca-source-review-2026-06-17.json) accepts `884912129512` for the next fixture-expansion plan only and blocks `7290119373048` due to product/quantity conflict. All DB write, alias, OCR evidence, runtime matching from OCR, and live-proof flags remain false.
+
 ## Gates
 
 - `may_expand_seed_fixture`: `false`
