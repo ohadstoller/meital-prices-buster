@@ -233,7 +233,7 @@ function buildExactSourceCodeIndex(catalogRows: RuntimeCatalogRow[]) {
       canonicalName: rows[0].canonicalName,
       barcode:
         classifySourceCode(sourceCode).isGlobalBarcode &&
-        rows.every((row) => row.barcodeKind === "global_ean13")
+        rows.every((row) => isGlobalCatalogBarcodeKind(row.barcodeKind))
           ? sourceCode
           : null,
       rows,
@@ -241,6 +241,10 @@ function buildExactSourceCodeIndex(catalogRows: RuntimeCatalogRow[]) {
   }
 
   return grouped;
+}
+
+function isGlobalCatalogBarcodeKind(value: string): boolean {
+  return value === "global_ean13" || value === "global_upca";
 }
 
 function hasExactSourceCodeMatches(

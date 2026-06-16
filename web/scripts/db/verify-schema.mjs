@@ -49,6 +49,11 @@ const REQUIRED_INDEXES = [
   "idx_analytics_events_created",
 ];
 
+const REQUIRED_MIGRATIONS = [
+  "001_phase1a_schema",
+  "002_add_global_upca_barcode_kind",
+];
+
 function databaseUrl() {
   const url = process.env.TEST_DATABASE_URL ?? process.env.DATABASE_URL;
   if (!url) {
@@ -161,12 +166,17 @@ async function verifyIndexes(client) {
 
 async function verifyLedger(client) {
   const result = await client.query(
-    "SELECT id, checksum, applied_at FROM schema_migrations WHERE id = $1",
-    ["001_phase1a_schema"],
+    "SELECT id, checksum, applied_at FROM schema_migrations WHERE id = ANY($1::text[])",
+    [REQUIRED_MIGRATIONS],
   );
-  assert(result.rowCount === 1, "schema_migrations must contain 001_phase1a_schema.");
-  assert(result.rows[0].checksum.length === 64, "schema_migrations checksum must be sha256 length.");
-  assert(result.rows[0].applied_at, "schema_migrations applied_at must be recorded.");
+  const rowsById = new Map(result.rows.map((row) => [row.id, row]));
+
+  for (const migrationId of REQUIRED_MIGRATIONS) {
+    const row = rowsById.get(migrationId);
+    assert(row, `schema_migrations must contain ${migrationId}.`);
+    assert(row.checksum.length === 64, `${migrationId} checksum must be sha256 length.`);
+    assert(row.applied_at, `${migrationId} applied_at must be recorded.`);
+  }
 }
 
 async function expectViolation(client, label, sql, params = [], allowedCodes = ["23505", "23514"]) {
@@ -225,6 +235,12 @@ async function verifyConstraints(client) {
         (chain_id, source_item_code, source_item_name, normalized_name, barcode_kind)
        VALUES ($1, 'same-code', 'חלב תנובה 3%', 'חלב תנובה 3%', 'global_ean13')`,
       [chainB],
+    );
+    await client.query(
+      `INSERT INTO source_products
+        (chain_id, source_item_code, source_item_name, normalized_name, barcode_kind)
+       VALUES ($1, '884912129512', 'דגני בוקר', 'דגני בוקר', 'global_upca')`,
+      [chainA],
     );
 
     await expectViolation(

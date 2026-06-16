@@ -27,6 +27,20 @@ function hasValidEan13Checksum(code: string): boolean {
   return Number(code[12]) === ean13CheckDigit(code.slice(0, 12));
 }
 
+function upcaCheckDigit(firstElevenDigits: string): number {
+  let sum = 0;
+  for (let i = 0; i < firstElevenDigits.length; i++) {
+    const digit = Number(firstElevenDigits[i]);
+    sum += digit * (i % 2 === 0 ? 3 : 1);
+  }
+  return (10 - (sum % 10)) % 10;
+}
+
+function hasValidUpcaChecksum(code: string): boolean {
+  if (!/^[0-9]{12}$/.test(code)) return false;
+  return Number(code[11]) === upcaCheckDigit(code.slice(0, 11));
+}
+
 export function classifySourceCode(
   input: string | null | undefined,
 ): ClassifiedSourceCode {
@@ -78,6 +92,15 @@ export function classifySourceCode(
         isWeighted: false,
         isGlobalBarcode: true,
         reason: "valid_ean13",
+      });
+    }
+
+    if (normalizedCode.length === 12 && hasValidUpcaChecksum(normalizedCode)) {
+      return result(originalInput, normalizedCode, {
+        barcodeKind: "global_upca",
+        isWeighted: false,
+        isGlobalBarcode: true,
+        reason: "valid_upca",
       });
     }
 

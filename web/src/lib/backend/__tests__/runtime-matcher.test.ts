@@ -149,6 +149,38 @@ describe("buildRuntimeScanResponse", () => {
     });
   });
 
+  it("treats accepted UPC-A catalog rows as global barcode matches", () => {
+    const report = buildRuntimeScanResponse({
+      receiptLines: [
+        {
+          id: "line_upca",
+          rawName: "דגני בוקר",
+          itemCode: "884912129512",
+          lineTotal: 21.9,
+        },
+      ],
+      catalogRows: [
+        {
+          ...baseRow,
+          sourceProductId: "sp_upca",
+          sourceItemCode: "884912129512",
+          barcodeKind: "global_upca",
+          canonicalProductId: "cp_upca",
+          canonicalName: "דגני בוקר 311 גרם",
+          normalizedCanonicalName: "דגני בוקר 311 גרם",
+        },
+      ],
+      receiptStore: { name: "demo", chain: "manual", city: "Ramat Gan" },
+      snapshotDate: "2026-06-10",
+    });
+
+    expect(report.scanResponse.products).toHaveLength(1);
+    expect(report.scanResponse.products[0]).toMatchObject({
+      barcode: "884912129512",
+      matchType: "barcode",
+    });
+  });
+
   it("fails closed when the same source code maps to multiple canonical products", () => {
     const report = buildRuntimeScanResponse({
       receiptLines: [

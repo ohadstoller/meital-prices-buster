@@ -24,6 +24,7 @@ describe("product identity type contract", () => {
   it("exports the architecture-aligned literal values", () => {
     expect(BARCODE_KINDS).toEqual([
       "global_ean13",
+      "global_upca",
       "chain_private",
       "weighted_internal",
       "invalid",
@@ -122,6 +123,16 @@ describe("classifySourceCode", () => {
     });
   });
 
+  it("classifies valid global UPC-A codes by checksum", () => {
+    expect(classifySourceCode("884912129512")).toMatchObject({
+      normalizedCode: "884912129512",
+      barcodeKind: "global_upca",
+      isGlobalBarcode: true,
+      isWeighted: false,
+      reason: "valid_upca",
+    });
+  });
+
   it("classifies invalid 13-digit barcode-like values as invalid", () => {
     expect(classifySourceCode("4006381333932")).toMatchObject({
       normalizedCode: "4006381333932",
@@ -184,7 +195,7 @@ describe("classifySourceCode", () => {
   });
 
   it("keeps non-13-digit numeric source codes chain-scoped", () => {
-    for (const code of ["7", "123456789012", "12345678901234"]) {
+    for (const code of ["7", "123456789013", "12345678901234"]) {
       expect(classifySourceCode(code)).toMatchObject({
         normalizedCode: code,
         barcodeKind: "chain_private",

@@ -39,12 +39,13 @@ The private inspection did not persist receipt paths, receipt filenames, raw OCR
 
 Do not expand the committed seed fixture, write source products, import prices, activate aliases, or change runtime matching from this slice.
 
+The UPC-A/source-code-kind capability decision has now moved in code and schema only: valid 12-digit UPC-A checksums are represented as `global_upca` by the classifier, accepted UPC-A catalog rows can be treated as global barcode matches by the exact-code runtime matcher, and Postgres migration `002_add_global_upca_barcode_kind` updates the `source_products.barcode_kind` check. This does not approve either OCR-demo candidate for source fixture expansion.
+
 The next strict backend lane should be a narrow source-expansion decision for OCR-demo candidates:
 
-1. Decide whether 12-digit UPC-A-style source codes are allowed in the MVP source-code contract, schema constraints, parser, and runtime matcher.
-2. If allowed, create an explicit source-review artifact for the cleaner both-store candidate using official PriceFull rows only.
-3. Import source rows and store prices only after the candidate has accepted cross-store identity, supported barcode kind, and fail-closed evaluator coverage.
-4. Keep the package-mismatch candidate blocked unless a later human/source review resolves the identity conflict.
+1. Create an explicit source-review artifact for the cleaner both-store UPC-A candidate using official PriceFull rows only.
+2. Import source rows and store prices only after the candidate has accepted cross-store identity, supported barcode kind, and fail-closed evaluator coverage.
+3. Keep the package-mismatch candidate blocked unless a later human/source review resolves the identity conflict.
 
 ## Gates
 

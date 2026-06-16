@@ -1,5 +1,6 @@
 export const BARCODE_KINDS = [
   "global_ean13",
+  "global_upca",
   "chain_private",
   "weighted_internal",
   "invalid",
@@ -103,6 +104,7 @@ export interface ProductMatchCandidateIdentity {
 export type SourceCodeClassificationReason =
   | "empty"
   | "valid_ean13"
+  | "valid_upca"
   | "internal_weighted_prefix"
   | "invalid_ean13_checksum"
   | "numeric_private_source_code"

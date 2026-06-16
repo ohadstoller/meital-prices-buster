@@ -7,6 +7,10 @@ const migrationSql = readFileSync(
   path.join(webRoot, "db/migrations/001_phase1a_schema.sql"),
   "utf8",
 );
+const upcaMigrationSql = readFileSync(
+  path.join(webRoot, "db/migrations/002_add_global_upca_barcode_kind.sql"),
+  "utf8",
+);
 const runnerScript = readFileSync(path.join(webRoot, "scripts/db/migrate.mjs"), "utf8");
 const verifierScript = readFileSync(path.join(webRoot, "scripts/db/verify-schema.mjs"), "utf8");
 
@@ -149,11 +153,38 @@ describe("Phase 1a database migration", () => {
 
     expect(verifierScript).toContain("verifyExtensions");
     expect(verifierScript).toContain("verifyConstraints");
+    expect(verifierScript).toContain("002_add_global_upca_barcode_kind");
+    expect(verifierScript).toContain("884912129512");
+    expect(verifierScript).toContain("global_upca");
     expect(verifierScript).toContain("gin_trgm_ops");
     expect(verifierScript).toContain("uniq_active_alias_source");
     expect(runnerScript).toContain("DATABASE_SSL_INSECURE");
     expect(verifierScript).toContain("DATABASE_SSL_INSECURE");
     expect(runnerScript).toContain("rejectUnauthorized: !insecure");
     expect(verifierScript).toContain("rejectUnauthorized: !insecure");
+  });
+
+  it("keeps the UPC-A barcode-kind migration conservative and additive", () => {
+    expect(upcaMigrationSql).toMatch(
+      /ALTER TABLE source_products\s+DROP CONSTRAINT IF EXISTS source_products_barcode_kind_check;/iu,
+    );
+    expect(upcaMigrationSql).toMatch(
+      /ALTER TABLE source_products\s+ADD CONSTRAINT source_products_barcode_kind_check/iu,
+    );
+
+    for (const barcodeKind of [
+      "global_ean13",
+      "global_upca",
+      "chain_private",
+      "weighted_internal",
+      "invalid",
+      "unknown",
+    ]) {
+      expect(upcaMigrationSql).toContain(`'${barcodeKind}'`);
+    }
+
+    expect(upcaMigrationSql).not.toMatch(/\bINSERT\b/iu);
+    expect(upcaMigrationSql).not.toMatch(/\bUPDATE\b/iu);
+    expect(upcaMigrationSql).not.toMatch(/\bDELETE\b/iu);
   });
 });
