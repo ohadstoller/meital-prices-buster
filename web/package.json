@@ -19,6 +19,7 @@
     "identity:gold-set:coverage-report": "tsx scripts/product-identity/gold-set-coverage-report.ts",
     "identity:gold-set:review-triage": "tsx scripts/product-identity/gold-set-review-triage-report.ts",
     "identity:source-of-truth:report": "tsx scripts/product-identity/source-of-truth-report.ts",
+    "smoke:live": "node scripts/smoke/live-railway-smoke.mjs",
     "start": "next start",
     "lint": "eslint",
     "test": "vitest run",
