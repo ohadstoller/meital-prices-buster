@@ -37,6 +37,7 @@ export interface RuntimeMatcherInput {
   catalogRows: RuntimeCatalogRow[];
   receiptStore: Store;
   snapshotDate: string;
+  enableLivePriceComparison?: boolean;
 }
 
 export interface RuntimeMatcherResult {
@@ -66,7 +67,8 @@ export interface RuntimeUnmatchedLine {
     | "missing_code"
     | "invalid_source_code"
     | "ambiguous_source_code"
-    | "no_seed_source_match";
+    | "no_seed_source_match"
+    | "matched_source_price_missing";
 }
 
 interface CatalogGroup {
@@ -96,7 +98,9 @@ export function buildRuntimeScanResponse(
   const products: MatchedProduct[] = [];
   const unmatchedLines: RuntimeUnmatchedLine[] = [];
   const storePricesAvailable = input.catalogRows.some((row) => row.price !== null);
-  const livePriceComparisonReady = false;
+  const priceComparisonRequested = input.enableLivePriceComparison === true;
+  const canUseLivePriceComparison =
+    priceComparisonRequested && sourceCodeExactMatchingEnabled && storePricesAvailable;
 
   for (const line of input.receiptLines) {
     const sourceCode = normalizeSourceCode(line.itemCode);
@@ -138,12 +142,24 @@ export function buildRuntimeScanResponse(
       continue;
     }
 
+    if (priceComparisonRequested && !hasPricedCatalogRow(group.rows)) {
+      unmatchedLines.push({
+        lineId: line.id,
+        rawName: line.rawName,
+        itemCode: line.itemCode,
+        lineTotal: line.lineTotal,
+        reason: "matched_source_price_missing",
+      });
+      continue;
+    }
+
     products.push(
-      toMatchedProduct(line, group, products.length, livePriceComparisonReady),
+      toMatchedProduct(line, group, products.length, canUseLivePriceComparison),
     );
   }
 
-  const summary = buildSummary(products, input.receiptLines.length);
+  const livePriceComparisonReady = canUseLivePriceComparison && products.length > 0;
+  const summary = buildSummary(products, unmatchedLines);
 
   return {
     scanResponse: {
@@ -182,7 +198,9 @@ export function buildRuntimeScanResponse(
       "active_alias_matching_blocked",
       "fuzzy_matching_blocked_until_false_positive_evaluator",
       "ocr_provider_blocked_until_benchmark",
-      "price_comparison_evaluator_gate_blocked",
+      ...(livePriceComparisonReady
+        ? ["live_price_comparison_first_subset_only_no_live_proof"]
+        : ["price_comparison_evaluator_gate_blocked"]),
       ...(sourceCodeExactMatchingEnabled
         ? []
         : ["source_code_exact_matching_unavailable"]),
@@ -234,6 +252,10 @@ function hasExactSourceCodeMatches(
   return false;
 }
 
+function hasPricedCatalogRow(rows: RuntimeCatalogRow[]) {
+  return rows.some((row) => row.price !== null);
+}
+
 function toMatchedProduct(
   line: ReceiptLineInput,
   group: CatalogGroup,
@@ -277,20 +299,31 @@ function chooseBestCatalogRow(
   })[0];
 }
 
-function buildSummary(products: MatchedProduct[], receiptLineCount: number) {
+function buildSummary(
+  products: MatchedProduct[],
+  unmatchedLines: RuntimeUnmatchedLine[],
+) {
   const paidTotal = roundMoney(products.reduce((sum, product) => sum + product.pricePaid, 0));
   const fairTotal = roundMoney(products.reduce((sum, product) => sum + product.priceFair, 0));
   const frayerTax = roundMoney(Math.max(0, paidTotal - fairTotal));
-  const frayerTaxPct = fairTotal > 0 ? roundMoney((frayerTax / fairTotal) * 100) : 0;
+  const frayerTaxPct = paidTotal > 0 ? roundMoney((frayerTax / paidTotal) * 100) : 0;
+  const unmatchedPaidTotal = roundMoney(
+    unmatchedLines.reduce((sum, line) => sum + line.lineTotal, 0),
+  );
+  const receiptPaidTotal = roundMoney(paidTotal + unmatchedPaidTotal);
 
   return {
     paidTotal,
+    receiptPaidTotal,
+    matchedPaidTotal: paidTotal,
+    unmatchedPaidTotal,
     fairTotal,
     frayerTax,
     frayerTaxPct,
     itemCount: products.length,
-    receiptLineCount,
-    unmatchedCount: Math.max(0, receiptLineCount - products.length),
+    matchedCount: products.length,
+    receiptLineCount: products.length + unmatchedLines.length,
+    unmatchedCount: unmatchedLines.length,
     outlierCount: products.filter((product) => product.diff > 0).length,
     topOutliers: [...products]
       .filter((product) => product.diff > 0)

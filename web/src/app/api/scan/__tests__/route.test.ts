@@ -39,10 +39,10 @@ const catalogRows: RuntimeCatalogRow[] = [
     chainHebrewName: "שופרסל",
     storeName: "אבן גבירול",
     storeCity: "תל אביב",
-    snapshotDate: null,
-    price: null,
+    snapshotDate: "2026-06-16",
+    price: 6.2,
     unitPrice: null,
-    priceUpdateDate: null,
+    priceUpdateDate: "2026-06-13",
   },
 ];
 
@@ -93,7 +93,8 @@ describe("POST /api/scan OCR intake", () => {
     expect(body.capabilityFlags).toMatchObject({
       ocrProviderConfigured: true,
       ocrProviderExecutionAllowed: false,
-      livePriceComparisonReady: false,
+      storePricesAvailable: true,
+      livePriceComparisonReady: true,
     });
     expect(extractTextWithGoogleVision).not.toHaveBeenCalled();
   });
@@ -116,6 +117,8 @@ describe("POST /api/scan OCR intake", () => {
       barcode: "7290004131074",
       matchType: "barcode",
       pricePaid: 7.35,
+      priceFair: 6.2,
+      diff: 1.15,
     });
     expect(body.intake).toMatchObject({
       mode: "google_vision_ocr_code_price_lines",
@@ -127,14 +130,14 @@ describe("POST /api/scan OCR intake", () => {
         "ocr_benchmark_not_passed",
         "ocr_parser_acceptance_not_passed",
         "ocr_output_exact_code_price_lines_only",
-        "price_comparison_evaluator_gate_blocked",
+        "live_price_comparison_first_subset_only_no_live_proof",
       ]),
     );
     expect(body.capabilityFlags).toMatchObject({
       ocrProviderConfigured: true,
       ocrProviderExecutionAllowed: true,
-      livePriceComparisonReady: false,
-      storePricesAvailable: false,
+      livePriceComparisonReady: true,
+      storePricesAvailable: true,
     });
   });
 });

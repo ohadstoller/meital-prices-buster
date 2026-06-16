@@ -23,7 +23,16 @@ async function main() {
   assert(typeof scan.body.sessionId === "string" && scan.body.sessionId.length > 0, "Scan must return a session id.");
   assert(Array.isArray(scan.body.products), "Scan must return products array.");
   assert(scan.body.capabilityFlags?.dbSeedRead === true, "Scan must read the DB seed.");
-  assert(scan.body.capabilityFlags?.livePriceComparisonReady === false, "Live price comparison must still be blocked for this MVP smoke.");
+  assert(
+    typeof scan.body.capabilityFlags?.livePriceComparisonReady === "boolean",
+    "Scan must report live price comparison readiness.",
+  );
+  if (options.expectLivePriceComparison) {
+    assert(
+      scan.body.capabilityFlags.livePriceComparisonReady === true,
+      "Live price comparison must be enabled for this smoke.",
+    );
+  }
 
   if (options.expectOcr) {
     assert(options.receiptPath, "--expect-ocr requires --receipt.");
@@ -92,6 +101,7 @@ function parseArgs(args) {
     baseUrl: null,
     receiptPath: null,
     expectOcr: false,
+    expectLivePriceComparison: false,
     browser: false,
   };
 
@@ -107,6 +117,8 @@ function parseArgs(args) {
       index += 1;
     } else if (arg === "--expect-ocr") {
       options.expectOcr = true;
+    } else if (arg === "--expect-live-price-comparison") {
+      options.expectLivePriceComparison = true;
     } else if (arg === "--browser") {
       options.browser = true;
     } else if (arg === "--help" || arg === "-h") {
@@ -129,7 +141,7 @@ function requireValue(args, index, flag) {
 }
 
 function printHelp() {
-  console.log(`Usage: pnpm smoke:live [--base-url URL] [--receipt PATH] [--expect-ocr] [--browser]
+  console.log(`Usage: pnpm smoke:live [--base-url URL] [--receipt PATH] [--expect-ocr] [--expect-live-price-comparison] [--browser]
 
 Runs a live Railway smoke:
   GET /api/health
@@ -140,6 +152,8 @@ Runs a live Railway smoke:
 
 By default the smoke uses the manual seed-demo scan path. Pass --receipt with
 --expect-ocr to verify the guarded Google Vision test-only image path. Pass
+--expect-live-price-comparison to require the exact-source first live subset
+price-comparison flag. Pass
 --browser to launch a headless browser and verify the upload entry point.`);
 }
 

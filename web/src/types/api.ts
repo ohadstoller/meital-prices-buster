@@ -60,13 +60,22 @@ export interface MatchedProduct {
 }
 
 export interface ScanSummary {
+  /** Compatibility alias for matchedPaidTotal. */
   paidTotal: number;
+  /** Full extracted receipt total, including unmatched lines. */
+  receiptPaidTotal?: number;
+  /** Sum of matched products only. */
+  matchedPaidTotal?: number;
+  /** Sum of extracted lines left unmatched. */
+  unmatchedPaidTotal?: number;
   fairTotal: number;
   frayerTax: number;
-  /** % over fair price. */
+  /** Frayer tax as % of matchedPaidTotal/paidTotal. */
   frayerTaxPct: number;
   /** Products on the receipt that were extracted. */
   itemCount: number;
+  /** Optional count of products included in matched-only financial math. */
+  matchedCount?: number;
   /** Optional total receipt lines considered before fail-closed matching filters. */
   receiptLineCount?: number;
   /** Optional count of extracted lines intentionally left unmatched. */

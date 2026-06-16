@@ -260,6 +260,98 @@ describe("buildRuntimeScanResponse", () => {
     expect(report.blockerCodes).toContain("price_comparison_evaluator_gate_blocked");
   });
 
+  it("uses the cheapest verified store price when live price comparison is enabled", () => {
+    const report = buildRuntimeScanResponse({
+      receiptLines: [
+        {
+          id: "line_1",
+          rawName: "חלב",
+          itemCode: "7290004131074",
+          lineTotal: 7.5,
+        },
+      ],
+      catalogRows: [
+        { ...baseRow, price: 6.2, storeName: "שופרסל" },
+        {
+          ...baseRow,
+          sourceProductId: "sp_2",
+          chainName: "rami_levy",
+          chainHebrewName: "רמי לוי",
+          price: 5.9,
+          storeName: "רמי לוי",
+        },
+      ],
+      enableLivePriceComparison: true,
+      receiptStore: { name: "demo", chain: "manual", city: "Ramat Gan" },
+      snapshotDate: "2026-06-10",
+    });
+
+    expect(report.scanResponse.products[0]).toMatchObject({
+      pricePaid: 7.5,
+      priceFair: 5.9,
+      diff: 1.6,
+      cheapestChain: "רמי לוי",
+      cheapestStore: "רמי לוי",
+    });
+    expect(report.scanResponse.summary).toMatchObject({
+      paidTotal: 7.5,
+      receiptPaidTotal: 7.5,
+      matchedPaidTotal: 7.5,
+      unmatchedPaidTotal: 0,
+      fairTotal: 5.9,
+      frayerTax: 1.6,
+      frayerTaxPct: 21.33,
+      matchedCount: 1,
+      unmatchedCount: 0,
+      outlierCount: 1,
+    });
+    expect(report.capabilityFlags.storePricesAvailable).toBe(true);
+    expect(report.capabilityFlags.livePriceComparisonReady).toBe(true);
+    expect(report.blockerCodes).toContain(
+      "live_price_comparison_first_subset_only_no_live_proof",
+    );
+    expect(report.blockerCodes).not.toContain("price_comparison_evaluator_gate_blocked");
+  });
+
+  it("leaves exact source matches unmatched when live comparison is enabled but price is missing", () => {
+    const report = buildRuntimeScanResponse({
+      receiptLines: [
+        {
+          id: "line_1",
+          rawName: "חלב",
+          itemCode: "7290004131074",
+          lineTotal: 7.5,
+        },
+      ],
+      catalogRows: [baseRow],
+      enableLivePriceComparison: true,
+      receiptStore: { name: "demo", chain: "manual", city: "Ramat Gan" },
+      snapshotDate: "2026-06-10",
+    });
+
+    expect(report.scanResponse.products).toEqual([]);
+    expect(report.unmatchedLines).toEqual([
+      {
+        lineId: "line_1",
+        rawName: "חלב",
+        itemCode: "7290004131074",
+        lineTotal: 7.5,
+        reason: "matched_source_price_missing",
+      },
+    ]);
+    expect(report.scanResponse.summary).toMatchObject({
+      paidTotal: 0,
+      receiptPaidTotal: 7.5,
+      matchedPaidTotal: 0,
+      unmatchedPaidTotal: 7.5,
+      fairTotal: 0,
+      frayerTax: 0,
+      matchedCount: 0,
+      unmatchedCount: 1,
+    });
+    expect(report.capabilityFlags.livePriceComparisonReady).toBe(false);
+  });
+
   it("keeps the seed-demo receipt small and source-code driven", () => {
     expect(buildManualSeedDemoReceiptLines()).toEqual(
       expect.arrayContaining([

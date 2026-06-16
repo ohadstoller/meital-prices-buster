@@ -20,6 +20,7 @@ Optional modes:
 ```bash
 pnpm --dir web smoke:live -- --browser
 pnpm --dir web smoke:live -- --receipt ../receipts/receipt-sample-20260610-01-shufersal-highlighted.jpg --expect-ocr
+pnpm --dir web smoke:live -- --expect-live-price-comparison
 ```
 
 ## Current Live Results
@@ -31,7 +32,7 @@ Manual seed-demo smoke:
 - scan: `200`, 5 products, 0 unmatched
 - chat-step: `200`, 2 products on page 0, 3 total pages
 - share: `200`, `image/png`, valid PNG signature
-- live price comparison: blocked
+- live price comparison: explicitly asserted only when `--expect-live-price-comparison` is passed
 
 Browser smoke:
 
@@ -51,4 +52,4 @@ Test-only OCR smoke:
 
 ## Safety
 
-The smoke script intentionally asserts that `livePriceComparisonReady=false` for the current MVP state. It must be updated deliberately if a later store-price/evaluator slice promotes live price comparison.
+The smoke script no longer hardcodes the old blocked price-comparison state. Use `--expect-live-price-comparison` after deploying the runtime first-subset price-comparison slice. OCR assertions remain explicit through `--expect-ocr`, and OCR output remains test-only until the OCR benchmark/parser gates pass.

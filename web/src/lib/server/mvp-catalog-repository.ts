@@ -197,8 +197,12 @@ export async function loadScanSession(sessionId: string): Promise<ScanResponse |
     parseNullableNumber(row.matched_paid_total) ??
     parseNullableNumber(row.receipt_paid_total) ??
     0;
+  const unmatchedPaidTotal = roundMoney(
+    Math.max(0, (parseNullableNumber(row.receipt_paid_total) ?? paidTotal) - paidTotal),
+  );
   const fairTotal = parseNullableNumber(row.fair_total) ?? paidTotal;
   const frayerTax = parseNullableNumber(row.frayer_tax) ?? 0;
+  const unmatchedProducts = unmatchedSummary.unmatchedProducts ?? [];
 
   return {
     sessionId: row.id,
@@ -210,13 +214,16 @@ export async function loadScanSession(sessionId: string): Promise<ScanResponse |
     },
     summary: {
       paidTotal,
+      receiptPaidTotal: roundMoney(paidTotal + unmatchedPaidTotal),
+      matchedPaidTotal: paidTotal,
+      unmatchedPaidTotal,
       fairTotal,
       frayerTax,
-      frayerTaxPct: fairTotal > 0 ? roundMoney((frayerTax / fairTotal) * 100) : 0,
+      frayerTaxPct: paidTotal > 0 ? roundMoney((frayerTax / paidTotal) * 100) : 0,
       itemCount: products.length,
-      receiptLineCount:
-        products.length + (unmatchedSummary.unmatchedProducts?.length ?? 0),
-      unmatchedCount: unmatchedSummary.unmatchedProducts?.length ?? 0,
+      matchedCount: products.length,
+      receiptLineCount: products.length + unmatchedProducts.length,
+      unmatchedCount: unmatchedProducts.length,
       outlierCount: products.filter((product) => product.diff > 0).length,
       topOutliers: products
         .filter((product) => product.diff > 0)
@@ -230,7 +237,7 @@ export async function loadScanSession(sessionId: string): Promise<ScanResponse |
       annualProjection: roundMoney(frayerTax * 52),
     },
     products,
-    unmatchedProducts: unmatchedSummary.unmatchedProducts ?? [],
+    unmatchedProducts,
     intake: unmatchedSummary.intake ?? undefined,
     capabilityFlags: unmatchedSummary.capabilityFlags ?? undefined,
   };

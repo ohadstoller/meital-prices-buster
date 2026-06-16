@@ -38,6 +38,7 @@ export async function POST(request: Request) {
     const result = buildRuntimeScanResponse({
       receiptLines: intake.receiptLines,
       catalogRows,
+      enableLivePriceComparison: true,
       receiptStore: parsedRequest.receiptStore,
       snapshotDate,
     });

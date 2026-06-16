@@ -90,7 +90,7 @@ test.describe("real backend receipt smoke", () => {
       timeout: 30_000,
     });
     await expect(page.getByText("5 מוצרים")).toBeVisible();
-    await expect(page.getByText("₪0.00")).toBeVisible();
+    await expect(page.getByText(/₪\d/u).first()).toBeVisible();
 
     const revealButton = page.getByRole("button", { name: "גלי לי הכל" });
     await expect(revealButton).toBeEnabled({ timeout: 30_000 });
