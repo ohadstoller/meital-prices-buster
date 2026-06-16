@@ -46,6 +46,8 @@ It does not activate aliases, enable fuzzy matching, accept OCR benchmark proof,
 - `pnpm --dir web lint` -> passed with the existing `web/public/mockServiceWorker.js` unused-disable warning
 - `pnpm --dir web build` -> passed
 - `git diff --check` -> passed
+- Railway deployment `d79dd70a-ee42-4f8c-b24e-32a68fe61cea` -> `SUCCESS`
+- `pnpm --dir web smoke:live -- --expect-live-price-comparison --browser` -> passed against `https://web-production-f564a.up.railway.app`; evidence in [`live-railway-smoke-2026-06-17-335ddb6.md`](./live-railway-smoke-2026-06-17-335ddb6.md)
 
 ## Decision
 

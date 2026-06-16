@@ -25,14 +25,14 @@ pnpm --dir web smoke:live -- --expect-live-price-comparison
 
 ## Current Live Results
 
-Manual seed-demo smoke:
+Manual seed-demo smoke after deployment `d79dd70a-ee42-4f8c-b24e-32a68fe61cea`:
 
 - health: `200`
-- DB seed counts: 2 chains, 2 stores, 9 canonical products, 18 source products, 9 inactive aliases, 0 store prices
+- DB seed counts: 2 chains, 2 stores, 9 canonical products, 18 source products, 9 inactive aliases, 16 store prices
 - scan: `200`, 5 products, 0 unmatched
 - chat-step: `200`, 2 products on page 0, 3 total pages
 - share: `200`, `image/png`, valid PNG signature
-- live price comparison: explicitly asserted only when `--expect-live-price-comparison` is passed
+- live price comparison: `livePriceComparisonReady=true` when `--expect-live-price-comparison` is passed
 
 Browser smoke:
 
