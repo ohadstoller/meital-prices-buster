@@ -1,21 +1,50 @@
-/**
- * POST /api/share — STUB.
- *
- * Real implementation (week 2) renders a 1080x1350 PNG via Satori using the
- * scan session's data and bundled Heebo .woff2 fonts. This stub returns a
- * 1x1 transparent PNG so the share screen flow can be exercised end-to-end.
- */
+import { loadScanSession } from "@/lib/server/mvp-catalog-repository";
+import { renderSharePng } from "@/lib/server/share-png";
+import type { ApiError, ShareRequest } from "@/types/api";
 
-const PLACEHOLDER_PNG_BASE64 =
-  "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==";
+export const runtime = "nodejs";
 
-export async function POST() {
-  const binary = Buffer.from(PLACEHOLDER_PNG_BASE64, "base64");
-  return new Response(new Uint8Array(binary), {
+export async function POST(request: Request) {
+  try {
+    const body = (await request.json()) as Partial<ShareRequest>;
+    const sessionId = typeof body.sessionId === "string" ? body.sessionId.trim() : "";
+    if (!sessionId) return sessionLost();
+
+    const session = await loadScanSession(sessionId);
+    if (!session) return sessionLost();
+
+    return pngResponse(renderSharePng(session));
+  } catch {
+    const body: ApiError = {
+      error: {
+        code: "PNG_RENDER",
+        message: "לא הצלחתי ליצור את תמונת השיתוף.",
+      },
+    };
+    return Response.json(body, { status: 503 });
+  }
+}
+
+function sessionLost() {
+  const body: ApiError = {
+    error: {
+      code: "SESSION_LOST",
+      message: "הסריקה כבר לא זמינה. נסי להעלות שוב את הקבלה.",
+    },
+  };
+  return Response.json(body, { status: 404 });
+}
+
+function pngResponse(bytes: Uint8Array) {
+  const body = new ArrayBuffer(bytes.byteLength);
+  new Uint8Array(body).set(bytes);
+
+  return new Response(body, {
     status: 200,
     headers: {
       "Content-Type": "image/png",
       "Content-Disposition": "inline; filename=meital-frayer-tax.png",
+      "Cache-Control": "no-store",
     },
   });
 }
