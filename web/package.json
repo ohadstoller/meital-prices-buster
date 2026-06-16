@@ -15,6 +15,7 @@
     "db:evaluate:mvp-source-of-truth": "tsx scripts/db/evaluate-mvp-source-of-truth.ts",
     "db:status": "node scripts/db/migrate.mjs status",
     "db:verify": "node scripts/db/verify-schema.mjs",
+    "ocr:live-corpus-smoke": "node scripts/ocr/live-ocr-corpus-smoke.mjs",
     "backend:receipt-input-contract-report": "tsx scripts/backend-readiness/receipt-input-contract-report.ts",
     "backend:static-mvp-readiness-report": "tsx scripts/backend-readiness/static-mvp-readiness-report.ts",
     "identity:gold-set:coverage-report": "tsx scripts/product-identity/gold-set-coverage-report.ts",

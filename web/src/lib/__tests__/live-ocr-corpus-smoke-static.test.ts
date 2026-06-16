@@ -1,0 +1,365 @@
+import { execFile } from "node:child_process";
+import { createServer, type IncomingMessage, type ServerResponse } from "node:http";
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import path from "node:path";
+import { promisify } from "node:util";
+import { afterEach, describe, expect, it } from "vitest";
+
+const execFileAsync = promisify(execFile);
+const repoRoot = path.join(process.cwd(), "..");
+const scriptPath = path.join(repoRoot, "web/scripts/ocr/live-ocr-corpus-smoke.mjs");
+const tempRoots: string[] = [];
+
+interface SmokeReport {
+  artifact: "live_ocr_corpus_smoke";
+  status:
+    | "test_only_not_evidence"
+    | "blocked_expected_ocr_no_images"
+    | "blocked_expected_ocr_not_attempted";
+  output_sanitized: true;
+  provider_text_persisted: false;
+  receipt_paths_persisted: false;
+  receipt_filenames_persisted: false;
+  images_uploaded: number;
+  aggregate: {
+    ocr_attempted_count: number;
+    matched_product_count: number;
+    unmatched_product_count: number;
+    scans_with_matched_products: number;
+    scans_with_live_price_comparison: number;
+    intake_mode_counts: Record<string, number>;
+  };
+  scans: Array<{
+    ordinal: number;
+    mode: string | null;
+    ocrAttempted: boolean;
+    products: number;
+    unmatched: number;
+  }>;
+  evidence_boundaries: Record<string, false>;
+  failure_summary: {
+    expected_ocr_no_images: boolean;
+    expected_ocr_not_attempted: number;
+  };
+}
+
+afterEach(() => {
+  for (const tempRoot of tempRoots.splice(0)) {
+    rmSync(tempRoot, { recursive: true, force: true });
+  }
+});
+
+describe("live OCR corpus smoke harness", () => {
+  it("uploads images with the receiptImage field and emits sanitized aggregate JSON", async () => {
+    const receiptCorpus = createReceiptCorpus([
+      ["first-visible-name.jpg", "first-image"],
+      ["second-visible-name.jpeg", "second-image"],
+    ]);
+    const api = await startFakeApi({
+      scanResponseForOrdinal: (ordinal) => ({
+        sessionId: `scan_${ordinal}`,
+        products: ordinal === 1 ? [{ id: "matched" }] : [],
+        unmatchedProducts: ordinal === 2 ? [{ id: "unmatched" }] : [],
+        intake: {
+          mode: "google_vision_ocr_code_price_lines",
+          ocrAttempted: true,
+          evidenceStatus: "ocr_output_test_only_not_benchmark_accepted",
+        },
+        capabilityFlags: {
+          storePricesAvailable: true,
+          livePriceComparisonReady: ordinal === 1,
+        },
+      }),
+    });
+
+    try {
+      const { stdout } = await execFileAsync(
+        "node",
+        [
+          scriptPath,
+          "--base-url",
+          api.baseUrl,
+          "--receipts-dir",
+          receiptCorpus.receiptsDir,
+          "--expect-ocr",
+        ],
+        {
+          cwd: repoRoot,
+          encoding: "utf8",
+          timeout: 10_000,
+        },
+      );
+      const report = JSON.parse(stdout) as SmokeReport;
+
+      expect(report).toMatchObject({
+        artifact: "live_ocr_corpus_smoke",
+        status: "test_only_not_evidence",
+        output_sanitized: true,
+        provider_text_persisted: false,
+        receipt_paths_persisted: false,
+        receipt_filenames_persisted: false,
+        images_uploaded: 2,
+      });
+      expect(report.aggregate).toMatchObject({
+        ocr_attempted_count: 2,
+        matched_product_count: 1,
+        unmatched_product_count: 1,
+        scans_with_matched_products: 1,
+        scans_with_live_price_comparison: 1,
+        intake_mode_counts: {
+          google_vision_ocr_code_price_lines: 2,
+        },
+      });
+      expect(report.scans).toEqual([
+        expect.objectContaining({
+          ordinal: 1,
+          mode: "google_vision_ocr_code_price_lines",
+          ocrAttempted: true,
+          products: 1,
+          unmatched: 0,
+        }),
+        expect.objectContaining({
+          ordinal: 2,
+          mode: "google_vision_ocr_code_price_lines",
+          ocrAttempted: true,
+          products: 0,
+          unmatched: 1,
+        }),
+      ]);
+      expect(Object.values(report.evidence_boundaries)).toEqual([
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+      ]);
+      expect(stdout).not.toContain(receiptCorpus.receiptsDir);
+      expect(stdout).not.toContain("first-visible-name");
+      expect(stdout).not.toContain("second-visible-name");
+      expect(stdout).not.toContain("ocr_text");
+      expect(stdout).not.toContain("raw_text");
+
+      expect(api.scanRequestBodies).toHaveLength(2);
+      for (const body of api.scanRequestBodies) {
+        expect(body).toContain('name="receiptImage"');
+        expect(body).not.toContain('name="receipt"');
+        expect(body).not.toContain("first-visible-name");
+        expect(body).not.toContain("second-visible-name");
+      }
+      expect(api.scanRequestBodies[0]).toContain('filename="receipt-001.jpg"');
+      expect(api.scanRequestBodies[1]).toContain('filename="receipt-002.jpeg"');
+    } finally {
+      await api.close();
+    }
+  });
+
+  it("fails closed when OCR was expected but the endpoint returns fallback mode", async () => {
+    const receiptCorpus = createReceiptCorpus([["manual-fallback.jpg", "image"]]);
+    const api = await startFakeApi({
+      scanResponseForOrdinal: () => ({
+        sessionId: "scan_manual",
+        products: [],
+        unmatchedProducts: [],
+        intake: {
+          mode: "manual_seed_demo_without_ocr",
+          ocrAttempted: false,
+          evidenceStatus: "demo_only_not_ocr_or_live_proof",
+        },
+        capabilityFlags: {
+          storePricesAvailable: true,
+          livePriceComparisonReady: true,
+        },
+      }),
+    });
+
+    try {
+      await expect(
+        execFileAsync(
+          "node",
+          [
+            scriptPath,
+            "--base-url",
+            api.baseUrl,
+            "--receipts-dir",
+            receiptCorpus.receiptsDir,
+            "--expect-ocr",
+          ],
+          {
+            cwd: repoRoot,
+            encoding: "utf8",
+            timeout: 10_000,
+          },
+        ),
+      ).rejects.toMatchObject({
+        code: 1,
+        stdout: expect.stringContaining('"status": "blocked_expected_ocr_not_attempted"'),
+      });
+    } finally {
+      await api.close();
+    }
+  });
+
+  it("fails closed when OCR was expected but the corpus is empty", async () => {
+    const receiptCorpus = createReceiptCorpus([]);
+    const api = await startFakeApi({
+      scanResponseForOrdinal: () => {
+        throw new Error("No scans should be attempted for an empty corpus.");
+      },
+    });
+
+    try {
+      await expect(
+        execFileAsync(
+          "node",
+          [
+            scriptPath,
+            "--base-url",
+            api.baseUrl,
+            "--receipts-dir",
+            receiptCorpus.receiptsDir,
+            "--expect-ocr",
+          ],
+          {
+            cwd: repoRoot,
+            encoding: "utf8",
+            timeout: 10_000,
+          },
+        ),
+      ).rejects.toMatchObject({
+        code: 1,
+        stdout: expect.stringContaining('"status": "blocked_expected_ocr_no_images"'),
+      });
+      expect(api.scanRequestBodies).toEqual([]);
+    } finally {
+      await api.close();
+    }
+  });
+
+  it("treats NO_PRODUCTS as OCR attempted with no accepted lines", async () => {
+    const receiptCorpus = createReceiptCorpus([["no-products.jpg", "image"]]);
+    const api = await startFakeApi({
+      scanStatusForOrdinal: () => 422,
+      scanResponseForOrdinal: () => ({
+        error: {
+          code: "NO_PRODUCTS",
+          message: "OCR did not produce any conservative lines.",
+        },
+      }),
+    });
+
+    try {
+      const { stdout } = await execFileAsync(
+        "node",
+        [
+          scriptPath,
+          "--base-url",
+          api.baseUrl,
+          "--receipts-dir",
+          receiptCorpus.receiptsDir,
+          "--expect-ocr",
+        ],
+        {
+          cwd: repoRoot,
+          encoding: "utf8",
+          timeout: 10_000,
+        },
+      );
+      const report = JSON.parse(stdout) as SmokeReport;
+
+      expect(report.status).toBe("test_only_not_evidence");
+      expect(report.aggregate.ocr_attempted_count).toBe(1);
+      expect(report.aggregate.intake_mode_counts).toEqual({
+        google_vision_ocr_no_accepted_lines: 1,
+      });
+      expect(report.scans[0]).toMatchObject({
+        status: 422,
+        ocrAttempted: true,
+        mode: "google_vision_ocr_no_accepted_lines",
+      });
+    } finally {
+      await api.close();
+    }
+  });
+});
+
+function createReceiptCorpus(files: Array<[string, string]>) {
+  const tempRoot = mkdtempSync(path.join(tmpdir(), "meital-live-ocr-corpus-"));
+  const receiptsDir = path.join(tempRoot, "receipts");
+  mkdirSync(receiptsDir);
+  tempRoots.push(tempRoot);
+
+  for (const [name, contents] of files) {
+    writeFileSync(path.join(receiptsDir, name), contents);
+  }
+
+  return { receiptsDir };
+}
+
+async function startFakeApi({
+  scanResponseForOrdinal,
+  scanStatusForOrdinal,
+}: {
+  scanResponseForOrdinal: (ordinal: number) => Record<string, unknown>;
+  scanStatusForOrdinal?: (ordinal: number) => number;
+}) {
+  const scanRequestBodies: string[] = [];
+  const server = createServer(async (request, response) => {
+    if (request.method === "GET" && request.url === "/api/health") {
+      return writeJson(response, {
+        database: {
+          configured: true,
+          reachable: true,
+          schemaReady: true,
+          seedCounts: {
+            chains: 2,
+            stores: 2,
+            canonicalProducts: 9,
+            sourceProducts: 18,
+            inactiveProductAliases: 9,
+            storePrices: 16,
+          },
+        },
+      });
+    }
+
+    if (request.method === "POST" && request.url === "/api/scan") {
+      const body = await readRequestBody(request);
+      scanRequestBodies.push(body);
+      const ordinal = scanRequestBodies.length;
+      response.statusCode = scanStatusForOrdinal?.(ordinal) ?? 200;
+      return writeJson(response, scanResponseForOrdinal(ordinal));
+    }
+
+    response.statusCode = 404;
+    response.end();
+  });
+
+  await new Promise<void>((resolve) => server.listen(0, "127.0.0.1", resolve));
+  const address = server.address();
+  if (!address || typeof address === "string") {
+    throw new Error("Fake API did not bind to a TCP port.");
+  }
+
+  return {
+    baseUrl: `http://127.0.0.1:${address.port}`,
+    scanRequestBodies,
+    close: () => new Promise<void>((resolve) => server.close(() => resolve())),
+  };
+}
+
+function writeJson(response: ServerResponse, body: Record<string, unknown>) {
+  response.setHeader("content-type", "application/json");
+  response.end(JSON.stringify(body));
+}
+
+function readRequestBody(request: IncomingMessage) {
+  return new Promise<string>((resolve, reject) => {
+    const chunks: Buffer[] = [];
+    request.on("data", (chunk) => chunks.push(Buffer.from(chunk)));
+    request.on("error", reject);
+    request.on("end", () => resolve(Buffer.concat(chunks).toString("utf8")));
+  });
+}
