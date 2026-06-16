@@ -58,24 +58,24 @@
       "items": {
         "$ref": "#/$defs/canonicalProduct"
       },
-      "minItems": 9,
-      "maxItems": 9
+      "minItems": 10,
+      "maxItems": 10
     },
     "source_product_rows": {
       "type": "array",
       "items": {
         "$ref": "#/$defs/sourceProductRow"
       },
-      "minItems": 18,
-      "maxItems": 18
+      "minItems": 20,
+      "maxItems": 20
     },
     "barcode_alias_candidates": {
       "type": "array",
       "items": {
         "$ref": "#/$defs/barcodeAliasCandidate"
       },
-      "minItems": 9,
-      "maxItems": 9
+      "minItems": 10,
+      "maxItems": 10
     },
     "blocked_seed_candidates_summary": {
       "$ref": "#/$defs/blockedSeedCandidatesSummary"
@@ -123,7 +123,8 @@
         "cp_large_eggs_12",
         "cp_osem_spaghetti_500g",
         "cp_hashachar_spread_500g",
-        "cp_osem_bamba_80g"
+        "cp_osem_bamba_80g",
+        "cp_cocoa_pebbles_cereal_311g"
       ]
     },
     "storeRef": {
@@ -191,7 +192,7 @@
               "const": "accepted"
             },
             "required_barcode_kind": {
-              "const": "global_ean13"
+              "const": "global_catalog_barcode"
             },
             "require_identical_source_item_code_across_stores": {
               "const": true
@@ -249,7 +250,7 @@
       ],
       "properties": {
         "inclusion": {
-          "const": "resolved_both_store_accepted_global_ean13_only"
+          "const": "resolved_both_store_accepted_global_catalog_barcode_only"
         },
         "excluded_coverage_statuses": {
           "type": "array",
@@ -340,7 +341,7 @@
         },
         "shared_global_barcode": {
           "type": "string",
-          "pattern": "^[0-9]{13}$"
+          "pattern": "^[0-9]{12,13}$"
         },
         "source_row_refs": {
           "type": "array",
@@ -399,10 +400,13 @@
         },
         "source_item_code": {
           "type": "string",
-          "pattern": "^[0-9]{13}$"
+          "pattern": "^[0-9]{12,13}$"
         },
         "barcode_kind": {
-          "const": "global_ean13"
+          "enum": [
+            "global_ean13",
+            "global_upca"
+          ]
         },
         "source_item_name": {
           "type": "string",
@@ -457,7 +461,47 @@
         "row_readiness": {
           "const": "fixture_only_not_import_ready"
         }
-      }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "barcode_kind": {
+                "const": "global_ean13"
+              }
+            },
+            "required": [
+              "barcode_kind"
+            ]
+          },
+          "then": {
+            "properties": {
+              "source_item_code": {
+                "pattern": "^[0-9]{13}$"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "barcode_kind": {
+                "const": "global_upca"
+              }
+            },
+            "required": [
+              "barcode_kind"
+            ]
+          },
+          "then": {
+            "properties": {
+              "source_item_code": {
+                "pattern": "^[0-9]{12}$"
+              }
+            }
+          }
+        }
+      ]
     },
     "barcodeAliasCandidate": {
       "type": "object",
@@ -484,10 +528,13 @@
         },
         "normalized_alias": {
           "type": "string",
-          "pattern": "^[0-9]{13}$"
+          "pattern": "^[0-9]{12,13}$"
         },
         "barcode_kind": {
-          "const": "global_ean13"
+          "enum": [
+            "global_ean13",
+            "global_upca"
+          ]
         },
         "supporting_store_refs": {
           "type": "array",
@@ -527,7 +574,47 @@
           "minItems": 5,
           "maxItems": 5
         }
-      }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "barcode_kind": {
+                "const": "global_ean13"
+              }
+            },
+            "required": [
+              "barcode_kind"
+            ]
+          },
+          "then": {
+            "properties": {
+              "normalized_alias": {
+                "pattern": "^[0-9]{13}$"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "barcode_kind": {
+                "const": "global_upca"
+              }
+            },
+            "required": [
+              "barcode_kind"
+            ]
+          },
+          "then": {
+            "properties": {
+              "normalized_alias": {
+                "pattern": "^[0-9]{12}$"
+              }
+            }
+          }
+        }
+      ]
     },
     "blockedSeedCandidatesSummary": {
       "type": "object",
@@ -541,10 +628,10 @@
       ],
       "properties": {
         "reviewed_canonical_product_count": {
-          "const": 24
+          "const": 25
         },
         "seed_fixture_product_count": {
-          "const": 9
+          "const": 10
         },
         "excluded_product_count": {
           "const": 15
@@ -597,16 +684,16 @@
       ],
       "properties": {
         "canonical_product_count": {
-          "const": 9
+          "const": 10
         },
         "source_product_row_count": {
-          "const": 18
+          "const": 20
         },
         "barcode_alias_candidate_count": {
-          "const": 9
+          "const": 10
         },
         "resolved_source_coverage_count": {
-          "const": 9
+          "const": 10
         },
         "partial_source_coverage_excluded_count": {
           "const": 5

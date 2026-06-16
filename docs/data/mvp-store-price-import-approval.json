@@ -15,8 +15,8 @@
   },
   "source_fixture_contract": {
     "fixture_status": "draft_seed_fixture_not_import_ready",
-    "fixture_sha256": "8b2d5da769635fc6bea2b46a0b0e2b86bbf316af61c5ce5d1dabde8e6487e9cb",
-    "fixture_role": "selected_18_source_products_with_16_rows_authorized_for_first_live_price_lookup",
+    "fixture_sha256": "4c9d4935c5cf402b02f725a1c9286362eaa1b8db6774603cf7777cea0bcfb5b6",
+    "fixture_role": "selected_20_source_products_with_18_rows_authorized_for_first_live_price_lookup_after_upca_extension",
     "approval_authorizes_transform": true,
     "allowed_transform": "included_selected_source_products_to_phase1a_store_price_rows_only"
   },
@@ -43,9 +43,9 @@
   "row_counts": {
     "chains": 2,
     "stores": 2,
-    "canonical_products": 9,
-    "source_products": 18,
-    "store_prices": 16,
+    "canonical_products": 10,
+    "source_products": 20,
+    "store_prices": 18,
     "import_snapshots": 1
   },
   "store_price_scope": {
@@ -59,14 +59,15 @@
       "cp_large_eggs_12",
       "cp_osem_spaghetti_500g",
       "cp_hashachar_spread_500g",
-      "cp_osem_bamba_80g"
+      "cp_osem_bamba_80g",
+      "cp_cocoa_pebbles_cereal_311g"
     ],
     "excluded_canonical_keys": [
       "cp_tnuva_white_cheese_5pct_250g"
     ],
     "excluded_source_product_rows": 2,
-    "target_store_price_rows": 16,
-    "exclusion_reason": "current_rami_levy_store_055_pricefull_missing_selected_item_code_7290000047621",
+    "target_store_price_rows": 18,
+    "exclusion_reason": "current_rami_levy_store_055_pricefull_missing_selected_item_code_7290000047621; approved UPC-A cereal extension has both selected-store price rows",
     "identity_catalog_policy": "excluded_product_remains_seeded_for_identity_only_not_first_price_proof"
   },
   "canonical_keys": [
@@ -78,7 +79,8 @@
     "cp_large_eggs_12",
     "cp_osem_spaghetti_500g",
     "cp_hashachar_spread_500g",
-    "cp_osem_bamba_80g"
+    "cp_osem_bamba_80g",
+    "cp_cocoa_pebbles_cereal_311g"
   ],
   "store_refs": [
     "store_shufersal_express_ramat_gan_haraa_152",

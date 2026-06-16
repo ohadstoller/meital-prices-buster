@@ -194,13 +194,13 @@
           ],
           "properties": {
             "canonical_products": {
-              "const": 9
+              "const": 10
             },
             "source_product_rows": {
-              "const": 18
+              "const": 20
             },
             "barcode_alias_candidates": {
-              "const": 9
+              "const": 10
             }
           }
         },
@@ -490,13 +490,13 @@
           "const": 6
         },
         "canonical_product_rows_expected": {
-          "const": 9
+          "const": 10
         },
         "source_product_rows_expected": {
-          "const": 18
+          "const": 20
         },
         "inactive_alias_rows_expected": {
-          "const": 9
+          "const": 10
         },
         "store_price_rows_expected": {
           "const": 0

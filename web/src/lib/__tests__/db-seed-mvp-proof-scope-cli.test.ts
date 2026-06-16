@@ -74,12 +74,12 @@ describe("MVP proof-scope seed import CLI guardrails", () => {
       plannedCounts: {
         chains: 2,
         stores: 2,
-        canonical_products: 9,
-        source_products: 18,
-        inactive_product_aliases: 9,
+        canonical_products: 10,
+        source_products: 20,
+        inactive_product_aliases: 10,
         store_prices: 0,
         import_snapshots: 1,
-        total_non_price_seed_rows: 41,
+        total_non_price_seed_rows: 45,
       },
       databaseCounts: null,
       capabilityFlags: {

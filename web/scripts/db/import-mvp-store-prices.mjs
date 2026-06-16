@@ -48,6 +48,10 @@ const CHAIN_CONFIGS = {
   },
 };
 
+function isSupportedStorePriceBarcodeKind(value) {
+  return value === "global_ean13" || value === "global_upca";
+}
+
 function parseArgs(argv) {
   const options = {
     approvalPath: DEFAULT_APPROVAL_PATH,
@@ -395,8 +399,8 @@ function buildPricePlan(artifacts) {
       `Source row ${row.source_item_code} is not accepted identity evidence.`,
     );
     assert(
-      row.barcode_kind === "global_ean13",
-      `Source row ${row.source_item_code} is not a global barcode row.`,
+      isSupportedStorePriceBarcodeKind(row.barcode_kind),
+      `Source row ${row.source_item_code} is not an approved global barcode row.`,
     );
 
     return {
