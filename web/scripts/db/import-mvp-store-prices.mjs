@@ -311,9 +311,13 @@ function validatePriceArtifacts(artifacts) {
   );
 
   const expected = approval.row_counts ?? {};
+  const storePriceScope = resolveStorePriceScope(approval, fixture);
+  const targetFixtureRows = fixture.source_product_rows.filter((row) =>
+    storePriceScope.includedCanonicalKeys.has(row.canonical_key),
+  );
   assert(fixture.canonical_products.length === expected.canonical_products, "Canonical count drift.");
   assert(fixture.source_product_rows.length === expected.source_products, "Source row count drift.");
-  assert(expected.store_prices === fixture.source_product_rows.length, "Store price target count drift.");
+  assert(expected.store_prices === targetFixtureRows.length, "Store price target count drift.");
   assert(
     mappingContract.chain_store_prerequisites.length === expected.chains &&
       mappingContract.chain_store_prerequisites.length === expected.stores,
@@ -328,13 +332,62 @@ function validatePriceArtifacts(artifacts) {
   );
 }
 
+function resolveStorePriceScope(approval, fixture) {
+  const fixtureKeys = fixture.canonical_products.map((product) => product.canonical_key);
+  const fixtureKeySet = new Set(fixtureKeys);
+  const scope = approval.store_price_scope;
+  const included = scope?.included_canonical_keys ?? approval.canonical_keys;
+  const excluded = scope?.excluded_canonical_keys ?? [];
+
+  assert(Array.isArray(included), "Store-price scope included canonical keys must be an array.");
+  assert(Array.isArray(excluded), "Store-price scope excluded canonical keys must be an array.");
+
+  for (const key of [...included, ...excluded]) {
+    assert(fixtureKeySet.has(key), `Store-price scope references unknown canonical key: ${key}.`);
+  }
+
+  const includedSet = new Set(included);
+  assert(includedSet.size === included.length, "Store-price scope includes duplicate canonical keys.");
+  assert(
+    new Set(excluded).size === excluded.length,
+    "Store-price scope excludes duplicate canonical keys.",
+  );
+
+  for (const key of excluded) {
+    assert(!includedSet.has(key), `Store-price scope both includes and excludes ${key}.`);
+  }
+
+  if (scope) {
+    const excludedSourceRows = fixture.source_product_rows.filter((row) =>
+      excluded.includes(row.canonical_key),
+    );
+    assert(
+      scope.excluded_source_product_rows === excludedSourceRows.length,
+      "Store-price scope excluded source-row count drift.",
+    );
+    assert(
+      scope.target_store_price_rows === fixture.source_product_rows.filter((row) =>
+        includedSet.has(row.canonical_key),
+      ).length,
+      "Store-price scope target row count drift.",
+    );
+  }
+
+  return {
+    includedCanonicalKeys: includedSet,
+  };
+}
+
 function buildPricePlan(artifacts) {
   const { approval, fixture, mappingContract } = artifacts;
+  const storePriceScope = resolveStorePriceScope(approval, fixture);
   const storesByRef = new Map(
     mappingContract.chain_store_prerequisites.map((store) => [store.store_ref, store]),
   );
 
-  const targetRows = fixture.source_product_rows.map((row) => {
+  const targetRows = fixture.source_product_rows
+    .filter((row) => storePriceScope.includedCanonicalKeys.has(row.canonical_key))
+    .map((row) => {
     const store = storesByRef.get(row.store_ref);
     assert(store, `Missing store prerequisite for ${row.store_ref}.`);
     assert(

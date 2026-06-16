@@ -12,6 +12,7 @@ const seedApprovalPath = path.join(repoRoot, "docs/data/mvp-2chain-seed-import-a
 const fixturePath = path.join(repoRoot, "docs/data/mvp-canonical-seed-fixture.json");
 
 interface FixtureSourceProductRow {
+  canonical_key: string;
   chain_key: "shufersal" | "rami_levy";
   source_item_code: string;
   source_item_name: string;
@@ -142,15 +143,15 @@ describe("MVP store-price import CLI guardrails", () => {
         mode: "dry-run",
         status: "dry_run_valid",
         plannedCounts: {
-          selected_source_products: 18,
+          selected_source_products: 16,
           source_files: 2,
-          store_prices: 18,
+          store_prices: 16,
           import_snapshots: 1,
         },
         databaseCounts: {
-          selected_source_products: 18,
+          selected_source_products: 16,
           source_files: 2,
-          store_prices: 18,
+          store_prices: 16,
           import_snapshots: 1,
         },
         capabilityFlags: {
@@ -176,6 +177,25 @@ describe("MVP store-price import CLI guardrails", () => {
           }),
         ]),
       );
+    });
+  });
+
+  it("does not require rows for products excluded from the first live price proof", () => {
+    withPriceSourceDir({ omitCode: "7290000047621" }, (sourceDir) => {
+      const result = runImportScript([
+        "--dry-run",
+        "--format=json",
+        "--price-source-dir",
+        sourceDir,
+      ]);
+
+      expect(result.status).toBe(0);
+      const report = JSON.parse(result.stdout) as {
+        databaseCounts: Record<string, number>;
+        plannedCounts: Record<string, number>;
+      };
+      expect(report.plannedCounts.store_prices).toBe(16);
+      expect(report.databaseCounts.store_prices).toBe(16);
     });
   });
 

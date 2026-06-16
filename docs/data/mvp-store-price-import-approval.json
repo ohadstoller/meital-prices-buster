@@ -1,9 +1,9 @@
 {
   "artifact_version": "1.0",
-  "generated_at": "2026-06-15T22:55:31Z",
+  "generated_at": "2026-06-16T12:28:01Z",
   "artifact_kind": "mvp_store_price_import_approval",
   "status": "approved_for_phase1a_store_price_import",
-  "price_import_id": "mvp-store-price-import-v1",
+  "price_import_id": "mvp-store-price-import-v1-first-live-subset",
   "refs": {
     "batch_plan": ".omx/plans/backend-store-price-ocr-e2e-batch-20260615T225531Z.md",
     "seed_import_approval": "docs/data/mvp-2chain-seed-import-approval.json",
@@ -16,9 +16,9 @@
   "source_fixture_contract": {
     "fixture_status": "draft_seed_fixture_not_import_ready",
     "fixture_sha256": "8b2d5da769635fc6bea2b46a0b0e2b86bbf316af61c5ce5d1dabde8e6487e9cb",
-    "fixture_role": "selected_18_source_products_authorized_for_price_lookup_only",
+    "fixture_role": "selected_18_source_products_with_16_rows_authorized_for_first_live_price_lookup",
     "approval_authorizes_transform": true,
-    "allowed_transform": "selected_source_products_to_phase1a_store_price_rows_only"
+    "allowed_transform": "included_selected_source_products_to_phase1a_store_price_rows_only"
   },
   "source_portal_policy": {
     "allowed_sources": [
@@ -27,7 +27,7 @@
     ],
     "requires_current_pricefull_file": true,
     "requires_all_selected_rows_found": true,
-    "missing_selected_row_policy": "fail_closed_no_partial_price_write",
+    "missing_selected_row_policy": "fail_closed_no_partial_price_write_for_included_scope",
     "manual_price_entry_allowed": false,
     "local_fixture_mode_allowed_for_tests_only": true
   },
@@ -45,8 +45,29 @@
     "stores": 2,
     "canonical_products": 9,
     "source_products": 18,
-    "store_prices": 18,
+    "store_prices": 16,
     "import_snapshots": 1
+  },
+  "store_price_scope": {
+    "scope_status": "approved_first_live_proof_subset",
+    "decision_ref": "docs/data/mvp-store-price-row-gap-decision-2026-06-16.md",
+    "included_canonical_keys": [
+      "cp_tnuva_milk_3pct_1l",
+      "cp_tara_cottage_5pct_250g",
+      "cp_tnuva_sour_cream_15pct_200ml",
+      "cp_tnuva_butter_200g",
+      "cp_large_eggs_12",
+      "cp_osem_spaghetti_500g",
+      "cp_hashachar_spread_500g",
+      "cp_osem_bamba_80g"
+    ],
+    "excluded_canonical_keys": [
+      "cp_tnuva_white_cheese_5pct_250g"
+    ],
+    "excluded_source_product_rows": 2,
+    "target_store_price_rows": 16,
+    "exclusion_reason": "current_rami_levy_store_055_pricefull_missing_selected_item_code_7290000047621",
+    "identity_catalog_policy": "excluded_product_remains_seeded_for_identity_only_not_first_price_proof"
   },
   "canonical_keys": [
     "cp_tnuva_milk_3pct_1l",
@@ -92,6 +113,7 @@
   },
   "post_import_blockers": [
     "aliases_inactive_until_evaluator_promotion",
+    "cp_tnuva_white_cheese_5pct_250g_excluded_from_first_live_price_proof",
     "barcode_cases_remain_blocked_or_scoped",
     "receipt_inputs_not_accepted",
     "false_positive_evaluator_not_run",

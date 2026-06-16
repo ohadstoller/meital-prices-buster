@@ -1,5 +1,7 @@
 # MVP Store-Price Import Evidence — 2026-06-16
 
+> Supersession note: this document records the first strict importer implementation and the original 18-row dry-run blocker. It is superseded for current implementation status by [`mvp-store-price-row-gap-decision-2026-06-16.md`](./mvp-store-price-row-gap-decision-2026-06-16.md) and [`mvp-store-price-import-adjusted-2026-06-16.md`](./mvp-store-price-import-adjusted-2026-06-16.md), where the first live price proof is explicitly scoped to 16 imported `store_prices` rows and keeps live comparison blocked pending evaluator approval.
+
 ## Scope
 
 Strict store-price import successor for the locked 2-chain MVP seed slice:
