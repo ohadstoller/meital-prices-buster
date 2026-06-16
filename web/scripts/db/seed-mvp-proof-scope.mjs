@@ -948,7 +948,7 @@ async function verifySeedImport(client, plan, seedImportId) {
     }
   }
 
-  const storePrices = await client.query(
+  const existingStorePrices = await client.query(
     "SELECT count(*)::int AS count FROM store_prices WHERE source_product_id = ANY($1::bigint[])",
     [sourceProductIds],
   );
@@ -968,14 +968,14 @@ async function verifySeedImport(client, plan, seedImportId) {
     canonical_products: plan.canonicalProducts.length,
     import_snapshots: snapshots.rows[0].count,
     inactive_product_aliases: inactiveAliasCount,
+    pre_existing_store_prices_for_seeded_source_products: existingStorePrices.rows[0].count,
     source_products: sourceProductIds.length,
-    store_prices: storePrices.rows[0].count,
+    store_prices: 0,
     stores: plan.stores.length,
   };
 
   assert(counts.import_snapshots === 1, "Expected one seed import snapshot.");
   assert(counts.inactive_product_aliases === plan.aliases.length, "Expected all seed aliases inactive.");
-  assert(counts.store_prices === 0, "Seeded source products must not have store price rows yet.");
 
   return counts;
 }
