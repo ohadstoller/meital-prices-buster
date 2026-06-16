@@ -1,0 +1,115 @@
+{
+  "artifact_version": "1.0",
+  "generated_at": "2026-06-17T02:00:00Z",
+  "artifact_kind": "mvp_upca_seed_fixture_expansion_plan",
+  "status": "approved_plan_not_implemented",
+  "source_review_ref": "docs/data/ocr-demo-upca-source-review-2026-06-17.json",
+  "accepted_candidate_id": "ocr_demo_upca_cocoa_pebbles_311g",
+  "blocked_candidate_ids": [
+    "ocr_demo_blocked_pesek_zman_wafer_conflict"
+  ],
+  "approved_next_slice_actions": {
+    "may_edit_seed_fixture_artifacts": true,
+    "may_edit_seed_fixture_static_tests": true,
+    "may_edit_seed_mapping_contract_counts": true,
+    "may_edit_seed_approval_counts": true,
+    "may_edit_store_price_import_scope": true,
+    "may_write_database": false,
+    "may_run_store_price_import_write": false,
+    "may_activate_aliases": false,
+    "may_use_ocr_as_evidence": false,
+    "may_promote_live_proof": false
+  },
+  "target_fixture_delta": {
+    "canonical_products": {
+      "from": 9,
+      "to": 10
+    },
+    "source_product_rows": {
+      "from": 18,
+      "to": 20
+    },
+    "barcode_alias_candidates": {
+      "from": 9,
+      "to": 10
+    },
+    "allowed_seed_barcode_kinds": [
+      "global_ean13",
+      "global_upca"
+    ],
+    "inclusion_policy": "resolved_both_store_accepted_global_catalog_barcode_only"
+  },
+  "canonical_product_to_add": {
+    "canonical_key": "cp_cocoa_pebbles_cereal_311g",
+    "canonical_name": "דגני בוקר קוקו פבלס 311 גרם",
+    "normalized_name": "דגני בוקר קוקו פבלס 311 גרם",
+    "category": "cereal_pantry",
+    "brand": "קוקו פבלס",
+    "manufacturer_name": "unknown",
+    "quantity_value": 311,
+    "quantity_unit": "גרם",
+    "pack_count": 1,
+    "shared_global_barcode": "884912129512",
+    "barcode_kind": "global_upca"
+  },
+  "source_rows_to_add": [
+    {
+      "chain_key": "shufersal",
+      "store_ref": "store_shufersal_express_ramat_gan_haraa_152",
+      "source_row_ref": "PriceFull7290027600007-007-179-20260616-030000.gz#row=3473&ItemCode=884912129512",
+      "source_item_code": "884912129512",
+      "barcode_kind": "global_upca",
+      "source_item_name": "דגני קוקו פבלס 311 גרם",
+      "manufacturer_name": "---",
+      "quantity_value": 311,
+      "quantity_unit": "גרם",
+      "pack_count": 1,
+      "price_update_date": "2024-12-23T09:41:00",
+      "identity_field_status": "accepted"
+    },
+    {
+      "chain_key": "rami_levy",
+      "store_ref": "store_rami_levy_ramat_hahayal_dvora_127",
+      "source_row_ref": "PriceFull7290058140886-055-202606170010.gz#row=7755&ItemCode=884912129512",
+      "source_item_code": "884912129512",
+      "barcode_kind": "global_upca",
+      "source_item_name": "קוקו פבלס דגני בוקר",
+      "manufacturer_name": "לא ידוע",
+      "quantity_value": 311,
+      "quantity_unit": "גרמים",
+      "pack_count": 1,
+      "price_update_date": "2026-04-07 14:50:36",
+      "identity_field_status": "accepted"
+    }
+  ],
+  "files_to_update_in_next_slice": [
+    "docs/data/mvp-canonical-seed-fixture.json",
+    "docs/data/mvp-canonical-seed-fixture.schema.json",
+    "docs/data/mvp-canonical-seed-import-mapping-contract.json",
+    "docs/data/mvp-canonical-seed-import-mapping-contract.schema.json",
+    "docs/data/mvp-canonical-seed-import-approval.json",
+    "docs/data/mvp-store-price-import-approval.json",
+    "web/src/lib/__tests__/mvp-canonical-seed-fixture-static.test.ts",
+    "web/src/lib/__tests__/mvp-canonical-seed-import-mapping-contract-static.test.ts",
+    "web/scripts/db/import-mvp-store-prices.mjs",
+    "web/src/lib/__tests__/mvp-store-price-import-static.test.ts"
+  ],
+  "required_next_slice_acceptance": [
+    "fixture_counts_are_10_20_10",
+    "global_upca_is_allowed_only_for_the_accepted_upca_candidate",
+    "barcode_alias_remains_inactive",
+    "store_price_import_scope_includes_two_new_upca_price_rows_but_write_mode_is_not_run_until_verification",
+    "seed_script_verify_only_or_dry_run_passes_before_any_live_db_write",
+    "db_source_of_truth_evaluator_is_rerun_after_any_live_seed_import",
+    "ocr_output_remains_test_only_until_parser_benchmark_gates_pass"
+  ],
+  "explicit_exclusions": [
+    "no_db_seed_write_in_this_planning_slice",
+    "no_store_price_write_in_this_planning_slice",
+    "no_alias_activation",
+    "no_runtime_fuzzy_matching",
+    "no_ocr_benchmark_acceptance",
+    "no_live_proof_promotion",
+    "do_not_include_7290119373048"
+  ]
+}
