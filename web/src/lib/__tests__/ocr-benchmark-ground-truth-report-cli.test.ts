@@ -1,0 +1,121 @@
+import { execFileSync, spawnSync } from "node:child_process";
+import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import path from "node:path";
+import { afterEach, describe, expect, it } from "vitest";
+
+const scriptPath = path.join(
+  process.cwd(),
+  "scripts/ocr/ocr-benchmark-ground-truth-report.mjs",
+);
+const tempRoots: string[] = [];
+
+afterEach(() => {
+  for (const tempRoot of tempRoots.splice(0)) {
+    rmSync(tempRoot, { force: true, recursive: true });
+  }
+});
+
+describe("OCR benchmark ground truth report CLI", () => {
+  it("validates the empty template but keeps OCR benchmark blocked", () => {
+    const tempRoot = createTempRoot();
+    const groundTruthPath = writeJson(tempRoot, "ground-truth.json", validGroundTruth());
+    const schemaPath = writeJson(tempRoot, "schema.json", validSchema());
+
+    const report = JSON.parse(
+      execFileSync(
+        "node",
+        [scriptPath, "--ground-truth", groundTruthPath, "--schema", schemaPath],
+        { cwd: process.cwd(), encoding: "utf8" },
+      ),
+    );
+
+    expect(report).toMatchObject({
+      artifact: "ocr_benchmark_ground_truth_report",
+      status: "blocked_ground_truth_labels_incomplete",
+      validation: {
+        valid: true,
+        errors: [],
+      },
+      label_counts: {
+        receipts_total: 0,
+        usable_redacted_receipts: 0,
+        product_lines_total: 0,
+      },
+      capability_flags: {
+        ocrBenchmarkAccepted: false,
+        parserAccepted: false,
+        mayFeedRuntimeMatchingFromBenchmark: false,
+        mayActivateAliases: false,
+        mayEnableFuzzyMatching: false,
+      },
+    });
+  });
+
+  it("reports privacy-boundary violations instead of accepting benchmark input", () => {
+    const tempRoot = createTempRoot();
+    const groundTruth = validGroundTruth();
+    groundTruth.privacy_boundary.raw_images_committed = true;
+    const groundTruthPath = writeJson(tempRoot, "ground-truth.json", groundTruth);
+    const schemaPath = writeJson(tempRoot, "schema.json", validSchema());
+
+    const result = spawnSync(
+      "node",
+      [scriptPath, "--ground-truth", groundTruthPath, "--schema", schemaPath],
+      { cwd: process.cwd(), encoding: "utf8" },
+    );
+    const report = JSON.parse(result.stdout);
+
+    expect(result.status).toBe(0);
+    expect(report.status).toBe("invalid_ground_truth_input");
+    expect(report.validation).toMatchObject({
+      valid: false,
+      errors: ["raw_images_must_not_be_committed"],
+    });
+    expect(report.capability_flags.ocrBenchmarkAccepted).toBe(false);
+  });
+});
+
+function validGroundTruth() {
+  return {
+    artifact: "ocr_benchmark_ground_truth",
+    artifact_version: 1,
+    status: "template_pending_human_labels",
+    created_at: "2026-06-17T10:06:28Z",
+    privacy_boundary: {
+      raw_images_committed: false,
+      raw_ocr_payloads_committed: false,
+      receipt_paths_committed: false,
+      secrets_committed: false,
+      redaction_required: true,
+    },
+    benchmark_acceptance: {
+      provider_selected: null,
+      product_line_precision_min: 0.9,
+      product_line_recall_min: 0.8,
+      exact_item_price_extraction_min: 0.95,
+      receipt_total_detection_min: 0.95,
+      parser_row_pairing_false_positives_allowed: 0,
+      may_feed_matching: false,
+    },
+    receipts: [],
+  };
+}
+
+function validSchema() {
+  return {
+    $id: "https://meital.local/schemas/ocr-benchmark-ground-truth-template.schema.json",
+  };
+}
+
+function createTempRoot() {
+  const tempRoot = mkdtempSync(path.join(tmpdir(), "meital-ocr-ground-truth-"));
+  tempRoots.push(tempRoot);
+  return tempRoot;
+}
+
+function writeJson(tempRoot: string, fileName: string, value: unknown) {
+  const filePath = path.join(tempRoot, fileName);
+  writeFileSync(filePath, JSON.stringify(value), "utf8");
+  return filePath;
+}

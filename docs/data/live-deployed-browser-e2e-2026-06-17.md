@@ -25,6 +25,8 @@ pnpm --dir web smoke:live -- \
   --receipt /Users/ohadstoller/Development/meital-prices-buster/receipts/receipt-sample-20260610-05-rami-levy-long-327.jpg \
   --expect-ocr \
   --expect-live-price-comparison \
+  --expect-products 2 \
+  --expect-unmatched 7 \
   --browser
 ```
 

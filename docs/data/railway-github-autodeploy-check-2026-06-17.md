@@ -42,7 +42,7 @@ The web service is therefore still a manual CLI deploy service. It is not connec
 
 ## Attempted CLI Setup
 
-Both CLI attempts returned no-op responses:
+The first two CLI attempts returned no-op responses:
 
 ```bash
 railway environment edit --environment production \
@@ -72,6 +72,20 @@ Result:
 }
 ```
 
+A later exact-context attempt using the client project ID returned the same no-op:
+
+```bash
+railway environment edit --project 428884af-5dee-475e-ad1b-a258aa3add80 \
+  --environment production \
+  --service-config web source.repo ohadstoller/meital-prices-buster \
+  --service-config web source.branch main \
+  --service-config web source.rootDirectory /web \
+  --message 'Connect web service to GitHub main /web' \
+  --json
+```
+
+`railway environment config --environment production --json` still shows no source block for the `web` service, and `railway status --json` still reports `source.repo = null`. Sensitive variables were not copied into this document.
+
 ## Decision
 
 Do not mark GitHub auto-deploy connected.
@@ -96,5 +110,7 @@ pnpm --dir web smoke:live -- \
   --receipt /Users/ohadstoller/Development/meital-prices-buster/receipts/receipt-sample-20260610-05-rami-levy-long-327.jpg \
   --expect-ocr \
   --expect-live-price-comparison \
+  --expect-products 2 \
+  --expect-unmatched 7 \
   --browser
 ```

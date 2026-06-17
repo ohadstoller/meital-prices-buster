@@ -43,6 +43,23 @@ async function main() {
     assert(scan.body.intake?.evidenceStatus === "ocr_output_test_only_not_benchmark_accepted", "OCR output must remain test-only.");
   }
 
+  const scanProductCount = scan.body.products.length;
+  const scanUnmatchedCount = Array.isArray(scan.body.unmatchedProducts)
+    ? scan.body.unmatchedProducts.length
+    : 0;
+  if (options.expectProducts !== null) {
+    assert(
+      scanProductCount === options.expectProducts,
+      `Expected ${options.expectProducts} matched products, got ${scanProductCount}.`,
+    );
+  }
+  if (options.expectUnmatched !== null) {
+    assert(
+      scanUnmatchedCount === options.expectUnmatched,
+      `Expected ${options.expectUnmatched} unmatched rows, got ${scanUnmatchedCount}.`,
+    );
+  }
+
   const chat = await postJson(`${baseUrl}/api/chat-step`, {
     sessionId: scan.body.sessionId,
     page: 0,
@@ -62,7 +79,12 @@ async function main() {
     "Share response must have a PNG signature.",
   );
 
-  const browser = options.browser ? await runBrowserSmoke(baseUrl) : null;
+  const browser = options.browser
+    ? await runBrowserSmoke(baseUrl, options.receiptPath, {
+        products: options.expectProducts,
+        unmatched: options.expectUnmatched,
+      })
+    : null;
 
   const summary = {
     artifact: "live_railway_smoke",
@@ -75,8 +97,8 @@ async function main() {
     scan: {
       status: scan.response.status,
       sessionIdPresent: true,
-      products: scan.body.products.length,
-      unmatched: Array.isArray(scan.body.unmatchedProducts) ? scan.body.unmatchedProducts.length : 0,
+      products: scanProductCount,
+      unmatched: scanUnmatchedCount,
       intake: scan.body.intake ?? null,
       capabilityFlags: scan.body.capabilityFlags ?? null,
     },
@@ -102,6 +124,8 @@ function parseArgs(args) {
     receiptPath: null,
     expectOcr: false,
     expectLivePriceComparison: false,
+    expectProducts: null,
+    expectUnmatched: null,
     browser: false,
   };
 
@@ -119,6 +143,12 @@ function parseArgs(args) {
       options.expectOcr = true;
     } else if (arg === "--expect-live-price-comparison") {
       options.expectLivePriceComparison = true;
+    } else if (arg === "--expect-products") {
+      options.expectProducts = requireNonNegativeInteger(args, index, arg);
+      index += 1;
+    } else if (arg === "--expect-unmatched") {
+      options.expectUnmatched = requireNonNegativeInteger(args, index, arg);
+      index += 1;
     } else if (arg === "--browser") {
       options.browser = true;
     } else if (arg === "--help" || arg === "-h") {
@@ -140,21 +170,32 @@ function requireValue(args, index, flag) {
   return value;
 }
 
+function requireNonNegativeInteger(args, index, flag) {
+  const value = requireValue(args, index, flag);
+  const parsed = Number.parseInt(value, 10);
+  if (!/^[0-9]+$/u.test(value) || !Number.isSafeInteger(parsed)) {
+    throw new Error(`${flag} requires a non-negative integer.`);
+  }
+  return parsed;
+}
+
 function printHelp() {
-  console.log(`Usage: pnpm smoke:live [--base-url URL] [--receipt PATH] [--expect-ocr] [--expect-live-price-comparison] [--browser]
+  console.log(`Usage: pnpm smoke:live [--base-url URL] [--receipt PATH] [--expect-ocr] [--expect-live-price-comparison] [--expect-products N] [--expect-unmatched N] [--browser]
 
 Runs a live Railway smoke:
   GET /api/health
   POST /api/scan
   POST /api/chat-step
   POST /api/share
-  optional browser homepage smoke
+  optional browser smoke
 
 By default the smoke uses the manual seed-demo scan path. Pass --receipt with
 --expect-ocr to verify the guarded Google Vision test-only image path. Pass
 --expect-live-price-comparison to require the exact-source first live subset
-price-comparison flag. Pass
---browser to launch a headless browser and verify the upload entry point.`);
+price-comparison flag. Pass --expect-products/--expect-unmatched to pin
+controlled proof counts. Pass
+--browser to launch a headless browser. With --receipt, the browser smoke uploads
+the receipt through the deployed UI and verifies upload -> chat -> reveal -> share.`);
 }
 
 async function getJson(url) {
@@ -211,7 +252,7 @@ async function postShare(baseUrl, sessionId) {
   };
 }
 
-async function runBrowserSmoke(baseUrl) {
+async function runBrowserSmoke(baseUrl, receiptPath, expectedCounts) {
   const { chromium } = await import("playwright");
   const browser = await chromium.launch({ headless: true });
   try {
@@ -228,13 +269,107 @@ async function runBrowserSmoke(baseUrl) {
     const uploadLink = page.getByRole("link", { name: "העלאת קבלה" });
     await uploadLink.waitFor({ state: "visible", timeout: 15_000 });
 
+    if (receiptPath) {
+      return await runBrowserUploadFlow(page, response.status(), receiptPath, expectedCounts);
+    }
+
     return {
+      mode: "homepage_upload_entry",
       homeStatus: response.status(),
       uploadEntryVisible: true,
     };
   } finally {
     await browser.close();
   }
+}
+
+async function runBrowserUploadFlow(page, homeStatus, receiptPath, expectedCounts) {
+  await page.getByRole("link", { name: "העלאת קבלה" }).click();
+  await page.waitForURL(/\/scan(?:\/)?$/u, { timeout: 15_000 });
+  await page.locator('input[type="file"]').last().setInputFiles(receiptPath);
+  const analyzeButton = page.getByRole("button", { name: /ניתוח/u });
+  await analyzeButton.waitFor({
+    state: "visible",
+    timeout: 15_000,
+  });
+
+  const scanResponsePromise = page.waitForResponse((response) => {
+    const url = new URL(response.url());
+    return url.pathname === "/api/scan" && response.request().method() === "POST";
+  }, { timeout: 90_000 });
+
+  await analyzeButton.click();
+  const scanResponse = await scanResponsePromise;
+  assert(scanResponse.ok(), `Browser POST /api/scan failed with HTTP ${scanResponse.status()}.`);
+  const scanBody = await scanResponse.json();
+  const matchedCount = Array.isArray(scanBody.products) ? scanBody.products.length : 0;
+  const unmatchedCount = Array.isArray(scanBody.unmatchedProducts)
+    ? scanBody.unmatchedProducts.length
+    : 0;
+  const receiptLineCount = matchedCount + unmatchedCount;
+  if (expectedCounts.products !== null) {
+    assert(
+      matchedCount === expectedCounts.products,
+      `Browser expected ${expectedCounts.products} matched products, got ${matchedCount}.`,
+    );
+  }
+  if (expectedCounts.unmatched !== null) {
+    assert(
+      unmatchedCount === expectedCounts.unmatched,
+      `Browser expected ${expectedCounts.unmatched} unmatched rows, got ${unmatchedCount}.`,
+    );
+  }
+  assert(matchedCount > 0, "Browser upload flow must produce at least one matched product.");
+  assert(receiptLineCount >= matchedCount, "Browser upload flow must report coherent row counts.");
+
+  await page.waitForURL(/\/chat$/u, { timeout: 60_000 });
+  await page.getByText(`התאמתי ${matchedCount} מתוך ${receiptLineCount} שורות`).waitFor({
+    state: "visible",
+    timeout: 45_000,
+  });
+  await page.getByText("שילמת בשורות שהתאמתי").waitFor({
+    state: "visible",
+    timeout: 45_000,
+  });
+  if (unmatchedCount > 0) {
+    await page.getByText(`${unmatchedCount} שורות בלי התאמה בטוחה לא נכנסו לחישוב.`).waitFor({
+      state: "visible",
+      timeout: 45_000,
+    });
+  }
+
+  const revealButton = page.getByRole("button", { name: "גלי לי הכל" });
+  await revealButton.waitFor({ state: "visible", timeout: 45_000 });
+  await revealButton.click();
+  if (scanBody.products[0]?.name) {
+    await page.getByText(scanBody.products[0].name).waitFor({
+      state: "visible",
+      timeout: 45_000,
+    });
+  }
+
+  const summaryButton = page.getByRole("button", { name: "לסיכום" });
+  await summaryButton.waitFor({ state: "visible", timeout: 45_000 });
+  await summaryButton.click();
+
+  const shareButton = page.getByRole("button", { name: "שתפי את זה" });
+  await shareButton.waitFor({ state: "visible", timeout: 45_000 });
+  await shareButton.click();
+  await page.waitForURL(/\/share$/u, { timeout: 30_000 });
+  await page.getByText("הנה התמונה. שלחי אותה לקבוצה").waitFor({
+    state: "visible",
+    timeout: 30_000,
+  });
+
+  return {
+    mode: "receipt_upload_to_share",
+    homeStatus,
+    uploadEntryVisible: true,
+    scanStatus: scanResponse.status(),
+    products: matchedCount,
+    unmatched: unmatchedCount,
+    finalPath: new URL(page.url()).pathname,
+  };
 }
 
 function mimeTypeForPath(filePath) {
