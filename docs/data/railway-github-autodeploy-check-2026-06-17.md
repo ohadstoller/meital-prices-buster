@@ -86,6 +86,35 @@ railway environment edit --project 428884af-5dee-475e-ad1b-a258aa3add80 \
 
 `railway environment config --environment production --json` still shows no source block for the `web` service, and `railway status --json` still reports `source.repo = null`. Sensitive variables were not copied into this document.
 
+## 2026-06-17 Follow-Up
+
+Current CLI/auth context:
+
+- `railway whoami --json` reports the Railway CLI user as `manager@studiohess.org`.
+- `railway --help` and `railway service --help` expose status/deploy/service-management commands, but no dedicated source-connect command.
+- A filtered config read-back was run so secrets were not printed:
+
+```bash
+railway environment config --environment production --json \
+  | jq '{web_source:(.services.web.source // null), web_rootDirectory:(.services.web.rootDirectory // null)}'
+```
+
+Result:
+
+```json
+{
+  "web_source": null,
+  "web_rootDirectory": null
+}
+```
+
+Official Railway docs describe this as either a Service Settings "Service Source" dashboard operation or a Public API `serviceConnect` operation:
+
+- Service source docs: https://docs.railway.com/services
+- Public API manage-services docs: https://docs.railway.com/integrations/api/manage-services
+
+The local GraphQL helper still has no Railway API token, so the API path cannot be executed from this environment yet.
+
 ## Decision
 
 Do not mark GitHub auto-deploy connected.

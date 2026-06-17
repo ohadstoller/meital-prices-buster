@@ -24,6 +24,7 @@
     "ocr:broader-source-coverage-decision": "node scripts/ocr/broader-source-coverage-decision-report.mjs",
     "backend:receipt-input-contract-report": "tsx scripts/backend-readiness/receipt-input-contract-report.ts",
     "backend:static-mvp-readiness-report": "tsx scripts/backend-readiness/static-mvp-readiness-report.ts",
+    "backend:mvp-e2e-promotion-queue": "node scripts/backend-readiness/mvp-e2e-promotion-queue-report.mjs",
     "identity:gold-set:coverage-report": "tsx scripts/product-identity/gold-set-coverage-report.ts",
     "identity:offline-alias-candidates": "tsx scripts/product-identity/offline-alias-candidate-report.ts",
     "identity:gold-set:review-triage": "tsx scripts/product-identity/gold-set-review-triage-report.ts",

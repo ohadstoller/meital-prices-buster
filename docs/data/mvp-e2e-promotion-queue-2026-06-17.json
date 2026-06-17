@@ -1,0 +1,223 @@
+{
+  "artifact": "mvp_e2e_promotion_queue_report",
+  "artifact_version": "1.0",
+  "status": "blocked_valid_no_promotions_available",
+  "generated_at": "2026-06-17T12:31:19.195Z",
+  "input_refs": {
+    "source_import_readiness_ref": "docs/data/receipt-source-import-readiness-2026-06-17.json",
+    "ocr_benchmark_report_ref": "docs/data/ocr-benchmark-ground-truth-report-2026-06-17.json",
+    "alias_evaluator_prep_ref": "docs/data/alias-evaluator-prep-2026-06-17.json",
+    "live_e2e_doc_ref": "docs/data/live-deployed-browser-e2e-2026-06-17.md"
+  },
+  "current_evidence_summary": {
+    "source_import_status": "blocked_no_new_safe_import_candidates",
+    "new_source_import_candidates": 0,
+    "ocr_benchmark_status": "blocked_ground_truth_labels_incomplete",
+    "usable_redacted_benchmark_receipts": 0,
+    "alias_evaluator_prep_status": "blocked_alias_candidates_review_only_not_evaluator_ready",
+    "alias_review_candidates": 1,
+    "controlled_fixture_live_smoke_available": true,
+    "controlled_fixture_matched_products": 2,
+    "controlled_fixture_unmatched_rows": 7
+  },
+  "promotion_counts": {
+    "queues_total": 7,
+    "promotable_now": 0,
+    "blocked_now": 7
+  },
+  "promotion_queues": {
+    "source_coverage": {
+      "status": "blocked_no_new_safe_selected_store_candidates",
+      "may_promote": false,
+      "observed": {
+        "new_import_candidate_count": 0,
+        "new_import_candidate_codes": [],
+        "readiness_counts": {
+          "blocked_non_global_or_private_code": 19,
+          "blocked_not_found_in_selected_official_sources": 7,
+          "blocked_one_chain_only": 4,
+          "already_seeded_keep_existing": 2
+        }
+      },
+      "blockers": [
+        "no_new_two_chain_official_source_candidates",
+        "broader_official_source_evidence_required",
+        "manual_product_or_code_entry_not_allowed"
+      ],
+      "next_required_evidence": [
+        "official_public_source_rows_for_both_chains",
+        "selected_store_price_rows_for_each_candidate",
+        "source_review_record_before_import"
+      ]
+    },
+    "ocr_benchmark": {
+      "status": "blocked_ocr_benchmark_or_parser_not_accepted",
+      "may_promote": false,
+      "observed": {
+        "validation_valid": true,
+        "usable_redacted_receipts": 0,
+        "labeled_product_lines": 0,
+        "parser_feed_requests": 0
+      },
+      "blockers": [
+        "redacted_ground_truth_receipts_required",
+        "provider_metrics_required",
+        "parser_false_positive_gate_required",
+        "may_feed_matching_default_false"
+      ],
+      "next_required_evidence": [
+        "at_least_10_real_redacted_receipts",
+        "product_line_precision_recall_metrics",
+        "price_and_total_extraction_metrics",
+        "zero_parser_row_pairing_false_positives_for_feedable_rows"
+      ]
+    },
+    "alias_review": {
+      "status": "blocked_review_only_alias_candidates",
+      "may_promote": false,
+      "observed": {
+        "review_candidate_count": 1,
+        "source_import_candidate_count": 0,
+        "ocr_benchmark_accepted": false,
+        "review_candidates": [
+          {
+            "row_id": "parsed_row_01",
+            "receipt_code": "884912129512",
+            "receipt_name": null,
+            "canonical_key": "cp_cocoa_pebbles_cereal_311g",
+            "canonical_name": "דגני בוקר קוקו פבלס 311 גרם",
+            "score": 0.8295,
+            "score_band": "review_candidate",
+            "may_auto_accept": false,
+            "may_activate_alias": false,
+            "may_match_runtime": false
+          }
+        ]
+      },
+      "blockers": [
+        "human_review_required",
+        "source_evidence_required_for_alias_activation",
+        "false_positive_evaluator_required_before_promotion",
+        "strict_alias_promotion_slice_required"
+      ],
+      "next_required_evidence": [
+        "human_alias_review_decisions",
+        "source_review_for_each_alias_candidate",
+        "zero_false_positive_evaluator_result",
+        "active_alias_uniqueness_and_ambiguity_checks"
+      ]
+    },
+    "db_import": {
+      "status": "blocked_source_import_not_authorized",
+      "may_promote": false,
+      "observed": {
+        "source_queue_status": "blocked_no_new_safe_selected_store_candidates",
+        "source_queue_candidate_count": 0
+      },
+      "blockers": [
+        "source_import_readiness_has_no_promotable_candidates",
+        "db_write_slice_requires_strict_review",
+        "store_price_evidence_required_before_live_comparison"
+      ],
+      "next_required_evidence": [
+        "strict_import_approval_artifact",
+        "dry_run_import_diff",
+        "non_reset_live_db_verify"
+      ]
+    },
+    "evaluator": {
+      "status": "blocked_no_new_import_or_alias_promotion_to_evaluate",
+      "may_promote": false,
+      "observed": {
+        "source_queue_status": "blocked_no_new_safe_selected_store_candidates",
+        "alias_queue_status": "blocked_review_only_alias_candidates"
+      },
+      "blockers": [
+        "no_new_source_rows_imported",
+        "no_aliases_activated",
+        "zero_false_positive_result_required_before_runtime_promotion"
+      ],
+      "next_required_evidence": [
+        "db_evaluator_rerun_after_import_or_alias_review",
+        "false_positives_equal_zero",
+        "ambiguous_cases_remain_unmatched"
+      ]
+    },
+    "runtime_matching": {
+      "status": "blocked_runtime_alias_and_fuzzy_matching_not_authorized",
+      "may_promote": false,
+      "observed": {
+        "ocr_queue_status": "blocked_ocr_benchmark_or_parser_not_accepted",
+        "alias_queue_status": "blocked_review_only_alias_candidates"
+      },
+      "blockers": [
+        "ocr_output_not_benchmark_accepted_for_matching",
+        "aliases_not_activated",
+        "fuzzy_matching_not_evaluator_approved"
+      ],
+      "next_required_evidence": [
+        "accepted_ocr_parser_feed_gate",
+        "reviewed_active_aliases",
+        "runtime_ambiguity_tests"
+      ]
+    },
+    "live_proof": {
+      "status": "controlled_fixture_proof_available_broad_live_proof_blocked",
+      "may_promote": false,
+      "observed": {
+        "controlled_fixture_live_smoke_available": true,
+        "matched_products": 2,
+        "unmatched_rows": 7,
+        "source_queue_status": "blocked_no_new_safe_selected_store_candidates",
+        "ocr_queue_status": "blocked_ocr_benchmark_or_parser_not_accepted",
+        "alias_queue_status": "blocked_review_only_alias_candidates"
+      },
+      "blockers": [
+        "controlled_fixture_is_not_arbitrary_receipt_proof",
+        "broader_source_coverage_blocked",
+        "ocr_benchmark_not_accepted",
+        "aliases_and_fuzzy_matching_not_promoted"
+      ],
+      "next_required_evidence": [
+        "expanded_official_source_coverage",
+        "accepted_ocr_benchmark",
+        "evaluator_zero_false_positives_after_any_expansion",
+        "live_browser_smoke_after_each_promotion"
+      ]
+    }
+  },
+  "capability_flags": {
+    "mayWriteDb": false,
+    "mayImportSourceRows": false,
+    "mayImportStorePrices": false,
+    "mayAcceptOcrBenchmark": false,
+    "mayFeedRuntimeMatchingFromOcr": false,
+    "mayAutoAcceptAliases": false,
+    "mayActivateAliases": false,
+    "mayEnableFuzzyMatching": false,
+    "mayPromoteBroadLiveProof": false,
+    "controlledFixtureSmokeAvailable": true
+  },
+  "next_batch_recommendation": [
+    {
+      "task": "Railway GitHub source connection",
+      "lane": "Standard / Infra",
+      "reason": "source.repo is still null and requires dashboard GitHub source connection or API token-backed serviceConnect"
+    },
+    {
+      "task": "Broader official source evidence inspection",
+      "lane": "Strict",
+      "reason": "current selected proof stores have zero new safe import candidates"
+    },
+    {
+      "task": "OCR benchmark labeling and metrics",
+      "lane": "Standard tooling, Strict acceptance gate",
+      "reason": "ground truth labels are empty and OCR output must not feed matching until metrics pass"
+    },
+    {
+      "task": "Alias review queue and evaluator promotion",
+      "lane": "Strict",
+      "reason": "one review-only alias candidate exists but has no activation/runtime permission"
+    }
+  ]
+}
