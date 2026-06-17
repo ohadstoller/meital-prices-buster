@@ -93,6 +93,26 @@ pnpm --dir web smoke:live -- \
 }
 ```
 
+## Full Browser Upload Flow
+
+A follow-up Playwright smoke exercised the deployed UI end to end, beyond the reusable smoke script's browser-entry check:
+
+```bash
+node --input-type=module
+```
+
+The one-off script opened the deployed URL, navigated to receipt upload, uploaded the ignored local Rami Levy fixture, waited for the live `/api/scan` image request, verified the chat summary copy, revealed the matched products, and completed the share flow.
+
+```json
+{
+  "status": "passed",
+  "baseUrl": "https://web-production-f564a.up.railway.app",
+  "matched": 2,
+  "unmatched": 7,
+  "finalPath": "/share"
+}
+```
+
 ## Safety Notes
 
 - The receipt image remains local and ignored.
