@@ -40,9 +40,9 @@ const MANUAL_SEED_DEMO_ALIAS_POLICY =
 const MVP_MINIMUM_SEED_COUNTS = {
   chains: 2,
   stores: 2,
-  canonicalProducts: 9,
-  sourceProducts: 18,
-  inactiveProductAliases: 9,
+  canonicalProducts: 10,
+  sourceProducts: 20,
+  inactiveProductAliases: 10,
   storePrices: 0,
 };
 

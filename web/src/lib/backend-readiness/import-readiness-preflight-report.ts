@@ -19,9 +19,9 @@ const EXPECTED_PREFLIGHT_STATE = "blocked_valid_import_readiness_preflight" as c
 const EXPECTED_TARGET_COUNTS = {
   chains: 2,
   stores: 2,
-  canonicalProducts: 9,
-  sourceProducts: 18,
-  inactiveProductAliases: 9,
+  canonicalProducts: 10,
+  sourceProducts: 20,
+  inactiveProductAliases: 10,
   storePrices: 0,
 } as const;
 

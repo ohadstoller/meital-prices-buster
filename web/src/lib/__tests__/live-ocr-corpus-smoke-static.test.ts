@@ -415,9 +415,9 @@ async function startFakeApi({
           seedCounts: {
             chains: 2,
             stores: 2,
-            canonicalProducts: 9,
-            sourceProducts: 18,
-            inactiveProductAliases: 9,
+            canonicalProducts: 10,
+            sourceProducts: 20,
+            inactiveProductAliases: 10,
             storePrices: 16,
           },
         },

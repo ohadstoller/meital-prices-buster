@@ -71,8 +71,8 @@ describe(
           dryRunCanBecomeSeedPayload: false,
           executableImportApproved: false,
           importScriptMayReadSeedPayload: false,
-          futureSeedCandidateRows: 40,
-          inactiveAliasRows: 9,
+          futureSeedCandidateRows: 44,
+          inactiveAliasRows: 10,
           storePriceRows: 0,
         },
         downstreamCapabilityFlags: {

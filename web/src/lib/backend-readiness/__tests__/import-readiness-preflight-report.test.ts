@@ -77,16 +77,16 @@ describe("import readiness preflight report", () => {
       sourceCounts: {
         chainStorePrerequisites: 2,
         tableMappings: 6,
-        canonicalProducts: 9,
-        sourceProductRows: 18,
-        inactiveBarcodeAliasCandidates: 9,
+        canonicalProducts: 10,
+        sourceProductRows: 20,
+        inactiveBarcodeAliasCandidates: 10,
       },
       targetCounts: {
         chains: 2,
         stores: 2,
-        canonicalProducts: 9,
-        sourceProducts: 18,
-        inactiveProductAliases: 9,
+        canonicalProducts: 10,
+        sourceProducts: 20,
+        inactiveProductAliases: 10,
         storePrices: 0,
       },
       dryRunReadiness: {

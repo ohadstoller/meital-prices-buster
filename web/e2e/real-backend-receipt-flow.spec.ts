@@ -1,12 +1,12 @@
 import {
   existsSync,
   lstatSync,
-  readdirSync,
   realpathSync,
   statSync,
 } from "node:fs";
 import path from "node:path";
 import { expect, test } from "playwright/test";
+import type { ScanResponse } from "../src/types/api";
 
 const IMAGE_EXTENSIONS = new Set([".jpg", ".jpeg", ".png", ".heic", ".heif"]);
 
@@ -33,33 +33,23 @@ function resolveReceiptInput(): string | null {
   const receiptDir = path.join(repoRoot, "receipts");
 
   const envPath = process.env.MEITAL_E2E_RECEIPT_PATH;
-  if (envPath) {
-    const absolute = path.resolve(envPath);
-    if (isAllowedReceiptFile(absolute, receiptDir)) return absolute;
-  }
-
-  if (!existsSync(receiptDir)) return null;
-
-  const candidates = readdirSync(receiptDir)
-    .filter((entry) => IMAGE_EXTENSIONS.has(path.extname(entry).toLowerCase()))
-    .sort();
-
-  for (const candidate of candidates) {
-    const absolute = path.join(receiptDir, candidate);
-    if (isAllowedReceiptFile(absolute, receiptDir)) return absolute;
-  }
+  if (!envPath) return null;
+  const absolute = path.resolve(envPath);
+  if (isAllowedReceiptFile(absolute, receiptDir)) return absolute;
   return null;
 }
 
 test.describe("real backend receipt smoke", () => {
-  test("uploads a local receipt and reaches DB-backed MVP proof chat", async ({
+  test("uploads a controlled OCR receipt and reaches DB-backed UPC price proof", async ({
     page,
   }) => {
+    test.setTimeout(120_000);
+
     const receiptInput = resolveReceiptInput();
     if (!receiptInput) {
       test.skip(
         true,
-        "local receipt image missing; set MEITAL_E2E_RECEIPT_PATH or add an ignored /receipts/ sample",
+        "set MEITAL_E2E_RECEIPT_PATH to an ignored /receipts/ image for the controlled OCR proof",
       );
       return;
     }
@@ -71,6 +61,11 @@ test.describe("real backend receipt smoke", () => {
         configured: boolean;
         reachable: boolean;
         schemaReady: boolean;
+        seedCounts?: {
+          canonicalProducts: number;
+          sourceProducts: number;
+          storePrices: number;
+        };
       };
     };
     expect(healthBody.database).toMatchObject({
@@ -78,25 +73,77 @@ test.describe("real backend receipt smoke", () => {
       reachable: true,
       schemaReady: true,
     });
+    expect(healthBody.database?.seedCounts?.canonicalProducts).toBeGreaterThanOrEqual(10);
+    expect(healthBody.database?.seedCounts?.sourceProducts).toBeGreaterThanOrEqual(20);
+    expect(healthBody.database?.seedCounts?.storePrices).toBeGreaterThanOrEqual(18);
 
     await page.goto("/");
     await page.getByRole("link", { name: "העלאת קבלה" }).click();
     await page.locator('input[type="file"]').last().setInputFiles(receiptInput);
     await expect(page).toHaveURL(/\/scan\/preview$/);
 
+    const scanResponsePromise = page.waitForResponse(
+      (response) => {
+        const url = new URL(response.url());
+        return url.pathname === "/api/scan" && response.request().method() === "POST";
+      },
+      { timeout: 90_000 },
+    );
+
     await page.getByRole("button", { name: "ניתוח" }).click();
-    await expect(page).toHaveURL(/\/chat$/, { timeout: 20_000 });
-    await expect(page.getByText("MVP proof receipt")).toBeVisible({
-      timeout: 30_000,
+    const scanResponse = await scanResponsePromise;
+    expect(scanResponse.ok()).toBe(true);
+    const scanBody = (await scanResponse.json()) as ScanResponse;
+    expect(scanBody.products[0]).toMatchObject({
+      barcode: "884912129512",
+      matchType: "barcode",
+      priceFair: 21.9,
     });
-    await expect(page.getByText("5 מוצרים")).toBeVisible();
+    expect(scanBody.intake).toMatchObject({
+      mode: "google_vision_ocr_code_price_lines",
+      ocrAttempted: true,
+      evidenceStatus: "ocr_output_test_only_not_benchmark_accepted",
+    });
+    expect(scanBody.intake?.blockers).toEqual(
+      expect.arrayContaining([
+        "ocr_benchmark_not_passed",
+        "ocr_parser_acceptance_not_passed",
+        "ocr_output_exact_code_price_lines_only",
+        "live_price_comparison_first_subset_only_no_live_proof",
+      ]),
+    );
+    expect(scanBody.capabilityFlags).toMatchObject({
+      activeAliasMatchingEnabled: false,
+      fuzzyMatchingEnabled: false,
+      ocrProviderConfigured: true,
+      ocrProviderExecutionAllowed: true,
+      storePricesAvailable: true,
+      livePriceComparisonReady: true,
+    });
+
+    await expect(page).toHaveURL(/\/chat$/, { timeout: 60_000 });
+    await expect(page.getByText(/1 מוצרים/u)).toBeVisible({ timeout: 45_000 });
     await expect(page.getByText(/₪\d/u).first()).toBeVisible();
 
     const revealButton = page.getByRole("button", { name: "גלי לי הכל" });
-    await expect(revealButton).toBeEnabled({ timeout: 30_000 });
+    await expect(revealButton).toBeEnabled({ timeout: 45_000 });
     await revealButton.click();
 
-    await expect(page.getByText("חלב תנובה 3% 1 ליטר")).toBeVisible({
+    await expect(page.getByText("דגני בוקר קוקו פבלס 311 גרם")).toBeVisible({
+      timeout: 45_000,
+    });
+    await expect(page.getByText("₪21.60").first()).toBeVisible();
+    await expect(page.getByText("₪21.90").first()).toBeVisible();
+
+    const summaryButton = page.getByRole("button", { name: "לסיכום" });
+    await expect(summaryButton).toBeEnabled({ timeout: 45_000 });
+    await summaryButton.click();
+
+    const shareButton = page.getByRole("button", { name: "שתפי את זה" });
+    await expect(shareButton).toBeEnabled({ timeout: 45_000 });
+    await shareButton.click();
+    await expect(page).toHaveURL(/\/share$/, { timeout: 30_000 });
+    await expect(page.getByText("הנה התמונה. שלחי אותה לקבוצה")).toBeVisible({
       timeout: 30_000,
     });
   });
