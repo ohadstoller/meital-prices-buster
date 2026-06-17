@@ -42,6 +42,7 @@ describe("MVP E2E promotion queue report CLI", () => {
       label_counts: {
         usable_redacted_receipts: 0,
         labeled_product_lines: 0,
+        usable_redacted_receipts_with_labeled_product_lines: 0,
         parser_feed_requests: 0,
       },
       capability_flags: {
@@ -168,6 +169,7 @@ describe("MVP E2E promotion queue report CLI", () => {
       label_counts: {
         usable_redacted_receipts: 10,
         labeled_product_lines: 0,
+        usable_redacted_receipts_with_labeled_product_lines: 0,
         parser_feed_requests: 0,
       },
       capability_flags: {
@@ -228,6 +230,85 @@ describe("MVP E2E promotion queue report CLI", () => {
     expect(report.promotion_queues.ocr_benchmark.next_required_evidence).toContain(
       "human_product_line_price_total_labels",
     );
+    expect(report.promotion_queues.ocr_benchmark.may_promote).toBe(false);
+  });
+
+  it("keeps 10 labeled receipts blocked on metrics, parser acceptance, and runtime feed review", () => {
+    const tempRoot = createTempRoot();
+    const sourceImportReadinessPath = writeJson(tempRoot, "source-import-readiness.json", {
+      artifact: "receipt_source_import_readiness_report",
+      status: "blocked_no_new_safe_import_candidates",
+      new_import_candidate_count: 0,
+      new_import_candidate_codes: [],
+    });
+    const ocrBenchmarkReportPath = writeJson(tempRoot, "ocr-benchmark.json", {
+      artifact: "ocr_benchmark_ground_truth_report",
+      status: "blocked_metrics_not_computed",
+      validation: {
+        valid: true,
+      },
+      label_counts: {
+        usable_redacted_receipts: 10,
+        labeled_product_lines: 36,
+        usable_redacted_receipts_with_labeled_product_lines: 10,
+        parser_feed_requests: 0,
+      },
+      capability_flags: {
+        ocrBenchmarkAccepted: false,
+        parserAccepted: false,
+        mayFeedRuntimeMatchingFromBenchmark: false,
+      },
+    });
+    const aliasEvaluatorPrepPath = writeJson(tempRoot, "alias-evaluator-prep.json", {
+      artifact: "alias_evaluator_prep_report",
+      status: "blocked_alias_candidates_review_only_not_evaluator_ready",
+      input_summary: {
+        review_candidate_count: 1,
+        source_import_candidate_count: 0,
+        ocr_benchmark_accepted: false,
+      },
+      review_candidates: [],
+    });
+    const liveE2eDocPath = writeText(
+      tempRoot,
+      "live-e2e.md",
+      "Full browser upload -> chat -> reveal -> share proof: 2 matched products, 7 unmatched rows, finalPath /share.",
+    );
+
+    const report = JSON.parse(
+      execFileSync(
+        "node",
+        [
+          scriptPath,
+          "--source-import-readiness",
+          sourceImportReadinessPath,
+          "--ocr-benchmark-report",
+          ocrBenchmarkReportPath,
+          "--alias-evaluator-prep",
+          aliasEvaluatorPrepPath,
+          "--live-e2e-doc",
+          liveE2eDocPath,
+        ],
+        { cwd: process.cwd(), encoding: "utf8" },
+      ),
+    ) as {
+      promotion_queues: Record<
+        string,
+        { blockers: string[]; next_required_evidence: string[]; may_promote: boolean }
+      >;
+      [key: string]: unknown;
+    };
+
+    expect(report.promotion_queues.ocr_benchmark.blockers).toEqual([
+      "provider_metrics_required",
+      "parser_false_positive_gate_required",
+      "may_feed_matching_default_false",
+    ]);
+    expect(report.promotion_queues.ocr_benchmark.next_required_evidence).toEqual([
+      "product_line_precision_recall_metrics",
+      "price_and_total_extraction_metrics",
+      "zero_parser_row_pairing_false_positives_for_feedable_rows",
+    ]);
     expect(report.promotion_queues.ocr_benchmark.may_promote).toBe(false);
   });
 });

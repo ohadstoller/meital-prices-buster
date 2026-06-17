@@ -2,7 +2,7 @@
   "artifact": "railway_github_source_status",
   "artifact_version": "1.0",
   "status": "blocked_not_connected",
-  "generated_at": "2026-06-17T14:05:33Z",
+  "generated_at": "2026-06-17T14:40:00Z",
   "project_id": "428884af-5dee-475e-ad1b-a258aa3add80",
   "project_name": "Meital",
   "service_id": "ba0564ce-d5dd-4055-9fa6-b746003fabe5",
@@ -49,6 +49,21 @@
     "railway_cli_auth_refreshed": false,
     "railway_cli_login_cancelled_after_browser_activation_failed": true
   },
+  "source_connection_retry": {
+    "attempted_at": "2026-06-17T14:35:00Z",
+    "dashboard_loaded": true,
+    "service_settings_reached": true,
+    "repo_visible_in_picker": true,
+    "repo_selected": "ohadstoller/meital-prices-buster",
+    "github_app_installation_flow_reached": true,
+    "github_app_installed_for_owner": true,
+    "github_app_repository_access": "all_repositories",
+    "source_connected_after_retry": false,
+    "blocked_reason": "railway_picker_reopened_github_app_install_flow_instead_of_binding_service_source",
+    "railway_cli_whoami_authorized": false,
+    "railway_cli_blocked_reason": "invalid_grant_requires_railway_login",
+    "railway_api_token_available": false
+  },
   "latest_deployment": {
     "id": "3da860b2-05b9-45cf-af24-8199025c72f2",
     "status": "SUCCESS",
@@ -64,15 +79,13 @@
     "railway_web_source_repo_null",
     "railway_cli_has_no_source_connect_command",
     "railway_api_token_not_available_for_serviceConnect",
-    "github_sudo_passkey_confirmation_required",
-    "chrome_err_blocked_by_client_for_railway_com",
     "railway_cli_oauth_invalid_grant_requires_login",
-    "railway_login_activation_browser_automation_failed"
+    "railway_repo_picker_reenters_github_app_install_flow",
+    "github_app_installed_but_service_source_not_bound"
   ],
   "next_actions": [
-    "Complete GitHub sudo/passkey confirmation for the Railway GitHub App flow, then select ohadstoller/meital-prices-buster from the web service Settings > Source > Connect Repo dialog.",
+    "Retry the Railway web service Settings > Source > Connect Repo flow from the already-installed GitHub App state and confirm the service source binds to ohadstoller/meital-prices-buster.",
     "Refresh Railway CLI auth with railway login before relying on CLI read-back or manual railway up deploys.",
-    "Retry dashboard source connection from a browser profile/window where railway.com is not blocked by client-side extension rules or browser automation timeouts.",
     "If dashboard auth is not practical, provide a Railway API token that can run serviceConnect.",
     "After source connection, push a no-op commit or small docs-safe commit and verify a new Railway deployment is created by GitHub source rather than railway up."
   ]

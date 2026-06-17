@@ -101,6 +101,7 @@ describe("MVP E2E evidence packet report CLI", () => {
       label_counts: {
         usable_redacted_receipts: 0,
         labeled_product_lines: 0,
+        usable_redacted_receipts_with_labeled_product_lines: 0,
         product_lines_with_expected_price: 0,
         receipts_with_expected_total: 0,
         parser_feed_requests: 0,
@@ -231,6 +232,7 @@ describe("MVP E2E evidence packet report CLI", () => {
         },
         label_gap: {
           receipts_needed: 10,
+          product_line_label_receipts_needed: 10,
           parser_feed_requests_allowed_now: 0,
         },
       },
@@ -337,6 +339,7 @@ describe("MVP E2E evidence packet report CLI", () => {
         receipts_total: 10,
         usable_redacted_receipts: 0,
         labeled_product_lines: 0,
+        usable_redacted_receipts_with_labeled_product_lines: 0,
         product_lines_with_expected_price: 0,
         receipts_with_expected_total: 0,
         parser_feed_requests: 0,

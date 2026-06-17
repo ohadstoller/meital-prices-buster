@@ -2,7 +2,7 @@
   "artifact": "alias_evaluator_prep_report",
   "artifact_version": "1.0",
   "status": "blocked_alias_candidates_review_only_not_evaluator_ready",
-  "generated_at": "2026-06-17T14:06:03.483Z",
+  "generated_at": "2026-06-17T14:38:54.457Z",
   "input_refs": {
     "alias_candidates_ref": "docs/data/offline-alias-candidates-2026-06-17.json",
     "source_import_readiness_ref": "docs/data/receipt-source-import-readiness-2026-06-17.json",
@@ -11,7 +11,7 @@
   "input_summary": {
     "offline_alias_status": "blocked_review_only_offline_alias_candidates",
     "source_import_readiness_status": "blocked_no_new_safe_import_candidates",
-    "ocr_benchmark_status": "blocked_ground_truth_labels_incomplete",
+    "ocr_benchmark_status": "blocked_metrics_not_computed",
     "candidate_pairs_scored": 451,
     "rows_with_review_candidates": 1,
     "rows_with_strong_review_candidates": 0,

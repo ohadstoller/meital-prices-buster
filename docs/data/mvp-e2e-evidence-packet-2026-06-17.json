@@ -2,7 +2,7 @@
   "artifact": "mvp_e2e_evidence_packet_report",
   "artifact_version": "1.0",
   "status": "blocked_valid_evidence_packets_not_import_ready",
-  "generated_at": "2026-06-17T14:14:10.897Z",
+  "generated_at": "2026-06-17T14:47:28.818Z",
   "input_refs": {
     "alias_evaluator_prep_ref": "docs/data/alias-evaluator-prep-2026-06-17.json",
     "ocr_benchmark_report_ref": "docs/data/ocr-benchmark-ground-truth-report-2026-06-17.json",
@@ -48,15 +48,29 @@
       "railway_cli_auth_refreshed": false,
       "railway_cli_login_cancelled_after_browser_activation_failed": true
     },
+    "source_connection_retry": {
+      "attempted_at": "2026-06-17T14:35:00Z",
+      "dashboard_loaded": true,
+      "service_settings_reached": true,
+      "repo_visible_in_picker": true,
+      "repo_selected": "ohadstoller/meital-prices-buster",
+      "github_app_installation_flow_reached": true,
+      "github_app_installed_for_owner": true,
+      "github_app_repository_access": "all_repositories",
+      "source_connected_after_retry": false,
+      "blocked_reason": "railway_picker_reopened_github_app_install_flow_instead_of_binding_service_source",
+      "railway_cli_whoami_authorized": false,
+      "railway_cli_blocked_reason": "invalid_grant_requires_railway_login",
+      "railway_api_token_available": false
+    },
     "connected": false,
     "blockers": [
       "railway_web_source_repo_null",
       "railway_cli_has_no_source_connect_command",
       "railway_api_token_not_available_for_serviceConnect",
-      "github_sudo_passkey_confirmation_required",
-      "chrome_err_blocked_by_client_for_railway_com",
       "railway_cli_oauth_invalid_grant_requires_login",
-      "railway_login_activation_browser_automation_failed"
+      "railway_repo_picker_reenters_github_app_install_flow",
+      "github_app_installed_but_service_source_not_bound"
     ]
   },
   "source_review_packets": {
@@ -241,7 +255,7 @@
     ]
   },
   "ocr_benchmark_labeling_packet": {
-    "status": "blocked_ground_truth_labels_incomplete",
+    "status": "blocked_metrics_required_before_acceptance",
     "target": {
       "required_usable_redacted_receipts": 10,
       "parser_feed_default": false
@@ -249,14 +263,15 @@
     "label_counts": {
       "receipts_total": 10,
       "usable_redacted_receipts": 10,
-      "labeled_product_lines": 0,
-      "product_lines_with_expected_price": 0,
+      "labeled_product_lines": 36,
+      "usable_redacted_receipts_with_labeled_product_lines": 10,
+      "product_lines_with_expected_price": 36,
       "receipts_with_expected_total": 0,
       "parser_feed_requests": 0
     },
     "label_gap": {
       "receipts_needed": 0,
-      "product_line_labels_needed": 1,
+      "product_line_label_receipts_needed": 0,
       "parser_feed_requests_allowed_now": 0
     },
     "capability_flags": {
@@ -265,7 +280,6 @@
       "mayFeedRuntimeMatchingFromBenchmark": false
     },
     "blockers": [
-      "human_product_line_labels_required",
       "provider_output_metrics_not_computed",
       "parser_false_positive_gate_required",
       "may_feed_matching_default_false"
@@ -374,7 +388,7 @@
     {
       "task": "OCR benchmark labels and provider metrics",
       "lane": "Standard tooling, Strict acceptance",
-      "reason": "10 usable redacted receipt candidates are present; human product-line, price, and total labels are still needed before metrics can clear"
+      "reason": "10 usable redacted receipt candidates have product-line labels; provider metrics and parser false-positive checks are still needed before metrics can clear"
     },
     {
       "task": "Alias/source-review decision packet",

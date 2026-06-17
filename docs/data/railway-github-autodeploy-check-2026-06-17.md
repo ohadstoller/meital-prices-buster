@@ -127,13 +127,27 @@ Selecting the repo redirected to the GitHub Railway App installation flow and st
 
 A later retry used the existing Chrome profile and opened the exact client-owned Railway `web` service Settings URL. Chrome reached the URL but blocked `railway.com` with `ERR_BLOCKED_BY_CLIENT`, so the dashboard source connection could not continue in that profile/window.
 
-The Railway CLI read-back was also retried and now fails before status read-back with `invalid_grant`; run `railway login` again before relying on CLI deploy/status operations. A browserless `railway login` attempt produced an activation flow, but the one-time activation code was not recorded and browser automation could not complete `https://railway.com/activate` because Railway timed out/blocked in the browser surfaces. GitHub auto-deploy is still not connected.
+The Railway CLI read-back was also retried and now fails before status read-back with `invalid_grant`; run `railway login` again before relying on CLI deploy/status operations. A browserless `railway login` attempt produced an activation flow, but the activation value was not recorded and browser automation could not complete `https://railway.com/activate` because Railway timed out/blocked in the browser surfaces. GitHub auto-deploy is still not connected.
+
+## 2026-06-17 Unblocked Browser Retry
+
+The in-app browser later reached the client-owned Railway `web` service Settings page and opened `Source -> Connect Repo`.
+
+Observed:
+
+- `ohadstoller/meital-prices-buster` was visible in the Railway repo picker.
+- Selecting the repo opened the GitHub Railway App installation/configuration flow.
+- GitHub showed the Railway App is already installed for owner `ohadstoller` with access to all repositories.
+- Returning to Railway still left the service source unbound; selecting the repo again re-entered the GitHub App install/configuration flow instead of connecting the repo.
+- Railway CLI auth remained expired with `invalid_grant`, and no Railway API token was available for `serviceConnect`.
+
+Therefore, the current blocker is no longer repo visibility or GitHub App repository access. The blocker is completing the Railway service-source binding itself, either through a successful dashboard retry after the GitHub App loop or through a Railway API token-backed `serviceConnect` mutation.
 
 ## Decision
 
 Do not mark GitHub auto-deploy connected.
 
-The next setup path should use the Railway dashboard GitHub source connection from a browser profile where `railway.com` is not blocked and can complete GitHub sudo/passkey, or the Railway GraphQL `serviceConnect` mutation if an API token-backed Railway session is available. Refresh the local Railway CLI login before manual deploy/status operations.
+The next setup path should retry the Railway dashboard GitHub source connection from the already-installed Railway GitHub App state, or use the Railway GraphQL `serviceConnect` mutation if an API token-backed Railway session is available. Refresh the local Railway CLI login before manual deploy/status operations.
 
 ## Required Dashboard Settings
 

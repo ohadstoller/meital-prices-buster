@@ -195,7 +195,7 @@ function buildReport({
       {
         task: "OCR benchmark labeling and metrics",
         lane: "Standard tooling, Strict acceptance gate",
-        reason: "ground truth labels are empty and OCR output must not feed matching until metrics pass",
+        reason: "ground truth labels are now present; OCR output still must not feed matching until provider metrics and parser false-positive checks pass",
       },
       {
         task: "Alias review queue and evaluator promotion",
@@ -245,8 +245,11 @@ function buildOcrQueue(ocrBenchmarkReport) {
     ocrBenchmarkReport.capability_flags?.mayFeedRuntimeMatchingFromBenchmark === true;
   const usableRedactedReceipts = ocrBenchmarkReport.label_counts?.usable_redacted_receipts ?? 0;
   const labeledProductLines = ocrBenchmarkReport.label_counts?.labeled_product_lines ?? 0;
+  const labeledReceipts =
+    ocrBenchmarkReport.label_counts?.usable_redacted_receipts_with_labeled_product_lines ?? 0;
   const parserFeedRequests = ocrBenchmarkReport.label_counts?.parser_feed_requests ?? 0;
   const hasRequiredRedactedReceipts = usableRedactedReceipts >= 10;
+  const hasRequiredReceiptLabels = labeledReceipts >= 10;
   return {
     status:
       ocrAccepted && parserAccepted && mayFeedRuntime
@@ -257,18 +260,19 @@ function buildOcrQueue(ocrBenchmarkReport) {
       validation_valid: ocrBenchmarkReport.validation?.valid ?? null,
       usable_redacted_receipts: usableRedactedReceipts,
       labeled_product_lines: labeledProductLines,
+      usable_redacted_receipts_with_labeled_product_lines: labeledReceipts,
       parser_feed_requests: parserFeedRequests,
     },
     blockers: [
       hasRequiredRedactedReceipts ? null : "redacted_ground_truth_receipts_required",
-      labeledProductLines > 0 ? null : "human_product_line_labels_required",
+      hasRequiredReceiptLabels ? null : "human_product_line_labels_required",
       "provider_metrics_required",
       "parser_false_positive_gate_required",
       "may_feed_matching_default_false",
     ].filter(Boolean),
     next_required_evidence: [
       hasRequiredRedactedReceipts ? null : "at_least_10_real_redacted_receipts",
-      labeledProductLines > 0 ? null : "human_product_line_price_total_labels",
+      hasRequiredReceiptLabels ? null : "human_product_line_price_total_labels",
       "product_line_precision_recall_metrics",
       "price_and_total_extraction_metrics",
       "zero_parser_row_pairing_false_positives_for_feedable_rows",

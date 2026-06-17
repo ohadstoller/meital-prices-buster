@@ -41,6 +41,7 @@ describe("OCR benchmark ground truth report CLI", () => {
         receipts_total: 0,
         usable_redacted_receipts: 0,
         product_lines_total: 0,
+        usable_redacted_receipts_with_labeled_product_lines: 0,
       },
       capability_flags: {
         ocrBenchmarkAccepted: false,
@@ -79,6 +80,7 @@ describe("OCR benchmark ground truth report CLI", () => {
         receipts_total: 10,
         usable_redacted_receipts: 0,
         labeled_product_lines: 0,
+        usable_redacted_receipts_with_labeled_product_lines: 0,
         parser_feed_requests: 0,
       },
       capability_flags: {
@@ -118,6 +120,7 @@ describe("OCR benchmark ground truth report CLI", () => {
         receipts_total: 10,
         usable_redacted_receipts: 10,
         labeled_product_lines: 0,
+        usable_redacted_receipts_with_labeled_product_lines: 0,
         parser_feed_requests: 0,
       },
       capability_flags: {
@@ -129,6 +132,50 @@ describe("OCR benchmark ground truth report CLI", () => {
     expect(report.blockers).not.toContain("redacted_ground_truth_receipts_required");
     expect(report.blockers).toEqual([
       "human_product_line_labels_required",
+      "provider_output_metrics_not_computed",
+      "parser_false_positive_gate_required",
+      "may_feed_matching_default_false",
+    ]);
+  });
+
+  it("keeps 10 labeled redacted receipts blocked on metrics and parser acceptance", () => {
+    const tempRoot = createTempRoot();
+    const groundTruth = validGroundTruth();
+    groundTruth.status = "labels_ready_for_benchmark";
+    groundTruth.receipts = Array.from({ length: 10 }, (_, index) =>
+      labeledReceiptCandidate(index + 1),
+    );
+    const groundTruthPath = writeJson(tempRoot, "ground-truth.json", groundTruth);
+    const schemaPath = writeJson(tempRoot, "schema.json", validSchema());
+
+    const report = JSON.parse(
+      execFileSync(
+        "node",
+        [scriptPath, "--ground-truth", groundTruthPath, "--schema", schemaPath],
+        { cwd: process.cwd(), encoding: "utf8" },
+      ),
+    );
+
+    expect(report).toMatchObject({
+      artifact: "ocr_benchmark_ground_truth_report",
+      status: "blocked_metrics_not_computed",
+      validation: {
+        valid: true,
+      },
+      label_counts: {
+        receipts_total: 10,
+        usable_redacted_receipts: 10,
+        labeled_product_lines: 10,
+        usable_redacted_receipts_with_labeled_product_lines: 10,
+        parser_feed_requests: 0,
+      },
+      capability_flags: {
+        ocrBenchmarkAccepted: false,
+        parserAccepted: false,
+        mayFeedRuntimeMatchingFromBenchmark: false,
+      },
+    });
+    expect(report.blockers).toEqual([
       "provider_output_metrics_not_computed",
       "parser_false_positive_gate_required",
       "may_feed_matching_default_false",
@@ -219,6 +266,28 @@ function redactedReceiptCandidate(index: number) {
     parser_feed_eligibility: {
       may_feed_matching: false,
       reason: "redacted benchmark candidate available; human line labels pending",
+    },
+  };
+}
+
+function labeledReceiptCandidate(index: number) {
+  return {
+    ...redactedReceiptCandidate(index),
+    product_lines: [
+      {
+        line_id: "L01",
+        visible_source_code: `72900000000${String(index).padStart(2, "0")}`,
+        hebrew_name: `מוצר בדיקה ${index}`,
+        quantity_text: null,
+        expected_line_total: 10 + index,
+        expected_unit_price: null,
+        is_product_line: true,
+        notes: "unit test benchmark label",
+      },
+    ],
+    parser_feed_eligibility: {
+      may_feed_matching: false,
+      reason: "labeled benchmark candidate available; metrics still required",
     },
   };
 }

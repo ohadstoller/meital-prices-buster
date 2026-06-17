@@ -18,13 +18,13 @@ It is read-only. It does not connect Railway GitHub sources, import source rows,
 
 ## Packet Counts
 
-- Railway GitHub source connection: blocked, `source.repo = null`; dashboard reached the target repo but stopped at GitHub sudo/passkey confirmation, the later Chrome retry hit `ERR_BLOCKED_BY_CLIENT`, and the browserless CLI login activation could not complete through browser automation.
+- Railway GitHub source connection: blocked, `source.repo = null`; the latest dashboard retry reached Service Settings, showed the target private repo, and confirmed the Railway GitHub App is installed for all repos, but selecting the repo re-entered the GitHub App install/config flow instead of binding the service source. Railway CLI auth is still expired and no API token is available for `serviceConnect`.
 - Source candidates inspected: 32.
 - Already-seeded two-chain proof packets: 2.
 - One-chain official-source packets: 4.
 - New strict import candidate packets: 0.
-- OCR benchmark labeling slots: 10 usable redacted receipt candidates, 0 human-labeled product lines.
-- OCR benchmark receipts still needed: 0 usable redacted receipts; product-line/price/total labels and provider metrics are still needed.
+- OCR benchmark labeling slots: 10 usable redacted receipt candidates, 10 candidates with product-line labels, 36 labeled product lines.
+- OCR benchmark receipts still needed: 0 usable redacted receipts; provider metrics, parser false-positive checks, and receipt-total labels are still needed.
 - Alias review-only candidates: 1.
 - Strict import review candidates now: 0.
 - Controlled import runnable now: false.
@@ -32,10 +32,10 @@ It is read-only. It does not connect Railway GitHub sources, import source rows,
 
 ## Current Blockers
 
-- Railway auto-deploy needs a dashboard source connection from a browser profile where `railway.com` is not blocked, GitHub sudo/passkey completion, refreshed Railway CLI auth for read-back/manual deploys, or a Railway API token for `serviceConnect`.
+- Railway auto-deploy needs a successful dashboard source binding after the GitHub App install/config loop, refreshed Railway CLI auth for read-back/manual deploys, or a Railway API token for `serviceConnect`.
 - Locked selected stores have 0 new strict import candidates.
 - One-chain source packets are explicitly kept blocked until missing-chain evidence exists or a broader official source/store policy is approved.
-- OCR benchmark has 10 usable redacted candidates but 0 human-labeled product lines, no provider metrics, and cannot feed runtime matching.
+- OCR benchmark has 10 usable redacted candidates with product-line labels, but no provider metrics, no parser false-positive acceptance, no receipt-total labels, and cannot feed runtime matching.
 - Alias candidate is review-only; activation still requires source evidence and zero-false-positive evaluator proof.
 - Promotion queue has 0 promotable queues.
 - Live proof remains blocked until controlled import, OCR benchmark acceptance, alias/evaluator approval, promotable queue evidence, and deployed browser smoke all pass.

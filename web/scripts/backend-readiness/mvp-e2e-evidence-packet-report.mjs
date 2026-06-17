@@ -182,6 +182,7 @@ function buildReport({
       dashboard_attempt: railwaySourceStatus.dashboard_attempt ?? null,
       followup_attempt: railwaySourceStatus.followup_attempt ?? null,
       auth_cleanup_attempt: railwaySourceStatus.auth_cleanup_attempt ?? null,
+      source_connection_retry: railwaySourceStatus.source_connection_retry ?? null,
       connected: railwaySourceStatus.capability_flags?.githubAutoDeployConnected === true,
       blockers: railwaySourceStatus.blockers ?? [],
     },
@@ -258,7 +259,11 @@ function buildReport({
       {
         task: "OCR benchmark labels and provider metrics",
         lane: "Standard tooling, Strict acceptance",
-        reason: `${ocrPacket.label_counts.usable_redacted_receipts} usable redacted receipt candidates are present; human product-line, price, and total labels are still needed before metrics can clear`,
+        reason:
+          ocrPacket.label_counts.usable_redacted_receipts_with_labeled_product_lines >=
+          REQUIRED_OCR_BENCHMARK_RECEIPTS
+            ? `${ocrPacket.label_counts.usable_redacted_receipts_with_labeled_product_lines} usable redacted receipt candidates have product-line labels; provider metrics and parser false-positive checks are still needed before metrics can clear`
+            : `${ocrPacket.label_counts.usable_redacted_receipts} usable redacted receipt candidates are present; human product-line, price, and total labels are still needed before metrics can clear`,
       },
       {
         task: "Alias/source-review decision packet",
@@ -356,9 +361,12 @@ function buildOcrBenchmarkPacket(ocrBenchmarkReport) {
   const labelCounts = ocrBenchmarkReport.label_counts ?? {};
   const usableReceipts = labelCounts.usable_redacted_receipts ?? 0;
   const labeledProductLines = labelCounts.labeled_product_lines ?? 0;
+  const labeledReceipts = labelCounts.usable_redacted_receipts_with_labeled_product_lines ?? 0;
   const parserFeedRequests = labelCounts.parser_feed_requests ?? 0;
   return {
-    status: usableReceipts >= REQUIRED_OCR_BENCHMARK_RECEIPTS && labeledProductLines > 0
+    status:
+      usableReceipts >= REQUIRED_OCR_BENCHMARK_RECEIPTS &&
+      labeledReceipts >= REQUIRED_OCR_BENCHMARK_RECEIPTS
       ? "blocked_metrics_required_before_acceptance"
       : "blocked_ground_truth_labels_incomplete",
     target: {
@@ -369,13 +377,17 @@ function buildOcrBenchmarkPacket(ocrBenchmarkReport) {
       receipts_total: labelCounts.receipts_total ?? 0,
       usable_redacted_receipts: usableReceipts,
       labeled_product_lines: labeledProductLines,
+      usable_redacted_receipts_with_labeled_product_lines: labeledReceipts,
       product_lines_with_expected_price: labelCounts.product_lines_with_expected_price ?? 0,
       receipts_with_expected_total: labelCounts.receipts_with_expected_total ?? 0,
       parser_feed_requests: parserFeedRequests,
     },
     label_gap: {
       receipts_needed: Math.max(0, REQUIRED_OCR_BENCHMARK_RECEIPTS - usableReceipts),
-      product_line_labels_needed: labeledProductLines > 0 ? 0 : 1,
+      product_line_label_receipts_needed: Math.max(
+        0,
+        REQUIRED_OCR_BENCHMARK_RECEIPTS - labeledReceipts,
+      ),
       parser_feed_requests_allowed_now: 0,
     },
     capability_flags: {

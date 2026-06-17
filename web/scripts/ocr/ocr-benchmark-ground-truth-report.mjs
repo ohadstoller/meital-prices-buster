@@ -16,6 +16,7 @@ const DEFAULT_SCHEMA_PATH = path.join(
   REPO_ROOT,
   "docs/data/ocr-benchmark-ground-truth-template.schema.json",
 );
+const REQUIRED_USABLE_REDACTED_RECEIPTS = 10;
 
 function main() {
   const options = parseArgs(process.argv.slice(2));
@@ -79,6 +80,14 @@ function buildReport({ groundTruth, groundTruthPath, schema, schemaPath }) {
       typeof line.hebrew_name === "string" &&
       line.hebrew_name.length > 0,
   );
+  const usableReceiptsWithLabeledProductLines = usableReceipts.filter((receipt) =>
+    (Array.isArray(receipt.product_lines) ? receipt.product_lines : []).some(
+      (line) =>
+        line.is_product_line === true &&
+        typeof line.hebrew_name === "string" &&
+        line.hebrew_name.length > 0,
+    ),
+  );
   const priceLabeledLines = labeledProductLines.filter(
     (line) => typeof line.expected_line_total === "number",
   );
@@ -89,8 +98,9 @@ function buildReport({ groundTruth, groundTruthPath, schema, schemaPath }) {
     (receipt) => receipt.parser_feed_eligibility?.may_feed_matching === true,
   );
 
-  const hasEnoughReceipts = usableReceipts.length >= 10;
-  const hasEnoughLineLabels = labeledProductLines.length > 0;
+  const hasEnoughReceipts = usableReceipts.length >= REQUIRED_USABLE_REDACTED_RECEIPTS;
+  const hasEnoughLineLabels =
+    usableReceiptsWithLabeledProductLines.length >= REQUIRED_USABLE_REDACTED_RECEIPTS;
   const status =
     validationErrors.length > 0
       ? "invalid_ground_truth_input"
@@ -135,6 +145,8 @@ function buildReport({ groundTruth, groundTruthPath, schema, schemaPath }) {
       receipts_with_expected_total: totalLabeledReceipts.length,
       product_lines_total: productLines.length,
       labeled_product_lines: labeledProductLines.length,
+      usable_redacted_receipts_with_labeled_product_lines:
+        usableReceiptsWithLabeledProductLines.length,
       product_lines_with_expected_price: priceLabeledLines.length,
       parser_feed_requests: mayFeedMatchingRequests.length,
     },

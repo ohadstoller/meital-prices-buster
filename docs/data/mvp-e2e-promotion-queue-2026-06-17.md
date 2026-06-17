@@ -13,7 +13,8 @@ Machine-readable artifact: [`mvp-e2e-promotion-queue-2026-06-17.json`](./mvp-e2e
 - blocked queues now: `7`
 - current safe source-import candidates: `0`
 - usable redacted OCR benchmark receipts: `10`
-- human-labeled OCR product lines: `0`
+- usable redacted OCR benchmark receipts with product-line labels: `10`
+- human-labeled OCR product lines: `36`
 - alias review candidates: `1`
 - controlled fixture smoke available: `true`
 - controlled fixture match count: `2`
@@ -31,12 +32,12 @@ Machine-readable artifact: [`mvp-e2e-promotion-queue-2026-06-17.json`](./mvp-e2e
 ## Next Evidence Needed
 
 - Broader official two-chain source evidence beyond the locked selected-store result.
-- Human product-line, price, total, and parser-feed labels for the 10 redacted OCR benchmark candidates.
-- OCR provider/parser metrics after the human labels are complete.
+- OCR provider/parser metrics for the 10 labeled redacted OCR benchmark candidates.
+- Receipt-total labels are still absent; they are needed before total-detection metrics can clear.
 - Human/source review for the one offline alias candidate before any alias evaluator promotion.
 - DB-backed evaluator rerun with `0` false positives after any import or alias promotion.
 - Live browser smoke after each strict promotion.
 
 ## Railway Source Connection Note
 
-GitHub auto-deploy remains unresolved. Railway docs describe service source connection through Service Settings or Public API `serviceConnect`; current read-back still shows `web_source = null`, local CLI auth needs `railway login`, and the latest browserless login attempt could not complete because Railway activation timed out/blocked in browser automation.
+GitHub auto-deploy remains unresolved. Railway docs describe service source connection through Service Settings or Public API `serviceConnect`; current read-back still shows `web_source = null`, local CLI auth needs `railway login`, and the latest usable dashboard retry showed the target repo but re-entered the GitHub Railway App install/config flow instead of binding the repo to the service.

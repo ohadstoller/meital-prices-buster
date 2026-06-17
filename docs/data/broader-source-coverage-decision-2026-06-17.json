@@ -2,7 +2,7 @@
   "artifact": "broader_source_coverage_decision_report",
   "artifact_version": "1.0",
   "status": "blocked_broader_official_source_evidence_required",
-  "generated_at": "2026-06-17T14:06:03.302Z",
+  "generated_at": "2026-06-17T14:38:54.502Z",
   "input_refs": {
     "source_import_readiness_ref": "docs/data/receipt-source-import-readiness-2026-06-17.json",
     "strategy_ref": "docs/data/broader-source-coverage-strategy-2026-06-17.md"
