@@ -115,6 +115,8 @@ Official Railway docs describe this as either a Service Settings "Service Source
 
 The local GraphQL helper still has no Railway API token, so the API path cannot be executed from this environment yet.
 
+Machine-readable follow-up status is recorded in [`railway-github-source-status-2026-06-17.json`](./railway-github-source-status-2026-06-17.json). It confirms the same blocker: `source_repo = null`, no current CLI source-connect command, and no Railway API token available for `serviceConnect`.
+
 ## Decision
 
 Do not mark GitHub auto-deploy connected.

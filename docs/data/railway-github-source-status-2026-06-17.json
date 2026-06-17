@@ -1,0 +1,41 @@
+{
+  "artifact": "railway_github_source_status",
+  "artifact_version": "1.0",
+  "status": "blocked_not_connected",
+  "generated_at": "2026-06-17T12:47:42Z",
+  "project_id": "428884af-5dee-475e-ad1b-a258aa3add80",
+  "project_name": "Meital",
+  "service_id": "ba0564ce-d5dd-4055-9fa6-b746003fabe5",
+  "service_name": "web",
+  "environment_id": "fafab17d-556b-4e30-9fae-2afccc140c1a",
+  "environment_name": "production",
+  "cli_user_email": "manager@studiohess.org",
+  "railway_cli_version": "railway 4.64.0",
+  "source_repo": null,
+  "web_source": null,
+  "github_repo_target": "ohadstoller/meital-prices-buster",
+  "dashboard_source_connection_required": true,
+  "api_service_connect_possible_with_token": true,
+  "api_token_available_in_shell": false,
+  "cli_source_connect_command_available": false,
+  "latest_deployment": {
+    "id": "f73e0b7b-e2dc-4a35-b053-438d3d4ffb05",
+    "status": "SUCCESS",
+    "message": "Deploy promotion queue 23348b9"
+  },
+  "capability_flags": {
+    "githubAutoDeployConnected": false,
+    "canVerifyManualDeploy": true,
+    "canConnectSourceFromCurrentCli": false,
+    "canConnectSourceFromCurrentShellApi": false
+  },
+  "blockers": [
+    "railway_web_source_repo_null",
+    "railway_cli_has_no_source_connect_command",
+    "railway_api_token_not_available_for_serviceConnect"
+  ],
+  "next_actions": [
+    "Connect the web service to the GitHub repository from Railway Service Settings, or provide a Railway API token that can run serviceConnect.",
+    "After source connection, push a no-op commit or small docs-safe commit and verify a new Railway deployment is created by GitHub source rather than railway up."
+  ]
+}
