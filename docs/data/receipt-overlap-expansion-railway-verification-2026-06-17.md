@@ -73,6 +73,8 @@ pnpm --dir web smoke:live -- --receipt /Users/ohadstoller/Development/meital-pri
 Result:
 
 - URL: `https://web-production-f564a.up.railway.app`
+- Deployment: `2c41d9d8-0a79-480f-85b9-bf7beeb585ae`
+- Commit: `74036a6`
 - `/api/health`: `200`
 - Health seed counts: `2` chains, `2` stores, `11` canonical products, `22` source products, `11` inactive aliases, `37` total `store_prices` rows.
 - `/api/scan`: `200`
