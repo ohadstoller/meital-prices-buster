@@ -15,8 +15,8 @@
   },
   "source_fixture_contract": {
     "fixture_status": "draft_seed_fixture_not_import_ready",
-    "fixture_sha256": "4c9d4935c5cf402b02f725a1c9286362eaa1b8db6774603cf7777cea0bcfb5b6",
-    "fixture_role": "static_source_evidence_fixture_with_approved_upca_extension_authorized_by_this_successor_artifact",
+    "fixture_sha256": "5f4e3b01fcb070637007bb113479545c628a2b736853d2c00c429e6b43031c14",
+    "fixture_role": "static_source_evidence_fixture_with_approved_upca_and_receipt_overlap_extensions_authorized_by_successor_artifacts",
     "dry_run_role_rejected_as_seed_payload": "policy_resolution_artifact_not_seed_payload",
     "approval_authorizes_transform": true,
     "allowed_transform": "fixture_rows_to_phase1a_seed_rows_only"
@@ -32,12 +32,12 @@
   "row_counts": {
     "chains": 2,
     "stores": 2,
-    "canonical_products": 10,
-    "source_products": 20,
-    "inactive_product_aliases": 10,
+    "canonical_products": 11,
+    "source_products": 22,
+    "inactive_product_aliases": 11,
     "store_prices": 0,
     "import_snapshots": 1,
-    "total_non_price_seed_rows": 45
+    "total_non_price_seed_rows": 49
   },
   "canonical_keys": [
     "cp_tnuva_milk_3pct_1l",
@@ -49,7 +49,8 @@
     "cp_osem_spaghetti_500g",
     "cp_hashachar_spread_500g",
     "cp_osem_bamba_80g",
-    "cp_cocoa_pebbles_cereal_311g"
+    "cp_cocoa_pebbles_cereal_311g",
+    "cp_pesek_zman_wafer_fingers_108g"
   ],
   "store_refs": [
     "store_shufersal_express_ramat_gan_haraa_152",

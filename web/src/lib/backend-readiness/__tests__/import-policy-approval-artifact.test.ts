@@ -58,8 +58,8 @@ describe("import policy approval artifact", () => {
           "product_aliases",
         ],
         blockedCurrentTargetTables: ["store_prices"],
-        futureSeedCandidateRows: 44,
-        inactiveAliasRows: 10,
+        futureSeedCandidateRows: 48,
+        inactiveAliasRows: 11,
         storePriceRows: 0,
         reviewStatusPolicy: "blocked_requires_explicit_strict_lane_policy",
         importSnapshotDatePolicy: "blocked_requires_explicit_strict_lane_policy",
@@ -86,16 +86,16 @@ describe("import policy approval artifact", () => {
       sourceCounts: {
         chainStorePrerequisites: 2,
         tableMappings: 6,
-        canonicalProducts: 10,
-        sourceProductRows: 20,
-        inactiveBarcodeAliasCandidates: 10,
+        canonicalProducts: 11,
+        sourceProductRows: 22,
+        inactiveBarcodeAliasCandidates: 11,
       },
       targetCounts: {
         chains: 2,
         stores: 2,
-        canonicalProducts: 10,
-        sourceProducts: 20,
-        inactiveProductAliases: 10,
+        canonicalProducts: 11,
+        sourceProducts: 22,
+        inactiveProductAliases: 11,
         storePrices: 0,
       },
       handoffToStrictLane: {
@@ -119,7 +119,7 @@ describe("import policy approval artifact", () => {
       expect.arrayContaining([
         expect.objectContaining({
           targetTable: "product_aliases",
-          projectedRows: 10,
+          projectedRows: 11,
           policyState: "strict_lane_candidate_blocked",
           aliasActivationAllowed: false,
           runtimeUseAllowed: false,

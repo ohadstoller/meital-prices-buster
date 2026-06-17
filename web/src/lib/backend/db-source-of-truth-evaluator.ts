@@ -789,7 +789,7 @@ function collectInvalidReasons(input: {
     }
   }
 
-  if (input.fixture.validation_summary.canonical_product_count !== 10) {
+  if (input.fixture.validation_summary.canonical_product_count !== 11) {
     reasons.push(
       `fixture_canonical_count:${input.fixture.validation_summary.canonical_product_count}`,
     );

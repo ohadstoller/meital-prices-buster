@@ -158,7 +158,7 @@ async function loadArtifacts(options) {
     `Unsupported store-price approval status: ${approval.status ?? "<missing>"}.`,
   );
   assert(
-    approval.price_import_id === "mvp-store-price-import-v1-first-live-subset",
+    approval.price_import_id === "mvp-store-price-import-v1-receipt-overlap",
     `Unsupported price import id: ${approval.price_import_id ?? "<missing>"}.`,
   );
   assert(Array.isArray(fixture.source_product_rows), "Fixture is missing source product rows.");

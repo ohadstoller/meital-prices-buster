@@ -7,7 +7,7 @@ The current live controlled OCR proof is intentionally narrow:
 - Google Vision OCR can run on a receipt image.
 - The parser extracts conservative code+price rows.
 - Runtime matching currently accepts only exact source-code matches that exist in the seeded `source_products` proof catalog.
-- The seeded proof catalog is small: 10 canonical products, 20 source rows, 10 inactive aliases.
+- The seeded proof catalog is small: 11 canonical products, 22 source rows, 11 inactive aliases.
 - Active alias matching and fuzzy/name matching remain disabled until evaluator gates prove they are safe.
 
 Therefore a real receipt can OCR several rows but match only one product if only one extracted code overlaps the current proof catalog.

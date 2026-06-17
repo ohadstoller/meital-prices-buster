@@ -194,8 +194,8 @@ describe("MVP store-price readiness report CLI", () => {
 
       expect(report.status).toBe("blocked_store_price_mapping_verified");
       expect(report.counts).toMatchObject({
-        includedSourceRowsFound: 18,
-        includedStorePricesFound: 18,
+        includedSourceRowsFound: 20,
+        includedStorePricesFound: 20,
         excludedSourceRowsFound: 2,
         excludedStorePricesFound: 0,
         canonicalCacheMismatches: 0,

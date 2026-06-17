@@ -3,7 +3,7 @@
   "generated_at": "2026-06-16T12:28:01Z",
   "artifact_kind": "mvp_store_price_import_approval",
   "status": "approved_for_phase1a_store_price_import",
-  "price_import_id": "mvp-store-price-import-v1-first-live-subset",
+  "price_import_id": "mvp-store-price-import-v1-receipt-overlap",
   "refs": {
     "batch_plan": ".omx/plans/backend-store-price-ocr-e2e-batch-20260615T225531Z.md",
     "seed_import_approval": "docs/data/mvp-2chain-seed-import-approval.json",
@@ -15,8 +15,8 @@
   },
   "source_fixture_contract": {
     "fixture_status": "draft_seed_fixture_not_import_ready",
-    "fixture_sha256": "4c9d4935c5cf402b02f725a1c9286362eaa1b8db6774603cf7777cea0bcfb5b6",
-    "fixture_role": "selected_20_source_products_with_18_rows_authorized_for_first_live_price_lookup_after_upca_extension",
+    "fixture_sha256": "5f4e3b01fcb070637007bb113479545c628a2b736853d2c00c429e6b43031c14",
+    "fixture_role": "selected_22_source_products_with_20_rows_authorized_for_receipt_overlap_price_lookup_after_upca_extension",
     "approval_authorizes_transform": true,
     "allowed_transform": "included_selected_source_products_to_phase1a_store_price_rows_only"
   },
@@ -43,9 +43,9 @@
   "row_counts": {
     "chains": 2,
     "stores": 2,
-    "canonical_products": 10,
-    "source_products": 20,
-    "store_prices": 18,
+    "canonical_products": 11,
+    "source_products": 22,
+    "store_prices": 20,
     "import_snapshots": 1
   },
   "store_price_scope": {
@@ -60,14 +60,15 @@
       "cp_osem_spaghetti_500g",
       "cp_hashachar_spread_500g",
       "cp_osem_bamba_80g",
-      "cp_cocoa_pebbles_cereal_311g"
+      "cp_cocoa_pebbles_cereal_311g",
+      "cp_pesek_zman_wafer_fingers_108g"
     ],
     "excluded_canonical_keys": [
       "cp_tnuva_white_cheese_5pct_250g"
     ],
     "excluded_source_product_rows": 2,
-    "target_store_price_rows": 18,
-    "exclusion_reason": "current_rami_levy_store_055_pricefull_missing_selected_item_code_7290000047621; approved UPC-A cereal extension has both selected-store price rows",
+    "target_store_price_rows": 20,
+    "exclusion_reason": "current_rami_levy_store_055_pricefull_missing_selected_item_code_7290000047621; approved UPC-A cereal extension and receipt-overlap Pesek Zman extension both have selected-store price rows",
     "identity_catalog_policy": "excluded_product_remains_seeded_for_identity_only_not_first_price_proof"
   },
   "canonical_keys": [
@@ -80,7 +81,8 @@
     "cp_osem_spaghetti_500g",
     "cp_hashachar_spread_500g",
     "cp_osem_bamba_80g",
-    "cp_cocoa_pebbles_cereal_311g"
+    "cp_cocoa_pebbles_cereal_311g",
+    "cp_pesek_zman_wafer_fingers_108g"
   ],
   "store_refs": [
     "store_shufersal_express_ramat_gan_haraa_152",
@@ -119,7 +121,7 @@
     "barcode_cases_remain_blocked_or_scoped",
     "receipt_inputs_not_accepted",
     "false_positive_evaluator_not_run",
-    "runtime_matcher_not_hardened_against_imported_prices",
+    "runtime_matcher_hardened_but_alias_and_ocr_gates_remain_blocked",
     "ocr_parser_not_accepted",
     "live_price_comparison_not_ready",
     "live_proof_not_ready"

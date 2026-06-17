@@ -43,7 +43,13 @@ export default function ChatPage() {
   const introItems = useMemo<SequenceItem[]>(() => {
     if (!session.sessionId) return [];
     const greet = "שלום, בדקתי את הקבלה שלך.";
-    const receipt = `${session.store?.name}, ${session.store?.city} · ${session.itemCount} מוצרים. הנה הסיכום הראשוני:`;
+    const lineSummary = receiptLineSummary({
+      matchedCount: session.matchedCount ?? session.products.length,
+      receiptLineCount:
+        session.receiptLineCount ?? session.itemCount ?? session.products.length,
+      unmatchedCount: session.unmatchedCount ?? session.unmatchedProducts.length,
+    });
+    const receipt = `${session.store?.name}, ${session.store?.city} · ${lineSummary} הנה הסיכום הראשוני:`;
     const tease = "זה לא הרבה ולא מעט. אבל יש שם סיפורים.";
     const ask = "רוצה לראות? 👀";
     return [
@@ -58,7 +64,7 @@ export default function ChatPage() {
         node: (
           <MessageRow animate={false}>
             <b>{session.store?.name}</b>, {session.store?.city} ·{" "}
-            {session.itemCount} מוצרים. הנה הסיכום הראשוני:
+            {lineSummary} הנה הסיכום הראשוני:
           </MessageRow>
         ),
       },
@@ -331,4 +337,21 @@ function remainingLabel(remaining: number) {
   if (remaining <= 0) return "לסיכום";
   if (remaining === 1) return "מוצר אחד";
   return `עוד ${Math.min(remaining, 2)} מוצרים`;
+}
+
+function receiptLineSummary({
+  matchedCount,
+  receiptLineCount,
+  unmatchedCount,
+}: {
+  matchedCount: number;
+  receiptLineCount: number;
+  unmatchedCount: number;
+}) {
+  if (receiptLineCount > matchedCount || unmatchedCount > 0) {
+    return `התאמתי ${matchedCount} מתוך ${receiptLineCount} שורות, ${unmatchedCount} נשארו בלי התאמה בטוחה.`;
+  }
+
+  if (matchedCount === 1) return "התאמתי מוצר אחד.";
+  return `התאמתי ${matchedCount} מוצרים.`;
 }

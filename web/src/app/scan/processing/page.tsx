@@ -125,9 +125,9 @@ function ProcessingContent() {
             רגע, אני בודקת...
           </h1>
           <p className="mt-2 text-[12px] font-medium leading-relaxed text-ink-70">
-            בודקת את הקלט מול נתוני ההדגמה
+            בודקת את הקלט מול נתוני המקור
             <br />
-            בלי להפעיל OCR או השוואת מחיר חיה
+            משווה רק התאמות בטוחות, והשאר נשאר פתוח
           </p>
         </div>
 

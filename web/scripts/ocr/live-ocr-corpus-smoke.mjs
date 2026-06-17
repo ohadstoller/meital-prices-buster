@@ -28,6 +28,7 @@ async function main() {
     baseUrl,
     corpusMode: options.corpusMode,
     health,
+    includeParsedRows: options.includeParsedRows,
     scans,
     sourceCatalog,
     totalImagesDiscovered: discoveredImagePaths.length,
@@ -60,6 +61,7 @@ function parseArgs(args) {
     corpusMode: "default_ignored_local_folder",
     limit: null,
     expectOcr: false,
+    includeParsedRows: false,
     skipHealth: false,
   };
 
@@ -86,6 +88,10 @@ function parseArgs(args) {
     }
     if (arg === "--expect-ocr") {
       options.expectOcr = true;
+      continue;
+    }
+    if (arg === "--include-parsed-rows") {
+      options.includeParsedRows = true;
       continue;
     }
     if (arg === "--skip-health") {
@@ -171,8 +177,31 @@ async function scanReceiptImage(baseUrl, imagePath, ordinal) {
     ...products.map((product) => product?.barcode),
     ...unmatchedProducts.map((product) => product?.barcode),
   ].filter((value) => typeof value === "string" && value.length > 0);
+  const parsedRows = [
+    ...products.map((product, rowIndex) =>
+      sanitizeParsedRow({
+        barcode: product?.barcode,
+        matched: true,
+        name: product?.name,
+        pricePaid: product?.pricePaid,
+        reason: null,
+        rowIndex,
+      }),
+    ),
+    ...unmatchedProducts.map((product, rowIndex) =>
+      sanitizeParsedRow({
+        barcode: product?.barcode,
+        matched: false,
+        name: product?.name,
+        pricePaid: product?.pricePaid,
+        reason: product?.reason ?? "unknown",
+        rowIndex: products.length + rowIndex,
+      }),
+    ),
+  ].filter(Boolean);
 
   return {
+    receipt_id: `ignored_local_receipt_${String(ordinal).padStart(3, "0")}`,
     ordinal,
     status: response.status,
     ok: response.ok,
@@ -185,6 +214,7 @@ async function scanReceiptImage(baseUrl, imagePath, ordinal) {
     products: products.length,
     unmatched: unmatchedProducts.length,
     parsedCodes,
+    parsedRows,
     parsedCodeShape: summarizeCodeShape(parsedCodes),
     unmatchedReasonCounts: countBy(
       unmatchedProducts,
@@ -192,6 +222,27 @@ async function scanReceiptImage(baseUrl, imagePath, ordinal) {
     ),
     storePricesAvailable: body?.capabilityFlags?.storePricesAvailable === true,
     livePriceComparisonReady: body?.capabilityFlags?.livePriceComparisonReady === true,
+  };
+}
+
+function sanitizeParsedRow(row) {
+  const code = typeof row.barcode === "string" && row.barcode.length > 0 ? row.barcode : null;
+  if (!code) return null;
+
+  return {
+    row_id: `parsed_row_${String(row.rowIndex + 1).padStart(2, "0")}`,
+    code,
+    code_shape: codeShape(code),
+    name:
+      typeof row.name === "string" && row.name.length > 0
+        ? collapseWhitespace(row.name)
+        : null,
+    line_total:
+      typeof row.pricePaid === "number" && Number.isFinite(row.pricePaid)
+        ? Math.round(row.pricePaid * 100) / 100
+        : null,
+    matched_seed_source: row.matched,
+    unmatched_reason: row.matched ? null : row.reason,
   };
 }
 
@@ -203,7 +254,15 @@ async function readJsonResponse(response) {
   }
 }
 
-function buildReport({ baseUrl, corpusMode, health, scans, sourceCatalog, totalImagesDiscovered }) {
+function buildReport({
+  baseUrl,
+  corpusMode,
+  health,
+  includeParsedRows,
+  scans,
+  sourceCatalog,
+  totalImagesDiscovered,
+}) {
   const statusCounts = countBy(scans, (scan) => String(scan.status));
   const modeCounts = countBy(scans, (scan) => scan.mode ?? "none");
   const evidenceStatusCounts = countBy(scans, (scan) => scan.evidenceStatus ?? "none");
@@ -225,6 +284,7 @@ function buildReport({ baseUrl, corpusMode, health, scans, sourceCatalog, totalI
     baseUrl,
     corpus_mode: corpusMode,
     output_sanitized: true,
+    parsed_rows_included: includeParsedRows,
     provider_text_persisted: false,
     receipt_paths_persisted: false,
     receipt_filenames_persisted: false,
@@ -256,8 +316,11 @@ function buildReport({ baseUrl, corpusMode, health, scans, sourceCatalog, totalI
         unmatched_no_seed_source_match_rows: unmatchedReasonCounts.no_seed_source_match ?? 0,
         matching_or_proof_ready: false,
       },
+      ...(includeParsedRows
+        ? { unique_parsed_codes: [...new Set(parsedCodes)].sort() }
+        : {}),
     },
-    scans: scans.map(sanitizeScanForOutput),
+    scans: scans.map((scan) => sanitizeScanForOutput(scan, { includeParsedRows })),
     failure_summary: {
       expected_ocr_no_images: false,
       expected_ocr_not_attempted: 0,
@@ -291,9 +354,12 @@ function loadSourceCatalog() {
   };
 }
 
-function sanitizeScanForOutput(scan) {
+function sanitizeScanForOutput(scan, { includeParsedRows }) {
   const sanitizedScan = { ...scan };
   delete sanitizedScan.parsedCodes;
+  if (!includeParsedRows) {
+    delete sanitizedScan.parsedRows;
+  }
   return sanitizedScan;
 }
 
@@ -315,7 +381,10 @@ function summarizeCodeShape(codes) {
     total_codes: codes.length,
     unique_codes: uniqueCodes.size,
     global_ean13_codes: codes.filter((code) => /^\d{13}$/u.test(code)).length,
-    other_numeric_codes: codes.filter((code) => /^\d+$/u.test(code) && !/^\d{13}$/u.test(code)).length,
+    global_upca_codes: codes.filter((code) => /^\d{12}$/u.test(code)).length,
+    other_numeric_codes: codes.filter(
+      (code) => /^\d+$/u.test(code) && !/^\d{12,13}$/u.test(code),
+    ).length,
     non_numeric_codes: codes.filter((code) => !/^\d+$/u.test(code)).length,
   };
 }
@@ -339,11 +408,23 @@ function summarizeSourceOverlap(parsedCodes, sourceCodeSet) {
     total_parsed_code_misses: parsedCodes.length - matchedParsedCodes.length,
     unique_parsed_code_misses: uniqueParsedCodes.size - matchedUniqueParsedCodes.size,
     ean13_parsed_code_hits: matchedParsedCodes.filter((code) => /^\d{13}$/u.test(code)).length,
+    upca_parsed_code_hits: matchedParsedCodes.filter((code) => /^\d{12}$/u.test(code)).length,
     other_numeric_parsed_code_hits: matchedParsedCodes.filter(
-      (code) => /^\d+$/u.test(code) && !/^\d{13}$/u.test(code),
+      (code) => /^\d+$/u.test(code) && !/^\d{12,13}$/u.test(code),
     ).length,
     non_numeric_parsed_code_hits: matchedParsedCodes.filter((code) => !/^\d+$/u.test(code)).length,
   };
+}
+
+function codeShape(code) {
+  if (/^\d{13}$/u.test(code)) return "global_ean13_shape";
+  if (/^\d{12}$/u.test(code)) return "global_upca_shape";
+  if (/^\d+$/u.test(code)) return "other_numeric_shape";
+  return "non_numeric_shape";
+}
+
+function collapseWhitespace(value) {
+  return value.replace(/\s+/gu, " ").trim();
 }
 
 function mergeCountRecords(records) {
@@ -373,11 +454,14 @@ function trimTrailingSlash(value) {
 }
 
 function printHelp() {
-  console.log(`Usage: pnpm --dir web ocr:live-corpus-smoke [--base-url URL] [--receipts-dir DIR] [--limit N] [--expect-ocr] [--skip-health]
+  console.log(`Usage: pnpm --dir web ocr:live-corpus-smoke [--base-url URL] [--receipts-dir DIR] [--limit N] [--expect-ocr] [--include-parsed-rows] [--skip-health]
 
 Uploads local ignored receipt images to an existing /api/scan endpoint and emits
 aggregate-only diagnostic JSON. This is test-only and does not create OCR
-benchmark evidence, parser acceptance, receipt evidence, or live-proof evidence.`);
+benchmark evidence, parser acceptance, receipt evidence, or live-proof evidence.
+Pass --include-parsed-rows to include sanitized parser rows grouped by opaque
+receipt id for source-overlap diagnostics. Raw OCR text, paths, filenames, and
+secrets are never included.`);
 }
 
 main().catch((error) => {

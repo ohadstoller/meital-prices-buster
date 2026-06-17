@@ -3,6 +3,8 @@
 import { create } from "zustand";
 import type { MatchedProduct, ScanResponse, Store } from "@/types/api";
 
+type UnmatchedProduct = NonNullable<ScanResponse["unmatchedProducts"]>[number];
+
 interface ScanSessionState {
   // Set after OCR
   sessionId: string | null;
@@ -13,10 +15,14 @@ interface ScanSessionState {
   frayerTax: number | null;
   frayerTaxPct: number | null;
   itemCount: number | null;
+  matchedCount: number | null;
+  receiptLineCount: number | null;
+  unmatchedCount: number | null;
   outlierCount: number | null;
   topOutliers: Array<{ id: string; name: string; diff: number }>;
   annualProjection: number | null;
   products: MatchedProduct[];
+  unmatchedProducts: UnmatchedProduct[];
 
   // Chat pagination
   currentPage: number;
@@ -44,10 +50,14 @@ const initialState = {
   frayerTax: null,
   frayerTaxPct: null,
   itemCount: null,
+  matchedCount: null,
+  receiptLineCount: null,
+  unmatchedCount: null,
   outlierCount: null,
   topOutliers: [],
   annualProjection: null,
   products: [],
+  unmatchedProducts: [],
   currentPage: 0,
   totalPages: 0,
   revealedProducts: [],
@@ -84,10 +94,17 @@ export const useScanSession = create<ScanSessionState>((set, get) => ({
       frayerTax: result.summary.frayerTax,
       frayerTaxPct: result.summary.frayerTaxPct,
       itemCount: result.summary.itemCount,
+      matchedCount: result.summary.matchedCount ?? result.products.length,
+      receiptLineCount:
+        result.summary.receiptLineCount ??
+        result.products.length + (result.unmatchedProducts?.length ?? 0),
+      unmatchedCount:
+        result.summary.unmatchedCount ?? result.unmatchedProducts?.length ?? 0,
       outlierCount: result.summary.outlierCount,
       topOutliers: result.summary.topOutliers,
       annualProjection: result.summary.annualProjection,
       products: result.products,
+      unmatchedProducts: result.unmatchedProducts ?? [],
       currentPage: 0,
       totalPages: 0,
       revealedProducts: [],

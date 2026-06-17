@@ -294,7 +294,7 @@ describe("DB-backed source-of-truth evaluator", () => {
     expect(report.status).toBe("blocked_db_source_of_truth_evaluator");
     expect(report.storePriceProof).toMatchObject({
       status: "verified_first_live_subset",
-      priceImportId: "mvp-store-price-import-v1-first-live-subset",
+      priceImportId: storePriceScope.priceImportId,
       counts: {
         includedSourceRowsFound: storePriceScope.targetStorePriceRows,
         includedStorePricesFound: storePriceScope.targetStorePriceRows,
@@ -411,12 +411,12 @@ describe("DB-backed source-of-truth evaluator", () => {
   it("fails closed on imported count drift and active seed barcode aliases", () => {
     const report = buildReport(
       buildSnapshot({
-      counts: {
-        activeProductAliases: 1,
-        canonicalProducts: expectedSeedCounts.canonicalProducts,
-        chains: 2,
-        importSnapshots: 1,
-        inactiveProductAliases: 8,
+        counts: {
+          activeProductAliases: 1,
+          canonicalProducts: expectedSeedCounts.canonicalProducts,
+          chains: 2,
+          importSnapshots: 1,
+          inactiveProductAliases: 8,
           sourceProducts: 17,
           storePrices: 0,
           stores: 2,
@@ -427,8 +427,8 @@ describe("DB-backed source-of-truth evaluator", () => {
     expect(report.status).toBe("invalid_db_source_of_truth_evaluator");
     expect(report.invalidReasons).toEqual(
       expect.arrayContaining([
-        "count_drift:sourceProducts:expected_20:actual_17",
-        "count_drift:inactiveProductAliases:expected_10:actual_8",
+        "count_drift:sourceProducts:expected_22:actual_17",
+        "count_drift:inactiveProductAliases:expected_11:actual_8",
         "count_drift:activeProductAliases:expected_0:actual_1",
         "active_product_aliases_present:1",
       ]),

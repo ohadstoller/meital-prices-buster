@@ -81,9 +81,9 @@ describe("source-of-truth report CLI", { timeout: REPORT_CLI_TEST_TIMEOUT_MS }, 
     expect(report).toMatchObject({
       status: "blocked_static_fixture_scaffold",
       counts: {
-        canonicalProducts: 10,
-        sourceProductRows: 20,
-        inactiveBarcodeAliasCandidates: 10,
+        canonicalProducts: 11,
+        sourceProductRows: 22,
+        inactiveBarcodeAliasCandidates: 11,
         storePriceRowsExpected: 0,
       },
       integrityFailures: [],

@@ -55,16 +55,16 @@ describe("seed/import dry-run report", () => {
       sourceCounts: {
         chainStorePrerequisites: 2,
         tableMappings: 6,
-        canonicalProducts: 10,
-        sourceProductRows: 20,
-        inactiveBarcodeAliasCandidates: 10,
+        canonicalProducts: 11,
+        sourceProductRows: 22,
+        inactiveBarcodeAliasCandidates: 11,
       },
       targetCounts: {
         chains: 2,
         stores: 2,
-        canonicalProducts: 10,
-        sourceProducts: 20,
-        inactiveProductAliases: 10,
+        canonicalProducts: 11,
+        sourceProducts: 22,
+        inactiveProductAliases: 11,
         storePrices: 0,
       },
       exitPolicy: {
@@ -85,9 +85,9 @@ describe("seed/import dry-run report", () => {
 
     expect(group(report, "chains").actualRows).toBe(2);
     expect(group(report, "stores").actualRows).toBe(2);
-    expect(group(report, "canonical_products").actualRows).toBe(10);
-    expect(group(report, "source_products").actualRows).toBe(20);
-    expect(group(report, "product_aliases").actualRows).toBe(10);
+    expect(group(report, "canonical_products").actualRows).toBe(11);
+    expect(group(report, "source_products").actualRows).toBe(22);
+    expect(group(report, "product_aliases").actualRows).toBe(11);
     expect(group(report, "store_prices").actualRows).toBe(0);
 
     for (const row of rows) {
@@ -99,7 +99,7 @@ describe("seed/import dry-run report", () => {
 
     expect(
       group(report, "product_aliases").rows.map((row) => row.values.active),
-    ).toEqual(Array.from({ length: 10 }, () => false));
+    ).toEqual(Array.from({ length: 11 }, () => false));
     expect(group(report, "store_prices").rows).toEqual([]);
     expect(
       report.blockedTargets.find((target) => target.targetTable === "store_prices"),
@@ -245,7 +245,7 @@ describe("seed/import dry-run report", () => {
         policy.targetColumn === "canonical_name",
     );
 
-    expect(policies).toHaveLength(10);
+    expect(policies).toHaveLength(11);
     expect(policies.every((policy) => policy.resolutionStatus === "blocked_unresolved")).toBe(
       true,
     );

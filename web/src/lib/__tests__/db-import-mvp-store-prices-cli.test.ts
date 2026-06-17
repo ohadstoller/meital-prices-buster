@@ -143,15 +143,15 @@ describe("MVP store-price import CLI guardrails", () => {
         mode: "dry-run",
         status: "dry_run_valid",
         plannedCounts: {
-          selected_source_products: 18,
+          selected_source_products: 20,
           source_files: 2,
-          store_prices: 18,
+          store_prices: 20,
           import_snapshots: 1,
         },
         databaseCounts: {
-          selected_source_products: 18,
+          selected_source_products: 20,
           source_files: 2,
-          store_prices: 18,
+          store_prices: 20,
           import_snapshots: 1,
         },
         capabilityFlags: {
@@ -167,12 +167,12 @@ describe("MVP store-price import CLI guardrails", () => {
         expect.arrayContaining([
           expect.objectContaining({
             fileName: "PriceFull7290027600007-007-179-20260615-125709.gz",
-            itemCount: 10,
+            itemCount: 11,
             snapshotDate: "2026-06-15",
           }),
           expect.objectContaining({
             fileName: "PriceFull7290058140886-055-202606160010.gz",
-            itemCount: 10,
+            itemCount: 11,
             snapshotDate: "2026-06-16",
           }),
         ]),
@@ -194,8 +194,8 @@ describe("MVP store-price import CLI guardrails", () => {
         databaseCounts: Record<string, number>;
         plannedCounts: Record<string, number>;
       };
-      expect(report.plannedCounts.store_prices).toBe(18);
-      expect(report.databaseCounts.store_prices).toBe(18);
+      expect(report.plannedCounts.store_prices).toBe(20);
+      expect(report.databaseCounts.store_prices).toBe(20);
     });
   });
 

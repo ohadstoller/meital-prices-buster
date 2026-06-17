@@ -1,0 +1,1095 @@
+{
+  "artifact": "live_ocr_corpus_smoke",
+  "artifact_version": "1.0",
+  "status": "test_only_not_evidence",
+  "baseUrl": "https://web-production-f564a.up.railway.app",
+  "corpus_mode": "default_ignored_local_folder",
+  "output_sanitized": true,
+  "parsed_rows_included": true,
+  "provider_text_persisted": false,
+  "receipt_paths_persisted": false,
+  "receipt_filenames_persisted": false,
+  "source_catalog": {
+    "source_catalog_ref": "docs/data/mvp-canonical-seed-fixture.json",
+    "fixture_status": "draft_seed_fixture_not_import_ready",
+    "source_product_rows": 20,
+    "unique_source_codes": 10,
+    "code_shape": {
+      "total_codes": 20,
+      "unique_codes": 10,
+      "global_ean13_codes": 18,
+      "global_upca_codes": 2,
+      "other_numeric_codes": 0,
+      "non_numeric_codes": 0
+    }
+  },
+  "total_images_discovered": 23,
+  "images_uploaded": 23,
+  "health": {
+    "status": 200,
+    "databaseConfigured": true,
+    "databaseReachable": true,
+    "schemaReady": true,
+    "seedCounts": {
+      "chains": 2,
+      "stores": 2,
+      "canonicalProducts": 10,
+      "sourceProducts": 20,
+      "inactiveProductAliases": 10,
+      "storePrices": 26
+    }
+  },
+  "aggregate": {
+    "http_status_counts": {
+      "200": 12,
+      "422": 11
+    },
+    "intake_mode_counts": {
+      "google_vision_ocr_code_price_lines": 12,
+      "google_vision_ocr_no_accepted_lines": 11
+    },
+    "evidence_status_counts": {
+      "ocr_output_test_only_not_benchmark_accepted": 12,
+      "ocr_attempted_no_accepted_lines_test_only": 11
+    },
+    "error_code_counts": {
+      "NO_PRODUCTS": 11
+    },
+    "ocr_attempted_count": 23,
+    "matched_product_count": 1,
+    "unmatched_product_count": 40,
+    "scans_with_matched_products": 1,
+    "scans_with_live_price_comparison": 1,
+    "scans_with_store_prices_available": 12,
+    "unmatched_reason_counts": {
+      "no_seed_source_match": 40
+    },
+    "parsed_code_shape": {
+      "total_codes": 41,
+      "unique_codes": 32,
+      "global_ean13_codes": 16,
+      "global_upca_codes": 3,
+      "other_numeric_codes": 22,
+      "non_numeric_codes": 0,
+      "sum_unique_codes_per_scan": 33
+    },
+    "parsed_source_overlap": {
+      "total_parsed_code_hits": 1,
+      "unique_parsed_code_hits": 1,
+      "total_parsed_code_misses": 40,
+      "unique_parsed_code_misses": 31,
+      "ean13_parsed_code_hits": 0,
+      "upca_parsed_code_hits": 1,
+      "other_numeric_parsed_code_hits": 0,
+      "non_numeric_parsed_code_hits": 0,
+      "unmatched_no_seed_source_match_rows": 40,
+      "matching_or_proof_ready": false
+    },
+    "unique_parsed_codes": [
+      "2118195",
+      "2120839",
+      "290011199395",
+      "3281765",
+      "3290801",
+      "3579610",
+      "3579979",
+      "3580313",
+      "3603257",
+      "3623169",
+      "3624298",
+      "3624441",
+      "3631824",
+      "3636350",
+      "3695518",
+      "3709565",
+      "3806851",
+      "3833648",
+      "3834365",
+      "3834413",
+      "501141753976",
+      "7290000000091",
+      "7290000189192",
+      "7290016272796",
+      "7290117264492",
+      "7290119373048",
+      "7296073515357",
+      "7702018981564",
+      "8410376037883",
+      "8410376061772",
+      "8410376064353",
+      "884912129512"
+    ]
+  },
+  "scans": [
+    {
+      "receipt_id": "ignored_local_receipt_001",
+      "ordinal": 1,
+      "status": 200,
+      "ok": true,
+      "errorCode": null,
+      "mode": "google_vision_ocr_code_price_lines",
+      "evidenceStatus": "ocr_output_test_only_not_benchmark_accepted",
+      "ocrAttempted": true,
+      "products": 0,
+      "unmatched": 2,
+      "parsedRows": [
+        {
+          "row_id": "parsed_row_01",
+          "code": "3833648",
+          "code_shape": "other_numeric_shape",
+          "name": "מבצע: שעועית לבנה 1 ק\"ג",
+          "line_total": 18.9,
+          "matched_seed_source": false,
+          "unmatched_reason": "no_seed_source_match"
+        },
+        {
+          "row_id": "parsed_row_02",
+          "code": "3834365",
+          "code_shape": "other_numeric_shape",
+          "name": "מבצע: פקדון תירוש סגל 1 ליטר",
+          "line_total": 12.6,
+          "matched_seed_source": false,
+          "unmatched_reason": "no_seed_source_match"
+        }
+      ],
+      "parsedCodeShape": {
+        "total_codes": 2,
+        "unique_codes": 2,
+        "global_ean13_codes": 0,
+        "global_upca_codes": 0,
+        "other_numeric_codes": 2,
+        "non_numeric_codes": 0
+      },
+      "unmatchedReasonCounts": {
+        "no_seed_source_match": 2
+      },
+      "storePricesAvailable": true,
+      "livePriceComparisonReady": false
+    },
+    {
+      "receipt_id": "ignored_local_receipt_002",
+      "ordinal": 2,
+      "status": 200,
+      "ok": true,
+      "errorCode": null,
+      "mode": "google_vision_ocr_code_price_lines",
+      "evidenceStatus": "ocr_output_test_only_not_benchmark_accepted",
+      "ocrAttempted": true,
+      "products": 0,
+      "unmatched": 1,
+      "parsedRows": [
+        {
+          "row_id": "parsed_row_01",
+          "code": "3806851",
+          "code_shape": "other_numeric_shape",
+          "name": "מבצע: חטיפים מתוקים עלית 390 גרם",
+          "line_total": 23.5,
+          "matched_seed_source": false,
+          "unmatched_reason": "no_seed_source_match"
+        }
+      ],
+      "parsedCodeShape": {
+        "total_codes": 1,
+        "unique_codes": 1,
+        "global_ean13_codes": 0,
+        "global_upca_codes": 0,
+        "other_numeric_codes": 1,
+        "non_numeric_codes": 0
+      },
+      "unmatchedReasonCounts": {
+        "no_seed_source_match": 1
+      },
+      "storePricesAvailable": true,
+      "livePriceComparisonReady": false
+    },
+    {
+      "receipt_id": "ignored_local_receipt_003",
+      "ordinal": 3,
+      "status": 200,
+      "ok": true,
+      "errorCode": null,
+      "mode": "google_vision_ocr_code_price_lines",
+      "evidenceStatus": "ocr_output_test_only_not_benchmark_accepted",
+      "ocrAttempted": true,
+      "products": 0,
+      "unmatched": 1,
+      "parsedRows": [
+        {
+          "row_id": "parsed_row_01",
+          "code": "3834413",
+          "code_shape": "other_numeric_shape",
+          "name": "מבצע: גל כביסה פרסיל 2.5 ליטר",
+          "line_total": 29.9,
+          "matched_seed_source": false,
+          "unmatched_reason": "no_seed_source_match"
+        }
+      ],
+      "parsedCodeShape": {
+        "total_codes": 1,
+        "unique_codes": 1,
+        "global_ean13_codes": 0,
+        "global_upca_codes": 0,
+        "other_numeric_codes": 1,
+        "non_numeric_codes": 0
+      },
+      "unmatchedReasonCounts": {
+        "no_seed_source_match": 1
+      },
+      "storePricesAvailable": true,
+      "livePriceComparisonReady": false
+    },
+    {
+      "receipt_id": "ignored_local_receipt_004",
+      "ordinal": 4,
+      "status": 200,
+      "ok": true,
+      "errorCode": null,
+      "mode": "google_vision_ocr_code_price_lines",
+      "evidenceStatus": "ocr_output_test_only_not_benchmark_accepted",
+      "ocrAttempted": true,
+      "products": 0,
+      "unmatched": 2,
+      "parsedRows": [
+        {
+          "row_id": "parsed_row_01",
+          "code": "3695518",
+          "code_shape": "other_numeric_shape",
+          "name": "מבצע: 13.6012 פתיתים אפויים אסם 400-500",
+          "line_total": 1,
+          "matched_seed_source": false,
+          "unmatched_reason": "no_seed_source_match"
+        },
+        {
+          "row_id": "parsed_row_02",
+          "code": "3709565",
+          "code_shape": "other_numeric_shape",
+          "name": "מבצע: מוע2ב22 שוקולד חלב אצבעות קינדר 0",
+          "line_total": 1,
+          "matched_seed_source": false,
+          "unmatched_reason": "no_seed_source_match"
+        }
+      ],
+      "parsedCodeShape": {
+        "total_codes": 2,
+        "unique_codes": 2,
+        "global_ean13_codes": 0,
+        "global_upca_codes": 0,
+        "other_numeric_codes": 2,
+        "non_numeric_codes": 0
+      },
+      "unmatchedReasonCounts": {
+        "no_seed_source_match": 2
+      },
+      "storePricesAvailable": true,
+      "livePriceComparisonReady": false
+    },
+    {
+      "receipt_id": "ignored_local_receipt_005",
+      "ordinal": 5,
+      "status": 200,
+      "ok": true,
+      "errorCode": null,
+      "mode": "google_vision_ocr_code_price_lines",
+      "evidenceStatus": "ocr_output_test_only_not_benchmark_accepted",
+      "ocrAttempted": true,
+      "products": 0,
+      "unmatched": 2,
+      "parsedRows": [
+        {
+          "row_id": "parsed_row_01",
+          "code": "2118195",
+          "code_shape": "other_numeric_shape",
+          "name": "מבצע: ליפטון ילו לייבל100ש1.5*",
+          "line_total": 11.9,
+          "matched_seed_source": false,
+          "unmatched_reason": "no_seed_source_match"
+        },
+        {
+          "row_id": "parsed_row_02",
+          "code": "2120839",
+          "code_shape": "other_numeric_shape",
+          "name": "מבצע: קונפיטורה שקדיה 450 גרם",
+          "line_total": 11.9,
+          "matched_seed_source": false,
+          "unmatched_reason": "no_seed_source_match"
+        }
+      ],
+      "parsedCodeShape": {
+        "total_codes": 2,
+        "unique_codes": 2,
+        "global_ean13_codes": 0,
+        "global_upca_codes": 0,
+        "other_numeric_codes": 2,
+        "non_numeric_codes": 0
+      },
+      "unmatchedReasonCounts": {
+        "no_seed_source_match": 2
+      },
+      "storePricesAvailable": true,
+      "livePriceComparisonReady": false
+    },
+    {
+      "receipt_id": "ignored_local_receipt_006",
+      "ordinal": 6,
+      "status": 200,
+      "ok": true,
+      "errorCode": null,
+      "mode": "google_vision_ocr_code_price_lines",
+      "evidenceStatus": "ocr_output_test_only_not_benchmark_accepted",
+      "ocrAttempted": true,
+      "products": 0,
+      "unmatched": 10,
+      "parsedRows": [
+        {
+          "row_id": "parsed_row_01",
+          "code": "3624298",
+          "code_shape": "other_numeric_shape",
+          "name": "מבצע: 2412 שוקולד לינדט אקסלנס 50-100 ג",
+          "line_total": 1,
+          "matched_seed_source": false,
+          "unmatched_reason": "no_seed_source_match"
+        },
+        {
+          "row_id": "parsed_row_02",
+          "code": "3579979",
+          "code_shape": "other_numeric_shape",
+          "name": "מבצע: קופ. אישי הנחה קמח חיטה לבן +ם",
+          "line_total": 3,
+          "matched_seed_source": false,
+          "unmatched_reason": "no_seed_source_match"
+        },
+        {
+          "row_id": "parsed_row_03",
+          "code": "3636350",
+          "code_shape": "other_numeric_shape",
+          "name": "מבצע: קמח חיטה לבן +סיבים 1 קג",
+          "line_total": 6.9,
+          "matched_seed_source": false,
+          "unmatched_reason": "no_seed_source_match"
+        },
+        {
+          "row_id": "parsed_row_04",
+          "code": "3624441",
+          "code_shape": "other_numeric_shape",
+          "name": "מבצע: 1212 עגבניות מרוסק/מחית/חומוס/שוע",
+          "line_total": 1,
+          "matched_seed_source": false,
+          "unmatched_reason": "no_seed_source_match"
+        },
+        {
+          "row_id": "parsed_row_05",
+          "code": "3624441",
+          "code_shape": "other_numeric_shape",
+          "name": "מבצע: 1212 עגבניות מרוסק/מחית/חומוס/שוע",
+          "line_total": 1,
+          "matched_seed_source": false,
+          "unmatched_reason": "no_seed_source_match"
+        },
+        {
+          "row_id": "parsed_row_06",
+          "code": "3603257",
+          "code_shape": "other_numeric_shape",
+          "name": "מבצע: קופ. אישי 2ב טורטיה זרעי ציה/",
+          "line_total": 11.9,
+          "matched_seed_source": false,
+          "unmatched_reason": "no_seed_source_match"
+        },
+        {
+          "row_id": "parsed_row_07",
+          "code": "3623169",
+          "code_shape": "other_numeric_shape",
+          "name": "מבצע: 1612 טורטיה חיטה/פשתן וציה/כוסמת/",
+          "line_total": 1,
+          "matched_seed_source": false,
+          "unmatched_reason": "no_seed_source_match"
+        },
+        {
+          "row_id": "parsed_row_08",
+          "code": "3579610",
+          "code_shape": "other_numeric_shape",
+          "name": "מבצע: קופ אישי הנחה פסטה רומן 500 ג",
+          "line_total": 3,
+          "matched_seed_source": false,
+          "unmatched_reason": "no_seed_source_match"
+        },
+        {
+          "row_id": "parsed_row_09",
+          "code": "3580313",
+          "code_shape": "other_numeric_shape",
+          "name": "מבצע: קופ אישי הנחה חמאה שופרסל 200",
+          "line_total": 2,
+          "matched_seed_source": false,
+          "unmatched_reason": "no_seed_source_match"
+        },
+        {
+          "row_id": "parsed_row_10",
+          "code": "3631824",
+          "code_shape": "other_numeric_shape",
+          "name": "מבצע ש חמאה שופרסל 200 גרם",
+          "line_total": 4.9,
+          "matched_seed_source": false,
+          "unmatched_reason": "no_seed_source_match"
+        }
+      ],
+      "parsedCodeShape": {
+        "total_codes": 10,
+        "unique_codes": 9,
+        "global_ean13_codes": 0,
+        "global_upca_codes": 0,
+        "other_numeric_codes": 10,
+        "non_numeric_codes": 0
+      },
+      "unmatchedReasonCounts": {
+        "no_seed_source_match": 10
+      },
+      "storePricesAvailable": true,
+      "livePriceComparisonReady": false
+    },
+    {
+      "receipt_id": "ignored_local_receipt_007",
+      "ordinal": 7,
+      "status": 422,
+      "ok": false,
+      "errorCode": "NO_PRODUCTS",
+      "mode": "google_vision_ocr_no_accepted_lines",
+      "evidenceStatus": "ocr_attempted_no_accepted_lines_test_only",
+      "ocrAttempted": true,
+      "products": 0,
+      "unmatched": 0,
+      "parsedRows": [],
+      "parsedCodeShape": {
+        "total_codes": 0,
+        "unique_codes": 0,
+        "global_ean13_codes": 0,
+        "global_upca_codes": 0,
+        "other_numeric_codes": 0,
+        "non_numeric_codes": 0
+      },
+      "unmatchedReasonCounts": {},
+      "storePricesAvailable": false,
+      "livePriceComparisonReady": false
+    },
+    {
+      "receipt_id": "ignored_local_receipt_008",
+      "ordinal": 8,
+      "status": 422,
+      "ok": false,
+      "errorCode": "NO_PRODUCTS",
+      "mode": "google_vision_ocr_no_accepted_lines",
+      "evidenceStatus": "ocr_attempted_no_accepted_lines_test_only",
+      "ocrAttempted": true,
+      "products": 0,
+      "unmatched": 0,
+      "parsedRows": [],
+      "parsedCodeShape": {
+        "total_codes": 0,
+        "unique_codes": 0,
+        "global_ean13_codes": 0,
+        "global_upca_codes": 0,
+        "other_numeric_codes": 0,
+        "non_numeric_codes": 0
+      },
+      "unmatchedReasonCounts": {},
+      "storePricesAvailable": false,
+      "livePriceComparisonReady": false
+    },
+    {
+      "receipt_id": "ignored_local_receipt_009",
+      "ordinal": 9,
+      "status": 200,
+      "ok": true,
+      "errorCode": null,
+      "mode": "google_vision_ocr_code_price_lines",
+      "evidenceStatus": "ocr_output_test_only_not_benchmark_accepted",
+      "ocrAttempted": true,
+      "products": 0,
+      "unmatched": 3,
+      "parsedRows": [
+        {
+          "row_id": "parsed_row_01",
+          "code": "7290117264492",
+          "code_shape": "global_ean13_shape",
+          "name": "OCR line 1",
+          "line_total": 15.9,
+          "matched_seed_source": false,
+          "unmatched_reason": "no_seed_source_match"
+        },
+        {
+          "row_id": "parsed_row_02",
+          "code": "7290117264492",
+          "code_shape": "global_ean13_shape",
+          "name": "OCR line 2",
+          "line_total": 15.9,
+          "matched_seed_source": false,
+          "unmatched_reason": "no_seed_source_match"
+        },
+        {
+          "row_id": "parsed_row_03",
+          "code": "7290117264492",
+          "code_shape": "global_ean13_shape",
+          "name": "OCR line 3",
+          "line_total": 15.9,
+          "matched_seed_source": false,
+          "unmatched_reason": "no_seed_source_match"
+        }
+      ],
+      "parsedCodeShape": {
+        "total_codes": 3,
+        "unique_codes": 1,
+        "global_ean13_codes": 3,
+        "global_upca_codes": 0,
+        "other_numeric_codes": 0,
+        "non_numeric_codes": 0
+      },
+      "unmatchedReasonCounts": {
+        "no_seed_source_match": 3
+      },
+      "storePricesAvailable": true,
+      "livePriceComparisonReady": false
+    },
+    {
+      "receipt_id": "ignored_local_receipt_010",
+      "ordinal": 10,
+      "status": 422,
+      "ok": false,
+      "errorCode": "NO_PRODUCTS",
+      "mode": "google_vision_ocr_no_accepted_lines",
+      "evidenceStatus": "ocr_attempted_no_accepted_lines_test_only",
+      "ocrAttempted": true,
+      "products": 0,
+      "unmatched": 0,
+      "parsedRows": [],
+      "parsedCodeShape": {
+        "total_codes": 0,
+        "unique_codes": 0,
+        "global_ean13_codes": 0,
+        "global_upca_codes": 0,
+        "other_numeric_codes": 0,
+        "non_numeric_codes": 0
+      },
+      "unmatchedReasonCounts": {},
+      "storePricesAvailable": false,
+      "livePriceComparisonReady": false
+    },
+    {
+      "receipt_id": "ignored_local_receipt_011",
+      "ordinal": 11,
+      "status": 200,
+      "ok": true,
+      "errorCode": null,
+      "mode": "google_vision_ocr_code_price_lines",
+      "evidenceStatus": "ocr_output_test_only_not_benchmark_accepted",
+      "ocrAttempted": true,
+      "products": 0,
+      "unmatched": 4,
+      "parsedRows": [
+        {
+          "row_id": "parsed_row_01",
+          "code": "3290801",
+          "code_shape": "other_numeric_shape",
+          "name": "מבצע: 10 קוקטייל זיתים/מרוקאי/חרוזית 27",
+          "line_total": 1,
+          "matched_seed_source": false,
+          "unmatched_reason": "no_seed_source_match"
+        },
+        {
+          "row_id": "parsed_row_02",
+          "code": "3290801",
+          "code_shape": "other_numeric_shape",
+          "name": "מבצע: 10 קוקטייל זיתים/מרוקאי/חרוזית 27",
+          "line_total": 1,
+          "matched_seed_source": false,
+          "unmatched_reason": "no_seed_source_match"
+        },
+        {
+          "row_id": "parsed_row_03",
+          "code": "3290801",
+          "code_shape": "other_numeric_shape",
+          "name": "מבצע: 10 קוקטייל זיתים/מרוקאי/חרוזית 27",
+          "line_total": 1,
+          "matched_seed_source": false,
+          "unmatched_reason": "no_seed_source_match"
+        },
+        {
+          "row_id": "parsed_row_04",
+          "code": "3281765",
+          "code_shape": "other_numeric_shape",
+          "name": "מבצע: קופ אישי הנחה נוזל כלים אקולר",
+          "line_total": 2,
+          "matched_seed_source": false,
+          "unmatched_reason": "no_seed_source_match"
+        }
+      ],
+      "parsedCodeShape": {
+        "total_codes": 4,
+        "unique_codes": 2,
+        "global_ean13_codes": 0,
+        "global_upca_codes": 0,
+        "other_numeric_codes": 4,
+        "non_numeric_codes": 0
+      },
+      "unmatchedReasonCounts": {
+        "no_seed_source_match": 4
+      },
+      "storePricesAvailable": true,
+      "livePriceComparisonReady": false
+    },
+    {
+      "receipt_id": "ignored_local_receipt_012",
+      "ordinal": 12,
+      "status": 422,
+      "ok": false,
+      "errorCode": "NO_PRODUCTS",
+      "mode": "google_vision_ocr_no_accepted_lines",
+      "evidenceStatus": "ocr_attempted_no_accepted_lines_test_only",
+      "ocrAttempted": true,
+      "products": 0,
+      "unmatched": 0,
+      "parsedRows": [],
+      "parsedCodeShape": {
+        "total_codes": 0,
+        "unique_codes": 0,
+        "global_ean13_codes": 0,
+        "global_upca_codes": 0,
+        "other_numeric_codes": 0,
+        "non_numeric_codes": 0
+      },
+      "unmatchedReasonCounts": {},
+      "storePricesAvailable": false,
+      "livePriceComparisonReady": false
+    },
+    {
+      "receipt_id": "ignored_local_receipt_013",
+      "ordinal": 13,
+      "status": 422,
+      "ok": false,
+      "errorCode": "NO_PRODUCTS",
+      "mode": "google_vision_ocr_no_accepted_lines",
+      "evidenceStatus": "ocr_attempted_no_accepted_lines_test_only",
+      "ocrAttempted": true,
+      "products": 0,
+      "unmatched": 0,
+      "parsedRows": [],
+      "parsedCodeShape": {
+        "total_codes": 0,
+        "unique_codes": 0,
+        "global_ean13_codes": 0,
+        "global_upca_codes": 0,
+        "other_numeric_codes": 0,
+        "non_numeric_codes": 0
+      },
+      "unmatchedReasonCounts": {},
+      "storePricesAvailable": false,
+      "livePriceComparisonReady": false
+    },
+    {
+      "receipt_id": "ignored_local_receipt_014",
+      "ordinal": 14,
+      "status": 422,
+      "ok": false,
+      "errorCode": "NO_PRODUCTS",
+      "mode": "google_vision_ocr_no_accepted_lines",
+      "evidenceStatus": "ocr_attempted_no_accepted_lines_test_only",
+      "ocrAttempted": true,
+      "products": 0,
+      "unmatched": 0,
+      "parsedRows": [],
+      "parsedCodeShape": {
+        "total_codes": 0,
+        "unique_codes": 0,
+        "global_ean13_codes": 0,
+        "global_upca_codes": 0,
+        "other_numeric_codes": 0,
+        "non_numeric_codes": 0
+      },
+      "unmatchedReasonCounts": {},
+      "storePricesAvailable": false,
+      "livePriceComparisonReady": false
+    },
+    {
+      "receipt_id": "ignored_local_receipt_015",
+      "ordinal": 15,
+      "status": 422,
+      "ok": false,
+      "errorCode": "NO_PRODUCTS",
+      "mode": "google_vision_ocr_no_accepted_lines",
+      "evidenceStatus": "ocr_attempted_no_accepted_lines_test_only",
+      "ocrAttempted": true,
+      "products": 0,
+      "unmatched": 0,
+      "parsedRows": [],
+      "parsedCodeShape": {
+        "total_codes": 0,
+        "unique_codes": 0,
+        "global_ean13_codes": 0,
+        "global_upca_codes": 0,
+        "other_numeric_codes": 0,
+        "non_numeric_codes": 0
+      },
+      "unmatchedReasonCounts": {},
+      "storePricesAvailable": false,
+      "livePriceComparisonReady": false
+    },
+    {
+      "receipt_id": "ignored_local_receipt_016",
+      "ordinal": 16,
+      "status": 422,
+      "ok": false,
+      "errorCode": "NO_PRODUCTS",
+      "mode": "google_vision_ocr_no_accepted_lines",
+      "evidenceStatus": "ocr_attempted_no_accepted_lines_test_only",
+      "ocrAttempted": true,
+      "products": 0,
+      "unmatched": 0,
+      "parsedRows": [],
+      "parsedCodeShape": {
+        "total_codes": 0,
+        "unique_codes": 0,
+        "global_ean13_codes": 0,
+        "global_upca_codes": 0,
+        "other_numeric_codes": 0,
+        "non_numeric_codes": 0
+      },
+      "unmatchedReasonCounts": {},
+      "storePricesAvailable": false,
+      "livePriceComparisonReady": false
+    },
+    {
+      "receipt_id": "ignored_local_receipt_017",
+      "ordinal": 17,
+      "status": 422,
+      "ok": false,
+      "errorCode": "NO_PRODUCTS",
+      "mode": "google_vision_ocr_no_accepted_lines",
+      "evidenceStatus": "ocr_attempted_no_accepted_lines_test_only",
+      "ocrAttempted": true,
+      "products": 0,
+      "unmatched": 0,
+      "parsedRows": [],
+      "parsedCodeShape": {
+        "total_codes": 0,
+        "unique_codes": 0,
+        "global_ean13_codes": 0,
+        "global_upca_codes": 0,
+        "other_numeric_codes": 0,
+        "non_numeric_codes": 0
+      },
+      "unmatchedReasonCounts": {},
+      "storePricesAvailable": false,
+      "livePriceComparisonReady": false
+    },
+    {
+      "receipt_id": "ignored_local_receipt_018",
+      "ordinal": 18,
+      "status": 422,
+      "ok": false,
+      "errorCode": "NO_PRODUCTS",
+      "mode": "google_vision_ocr_no_accepted_lines",
+      "evidenceStatus": "ocr_attempted_no_accepted_lines_test_only",
+      "ocrAttempted": true,
+      "products": 0,
+      "unmatched": 0,
+      "parsedRows": [],
+      "parsedCodeShape": {
+        "total_codes": 0,
+        "unique_codes": 0,
+        "global_ean13_codes": 0,
+        "global_upca_codes": 0,
+        "other_numeric_codes": 0,
+        "non_numeric_codes": 0
+      },
+      "unmatchedReasonCounts": {},
+      "storePricesAvailable": false,
+      "livePriceComparisonReady": false
+    },
+    {
+      "receipt_id": "ignored_local_receipt_019",
+      "ordinal": 19,
+      "status": 200,
+      "ok": true,
+      "errorCode": null,
+      "mode": "google_vision_ocr_code_price_lines",
+      "evidenceStatus": "ocr_output_test_only_not_benchmark_accepted",
+      "ocrAttempted": true,
+      "products": 0,
+      "unmatched": 1,
+      "parsedRows": [
+        {
+          "row_id": "parsed_row_01",
+          "code": "7296073515357",
+          "code_shape": "global_ean13_shape",
+          "name": "פיתו אסליות 5ית",
+          "line_total": 10,
+          "matched_seed_source": false,
+          "unmatched_reason": "no_seed_source_match"
+        }
+      ],
+      "parsedCodeShape": {
+        "total_codes": 1,
+        "unique_codes": 1,
+        "global_ean13_codes": 1,
+        "global_upca_codes": 0,
+        "other_numeric_codes": 0,
+        "non_numeric_codes": 0
+      },
+      "unmatchedReasonCounts": {
+        "no_seed_source_match": 1
+      },
+      "storePricesAvailable": true,
+      "livePriceComparisonReady": false
+    },
+    {
+      "receipt_id": "ignored_local_receipt_020",
+      "ordinal": 20,
+      "status": 422,
+      "ok": false,
+      "errorCode": "NO_PRODUCTS",
+      "mode": "google_vision_ocr_no_accepted_lines",
+      "evidenceStatus": "ocr_attempted_no_accepted_lines_test_only",
+      "ocrAttempted": true,
+      "products": 0,
+      "unmatched": 0,
+      "parsedRows": [],
+      "parsedCodeShape": {
+        "total_codes": 0,
+        "unique_codes": 0,
+        "global_ean13_codes": 0,
+        "global_upca_codes": 0,
+        "other_numeric_codes": 0,
+        "non_numeric_codes": 0
+      },
+      "unmatchedReasonCounts": {},
+      "storePricesAvailable": false,
+      "livePriceComparisonReady": false
+    },
+    {
+      "receipt_id": "ignored_local_receipt_021",
+      "ordinal": 21,
+      "status": 200,
+      "ok": true,
+      "errorCode": null,
+      "mode": "google_vision_ocr_code_price_lines",
+      "evidenceStatus": "ocr_output_test_only_not_benchmark_accepted",
+      "ocrAttempted": true,
+      "products": 0,
+      "unmatched": 3,
+      "parsedRows": [
+        {
+          "row_id": "parsed_row_01",
+          "code": "501141753976",
+          "code_shape": "global_upca_shape",
+          "name": "סנליות פיניש ?",
+          "line_total": 39.9,
+          "matched_seed_source": false,
+          "unmatched_reason": "no_seed_source_match"
+        },
+        {
+          "row_id": "parsed_row_02",
+          "code": "290011199395",
+          "code_shape": "global_upca_shape",
+          "name": "קטשופ היינץ רפ ?",
+          "line_total": 11.99,
+          "matched_seed_source": false,
+          "unmatched_reason": "no_seed_source_match"
+        },
+        {
+          "row_id": "parsed_row_03",
+          "code": "7702018981564",
+          "code_shape": "global_ean13_shape",
+          "name": "גילוח גיל",
+          "line_total": 14.9,
+          "matched_seed_source": false,
+          "unmatched_reason": "no_seed_source_match"
+        }
+      ],
+      "parsedCodeShape": {
+        "total_codes": 3,
+        "unique_codes": 3,
+        "global_ean13_codes": 1,
+        "global_upca_codes": 2,
+        "other_numeric_codes": 0,
+        "non_numeric_codes": 0
+      },
+      "unmatchedReasonCounts": {
+        "no_seed_source_match": 3
+      },
+      "storePricesAvailable": true,
+      "livePriceComparisonReady": false
+    },
+    {
+      "receipt_id": "ignored_local_receipt_022",
+      "ordinal": 22,
+      "status": 200,
+      "ok": true,
+      "errorCode": null,
+      "mode": "google_vision_ocr_code_price_lines",
+      "evidenceStatus": "ocr_output_test_only_not_benchmark_accepted",
+      "ocrAttempted": true,
+      "products": 0,
+      "unmatched": 3,
+      "parsedRows": [
+        {
+          "row_id": "parsed_row_01",
+          "code": "7290117264492",
+          "code_shape": "global_ean13_shape",
+          "name": "OCR line 1",
+          "line_total": 15.9,
+          "matched_seed_source": false,
+          "unmatched_reason": "no_seed_source_match"
+        },
+        {
+          "row_id": "parsed_row_02",
+          "code": "7290117264492",
+          "code_shape": "global_ean13_shape",
+          "name": "OCR line 2",
+          "line_total": 15.9,
+          "matched_seed_source": false,
+          "unmatched_reason": "no_seed_source_match"
+        },
+        {
+          "row_id": "parsed_row_03",
+          "code": "7290117264492",
+          "code_shape": "global_ean13_shape",
+          "name": "OCR line 3",
+          "line_total": 15.9,
+          "matched_seed_source": false,
+          "unmatched_reason": "no_seed_source_match"
+        }
+      ],
+      "parsedCodeShape": {
+        "total_codes": 3,
+        "unique_codes": 1,
+        "global_ean13_codes": 3,
+        "global_upca_codes": 0,
+        "other_numeric_codes": 0,
+        "non_numeric_codes": 0
+      },
+      "unmatchedReasonCounts": {
+        "no_seed_source_match": 3
+      },
+      "storePricesAvailable": true,
+      "livePriceComparisonReady": false
+    },
+    {
+      "receipt_id": "ignored_local_receipt_023",
+      "ordinal": 23,
+      "status": 200,
+      "ok": true,
+      "errorCode": null,
+      "mode": "google_vision_ocr_code_price_lines",
+      "evidenceStatus": "ocr_output_test_only_not_benchmark_accepted",
+      "ocrAttempted": true,
+      "products": 1,
+      "unmatched": 8,
+      "parsedRows": [
+        {
+          "row_id": "parsed_row_01",
+          "code": "884912129512",
+          "code_shape": "global_upca_shape",
+          "name": "דגני בוקר קוקו פבלס 311 גרם",
+          "line_total": 21.6,
+          "matched_seed_source": true,
+          "unmatched_reason": null
+        },
+        {
+          "row_id": "parsed_row_02",
+          "code": "8410376037883",
+          "code_shape": "global_ean13_shape",
+          "name": "עוגיות שוקולד ציפ",
+          "line_total": 37.2,
+          "matched_seed_source": false,
+          "unmatched_reason": "no_seed_source_match"
+        },
+        {
+          "row_id": "parsed_row_03",
+          "code": "7290000000091",
+          "code_shape": "global_ean13_shape",
+          "name": "דמי משלוח - אחר א",
+          "line_total": 29.9,
+          "matched_seed_source": false,
+          "unmatched_reason": "no_seed_source_match"
+        },
+        {
+          "row_id": "parsed_row_04",
+          "code": "7290000189192",
+          "code_shape": "global_ean13_shape",
+          "name": "סופר מטלית מטליות",
+          "line_total": 15.9,
+          "matched_seed_source": false,
+          "unmatched_reason": "no_seed_source_match"
+        },
+        {
+          "row_id": "parsed_row_05",
+          "code": "8410376061772",
+          "code_shape": "global_ean13_shape",
+          "name": "גולון ללא גלוטן ש",
+          "line_total": 41.8,
+          "matched_seed_source": false,
+          "unmatched_reason": "no_seed_source_match"
+        },
+        {
+          "row_id": "parsed_row_06",
+          "code": "8410376064353",
+          "code_shape": "global_ean13_shape",
+          "name": "ביסקוויט עם מילוי",
+          "line_total": 120,
+          "matched_seed_source": false,
+          "unmatched_reason": "no_seed_source_match"
+        },
+        {
+          "row_id": "parsed_row_07",
+          "code": "7290119373048",
+          "code_shape": "global_ean13_shape",
+          "name": "פסק זמן מילוי וופ",
+          "line_total": 10.7,
+          "matched_seed_source": false,
+          "unmatched_reason": "no_seed_source_match"
+        },
+        {
+          "row_id": "parsed_row_08",
+          "code": "8410376064353",
+          "code_shape": "global_ean13_shape",
+          "name": "ביסקוויט עם מילוי",
+          "line_total": 20,
+          "matched_seed_source": false,
+          "unmatched_reason": "no_seed_source_match"
+        },
+        {
+          "row_id": "parsed_row_09",
+          "code": "7290016272796",
+          "code_shape": "global_ean13_shape",
+          "name": "נייר טואלט רמי לו",
+          "line_total": 29.9,
+          "matched_seed_source": false,
+          "unmatched_reason": "no_seed_source_match"
+        }
+      ],
+      "parsedCodeShape": {
+        "total_codes": 9,
+        "unique_codes": 8,
+        "global_ean13_codes": 8,
+        "global_upca_codes": 1,
+        "other_numeric_codes": 0,
+        "non_numeric_codes": 0
+      },
+      "unmatchedReasonCounts": {
+        "no_seed_source_match": 8
+      },
+      "storePricesAvailable": true,
+      "livePriceComparisonReady": true
+    }
+  ],
+  "failure_summary": {
+    "expected_ocr_no_images": false,
+    "expected_ocr_not_attempted": 0
+  },
+  "evidence_boundaries": {
+    "mvp_proof_evidence": false,
+    "ocr_benchmark_evidence": false,
+    "parser_acceptance_evidence": false,
+    "matching_demo_input": false,
+    "evaluator_input": false,
+    "source_resolution_input": false,
+    "live_proof_input": false
+  }
+}

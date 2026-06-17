@@ -77,9 +77,9 @@ describe("static source-of-truth artifact loader", () => {
       artifact_kind: "db_independent_mapping_contract",
       status: "draft_mapping_not_seed_ready",
     });
-    expect(artifacts.fixture.canonical_products).toHaveLength(10);
-    expect(artifacts.fixture.source_product_rows).toHaveLength(20);
-    expect(artifacts.fixture.barcode_alias_candidates).toHaveLength(10);
+    expect(artifacts.fixture.canonical_products).toHaveLength(11);
+    expect(artifacts.fixture.source_product_rows).toHaveLength(22);
+    expect(artifacts.fixture.barcode_alias_candidates).toHaveLength(11);
   });
 
   it("rejects duplicate canonical keys and source row refs", () => {
@@ -174,10 +174,10 @@ describe("static source-of-truth artifact loader", () => {
 describe("static source-of-truth exact lookup scaffold", () => {
   it("builds a valid index with expected counts", () => {
     expect(index.integrityFailures).toEqual([]);
-    expect(index.canonicalByKey.size).toBe(10);
-    expect(index.sourceRowByRef.size).toBe(20);
-    expect(index.sourceRowByTuple.size).toBe(20);
-    expect(index.aliasCandidateByNormalizedAlias.size).toBe(10);
+    expect(index.canonicalByKey.size).toBe(11);
+    expect(index.sourceRowByRef.size).toBe(22);
+    expect(index.sourceRowByTuple.size).toBe(22);
+    expect(index.aliasCandidateByNormalizedAlias.size).toBe(11);
   });
 
   it("resolves canonical products by exact canonical key only", () => {
@@ -377,9 +377,9 @@ describe("static source-of-truth exact lookup scaffold", () => {
       mayEvaluate: false,
       mayPromoteLiveProof: false,
       counts: {
-        canonicalProducts: 10,
-        sourceProductRows: 20,
-        inactiveBarcodeAliasCandidates: 10,
+        canonicalProducts: 11,
+        sourceProductRows: 22,
+        inactiveBarcodeAliasCandidates: 11,
         storePriceRowsExpected: 0,
       },
       integrityFailures: [],

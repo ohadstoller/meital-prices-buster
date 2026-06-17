@@ -12,6 +12,9 @@ const fixture: ScanResponse = {
     frayerTax: 20,
     frayerTaxPct: 25,
     itemCount: 5,
+    matchedCount: 1,
+    receiptLineCount: 3,
+    unmatchedCount: 2,
     outlierCount: 2,
     topOutliers: [{ id: "p1", name: "X", diff: 10 }],
     annualProjection: 1040,
@@ -29,6 +32,22 @@ const fixture: ScanResponse = {
       cheapestCity: "Z",
       matchType: "fuzzy",
       hasInsight: false,
+    },
+  ],
+  unmatchedProducts: [
+    {
+      id: "u1",
+      name: "לא מזוהה",
+      barcode: "123",
+      pricePaid: 10,
+      reason: "no_seed_source_match",
+    },
+    {
+      id: "u2",
+      name: "עוד לא מזוהה",
+      barcode: null,
+      pricePaid: 20,
+      reason: "missing_source_code",
     },
   ],
 };
@@ -61,7 +80,11 @@ describe("useScanSession", () => {
     expect(s.sessionId).toBe("sess_test");
     expect(s.snapshotDate).toBe("2026-05-01");
     expect(s.frayerTax).toBe(20);
+    expect(s.matchedCount).toBe(1);
+    expect(s.receiptLineCount).toBe(3);
+    expect(s.unmatchedCount).toBe(2);
     expect(s.products).toHaveLength(1);
+    expect(s.unmatchedProducts).toHaveLength(2);
     expect(s.revealedProducts).toEqual([]); // not revealed yet
   });
 
@@ -81,6 +104,7 @@ describe("useScanSession", () => {
     const s = useScanSession.getState();
     expect(s.sessionId).toBeNull();
     expect(s.products).toEqual([]);
+    expect(s.unmatchedProducts).toEqual([]);
     expect(s.uploadFile).toBeNull();
   });
 });

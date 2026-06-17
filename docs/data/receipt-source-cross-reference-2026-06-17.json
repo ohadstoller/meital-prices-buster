@@ -1,0 +1,2163 @@
+{
+  "artifact": "receipt_source_cross_reference",
+  "artifact_version": "1.0",
+  "status": "has_official_source_expansion_candidates",
+  "generated_at": "2026-06-17T00:59:08.480Z",
+  "coverage_ref": "docs/data/receipt-overlap-coverage-2026-06-17.json",
+  "source_catalog_ref": "docs/data/mvp-canonical-seed-fixture.json",
+  "mapping_contract_ref": "docs/data/mvp-canonical-seed-import-mapping-contract.json",
+  "proof_scope": {
+    "chain_store_prerequisites": [
+      {
+        "chain_code": "7290027600007",
+        "chain_key": "shufersal",
+        "external_store_id": "179",
+        "store_ref": "store_shufersal_express_ramat_gan_haraa_152"
+      },
+      {
+        "chain_code": "7290058140886",
+        "chain_key": "rami_levy",
+        "external_store_id": "055",
+        "store_ref": "store_rami_levy_ramat_hahayal_dvora_127"
+      }
+    ],
+    "source_catalog_input_snapshot_counts": {
+      "canonical_products": 10,
+      "source_product_rows": 20
+    },
+    "source_catalog_counts_note": "Counts describe the pre-expansion fixture snapshot loaded for this read-only cross-reference run."
+  },
+  "source_catalog_input_snapshot": {
+    "source_catalog_ref": "docs/data/mvp-canonical-seed-fixture.json",
+    "canonical_products": 10,
+    "source_product_rows": 20
+  },
+  "input_summary": {
+    "images_uploaded": 23,
+    "unique_parsed_codes": 32,
+    "parsed_rows": 41,
+    "matched_seed_rows": 1,
+    "unmatched_seed_rows": 40
+  },
+  "source_files": [
+    {
+      "chain_code": "7290027600007",
+      "chain_key": "shufersal",
+      "duplicate_item_code_count": 0,
+      "external_store_id": "179",
+      "file_name": "PriceFull7290027600007-007-179-20260617-030717.gz",
+      "item_count": 3497,
+      "snapshot_date": "2026-06-17",
+      "store_ref": "store_shufersal_express_ramat_gan_haraa_152"
+    },
+    {
+      "chain_code": "7290058140886",
+      "chain_key": "rami_levy",
+      "duplicate_item_code_count": 11,
+      "external_store_id": "055",
+      "file_name": "PriceFull7290058140886-055-202606170010.gz",
+      "item_count": 10038,
+      "snapshot_date": "2026-06-17",
+      "store_ref": "store_rami_levy_ramat_hahayal_dvora_127"
+    }
+  ],
+  "decision_counts": {
+    "rejected_or_blocked": 30,
+    "accepted_for_seed_expansion": 1,
+    "already_seeded_keep_existing": 1
+  },
+  "candidates": [
+    {
+      "code": "2118195",
+      "code_shape": "other_numeric_shape",
+      "existing_seed_source_code": false,
+      "receipt_rows": [
+        {
+          "receipt_id": "ignored_local_receipt_005",
+          "row_id": "parsed_row_01",
+          "code": "2118195",
+          "code_shape": "other_numeric_shape",
+          "line_total": 11.9,
+          "name": "מבצע: ליפטון ילו לייבל100ש1.5*",
+          "matched_seed_source": false,
+          "unmatched_reason": "no_seed_source_match"
+        }
+      ],
+      "selected_store_matches": [
+        {
+          "chain_code": "7290027600007",
+          "chain_key": "shufersal",
+          "duplicate_item_code_in_file": false,
+          "external_store_id": "179",
+          "found": false,
+          "item_code": "2118195",
+          "item_name": null,
+          "manufacturer_name": null,
+          "price": null,
+          "price_update_date": null,
+          "quantity": null,
+          "quantity_unit": null,
+          "source_file": "PriceFull7290027600007-007-179-20260617-030717.gz",
+          "source_row_ref": null,
+          "snapshot_date": "2026-06-17",
+          "store_ref": "store_shufersal_express_ramat_gan_haraa_152",
+          "unit_price": null
+        },
+        {
+          "chain_code": "7290058140886",
+          "chain_key": "rami_levy",
+          "duplicate_item_code_in_file": false,
+          "external_store_id": "055",
+          "found": false,
+          "item_code": "2118195",
+          "item_name": null,
+          "manufacturer_name": null,
+          "price": null,
+          "price_update_date": null,
+          "quantity": null,
+          "quantity_unit": null,
+          "source_file": "PriceFull7290058140886-055-202606170010.gz",
+          "source_row_ref": null,
+          "snapshot_date": "2026-06-17",
+          "store_ref": "store_rami_levy_ramat_hahayal_dvora_127",
+          "unit_price": null
+        }
+      ],
+      "evidence_warnings": [],
+      "decision": {
+        "status": "rejected_or_blocked",
+        "reason": "not_global_catalog_code_shape;selected_store_source_rows_found_0_of_2"
+      }
+    },
+    {
+      "code": "2120839",
+      "code_shape": "other_numeric_shape",
+      "existing_seed_source_code": false,
+      "receipt_rows": [
+        {
+          "receipt_id": "ignored_local_receipt_005",
+          "row_id": "parsed_row_02",
+          "code": "2120839",
+          "code_shape": "other_numeric_shape",
+          "line_total": 11.9,
+          "name": "מבצע: קונפיטורה שקדיה 450 גרם",
+          "matched_seed_source": false,
+          "unmatched_reason": "no_seed_source_match"
+        }
+      ],
+      "selected_store_matches": [
+        {
+          "chain_code": "7290027600007",
+          "chain_key": "shufersal",
+          "duplicate_item_code_in_file": false,
+          "external_store_id": "179",
+          "found": false,
+          "item_code": "2120839",
+          "item_name": null,
+          "manufacturer_name": null,
+          "price": null,
+          "price_update_date": null,
+          "quantity": null,
+          "quantity_unit": null,
+          "source_file": "PriceFull7290027600007-007-179-20260617-030717.gz",
+          "source_row_ref": null,
+          "snapshot_date": "2026-06-17",
+          "store_ref": "store_shufersal_express_ramat_gan_haraa_152",
+          "unit_price": null
+        },
+        {
+          "chain_code": "7290058140886",
+          "chain_key": "rami_levy",
+          "duplicate_item_code_in_file": false,
+          "external_store_id": "055",
+          "found": false,
+          "item_code": "2120839",
+          "item_name": null,
+          "manufacturer_name": null,
+          "price": null,
+          "price_update_date": null,
+          "quantity": null,
+          "quantity_unit": null,
+          "source_file": "PriceFull7290058140886-055-202606170010.gz",
+          "source_row_ref": null,
+          "snapshot_date": "2026-06-17",
+          "store_ref": "store_rami_levy_ramat_hahayal_dvora_127",
+          "unit_price": null
+        }
+      ],
+      "evidence_warnings": [],
+      "decision": {
+        "status": "rejected_or_blocked",
+        "reason": "not_global_catalog_code_shape;selected_store_source_rows_found_0_of_2"
+      }
+    },
+    {
+      "code": "290011199395",
+      "code_shape": "global_upca_shape",
+      "existing_seed_source_code": false,
+      "receipt_rows": [
+        {
+          "receipt_id": "ignored_local_receipt_021",
+          "row_id": "parsed_row_02",
+          "code": "290011199395",
+          "code_shape": "global_upca_shape",
+          "line_total": 11.99,
+          "name": "קטשופ היינץ רפ ?",
+          "matched_seed_source": false,
+          "unmatched_reason": "no_seed_source_match"
+        }
+      ],
+      "selected_store_matches": [
+        {
+          "chain_code": "7290027600007",
+          "chain_key": "shufersal",
+          "duplicate_item_code_in_file": false,
+          "external_store_id": "179",
+          "found": false,
+          "item_code": "290011199395",
+          "item_name": null,
+          "manufacturer_name": null,
+          "price": null,
+          "price_update_date": null,
+          "quantity": null,
+          "quantity_unit": null,
+          "source_file": "PriceFull7290027600007-007-179-20260617-030717.gz",
+          "source_row_ref": null,
+          "snapshot_date": "2026-06-17",
+          "store_ref": "store_shufersal_express_ramat_gan_haraa_152",
+          "unit_price": null
+        },
+        {
+          "chain_code": "7290058140886",
+          "chain_key": "rami_levy",
+          "duplicate_item_code_in_file": false,
+          "external_store_id": "055",
+          "found": false,
+          "item_code": "290011199395",
+          "item_name": null,
+          "manufacturer_name": null,
+          "price": null,
+          "price_update_date": null,
+          "quantity": null,
+          "quantity_unit": null,
+          "source_file": "PriceFull7290058140886-055-202606170010.gz",
+          "source_row_ref": null,
+          "snapshot_date": "2026-06-17",
+          "store_ref": "store_rami_levy_ramat_hahayal_dvora_127",
+          "unit_price": null
+        }
+      ],
+      "evidence_warnings": [],
+      "decision": {
+        "status": "rejected_or_blocked",
+        "reason": "selected_store_source_rows_found_0_of_2"
+      }
+    },
+    {
+      "code": "3281765",
+      "code_shape": "other_numeric_shape",
+      "existing_seed_source_code": false,
+      "receipt_rows": [
+        {
+          "receipt_id": "ignored_local_receipt_011",
+          "row_id": "parsed_row_04",
+          "code": "3281765",
+          "code_shape": "other_numeric_shape",
+          "line_total": 2,
+          "name": "מבצע: קופ אישי הנחה נוזל כלים אקולר",
+          "matched_seed_source": false,
+          "unmatched_reason": "no_seed_source_match"
+        }
+      ],
+      "selected_store_matches": [
+        {
+          "chain_code": "7290027600007",
+          "chain_key": "shufersal",
+          "duplicate_item_code_in_file": false,
+          "external_store_id": "179",
+          "found": false,
+          "item_code": "3281765",
+          "item_name": null,
+          "manufacturer_name": null,
+          "price": null,
+          "price_update_date": null,
+          "quantity": null,
+          "quantity_unit": null,
+          "source_file": "PriceFull7290027600007-007-179-20260617-030717.gz",
+          "source_row_ref": null,
+          "snapshot_date": "2026-06-17",
+          "store_ref": "store_shufersal_express_ramat_gan_haraa_152",
+          "unit_price": null
+        },
+        {
+          "chain_code": "7290058140886",
+          "chain_key": "rami_levy",
+          "duplicate_item_code_in_file": false,
+          "external_store_id": "055",
+          "found": false,
+          "item_code": "3281765",
+          "item_name": null,
+          "manufacturer_name": null,
+          "price": null,
+          "price_update_date": null,
+          "quantity": null,
+          "quantity_unit": null,
+          "source_file": "PriceFull7290058140886-055-202606170010.gz",
+          "source_row_ref": null,
+          "snapshot_date": "2026-06-17",
+          "store_ref": "store_rami_levy_ramat_hahayal_dvora_127",
+          "unit_price": null
+        }
+      ],
+      "evidence_warnings": [],
+      "decision": {
+        "status": "rejected_or_blocked",
+        "reason": "not_global_catalog_code_shape;selected_store_source_rows_found_0_of_2"
+      }
+    },
+    {
+      "code": "3290801",
+      "code_shape": "other_numeric_shape",
+      "existing_seed_source_code": false,
+      "receipt_rows": [
+        {
+          "receipt_id": "ignored_local_receipt_011",
+          "row_id": "parsed_row_01",
+          "code": "3290801",
+          "code_shape": "other_numeric_shape",
+          "line_total": 1,
+          "name": "מבצע: 10 קוקטייל זיתים/מרוקאי/חרוזית 27",
+          "matched_seed_source": false,
+          "unmatched_reason": "no_seed_source_match"
+        },
+        {
+          "receipt_id": "ignored_local_receipt_011",
+          "row_id": "parsed_row_02",
+          "code": "3290801",
+          "code_shape": "other_numeric_shape",
+          "line_total": 1,
+          "name": "מבצע: 10 קוקטייל זיתים/מרוקאי/חרוזית 27",
+          "matched_seed_source": false,
+          "unmatched_reason": "no_seed_source_match"
+        },
+        {
+          "receipt_id": "ignored_local_receipt_011",
+          "row_id": "parsed_row_03",
+          "code": "3290801",
+          "code_shape": "other_numeric_shape",
+          "line_total": 1,
+          "name": "מבצע: 10 קוקטייל זיתים/מרוקאי/חרוזית 27",
+          "matched_seed_source": false,
+          "unmatched_reason": "no_seed_source_match"
+        }
+      ],
+      "selected_store_matches": [
+        {
+          "chain_code": "7290027600007",
+          "chain_key": "shufersal",
+          "duplicate_item_code_in_file": false,
+          "external_store_id": "179",
+          "found": false,
+          "item_code": "3290801",
+          "item_name": null,
+          "manufacturer_name": null,
+          "price": null,
+          "price_update_date": null,
+          "quantity": null,
+          "quantity_unit": null,
+          "source_file": "PriceFull7290027600007-007-179-20260617-030717.gz",
+          "source_row_ref": null,
+          "snapshot_date": "2026-06-17",
+          "store_ref": "store_shufersal_express_ramat_gan_haraa_152",
+          "unit_price": null
+        },
+        {
+          "chain_code": "7290058140886",
+          "chain_key": "rami_levy",
+          "duplicate_item_code_in_file": false,
+          "external_store_id": "055",
+          "found": false,
+          "item_code": "3290801",
+          "item_name": null,
+          "manufacturer_name": null,
+          "price": null,
+          "price_update_date": null,
+          "quantity": null,
+          "quantity_unit": null,
+          "source_file": "PriceFull7290058140886-055-202606170010.gz",
+          "source_row_ref": null,
+          "snapshot_date": "2026-06-17",
+          "store_ref": "store_rami_levy_ramat_hahayal_dvora_127",
+          "unit_price": null
+        }
+      ],
+      "evidence_warnings": [],
+      "decision": {
+        "status": "rejected_or_blocked",
+        "reason": "not_global_catalog_code_shape;selected_store_source_rows_found_0_of_2"
+      }
+    },
+    {
+      "code": "3579610",
+      "code_shape": "other_numeric_shape",
+      "existing_seed_source_code": false,
+      "receipt_rows": [
+        {
+          "receipt_id": "ignored_local_receipt_006",
+          "row_id": "parsed_row_08",
+          "code": "3579610",
+          "code_shape": "other_numeric_shape",
+          "line_total": 3,
+          "name": "מבצע: קופ אישי הנחה פסטה רומן 500 ג",
+          "matched_seed_source": false,
+          "unmatched_reason": "no_seed_source_match"
+        }
+      ],
+      "selected_store_matches": [
+        {
+          "chain_code": "7290027600007",
+          "chain_key": "shufersal",
+          "duplicate_item_code_in_file": false,
+          "external_store_id": "179",
+          "found": false,
+          "item_code": "3579610",
+          "item_name": null,
+          "manufacturer_name": null,
+          "price": null,
+          "price_update_date": null,
+          "quantity": null,
+          "quantity_unit": null,
+          "source_file": "PriceFull7290027600007-007-179-20260617-030717.gz",
+          "source_row_ref": null,
+          "snapshot_date": "2026-06-17",
+          "store_ref": "store_shufersal_express_ramat_gan_haraa_152",
+          "unit_price": null
+        },
+        {
+          "chain_code": "7290058140886",
+          "chain_key": "rami_levy",
+          "duplicate_item_code_in_file": false,
+          "external_store_id": "055",
+          "found": false,
+          "item_code": "3579610",
+          "item_name": null,
+          "manufacturer_name": null,
+          "price": null,
+          "price_update_date": null,
+          "quantity": null,
+          "quantity_unit": null,
+          "source_file": "PriceFull7290058140886-055-202606170010.gz",
+          "source_row_ref": null,
+          "snapshot_date": "2026-06-17",
+          "store_ref": "store_rami_levy_ramat_hahayal_dvora_127",
+          "unit_price": null
+        }
+      ],
+      "evidence_warnings": [],
+      "decision": {
+        "status": "rejected_or_blocked",
+        "reason": "not_global_catalog_code_shape;selected_store_source_rows_found_0_of_2"
+      }
+    },
+    {
+      "code": "3579979",
+      "code_shape": "other_numeric_shape",
+      "existing_seed_source_code": false,
+      "receipt_rows": [
+        {
+          "receipt_id": "ignored_local_receipt_006",
+          "row_id": "parsed_row_02",
+          "code": "3579979",
+          "code_shape": "other_numeric_shape",
+          "line_total": 3,
+          "name": "מבצע: קופ. אישי הנחה קמח חיטה לבן +ם",
+          "matched_seed_source": false,
+          "unmatched_reason": "no_seed_source_match"
+        }
+      ],
+      "selected_store_matches": [
+        {
+          "chain_code": "7290027600007",
+          "chain_key": "shufersal",
+          "duplicate_item_code_in_file": false,
+          "external_store_id": "179",
+          "found": false,
+          "item_code": "3579979",
+          "item_name": null,
+          "manufacturer_name": null,
+          "price": null,
+          "price_update_date": null,
+          "quantity": null,
+          "quantity_unit": null,
+          "source_file": "PriceFull7290027600007-007-179-20260617-030717.gz",
+          "source_row_ref": null,
+          "snapshot_date": "2026-06-17",
+          "store_ref": "store_shufersal_express_ramat_gan_haraa_152",
+          "unit_price": null
+        },
+        {
+          "chain_code": "7290058140886",
+          "chain_key": "rami_levy",
+          "duplicate_item_code_in_file": false,
+          "external_store_id": "055",
+          "found": false,
+          "item_code": "3579979",
+          "item_name": null,
+          "manufacturer_name": null,
+          "price": null,
+          "price_update_date": null,
+          "quantity": null,
+          "quantity_unit": null,
+          "source_file": "PriceFull7290058140886-055-202606170010.gz",
+          "source_row_ref": null,
+          "snapshot_date": "2026-06-17",
+          "store_ref": "store_rami_levy_ramat_hahayal_dvora_127",
+          "unit_price": null
+        }
+      ],
+      "evidence_warnings": [],
+      "decision": {
+        "status": "rejected_or_blocked",
+        "reason": "not_global_catalog_code_shape;selected_store_source_rows_found_0_of_2"
+      }
+    },
+    {
+      "code": "3580313",
+      "code_shape": "other_numeric_shape",
+      "existing_seed_source_code": false,
+      "receipt_rows": [
+        {
+          "receipt_id": "ignored_local_receipt_006",
+          "row_id": "parsed_row_09",
+          "code": "3580313",
+          "code_shape": "other_numeric_shape",
+          "line_total": 2,
+          "name": "מבצע: קופ אישי הנחה חמאה שופרסל 200",
+          "matched_seed_source": false,
+          "unmatched_reason": "no_seed_source_match"
+        }
+      ],
+      "selected_store_matches": [
+        {
+          "chain_code": "7290027600007",
+          "chain_key": "shufersal",
+          "duplicate_item_code_in_file": false,
+          "external_store_id": "179",
+          "found": false,
+          "item_code": "3580313",
+          "item_name": null,
+          "manufacturer_name": null,
+          "price": null,
+          "price_update_date": null,
+          "quantity": null,
+          "quantity_unit": null,
+          "source_file": "PriceFull7290027600007-007-179-20260617-030717.gz",
+          "source_row_ref": null,
+          "snapshot_date": "2026-06-17",
+          "store_ref": "store_shufersal_express_ramat_gan_haraa_152",
+          "unit_price": null
+        },
+        {
+          "chain_code": "7290058140886",
+          "chain_key": "rami_levy",
+          "duplicate_item_code_in_file": false,
+          "external_store_id": "055",
+          "found": false,
+          "item_code": "3580313",
+          "item_name": null,
+          "manufacturer_name": null,
+          "price": null,
+          "price_update_date": null,
+          "quantity": null,
+          "quantity_unit": null,
+          "source_file": "PriceFull7290058140886-055-202606170010.gz",
+          "source_row_ref": null,
+          "snapshot_date": "2026-06-17",
+          "store_ref": "store_rami_levy_ramat_hahayal_dvora_127",
+          "unit_price": null
+        }
+      ],
+      "evidence_warnings": [],
+      "decision": {
+        "status": "rejected_or_blocked",
+        "reason": "not_global_catalog_code_shape;selected_store_source_rows_found_0_of_2"
+      }
+    },
+    {
+      "code": "3603257",
+      "code_shape": "other_numeric_shape",
+      "existing_seed_source_code": false,
+      "receipt_rows": [
+        {
+          "receipt_id": "ignored_local_receipt_006",
+          "row_id": "parsed_row_06",
+          "code": "3603257",
+          "code_shape": "other_numeric_shape",
+          "line_total": 11.9,
+          "name": "מבצע: קופ. אישי 2ב טורטיה זרעי ציה/",
+          "matched_seed_source": false,
+          "unmatched_reason": "no_seed_source_match"
+        }
+      ],
+      "selected_store_matches": [
+        {
+          "chain_code": "7290027600007",
+          "chain_key": "shufersal",
+          "duplicate_item_code_in_file": false,
+          "external_store_id": "179",
+          "found": false,
+          "item_code": "3603257",
+          "item_name": null,
+          "manufacturer_name": null,
+          "price": null,
+          "price_update_date": null,
+          "quantity": null,
+          "quantity_unit": null,
+          "source_file": "PriceFull7290027600007-007-179-20260617-030717.gz",
+          "source_row_ref": null,
+          "snapshot_date": "2026-06-17",
+          "store_ref": "store_shufersal_express_ramat_gan_haraa_152",
+          "unit_price": null
+        },
+        {
+          "chain_code": "7290058140886",
+          "chain_key": "rami_levy",
+          "duplicate_item_code_in_file": false,
+          "external_store_id": "055",
+          "found": false,
+          "item_code": "3603257",
+          "item_name": null,
+          "manufacturer_name": null,
+          "price": null,
+          "price_update_date": null,
+          "quantity": null,
+          "quantity_unit": null,
+          "source_file": "PriceFull7290058140886-055-202606170010.gz",
+          "source_row_ref": null,
+          "snapshot_date": "2026-06-17",
+          "store_ref": "store_rami_levy_ramat_hahayal_dvora_127",
+          "unit_price": null
+        }
+      ],
+      "evidence_warnings": [],
+      "decision": {
+        "status": "rejected_or_blocked",
+        "reason": "not_global_catalog_code_shape;selected_store_source_rows_found_0_of_2"
+      }
+    },
+    {
+      "code": "3623169",
+      "code_shape": "other_numeric_shape",
+      "existing_seed_source_code": false,
+      "receipt_rows": [
+        {
+          "receipt_id": "ignored_local_receipt_006",
+          "row_id": "parsed_row_07",
+          "code": "3623169",
+          "code_shape": "other_numeric_shape",
+          "line_total": 1,
+          "name": "מבצע: 1612 טורטיה חיטה/פשתן וציה/כוסמת/",
+          "matched_seed_source": false,
+          "unmatched_reason": "no_seed_source_match"
+        }
+      ],
+      "selected_store_matches": [
+        {
+          "chain_code": "7290027600007",
+          "chain_key": "shufersal",
+          "duplicate_item_code_in_file": false,
+          "external_store_id": "179",
+          "found": false,
+          "item_code": "3623169",
+          "item_name": null,
+          "manufacturer_name": null,
+          "price": null,
+          "price_update_date": null,
+          "quantity": null,
+          "quantity_unit": null,
+          "source_file": "PriceFull7290027600007-007-179-20260617-030717.gz",
+          "source_row_ref": null,
+          "snapshot_date": "2026-06-17",
+          "store_ref": "store_shufersal_express_ramat_gan_haraa_152",
+          "unit_price": null
+        },
+        {
+          "chain_code": "7290058140886",
+          "chain_key": "rami_levy",
+          "duplicate_item_code_in_file": false,
+          "external_store_id": "055",
+          "found": false,
+          "item_code": "3623169",
+          "item_name": null,
+          "manufacturer_name": null,
+          "price": null,
+          "price_update_date": null,
+          "quantity": null,
+          "quantity_unit": null,
+          "source_file": "PriceFull7290058140886-055-202606170010.gz",
+          "source_row_ref": null,
+          "snapshot_date": "2026-06-17",
+          "store_ref": "store_rami_levy_ramat_hahayal_dvora_127",
+          "unit_price": null
+        }
+      ],
+      "evidence_warnings": [],
+      "decision": {
+        "status": "rejected_or_blocked",
+        "reason": "not_global_catalog_code_shape;selected_store_source_rows_found_0_of_2"
+      }
+    },
+    {
+      "code": "3624298",
+      "code_shape": "other_numeric_shape",
+      "existing_seed_source_code": false,
+      "receipt_rows": [
+        {
+          "receipt_id": "ignored_local_receipt_006",
+          "row_id": "parsed_row_01",
+          "code": "3624298",
+          "code_shape": "other_numeric_shape",
+          "line_total": 1,
+          "name": "מבצע: 2412 שוקולד לינדט אקסלנס 50-100 ג",
+          "matched_seed_source": false,
+          "unmatched_reason": "no_seed_source_match"
+        }
+      ],
+      "selected_store_matches": [
+        {
+          "chain_code": "7290027600007",
+          "chain_key": "shufersal",
+          "duplicate_item_code_in_file": false,
+          "external_store_id": "179",
+          "found": false,
+          "item_code": "3624298",
+          "item_name": null,
+          "manufacturer_name": null,
+          "price": null,
+          "price_update_date": null,
+          "quantity": null,
+          "quantity_unit": null,
+          "source_file": "PriceFull7290027600007-007-179-20260617-030717.gz",
+          "source_row_ref": null,
+          "snapshot_date": "2026-06-17",
+          "store_ref": "store_shufersal_express_ramat_gan_haraa_152",
+          "unit_price": null
+        },
+        {
+          "chain_code": "7290058140886",
+          "chain_key": "rami_levy",
+          "duplicate_item_code_in_file": false,
+          "external_store_id": "055",
+          "found": false,
+          "item_code": "3624298",
+          "item_name": null,
+          "manufacturer_name": null,
+          "price": null,
+          "price_update_date": null,
+          "quantity": null,
+          "quantity_unit": null,
+          "source_file": "PriceFull7290058140886-055-202606170010.gz",
+          "source_row_ref": null,
+          "snapshot_date": "2026-06-17",
+          "store_ref": "store_rami_levy_ramat_hahayal_dvora_127",
+          "unit_price": null
+        }
+      ],
+      "evidence_warnings": [],
+      "decision": {
+        "status": "rejected_or_blocked",
+        "reason": "not_global_catalog_code_shape;selected_store_source_rows_found_0_of_2"
+      }
+    },
+    {
+      "code": "3624441",
+      "code_shape": "other_numeric_shape",
+      "existing_seed_source_code": false,
+      "receipt_rows": [
+        {
+          "receipt_id": "ignored_local_receipt_006",
+          "row_id": "parsed_row_04",
+          "code": "3624441",
+          "code_shape": "other_numeric_shape",
+          "line_total": 1,
+          "name": "מבצע: 1212 עגבניות מרוסק/מחית/חומוס/שוע",
+          "matched_seed_source": false,
+          "unmatched_reason": "no_seed_source_match"
+        },
+        {
+          "receipt_id": "ignored_local_receipt_006",
+          "row_id": "parsed_row_05",
+          "code": "3624441",
+          "code_shape": "other_numeric_shape",
+          "line_total": 1,
+          "name": "מבצע: 1212 עגבניות מרוסק/מחית/חומוס/שוע",
+          "matched_seed_source": false,
+          "unmatched_reason": "no_seed_source_match"
+        }
+      ],
+      "selected_store_matches": [
+        {
+          "chain_code": "7290027600007",
+          "chain_key": "shufersal",
+          "duplicate_item_code_in_file": false,
+          "external_store_id": "179",
+          "found": false,
+          "item_code": "3624441",
+          "item_name": null,
+          "manufacturer_name": null,
+          "price": null,
+          "price_update_date": null,
+          "quantity": null,
+          "quantity_unit": null,
+          "source_file": "PriceFull7290027600007-007-179-20260617-030717.gz",
+          "source_row_ref": null,
+          "snapshot_date": "2026-06-17",
+          "store_ref": "store_shufersal_express_ramat_gan_haraa_152",
+          "unit_price": null
+        },
+        {
+          "chain_code": "7290058140886",
+          "chain_key": "rami_levy",
+          "duplicate_item_code_in_file": false,
+          "external_store_id": "055",
+          "found": false,
+          "item_code": "3624441",
+          "item_name": null,
+          "manufacturer_name": null,
+          "price": null,
+          "price_update_date": null,
+          "quantity": null,
+          "quantity_unit": null,
+          "source_file": "PriceFull7290058140886-055-202606170010.gz",
+          "source_row_ref": null,
+          "snapshot_date": "2026-06-17",
+          "store_ref": "store_rami_levy_ramat_hahayal_dvora_127",
+          "unit_price": null
+        }
+      ],
+      "evidence_warnings": [],
+      "decision": {
+        "status": "rejected_or_blocked",
+        "reason": "not_global_catalog_code_shape;selected_store_source_rows_found_0_of_2"
+      }
+    },
+    {
+      "code": "3631824",
+      "code_shape": "other_numeric_shape",
+      "existing_seed_source_code": false,
+      "receipt_rows": [
+        {
+          "receipt_id": "ignored_local_receipt_006",
+          "row_id": "parsed_row_10",
+          "code": "3631824",
+          "code_shape": "other_numeric_shape",
+          "line_total": 4.9,
+          "name": "מבצע ש חמאה שופרסל 200 גרם",
+          "matched_seed_source": false,
+          "unmatched_reason": "no_seed_source_match"
+        }
+      ],
+      "selected_store_matches": [
+        {
+          "chain_code": "7290027600007",
+          "chain_key": "shufersal",
+          "duplicate_item_code_in_file": false,
+          "external_store_id": "179",
+          "found": false,
+          "item_code": "3631824",
+          "item_name": null,
+          "manufacturer_name": null,
+          "price": null,
+          "price_update_date": null,
+          "quantity": null,
+          "quantity_unit": null,
+          "source_file": "PriceFull7290027600007-007-179-20260617-030717.gz",
+          "source_row_ref": null,
+          "snapshot_date": "2026-06-17",
+          "store_ref": "store_shufersal_express_ramat_gan_haraa_152",
+          "unit_price": null
+        },
+        {
+          "chain_code": "7290058140886",
+          "chain_key": "rami_levy",
+          "duplicate_item_code_in_file": false,
+          "external_store_id": "055",
+          "found": false,
+          "item_code": "3631824",
+          "item_name": null,
+          "manufacturer_name": null,
+          "price": null,
+          "price_update_date": null,
+          "quantity": null,
+          "quantity_unit": null,
+          "source_file": "PriceFull7290058140886-055-202606170010.gz",
+          "source_row_ref": null,
+          "snapshot_date": "2026-06-17",
+          "store_ref": "store_rami_levy_ramat_hahayal_dvora_127",
+          "unit_price": null
+        }
+      ],
+      "evidence_warnings": [],
+      "decision": {
+        "status": "rejected_or_blocked",
+        "reason": "not_global_catalog_code_shape;selected_store_source_rows_found_0_of_2"
+      }
+    },
+    {
+      "code": "3636350",
+      "code_shape": "other_numeric_shape",
+      "existing_seed_source_code": false,
+      "receipt_rows": [
+        {
+          "receipt_id": "ignored_local_receipt_006",
+          "row_id": "parsed_row_03",
+          "code": "3636350",
+          "code_shape": "other_numeric_shape",
+          "line_total": 6.9,
+          "name": "מבצע: קמח חיטה לבן +סיבים 1 קג",
+          "matched_seed_source": false,
+          "unmatched_reason": "no_seed_source_match"
+        }
+      ],
+      "selected_store_matches": [
+        {
+          "chain_code": "7290027600007",
+          "chain_key": "shufersal",
+          "duplicate_item_code_in_file": false,
+          "external_store_id": "179",
+          "found": false,
+          "item_code": "3636350",
+          "item_name": null,
+          "manufacturer_name": null,
+          "price": null,
+          "price_update_date": null,
+          "quantity": null,
+          "quantity_unit": null,
+          "source_file": "PriceFull7290027600007-007-179-20260617-030717.gz",
+          "source_row_ref": null,
+          "snapshot_date": "2026-06-17",
+          "store_ref": "store_shufersal_express_ramat_gan_haraa_152",
+          "unit_price": null
+        },
+        {
+          "chain_code": "7290058140886",
+          "chain_key": "rami_levy",
+          "duplicate_item_code_in_file": false,
+          "external_store_id": "055",
+          "found": false,
+          "item_code": "3636350",
+          "item_name": null,
+          "manufacturer_name": null,
+          "price": null,
+          "price_update_date": null,
+          "quantity": null,
+          "quantity_unit": null,
+          "source_file": "PriceFull7290058140886-055-202606170010.gz",
+          "source_row_ref": null,
+          "snapshot_date": "2026-06-17",
+          "store_ref": "store_rami_levy_ramat_hahayal_dvora_127",
+          "unit_price": null
+        }
+      ],
+      "evidence_warnings": [],
+      "decision": {
+        "status": "rejected_or_blocked",
+        "reason": "not_global_catalog_code_shape;selected_store_source_rows_found_0_of_2"
+      }
+    },
+    {
+      "code": "3695518",
+      "code_shape": "other_numeric_shape",
+      "existing_seed_source_code": false,
+      "receipt_rows": [
+        {
+          "receipt_id": "ignored_local_receipt_004",
+          "row_id": "parsed_row_01",
+          "code": "3695518",
+          "code_shape": "other_numeric_shape",
+          "line_total": 1,
+          "name": "מבצע: 13.6012 פתיתים אפויים אסם 400-500",
+          "matched_seed_source": false,
+          "unmatched_reason": "no_seed_source_match"
+        }
+      ],
+      "selected_store_matches": [
+        {
+          "chain_code": "7290027600007",
+          "chain_key": "shufersal",
+          "duplicate_item_code_in_file": false,
+          "external_store_id": "179",
+          "found": false,
+          "item_code": "3695518",
+          "item_name": null,
+          "manufacturer_name": null,
+          "price": null,
+          "price_update_date": null,
+          "quantity": null,
+          "quantity_unit": null,
+          "source_file": "PriceFull7290027600007-007-179-20260617-030717.gz",
+          "source_row_ref": null,
+          "snapshot_date": "2026-06-17",
+          "store_ref": "store_shufersal_express_ramat_gan_haraa_152",
+          "unit_price": null
+        },
+        {
+          "chain_code": "7290058140886",
+          "chain_key": "rami_levy",
+          "duplicate_item_code_in_file": false,
+          "external_store_id": "055",
+          "found": false,
+          "item_code": "3695518",
+          "item_name": null,
+          "manufacturer_name": null,
+          "price": null,
+          "price_update_date": null,
+          "quantity": null,
+          "quantity_unit": null,
+          "source_file": "PriceFull7290058140886-055-202606170010.gz",
+          "source_row_ref": null,
+          "snapshot_date": "2026-06-17",
+          "store_ref": "store_rami_levy_ramat_hahayal_dvora_127",
+          "unit_price": null
+        }
+      ],
+      "evidence_warnings": [],
+      "decision": {
+        "status": "rejected_or_blocked",
+        "reason": "not_global_catalog_code_shape;selected_store_source_rows_found_0_of_2"
+      }
+    },
+    {
+      "code": "3709565",
+      "code_shape": "other_numeric_shape",
+      "existing_seed_source_code": false,
+      "receipt_rows": [
+        {
+          "receipt_id": "ignored_local_receipt_004",
+          "row_id": "parsed_row_02",
+          "code": "3709565",
+          "code_shape": "other_numeric_shape",
+          "line_total": 1,
+          "name": "מבצע: מוע2ב22 שוקולד חלב אצבעות קינדר 0",
+          "matched_seed_source": false,
+          "unmatched_reason": "no_seed_source_match"
+        }
+      ],
+      "selected_store_matches": [
+        {
+          "chain_code": "7290027600007",
+          "chain_key": "shufersal",
+          "duplicate_item_code_in_file": false,
+          "external_store_id": "179",
+          "found": false,
+          "item_code": "3709565",
+          "item_name": null,
+          "manufacturer_name": null,
+          "price": null,
+          "price_update_date": null,
+          "quantity": null,
+          "quantity_unit": null,
+          "source_file": "PriceFull7290027600007-007-179-20260617-030717.gz",
+          "source_row_ref": null,
+          "snapshot_date": "2026-06-17",
+          "store_ref": "store_shufersal_express_ramat_gan_haraa_152",
+          "unit_price": null
+        },
+        {
+          "chain_code": "7290058140886",
+          "chain_key": "rami_levy",
+          "duplicate_item_code_in_file": false,
+          "external_store_id": "055",
+          "found": false,
+          "item_code": "3709565",
+          "item_name": null,
+          "manufacturer_name": null,
+          "price": null,
+          "price_update_date": null,
+          "quantity": null,
+          "quantity_unit": null,
+          "source_file": "PriceFull7290058140886-055-202606170010.gz",
+          "source_row_ref": null,
+          "snapshot_date": "2026-06-17",
+          "store_ref": "store_rami_levy_ramat_hahayal_dvora_127",
+          "unit_price": null
+        }
+      ],
+      "evidence_warnings": [],
+      "decision": {
+        "status": "rejected_or_blocked",
+        "reason": "not_global_catalog_code_shape;selected_store_source_rows_found_0_of_2"
+      }
+    },
+    {
+      "code": "3806851",
+      "code_shape": "other_numeric_shape",
+      "existing_seed_source_code": false,
+      "receipt_rows": [
+        {
+          "receipt_id": "ignored_local_receipt_002",
+          "row_id": "parsed_row_01",
+          "code": "3806851",
+          "code_shape": "other_numeric_shape",
+          "line_total": 23.5,
+          "name": "מבצע: חטיפים מתוקים עלית 390 גרם",
+          "matched_seed_source": false,
+          "unmatched_reason": "no_seed_source_match"
+        }
+      ],
+      "selected_store_matches": [
+        {
+          "chain_code": "7290027600007",
+          "chain_key": "shufersal",
+          "duplicate_item_code_in_file": false,
+          "external_store_id": "179",
+          "found": false,
+          "item_code": "3806851",
+          "item_name": null,
+          "manufacturer_name": null,
+          "price": null,
+          "price_update_date": null,
+          "quantity": null,
+          "quantity_unit": null,
+          "source_file": "PriceFull7290027600007-007-179-20260617-030717.gz",
+          "source_row_ref": null,
+          "snapshot_date": "2026-06-17",
+          "store_ref": "store_shufersal_express_ramat_gan_haraa_152",
+          "unit_price": null
+        },
+        {
+          "chain_code": "7290058140886",
+          "chain_key": "rami_levy",
+          "duplicate_item_code_in_file": false,
+          "external_store_id": "055",
+          "found": false,
+          "item_code": "3806851",
+          "item_name": null,
+          "manufacturer_name": null,
+          "price": null,
+          "price_update_date": null,
+          "quantity": null,
+          "quantity_unit": null,
+          "source_file": "PriceFull7290058140886-055-202606170010.gz",
+          "source_row_ref": null,
+          "snapshot_date": "2026-06-17",
+          "store_ref": "store_rami_levy_ramat_hahayal_dvora_127",
+          "unit_price": null
+        }
+      ],
+      "evidence_warnings": [],
+      "decision": {
+        "status": "rejected_or_blocked",
+        "reason": "not_global_catalog_code_shape;selected_store_source_rows_found_0_of_2"
+      }
+    },
+    {
+      "code": "3833648",
+      "code_shape": "other_numeric_shape",
+      "existing_seed_source_code": false,
+      "receipt_rows": [
+        {
+          "receipt_id": "ignored_local_receipt_001",
+          "row_id": "parsed_row_01",
+          "code": "3833648",
+          "code_shape": "other_numeric_shape",
+          "line_total": 18.9,
+          "name": "מבצע: שעועית לבנה 1 ק\"ג",
+          "matched_seed_source": false,
+          "unmatched_reason": "no_seed_source_match"
+        }
+      ],
+      "selected_store_matches": [
+        {
+          "chain_code": "7290027600007",
+          "chain_key": "shufersal",
+          "duplicate_item_code_in_file": false,
+          "external_store_id": "179",
+          "found": false,
+          "item_code": "3833648",
+          "item_name": null,
+          "manufacturer_name": null,
+          "price": null,
+          "price_update_date": null,
+          "quantity": null,
+          "quantity_unit": null,
+          "source_file": "PriceFull7290027600007-007-179-20260617-030717.gz",
+          "source_row_ref": null,
+          "snapshot_date": "2026-06-17",
+          "store_ref": "store_shufersal_express_ramat_gan_haraa_152",
+          "unit_price": null
+        },
+        {
+          "chain_code": "7290058140886",
+          "chain_key": "rami_levy",
+          "duplicate_item_code_in_file": false,
+          "external_store_id": "055",
+          "found": false,
+          "item_code": "3833648",
+          "item_name": null,
+          "manufacturer_name": null,
+          "price": null,
+          "price_update_date": null,
+          "quantity": null,
+          "quantity_unit": null,
+          "source_file": "PriceFull7290058140886-055-202606170010.gz",
+          "source_row_ref": null,
+          "snapshot_date": "2026-06-17",
+          "store_ref": "store_rami_levy_ramat_hahayal_dvora_127",
+          "unit_price": null
+        }
+      ],
+      "evidence_warnings": [],
+      "decision": {
+        "status": "rejected_or_blocked",
+        "reason": "not_global_catalog_code_shape;selected_store_source_rows_found_0_of_2"
+      }
+    },
+    {
+      "code": "3834365",
+      "code_shape": "other_numeric_shape",
+      "existing_seed_source_code": false,
+      "receipt_rows": [
+        {
+          "receipt_id": "ignored_local_receipt_001",
+          "row_id": "parsed_row_02",
+          "code": "3834365",
+          "code_shape": "other_numeric_shape",
+          "line_total": 12.6,
+          "name": "מבצע: פקדון תירוש סגל 1 ליטר",
+          "matched_seed_source": false,
+          "unmatched_reason": "no_seed_source_match"
+        }
+      ],
+      "selected_store_matches": [
+        {
+          "chain_code": "7290027600007",
+          "chain_key": "shufersal",
+          "duplicate_item_code_in_file": false,
+          "external_store_id": "179",
+          "found": false,
+          "item_code": "3834365",
+          "item_name": null,
+          "manufacturer_name": null,
+          "price": null,
+          "price_update_date": null,
+          "quantity": null,
+          "quantity_unit": null,
+          "source_file": "PriceFull7290027600007-007-179-20260617-030717.gz",
+          "source_row_ref": null,
+          "snapshot_date": "2026-06-17",
+          "store_ref": "store_shufersal_express_ramat_gan_haraa_152",
+          "unit_price": null
+        },
+        {
+          "chain_code": "7290058140886",
+          "chain_key": "rami_levy",
+          "duplicate_item_code_in_file": false,
+          "external_store_id": "055",
+          "found": false,
+          "item_code": "3834365",
+          "item_name": null,
+          "manufacturer_name": null,
+          "price": null,
+          "price_update_date": null,
+          "quantity": null,
+          "quantity_unit": null,
+          "source_file": "PriceFull7290058140886-055-202606170010.gz",
+          "source_row_ref": null,
+          "snapshot_date": "2026-06-17",
+          "store_ref": "store_rami_levy_ramat_hahayal_dvora_127",
+          "unit_price": null
+        }
+      ],
+      "evidence_warnings": [],
+      "decision": {
+        "status": "rejected_or_blocked",
+        "reason": "not_global_catalog_code_shape;selected_store_source_rows_found_0_of_2"
+      }
+    },
+    {
+      "code": "3834413",
+      "code_shape": "other_numeric_shape",
+      "existing_seed_source_code": false,
+      "receipt_rows": [
+        {
+          "receipt_id": "ignored_local_receipt_003",
+          "row_id": "parsed_row_01",
+          "code": "3834413",
+          "code_shape": "other_numeric_shape",
+          "line_total": 29.9,
+          "name": "מבצע: גל כביסה פרסיל 2.5 ליטר",
+          "matched_seed_source": false,
+          "unmatched_reason": "no_seed_source_match"
+        }
+      ],
+      "selected_store_matches": [
+        {
+          "chain_code": "7290027600007",
+          "chain_key": "shufersal",
+          "duplicate_item_code_in_file": false,
+          "external_store_id": "179",
+          "found": false,
+          "item_code": "3834413",
+          "item_name": null,
+          "manufacturer_name": null,
+          "price": null,
+          "price_update_date": null,
+          "quantity": null,
+          "quantity_unit": null,
+          "source_file": "PriceFull7290027600007-007-179-20260617-030717.gz",
+          "source_row_ref": null,
+          "snapshot_date": "2026-06-17",
+          "store_ref": "store_shufersal_express_ramat_gan_haraa_152",
+          "unit_price": null
+        },
+        {
+          "chain_code": "7290058140886",
+          "chain_key": "rami_levy",
+          "duplicate_item_code_in_file": false,
+          "external_store_id": "055",
+          "found": false,
+          "item_code": "3834413",
+          "item_name": null,
+          "manufacturer_name": null,
+          "price": null,
+          "price_update_date": null,
+          "quantity": null,
+          "quantity_unit": null,
+          "source_file": "PriceFull7290058140886-055-202606170010.gz",
+          "source_row_ref": null,
+          "snapshot_date": "2026-06-17",
+          "store_ref": "store_rami_levy_ramat_hahayal_dvora_127",
+          "unit_price": null
+        }
+      ],
+      "evidence_warnings": [],
+      "decision": {
+        "status": "rejected_or_blocked",
+        "reason": "not_global_catalog_code_shape;selected_store_source_rows_found_0_of_2"
+      }
+    },
+    {
+      "code": "501141753976",
+      "code_shape": "global_upca_shape",
+      "existing_seed_source_code": false,
+      "receipt_rows": [
+        {
+          "receipt_id": "ignored_local_receipt_021",
+          "row_id": "parsed_row_01",
+          "code": "501141753976",
+          "code_shape": "global_upca_shape",
+          "line_total": 39.9,
+          "name": "סנליות פיניש ?",
+          "matched_seed_source": false,
+          "unmatched_reason": "no_seed_source_match"
+        }
+      ],
+      "selected_store_matches": [
+        {
+          "chain_code": "7290027600007",
+          "chain_key": "shufersal",
+          "duplicate_item_code_in_file": false,
+          "external_store_id": "179",
+          "found": false,
+          "item_code": "501141753976",
+          "item_name": null,
+          "manufacturer_name": null,
+          "price": null,
+          "price_update_date": null,
+          "quantity": null,
+          "quantity_unit": null,
+          "source_file": "PriceFull7290027600007-007-179-20260617-030717.gz",
+          "source_row_ref": null,
+          "snapshot_date": "2026-06-17",
+          "store_ref": "store_shufersal_express_ramat_gan_haraa_152",
+          "unit_price": null
+        },
+        {
+          "chain_code": "7290058140886",
+          "chain_key": "rami_levy",
+          "duplicate_item_code_in_file": false,
+          "external_store_id": "055",
+          "found": false,
+          "item_code": "501141753976",
+          "item_name": null,
+          "manufacturer_name": null,
+          "price": null,
+          "price_update_date": null,
+          "quantity": null,
+          "quantity_unit": null,
+          "source_file": "PriceFull7290058140886-055-202606170010.gz",
+          "source_row_ref": null,
+          "snapshot_date": "2026-06-17",
+          "store_ref": "store_rami_levy_ramat_hahayal_dvora_127",
+          "unit_price": null
+        }
+      ],
+      "evidence_warnings": [],
+      "decision": {
+        "status": "rejected_or_blocked",
+        "reason": "selected_store_source_rows_found_0_of_2"
+      }
+    },
+    {
+      "code": "7290000000091",
+      "code_shape": "global_ean13_shape",
+      "existing_seed_source_code": false,
+      "receipt_rows": [
+        {
+          "receipt_id": "ignored_local_receipt_023",
+          "row_id": "parsed_row_03",
+          "code": "7290000000091",
+          "code_shape": "global_ean13_shape",
+          "line_total": 29.9,
+          "name": "דמי משלוח - אחר א",
+          "matched_seed_source": false,
+          "unmatched_reason": "no_seed_source_match"
+        }
+      ],
+      "selected_store_matches": [
+        {
+          "chain_code": "7290027600007",
+          "chain_key": "shufersal",
+          "duplicate_item_code_in_file": false,
+          "external_store_id": "179",
+          "found": true,
+          "item_code": "7290000000091",
+          "item_name": "פלפל אדום",
+          "manufacturer_name": "קטיף.",
+          "price": 12.9,
+          "price_update_date": "2026-06-01",
+          "quantity": 1,
+          "quantity_unit": "קילוגרם",
+          "source_file": "PriceFull7290027600007-007-179-20260617-030717.gz",
+          "source_row_ref": "PriceFull7290027600007-007-179-20260617-030717.gz#row=340&ItemCode=7290000000091",
+          "snapshot_date": "2026-06-17",
+          "store_ref": "store_shufersal_express_ramat_gan_haraa_152",
+          "unit_price": 12.9
+        },
+        {
+          "chain_code": "7290058140886",
+          "chain_key": "rami_levy",
+          "duplicate_item_code_in_file": false,
+          "external_store_id": "055",
+          "found": false,
+          "item_code": "7290000000091",
+          "item_name": null,
+          "manufacturer_name": null,
+          "price": null,
+          "price_update_date": null,
+          "quantity": null,
+          "quantity_unit": null,
+          "source_file": "PriceFull7290058140886-055-202606170010.gz",
+          "source_row_ref": null,
+          "snapshot_date": "2026-06-17",
+          "store_ref": "store_rami_levy_ramat_hahayal_dvora_127",
+          "unit_price": null
+        }
+      ],
+      "evidence_warnings": [],
+      "decision": {
+        "status": "rejected_or_blocked",
+        "reason": "selected_store_source_rows_found_1_of_2"
+      }
+    },
+    {
+      "code": "7290000189192",
+      "code_shape": "global_ean13_shape",
+      "existing_seed_source_code": false,
+      "receipt_rows": [
+        {
+          "receipt_id": "ignored_local_receipt_023",
+          "row_id": "parsed_row_04",
+          "code": "7290000189192",
+          "code_shape": "global_ean13_shape",
+          "line_total": 15.9,
+          "name": "סופר מטלית מטליות",
+          "matched_seed_source": false,
+          "unmatched_reason": "no_seed_source_match"
+        }
+      ],
+      "selected_store_matches": [
+        {
+          "chain_code": "7290027600007",
+          "chain_key": "shufersal",
+          "duplicate_item_code_in_file": false,
+          "external_store_id": "179",
+          "found": true,
+          "item_code": "7290000189192",
+          "item_name": "ניקול מגבת רב שימושית",
+          "manufacturer_name": "קימברלי קלארק",
+          "price": 24.9,
+          "price_update_date": "2024-12-22",
+          "quantity": 18,
+          "quantity_unit": "מטרים",
+          "source_file": "PriceFull7290027600007-007-179-20260617-030717.gz",
+          "source_row_ref": "PriceFull7290027600007-007-179-20260617-030717.gz#row=568&ItemCode=7290000189192",
+          "snapshot_date": "2026-06-17",
+          "store_ref": "store_shufersal_express_ramat_gan_haraa_152",
+          "unit_price": 1.38
+        },
+        {
+          "chain_code": "7290058140886",
+          "chain_key": "rami_levy",
+          "duplicate_item_code_in_file": false,
+          "external_store_id": "055",
+          "found": false,
+          "item_code": "7290000189192",
+          "item_name": null,
+          "manufacturer_name": null,
+          "price": null,
+          "price_update_date": null,
+          "quantity": null,
+          "quantity_unit": null,
+          "source_file": "PriceFull7290058140886-055-202606170010.gz",
+          "source_row_ref": null,
+          "snapshot_date": "2026-06-17",
+          "store_ref": "store_rami_levy_ramat_hahayal_dvora_127",
+          "unit_price": null
+        }
+      ],
+      "evidence_warnings": [],
+      "decision": {
+        "status": "rejected_or_blocked",
+        "reason": "selected_store_source_rows_found_1_of_2"
+      }
+    },
+    {
+      "code": "7290016272796",
+      "code_shape": "global_ean13_shape",
+      "existing_seed_source_code": false,
+      "receipt_rows": [
+        {
+          "receipt_id": "ignored_local_receipt_023",
+          "row_id": "parsed_row_09",
+          "code": "7290016272796",
+          "code_shape": "global_ean13_shape",
+          "line_total": 29.9,
+          "name": "נייר טואלט רמי לו",
+          "matched_seed_source": false,
+          "unmatched_reason": "no_seed_source_match"
+        }
+      ],
+      "selected_store_matches": [
+        {
+          "chain_code": "7290027600007",
+          "chain_key": "shufersal",
+          "duplicate_item_code_in_file": false,
+          "external_store_id": "179",
+          "found": false,
+          "item_code": "7290016272796",
+          "item_name": null,
+          "manufacturer_name": null,
+          "price": null,
+          "price_update_date": null,
+          "quantity": null,
+          "quantity_unit": null,
+          "source_file": "PriceFull7290027600007-007-179-20260617-030717.gz",
+          "source_row_ref": null,
+          "snapshot_date": "2026-06-17",
+          "store_ref": "store_shufersal_express_ramat_gan_haraa_152",
+          "unit_price": null
+        },
+        {
+          "chain_code": "7290058140886",
+          "chain_key": "rami_levy",
+          "duplicate_item_code_in_file": false,
+          "external_store_id": "055",
+          "found": true,
+          "item_code": "7290016272796",
+          "item_name": "נייר טואלט רמי לוי 3",
+          "manufacturer_name": "לא ידוע",
+          "price": 29.9,
+          "price_update_date": "2025-02-09",
+          "quantity": 537.6,
+          "quantity_unit": "לא ידוע",
+          "source_file": "PriceFull7290058140886-055-202606170010.gz",
+          "source_row_ref": "PriceFull7290058140886-055-202606170010.gz#row=6937&ItemCode=7290016272796",
+          "snapshot_date": "2026-06-17",
+          "store_ref": "store_rami_levy_ramat_hahayal_dvora_127",
+          "unit_price": 0.06
+        }
+      ],
+      "evidence_warnings": [],
+      "decision": {
+        "status": "rejected_or_blocked",
+        "reason": "selected_store_source_rows_found_1_of_2"
+      }
+    },
+    {
+      "code": "7290117264492",
+      "code_shape": "global_ean13_shape",
+      "existing_seed_source_code": false,
+      "receipt_rows": [
+        {
+          "receipt_id": "ignored_local_receipt_009",
+          "row_id": "parsed_row_01",
+          "code": "7290117264492",
+          "code_shape": "global_ean13_shape",
+          "line_total": 15.9,
+          "name": "OCR line 1",
+          "matched_seed_source": false,
+          "unmatched_reason": "no_seed_source_match"
+        },
+        {
+          "receipt_id": "ignored_local_receipt_009",
+          "row_id": "parsed_row_02",
+          "code": "7290117264492",
+          "code_shape": "global_ean13_shape",
+          "line_total": 15.9,
+          "name": "OCR line 2",
+          "matched_seed_source": false,
+          "unmatched_reason": "no_seed_source_match"
+        },
+        {
+          "receipt_id": "ignored_local_receipt_009",
+          "row_id": "parsed_row_03",
+          "code": "7290117264492",
+          "code_shape": "global_ean13_shape",
+          "line_total": 15.9,
+          "name": "OCR line 3",
+          "matched_seed_source": false,
+          "unmatched_reason": "no_seed_source_match"
+        },
+        {
+          "receipt_id": "ignored_local_receipt_022",
+          "row_id": "parsed_row_01",
+          "code": "7290117264492",
+          "code_shape": "global_ean13_shape",
+          "line_total": 15.9,
+          "name": "OCR line 1",
+          "matched_seed_source": false,
+          "unmatched_reason": "no_seed_source_match"
+        },
+        {
+          "receipt_id": "ignored_local_receipt_022",
+          "row_id": "parsed_row_02",
+          "code": "7290117264492",
+          "code_shape": "global_ean13_shape",
+          "line_total": 15.9,
+          "name": "OCR line 2",
+          "matched_seed_source": false,
+          "unmatched_reason": "no_seed_source_match"
+        },
+        {
+          "receipt_id": "ignored_local_receipt_022",
+          "row_id": "parsed_row_03",
+          "code": "7290117264492",
+          "code_shape": "global_ean13_shape",
+          "line_total": 15.9,
+          "name": "OCR line 3",
+          "matched_seed_source": false,
+          "unmatched_reason": "no_seed_source_match"
+        }
+      ],
+      "selected_store_matches": [
+        {
+          "chain_code": "7290027600007",
+          "chain_key": "shufersal",
+          "duplicate_item_code_in_file": false,
+          "external_store_id": "179",
+          "found": false,
+          "item_code": "7290117264492",
+          "item_name": null,
+          "manufacturer_name": null,
+          "price": null,
+          "price_update_date": null,
+          "quantity": null,
+          "quantity_unit": null,
+          "source_file": "PriceFull7290027600007-007-179-20260617-030717.gz",
+          "source_row_ref": null,
+          "snapshot_date": "2026-06-17",
+          "store_ref": "store_shufersal_express_ramat_gan_haraa_152",
+          "unit_price": null
+        },
+        {
+          "chain_code": "7290058140886",
+          "chain_key": "rami_levy",
+          "duplicate_item_code_in_file": false,
+          "external_store_id": "055",
+          "found": false,
+          "item_code": "7290117264492",
+          "item_name": null,
+          "manufacturer_name": null,
+          "price": null,
+          "price_update_date": null,
+          "quantity": null,
+          "quantity_unit": null,
+          "source_file": "PriceFull7290058140886-055-202606170010.gz",
+          "source_row_ref": null,
+          "snapshot_date": "2026-06-17",
+          "store_ref": "store_rami_levy_ramat_hahayal_dvora_127",
+          "unit_price": null
+        }
+      ],
+      "evidence_warnings": [],
+      "decision": {
+        "status": "rejected_or_blocked",
+        "reason": "selected_store_source_rows_found_0_of_2"
+      }
+    },
+    {
+      "code": "7290119373048",
+      "code_shape": "global_ean13_shape",
+      "existing_seed_source_code": false,
+      "receipt_rows": [
+        {
+          "receipt_id": "ignored_local_receipt_023",
+          "row_id": "parsed_row_07",
+          "code": "7290119373048",
+          "code_shape": "global_ean13_shape",
+          "line_total": 10.7,
+          "name": "פסק זמן מילוי וופ",
+          "matched_seed_source": false,
+          "unmatched_reason": "no_seed_source_match"
+        }
+      ],
+      "selected_store_matches": [
+        {
+          "chain_code": "7290027600007",
+          "chain_key": "shufersal",
+          "duplicate_item_code_in_file": false,
+          "external_store_id": "179",
+          "found": true,
+          "item_code": "7290119373048",
+          "item_name": "אצבעות ש.קרמל פ.זמן108ג",
+          "manufacturer_name": "שטראוס גרופ בע\"מ",
+          "price": 14.9,
+          "price_update_date": "2026-04-17",
+          "quantity": 108,
+          "quantity_unit": "גרם",
+          "source_file": "PriceFull7290027600007-007-179-20260617-030717.gz",
+          "source_row_ref": "PriceFull7290027600007-007-179-20260617-030717.gz#row=2521&ItemCode=7290119373048",
+          "snapshot_date": "2026-06-17",
+          "store_ref": "store_shufersal_express_ramat_gan_haraa_152",
+          "unit_price": 13.8
+        },
+        {
+          "chain_code": "7290058140886",
+          "chain_key": "rami_levy",
+          "duplicate_item_code_in_file": false,
+          "external_store_id": "055",
+          "found": true,
+          "item_code": "7290119373048",
+          "item_name": "פסק זמן מילוי וופל ו",
+          "manufacturer_name": "לא ידוע",
+          "price": 9.7,
+          "price_update_date": "2025-11-04",
+          "quantity": 100,
+          "quantity_unit": "גרמים",
+          "source_file": "PriceFull7290058140886-055-202606170010.gz",
+          "source_row_ref": "PriceFull7290058140886-055-202606170010.gz#row=2791&ItemCode=7290119373048",
+          "snapshot_date": "2026-06-17",
+          "store_ref": "store_rami_levy_ramat_hahayal_dvora_127",
+          "unit_price": 0.1
+        }
+      ],
+      "evidence_warnings": [
+        "selected_store_quantity_or_unit_mismatch",
+        "selected_store_source_names_differ"
+      ],
+      "decision": {
+        "status": "accepted_for_seed_expansion",
+        "reason": "valid global code found once in every selected official source file"
+      }
+    },
+    {
+      "code": "7296073515357",
+      "code_shape": "global_ean13_shape",
+      "existing_seed_source_code": false,
+      "receipt_rows": [
+        {
+          "receipt_id": "ignored_local_receipt_019",
+          "row_id": "parsed_row_01",
+          "code": "7296073515357",
+          "code_shape": "global_ean13_shape",
+          "line_total": 10,
+          "name": "פיתו אסליות 5ית",
+          "matched_seed_source": false,
+          "unmatched_reason": "no_seed_source_match"
+        }
+      ],
+      "selected_store_matches": [
+        {
+          "chain_code": "7290027600007",
+          "chain_key": "shufersal",
+          "duplicate_item_code_in_file": false,
+          "external_store_id": "179",
+          "found": false,
+          "item_code": "7296073515357",
+          "item_name": null,
+          "manufacturer_name": null,
+          "price": null,
+          "price_update_date": null,
+          "quantity": null,
+          "quantity_unit": null,
+          "source_file": "PriceFull7290027600007-007-179-20260617-030717.gz",
+          "source_row_ref": null,
+          "snapshot_date": "2026-06-17",
+          "store_ref": "store_shufersal_express_ramat_gan_haraa_152",
+          "unit_price": null
+        },
+        {
+          "chain_code": "7290058140886",
+          "chain_key": "rami_levy",
+          "duplicate_item_code_in_file": false,
+          "external_store_id": "055",
+          "found": false,
+          "item_code": "7296073515357",
+          "item_name": null,
+          "manufacturer_name": null,
+          "price": null,
+          "price_update_date": null,
+          "quantity": null,
+          "quantity_unit": null,
+          "source_file": "PriceFull7290058140886-055-202606170010.gz",
+          "source_row_ref": null,
+          "snapshot_date": "2026-06-17",
+          "store_ref": "store_rami_levy_ramat_hahayal_dvora_127",
+          "unit_price": null
+        }
+      ],
+      "evidence_warnings": [],
+      "decision": {
+        "status": "rejected_or_blocked",
+        "reason": "selected_store_source_rows_found_0_of_2"
+      }
+    },
+    {
+      "code": "7702018981564",
+      "code_shape": "global_ean13_shape",
+      "existing_seed_source_code": false,
+      "receipt_rows": [
+        {
+          "receipt_id": "ignored_local_receipt_021",
+          "row_id": "parsed_row_03",
+          "code": "7702018981564",
+          "code_shape": "global_ean13_shape",
+          "line_total": 14.9,
+          "name": "גילוח גיל",
+          "matched_seed_source": false,
+          "unmatched_reason": "no_seed_source_match"
+        }
+      ],
+      "selected_store_matches": [
+        {
+          "chain_code": "7290027600007",
+          "chain_key": "shufersal",
+          "duplicate_item_code_in_file": false,
+          "external_store_id": "179",
+          "found": false,
+          "item_code": "7702018981564",
+          "item_name": null,
+          "manufacturer_name": null,
+          "price": null,
+          "price_update_date": null,
+          "quantity": null,
+          "quantity_unit": null,
+          "source_file": "PriceFull7290027600007-007-179-20260617-030717.gz",
+          "source_row_ref": null,
+          "snapshot_date": "2026-06-17",
+          "store_ref": "store_shufersal_express_ramat_gan_haraa_152",
+          "unit_price": null
+        },
+        {
+          "chain_code": "7290058140886",
+          "chain_key": "rami_levy",
+          "duplicate_item_code_in_file": false,
+          "external_store_id": "055",
+          "found": false,
+          "item_code": "7702018981564",
+          "item_name": null,
+          "manufacturer_name": null,
+          "price": null,
+          "price_update_date": null,
+          "quantity": null,
+          "quantity_unit": null,
+          "source_file": "PriceFull7290058140886-055-202606170010.gz",
+          "source_row_ref": null,
+          "snapshot_date": "2026-06-17",
+          "store_ref": "store_rami_levy_ramat_hahayal_dvora_127",
+          "unit_price": null
+        }
+      ],
+      "evidence_warnings": [],
+      "decision": {
+        "status": "rejected_or_blocked",
+        "reason": "selected_store_source_rows_found_0_of_2"
+      }
+    },
+    {
+      "code": "8410376037883",
+      "code_shape": "global_ean13_shape",
+      "existing_seed_source_code": false,
+      "receipt_rows": [
+        {
+          "receipt_id": "ignored_local_receipt_023",
+          "row_id": "parsed_row_02",
+          "code": "8410376037883",
+          "code_shape": "global_ean13_shape",
+          "line_total": 37.2,
+          "name": "עוגיות שוקולד ציפ",
+          "matched_seed_source": false,
+          "unmatched_reason": "no_seed_source_match"
+        }
+      ],
+      "selected_store_matches": [
+        {
+          "chain_code": "7290027600007",
+          "chain_key": "shufersal",
+          "duplicate_item_code_in_file": false,
+          "external_store_id": "179",
+          "found": false,
+          "item_code": "8410376037883",
+          "item_name": null,
+          "manufacturer_name": null,
+          "price": null,
+          "price_update_date": null,
+          "quantity": null,
+          "quantity_unit": null,
+          "source_file": "PriceFull7290027600007-007-179-20260617-030717.gz",
+          "source_row_ref": null,
+          "snapshot_date": "2026-06-17",
+          "store_ref": "store_shufersal_express_ramat_gan_haraa_152",
+          "unit_price": null
+        },
+        {
+          "chain_code": "7290058140886",
+          "chain_key": "rami_levy",
+          "duplicate_item_code_in_file": false,
+          "external_store_id": "055",
+          "found": true,
+          "item_code": "8410376037883",
+          "item_name": "עוגיות שוקולד ציפס ל",
+          "manufacturer_name": "GULLON",
+          "price": 11.9,
+          "price_update_date": "2026-04-07",
+          "quantity": 130,
+          "quantity_unit": "גרמים",
+          "source_file": "PriceFull7290058140886-055-202606170010.gz",
+          "source_row_ref": "PriceFull7290058140886-055-202606170010.gz#row=7900&ItemCode=8410376037883",
+          "snapshot_date": "2026-06-17",
+          "store_ref": "store_rami_levy_ramat_hahayal_dvora_127",
+          "unit_price": 0.09
+        }
+      ],
+      "evidence_warnings": [],
+      "decision": {
+        "status": "rejected_or_blocked",
+        "reason": "selected_store_source_rows_found_1_of_2"
+      }
+    },
+    {
+      "code": "8410376061772",
+      "code_shape": "global_ean13_shape",
+      "existing_seed_source_code": false,
+      "receipt_rows": [
+        {
+          "receipt_id": "ignored_local_receipt_023",
+          "row_id": "parsed_row_05",
+          "code": "8410376061772",
+          "code_shape": "global_ean13_shape",
+          "line_total": 41.8,
+          "name": "גולון ללא גלוטן ש",
+          "matched_seed_source": false,
+          "unmatched_reason": "no_seed_source_match"
+        }
+      ],
+      "selected_store_matches": [
+        {
+          "chain_code": "7290027600007",
+          "chain_key": "shufersal",
+          "duplicate_item_code_in_file": false,
+          "external_store_id": "179",
+          "found": false,
+          "item_code": "8410376061772",
+          "item_name": null,
+          "manufacturer_name": null,
+          "price": null,
+          "price_update_date": null,
+          "quantity": null,
+          "quantity_unit": null,
+          "source_file": "PriceFull7290027600007-007-179-20260617-030717.gz",
+          "source_row_ref": null,
+          "snapshot_date": "2026-06-17",
+          "store_ref": "store_shufersal_express_ramat_gan_haraa_152",
+          "unit_price": null
+        },
+        {
+          "chain_code": "7290058140886",
+          "chain_key": "rami_levy",
+          "duplicate_item_code_in_file": false,
+          "external_store_id": "055",
+          "found": false,
+          "item_code": "8410376061772",
+          "item_name": null,
+          "manufacturer_name": null,
+          "price": null,
+          "price_update_date": null,
+          "quantity": null,
+          "quantity_unit": null,
+          "source_file": "PriceFull7290058140886-055-202606170010.gz",
+          "source_row_ref": null,
+          "snapshot_date": "2026-06-17",
+          "store_ref": "store_rami_levy_ramat_hahayal_dvora_127",
+          "unit_price": null
+        }
+      ],
+      "evidence_warnings": [],
+      "decision": {
+        "status": "rejected_or_blocked",
+        "reason": "selected_store_source_rows_found_0_of_2"
+      }
+    },
+    {
+      "code": "8410376064353",
+      "code_shape": "global_ean13_shape",
+      "existing_seed_source_code": false,
+      "receipt_rows": [
+        {
+          "receipt_id": "ignored_local_receipt_023",
+          "row_id": "parsed_row_06",
+          "code": "8410376064353",
+          "code_shape": "global_ean13_shape",
+          "line_total": 120,
+          "name": "ביסקוויט עם מילוי",
+          "matched_seed_source": false,
+          "unmatched_reason": "no_seed_source_match"
+        },
+        {
+          "receipt_id": "ignored_local_receipt_023",
+          "row_id": "parsed_row_08",
+          "code": "8410376064353",
+          "code_shape": "global_ean13_shape",
+          "line_total": 20,
+          "name": "ביסקוויט עם מילוי",
+          "matched_seed_source": false,
+          "unmatched_reason": "no_seed_source_match"
+        }
+      ],
+      "selected_store_matches": [
+        {
+          "chain_code": "7290027600007",
+          "chain_key": "shufersal",
+          "duplicate_item_code_in_file": false,
+          "external_store_id": "179",
+          "found": false,
+          "item_code": "8410376064353",
+          "item_name": null,
+          "manufacturer_name": null,
+          "price": null,
+          "price_update_date": null,
+          "quantity": null,
+          "quantity_unit": null,
+          "source_file": "PriceFull7290027600007-007-179-20260617-030717.gz",
+          "source_row_ref": null,
+          "snapshot_date": "2026-06-17",
+          "store_ref": "store_shufersal_express_ramat_gan_haraa_152",
+          "unit_price": null
+        },
+        {
+          "chain_code": "7290058140886",
+          "chain_key": "rami_levy",
+          "duplicate_item_code_in_file": false,
+          "external_store_id": "055",
+          "found": false,
+          "item_code": "8410376064353",
+          "item_name": null,
+          "manufacturer_name": null,
+          "price": null,
+          "price_update_date": null,
+          "quantity": null,
+          "quantity_unit": null,
+          "source_file": "PriceFull7290058140886-055-202606170010.gz",
+          "source_row_ref": null,
+          "snapshot_date": "2026-06-17",
+          "store_ref": "store_rami_levy_ramat_hahayal_dvora_127",
+          "unit_price": null
+        }
+      ],
+      "evidence_warnings": [],
+      "decision": {
+        "status": "rejected_or_blocked",
+        "reason": "selected_store_source_rows_found_0_of_2"
+      }
+    },
+    {
+      "code": "884912129512",
+      "code_shape": "global_upca_shape",
+      "existing_seed_source_code": true,
+      "receipt_rows": [
+        {
+          "receipt_id": "ignored_local_receipt_023",
+          "row_id": "parsed_row_01",
+          "code": "884912129512",
+          "code_shape": "global_upca_shape",
+          "line_total": 21.6,
+          "name": "דגני בוקר קוקו פבלס 311 גרם",
+          "matched_seed_source": true,
+          "unmatched_reason": null
+        }
+      ],
+      "selected_store_matches": [
+        {
+          "chain_code": "7290027600007",
+          "chain_key": "shufersal",
+          "duplicate_item_code_in_file": false,
+          "external_store_id": "179",
+          "found": true,
+          "item_code": "884912129512",
+          "item_name": "דגני קוקו פבלס 311 גרם",
+          "manufacturer_name": "---",
+          "price": 26.9,
+          "price_update_date": "2024-12-23",
+          "quantity": 311,
+          "quantity_unit": "גרם",
+          "source_file": "PriceFull7290027600007-007-179-20260617-030717.gz",
+          "source_row_ref": "PriceFull7290027600007-007-179-20260617-030717.gz#row=3474&ItemCode=884912129512",
+          "snapshot_date": "2026-06-17",
+          "store_ref": "store_shufersal_express_ramat_gan_haraa_152",
+          "unit_price": 8.65
+        },
+        {
+          "chain_code": "7290058140886",
+          "chain_key": "rami_levy",
+          "duplicate_item_code_in_file": false,
+          "external_store_id": "055",
+          "found": true,
+          "item_code": "884912129512",
+          "item_name": "קוקו פבלס דגני בוקר",
+          "manufacturer_name": "לא ידוע",
+          "price": 21.9,
+          "price_update_date": "2026-04-07",
+          "quantity": 311,
+          "quantity_unit": "גרמים",
+          "source_file": "PriceFull7290058140886-055-202606170010.gz",
+          "source_row_ref": "PriceFull7290058140886-055-202606170010.gz#row=7755&ItemCode=884912129512",
+          "snapshot_date": "2026-06-17",
+          "store_ref": "store_rami_levy_ramat_hahayal_dvora_127",
+          "unit_price": 0.07
+        }
+      ],
+      "evidence_warnings": [
+        "selected_store_quantity_or_unit_mismatch",
+        "selected_store_source_names_differ"
+      ],
+      "decision": {
+        "status": "already_seeded_keep_existing",
+        "reason": "receipt code already exists in canonical seed fixture"
+      }
+    }
+  ],
+  "capability_flags": {
+    "alias_activation_allowed": false,
+    "broad_fuzzy_matching_allowed": false,
+    "db_writes_allowed_by_this_report": false,
+    "evaluator_ready_promoted": false,
+    "live_proof_promoted": false,
+    "manual_product_entry_used": false,
+    "official_source_rows_inspected": true,
+    "ocr_benchmark_accepted": false,
+    "receipt_evidence_accepted": false,
+    "seed_expansion_decision_only": true
+  }
+}

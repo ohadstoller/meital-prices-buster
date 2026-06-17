@@ -148,17 +148,17 @@ interface CanonicalSeedFixture {
   source_product_rows: SourceProductRow[];
   barcode_alias_candidates: BarcodeAliasCandidate[];
   blocked_seed_candidates_summary: {
-    reviewed_canonical_product_count: 25;
-    seed_fixture_product_count: 10;
+    reviewed_canonical_product_count: 26;
+    seed_fixture_product_count: 11;
     excluded_product_count: 15;
     excluded_by_coverage_status: Record<"partial" | "conflict" | "missing" | "pending", number>;
     excluded_policy: string;
   };
   validation_summary: {
-    canonical_product_count: 10;
-    source_product_row_count: 20;
-    barcode_alias_candidate_count: 10;
-    resolved_source_coverage_count: 10;
+    canonical_product_count: 11;
+    source_product_row_count: 22;
+    barcode_alias_candidate_count: 11;
+    resolved_source_coverage_count: 11;
     partial_source_coverage_excluded_count: 5;
     conflict_source_coverage_excluded_count: 5;
     missing_source_coverage_excluded_count: 5;
@@ -181,6 +181,10 @@ const upcaPlanPath = path.join(
 );
 const sourceEvidenceDocPath = path.join(repoRoot, "docs/data/mvp-source-resolution-evidence.md");
 const statusPath = path.join(repoRoot, "docs/STATUS.md");
+const receiptOverlapSourceCrossReferencePath = path.join(
+  repoRoot,
+  "docs/data/receipt-source-cross-reference-2026-06-17.json",
+);
 
 const expectedStoreRefs = [
   "store_shufersal_express_ramat_gan_haraa_152",
@@ -198,6 +202,7 @@ const expectedSeedableCanonicalKeys = [
   "cp_hashachar_spread_500g",
   "cp_osem_bamba_80g",
   "cp_cocoa_pebbles_cereal_311g",
+  "cp_pesek_zman_wafer_fingers_108g",
 ];
 
 const fixtureText = readFileSync(fixturePath, "utf8");
@@ -212,6 +217,18 @@ const sourceEvidence = JSON.parse(
 const upcaPlan = JSON.parse(readFileSync(upcaPlanPath, "utf8")) as UpcaSeedFixtureExpansionPlan;
 const sourceEvidenceDoc = readFileSync(sourceEvidenceDocPath, "utf8");
 const statusDoc = readFileSync(statusPath, "utf8");
+const receiptOverlapSourceCrossReference = JSON.parse(
+  readFileSync(receiptOverlapSourceCrossReferencePath, "utf8"),
+) as {
+  candidates: Array<{
+    code: string;
+    code_shape: string;
+    decision: { status: string };
+    selected_store_matches: Array<{
+      source_row_ref: string;
+    }>;
+  }>;
+};
 
 function coverageStatusCounts() {
   return sourceEvidence.selected_product_coverage.reduce(
@@ -353,9 +370,9 @@ describe("MVP canonical seed fixture artifact", () => {
       "properties.status.const",
       "draft_seed_fixture_not_import_ready",
     );
-    expect(fixtureSchema).toHaveProperty("properties.canonical_products.minItems", 10);
-    expect(fixtureSchema).toHaveProperty("properties.source_product_rows.minItems", 20);
-    expect(fixtureSchema).toHaveProperty("properties.barcode_alias_candidates.minItems", 10);
+    expect(fixtureSchema).toHaveProperty("properties.canonical_products.minItems", 11);
+    expect(fixtureSchema).toHaveProperty("properties.source_product_rows.minItems", 22);
+    expect(fixtureSchema).toHaveProperty("properties.barcode_alias_candidates.minItems", 11);
     expect(fixtureSchema).toHaveProperty("$defs.sourceProductRow.properties.barcode_kind.enum", [
       "global_ean13",
       "global_upca",
@@ -430,10 +447,40 @@ describe("MVP canonical seed fixture artifact", () => {
       source_row_refs: upcaPlan.source_rows_to_add.map((row) => row.source_row_ref),
       seed_readiness: "fixture_only_not_import_ready",
     });
+
+    const receiptOverlapProduct = productByKey(
+      fixture.canonical_products,
+      "cp_pesek_zman_wafer_fingers_108g",
+    );
+    const receiptOverlapCandidate = receiptOverlapSourceCrossReference.candidates.find(
+      (candidate) => candidate.code === receiptOverlapProduct.shared_global_barcode,
+    );
+
+    expect(receiptOverlapCandidate).toMatchObject({
+      code: "7290119373048",
+      code_shape: "global_ean13_shape",
+      decision: { status: "accepted_for_seed_expansion" },
+    });
+    expect(receiptOverlapProduct).toMatchObject({
+      canonical_name: "פסק זמן אצבעות וופל קרמל 108 גרם",
+      normalized_name: "פסק זמן אצבעות וופל קרמל 108 גרם",
+      category: "canned_spreads_snacks",
+      brand: "פסק זמן",
+      manufacturer_name: "שטראוס גרופ בעמ",
+      quantity_value: 108,
+      quantity_unit: "גרם",
+      pack_count: 1,
+      evidence_field_treatment: "copied_evidence_only_not_db_mapping",
+      shared_global_barcode: "7290119373048",
+      source_row_refs: receiptOverlapCandidate?.selected_store_matches.map(
+        (row) => row.source_row_ref,
+      ),
+      seed_readiness: "fixture_only_not_import_ready",
+    });
   });
 
   it("preserves exactly two accepted source rows per canonical product", () => {
-    expect(fixture.source_product_rows).toHaveLength(20);
+    expect(fixture.source_product_rows).toHaveLength(22);
 
     for (const sourceProduct of derivedSeedableProducts()) {
       const fixtureRows = sourceRowsByKey(sourceProduct.canonical_key);
@@ -457,6 +504,19 @@ describe("MVP canonical seed fixture artifact", () => {
         });
       }
     }
+
+    const receiptOverlapRows = sourceRowsByKey("cp_pesek_zman_wafer_fingers_108g");
+    const receiptOverlapCandidate = receiptOverlapSourceCrossReference.candidates.find(
+      (candidate) => candidate.code === "7290119373048",
+    );
+    expect(receiptOverlapRows).toHaveLength(2);
+    expect(receiptOverlapRows.map((row) => row.store_ref)).toEqual(expectedStoreRefs);
+    expect(new Set(receiptOverlapRows.map((row) => row.source_item_code))).toEqual(
+      new Set(["7290119373048"]),
+    );
+    expect(receiptOverlapRows.map((row) => row.source_row_ref)).toEqual(
+      receiptOverlapCandidate?.selected_store_matches.map((row) => row.source_row_ref),
+    );
 
     const upcaRows = sourceRowsByKey(upcaPlan.canonical_product_to_add.canonical_key);
     expect(upcaRows).toHaveLength(2);
@@ -489,8 +549,8 @@ describe("MVP canonical seed fixture artifact", () => {
   it("keeps barcode alias candidates inactive and tied to shared global codes only", () => {
     const aliases = fixture.barcode_alias_candidates;
 
-    expect(aliases).toHaveLength(10);
-    expect(new Set(aliases.map((alias) => alias.normalized_alias)).size).toBe(10);
+    expect(aliases).toHaveLength(11);
+    expect(new Set(aliases.map((alias) => alias.normalized_alias)).size).toBe(11);
 
     for (const sourceProduct of derivedSeedableProducts()) {
       const alias = aliasByKey(sourceProduct.canonical_key);
@@ -530,6 +590,22 @@ describe("MVP canonical seed fixture artifact", () => {
         "evaluator_live_proof_pending",
       ],
     });
+    expect(aliasByKey("cp_pesek_zman_wafer_fingers_108g")).toEqual({
+      canonical_key: "cp_pesek_zman_wafer_fingers_108g",
+      alias_type: "barcode",
+      alias_creation_method: "barcode_global",
+      normalized_alias: "7290119373048",
+      barcode_kind: "global_ean13",
+      supporting_store_refs: expectedStoreRefs,
+      runtime_active: false,
+      activation_blockers: [
+        "db_seed_not_implemented",
+        "alias_review_not_promoted",
+        "gold_set_review_pending",
+        "receipt_inputs_missing",
+        "evaluator_live_proof_pending",
+      ],
+    });
   });
 
   it("excludes partial, conflict, missing, and pending products from fixture rows and aliases", () => {
@@ -551,8 +627,8 @@ describe("MVP canonical seed fixture artifact", () => {
       pending: 0,
     });
     expect(fixture.blocked_seed_candidates_summary).toEqual({
-      reviewed_canonical_product_count: 25,
-      seed_fixture_product_count: 10,
+      reviewed_canonical_product_count: 26,
+      seed_fixture_product_count: 11,
       excluded_product_count: 15,
       excluded_by_coverage_status: {
         partial: 5,
@@ -563,10 +639,10 @@ describe("MVP canonical seed fixture artifact", () => {
       excluded_policy: "partial_conflict_missing_or_pending_products_are_not_seed_ready",
     });
     expect(fixture.validation_summary).toMatchObject({
-      canonical_product_count: 10,
-      source_product_row_count: 20,
-      barcode_alias_candidate_count: 10,
-      resolved_source_coverage_count: 10,
+      canonical_product_count: 11,
+      source_product_row_count: 22,
+      barcode_alias_candidate_count: 11,
+      resolved_source_coverage_count: 11,
       partial_source_coverage_excluded_count: 5,
       conflict_source_coverage_excluded_count: 5,
       missing_source_coverage_excluded_count: 5,
@@ -593,13 +669,14 @@ describe("MVP canonical seed fixture artifact", () => {
     expect(sourceEvidenceDoc).toContain("mvp-receipt-test-surrogates.json");
   });
 
-  it("documents the fixture as blocked before seed, evaluator, API, or frontend use", () => {
+  it("documents the fixture as non-promoting after controlled seed/import use", () => {
     expect(fixtureText).not.toContain('"ready_for_db_seed": true');
     expect(fixtureText).not.toContain('"ready_for_alias_activation": true');
     expect(fixtureText).not.toContain('"ready_for_runtime_matching": true');
     expect(fixtureText).not.toContain('"ready_for_evaluator": true');
     expect(fixtureText).not.toContain('"ready_for_live_proof": true');
-    expect(statusDoc).toContain("draft/non-import-ready handoff");
-    expect(statusDoc).toContain("DB seed/import/runtime/evaluator/live-proof readiness remains blocked");
+    expect(statusDoc).toContain("the seed now has 11 canonical products, 22 source rows");
+    expect(statusDoc).toContain("active aliases remain 0, fuzzy matching remains disabled");
+    expect(statusDoc).toContain("live proof remains controlled/test-only");
   });
 });

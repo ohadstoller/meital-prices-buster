@@ -77,9 +77,9 @@ describe("import readiness preflight report CLI", { timeout: REPORT_CLI_TEST_TIM
       targetCounts: {
         chains: 2,
         stores: 2,
-        canonicalProducts: 10,
-        sourceProducts: 20,
-        inactiveProductAliases: 10,
+        canonicalProducts: 11,
+        sourceProducts: 22,
+        inactiveProductAliases: 11,
         storePrices: 0,
       },
       invalidReasons: [],

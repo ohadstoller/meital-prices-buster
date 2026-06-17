@@ -90,9 +90,9 @@ interface MappingContract {
     canonical_seed_fixture_status: "draft_seed_fixture_not_import_ready";
     source_evidence_version: "1.3";
     fixture_counts: {
-      canonical_products: 10;
-      source_product_rows: 20;
-      barcode_alias_candidates: 10;
+      canonical_products: 11;
+      source_product_rows: 22;
+      barcode_alias_candidates: 11;
     };
     source_resolution_required_for_prerequisites: true;
     proof_scope_required_for_locked_store_refs: true;
@@ -152,9 +152,9 @@ const expectedRefs = {
 const expectedRowsByTable = {
   chains: 2,
   stores: 2,
-  canonical_products: 10,
-  source_products: 20,
-  product_aliases: 10,
+  canonical_products: 11,
+  source_products: 22,
+  product_aliases: 11,
   store_prices: 0,
 } satisfies Record<TableName, number>;
 
@@ -243,9 +243,9 @@ describe("MVP canonical seed import mapping contract", () => {
       canonical_seed_fixture_status: "draft_seed_fixture_not_import_ready",
       source_evidence_version: "1.3",
       fixture_counts: {
-        canonical_products: 10,
-        source_product_rows: 20,
-        barcode_alias_candidates: 10,
+        canonical_products: 11,
+        source_product_rows: 22,
+        barcode_alias_candidates: 11,
       },
       source_resolution_required_for_prerequisites: true,
       proof_scope_required_for_locked_store_refs: true,
@@ -467,7 +467,7 @@ describe("MVP canonical seed import mapping contract", () => {
     const aliasMapping = tableMapping("product_aliases");
     const rulesByColumn = new Map(aliasMapping.target_columns.map((rule) => [rule.column, rule]));
 
-    expect(aliasMapping.expected_rows).toBe(10);
+    expect(aliasMapping.expected_rows).toBe(11);
     expect(aliasMapping.mapping_status).toBe("inactive_alias_contract_only_not_seed_ready");
     expect(rulesByColumn.get("active")).toMatchObject({
       classification: "constant_inactive",

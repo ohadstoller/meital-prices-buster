@@ -54,12 +54,12 @@ describe("MVP 2-chain seed import approval artifact", () => {
       row_counts: {
         chains: 2,
         stores: 2,
-        canonical_products: 10,
-        source_products: 20,
-        inactive_product_aliases: 10,
+        canonical_products: 11,
+        source_products: 22,
+        inactive_product_aliases: 11,
         store_prices: 0,
         import_snapshots: 1,
-        total_non_price_seed_rows: 45,
+        total_non_price_seed_rows: 49,
       },
     });
 

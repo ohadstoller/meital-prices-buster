@@ -21,6 +21,7 @@ interface SmokeReport {
   provider_text_persisted: false;
   receipt_paths_persisted: false;
   receipt_filenames_persisted: false;
+  parsed_rows_included: boolean;
   images_uploaded: number;
   source_catalog: {
     source_catalog_ref: "docs/data/mvp-canonical-seed-fixture.json";
@@ -31,6 +32,7 @@ interface SmokeReport {
       total_codes: number;
       unique_codes: number;
       global_ean13_codes: number;
+      global_upca_codes: number;
       other_numeric_codes: number;
       non_numeric_codes: number;
     };
@@ -48,6 +50,7 @@ interface SmokeReport {
       unique_codes: number;
       sum_unique_codes_per_scan: number;
       global_ean13_codes: number;
+      global_upca_codes: number;
       other_numeric_codes: number;
       non_numeric_codes: number;
     };
@@ -57,6 +60,7 @@ interface SmokeReport {
       total_parsed_code_misses: number;
       unique_parsed_code_misses: number;
       ean13_parsed_code_hits: number;
+      upca_parsed_code_hits: number;
       other_numeric_parsed_code_hits: number;
       non_numeric_parsed_code_hits: number;
       unmatched_no_seed_source_match_rows: number;
@@ -74,6 +78,7 @@ interface SmokeReport {
       total_codes: number;
       unique_codes: number;
       global_ean13_codes: number;
+      global_upca_codes: number;
       other_numeric_codes: number;
       non_numeric_codes: number;
     };
@@ -143,18 +148,20 @@ describe("live OCR corpus smoke harness", () => {
         provider_text_persisted: false,
         receipt_paths_persisted: false,
         receipt_filenames_persisted: false,
+        parsed_rows_included: false,
         images_uploaded: 2,
       });
       expect(report.source_catalog).toMatchObject({
         source_catalog_ref: "docs/data/mvp-canonical-seed-fixture.json",
         fixture_status: "draft_seed_fixture_not_import_ready",
-        source_product_rows: 20,
-        unique_source_codes: 10,
+        source_product_rows: 22,
+        unique_source_codes: 11,
         code_shape: {
-          total_codes: 20,
-          unique_codes: 10,
-          global_ean13_codes: 18,
-          other_numeric_codes: 2,
+          total_codes: 22,
+          unique_codes: 11,
+          global_ean13_codes: 20,
+          global_upca_codes: 2,
+          other_numeric_codes: 0,
           non_numeric_codes: 0,
         },
       });
@@ -175,6 +182,7 @@ describe("live OCR corpus smoke harness", () => {
           unique_codes: 2,
           sum_unique_codes_per_scan: 2,
           global_ean13_codes: 2,
+          global_upca_codes: 0,
           other_numeric_codes: 0,
           non_numeric_codes: 0,
         },
@@ -184,6 +192,7 @@ describe("live OCR corpus smoke harness", () => {
           total_parsed_code_misses: 1,
           unique_parsed_code_misses: 1,
           ean13_parsed_code_hits: 1,
+          upca_parsed_code_hits: 0,
           other_numeric_parsed_code_hits: 0,
           non_numeric_parsed_code_hits: 0,
           unmatched_no_seed_source_match_rows: 1,
@@ -202,6 +211,7 @@ describe("live OCR corpus smoke harness", () => {
             total_codes: 1,
             unique_codes: 1,
             global_ean13_codes: 1,
+            global_upca_codes: 0,
             other_numeric_codes: 0,
             non_numeric_codes: 0,
           },
@@ -219,6 +229,7 @@ describe("live OCR corpus smoke harness", () => {
             total_codes: 1,
             unique_codes: 1,
             global_ean13_codes: 1,
+            global_upca_codes: 0,
             other_numeric_codes: 0,
             non_numeric_codes: 0,
           },
@@ -415,10 +426,10 @@ async function startFakeApi({
           seedCounts: {
             chains: 2,
             stores: 2,
-            canonicalProducts: 10,
-            sourceProducts: 20,
-            inactiveProductAliases: 10,
-            storePrices: 16,
+            canonicalProducts: 11,
+            sourceProducts: 22,
+            inactiveProductAliases: 11,
+            storePrices: 20,
           },
         },
       });

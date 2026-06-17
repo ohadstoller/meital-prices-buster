@@ -58,24 +58,24 @@
       "items": {
         "$ref": "#/$defs/canonicalProduct"
       },
-      "minItems": 10,
-      "maxItems": 10
+      "minItems": 11,
+      "maxItems": 11
     },
     "source_product_rows": {
       "type": "array",
       "items": {
         "$ref": "#/$defs/sourceProductRow"
       },
-      "minItems": 20,
-      "maxItems": 20
+      "minItems": 22,
+      "maxItems": 22
     },
     "barcode_alias_candidates": {
       "type": "array",
       "items": {
         "$ref": "#/$defs/barcodeAliasCandidate"
       },
-      "minItems": 10,
-      "maxItems": 10
+      "minItems": 11,
+      "maxItems": 11
     },
     "blocked_seed_candidates_summary": {
       "$ref": "#/$defs/blockedSeedCandidatesSummary"
@@ -124,7 +124,8 @@
         "cp_osem_spaghetti_500g",
         "cp_hashachar_spread_500g",
         "cp_osem_bamba_80g",
-        "cp_cocoa_pebbles_cereal_311g"
+        "cp_cocoa_pebbles_cereal_311g",
+        "cp_pesek_zman_wafer_fingers_108g"
       ]
     },
     "storeRef": {
@@ -628,10 +629,10 @@
       ],
       "properties": {
         "reviewed_canonical_product_count": {
-          "const": 25
+          "const": 26
         },
         "seed_fixture_product_count": {
-          "const": 10
+          "const": 11
         },
         "excluded_product_count": {
           "const": 15
@@ -684,16 +685,16 @@
       ],
       "properties": {
         "canonical_product_count": {
-          "const": 10
+          "const": 11
         },
         "source_product_row_count": {
-          "const": 20
+          "const": 22
         },
         "barcode_alias_candidate_count": {
-          "const": 10
+          "const": 11
         },
         "resolved_source_coverage_count": {
-          "const": 10
+          "const": 11
         },
         "partial_source_coverage_excluded_count": {
           "const": 5
