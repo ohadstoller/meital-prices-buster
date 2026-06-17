@@ -154,6 +154,18 @@ describe("MVP E2E evidence packet report CLI", () => {
       cli_user_email: "manager@studiohess.org",
       source_repo: null,
       web_source: null,
+      dashboard_attempt: {
+        target_repo_visible: true,
+        completed: false,
+        blocked_reason: "github_sudo_passkey_confirmation_required_for_ohadstoller",
+      },
+      followup_attempt: {
+        chrome_profile_reached_exact_url: true,
+        chrome_completed: false,
+        chrome_blocked_reason: "ERR_BLOCKED_BY_CLIENT_for_railway_com",
+        railway_cli_readback_completed: false,
+        railway_cli_blocked_reason: "invalid_grant_requires_railway_login",
+      },
       capability_flags: {
         githubAutoDeployConnected: false,
       },
@@ -186,6 +198,14 @@ describe("MVP E2E evidence packet report CLI", () => {
       railway_source_connection: {
         connected: false,
         source_repo: null,
+        dashboard_attempt: {
+          target_repo_visible: true,
+          completed: false,
+        },
+        followup_attempt: {
+          chrome_completed: false,
+          railway_cli_readback_completed: false,
+        },
       },
       source_review_packets: {
         status: "blocked_no_new_strict_import_candidates",
@@ -197,6 +217,10 @@ describe("MVP E2E evidence packet report CLI", () => {
       },
       ocr_benchmark_labeling_packet: {
         status: "blocked_ground_truth_labels_incomplete",
+        label_counts: {
+          receipts_total: 0,
+          usable_redacted_receipts: 0,
+        },
         label_gap: {
           receipts_needed: 10,
           parser_feed_requests_allowed_now: 0,
@@ -211,6 +235,8 @@ describe("MVP E2E evidence packet report CLI", () => {
       },
       controlled_import_eligibility: {
         eligible: false,
+        controlled_import_runnable: false,
+        strict_import_review_available: false,
         strict_import_candidate_count: 0,
       },
       live_proof_eligibility: {
@@ -237,7 +263,7 @@ describe("MVP E2E evidence packet report CLI", () => {
       "no_new_strict_import_candidates",
     );
     expect(report.live_proof_eligibility.blockers).toEqual([
-      "controlled_import_not_eligible",
+      "controlled_import_not_runnable",
       "ocr_benchmark_not_accepted",
       "alias_activation_not_permitted",
       "promotion_queue_has_zero_promotable_items",
@@ -248,6 +274,153 @@ describe("MVP E2E evidence packet report CLI", () => {
     expect(report.source_review_packets.one_chain_official_source_packets[0].source_rows).toHaveLength(
       1,
     );
+    expect(report.source_review_packets.one_chain_official_source_packets[0]).toMatchObject({
+      packet_decision: "keep_blocked_missing_chain_evidence_or_broader_official_strategy",
+    });
+  });
+
+  it("keeps controlled import non-runnable even when strict import review candidates exist", () => {
+    const tempRoot = createTempRoot();
+    const sourceImportReadinessPath = writeJson(tempRoot, "source-import-readiness.json", {
+      artifact: "receipt_source_import_readiness_report",
+      status: "blocked_has_strict_import_review_candidates",
+      readiness_counts: {
+        ready_for_strict_seed_import_review: 1,
+      },
+      candidates: [
+        {
+          code: "7290000000000",
+          code_shape: "global_ean13_shape",
+          readiness_bucket: "ready_for_strict_seed_import_review",
+          decision_status: "accepted_for_seed_expansion",
+          existing_seed_source_code: false,
+          found_selected_store_rows: 2,
+          selected_store_rows_required: 2,
+          receipt_row_count: 1,
+          selected_store_matches: [
+            {
+              chain_key: "shufersal",
+              found: true,
+              item_name: "מועמד בדיקה",
+              price: 10,
+              price_update_date: "2026-06-17",
+              source_file: "PriceFull-shufersal.gz",
+              source_row_ref: "PriceFull-shufersal.gz#row=10&ItemCode=7290000000000",
+              store_ref: "store_shufersal",
+            },
+            {
+              chain_key: "rami_levy",
+              found: true,
+              item_name: "מועמד בדיקה",
+              price: 9,
+              price_update_date: "2026-06-17",
+              source_file: "PriceFull-rami.gz",
+              source_row_ref: "PriceFull-rami.gz#row=11&ItemCode=7290000000000",
+              store_ref: "store_rami_levy",
+            },
+          ],
+        },
+      ],
+    });
+    const ocrBenchmarkReportPath = writeJson(tempRoot, "ocr-benchmark.json", {
+      artifact: "ocr_benchmark_ground_truth_report",
+      status: "blocked_ground_truth_labels_incomplete",
+      label_counts: {
+        receipts_total: 10,
+        usable_redacted_receipts: 0,
+        labeled_product_lines: 0,
+        product_lines_with_expected_price: 0,
+        receipts_with_expected_total: 0,
+        parser_feed_requests: 0,
+      },
+      capability_flags: {
+        ocrBenchmarkAccepted: false,
+        parserAccepted: false,
+        mayFeedRuntimeMatchingFromBenchmark: false,
+      },
+    });
+    const aliasEvaluatorPrepPath = writeJson(tempRoot, "alias-evaluator-prep.json", {
+      artifact: "alias_evaluator_prep_report",
+      status: "blocked_no_alias_candidates_ready_for_evaluator",
+      review_candidates: [],
+      capability_flags: {
+        mayAutoAcceptAliases: false,
+        mayActivateAliases: false,
+        mayMatchRuntime: false,
+        mayEnableFuzzyMatching: false,
+        mayWriteDb: false,
+      },
+    });
+    const promotionQueuePath = writeJson(tempRoot, "promotion-queue.json", {
+      artifact: "mvp_e2e_promotion_queue_report",
+      status: "blocked_valid_no_promotions_available",
+      promotion_counts: {
+        promotable_now: 0,
+        blocked_now: 7,
+      },
+    });
+    const railwaySourceStatusPath = writeJson(tempRoot, "railway-source-status.json", {
+      artifact: "railway_github_source_status",
+      status: "blocked_not_connected",
+      source_repo: null,
+      web_source: null,
+      capability_flags: {
+        githubAutoDeployConnected: false,
+      },
+      blockers: ["railway_web_source_repo_null"],
+    });
+
+    const report = JSON.parse(
+      execFileSync(
+        "node",
+        [
+          scriptPath,
+          "--source-import-readiness",
+          sourceImportReadinessPath,
+          "--ocr-benchmark-report",
+          ocrBenchmarkReportPath,
+          "--alias-evaluator-prep",
+          aliasEvaluatorPrepPath,
+          "--promotion-queue",
+          promotionQueuePath,
+          "--railway-source-status",
+          railwaySourceStatusPath,
+        ],
+        { cwd: process.cwd(), encoding: "utf8" },
+      ),
+    );
+
+    expect(report).toMatchObject({
+      artifact: "mvp_e2e_evidence_packet_report",
+      status: "blocked_strict_import_evaluator_review_required",
+      source_review_packets: {
+        status: "strict_import_review_candidates_present",
+        summary: {
+          strict_import_candidate_packets: 1,
+        },
+        strict_import_candidates: [
+          {
+            code: "7290000000000",
+            packet_decision: "strict_import_review_required_before_db_write",
+          },
+        ],
+      },
+      controlled_import_eligibility: {
+        eligible: false,
+        controlled_import_runnable: false,
+        strict_import_review_available: true,
+        strict_import_candidate_count: 1,
+        blockers: ["strict_import_slice_required_before_db_writes"],
+      },
+      capability_flags: {
+        mayWriteDb: false,
+        mayImportSourceRows: false,
+        mayImportStorePrices: false,
+        mayRunControlledImport: false,
+        mayPromoteBroadLiveProof: false,
+      },
+    });
+    expect(report.live_proof_eligibility.blockers).toContain("controlled_import_not_runnable");
   });
 });
 

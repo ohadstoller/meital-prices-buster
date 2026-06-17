@@ -4,7 +4,7 @@
 
 `blocked_valid_evidence_packets_not_import_ready`
 
-This artifact is the next-work handoff for Railway source connection, broader official source review, OCR benchmark labeling, alias/source-review, and controlled import eligibility.
+This artifact is the next-work handoff for Railway source connection, broader official source review, OCR benchmark labeling, alias/source-review, strict import review candidates, and controlled import runnability.
 
 It is read-only. It does not connect Railway GitHub sources, import source rows, import store prices, write Postgres data, accept OCR benchmark output, activate aliases, enable fuzzy matching, or promote broad live proof.
 
@@ -18,21 +18,23 @@ It is read-only. It does not connect Railway GitHub sources, import source rows,
 
 ## Packet Counts
 
-- Railway GitHub source connection: blocked, `source.repo = null`.
+- Railway GitHub source connection: blocked, `source.repo = null`; dashboard reached the target repo but stopped at GitHub sudo/passkey confirmation, and the later Chrome retry hit `ERR_BLOCKED_BY_CLIENT` while Railway CLI read-back now requires `railway login`.
 - Source candidates inspected: 32.
 - Already-seeded two-chain proof packets: 2.
 - One-chain official-source packets: 4.
 - New strict import candidate packets: 0.
-- OCR benchmark receipts still needed: 10.
+- OCR benchmark labeling slots: 10 pending slots, 0 usable redacted receipts.
+- OCR benchmark receipts still needed: 10 usable redacted receipts.
 - Alias review-only candidates: 1.
-- Controlled import eligible now: false.
+- Strict import review candidates now: 0.
+- Controlled import runnable now: false.
 - Live proof eligible now: false.
 
 ## Current Blockers
 
-- Railway auto-deploy needs dashboard source connection or a Railway API token for `serviceConnect`.
+- Railway auto-deploy needs a dashboard source connection from a browser profile where `railway.com` is not blocked, GitHub sudo/passkey completion, refreshed Railway CLI auth for read-back/manual deploys, or a Railway API token for `serviceConnect`.
 - Locked selected stores have 0 new strict import candidates.
-- One-chain source packets need missing-chain evidence or a broader official source/store policy.
+- One-chain source packets are explicitly kept blocked until missing-chain evidence exists or a broader official source/store policy is approved.
 - OCR benchmark has 0 usable labeled redacted receipts and cannot feed runtime matching.
 - Alias candidate is review-only; activation still requires source evidence and zero-false-positive evaluator proof.
 - Promotion queue has 0 promotable queues.

@@ -29,10 +29,10 @@ This does not expose Railway variables, secrets, provider credentials, or databa
     "repo": null
   },
   "latestDeployment": {
-    "id": "2c41d9d8-0a79-480f-85b9-bf7beeb585ae",
+    "id": "3da860b2-05b9-45cf-af24-8199025c72f2",
     "status": "SUCCESS",
     "meta": {
-      "cliMessage": "Deploy receipt overlap proof 74036a6"
+      "cliMessage": "Deploy evidence packet fce72c3"
     }
   }
 }
@@ -117,11 +117,23 @@ The local GraphQL helper still has no Railway API token, so the API path cannot 
 
 Machine-readable follow-up status is recorded in [`railway-github-source-status-2026-06-17.json`](./railway-github-source-status-2026-06-17.json). It confirms the same blocker: `source_repo = null`, no current CLI source-connect command, and no Railway API token available for `serviceConnect`.
 
+## Dashboard Follow-Up
+
+The 2026-06-17 follow-up attempt reached the client-owned Railway `web` service Settings page, opened `Source -> Connect Repo`, and confirmed that `ohadstoller/meital-prices-buster` is visible as a selectable private repository.
+
+Selecting the repo redirected to the GitHub Railway App installation flow and stopped at GitHub sudo/passkey confirmation for `@ohadstoller`. The source connection is therefore still incomplete; Railway read-back still reports `source.repo = null`.
+
+## 2026-06-17 Retry After Browser Handoff
+
+A later retry used the existing Chrome profile and opened the exact client-owned Railway `web` service Settings URL. Chrome reached the URL but blocked `railway.com` with `ERR_BLOCKED_BY_CLIENT`, so the dashboard source connection could not continue in that profile/window.
+
+The Railway CLI read-back was also retried and now fails before status read-back with `invalid_grant`; run `railway login` again before relying on CLI deploy/status operations. GitHub auto-deploy is still not connected.
+
 ## Decision
 
 Do not mark GitHub auto-deploy connected.
 
-The next setup path should use the Railway dashboard GitHub source connection, or the Railway GraphQL `serviceConnect` mutation if an API token-backed Railway session is available. The local CLI is authenticated and can deploy manually, but the local Railway GraphQL helper could not access a token for mutation-based setup.
+The next setup path should use the Railway dashboard GitHub source connection from a browser profile where `railway.com` is not blocked, or the Railway GraphQL `serviceConnect` mutation if an API token-backed Railway session is available. Refresh the local Railway CLI login before manual deploy/status operations.
 
 ## Required Dashboard Settings
 
@@ -138,7 +150,7 @@ After connection, verify with:
 ```bash
 railway status --json
 pnpm --dir web smoke:live -- \
-  --receipt /Users/ohadstoller/Development/meital-prices-buster/receipts/receipt-sample-20260610-05-rami-levy-long-327.jpg \
+  --receipt <ignored-local-receipt-fixture-path> \
   --expect-ocr \
   --expect-live-price-comparison \
   --expect-products 2 \

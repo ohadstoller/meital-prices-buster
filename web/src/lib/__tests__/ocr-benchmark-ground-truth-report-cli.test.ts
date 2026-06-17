@@ -52,6 +52,41 @@ describe("OCR benchmark ground truth report CLI", () => {
     });
   });
 
+  it("keeps a 10-slot pending labeling worklist blocked until receipts are redacted and labeled", () => {
+    const tempRoot = createTempRoot();
+    const groundTruth = validGroundTruth();
+    groundTruth.receipts = Array.from({ length: 10 }, (_, index) => pendingReceipt(index + 1));
+    const groundTruthPath = writeJson(tempRoot, "ground-truth.json", groundTruth);
+    const schemaPath = writeJson(tempRoot, "schema.json", validSchema());
+
+    const report = JSON.parse(
+      execFileSync(
+        "node",
+        [scriptPath, "--ground-truth", groundTruthPath, "--schema", schemaPath],
+        { cwd: process.cwd(), encoding: "utf8" },
+      ),
+    );
+
+    expect(report).toMatchObject({
+      artifact: "ocr_benchmark_ground_truth_report",
+      status: "blocked_ground_truth_labels_incomplete",
+      validation: {
+        valid: true,
+      },
+      label_counts: {
+        receipts_total: 10,
+        usable_redacted_receipts: 0,
+        labeled_product_lines: 0,
+        parser_feed_requests: 0,
+      },
+      capability_flags: {
+        ocrBenchmarkAccepted: false,
+        parserAccepted: false,
+        mayFeedRuntimeMatchingFromBenchmark: false,
+      },
+    });
+  });
+
   it("reports privacy-boundary violations instead of accepting benchmark input", () => {
     const tempRoot = createTempRoot();
     const groundTruth = validGroundTruth();
@@ -98,13 +133,31 @@ function validGroundTruth() {
       parser_row_pairing_false_positives_allowed: 0,
       may_feed_matching: false,
     },
-    receipts: [],
+    receipts: [] as unknown[],
   };
 }
 
 function validSchema() {
   return {
     $id: "https://meital.local/schemas/ocr-benchmark-ground-truth-template.schema.json",
+  };
+}
+
+function pendingReceipt(index: number) {
+  return {
+    receipt_id: `ocr-benchmark-${String(index).padStart(4, "0")}`,
+    scope: "selected_2_chain_proof",
+    chain_code: null,
+    store_code: null,
+    redaction_status: "pending",
+    quality_status: "pending",
+    purchase_date: null,
+    expected_total: null,
+    product_lines: [],
+    parser_feed_eligibility: {
+      may_feed_matching: false,
+      reason: "pending redacted receipt image and human labels",
+    },
   };
 }
 

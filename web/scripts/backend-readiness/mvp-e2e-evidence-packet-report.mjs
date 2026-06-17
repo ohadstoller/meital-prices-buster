@@ -148,13 +148,14 @@ function buildReport({
   const promotionCounts = promotionQueue.promotion_counts ?? {};
   const strictImportCandidateCount = sourcePackets.strict_import_candidates.length;
   const promotableQueueCount = promotionCounts.promotable_now ?? 0;
-  const controlledImportEligible = strictImportCandidateCount > 0;
+  const strictImportReviewAvailable = strictImportCandidateCount > 0;
+  const controlledImportRunnable = false;
   const liveProofEligible =
-    controlledImportEligible &&
+    controlledImportRunnable &&
     ocrPacket.capability_flags.ocrBenchmarkAccepted === true &&
     aliasPackets.capability_flags.mayActivateAliases === true &&
     promotableQueueCount > 0;
-  const status = controlledImportEligible
+  const status = strictImportReviewAvailable
     ? "blocked_strict_import_evaluator_review_required"
     : "blocked_valid_evidence_packets_not_import_ready";
 
@@ -178,6 +179,8 @@ function buildReport({
       cli_user_email: railwaySourceStatus.cli_user_email ?? null,
       source_repo: railwaySourceStatus.source_repo ?? null,
       web_source: railwaySourceStatus.web_source ?? null,
+      dashboard_attempt: railwaySourceStatus.dashboard_attempt ?? null,
+      followup_attempt: railwaySourceStatus.followup_attempt ?? null,
       connected: railwaySourceStatus.capability_flags?.githubAutoDeployConnected === true,
       blockers: railwaySourceStatus.blockers ?? [],
     },
@@ -185,7 +188,9 @@ function buildReport({
     ocr_benchmark_labeling_packet: ocrPacket,
     alias_source_review_packets: aliasPackets,
     controlled_import_eligibility: {
-      eligible: controlledImportEligible,
+      eligible: controlledImportRunnable,
+      controlled_import_runnable: controlledImportRunnable,
+      strict_import_review_available: strictImportReviewAvailable,
       strict_import_candidate_count: strictImportCandidateCount,
       required_before_import: [
         "strict_source_review_packet_approval",
@@ -194,7 +199,7 @@ function buildReport({
         "db_source_of_truth_evaluator_rerun",
         "zero_false_positives",
       ],
-      blockers: controlledImportEligible
+      blockers: strictImportReviewAvailable
         ? ["strict_import_slice_required_before_db_writes"]
         : [
             strictImportCandidateCount === 0 ? "no_new_strict_import_candidates" : null,
@@ -212,7 +217,7 @@ function buildReport({
       blockers: liveProofEligible
         ? ["strict_live_smoke_required_before_broad_claim"]
         : [
-            controlledImportEligible ? null : "controlled_import_not_eligible",
+            controlledImportRunnable ? null : "controlled_import_not_runnable",
             ocrPacket.capability_flags.ocrBenchmarkAccepted === false
               ? "ocr_benchmark_not_accepted"
               : null,
@@ -307,10 +312,12 @@ function buildSourcePackets(sourceImportReadiness) {
 }
 
 function toSourcePacket(candidate) {
+  const packetStatus = candidate.readiness_bucket ?? "unknown";
   return {
     code: candidate.code,
     code_shape: candidate.code_shape ?? null,
-    packet_status: candidate.readiness_bucket ?? "unknown",
+    packet_status: packetStatus,
+    packet_decision: packetDecision(packetStatus),
     decision_status: candidate.decision_status ?? null,
     reason: candidate.reason ?? candidate.decision_reason ?? null,
     existing_seed_source_code: candidate.existing_seed_source_code === true,
@@ -331,6 +338,19 @@ function toSourcePacket(candidate) {
   };
 }
 
+function packetDecision(packetStatus) {
+  if (packetStatus === "already_seeded_keep_existing") {
+    return "keep_existing_seeded_two_chain_packet_no_new_import";
+  }
+  if (packetStatus === "blocked_one_chain_only") {
+    return "keep_blocked_missing_chain_evidence_or_broader_official_strategy";
+  }
+  if (packetStatus === "ready_for_strict_seed_import_review") {
+    return "strict_import_review_required_before_db_write";
+  }
+  return "exclude_from_controlled_import_current_scope";
+}
+
 function buildOcrBenchmarkPacket(ocrBenchmarkReport) {
   const labelCounts = ocrBenchmarkReport.label_counts ?? {};
   const usableReceipts = labelCounts.usable_redacted_receipts ?? 0;
@@ -345,6 +365,7 @@ function buildOcrBenchmarkPacket(ocrBenchmarkReport) {
       parser_feed_default: false,
     },
     label_counts: {
+      receipts_total: labelCounts.receipts_total ?? 0,
       usable_redacted_receipts: usableReceipts,
       labeled_product_lines: labeledProductLines,
       product_lines_with_expected_price: labelCounts.product_lines_with_expected_price ?? 0,

@@ -19,5 +19,156 @@
     "parser_row_pairing_false_positives_allowed": 0,
     "may_feed_matching": false
   },
-  "receipts": []
+  "receipts": [
+    {
+      "receipt_id": "ocr-benchmark-0001",
+      "scope": "selected_2_chain_proof",
+      "chain_code": null,
+      "store_code": null,
+      "redaction_status": "pending",
+      "quality_status": "pending",
+      "purchase_date": null,
+      "expected_total": null,
+      "product_lines": [],
+      "parser_feed_eligibility": {
+        "may_feed_matching": false,
+        "reason": "pending redacted receipt image and human labels"
+      }
+    },
+    {
+      "receipt_id": "ocr-benchmark-0002",
+      "scope": "selected_2_chain_proof",
+      "chain_code": null,
+      "store_code": null,
+      "redaction_status": "pending",
+      "quality_status": "pending",
+      "purchase_date": null,
+      "expected_total": null,
+      "product_lines": [],
+      "parser_feed_eligibility": {
+        "may_feed_matching": false,
+        "reason": "pending redacted receipt image and human labels"
+      }
+    },
+    {
+      "receipt_id": "ocr-benchmark-0003",
+      "scope": "selected_2_chain_proof",
+      "chain_code": null,
+      "store_code": null,
+      "redaction_status": "pending",
+      "quality_status": "pending",
+      "purchase_date": null,
+      "expected_total": null,
+      "product_lines": [],
+      "parser_feed_eligibility": {
+        "may_feed_matching": false,
+        "reason": "pending redacted receipt image and human labels"
+      }
+    },
+    {
+      "receipt_id": "ocr-benchmark-0004",
+      "scope": "selected_2_chain_proof",
+      "chain_code": null,
+      "store_code": null,
+      "redaction_status": "pending",
+      "quality_status": "pending",
+      "purchase_date": null,
+      "expected_total": null,
+      "product_lines": [],
+      "parser_feed_eligibility": {
+        "may_feed_matching": false,
+        "reason": "pending redacted receipt image and human labels"
+      }
+    },
+    {
+      "receipt_id": "ocr-benchmark-0005",
+      "scope": "selected_2_chain_proof",
+      "chain_code": null,
+      "store_code": null,
+      "redaction_status": "pending",
+      "quality_status": "pending",
+      "purchase_date": null,
+      "expected_total": null,
+      "product_lines": [],
+      "parser_feed_eligibility": {
+        "may_feed_matching": false,
+        "reason": "pending redacted receipt image and human labels"
+      }
+    },
+    {
+      "receipt_id": "ocr-benchmark-0006",
+      "scope": "selected_2_chain_proof",
+      "chain_code": null,
+      "store_code": null,
+      "redaction_status": "pending",
+      "quality_status": "pending",
+      "purchase_date": null,
+      "expected_total": null,
+      "product_lines": [],
+      "parser_feed_eligibility": {
+        "may_feed_matching": false,
+        "reason": "pending redacted receipt image and human labels"
+      }
+    },
+    {
+      "receipt_id": "ocr-benchmark-0007",
+      "scope": "selected_2_chain_proof",
+      "chain_code": null,
+      "store_code": null,
+      "redaction_status": "pending",
+      "quality_status": "pending",
+      "purchase_date": null,
+      "expected_total": null,
+      "product_lines": [],
+      "parser_feed_eligibility": {
+        "may_feed_matching": false,
+        "reason": "pending redacted receipt image and human labels"
+      }
+    },
+    {
+      "receipt_id": "ocr-benchmark-0008",
+      "scope": "selected_2_chain_proof",
+      "chain_code": null,
+      "store_code": null,
+      "redaction_status": "pending",
+      "quality_status": "pending",
+      "purchase_date": null,
+      "expected_total": null,
+      "product_lines": [],
+      "parser_feed_eligibility": {
+        "may_feed_matching": false,
+        "reason": "pending redacted receipt image and human labels"
+      }
+    },
+    {
+      "receipt_id": "ocr-benchmark-0009",
+      "scope": "selected_2_chain_proof",
+      "chain_code": null,
+      "store_code": null,
+      "redaction_status": "pending",
+      "quality_status": "pending",
+      "purchase_date": null,
+      "expected_total": null,
+      "product_lines": [],
+      "parser_feed_eligibility": {
+        "may_feed_matching": false,
+        "reason": "pending redacted receipt image and human labels"
+      }
+    },
+    {
+      "receipt_id": "ocr-benchmark-0010",
+      "scope": "selected_2_chain_proof",
+      "chain_code": null,
+      "store_code": null,
+      "redaction_status": "pending",
+      "quality_status": "pending",
+      "purchase_date": null,
+      "expected_total": null,
+      "product_lines": [],
+      "parser_feed_eligibility": {
+        "may_feed_matching": false,
+        "reason": "pending redacted receipt image and human labels"
+      }
+    }
+  ]
 }

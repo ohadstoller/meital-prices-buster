@@ -2,7 +2,7 @@
   "artifact": "railway_github_source_status",
   "artifact_version": "1.0",
   "status": "blocked_not_connected",
-  "generated_at": "2026-06-17T12:47:42Z",
+  "generated_at": "2026-06-17T13:31:26Z",
   "project_id": "428884af-5dee-475e-ad1b-a258aa3add80",
   "project_name": "Meital",
   "service_id": "ba0564ce-d5dd-4055-9fa6-b746003fabe5",
@@ -10,6 +10,7 @@
   "environment_id": "fafab17d-556b-4e30-9fae-2afccc140c1a",
   "environment_name": "production",
   "cli_user_email": "manager@studiohess.org",
+  "cli_auth_status": "expired_invalid_grant_requires_railway_login",
   "railway_cli_version": "railway 4.64.0",
   "source_repo": null,
   "web_source": null,
@@ -18,24 +19,48 @@
   "api_service_connect_possible_with_token": true,
   "api_token_available_in_shell": false,
   "cli_source_connect_command_available": false,
+  "dashboard_attempt": {
+    "attempted_at": "2026-06-17T13:12:13Z",
+    "service_settings_reached": true,
+    "target_repo_visible": true,
+    "target_repo": "ohadstoller/meital-prices-buster",
+    "github_app_installation_flow_reached": true,
+    "completed": false,
+    "blocked_reason": "github_sudo_passkey_confirmation_required_for_ohadstoller"
+  },
+  "followup_attempt": {
+    "attempted_at": "2026-06-17T13:31:26Z",
+    "service_settings_url": "https://railway.com/project/428884af-5dee-475e-ad1b-a258aa3add80/service/ba0564ce-d5dd-4055-9fa6-b746003fabe5/settings?environmentId=fafab17d-556b-4e30-9fae-2afccc140c1a",
+    "chrome_profile_reached_exact_url": true,
+    "chrome_completed": false,
+    "chrome_blocked_reason": "ERR_BLOCKED_BY_CLIENT_for_railway_com",
+    "railway_cli_readback_completed": false,
+    "railway_cli_blocked_reason": "invalid_grant_requires_railway_login"
+  },
   "latest_deployment": {
-    "id": "f73e0b7b-e2dc-4a35-b053-438d3d4ffb05",
+    "id": "3da860b2-05b9-45cf-af24-8199025c72f2",
     "status": "SUCCESS",
-    "message": "Deploy promotion queue 23348b9"
+    "message": "Deploy evidence packet fce72c3"
   },
   "capability_flags": {
     "githubAutoDeployConnected": false,
-    "canVerifyManualDeploy": true,
+    "canVerifyManualDeploy": false,
     "canConnectSourceFromCurrentCli": false,
     "canConnectSourceFromCurrentShellApi": false
   },
   "blockers": [
     "railway_web_source_repo_null",
     "railway_cli_has_no_source_connect_command",
-    "railway_api_token_not_available_for_serviceConnect"
+    "railway_api_token_not_available_for_serviceConnect",
+    "github_sudo_passkey_confirmation_required",
+    "chrome_err_blocked_by_client_for_railway_com",
+    "railway_cli_oauth_invalid_grant_requires_login"
   ],
   "next_actions": [
-    "Connect the web service to the GitHub repository from Railway Service Settings, or provide a Railway API token that can run serviceConnect.",
+    "Complete GitHub sudo/passkey confirmation for the Railway GitHub App flow, then select ohadstoller/meital-prices-buster from the web service Settings > Source > Connect Repo dialog.",
+    "Refresh Railway CLI auth with railway login before relying on CLI read-back or manual railway up deploys.",
+    "Retry dashboard source connection from a browser profile/window where railway.com is not blocked by client-side extension rules.",
+    "If dashboard auth is not practical, provide a Railway API token that can run serviceConnect.",
     "After source connection, push a no-op commit or small docs-safe commit and verify a new Railway deployment is created by GitHub source rather than railway up."
   ]
 }
