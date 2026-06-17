@@ -1,0 +1,76 @@
+{
+  "artifact": "local_api_browser_e2e_smoke",
+  "artifact_version": "1.0",
+  "generated_at": "2026-06-17T17:19:34Z",
+  "status": "passed_local_mocks_off",
+  "railway_status": "blocked_railway_auth_or_service_unavailable",
+  "baseUrl": "http://127.0.0.1:3000",
+  "health": {
+    "status": 200,
+    "seedCounts": {
+      "chains": 2,
+      "stores": 2,
+      "canonicalProducts": 11,
+      "sourceProducts": 22,
+      "inactiveProductAliases": 11,
+      "storePrices": 20
+    }
+  },
+  "scan": {
+    "status": 200,
+    "sessionIdPresent": true,
+    "products": 2,
+    "unmatched": 6,
+    "intake": {
+      "mode": "google_vision_ocr_code_price_lines",
+      "ocrAttempted": true,
+      "evidenceStatus": "ocr_output_test_only_not_benchmark_accepted",
+      "detectedReceiptTotal": 327,
+      "blockers": [
+        "ocr_benchmark_not_passed",
+        "ocr_parser_acceptance_not_passed",
+        "ocr_output_exact_code_price_lines_only",
+        "active_alias_matching_blocked",
+        "fuzzy_matching_blocked_until_false_positive_evaluator",
+        "ocr_provider_blocked_until_benchmark",
+        "live_price_comparison_first_subset_only_no_live_proof"
+      ]
+    },
+    "capabilityFlags": {
+      "dbSeedRead": true,
+      "sourceCodeExactMatchingEnabled": true,
+      "activeAliasMatchingEnabled": false,
+      "fuzzyMatchingEnabled": false,
+      "ocrProviderConfigured": true,
+      "ocrProviderExecutionAllowed": true,
+      "storePricesAvailable": true,
+      "livePriceComparisonReady": true
+    }
+  },
+  "chatStep": {
+    "status": 200,
+    "products": 2,
+    "totalPages": 1
+  },
+  "share": {
+    "status": 200,
+    "contentType": "image/png",
+    "bytes": 25138
+  },
+  "browser": {
+    "mode": "receipt_upload_to_share",
+    "homeStatus": 200,
+    "uploadEntryVisible": true,
+    "scanStatus": 200,
+    "products": 2,
+    "unmatched": 6,
+    "finalPath": "/share"
+  },
+  "boundaries": {
+    "raw_receipt_images_committed": false,
+    "raw_ocr_payloads_committed": false,
+    "secrets_committed": false,
+    "local_only": true,
+    "railway_deploy_verified": false
+  }
+}

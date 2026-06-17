@@ -51,6 +51,10 @@ describe("MVP E2E promotion queue report CLI", () => {
         mayFeedRuntimeMatchingFromBenchmark: false,
       },
     });
+    const ocrBenchmarkMetricsPath = writeOcrBenchmarkMetrics(tempRoot, {
+      status: "blocked_metrics_not_computed",
+      threshold_results: {},
+    });
     const aliasEvaluatorPrepPath = writeJson(tempRoot, "alias-evaluator-prep.json", {
       artifact: "alias_evaluator_prep_report",
       status: "blocked_alias_candidates_review_only_not_evaluator_ready",
@@ -90,6 +94,8 @@ describe("MVP E2E promotion queue report CLI", () => {
           sourceImportReadinessPath,
           "--ocr-benchmark-report",
           ocrBenchmarkReportPath,
+          "--ocr-benchmark-metrics",
+          ocrBenchmarkMetricsPath,
           "--alias-evaluator-prep",
           aliasEvaluatorPrepPath,
           "--live-e2e-doc",
@@ -178,6 +184,10 @@ describe("MVP E2E promotion queue report CLI", () => {
         mayFeedRuntimeMatchingFromBenchmark: false,
       },
     });
+    const ocrBenchmarkMetricsPath = writeOcrBenchmarkMetrics(tempRoot, {
+      status: "blocked_metrics_not_computed",
+      threshold_results: {},
+    });
     const aliasEvaluatorPrepPath = writeJson(tempRoot, "alias-evaluator-prep.json", {
       artifact: "alias_evaluator_prep_report",
       status: "blocked_alias_candidates_review_only_not_evaluator_ready",
@@ -203,6 +213,8 @@ describe("MVP E2E promotion queue report CLI", () => {
           sourceImportReadinessPath,
           "--ocr-benchmark-report",
           ocrBenchmarkReportPath,
+          "--ocr-benchmark-metrics",
+          ocrBenchmarkMetricsPath,
           "--alias-evaluator-prep",
           aliasEvaluatorPrepPath,
           "--live-e2e-doc",
@@ -233,7 +245,7 @@ describe("MVP E2E promotion queue report CLI", () => {
     expect(report.promotion_queues.ocr_benchmark.may_promote).toBe(false);
   });
 
-  it("keeps 10 labeled receipts blocked on metrics, parser acceptance, and runtime feed review", () => {
+  it("keeps passing OCR metrics blocked on strict acceptance and runtime feed review", () => {
     const tempRoot = createTempRoot();
     const sourceImportReadinessPath = writeJson(tempRoot, "source-import-readiness.json", {
       artifact: "receipt_source_import_readiness_report",
@@ -257,6 +269,23 @@ describe("MVP E2E promotion queue report CLI", () => {
         ocrBenchmarkAccepted: false,
         parserAccepted: false,
         mayFeedRuntimeMatchingFromBenchmark: false,
+      },
+    });
+    const ocrBenchmarkMetricsPath = writeOcrBenchmarkMetrics(tempRoot, {
+      status: "blocked_metrics_pass_strict_acceptance_required",
+      metrics: {
+        product_line_precision: 1,
+        product_line_recall: 1,
+        exact_item_price_extraction: 1,
+        receipt_total_detection: 1,
+        parser_row_pairing_false_positives: 0,
+      },
+      threshold_results: {
+        product_line_precision: true,
+        product_line_recall: true,
+        exact_item_price_extraction: true,
+        receipt_total_detection: true,
+        parser_row_pairing_false_positives: true,
       },
     });
     const aliasEvaluatorPrepPath = writeJson(tempRoot, "alias-evaluator-prep.json", {
@@ -284,6 +313,8 @@ describe("MVP E2E promotion queue report CLI", () => {
           sourceImportReadinessPath,
           "--ocr-benchmark-report",
           ocrBenchmarkReportPath,
+          "--ocr-benchmark-metrics",
+          ocrBenchmarkMetricsPath,
           "--alias-evaluator-prep",
           aliasEvaluatorPrepPath,
           "--live-e2e-doc",
@@ -300,14 +331,11 @@ describe("MVP E2E promotion queue report CLI", () => {
     };
 
     expect(report.promotion_queues.ocr_benchmark.blockers).toEqual([
-      "provider_metrics_required",
-      "parser_false_positive_gate_required",
+      "strict_ocr_acceptance_slice_required_before_runtime_feed",
       "may_feed_matching_default_false",
     ]);
     expect(report.promotion_queues.ocr_benchmark.next_required_evidence).toEqual([
-      "product_line_precision_recall_metrics",
-      "price_and_total_extraction_metrics",
-      "zero_parser_row_pairing_false_positives_for_feedable_rows",
+      "strict_ocr_acceptance_review",
     ]);
     expect(report.promotion_queues.ocr_benchmark.may_promote).toBe(false);
   });
@@ -321,6 +349,23 @@ function createTempRoot() {
 
 function writeJson(tempRoot: string, fileName: string, value: unknown) {
   return writeText(tempRoot, fileName, JSON.stringify(value));
+}
+
+function writeOcrBenchmarkMetrics(
+  tempRoot: string,
+  value: {
+    metrics?: Record<string, number>;
+    status: string;
+    threshold_results: Record<string, boolean>;
+  },
+) {
+  return writeJson(tempRoot, "ocr-benchmark-metrics.json", {
+    artifact: "ocr_benchmark_metrics_report",
+    metric_counts: {},
+    metrics: value.metrics ?? {},
+    status: value.status,
+    threshold_results: value.threshold_results,
+  });
 }
 
 function writeText(tempRoot: string, fileName: string, value: string) {

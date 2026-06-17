@@ -23,8 +23,8 @@ It is read-only. It does not connect Railway GitHub sources, import source rows,
 - Already-seeded two-chain proof packets: 2.
 - One-chain official-source packets: 3.
 - New strict import candidate packets: 0.
-- OCR benchmark labeling slots: 10 usable redacted receipt candidates, 10 candidates with product-line labels, 36 labeled product lines, 3 receipts with expected totals.
-- OCR benchmark receipts still needed: 0 usable redacted receipts; provider metrics, OCR coverage rerun after the parser false-positive guard, and receipt-total detection are still needed.
+- OCR benchmark labeling slots: 10 usable redacted receipt candidates, 10 candidates with product-line labels, 36 labeled product lines, 2 receipts with expected totals.
+- OCR benchmark receipts still needed: 0 usable redacted receipts; metrics now pass on the labeled local benchmark, but strict OCR acceptance is still required before OCR output can feed matching.
 - Alias review-only candidates: 1.
 - Strict import review candidates now: 0.
 - Controlled import runnable now: false.
@@ -35,7 +35,7 @@ It is read-only. It does not connect Railway GitHub sources, import source rows,
 - Railway auto-deploy needs a successful dashboard source binding after the GitHub App install/config loop, refreshed Railway CLI auth for read-back/manual deploys, or a Railway API token for `serviceConnect`.
 - Locked selected stores have 0 new strict import candidates.
 - One-chain source packets are explicitly kept blocked until missing-chain evidence exists or a broader official source/store policy is approved; the former shipping/service-fee row is now blocked as non-product before import review.
-- OCR benchmark has 10 usable redacted candidates with product-line labels and 3 expected-total labels, but no provider metrics, no post-parser-guard coverage rerun, no receipt-total detection, and cannot feed runtime matching.
+- OCR benchmark has 10 usable redacted candidates with product-line labels and 2 expected-total labels. Metrics pass after the parser guard and receipt-total detection work, but `may_feed_matching=false` and strict OCR acceptance is still required before runtime matching can consume OCR output.
 - Alias candidate is review-only; activation still requires source evidence and zero-false-positive evaluator proof.
 - Promotion queue has 0 promotable queues.
 - Live proof remains blocked until controlled import, OCR benchmark acceptance, alias/evaluator approval, promotable queue evidence, and deployed browser smoke all pass.
@@ -44,7 +44,7 @@ It is read-only. It does not connect Railway GitHub sources, import source rows,
 
 1. Railway GitHub source connection — Standard / Infra.
 2. Broader official source/store strategy — Strict planning.
-3. OCR benchmark labels and provider metrics — Standard tooling, Strict acceptance.
+3. Strict OCR acceptance decision — Strict.
 4. Alias/source-review decision packet — Strict.
 
 Machine-readable report: [`mvp-e2e-evidence-packet-2026-06-17.json`](./mvp-e2e-evidence-packet-2026-06-17.json)

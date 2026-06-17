@@ -1,5 +1,8 @@
 import { describe, expect, it } from "vitest";
-import { parseHebrewReceiptTextToLines } from "../parse-hebrew-receipt";
+import {
+  parseHebrewReceiptTextToLines,
+  parseHebrewReceiptTotal,
+} from "../parse-hebrew-receipt";
 
 describe("parseHebrewReceiptTextToLines", () => {
   it("extracts only conservative item-code and price rows", () => {
@@ -71,5 +74,50 @@ describe("parseHebrewReceiptTextToLines", () => {
         rawName: "דגני בוקר קוקו פבלס 311 גרם",
       }),
     ]);
+  });
+
+  it("extracts conservative receipt totals only from payment-total rows", () => {
+    expect(
+      parseHebrewReceiptTotal(`
+        12.40 X 3 37.20 עוגיות שוקולד ציפ 8410376037883
+        20.90 X 2 41.80 גולבו ללא גלוטן 8410376061772
+        327.00 : לתשלום
+      `),
+    ).toBe(327);
+
+    expect(
+      parseHebrewReceiptTotal(`
+        47.70
+        ל ת ש ל ו ם :
+      `),
+    ).toBe(47.7);
+
+    expect(
+      parseHebrewReceiptTotal(`
+        לתשלום
+        15.90 7290117264492
+        15.90 7290117264492
+        15.90 7290117264492
+        47.70
+        47.70
+        0.00
+      `),
+    ).toBe(47.7);
+
+    expect(
+      parseHebrewReceiptTotal(`
+        15.90 7290117264492
+        15.90 7290117264492
+        15.90 7290117264492
+        ל ת ש ל ו ם :
+      `),
+    ).toBeNull();
+
+    expect(
+      parseHebrewReceiptTotal(`
+        47.70
+        סה"כ פריטים 3
+      `),
+    ).toBeNull();
   });
 });

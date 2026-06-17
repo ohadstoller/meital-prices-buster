@@ -2,7 +2,7 @@
   "artifact": "ocr_parser_benchmark_report",
   "artifact_version": "1.0",
   "status": "blocked_ocr_parser_benchmark_not_accepted",
-  "generated_at": "2026-06-17T09:37:09.609Z",
+  "generated_at": "2026-06-17T17:13:58.117Z",
   "input_refs": {
     "coverage_ref": "docs/data/receipt-overlap-coverage-2026-06-17.json",
     "source_cross_reference_ref": "docs/data/receipt-source-cross-reference-2026-06-17.json",
@@ -21,13 +21,13 @@
     "images_uploaded": 23,
     "scans_with_ocr_attempted": 23,
     "scans_with_matched_products": 1,
-    "parsed_rows": 41,
-    "parsed_rows_with_line_total": 41,
-    "unique_parsed_codes": 32,
+    "parsed_rows": 40,
+    "parsed_rows_with_line_total": 40,
+    "unique_parsed_codes": 31,
     "parsed_code_shape": {
-      "total_codes": 41,
-      "unique_codes": 32,
-      "global_ean13_codes": 16,
+      "total_codes": 40,
+      "unique_codes": 31,
+      "global_ean13_codes": 15,
       "global_upca_codes": 3,
       "other_numeric_codes": 22,
       "non_numeric_codes": 0
@@ -38,26 +38,23 @@
     "unique_source_codes": 11,
     "parsed_code_hits_against_current_seed": 2,
     "unique_parsed_code_hits_against_current_seed": 2,
-    "parsed_code_misses_against_current_seed": 39,
-    "unique_parsed_code_misses_against_current_seed": 30,
+    "parsed_code_misses_against_current_seed": 38,
+    "unique_parsed_code_misses_against_current_seed": 29,
     "current_seed_hit_codes": [
       "7290119373048",
       "884912129512"
     ]
   },
   "source_cross_reference_summary": {
-    "source_cross_reference_status": "has_official_source_expansion_candidates",
+    "source_cross_reference_status": "no_new_safe_expansion_candidates",
     "decision_counts": {
-      "rejected_or_blocked": 30,
-      "accepted_for_seed_expansion": 1,
-      "already_seeded_keep_existing": 1
+      "rejected_or_blocked": 29,
+      "already_seeded_keep_existing": 2
     },
-    "accepted_candidates_total": 1,
-    "accepted_candidates_already_seeded_with_current_fixture": 1,
+    "accepted_candidates_total": 0,
+    "accepted_candidates_already_seeded_with_current_fixture": 0,
     "accepted_candidates_needing_import_with_current_fixture": 0,
-    "accepted_candidate_codes_already_seeded": [
-      "7290119373048"
-    ],
+    "accepted_candidate_codes_already_seeded": [],
     "accepted_candidate_codes_needing_import": []
   },
   "parser_acceptance_metrics": {

@@ -182,6 +182,15 @@ function buildReport({
   const expectedTotals = benchmarkReceipts.filter(
     (receipt) => typeof receipt.expected_total === "number",
   );
+  const totalComparisons = expectedTotals.map((receipt) =>
+    compareExpectedTotal(receipt, scansByReceiptId),
+  );
+  const receiptTotalsDetected = totalComparisons.filter(
+    (comparison) => typeof comparison.parser_receipt_total === "number",
+  );
+  const receiptTotalsMatched = totalComparisons.filter(
+    (comparison) => comparison.total_matches,
+  );
   const productLineTruePositives = productComparisons.filter(
     (comparison) => comparison.code_matches && comparison.price_matches,
   );
@@ -208,7 +217,10 @@ function buildReport({
     productRowsWithPriceMatch.length,
     expectedProductLines.filter((line) => typeof line.expected_line_total === "number").length,
   );
-  const receiptTotalDetection = expectedTotals.length > 0 ? 0 : null;
+  const receiptTotalDetection =
+    expectedTotals.length > 0
+      ? ratio(receiptTotalsMatched.length, expectedTotals.length)
+      : null;
   const thresholdResults = {
     product_line_precision: passesThreshold(
       productLinePrecision,
@@ -274,8 +286,11 @@ function buildReport({
       product_line_true_positives: productLineTruePositives.length,
       false_positive_rows: parserFalsePositiveCount,
       receipts_with_expected_total: expectedTotals.length,
+      receipts_with_detected_total: receiptTotalsDetected.length,
+      receipts_with_exact_total: receiptTotalsMatched.length,
     },
     threshold_results: thresholdResults,
+    receipt_total_comparisons: totalComparisons,
     false_positive_rows: falsePositiveRows,
     sample_failures: productComparisons
       .filter((comparison) => !(comparison.code_matches && comparison.price_matches))
@@ -297,6 +312,35 @@ function buildReport({
       "strict_ocr_acceptance_slice_required_before_runtime_feed",
       "benchmark_acceptance_may_feed_matching_remains_false",
     ].filter(Boolean),
+  };
+}
+
+function compareExpectedTotal(receipt, scansByReceiptId) {
+  const sourceReceiptIds = [
+    ...new Set(
+      (receipt.product_lines ?? [])
+        .map((line) => parseSourceRef(line?.notes ?? "")?.receipt_id)
+        .filter((value) => typeof value === "string"),
+    ),
+  ];
+  const sourceReceiptId = sourceReceiptIds[0] ?? null;
+  const scan = sourceReceiptId ? scansByReceiptId.get(sourceReceiptId) : null;
+  const expectedTotal = roundMoney(receipt.expected_total);
+  const parserReceiptTotal =
+    typeof scan?.detectedReceiptTotal === "number"
+      ? roundMoney(scan.detectedReceiptTotal)
+      : null;
+
+  return {
+    benchmark_receipt_id: receipt.receipt_id ?? null,
+    source_receipt_id: sourceReceiptId,
+    expected_receipt_total: expectedTotal,
+    parser_receipt_total: parserReceiptTotal,
+    total_matches:
+      typeof expectedTotal === "number" &&
+      typeof parserReceiptTotal === "number" &&
+      Math.abs(expectedTotal - parserReceiptTotal) < 0.01,
+    source_receipt_ambiguous: sourceReceiptIds.length > 1,
   };
 }
 

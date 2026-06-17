@@ -117,6 +117,8 @@ export interface ScanResponse {
     evidenceStatus:
       | "demo_only_not_ocr_or_live_proof"
       | "ocr_output_test_only_not_benchmark_accepted";
+    /** OCR/parser diagnostic only; not accepted receipt evidence until OCR benchmark gates pass. */
+    detectedReceiptTotal?: number | null;
     blockers: string[];
   };
   capabilityFlags?: {

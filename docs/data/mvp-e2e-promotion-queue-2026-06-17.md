@@ -15,7 +15,7 @@ Machine-readable artifact: [`mvp-e2e-promotion-queue-2026-06-17.json`](./mvp-e2e
 - usable redacted OCR benchmark receipts: `10`
 - usable redacted OCR benchmark receipts with product-line labels: `10`
 - human-labeled OCR product lines: `36`
-- OCR benchmark receipts with expected totals: `3`
+- OCR benchmark receipts with expected totals: `2`
 - alias review candidates: `1`
 - controlled fixture smoke available: `true`
 - controlled fixture match count: `2`
@@ -33,8 +33,8 @@ Machine-readable artifact: [`mvp-e2e-promotion-queue-2026-06-17.json`](./mvp-e2e
 ## Next Evidence Needed
 
 - Broader official two-chain source evidence beyond the locked selected-store result.
-- OCR provider/parser metrics for the 10 labeled redacted OCR benchmark candidates.
-- Receipt-total detection is still unproven; 3 benchmark receipts now have expected totals, but parser/provider output does not expose detected totals for comparison.
+- Strict OCR acceptance review for the 10 labeled redacted OCR benchmark candidates; metrics now pass but `may_feed_matching` remains false.
+- Receipt-total detection now passes on the 2 labeled expected-total benchmark receipts.
 - Human/source review for the one offline alias candidate before any alias evaluator promotion.
 - DB-backed evaluator rerun with `0` false positives after any import or alias promotion.
 - Live browser smoke after each strict promotion.

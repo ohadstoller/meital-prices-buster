@@ -2,18 +2,17 @@
   "artifact": "receipt_source_import_readiness_report",
   "artifact_version": "1.0",
   "status": "blocked_no_new_safe_import_candidates",
-  "generated_at": "2026-06-17T16:44:33.600Z",
+  "generated_at": "2026-06-17T17:14:02.660Z",
   "input_refs": {
     "ground_truth_ref": "docs/data/ocr-benchmark-ground-truth-template.json",
     "source_cross_reference_ref": "docs/data/receipt-source-cross-reference-2026-06-17.json",
     "source_catalog_ref": "docs/data/mvp-canonical-seed-fixture.json"
   },
   "source_cross_reference_snapshot": {
-    "status": "has_official_source_expansion_candidates",
+    "status": "no_new_safe_expansion_candidates",
     "decision_counts": {
-      "rejected_or_blocked": 30,
-      "accepted_for_seed_expansion": 1,
-      "already_seeded_keep_existing": 1
+      "rejected_or_blocked": 29,
+      "already_seeded_keep_existing": 2
     },
     "official_source_rows_inspected": true
   },
@@ -26,7 +25,6 @@
   "readiness_counts": {
     "blocked_non_global_or_private_code": 19,
     "blocked_not_found_in_selected_official_sources": 7,
-    "blocked_non_product_or_shipping": 1,
     "blocked_one_chain_only": 3,
     "already_seeded_keep_existing": 2
   },
@@ -63,7 +61,7 @@
           "item_name": null,
           "price": null,
           "price_update_date": null,
-          "source_file": "PriceFull7290058140886-055-202606170010.gz",
+          "source_file": "PriceFull7290058140886-055-202606171800.gz",
           "source_row_ref": null,
           "store_ref": "store_rami_levy_ramat_hahayal_dvora_127"
         }
@@ -99,7 +97,7 @@
           "item_name": null,
           "price": null,
           "price_update_date": null,
-          "source_file": "PriceFull7290058140886-055-202606170010.gz",
+          "source_file": "PriceFull7290058140886-055-202606171800.gz",
           "source_row_ref": null,
           "store_ref": "store_rami_levy_ramat_hahayal_dvora_127"
         }
@@ -135,7 +133,7 @@
           "item_name": null,
           "price": null,
           "price_update_date": null,
-          "source_file": "PriceFull7290058140886-055-202606170010.gz",
+          "source_file": "PriceFull7290058140886-055-202606171800.gz",
           "source_row_ref": null,
           "store_ref": "store_rami_levy_ramat_hahayal_dvora_127"
         }
@@ -171,7 +169,7 @@
           "item_name": null,
           "price": null,
           "price_update_date": null,
-          "source_file": "PriceFull7290058140886-055-202606170010.gz",
+          "source_file": "PriceFull7290058140886-055-202606171800.gz",
           "source_row_ref": null,
           "store_ref": "store_rami_levy_ramat_hahayal_dvora_127"
         }
@@ -207,7 +205,7 @@
           "item_name": null,
           "price": null,
           "price_update_date": null,
-          "source_file": "PriceFull7290058140886-055-202606170010.gz",
+          "source_file": "PriceFull7290058140886-055-202606171800.gz",
           "source_row_ref": null,
           "store_ref": "store_rami_levy_ramat_hahayal_dvora_127"
         }
@@ -243,7 +241,7 @@
           "item_name": null,
           "price": null,
           "price_update_date": null,
-          "source_file": "PriceFull7290058140886-055-202606170010.gz",
+          "source_file": "PriceFull7290058140886-055-202606171800.gz",
           "source_row_ref": null,
           "store_ref": "store_rami_levy_ramat_hahayal_dvora_127"
         }
@@ -279,7 +277,7 @@
           "item_name": null,
           "price": null,
           "price_update_date": null,
-          "source_file": "PriceFull7290058140886-055-202606170010.gz",
+          "source_file": "PriceFull7290058140886-055-202606171800.gz",
           "source_row_ref": null,
           "store_ref": "store_rami_levy_ramat_hahayal_dvora_127"
         }
@@ -315,7 +313,7 @@
           "item_name": null,
           "price": null,
           "price_update_date": null,
-          "source_file": "PriceFull7290058140886-055-202606170010.gz",
+          "source_file": "PriceFull7290058140886-055-202606171800.gz",
           "source_row_ref": null,
           "store_ref": "store_rami_levy_ramat_hahayal_dvora_127"
         }
@@ -351,7 +349,7 @@
           "item_name": null,
           "price": null,
           "price_update_date": null,
-          "source_file": "PriceFull7290058140886-055-202606170010.gz",
+          "source_file": "PriceFull7290058140886-055-202606171800.gz",
           "source_row_ref": null,
           "store_ref": "store_rami_levy_ramat_hahayal_dvora_127"
         }
@@ -387,7 +385,7 @@
           "item_name": null,
           "price": null,
           "price_update_date": null,
-          "source_file": "PriceFull7290058140886-055-202606170010.gz",
+          "source_file": "PriceFull7290058140886-055-202606171800.gz",
           "source_row_ref": null,
           "store_ref": "store_rami_levy_ramat_hahayal_dvora_127"
         }
@@ -423,7 +421,7 @@
           "item_name": null,
           "price": null,
           "price_update_date": null,
-          "source_file": "PriceFull7290058140886-055-202606170010.gz",
+          "source_file": "PriceFull7290058140886-055-202606171800.gz",
           "source_row_ref": null,
           "store_ref": "store_rami_levy_ramat_hahayal_dvora_127"
         }
@@ -459,7 +457,7 @@
           "item_name": null,
           "price": null,
           "price_update_date": null,
-          "source_file": "PriceFull7290058140886-055-202606170010.gz",
+          "source_file": "PriceFull7290058140886-055-202606171800.gz",
           "source_row_ref": null,
           "store_ref": "store_rami_levy_ramat_hahayal_dvora_127"
         }
@@ -495,7 +493,7 @@
           "item_name": null,
           "price": null,
           "price_update_date": null,
-          "source_file": "PriceFull7290058140886-055-202606170010.gz",
+          "source_file": "PriceFull7290058140886-055-202606171800.gz",
           "source_row_ref": null,
           "store_ref": "store_rami_levy_ramat_hahayal_dvora_127"
         }
@@ -531,7 +529,7 @@
           "item_name": null,
           "price": null,
           "price_update_date": null,
-          "source_file": "PriceFull7290058140886-055-202606170010.gz",
+          "source_file": "PriceFull7290058140886-055-202606171800.gz",
           "source_row_ref": null,
           "store_ref": "store_rami_levy_ramat_hahayal_dvora_127"
         }
@@ -567,7 +565,7 @@
           "item_name": null,
           "price": null,
           "price_update_date": null,
-          "source_file": "PriceFull7290058140886-055-202606170010.gz",
+          "source_file": "PriceFull7290058140886-055-202606171800.gz",
           "source_row_ref": null,
           "store_ref": "store_rami_levy_ramat_hahayal_dvora_127"
         }
@@ -603,7 +601,7 @@
           "item_name": null,
           "price": null,
           "price_update_date": null,
-          "source_file": "PriceFull7290058140886-055-202606170010.gz",
+          "source_file": "PriceFull7290058140886-055-202606171800.gz",
           "source_row_ref": null,
           "store_ref": "store_rami_levy_ramat_hahayal_dvora_127"
         }
@@ -639,7 +637,7 @@
           "item_name": null,
           "price": null,
           "price_update_date": null,
-          "source_file": "PriceFull7290058140886-055-202606170010.gz",
+          "source_file": "PriceFull7290058140886-055-202606171800.gz",
           "source_row_ref": null,
           "store_ref": "store_rami_levy_ramat_hahayal_dvora_127"
         }
@@ -675,7 +673,7 @@
           "item_name": null,
           "price": null,
           "price_update_date": null,
-          "source_file": "PriceFull7290058140886-055-202606170010.gz",
+          "source_file": "PriceFull7290058140886-055-202606171800.gz",
           "source_row_ref": null,
           "store_ref": "store_rami_levy_ramat_hahayal_dvora_127"
         }
@@ -711,7 +709,7 @@
           "item_name": null,
           "price": null,
           "price_update_date": null,
-          "source_file": "PriceFull7290058140886-055-202606170010.gz",
+          "source_file": "PriceFull7290058140886-055-202606171800.gz",
           "source_row_ref": null,
           "store_ref": "store_rami_levy_ramat_hahayal_dvora_127"
         }
@@ -747,7 +745,7 @@
           "item_name": null,
           "price": null,
           "price_update_date": null,
-          "source_file": "PriceFull7290058140886-055-202606170010.gz",
+          "source_file": "PriceFull7290058140886-055-202606171800.gz",
           "source_row_ref": null,
           "store_ref": "store_rami_levy_ramat_hahayal_dvora_127"
         }
@@ -783,43 +781,7 @@
           "item_name": null,
           "price": null,
           "price_update_date": null,
-          "source_file": "PriceFull7290058140886-055-202606170010.gz",
-          "source_row_ref": null,
-          "store_ref": "store_rami_levy_ramat_hahayal_dvora_127"
-        }
-      ]
-    },
-    {
-      "code": "7290000000091",
-      "code_shape": "global_ean13_shape",
-      "decision_status": "rejected_or_blocked",
-      "decision_reason": "selected_store_source_rows_found_1_of_2",
-      "found_selected_store_rows": 1,
-      "selected_store_rows_required": 2,
-      "existing_seed_source_code": false,
-      "non_product_receipt_row_count": 1,
-      "product_receipt_row_count": 0,
-      "readiness_bucket": "blocked_non_product_or_shipping",
-      "reason": "benchmark labels mark all linked receipt rows as non-product or shipping",
-      "receipt_row_count": 1,
-      "selected_store_matches": [
-        {
-          "chain_key": "shufersal",
-          "found": true,
-          "item_name": "פלפל אדום",
-          "price": 12.9,
-          "price_update_date": "2026-06-01",
-          "source_file": "PriceFull7290027600007-007-179-20260617-030717.gz",
-          "source_row_ref": "PriceFull7290027600007-007-179-20260617-030717.gz#row=340&ItemCode=7290000000091",
-          "store_ref": "store_shufersal_express_ramat_gan_haraa_152"
-        },
-        {
-          "chain_key": "rami_levy",
-          "found": false,
-          "item_name": null,
-          "price": null,
-          "price_update_date": null,
-          "source_file": "PriceFull7290058140886-055-202606170010.gz",
+          "source_file": "PriceFull7290058140886-055-202606171800.gz",
           "source_row_ref": null,
           "store_ref": "store_rami_levy_ramat_hahayal_dvora_127"
         }
@@ -855,7 +817,7 @@
           "item_name": null,
           "price": null,
           "price_update_date": null,
-          "source_file": "PriceFull7290058140886-055-202606170010.gz",
+          "source_file": "PriceFull7290058140886-055-202606171800.gz",
           "source_row_ref": null,
           "store_ref": "store_rami_levy_ramat_hahayal_dvora_127"
         }
@@ -891,8 +853,8 @@
           "item_name": "נייר טואלט רמי לוי 3",
           "price": 29.9,
           "price_update_date": "2025-02-09",
-          "source_file": "PriceFull7290058140886-055-202606170010.gz",
-          "source_row_ref": "PriceFull7290058140886-055-202606170010.gz#row=6937&ItemCode=7290016272796",
+          "source_file": "PriceFull7290058140886-055-202606171800.gz",
+          "source_row_ref": "PriceFull7290058140886-055-202606171800.gz#row=7207&ItemCode=7290016272796",
           "store_ref": "store_rami_levy_ramat_hahayal_dvora_127"
         }
       ]
@@ -927,7 +889,7 @@
           "item_name": null,
           "price": null,
           "price_update_date": null,
-          "source_file": "PriceFull7290058140886-055-202606170010.gz",
+          "source_file": "PriceFull7290058140886-055-202606171800.gz",
           "source_row_ref": null,
           "store_ref": "store_rami_levy_ramat_hahayal_dvora_127"
         }
@@ -936,8 +898,8 @@
     {
       "code": "7290119373048",
       "code_shape": "global_ean13_shape",
-      "decision_status": "accepted_for_seed_expansion",
-      "decision_reason": "valid global code found once in every selected official source file",
+      "decision_status": "already_seeded_keep_existing",
+      "decision_reason": "receipt code already exists in canonical seed fixture",
       "found_selected_store_rows": 2,
       "selected_store_rows_required": 2,
       "existing_seed_source_code": true,
@@ -963,8 +925,8 @@
           "item_name": "פסק זמן מילוי וופל ו",
           "price": 9.7,
           "price_update_date": "2025-11-04",
-          "source_file": "PriceFull7290058140886-055-202606170010.gz",
-          "source_row_ref": "PriceFull7290058140886-055-202606170010.gz#row=2791&ItemCode=7290119373048",
+          "source_file": "PriceFull7290058140886-055-202606171800.gz",
+          "source_row_ref": "PriceFull7290058140886-055-202606171800.gz#row=3045&ItemCode=7290119373048",
           "store_ref": "store_rami_levy_ramat_hahayal_dvora_127"
         }
       ]
@@ -999,7 +961,7 @@
           "item_name": null,
           "price": null,
           "price_update_date": null,
-          "source_file": "PriceFull7290058140886-055-202606170010.gz",
+          "source_file": "PriceFull7290058140886-055-202606171800.gz",
           "source_row_ref": null,
           "store_ref": "store_rami_levy_ramat_hahayal_dvora_127"
         }
@@ -1035,7 +997,7 @@
           "item_name": null,
           "price": null,
           "price_update_date": null,
-          "source_file": "PriceFull7290058140886-055-202606170010.gz",
+          "source_file": "PriceFull7290058140886-055-202606171800.gz",
           "source_row_ref": null,
           "store_ref": "store_rami_levy_ramat_hahayal_dvora_127"
         }
@@ -1071,8 +1033,8 @@
           "item_name": "עוגיות שוקולד ציפס ל",
           "price": 11.9,
           "price_update_date": "2026-04-07",
-          "source_file": "PriceFull7290058140886-055-202606170010.gz",
-          "source_row_ref": "PriceFull7290058140886-055-202606170010.gz#row=7900&ItemCode=8410376037883",
+          "source_file": "PriceFull7290058140886-055-202606171800.gz",
+          "source_row_ref": "PriceFull7290058140886-055-202606171800.gz#row=8164&ItemCode=8410376037883",
           "store_ref": "store_rami_levy_ramat_hahayal_dvora_127"
         }
       ]
@@ -1107,7 +1069,7 @@
           "item_name": null,
           "price": null,
           "price_update_date": null,
-          "source_file": "PriceFull7290058140886-055-202606170010.gz",
+          "source_file": "PriceFull7290058140886-055-202606171800.gz",
           "source_row_ref": null,
           "store_ref": "store_rami_levy_ramat_hahayal_dvora_127"
         }
@@ -1143,7 +1105,7 @@
           "item_name": null,
           "price": null,
           "price_update_date": null,
-          "source_file": "PriceFull7290058140886-055-202606170010.gz",
+          "source_file": "PriceFull7290058140886-055-202606171800.gz",
           "source_row_ref": null,
           "store_ref": "store_rami_levy_ramat_hahayal_dvora_127"
         }
@@ -1179,8 +1141,8 @@
           "item_name": "קוקו פבלס דגני בוקר",
           "price": 21.9,
           "price_update_date": "2026-04-07",
-          "source_file": "PriceFull7290058140886-055-202606170010.gz",
-          "source_row_ref": "PriceFull7290058140886-055-202606170010.gz#row=7755&ItemCode=884912129512",
+          "source_file": "PriceFull7290058140886-055-202606171800.gz",
+          "source_row_ref": "PriceFull7290058140886-055-202606171800.gz#row=8025&ItemCode=884912129512",
           "store_ref": "store_rami_levy_ramat_hahayal_dvora_127"
         }
       ]

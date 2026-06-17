@@ -16,6 +16,10 @@ const DEFAULT_OCR_BENCHMARK_REPORT_PATH = path.join(
   REPO_ROOT,
   "docs/data/ocr-benchmark-ground-truth-report-2026-06-17.json",
 );
+const DEFAULT_OCR_BENCHMARK_METRICS_PATH = path.join(
+  REPO_ROOT,
+  "docs/data/ocr-benchmark-metrics-2026-06-17.json",
+);
 const DEFAULT_ALIAS_EVALUATOR_PREP_PATH = path.join(
   REPO_ROOT,
   "docs/data/alias-evaluator-prep-2026-06-17.json",
@@ -35,6 +39,7 @@ function main() {
   const options = parseArgs(process.argv.slice(2));
   const sourceImportReadiness = loadJson(options.sourceImportReadinessPath);
   const ocrBenchmarkReport = loadJson(options.ocrBenchmarkReportPath);
+  const ocrBenchmarkMetrics = loadJson(options.ocrBenchmarkMetricsPath);
   const aliasEvaluatorPrep = loadJson(options.aliasEvaluatorPrepPath);
   const promotionQueue = loadJson(options.promotionQueuePath);
   const railwaySourceStatus = loadJson(options.railwaySourceStatusPath);
@@ -44,6 +49,8 @@ function main() {
     aliasEvaluatorPrepPath: options.aliasEvaluatorPrepPath,
     ocrBenchmarkReport,
     ocrBenchmarkReportPath: options.ocrBenchmarkReportPath,
+    ocrBenchmarkMetrics,
+    ocrBenchmarkMetricsPath: options.ocrBenchmarkMetricsPath,
     promotionQueue,
     promotionQueuePath: options.promotionQueuePath,
     railwaySourceStatus,
@@ -59,6 +66,7 @@ function parseArgs(args) {
   const options = {
     aliasEvaluatorPrepPath: DEFAULT_ALIAS_EVALUATOR_PREP_PATH,
     ocrBenchmarkReportPath: DEFAULT_OCR_BENCHMARK_REPORT_PATH,
+    ocrBenchmarkMetricsPath: DEFAULT_OCR_BENCHMARK_METRICS_PATH,
     promotionQueuePath: DEFAULT_PROMOTION_QUEUE_PATH,
     railwaySourceStatusPath: DEFAULT_RAILWAY_SOURCE_STATUS_PATH,
     sourceImportReadinessPath: DEFAULT_SOURCE_IMPORT_READINESS_PATH,
@@ -76,6 +84,12 @@ function parseArgs(args) {
 
     if (arg === "--ocr-benchmark-report") {
       options.ocrBenchmarkReportPath = path.resolve(requireNextArg(args, index, arg));
+      index += 1;
+      continue;
+    }
+
+    if (arg === "--ocr-benchmark-metrics") {
+      options.ocrBenchmarkMetricsPath = path.resolve(requireNextArg(args, index, arg));
       index += 1;
       continue;
     }
@@ -114,6 +128,8 @@ function buildReport({
   sourceImportReadinessPath,
   ocrBenchmarkReport,
   ocrBenchmarkReportPath,
+  ocrBenchmarkMetrics,
+  ocrBenchmarkMetricsPath,
   aliasEvaluatorPrep,
   aliasEvaluatorPrepPath,
   promotionQueue,
@@ -130,6 +146,10 @@ function buildReport({
     "OCR benchmark input must be ocr_benchmark_ground_truth_report.",
   );
   assert(
+    ocrBenchmarkMetrics?.artifact === "ocr_benchmark_metrics_report",
+    "OCR benchmark metrics input must be ocr_benchmark_metrics_report.",
+  );
+  assert(
     aliasEvaluatorPrep?.artifact === "alias_evaluator_prep_report",
     "Alias evaluator prep input must be alias_evaluator_prep_report.",
   );
@@ -143,7 +163,7 @@ function buildReport({
   );
 
   const sourcePackets = buildSourcePackets(sourceImportReadiness);
-  const ocrPacket = buildOcrBenchmarkPacket(ocrBenchmarkReport);
+  const ocrPacket = buildOcrBenchmarkPacket(ocrBenchmarkReport, ocrBenchmarkMetrics);
   const aliasPackets = buildAliasPackets(aliasEvaluatorPrep);
   const promotionCounts = promotionQueue.promotion_counts ?? {};
   const strictImportCandidateCount = sourcePackets.strict_import_candidates.length;
@@ -167,6 +187,7 @@ function buildReport({
     input_refs: {
       alias_evaluator_prep_ref: repoRelativeOrSanitized(aliasEvaluatorPrepPath),
       ocr_benchmark_report_ref: repoRelativeOrSanitized(ocrBenchmarkReportPath),
+      ocr_benchmark_metrics_ref: repoRelativeOrSanitized(ocrBenchmarkMetricsPath),
       promotion_queue_ref: repoRelativeOrSanitized(promotionQueuePath),
       railway_source_status_ref: repoRelativeOrSanitized(railwaySourceStatusPath),
       source_import_readiness_ref: repoRelativeOrSanitized(sourceImportReadinessPath),
@@ -257,12 +278,12 @@ function buildReport({
         reason: "current selected stores expose no new two-chain import candidates; one-chain packets need a broader official evidence policy",
       },
       {
-        task: "OCR benchmark labels and provider metrics",
+        task: "Strict OCR acceptance decision",
         lane: "Standard tooling, Strict acceptance",
         reason:
           ocrPacket.label_counts.usable_redacted_receipts_with_labeled_product_lines >=
           REQUIRED_OCR_BENCHMARK_RECEIPTS
-            ? `${ocrPacket.label_counts.usable_redacted_receipts_with_labeled_product_lines} usable redacted receipt candidates have product-line labels; provider metrics and parser false-positive checks are still needed before metrics can clear`
+            ? `${ocrPacket.label_counts.usable_redacted_receipts_with_labeled_product_lines} usable redacted receipt candidates have product-line labels; metrics status is ${ocrPacket.metrics_status}; strict acceptance is still required before OCR can feed matching`
             : `${ocrPacket.label_counts.usable_redacted_receipts} usable redacted receipt candidates are present; human product-line, price, and total labels are still needed before metrics can clear`,
       },
       {
@@ -357,18 +378,23 @@ function packetDecision(packetStatus) {
   return "exclude_from_controlled_import_current_scope";
 }
 
-function buildOcrBenchmarkPacket(ocrBenchmarkReport) {
+function buildOcrBenchmarkPacket(ocrBenchmarkReport, ocrBenchmarkMetrics) {
   const labelCounts = ocrBenchmarkReport.label_counts ?? {};
   const usableReceipts = labelCounts.usable_redacted_receipts ?? 0;
   const labeledProductLines = labelCounts.labeled_product_lines ?? 0;
   const labeledReceipts = labelCounts.usable_redacted_receipts_with_labeled_product_lines ?? 0;
   const parserFeedRequests = labelCounts.parser_feed_requests ?? 0;
+  const thresholdResults = ocrBenchmarkMetrics.threshold_results ?? {};
+  const metricsComputed = ocrBenchmarkMetrics.status !== "blocked_metrics_not_computed";
+  const allMetricThresholdsPass =
+    metricsComputed && Object.values(thresholdResults).every(Boolean);
   return {
     status:
-      usableReceipts >= REQUIRED_OCR_BENCHMARK_RECEIPTS &&
-      labeledReceipts >= REQUIRED_OCR_BENCHMARK_RECEIPTS
-      ? "blocked_metrics_required_before_acceptance"
-      : "blocked_ground_truth_labels_incomplete",
+      usableReceipts < REQUIRED_OCR_BENCHMARK_RECEIPTS ||
+      labeledReceipts < REQUIRED_OCR_BENCHMARK_RECEIPTS
+        ? "blocked_ground_truth_labels_incomplete"
+        : ocrBenchmarkMetrics.status ?? "blocked_metrics_required_before_acceptance",
+    metrics_status: ocrBenchmarkMetrics.status ?? "unknown",
     target: {
       required_usable_redacted_receipts: REQUIRED_OCR_BENCHMARK_RECEIPTS,
       parser_feed_default: false,
@@ -382,6 +408,9 @@ function buildOcrBenchmarkPacket(ocrBenchmarkReport) {
       receipts_with_expected_total: labelCounts.receipts_with_expected_total ?? 0,
       parser_feed_requests: parserFeedRequests,
     },
+    metrics: ocrBenchmarkMetrics.metrics ?? {},
+    metric_counts: ocrBenchmarkMetrics.metric_counts ?? {},
+    threshold_results: thresholdResults,
     label_gap: {
       receipts_needed: Math.max(0, REQUIRED_OCR_BENCHMARK_RECEIPTS - usableReceipts),
       product_line_label_receipts_needed: Math.max(
@@ -396,11 +425,17 @@ function buildOcrBenchmarkPacket(ocrBenchmarkReport) {
       mayFeedRuntimeMatchingFromBenchmark:
         ocrBenchmarkReport.capability_flags?.mayFeedRuntimeMatchingFromBenchmark === true,
     },
-    blockers: ocrBenchmarkReport.blockers ?? [
-      "redacted_ground_truth_receipts_required",
-      "provider_output_metrics_not_computed",
-      "parser_false_positive_gate_required",
-    ],
+    blockers:
+      metricsComputed && allMetricThresholdsPass
+        ? [
+            "strict_ocr_acceptance_slice_required_before_runtime_feed",
+            "benchmark_acceptance_may_feed_matching_remains_false",
+          ]
+        : (ocrBenchmarkMetrics.blockers ?? ocrBenchmarkReport.blockers ?? [
+            "redacted_ground_truth_receipts_required",
+            "provider_output_metrics_not_computed",
+            "parser_false_positive_gate_required",
+          ]),
   };
 }
 
@@ -465,7 +500,7 @@ function repoRelativeOrSanitized(filePath) {
 }
 
 function printHelp() {
-  console.log(`Usage: pnpm --dir web backend:mvp-e2e-evidence-packet [--source-import-readiness FILE] [--ocr-benchmark-report FILE] [--alias-evaluator-prep FILE] [--promotion-queue FILE] [--railway-source-status FILE]
+  console.log(`Usage: pnpm --dir web backend:mvp-e2e-evidence-packet [--source-import-readiness FILE] [--ocr-benchmark-report FILE] [--ocr-benchmark-metrics FILE] [--alias-evaluator-prep FILE] [--promotion-queue FILE] [--railway-source-status FILE]
 
 Builds a read-only source/OCR/alias evidence packet report for the next MVP E2E
 batch. It does not connect Railway GitHub sources, write the database, import

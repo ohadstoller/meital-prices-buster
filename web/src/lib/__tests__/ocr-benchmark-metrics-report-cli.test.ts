@@ -74,6 +74,11 @@ describe("ocr benchmark metrics report CLI", () => {
         ocrBenchmarkAccepted: false,
         mayFeedRuntimeMatchingFromBenchmark: false,
       },
+      metric_counts: {
+        receipts_with_expected_total: 0,
+        receipts_with_detected_total: 0,
+        receipts_with_exact_total: 0,
+      },
     });
     expect(report.blockers).toContain("parser_row_pairing_false_positives_present");
     expect(report.blockers).toContain("receipt_total_labels_missing");
@@ -130,9 +135,81 @@ describe("ocr benchmark metrics report CLI", () => {
         parserAccepted: false,
         mayFeedRuntimeMatchingFromBenchmark: false,
       },
+      metric_counts: {
+        receipts_with_expected_total: 1,
+        receipts_with_detected_total: 0,
+        receipts_with_exact_total: 0,
+      },
     });
     expect(report.blockers).toContain("strict_ocr_acceptance_slice_required_before_runtime_feed");
     expect(report.blockers).toContain("receipt_total_detection_failed");
+  });
+
+  it("scores receipt-total detection from sanitized coverage scan totals", () => {
+    const tempRoot = createTempRoot();
+    const groundTruthPath = writeJson(tempRoot, "ground-truth.json", {
+      artifact: "ocr_benchmark_ground_truth",
+      benchmark_acceptance: acceptanceThresholds(),
+      receipts: [
+        {
+          receipt_id: "ocr-benchmark-0001",
+          redaction_status: "redacted",
+          quality_status: "usable",
+          expected_total: 12.9,
+          product_lines: [
+            productLine("L01", "7290000000001", 12.9, true, "ignored_local_receipt_001", "parsed_row_01"),
+          ],
+        },
+      ],
+    });
+    const groundTruthReportPath = writeJson(tempRoot, "ground-truth-report.json", {
+      artifact: "ocr_benchmark_ground_truth_report",
+      status: "blocked_metrics_not_computed",
+    });
+    const coveragePath = writeJson(tempRoot, "coverage.json", {
+      artifact: "live_ocr_corpus_smoke",
+      parsed_rows_included: true,
+      scans: [
+        {
+          receipt_id: "ignored_local_receipt_001",
+          detectedReceiptTotal: 12.9,
+          parsedRows: [
+            { row_id: "parsed_row_01", code: "7290000000001", line_total: 12.9, name: "מוצר" },
+          ],
+        },
+      ],
+    });
+
+    const report = runReport({ coveragePath, groundTruthPath, groundTruthReportPath });
+
+    expect(report).toMatchObject({
+      status: "blocked_metrics_pass_strict_acceptance_required",
+      metrics: {
+        product_line_precision: 1,
+        product_line_recall: 1,
+        exact_source_code_extraction: 1,
+        exact_item_price_extraction: 1,
+        receipt_total_detection: 1,
+        parser_row_pairing_false_positives: 0,
+      },
+      metric_counts: {
+        receipts_with_expected_total: 1,
+        receipts_with_detected_total: 1,
+        receipts_with_exact_total: 1,
+      },
+      receipt_total_comparisons: [
+        {
+          benchmark_receipt_id: "ocr-benchmark-0001",
+          source_receipt_id: "ignored_local_receipt_001",
+          expected_receipt_total: 12.9,
+          parser_receipt_total: 12.9,
+          total_matches: true,
+          source_receipt_ambiguous: false,
+        },
+      ],
+    });
+    expect(report.blockers).not.toContain("receipt_total_detection_failed");
+    expect(report.blockers).toContain("strict_ocr_acceptance_slice_required_before_runtime_feed");
   });
 });
 

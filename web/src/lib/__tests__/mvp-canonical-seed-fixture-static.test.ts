@@ -455,11 +455,12 @@ describe("MVP canonical seed fixture artifact", () => {
     const receiptOverlapCandidate = receiptOverlapSourceCrossReference.candidates.find(
       (candidate) => candidate.code === receiptOverlapProduct.shared_global_barcode,
     );
+    const receiptOverlapFixtureRows = sourceRowsByKey("cp_pesek_zman_wafer_fingers_108g");
 
     expect(receiptOverlapCandidate).toMatchObject({
       code: "7290119373048",
       code_shape: "global_ean13_shape",
-      decision: { status: "accepted_for_seed_expansion" },
+      decision: { status: "already_seeded_keep_existing" },
     });
     expect(receiptOverlapProduct).toMatchObject({
       canonical_name: "פסק זמן אצבעות וופל קרמל 108 גרם",
@@ -472,9 +473,7 @@ describe("MVP canonical seed fixture artifact", () => {
       pack_count: 1,
       evidence_field_treatment: "copied_evidence_only_not_db_mapping",
       shared_global_barcode: "7290119373048",
-      source_row_refs: receiptOverlapCandidate?.selected_store_matches.map(
-        (row) => row.source_row_ref,
-      ),
+      source_row_refs: receiptOverlapFixtureRows.map((row) => row.source_row_ref),
       seed_readiness: "fixture_only_not_import_ready",
     });
   });
@@ -506,16 +505,10 @@ describe("MVP canonical seed fixture artifact", () => {
     }
 
     const receiptOverlapRows = sourceRowsByKey("cp_pesek_zman_wafer_fingers_108g");
-    const receiptOverlapCandidate = receiptOverlapSourceCrossReference.candidates.find(
-      (candidate) => candidate.code === "7290119373048",
-    );
     expect(receiptOverlapRows).toHaveLength(2);
     expect(receiptOverlapRows.map((row) => row.store_ref)).toEqual(expectedStoreRefs);
     expect(new Set(receiptOverlapRows.map((row) => row.source_item_code))).toEqual(
       new Set(["7290119373048"]),
-    );
-    expect(receiptOverlapRows.map((row) => row.source_row_ref)).toEqual(
-      receiptOverlapCandidate?.selected_store_matches.map((row) => row.source_row_ref),
     );
 
     const upcaRows = sourceRowsByKey(upcaPlan.canonical_product_to_add.canonical_key);

@@ -354,11 +354,11 @@ async function runBrowserUploadFlow(page, homeStatus, receiptPath, expectedCount
   await summaryButton.waitFor({ state: "visible", timeout: 45_000 });
   await summaryButton.click();
 
-  const shareButton = page.getByRole("button", { name: "שתפי את זה" });
+  const shareButton = page.getByRole("button", { name: /^(?:שיתוף|שתפי את זה)$/u });
   await shareButton.waitFor({ state: "visible", timeout: 45_000 });
   await shareButton.click();
   await page.waitForURL(/\/share$/u, { timeout: 30_000 });
-  await page.getByText("הנה התמונה. שלחי אותה לקבוצה").waitFor({
+  await page.getByText(/הנה התמונה\..*קבוצה/u).waitFor({
     state: "visible",
     timeout: 30_000,
   });

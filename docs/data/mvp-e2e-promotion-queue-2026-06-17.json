@@ -2,10 +2,11 @@
   "artifact": "mvp_e2e_promotion_queue_report",
   "artifact_version": "1.0",
   "status": "blocked_valid_no_promotions_available",
-  "generated_at": "2026-06-17T16:44:49.959Z",
+  "generated_at": "2026-06-17T17:25:51.993Z",
   "input_refs": {
     "source_import_readiness_ref": "docs/data/receipt-source-import-readiness-2026-06-17.json",
     "ocr_benchmark_report_ref": "docs/data/ocr-benchmark-ground-truth-report-2026-06-17.json",
+    "ocr_benchmark_metrics_ref": "docs/data/ocr-benchmark-metrics-2026-06-17.json",
     "alias_evaluator_prep_ref": "docs/data/alias-evaluator-prep-2026-06-17.json",
     "live_e2e_doc_ref": "docs/data/live-deployed-browser-e2e-2026-06-17.md"
   },
@@ -13,7 +14,9 @@
     "source_import_status": "blocked_no_new_safe_import_candidates",
     "new_source_import_candidates": 0,
     "ocr_benchmark_status": "blocked_metrics_not_computed",
+    "ocr_benchmark_metrics_status": "blocked_metrics_pass_strict_acceptance_required",
     "usable_redacted_benchmark_receipts": 10,
+    "ocr_benchmark_thresholds_pass": true,
     "alias_evaluator_prep_status": "blocked_alias_candidates_review_only_not_evaluator_ready",
     "alias_review_candidates": 1,
     "controlled_fixture_live_smoke_available": true,
@@ -35,7 +38,6 @@
         "readiness_counts": {
           "blocked_non_global_or_private_code": 19,
           "blocked_not_found_in_selected_official_sources": 7,
-          "blocked_non_product_or_shipping": 1,
           "blocked_one_chain_only": 3,
           "already_seeded_keep_existing": 2
         }
@@ -59,17 +61,43 @@
         "usable_redacted_receipts": 10,
         "labeled_product_lines": 36,
         "usable_redacted_receipts_with_labeled_product_lines": 10,
-        "parser_feed_requests": 0
+        "parser_feed_requests": 0,
+        "metrics_status": "blocked_metrics_pass_strict_acceptance_required",
+        "metrics": {
+          "product_line_precision": 1,
+          "product_line_recall": 1,
+          "parser_row_pairing_recall": 1,
+          "exact_source_code_extraction": 1,
+          "exact_item_price_extraction": 1,
+          "receipt_total_detection": 1,
+          "parser_row_pairing_false_positives": 0
+        },
+        "metric_counts": {
+          "expected_product_lines": 36,
+          "expected_non_product_lines": 1,
+          "product_lines_with_parser_row": 36,
+          "product_lines_with_exact_code": 36,
+          "product_lines_with_exact_price": 36,
+          "product_line_true_positives": 36,
+          "false_positive_rows": 0,
+          "receipts_with_expected_total": 2,
+          "receipts_with_detected_total": 2,
+          "receipts_with_exact_total": 2
+        },
+        "threshold_results": {
+          "product_line_precision": true,
+          "product_line_recall": true,
+          "exact_item_price_extraction": true,
+          "receipt_total_detection": true,
+          "parser_row_pairing_false_positives": true
+        }
       },
       "blockers": [
-        "provider_metrics_required",
-        "parser_false_positive_gate_required",
+        "strict_ocr_acceptance_slice_required_before_runtime_feed",
         "may_feed_matching_default_false"
       ],
       "next_required_evidence": [
-        "product_line_precision_recall_metrics",
-        "price_and_total_extraction_metrics",
-        "zero_parser_row_pairing_false_positives_for_feedable_rows"
+        "strict_ocr_acceptance_review"
       ]
     },
     "alias_review": {
@@ -210,9 +238,9 @@
       "reason": "current selected proof stores have zero new safe import candidates"
     },
     {
-      "task": "OCR benchmark labeling and metrics",
+      "task": "Strict OCR acceptance decision",
       "lane": "Standard tooling, Strict acceptance gate",
-      "reason": "ground truth labels are now present; OCR output still must not feed matching until provider metrics and parser false-positive checks pass"
+      "reason": "ground truth labels and metrics can be present while OCR output still must not feed matching until a strict acceptance gate moves"
     },
     {
       "task": "Alias review queue and evaluator promotion",

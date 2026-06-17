@@ -113,6 +113,10 @@ describe("MVP E2E evidence packet report CLI", () => {
       },
       blockers: ["redacted_ground_truth_receipts_required"],
     });
+    const ocrBenchmarkMetricsPath = writeOcrBenchmarkMetrics(tempRoot, {
+      status: "blocked_metrics_not_computed",
+      threshold_results: {},
+    });
     const aliasEvaluatorPrepPath = writeJson(tempRoot, "alias-evaluator-prep.json", {
       artifact: "alias_evaluator_prep_report",
       status: "blocked_alias_candidates_review_only_not_evaluator_ready",
@@ -187,6 +191,8 @@ describe("MVP E2E evidence packet report CLI", () => {
           sourceImportReadinessPath,
           "--ocr-benchmark-report",
           ocrBenchmarkReportPath,
+          "--ocr-benchmark-metrics",
+          ocrBenchmarkMetricsPath,
           "--alias-evaluator-prep",
           aliasEvaluatorPrepPath,
           "--promotion-queue",
@@ -350,6 +356,10 @@ describe("MVP E2E evidence packet report CLI", () => {
         mayFeedRuntimeMatchingFromBenchmark: false,
       },
     });
+    const ocrBenchmarkMetricsPath = writeOcrBenchmarkMetrics(tempRoot, {
+      status: "blocked_metrics_not_computed",
+      threshold_results: {},
+    });
     const aliasEvaluatorPrepPath = writeJson(tempRoot, "alias-evaluator-prep.json", {
       artifact: "alias_evaluator_prep_report",
       status: "blocked_no_alias_candidates_ready_for_evaluator",
@@ -390,6 +400,8 @@ describe("MVP E2E evidence packet report CLI", () => {
           sourceImportReadinessPath,
           "--ocr-benchmark-report",
           ocrBenchmarkReportPath,
+          "--ocr-benchmark-metrics",
+          ocrBenchmarkMetricsPath,
           "--alias-evaluator-prep",
           aliasEvaluatorPrepPath,
           "--promotion-queue",
@@ -445,4 +457,21 @@ function writeJson(tempRoot: string, fileName: string, value: unknown) {
   const filePath = path.join(tempRoot, fileName);
   writeFileSync(filePath, JSON.stringify(value), "utf8");
   return filePath;
+}
+
+function writeOcrBenchmarkMetrics(
+  tempRoot: string,
+  value: {
+    metrics?: Record<string, number>;
+    status: string;
+    threshold_results: Record<string, boolean>;
+  },
+) {
+  return writeJson(tempRoot, "ocr-benchmark-metrics.json", {
+    artifact: "ocr_benchmark_metrics_report",
+    metric_counts: {},
+    metrics: value.metrics ?? {},
+    status: value.status,
+    threshold_results: value.threshold_results,
+  });
 }

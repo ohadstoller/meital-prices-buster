@@ -2,10 +2,11 @@
   "artifact": "mvp_e2e_evidence_packet_report",
   "artifact_version": "1.0",
   "status": "blocked_valid_evidence_packets_not_import_ready",
-  "generated_at": "2026-06-17T16:44:50.367Z",
+  "generated_at": "2026-06-17T17:25:52.328Z",
   "input_refs": {
     "alias_evaluator_prep_ref": "docs/data/alias-evaluator-prep-2026-06-17.json",
     "ocr_benchmark_report_ref": "docs/data/ocr-benchmark-ground-truth-report-2026-06-17.json",
+    "ocr_benchmark_metrics_ref": "docs/data/ocr-benchmark-metrics-2026-06-17.json",
     "promotion_queue_ref": "docs/data/mvp-e2e-promotion-queue-2026-06-17.json",
     "railway_source_status_ref": "docs/data/railway-github-source-status-2026-06-17.json",
     "source_import_readiness_ref": "docs/data/receipt-source-import-readiness-2026-06-17.json"
@@ -76,14 +77,13 @@
   "source_review_packets": {
     "status": "blocked_no_new_strict_import_candidates",
     "summary": {
-      "candidates_total": 32,
+      "candidates_total": 31,
       "already_seeded_two_chain_packets": 2,
       "one_chain_official_source_packets": 3,
       "strict_import_candidate_packets": 0,
       "readiness_counts": {
         "blocked_non_global_or_private_code": 19,
         "blocked_not_found_in_selected_official_sources": 7,
-        "blocked_non_product_or_shipping": 1,
         "blocked_one_chain_only": 3,
         "already_seeded_keep_existing": 2
       }
@@ -94,7 +94,7 @@
         "code_shape": "global_ean13_shape",
         "packet_status": "already_seeded_keep_existing",
         "packet_decision": "keep_existing_seeded_two_chain_packet_no_new_import",
-        "decision_status": "accepted_for_seed_expansion",
+        "decision_status": "already_seeded_keep_existing",
         "reason": "current fixture already contains this source code",
         "existing_seed_source_code": true,
         "receipt_row_count": 1,
@@ -115,8 +115,8 @@
             "item_name": "פסק זמן מילוי וופל ו",
             "price": 9.7,
             "price_update_date": "2025-11-04",
-            "source_file": "PriceFull7290058140886-055-202606170010.gz",
-            "source_row_ref": "PriceFull7290058140886-055-202606170010.gz#row=2791&ItemCode=7290119373048",
+            "source_file": "PriceFull7290058140886-055-202606171800.gz",
+            "source_row_ref": "PriceFull7290058140886-055-202606171800.gz#row=3045&ItemCode=7290119373048",
             "store_ref": "store_rami_levy_ramat_hahayal_dvora_127"
           }
         ]
@@ -147,8 +147,8 @@
             "item_name": "קוקו פבלס דגני בוקר",
             "price": 21.9,
             "price_update_date": "2026-04-07",
-            "source_file": "PriceFull7290058140886-055-202606170010.gz",
-            "source_row_ref": "PriceFull7290058140886-055-202606170010.gz#row=7755&ItemCode=884912129512",
+            "source_file": "PriceFull7290058140886-055-202606171800.gz",
+            "source_row_ref": "PriceFull7290058140886-055-202606171800.gz#row=8025&ItemCode=884912129512",
             "store_ref": "store_rami_levy_ramat_hahayal_dvora_127"
           }
         ]
@@ -195,8 +195,8 @@
             "item_name": "נייר טואלט רמי לוי 3",
             "price": 29.9,
             "price_update_date": "2025-02-09",
-            "source_file": "PriceFull7290058140886-055-202606170010.gz",
-            "source_row_ref": "PriceFull7290058140886-055-202606170010.gz#row=6937&ItemCode=7290016272796",
+            "source_file": "PriceFull7290058140886-055-202606171800.gz",
+            "source_row_ref": "PriceFull7290058140886-055-202606171800.gz#row=7207&ItemCode=7290016272796",
             "store_ref": "store_rami_levy_ramat_hahayal_dvora_127"
           }
         ]
@@ -218,8 +218,8 @@
             "item_name": "עוגיות שוקולד ציפס ל",
             "price": 11.9,
             "price_update_date": "2026-04-07",
-            "source_file": "PriceFull7290058140886-055-202606170010.gz",
-            "source_row_ref": "PriceFull7290058140886-055-202606170010.gz#row=7900&ItemCode=8410376037883",
+            "source_file": "PriceFull7290058140886-055-202606171800.gz",
+            "source_row_ref": "PriceFull7290058140886-055-202606171800.gz#row=8164&ItemCode=8410376037883",
             "store_ref": "store_rami_levy_ramat_hahayal_dvora_127"
           }
         ]
@@ -233,7 +233,8 @@
     ]
   },
   "ocr_benchmark_labeling_packet": {
-    "status": "blocked_metrics_required_before_acceptance",
+    "status": "blocked_metrics_pass_strict_acceptance_required",
+    "metrics_status": "blocked_metrics_pass_strict_acceptance_required",
     "target": {
       "required_usable_redacted_receipts": 10,
       "parser_feed_default": false
@@ -244,8 +245,36 @@
       "labeled_product_lines": 36,
       "usable_redacted_receipts_with_labeled_product_lines": 10,
       "product_lines_with_expected_price": 36,
-      "receipts_with_expected_total": 3,
+      "receipts_with_expected_total": 2,
       "parser_feed_requests": 0
+    },
+    "metrics": {
+      "product_line_precision": 1,
+      "product_line_recall": 1,
+      "parser_row_pairing_recall": 1,
+      "exact_source_code_extraction": 1,
+      "exact_item_price_extraction": 1,
+      "receipt_total_detection": 1,
+      "parser_row_pairing_false_positives": 0
+    },
+    "metric_counts": {
+      "expected_product_lines": 36,
+      "expected_non_product_lines": 1,
+      "product_lines_with_parser_row": 36,
+      "product_lines_with_exact_code": 36,
+      "product_lines_with_exact_price": 36,
+      "product_line_true_positives": 36,
+      "false_positive_rows": 0,
+      "receipts_with_expected_total": 2,
+      "receipts_with_detected_total": 2,
+      "receipts_with_exact_total": 2
+    },
+    "threshold_results": {
+      "product_line_precision": true,
+      "product_line_recall": true,
+      "exact_item_price_extraction": true,
+      "receipt_total_detection": true,
+      "parser_row_pairing_false_positives": true
     },
     "label_gap": {
       "receipts_needed": 0,
@@ -258,9 +287,8 @@
       "mayFeedRuntimeMatchingFromBenchmark": false
     },
     "blockers": [
-      "provider_output_metrics_not_computed",
-      "parser_false_positive_gate_required",
-      "may_feed_matching_default_false"
+      "strict_ocr_acceptance_slice_required_before_runtime_feed",
+      "benchmark_acceptance_may_feed_matching_remains_false"
     ]
   },
   "alias_source_review_packets": {
@@ -364,9 +392,9 @@
       "reason": "current selected stores expose no new two-chain import candidates; one-chain packets need a broader official evidence policy"
     },
     {
-      "task": "OCR benchmark labels and provider metrics",
+      "task": "Strict OCR acceptance decision",
       "lane": "Standard tooling, Strict acceptance",
-      "reason": "10 usable redacted receipt candidates have product-line labels; provider metrics and parser false-positive checks are still needed before metrics can clear"
+      "reason": "10 usable redacted receipt candidates have product-line labels; metrics status is blocked_metrics_pass_strict_acceptance_required; strict acceptance is still required before OCR can feed matching"
     },
     {
       "task": "Alias/source-review decision packet",

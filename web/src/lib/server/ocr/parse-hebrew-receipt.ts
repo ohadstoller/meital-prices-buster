@@ -4,6 +4,8 @@ const MAX_OCR_LINES = 80;
 const SUMMARY_OR_PAYMENT_HINTS =
   /(?:סה["'״׳]?כ|לתשלום|מע["'״׳]?מ|אשראי|מזומן|עודף|כרטיס|חשבונית|קבלה|טלפון|ת\.פ|ח\.פ)/u;
 const NON_PRODUCT_SERVICE_LINE_HINTS = /(?:דמי\s*משלוח|משלוח\s*[-–—]|משלוח\s*$)/u;
+const RECEIPT_TOTAL_HINT = /(?:לתשלום|ל\s*ת\s*ש\s*ל\s*ו\s*ם)/u;
+const TOTAL_NEARBY_ROWS = 6;
 const ITEM_CODE_PATTERN = /\b\d{7,14}\b/gu;
 const PRICE_PATTERN = /(?<!\d)(\d{1,4}[.,]\d{2})(?!\d)/gu;
 const UNIT_PRICE_MULTIPLIER_PATTERN = /^\s*(?:x|X|×)\s*\d+(?:\b|$)/u;
@@ -31,6 +33,40 @@ export function parseHebrewReceiptTextToLines(text: string): ReceiptLineInput[] 
   }
 
   return parsedLines;
+}
+
+export function parseHebrewReceiptTotal(text: string): number | null {
+  const rows = text
+    .split(/\r?\n/u)
+    .map((line) => normalizeOcrLine(line))
+    .filter((line) => line.length > 0);
+  const totalCandidates: number[] = [];
+
+  for (const [index, row] of rows.entries()) {
+    if (!RECEIPT_TOTAL_HINT.test(row)) continue;
+    const priceCandidates = collectPriceCandidates(row);
+    if (priceCandidates.length > 0) {
+      totalCandidates.push(Math.max(...priceCandidates.map((candidate) => candidate.value)));
+      continue;
+    }
+
+    const nearbyRows = [
+      ...rows.slice(Math.max(0, index - TOTAL_NEARBY_ROWS), index),
+      ...rows.slice(index + 1, index + 1 + TOTAL_NEARBY_ROWS),
+    ];
+    const nearbyPriceCandidates = nearbyRows
+      .filter((nearbyRow) => isStandaloneAmountRow(nearbyRow))
+      .flatMap((nearbyRow) => collectPriceCandidates(nearbyRow))
+      .filter((candidate) => candidate.value > 0);
+    if (nearbyPriceCandidates.length > 0) {
+      totalCandidates.push(
+        Math.max(...nearbyPriceCandidates.map((candidate) => candidate.value)),
+      );
+    }
+  }
+
+  if (totalCandidates.length === 0) return null;
+  return Math.max(...totalCandidates);
 }
 
 function parseReceiptRow(row: string, index: number): ReceiptLineInput | null {
@@ -76,6 +112,17 @@ function collectPriceCandidates(row: string): PriceCandidate[] {
       };
     })
     .filter((candidate): candidate is PriceCandidate => candidate !== null);
+}
+
+function isStandaloneAmountRow(row: string) {
+  const priceCandidates = collectPriceCandidates(row);
+  if (priceCandidates.length !== 1) return false;
+
+  return row
+    .replace(PRICE_PATTERN, " ")
+    .replace(/(?:ש["'״׳]?ח|₪)/gu, " ")
+    .replace(/[^\p{L}\p{N}]+/gu, " ")
+    .trim().length === 0;
 }
 
 function chooseLineTotal(candidates: PriceCandidate[]): number {

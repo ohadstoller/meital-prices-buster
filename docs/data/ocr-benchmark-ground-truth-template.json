@@ -28,7 +28,7 @@
       "redaction_status": "redacted",
       "quality_status": "usable",
       "purchase_date": null,
-      "expected_total": 47.7,
+      "expected_total": null,
       "product_lines": [
         {
           "line_id": "L01",
@@ -64,7 +64,7 @@
       "redaction_status": "redacted",
       "quality_status": "usable",
       "purchase_date": null,
-      "expected_total": 47.7,
+      "expected_total": null,
       "product_lines": [
         {
           "line_id": "L01",
@@ -90,7 +90,7 @@
       "redaction_status": "redacted",
       "quality_status": "usable",
       "purchase_date": null,
-      "expected_total": 327,
+      "expected_total": null,
       "product_lines": [
         {
           "line_id": "L01",
@@ -406,7 +406,7 @@
       "redaction_status": "redacted",
       "quality_status": "usable",
       "purchase_date": null,
-      "expected_total": null,
+      "expected_total": 47.7,
       "product_lines": [
         {
           "line_id": "L01",
@@ -452,7 +452,7 @@
       "redaction_status": "redacted",
       "quality_status": "usable",
       "purchase_date": null,
-      "expected_total": null,
+      "expected_total": 327,
       "product_lines": [
         {
           "line_id": "L01",
@@ -472,7 +472,7 @@
           "expected_line_total": 37.2,
           "expected_unit_price": null,
           "is_product_line": true,
-          "notes": "Agent-reviewed label candidate from sanitized OCR overlap row parsed_row_02 / ignored_local_receipt_023; no raw image path or provider payload committed; benchmark metrics and strict acceptance still required."
+          "notes": "Agent-reviewed label candidate from sanitized OCR overlap row parsed_row_03 / ignored_local_receipt_023 after shipping-row parser guard; no raw image path or provider payload committed; benchmark metrics and strict acceptance still required."
         },
         {
           "line_id": "L03",
@@ -482,7 +482,7 @@
           "expected_line_total": 29.9,
           "expected_unit_price": null,
           "is_product_line": false,
-          "notes": "Agent-reviewed label candidate from sanitized OCR overlap row parsed_row_03 / ignored_local_receipt_023; no raw image path or provider payload committed; benchmark metrics and strict acceptance still required."
+          "notes": "Agent-reviewed non-product shipping label from ignored_local_receipt_023; no current parser row after shipping-row parser guard; no raw image path or provider payload committed; benchmark metrics and strict acceptance still required."
         },
         {
           "line_id": "L04",
@@ -522,7 +522,7 @@
           "expected_line_total": 10.7,
           "expected_unit_price": null,
           "is_product_line": true,
-          "notes": "Agent-reviewed label candidate from sanitized OCR overlap row parsed_row_07 / ignored_local_receipt_023; no raw image path or provider payload committed; benchmark metrics and strict acceptance still required."
+          "notes": "Agent-reviewed label candidate from sanitized OCR overlap row parsed_row_02 / ignored_local_receipt_023 after shipping-row parser guard; no raw image path or provider payload committed; benchmark metrics and strict acceptance still required."
         },
         {
           "line_id": "L08",
@@ -532,7 +532,7 @@
           "expected_line_total": 20,
           "expected_unit_price": null,
           "is_product_line": true,
-          "notes": "Agent-reviewed label candidate from sanitized OCR overlap row parsed_row_08 / ignored_local_receipt_023; no raw image path or provider payload committed; benchmark metrics and strict acceptance still required."
+          "notes": "Agent-reviewed label candidate from sanitized OCR overlap row parsed_row_07 / ignored_local_receipt_023 after shipping-row parser guard; no raw image path or provider payload committed; benchmark metrics and strict acceptance still required."
         },
         {
           "line_id": "L09",
@@ -542,7 +542,7 @@
           "expected_line_total": 29.9,
           "expected_unit_price": null,
           "is_product_line": true,
-          "notes": "Agent-reviewed label candidate from sanitized OCR overlap row parsed_row_09 / ignored_local_receipt_023; no raw image path or provider payload committed; benchmark metrics and strict acceptance still required."
+          "notes": "Agent-reviewed label candidate from sanitized OCR overlap row parsed_row_08 / ignored_local_receipt_023 after shipping-row parser guard; no raw image path or provider payload committed; benchmark metrics and strict acceptance still required."
         }
       ],
       "parser_feed_eligibility": {

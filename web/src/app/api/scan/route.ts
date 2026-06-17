@@ -12,7 +12,10 @@ import {
   isGoogleVisionConfigured,
   isGoogleVisionOcrExecutionAllowed,
 } from "@/lib/server/ocr/google-vision";
-import { parseHebrewReceiptTextToLines } from "@/lib/server/ocr/parse-hebrew-receipt";
+import {
+  parseHebrewReceiptTextToLines,
+  parseHebrewReceiptTotal,
+} from "@/lib/server/ocr/parse-hebrew-receipt";
 import {
   parseScanRequest,
   type ParsedScanRequest,
@@ -49,6 +52,7 @@ export async function POST(request: Request) {
         mode: intake.mode,
         ocrAttempted: intake.ocrAttempted,
         evidenceStatus: intake.evidenceStatus,
+        detectedReceiptTotal: intake.detectedReceiptTotal,
         blockers: [
           ...intake.blockers,
           ...result.blockerCodes,
@@ -104,6 +108,7 @@ async function resolveReceiptIntake(parsedRequest: ParsedScanRequest) {
       ocrAttempted: false,
       ocrProviderConfigured: isGoogleVisionConfigured(),
       ocrProviderExecutionAllowed: false,
+      detectedReceiptTotal: null,
       receiptLines: parsedRequest.receiptLines,
     };
   }
@@ -124,6 +129,7 @@ async function resolveReceiptIntake(parsedRequest: ParsedScanRequest) {
       ocrAttempted: false,
       ocrProviderConfigured,
       ocrProviderExecutionAllowed,
+      detectedReceiptTotal: null,
       receiptLines: buildManualSeedDemoReceiptLines(),
     };
   }
@@ -134,6 +140,7 @@ async function resolveReceiptIntake(parsedRequest: ParsedScanRequest) {
       mimeType: parsedRequest.uploadedImage.mimeType,
     });
     const receiptLines = parseHebrewReceiptTextToLines(ocrResult.text);
+    const detectedReceiptTotal = parseHebrewReceiptTotal(ocrResult.text);
 
     if (receiptLines.length === 0) {
       throw new ScanRequestValidationError(
@@ -153,6 +160,7 @@ async function resolveReceiptIntake(parsedRequest: ParsedScanRequest) {
       ocrAttempted: true,
       ocrProviderConfigured: true,
       ocrProviderExecutionAllowed: true,
+      detectedReceiptTotal,
       receiptLines,
     };
   } catch (error) {

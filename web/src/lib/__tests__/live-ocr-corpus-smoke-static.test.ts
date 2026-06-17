@@ -39,6 +39,7 @@ interface SmokeReport {
   };
   aggregate: {
     ocr_attempted_count: number;
+    detected_receipt_total_count: number;
     matched_product_count: number;
     unmatched_product_count: number;
     scans_with_matched_products: number;
@@ -71,6 +72,7 @@ interface SmokeReport {
     ordinal: number;
     mode: string | null;
     ocrAttempted: boolean;
+    detectedReceiptTotal: number | null;
     products: number;
     unmatched: number;
     unmatchedReasonCounts: Record<string, number>;
@@ -114,6 +116,7 @@ describe("live OCR corpus smoke harness", () => {
           mode: "google_vision_ocr_code_price_lines",
           ocrAttempted: true,
           evidenceStatus: "ocr_output_test_only_not_benchmark_accepted",
+          detectedReceiptTotal: ordinal === 1 ? 7.35 : null,
         },
         capabilityFlags: {
           storePricesAvailable: true,
@@ -167,6 +170,7 @@ describe("live OCR corpus smoke harness", () => {
       });
       expect(report.aggregate).toMatchObject({
         ocr_attempted_count: 2,
+        detected_receipt_total_count: 1,
         matched_product_count: 1,
         unmatched_product_count: 1,
         scans_with_matched_products: 1,
@@ -204,6 +208,7 @@ describe("live OCR corpus smoke harness", () => {
           ordinal: 1,
           mode: "google_vision_ocr_code_price_lines",
           ocrAttempted: true,
+          detectedReceiptTotal: 7.35,
           products: 1,
           unmatched: 0,
           unmatchedReasonCounts: {},
@@ -220,6 +225,7 @@ describe("live OCR corpus smoke harness", () => {
           ordinal: 2,
           mode: "google_vision_ocr_code_price_lines",
           ocrAttempted: true,
+          detectedReceiptTotal: null,
           products: 0,
           unmatched: 1,
           unmatchedReasonCounts: {

@@ -210,6 +210,11 @@ async function scanReceiptImage(baseUrl, imagePath, ordinal) {
     evidenceStatus:
       body?.intake?.evidenceStatus ??
       (ocrAttemptedFromError ? "ocr_attempted_no_accepted_lines_test_only" : null),
+    detectedReceiptTotal:
+      typeof body?.intake?.detectedReceiptTotal === "number" &&
+      Number.isFinite(body.intake.detectedReceiptTotal)
+        ? Math.round(body.intake.detectedReceiptTotal * 100) / 100
+        : null,
     ocrAttempted: body?.intake?.ocrAttempted === true || ocrAttemptedFromError,
     products: products.length,
     unmatched: unmatchedProducts.length,
@@ -304,6 +309,10 @@ function buildReport({
       evidence_status_counts: evidenceStatusCounts,
       error_code_counts: errorCounts,
       ocr_attempted_count: countWhere(scans, (scan) => scan.ocrAttempted),
+      detected_receipt_total_count: countWhere(
+        scans,
+        (scan) => typeof scan.detectedReceiptTotal === "number",
+      ),
       matched_product_count: sum(scans, (scan) => scan.products),
       unmatched_product_count: sum(scans, (scan) => scan.unmatched),
       scans_with_matched_products: countWhere(scans, (scan) => scan.products > 0),

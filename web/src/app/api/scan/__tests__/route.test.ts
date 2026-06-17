@@ -104,7 +104,7 @@ describe("POST /api/scan OCR intake", () => {
     vi.mocked(isGoogleVisionOcrExecutionAllowed).mockReturnValue(true);
     vi.mocked(extractTextWithGoogleVision).mockResolvedValue({
       provider: "google_vision",
-      text: "חלב תנובה 3% 1 ליטר 7290004131074 7.35",
+      text: "חלב תנובה 3% 1 ליטר 7290004131074 7.35\nלתשלום: 7.35",
     });
 
     const response = await POST(buildImageRequest());
@@ -124,6 +124,7 @@ describe("POST /api/scan OCR intake", () => {
       mode: "google_vision_ocr_code_price_lines",
       ocrAttempted: true,
       evidenceStatus: "ocr_output_test_only_not_benchmark_accepted",
+      detectedReceiptTotal: 7.35,
     });
     expect(body.intake?.blockers).toEqual(
       expect.arrayContaining([

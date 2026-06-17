@@ -16,6 +16,10 @@ const DEFAULT_OCR_BENCHMARK_REPORT_PATH = path.join(
   REPO_ROOT,
   "docs/data/ocr-benchmark-ground-truth-report-2026-06-17.json",
 );
+const DEFAULT_OCR_BENCHMARK_METRICS_PATH = path.join(
+  REPO_ROOT,
+  "docs/data/ocr-benchmark-metrics-2026-06-17.json",
+);
 const DEFAULT_ALIAS_EVALUATOR_PREP_PATH = path.join(
   REPO_ROOT,
   "docs/data/alias-evaluator-prep-2026-06-17.json",
@@ -29,6 +33,7 @@ function main() {
   const options = parseArgs(process.argv.slice(2));
   const sourceImportReadiness = loadJson(options.sourceImportReadinessPath);
   const ocrBenchmarkReport = loadJson(options.ocrBenchmarkReportPath);
+  const ocrBenchmarkMetrics = loadJson(options.ocrBenchmarkMetricsPath);
   const aliasEvaluatorPrep = loadJson(options.aliasEvaluatorPrepPath);
   const liveE2eDoc = readText(options.liveE2eDocPath);
 
@@ -39,6 +44,8 @@ function main() {
     liveE2eDocPath: options.liveE2eDocPath,
     ocrBenchmarkReport,
     ocrBenchmarkReportPath: options.ocrBenchmarkReportPath,
+    ocrBenchmarkMetrics,
+    ocrBenchmarkMetricsPath: options.ocrBenchmarkMetricsPath,
     sourceImportReadiness,
     sourceImportReadinessPath: options.sourceImportReadinessPath,
   });
@@ -50,6 +57,7 @@ function parseArgs(args) {
   const options = {
     sourceImportReadinessPath: DEFAULT_SOURCE_IMPORT_READINESS_PATH,
     ocrBenchmarkReportPath: DEFAULT_OCR_BENCHMARK_REPORT_PATH,
+    ocrBenchmarkMetricsPath: DEFAULT_OCR_BENCHMARK_METRICS_PATH,
     aliasEvaluatorPrepPath: DEFAULT_ALIAS_EVALUATOR_PREP_PATH,
     liveE2eDocPath: DEFAULT_LIVE_E2E_DOC_PATH,
   };
@@ -66,6 +74,12 @@ function parseArgs(args) {
 
     if (arg === "--ocr-benchmark-report") {
       options.ocrBenchmarkReportPath = path.resolve(requireNextArg(args, index, arg));
+      index += 1;
+      continue;
+    }
+
+    if (arg === "--ocr-benchmark-metrics") {
+      options.ocrBenchmarkMetricsPath = path.resolve(requireNextArg(args, index, arg));
       index += 1;
       continue;
     }
@@ -98,6 +112,8 @@ function buildReport({
   sourceImportReadinessPath,
   ocrBenchmarkReport,
   ocrBenchmarkReportPath,
+  ocrBenchmarkMetrics,
+  ocrBenchmarkMetricsPath,
   aliasEvaluatorPrep,
   aliasEvaluatorPrepPath,
   liveE2eDoc,
@@ -112,12 +128,16 @@ function buildReport({
     "OCR benchmark input must be ocr_benchmark_ground_truth_report.",
   );
   assert(
+    ocrBenchmarkMetrics?.artifact === "ocr_benchmark_metrics_report",
+    "OCR benchmark metrics input must be ocr_benchmark_metrics_report.",
+  );
+  assert(
     aliasEvaluatorPrep?.artifact === "alias_evaluator_prep_report",
     "Alias evaluator prep input must be alias_evaluator_prep_report.",
   );
 
   const sourceQueue = buildSourceQueue(sourceImportReadiness);
-  const ocrQueue = buildOcrQueue(ocrBenchmarkReport);
+  const ocrQueue = buildOcrQueue(ocrBenchmarkReport, ocrBenchmarkMetrics);
   const aliasQueue = buildAliasQueue(aliasEvaluatorPrep);
   const controlledLiveProof = summarizeControlledLiveProof(liveE2eDoc);
   const promotionQueues = {
@@ -148,6 +168,7 @@ function buildReport({
     input_refs: {
       source_import_readiness_ref: repoRelativeOrSanitized(sourceImportReadinessPath),
       ocr_benchmark_report_ref: repoRelativeOrSanitized(ocrBenchmarkReportPath),
+      ocr_benchmark_metrics_ref: repoRelativeOrSanitized(ocrBenchmarkMetricsPath),
       alias_evaluator_prep_ref: repoRelativeOrSanitized(aliasEvaluatorPrepPath),
       live_e2e_doc_ref: repoRelativeOrSanitized(liveE2eDocPath),
     },
@@ -155,8 +176,11 @@ function buildReport({
       source_import_status: sourceImportReadiness.status ?? "unknown",
       new_source_import_candidates: sourceImportReadiness.new_import_candidate_count ?? 0,
       ocr_benchmark_status: ocrBenchmarkReport.status ?? "unknown",
+      ocr_benchmark_metrics_status: ocrBenchmarkMetrics.status ?? "unknown",
       usable_redacted_benchmark_receipts:
         ocrBenchmarkReport.label_counts?.usable_redacted_receipts ?? 0,
+      ocr_benchmark_thresholds_pass:
+        Object.values(ocrBenchmarkMetrics.threshold_results ?? {}).every(Boolean),
       alias_evaluator_prep_status: aliasEvaluatorPrep.status ?? "unknown",
       alias_review_candidates: aliasEvaluatorPrep.input_summary?.review_candidate_count ?? 0,
       controlled_fixture_live_smoke_available: controlledLiveProof.available,
@@ -193,9 +217,9 @@ function buildReport({
         reason: "current selected proof stores have zero new safe import candidates",
       },
       {
-        task: "OCR benchmark labeling and metrics",
+        task: "Strict OCR acceptance decision",
         lane: "Standard tooling, Strict acceptance gate",
-        reason: "ground truth labels are now present; OCR output still must not feed matching until provider metrics and parser false-positive checks pass",
+        reason: "ground truth labels and metrics can be present while OCR output still must not feed matching until a strict acceptance gate moves",
       },
       {
         task: "Alias review queue and evaluator promotion",
@@ -238,7 +262,7 @@ function buildSourceQueue(sourceImportReadiness) {
   };
 }
 
-function buildOcrQueue(ocrBenchmarkReport) {
+function buildOcrQueue(ocrBenchmarkReport, ocrBenchmarkMetrics) {
   const ocrAccepted = ocrBenchmarkReport.capability_flags?.ocrBenchmarkAccepted === true;
   const parserAccepted = ocrBenchmarkReport.capability_flags?.parserAccepted === true;
   const mayFeedRuntime =
@@ -250,6 +274,13 @@ function buildOcrQueue(ocrBenchmarkReport) {
   const parserFeedRequests = ocrBenchmarkReport.label_counts?.parser_feed_requests ?? 0;
   const hasRequiredRedactedReceipts = usableRedactedReceipts >= 10;
   const hasRequiredReceiptLabels = labeledReceipts >= 10;
+  const thresholdResults = ocrBenchmarkMetrics.threshold_results ?? {};
+  const metricsComputed = ocrBenchmarkMetrics.status !== "blocked_metrics_not_computed";
+  const allMetricThresholdsPass =
+    metricsComputed && Object.values(thresholdResults).every(Boolean);
+  const failedMetricNames = Object.entries(thresholdResults)
+    .filter(([, passed]) => passed !== true)
+    .map(([metricName]) => metricName);
   return {
     status:
       ocrAccepted && parserAccepted && mayFeedRuntime
@@ -262,20 +293,28 @@ function buildOcrQueue(ocrBenchmarkReport) {
       labeled_product_lines: labeledProductLines,
       usable_redacted_receipts_with_labeled_product_lines: labeledReceipts,
       parser_feed_requests: parserFeedRequests,
+      metrics_status: ocrBenchmarkMetrics.status ?? "unknown",
+      metrics: ocrBenchmarkMetrics.metrics ?? {},
+      metric_counts: ocrBenchmarkMetrics.metric_counts ?? {},
+      threshold_results: thresholdResults,
     },
     blockers: [
       hasRequiredRedactedReceipts ? null : "redacted_ground_truth_receipts_required",
       hasRequiredReceiptLabels ? null : "human_product_line_labels_required",
-      "provider_metrics_required",
-      "parser_false_positive_gate_required",
+      metricsComputed ? null : "provider_metrics_required",
+      metricsComputed && !allMetricThresholdsPass ? "provider_metrics_thresholds_not_met" : null,
+      allMetricThresholdsPass ? "strict_ocr_acceptance_slice_required_before_runtime_feed" : null,
       "may_feed_matching_default_false",
     ].filter(Boolean),
     next_required_evidence: [
       hasRequiredRedactedReceipts ? null : "at_least_10_real_redacted_receipts",
       hasRequiredReceiptLabels ? null : "human_product_line_price_total_labels",
-      "product_line_precision_recall_metrics",
-      "price_and_total_extraction_metrics",
-      "zero_parser_row_pairing_false_positives_for_feedable_rows",
+      metricsComputed ? null : "product_line_precision_recall_metrics",
+      metricsComputed ? null : "price_and_total_extraction_metrics",
+      metricsComputed && !allMetricThresholdsPass
+        ? `fix_failed_ocr_metric_thresholds:${failedMetricNames.join(",")}`
+        : null,
+      allMetricThresholdsPass ? "strict_ocr_acceptance_review" : null,
     ].filter(Boolean),
   };
 }
@@ -446,7 +485,7 @@ function repoRelativeOrSanitized(filePath) {
 }
 
 function printHelp() {
-  console.log(`Usage: pnpm --dir web backend:mvp-e2e-promotion-queue [--source-import-readiness FILE] [--ocr-benchmark-report FILE] [--alias-evaluator-prep FILE] [--live-e2e-doc FILE]
+  console.log(`Usage: pnpm --dir web backend:mvp-e2e-promotion-queue [--source-import-readiness FILE] [--ocr-benchmark-report FILE] [--ocr-benchmark-metrics FILE] [--alias-evaluator-prep FILE] [--live-e2e-doc FILE]
 
 Builds a read-only MVP E2E promotion queue. It never writes DB rows, imports
 source/store-price data, accepts OCR benchmark output, activates aliases, enables
