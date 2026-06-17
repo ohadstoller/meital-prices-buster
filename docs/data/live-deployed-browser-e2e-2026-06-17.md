@@ -11,12 +11,12 @@ This is controlled proof evidence only. It does not claim arbitrary Hebrew recei
 - URL: `https://web-production-f564a.up.railway.app`
 - Railway project: `Meital`
 - Railway web service: `web`
-- Active deployment observed by Railway CLI: `2c41d9d8-0a79-480f-85b9-bf7beeb585ae`
-- Deployment message: `Deploy receipt overlap proof 74036a6`
+- Active deployment observed by Railway CLI: `c1886673-299e-4fa1-8345-31a3a2b45940`
+- Deployment message: `Deploy live E2E clarity 0ea0f5e`
 - Deployment status: `SUCCESS`
-- Local Git HEAD at smoke time: `3831ba6`
+- Local Git HEAD at smoke time: `0ea0f5e`
 
-The deployed service is still the earlier manual Railway deployment, not the latest local Git commit.
+The deployed service was manually redeployed from `/web` after GitHub push because GitHub auto-deploy is still not connected.
 
 ## Command
 
