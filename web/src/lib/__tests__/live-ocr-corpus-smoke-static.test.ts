@@ -148,13 +148,13 @@ describe("live OCR corpus smoke harness", () => {
       expect(report.source_catalog).toMatchObject({
         source_catalog_ref: "docs/data/mvp-canonical-seed-fixture.json",
         fixture_status: "draft_seed_fixture_not_import_ready",
-        source_product_rows: 18,
-        unique_source_codes: 9,
+        source_product_rows: 20,
+        unique_source_codes: 10,
         code_shape: {
-          total_codes: 18,
-          unique_codes: 9,
+          total_codes: 20,
+          unique_codes: 10,
           global_ean13_codes: 18,
-          other_numeric_codes: 0,
+          other_numeric_codes: 2,
           non_numeric_codes: 0,
         },
       });
