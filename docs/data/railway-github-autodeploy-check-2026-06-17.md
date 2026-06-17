@@ -1,0 +1,100 @@
+# Railway GitHub Auto-Deploy Check - 2026-06-17
+
+## Scope
+
+Non-destructive check of whether the client-owned Railway `Meital` web service is connected to GitHub auto-deploy.
+
+This does not expose Railway variables, secrets, provider credentials, or database connection strings.
+
+## Observed Railway Context
+
+- CLI user: `manager@studiohess.org`
+- Project: `Meital`
+- Project ID: `428884af-5dee-475e-ad1b-a258aa3add80`
+- Environment: `production`
+- Environment ID: `fafab17d-556b-4e30-9fae-2afccc140c1a`
+- Web service: `web`
+- Web service ID: `ba0564ce-d5dd-4055-9fa6-b746003fabe5`
+- Public URL: `https://web-production-f564a.up.railway.app`
+
+## Current Source State
+
+`railway status --json` reports:
+
+```json
+{
+  "serviceName": "web",
+  "source": {
+    "image": null,
+    "repo": null
+  },
+  "latestDeployment": {
+    "id": "2c41d9d8-0a79-480f-85b9-bf7beeb585ae",
+    "status": "SUCCESS",
+    "meta": {
+      "cliMessage": "Deploy receipt overlap proof 74036a6"
+    }
+  }
+}
+```
+
+The web service is therefore still a manual CLI deploy service. It is not connected to a GitHub repository for auto-deploy.
+
+## Attempted CLI Setup
+
+Both CLI attempts returned no-op responses:
+
+```bash
+railway environment edit --environment production \
+  --service-config web source.repo ohadstoller/meital-prices-buster \
+  --service-config web source.branch main \
+  --service-config web source.rootDirectory /web \
+  --message 'Connect web service to GitHub main /web' \
+  --json
+```
+
+```bash
+railway environment edit --environment production \
+  --service-config web source.repo https://github.com/ohadstoller/meital-prices-buster \
+  --service-config web source.branch main \
+  --service-config web source.rootDirectory /web \
+  --message 'Connect web service to GitHub main /web' \
+  --json
+```
+
+Result:
+
+```json
+{
+  "committed": false,
+  "message": "No changes to apply",
+  "staged": false
+}
+```
+
+## Decision
+
+Do not mark GitHub auto-deploy connected.
+
+The next setup path should use the Railway dashboard GitHub source connection, or the Railway GraphQL `serviceConnect` mutation if an API token-backed Railway session is available. The local CLI is authenticated and can deploy manually, but the local Railway GraphQL helper could not access a token for mutation-based setup.
+
+## Required Dashboard Settings
+
+When setting this manually in Railway:
+
+- Source repo: `ohadstoller/meital-prices-buster`
+- Branch: `main`
+- Root directory: `/web`
+- Service: `web`
+- Environment: `production`
+
+After connection, verify with:
+
+```bash
+railway status --json
+pnpm --dir web smoke:live -- \
+  --receipt /Users/ohadstoller/Development/meital-prices-buster/receipts/receipt-sample-20260610-05-rami-levy-long-327.jpg \
+  --expect-ocr \
+  --expect-live-price-comparison \
+  --browser
+```

@@ -81,6 +81,8 @@ export default function ChatPage() {
             frayerTax={session.frayerTax!}
             frayerTaxPct={session.frayerTaxPct!}
             itemCount={session.itemCount!}
+            receiptLineCount={session.receiptLineCount ?? undefined}
+            unmatchedCount={session.unmatchedCount ?? undefined}
             outlierCount={session.outlierCount!}
           />
         ),

@@ -28,4 +28,43 @@ describe("SummaryCard", () => {
       screen.getByText(/14\s*מוצרים\s*·\s*5\s*חורגים בולטים/)
     ).toBeInTheDocument();
   });
+
+  it("marks totals as matched-only when receipt rows remain unmatched", () => {
+    render(
+      <SummaryCard
+        paidTotal={59.9}
+        fairTotal={50.1}
+        frayerTax={9.8}
+        frayerTaxPct={16.4}
+        itemCount={2}
+        receiptLineCount={9}
+        unmatchedCount={7}
+        outlierCount={1}
+      />
+    );
+
+    expect(screen.getByText("מס הפראייר · שורות שהתאמתי")).toBeInTheDocument();
+    expect(screen.getByText("שילמת בשורות שהתאמתי")).toBeInTheDocument();
+    expect(
+      screen.getByText("7 שורות בלי התאמה בטוחה לא נכנסו לחישוב.")
+    ).toBeInTheDocument();
+  });
+
+  it("derives the unmatched count from receipt line count when needed", () => {
+    render(
+      <SummaryCard
+        paidTotal={59.9}
+        fairTotal={50.1}
+        frayerTax={9.8}
+        frayerTaxPct={16.4}
+        itemCount={2}
+        receiptLineCount={5}
+        outlierCount={1}
+      />
+    );
+
+    expect(
+      screen.getByText("3 שורות בלי התאמה בטוחה לא נכנסו לחישוב.")
+    ).toBeInTheDocument();
+  });
 });

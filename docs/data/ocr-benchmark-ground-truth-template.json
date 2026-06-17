@@ -1,0 +1,23 @@
+{
+  "artifact": "ocr_benchmark_ground_truth",
+  "artifact_version": 1,
+  "status": "template_pending_human_labels",
+  "created_at": "2026-06-17T10:06:28Z",
+  "privacy_boundary": {
+    "raw_images_committed": false,
+    "raw_ocr_payloads_committed": false,
+    "receipt_paths_committed": false,
+    "secrets_committed": false,
+    "redaction_required": true
+  },
+  "benchmark_acceptance": {
+    "provider_selected": null,
+    "product_line_precision_min": 0.9,
+    "product_line_recall_min": 0.8,
+    "exact_item_price_extraction_min": 0.95,
+    "receipt_total_detection_min": 0.95,
+    "parser_row_pairing_false_positives_allowed": 0,
+    "may_feed_matching": false
+  },
+  "receipts": []
+}
