@@ -20,7 +20,7 @@ interface Props {
 
 /**
  * Final-summary block — yearly projection EvidenceBubble (with stamp + mustard
- * highlight) and the "5 הפשעים" offenders card with mustard-soft severity
+ * highlight) and the "5 השערוריות" offenders card with mustard-soft severity
  * bars. Inlined into the chat surface at the end of the reveal.
  */
 export function FrayerSummaryBlock({
@@ -42,7 +42,7 @@ export function FrayerSummaryBlock({
       <EvidenceBubble animate={false} className="px-4 py-3.5">
         <Kicker>תחזית שנתית</Kicker>
         <div className="mt-1 text-[13px] font-semibold leading-snug text-ink-70">
-          בקצב הזה גונבים ממך
+          בקצב הזה נעלם מהכיס
         </div>
         <div className="mt-2 flex items-baseline gap-2">
           <MustardHighlight>
@@ -62,7 +62,7 @@ export function FrayerSummaryBlock({
           className="flex items-center justify-between bg-ink px-3 py-1.5 font-mono text-[10px] font-semibold uppercase text-cream"
           style={{ letterSpacing: "0.1em", borderTopLeftRadius: 14 }}
         >
-          <span>5 הפשעים</span>
+          <span>5 השערוריות</span>
           <span className="text-mustard">לפי חומרה</span>
         </div>
         <ul>

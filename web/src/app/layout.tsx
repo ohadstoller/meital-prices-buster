@@ -27,7 +27,7 @@ const dmMono = DM_Mono({
 export const metadata: Metadata = {
   title: "מיטל מכסחת המחירים",
   description:
-    "צלמי קבלה, ומיטל תחשוף לך את מס הפראייר — כמה שילמת יותר ממה שצריך, ואיפה היה זול יותר.",
+    "העלאת קבלה, ומיטל תחשוף כמה שולם מעבר למה שצריך, ואיפה היה זול יותר.",
 };
 
 export const viewport: Viewport = {

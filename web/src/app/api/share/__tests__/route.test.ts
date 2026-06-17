@@ -91,7 +91,7 @@ describe("POST /api/share", () => {
     expect(response.status).toBe(200);
     expect(response.headers.get("content-type")).toBe("image/png");
     expect(response.headers.get("content-disposition")).toBe(
-      "inline; filename=meital-frayer-tax.png",
+      "inline; filename=meital-receipt-check.png",
     );
     expect(response.headers.get("cache-control")).toBe("no-store");
     expect(Array.from(bytes.slice(0, 8))).toEqual([

@@ -16,8 +16,6 @@ interface Props {
   pct?: number;
   showVerdict?: boolean;
   evidenceNum?: number | string | null;
-  /** Total overcharge in shekels — header strip suffix (e.g. "9.20"). */
-  overcharge?: string | number | null;
   /** Top-left stamp text. Use sparingly (one per screen). */
   stampText?: string | null;
   stampColor?: string;
@@ -27,8 +25,8 @@ interface Props {
 }
 
 /**
- * Heavy evidence card used in the chat reveal — header strip with ראיה NN
- * and +₪x.xx, big verdict %, paid vs. fair, optional angled stamp.
+ * Product evidence card used in the chat reveal — product number strip,
+ * paid vs. fair prices, verdict percent, optional angled stamp.
  */
 export function EvidenceProductCard({
   name,
@@ -37,12 +35,15 @@ export function EvidenceProductCard({
   pct,
   showVerdict = true,
   evidenceNum,
-  overcharge,
   stampText,
   stampColor = "var(--color-red)",
   compact = false,
   cheapest,
 }: Props) {
+  const fairLocation = cheapest
+    ? [cheapest.chain, cheapest.city].filter(Boolean).join(" ")
+    : null;
+
   return (
     <motion.div
       initial={{ opacity: 0 }}
@@ -55,19 +56,14 @@ export function EvidenceProductCard({
         className="relative overflow-visible border-2 border-ink bg-cream"
         style={{ borderRadius: 18, borderTopRightRadius: 4 }}
       >
-        {(evidenceNum != null || overcharge != null) && (
+        {evidenceNum != null && (
           <div
-            className="flex items-center justify-between bg-ink px-3 py-1.5 font-mono text-[10px] font-semibold uppercase text-cream"
+            className="bg-ink px-3 py-1.5 font-mono text-[10px] font-semibold uppercase text-cream"
             style={{ letterSpacing: "0.1em", borderTopLeftRadius: 14 }}
           >
             <span>
-              {evidenceNum != null
-                ? `ראיה ${String(evidenceNum).padStart(2, "0")}`
-                : ""}
+              מוצר {evidenceNum}
             </span>
-            {overcharge != null && (
-              <span className="num text-mustard">+₪{overcharge}</span>
-            )}
           </div>
         )}
 
@@ -82,20 +78,55 @@ export function EvidenceProductCard({
             {name}
           </div>
 
+          {showVerdict && (paid != null || fair != null) && (
+            <div
+              data-testid="verdict-price-pair"
+              className="mt-3 grid grid-cols-2 gap-3 border-t border-ink-15 pt-2.5"
+            >
+              {paid != null && (
+                <div>
+                  <Kicker size={9} color="var(--color-ink-50)">
+                    שילמת
+                  </Kicker>
+                  <div className="mt-1">
+                    <Display size={28} color="var(--color-ink)">
+                      ₪{paid}
+                    </Display>
+                  </div>
+                </div>
+              )}
+              {fair != null && (
+                <div>
+                  <Kicker size={9} color="var(--color-ink-50)">
+                    מחיר הוגן
+                  </Kicker>
+                  <div className="mt-1">
+                    <Display size={28} color="var(--color-ink)">
+                      ₪{fair}
+                    </Display>
+                  </div>
+                  {fairLocation && (
+                    <div className="mt-1 text-[11px] font-semibold leading-snug text-ink">
+                      {fairLocation}
+                    </div>
+                  )}
+                </div>
+              )}
+            </div>
+          )}
+
           {showVerdict && pct != null && (
-            <div className="mt-2.5 flex items-baseline gap-2">
-              <Display size={36} color="var(--color-red)">
+            <div className="mt-2 flex items-baseline gap-1.5 text-red">
+              <Display size={18} color="var(--color-red)">
                 +{pct}%
               </Display>
-              <div className="text-[11px] font-medium leading-snug text-ink-70">
-                מעל המחיר
-                <br />
-                ההוגן
+              <div className="text-[11px] font-semibold leading-snug">
+                מעל המחיר ההוגן
               </div>
             </div>
           )}
 
-          {(paid != null || fair != null) && (
+          {!showVerdict && (paid != null || fair != null) && (
             <div
               className="mt-3 flex items-start justify-between border-t border-ink-15 pt-2.5"
             >
@@ -110,29 +141,18 @@ export function EvidenceProductCard({
                 </div>
               )}
               {fair != null && (
-                <div>
+                <div className="text-start">
                   <Kicker size={9} color="var(--color-ink-50)">
-                    הוגן
+                    מחיר הוגן
                   </Kicker>
                   <div className="mt-0.5">
                     <Display size={17}>₪{fair}</Display>
                   </div>
-                </div>
-              )}
-              {cheapest && (
-                <div className="text-start">
-                  <Kicker size={9} color="var(--color-ink-50)">
-                    הזול ביותר
-                  </Kicker>
-                  <div className="mt-1 text-[11px] font-semibold leading-snug text-ink">
-                    {cheapest.chain}
-                    {cheapest.city && (
-                      <>
-                        <br />
-                        {cheapest.city}
-                      </>
-                    )}
-                  </div>
+                  {fairLocation && (
+                    <div className="mt-1 text-[11px] font-semibold leading-snug text-ink">
+                      {fairLocation}
+                    </div>
+                  )}
                 </div>
               )}
             </div>

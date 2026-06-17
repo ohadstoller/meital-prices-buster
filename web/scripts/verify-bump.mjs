@@ -42,9 +42,9 @@ await page.waitForURL("**/chat", { timeout: 10000 });
 // Let intro fully reveal.
 await page.waitForTimeout(7500);
 
-// Now press "גלי לי הכל" — this triggers progressive reveal of 2 products.
+// Now press "ספרי לי עוד" — this triggers progressive reveal of 2 products.
 // We capture 10 rapid frames over ~6s spanning the reveal.
-await page.getByRole("button", { name: /גלי לי הכל/ }).first().click();
+await page.getByRole("button", { name: /ספרי לי עוד/ }).first().click();
 
 const frames = 14;
 const intervalMs = 500;

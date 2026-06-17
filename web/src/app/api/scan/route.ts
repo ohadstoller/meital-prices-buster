@@ -73,7 +73,7 @@ export async function POST(request: Request) {
           code: error.code,
           message:
             error.code === "FILE_TOO_LARGE"
-              ? "הקובץ גדול מדי. נסי להעלות תמונה קטנה יותר."
+              ? "הקובץ גדול מדי. אפשר להעלות תמונה קטנה יותר."
               : "התמונה או קלט הקבלה לא תקינים.",
         },
       };

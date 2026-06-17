@@ -58,7 +58,7 @@ export const handlers = [
         error: {
           code: "NO_PRODUCTS",
           message:
-            "הצלחתי לקרוא את הקבלה, אבל לא זיהיתי מוצרים. נסי קבלה אחרת.",
+            "הצלחתי לקרוא את הקבלה, אבל לא זיהיתי מוצרים. אפשר לנסות קבלה אחרת.",
         },
       };
       return HttpResponse.json(err, { status: 422 });
@@ -76,7 +76,7 @@ export const handlers = [
       const err: ApiError = {
         error: {
           code: "OCR_FAILED",
-          message: "שירות הזיהוי לא זמין כרגע. נסי שוב בעוד רגע.",
+          message: "שירות הזיהוי לא זמין כרגע. אפשר לנסות שוב בעוד רגע.",
         },
       };
       return HttpResponse.json(err, { status: 502 });
@@ -124,7 +124,7 @@ export const handlers = [
       status: 200,
       headers: {
         "Content-Type": "image/png",
-        "Content-Disposition": "inline; filename=meital-frayer-tax.png",
+        "Content-Disposition": "inline; filename=meital-receipt-check.png",
       },
     });
   }),

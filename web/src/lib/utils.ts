@@ -27,9 +27,9 @@ export function formatHebrewDate(iso: string): string {
  * Estimate a "humane" typing duration for a message. Scales with character
  * count so short replies feel quick and longer thoughts feel composed.
  *
- *   typingFor("תשבי?")            ≈  1100ms (floor)
+ *   typingFor("כדאי לשבת רגע.")  ≈  1100ms (floor)
  *   typingFor("הא, מצאתי משהו שכואב.")  ≈ ~1100ms
- *   typingFor("שלום, בדקתי את הקבלה שלך. שופרסל דיל, רמת גן, 14 מוצרים.") ≈ ~2900ms
+ *   typingFor("טוב, אז עברתי על הקבלה שהעלאת. יש לך מה לעשות.") ≈ ~2900ms
  *
  * Caller can pass a multiplier (eg 1.4 for heavier composing) — used by
  * evidence cards and the summary block so they read as "Meital working".

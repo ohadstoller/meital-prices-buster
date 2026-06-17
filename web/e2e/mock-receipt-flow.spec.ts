@@ -81,16 +81,20 @@ test.describe("mocked receipt browser flow", () => {
 
     await page.getByRole("button", { name: "ניתוח" }).click();
     await expect(page).toHaveURL(/\/scan\/processing$/);
-    await expect(page.getByText("רגע, אני קוראת...")).toBeVisible();
+    await expect(page.getByText("רגע, אני בודקת...")).toBeVisible();
 
     await expect(page).toHaveURL(/\/chat$/, { timeout: 20_000 });
-    await expect(page.getByText("שופרסל דיל")).toBeVisible({
+    await expect(
+      page.getByText(
+        "טוב, אז עברתי על הקבלה שהעלאת. החדשות הרעות גנבו אותך די בגדול. החדשות הטובות, יש לך מה לעשות."
+      )
+    ).toBeVisible({
       timeout: 30_000,
     });
     await expect(page.getByText("14 מוצרים")).toBeVisible();
     await expect(page.getByText("₪53.60")).toBeVisible();
 
-    const revealButton = page.getByRole("button", { name: "גלי לי הכל" });
+    const revealButton = page.getByRole("button", { name: "ספרי לי עוד" });
     await expect(revealButton).toBeEnabled({ timeout: 30_000 });
     await revealButton.click();
 

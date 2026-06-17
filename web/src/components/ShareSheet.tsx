@@ -58,7 +58,7 @@ export function ShareSheet({
                 className="mt-1 font-display text-[20px] font-extrabold text-ink"
                 style={{ letterSpacing: "-0.4px" }}
               >
-                שלחי את העדות
+                שליחת העדות
               </h2>
             </div>
 

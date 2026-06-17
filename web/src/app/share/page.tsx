@@ -60,7 +60,7 @@ export default function SharePage() {
     if (!pngUrl) return;
     const a = document.createElement("a");
     a.href = pngUrl;
-    a.download = "meital-frayer-tax.png";
+    a.download = "meital-receipt-check.png";
     a.click();
   }
 
@@ -70,21 +70,21 @@ export default function SharePage() {
       fetch(pngUrl)
         .then((r) => r.blob())
         .then((blob) => {
-          const file = new File([blob], "meital-frayer-tax.png", {
+          const file = new File([blob], "meital-receipt-check.png", {
             type: "image/png",
           });
           navigator
-            .share({ files: [file], text: "תראי כמה שילמתי מיותר במכולת" })
+            .share({ files: [file], text: "כמה כסף הלך מיותר בקבלה אחת" })
             .catch(() => handleDownload());
         });
     } else {
-      const text = encodeURIComponent("תראי כמה שילמתי מיותר במכולת");
+      const text = encodeURIComponent("כמה כסף הלך מיותר בקבלה אחת");
       window.open(`https://wa.me/?text=${text}`, "_blank");
     }
   }
 
   async function handleCopy() {
-    const text = `שילמתי ₪${session.frayerTax?.toFixed(2)} מיותר בקבלה אחת. מיטל מכסחת המחירים → meital.app`;
+    const text = `בקבלה הזאת הלכו ₪${session.frayerTax?.toFixed(2)} מיותר. מיטל מכסחת המחירים → meital.app`;
     try {
       await navigator.clipboard.writeText(text);
       setCopied(true);
@@ -101,7 +101,7 @@ export default function SharePage() {
       <ChatHeader subtitle="סיימנו" onClose={() => router.push("/")} compact />
 
       <ChatScrollPad>
-        <MessageRow animate={false}>הנה התמונה. שלחי אותה לקבוצה 💛</MessageRow>
+        <MessageRow animate={false}>הנה התמונה. אפשר לשלוח אותה לקבוצה 💛</MessageRow>
 
         <div className="self-start flex w-full max-w-[78%] flex-col gap-2">
           <motion.div
@@ -164,7 +164,7 @@ export default function SharePage() {
         </div>
 
         <MessageRow animate={false}>
-          אם יש לך עוד קבלה — נשמח להמשיך 👀
+          אפשר להמשיך עם עוד קבלה 👀
         </MessageRow>
 
         {copied && (

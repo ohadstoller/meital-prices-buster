@@ -29,7 +29,7 @@ function sessionLost() {
   const body: ApiError = {
     error: {
       code: "SESSION_LOST",
-      message: "הסריקה כבר לא זמינה. נסי להעלות שוב את הקבלה.",
+      message: "הסריקה כבר לא זמינה. אפשר להעלות שוב את הקבלה.",
     },
   };
   return Response.json(body, { status: 404 });
@@ -43,7 +43,7 @@ function pngResponse(bytes: Uint8Array) {
     status: 200,
     headers: {
       "Content-Type": "image/png",
-      "Content-Disposition": "inline; filename=meital-frayer-tax.png",
+      "Content-Disposition": "inline; filename=meital-receipt-check.png",
       "Cache-Control": "no-store",
     },
   });

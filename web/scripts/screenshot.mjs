@@ -79,7 +79,7 @@ for (const vp of viewports) {
   await shot(page, "chat-intro", vp.name);
 
   // ── F. Chat (progressive — first reveal page) ───────────────────────────
-  const introCta = page.getByRole("button", { name: /גלי לי הכל/ });
+  const introCta = page.getByRole("button", { name: /ספרי לי עוד/ });
   if ((await introCta.count()) > 0) {
     await introCta.first().click();
     // The progressive page reveals 2 products with insights — give the
@@ -89,7 +89,7 @@ for (const vp of viewports) {
   }
 
   // ── G. Chat (summary) ──────────────────────────────────────────────────
-  const skipBtn = page.getByRole("button", { name: /דלגי לסיכום/ });
+  const skipBtn = page.getByRole("button", { name: /לדילוג לסיכום/ });
   if ((await skipBtn.count()) > 0) {
     await skipBtn.first().click();
     await page.waitForTimeout(6000);
@@ -97,7 +97,7 @@ for (const vp of viewports) {
   }
 
   // ── H. Share ───────────────────────────────────────────────────────────
-  const shareBtn = page.getByRole("button", { name: /שתפי את זה/ });
+  const shareBtn = page.getByRole("button", { name: /שיתוף/ });
   if ((await shareBtn.count()) > 0) {
     await shareBtn.first().click();
     await page.waitForURL("**/share", { timeout: 6000 });

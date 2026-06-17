@@ -42,37 +42,20 @@ export default function ChatPage() {
 
   const introItems = useMemo<SequenceItem[]>(() => {
     if (!session.sessionId) return [];
-    const greet = "שלום, בדקתי את הקבלה שלך.";
-    const lineSummary = receiptLineSummary({
-      matchedCount: session.matchedCount ?? session.products.length,
-      receiptLineCount:
-        session.receiptLineCount ?? session.itemCount ?? session.products.length,
-      unmatchedCount: session.unmatchedCount ?? session.unmatchedProducts.length,
-    });
-    const receipt = `${session.store?.name}, ${session.store?.city} · ${lineSummary} הנה הסיכום הראשוני:`;
-    const tease = "זה לא הרבה ולא מעט. אבל יש שם סיפורים.";
-    const ask = "רוצה לראות? 👀";
+    const intro =
+      "טוב, אז עברתי על הקבלה שהעלאת. החדשות הרעות גנבו אותך די בגדול. החדשות הטובות, יש לך מה לעשות.";
     return [
       {
-        key: "intro-greet",
-        typingMs: typingFor(greet),
-        node: <MessageRow animate={false}>{greet}</MessageRow>,
-      },
-      {
-        key: "intro-receipt",
-        typingMs: typingFor(receipt),
-        node: (
-          <MessageRow animate={false}>
-            <b>{session.store?.name}</b>, {session.store?.city} ·{" "}
-            {lineSummary} הנה הסיכום הראשוני:
-          </MessageRow>
-        ),
+        key: "intro-message",
+        typingMs: typingFor(intro),
+        holdMs: 600,
+        node: <MessageRow animate={false}>{intro}</MessageRow>,
       },
       {
         key: "intro-summary-card",
         // Heavy compose — Meital is "preparing the evidence".
         typingMs: 2800,
-        // Hold so the ₪53.60 + stamp land before the next line types.
+        // Hold so the ₪53.60 reveal lands before the CTA becomes active.
         holdMs: 1800,
         node: (
           <SummaryCard
@@ -87,18 +70,6 @@ export default function ChatPage() {
           />
         ),
       },
-      {
-        key: "intro-tease",
-        typingMs: typingFor(tease),
-        holdMs: 600,
-        node: <MessageRow animate={false}>{tease}</MessageRow>,
-      },
-      {
-        key: "intro-ask",
-        typingMs: typingFor(ask),
-        holdMs: 1000,
-        node: <MessageRow animate={false}>{ask}</MessageRow>,
-      },
     ];
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [session.sessionId]);
@@ -106,9 +77,9 @@ export default function ChatPage() {
   const summaryItems = useMemo<SequenceItem[]>(() => {
     if (phase !== "summary" || !session.sessionId) return [];
     const done = "סיימתי לעבור על הכל.";
-    const sit = "תשבי?";
+    const sit = "כדאי לשבת רגע.";
     const tail = "זה חופשה ביוון. או ביטוח רכב. או חודשיים של ארנונה 😮‍💨";
-    const share = "נשתף את החברות שלך? אולי גם הן צריכות לדעת 💛";
+    const share = "נשתף את זה? אולי עוד אנשים צריכים לדעת 💛";
     return [
       {
         key: "summary-msg",
@@ -239,7 +210,7 @@ export default function ChatPage() {
 
       {phase === "intro" && (
         <ChatInputBar
-          ctaText="גלי לי הכל"
+          ctaText="ספרי לי עוד"
           onCta={fetchNextPage}
           disabled={pending || sequenceBusy}
         />
@@ -248,7 +219,7 @@ export default function ChatPage() {
         <ChatInputBar
           ctaText={remainingLabel(remaining)}
           onCta={fetchNextPage}
-          secondaryText="דלגי לסיכום"
+          secondaryText="לדילוג לסיכום"
           onSecondary={() => setPhase("summary")}
           disabled={pending || sequenceBusy}
         />
@@ -262,7 +233,7 @@ export default function ChatPage() {
       )}
       {phase === "summary" && (
         <ChatInputBar
-          ctaText="שתפי את זה"
+          ctaText="שיתוף"
           onCta={() => router.push("/share")}
           secondaryText="קבלה אחרת"
           onSecondary={() => {
@@ -332,28 +303,11 @@ function openerFor(products: MatchedProduct[]): string {
   const hasInsight = products.some((p) => p.hasInsight);
   if (hasInsight) return "הא, מצאתי משהו שכואב.";
   if (products.length === 1) return "הנה עוד אחד שמצאתי.";
-  return `הנה ${products.length} מוצרים נוספים. תתפלאי.`;
+  return `הנה ${products.length} מוצרים נוספים. זה מפתיע.`;
 }
 
 function remainingLabel(remaining: number) {
   if (remaining <= 0) return "לסיכום";
   if (remaining === 1) return "מוצר אחד";
   return `עוד ${Math.min(remaining, 2)} מוצרים`;
-}
-
-function receiptLineSummary({
-  matchedCount,
-  receiptLineCount,
-  unmatchedCount,
-}: {
-  matchedCount: number;
-  receiptLineCount: number;
-  unmatchedCount: number;
-}) {
-  if (receiptLineCount > matchedCount || unmatchedCount > 0) {
-    return `התאמתי ${matchedCount} מתוך ${receiptLineCount} שורות, ${unmatchedCount} נשארו בלי התאמה בטוחה.`;
-  }
-
-  if (matchedCount === 1) return "התאמתי מוצר אחד.";
-  return `התאמתי ${matchedCount} מוצרים.`;
 }

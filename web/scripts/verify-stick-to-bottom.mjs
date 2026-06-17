@@ -38,7 +38,7 @@ await page.waitForURL("**/chat");
 await page.waitForTimeout(9000);
 
 // Press CTA to start progressive reveal (more typing & messages come in).
-await page.getByRole("button", { name: /גלי לי הכל/ }).first().click();
+await page.getByRole("button", { name: /ספרי לי עוד/ }).first().click();
 
 // Wait until the chat pad has enough content to actually scroll. Otherwise
 // scrollTop stays clamped at 0 and we can't test the freeze behavior.

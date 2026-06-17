@@ -323,7 +323,9 @@ async function runBrowserUploadFlow(page, homeStatus, receiptPath, expectedCount
   assert(receiptLineCount >= matchedCount, "Browser upload flow must report coherent row counts.");
 
   await page.waitForURL(/\/chat$/u, { timeout: 60_000 });
-  await page.getByText(`התאמתי ${matchedCount} מתוך ${receiptLineCount} שורות`).waitFor({
+  await page.getByText(
+    "טוב, אז עברתי על הקבלה שהעלאת. החדשות הרעות גנבו אותך די בגדול. החדשות הטובות, יש לך מה לעשות.",
+  ).waitFor({
     state: "visible",
     timeout: 45_000,
   });
@@ -338,7 +340,7 @@ async function runBrowserUploadFlow(page, homeStatus, receiptPath, expectedCount
     });
   }
 
-  const revealButton = page.getByRole("button", { name: "גלי לי הכל" });
+  const revealButton = page.getByRole("button", { name: "ספרי לי עוד" });
   await revealButton.waitFor({ state: "visible", timeout: 45_000 });
   await revealButton.click();
   if (scanBody.products[0]?.name) {

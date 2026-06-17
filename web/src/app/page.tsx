@@ -44,38 +44,46 @@ export default function Landing() {
         <DayDivider>היום</DayDivider>
 
         <Stagger delay={0}>
-          <MBubble animate={false}>היי 👋</MBubble>
-        </Stagger>
-        <Stagger delay={0.18}>
           <MBubble animate={false}>
-            אני מיטל. אני חושפת לך כמה את משלמת מיותר בסופר.
+            מניינים? נעשה את זה קצר - אני מיטל מכסחת המחירים ואני מנצלת
+            את הבינה המלאכותית בשביל שכולנו נשלם פחות בסופר. נגיד...
           </MBubble>
         </Stagger>
 
-        <Stagger delay={0.4}>
+        <Stagger delay={0.28}>
           <EvidenceBubble animate={false} className="mt-0.5">
             <Kicker className="mb-1.5">קבלה לדוגמה · שופרסל</Kicker>
 
             <div className="flex items-baseline justify-between">
               <span className="text-[13px] font-medium text-ink-70">שילמת</span>
-              <StruckPrice size={17}>₪247.80</StruckPrice>
+              <StruckPrice size={17}>247.80</StruckPrice>
             </div>
             <div className="mt-1.5 flex items-baseline justify-between">
-              <span className="text-[13px] font-medium text-ink-70">היה צריך</span>
-              <Display size={17}>₪194.20</Display>
+              <span className="text-[13px] font-medium text-ink-70">
+                זה יכל בקלות להיות
+              </span>
+              <Display size={17}>194.20</Display>
             </div>
 
             <div
-              className="mt-2.5 flex items-baseline justify-between pt-2.5"
+              className="mt-2.5 pt-2.5"
               style={{ borderTop: "1.5px solid var(--color-ink)" }}
             >
-              <span className="font-display text-[13px] font-bold text-ink">
-                גנבו לך
-              </span>
-              <MustardHighlight>
-                <Display size={24}>₪53.60</Display>
-              </MustardHighlight>
+              <div className="flex flex-wrap items-baseline gap-x-1.5 gap-y-1 font-display text-[13px] font-bold text-ink">
+                <span>גנבו אותך ב</span>
+                <MustardHighlight>
+                  <span
+                    dir="rtl"
+                    className="inline-block text-[24px] font-extrabold leading-none"
+                  >
+                    54 שקלים
+                  </span>
+                </MustardHighlight>
+              </div>
             </div>
+            <p className="mt-2 text-[12px] font-bold text-red">
+              זה מרגיז אותי
+            </p>
 
             <div className="pointer-events-none absolute -left-2.5 -top-2.5">
               <Stamp rotate={-10} size={10}>שוד יום</Stamp>
@@ -83,9 +91,14 @@ export default function Landing() {
           </EvidenceBubble>
         </Stagger>
 
-        <Stagger delay={0.7}>
-          <MBubble animate={false} className="mt-0.5" style={{ maxWidth: "80%" }}>
-            תרצי שאעשה את זה גם לקבלה שלך? 👀
+        <Stagger delay={0.6}>
+          <MBubble animate={false} className="mt-0.5" style={{ maxWidth: "84%" }}>
+            זה עניין עקרוני אצלי לעזור לחסוך ואשמח גם לעשות את זה לך.
+          </MBubble>
+        </Stagger>
+        <Stagger delay={0.78}>
+          <MBubble animate={false} className="mt-0.5" style={{ maxWidth: "84%" }}>
+            פשוט צריך להעלות לי את הקבלה ואקח את זה מפה.
           </MBubble>
         </Stagger>
       </section>
@@ -103,7 +116,7 @@ export default function Landing() {
             className="group flex items-center gap-2.5 rounded-full bg-ink pr-5 pl-1.5 py-1.5 transition hover:bg-ink-85"
           >
             <span className="flex-1 text-right font-display text-[14px] font-semibold text-cream">
-              שלחי לי קבלה
+              לשליחת קבלה
             </span>
             <motion.span
               whileHover={{ scale: 1.06, rotate: -4 }}

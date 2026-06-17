@@ -27,6 +27,9 @@ describe("SummaryCard", () => {
     expect(
       screen.getByText(/14\s*מוצרים\s*·\s*5\s*חורגים בולטים/)
     ).toBeInTheDocument();
+    expect(screen.getByText("סיכום הקבלה · קבלה זו")).toBeInTheDocument();
+    expect(screen.queryByText(/מס הפראייר/)).not.toBeInTheDocument();
+    expect(screen.queryByText("שוד יום")).not.toBeInTheDocument();
   });
 
   it("marks totals as matched-only when receipt rows remain unmatched", () => {
@@ -43,7 +46,7 @@ describe("SummaryCard", () => {
       />
     );
 
-    expect(screen.getByText("מס הפראייר · שורות שהתאמתי")).toBeInTheDocument();
+    expect(screen.getByText("סיכום הקבלה · שורות שהתאמתי")).toBeInTheDocument();
     expect(screen.getByText("שילמת בשורות שהתאמתי")).toBeInTheDocument();
     expect(
       screen.getByText("7 שורות בלי התאמה בטוחה לא נכנסו לחישוב.")

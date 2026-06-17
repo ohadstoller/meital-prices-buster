@@ -42,7 +42,7 @@ function sessionLost() {
   const notFound: ApiError = {
     error: {
       code: "SESSION_LOST",
-      message: "הסריקה כבר לא זמינה. נסי להעלות שוב את הקבלה.",
+      message: "הסריקה כבר לא זמינה. אפשר להעלות שוב את הקבלה.",
     },
   };
   return Response.json(notFound, { status: 404 });

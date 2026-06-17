@@ -22,7 +22,6 @@ export function ProductCard({
   const pct = product.priceFair
     ? Math.round((product.diff / product.priceFair) * 100)
     : 0;
-  const overcharge = product.diff > 0 ? product.diff.toFixed(2) : null;
   const verdict = showVerdict ?? product.hasInsight;
 
   return (
@@ -33,18 +32,13 @@ export function ProductCard({
       pct={verdict ? pct : undefined}
       showVerdict={verdict && pct > 0}
       evidenceNum={evidenceNum}
-      overcharge={overcharge}
       stampText={stamp?.text}
       stampColor={stamp?.color}
       compact={!verdict}
-      cheapest={
-        verdict
-          ? null
-          : {
-              chain: product.cheapestChain,
-              city: product.cheapestCity,
-            }
-      }
+      cheapest={{
+        chain: product.cheapestStore || product.cheapestChain,
+        city: product.cheapestCity,
+      }}
     />
   );
 }

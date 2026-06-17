@@ -145,8 +145,8 @@ export default function UploadPicker() {
             <div>
               <Kicker className="mb-1">טיפ</Kicker>
               <p className="text-[12px] font-medium leading-relaxed text-ink">
-                ודאי שכל הקבלה נראית, האור טוב, והטקסט חד. ככל שאת מצלמת טוב
-                יותר — אני אדייקת יותר.
+                כדאי לוודא שכל הקבלה נראית, שהאור טוב, ושהטקסט חד. צילום ברור
+                עוזר לי לדייק יותר.
               </p>
             </div>
           </div>

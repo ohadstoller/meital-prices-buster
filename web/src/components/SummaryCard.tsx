@@ -5,7 +5,6 @@ import {
   EvidenceBubble,
   Kicker,
   MustardHighlight,
-  Stamp,
   StruckPrice,
 } from "@/components/fin";
 
@@ -41,7 +40,7 @@ export function SummaryCard({
   return (
     <EvidenceBubble className="mt-0.5 px-4 py-3.5">
       <Kicker className="mb-2">
-        מס הפראייר · {hasUnmatchedRows ? "שורות שהתאמתי" : "קבלה זו"}
+        סיכום הקבלה · {hasUnmatchedRows ? "שורות שהתאמתי" : "קבלה זו"}
       </Kicker>
 
       <div className="flex items-baseline justify-between">
@@ -74,12 +73,6 @@ export function SummaryCard({
           {displayedUnmatchedCount} שורות בלי התאמה בטוחה לא נכנסו לחישוב.
         </p>
       )}
-
-      <div className="pointer-events-none absolute -left-2.5 -top-2.5">
-        <Stamp rotate={-9} size={10}>
-          שוד יום
-        </Stamp>
-      </div>
     </EvidenceBubble>
   );
 }

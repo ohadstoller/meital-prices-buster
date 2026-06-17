@@ -1,12 +1,7 @@
 "use client";
 
 import { MeitalAvatar } from "@/components/MeitalAvatar";
-import {
-  Display,
-  Kicker,
-  MustardHighlight,
-  Stamp,
-} from "@/components/fin";
+import { Display, Kicker, MustardHighlight } from "@/components/fin";
 
 interface Props {
   small?: boolean;
@@ -75,9 +70,6 @@ export function SharePNGPreview({
           <span className="num">{pct.toFixed(1)}%</span> יותר ממה שצריך
         </div>
 
-        <div className="pointer-events-none absolute -left-2 -top-2">
-          <Stamp rotate={-9} size={small ? 8 : 12}>שוד יום</Stamp>
-        </div>
       </div>
 
       {/* Offenders */}
@@ -104,7 +96,7 @@ export function SharePNGPreview({
         className="border-t border-ink pt-1.5 text-center font-mono font-semibold text-ink"
         style={{ fontSize: small ? 8 : 11, letterSpacing: "0.08em" }}
       >
-        בדקי את שלך → meital.app
+        לבדיקת קבלה → meital.app
       </div>
     </div>
   );

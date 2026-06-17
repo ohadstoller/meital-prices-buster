@@ -35,24 +35,34 @@ describe("ProductCard", () => {
     expect(screen.getByText(/גבעת שמואל/)).toBeInTheDocument();
   });
 
-  it("renders the +₪ overcharge in the evidence header", () => {
+  it("keeps the header focused on the product number", () => {
     render(<ProductCard product={baseProduct} evidenceNum={3} />);
-    expect(screen.getByText(/\+₪2\.40/)).toBeInTheDocument();
+
+    expect(screen.getByText(/מוצר 3/)).toBeInTheDocument();
+    expect(screen.queryByText(/ראיה 0?3/)).not.toBeInTheDocument();
+    expect(screen.queryByText(/\+₪2\.40/)).not.toBeInTheDocument();
   });
 
-  it("renders the evidence number padded to two digits", () => {
-    render(<ProductCard product={baseProduct} evidenceNum={3} />);
-    expect(screen.getByText(/ראיה 03/)).toBeInTheDocument();
-  });
-
-  it("renders a heavy verdict % when product has an insight", () => {
+  it("puts paid and fair prices above the red verdict percentage", () => {
     render(
       <ProductCard
         product={{ ...baseProduct, hasInsight: true }}
         evidenceNum={5}
       />
     );
-    // 2.4 / 5.5 ≈ 44% — formatted as +44%
-    expect(screen.getByText(/\+\d+%/)).toBeInTheDocument();
+
+    const pricePair = screen.getByTestId("verdict-price-pair");
+    expect(pricePair).toHaveTextContent("שילמת");
+    expect(pricePair).toHaveTextContent("₪7.90");
+    expect(pricePair).toHaveTextContent("מחיר הוגן");
+    expect(pricePair).toHaveTextContent("₪5.50");
+    expect(pricePair).toHaveTextContent("רמי לוי גבעת שמואל");
+
+    const verdictPct = screen.getByText("+44%");
+    expect(verdictPct).toHaveStyle({ color: "var(--color-red)" });
+    expect(
+      pricePair.compareDocumentPosition(verdictPct) &
+        Node.DOCUMENT_POSITION_FOLLOWING
+    ).toBeTruthy();
   });
 });

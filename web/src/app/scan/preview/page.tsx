@@ -62,7 +62,7 @@ export default function ReceiptPreview() {
             className="absolute top-3 left-3 bg-ink px-1.5 py-0.5 font-mono text-[9px] font-semibold uppercase text-cream"
             style={{ letterSpacing: "0.1em" }}
           >
-            הקבלה שלך
+            הקבלה שהועלתה
           </div>
 
           {previewUrl ? (
@@ -80,7 +80,7 @@ export default function ReceiptPreview() {
         </motion.div>
 
         <p className="text-center text-[12px] font-medium leading-snug text-ink-70">
-          אם הטקסט מטושטש או חתוך — תצלמי שוב.
+          אם הטקסט מטושטש או חתוך — כדאי לצלם שוב.
         </p>
       </div>
 

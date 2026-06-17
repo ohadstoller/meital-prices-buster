@@ -125,7 +125,7 @@ test.describe("real backend receipt smoke", () => {
     await expect(page.getByText(/1 מוצרים/u)).toBeVisible({ timeout: 45_000 });
     await expect(page.getByText(/₪\d/u).first()).toBeVisible();
 
-    const revealButton = page.getByRole("button", { name: "גלי לי הכל" });
+    const revealButton = page.getByRole("button", { name: "ספרי לי עוד" });
     await expect(revealButton).toBeEnabled({ timeout: 45_000 });
     await revealButton.click();
 
@@ -139,7 +139,7 @@ test.describe("real backend receipt smoke", () => {
     await expect(summaryButton).toBeEnabled({ timeout: 45_000 });
     await summaryButton.click();
 
-    const shareButton = page.getByRole("button", { name: "שתפי את זה" });
+    const shareButton = page.getByRole("button", { name: "שיתוף" });
     await expect(shareButton).toBeEnabled({ timeout: 45_000 });
     await shareButton.click();
     await expect(page).toHaveURL(/\/share$/, { timeout: 30_000 });
