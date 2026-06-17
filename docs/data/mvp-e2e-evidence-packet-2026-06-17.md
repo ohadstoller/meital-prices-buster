@@ -18,13 +18,13 @@ It is read-only. It does not connect Railway GitHub sources, import source rows,
 
 ## Packet Counts
 
-- Railway GitHub source connection: blocked, `source.repo = null`; dashboard reached the target repo but stopped at GitHub sudo/passkey confirmation, and the later Chrome retry hit `ERR_BLOCKED_BY_CLIENT` while Railway CLI read-back now requires `railway login`.
+- Railway GitHub source connection: blocked, `source.repo = null`; dashboard reached the target repo but stopped at GitHub sudo/passkey confirmation, the later Chrome retry hit `ERR_BLOCKED_BY_CLIENT`, and the browserless CLI login activation could not complete through browser automation.
 - Source candidates inspected: 32.
 - Already-seeded two-chain proof packets: 2.
 - One-chain official-source packets: 4.
 - New strict import candidate packets: 0.
-- OCR benchmark labeling slots: 10 pending slots, 0 usable redacted receipts.
-- OCR benchmark receipts still needed: 10 usable redacted receipts.
+- OCR benchmark labeling slots: 10 usable redacted receipt candidates, 0 human-labeled product lines.
+- OCR benchmark receipts still needed: 0 usable redacted receipts; product-line/price/total labels and provider metrics are still needed.
 - Alias review-only candidates: 1.
 - Strict import review candidates now: 0.
 - Controlled import runnable now: false.
@@ -35,7 +35,7 @@ It is read-only. It does not connect Railway GitHub sources, import source rows,
 - Railway auto-deploy needs a dashboard source connection from a browser profile where `railway.com` is not blocked, GitHub sudo/passkey completion, refreshed Railway CLI auth for read-back/manual deploys, or a Railway API token for `serviceConnect`.
 - Locked selected stores have 0 new strict import candidates.
 - One-chain source packets are explicitly kept blocked until missing-chain evidence exists or a broader official source/store policy is approved.
-- OCR benchmark has 0 usable labeled redacted receipts and cannot feed runtime matching.
+- OCR benchmark has 10 usable redacted candidates but 0 human-labeled product lines, no provider metrics, and cannot feed runtime matching.
 - Alias candidate is review-only; activation still requires source evidence and zero-false-positive evaluator proof.
 - Promotion queue has 0 promotable queues.
 - Live proof remains blocked until controlled import, OCR benchmark acceptance, alias/evaluator approval, promotable queue evidence, and deployed browser smoke all pass.

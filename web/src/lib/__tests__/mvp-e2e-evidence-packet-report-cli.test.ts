@@ -166,6 +166,11 @@ describe("MVP E2E evidence packet report CLI", () => {
         railway_cli_readback_completed: false,
         railway_cli_blocked_reason: "invalid_grant_requires_railway_login",
       },
+      auth_cleanup_attempt: {
+        railway_login_browserless_started: true,
+        one_time_activation_code_recorded: false,
+        railway_cli_auth_refreshed: false,
+      },
       capability_flags: {
         githubAutoDeployConnected: false,
       },
@@ -205,6 +210,9 @@ describe("MVP E2E evidence packet report CLI", () => {
         followup_attempt: {
           chrome_completed: false,
           railway_cli_readback_completed: false,
+        },
+        auth_cleanup_attempt: {
+          railway_cli_auth_refreshed: false,
         },
       },
       source_review_packets: {

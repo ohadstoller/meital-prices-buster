@@ -97,6 +97,15 @@ function buildReport({ groundTruth, groundTruthPath, schema, schemaPath }) {
       : hasEnoughReceipts && hasEnoughLineLabels
         ? "blocked_metrics_not_computed"
         : "blocked_ground_truth_labels_incomplete";
+  const blockers = validationErrors.length > 0
+    ? ["ground_truth_input_invalid"]
+    : [
+        hasEnoughReceipts ? null : "redacted_ground_truth_receipts_required",
+        hasEnoughLineLabels ? null : "human_product_line_labels_required",
+        "provider_output_metrics_not_computed",
+        "parser_false_positive_gate_required",
+        "may_feed_matching_default_false",
+      ].filter(Boolean);
 
   return {
     artifact: "ocr_benchmark_ground_truth_report",
@@ -150,12 +159,7 @@ function buildReport({ groundTruth, groundTruthPath, schema, schemaPath }) {
       mayEnableFuzzyMatching: false,
       mayPromoteLiveProof: false,
     },
-    blockers: [
-      "redacted_ground_truth_receipts_required",
-      "provider_output_metrics_not_computed",
-      "parser_false_positive_gate_required",
-      "may_feed_matching_default_false",
-    ],
+    blockers,
   };
 }
 

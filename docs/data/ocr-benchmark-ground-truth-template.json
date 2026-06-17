@@ -22,152 +22,152 @@
   "receipts": [
     {
       "receipt_id": "ocr-benchmark-0001",
-      "scope": "selected_2_chain_proof",
-      "chain_code": null,
+      "scope": "same_chain_benchmark_only_not_proof_scope",
+      "chain_code": "shufersal",
       "store_code": null,
-      "redaction_status": "pending",
-      "quality_status": "pending",
+      "redaction_status": "redacted",
+      "quality_status": "usable",
       "purchase_date": null,
       "expected_total": null,
       "product_lines": [],
       "parser_feed_eligibility": {
         "may_feed_matching": false,
-        "reason": "pending redacted receipt image and human labels"
+        "reason": "redacted same-chain online receipt candidate; human line labels pending; benchmark metrics and strict acceptance still required"
       }
     },
     {
       "receipt_id": "ocr-benchmark-0002",
-      "scope": "selected_2_chain_proof",
-      "chain_code": null,
+      "scope": "same_chain_benchmark_only_not_proof_scope",
+      "chain_code": "shufersal",
       "store_code": null,
-      "redaction_status": "pending",
-      "quality_status": "pending",
+      "redaction_status": "redacted",
+      "quality_status": "usable",
       "purchase_date": null,
       "expected_total": null,
       "product_lines": [],
       "parser_feed_eligibility": {
         "may_feed_matching": false,
-        "reason": "pending redacted receipt image and human labels"
+        "reason": "redacted same-chain online receipt candidate; human line labels pending; benchmark metrics and strict acceptance still required"
       }
     },
     {
       "receipt_id": "ocr-benchmark-0003",
-      "scope": "selected_2_chain_proof",
-      "chain_code": null,
+      "scope": "same_chain_benchmark_only_not_proof_scope",
+      "chain_code": "shufersal",
       "store_code": null,
-      "redaction_status": "pending",
-      "quality_status": "pending",
+      "redaction_status": "redacted",
+      "quality_status": "usable",
       "purchase_date": null,
       "expected_total": null,
       "product_lines": [],
       "parser_feed_eligibility": {
         "may_feed_matching": false,
-        "reason": "pending redacted receipt image and human labels"
+        "reason": "redacted same-chain online receipt candidate; human line labels pending; benchmark metrics and strict acceptance still required"
       }
     },
     {
       "receipt_id": "ocr-benchmark-0004",
-      "scope": "selected_2_chain_proof",
-      "chain_code": null,
+      "scope": "same_chain_benchmark_only_not_proof_scope",
+      "chain_code": "shufersal",
       "store_code": null,
-      "redaction_status": "pending",
-      "quality_status": "pending",
+      "redaction_status": "redacted",
+      "quality_status": "usable",
       "purchase_date": null,
       "expected_total": null,
       "product_lines": [],
       "parser_feed_eligibility": {
         "may_feed_matching": false,
-        "reason": "pending redacted receipt image and human labels"
+        "reason": "redacted same-chain online receipt candidate; human line labels pending; benchmark metrics and strict acceptance still required"
       }
     },
     {
       "receipt_id": "ocr-benchmark-0005",
-      "scope": "selected_2_chain_proof",
-      "chain_code": null,
+      "scope": "same_chain_benchmark_only_not_proof_scope",
+      "chain_code": "shufersal",
       "store_code": null,
-      "redaction_status": "pending",
-      "quality_status": "pending",
+      "redaction_status": "redacted",
+      "quality_status": "usable",
       "purchase_date": null,
       "expected_total": null,
       "product_lines": [],
       "parser_feed_eligibility": {
         "may_feed_matching": false,
-        "reason": "pending redacted receipt image and human labels"
+        "reason": "redacted same-chain online receipt candidate; human line labels pending; benchmark metrics and strict acceptance still required"
       }
     },
     {
       "receipt_id": "ocr-benchmark-0006",
-      "scope": "selected_2_chain_proof",
-      "chain_code": null,
+      "scope": "same_chain_benchmark_only_not_proof_scope",
+      "chain_code": "shufersal",
       "store_code": null,
-      "redaction_status": "pending",
-      "quality_status": "pending",
+      "redaction_status": "redacted",
+      "quality_status": "usable",
       "purchase_date": null,
       "expected_total": null,
       "product_lines": [],
       "parser_feed_eligibility": {
         "may_feed_matching": false,
-        "reason": "pending redacted receipt image and human labels"
+        "reason": "redacted same-chain online receipt candidate; human line labels pending; benchmark metrics and strict acceptance still required"
       }
     },
     {
       "receipt_id": "ocr-benchmark-0007",
-      "scope": "selected_2_chain_proof",
-      "chain_code": null,
+      "scope": "same_chain_benchmark_only_not_proof_scope",
+      "chain_code": "rami_levy",
       "store_code": null,
-      "redaction_status": "pending",
-      "quality_status": "pending",
+      "redaction_status": "redacted",
+      "quality_status": "usable",
       "purchase_date": null,
       "expected_total": null,
       "product_lines": [],
       "parser_feed_eligibility": {
         "may_feed_matching": false,
-        "reason": "pending redacted receipt image and human labels"
+        "reason": "redacted same-chain public receipt candidate; human line labels pending; benchmark metrics and strict acceptance still required"
       }
     },
     {
       "receipt_id": "ocr-benchmark-0008",
-      "scope": "selected_2_chain_proof",
-      "chain_code": null,
+      "scope": "same_chain_benchmark_only_not_proof_scope",
+      "chain_code": "shufersal",
       "store_code": null,
-      "redaction_status": "pending",
-      "quality_status": "pending",
+      "redaction_status": "redacted",
+      "quality_status": "usable",
       "purchase_date": null,
       "expected_total": null,
       "product_lines": [],
       "parser_feed_eligibility": {
         "may_feed_matching": false,
-        "reason": "pending redacted receipt image and human labels"
+        "reason": "redacted same-chain public receipt candidate; human line labels pending; benchmark metrics and strict acceptance still required"
       }
     },
     {
       "receipt_id": "ocr-benchmark-0009",
-      "scope": "selected_2_chain_proof",
-      "chain_code": null,
+      "scope": "same_chain_benchmark_only_not_proof_scope",
+      "chain_code": "shufersal",
       "store_code": null,
-      "redaction_status": "pending",
-      "quality_status": "pending",
+      "redaction_status": "redacted",
+      "quality_status": "usable",
       "purchase_date": null,
       "expected_total": null,
       "product_lines": [],
       "parser_feed_eligibility": {
         "may_feed_matching": false,
-        "reason": "pending redacted receipt image and human labels"
+        "reason": "redacted same-chain online receipt candidate; human line labels pending; benchmark metrics and strict acceptance still required"
       }
     },
     {
       "receipt_id": "ocr-benchmark-0010",
-      "scope": "selected_2_chain_proof",
-      "chain_code": null,
+      "scope": "same_chain_benchmark_only_not_proof_scope",
+      "chain_code": "shufersal",
       "store_code": null,
-      "redaction_status": "pending",
-      "quality_status": "pending",
+      "redaction_status": "redacted",
+      "quality_status": "usable",
       "purchase_date": null,
       "expected_total": null,
       "product_lines": [],
       "parser_feed_eligibility": {
         "may_feed_matching": false,
-        "reason": "pending redacted receipt image and human labels"
+        "reason": "redacted same-chain online receipt candidate; human line labels pending; benchmark metrics and strict acceptance still required"
       }
     }
   ]

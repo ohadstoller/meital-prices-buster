@@ -2,7 +2,7 @@
   "artifact": "ocr_benchmark_ground_truth_report",
   "artifact_version": "1.0",
   "status": "blocked_ground_truth_labels_incomplete",
-  "generated_at": "2026-06-17T13:16:58.035Z",
+  "generated_at": "2026-06-17T14:06:03.301Z",
   "input_refs": {
     "ground_truth_ref": "docs/data/ocr-benchmark-ground-truth-template.json",
     "schema_ref": "docs/data/ocr-benchmark-ground-truth-template.schema.json"
@@ -21,7 +21,7 @@
   },
   "label_counts": {
     "receipts_total": 10,
-    "usable_redacted_receipts": 0,
+    "usable_redacted_receipts": 10,
     "receipts_with_expected_total": 0,
     "product_lines_total": 0,
     "labeled_product_lines": 0,
@@ -55,7 +55,7 @@
     "mayPromoteLiveProof": false
   },
   "blockers": [
-    "redacted_ground_truth_receipts_required",
+    "human_product_line_labels_required",
     "provider_output_metrics_not_computed",
     "parser_false_positive_gate_required",
     "may_feed_matching_default_false"

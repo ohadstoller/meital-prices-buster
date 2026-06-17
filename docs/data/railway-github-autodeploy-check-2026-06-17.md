@@ -127,13 +127,13 @@ Selecting the repo redirected to the GitHub Railway App installation flow and st
 
 A later retry used the existing Chrome profile and opened the exact client-owned Railway `web` service Settings URL. Chrome reached the URL but blocked `railway.com` with `ERR_BLOCKED_BY_CLIENT`, so the dashboard source connection could not continue in that profile/window.
 
-The Railway CLI read-back was also retried and now fails before status read-back with `invalid_grant`; run `railway login` again before relying on CLI deploy/status operations. GitHub auto-deploy is still not connected.
+The Railway CLI read-back was also retried and now fails before status read-back with `invalid_grant`; run `railway login` again before relying on CLI deploy/status operations. A browserless `railway login` attempt produced an activation flow, but the one-time activation code was not recorded and browser automation could not complete `https://railway.com/activate` because Railway timed out/blocked in the browser surfaces. GitHub auto-deploy is still not connected.
 
 ## Decision
 
 Do not mark GitHub auto-deploy connected.
 
-The next setup path should use the Railway dashboard GitHub source connection from a browser profile where `railway.com` is not blocked, or the Railway GraphQL `serviceConnect` mutation if an API token-backed Railway session is available. Refresh the local Railway CLI login before manual deploy/status operations.
+The next setup path should use the Railway dashboard GitHub source connection from a browser profile where `railway.com` is not blocked and can complete GitHub sudo/passkey, or the Railway GraphQL `serviceConnect` mutation if an API token-backed Railway session is available. Refresh the local Railway CLI login before manual deploy/status operations.
 
 ## Required Dashboard Settings
 

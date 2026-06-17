@@ -50,6 +50,8 @@ describe("OCR benchmark ground truth report CLI", () => {
         mayEnableFuzzyMatching: false,
       },
     });
+    expect(report.blockers).toContain("redacted_ground_truth_receipts_required");
+    expect(report.blockers).toContain("human_product_line_labels_required");
   });
 
   it("keeps a 10-slot pending labeling worklist blocked until receipts are redacted and labeled", () => {
@@ -85,6 +87,52 @@ describe("OCR benchmark ground truth report CLI", () => {
         mayFeedRuntimeMatchingFromBenchmark: false,
       },
     });
+    expect(report.blockers).toContain("redacted_ground_truth_receipts_required");
+    expect(report.blockers).toContain("human_product_line_labels_required");
+  });
+
+  it("keeps a 10-receipt redacted worklist blocked on human line labels and metrics", () => {
+    const tempRoot = createTempRoot();
+    const groundTruth = validGroundTruth();
+    groundTruth.receipts = Array.from({ length: 10 }, (_, index) =>
+      redactedReceiptCandidate(index + 1),
+    );
+    const groundTruthPath = writeJson(tempRoot, "ground-truth.json", groundTruth);
+    const schemaPath = writeJson(tempRoot, "schema.json", validSchema());
+
+    const report = JSON.parse(
+      execFileSync(
+        "node",
+        [scriptPath, "--ground-truth", groundTruthPath, "--schema", schemaPath],
+        { cwd: process.cwd(), encoding: "utf8" },
+      ),
+    );
+
+    expect(report).toMatchObject({
+      artifact: "ocr_benchmark_ground_truth_report",
+      status: "blocked_ground_truth_labels_incomplete",
+      validation: {
+        valid: true,
+      },
+      label_counts: {
+        receipts_total: 10,
+        usable_redacted_receipts: 10,
+        labeled_product_lines: 0,
+        parser_feed_requests: 0,
+      },
+      capability_flags: {
+        ocrBenchmarkAccepted: false,
+        parserAccepted: false,
+        mayFeedRuntimeMatchingFromBenchmark: false,
+      },
+    });
+    expect(report.blockers).not.toContain("redacted_ground_truth_receipts_required");
+    expect(report.blockers).toEqual([
+      "human_product_line_labels_required",
+      "provider_output_metrics_not_computed",
+      "parser_false_positive_gate_required",
+      "may_feed_matching_default_false",
+    ]);
   });
 
   it("reports privacy-boundary violations instead of accepting benchmark input", () => {
@@ -157,6 +205,20 @@ function pendingReceipt(index: number) {
     parser_feed_eligibility: {
       may_feed_matching: false,
       reason: "pending redacted receipt image and human labels",
+    },
+  };
+}
+
+function redactedReceiptCandidate(index: number) {
+  return {
+    ...pendingReceipt(index),
+    scope: "same_chain_benchmark_only_not_proof_scope",
+    chain_code: index === 7 ? "rami_levy" : "shufersal",
+    redaction_status: "redacted",
+    quality_status: "usable",
+    parser_feed_eligibility: {
+      may_feed_matching: false,
+      reason: "redacted benchmark candidate available; human line labels pending",
     },
   };
 }

@@ -98,6 +98,8 @@ Run a strict source-coverage expansion planning/implementation slice:
 4. Import only rows that have official source evidence and an approved import state.
 5. Enable live comparison only after selected proof-store prices exist and evaluator still proves `0` false positives.
 
+The current locked policy decision is captured in [`broader-source-store-policy-decision-2026-06-17.md`](./broader-source-store-policy-decision-2026-06-17.md): broader rows are source-evidence-only, one-chain packets stay blocked, and controlled import remains non-runnable until both-chain source evidence plus selected-store price proof exists.
+
 ## Capability Flags
 
 - `may_manually_enter_receipt_codes`: `false`

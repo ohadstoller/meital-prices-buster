@@ -2,7 +2,7 @@
   "artifact": "mvp_e2e_promotion_queue_report",
   "artifact_version": "1.0",
   "status": "blocked_valid_no_promotions_available",
-  "generated_at": "2026-06-17T12:31:19.195Z",
+  "generated_at": "2026-06-17T14:07:19.387Z",
   "input_refs": {
     "source_import_readiness_ref": "docs/data/receipt-source-import-readiness-2026-06-17.json",
     "ocr_benchmark_report_ref": "docs/data/ocr-benchmark-ground-truth-report-2026-06-17.json",
@@ -13,7 +13,7 @@
     "source_import_status": "blocked_no_new_safe_import_candidates",
     "new_source_import_candidates": 0,
     "ocr_benchmark_status": "blocked_ground_truth_labels_incomplete",
-    "usable_redacted_benchmark_receipts": 0,
+    "usable_redacted_benchmark_receipts": 10,
     "alias_evaluator_prep_status": "blocked_alias_candidates_review_only_not_evaluator_ready",
     "alias_review_candidates": 1,
     "controlled_fixture_live_smoke_available": true,
@@ -55,18 +55,18 @@
       "may_promote": false,
       "observed": {
         "validation_valid": true,
-        "usable_redacted_receipts": 0,
+        "usable_redacted_receipts": 10,
         "labeled_product_lines": 0,
         "parser_feed_requests": 0
       },
       "blockers": [
-        "redacted_ground_truth_receipts_required",
+        "human_product_line_labels_required",
         "provider_metrics_required",
         "parser_false_positive_gate_required",
         "may_feed_matching_default_false"
       ],
       "next_required_evidence": [
-        "at_least_10_real_redacted_receipts",
+        "human_product_line_price_total_labels",
         "product_line_precision_recall_metrics",
         "price_and_total_extraction_metrics",
         "zero_parser_row_pairing_false_positives_for_feedable_rows"

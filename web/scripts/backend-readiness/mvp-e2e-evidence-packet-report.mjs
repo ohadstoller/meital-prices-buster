@@ -181,6 +181,7 @@ function buildReport({
       web_source: railwaySourceStatus.web_source ?? null,
       dashboard_attempt: railwaySourceStatus.dashboard_attempt ?? null,
       followup_attempt: railwaySourceStatus.followup_attempt ?? null,
+      auth_cleanup_attempt: railwaySourceStatus.auth_cleanup_attempt ?? null,
       connected: railwaySourceStatus.capability_flags?.githubAutoDeployConnected === true,
       blockers: railwaySourceStatus.blockers ?? [],
     },
@@ -257,7 +258,7 @@ function buildReport({
       {
         task: "OCR benchmark labels and provider metrics",
         lane: "Standard tooling, Strict acceptance",
-        reason: `${ocrPacket.label_counts.usable_redacted_receipts} usable labeled receipts are present; ${ocrPacket.label_gap.receipts_needed} more are needed before metrics can clear`,
+        reason: `${ocrPacket.label_counts.usable_redacted_receipts} usable redacted receipt candidates are present; human product-line, price, and total labels are still needed before metrics can clear`,
       },
       {
         task: "Alias/source-review decision packet",
