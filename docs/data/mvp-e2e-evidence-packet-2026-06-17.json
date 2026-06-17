@@ -2,7 +2,7 @@
   "artifact": "mvp_e2e_evidence_packet_report",
   "artifact_version": "1.0",
   "status": "blocked_valid_evidence_packets_not_import_ready",
-  "generated_at": "2026-06-17T14:47:28.818Z",
+  "generated_at": "2026-06-17T16:44:50.367Z",
   "input_refs": {
     "alias_evaluator_prep_ref": "docs/data/alias-evaluator-prep-2026-06-17.json",
     "ocr_benchmark_report_ref": "docs/data/ocr-benchmark-ground-truth-report-2026-06-17.json",
@@ -78,12 +78,13 @@
     "summary": {
       "candidates_total": 32,
       "already_seeded_two_chain_packets": 2,
-      "one_chain_official_source_packets": 4,
+      "one_chain_official_source_packets": 3,
       "strict_import_candidate_packets": 0,
       "readiness_counts": {
         "blocked_non_global_or_private_code": 19,
         "blocked_not_found_in_selected_official_sources": 7,
-        "blocked_one_chain_only": 4,
+        "blocked_non_product_or_shipping": 1,
+        "blocked_one_chain_only": 3,
         "already_seeded_keep_existing": 2
       }
     },
@@ -154,29 +155,6 @@
       }
     ],
     "one_chain_official_source_packets": [
-      {
-        "code": "7290000000091",
-        "code_shape": "global_ean13_shape",
-        "packet_status": "blocked_one_chain_only",
-        "packet_decision": "keep_blocked_missing_chain_evidence_or_broader_official_strategy",
-        "decision_status": "rejected_or_blocked",
-        "reason": "selected_store_source_rows_found_1_of_2",
-        "existing_seed_source_code": false,
-        "receipt_row_count": 1,
-        "found_selected_store_rows": 1,
-        "selected_store_rows_required": 2,
-        "source_rows": [
-          {
-            "chain_key": "shufersal",
-            "item_name": "פלפל אדום",
-            "price": 12.9,
-            "price_update_date": "2026-06-01",
-            "source_file": "PriceFull7290027600007-007-179-20260617-030717.gz",
-            "source_row_ref": "PriceFull7290027600007-007-179-20260617-030717.gz#row=340&ItemCode=7290000000091",
-            "store_ref": "store_shufersal_express_ramat_gan_haraa_152"
-          }
-        ]
-      },
       {
         "code": "7290000189192",
         "code_shape": "global_ean13_shape",
@@ -266,7 +244,7 @@
       "labeled_product_lines": 36,
       "usable_redacted_receipts_with_labeled_product_lines": 10,
       "product_lines_with_expected_price": 36,
-      "receipts_with_expected_total": 0,
+      "receipts_with_expected_total": 3,
       "parser_feed_requests": 0
     },
     "label_gap": {

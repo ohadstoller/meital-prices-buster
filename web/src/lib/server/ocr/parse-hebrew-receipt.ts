@@ -3,6 +3,7 @@ import type { ReceiptLineInput } from "@/lib/backend/runtime-matcher";
 const MAX_OCR_LINES = 80;
 const SUMMARY_OR_PAYMENT_HINTS =
   /(?:סה["'״׳]?כ|לתשלום|מע["'״׳]?מ|אשראי|מזומן|עודף|כרטיס|חשבונית|קבלה|טלפון|ת\.פ|ח\.פ)/u;
+const NON_PRODUCT_SERVICE_LINE_HINTS = /(?:דמי\s*משלוח|משלוח\s*[-–—]|משלוח\s*$)/u;
 const ITEM_CODE_PATTERN = /\b\d{7,14}\b/gu;
 const PRICE_PATTERN = /(?<!\d)(\d{1,4}[.,]\d{2})(?!\d)/gu;
 const UNIT_PRICE_MULTIPLIER_PATTERN = /^\s*(?:x|X|×)\s*\d+(?:\b|$)/u;
@@ -33,7 +34,7 @@ export function parseHebrewReceiptTextToLines(text: string): ReceiptLineInput[] 
 }
 
 function parseReceiptRow(row: string, index: number): ReceiptLineInput | null {
-  if (SUMMARY_OR_PAYMENT_HINTS.test(row)) return null;
+  if (SUMMARY_OR_PAYMENT_HINTS.test(row) || NON_PRODUCT_SERVICE_LINE_HINTS.test(row)) return null;
 
   const itemCodes = [...row.matchAll(ITEM_CODE_PATTERN)].map((match) => match[0]);
   if (itemCodes.length === 0) return null;

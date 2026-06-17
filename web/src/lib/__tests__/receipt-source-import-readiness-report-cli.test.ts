@@ -146,6 +146,87 @@ describe("receipt source import readiness report CLI", () => {
       },
     });
   });
+
+  it("blocks benchmark-labeled non-product rows before source import review", () => {
+    const tempRoot = createTempRoot();
+    const sourceCrossReferencePath = writeJson(tempRoot, "source-cross-reference.json", {
+      candidates: [
+        {
+          code: "7290000000091",
+          code_shape: "global_ean13_shape",
+          receipt_rows: [
+            {
+              receipt_id: "ignored_local_receipt_023",
+              row_id: "parsed_row_03",
+            },
+          ],
+          selected_store_matches: [
+            { chain_key: "shufersal", found: true, item_name: "פלפל אדום", price: 12.9 },
+            { chain_key: "rami_levy", found: false },
+          ],
+          decision: {
+            status: "rejected_or_blocked",
+            reason: "selected_store_source_rows_found_1_of_2",
+          },
+        },
+      ],
+    });
+    const fixturePath = writeJson(tempRoot, "fixture.json", {
+      canonical_products: [],
+      source_product_rows: [],
+      barcode_alias_candidates: [],
+    });
+    const groundTruthPath = writeJson(tempRoot, "ground-truth.json", {
+      receipts: [
+        {
+          receipt_id: "ocr-benchmark-0010",
+          product_lines: [
+            {
+              line_id: "L03",
+              visible_source_code: "7290000000091",
+              is_product_line: false,
+              notes:
+                "Agent-reviewed label candidate from sanitized OCR overlap row parsed_row_03 / ignored_local_receipt_023.",
+            },
+          ],
+        },
+      ],
+    });
+
+    const report = JSON.parse(
+      execFileSync(
+        "node",
+        [
+          scriptPath,
+          "--source-cross-reference",
+          sourceCrossReferencePath,
+          "--fixture",
+          fixturePath,
+          "--ground-truth",
+          groundTruthPath,
+        ],
+        { cwd: process.cwd(), encoding: "utf8" },
+      ),
+    );
+
+    expect(report).toMatchObject({
+      status: "blocked_no_new_safe_import_candidates",
+      new_import_candidate_count: 0,
+      readiness_counts: {
+        blocked_non_product_or_shipping: 1,
+      },
+      candidates: [
+        {
+          code: "7290000000091",
+          decision_status: "rejected_or_blocked",
+          readiness_bucket: "blocked_non_product_or_shipping",
+          reason: "benchmark labels mark all linked receipt rows as non-product or shipping",
+          non_product_receipt_row_count: 1,
+          product_receipt_row_count: 0,
+        },
+      ],
+    });
+  });
 });
 
 function createTempRoot() {

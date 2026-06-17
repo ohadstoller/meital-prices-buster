@@ -17,6 +17,7 @@ Machine-readable inputs and outputs:
 - total parsed rows recorded as benchmark lines: `37`
 - product lines labeled for metrics: `36`
 - non-product line recorded: `1`
+- receipts with expected-total labels: `3`
 - placeholder product names remaining: `0`
 - parser-feed requests: `0`
 - OCR benchmark accepted: `false`
@@ -34,5 +35,5 @@ Machine-readable inputs and outputs:
 
 - Compute provider metrics against these labels.
 - Validate parser row-pairing with `0` false positives for any feedable rows.
-- Add receipt-total labels before total-detection acceptance can clear.
+- Add receipt-total detection and compare it against the 3 labeled totals before total-detection acceptance can clear.
 - Run strict OCR acceptance review before OCR output can feed product matching.

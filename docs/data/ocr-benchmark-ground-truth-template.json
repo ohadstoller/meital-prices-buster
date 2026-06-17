@@ -28,7 +28,7 @@
       "redaction_status": "redacted",
       "quality_status": "usable",
       "purchase_date": null,
-      "expected_total": null,
+      "expected_total": 47.7,
       "product_lines": [
         {
           "line_id": "L01",
@@ -64,7 +64,7 @@
       "redaction_status": "redacted",
       "quality_status": "usable",
       "purchase_date": null,
-      "expected_total": null,
+      "expected_total": 47.7,
       "product_lines": [
         {
           "line_id": "L01",
@@ -90,7 +90,7 @@
       "redaction_status": "redacted",
       "quality_status": "usable",
       "purchase_date": null,
-      "expected_total": null,
+      "expected_total": 327,
       "product_lines": [
         {
           "line_id": "L01",

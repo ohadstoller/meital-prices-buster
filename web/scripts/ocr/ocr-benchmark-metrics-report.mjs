@@ -231,6 +231,12 @@ function buildReport({
   const status = allThresholdsPass
     ? "blocked_metrics_pass_strict_acceptance_required"
     : "blocked_metrics_computed_acceptance_failed";
+  const receiptTotalBlocker =
+    expectedTotals.length === 0
+      ? "receipt_total_labels_missing"
+      : thresholdResults.receipt_total_detection
+        ? null
+        : "receipt_total_detection_failed";
 
   return {
     artifact: "ocr_benchmark_metrics_report",
@@ -287,7 +293,7 @@ function buildReport({
       thresholdResults.parser_row_pairing_false_positives
         ? null
         : "parser_row_pairing_false_positives_present",
-      thresholdResults.receipt_total_detection ? null : "receipt_total_labels_or_detection_missing",
+      receiptTotalBlocker,
       "strict_ocr_acceptance_slice_required_before_runtime_feed",
       "benchmark_acceptance_may_feed_matching_remains_false",
     ].filter(Boolean),

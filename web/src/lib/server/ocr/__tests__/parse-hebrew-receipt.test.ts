@@ -57,4 +57,19 @@ describe("parseHebrewReceiptTextToLines", () => {
       }),
     ]);
   });
+
+  it("ignores shipping fee rows even when they include source-like codes and prices", () => {
+    const lines = parseHebrewReceiptTextToLines(`
+      דמי משלוח - אחר א 7290000000091 29.90
+      דגני בוקר קוקו פבלס 311 גרם 884912129512 21.60
+    `);
+
+    expect(lines).toEqual([
+      expect.objectContaining({
+        itemCode: "884912129512",
+        lineTotal: 21.6,
+        rawName: "דגני בוקר קוקו פבלס 311 גרם",
+      }),
+    ]);
+  });
 });

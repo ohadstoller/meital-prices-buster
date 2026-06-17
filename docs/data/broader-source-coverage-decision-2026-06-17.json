@@ -2,7 +2,7 @@
   "artifact": "broader_source_coverage_decision_report",
   "artifact_version": "1.0",
   "status": "blocked_selected_store_price_proof_required_for_broader_candidates",
-  "generated_at": "2026-06-17T15:48:54.408Z",
+  "generated_at": "2026-06-17T16:44:47.312Z",
   "input_refs": {
     "broader_source_evidence_ref": "docs/data/broader-source-evidence-inspection-2026-06-17.json",
     "source_import_readiness_ref": "docs/data/receipt-source-import-readiness-2026-06-17.json",
@@ -15,7 +15,8 @@
     "readiness_counts": {
       "blocked_non_global_or_private_code": 19,
       "blocked_not_found_in_selected_official_sources": 7,
-      "blocked_one_chain_only": 4,
+      "blocked_non_product_or_shipping": 1,
+      "blocked_one_chain_only": 3,
       "already_seeded_keep_existing": 2
     },
     "no_new_safe_candidates_for_locked_stores": true

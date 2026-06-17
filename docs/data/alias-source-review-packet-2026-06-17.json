@@ -2,7 +2,7 @@
   "artifact": "alias_source_review_packet_report",
   "artifact_version": "1.0",
   "status": "blocked_review_packet_ready_no_activation",
-  "generated_at": "2026-06-17T16:17:51.859Z",
+  "generated_at": "2026-06-17T16:44:47.812Z",
   "input_refs": {
     "alias_candidates_ref": "docs/data/offline-alias-candidates-2026-06-17.json",
     "broader_evidence_ref": "docs/data/broader-source-evidence-inspection-2026-06-17.json",
@@ -1056,7 +1056,7 @@
         "broader_source_quantity_or_unit_mismatch"
       ],
       "proof_store_decision_status": null,
-      "selected_store_readiness_bucket": "blocked_one_chain_only",
+      "selected_store_readiness_bucket": "blocked_non_product_or_shipping",
       "alias_review_candidates": [],
       "recommended_action": "ignore_non_product_line",
       "permissions": {

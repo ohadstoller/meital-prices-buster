@@ -21,10 +21,10 @@ It is read-only. It does not connect Railway GitHub sources, import source rows,
 - Railway GitHub source connection: blocked, `source.repo = null`; the latest dashboard retry reached Service Settings, showed the target private repo, and confirmed the Railway GitHub App is installed for all repos, but selecting the repo re-entered the GitHub App install/config flow instead of binding the service source. Railway CLI auth is still expired and no API token is available for `serviceConnect`.
 - Source candidates inspected: 32.
 - Already-seeded two-chain proof packets: 2.
-- One-chain official-source packets: 4.
+- One-chain official-source packets: 3.
 - New strict import candidate packets: 0.
-- OCR benchmark labeling slots: 10 usable redacted receipt candidates, 10 candidates with product-line labels, 36 labeled product lines.
-- OCR benchmark receipts still needed: 0 usable redacted receipts; provider metrics, parser false-positive checks, and receipt-total labels are still needed.
+- OCR benchmark labeling slots: 10 usable redacted receipt candidates, 10 candidates with product-line labels, 36 labeled product lines, 3 receipts with expected totals.
+- OCR benchmark receipts still needed: 0 usable redacted receipts; provider metrics, OCR coverage rerun after the parser false-positive guard, and receipt-total detection are still needed.
 - Alias review-only candidates: 1.
 - Strict import review candidates now: 0.
 - Controlled import runnable now: false.
@@ -34,8 +34,8 @@ It is read-only. It does not connect Railway GitHub sources, import source rows,
 
 - Railway auto-deploy needs a successful dashboard source binding after the GitHub App install/config loop, refreshed Railway CLI auth for read-back/manual deploys, or a Railway API token for `serviceConnect`.
 - Locked selected stores have 0 new strict import candidates.
-- One-chain source packets are explicitly kept blocked until missing-chain evidence exists or a broader official source/store policy is approved.
-- OCR benchmark has 10 usable redacted candidates with product-line labels, but no provider metrics, no parser false-positive acceptance, no receipt-total labels, and cannot feed runtime matching.
+- One-chain source packets are explicitly kept blocked until missing-chain evidence exists or a broader official source/store policy is approved; the former shipping/service-fee row is now blocked as non-product before import review.
+- OCR benchmark has 10 usable redacted candidates with product-line labels and 3 expected-total labels, but no provider metrics, no post-parser-guard coverage rerun, no receipt-total detection, and cannot feed runtime matching.
 - Alias candidate is review-only; activation still requires source evidence and zero-false-positive evaluator proof.
 - Promotion queue has 0 promotable queues.
 - Live proof remains blocked until controlled import, OCR benchmark acceptance, alias/evaluator approval, promotable queue evidence, and deployed browser smoke all pass.

@@ -9,7 +9,7 @@ Use broader Shufersal + Rami Levy official/public source inspection as source-ev
 - Locked selected proof stores have `0` new strict import candidates.
 - Current evidence packet has `2` already-seeded two-chain packets and `4` one-chain official-source packets.
 - One-chain packets remain useful for future source review, but are not importable or matchable at runtime.
-- OCR benchmark now has `10` usable redacted receipt candidates with `36` labeled product lines, but no accepted provider metrics, parser false-positive check, or accepted OCR-to-matching gate.
+- OCR benchmark now has `10` usable redacted receipt candidates with `36` labeled product lines and `3` expected-total labels, but no accepted provider metrics, no OCR coverage rerun after the parser false-positive guard, no receipt-total detection, and no accepted OCR-to-matching gate.
 - Bounded broader official-source inspection covered 8 Shufersal `PriceFull` files and 8 Rami Levy `PriceFull` files from `2026-06-17`; it found 1 broader two-chain source-identity-only code (`7290000189192`) and `0` strict import candidates.
 - Alias prep has `1` review-only candidate and no activation/runtime permission.
 

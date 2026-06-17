@@ -16,14 +16,21 @@ const DEFAULT_FIXTURE_PATH = path.join(
   REPO_ROOT,
   "docs/data/mvp-canonical-seed-fixture.json",
 );
+const DEFAULT_GROUND_TRUTH_PATH = path.join(
+  REPO_ROOT,
+  "docs/data/ocr-benchmark-ground-truth-template.json",
+);
 
 function main() {
   const options = parseArgs(process.argv.slice(2));
   const sourceCrossReference = loadJson(options.sourceCrossReferencePath);
   const fixture = loadJson(options.fixturePath);
+  const groundTruth = loadJson(options.groundTruthPath);
   const report = buildReport({
     fixture,
     fixturePath: options.fixturePath,
+    groundTruth,
+    groundTruthPath: options.groundTruthPath,
     sourceCrossReference,
     sourceCrossReferencePath: options.sourceCrossReferencePath,
   });
@@ -34,6 +41,7 @@ function main() {
 function parseArgs(args) {
   const options = {
     fixturePath: DEFAULT_FIXTURE_PATH,
+    groundTruthPath: DEFAULT_GROUND_TRUTH_PATH,
     sourceCrossReferencePath: DEFAULT_SOURCE_CROSS_REFERENCE_PATH,
   };
 
@@ -49,6 +57,12 @@ function parseArgs(args) {
 
     if (arg === "--fixture") {
       options.fixturePath = path.resolve(requireNextArg(args, index, arg));
+      index += 1;
+      continue;
+    }
+
+    if (arg === "--ground-truth") {
+      options.groundTruthPath = path.resolve(requireNextArg(args, index, arg));
       index += 1;
       continue;
     }
@@ -76,10 +90,20 @@ function loadJson(filePath) {
   return JSON.parse(readFileSync(filePath, "utf8"));
 }
 
-function buildReport({ fixture, fixturePath, sourceCrossReference, sourceCrossReferencePath }) {
+function buildReport({
+  fixture,
+  fixturePath,
+  groundTruth,
+  groundTruthPath,
+  sourceCrossReference,
+  sourceCrossReferencePath,
+}) {
   const fixtureSourceCodes = collectFixtureSourceCodes(fixture);
+  const nonProductSourceRefs = collectNonProductSourceRefs(groundTruth);
   const candidates = (sourceCrossReference.candidates ?? [])
-    .map((candidate) => classifyCandidate(candidate, fixtureSourceCodes))
+    .map((candidate) =>
+      classifyCandidate(candidate, fixtureSourceCodes, nonProductSourceRefs),
+    )
     .sort((left, right) => left.code.localeCompare(right.code));
   const readinessCounts = countBy(candidates, (candidate) => candidate.readiness_bucket);
   const newImportCandidates = candidates.filter(
@@ -95,6 +119,7 @@ function buildReport({ fixture, fixturePath, sourceCrossReference, sourceCrossRe
         : "blocked_no_new_safe_import_candidates",
     generated_at: new Date().toISOString(),
     input_refs: {
+      ground_truth_ref: repoRelativeOrSanitized(groundTruthPath),
       source_cross_reference_ref: repoRelativeOrSanitized(sourceCrossReferencePath),
       source_catalog_ref: repoRelativeOrSanitized(fixturePath),
     },
@@ -148,10 +173,38 @@ function collectFixtureSourceCodes(fixture) {
   );
 }
 
-function classifyCandidate(candidate, fixtureSourceCodes) {
+function collectNonProductSourceRefs(groundTruth) {
+  const refs = new Set();
+  for (const receipt of groundTruth.receipts ?? []) {
+    for (const line of receipt.product_lines ?? []) {
+      if (line?.is_product_line === true) continue;
+      const sourceRef = parseSourceRef(line?.notes ?? "");
+      if (sourceRef) refs.add(sourceRef);
+    }
+  }
+  return refs;
+}
+
+function parseSourceRef(notes) {
+  const receiptMatch = String(notes).match(/\bignored_local_receipt_[0-9]{3}\b/u);
+  const rowMatch = String(notes).match(/\bparsed_row_[0-9]{2}\b/u);
+  if (!receiptMatch || !rowMatch) return null;
+  return `${receiptMatch[0]}:${rowMatch[0]}`;
+}
+
+function classifyCandidate(candidate, fixtureSourceCodes, nonProductSourceRefs) {
   const code = candidate.code;
   const decisionStatus = candidate.decision?.status ?? "unknown";
   const decisionReason = candidate.decision?.reason ?? "";
+  const receiptRows = candidate.receipt_rows ?? [];
+  const nonProductReceiptRowCount = receiptRows.filter((row) =>
+    nonProductSourceRefs.has(`${row?.receipt_id ?? ""}:${row?.row_id ?? ""}`),
+  ).length;
+  const productReceiptRowCount = Math.max(0, receiptRows.length - nonProductReceiptRowCount);
+  const nonProductOnly =
+    nonProductReceiptRowCount > 0 &&
+    productReceiptRowCount === 0 &&
+    receiptRows.length > 0;
   const foundStoreCount = (candidate.selected_store_matches ?? []).filter(
     (match) => match?.found === true,
   ).length;
@@ -163,6 +216,9 @@ function classifyCandidate(candidate, fixtureSourceCodes) {
   if (alreadySeeded) {
     readinessBucket = "already_seeded_keep_existing";
     reason = "current fixture already contains this source code";
+  } else if (nonProductOnly) {
+    readinessBucket = "blocked_non_product_or_shipping";
+    reason = "benchmark labels mark all linked receipt rows as non-product or shipping";
   } else if (decisionStatus === "accepted_for_seed_expansion") {
     readinessBucket = "ready_for_strict_seed_import_review";
     reason = "official cross-reference accepted this code, but this report is read-only";
@@ -184,9 +240,11 @@ function classifyCandidate(candidate, fixtureSourceCodes) {
     found_selected_store_rows: foundStoreCount,
     selected_store_rows_required: foundStoresRequired,
     existing_seed_source_code: alreadySeeded,
+    non_product_receipt_row_count: nonProductReceiptRowCount,
+    product_receipt_row_count: productReceiptRowCount,
     readiness_bucket: readinessBucket,
     reason,
-    receipt_row_count: candidate.receipt_rows?.length ?? 0,
+    receipt_row_count: receiptRows.length,
     selected_store_matches: (candidate.selected_store_matches ?? []).map((match) => ({
       chain_key: match.chain_key,
       found: match.found === true,
@@ -225,7 +283,7 @@ function repoRelativeOrSanitized(filePath) {
 }
 
 function printHelp() {
-  console.log(`Usage: pnpm --dir web ocr:source-import-readiness [--source-cross-reference FILE] [--fixture FILE]
+  console.log(`Usage: pnpm --dir web ocr:source-import-readiness [--source-cross-reference FILE] [--fixture FILE] [--ground-truth FILE]
 
 Builds a read-only import readiness report from the receipt/source cross-reference
 artifact and the current seed fixture. It does not write the database, import

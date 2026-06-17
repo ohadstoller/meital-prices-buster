@@ -14,7 +14,7 @@ afterEach(() => {
 });
 
 describe("ocr benchmark metrics report CLI", () => {
-  it("computes metrics and blocks acceptance when parser false positives or totals are missing", () => {
+  it("computes metrics and blocks acceptance when parser false positives or total labels are missing", () => {
     const tempRoot = createTempRoot();
     const groundTruthPath = writeJson(tempRoot, "ground-truth.json", {
       artifact: "ocr_benchmark_ground_truth",
@@ -76,7 +76,7 @@ describe("ocr benchmark metrics report CLI", () => {
       },
     });
     expect(report.blockers).toContain("parser_row_pairing_false_positives_present");
-    expect(report.blockers).toContain("receipt_total_labels_or_detection_missing");
+    expect(report.blockers).toContain("receipt_total_labels_missing");
   });
 
   it("keeps runtime feed disabled when product metrics pass but total detection is unproven", () => {
@@ -132,7 +132,7 @@ describe("ocr benchmark metrics report CLI", () => {
       },
     });
     expect(report.blockers).toContain("strict_ocr_acceptance_slice_required_before_runtime_feed");
-    expect(report.blockers).toContain("receipt_total_labels_or_detection_missing");
+    expect(report.blockers).toContain("receipt_total_detection_failed");
   });
 });
 
