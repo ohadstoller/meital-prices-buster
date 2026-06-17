@@ -140,6 +140,87 @@ describe("POST /api/scan OCR intake", () => {
       storePricesAvailable: true,
     });
   });
+
+  it("matches OCR-extracted UPC-A codes against priced catalog rows without promoting OCR proof", async () => {
+    vi.mocked(isGoogleVisionConfigured).mockReturnValue(true);
+    vi.mocked(isGoogleVisionOcrExecutionAllowed).mockReturnValue(true);
+    vi.mocked(loadManualSeedDemoCatalog).mockResolvedValue([
+      {
+        ...catalogRows[0],
+        sourceProductId: "sp_cocoa_shufersal",
+        sourceItemCode: "884912129512",
+        sourceItemName: "קוקו פבס דגני בוקר",
+        normalizedSourceName: "קוקו פבס דגני בוקר",
+        barcodeKind: "global_upca",
+        canonicalProductId: "cp_cocoa_pebbles_cereal_311g",
+        canonicalName: "דגני בוקר קוקו פבס 311 גרם",
+        normalizedCanonicalName: "דגני בוקר קוקו פבס 311 גרם",
+        chainCode: "7290027600007",
+        chainName: "shufersal",
+        chainHebrewName: "שופרסל",
+        storeName: "שופרסל אבן גבירול",
+        price: 26.9,
+        priceUpdateDate: "2026-06-13",
+      },
+      {
+        ...catalogRows[0],
+        sourceProductId: "sp_cocoa_rami_levy",
+        sourceItemCode: "884912129512",
+        sourceItemName: "קוקו פבס דגני בוקר",
+        normalizedSourceName: "קוקו פבס דגני בוקר",
+        barcodeKind: "global_upca",
+        canonicalProductId: "cp_cocoa_pebbles_cereal_311g",
+        canonicalName: "דגני בוקר קוקו פבס 311 גרם",
+        normalizedCanonicalName: "דגני בוקר קוקו פבס 311 גרם",
+        chainCode: "7290058140886",
+        chainName: "rami_levy",
+        chainHebrewName: "רמי לוי",
+        storeName: "רמי לוי רמת החייל",
+        price: 21.9,
+        priceUpdateDate: "2026-06-13",
+      },
+    ]);
+    vi.mocked(extractTextWithGoogleVision).mockResolvedValue({
+      provider: "google_vision",
+      text: "קוקו פבס דגני בוקר 884912129512 26.90",
+    });
+
+    const response = await POST(buildImageRequest());
+    const body = (await response.json()) as ScanResponse;
+
+    expect(response.status).toBe(200);
+    expect(body.products).toHaveLength(1);
+    expect(body.products[0]).toMatchObject({
+      barcode: "884912129512",
+      matchType: "barcode",
+      pricePaid: 26.9,
+      priceFair: 21.9,
+      diff: 5,
+      cheapestChain: "רמי לוי",
+      cheapestStore: "רמי לוי רמת החייל",
+    });
+    expect(body.intake).toMatchObject({
+      mode: "google_vision_ocr_code_price_lines",
+      ocrAttempted: true,
+      evidenceStatus: "ocr_output_test_only_not_benchmark_accepted",
+    });
+    expect(body.intake?.blockers).toEqual(
+      expect.arrayContaining([
+        "ocr_benchmark_not_passed",
+        "ocr_parser_acceptance_not_passed",
+        "ocr_output_exact_code_price_lines_only",
+        "live_price_comparison_first_subset_only_no_live_proof",
+      ]),
+    );
+    expect(body.capabilityFlags).toMatchObject({
+      activeAliasMatchingEnabled: false,
+      fuzzyMatchingEnabled: false,
+      ocrProviderConfigured: true,
+      ocrProviderExecutionAllowed: true,
+      storePricesAvailable: true,
+      livePriceComparisonReady: true,
+    });
+  });
 });
 
 function buildImageRequest() {
