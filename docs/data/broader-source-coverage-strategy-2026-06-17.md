@@ -15,6 +15,7 @@ Inputs:
 - [`ocr-parser-benchmark-report-2026-06-17.json`](./ocr-parser-benchmark-report-2026-06-17.json)
 - [`receipt-source-import-readiness-2026-06-17.json`](./receipt-source-import-readiness-2026-06-17.json)
 - [`offline-alias-candidates-2026-06-17.json`](./offline-alias-candidates-2026-06-17.json)
+- [`broader-source-evidence-inspection-2026-06-17.json`](./broader-source-evidence-inspection-2026-06-17.json)
 
 Observed state:
 
@@ -25,6 +26,7 @@ Observed state:
 - Active aliases remain `0`.
 - Runtime fuzzy matching remains disabled.
 - OCR provider/parser benchmark gates remain blocked.
+- Bounded broader official-source inspection covered 8 Shufersal `PriceFull` files and 8 Rami Levy `PriceFull` files from `2026-06-17`, found 1 broader two-chain source-identity-only code (`7290000189192`), and found `0` strict import candidates because selected proof-store price/source evidence is still missing or blocked.
 
 ## Strategy Options
 
@@ -99,6 +101,8 @@ Run a strict source-coverage expansion planning/implementation slice:
 5. Enable live comparison only after selected proof-store prices exist and evaluator still proves `0` false positives.
 
 The current locked policy decision is captured in [`broader-source-store-policy-decision-2026-06-17.md`](./broader-source-store-policy-decision-2026-06-17.md): broader rows are source-evidence-only, one-chain packets stay blocked, and controlled import remains non-runnable until both-chain source evidence plus selected-store price proof exists.
+
+The first bounded broader inspection is captured in [`broader-source-evidence-inspection-2026-06-17.md`](./broader-source-evidence-inspection-2026-06-17.md). It did not produce importable rows, so controlled import/evaluator/live-smoke promotion was skipped.
 
 ## Capability Flags
 

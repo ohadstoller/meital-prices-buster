@@ -9,7 +9,8 @@ Use broader Shufersal + Rami Levy official/public source inspection as source-ev
 - Locked selected proof stores have `0` new strict import candidates.
 - Current evidence packet has `2` already-seeded two-chain packets and `4` one-chain official-source packets.
 - One-chain packets remain useful for future source review, but are not importable or matchable at runtime.
-- OCR benchmark now has `10` usable redacted receipt candidates, but `0` human-labeled product lines and no accepted provider metrics.
+- OCR benchmark now has `10` usable redacted receipt candidates with `36` labeled product lines, but no accepted provider metrics, parser false-positive check, or accepted OCR-to-matching gate.
+- Bounded broader official-source inspection covered 8 Shufersal `PriceFull` files and 8 Rami Levy `PriceFull` files from `2026-06-17`; it found 1 broader two-chain source-identity-only code (`7290000189192`) and `0` strict import candidates.
 - Alias prep has `1` review-only candidate and no activation/runtime permission.
 
 ## Policy
@@ -33,6 +34,11 @@ Use broader Shufersal + Rami Levy official/public source inspection as source-ev
 ## Next Work
 
 1. Complete Railway source connection auth outside the current blocked browser/CLI state.
-2. Human-label the 10 redacted OCR benchmark candidates.
-3. Inspect broader official two-chain source evidence, source-evidence-only.
+2. Run OCR provider/parser metrics against the 10 labeled redacted benchmark candidates and fill remaining receipt-total acceptance labels.
+3. Continue broader official two-chain source evidence inspection as source-evidence-only if we decide to widen the sample or proof-store scope.
 4. Build strict import candidates only if both-chain source evidence and selected-store price proof exist.
+
+## Latest Evidence
+
+- [`broader-source-evidence-inspection-2026-06-17.md`](./broader-source-evidence-inspection-2026-06-17.md)
+- [`broader-source-evidence-inspection-2026-06-17.json`](./broader-source-evidence-inspection-2026-06-17.json)

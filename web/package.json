@@ -21,6 +21,7 @@
     "ocr:parser-benchmark-report": "node scripts/ocr/ocr-parser-benchmark-report.mjs",
     "ocr:benchmark-ground-truth-report": "node scripts/ocr/ocr-benchmark-ground-truth-report.mjs",
     "ocr:source-import-readiness": "node scripts/ocr/receipt-source-import-readiness-report.mjs",
+    "ocr:broader-source-evidence": "node scripts/ocr/broader-source-evidence-inspection-report.mjs",
     "ocr:broader-source-coverage-decision": "node scripts/ocr/broader-source-coverage-decision-report.mjs",
     "backend:receipt-input-contract-report": "tsx scripts/backend-readiness/receipt-input-contract-report.ts",
     "backend:static-mvp-readiness-report": "tsx scripts/backend-readiness/static-mvp-readiness-report.ts",

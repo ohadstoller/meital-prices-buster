@@ -1,9 +1,10 @@
 {
   "artifact": "broader_source_coverage_decision_report",
   "artifact_version": "1.0",
-  "status": "blocked_broader_official_source_evidence_required",
-  "generated_at": "2026-06-17T14:38:54.502Z",
+  "status": "blocked_selected_store_price_proof_required_for_broader_candidates",
+  "generated_at": "2026-06-17T15:48:54.408Z",
   "input_refs": {
+    "broader_source_evidence_ref": "docs/data/broader-source-evidence-inspection-2026-06-17.json",
     "source_import_readiness_ref": "docs/data/receipt-source-import-readiness-2026-06-17.json",
     "strategy_ref": "docs/data/broader-source-coverage-strategy-2026-06-17.md"
   },
@@ -18,6 +19,25 @@
       "already_seeded_keep_existing": 2
     },
     "no_new_safe_candidates_for_locked_stores": true
+  },
+  "broader_source_evidence_snapshot": {
+    "status": "blocked_no_strict_import_candidates",
+    "strict_import_candidate_count": 0,
+    "strict_import_candidate_codes": [],
+    "source_identity_candidate_only_count": 1,
+    "source_identity_candidate_only_codes": [
+      "7290000189192"
+    ],
+    "decision_counts": {
+      "blocked_private_or_non_global_code": 19,
+      "blocked_not_found_in_broader_sample": 4,
+      "blocked_non_product_or_shipping": 1,
+      "source_identity_candidate_only_missing_selected_store_price_proof": 1,
+      "blocked_one_chain_only_broader_sample": 5,
+      "already_seeded_keep_existing": 2
+    },
+    "official_source_files_inspected": true,
+    "selected_proof_store_price_proof_required": true
   },
   "decision": {
     "keep_locked_proof_store_boundary_for_live_comparison": true,
@@ -38,10 +58,9 @@
     "liveProofPromoted": false
   },
   "blockers": [
-    "no_new_safe_candidates_for_locked_selected_stores",
-    "broader_official_source_inspection_required",
-    "selected_store_price_evidence_required_after_broader_source_match",
-    "manual_product_or_code_entry_not_allowed"
+    "broader_source_identity_candidates_missing_selected_store_price_proof",
+    "manual_product_or_code_entry_not_allowed",
+    "evaluator_rerun_required_after_any_future_import"
   ],
   "next_actions": [
     "Inspect broader official Shufersal and Rami Levy source/catalog rows as source evidence only.",
