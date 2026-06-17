@@ -1,0 +1,91 @@
+{
+  "artifact": "proof_store_scope_decision",
+  "artifact_version": "1.0",
+  "generated_at": "2026-06-17T00:00:00.000Z",
+  "code": "7290000189192",
+  "decision_status": "blocked_keep_current_proof_store_scope",
+  "decision_summary": "Keep the current Shufersal + Rami Levy selected proof-store scope. Do not import this product yet, do not widen proof stores only for this item, and do not activate aliases from this evidence.",
+  "input_refs": {
+    "selected_store_readiness_ref": "docs/data/receipt-source-import-readiness-2026-06-17.json",
+    "broader_source_evidence_ref": "docs/data/broader-source-evidence-inspection-2026-06-17.json",
+    "receipt_overlap_ref": "docs/data/receipt-overlap-coverage-2026-06-17.json"
+  },
+  "receipt_evidence": {
+    "receipt_id": "ignored_local_receipt_023",
+    "row_id": "parsed_row_04",
+    "visible_name": "סופר מטלית מטליות",
+    "visible_line_total": 15.9,
+    "code_shape": "global_ean13_shape"
+  },
+  "selected_proof_store_evidence": {
+    "readiness_bucket": "blocked_one_chain_only",
+    "decision_reason": "selected_store_source_rows_found_1_of_2",
+    "found_selected_store_rows": 1,
+    "selected_store_rows_required": 2,
+    "rows": [
+      {
+        "chain_key": "shufersal",
+        "store_ref": "store_shufersal_express_ramat_gan_haraa_152",
+        "found": true,
+        "item_name": "ניקול מגבת רב שימושית",
+        "price": 24.9,
+        "price_update_date": "2024-12-22",
+        "source_file": "PriceFull7290027600007-007-179-20260617-030717.gz",
+        "source_row_ref": "PriceFull7290027600007-007-179-20260617-030717.gz#row=568&ItemCode=7290000189192"
+      },
+      {
+        "chain_key": "rami_levy",
+        "store_ref": "store_rami_levy_ramat_hahayal_dvora_127",
+        "found": false,
+        "source_file": "PriceFull7290058140886-055-202606170010.gz",
+        "source_row_ref": null
+      }
+    ]
+  },
+  "broader_source_evidence_summary": {
+    "chains_found": [
+      "shufersal",
+      "rami_levy"
+    ],
+    "found_file_count": 13,
+    "source_warnings": [
+      "broader_source_names_differ",
+      "broader_source_quantity_or_unit_mismatch"
+    ],
+    "shufersal_observed_identity": {
+      "item_name": "ניקול מגבת רב שימושית",
+      "manufacturer_name": "קימברלי קלארק",
+      "price": 24.9,
+      "quantity": 18,
+      "quantity_unit": "מטרים"
+    },
+    "rami_levy_observed_identity": {
+      "item_name": "סופר מטלית מטליות ני",
+      "manufacturer_name": "ניקול",
+      "price": 15.9,
+      "quantity": 63,
+      "quantity_unit": "יחידות"
+    }
+  },
+  "reasons": [
+    "Current MVP proof requires selected Shufersal + Rami Levy proof-store source rows before live comparison.",
+    "The selected Rami Levy proof store does not contain this source row.",
+    "Broader official rows show cross-chain name/package/unit disagreement, so the row is not safe to canonicalize from code alone in this slice.",
+    "Widening proof stores is a product-scope decision and should not be done opportunistically for one candidate."
+  ],
+  "capability_flags": {
+    "dbWritesAllowed": false,
+    "sourceRowsAcceptedByThisDecision": false,
+    "storePriceImportAllowed": false,
+    "aliasActivationAllowed": false,
+    "fuzzyMatchingAllowed": false,
+    "proofStoreScopeWidened": false,
+    "evaluatorPromotionAllowed": false,
+    "liveComparisonAllowed": false
+  },
+  "next_steps": [
+    "Keep 7290000189192 as a source-review candidate only.",
+    "If the MVP needs this product, plan a strict proof-store-scope change or find selected proof-store evidence for both chains.",
+    "Do not import or match this row in runtime until selected-store and identity ambiguity gates pass."
+  ]
+}
