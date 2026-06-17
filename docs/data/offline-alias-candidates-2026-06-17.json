@@ -1,0 +1,3935 @@
+{
+  "artifact": "offline_alias_candidate_report",
+  "artifact_version": "1.0",
+  "status": "blocked_review_only_offline_alias_candidates",
+  "generated_at": "2026-06-17T09:40:31.652Z",
+  "input_refs": {
+    "coverage_ref": "docs/data/receipt-overlap-coverage-2026-06-17.json",
+    "source_catalog_ref": "docs/data/mvp-canonical-seed-fixture.json"
+  },
+  "input_counts": {
+    "parsed_rows": 41,
+    "parsed_rows_with_names": 41,
+    "canonical_products": 11,
+    "candidate_pairs_scored": 451
+  },
+  "score_band_counts": {
+    "review_candidate": 1,
+    "blocked": 450
+  },
+  "hard_gate_counts": {
+    "token_overlap_too_low": 450,
+    "private_code_without_chain_context": 264,
+    "ambiguous_score_tie": 333,
+    "global_barcode_mismatch": 185,
+    "quantity_value_conflict": 45,
+    "quantity_unit_conflict": 60
+  },
+  "rows_with_review_candidates": 1,
+  "rows_with_strong_review_candidates": 0,
+  "ambiguous_pair_count": 333,
+  "ambiguous_pair_ids_truncated": true,
+  "ambiguous_pair_ids": [
+    "ignored_local_receipt_006:parsed_row_08:3579610->cp_hashachar_spread_500g",
+    "ignored_local_receipt_006:parsed_row_08:3579610->cp_osem_spaghetti_500g",
+    "ignored_local_receipt_004:parsed_row_02:3709565->cp_pesek_zman_wafer_fingers_108g",
+    "ignored_local_receipt_004:parsed_row_02:3709565->cp_tnuva_milk_3pct_1l",
+    "ignored_local_receipt_004:parsed_row_02:3709565->cp_cocoa_pebbles_cereal_311g",
+    "ignored_local_receipt_004:parsed_row_02:3709565->cp_hashachar_spread_500g",
+    "ignored_local_receipt_004:parsed_row_02:3709565->cp_large_eggs_12",
+    "ignored_local_receipt_004:parsed_row_02:3709565->cp_osem_bamba_80g",
+    "ignored_local_receipt_004:parsed_row_02:3709565->cp_osem_spaghetti_500g",
+    "ignored_local_receipt_004:parsed_row_02:3709565->cp_tnuva_butter_200g",
+    "ignored_local_receipt_005:parsed_row_01:2118195->cp_cocoa_pebbles_cereal_311g",
+    "ignored_local_receipt_005:parsed_row_01:2118195->cp_hashachar_spread_500g",
+    "ignored_local_receipt_005:parsed_row_01:2118195->cp_large_eggs_12",
+    "ignored_local_receipt_005:parsed_row_01:2118195->cp_osem_bamba_80g",
+    "ignored_local_receipt_005:parsed_row_01:2118195->cp_osem_spaghetti_500g",
+    "ignored_local_receipt_005:parsed_row_01:2118195->cp_pesek_zman_wafer_fingers_108g",
+    "ignored_local_receipt_005:parsed_row_01:2118195->cp_tnuva_butter_200g",
+    "ignored_local_receipt_006:parsed_row_02:3579979->cp_cocoa_pebbles_cereal_311g",
+    "ignored_local_receipt_006:parsed_row_02:3579979->cp_hashachar_spread_500g",
+    "ignored_local_receipt_006:parsed_row_02:3579979->cp_large_eggs_12",
+    "ignored_local_receipt_006:parsed_row_02:3579979->cp_osem_bamba_80g",
+    "ignored_local_receipt_006:parsed_row_02:3579979->cp_osem_spaghetti_500g",
+    "ignored_local_receipt_006:parsed_row_02:3579979->cp_pesek_zman_wafer_fingers_108g",
+    "ignored_local_receipt_006:parsed_row_02:3579979->cp_tnuva_butter_200g",
+    "ignored_local_receipt_006:parsed_row_04:3624441->cp_cocoa_pebbles_cereal_311g"
+  ],
+  "row_candidates": [
+    {
+      "row_key": "ignored_local_receipt_001:parsed_row_01:3833648",
+      "receipt_id": "ignored_local_receipt_001",
+      "row_id": "parsed_row_01",
+      "code": "3833648",
+      "code_shape": "other_numeric_shape",
+      "parsed_name": "מבצע: שעועית לבנה 1 ק\"ג",
+      "line_total": 18.9,
+      "top_candidates": [
+        {
+          "pair_id": "ignored_local_receipt_001:parsed_row_01:3833648->cp_tnuva_milk_3pct_1l",
+          "canonical_key": "cp_tnuva_milk_3pct_1l",
+          "canonical_name": "חלב תנובה 3% 1 ליטר",
+          "score": 0.1437,
+          "score_band": "blocked",
+          "hard_gates": [
+            "token_overlap_too_low",
+            "quantity_unit_conflict",
+            "private_code_without_chain_context",
+            "ambiguous_score_tie"
+          ],
+          "blockers": [
+            "offline_scoring_only_not_runtime_match",
+            "not_auto_accept_allowed",
+            "alias_activation_not_allowed",
+            "gold_set_promotion_not_allowed",
+            "missing_brand_evidence",
+            "missing_category_evidence",
+            "token_overlap_too_low",
+            "quantity_unit_conflict",
+            "private_code_without_chain_context",
+            "ambiguous_score_tie"
+          ],
+          "may_auto_accept": false,
+          "may_activate_alias": false,
+          "may_match_runtime": false,
+          "may_promote_gold_set": false
+        },
+        {
+          "pair_id": "ignored_local_receipt_001:parsed_row_01:3833648->cp_tnuva_white_cheese_5pct_250g",
+          "canonical_key": "cp_tnuva_white_cheese_5pct_250g",
+          "canonical_name": "גבינה לבנה תנובה 5% 250 גרם",
+          "score": 0.1415,
+          "score_band": "blocked",
+          "hard_gates": [
+            "token_overlap_too_low",
+            "quantity_unit_conflict",
+            "private_code_without_chain_context",
+            "ambiguous_score_tie"
+          ],
+          "blockers": [
+            "offline_scoring_only_not_runtime_match",
+            "not_auto_accept_allowed",
+            "alias_activation_not_allowed",
+            "gold_set_promotion_not_allowed",
+            "missing_brand_evidence",
+            "missing_category_evidence",
+            "token_overlap_too_low",
+            "quantity_unit_conflict",
+            "private_code_without_chain_context",
+            "ambiguous_score_tie"
+          ],
+          "may_auto_accept": false,
+          "may_activate_alias": false,
+          "may_match_runtime": false,
+          "may_promote_gold_set": false
+        },
+        {
+          "pair_id": "ignored_local_receipt_001:parsed_row_01:3833648->cp_cocoa_pebbles_cereal_311g",
+          "canonical_key": "cp_cocoa_pebbles_cereal_311g",
+          "canonical_name": "דגני בוקר קוקו פבלס 311 גרם",
+          "score": 0.1195,
+          "score_band": "blocked",
+          "hard_gates": [
+            "token_overlap_too_low",
+            "quantity_unit_conflict",
+            "private_code_without_chain_context",
+            "ambiguous_score_tie"
+          ],
+          "blockers": [
+            "offline_scoring_only_not_runtime_match",
+            "not_auto_accept_allowed",
+            "alias_activation_not_allowed",
+            "gold_set_promotion_not_allowed",
+            "missing_brand_evidence",
+            "missing_category_evidence",
+            "token_overlap_too_low",
+            "quantity_unit_conflict",
+            "private_code_without_chain_context",
+            "ambiguous_score_tie"
+          ],
+          "may_auto_accept": false,
+          "may_activate_alias": false,
+          "may_match_runtime": false,
+          "may_promote_gold_set": false
+        }
+      ]
+    },
+    {
+      "row_key": "ignored_local_receipt_001:parsed_row_02:3834365",
+      "receipt_id": "ignored_local_receipt_001",
+      "row_id": "parsed_row_02",
+      "code": "3834365",
+      "code_shape": "other_numeric_shape",
+      "parsed_name": "מבצע: פקדון תירוש סגל 1 ליטר",
+      "line_total": 12.6,
+      "top_candidates": [
+        {
+          "pair_id": "ignored_local_receipt_001:parsed_row_02:3834365->cp_tnuva_milk_3pct_1l",
+          "canonical_key": "cp_tnuva_milk_3pct_1l",
+          "canonical_name": "חלב תנובה 3% 1 ליטר",
+          "score": 0.3459,
+          "score_band": "blocked",
+          "hard_gates": [
+            "token_overlap_too_low",
+            "private_code_without_chain_context"
+          ],
+          "blockers": [
+            "offline_scoring_only_not_runtime_match",
+            "not_auto_accept_allowed",
+            "alias_activation_not_allowed",
+            "gold_set_promotion_not_allowed",
+            "missing_brand_evidence",
+            "missing_category_evidence",
+            "token_overlap_too_low",
+            "private_code_without_chain_context"
+          ],
+          "may_auto_accept": false,
+          "may_activate_alias": false,
+          "may_match_runtime": false,
+          "may_promote_gold_set": false
+        },
+        {
+          "pair_id": "ignored_local_receipt_001:parsed_row_02:3834365->cp_cocoa_pebbles_cereal_311g",
+          "canonical_key": "cp_cocoa_pebbles_cereal_311g",
+          "canonical_name": "דגני בוקר קוקו פבלס 311 גרם",
+          "score": 0.1195,
+          "score_band": "blocked",
+          "hard_gates": [
+            "token_overlap_too_low",
+            "quantity_unit_conflict",
+            "private_code_without_chain_context"
+          ],
+          "blockers": [
+            "offline_scoring_only_not_runtime_match",
+            "not_auto_accept_allowed",
+            "alias_activation_not_allowed",
+            "gold_set_promotion_not_allowed",
+            "missing_brand_evidence",
+            "missing_category_evidence",
+            "token_overlap_too_low",
+            "quantity_unit_conflict",
+            "private_code_without_chain_context"
+          ],
+          "may_auto_accept": false,
+          "may_activate_alias": false,
+          "may_match_runtime": false,
+          "may_promote_gold_set": false
+        },
+        {
+          "pair_id": "ignored_local_receipt_001:parsed_row_02:3834365->cp_hashachar_spread_500g",
+          "canonical_key": "cp_hashachar_spread_500g",
+          "canonical_name": "ממרח השחר 500 גרם",
+          "score": 0.1195,
+          "score_band": "blocked",
+          "hard_gates": [
+            "token_overlap_too_low",
+            "quantity_unit_conflict",
+            "private_code_without_chain_context"
+          ],
+          "blockers": [
+            "offline_scoring_only_not_runtime_match",
+            "not_auto_accept_allowed",
+            "alias_activation_not_allowed",
+            "gold_set_promotion_not_allowed",
+            "missing_brand_evidence",
+            "missing_category_evidence",
+            "token_overlap_too_low",
+            "quantity_unit_conflict",
+            "private_code_without_chain_context"
+          ],
+          "may_auto_accept": false,
+          "may_activate_alias": false,
+          "may_match_runtime": false,
+          "may_promote_gold_set": false
+        }
+      ]
+    },
+    {
+      "row_key": "ignored_local_receipt_002:parsed_row_01:3806851",
+      "receipt_id": "ignored_local_receipt_002",
+      "row_id": "parsed_row_01",
+      "code": "3806851",
+      "code_shape": "other_numeric_shape",
+      "parsed_name": "מבצע: חטיפים מתוקים עלית 390 גרם",
+      "line_total": 23.5,
+      "top_candidates": [
+        {
+          "pair_id": "ignored_local_receipt_002:parsed_row_01:3806851->cp_hashachar_spread_500g",
+          "canonical_key": "cp_hashachar_spread_500g",
+          "canonical_name": "ממרח השחר 500 גרם",
+          "score": 0.1667,
+          "score_band": "blocked",
+          "hard_gates": [
+            "token_overlap_too_low",
+            "quantity_value_conflict",
+            "private_code_without_chain_context",
+            "ambiguous_score_tie"
+          ],
+          "blockers": [
+            "offline_scoring_only_not_runtime_match",
+            "not_auto_accept_allowed",
+            "alias_activation_not_allowed",
+            "gold_set_promotion_not_allowed",
+            "missing_brand_evidence",
+            "missing_category_evidence",
+            "token_overlap_too_low",
+            "quantity_value_conflict",
+            "private_code_without_chain_context",
+            "ambiguous_score_tie"
+          ],
+          "may_auto_accept": false,
+          "may_activate_alias": false,
+          "may_match_runtime": false,
+          "may_promote_gold_set": false
+        },
+        {
+          "pair_id": "ignored_local_receipt_002:parsed_row_01:3806851->cp_osem_bamba_80g",
+          "canonical_key": "cp_osem_bamba_80g",
+          "canonical_name": "במבה אסם 80 גרם",
+          "score": 0.1667,
+          "score_band": "blocked",
+          "hard_gates": [
+            "token_overlap_too_low",
+            "quantity_value_conflict",
+            "private_code_without_chain_context",
+            "ambiguous_score_tie"
+          ],
+          "blockers": [
+            "offline_scoring_only_not_runtime_match",
+            "not_auto_accept_allowed",
+            "alias_activation_not_allowed",
+            "gold_set_promotion_not_allowed",
+            "missing_brand_evidence",
+            "missing_category_evidence",
+            "token_overlap_too_low",
+            "quantity_value_conflict",
+            "private_code_without_chain_context",
+            "ambiguous_score_tie"
+          ],
+          "may_auto_accept": false,
+          "may_activate_alias": false,
+          "may_match_runtime": false,
+          "may_promote_gold_set": false
+        },
+        {
+          "pair_id": "ignored_local_receipt_002:parsed_row_01:3806851->cp_osem_spaghetti_500g",
+          "canonical_key": "cp_osem_spaghetti_500g",
+          "canonical_name": "ספגטי אסם 500 גרם",
+          "score": 0.1667,
+          "score_band": "blocked",
+          "hard_gates": [
+            "token_overlap_too_low",
+            "quantity_value_conflict",
+            "private_code_without_chain_context",
+            "ambiguous_score_tie"
+          ],
+          "blockers": [
+            "offline_scoring_only_not_runtime_match",
+            "not_auto_accept_allowed",
+            "alias_activation_not_allowed",
+            "gold_set_promotion_not_allowed",
+            "missing_brand_evidence",
+            "missing_category_evidence",
+            "token_overlap_too_low",
+            "quantity_value_conflict",
+            "private_code_without_chain_context",
+            "ambiguous_score_tie"
+          ],
+          "may_auto_accept": false,
+          "may_activate_alias": false,
+          "may_match_runtime": false,
+          "may_promote_gold_set": false
+        }
+      ]
+    },
+    {
+      "row_key": "ignored_local_receipt_003:parsed_row_01:3834413",
+      "receipt_id": "ignored_local_receipt_003",
+      "row_id": "parsed_row_01",
+      "code": "3834413",
+      "code_shape": "other_numeric_shape",
+      "parsed_name": "מבצע: גל כביסה פרסיל 2.5 ליטר",
+      "line_total": 29.9,
+      "top_candidates": [
+        {
+          "pair_id": "ignored_local_receipt_003:parsed_row_01:3834413->cp_tnuva_milk_3pct_1l",
+          "canonical_key": "cp_tnuva_milk_3pct_1l",
+          "canonical_name": "חלב תנובה 3% 1 ליטר",
+          "score": 0.1415,
+          "score_band": "blocked",
+          "hard_gates": [
+            "token_overlap_too_low",
+            "quantity_value_conflict",
+            "private_code_without_chain_context",
+            "ambiguous_score_tie"
+          ],
+          "blockers": [
+            "offline_scoring_only_not_runtime_match",
+            "not_auto_accept_allowed",
+            "alias_activation_not_allowed",
+            "gold_set_promotion_not_allowed",
+            "missing_brand_evidence",
+            "missing_category_evidence",
+            "token_overlap_too_low",
+            "quantity_value_conflict",
+            "private_code_without_chain_context",
+            "ambiguous_score_tie"
+          ],
+          "may_auto_accept": false,
+          "may_activate_alias": false,
+          "may_match_runtime": false,
+          "may_promote_gold_set": false
+        },
+        {
+          "pair_id": "ignored_local_receipt_003:parsed_row_01:3834413->cp_cocoa_pebbles_cereal_311g",
+          "canonical_key": "cp_cocoa_pebbles_cereal_311g",
+          "canonical_name": "דגני בוקר קוקו פבלס 311 גרם",
+          "score": 0.1195,
+          "score_band": "blocked",
+          "hard_gates": [
+            "token_overlap_too_low",
+            "quantity_unit_conflict",
+            "private_code_without_chain_context",
+            "ambiguous_score_tie"
+          ],
+          "blockers": [
+            "offline_scoring_only_not_runtime_match",
+            "not_auto_accept_allowed",
+            "alias_activation_not_allowed",
+            "gold_set_promotion_not_allowed",
+            "missing_brand_evidence",
+            "missing_category_evidence",
+            "token_overlap_too_low",
+            "quantity_unit_conflict",
+            "private_code_without_chain_context",
+            "ambiguous_score_tie"
+          ],
+          "may_auto_accept": false,
+          "may_activate_alias": false,
+          "may_match_runtime": false,
+          "may_promote_gold_set": false
+        },
+        {
+          "pair_id": "ignored_local_receipt_003:parsed_row_01:3834413->cp_hashachar_spread_500g",
+          "canonical_key": "cp_hashachar_spread_500g",
+          "canonical_name": "ממרח השחר 500 גרם",
+          "score": 0.1195,
+          "score_band": "blocked",
+          "hard_gates": [
+            "token_overlap_too_low",
+            "quantity_unit_conflict",
+            "private_code_without_chain_context",
+            "ambiguous_score_tie"
+          ],
+          "blockers": [
+            "offline_scoring_only_not_runtime_match",
+            "not_auto_accept_allowed",
+            "alias_activation_not_allowed",
+            "gold_set_promotion_not_allowed",
+            "missing_brand_evidence",
+            "missing_category_evidence",
+            "token_overlap_too_low",
+            "quantity_unit_conflict",
+            "private_code_without_chain_context",
+            "ambiguous_score_tie"
+          ],
+          "may_auto_accept": false,
+          "may_activate_alias": false,
+          "may_match_runtime": false,
+          "may_promote_gold_set": false
+        }
+      ]
+    },
+    {
+      "row_key": "ignored_local_receipt_004:parsed_row_01:3695518",
+      "receipt_id": "ignored_local_receipt_004",
+      "row_id": "parsed_row_01",
+      "code": "3695518",
+      "code_shape": "other_numeric_shape",
+      "parsed_name": "מבצע: 13.6012 פתיתים אפויים אסם 400-500",
+      "line_total": 1,
+      "top_candidates": [
+        {
+          "pair_id": "ignored_local_receipt_004:parsed_row_01:3695518->cp_osem_spaghetti_500g",
+          "canonical_key": "cp_osem_spaghetti_500g",
+          "canonical_name": "ספגטי אסם 500 גרם",
+          "score": 0.2699,
+          "score_band": "blocked",
+          "hard_gates": [
+            "token_overlap_too_low",
+            "private_code_without_chain_context"
+          ],
+          "blockers": [
+            "offline_scoring_only_not_runtime_match",
+            "not_auto_accept_allowed",
+            "alias_activation_not_allowed",
+            "gold_set_promotion_not_allowed",
+            "missing_quantity_evidence",
+            "missing_brand_evidence",
+            "missing_category_evidence",
+            "token_overlap_too_low",
+            "private_code_without_chain_context"
+          ],
+          "may_auto_accept": false,
+          "may_activate_alias": false,
+          "may_match_runtime": false,
+          "may_promote_gold_set": false
+        },
+        {
+          "pair_id": "ignored_local_receipt_004:parsed_row_01:3695518->cp_hashachar_spread_500g",
+          "canonical_key": "cp_hashachar_spread_500g",
+          "canonical_name": "ממרח השחר 500 גרם",
+          "score": 0.2205,
+          "score_band": "blocked",
+          "hard_gates": [
+            "token_overlap_too_low",
+            "private_code_without_chain_context"
+          ],
+          "blockers": [
+            "offline_scoring_only_not_runtime_match",
+            "not_auto_accept_allowed",
+            "alias_activation_not_allowed",
+            "gold_set_promotion_not_allowed",
+            "missing_quantity_evidence",
+            "missing_brand_evidence",
+            "missing_category_evidence",
+            "token_overlap_too_low",
+            "private_code_without_chain_context"
+          ],
+          "may_auto_accept": false,
+          "may_activate_alias": false,
+          "may_match_runtime": false,
+          "may_promote_gold_set": false
+        },
+        {
+          "pair_id": "ignored_local_receipt_004:parsed_row_01:3695518->cp_osem_bamba_80g",
+          "canonical_key": "cp_osem_bamba_80g",
+          "canonical_name": "במבה אסם 80 גרם",
+          "score": 0.2205,
+          "score_band": "blocked",
+          "hard_gates": [
+            "token_overlap_too_low",
+            "private_code_without_chain_context"
+          ],
+          "blockers": [
+            "offline_scoring_only_not_runtime_match",
+            "not_auto_accept_allowed",
+            "alias_activation_not_allowed",
+            "gold_set_promotion_not_allowed",
+            "missing_quantity_evidence",
+            "missing_brand_evidence",
+            "missing_category_evidence",
+            "token_overlap_too_low",
+            "private_code_without_chain_context"
+          ],
+          "may_auto_accept": false,
+          "may_activate_alias": false,
+          "may_match_runtime": false,
+          "may_promote_gold_set": false
+        }
+      ]
+    },
+    {
+      "row_key": "ignored_local_receipt_004:parsed_row_02:3709565",
+      "receipt_id": "ignored_local_receipt_004",
+      "row_id": "parsed_row_02",
+      "code": "3709565",
+      "code_shape": "other_numeric_shape",
+      "parsed_name": "מבצע: מוע2ב22 שוקולד חלב אצבעות קינדר 0",
+      "line_total": 1,
+      "top_candidates": [
+        {
+          "pair_id": "ignored_local_receipt_004:parsed_row_02:3709565->cp_pesek_zman_wafer_fingers_108g",
+          "canonical_key": "cp_pesek_zman_wafer_fingers_108g",
+          "canonical_name": "פסק זמן אצבעות וופל קרמל 108 גרם",
+          "score": 0.2052,
+          "score_band": "blocked",
+          "hard_gates": [
+            "token_overlap_too_low",
+            "private_code_without_chain_context",
+            "ambiguous_score_tie"
+          ],
+          "blockers": [
+            "offline_scoring_only_not_runtime_match",
+            "not_auto_accept_allowed",
+            "alias_activation_not_allowed",
+            "gold_set_promotion_not_allowed",
+            "missing_quantity_evidence",
+            "missing_brand_evidence",
+            "missing_category_evidence",
+            "token_overlap_too_low",
+            "private_code_without_chain_context",
+            "ambiguous_score_tie"
+          ],
+          "may_auto_accept": false,
+          "may_activate_alias": false,
+          "may_match_runtime": false,
+          "may_promote_gold_set": false
+        },
+        {
+          "pair_id": "ignored_local_receipt_004:parsed_row_02:3709565->cp_tnuva_milk_3pct_1l",
+          "canonical_key": "cp_tnuva_milk_3pct_1l",
+          "canonical_name": "חלב תנובה 3% 1 ליטר",
+          "score": 0.1957,
+          "score_band": "blocked",
+          "hard_gates": [
+            "token_overlap_too_low",
+            "private_code_without_chain_context",
+            "ambiguous_score_tie"
+          ],
+          "blockers": [
+            "offline_scoring_only_not_runtime_match",
+            "not_auto_accept_allowed",
+            "alias_activation_not_allowed",
+            "gold_set_promotion_not_allowed",
+            "missing_quantity_evidence",
+            "missing_brand_evidence",
+            "missing_category_evidence",
+            "token_overlap_too_low",
+            "private_code_without_chain_context",
+            "ambiguous_score_tie"
+          ],
+          "may_auto_accept": false,
+          "may_activate_alias": false,
+          "may_match_runtime": false,
+          "may_promote_gold_set": false
+        },
+        {
+          "pair_id": "ignored_local_receipt_004:parsed_row_02:3709565->cp_cocoa_pebbles_cereal_311g",
+          "canonical_key": "cp_cocoa_pebbles_cereal_311g",
+          "canonical_name": "דגני בוקר קוקו פבלס 311 גרם",
+          "score": 0.1755,
+          "score_band": "blocked",
+          "hard_gates": [
+            "token_overlap_too_low",
+            "private_code_without_chain_context",
+            "ambiguous_score_tie"
+          ],
+          "blockers": [
+            "offline_scoring_only_not_runtime_match",
+            "not_auto_accept_allowed",
+            "alias_activation_not_allowed",
+            "gold_set_promotion_not_allowed",
+            "missing_quantity_evidence",
+            "missing_brand_evidence",
+            "missing_category_evidence",
+            "token_overlap_too_low",
+            "private_code_without_chain_context",
+            "ambiguous_score_tie"
+          ],
+          "may_auto_accept": false,
+          "may_activate_alias": false,
+          "may_match_runtime": false,
+          "may_promote_gold_set": false
+        }
+      ]
+    },
+    {
+      "row_key": "ignored_local_receipt_005:parsed_row_01:2118195",
+      "receipt_id": "ignored_local_receipt_005",
+      "row_id": "parsed_row_01",
+      "code": "2118195",
+      "code_shape": "other_numeric_shape",
+      "parsed_name": "מבצע: ליפטון ילו לייבל100ש1.5*",
+      "line_total": 11.9,
+      "top_candidates": [
+        {
+          "pair_id": "ignored_local_receipt_005:parsed_row_01:2118195->cp_cocoa_pebbles_cereal_311g",
+          "canonical_key": "cp_cocoa_pebbles_cereal_311g",
+          "canonical_name": "דגני בוקר קוקו פבלס 311 גרם",
+          "score": 0.1755,
+          "score_band": "blocked",
+          "hard_gates": [
+            "token_overlap_too_low",
+            "private_code_without_chain_context",
+            "ambiguous_score_tie"
+          ],
+          "blockers": [
+            "offline_scoring_only_not_runtime_match",
+            "not_auto_accept_allowed",
+            "alias_activation_not_allowed",
+            "gold_set_promotion_not_allowed",
+            "missing_quantity_evidence",
+            "missing_brand_evidence",
+            "missing_category_evidence",
+            "token_overlap_too_low",
+            "private_code_without_chain_context",
+            "ambiguous_score_tie"
+          ],
+          "may_auto_accept": false,
+          "may_activate_alias": false,
+          "may_match_runtime": false,
+          "may_promote_gold_set": false
+        },
+        {
+          "pair_id": "ignored_local_receipt_005:parsed_row_01:2118195->cp_hashachar_spread_500g",
+          "canonical_key": "cp_hashachar_spread_500g",
+          "canonical_name": "ממרח השחר 500 גרם",
+          "score": 0.1755,
+          "score_band": "blocked",
+          "hard_gates": [
+            "token_overlap_too_low",
+            "private_code_without_chain_context",
+            "ambiguous_score_tie"
+          ],
+          "blockers": [
+            "offline_scoring_only_not_runtime_match",
+            "not_auto_accept_allowed",
+            "alias_activation_not_allowed",
+            "gold_set_promotion_not_allowed",
+            "missing_quantity_evidence",
+            "missing_brand_evidence",
+            "missing_category_evidence",
+            "token_overlap_too_low",
+            "private_code_without_chain_context",
+            "ambiguous_score_tie"
+          ],
+          "may_auto_accept": false,
+          "may_activate_alias": false,
+          "may_match_runtime": false,
+          "may_promote_gold_set": false
+        },
+        {
+          "pair_id": "ignored_local_receipt_005:parsed_row_01:2118195->cp_large_eggs_12",
+          "canonical_key": "cp_large_eggs_12",
+          "canonical_name": "ביצים L מארז 12 יחידות",
+          "score": 0.1755,
+          "score_band": "blocked",
+          "hard_gates": [
+            "token_overlap_too_low",
+            "private_code_without_chain_context",
+            "ambiguous_score_tie"
+          ],
+          "blockers": [
+            "offline_scoring_only_not_runtime_match",
+            "not_auto_accept_allowed",
+            "alias_activation_not_allowed",
+            "gold_set_promotion_not_allowed",
+            "missing_quantity_evidence",
+            "missing_brand_evidence",
+            "missing_category_evidence",
+            "token_overlap_too_low",
+            "private_code_without_chain_context",
+            "ambiguous_score_tie"
+          ],
+          "may_auto_accept": false,
+          "may_activate_alias": false,
+          "may_match_runtime": false,
+          "may_promote_gold_set": false
+        }
+      ]
+    },
+    {
+      "row_key": "ignored_local_receipt_005:parsed_row_02:2120839",
+      "receipt_id": "ignored_local_receipt_005",
+      "row_id": "parsed_row_02",
+      "code": "2120839",
+      "code_shape": "other_numeric_shape",
+      "parsed_name": "מבצע: קונפיטורה שקדיה 450 גרם",
+      "line_total": 11.9,
+      "top_candidates": [
+        {
+          "pair_id": "ignored_local_receipt_005:parsed_row_02:2120839->cp_hashachar_spread_500g",
+          "canonical_key": "cp_hashachar_spread_500g",
+          "canonical_name": "ממרח השחר 500 גרם",
+          "score": 0.1695,
+          "score_band": "blocked",
+          "hard_gates": [
+            "token_overlap_too_low",
+            "quantity_value_conflict",
+            "private_code_without_chain_context",
+            "ambiguous_score_tie"
+          ],
+          "blockers": [
+            "offline_scoring_only_not_runtime_match",
+            "not_auto_accept_allowed",
+            "alias_activation_not_allowed",
+            "gold_set_promotion_not_allowed",
+            "missing_brand_evidence",
+            "missing_category_evidence",
+            "token_overlap_too_low",
+            "quantity_value_conflict",
+            "private_code_without_chain_context",
+            "ambiguous_score_tie"
+          ],
+          "may_auto_accept": false,
+          "may_activate_alias": false,
+          "may_match_runtime": false,
+          "may_promote_gold_set": false
+        },
+        {
+          "pair_id": "ignored_local_receipt_005:parsed_row_02:2120839->cp_osem_bamba_80g",
+          "canonical_key": "cp_osem_bamba_80g",
+          "canonical_name": "במבה אסם 80 גרם",
+          "score": 0.1695,
+          "score_band": "blocked",
+          "hard_gates": [
+            "token_overlap_too_low",
+            "quantity_value_conflict",
+            "private_code_without_chain_context",
+            "ambiguous_score_tie"
+          ],
+          "blockers": [
+            "offline_scoring_only_not_runtime_match",
+            "not_auto_accept_allowed",
+            "alias_activation_not_allowed",
+            "gold_set_promotion_not_allowed",
+            "missing_brand_evidence",
+            "missing_category_evidence",
+            "token_overlap_too_low",
+            "quantity_value_conflict",
+            "private_code_without_chain_context",
+            "ambiguous_score_tie"
+          ],
+          "may_auto_accept": false,
+          "may_activate_alias": false,
+          "may_match_runtime": false,
+          "may_promote_gold_set": false
+        },
+        {
+          "pair_id": "ignored_local_receipt_005:parsed_row_02:2120839->cp_osem_spaghetti_500g",
+          "canonical_key": "cp_osem_spaghetti_500g",
+          "canonical_name": "ספגטי אסם 500 גרם",
+          "score": 0.1695,
+          "score_band": "blocked",
+          "hard_gates": [
+            "token_overlap_too_low",
+            "quantity_value_conflict",
+            "private_code_without_chain_context",
+            "ambiguous_score_tie"
+          ],
+          "blockers": [
+            "offline_scoring_only_not_runtime_match",
+            "not_auto_accept_allowed",
+            "alias_activation_not_allowed",
+            "gold_set_promotion_not_allowed",
+            "missing_brand_evidence",
+            "missing_category_evidence",
+            "token_overlap_too_low",
+            "quantity_value_conflict",
+            "private_code_without_chain_context",
+            "ambiguous_score_tie"
+          ],
+          "may_auto_accept": false,
+          "may_activate_alias": false,
+          "may_match_runtime": false,
+          "may_promote_gold_set": false
+        }
+      ]
+    },
+    {
+      "row_key": "ignored_local_receipt_006:parsed_row_01:3624298",
+      "receipt_id": "ignored_local_receipt_006",
+      "row_id": "parsed_row_01",
+      "code": "3624298",
+      "code_shape": "other_numeric_shape",
+      "parsed_name": "מבצע: 2412 שוקולד לינדט אקסלנס 50-100 ג",
+      "line_total": 1,
+      "top_candidates": [
+        {
+          "pair_id": "ignored_local_receipt_006:parsed_row_01:3624298->cp_hashachar_spread_500g",
+          "canonical_key": "cp_hashachar_spread_500g",
+          "canonical_name": "ממרח השחר 500 גרם",
+          "score": 0.1627,
+          "score_band": "blocked",
+          "hard_gates": [
+            "token_overlap_too_low",
+            "quantity_value_conflict",
+            "private_code_without_chain_context",
+            "ambiguous_score_tie"
+          ],
+          "blockers": [
+            "offline_scoring_only_not_runtime_match",
+            "not_auto_accept_allowed",
+            "alias_activation_not_allowed",
+            "gold_set_promotion_not_allowed",
+            "missing_brand_evidence",
+            "missing_category_evidence",
+            "token_overlap_too_low",
+            "quantity_value_conflict",
+            "private_code_without_chain_context",
+            "ambiguous_score_tie"
+          ],
+          "may_auto_accept": false,
+          "may_activate_alias": false,
+          "may_match_runtime": false,
+          "may_promote_gold_set": false
+        },
+        {
+          "pair_id": "ignored_local_receipt_006:parsed_row_01:3624298->cp_osem_bamba_80g",
+          "canonical_key": "cp_osem_bamba_80g",
+          "canonical_name": "במבה אסם 80 גרם",
+          "score": 0.1627,
+          "score_band": "blocked",
+          "hard_gates": [
+            "token_overlap_too_low",
+            "quantity_value_conflict",
+            "private_code_without_chain_context",
+            "ambiguous_score_tie"
+          ],
+          "blockers": [
+            "offline_scoring_only_not_runtime_match",
+            "not_auto_accept_allowed",
+            "alias_activation_not_allowed",
+            "gold_set_promotion_not_allowed",
+            "missing_brand_evidence",
+            "missing_category_evidence",
+            "token_overlap_too_low",
+            "quantity_value_conflict",
+            "private_code_without_chain_context",
+            "ambiguous_score_tie"
+          ],
+          "may_auto_accept": false,
+          "may_activate_alias": false,
+          "may_match_runtime": false,
+          "may_promote_gold_set": false
+        },
+        {
+          "pair_id": "ignored_local_receipt_006:parsed_row_01:3624298->cp_osem_spaghetti_500g",
+          "canonical_key": "cp_osem_spaghetti_500g",
+          "canonical_name": "ספגטי אסם 500 גרם",
+          "score": 0.1627,
+          "score_band": "blocked",
+          "hard_gates": [
+            "token_overlap_too_low",
+            "quantity_value_conflict",
+            "private_code_without_chain_context",
+            "ambiguous_score_tie"
+          ],
+          "blockers": [
+            "offline_scoring_only_not_runtime_match",
+            "not_auto_accept_allowed",
+            "alias_activation_not_allowed",
+            "gold_set_promotion_not_allowed",
+            "missing_brand_evidence",
+            "missing_category_evidence",
+            "token_overlap_too_low",
+            "quantity_value_conflict",
+            "private_code_without_chain_context",
+            "ambiguous_score_tie"
+          ],
+          "may_auto_accept": false,
+          "may_activate_alias": false,
+          "may_match_runtime": false,
+          "may_promote_gold_set": false
+        }
+      ]
+    },
+    {
+      "row_key": "ignored_local_receipt_006:parsed_row_02:3579979",
+      "receipt_id": "ignored_local_receipt_006",
+      "row_id": "parsed_row_02",
+      "code": "3579979",
+      "code_shape": "other_numeric_shape",
+      "parsed_name": "מבצע: קופ. אישי הנחה קמח חיטה לבן +ם",
+      "line_total": 3,
+      "top_candidates": [
+        {
+          "pair_id": "ignored_local_receipt_006:parsed_row_02:3579979->cp_cocoa_pebbles_cereal_311g",
+          "canonical_key": "cp_cocoa_pebbles_cereal_311g",
+          "canonical_name": "דגני בוקר קוקו פבלס 311 גרם",
+          "score": 0.1755,
+          "score_band": "blocked",
+          "hard_gates": [
+            "token_overlap_too_low",
+            "private_code_without_chain_context",
+            "ambiguous_score_tie"
+          ],
+          "blockers": [
+            "offline_scoring_only_not_runtime_match",
+            "not_auto_accept_allowed",
+            "alias_activation_not_allowed",
+            "gold_set_promotion_not_allowed",
+            "missing_quantity_evidence",
+            "missing_brand_evidence",
+            "missing_category_evidence",
+            "token_overlap_too_low",
+            "private_code_without_chain_context",
+            "ambiguous_score_tie"
+          ],
+          "may_auto_accept": false,
+          "may_activate_alias": false,
+          "may_match_runtime": false,
+          "may_promote_gold_set": false
+        },
+        {
+          "pair_id": "ignored_local_receipt_006:parsed_row_02:3579979->cp_hashachar_spread_500g",
+          "canonical_key": "cp_hashachar_spread_500g",
+          "canonical_name": "ממרח השחר 500 גרם",
+          "score": 0.1755,
+          "score_band": "blocked",
+          "hard_gates": [
+            "token_overlap_too_low",
+            "private_code_without_chain_context",
+            "ambiguous_score_tie"
+          ],
+          "blockers": [
+            "offline_scoring_only_not_runtime_match",
+            "not_auto_accept_allowed",
+            "alias_activation_not_allowed",
+            "gold_set_promotion_not_allowed",
+            "missing_quantity_evidence",
+            "missing_brand_evidence",
+            "missing_category_evidence",
+            "token_overlap_too_low",
+            "private_code_without_chain_context",
+            "ambiguous_score_tie"
+          ],
+          "may_auto_accept": false,
+          "may_activate_alias": false,
+          "may_match_runtime": false,
+          "may_promote_gold_set": false
+        },
+        {
+          "pair_id": "ignored_local_receipt_006:parsed_row_02:3579979->cp_large_eggs_12",
+          "canonical_key": "cp_large_eggs_12",
+          "canonical_name": "ביצים L מארז 12 יחידות",
+          "score": 0.1755,
+          "score_band": "blocked",
+          "hard_gates": [
+            "token_overlap_too_low",
+            "private_code_without_chain_context",
+            "ambiguous_score_tie"
+          ],
+          "blockers": [
+            "offline_scoring_only_not_runtime_match",
+            "not_auto_accept_allowed",
+            "alias_activation_not_allowed",
+            "gold_set_promotion_not_allowed",
+            "missing_quantity_evidence",
+            "missing_brand_evidence",
+            "missing_category_evidence",
+            "token_overlap_too_low",
+            "private_code_without_chain_context",
+            "ambiguous_score_tie"
+          ],
+          "may_auto_accept": false,
+          "may_activate_alias": false,
+          "may_match_runtime": false,
+          "may_promote_gold_set": false
+        }
+      ]
+    },
+    {
+      "row_key": "ignored_local_receipt_006:parsed_row_03:3636350",
+      "receipt_id": "ignored_local_receipt_006",
+      "row_id": "parsed_row_03",
+      "code": "3636350",
+      "code_shape": "other_numeric_shape",
+      "parsed_name": "מבצע: קמח חיטה לבן +סיבים 1 קג",
+      "line_total": 6.9,
+      "top_candidates": [
+        {
+          "pair_id": "ignored_local_receipt_006:parsed_row_03:3636350->cp_tnuva_milk_3pct_1l",
+          "canonical_key": "cp_tnuva_milk_3pct_1l",
+          "canonical_name": "חלב תנובה 3% 1 ליטר",
+          "score": 0.1397,
+          "score_band": "blocked",
+          "hard_gates": [
+            "token_overlap_too_low",
+            "quantity_unit_conflict",
+            "private_code_without_chain_context",
+            "ambiguous_score_tie"
+          ],
+          "blockers": [
+            "offline_scoring_only_not_runtime_match",
+            "not_auto_accept_allowed",
+            "alias_activation_not_allowed",
+            "gold_set_promotion_not_allowed",
+            "missing_brand_evidence",
+            "missing_category_evidence",
+            "token_overlap_too_low",
+            "quantity_unit_conflict",
+            "private_code_without_chain_context",
+            "ambiguous_score_tie"
+          ],
+          "may_auto_accept": false,
+          "may_activate_alias": false,
+          "may_match_runtime": false,
+          "may_promote_gold_set": false
+        },
+        {
+          "pair_id": "ignored_local_receipt_006:parsed_row_03:3636350->cp_cocoa_pebbles_cereal_311g",
+          "canonical_key": "cp_cocoa_pebbles_cereal_311g",
+          "canonical_name": "דגני בוקר קוקו פבלס 311 גרם",
+          "score": 0.1195,
+          "score_band": "blocked",
+          "hard_gates": [
+            "token_overlap_too_low",
+            "quantity_unit_conflict",
+            "private_code_without_chain_context",
+            "ambiguous_score_tie"
+          ],
+          "blockers": [
+            "offline_scoring_only_not_runtime_match",
+            "not_auto_accept_allowed",
+            "alias_activation_not_allowed",
+            "gold_set_promotion_not_allowed",
+            "missing_brand_evidence",
+            "missing_category_evidence",
+            "token_overlap_too_low",
+            "quantity_unit_conflict",
+            "private_code_without_chain_context",
+            "ambiguous_score_tie"
+          ],
+          "may_auto_accept": false,
+          "may_activate_alias": false,
+          "may_match_runtime": false,
+          "may_promote_gold_set": false
+        },
+        {
+          "pair_id": "ignored_local_receipt_006:parsed_row_03:3636350->cp_hashachar_spread_500g",
+          "canonical_key": "cp_hashachar_spread_500g",
+          "canonical_name": "ממרח השחר 500 גרם",
+          "score": 0.1195,
+          "score_band": "blocked",
+          "hard_gates": [
+            "token_overlap_too_low",
+            "quantity_unit_conflict",
+            "private_code_without_chain_context",
+            "ambiguous_score_tie"
+          ],
+          "blockers": [
+            "offline_scoring_only_not_runtime_match",
+            "not_auto_accept_allowed",
+            "alias_activation_not_allowed",
+            "gold_set_promotion_not_allowed",
+            "missing_brand_evidence",
+            "missing_category_evidence",
+            "token_overlap_too_low",
+            "quantity_unit_conflict",
+            "private_code_without_chain_context",
+            "ambiguous_score_tie"
+          ],
+          "may_auto_accept": false,
+          "may_activate_alias": false,
+          "may_match_runtime": false,
+          "may_promote_gold_set": false
+        }
+      ]
+    },
+    {
+      "row_key": "ignored_local_receipt_006:parsed_row_04:3624441",
+      "receipt_id": "ignored_local_receipt_006",
+      "row_id": "parsed_row_04",
+      "code": "3624441",
+      "code_shape": "other_numeric_shape",
+      "parsed_name": "מבצע: 1212 עגבניות מרוסק/מחית/חומוס/שוע",
+      "line_total": 1,
+      "top_candidates": [
+        {
+          "pair_id": "ignored_local_receipt_006:parsed_row_04:3624441->cp_cocoa_pebbles_cereal_311g",
+          "canonical_key": "cp_cocoa_pebbles_cereal_311g",
+          "canonical_name": "דגני בוקר קוקו פבלס 311 גרם",
+          "score": 0.1755,
+          "score_band": "blocked",
+          "hard_gates": [
+            "token_overlap_too_low",
+            "private_code_without_chain_context",
+            "ambiguous_score_tie"
+          ],
+          "blockers": [
+            "offline_scoring_only_not_runtime_match",
+            "not_auto_accept_allowed",
+            "alias_activation_not_allowed",
+            "gold_set_promotion_not_allowed",
+            "missing_quantity_evidence",
+            "missing_brand_evidence",
+            "missing_category_evidence",
+            "token_overlap_too_low",
+            "private_code_without_chain_context",
+            "ambiguous_score_tie"
+          ],
+          "may_auto_accept": false,
+          "may_activate_alias": false,
+          "may_match_runtime": false,
+          "may_promote_gold_set": false
+        },
+        {
+          "pair_id": "ignored_local_receipt_006:parsed_row_04:3624441->cp_hashachar_spread_500g",
+          "canonical_key": "cp_hashachar_spread_500g",
+          "canonical_name": "ממרח השחר 500 גרם",
+          "score": 0.1755,
+          "score_band": "blocked",
+          "hard_gates": [
+            "token_overlap_too_low",
+            "private_code_without_chain_context",
+            "ambiguous_score_tie"
+          ],
+          "blockers": [
+            "offline_scoring_only_not_runtime_match",
+            "not_auto_accept_allowed",
+            "alias_activation_not_allowed",
+            "gold_set_promotion_not_allowed",
+            "missing_quantity_evidence",
+            "missing_brand_evidence",
+            "missing_category_evidence",
+            "token_overlap_too_low",
+            "private_code_without_chain_context",
+            "ambiguous_score_tie"
+          ],
+          "may_auto_accept": false,
+          "may_activate_alias": false,
+          "may_match_runtime": false,
+          "may_promote_gold_set": false
+        },
+        {
+          "pair_id": "ignored_local_receipt_006:parsed_row_04:3624441->cp_large_eggs_12",
+          "canonical_key": "cp_large_eggs_12",
+          "canonical_name": "ביצים L מארז 12 יחידות",
+          "score": 0.1755,
+          "score_band": "blocked",
+          "hard_gates": [
+            "token_overlap_too_low",
+            "private_code_without_chain_context",
+            "ambiguous_score_tie"
+          ],
+          "blockers": [
+            "offline_scoring_only_not_runtime_match",
+            "not_auto_accept_allowed",
+            "alias_activation_not_allowed",
+            "gold_set_promotion_not_allowed",
+            "missing_quantity_evidence",
+            "missing_brand_evidence",
+            "missing_category_evidence",
+            "token_overlap_too_low",
+            "private_code_without_chain_context",
+            "ambiguous_score_tie"
+          ],
+          "may_auto_accept": false,
+          "may_activate_alias": false,
+          "may_match_runtime": false,
+          "may_promote_gold_set": false
+        }
+      ]
+    },
+    {
+      "row_key": "ignored_local_receipt_006:parsed_row_05:3624441",
+      "receipt_id": "ignored_local_receipt_006",
+      "row_id": "parsed_row_05",
+      "code": "3624441",
+      "code_shape": "other_numeric_shape",
+      "parsed_name": "מבצע: 1212 עגבניות מרוסק/מחית/חומוס/שוע",
+      "line_total": 1,
+      "top_candidates": [
+        {
+          "pair_id": "ignored_local_receipt_006:parsed_row_05:3624441->cp_cocoa_pebbles_cereal_311g",
+          "canonical_key": "cp_cocoa_pebbles_cereal_311g",
+          "canonical_name": "דגני בוקר קוקו פבלס 311 גרם",
+          "score": 0.1755,
+          "score_band": "blocked",
+          "hard_gates": [
+            "token_overlap_too_low",
+            "private_code_without_chain_context",
+            "ambiguous_score_tie"
+          ],
+          "blockers": [
+            "offline_scoring_only_not_runtime_match",
+            "not_auto_accept_allowed",
+            "alias_activation_not_allowed",
+            "gold_set_promotion_not_allowed",
+            "missing_quantity_evidence",
+            "missing_brand_evidence",
+            "missing_category_evidence",
+            "token_overlap_too_low",
+            "private_code_without_chain_context",
+            "ambiguous_score_tie"
+          ],
+          "may_auto_accept": false,
+          "may_activate_alias": false,
+          "may_match_runtime": false,
+          "may_promote_gold_set": false
+        },
+        {
+          "pair_id": "ignored_local_receipt_006:parsed_row_05:3624441->cp_hashachar_spread_500g",
+          "canonical_key": "cp_hashachar_spread_500g",
+          "canonical_name": "ממרח השחר 500 גרם",
+          "score": 0.1755,
+          "score_band": "blocked",
+          "hard_gates": [
+            "token_overlap_too_low",
+            "private_code_without_chain_context",
+            "ambiguous_score_tie"
+          ],
+          "blockers": [
+            "offline_scoring_only_not_runtime_match",
+            "not_auto_accept_allowed",
+            "alias_activation_not_allowed",
+            "gold_set_promotion_not_allowed",
+            "missing_quantity_evidence",
+            "missing_brand_evidence",
+            "missing_category_evidence",
+            "token_overlap_too_low",
+            "private_code_without_chain_context",
+            "ambiguous_score_tie"
+          ],
+          "may_auto_accept": false,
+          "may_activate_alias": false,
+          "may_match_runtime": false,
+          "may_promote_gold_set": false
+        },
+        {
+          "pair_id": "ignored_local_receipt_006:parsed_row_05:3624441->cp_large_eggs_12",
+          "canonical_key": "cp_large_eggs_12",
+          "canonical_name": "ביצים L מארז 12 יחידות",
+          "score": 0.1755,
+          "score_band": "blocked",
+          "hard_gates": [
+            "token_overlap_too_low",
+            "private_code_without_chain_context",
+            "ambiguous_score_tie"
+          ],
+          "blockers": [
+            "offline_scoring_only_not_runtime_match",
+            "not_auto_accept_allowed",
+            "alias_activation_not_allowed",
+            "gold_set_promotion_not_allowed",
+            "missing_quantity_evidence",
+            "missing_brand_evidence",
+            "missing_category_evidence",
+            "token_overlap_too_low",
+            "private_code_without_chain_context",
+            "ambiguous_score_tie"
+          ],
+          "may_auto_accept": false,
+          "may_activate_alias": false,
+          "may_match_runtime": false,
+          "may_promote_gold_set": false
+        }
+      ]
+    },
+    {
+      "row_key": "ignored_local_receipt_006:parsed_row_06:3603257",
+      "receipt_id": "ignored_local_receipt_006",
+      "row_id": "parsed_row_06",
+      "code": "3603257",
+      "code_shape": "other_numeric_shape",
+      "parsed_name": "מבצע: קופ. אישי 2ב טורטיה זרעי ציה/",
+      "line_total": 11.9,
+      "top_candidates": [
+        {
+          "pair_id": "ignored_local_receipt_006:parsed_row_06:3603257->cp_cocoa_pebbles_cereal_311g",
+          "canonical_key": "cp_cocoa_pebbles_cereal_311g",
+          "canonical_name": "דגני בוקר קוקו פבלס 311 גרם",
+          "score": 0.1755,
+          "score_band": "blocked",
+          "hard_gates": [
+            "token_overlap_too_low",
+            "private_code_without_chain_context",
+            "ambiguous_score_tie"
+          ],
+          "blockers": [
+            "offline_scoring_only_not_runtime_match",
+            "not_auto_accept_allowed",
+            "alias_activation_not_allowed",
+            "gold_set_promotion_not_allowed",
+            "missing_quantity_evidence",
+            "missing_brand_evidence",
+            "missing_category_evidence",
+            "token_overlap_too_low",
+            "private_code_without_chain_context",
+            "ambiguous_score_tie"
+          ],
+          "may_auto_accept": false,
+          "may_activate_alias": false,
+          "may_match_runtime": false,
+          "may_promote_gold_set": false
+        },
+        {
+          "pair_id": "ignored_local_receipt_006:parsed_row_06:3603257->cp_hashachar_spread_500g",
+          "canonical_key": "cp_hashachar_spread_500g",
+          "canonical_name": "ממרח השחר 500 גרם",
+          "score": 0.1755,
+          "score_band": "blocked",
+          "hard_gates": [
+            "token_overlap_too_low",
+            "private_code_without_chain_context",
+            "ambiguous_score_tie"
+          ],
+          "blockers": [
+            "offline_scoring_only_not_runtime_match",
+            "not_auto_accept_allowed",
+            "alias_activation_not_allowed",
+            "gold_set_promotion_not_allowed",
+            "missing_quantity_evidence",
+            "missing_brand_evidence",
+            "missing_category_evidence",
+            "token_overlap_too_low",
+            "private_code_without_chain_context",
+            "ambiguous_score_tie"
+          ],
+          "may_auto_accept": false,
+          "may_activate_alias": false,
+          "may_match_runtime": false,
+          "may_promote_gold_set": false
+        },
+        {
+          "pair_id": "ignored_local_receipt_006:parsed_row_06:3603257->cp_large_eggs_12",
+          "canonical_key": "cp_large_eggs_12",
+          "canonical_name": "ביצים L מארז 12 יחידות",
+          "score": 0.1755,
+          "score_band": "blocked",
+          "hard_gates": [
+            "token_overlap_too_low",
+            "private_code_without_chain_context",
+            "ambiguous_score_tie"
+          ],
+          "blockers": [
+            "offline_scoring_only_not_runtime_match",
+            "not_auto_accept_allowed",
+            "alias_activation_not_allowed",
+            "gold_set_promotion_not_allowed",
+            "missing_quantity_evidence",
+            "missing_brand_evidence",
+            "missing_category_evidence",
+            "token_overlap_too_low",
+            "private_code_without_chain_context",
+            "ambiguous_score_tie"
+          ],
+          "may_auto_accept": false,
+          "may_activate_alias": false,
+          "may_match_runtime": false,
+          "may_promote_gold_set": false
+        }
+      ]
+    },
+    {
+      "row_key": "ignored_local_receipt_006:parsed_row_07:3623169",
+      "receipt_id": "ignored_local_receipt_006",
+      "row_id": "parsed_row_07",
+      "code": "3623169",
+      "code_shape": "other_numeric_shape",
+      "parsed_name": "מבצע: 1612 טורטיה חיטה/פשתן וציה/כוסמת/",
+      "line_total": 1,
+      "top_candidates": [
+        {
+          "pair_id": "ignored_local_receipt_006:parsed_row_07:3623169->cp_cocoa_pebbles_cereal_311g",
+          "canonical_key": "cp_cocoa_pebbles_cereal_311g",
+          "canonical_name": "דגני בוקר קוקו פבלס 311 גרם",
+          "score": 0.1755,
+          "score_band": "blocked",
+          "hard_gates": [
+            "token_overlap_too_low",
+            "private_code_without_chain_context",
+            "ambiguous_score_tie"
+          ],
+          "blockers": [
+            "offline_scoring_only_not_runtime_match",
+            "not_auto_accept_allowed",
+            "alias_activation_not_allowed",
+            "gold_set_promotion_not_allowed",
+            "missing_quantity_evidence",
+            "missing_brand_evidence",
+            "missing_category_evidence",
+            "token_overlap_too_low",
+            "private_code_without_chain_context",
+            "ambiguous_score_tie"
+          ],
+          "may_auto_accept": false,
+          "may_activate_alias": false,
+          "may_match_runtime": false,
+          "may_promote_gold_set": false
+        },
+        {
+          "pair_id": "ignored_local_receipt_006:parsed_row_07:3623169->cp_hashachar_spread_500g",
+          "canonical_key": "cp_hashachar_spread_500g",
+          "canonical_name": "ממרח השחר 500 גרם",
+          "score": 0.1755,
+          "score_band": "blocked",
+          "hard_gates": [
+            "token_overlap_too_low",
+            "private_code_without_chain_context",
+            "ambiguous_score_tie"
+          ],
+          "blockers": [
+            "offline_scoring_only_not_runtime_match",
+            "not_auto_accept_allowed",
+            "alias_activation_not_allowed",
+            "gold_set_promotion_not_allowed",
+            "missing_quantity_evidence",
+            "missing_brand_evidence",
+            "missing_category_evidence",
+            "token_overlap_too_low",
+            "private_code_without_chain_context",
+            "ambiguous_score_tie"
+          ],
+          "may_auto_accept": false,
+          "may_activate_alias": false,
+          "may_match_runtime": false,
+          "may_promote_gold_set": false
+        },
+        {
+          "pair_id": "ignored_local_receipt_006:parsed_row_07:3623169->cp_large_eggs_12",
+          "canonical_key": "cp_large_eggs_12",
+          "canonical_name": "ביצים L מארז 12 יחידות",
+          "score": 0.1755,
+          "score_band": "blocked",
+          "hard_gates": [
+            "token_overlap_too_low",
+            "private_code_without_chain_context",
+            "ambiguous_score_tie"
+          ],
+          "blockers": [
+            "offline_scoring_only_not_runtime_match",
+            "not_auto_accept_allowed",
+            "alias_activation_not_allowed",
+            "gold_set_promotion_not_allowed",
+            "missing_quantity_evidence",
+            "missing_brand_evidence",
+            "missing_category_evidence",
+            "token_overlap_too_low",
+            "private_code_without_chain_context",
+            "ambiguous_score_tie"
+          ],
+          "may_auto_accept": false,
+          "may_activate_alias": false,
+          "may_match_runtime": false,
+          "may_promote_gold_set": false
+        }
+      ]
+    },
+    {
+      "row_key": "ignored_local_receipt_006:parsed_row_08:3579610",
+      "receipt_id": "ignored_local_receipt_006",
+      "row_id": "parsed_row_08",
+      "code": "3579610",
+      "code_shape": "other_numeric_shape",
+      "parsed_name": "מבצע: קופ אישי הנחה פסטה רומן 500 ג",
+      "line_total": 3,
+      "top_candidates": [
+        {
+          "pair_id": "ignored_local_receipt_006:parsed_row_08:3579610->cp_hashachar_spread_500g",
+          "canonical_key": "cp_hashachar_spread_500g",
+          "canonical_name": "ממרח השחר 500 גרם",
+          "score": 0.3695,
+          "score_band": "blocked",
+          "hard_gates": [
+            "token_overlap_too_low",
+            "private_code_without_chain_context",
+            "ambiguous_score_tie"
+          ],
+          "blockers": [
+            "offline_scoring_only_not_runtime_match",
+            "not_auto_accept_allowed",
+            "alias_activation_not_allowed",
+            "gold_set_promotion_not_allowed",
+            "missing_brand_evidence",
+            "missing_category_evidence",
+            "token_overlap_too_low",
+            "private_code_without_chain_context",
+            "ambiguous_score_tie"
+          ],
+          "may_auto_accept": false,
+          "may_activate_alias": false,
+          "may_match_runtime": false,
+          "may_promote_gold_set": false
+        },
+        {
+          "pair_id": "ignored_local_receipt_006:parsed_row_08:3579610->cp_osem_spaghetti_500g",
+          "canonical_key": "cp_osem_spaghetti_500g",
+          "canonical_name": "ספגטי אסם 500 גרם",
+          "score": 0.3695,
+          "score_band": "blocked",
+          "hard_gates": [
+            "token_overlap_too_low",
+            "private_code_without_chain_context",
+            "ambiguous_score_tie"
+          ],
+          "blockers": [
+            "offline_scoring_only_not_runtime_match",
+            "not_auto_accept_allowed",
+            "alias_activation_not_allowed",
+            "gold_set_promotion_not_allowed",
+            "missing_brand_evidence",
+            "missing_category_evidence",
+            "token_overlap_too_low",
+            "private_code_without_chain_context",
+            "ambiguous_score_tie"
+          ],
+          "may_auto_accept": false,
+          "may_activate_alias": false,
+          "may_match_runtime": false,
+          "may_promote_gold_set": false
+        },
+        {
+          "pair_id": "ignored_local_receipt_006:parsed_row_08:3579610->cp_osem_bamba_80g",
+          "canonical_key": "cp_osem_bamba_80g",
+          "canonical_name": "במבה אסם 80 גרם",
+          "score": 0.1627,
+          "score_band": "blocked",
+          "hard_gates": [
+            "token_overlap_too_low",
+            "quantity_value_conflict",
+            "private_code_without_chain_context"
+          ],
+          "blockers": [
+            "offline_scoring_only_not_runtime_match",
+            "not_auto_accept_allowed",
+            "alias_activation_not_allowed",
+            "gold_set_promotion_not_allowed",
+            "missing_brand_evidence",
+            "missing_category_evidence",
+            "token_overlap_too_low",
+            "quantity_value_conflict",
+            "private_code_without_chain_context"
+          ],
+          "may_auto_accept": false,
+          "may_activate_alias": false,
+          "may_match_runtime": false,
+          "may_promote_gold_set": false
+        }
+      ]
+    },
+    {
+      "row_key": "ignored_local_receipt_006:parsed_row_09:3580313",
+      "receipt_id": "ignored_local_receipt_006",
+      "row_id": "parsed_row_09",
+      "code": "3580313",
+      "code_shape": "other_numeric_shape",
+      "parsed_name": "מבצע: קופ אישי הנחה חמאה שופרסל 200",
+      "line_total": 2,
+      "top_candidates": [
+        {
+          "pair_id": "ignored_local_receipt_006:parsed_row_09:3580313->cp_tnuva_butter_200g",
+          "canonical_key": "cp_tnuva_butter_200g",
+          "canonical_name": "חמאה תנובה 200 גרם",
+          "score": 0.2699,
+          "score_band": "blocked",
+          "hard_gates": [
+            "token_overlap_too_low",
+            "private_code_without_chain_context"
+          ],
+          "blockers": [
+            "offline_scoring_only_not_runtime_match",
+            "not_auto_accept_allowed",
+            "alias_activation_not_allowed",
+            "gold_set_promotion_not_allowed",
+            "missing_quantity_evidence",
+            "missing_brand_evidence",
+            "missing_category_evidence",
+            "token_overlap_too_low",
+            "private_code_without_chain_context"
+          ],
+          "may_auto_accept": false,
+          "may_activate_alias": false,
+          "may_match_runtime": false,
+          "may_promote_gold_set": false
+        },
+        {
+          "pair_id": "ignored_local_receipt_006:parsed_row_09:3580313->cp_tnuva_sour_cream_15pct_200ml",
+          "canonical_key": "cp_tnuva_sour_cream_15pct_200ml",
+          "canonical_name": "שמנת חמוצה תנובה 15% 200 מל",
+          "score": 0.1909,
+          "score_band": "blocked",
+          "hard_gates": [
+            "token_overlap_too_low",
+            "private_code_without_chain_context"
+          ],
+          "blockers": [
+            "offline_scoring_only_not_runtime_match",
+            "not_auto_accept_allowed",
+            "alias_activation_not_allowed",
+            "gold_set_promotion_not_allowed",
+            "missing_quantity_evidence",
+            "missing_brand_evidence",
+            "missing_category_evidence",
+            "token_overlap_too_low",
+            "private_code_without_chain_context"
+          ],
+          "may_auto_accept": false,
+          "may_activate_alias": false,
+          "may_match_runtime": false,
+          "may_promote_gold_set": false
+        },
+        {
+          "pair_id": "ignored_local_receipt_006:parsed_row_09:3580313->cp_cocoa_pebbles_cereal_311g",
+          "canonical_key": "cp_cocoa_pebbles_cereal_311g",
+          "canonical_name": "דגני בוקר קוקו פבלס 311 גרם",
+          "score": 0.1755,
+          "score_band": "blocked",
+          "hard_gates": [
+            "token_overlap_too_low",
+            "private_code_without_chain_context"
+          ],
+          "blockers": [
+            "offline_scoring_only_not_runtime_match",
+            "not_auto_accept_allowed",
+            "alias_activation_not_allowed",
+            "gold_set_promotion_not_allowed",
+            "missing_quantity_evidence",
+            "missing_brand_evidence",
+            "missing_category_evidence",
+            "token_overlap_too_low",
+            "private_code_without_chain_context"
+          ],
+          "may_auto_accept": false,
+          "may_activate_alias": false,
+          "may_match_runtime": false,
+          "may_promote_gold_set": false
+        }
+      ]
+    },
+    {
+      "row_key": "ignored_local_receipt_006:parsed_row_10:3631824",
+      "receipt_id": "ignored_local_receipt_006",
+      "row_id": "parsed_row_10",
+      "code": "3631824",
+      "code_shape": "other_numeric_shape",
+      "parsed_name": "מבצע ש חמאה שופרסל 200 גרם",
+      "line_total": 4.9,
+      "top_candidates": [
+        {
+          "pair_id": "ignored_local_receipt_006:parsed_row_10:3631824->cp_tnuva_butter_200g",
+          "canonical_key": "cp_tnuva_butter_200g",
+          "canonical_name": "חמאה תנובה 200 גרם",
+          "score": 0.4402,
+          "score_band": "blocked",
+          "hard_gates": [
+            "token_overlap_too_low",
+            "private_code_without_chain_context"
+          ],
+          "blockers": [
+            "offline_scoring_only_not_runtime_match",
+            "not_auto_accept_allowed",
+            "alias_activation_not_allowed",
+            "gold_set_promotion_not_allowed",
+            "missing_brand_evidence",
+            "missing_category_evidence",
+            "token_overlap_too_low",
+            "private_code_without_chain_context"
+          ],
+          "may_auto_accept": false,
+          "may_activate_alias": false,
+          "may_match_runtime": false,
+          "may_promote_gold_set": false
+        },
+        {
+          "pair_id": "ignored_local_receipt_006:parsed_row_10:3631824->cp_hashachar_spread_500g",
+          "canonical_key": "cp_hashachar_spread_500g",
+          "canonical_name": "ממרח השחר 500 גרם",
+          "score": 0.1667,
+          "score_band": "blocked",
+          "hard_gates": [
+            "token_overlap_too_low",
+            "quantity_value_conflict",
+            "private_code_without_chain_context"
+          ],
+          "blockers": [
+            "offline_scoring_only_not_runtime_match",
+            "not_auto_accept_allowed",
+            "alias_activation_not_allowed",
+            "gold_set_promotion_not_allowed",
+            "missing_brand_evidence",
+            "missing_category_evidence",
+            "token_overlap_too_low",
+            "quantity_value_conflict",
+            "private_code_without_chain_context"
+          ],
+          "may_auto_accept": false,
+          "may_activate_alias": false,
+          "may_match_runtime": false,
+          "may_promote_gold_set": false
+        },
+        {
+          "pair_id": "ignored_local_receipt_006:parsed_row_10:3631824->cp_osem_bamba_80g",
+          "canonical_key": "cp_osem_bamba_80g",
+          "canonical_name": "במבה אסם 80 גרם",
+          "score": 0.1667,
+          "score_band": "blocked",
+          "hard_gates": [
+            "token_overlap_too_low",
+            "quantity_value_conflict",
+            "private_code_without_chain_context"
+          ],
+          "blockers": [
+            "offline_scoring_only_not_runtime_match",
+            "not_auto_accept_allowed",
+            "alias_activation_not_allowed",
+            "gold_set_promotion_not_allowed",
+            "missing_brand_evidence",
+            "missing_category_evidence",
+            "token_overlap_too_low",
+            "quantity_value_conflict",
+            "private_code_without_chain_context"
+          ],
+          "may_auto_accept": false,
+          "may_activate_alias": false,
+          "may_match_runtime": false,
+          "may_promote_gold_set": false
+        }
+      ]
+    },
+    {
+      "row_key": "ignored_local_receipt_009:parsed_row_01:7290117264492",
+      "receipt_id": "ignored_local_receipt_009",
+      "row_id": "parsed_row_01",
+      "code": "7290117264492",
+      "code_shape": "global_ean13_shape",
+      "parsed_name": "OCR line 1",
+      "line_total": 15.9,
+      "top_candidates": [
+        {
+          "pair_id": "ignored_local_receipt_009:parsed_row_01:7290117264492->cp_tnuva_milk_3pct_1l",
+          "canonical_key": "cp_tnuva_milk_3pct_1l",
+          "canonical_name": "חלב תנובה 3% 1 ליטר",
+          "score": 0.2194,
+          "score_band": "blocked",
+          "hard_gates": [
+            "token_overlap_too_low",
+            "global_barcode_mismatch"
+          ],
+          "blockers": [
+            "offline_scoring_only_not_runtime_match",
+            "not_auto_accept_allowed",
+            "alias_activation_not_allowed",
+            "gold_set_promotion_not_allowed",
+            "missing_quantity_evidence",
+            "missing_brand_evidence",
+            "missing_category_evidence",
+            "token_overlap_too_low",
+            "global_barcode_mismatch"
+          ],
+          "may_auto_accept": false,
+          "may_activate_alias": false,
+          "may_match_runtime": false,
+          "may_promote_gold_set": false
+        },
+        {
+          "pair_id": "ignored_local_receipt_009:parsed_row_01:7290117264492->cp_cocoa_pebbles_cereal_311g",
+          "canonical_key": "cp_cocoa_pebbles_cereal_311g",
+          "canonical_name": "דגני בוקר קוקו פבלס 311 גרם",
+          "score": 0.1755,
+          "score_band": "blocked",
+          "hard_gates": [
+            "token_overlap_too_low",
+            "global_barcode_mismatch"
+          ],
+          "blockers": [
+            "offline_scoring_only_not_runtime_match",
+            "not_auto_accept_allowed",
+            "alias_activation_not_allowed",
+            "gold_set_promotion_not_allowed",
+            "missing_quantity_evidence",
+            "missing_brand_evidence",
+            "missing_category_evidence",
+            "token_overlap_too_low",
+            "global_barcode_mismatch"
+          ],
+          "may_auto_accept": false,
+          "may_activate_alias": false,
+          "may_match_runtime": false,
+          "may_promote_gold_set": false
+        },
+        {
+          "pair_id": "ignored_local_receipt_009:parsed_row_01:7290117264492->cp_hashachar_spread_500g",
+          "canonical_key": "cp_hashachar_spread_500g",
+          "canonical_name": "ממרח השחר 500 גרם",
+          "score": 0.1755,
+          "score_band": "blocked",
+          "hard_gates": [
+            "token_overlap_too_low",
+            "global_barcode_mismatch"
+          ],
+          "blockers": [
+            "offline_scoring_only_not_runtime_match",
+            "not_auto_accept_allowed",
+            "alias_activation_not_allowed",
+            "gold_set_promotion_not_allowed",
+            "missing_quantity_evidence",
+            "missing_brand_evidence",
+            "missing_category_evidence",
+            "token_overlap_too_low",
+            "global_barcode_mismatch"
+          ],
+          "may_auto_accept": false,
+          "may_activate_alias": false,
+          "may_match_runtime": false,
+          "may_promote_gold_set": false
+        }
+      ]
+    },
+    {
+      "row_key": "ignored_local_receipt_009:parsed_row_02:7290117264492",
+      "receipt_id": "ignored_local_receipt_009",
+      "row_id": "parsed_row_02",
+      "code": "7290117264492",
+      "code_shape": "global_ean13_shape",
+      "parsed_name": "OCR line 2",
+      "line_total": 15.9,
+      "top_candidates": [
+        {
+          "pair_id": "ignored_local_receipt_009:parsed_row_02:7290117264492->cp_cocoa_pebbles_cereal_311g",
+          "canonical_key": "cp_cocoa_pebbles_cereal_311g",
+          "canonical_name": "דגני בוקר קוקו פבלס 311 גרם",
+          "score": 0.1755,
+          "score_band": "blocked",
+          "hard_gates": [
+            "token_overlap_too_low",
+            "global_barcode_mismatch",
+            "ambiguous_score_tie"
+          ],
+          "blockers": [
+            "offline_scoring_only_not_runtime_match",
+            "not_auto_accept_allowed",
+            "alias_activation_not_allowed",
+            "gold_set_promotion_not_allowed",
+            "missing_quantity_evidence",
+            "missing_brand_evidence",
+            "missing_category_evidence",
+            "token_overlap_too_low",
+            "global_barcode_mismatch",
+            "ambiguous_score_tie"
+          ],
+          "may_auto_accept": false,
+          "may_activate_alias": false,
+          "may_match_runtime": false,
+          "may_promote_gold_set": false
+        },
+        {
+          "pair_id": "ignored_local_receipt_009:parsed_row_02:7290117264492->cp_hashachar_spread_500g",
+          "canonical_key": "cp_hashachar_spread_500g",
+          "canonical_name": "ממרח השחר 500 גרם",
+          "score": 0.1755,
+          "score_band": "blocked",
+          "hard_gates": [
+            "token_overlap_too_low",
+            "global_barcode_mismatch",
+            "ambiguous_score_tie"
+          ],
+          "blockers": [
+            "offline_scoring_only_not_runtime_match",
+            "not_auto_accept_allowed",
+            "alias_activation_not_allowed",
+            "gold_set_promotion_not_allowed",
+            "missing_quantity_evidence",
+            "missing_brand_evidence",
+            "missing_category_evidence",
+            "token_overlap_too_low",
+            "global_barcode_mismatch",
+            "ambiguous_score_tie"
+          ],
+          "may_auto_accept": false,
+          "may_activate_alias": false,
+          "may_match_runtime": false,
+          "may_promote_gold_set": false
+        },
+        {
+          "pair_id": "ignored_local_receipt_009:parsed_row_02:7290117264492->cp_large_eggs_12",
+          "canonical_key": "cp_large_eggs_12",
+          "canonical_name": "ביצים L מארז 12 יחידות",
+          "score": 0.1755,
+          "score_band": "blocked",
+          "hard_gates": [
+            "token_overlap_too_low",
+            "global_barcode_mismatch",
+            "ambiguous_score_tie"
+          ],
+          "blockers": [
+            "offline_scoring_only_not_runtime_match",
+            "not_auto_accept_allowed",
+            "alias_activation_not_allowed",
+            "gold_set_promotion_not_allowed",
+            "missing_quantity_evidence",
+            "missing_brand_evidence",
+            "missing_category_evidence",
+            "token_overlap_too_low",
+            "global_barcode_mismatch",
+            "ambiguous_score_tie"
+          ],
+          "may_auto_accept": false,
+          "may_activate_alias": false,
+          "may_match_runtime": false,
+          "may_promote_gold_set": false
+        }
+      ]
+    },
+    {
+      "row_key": "ignored_local_receipt_009:parsed_row_03:7290117264492",
+      "receipt_id": "ignored_local_receipt_009",
+      "row_id": "parsed_row_03",
+      "code": "7290117264492",
+      "code_shape": "global_ean13_shape",
+      "parsed_name": "OCR line 3",
+      "line_total": 15.9,
+      "top_candidates": [
+        {
+          "pair_id": "ignored_local_receipt_009:parsed_row_03:7290117264492->cp_cocoa_pebbles_cereal_311g",
+          "canonical_key": "cp_cocoa_pebbles_cereal_311g",
+          "canonical_name": "דגני בוקר קוקו פבלס 311 גרם",
+          "score": 0.1755,
+          "score_band": "blocked",
+          "hard_gates": [
+            "token_overlap_too_low",
+            "global_barcode_mismatch",
+            "ambiguous_score_tie"
+          ],
+          "blockers": [
+            "offline_scoring_only_not_runtime_match",
+            "not_auto_accept_allowed",
+            "alias_activation_not_allowed",
+            "gold_set_promotion_not_allowed",
+            "missing_quantity_evidence",
+            "missing_brand_evidence",
+            "missing_category_evidence",
+            "token_overlap_too_low",
+            "global_barcode_mismatch",
+            "ambiguous_score_tie"
+          ],
+          "may_auto_accept": false,
+          "may_activate_alias": false,
+          "may_match_runtime": false,
+          "may_promote_gold_set": false
+        },
+        {
+          "pair_id": "ignored_local_receipt_009:parsed_row_03:7290117264492->cp_hashachar_spread_500g",
+          "canonical_key": "cp_hashachar_spread_500g",
+          "canonical_name": "ממרח השחר 500 גרם",
+          "score": 0.1755,
+          "score_band": "blocked",
+          "hard_gates": [
+            "token_overlap_too_low",
+            "global_barcode_mismatch",
+            "ambiguous_score_tie"
+          ],
+          "blockers": [
+            "offline_scoring_only_not_runtime_match",
+            "not_auto_accept_allowed",
+            "alias_activation_not_allowed",
+            "gold_set_promotion_not_allowed",
+            "missing_quantity_evidence",
+            "missing_brand_evidence",
+            "missing_category_evidence",
+            "token_overlap_too_low",
+            "global_barcode_mismatch",
+            "ambiguous_score_tie"
+          ],
+          "may_auto_accept": false,
+          "may_activate_alias": false,
+          "may_match_runtime": false,
+          "may_promote_gold_set": false
+        },
+        {
+          "pair_id": "ignored_local_receipt_009:parsed_row_03:7290117264492->cp_large_eggs_12",
+          "canonical_key": "cp_large_eggs_12",
+          "canonical_name": "ביצים L מארז 12 יחידות",
+          "score": 0.1755,
+          "score_band": "blocked",
+          "hard_gates": [
+            "token_overlap_too_low",
+            "global_barcode_mismatch",
+            "ambiguous_score_tie"
+          ],
+          "blockers": [
+            "offline_scoring_only_not_runtime_match",
+            "not_auto_accept_allowed",
+            "alias_activation_not_allowed",
+            "gold_set_promotion_not_allowed",
+            "missing_quantity_evidence",
+            "missing_brand_evidence",
+            "missing_category_evidence",
+            "token_overlap_too_low",
+            "global_barcode_mismatch",
+            "ambiguous_score_tie"
+          ],
+          "may_auto_accept": false,
+          "may_activate_alias": false,
+          "may_match_runtime": false,
+          "may_promote_gold_set": false
+        }
+      ]
+    },
+    {
+      "row_key": "ignored_local_receipt_011:parsed_row_01:3290801",
+      "receipt_id": "ignored_local_receipt_011",
+      "row_id": "parsed_row_01",
+      "code": "3290801",
+      "code_shape": "other_numeric_shape",
+      "parsed_name": "מבצע: 10 קוקטייל זיתים/מרוקאי/חרוזית 27",
+      "line_total": 1,
+      "top_candidates": [
+        {
+          "pair_id": "ignored_local_receipt_011:parsed_row_01:3290801->cp_cocoa_pebbles_cereal_311g",
+          "canonical_key": "cp_cocoa_pebbles_cereal_311g",
+          "canonical_name": "דגני בוקר קוקו פבלס 311 גרם",
+          "score": 0.1755,
+          "score_band": "blocked",
+          "hard_gates": [
+            "token_overlap_too_low",
+            "private_code_without_chain_context",
+            "ambiguous_score_tie"
+          ],
+          "blockers": [
+            "offline_scoring_only_not_runtime_match",
+            "not_auto_accept_allowed",
+            "alias_activation_not_allowed",
+            "gold_set_promotion_not_allowed",
+            "missing_quantity_evidence",
+            "missing_brand_evidence",
+            "missing_category_evidence",
+            "token_overlap_too_low",
+            "private_code_without_chain_context",
+            "ambiguous_score_tie"
+          ],
+          "may_auto_accept": false,
+          "may_activate_alias": false,
+          "may_match_runtime": false,
+          "may_promote_gold_set": false
+        },
+        {
+          "pair_id": "ignored_local_receipt_011:parsed_row_01:3290801->cp_hashachar_spread_500g",
+          "canonical_key": "cp_hashachar_spread_500g",
+          "canonical_name": "ממרח השחר 500 גרם",
+          "score": 0.1755,
+          "score_band": "blocked",
+          "hard_gates": [
+            "token_overlap_too_low",
+            "private_code_without_chain_context",
+            "ambiguous_score_tie"
+          ],
+          "blockers": [
+            "offline_scoring_only_not_runtime_match",
+            "not_auto_accept_allowed",
+            "alias_activation_not_allowed",
+            "gold_set_promotion_not_allowed",
+            "missing_quantity_evidence",
+            "missing_brand_evidence",
+            "missing_category_evidence",
+            "token_overlap_too_low",
+            "private_code_without_chain_context",
+            "ambiguous_score_tie"
+          ],
+          "may_auto_accept": false,
+          "may_activate_alias": false,
+          "may_match_runtime": false,
+          "may_promote_gold_set": false
+        },
+        {
+          "pair_id": "ignored_local_receipt_011:parsed_row_01:3290801->cp_large_eggs_12",
+          "canonical_key": "cp_large_eggs_12",
+          "canonical_name": "ביצים L מארז 12 יחידות",
+          "score": 0.1755,
+          "score_band": "blocked",
+          "hard_gates": [
+            "token_overlap_too_low",
+            "private_code_without_chain_context",
+            "ambiguous_score_tie"
+          ],
+          "blockers": [
+            "offline_scoring_only_not_runtime_match",
+            "not_auto_accept_allowed",
+            "alias_activation_not_allowed",
+            "gold_set_promotion_not_allowed",
+            "missing_quantity_evidence",
+            "missing_brand_evidence",
+            "missing_category_evidence",
+            "token_overlap_too_low",
+            "private_code_without_chain_context",
+            "ambiguous_score_tie"
+          ],
+          "may_auto_accept": false,
+          "may_activate_alias": false,
+          "may_match_runtime": false,
+          "may_promote_gold_set": false
+        }
+      ]
+    },
+    {
+      "row_key": "ignored_local_receipt_011:parsed_row_02:3290801",
+      "receipt_id": "ignored_local_receipt_011",
+      "row_id": "parsed_row_02",
+      "code": "3290801",
+      "code_shape": "other_numeric_shape",
+      "parsed_name": "מבצע: 10 קוקטייל זיתים/מרוקאי/חרוזית 27",
+      "line_total": 1,
+      "top_candidates": [
+        {
+          "pair_id": "ignored_local_receipt_011:parsed_row_02:3290801->cp_cocoa_pebbles_cereal_311g",
+          "canonical_key": "cp_cocoa_pebbles_cereal_311g",
+          "canonical_name": "דגני בוקר קוקו פבלס 311 גרם",
+          "score": 0.1755,
+          "score_band": "blocked",
+          "hard_gates": [
+            "token_overlap_too_low",
+            "private_code_without_chain_context",
+            "ambiguous_score_tie"
+          ],
+          "blockers": [
+            "offline_scoring_only_not_runtime_match",
+            "not_auto_accept_allowed",
+            "alias_activation_not_allowed",
+            "gold_set_promotion_not_allowed",
+            "missing_quantity_evidence",
+            "missing_brand_evidence",
+            "missing_category_evidence",
+            "token_overlap_too_low",
+            "private_code_without_chain_context",
+            "ambiguous_score_tie"
+          ],
+          "may_auto_accept": false,
+          "may_activate_alias": false,
+          "may_match_runtime": false,
+          "may_promote_gold_set": false
+        },
+        {
+          "pair_id": "ignored_local_receipt_011:parsed_row_02:3290801->cp_hashachar_spread_500g",
+          "canonical_key": "cp_hashachar_spread_500g",
+          "canonical_name": "ממרח השחר 500 גרם",
+          "score": 0.1755,
+          "score_band": "blocked",
+          "hard_gates": [
+            "token_overlap_too_low",
+            "private_code_without_chain_context",
+            "ambiguous_score_tie"
+          ],
+          "blockers": [
+            "offline_scoring_only_not_runtime_match",
+            "not_auto_accept_allowed",
+            "alias_activation_not_allowed",
+            "gold_set_promotion_not_allowed",
+            "missing_quantity_evidence",
+            "missing_brand_evidence",
+            "missing_category_evidence",
+            "token_overlap_too_low",
+            "private_code_without_chain_context",
+            "ambiguous_score_tie"
+          ],
+          "may_auto_accept": false,
+          "may_activate_alias": false,
+          "may_match_runtime": false,
+          "may_promote_gold_set": false
+        },
+        {
+          "pair_id": "ignored_local_receipt_011:parsed_row_02:3290801->cp_large_eggs_12",
+          "canonical_key": "cp_large_eggs_12",
+          "canonical_name": "ביצים L מארז 12 יחידות",
+          "score": 0.1755,
+          "score_band": "blocked",
+          "hard_gates": [
+            "token_overlap_too_low",
+            "private_code_without_chain_context",
+            "ambiguous_score_tie"
+          ],
+          "blockers": [
+            "offline_scoring_only_not_runtime_match",
+            "not_auto_accept_allowed",
+            "alias_activation_not_allowed",
+            "gold_set_promotion_not_allowed",
+            "missing_quantity_evidence",
+            "missing_brand_evidence",
+            "missing_category_evidence",
+            "token_overlap_too_low",
+            "private_code_without_chain_context",
+            "ambiguous_score_tie"
+          ],
+          "may_auto_accept": false,
+          "may_activate_alias": false,
+          "may_match_runtime": false,
+          "may_promote_gold_set": false
+        }
+      ]
+    },
+    {
+      "row_key": "ignored_local_receipt_011:parsed_row_03:3290801",
+      "receipt_id": "ignored_local_receipt_011",
+      "row_id": "parsed_row_03",
+      "code": "3290801",
+      "code_shape": "other_numeric_shape",
+      "parsed_name": "מבצע: 10 קוקטייל זיתים/מרוקאי/חרוזית 27",
+      "line_total": 1,
+      "top_candidates": [
+        {
+          "pair_id": "ignored_local_receipt_011:parsed_row_03:3290801->cp_cocoa_pebbles_cereal_311g",
+          "canonical_key": "cp_cocoa_pebbles_cereal_311g",
+          "canonical_name": "דגני בוקר קוקו פבלס 311 גרם",
+          "score": 0.1755,
+          "score_band": "blocked",
+          "hard_gates": [
+            "token_overlap_too_low",
+            "private_code_without_chain_context",
+            "ambiguous_score_tie"
+          ],
+          "blockers": [
+            "offline_scoring_only_not_runtime_match",
+            "not_auto_accept_allowed",
+            "alias_activation_not_allowed",
+            "gold_set_promotion_not_allowed",
+            "missing_quantity_evidence",
+            "missing_brand_evidence",
+            "missing_category_evidence",
+            "token_overlap_too_low",
+            "private_code_without_chain_context",
+            "ambiguous_score_tie"
+          ],
+          "may_auto_accept": false,
+          "may_activate_alias": false,
+          "may_match_runtime": false,
+          "may_promote_gold_set": false
+        },
+        {
+          "pair_id": "ignored_local_receipt_011:parsed_row_03:3290801->cp_hashachar_spread_500g",
+          "canonical_key": "cp_hashachar_spread_500g",
+          "canonical_name": "ממרח השחר 500 גרם",
+          "score": 0.1755,
+          "score_band": "blocked",
+          "hard_gates": [
+            "token_overlap_too_low",
+            "private_code_without_chain_context",
+            "ambiguous_score_tie"
+          ],
+          "blockers": [
+            "offline_scoring_only_not_runtime_match",
+            "not_auto_accept_allowed",
+            "alias_activation_not_allowed",
+            "gold_set_promotion_not_allowed",
+            "missing_quantity_evidence",
+            "missing_brand_evidence",
+            "missing_category_evidence",
+            "token_overlap_too_low",
+            "private_code_without_chain_context",
+            "ambiguous_score_tie"
+          ],
+          "may_auto_accept": false,
+          "may_activate_alias": false,
+          "may_match_runtime": false,
+          "may_promote_gold_set": false
+        },
+        {
+          "pair_id": "ignored_local_receipt_011:parsed_row_03:3290801->cp_large_eggs_12",
+          "canonical_key": "cp_large_eggs_12",
+          "canonical_name": "ביצים L מארז 12 יחידות",
+          "score": 0.1755,
+          "score_band": "blocked",
+          "hard_gates": [
+            "token_overlap_too_low",
+            "private_code_without_chain_context",
+            "ambiguous_score_tie"
+          ],
+          "blockers": [
+            "offline_scoring_only_not_runtime_match",
+            "not_auto_accept_allowed",
+            "alias_activation_not_allowed",
+            "gold_set_promotion_not_allowed",
+            "missing_quantity_evidence",
+            "missing_brand_evidence",
+            "missing_category_evidence",
+            "token_overlap_too_low",
+            "private_code_without_chain_context",
+            "ambiguous_score_tie"
+          ],
+          "may_auto_accept": false,
+          "may_activate_alias": false,
+          "may_match_runtime": false,
+          "may_promote_gold_set": false
+        }
+      ]
+    },
+    {
+      "row_key": "ignored_local_receipt_011:parsed_row_04:3281765",
+      "receipt_id": "ignored_local_receipt_011",
+      "row_id": "parsed_row_04",
+      "code": "3281765",
+      "code_shape": "other_numeric_shape",
+      "parsed_name": "מבצע: קופ אישי הנחה נוזל כלים אקולר",
+      "line_total": 2,
+      "top_candidates": [
+        {
+          "pair_id": "ignored_local_receipt_011:parsed_row_04:3281765->cp_cocoa_pebbles_cereal_311g",
+          "canonical_key": "cp_cocoa_pebbles_cereal_311g",
+          "canonical_name": "דגני בוקר קוקו פבלס 311 גרם",
+          "score": 0.1755,
+          "score_band": "blocked",
+          "hard_gates": [
+            "token_overlap_too_low",
+            "private_code_without_chain_context",
+            "ambiguous_score_tie"
+          ],
+          "blockers": [
+            "offline_scoring_only_not_runtime_match",
+            "not_auto_accept_allowed",
+            "alias_activation_not_allowed",
+            "gold_set_promotion_not_allowed",
+            "missing_quantity_evidence",
+            "missing_brand_evidence",
+            "missing_category_evidence",
+            "token_overlap_too_low",
+            "private_code_without_chain_context",
+            "ambiguous_score_tie"
+          ],
+          "may_auto_accept": false,
+          "may_activate_alias": false,
+          "may_match_runtime": false,
+          "may_promote_gold_set": false
+        },
+        {
+          "pair_id": "ignored_local_receipt_011:parsed_row_04:3281765->cp_hashachar_spread_500g",
+          "canonical_key": "cp_hashachar_spread_500g",
+          "canonical_name": "ממרח השחר 500 גרם",
+          "score": 0.1755,
+          "score_band": "blocked",
+          "hard_gates": [
+            "token_overlap_too_low",
+            "private_code_without_chain_context",
+            "ambiguous_score_tie"
+          ],
+          "blockers": [
+            "offline_scoring_only_not_runtime_match",
+            "not_auto_accept_allowed",
+            "alias_activation_not_allowed",
+            "gold_set_promotion_not_allowed",
+            "missing_quantity_evidence",
+            "missing_brand_evidence",
+            "missing_category_evidence",
+            "token_overlap_too_low",
+            "private_code_without_chain_context",
+            "ambiguous_score_tie"
+          ],
+          "may_auto_accept": false,
+          "may_activate_alias": false,
+          "may_match_runtime": false,
+          "may_promote_gold_set": false
+        },
+        {
+          "pair_id": "ignored_local_receipt_011:parsed_row_04:3281765->cp_large_eggs_12",
+          "canonical_key": "cp_large_eggs_12",
+          "canonical_name": "ביצים L מארז 12 יחידות",
+          "score": 0.1755,
+          "score_band": "blocked",
+          "hard_gates": [
+            "token_overlap_too_low",
+            "private_code_without_chain_context",
+            "ambiguous_score_tie"
+          ],
+          "blockers": [
+            "offline_scoring_only_not_runtime_match",
+            "not_auto_accept_allowed",
+            "alias_activation_not_allowed",
+            "gold_set_promotion_not_allowed",
+            "missing_quantity_evidence",
+            "missing_brand_evidence",
+            "missing_category_evidence",
+            "token_overlap_too_low",
+            "private_code_without_chain_context",
+            "ambiguous_score_tie"
+          ],
+          "may_auto_accept": false,
+          "may_activate_alias": false,
+          "may_match_runtime": false,
+          "may_promote_gold_set": false
+        }
+      ]
+    },
+    {
+      "row_key": "ignored_local_receipt_019:parsed_row_01:7296073515357",
+      "receipt_id": "ignored_local_receipt_019",
+      "row_id": "parsed_row_01",
+      "code": "7296073515357",
+      "code_shape": "global_ean13_shape",
+      "parsed_name": "פיתו אסליות 5ית",
+      "line_total": 10,
+      "top_candidates": [
+        {
+          "pair_id": "ignored_local_receipt_019:parsed_row_01:7296073515357->cp_cocoa_pebbles_cereal_311g",
+          "canonical_key": "cp_cocoa_pebbles_cereal_311g",
+          "canonical_name": "דגני בוקר קוקו פבלס 311 גרם",
+          "score": 0.1755,
+          "score_band": "blocked",
+          "hard_gates": [
+            "token_overlap_too_low",
+            "global_barcode_mismatch",
+            "ambiguous_score_tie"
+          ],
+          "blockers": [
+            "offline_scoring_only_not_runtime_match",
+            "not_auto_accept_allowed",
+            "alias_activation_not_allowed",
+            "gold_set_promotion_not_allowed",
+            "missing_quantity_evidence",
+            "missing_brand_evidence",
+            "missing_category_evidence",
+            "token_overlap_too_low",
+            "global_barcode_mismatch",
+            "ambiguous_score_tie"
+          ],
+          "may_auto_accept": false,
+          "may_activate_alias": false,
+          "may_match_runtime": false,
+          "may_promote_gold_set": false
+        },
+        {
+          "pair_id": "ignored_local_receipt_019:parsed_row_01:7296073515357->cp_hashachar_spread_500g",
+          "canonical_key": "cp_hashachar_spread_500g",
+          "canonical_name": "ממרח השחר 500 גרם",
+          "score": 0.1755,
+          "score_band": "blocked",
+          "hard_gates": [
+            "token_overlap_too_low",
+            "global_barcode_mismatch",
+            "ambiguous_score_tie"
+          ],
+          "blockers": [
+            "offline_scoring_only_not_runtime_match",
+            "not_auto_accept_allowed",
+            "alias_activation_not_allowed",
+            "gold_set_promotion_not_allowed",
+            "missing_quantity_evidence",
+            "missing_brand_evidence",
+            "missing_category_evidence",
+            "token_overlap_too_low",
+            "global_barcode_mismatch",
+            "ambiguous_score_tie"
+          ],
+          "may_auto_accept": false,
+          "may_activate_alias": false,
+          "may_match_runtime": false,
+          "may_promote_gold_set": false
+        },
+        {
+          "pair_id": "ignored_local_receipt_019:parsed_row_01:7296073515357->cp_large_eggs_12",
+          "canonical_key": "cp_large_eggs_12",
+          "canonical_name": "ביצים L מארז 12 יחידות",
+          "score": 0.1755,
+          "score_band": "blocked",
+          "hard_gates": [
+            "token_overlap_too_low",
+            "global_barcode_mismatch",
+            "ambiguous_score_tie"
+          ],
+          "blockers": [
+            "offline_scoring_only_not_runtime_match",
+            "not_auto_accept_allowed",
+            "alias_activation_not_allowed",
+            "gold_set_promotion_not_allowed",
+            "missing_quantity_evidence",
+            "missing_brand_evidence",
+            "missing_category_evidence",
+            "token_overlap_too_low",
+            "global_barcode_mismatch",
+            "ambiguous_score_tie"
+          ],
+          "may_auto_accept": false,
+          "may_activate_alias": false,
+          "may_match_runtime": false,
+          "may_promote_gold_set": false
+        }
+      ]
+    },
+    {
+      "row_key": "ignored_local_receipt_021:parsed_row_01:501141753976",
+      "receipt_id": "ignored_local_receipt_021",
+      "row_id": "parsed_row_01",
+      "code": "501141753976",
+      "code_shape": "global_upca_shape",
+      "parsed_name": "סנליות פיניש ?",
+      "line_total": 39.9,
+      "top_candidates": [
+        {
+          "pair_id": "ignored_local_receipt_021:parsed_row_01:501141753976->cp_cocoa_pebbles_cereal_311g",
+          "canonical_key": "cp_cocoa_pebbles_cereal_311g",
+          "canonical_name": "דגני בוקר קוקו פבלס 311 גרם",
+          "score": 0.1755,
+          "score_band": "blocked",
+          "hard_gates": [
+            "token_overlap_too_low",
+            "private_code_without_chain_context",
+            "ambiguous_score_tie"
+          ],
+          "blockers": [
+            "offline_scoring_only_not_runtime_match",
+            "not_auto_accept_allowed",
+            "alias_activation_not_allowed",
+            "gold_set_promotion_not_allowed",
+            "missing_quantity_evidence",
+            "missing_brand_evidence",
+            "missing_category_evidence",
+            "token_overlap_too_low",
+            "private_code_without_chain_context",
+            "ambiguous_score_tie"
+          ],
+          "may_auto_accept": false,
+          "may_activate_alias": false,
+          "may_match_runtime": false,
+          "may_promote_gold_set": false
+        },
+        {
+          "pair_id": "ignored_local_receipt_021:parsed_row_01:501141753976->cp_hashachar_spread_500g",
+          "canonical_key": "cp_hashachar_spread_500g",
+          "canonical_name": "ממרח השחר 500 גרם",
+          "score": 0.1755,
+          "score_band": "blocked",
+          "hard_gates": [
+            "token_overlap_too_low",
+            "private_code_without_chain_context",
+            "ambiguous_score_tie"
+          ],
+          "blockers": [
+            "offline_scoring_only_not_runtime_match",
+            "not_auto_accept_allowed",
+            "alias_activation_not_allowed",
+            "gold_set_promotion_not_allowed",
+            "missing_quantity_evidence",
+            "missing_brand_evidence",
+            "missing_category_evidence",
+            "token_overlap_too_low",
+            "private_code_without_chain_context",
+            "ambiguous_score_tie"
+          ],
+          "may_auto_accept": false,
+          "may_activate_alias": false,
+          "may_match_runtime": false,
+          "may_promote_gold_set": false
+        },
+        {
+          "pair_id": "ignored_local_receipt_021:parsed_row_01:501141753976->cp_large_eggs_12",
+          "canonical_key": "cp_large_eggs_12",
+          "canonical_name": "ביצים L מארז 12 יחידות",
+          "score": 0.1755,
+          "score_band": "blocked",
+          "hard_gates": [
+            "token_overlap_too_low",
+            "private_code_without_chain_context",
+            "ambiguous_score_tie"
+          ],
+          "blockers": [
+            "offline_scoring_only_not_runtime_match",
+            "not_auto_accept_allowed",
+            "alias_activation_not_allowed",
+            "gold_set_promotion_not_allowed",
+            "missing_quantity_evidence",
+            "missing_brand_evidence",
+            "missing_category_evidence",
+            "token_overlap_too_low",
+            "private_code_without_chain_context",
+            "ambiguous_score_tie"
+          ],
+          "may_auto_accept": false,
+          "may_activate_alias": false,
+          "may_match_runtime": false,
+          "may_promote_gold_set": false
+        }
+      ]
+    },
+    {
+      "row_key": "ignored_local_receipt_021:parsed_row_02:290011199395",
+      "receipt_id": "ignored_local_receipt_021",
+      "row_id": "parsed_row_02",
+      "code": "290011199395",
+      "code_shape": "global_upca_shape",
+      "parsed_name": "קטשופ היינץ רפ ?",
+      "line_total": 11.99,
+      "top_candidates": [
+        {
+          "pair_id": "ignored_local_receipt_021:parsed_row_02:290011199395->cp_cocoa_pebbles_cereal_311g",
+          "canonical_key": "cp_cocoa_pebbles_cereal_311g",
+          "canonical_name": "דגני בוקר קוקו פבלס 311 גרם",
+          "score": 0.1755,
+          "score_band": "blocked",
+          "hard_gates": [
+            "token_overlap_too_low",
+            "private_code_without_chain_context",
+            "ambiguous_score_tie"
+          ],
+          "blockers": [
+            "offline_scoring_only_not_runtime_match",
+            "not_auto_accept_allowed",
+            "alias_activation_not_allowed",
+            "gold_set_promotion_not_allowed",
+            "missing_quantity_evidence",
+            "missing_brand_evidence",
+            "missing_category_evidence",
+            "token_overlap_too_low",
+            "private_code_without_chain_context",
+            "ambiguous_score_tie"
+          ],
+          "may_auto_accept": false,
+          "may_activate_alias": false,
+          "may_match_runtime": false,
+          "may_promote_gold_set": false
+        },
+        {
+          "pair_id": "ignored_local_receipt_021:parsed_row_02:290011199395->cp_hashachar_spread_500g",
+          "canonical_key": "cp_hashachar_spread_500g",
+          "canonical_name": "ממרח השחר 500 גרם",
+          "score": 0.1755,
+          "score_band": "blocked",
+          "hard_gates": [
+            "token_overlap_too_low",
+            "private_code_without_chain_context",
+            "ambiguous_score_tie"
+          ],
+          "blockers": [
+            "offline_scoring_only_not_runtime_match",
+            "not_auto_accept_allowed",
+            "alias_activation_not_allowed",
+            "gold_set_promotion_not_allowed",
+            "missing_quantity_evidence",
+            "missing_brand_evidence",
+            "missing_category_evidence",
+            "token_overlap_too_low",
+            "private_code_without_chain_context",
+            "ambiguous_score_tie"
+          ],
+          "may_auto_accept": false,
+          "may_activate_alias": false,
+          "may_match_runtime": false,
+          "may_promote_gold_set": false
+        },
+        {
+          "pair_id": "ignored_local_receipt_021:parsed_row_02:290011199395->cp_large_eggs_12",
+          "canonical_key": "cp_large_eggs_12",
+          "canonical_name": "ביצים L מארז 12 יחידות",
+          "score": 0.1755,
+          "score_band": "blocked",
+          "hard_gates": [
+            "token_overlap_too_low",
+            "private_code_without_chain_context",
+            "ambiguous_score_tie"
+          ],
+          "blockers": [
+            "offline_scoring_only_not_runtime_match",
+            "not_auto_accept_allowed",
+            "alias_activation_not_allowed",
+            "gold_set_promotion_not_allowed",
+            "missing_quantity_evidence",
+            "missing_brand_evidence",
+            "missing_category_evidence",
+            "token_overlap_too_low",
+            "private_code_without_chain_context",
+            "ambiguous_score_tie"
+          ],
+          "may_auto_accept": false,
+          "may_activate_alias": false,
+          "may_match_runtime": false,
+          "may_promote_gold_set": false
+        }
+      ]
+    },
+    {
+      "row_key": "ignored_local_receipt_021:parsed_row_03:7702018981564",
+      "receipt_id": "ignored_local_receipt_021",
+      "row_id": "parsed_row_03",
+      "code": "7702018981564",
+      "code_shape": "global_ean13_shape",
+      "parsed_name": "גילוח גיל",
+      "line_total": 14.9,
+      "top_candidates": [
+        {
+          "pair_id": "ignored_local_receipt_021:parsed_row_03:7702018981564->cp_cocoa_pebbles_cereal_311g",
+          "canonical_key": "cp_cocoa_pebbles_cereal_311g",
+          "canonical_name": "דגני בוקר קוקו פבלס 311 גרם",
+          "score": 0.1755,
+          "score_band": "blocked",
+          "hard_gates": [
+            "token_overlap_too_low",
+            "global_barcode_mismatch",
+            "ambiguous_score_tie"
+          ],
+          "blockers": [
+            "offline_scoring_only_not_runtime_match",
+            "not_auto_accept_allowed",
+            "alias_activation_not_allowed",
+            "gold_set_promotion_not_allowed",
+            "missing_quantity_evidence",
+            "missing_brand_evidence",
+            "missing_category_evidence",
+            "token_overlap_too_low",
+            "global_barcode_mismatch",
+            "ambiguous_score_tie"
+          ],
+          "may_auto_accept": false,
+          "may_activate_alias": false,
+          "may_match_runtime": false,
+          "may_promote_gold_set": false
+        },
+        {
+          "pair_id": "ignored_local_receipt_021:parsed_row_03:7702018981564->cp_hashachar_spread_500g",
+          "canonical_key": "cp_hashachar_spread_500g",
+          "canonical_name": "ממרח השחר 500 גרם",
+          "score": 0.1755,
+          "score_band": "blocked",
+          "hard_gates": [
+            "token_overlap_too_low",
+            "global_barcode_mismatch",
+            "ambiguous_score_tie"
+          ],
+          "blockers": [
+            "offline_scoring_only_not_runtime_match",
+            "not_auto_accept_allowed",
+            "alias_activation_not_allowed",
+            "gold_set_promotion_not_allowed",
+            "missing_quantity_evidence",
+            "missing_brand_evidence",
+            "missing_category_evidence",
+            "token_overlap_too_low",
+            "global_barcode_mismatch",
+            "ambiguous_score_tie"
+          ],
+          "may_auto_accept": false,
+          "may_activate_alias": false,
+          "may_match_runtime": false,
+          "may_promote_gold_set": false
+        },
+        {
+          "pair_id": "ignored_local_receipt_021:parsed_row_03:7702018981564->cp_large_eggs_12",
+          "canonical_key": "cp_large_eggs_12",
+          "canonical_name": "ביצים L מארז 12 יחידות",
+          "score": 0.1755,
+          "score_band": "blocked",
+          "hard_gates": [
+            "token_overlap_too_low",
+            "global_barcode_mismatch",
+            "ambiguous_score_tie"
+          ],
+          "blockers": [
+            "offline_scoring_only_not_runtime_match",
+            "not_auto_accept_allowed",
+            "alias_activation_not_allowed",
+            "gold_set_promotion_not_allowed",
+            "missing_quantity_evidence",
+            "missing_brand_evidence",
+            "missing_category_evidence",
+            "token_overlap_too_low",
+            "global_barcode_mismatch",
+            "ambiguous_score_tie"
+          ],
+          "may_auto_accept": false,
+          "may_activate_alias": false,
+          "may_match_runtime": false,
+          "may_promote_gold_set": false
+        }
+      ]
+    },
+    {
+      "row_key": "ignored_local_receipt_022:parsed_row_01:7290117264492",
+      "receipt_id": "ignored_local_receipt_022",
+      "row_id": "parsed_row_01",
+      "code": "7290117264492",
+      "code_shape": "global_ean13_shape",
+      "parsed_name": "OCR line 1",
+      "line_total": 15.9,
+      "top_candidates": [
+        {
+          "pair_id": "ignored_local_receipt_022:parsed_row_01:7290117264492->cp_tnuva_milk_3pct_1l",
+          "canonical_key": "cp_tnuva_milk_3pct_1l",
+          "canonical_name": "חלב תנובה 3% 1 ליטר",
+          "score": 0.2194,
+          "score_band": "blocked",
+          "hard_gates": [
+            "token_overlap_too_low",
+            "global_barcode_mismatch"
+          ],
+          "blockers": [
+            "offline_scoring_only_not_runtime_match",
+            "not_auto_accept_allowed",
+            "alias_activation_not_allowed",
+            "gold_set_promotion_not_allowed",
+            "missing_quantity_evidence",
+            "missing_brand_evidence",
+            "missing_category_evidence",
+            "token_overlap_too_low",
+            "global_barcode_mismatch"
+          ],
+          "may_auto_accept": false,
+          "may_activate_alias": false,
+          "may_match_runtime": false,
+          "may_promote_gold_set": false
+        },
+        {
+          "pair_id": "ignored_local_receipt_022:parsed_row_01:7290117264492->cp_cocoa_pebbles_cereal_311g",
+          "canonical_key": "cp_cocoa_pebbles_cereal_311g",
+          "canonical_name": "דגני בוקר קוקו פבלס 311 גרם",
+          "score": 0.1755,
+          "score_band": "blocked",
+          "hard_gates": [
+            "token_overlap_too_low",
+            "global_barcode_mismatch"
+          ],
+          "blockers": [
+            "offline_scoring_only_not_runtime_match",
+            "not_auto_accept_allowed",
+            "alias_activation_not_allowed",
+            "gold_set_promotion_not_allowed",
+            "missing_quantity_evidence",
+            "missing_brand_evidence",
+            "missing_category_evidence",
+            "token_overlap_too_low",
+            "global_barcode_mismatch"
+          ],
+          "may_auto_accept": false,
+          "may_activate_alias": false,
+          "may_match_runtime": false,
+          "may_promote_gold_set": false
+        },
+        {
+          "pair_id": "ignored_local_receipt_022:parsed_row_01:7290117264492->cp_hashachar_spread_500g",
+          "canonical_key": "cp_hashachar_spread_500g",
+          "canonical_name": "ממרח השחר 500 גרם",
+          "score": 0.1755,
+          "score_band": "blocked",
+          "hard_gates": [
+            "token_overlap_too_low",
+            "global_barcode_mismatch"
+          ],
+          "blockers": [
+            "offline_scoring_only_not_runtime_match",
+            "not_auto_accept_allowed",
+            "alias_activation_not_allowed",
+            "gold_set_promotion_not_allowed",
+            "missing_quantity_evidence",
+            "missing_brand_evidence",
+            "missing_category_evidence",
+            "token_overlap_too_low",
+            "global_barcode_mismatch"
+          ],
+          "may_auto_accept": false,
+          "may_activate_alias": false,
+          "may_match_runtime": false,
+          "may_promote_gold_set": false
+        }
+      ]
+    },
+    {
+      "row_key": "ignored_local_receipt_022:parsed_row_02:7290117264492",
+      "receipt_id": "ignored_local_receipt_022",
+      "row_id": "parsed_row_02",
+      "code": "7290117264492",
+      "code_shape": "global_ean13_shape",
+      "parsed_name": "OCR line 2",
+      "line_total": 15.9,
+      "top_candidates": [
+        {
+          "pair_id": "ignored_local_receipt_022:parsed_row_02:7290117264492->cp_cocoa_pebbles_cereal_311g",
+          "canonical_key": "cp_cocoa_pebbles_cereal_311g",
+          "canonical_name": "דגני בוקר קוקו פבלס 311 גרם",
+          "score": 0.1755,
+          "score_band": "blocked",
+          "hard_gates": [
+            "token_overlap_too_low",
+            "global_barcode_mismatch",
+            "ambiguous_score_tie"
+          ],
+          "blockers": [
+            "offline_scoring_only_not_runtime_match",
+            "not_auto_accept_allowed",
+            "alias_activation_not_allowed",
+            "gold_set_promotion_not_allowed",
+            "missing_quantity_evidence",
+            "missing_brand_evidence",
+            "missing_category_evidence",
+            "token_overlap_too_low",
+            "global_barcode_mismatch",
+            "ambiguous_score_tie"
+          ],
+          "may_auto_accept": false,
+          "may_activate_alias": false,
+          "may_match_runtime": false,
+          "may_promote_gold_set": false
+        },
+        {
+          "pair_id": "ignored_local_receipt_022:parsed_row_02:7290117264492->cp_hashachar_spread_500g",
+          "canonical_key": "cp_hashachar_spread_500g",
+          "canonical_name": "ממרח השחר 500 גרם",
+          "score": 0.1755,
+          "score_band": "blocked",
+          "hard_gates": [
+            "token_overlap_too_low",
+            "global_barcode_mismatch",
+            "ambiguous_score_tie"
+          ],
+          "blockers": [
+            "offline_scoring_only_not_runtime_match",
+            "not_auto_accept_allowed",
+            "alias_activation_not_allowed",
+            "gold_set_promotion_not_allowed",
+            "missing_quantity_evidence",
+            "missing_brand_evidence",
+            "missing_category_evidence",
+            "token_overlap_too_low",
+            "global_barcode_mismatch",
+            "ambiguous_score_tie"
+          ],
+          "may_auto_accept": false,
+          "may_activate_alias": false,
+          "may_match_runtime": false,
+          "may_promote_gold_set": false
+        },
+        {
+          "pair_id": "ignored_local_receipt_022:parsed_row_02:7290117264492->cp_large_eggs_12",
+          "canonical_key": "cp_large_eggs_12",
+          "canonical_name": "ביצים L מארז 12 יחידות",
+          "score": 0.1755,
+          "score_band": "blocked",
+          "hard_gates": [
+            "token_overlap_too_low",
+            "global_barcode_mismatch",
+            "ambiguous_score_tie"
+          ],
+          "blockers": [
+            "offline_scoring_only_not_runtime_match",
+            "not_auto_accept_allowed",
+            "alias_activation_not_allowed",
+            "gold_set_promotion_not_allowed",
+            "missing_quantity_evidence",
+            "missing_brand_evidence",
+            "missing_category_evidence",
+            "token_overlap_too_low",
+            "global_barcode_mismatch",
+            "ambiguous_score_tie"
+          ],
+          "may_auto_accept": false,
+          "may_activate_alias": false,
+          "may_match_runtime": false,
+          "may_promote_gold_set": false
+        }
+      ]
+    },
+    {
+      "row_key": "ignored_local_receipt_022:parsed_row_03:7290117264492",
+      "receipt_id": "ignored_local_receipt_022",
+      "row_id": "parsed_row_03",
+      "code": "7290117264492",
+      "code_shape": "global_ean13_shape",
+      "parsed_name": "OCR line 3",
+      "line_total": 15.9,
+      "top_candidates": [
+        {
+          "pair_id": "ignored_local_receipt_022:parsed_row_03:7290117264492->cp_cocoa_pebbles_cereal_311g",
+          "canonical_key": "cp_cocoa_pebbles_cereal_311g",
+          "canonical_name": "דגני בוקר קוקו פבלס 311 גרם",
+          "score": 0.1755,
+          "score_band": "blocked",
+          "hard_gates": [
+            "token_overlap_too_low",
+            "global_barcode_mismatch",
+            "ambiguous_score_tie"
+          ],
+          "blockers": [
+            "offline_scoring_only_not_runtime_match",
+            "not_auto_accept_allowed",
+            "alias_activation_not_allowed",
+            "gold_set_promotion_not_allowed",
+            "missing_quantity_evidence",
+            "missing_brand_evidence",
+            "missing_category_evidence",
+            "token_overlap_too_low",
+            "global_barcode_mismatch",
+            "ambiguous_score_tie"
+          ],
+          "may_auto_accept": false,
+          "may_activate_alias": false,
+          "may_match_runtime": false,
+          "may_promote_gold_set": false
+        },
+        {
+          "pair_id": "ignored_local_receipt_022:parsed_row_03:7290117264492->cp_hashachar_spread_500g",
+          "canonical_key": "cp_hashachar_spread_500g",
+          "canonical_name": "ממרח השחר 500 גרם",
+          "score": 0.1755,
+          "score_band": "blocked",
+          "hard_gates": [
+            "token_overlap_too_low",
+            "global_barcode_mismatch",
+            "ambiguous_score_tie"
+          ],
+          "blockers": [
+            "offline_scoring_only_not_runtime_match",
+            "not_auto_accept_allowed",
+            "alias_activation_not_allowed",
+            "gold_set_promotion_not_allowed",
+            "missing_quantity_evidence",
+            "missing_brand_evidence",
+            "missing_category_evidence",
+            "token_overlap_too_low",
+            "global_barcode_mismatch",
+            "ambiguous_score_tie"
+          ],
+          "may_auto_accept": false,
+          "may_activate_alias": false,
+          "may_match_runtime": false,
+          "may_promote_gold_set": false
+        },
+        {
+          "pair_id": "ignored_local_receipt_022:parsed_row_03:7290117264492->cp_large_eggs_12",
+          "canonical_key": "cp_large_eggs_12",
+          "canonical_name": "ביצים L מארז 12 יחידות",
+          "score": 0.1755,
+          "score_band": "blocked",
+          "hard_gates": [
+            "token_overlap_too_low",
+            "global_barcode_mismatch",
+            "ambiguous_score_tie"
+          ],
+          "blockers": [
+            "offline_scoring_only_not_runtime_match",
+            "not_auto_accept_allowed",
+            "alias_activation_not_allowed",
+            "gold_set_promotion_not_allowed",
+            "missing_quantity_evidence",
+            "missing_brand_evidence",
+            "missing_category_evidence",
+            "token_overlap_too_low",
+            "global_barcode_mismatch",
+            "ambiguous_score_tie"
+          ],
+          "may_auto_accept": false,
+          "may_activate_alias": false,
+          "may_match_runtime": false,
+          "may_promote_gold_set": false
+        }
+      ]
+    },
+    {
+      "row_key": "ignored_local_receipt_023:parsed_row_01:884912129512",
+      "receipt_id": "ignored_local_receipt_023",
+      "row_id": "parsed_row_01",
+      "code": "884912129512",
+      "code_shape": "global_upca_shape",
+      "parsed_name": "דגני בוקר קוקו פבלס 311 גרם",
+      "line_total": 21.6,
+      "top_candidates": [
+        {
+          "pair_id": "ignored_local_receipt_023:parsed_row_01:884912129512->cp_cocoa_pebbles_cereal_311g",
+          "canonical_key": "cp_cocoa_pebbles_cereal_311g",
+          "canonical_name": "דגני בוקר קוקו פבלס 311 גרם",
+          "score": 0.8295,
+          "score_band": "review_candidate",
+          "hard_gates": [],
+          "blockers": [
+            "offline_scoring_only_not_runtime_match",
+            "not_auto_accept_allowed",
+            "alias_activation_not_allowed",
+            "gold_set_promotion_not_allowed",
+            "missing_brand_evidence",
+            "missing_category_evidence"
+          ],
+          "may_auto_accept": false,
+          "may_activate_alias": false,
+          "may_match_runtime": false,
+          "may_promote_gold_set": false
+        },
+        {
+          "pair_id": "ignored_local_receipt_023:parsed_row_01:884912129512->cp_hashachar_spread_500g",
+          "canonical_key": "cp_hashachar_spread_500g",
+          "canonical_name": "ממרח השחר 500 גרם",
+          "score": 0.1667,
+          "score_band": "blocked",
+          "hard_gates": [
+            "token_overlap_too_low",
+            "quantity_value_conflict",
+            "global_barcode_mismatch"
+          ],
+          "blockers": [
+            "offline_scoring_only_not_runtime_match",
+            "not_auto_accept_allowed",
+            "alias_activation_not_allowed",
+            "gold_set_promotion_not_allowed",
+            "missing_brand_evidence",
+            "missing_category_evidence",
+            "token_overlap_too_low",
+            "quantity_value_conflict",
+            "global_barcode_mismatch"
+          ],
+          "may_auto_accept": false,
+          "may_activate_alias": false,
+          "may_match_runtime": false,
+          "may_promote_gold_set": false
+        },
+        {
+          "pair_id": "ignored_local_receipt_023:parsed_row_01:884912129512->cp_osem_bamba_80g",
+          "canonical_key": "cp_osem_bamba_80g",
+          "canonical_name": "במבה אסם 80 גרם",
+          "score": 0.1667,
+          "score_band": "blocked",
+          "hard_gates": [
+            "token_overlap_too_low",
+            "quantity_value_conflict",
+            "global_barcode_mismatch"
+          ],
+          "blockers": [
+            "offline_scoring_only_not_runtime_match",
+            "not_auto_accept_allowed",
+            "alias_activation_not_allowed",
+            "gold_set_promotion_not_allowed",
+            "missing_brand_evidence",
+            "missing_category_evidence",
+            "token_overlap_too_low",
+            "quantity_value_conflict",
+            "global_barcode_mismatch"
+          ],
+          "may_auto_accept": false,
+          "may_activate_alias": false,
+          "may_match_runtime": false,
+          "may_promote_gold_set": false
+        }
+      ]
+    },
+    {
+      "row_key": "ignored_local_receipt_023:parsed_row_02:8410376037883",
+      "receipt_id": "ignored_local_receipt_023",
+      "row_id": "parsed_row_02",
+      "code": "8410376037883",
+      "code_shape": "global_ean13_shape",
+      "parsed_name": "עוגיות שוקולד ציפ",
+      "line_total": 37.2,
+      "top_candidates": [
+        {
+          "pair_id": "ignored_local_receipt_023:parsed_row_02:8410376037883->cp_cocoa_pebbles_cereal_311g",
+          "canonical_key": "cp_cocoa_pebbles_cereal_311g",
+          "canonical_name": "דגני בוקר קוקו פבלס 311 גרם",
+          "score": 0.1755,
+          "score_band": "blocked",
+          "hard_gates": [
+            "token_overlap_too_low",
+            "global_barcode_mismatch",
+            "ambiguous_score_tie"
+          ],
+          "blockers": [
+            "offline_scoring_only_not_runtime_match",
+            "not_auto_accept_allowed",
+            "alias_activation_not_allowed",
+            "gold_set_promotion_not_allowed",
+            "missing_quantity_evidence",
+            "missing_brand_evidence",
+            "missing_category_evidence",
+            "token_overlap_too_low",
+            "global_barcode_mismatch",
+            "ambiguous_score_tie"
+          ],
+          "may_auto_accept": false,
+          "may_activate_alias": false,
+          "may_match_runtime": false,
+          "may_promote_gold_set": false
+        },
+        {
+          "pair_id": "ignored_local_receipt_023:parsed_row_02:8410376037883->cp_hashachar_spread_500g",
+          "canonical_key": "cp_hashachar_spread_500g",
+          "canonical_name": "ממרח השחר 500 גרם",
+          "score": 0.1755,
+          "score_band": "blocked",
+          "hard_gates": [
+            "token_overlap_too_low",
+            "global_barcode_mismatch",
+            "ambiguous_score_tie"
+          ],
+          "blockers": [
+            "offline_scoring_only_not_runtime_match",
+            "not_auto_accept_allowed",
+            "alias_activation_not_allowed",
+            "gold_set_promotion_not_allowed",
+            "missing_quantity_evidence",
+            "missing_brand_evidence",
+            "missing_category_evidence",
+            "token_overlap_too_low",
+            "global_barcode_mismatch",
+            "ambiguous_score_tie"
+          ],
+          "may_auto_accept": false,
+          "may_activate_alias": false,
+          "may_match_runtime": false,
+          "may_promote_gold_set": false
+        },
+        {
+          "pair_id": "ignored_local_receipt_023:parsed_row_02:8410376037883->cp_large_eggs_12",
+          "canonical_key": "cp_large_eggs_12",
+          "canonical_name": "ביצים L מארז 12 יחידות",
+          "score": 0.1755,
+          "score_band": "blocked",
+          "hard_gates": [
+            "token_overlap_too_low",
+            "global_barcode_mismatch",
+            "ambiguous_score_tie"
+          ],
+          "blockers": [
+            "offline_scoring_only_not_runtime_match",
+            "not_auto_accept_allowed",
+            "alias_activation_not_allowed",
+            "gold_set_promotion_not_allowed",
+            "missing_quantity_evidence",
+            "missing_brand_evidence",
+            "missing_category_evidence",
+            "token_overlap_too_low",
+            "global_barcode_mismatch",
+            "ambiguous_score_tie"
+          ],
+          "may_auto_accept": false,
+          "may_activate_alias": false,
+          "may_match_runtime": false,
+          "may_promote_gold_set": false
+        }
+      ]
+    },
+    {
+      "row_key": "ignored_local_receipt_023:parsed_row_03:7290000000091",
+      "receipt_id": "ignored_local_receipt_023",
+      "row_id": "parsed_row_03",
+      "code": "7290000000091",
+      "code_shape": "global_ean13_shape",
+      "parsed_name": "דמי משלוח - אחר א",
+      "line_total": 29.9,
+      "top_candidates": [
+        {
+          "pair_id": "ignored_local_receipt_023:parsed_row_03:7290000000091->cp_cocoa_pebbles_cereal_311g",
+          "canonical_key": "cp_cocoa_pebbles_cereal_311g",
+          "canonical_name": "דגני בוקר קוקו פבלס 311 גרם",
+          "score": 0.1755,
+          "score_band": "blocked",
+          "hard_gates": [
+            "token_overlap_too_low",
+            "global_barcode_mismatch",
+            "ambiguous_score_tie"
+          ],
+          "blockers": [
+            "offline_scoring_only_not_runtime_match",
+            "not_auto_accept_allowed",
+            "alias_activation_not_allowed",
+            "gold_set_promotion_not_allowed",
+            "missing_quantity_evidence",
+            "missing_brand_evidence",
+            "missing_category_evidence",
+            "token_overlap_too_low",
+            "global_barcode_mismatch",
+            "ambiguous_score_tie"
+          ],
+          "may_auto_accept": false,
+          "may_activate_alias": false,
+          "may_match_runtime": false,
+          "may_promote_gold_set": false
+        },
+        {
+          "pair_id": "ignored_local_receipt_023:parsed_row_03:7290000000091->cp_hashachar_spread_500g",
+          "canonical_key": "cp_hashachar_spread_500g",
+          "canonical_name": "ממרח השחר 500 גרם",
+          "score": 0.1755,
+          "score_band": "blocked",
+          "hard_gates": [
+            "token_overlap_too_low",
+            "global_barcode_mismatch",
+            "ambiguous_score_tie"
+          ],
+          "blockers": [
+            "offline_scoring_only_not_runtime_match",
+            "not_auto_accept_allowed",
+            "alias_activation_not_allowed",
+            "gold_set_promotion_not_allowed",
+            "missing_quantity_evidence",
+            "missing_brand_evidence",
+            "missing_category_evidence",
+            "token_overlap_too_low",
+            "global_barcode_mismatch",
+            "ambiguous_score_tie"
+          ],
+          "may_auto_accept": false,
+          "may_activate_alias": false,
+          "may_match_runtime": false,
+          "may_promote_gold_set": false
+        },
+        {
+          "pair_id": "ignored_local_receipt_023:parsed_row_03:7290000000091->cp_large_eggs_12",
+          "canonical_key": "cp_large_eggs_12",
+          "canonical_name": "ביצים L מארז 12 יחידות",
+          "score": 0.1755,
+          "score_band": "blocked",
+          "hard_gates": [
+            "token_overlap_too_low",
+            "global_barcode_mismatch",
+            "ambiguous_score_tie"
+          ],
+          "blockers": [
+            "offline_scoring_only_not_runtime_match",
+            "not_auto_accept_allowed",
+            "alias_activation_not_allowed",
+            "gold_set_promotion_not_allowed",
+            "missing_quantity_evidence",
+            "missing_brand_evidence",
+            "missing_category_evidence",
+            "token_overlap_too_low",
+            "global_barcode_mismatch",
+            "ambiguous_score_tie"
+          ],
+          "may_auto_accept": false,
+          "may_activate_alias": false,
+          "may_match_runtime": false,
+          "may_promote_gold_set": false
+        }
+      ]
+    },
+    {
+      "row_key": "ignored_local_receipt_023:parsed_row_04:7290000189192",
+      "receipt_id": "ignored_local_receipt_023",
+      "row_id": "parsed_row_04",
+      "code": "7290000189192",
+      "code_shape": "global_ean13_shape",
+      "parsed_name": "סופר מטלית מטליות",
+      "line_total": 15.9,
+      "top_candidates": [
+        {
+          "pair_id": "ignored_local_receipt_023:parsed_row_04:7290000189192->cp_cocoa_pebbles_cereal_311g",
+          "canonical_key": "cp_cocoa_pebbles_cereal_311g",
+          "canonical_name": "דגני בוקר קוקו פבלס 311 גרם",
+          "score": 0.1755,
+          "score_band": "blocked",
+          "hard_gates": [
+            "token_overlap_too_low",
+            "global_barcode_mismatch",
+            "ambiguous_score_tie"
+          ],
+          "blockers": [
+            "offline_scoring_only_not_runtime_match",
+            "not_auto_accept_allowed",
+            "alias_activation_not_allowed",
+            "gold_set_promotion_not_allowed",
+            "missing_quantity_evidence",
+            "missing_brand_evidence",
+            "missing_category_evidence",
+            "token_overlap_too_low",
+            "global_barcode_mismatch",
+            "ambiguous_score_tie"
+          ],
+          "may_auto_accept": false,
+          "may_activate_alias": false,
+          "may_match_runtime": false,
+          "may_promote_gold_set": false
+        },
+        {
+          "pair_id": "ignored_local_receipt_023:parsed_row_04:7290000189192->cp_hashachar_spread_500g",
+          "canonical_key": "cp_hashachar_spread_500g",
+          "canonical_name": "ממרח השחר 500 גרם",
+          "score": 0.1755,
+          "score_band": "blocked",
+          "hard_gates": [
+            "token_overlap_too_low",
+            "global_barcode_mismatch",
+            "ambiguous_score_tie"
+          ],
+          "blockers": [
+            "offline_scoring_only_not_runtime_match",
+            "not_auto_accept_allowed",
+            "alias_activation_not_allowed",
+            "gold_set_promotion_not_allowed",
+            "missing_quantity_evidence",
+            "missing_brand_evidence",
+            "missing_category_evidence",
+            "token_overlap_too_low",
+            "global_barcode_mismatch",
+            "ambiguous_score_tie"
+          ],
+          "may_auto_accept": false,
+          "may_activate_alias": false,
+          "may_match_runtime": false,
+          "may_promote_gold_set": false
+        },
+        {
+          "pair_id": "ignored_local_receipt_023:parsed_row_04:7290000189192->cp_large_eggs_12",
+          "canonical_key": "cp_large_eggs_12",
+          "canonical_name": "ביצים L מארז 12 יחידות",
+          "score": 0.1755,
+          "score_band": "blocked",
+          "hard_gates": [
+            "token_overlap_too_low",
+            "global_barcode_mismatch",
+            "ambiguous_score_tie"
+          ],
+          "blockers": [
+            "offline_scoring_only_not_runtime_match",
+            "not_auto_accept_allowed",
+            "alias_activation_not_allowed",
+            "gold_set_promotion_not_allowed",
+            "missing_quantity_evidence",
+            "missing_brand_evidence",
+            "missing_category_evidence",
+            "token_overlap_too_low",
+            "global_barcode_mismatch",
+            "ambiguous_score_tie"
+          ],
+          "may_auto_accept": false,
+          "may_activate_alias": false,
+          "may_match_runtime": false,
+          "may_promote_gold_set": false
+        }
+      ]
+    },
+    {
+      "row_key": "ignored_local_receipt_023:parsed_row_05:8410376061772",
+      "receipt_id": "ignored_local_receipt_023",
+      "row_id": "parsed_row_05",
+      "code": "8410376061772",
+      "code_shape": "global_ean13_shape",
+      "parsed_name": "גולון ללא גלוטן ש",
+      "line_total": 41.8,
+      "top_candidates": [
+        {
+          "pair_id": "ignored_local_receipt_023:parsed_row_05:8410376061772->cp_cocoa_pebbles_cereal_311g",
+          "canonical_key": "cp_cocoa_pebbles_cereal_311g",
+          "canonical_name": "דגני בוקר קוקו פבלס 311 גרם",
+          "score": 0.1755,
+          "score_band": "blocked",
+          "hard_gates": [
+            "token_overlap_too_low",
+            "global_barcode_mismatch",
+            "ambiguous_score_tie"
+          ],
+          "blockers": [
+            "offline_scoring_only_not_runtime_match",
+            "not_auto_accept_allowed",
+            "alias_activation_not_allowed",
+            "gold_set_promotion_not_allowed",
+            "missing_quantity_evidence",
+            "missing_brand_evidence",
+            "missing_category_evidence",
+            "token_overlap_too_low",
+            "global_barcode_mismatch",
+            "ambiguous_score_tie"
+          ],
+          "may_auto_accept": false,
+          "may_activate_alias": false,
+          "may_match_runtime": false,
+          "may_promote_gold_set": false
+        },
+        {
+          "pair_id": "ignored_local_receipt_023:parsed_row_05:8410376061772->cp_hashachar_spread_500g",
+          "canonical_key": "cp_hashachar_spread_500g",
+          "canonical_name": "ממרח השחר 500 גרם",
+          "score": 0.1755,
+          "score_band": "blocked",
+          "hard_gates": [
+            "token_overlap_too_low",
+            "global_barcode_mismatch",
+            "ambiguous_score_tie"
+          ],
+          "blockers": [
+            "offline_scoring_only_not_runtime_match",
+            "not_auto_accept_allowed",
+            "alias_activation_not_allowed",
+            "gold_set_promotion_not_allowed",
+            "missing_quantity_evidence",
+            "missing_brand_evidence",
+            "missing_category_evidence",
+            "token_overlap_too_low",
+            "global_barcode_mismatch",
+            "ambiguous_score_tie"
+          ],
+          "may_auto_accept": false,
+          "may_activate_alias": false,
+          "may_match_runtime": false,
+          "may_promote_gold_set": false
+        },
+        {
+          "pair_id": "ignored_local_receipt_023:parsed_row_05:8410376061772->cp_large_eggs_12",
+          "canonical_key": "cp_large_eggs_12",
+          "canonical_name": "ביצים L מארז 12 יחידות",
+          "score": 0.1755,
+          "score_band": "blocked",
+          "hard_gates": [
+            "token_overlap_too_low",
+            "global_barcode_mismatch",
+            "ambiguous_score_tie"
+          ],
+          "blockers": [
+            "offline_scoring_only_not_runtime_match",
+            "not_auto_accept_allowed",
+            "alias_activation_not_allowed",
+            "gold_set_promotion_not_allowed",
+            "missing_quantity_evidence",
+            "missing_brand_evidence",
+            "missing_category_evidence",
+            "token_overlap_too_low",
+            "global_barcode_mismatch",
+            "ambiguous_score_tie"
+          ],
+          "may_auto_accept": false,
+          "may_activate_alias": false,
+          "may_match_runtime": false,
+          "may_promote_gold_set": false
+        }
+      ]
+    },
+    {
+      "row_key": "ignored_local_receipt_023:parsed_row_06:8410376064353",
+      "receipt_id": "ignored_local_receipt_023",
+      "row_id": "parsed_row_06",
+      "code": "8410376064353",
+      "code_shape": "global_ean13_shape",
+      "parsed_name": "ביסקוויט עם מילוי",
+      "line_total": 120,
+      "top_candidates": [
+        {
+          "pair_id": "ignored_local_receipt_023:parsed_row_06:8410376064353->cp_cocoa_pebbles_cereal_311g",
+          "canonical_key": "cp_cocoa_pebbles_cereal_311g",
+          "canonical_name": "דגני בוקר קוקו פבלס 311 גרם",
+          "score": 0.1755,
+          "score_band": "blocked",
+          "hard_gates": [
+            "token_overlap_too_low",
+            "global_barcode_mismatch",
+            "ambiguous_score_tie"
+          ],
+          "blockers": [
+            "offline_scoring_only_not_runtime_match",
+            "not_auto_accept_allowed",
+            "alias_activation_not_allowed",
+            "gold_set_promotion_not_allowed",
+            "missing_quantity_evidence",
+            "missing_brand_evidence",
+            "missing_category_evidence",
+            "token_overlap_too_low",
+            "global_barcode_mismatch",
+            "ambiguous_score_tie"
+          ],
+          "may_auto_accept": false,
+          "may_activate_alias": false,
+          "may_match_runtime": false,
+          "may_promote_gold_set": false
+        },
+        {
+          "pair_id": "ignored_local_receipt_023:parsed_row_06:8410376064353->cp_hashachar_spread_500g",
+          "canonical_key": "cp_hashachar_spread_500g",
+          "canonical_name": "ממרח השחר 500 גרם",
+          "score": 0.1755,
+          "score_band": "blocked",
+          "hard_gates": [
+            "token_overlap_too_low",
+            "global_barcode_mismatch",
+            "ambiguous_score_tie"
+          ],
+          "blockers": [
+            "offline_scoring_only_not_runtime_match",
+            "not_auto_accept_allowed",
+            "alias_activation_not_allowed",
+            "gold_set_promotion_not_allowed",
+            "missing_quantity_evidence",
+            "missing_brand_evidence",
+            "missing_category_evidence",
+            "token_overlap_too_low",
+            "global_barcode_mismatch",
+            "ambiguous_score_tie"
+          ],
+          "may_auto_accept": false,
+          "may_activate_alias": false,
+          "may_match_runtime": false,
+          "may_promote_gold_set": false
+        },
+        {
+          "pair_id": "ignored_local_receipt_023:parsed_row_06:8410376064353->cp_large_eggs_12",
+          "canonical_key": "cp_large_eggs_12",
+          "canonical_name": "ביצים L מארז 12 יחידות",
+          "score": 0.1755,
+          "score_band": "blocked",
+          "hard_gates": [
+            "token_overlap_too_low",
+            "global_barcode_mismatch",
+            "ambiguous_score_tie"
+          ],
+          "blockers": [
+            "offline_scoring_only_not_runtime_match",
+            "not_auto_accept_allowed",
+            "alias_activation_not_allowed",
+            "gold_set_promotion_not_allowed",
+            "missing_quantity_evidence",
+            "missing_brand_evidence",
+            "missing_category_evidence",
+            "token_overlap_too_low",
+            "global_barcode_mismatch",
+            "ambiguous_score_tie"
+          ],
+          "may_auto_accept": false,
+          "may_activate_alias": false,
+          "may_match_runtime": false,
+          "may_promote_gold_set": false
+        }
+      ]
+    },
+    {
+      "row_key": "ignored_local_receipt_023:parsed_row_07:7290119373048",
+      "receipt_id": "ignored_local_receipt_023",
+      "row_id": "parsed_row_07",
+      "code": "7290119373048",
+      "code_shape": "global_ean13_shape",
+      "parsed_name": "פסק זמן מילוי וופ",
+      "line_total": 10.7,
+      "top_candidates": [
+        {
+          "pair_id": "ignored_local_receipt_023:parsed_row_07:7290119373048->cp_pesek_zman_wafer_fingers_108g",
+          "canonical_key": "cp_pesek_zman_wafer_fingers_108g",
+          "canonical_name": "פסק זמן אצבעות וופל קרמל 108 גרם",
+          "score": 0.3699,
+          "score_band": "blocked",
+          "hard_gates": [
+            "token_overlap_too_low"
+          ],
+          "blockers": [
+            "offline_scoring_only_not_runtime_match",
+            "not_auto_accept_allowed",
+            "alias_activation_not_allowed",
+            "gold_set_promotion_not_allowed",
+            "missing_quantity_evidence",
+            "missing_brand_evidence",
+            "missing_category_evidence",
+            "token_overlap_too_low"
+          ],
+          "may_auto_accept": false,
+          "may_activate_alias": false,
+          "may_match_runtime": false,
+          "may_promote_gold_set": false
+        },
+        {
+          "pair_id": "ignored_local_receipt_023:parsed_row_07:7290119373048->cp_cocoa_pebbles_cereal_311g",
+          "canonical_key": "cp_cocoa_pebbles_cereal_311g",
+          "canonical_name": "דגני בוקר קוקו פבלס 311 גרם",
+          "score": 0.1755,
+          "score_band": "blocked",
+          "hard_gates": [
+            "token_overlap_too_low",
+            "global_barcode_mismatch"
+          ],
+          "blockers": [
+            "offline_scoring_only_not_runtime_match",
+            "not_auto_accept_allowed",
+            "alias_activation_not_allowed",
+            "gold_set_promotion_not_allowed",
+            "missing_quantity_evidence",
+            "missing_brand_evidence",
+            "missing_category_evidence",
+            "token_overlap_too_low",
+            "global_barcode_mismatch"
+          ],
+          "may_auto_accept": false,
+          "may_activate_alias": false,
+          "may_match_runtime": false,
+          "may_promote_gold_set": false
+        },
+        {
+          "pair_id": "ignored_local_receipt_023:parsed_row_07:7290119373048->cp_hashachar_spread_500g",
+          "canonical_key": "cp_hashachar_spread_500g",
+          "canonical_name": "ממרח השחר 500 גרם",
+          "score": 0.1755,
+          "score_band": "blocked",
+          "hard_gates": [
+            "token_overlap_too_low",
+            "global_barcode_mismatch"
+          ],
+          "blockers": [
+            "offline_scoring_only_not_runtime_match",
+            "not_auto_accept_allowed",
+            "alias_activation_not_allowed",
+            "gold_set_promotion_not_allowed",
+            "missing_quantity_evidence",
+            "missing_brand_evidence",
+            "missing_category_evidence",
+            "token_overlap_too_low",
+            "global_barcode_mismatch"
+          ],
+          "may_auto_accept": false,
+          "may_activate_alias": false,
+          "may_match_runtime": false,
+          "may_promote_gold_set": false
+        }
+      ]
+    },
+    {
+      "row_key": "ignored_local_receipt_023:parsed_row_08:8410376064353",
+      "receipt_id": "ignored_local_receipt_023",
+      "row_id": "parsed_row_08",
+      "code": "8410376064353",
+      "code_shape": "global_ean13_shape",
+      "parsed_name": "ביסקוויט עם מילוי",
+      "line_total": 20,
+      "top_candidates": [
+        {
+          "pair_id": "ignored_local_receipt_023:parsed_row_08:8410376064353->cp_cocoa_pebbles_cereal_311g",
+          "canonical_key": "cp_cocoa_pebbles_cereal_311g",
+          "canonical_name": "דגני בוקר קוקו פבלס 311 גרם",
+          "score": 0.1755,
+          "score_band": "blocked",
+          "hard_gates": [
+            "token_overlap_too_low",
+            "global_barcode_mismatch",
+            "ambiguous_score_tie"
+          ],
+          "blockers": [
+            "offline_scoring_only_not_runtime_match",
+            "not_auto_accept_allowed",
+            "alias_activation_not_allowed",
+            "gold_set_promotion_not_allowed",
+            "missing_quantity_evidence",
+            "missing_brand_evidence",
+            "missing_category_evidence",
+            "token_overlap_too_low",
+            "global_barcode_mismatch",
+            "ambiguous_score_tie"
+          ],
+          "may_auto_accept": false,
+          "may_activate_alias": false,
+          "may_match_runtime": false,
+          "may_promote_gold_set": false
+        },
+        {
+          "pair_id": "ignored_local_receipt_023:parsed_row_08:8410376064353->cp_hashachar_spread_500g",
+          "canonical_key": "cp_hashachar_spread_500g",
+          "canonical_name": "ממרח השחר 500 גרם",
+          "score": 0.1755,
+          "score_band": "blocked",
+          "hard_gates": [
+            "token_overlap_too_low",
+            "global_barcode_mismatch",
+            "ambiguous_score_tie"
+          ],
+          "blockers": [
+            "offline_scoring_only_not_runtime_match",
+            "not_auto_accept_allowed",
+            "alias_activation_not_allowed",
+            "gold_set_promotion_not_allowed",
+            "missing_quantity_evidence",
+            "missing_brand_evidence",
+            "missing_category_evidence",
+            "token_overlap_too_low",
+            "global_barcode_mismatch",
+            "ambiguous_score_tie"
+          ],
+          "may_auto_accept": false,
+          "may_activate_alias": false,
+          "may_match_runtime": false,
+          "may_promote_gold_set": false
+        },
+        {
+          "pair_id": "ignored_local_receipt_023:parsed_row_08:8410376064353->cp_large_eggs_12",
+          "canonical_key": "cp_large_eggs_12",
+          "canonical_name": "ביצים L מארז 12 יחידות",
+          "score": 0.1755,
+          "score_band": "blocked",
+          "hard_gates": [
+            "token_overlap_too_low",
+            "global_barcode_mismatch",
+            "ambiguous_score_tie"
+          ],
+          "blockers": [
+            "offline_scoring_only_not_runtime_match",
+            "not_auto_accept_allowed",
+            "alias_activation_not_allowed",
+            "gold_set_promotion_not_allowed",
+            "missing_quantity_evidence",
+            "missing_brand_evidence",
+            "missing_category_evidence",
+            "token_overlap_too_low",
+            "global_barcode_mismatch",
+            "ambiguous_score_tie"
+          ],
+          "may_auto_accept": false,
+          "may_activate_alias": false,
+          "may_match_runtime": false,
+          "may_promote_gold_set": false
+        }
+      ]
+    },
+    {
+      "row_key": "ignored_local_receipt_023:parsed_row_09:7290016272796",
+      "receipt_id": "ignored_local_receipt_023",
+      "row_id": "parsed_row_09",
+      "code": "7290016272796",
+      "code_shape": "global_ean13_shape",
+      "parsed_name": "נייר טואלט רמי לו",
+      "line_total": 29.9,
+      "top_candidates": [
+        {
+          "pair_id": "ignored_local_receipt_023:parsed_row_09:7290016272796->cp_cocoa_pebbles_cereal_311g",
+          "canonical_key": "cp_cocoa_pebbles_cereal_311g",
+          "canonical_name": "דגני בוקר קוקו פבלס 311 גרם",
+          "score": 0.1755,
+          "score_band": "blocked",
+          "hard_gates": [
+            "token_overlap_too_low",
+            "global_barcode_mismatch",
+            "ambiguous_score_tie"
+          ],
+          "blockers": [
+            "offline_scoring_only_not_runtime_match",
+            "not_auto_accept_allowed",
+            "alias_activation_not_allowed",
+            "gold_set_promotion_not_allowed",
+            "missing_quantity_evidence",
+            "missing_brand_evidence",
+            "missing_category_evidence",
+            "token_overlap_too_low",
+            "global_barcode_mismatch",
+            "ambiguous_score_tie"
+          ],
+          "may_auto_accept": false,
+          "may_activate_alias": false,
+          "may_match_runtime": false,
+          "may_promote_gold_set": false
+        },
+        {
+          "pair_id": "ignored_local_receipt_023:parsed_row_09:7290016272796->cp_hashachar_spread_500g",
+          "canonical_key": "cp_hashachar_spread_500g",
+          "canonical_name": "ממרח השחר 500 גרם",
+          "score": 0.1755,
+          "score_band": "blocked",
+          "hard_gates": [
+            "token_overlap_too_low",
+            "global_barcode_mismatch",
+            "ambiguous_score_tie"
+          ],
+          "blockers": [
+            "offline_scoring_only_not_runtime_match",
+            "not_auto_accept_allowed",
+            "alias_activation_not_allowed",
+            "gold_set_promotion_not_allowed",
+            "missing_quantity_evidence",
+            "missing_brand_evidence",
+            "missing_category_evidence",
+            "token_overlap_too_low",
+            "global_barcode_mismatch",
+            "ambiguous_score_tie"
+          ],
+          "may_auto_accept": false,
+          "may_activate_alias": false,
+          "may_match_runtime": false,
+          "may_promote_gold_set": false
+        },
+        {
+          "pair_id": "ignored_local_receipt_023:parsed_row_09:7290016272796->cp_large_eggs_12",
+          "canonical_key": "cp_large_eggs_12",
+          "canonical_name": "ביצים L מארז 12 יחידות",
+          "score": 0.1755,
+          "score_band": "blocked",
+          "hard_gates": [
+            "token_overlap_too_low",
+            "global_barcode_mismatch",
+            "ambiguous_score_tie"
+          ],
+          "blockers": [
+            "offline_scoring_only_not_runtime_match",
+            "not_auto_accept_allowed",
+            "alias_activation_not_allowed",
+            "gold_set_promotion_not_allowed",
+            "missing_quantity_evidence",
+            "missing_brand_evidence",
+            "missing_category_evidence",
+            "token_overlap_too_low",
+            "global_barcode_mismatch",
+            "ambiguous_score_tie"
+          ],
+          "may_auto_accept": false,
+          "may_activate_alias": false,
+          "may_match_runtime": false,
+          "may_promote_gold_set": false
+        }
+      ]
+    }
+  ],
+  "capability_flags": {
+    "mayAutoAcceptAliases": false,
+    "mayActivateAliases": false,
+    "mayMatchRuntime": false,
+    "mayEnableFuzzyMatching": false,
+    "mayWriteDb": false,
+    "mayPromoteGoldSet": false,
+    "mayPromoteLiveProof": false
+  },
+  "blockers": [
+    "offline_alias_candidates_are_review_only",
+    "false_positive_evaluator_required_before_promotion",
+    "source_evidence_required_before_alias_activation",
+    "runtime_fuzzy_matching_not_enabled",
+    "db_writes_not_allowed_by_this_report"
+  ]
+}

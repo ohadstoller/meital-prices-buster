@@ -37,4 +37,24 @@ describe("parseHebrewReceiptTextToLines", () => {
 
     expect(lines).toEqual([]);
   });
+
+  it("prefers a row total over unit-price multiplication fragments", () => {
+    const lines = parseHebrewReceiptTextToLines(`
+      12.40 X 3 37.20 עוגיות שוקולד ציפ 8410376037883
+      20.90 X 2 41.80 גולבו ללא גלוטן 8410376061772
+    `);
+
+    expect(lines).toEqual([
+      expect.objectContaining({
+        itemCode: "8410376037883",
+        lineTotal: 37.2,
+        rawName: "עוגיות שוקולד ציפ",
+      }),
+      expect.objectContaining({
+        itemCode: "8410376061772",
+        lineTotal: 41.8,
+        rawName: "גולבו ללא גלוטן",
+      }),
+    ]);
+  });
 });

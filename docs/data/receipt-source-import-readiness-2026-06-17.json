@@ -1,0 +1,1139 @@
+{
+  "artifact": "receipt_source_import_readiness_report",
+  "artifact_version": "1.0",
+  "status": "blocked_no_new_safe_import_candidates",
+  "generated_at": "2026-06-17T09:37:09.777Z",
+  "input_refs": {
+    "source_cross_reference_ref": "docs/data/receipt-source-cross-reference-2026-06-17.json",
+    "source_catalog_ref": "docs/data/mvp-canonical-seed-fixture.json"
+  },
+  "source_cross_reference_snapshot": {
+    "status": "has_official_source_expansion_candidates",
+    "decision_counts": {
+      "rejected_or_blocked": 30,
+      "accepted_for_seed_expansion": 1,
+      "already_seeded_keep_existing": 1
+    },
+    "official_source_rows_inspected": true
+  },
+  "current_seed_snapshot": {
+    "canonical_products": 11,
+    "source_product_rows": 22,
+    "unique_source_codes": 11,
+    "inactive_alias_candidates": 11
+  },
+  "readiness_counts": {
+    "blocked_non_global_or_private_code": 19,
+    "blocked_not_found_in_selected_official_sources": 7,
+    "blocked_one_chain_only": 4,
+    "already_seeded_keep_existing": 2
+  },
+  "new_import_candidate_count": 0,
+  "new_import_candidate_codes": [],
+  "candidates": [
+    {
+      "code": "2118195",
+      "code_shape": "other_numeric_shape",
+      "decision_status": "rejected_or_blocked",
+      "decision_reason": "not_global_catalog_code_shape;selected_store_source_rows_found_0_of_2",
+      "found_selected_store_rows": 0,
+      "selected_store_rows_required": 2,
+      "existing_seed_source_code": false,
+      "readiness_bucket": "blocked_non_global_or_private_code",
+      "reason": "not_global_catalog_code_shape;selected_store_source_rows_found_0_of_2",
+      "receipt_row_count": 1,
+      "selected_store_matches": [
+        {
+          "chain_key": "shufersal",
+          "found": false,
+          "item_name": null,
+          "price": null,
+          "price_update_date": null,
+          "source_file": "PriceFull7290027600007-007-179-20260617-030717.gz",
+          "source_row_ref": null,
+          "store_ref": "store_shufersal_express_ramat_gan_haraa_152"
+        },
+        {
+          "chain_key": "rami_levy",
+          "found": false,
+          "item_name": null,
+          "price": null,
+          "price_update_date": null,
+          "source_file": "PriceFull7290058140886-055-202606170010.gz",
+          "source_row_ref": null,
+          "store_ref": "store_rami_levy_ramat_hahayal_dvora_127"
+        }
+      ]
+    },
+    {
+      "code": "2120839",
+      "code_shape": "other_numeric_shape",
+      "decision_status": "rejected_or_blocked",
+      "decision_reason": "not_global_catalog_code_shape;selected_store_source_rows_found_0_of_2",
+      "found_selected_store_rows": 0,
+      "selected_store_rows_required": 2,
+      "existing_seed_source_code": false,
+      "readiness_bucket": "blocked_non_global_or_private_code",
+      "reason": "not_global_catalog_code_shape;selected_store_source_rows_found_0_of_2",
+      "receipt_row_count": 1,
+      "selected_store_matches": [
+        {
+          "chain_key": "shufersal",
+          "found": false,
+          "item_name": null,
+          "price": null,
+          "price_update_date": null,
+          "source_file": "PriceFull7290027600007-007-179-20260617-030717.gz",
+          "source_row_ref": null,
+          "store_ref": "store_shufersal_express_ramat_gan_haraa_152"
+        },
+        {
+          "chain_key": "rami_levy",
+          "found": false,
+          "item_name": null,
+          "price": null,
+          "price_update_date": null,
+          "source_file": "PriceFull7290058140886-055-202606170010.gz",
+          "source_row_ref": null,
+          "store_ref": "store_rami_levy_ramat_hahayal_dvora_127"
+        }
+      ]
+    },
+    {
+      "code": "290011199395",
+      "code_shape": "global_upca_shape",
+      "decision_status": "rejected_or_blocked",
+      "decision_reason": "selected_store_source_rows_found_0_of_2",
+      "found_selected_store_rows": 0,
+      "selected_store_rows_required": 2,
+      "existing_seed_source_code": false,
+      "readiness_bucket": "blocked_not_found_in_selected_official_sources",
+      "reason": "selected_store_source_rows_found_0_of_2",
+      "receipt_row_count": 1,
+      "selected_store_matches": [
+        {
+          "chain_key": "shufersal",
+          "found": false,
+          "item_name": null,
+          "price": null,
+          "price_update_date": null,
+          "source_file": "PriceFull7290027600007-007-179-20260617-030717.gz",
+          "source_row_ref": null,
+          "store_ref": "store_shufersal_express_ramat_gan_haraa_152"
+        },
+        {
+          "chain_key": "rami_levy",
+          "found": false,
+          "item_name": null,
+          "price": null,
+          "price_update_date": null,
+          "source_file": "PriceFull7290058140886-055-202606170010.gz",
+          "source_row_ref": null,
+          "store_ref": "store_rami_levy_ramat_hahayal_dvora_127"
+        }
+      ]
+    },
+    {
+      "code": "3281765",
+      "code_shape": "other_numeric_shape",
+      "decision_status": "rejected_or_blocked",
+      "decision_reason": "not_global_catalog_code_shape;selected_store_source_rows_found_0_of_2",
+      "found_selected_store_rows": 0,
+      "selected_store_rows_required": 2,
+      "existing_seed_source_code": false,
+      "readiness_bucket": "blocked_non_global_or_private_code",
+      "reason": "not_global_catalog_code_shape;selected_store_source_rows_found_0_of_2",
+      "receipt_row_count": 1,
+      "selected_store_matches": [
+        {
+          "chain_key": "shufersal",
+          "found": false,
+          "item_name": null,
+          "price": null,
+          "price_update_date": null,
+          "source_file": "PriceFull7290027600007-007-179-20260617-030717.gz",
+          "source_row_ref": null,
+          "store_ref": "store_shufersal_express_ramat_gan_haraa_152"
+        },
+        {
+          "chain_key": "rami_levy",
+          "found": false,
+          "item_name": null,
+          "price": null,
+          "price_update_date": null,
+          "source_file": "PriceFull7290058140886-055-202606170010.gz",
+          "source_row_ref": null,
+          "store_ref": "store_rami_levy_ramat_hahayal_dvora_127"
+        }
+      ]
+    },
+    {
+      "code": "3290801",
+      "code_shape": "other_numeric_shape",
+      "decision_status": "rejected_or_blocked",
+      "decision_reason": "not_global_catalog_code_shape;selected_store_source_rows_found_0_of_2",
+      "found_selected_store_rows": 0,
+      "selected_store_rows_required": 2,
+      "existing_seed_source_code": false,
+      "readiness_bucket": "blocked_non_global_or_private_code",
+      "reason": "not_global_catalog_code_shape;selected_store_source_rows_found_0_of_2",
+      "receipt_row_count": 3,
+      "selected_store_matches": [
+        {
+          "chain_key": "shufersal",
+          "found": false,
+          "item_name": null,
+          "price": null,
+          "price_update_date": null,
+          "source_file": "PriceFull7290027600007-007-179-20260617-030717.gz",
+          "source_row_ref": null,
+          "store_ref": "store_shufersal_express_ramat_gan_haraa_152"
+        },
+        {
+          "chain_key": "rami_levy",
+          "found": false,
+          "item_name": null,
+          "price": null,
+          "price_update_date": null,
+          "source_file": "PriceFull7290058140886-055-202606170010.gz",
+          "source_row_ref": null,
+          "store_ref": "store_rami_levy_ramat_hahayal_dvora_127"
+        }
+      ]
+    },
+    {
+      "code": "3579610",
+      "code_shape": "other_numeric_shape",
+      "decision_status": "rejected_or_blocked",
+      "decision_reason": "not_global_catalog_code_shape;selected_store_source_rows_found_0_of_2",
+      "found_selected_store_rows": 0,
+      "selected_store_rows_required": 2,
+      "existing_seed_source_code": false,
+      "readiness_bucket": "blocked_non_global_or_private_code",
+      "reason": "not_global_catalog_code_shape;selected_store_source_rows_found_0_of_2",
+      "receipt_row_count": 1,
+      "selected_store_matches": [
+        {
+          "chain_key": "shufersal",
+          "found": false,
+          "item_name": null,
+          "price": null,
+          "price_update_date": null,
+          "source_file": "PriceFull7290027600007-007-179-20260617-030717.gz",
+          "source_row_ref": null,
+          "store_ref": "store_shufersal_express_ramat_gan_haraa_152"
+        },
+        {
+          "chain_key": "rami_levy",
+          "found": false,
+          "item_name": null,
+          "price": null,
+          "price_update_date": null,
+          "source_file": "PriceFull7290058140886-055-202606170010.gz",
+          "source_row_ref": null,
+          "store_ref": "store_rami_levy_ramat_hahayal_dvora_127"
+        }
+      ]
+    },
+    {
+      "code": "3579979",
+      "code_shape": "other_numeric_shape",
+      "decision_status": "rejected_or_blocked",
+      "decision_reason": "not_global_catalog_code_shape;selected_store_source_rows_found_0_of_2",
+      "found_selected_store_rows": 0,
+      "selected_store_rows_required": 2,
+      "existing_seed_source_code": false,
+      "readiness_bucket": "blocked_non_global_or_private_code",
+      "reason": "not_global_catalog_code_shape;selected_store_source_rows_found_0_of_2",
+      "receipt_row_count": 1,
+      "selected_store_matches": [
+        {
+          "chain_key": "shufersal",
+          "found": false,
+          "item_name": null,
+          "price": null,
+          "price_update_date": null,
+          "source_file": "PriceFull7290027600007-007-179-20260617-030717.gz",
+          "source_row_ref": null,
+          "store_ref": "store_shufersal_express_ramat_gan_haraa_152"
+        },
+        {
+          "chain_key": "rami_levy",
+          "found": false,
+          "item_name": null,
+          "price": null,
+          "price_update_date": null,
+          "source_file": "PriceFull7290058140886-055-202606170010.gz",
+          "source_row_ref": null,
+          "store_ref": "store_rami_levy_ramat_hahayal_dvora_127"
+        }
+      ]
+    },
+    {
+      "code": "3580313",
+      "code_shape": "other_numeric_shape",
+      "decision_status": "rejected_or_blocked",
+      "decision_reason": "not_global_catalog_code_shape;selected_store_source_rows_found_0_of_2",
+      "found_selected_store_rows": 0,
+      "selected_store_rows_required": 2,
+      "existing_seed_source_code": false,
+      "readiness_bucket": "blocked_non_global_or_private_code",
+      "reason": "not_global_catalog_code_shape;selected_store_source_rows_found_0_of_2",
+      "receipt_row_count": 1,
+      "selected_store_matches": [
+        {
+          "chain_key": "shufersal",
+          "found": false,
+          "item_name": null,
+          "price": null,
+          "price_update_date": null,
+          "source_file": "PriceFull7290027600007-007-179-20260617-030717.gz",
+          "source_row_ref": null,
+          "store_ref": "store_shufersal_express_ramat_gan_haraa_152"
+        },
+        {
+          "chain_key": "rami_levy",
+          "found": false,
+          "item_name": null,
+          "price": null,
+          "price_update_date": null,
+          "source_file": "PriceFull7290058140886-055-202606170010.gz",
+          "source_row_ref": null,
+          "store_ref": "store_rami_levy_ramat_hahayal_dvora_127"
+        }
+      ]
+    },
+    {
+      "code": "3603257",
+      "code_shape": "other_numeric_shape",
+      "decision_status": "rejected_or_blocked",
+      "decision_reason": "not_global_catalog_code_shape;selected_store_source_rows_found_0_of_2",
+      "found_selected_store_rows": 0,
+      "selected_store_rows_required": 2,
+      "existing_seed_source_code": false,
+      "readiness_bucket": "blocked_non_global_or_private_code",
+      "reason": "not_global_catalog_code_shape;selected_store_source_rows_found_0_of_2",
+      "receipt_row_count": 1,
+      "selected_store_matches": [
+        {
+          "chain_key": "shufersal",
+          "found": false,
+          "item_name": null,
+          "price": null,
+          "price_update_date": null,
+          "source_file": "PriceFull7290027600007-007-179-20260617-030717.gz",
+          "source_row_ref": null,
+          "store_ref": "store_shufersal_express_ramat_gan_haraa_152"
+        },
+        {
+          "chain_key": "rami_levy",
+          "found": false,
+          "item_name": null,
+          "price": null,
+          "price_update_date": null,
+          "source_file": "PriceFull7290058140886-055-202606170010.gz",
+          "source_row_ref": null,
+          "store_ref": "store_rami_levy_ramat_hahayal_dvora_127"
+        }
+      ]
+    },
+    {
+      "code": "3623169",
+      "code_shape": "other_numeric_shape",
+      "decision_status": "rejected_or_blocked",
+      "decision_reason": "not_global_catalog_code_shape;selected_store_source_rows_found_0_of_2",
+      "found_selected_store_rows": 0,
+      "selected_store_rows_required": 2,
+      "existing_seed_source_code": false,
+      "readiness_bucket": "blocked_non_global_or_private_code",
+      "reason": "not_global_catalog_code_shape;selected_store_source_rows_found_0_of_2",
+      "receipt_row_count": 1,
+      "selected_store_matches": [
+        {
+          "chain_key": "shufersal",
+          "found": false,
+          "item_name": null,
+          "price": null,
+          "price_update_date": null,
+          "source_file": "PriceFull7290027600007-007-179-20260617-030717.gz",
+          "source_row_ref": null,
+          "store_ref": "store_shufersal_express_ramat_gan_haraa_152"
+        },
+        {
+          "chain_key": "rami_levy",
+          "found": false,
+          "item_name": null,
+          "price": null,
+          "price_update_date": null,
+          "source_file": "PriceFull7290058140886-055-202606170010.gz",
+          "source_row_ref": null,
+          "store_ref": "store_rami_levy_ramat_hahayal_dvora_127"
+        }
+      ]
+    },
+    {
+      "code": "3624298",
+      "code_shape": "other_numeric_shape",
+      "decision_status": "rejected_or_blocked",
+      "decision_reason": "not_global_catalog_code_shape;selected_store_source_rows_found_0_of_2",
+      "found_selected_store_rows": 0,
+      "selected_store_rows_required": 2,
+      "existing_seed_source_code": false,
+      "readiness_bucket": "blocked_non_global_or_private_code",
+      "reason": "not_global_catalog_code_shape;selected_store_source_rows_found_0_of_2",
+      "receipt_row_count": 1,
+      "selected_store_matches": [
+        {
+          "chain_key": "shufersal",
+          "found": false,
+          "item_name": null,
+          "price": null,
+          "price_update_date": null,
+          "source_file": "PriceFull7290027600007-007-179-20260617-030717.gz",
+          "source_row_ref": null,
+          "store_ref": "store_shufersal_express_ramat_gan_haraa_152"
+        },
+        {
+          "chain_key": "rami_levy",
+          "found": false,
+          "item_name": null,
+          "price": null,
+          "price_update_date": null,
+          "source_file": "PriceFull7290058140886-055-202606170010.gz",
+          "source_row_ref": null,
+          "store_ref": "store_rami_levy_ramat_hahayal_dvora_127"
+        }
+      ]
+    },
+    {
+      "code": "3624441",
+      "code_shape": "other_numeric_shape",
+      "decision_status": "rejected_or_blocked",
+      "decision_reason": "not_global_catalog_code_shape;selected_store_source_rows_found_0_of_2",
+      "found_selected_store_rows": 0,
+      "selected_store_rows_required": 2,
+      "existing_seed_source_code": false,
+      "readiness_bucket": "blocked_non_global_or_private_code",
+      "reason": "not_global_catalog_code_shape;selected_store_source_rows_found_0_of_2",
+      "receipt_row_count": 2,
+      "selected_store_matches": [
+        {
+          "chain_key": "shufersal",
+          "found": false,
+          "item_name": null,
+          "price": null,
+          "price_update_date": null,
+          "source_file": "PriceFull7290027600007-007-179-20260617-030717.gz",
+          "source_row_ref": null,
+          "store_ref": "store_shufersal_express_ramat_gan_haraa_152"
+        },
+        {
+          "chain_key": "rami_levy",
+          "found": false,
+          "item_name": null,
+          "price": null,
+          "price_update_date": null,
+          "source_file": "PriceFull7290058140886-055-202606170010.gz",
+          "source_row_ref": null,
+          "store_ref": "store_rami_levy_ramat_hahayal_dvora_127"
+        }
+      ]
+    },
+    {
+      "code": "3631824",
+      "code_shape": "other_numeric_shape",
+      "decision_status": "rejected_or_blocked",
+      "decision_reason": "not_global_catalog_code_shape;selected_store_source_rows_found_0_of_2",
+      "found_selected_store_rows": 0,
+      "selected_store_rows_required": 2,
+      "existing_seed_source_code": false,
+      "readiness_bucket": "blocked_non_global_or_private_code",
+      "reason": "not_global_catalog_code_shape;selected_store_source_rows_found_0_of_2",
+      "receipt_row_count": 1,
+      "selected_store_matches": [
+        {
+          "chain_key": "shufersal",
+          "found": false,
+          "item_name": null,
+          "price": null,
+          "price_update_date": null,
+          "source_file": "PriceFull7290027600007-007-179-20260617-030717.gz",
+          "source_row_ref": null,
+          "store_ref": "store_shufersal_express_ramat_gan_haraa_152"
+        },
+        {
+          "chain_key": "rami_levy",
+          "found": false,
+          "item_name": null,
+          "price": null,
+          "price_update_date": null,
+          "source_file": "PriceFull7290058140886-055-202606170010.gz",
+          "source_row_ref": null,
+          "store_ref": "store_rami_levy_ramat_hahayal_dvora_127"
+        }
+      ]
+    },
+    {
+      "code": "3636350",
+      "code_shape": "other_numeric_shape",
+      "decision_status": "rejected_or_blocked",
+      "decision_reason": "not_global_catalog_code_shape;selected_store_source_rows_found_0_of_2",
+      "found_selected_store_rows": 0,
+      "selected_store_rows_required": 2,
+      "existing_seed_source_code": false,
+      "readiness_bucket": "blocked_non_global_or_private_code",
+      "reason": "not_global_catalog_code_shape;selected_store_source_rows_found_0_of_2",
+      "receipt_row_count": 1,
+      "selected_store_matches": [
+        {
+          "chain_key": "shufersal",
+          "found": false,
+          "item_name": null,
+          "price": null,
+          "price_update_date": null,
+          "source_file": "PriceFull7290027600007-007-179-20260617-030717.gz",
+          "source_row_ref": null,
+          "store_ref": "store_shufersal_express_ramat_gan_haraa_152"
+        },
+        {
+          "chain_key": "rami_levy",
+          "found": false,
+          "item_name": null,
+          "price": null,
+          "price_update_date": null,
+          "source_file": "PriceFull7290058140886-055-202606170010.gz",
+          "source_row_ref": null,
+          "store_ref": "store_rami_levy_ramat_hahayal_dvora_127"
+        }
+      ]
+    },
+    {
+      "code": "3695518",
+      "code_shape": "other_numeric_shape",
+      "decision_status": "rejected_or_blocked",
+      "decision_reason": "not_global_catalog_code_shape;selected_store_source_rows_found_0_of_2",
+      "found_selected_store_rows": 0,
+      "selected_store_rows_required": 2,
+      "existing_seed_source_code": false,
+      "readiness_bucket": "blocked_non_global_or_private_code",
+      "reason": "not_global_catalog_code_shape;selected_store_source_rows_found_0_of_2",
+      "receipt_row_count": 1,
+      "selected_store_matches": [
+        {
+          "chain_key": "shufersal",
+          "found": false,
+          "item_name": null,
+          "price": null,
+          "price_update_date": null,
+          "source_file": "PriceFull7290027600007-007-179-20260617-030717.gz",
+          "source_row_ref": null,
+          "store_ref": "store_shufersal_express_ramat_gan_haraa_152"
+        },
+        {
+          "chain_key": "rami_levy",
+          "found": false,
+          "item_name": null,
+          "price": null,
+          "price_update_date": null,
+          "source_file": "PriceFull7290058140886-055-202606170010.gz",
+          "source_row_ref": null,
+          "store_ref": "store_rami_levy_ramat_hahayal_dvora_127"
+        }
+      ]
+    },
+    {
+      "code": "3709565",
+      "code_shape": "other_numeric_shape",
+      "decision_status": "rejected_or_blocked",
+      "decision_reason": "not_global_catalog_code_shape;selected_store_source_rows_found_0_of_2",
+      "found_selected_store_rows": 0,
+      "selected_store_rows_required": 2,
+      "existing_seed_source_code": false,
+      "readiness_bucket": "blocked_non_global_or_private_code",
+      "reason": "not_global_catalog_code_shape;selected_store_source_rows_found_0_of_2",
+      "receipt_row_count": 1,
+      "selected_store_matches": [
+        {
+          "chain_key": "shufersal",
+          "found": false,
+          "item_name": null,
+          "price": null,
+          "price_update_date": null,
+          "source_file": "PriceFull7290027600007-007-179-20260617-030717.gz",
+          "source_row_ref": null,
+          "store_ref": "store_shufersal_express_ramat_gan_haraa_152"
+        },
+        {
+          "chain_key": "rami_levy",
+          "found": false,
+          "item_name": null,
+          "price": null,
+          "price_update_date": null,
+          "source_file": "PriceFull7290058140886-055-202606170010.gz",
+          "source_row_ref": null,
+          "store_ref": "store_rami_levy_ramat_hahayal_dvora_127"
+        }
+      ]
+    },
+    {
+      "code": "3806851",
+      "code_shape": "other_numeric_shape",
+      "decision_status": "rejected_or_blocked",
+      "decision_reason": "not_global_catalog_code_shape;selected_store_source_rows_found_0_of_2",
+      "found_selected_store_rows": 0,
+      "selected_store_rows_required": 2,
+      "existing_seed_source_code": false,
+      "readiness_bucket": "blocked_non_global_or_private_code",
+      "reason": "not_global_catalog_code_shape;selected_store_source_rows_found_0_of_2",
+      "receipt_row_count": 1,
+      "selected_store_matches": [
+        {
+          "chain_key": "shufersal",
+          "found": false,
+          "item_name": null,
+          "price": null,
+          "price_update_date": null,
+          "source_file": "PriceFull7290027600007-007-179-20260617-030717.gz",
+          "source_row_ref": null,
+          "store_ref": "store_shufersal_express_ramat_gan_haraa_152"
+        },
+        {
+          "chain_key": "rami_levy",
+          "found": false,
+          "item_name": null,
+          "price": null,
+          "price_update_date": null,
+          "source_file": "PriceFull7290058140886-055-202606170010.gz",
+          "source_row_ref": null,
+          "store_ref": "store_rami_levy_ramat_hahayal_dvora_127"
+        }
+      ]
+    },
+    {
+      "code": "3833648",
+      "code_shape": "other_numeric_shape",
+      "decision_status": "rejected_or_blocked",
+      "decision_reason": "not_global_catalog_code_shape;selected_store_source_rows_found_0_of_2",
+      "found_selected_store_rows": 0,
+      "selected_store_rows_required": 2,
+      "existing_seed_source_code": false,
+      "readiness_bucket": "blocked_non_global_or_private_code",
+      "reason": "not_global_catalog_code_shape;selected_store_source_rows_found_0_of_2",
+      "receipt_row_count": 1,
+      "selected_store_matches": [
+        {
+          "chain_key": "shufersal",
+          "found": false,
+          "item_name": null,
+          "price": null,
+          "price_update_date": null,
+          "source_file": "PriceFull7290027600007-007-179-20260617-030717.gz",
+          "source_row_ref": null,
+          "store_ref": "store_shufersal_express_ramat_gan_haraa_152"
+        },
+        {
+          "chain_key": "rami_levy",
+          "found": false,
+          "item_name": null,
+          "price": null,
+          "price_update_date": null,
+          "source_file": "PriceFull7290058140886-055-202606170010.gz",
+          "source_row_ref": null,
+          "store_ref": "store_rami_levy_ramat_hahayal_dvora_127"
+        }
+      ]
+    },
+    {
+      "code": "3834365",
+      "code_shape": "other_numeric_shape",
+      "decision_status": "rejected_or_blocked",
+      "decision_reason": "not_global_catalog_code_shape;selected_store_source_rows_found_0_of_2",
+      "found_selected_store_rows": 0,
+      "selected_store_rows_required": 2,
+      "existing_seed_source_code": false,
+      "readiness_bucket": "blocked_non_global_or_private_code",
+      "reason": "not_global_catalog_code_shape;selected_store_source_rows_found_0_of_2",
+      "receipt_row_count": 1,
+      "selected_store_matches": [
+        {
+          "chain_key": "shufersal",
+          "found": false,
+          "item_name": null,
+          "price": null,
+          "price_update_date": null,
+          "source_file": "PriceFull7290027600007-007-179-20260617-030717.gz",
+          "source_row_ref": null,
+          "store_ref": "store_shufersal_express_ramat_gan_haraa_152"
+        },
+        {
+          "chain_key": "rami_levy",
+          "found": false,
+          "item_name": null,
+          "price": null,
+          "price_update_date": null,
+          "source_file": "PriceFull7290058140886-055-202606170010.gz",
+          "source_row_ref": null,
+          "store_ref": "store_rami_levy_ramat_hahayal_dvora_127"
+        }
+      ]
+    },
+    {
+      "code": "3834413",
+      "code_shape": "other_numeric_shape",
+      "decision_status": "rejected_or_blocked",
+      "decision_reason": "not_global_catalog_code_shape;selected_store_source_rows_found_0_of_2",
+      "found_selected_store_rows": 0,
+      "selected_store_rows_required": 2,
+      "existing_seed_source_code": false,
+      "readiness_bucket": "blocked_non_global_or_private_code",
+      "reason": "not_global_catalog_code_shape;selected_store_source_rows_found_0_of_2",
+      "receipt_row_count": 1,
+      "selected_store_matches": [
+        {
+          "chain_key": "shufersal",
+          "found": false,
+          "item_name": null,
+          "price": null,
+          "price_update_date": null,
+          "source_file": "PriceFull7290027600007-007-179-20260617-030717.gz",
+          "source_row_ref": null,
+          "store_ref": "store_shufersal_express_ramat_gan_haraa_152"
+        },
+        {
+          "chain_key": "rami_levy",
+          "found": false,
+          "item_name": null,
+          "price": null,
+          "price_update_date": null,
+          "source_file": "PriceFull7290058140886-055-202606170010.gz",
+          "source_row_ref": null,
+          "store_ref": "store_rami_levy_ramat_hahayal_dvora_127"
+        }
+      ]
+    },
+    {
+      "code": "501141753976",
+      "code_shape": "global_upca_shape",
+      "decision_status": "rejected_or_blocked",
+      "decision_reason": "selected_store_source_rows_found_0_of_2",
+      "found_selected_store_rows": 0,
+      "selected_store_rows_required": 2,
+      "existing_seed_source_code": false,
+      "readiness_bucket": "blocked_not_found_in_selected_official_sources",
+      "reason": "selected_store_source_rows_found_0_of_2",
+      "receipt_row_count": 1,
+      "selected_store_matches": [
+        {
+          "chain_key": "shufersal",
+          "found": false,
+          "item_name": null,
+          "price": null,
+          "price_update_date": null,
+          "source_file": "PriceFull7290027600007-007-179-20260617-030717.gz",
+          "source_row_ref": null,
+          "store_ref": "store_shufersal_express_ramat_gan_haraa_152"
+        },
+        {
+          "chain_key": "rami_levy",
+          "found": false,
+          "item_name": null,
+          "price": null,
+          "price_update_date": null,
+          "source_file": "PriceFull7290058140886-055-202606170010.gz",
+          "source_row_ref": null,
+          "store_ref": "store_rami_levy_ramat_hahayal_dvora_127"
+        }
+      ]
+    },
+    {
+      "code": "7290000000091",
+      "code_shape": "global_ean13_shape",
+      "decision_status": "rejected_or_blocked",
+      "decision_reason": "selected_store_source_rows_found_1_of_2",
+      "found_selected_store_rows": 1,
+      "selected_store_rows_required": 2,
+      "existing_seed_source_code": false,
+      "readiness_bucket": "blocked_one_chain_only",
+      "reason": "selected_store_source_rows_found_1_of_2",
+      "receipt_row_count": 1,
+      "selected_store_matches": [
+        {
+          "chain_key": "shufersal",
+          "found": true,
+          "item_name": "פלפל אדום",
+          "price": 12.9,
+          "price_update_date": "2026-06-01",
+          "source_file": "PriceFull7290027600007-007-179-20260617-030717.gz",
+          "source_row_ref": "PriceFull7290027600007-007-179-20260617-030717.gz#row=340&ItemCode=7290000000091",
+          "store_ref": "store_shufersal_express_ramat_gan_haraa_152"
+        },
+        {
+          "chain_key": "rami_levy",
+          "found": false,
+          "item_name": null,
+          "price": null,
+          "price_update_date": null,
+          "source_file": "PriceFull7290058140886-055-202606170010.gz",
+          "source_row_ref": null,
+          "store_ref": "store_rami_levy_ramat_hahayal_dvora_127"
+        }
+      ]
+    },
+    {
+      "code": "7290000189192",
+      "code_shape": "global_ean13_shape",
+      "decision_status": "rejected_or_blocked",
+      "decision_reason": "selected_store_source_rows_found_1_of_2",
+      "found_selected_store_rows": 1,
+      "selected_store_rows_required": 2,
+      "existing_seed_source_code": false,
+      "readiness_bucket": "blocked_one_chain_only",
+      "reason": "selected_store_source_rows_found_1_of_2",
+      "receipt_row_count": 1,
+      "selected_store_matches": [
+        {
+          "chain_key": "shufersal",
+          "found": true,
+          "item_name": "ניקול מגבת רב שימושית",
+          "price": 24.9,
+          "price_update_date": "2024-12-22",
+          "source_file": "PriceFull7290027600007-007-179-20260617-030717.gz",
+          "source_row_ref": "PriceFull7290027600007-007-179-20260617-030717.gz#row=568&ItemCode=7290000189192",
+          "store_ref": "store_shufersal_express_ramat_gan_haraa_152"
+        },
+        {
+          "chain_key": "rami_levy",
+          "found": false,
+          "item_name": null,
+          "price": null,
+          "price_update_date": null,
+          "source_file": "PriceFull7290058140886-055-202606170010.gz",
+          "source_row_ref": null,
+          "store_ref": "store_rami_levy_ramat_hahayal_dvora_127"
+        }
+      ]
+    },
+    {
+      "code": "7290016272796",
+      "code_shape": "global_ean13_shape",
+      "decision_status": "rejected_or_blocked",
+      "decision_reason": "selected_store_source_rows_found_1_of_2",
+      "found_selected_store_rows": 1,
+      "selected_store_rows_required": 2,
+      "existing_seed_source_code": false,
+      "readiness_bucket": "blocked_one_chain_only",
+      "reason": "selected_store_source_rows_found_1_of_2",
+      "receipt_row_count": 1,
+      "selected_store_matches": [
+        {
+          "chain_key": "shufersal",
+          "found": false,
+          "item_name": null,
+          "price": null,
+          "price_update_date": null,
+          "source_file": "PriceFull7290027600007-007-179-20260617-030717.gz",
+          "source_row_ref": null,
+          "store_ref": "store_shufersal_express_ramat_gan_haraa_152"
+        },
+        {
+          "chain_key": "rami_levy",
+          "found": true,
+          "item_name": "נייר טואלט רמי לוי 3",
+          "price": 29.9,
+          "price_update_date": "2025-02-09",
+          "source_file": "PriceFull7290058140886-055-202606170010.gz",
+          "source_row_ref": "PriceFull7290058140886-055-202606170010.gz#row=6937&ItemCode=7290016272796",
+          "store_ref": "store_rami_levy_ramat_hahayal_dvora_127"
+        }
+      ]
+    },
+    {
+      "code": "7290117264492",
+      "code_shape": "global_ean13_shape",
+      "decision_status": "rejected_or_blocked",
+      "decision_reason": "selected_store_source_rows_found_0_of_2",
+      "found_selected_store_rows": 0,
+      "selected_store_rows_required": 2,
+      "existing_seed_source_code": false,
+      "readiness_bucket": "blocked_not_found_in_selected_official_sources",
+      "reason": "selected_store_source_rows_found_0_of_2",
+      "receipt_row_count": 6,
+      "selected_store_matches": [
+        {
+          "chain_key": "shufersal",
+          "found": false,
+          "item_name": null,
+          "price": null,
+          "price_update_date": null,
+          "source_file": "PriceFull7290027600007-007-179-20260617-030717.gz",
+          "source_row_ref": null,
+          "store_ref": "store_shufersal_express_ramat_gan_haraa_152"
+        },
+        {
+          "chain_key": "rami_levy",
+          "found": false,
+          "item_name": null,
+          "price": null,
+          "price_update_date": null,
+          "source_file": "PriceFull7290058140886-055-202606170010.gz",
+          "source_row_ref": null,
+          "store_ref": "store_rami_levy_ramat_hahayal_dvora_127"
+        }
+      ]
+    },
+    {
+      "code": "7290119373048",
+      "code_shape": "global_ean13_shape",
+      "decision_status": "accepted_for_seed_expansion",
+      "decision_reason": "valid global code found once in every selected official source file",
+      "found_selected_store_rows": 2,
+      "selected_store_rows_required": 2,
+      "existing_seed_source_code": true,
+      "readiness_bucket": "already_seeded_keep_existing",
+      "reason": "current fixture already contains this source code",
+      "receipt_row_count": 1,
+      "selected_store_matches": [
+        {
+          "chain_key": "shufersal",
+          "found": true,
+          "item_name": "אצבעות ש.קרמל פ.זמן108ג",
+          "price": 14.9,
+          "price_update_date": "2026-04-17",
+          "source_file": "PriceFull7290027600007-007-179-20260617-030717.gz",
+          "source_row_ref": "PriceFull7290027600007-007-179-20260617-030717.gz#row=2521&ItemCode=7290119373048",
+          "store_ref": "store_shufersal_express_ramat_gan_haraa_152"
+        },
+        {
+          "chain_key": "rami_levy",
+          "found": true,
+          "item_name": "פסק זמן מילוי וופל ו",
+          "price": 9.7,
+          "price_update_date": "2025-11-04",
+          "source_file": "PriceFull7290058140886-055-202606170010.gz",
+          "source_row_ref": "PriceFull7290058140886-055-202606170010.gz#row=2791&ItemCode=7290119373048",
+          "store_ref": "store_rami_levy_ramat_hahayal_dvora_127"
+        }
+      ]
+    },
+    {
+      "code": "7296073515357",
+      "code_shape": "global_ean13_shape",
+      "decision_status": "rejected_or_blocked",
+      "decision_reason": "selected_store_source_rows_found_0_of_2",
+      "found_selected_store_rows": 0,
+      "selected_store_rows_required": 2,
+      "existing_seed_source_code": false,
+      "readiness_bucket": "blocked_not_found_in_selected_official_sources",
+      "reason": "selected_store_source_rows_found_0_of_2",
+      "receipt_row_count": 1,
+      "selected_store_matches": [
+        {
+          "chain_key": "shufersal",
+          "found": false,
+          "item_name": null,
+          "price": null,
+          "price_update_date": null,
+          "source_file": "PriceFull7290027600007-007-179-20260617-030717.gz",
+          "source_row_ref": null,
+          "store_ref": "store_shufersal_express_ramat_gan_haraa_152"
+        },
+        {
+          "chain_key": "rami_levy",
+          "found": false,
+          "item_name": null,
+          "price": null,
+          "price_update_date": null,
+          "source_file": "PriceFull7290058140886-055-202606170010.gz",
+          "source_row_ref": null,
+          "store_ref": "store_rami_levy_ramat_hahayal_dvora_127"
+        }
+      ]
+    },
+    {
+      "code": "7702018981564",
+      "code_shape": "global_ean13_shape",
+      "decision_status": "rejected_or_blocked",
+      "decision_reason": "selected_store_source_rows_found_0_of_2",
+      "found_selected_store_rows": 0,
+      "selected_store_rows_required": 2,
+      "existing_seed_source_code": false,
+      "readiness_bucket": "blocked_not_found_in_selected_official_sources",
+      "reason": "selected_store_source_rows_found_0_of_2",
+      "receipt_row_count": 1,
+      "selected_store_matches": [
+        {
+          "chain_key": "shufersal",
+          "found": false,
+          "item_name": null,
+          "price": null,
+          "price_update_date": null,
+          "source_file": "PriceFull7290027600007-007-179-20260617-030717.gz",
+          "source_row_ref": null,
+          "store_ref": "store_shufersal_express_ramat_gan_haraa_152"
+        },
+        {
+          "chain_key": "rami_levy",
+          "found": false,
+          "item_name": null,
+          "price": null,
+          "price_update_date": null,
+          "source_file": "PriceFull7290058140886-055-202606170010.gz",
+          "source_row_ref": null,
+          "store_ref": "store_rami_levy_ramat_hahayal_dvora_127"
+        }
+      ]
+    },
+    {
+      "code": "8410376037883",
+      "code_shape": "global_ean13_shape",
+      "decision_status": "rejected_or_blocked",
+      "decision_reason": "selected_store_source_rows_found_1_of_2",
+      "found_selected_store_rows": 1,
+      "selected_store_rows_required": 2,
+      "existing_seed_source_code": false,
+      "readiness_bucket": "blocked_one_chain_only",
+      "reason": "selected_store_source_rows_found_1_of_2",
+      "receipt_row_count": 1,
+      "selected_store_matches": [
+        {
+          "chain_key": "shufersal",
+          "found": false,
+          "item_name": null,
+          "price": null,
+          "price_update_date": null,
+          "source_file": "PriceFull7290027600007-007-179-20260617-030717.gz",
+          "source_row_ref": null,
+          "store_ref": "store_shufersal_express_ramat_gan_haraa_152"
+        },
+        {
+          "chain_key": "rami_levy",
+          "found": true,
+          "item_name": "עוגיות שוקולד ציפס ל",
+          "price": 11.9,
+          "price_update_date": "2026-04-07",
+          "source_file": "PriceFull7290058140886-055-202606170010.gz",
+          "source_row_ref": "PriceFull7290058140886-055-202606170010.gz#row=7900&ItemCode=8410376037883",
+          "store_ref": "store_rami_levy_ramat_hahayal_dvora_127"
+        }
+      ]
+    },
+    {
+      "code": "8410376061772",
+      "code_shape": "global_ean13_shape",
+      "decision_status": "rejected_or_blocked",
+      "decision_reason": "selected_store_source_rows_found_0_of_2",
+      "found_selected_store_rows": 0,
+      "selected_store_rows_required": 2,
+      "existing_seed_source_code": false,
+      "readiness_bucket": "blocked_not_found_in_selected_official_sources",
+      "reason": "selected_store_source_rows_found_0_of_2",
+      "receipt_row_count": 1,
+      "selected_store_matches": [
+        {
+          "chain_key": "shufersal",
+          "found": false,
+          "item_name": null,
+          "price": null,
+          "price_update_date": null,
+          "source_file": "PriceFull7290027600007-007-179-20260617-030717.gz",
+          "source_row_ref": null,
+          "store_ref": "store_shufersal_express_ramat_gan_haraa_152"
+        },
+        {
+          "chain_key": "rami_levy",
+          "found": false,
+          "item_name": null,
+          "price": null,
+          "price_update_date": null,
+          "source_file": "PriceFull7290058140886-055-202606170010.gz",
+          "source_row_ref": null,
+          "store_ref": "store_rami_levy_ramat_hahayal_dvora_127"
+        }
+      ]
+    },
+    {
+      "code": "8410376064353",
+      "code_shape": "global_ean13_shape",
+      "decision_status": "rejected_or_blocked",
+      "decision_reason": "selected_store_source_rows_found_0_of_2",
+      "found_selected_store_rows": 0,
+      "selected_store_rows_required": 2,
+      "existing_seed_source_code": false,
+      "readiness_bucket": "blocked_not_found_in_selected_official_sources",
+      "reason": "selected_store_source_rows_found_0_of_2",
+      "receipt_row_count": 2,
+      "selected_store_matches": [
+        {
+          "chain_key": "shufersal",
+          "found": false,
+          "item_name": null,
+          "price": null,
+          "price_update_date": null,
+          "source_file": "PriceFull7290027600007-007-179-20260617-030717.gz",
+          "source_row_ref": null,
+          "store_ref": "store_shufersal_express_ramat_gan_haraa_152"
+        },
+        {
+          "chain_key": "rami_levy",
+          "found": false,
+          "item_name": null,
+          "price": null,
+          "price_update_date": null,
+          "source_file": "PriceFull7290058140886-055-202606170010.gz",
+          "source_row_ref": null,
+          "store_ref": "store_rami_levy_ramat_hahayal_dvora_127"
+        }
+      ]
+    },
+    {
+      "code": "884912129512",
+      "code_shape": "global_upca_shape",
+      "decision_status": "already_seeded_keep_existing",
+      "decision_reason": "receipt code already exists in canonical seed fixture",
+      "found_selected_store_rows": 2,
+      "selected_store_rows_required": 2,
+      "existing_seed_source_code": true,
+      "readiness_bucket": "already_seeded_keep_existing",
+      "reason": "current fixture already contains this source code",
+      "receipt_row_count": 1,
+      "selected_store_matches": [
+        {
+          "chain_key": "shufersal",
+          "found": true,
+          "item_name": "דגני קוקו פבלס 311 גרם",
+          "price": 26.9,
+          "price_update_date": "2024-12-23",
+          "source_file": "PriceFull7290027600007-007-179-20260617-030717.gz",
+          "source_row_ref": "PriceFull7290027600007-007-179-20260617-030717.gz#row=3474&ItemCode=884912129512",
+          "store_ref": "store_shufersal_express_ramat_gan_haraa_152"
+        },
+        {
+          "chain_key": "rami_levy",
+          "found": true,
+          "item_name": "קוקו פבלס דגני בוקר",
+          "price": 21.9,
+          "price_update_date": "2026-04-07",
+          "source_file": "PriceFull7290058140886-055-202606170010.gz",
+          "source_row_ref": "PriceFull7290058140886-055-202606170010.gz#row=7755&ItemCode=884912129512",
+          "store_ref": "store_rami_levy_ramat_hahayal_dvora_127"
+        }
+      ]
+    }
+  ],
+  "capability_flags": {
+    "dbWritesAllowed": false,
+    "storePriceImportAllowed": false,
+    "manualProductEntryUsed": false,
+    "sourceRowsAcceptedByThisReport": false,
+    "aliasActivationAllowed": false,
+    "fuzzyMatchingAllowed": false,
+    "ocrBenchmarkAccepted": false,
+    "evaluatorPromoted": false,
+    "liveProofPromoted": false
+  },
+  "blockers": [
+    "no_new_two_chain_official_source_candidates",
+    "one_chain_or_private_code_candidates_need_more_source_evidence",
+    "manual_product_entry_is_not_allowed"
+  ]
+}

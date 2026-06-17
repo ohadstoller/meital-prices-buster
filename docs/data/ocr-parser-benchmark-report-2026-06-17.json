@@ -1,0 +1,92 @@
+{
+  "artifact": "ocr_parser_benchmark_report",
+  "artifact_version": "1.0",
+  "status": "blocked_ocr_parser_benchmark_not_accepted",
+  "generated_at": "2026-06-17T09:37:09.609Z",
+  "input_refs": {
+    "coverage_ref": "docs/data/receipt-overlap-coverage-2026-06-17.json",
+    "source_cross_reference_ref": "docs/data/receipt-source-cross-reference-2026-06-17.json",
+    "source_catalog_ref": "docs/data/mvp-canonical-seed-fixture.json"
+  },
+  "input_boundaries": {
+    "ignored_local_receipt_corpus": true,
+    "official_benchmark_receipts": 0,
+    "output_sanitized": true,
+    "provider_text_persisted": false,
+    "receipt_paths_persisted": false,
+    "receipt_filenames_persisted": false,
+    "secrets_persisted": false
+  },
+  "corpus_counts": {
+    "images_uploaded": 23,
+    "scans_with_ocr_attempted": 23,
+    "scans_with_matched_products": 1,
+    "parsed_rows": 41,
+    "parsed_rows_with_line_total": 41,
+    "unique_parsed_codes": 32,
+    "parsed_code_shape": {
+      "total_codes": 41,
+      "unique_codes": 32,
+      "global_ean13_codes": 16,
+      "global_upca_codes": 3,
+      "other_numeric_codes": 22,
+      "non_numeric_codes": 0
+    }
+  },
+  "current_seed_overlap": {
+    "source_catalog_rows": 22,
+    "unique_source_codes": 11,
+    "parsed_code_hits_against_current_seed": 2,
+    "unique_parsed_code_hits_against_current_seed": 2,
+    "parsed_code_misses_against_current_seed": 39,
+    "unique_parsed_code_misses_against_current_seed": 30,
+    "current_seed_hit_codes": [
+      "7290119373048",
+      "884912129512"
+    ]
+  },
+  "source_cross_reference_summary": {
+    "source_cross_reference_status": "has_official_source_expansion_candidates",
+    "decision_counts": {
+      "rejected_or_blocked": 30,
+      "accepted_for_seed_expansion": 1,
+      "already_seeded_keep_existing": 1
+    },
+    "accepted_candidates_total": 1,
+    "accepted_candidates_already_seeded_with_current_fixture": 1,
+    "accepted_candidates_needing_import_with_current_fixture": 0,
+    "accepted_candidate_codes_already_seeded": [
+      "7290119373048"
+    ],
+    "accepted_candidate_codes_needing_import": []
+  },
+  "parser_acceptance_metrics": {
+    "product_line_extraction_precision": null,
+    "product_line_extraction_recall": null,
+    "price_extraction_precision": null,
+    "total_detection_precision": null,
+    "blocked_reason": "no_redacted_ground_truth_benchmark_receipt_set"
+  },
+  "capability_flags": {
+    "ocrBenchmarkAccepted": false,
+    "parserAccepted": false,
+    "mayFeedRuntimeMatchingFromBenchmark": false,
+    "mayImportSourceRows": false,
+    "mayActivateAliases": false,
+    "mayEnableFuzzyMatching": false,
+    "mayPromoteLiveProof": false
+  },
+  "blockers": [
+    "ocr_benchmark_not_accepted",
+    "parser_metrics_not_ground_truth_scored",
+    "ignored_local_receipts_are_test_only",
+    "source_evidence_required_before_import",
+    "false_positive_gate_required_before_alias_or_fuzzy_runtime_matching"
+  ],
+  "next_actions": [
+    "Use this report to see OCR/parser coverage gaps only.",
+    "Create a redacted benchmark receipt set before accepting OCR/parser output as evidence.",
+    "Run source import readiness before any new source row import.",
+    "Generate offline alias candidates as review-only evidence before any alias activation discussion."
+  ]
+}

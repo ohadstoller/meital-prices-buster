@@ -5,6 +5,8 @@ const SUMMARY_OR_PAYMENT_HINTS =
   /(?:סה["'״׳]?כ|לתשלום|מע["'״׳]?מ|אשראי|מזומן|עודף|כרטיס|חשבונית|קבלה|טלפון|ת\.פ|ח\.פ)/u;
 const ITEM_CODE_PATTERN = /\b\d{7,14}\b/gu;
 const PRICE_PATTERN = /(?<!\d)(\d{1,4}[.,]\d{2})(?!\d)/gu;
+const UNIT_PRICE_MULTIPLIER_PATTERN = /^\s*(?:x|X|×)\s*\d+(?:\b|$)/u;
+const UNIT_PRICE_MULTIPLIER_CLEANUP_PATTERN = /\b(?:x|X|×)\s*\d+\b/gu;
 
 export interface ParsedOcrReceiptLine {
   id: string;
@@ -36,13 +38,11 @@ function parseReceiptRow(row: string, index: number): ReceiptLineInput | null {
   const itemCodes = [...row.matchAll(ITEM_CODE_PATTERN)].map((match) => match[0]);
   if (itemCodes.length === 0) return null;
 
-  const priceValues = [...row.matchAll(PRICE_PATTERN)]
-    .map((match) => parsePrice(match[1]))
-    .filter((value): value is number => value !== null);
-  if (priceValues.length === 0) return null;
+  const priceCandidates = collectPriceCandidates(row);
+  if (priceCandidates.length === 0) return null;
 
   const itemCode = chooseItemCode(itemCodes);
-  const lineTotal = priceValues[0];
+  const lineTotal = chooseLineTotal(priceCandidates);
   const rawName = cleanRawName(row, itemCode);
 
   return {
@@ -56,6 +56,34 @@ function parseReceiptRow(row: string, index: number): ReceiptLineInput | null {
   };
 }
 
+interface PriceCandidate {
+  value: number;
+  isUnitPriceMultiplier: boolean;
+}
+
+function collectPriceCandidates(row: string): PriceCandidate[] {
+  return [...row.matchAll(PRICE_PATTERN)]
+    .map((match) => {
+      const value = parsePrice(match[1]);
+      if (value === null) return null;
+      const matchIndex = match.index ?? 0;
+      const afterPrice = row.slice(matchIndex + match[0].length);
+
+      return {
+        value,
+        isUnitPriceMultiplier: UNIT_PRICE_MULTIPLIER_PATTERN.test(afterPrice),
+      };
+    })
+    .filter((candidate): candidate is PriceCandidate => candidate !== null);
+}
+
+function chooseLineTotal(candidates: PriceCandidate[]): number {
+  return (
+    candidates.find((candidate) => !candidate.isUnitPriceMultiplier) ??
+    candidates[0]
+  ).value;
+}
+
 function chooseItemCode(itemCodes: string[]) {
   const ean13 = itemCodes.find((code) => code.length === 13);
   return ean13 ?? itemCodes[0];
@@ -65,6 +93,7 @@ function cleanRawName(row: string, itemCode: string) {
   return row
     .replace(itemCode, " ")
     .replace(PRICE_PATTERN, " ")
+    .replace(UNIT_PRICE_MULTIPLIER_CLEANUP_PATTERN, " ")
     .replace(/\s+/gu, " ")
     .trim();
 }
