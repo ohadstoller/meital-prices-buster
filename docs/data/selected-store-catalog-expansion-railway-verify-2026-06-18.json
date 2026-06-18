@@ -1,0 +1,2728 @@
+{
+  "artifactKind": "selected_store_catalog_expansion_report",
+  "artifactVersion": "1.0",
+  "mode": "verify-only",
+  "status": "verification_completed",
+  "capabilityFlags": {
+    "activeAliasesWritten": false,
+    "aliasActivationAllowed": false,
+    "canonicalProductsWritten": false,
+    "fuzzyMatchingAllowed": false,
+    "liveProofPromoted": false,
+    "sourceProductsWritten": false,
+    "stagingRowsWritten": false,
+    "storePricesWritten": false
+  },
+  "counts": {
+    "accepted_candidates": 1581,
+    "accepted_source_rows": 3162,
+    "accepted_store_prices": 3162,
+    "rejected_candidates": 9869,
+    "selected_source_files": 2,
+    "selected_stores": 2
+  },
+  "databaseCounts": {
+    "active_aliases_for_expanded_barcodes": 0,
+    "canonical_products": 1581,
+    "inactive_product_aliases": 1581,
+    "source_products": 3162,
+    "store_prices": 3162
+  },
+  "generatedAt": "2026-06-18T17:04:40.062Z",
+  "inputRefs": {
+    "fixture": "docs/data/mvp-canonical-seed-fixture.json",
+    "mapping_contract": "docs/data/mvp-canonical-seed-import-mapping-contract.json",
+    "staging_report": ".omx/tmp/selected-store-official-catalog-staging-full-2026-06-18.json",
+    "staging_report_sha256": "1dd95811f74a7d4e134ae46d96cb16a536a5f7801496ae490ba60ff7042a4a43"
+  },
+  "policy": {
+    "expansion_policy": "selected_store_official_exact_code_expansion_2026_06_18",
+    "identity_rule": "same_valid_global_barcode_in_both_locked_selected_stores",
+    "no_manual_receipt_codes_as_truth": true,
+    "fuzzy_matching_enabled": false,
+    "arbitrary_hebrew_receipt_support_claimed": false
+  },
+  "selectedStores": [
+    {
+      "chainCode": "7290027600007",
+      "chainKey": "shufersal",
+      "externalStoreId": "179",
+      "storeRef": "store_shufersal_express_ramat_gan_haraa_152"
+    },
+    {
+      "chainCode": "7290058140886",
+      "chainKey": "rami_levy",
+      "externalStoreId": "055",
+      "storeRef": "store_rami_levy_ramat_hahayal_dvora_127"
+    }
+  ],
+  "sourceFiles": [
+    {
+      "chain_code": "7290027600007",
+      "chain_key": "shufersal",
+      "download_url": "https://pricesprodpublic.blob.core.windows.net/pricefull/PriceFull7290027600007-007-179-20260618-030825.gz",
+      "duplicate_row_count": 0,
+      "external_store_id": "179",
+      "source_file": "PriceFull7290027600007-007-179-20260618-030825.gz",
+      "snapshot_date": "2026-06-18",
+      "source_row_count": 3495,
+      "staging_row_count": 3495,
+      "warning_count": 0
+    },
+    {
+      "chain_code": "7290058140886",
+      "chain_key": "rami_levy",
+      "download_url": "https://url.publishedprices.co.il/file/d/PriceFull7290058140886-055-202606181800.gz",
+      "duplicate_row_count": 10,
+      "external_store_id": "055",
+      "source_file": "PriceFull7290058140886-055-202606181800.gz",
+      "snapshot_date": "2026-06-18",
+      "source_row_count": 9556,
+      "staging_row_count": 9546,
+      "warning_count": 10
+    }
+  ],
+  "identityCompatibility": {
+    "status": "report_only_cross_store_identity_field_disagreements_present",
+    "counts": {
+      "accepted_candidates": 1581,
+      "manufacturer_name_disagreement_candidates": 1409,
+      "normalized_name_disagreement_candidates": 1564,
+      "quantity_unit_disagreement_candidates": 1581,
+      "quantity_value_disagreement_candidates": 297,
+      "unit_of_measure_disagreement_candidates": 416
+    },
+    "samples": [
+      {
+        "canonical_key": "cp_catalog_3046920028004",
+        "identity_rule": "same_valid_global_barcode_in_both_locked_selected_stores",
+        "issues": [
+          "manufacturer_name_disagreement",
+          "normalized_name_disagreement",
+          "quantity_unit_disagreement"
+        ],
+        "source_rows": [
+          {
+            "chain_key": "shufersal",
+            "manufacturer_name": "לינדט ושפרונגלי",
+            "normalized_source_item_name": "שוק מריר לינדט 70% 100ג",
+            "quantity_unit": "גרם",
+            "quantity_value": 100,
+            "source_item_code": "3046920028004",
+            "source_item_name": "שוק.מריר לינדט 70% 100ג",
+            "source_row_ref": "PriceFull7290027600007-007-179-20260618-030825.gz#row=17&ItemCode=3046920028004",
+            "store_ref": "store_shufersal_express_ramat_gan_haraa_152",
+            "unit_of_measure": "100 גרם"
+          },
+          {
+            "chain_key": "rami_levy",
+            "manufacturer_name": "לינדט",
+            "normalized_source_item_name": "לינדט אקסלנס 70% מוצ",
+            "quantity_unit": "גרמים",
+            "quantity_value": 100,
+            "source_item_code": "3046920028004",
+            "source_item_name": "לינדט אקסלנס 70% מוצ",
+            "source_row_ref": "PriceFull7290058140886-055-202606181800.gz#row=5847&ItemCode=3046920028004",
+            "store_ref": "store_rami_levy_ramat_hahayal_dvora_127",
+            "unit_of_measure": "100 גרם"
+          }
+        ]
+      },
+      {
+        "canonical_key": "cp_catalog_3046920028752",
+        "identity_rule": "same_valid_global_barcode_in_both_locked_selected_stores",
+        "issues": [
+          "manufacturer_name_disagreement",
+          "normalized_name_disagreement",
+          "quantity_unit_disagreement"
+        ],
+        "source_rows": [
+          {
+            "chain_key": "shufersal",
+            "manufacturer_name": "לינדט ושפרונגלי",
+            "normalized_source_item_name": "שוק מריר לינדט מנטה 100ג",
+            "quantity_unit": "גרם",
+            "quantity_value": 100,
+            "source_item_code": "3046920028752",
+            "source_item_name": "שוק.מריר לינדט מנטה 100ג",
+            "source_row_ref": "PriceFull7290027600007-007-179-20260618-030825.gz#row=19&ItemCode=3046920028752",
+            "store_ref": "store_shufersal_express_ramat_gan_haraa_152",
+            "unit_of_measure": "100 גרם"
+          },
+          {
+            "chain_key": "rami_levy",
+            "manufacturer_name": "לינדט",
+            "normalized_source_item_name": "לינדט אקסלנס מנטה 10",
+            "quantity_unit": "גרמים",
+            "quantity_value": 100,
+            "source_item_code": "3046920028752",
+            "source_item_name": "לינדט אקסלנס מנטה 10",
+            "source_row_ref": "PriceFull7290058140886-055-202606181800.gz#row=5848&ItemCode=3046920028752",
+            "store_ref": "store_rami_levy_ramat_hahayal_dvora_127",
+            "unit_of_measure": "100 גרם"
+          }
+        ]
+      },
+      {
+        "canonical_key": "cp_catalog_3046920029674",
+        "identity_rule": "same_valid_global_barcode_in_both_locked_selected_stores",
+        "issues": [
+          "manufacturer_name_disagreement",
+          "normalized_name_disagreement",
+          "quantity_unit_disagreement"
+        ],
+        "source_rows": [
+          {
+            "chain_key": "shufersal",
+            "manufacturer_name": "לינדט ושפרונגלי",
+            "normalized_source_item_name": "שוקולד מריר לינדט מלח 10",
+            "quantity_unit": "גרם",
+            "quantity_value": 100,
+            "source_item_code": "3046920029674",
+            "source_item_name": "שוקולד מריר לינדט מלח 10",
+            "source_row_ref": "PriceFull7290027600007-007-179-20260618-030825.gz#row=20&ItemCode=3046920029674",
+            "store_ref": "store_shufersal_express_ramat_gan_haraa_152",
+            "unit_of_measure": "100 גרם"
+          },
+          {
+            "chain_key": "rami_levy",
+            "manufacturer_name": "לינדט",
+            "normalized_source_item_name": "לינדט אקסלנס שבבי מל",
+            "quantity_unit": "גרמים",
+            "quantity_value": 100,
+            "source_item_code": "3046920029674",
+            "source_item_name": "לינדט אקסלנס שבבי מל",
+            "source_row_ref": "PriceFull7290058140886-055-202606181800.gz#row=5849&ItemCode=3046920029674",
+            "store_ref": "store_rami_levy_ramat_hahayal_dvora_127",
+            "unit_of_measure": "100 גרם"
+          }
+        ]
+      },
+      {
+        "canonical_key": "cp_catalog_3046920029759",
+        "identity_rule": "same_valid_global_barcode_in_both_locked_selected_stores",
+        "issues": [
+          "manufacturer_name_disagreement",
+          "normalized_name_disagreement",
+          "quantity_unit_disagreement"
+        ],
+        "source_rows": [
+          {
+            "chain_key": "shufersal",
+            "manufacturer_name": "לינדט ושפרונגלי קילשברג",
+            "normalized_source_item_name": "שוק מריר לינדט 90% 100ג",
+            "quantity_unit": "גרם",
+            "quantity_value": 100,
+            "source_item_code": "3046920029759",
+            "source_item_name": "שוק.מריר לינדט 90% 100ג",
+            "source_row_ref": "PriceFull7290027600007-007-179-20260618-030825.gz#row=21&ItemCode=3046920029759",
+            "store_ref": "store_shufersal_express_ramat_gan_haraa_152",
+            "unit_of_measure": "100 גרם"
+          },
+          {
+            "chain_key": "rami_levy",
+            "manufacturer_name": "לינדט",
+            "normalized_source_item_name": "לינדט אקסלנס 90% מוצ",
+            "quantity_unit": "גרמים",
+            "quantity_value": 100,
+            "source_item_code": "3046920029759",
+            "source_item_name": "לינדט אקסלנס 90% מוצ",
+            "source_row_ref": "PriceFull7290058140886-055-202606181800.gz#row=5850&ItemCode=3046920029759",
+            "store_ref": "store_rami_levy_ramat_hahayal_dvora_127",
+            "unit_of_measure": "100 גרם"
+          }
+        ]
+      },
+      {
+        "canonical_key": "cp_catalog_305213079004",
+        "identity_rule": "same_valid_global_barcode_in_both_locked_selected_stores",
+        "issues": [
+          "manufacturer_name_disagreement",
+          "normalized_name_disagreement",
+          "quantity_unit_disagreement",
+          "quantity_value_disagreement"
+        ],
+        "source_rows": [
+          {
+            "chain_key": "shufersal",
+            "manufacturer_name": "יוניליוור גפרסון ארה\"ב",
+            "normalized_source_item_name": "תחליב גוף וזלין 600 מל",
+            "quantity_unit": "מיליליטר",
+            "quantity_value": 600,
+            "source_item_code": "305213079004",
+            "source_item_name": "תחליב גוף וזלין 600 מ\"ל",
+            "source_row_ref": "PriceFull7290027600007-007-179-20260618-030825.gz#row=22&ItemCode=305213079004",
+            "store_ref": "store_shufersal_express_ramat_gan_haraa_152",
+            "unit_of_measure": "100 מיליליטר"
+          },
+          {
+            "chain_key": "rami_levy",
+            "manufacturer_name": "לא ידוע",
+            "normalized_source_item_name": "וזלין תחליב גוף להזנ",
+            "quantity_unit": "לא ידוע",
+            "quantity_value": 618,
+            "source_item_code": "305213079004",
+            "source_item_name": "וזלין תחליב גוף להזנ",
+            "source_row_ref": "PriceFull7290058140886-055-202606181800.gz#row=6293&ItemCode=305213079004",
+            "store_ref": "store_rami_levy_ramat_hahayal_dvora_127",
+            "unit_of_measure": "100 מיליליטר"
+          }
+        ]
+      },
+      {
+        "canonical_key": "cp_catalog_3073781199918",
+        "identity_rule": "same_valid_global_barcode_in_both_locked_selected_stores",
+        "issues": [
+          "manufacturer_name_disagreement",
+          "normalized_name_disagreement",
+          "quantity_unit_disagreement"
+        ],
+        "source_rows": [
+          {
+            "chain_key": "shufersal",
+            "manufacturer_name": "מחלבות בל",
+            "normalized_source_item_name": "גבינת בייבי בל 5*20 גרם",
+            "quantity_unit": "גרם",
+            "quantity_value": 100,
+            "source_item_code": "3073781199918",
+            "source_item_name": "גבינת בייבי בל 5*20 גרם",
+            "source_row_ref": "PriceFull7290027600007-007-179-20260618-030825.gz#row=23&ItemCode=3073781199918",
+            "store_ref": "store_shufersal_express_ramat_gan_haraa_152",
+            "unit_of_measure": "100 גרם"
+          },
+          {
+            "chain_key": "rami_levy",
+            "manufacturer_name": "לא ידוע",
+            "normalized_source_item_name": "גבינה בייבי בל 5 יח",
+            "quantity_unit": "גרמים",
+            "quantity_value": 100,
+            "source_item_code": "3073781199918",
+            "source_item_name": "גבינה בייבי בל 5 יח",
+            "source_row_ref": "PriceFull7290058140886-055-202606181800.gz#row=3459&ItemCode=3073781199918",
+            "store_ref": "store_rami_levy_ramat_hahayal_dvora_127",
+            "unit_of_measure": "100 גרם"
+          }
+        ]
+      },
+      {
+        "canonical_key": "cp_catalog_3141360054405",
+        "identity_rule": "same_valid_global_barcode_in_both_locked_selected_stores",
+        "issues": [
+          "manufacturer_name_disagreement",
+          "normalized_name_disagreement",
+          "quantity_unit_disagreement",
+          "quantity_value_disagreement",
+          "unit_of_measure_disagreement"
+        ],
+        "source_rows": [
+          {
+            "chain_key": "shufersal",
+            "manufacturer_name": "רקיט בנקיזר",
+            "normalized_source_item_name": "מ ריח למדיח לימון4 פיניש",
+            "quantity_unit": "מיליליטר",
+            "quantity_value": 4,
+            "source_item_code": "3141360054405",
+            "source_item_name": "מ.ריח למדיח לימון4 פיניש",
+            "source_row_ref": "PriceFull7290027600007-007-179-20260618-030825.gz#row=25&ItemCode=3141360054405",
+            "store_ref": "store_shufersal_express_ramat_gan_haraa_152",
+            "unit_of_measure": "100 מיליליטר"
+          },
+          {
+            "chain_key": "rami_levy",
+            "manufacturer_name": "פיניש",
+            "normalized_source_item_name": "פיניש מפיץ ריח למדיח",
+            "quantity_unit": "לא ידוע",
+            "quantity_value": 1,
+            "source_item_code": "3141360054405",
+            "source_item_name": "פיניש מפיץ ריח למדיח",
+            "source_row_ref": "PriceFull7290058140886-055-202606181800.gz#row=4948&ItemCode=3141360054405",
+            "store_ref": "store_rami_levy_ramat_hahayal_dvora_127",
+            "unit_of_measure": "יחידות"
+          }
+        ]
+      },
+      {
+        "canonical_key": "cp_catalog_3387390525960",
+        "identity_rule": "same_valid_global_barcode_in_both_locked_selected_stores",
+        "issues": [
+          "manufacturer_name_disagreement",
+          "normalized_name_disagreement",
+          "quantity_unit_disagreement"
+        ],
+        "source_rows": [
+          {
+            "chain_key": "shufersal",
+            "manufacturer_name": "סי. פי. צרפת",
+            "normalized_source_item_name": "קראנץ דגני בוקר 500 גרם",
+            "quantity_unit": "גרם",
+            "quantity_value": 500,
+            "source_item_code": "3387390525960",
+            "source_item_name": "קראנץ דגני בוקר 500 גרם",
+            "source_row_ref": "PriceFull7290027600007-007-179-20260618-030825.gz#row=27&ItemCode=3387390525960",
+            "store_ref": "store_shufersal_express_ramat_gan_haraa_152",
+            "unit_of_measure": "100 גרם"
+          },
+          {
+            "chain_key": "rami_levy",
+            "manufacturer_name": "נסטלה",
+            "normalized_source_item_name": "קראנץ דגני בוקר בטע",
+            "quantity_unit": "גרמים",
+            "quantity_value": 500,
+            "source_item_code": "3387390525960",
+            "source_item_name": "קראנץ' דגני בוקר בטע",
+            "source_row_ref": "PriceFull7290058140886-055-202606181800.gz#row=4773&ItemCode=3387390525960",
+            "store_ref": "store_rami_levy_ramat_hahayal_dvora_127",
+            "unit_of_measure": "100 גרם"
+          }
+        ]
+      },
+      {
+        "canonical_key": "cp_catalog_3451790562990",
+        "identity_rule": "same_valid_global_barcode_in_both_locked_selected_stores",
+        "issues": [
+          "manufacturer_name_disagreement",
+          "normalized_name_disagreement",
+          "quantity_unit_disagreement"
+        ],
+        "source_rows": [
+          {
+            "chain_key": "shufersal",
+            "manufacturer_name": "סבנסיה",
+            "normalized_source_item_name": "חמאה מלוחה אלוויר 200 גר",
+            "quantity_unit": "גרם",
+            "quantity_value": 200,
+            "source_item_code": "3451790562990",
+            "source_item_name": "חמאה מלוחה אלוויר 200 גר",
+            "source_row_ref": "PriceFull7290027600007-007-179-20260618-030825.gz#row=30&ItemCode=3451790562990",
+            "store_ref": "store_shufersal_express_ramat_gan_haraa_152",
+            "unit_of_measure": "100 גרם"
+          },
+          {
+            "chain_key": "rami_levy",
+            "manufacturer_name": "לא ידוע",
+            "normalized_source_item_name": "חמאה מלוחה חצי שמנת",
+            "quantity_unit": "גרמים",
+            "quantity_value": 200,
+            "source_item_code": "3451790562990",
+            "source_item_name": "חמאה מלוחה חצי שמנת",
+            "source_row_ref": "PriceFull7290058140886-055-202606181800.gz#row=1338&ItemCode=3451790562990",
+            "store_ref": "store_rami_levy_ramat_hahayal_dvora_127",
+            "unit_of_measure": "100 גרם"
+          }
+        ]
+      },
+      {
+        "canonical_key": "cp_catalog_3523230038751",
+        "identity_rule": "same_valid_global_barcode_in_both_locked_selected_stores",
+        "issues": [
+          "manufacturer_name_disagreement",
+          "normalized_name_disagreement",
+          "quantity_unit_disagreement"
+        ],
+        "source_rows": [
+          {
+            "chain_key": "shufersal",
+            "manufacturer_name": "אוריאל",
+            "normalized_source_item_name": "גב בושה עיזים טבעית125ג",
+            "quantity_unit": "גרם",
+            "quantity_value": 125,
+            "source_item_code": "3523230038751",
+            "source_item_name": "גב.בושה עיזים טבעית125ג",
+            "source_row_ref": "PriceFull7290027600007-007-179-20260618-030825.gz#row=32&ItemCode=3523230038751",
+            "store_ref": "store_shufersal_express_ramat_gan_haraa_152",
+            "unit_of_measure": "100 גרם"
+          },
+          {
+            "chain_key": "rami_levy",
+            "manufacturer_name": "לא ידוע",
+            "normalized_source_item_name": "גבינת עיזים מיני בוש",
+            "quantity_unit": "גרמים",
+            "quantity_value": 125,
+            "source_item_code": "3523230038751",
+            "source_item_name": "גבינת עיזים מיני בוש",
+            "source_row_ref": "PriceFull7290058140886-055-202606181800.gz#row=2464&ItemCode=3523230038751",
+            "store_ref": "store_rami_levy_ramat_hahayal_dvora_127",
+            "unit_of_measure": "100 גרם"
+          }
+        ]
+      },
+      {
+        "canonical_key": "cp_catalog_3574660058857",
+        "identity_rule": "same_valid_global_barcode_in_both_locked_selected_stores",
+        "issues": [
+          "manufacturer_name_disagreement",
+          "normalized_name_disagreement",
+          "quantity_unit_disagreement"
+        ],
+        "source_rows": [
+          {
+            "chain_key": "shufersal",
+            "manufacturer_name": "CILAG GMBH INTERNATIONAL",
+            "normalized_source_item_name": "גונסון בייבי שמן 500 מל",
+            "quantity_unit": "מיליליטר",
+            "quantity_value": 500,
+            "source_item_code": "3574660058857",
+            "source_item_name": "גונסון בייבי שמן 500 מל",
+            "source_row_ref": "PriceFull7290027600007-007-179-20260618-030825.gz#row=34&ItemCode=3574660058857",
+            "store_ref": "store_shufersal_express_ramat_gan_haraa_152",
+            "unit_of_measure": "100 מיליליטר"
+          },
+          {
+            "chain_key": "rami_levy",
+            "manufacturer_name": "לא ידוע",
+            "normalized_source_item_name": "גונסון בייבי שמן 500",
+            "quantity_unit": "לא ידוע",
+            "quantity_value": 500,
+            "source_item_code": "3574660058857",
+            "source_item_name": "גונסון בייבי שמן 500",
+            "source_row_ref": "PriceFull7290058140886-055-202606181800.gz#row=8976&ItemCode=3574660058857",
+            "store_ref": "store_rami_levy_ramat_hahayal_dvora_127",
+            "unit_of_measure": "100 מיליליטר"
+          }
+        ]
+      },
+      {
+        "canonical_key": "cp_catalog_3574660089547",
+        "identity_rule": "same_valid_global_barcode_in_both_locked_selected_stores",
+        "issues": [
+          "manufacturer_name_disagreement",
+          "normalized_name_disagreement",
+          "quantity_unit_disagreement",
+          "quantity_value_disagreement"
+        ],
+        "source_rows": [
+          {
+            "chain_key": "shufersal",
+            "manufacturer_name": "JOHNSON&JOHNSON",
+            "normalized_source_item_name": "טמפוני או בה נורמל 32 יח",
+            "quantity_unit": "יחידות",
+            "quantity_value": 1,
+            "source_item_code": "3574660089547",
+            "source_item_name": "טמפוני או בה נורמל 32 יח",
+            "source_row_ref": "PriceFull7290027600007-007-179-20260618-030825.gz#row=35&ItemCode=3574660089547",
+            "store_ref": "store_shufersal_express_ramat_gan_haraa_152",
+            "unit_of_measure": "יחידות"
+          },
+          {
+            "chain_key": "rami_levy",
+            "manufacturer_name": "או בה",
+            "normalized_source_item_name": "טמפונים נורמל קלאסי",
+            "quantity_unit": "לא ידוע",
+            "quantity_value": 32,
+            "source_item_code": "3574660089547",
+            "source_item_name": "טמפונים נורמל קלאסי",
+            "source_row_ref": "PriceFull7290058140886-055-202606181800.gz#row=4345&ItemCode=3574660089547",
+            "store_ref": "store_rami_levy_ramat_hahayal_dvora_127",
+            "unit_of_measure": "יחידות"
+          }
+        ]
+      },
+      {
+        "canonical_key": "cp_catalog_3600523816699",
+        "identity_rule": "same_valid_global_barcode_in_both_locked_selected_stores",
+        "issues": [
+          "manufacturer_name_disagreement",
+          "normalized_name_disagreement",
+          "quantity_unit_disagreement",
+          "quantity_value_disagreement",
+          "unit_of_measure_disagreement"
+        ],
+        "source_rows": [
+          {
+            "chain_key": "shufersal",
+            "manufacturer_name": "קרלסרו, גרמניה",
+            "normalized_source_item_name": "פעולה משולשת גל קרם50מל",
+            "quantity_unit": "מיליליטר",
+            "quantity_value": 50,
+            "source_item_code": "3600523816699",
+            "source_item_name": "פעולה משולשת גל קרם50מל",
+            "source_row_ref": "PriceFull7290027600007-007-179-20260618-030825.gz#row=42&ItemCode=3600523816699",
+            "store_ref": "store_shufersal_express_ramat_gan_haraa_152",
+            "unit_of_measure": "100 מיליליטר"
+          },
+          {
+            "chain_key": "rami_levy",
+            "manufacturer_name": "לא ידוע",
+            "normalized_source_item_name": "דרמו פעולה משולשת פר",
+            "quantity_unit": "לא ידוע",
+            "quantity_value": 1,
+            "source_item_code": "3600523816699",
+            "source_item_name": "דרמו פעולה משולשת פר",
+            "source_row_ref": "PriceFull7290058140886-055-202606181800.gz#row=7209&ItemCode=3600523816699",
+            "store_ref": "store_rami_levy_ramat_hahayal_dvora_127",
+            "unit_of_measure": "יחידות"
+          }
+        ]
+      },
+      {
+        "canonical_key": "cp_catalog_4000417019004",
+        "identity_rule": "same_valid_global_barcode_in_both_locked_selected_stores",
+        "issues": [
+          "manufacturer_name_disagreement",
+          "normalized_name_disagreement",
+          "quantity_unit_disagreement"
+        ],
+        "source_rows": [
+          {
+            "chain_key": "shufersal",
+            "manufacturer_name": "אלפרד ריטר",
+            "normalized_source_item_name": "שוק ריטר חלב אגוז שלם100",
+            "quantity_unit": "גרם",
+            "quantity_value": 100,
+            "source_item_code": "4000417019004",
+            "source_item_name": "שוק.ריטר חלב אגוז שלם100",
+            "source_row_ref": "PriceFull7290027600007-007-179-20260618-030825.gz#row=53&ItemCode=4000417019004",
+            "store_ref": "store_shufersal_express_ramat_gan_haraa_152",
+            "unit_of_measure": "100 גרם"
+          },
+          {
+            "chain_key": "rami_levy",
+            "manufacturer_name": "ריטר ספורט",
+            "normalized_source_item_name": "ריטר חלב אג 10 יח",
+            "quantity_unit": "גרמים",
+            "quantity_value": 100,
+            "source_item_code": "4000417019004",
+            "source_item_name": "ריטר חלב/אג 10 יח'",
+            "source_row_ref": "PriceFull7290058140886-055-202606181800.gz#row=6384&ItemCode=4000417019004",
+            "store_ref": "store_rami_levy_ramat_hahayal_dvora_127",
+            "unit_of_measure": "100 גרם"
+          }
+        ]
+      },
+      {
+        "canonical_key": "cp_catalog_4000417025005",
+        "identity_rule": "same_valid_global_barcode_in_both_locked_selected_stores",
+        "issues": [
+          "manufacturer_name_disagreement",
+          "normalized_name_disagreement",
+          "quantity_unit_disagreement"
+        ],
+        "source_rows": [
+          {
+            "chain_key": "shufersal",
+            "manufacturer_name": "אלפרד ריטר",
+            "normalized_source_item_name": "שוקולד מריר עם מרציפן100",
+            "quantity_unit": "גרם",
+            "quantity_value": 100,
+            "source_item_code": "4000417025005",
+            "source_item_name": "שוקולד מריר עם מרציפן100",
+            "source_row_ref": "PriceFull7290027600007-007-179-20260618-030825.gz#row=54&ItemCode=4000417025005",
+            "store_ref": "store_shufersal_express_ramat_gan_haraa_152",
+            "unit_of_measure": "100 גרם"
+          },
+          {
+            "chain_key": "rami_levy",
+            "manufacturer_name": "ריטר ספורט",
+            "normalized_source_item_name": "ריטר מרציפן 12 יח",
+            "quantity_unit": "גרמים",
+            "quantity_value": 100,
+            "source_item_code": "4000417025005",
+            "source_item_name": "ריטר מרציפן 12 יח'",
+            "source_row_ref": "PriceFull7290058140886-055-202606181800.gz#row=6386&ItemCode=4000417025005",
+            "store_ref": "store_rami_levy_ramat_hahayal_dvora_127",
+            "unit_of_measure": "100 גרם"
+          }
+        ]
+      },
+      {
+        "canonical_key": "cp_catalog_4005900513045",
+        "identity_rule": "same_valid_global_barcode_in_both_locked_selected_stores",
+        "issues": [
+          "manufacturer_name_disagreement",
+          "normalized_name_disagreement",
+          "quantity_unit_disagreement"
+        ],
+        "source_rows": [
+          {
+            "chain_key": "shufersal",
+            "manufacturer_name": "BEIERSDORT",
+            "normalized_source_item_name": "ניוואה דאודורנט לגבר150",
+            "quantity_unit": "מיליליטר",
+            "quantity_value": 150,
+            "source_item_code": "4005900513045",
+            "source_item_name": "ניוואה דאודורנט  לגבר150",
+            "source_row_ref": "PriceFull7290027600007-007-179-20260618-030825.gz#row=57&ItemCode=4005900513045",
+            "store_ref": "store_shufersal_express_ramat_gan_haraa_152",
+            "unit_of_measure": "100 מיליליטר"
+          },
+          {
+            "chain_key": "rami_levy",
+            "manufacturer_name": "לא ידוע",
+            "normalized_source_item_name": "דאודורנט ספריי דיפ נ",
+            "quantity_unit": "לא ידוע",
+            "quantity_value": 150,
+            "source_item_code": "4005900513045",
+            "source_item_name": "דאודורנט ספריי דיפ נ",
+            "source_row_ref": "PriceFull7290058140886-055-202606181800.gz#row=8238&ItemCode=4005900513045",
+            "store_ref": "store_rami_levy_ramat_hahayal_dvora_127",
+            "unit_of_measure": "100 מיליליטר"
+          }
+        ]
+      },
+      {
+        "canonical_key": "cp_catalog_4009300522935",
+        "identity_rule": "same_valid_global_barcode_in_both_locked_selected_stores",
+        "issues": [
+          "manufacturer_name_disagreement",
+          "normalized_name_disagreement",
+          "quantity_unit_disagreement"
+        ],
+        "source_rows": [
+          {
+            "chain_key": "shufersal",
+            "manufacturer_name": "טיקנה גי.אם.בי.אייג",
+            "normalized_source_item_name": "תה ירוק לימונית לואיזה20",
+            "quantity_unit": "גרם",
+            "quantity_value": 30,
+            "source_item_code": "4009300522935",
+            "source_item_name": "תה ירוק לימונית+לואיזה20",
+            "source_row_ref": "PriceFull7290027600007-007-179-20260618-030825.gz#row=58&ItemCode=4009300522935",
+            "store_ref": "store_shufersal_express_ramat_gan_haraa_152",
+            "unit_of_measure": "100 גרם"
+          },
+          {
+            "chain_key": "rami_levy",
+            "manufacturer_name": "פומפדור",
+            "normalized_source_item_name": "תה ירוק לימונית ולוא",
+            "quantity_unit": "גרמים",
+            "quantity_value": 30,
+            "source_item_code": "4009300522935",
+            "source_item_name": "תה ירוק לימונית ולוא",
+            "source_row_ref": "PriceFull7290058140886-055-202606181800.gz#row=4353&ItemCode=4009300522935",
+            "store_ref": "store_rami_levy_ramat_hahayal_dvora_127",
+            "unit_of_measure": "100 גרם"
+          }
+        ]
+      },
+      {
+        "canonical_key": "cp_catalog_4009300524625",
+        "identity_rule": "same_valid_global_barcode_in_both_locked_selected_stores",
+        "issues": [
+          "manufacturer_name_disagreement",
+          "normalized_name_disagreement",
+          "quantity_unit_disagreement"
+        ],
+        "source_rows": [
+          {
+            "chain_key": "shufersal",
+            "manufacturer_name": "טיקנה",
+            "normalized_source_item_name": "תה צאי מאסלה20שק*2גר",
+            "quantity_unit": "גרם",
+            "quantity_value": 40,
+            "source_item_code": "4009300524625",
+            "source_item_name": "תה צאי מאסלה20שק*2גר",
+            "source_row_ref": "PriceFull7290027600007-007-179-20260618-030825.gz#row=59&ItemCode=4009300524625",
+            "store_ref": "store_shufersal_express_ramat_gan_haraa_152",
+            "unit_of_measure": "100 גרם"
+          },
+          {
+            "chain_key": "rami_levy",
+            "manufacturer_name": "פומפדור",
+            "normalized_source_item_name": "תה צאי מסאלה פומפדו",
+            "quantity_unit": "גרמים",
+            "quantity_value": 40,
+            "source_item_code": "4009300524625",
+            "source_item_name": "תה צ'אי מסאלה פומפדו",
+            "source_row_ref": "PriceFull7290058140886-055-202606181800.gz#row=4355&ItemCode=4009300524625",
+            "store_ref": "store_rami_levy_ramat_hahayal_dvora_127",
+            "unit_of_measure": "100 גרם"
+          }
+        ]
+      },
+      {
+        "canonical_key": "cp_catalog_4009900402965",
+        "identity_rule": "same_valid_global_barcode_in_both_locked_selected_stores",
+        "issues": [
+          "manufacturer_name_disagreement",
+          "normalized_name_disagreement",
+          "quantity_unit_disagreement",
+          "quantity_value_disagreement"
+        ],
+        "source_rows": [
+          {
+            "chain_key": "shufersal",
+            "manufacturer_name": "ריגלי פולין",
+            "normalized_source_item_name": "אורביט וייט פירות 64גרם",
+            "quantity_unit": "גרם",
+            "quantity_value": 64,
+            "source_item_code": "4009900402965",
+            "source_item_name": "אורביט וייט פירות 64גרם",
+            "source_row_ref": "PriceFull7290027600007-007-179-20260618-030825.gz#row=60&ItemCode=4009900402965",
+            "store_ref": "store_shufersal_express_ramat_gan_haraa_152",
+            "unit_of_measure": "100 גרם"
+          },
+          {
+            "chain_key": "rami_levy",
+            "manufacturer_name": "אורביט",
+            "normalized_source_item_name": "מסטיק אורביט בקבוקון",
+            "quantity_unit": "גרמים",
+            "quantity_value": 46,
+            "source_item_code": "4009900402965",
+            "source_item_name": "מסטיק אורביט בקבוקון",
+            "source_row_ref": "PriceFull7290058140886-055-202606181800.gz#row=8459&ItemCode=4009900402965",
+            "store_ref": "store_rami_levy_ramat_hahayal_dvora_127",
+            "unit_of_measure": "100 גרם"
+          }
+        ]
+      },
+      {
+        "canonical_key": "cp_catalog_4009900403023",
+        "identity_rule": "same_valid_global_barcode_in_both_locked_selected_stores",
+        "issues": [
+          "manufacturer_name_disagreement",
+          "normalized_name_disagreement",
+          "quantity_unit_disagreement",
+          "quantity_value_disagreement"
+        ],
+        "source_rows": [
+          {
+            "chain_key": "shufersal",
+            "manufacturer_name": "ריגלי פולין",
+            "normalized_source_item_name": "מסטיק אורביט ויט מנטה64ג",
+            "quantity_unit": "גרם",
+            "quantity_value": 64,
+            "source_item_code": "4009900403023",
+            "source_item_name": "מסטיק אורביט ויט מנטה64ג",
+            "source_row_ref": "PriceFull7290027600007-007-179-20260618-030825.gz#row=61&ItemCode=4009900403023",
+            "store_ref": "store_shufersal_express_ramat_gan_haraa_152",
+            "unit_of_measure": "100 גרם"
+          },
+          {
+            "chain_key": "rami_levy",
+            "manufacturer_name": "אורביט",
+            "normalized_source_item_name": "מסטיק אורביט בקבוקון",
+            "quantity_unit": "גרמים",
+            "quantity_value": 46,
+            "source_item_code": "4009900403023",
+            "source_item_name": "מסטיק אורביט בקבוקון",
+            "source_row_ref": "PriceFull7290058140886-055-202606181800.gz#row=8460&ItemCode=4009900403023",
+            "store_ref": "store_rami_levy_ramat_hahayal_dvora_127",
+            "unit_of_measure": "100 גרם"
+          }
+        ]
+      },
+      {
+        "canonical_key": "cp_catalog_4009900412087",
+        "identity_rule": "same_valid_global_barcode_in_both_locked_selected_stores",
+        "issues": [
+          "manufacturer_name_disagreement",
+          "normalized_name_disagreement",
+          "quantity_unit_disagreement"
+        ],
+        "source_rows": [
+          {
+            "chain_key": "shufersal",
+            "manufacturer_name": "ריגלי פולין",
+            "normalized_source_item_name": "אורביט פפרמינט בקבוק64ג",
+            "quantity_unit": "גרם",
+            "quantity_value": 64,
+            "source_item_code": "4009900412087",
+            "source_item_name": "אורביט פפרמינט בקבוק64ג",
+            "source_row_ref": "PriceFull7290027600007-007-179-20260618-030825.gz#row=62&ItemCode=4009900412087",
+            "store_ref": "store_shufersal_express_ramat_gan_haraa_152",
+            "unit_of_measure": "100 גרם"
+          },
+          {
+            "chain_key": "rami_levy",
+            "manufacturer_name": "אורביט",
+            "normalized_source_item_name": "אורביט מסטיק בקבוקון",
+            "quantity_unit": "גרמים",
+            "quantity_value": 64,
+            "source_item_code": "4009900412087",
+            "source_item_name": "אורביט מסטיק בקבוקון",
+            "source_row_ref": "PriceFull7290058140886-055-202606181800.gz#row=8554&ItemCode=4009900412087",
+            "store_ref": "store_rami_levy_ramat_hahayal_dvora_127",
+            "unit_of_measure": "100 גרם"
+          }
+        ]
+      },
+      {
+        "canonical_key": "cp_catalog_4009900420198",
+        "identity_rule": "same_valid_global_barcode_in_both_locked_selected_stores",
+        "issues": [
+          "manufacturer_name_disagreement",
+          "normalized_name_disagreement",
+          "quantity_unit_disagreement",
+          "quantity_value_disagreement",
+          "unit_of_measure_disagreement"
+        ],
+        "source_rows": [
+          {
+            "chain_key": "shufersal",
+            "manufacturer_name": "ריגלי פולין",
+            "normalized_source_item_name": "מסטיק אורביט אבטיח 64 גר",
+            "quantity_unit": "גרם",
+            "quantity_value": 64,
+            "source_item_code": "4009900420198",
+            "source_item_name": "מסטיק אורביט אבטיח 64 גר",
+            "source_row_ref": "PriceFull7290027600007-007-179-20260618-030825.gz#row=63&ItemCode=4009900420198",
+            "store_ref": "store_shufersal_express_ramat_gan_haraa_152",
+            "unit_of_measure": "100 גרם"
+          },
+          {
+            "chain_key": "rami_levy",
+            "manufacturer_name": "לא ידוע",
+            "normalized_source_item_name": "אורביט אבטיח בקבוקון",
+            "quantity_unit": "לא ידוע",
+            "quantity_value": 1,
+            "source_item_code": "4009900420198",
+            "source_item_name": "אורביט אבטיח בקבוקון",
+            "source_row_ref": "PriceFull7290058140886-055-202606181800.gz#row=3575&ItemCode=4009900420198",
+            "store_ref": "store_rami_levy_ramat_hahayal_dvora_127",
+            "unit_of_measure": "יחידות"
+          }
+        ]
+      },
+      {
+        "canonical_key": "cp_catalog_4009900426039",
+        "identity_rule": "same_valid_global_barcode_in_both_locked_selected_stores",
+        "issues": [
+          "manufacturer_name_disagreement",
+          "normalized_name_disagreement",
+          "quantity_unit_disagreement"
+        ],
+        "source_rows": [
+          {
+            "chain_key": "shufersal",
+            "manufacturer_name": "ריגלי פולין",
+            "normalized_source_item_name": "מסטיק איירוויבז מנטה64ג",
+            "quantity_unit": "גרם",
+            "quantity_value": 64,
+            "source_item_code": "4009900426039",
+            "source_item_name": "מסטיק איירוויבז מנטה64ג",
+            "source_row_ref": "PriceFull7290027600007-007-179-20260618-030825.gz#row=64&ItemCode=4009900426039",
+            "store_ref": "store_shufersal_express_ramat_gan_haraa_152",
+            "unit_of_measure": "100 גרם"
+          },
+          {
+            "chain_key": "rami_levy",
+            "manufacturer_name": "לא ידוע",
+            "normalized_source_item_name": "מסטיק איירוויבז בקבו",
+            "quantity_unit": "גרמים",
+            "quantity_value": 64,
+            "source_item_code": "4009900426039",
+            "source_item_name": "מסטיק איירוויבז בקבו",
+            "source_row_ref": "PriceFull7290058140886-055-202606181800.gz#row=3798&ItemCode=4009900426039",
+            "store_ref": "store_rami_levy_ramat_hahayal_dvora_127",
+            "unit_of_measure": "100 גרם"
+          }
+        ]
+      },
+      {
+        "canonical_key": "cp_catalog_4009900426121",
+        "identity_rule": "same_valid_global_barcode_in_both_locked_selected_stores",
+        "issues": [
+          "manufacturer_name_disagreement",
+          "normalized_name_disagreement",
+          "quantity_unit_disagreement"
+        ],
+        "source_rows": [
+          {
+            "chain_key": "shufersal",
+            "manufacturer_name": "ריגלי פולין",
+            "normalized_source_item_name": "מסטיק איירוויבז אוכמנ64ג",
+            "quantity_unit": "גרם",
+            "quantity_value": 64,
+            "source_item_code": "4009900426121",
+            "source_item_name": "מסטיק איירוויבז אוכמנ64ג",
+            "source_row_ref": "PriceFull7290027600007-007-179-20260618-030825.gz#row=65&ItemCode=4009900426121",
+            "store_ref": "store_shufersal_express_ramat_gan_haraa_152",
+            "unit_of_measure": "100 גרם"
+          },
+          {
+            "chain_key": "rami_levy",
+            "manufacturer_name": "לא ידוע",
+            "normalized_source_item_name": "מסטיק איירוויבז בקבו",
+            "quantity_unit": "גרמים",
+            "quantity_value": 64,
+            "source_item_code": "4009900426121",
+            "source_item_name": "מסטיק איירוויבז בקבו",
+            "source_row_ref": "PriceFull7290058140886-055-202606181800.gz#row=3963&ItemCode=4009900426121",
+            "store_ref": "store_rami_levy_ramat_hahayal_dvora_127",
+            "unit_of_measure": "100 גרם"
+          }
+        ]
+      },
+      {
+        "canonical_key": "cp_catalog_4009900479998",
+        "identity_rule": "same_valid_global_barcode_in_both_locked_selected_stores",
+        "issues": [
+          "manufacturer_name_disagreement",
+          "normalized_name_disagreement",
+          "quantity_unit_disagreement",
+          "quantity_value_disagreement",
+          "unit_of_measure_disagreement"
+        ],
+        "source_rows": [
+          {
+            "chain_key": "shufersal",
+            "manufacturer_name": "ריגלי פולין",
+            "normalized_source_item_name": "אורביט אוכמניות בקבוק64ג",
+            "quantity_unit": "גרם",
+            "quantity_value": 64,
+            "source_item_code": "4009900479998",
+            "source_item_name": "אורביט אוכמניות בקבוק64ג",
+            "source_row_ref": "PriceFull7290027600007-007-179-20260618-030825.gz#row=66&ItemCode=4009900479998",
+            "store_ref": "store_shufersal_express_ramat_gan_haraa_152",
+            "unit_of_measure": "100 גרם"
+          },
+          {
+            "chain_key": "rami_levy",
+            "manufacturer_name": "אורביט",
+            "normalized_source_item_name": "מסטיק אורביט בקבוקון",
+            "quantity_unit": "גרמים",
+            "quantity_value": 1.4,
+            "source_item_code": "4009900479998",
+            "source_item_name": "מסטיק אורביט בקבוקון",
+            "source_row_ref": "PriceFull7290058140886-055-202606181800.gz#row=8463&ItemCode=4009900479998",
+            "store_ref": "store_rami_levy_ramat_hahayal_dvora_127",
+            "unit_of_measure": "גרם"
+          }
+        ]
+      }
+    ],
+    "blockerSemantics": "Report-only compatibility disagreements do not block exact same-code staging/import, but they cannot approve aliases, fuzzy matching, or arbitrary receipt support."
+  },
+  "blockers": [
+    "active_aliases_still_require_manifest_evaluator_gate",
+    "fuzzy_matching_disabled",
+    "broad_arbitrary_receipt_support_not_claimed"
+  ],
+  "rejectedReasonCounts": {
+    "unsupported_barcode_kind:chain_private": 315,
+    "unsupported_barcode_kind:invalid": 144,
+    "invalid_quantity_value": 341,
+    "missing_selected_store_code": 9058,
+    "existing_exact_code_in_seed_fixture": 11
+  },
+  "rejectedSamples": [
+    {
+      "chain_key": "shufersal",
+      "item_code": "11210000094",
+      "item_name": "רוטב טבסקו 60 מ\"ל",
+      "reason": "unsupported_barcode_kind:chain_private",
+      "source_row_ref": "PriceFull7290027600007-007-179-20260618-030825.gz#row=1&ItemCode=11210000094",
+      "store_code": "179"
+    },
+    {
+      "chain_key": "shufersal",
+      "item_code": "11210009387",
+      "item_name": "רוטב טבסקו ירוק 60 מ\"ל",
+      "reason": "unsupported_barcode_kind:chain_private",
+      "source_row_ref": "PriceFull7290027600007-007-179-20260618-030825.gz#row=2&ItemCode=11210009387",
+      "store_code": "179"
+    },
+    {
+      "chain_key": "shufersal",
+      "item_code": "11210698055",
+      "item_name": "טבסקו סרירצה 566 מ\"ל",
+      "reason": "unsupported_barcode_kind:chain_private",
+      "source_row_ref": "PriceFull7290027600007-007-179-20260618-030825.gz#row=3&ItemCode=11210698055",
+      "store_code": "179"
+    },
+    {
+      "chain_key": "shufersal",
+      "item_code": "16000423534",
+      "item_name": "חטיף שיבולת ושוקולד5",
+      "reason": "unsupported_barcode_kind:chain_private",
+      "source_row_ref": "PriceFull7290027600007-007-179-20260618-030825.gz#row=4&ItemCode=16000423534",
+      "store_code": "179"
+    },
+    {
+      "chain_key": "shufersal",
+      "item_code": "16000548404",
+      "item_name": "חטיף נייטשר וואלי דבש5יח",
+      "reason": "unsupported_barcode_kind:chain_private",
+      "source_row_ref": "PriceFull7290027600007-007-179-20260618-030825.gz#row=5&ItemCode=16000548404",
+      "store_code": "179"
+    },
+    {
+      "chain_key": "shufersal",
+      "item_code": "18000701223",
+      "item_name": "תערובת לעוגת שוקולד425גר",
+      "reason": "unsupported_barcode_kind:chain_private",
+      "source_row_ref": "PriceFull7290027600007-007-179-20260618-030825.gz#row=6&ItemCode=18000701223",
+      "store_code": "179"
+    },
+    {
+      "chain_key": "shufersal",
+      "item_code": "18000703494",
+      "item_name": "תערובת לעוגת וניל 390גרם",
+      "reason": "unsupported_barcode_kind:chain_private",
+      "source_row_ref": "PriceFull7290027600007-007-179-20260618-030825.gz#row=7&ItemCode=18000703494",
+      "store_code": "179"
+    },
+    {
+      "chain_key": "shufersal",
+      "item_code": "18000766413",
+      "item_name": "תערובת לעוגה בראוניס415ג",
+      "reason": "unsupported_barcode_kind:chain_private",
+      "source_row_ref": "PriceFull7290027600007-007-179-20260618-030825.gz#row=8&ItemCode=18000766413",
+      "store_code": "179"
+    },
+    {
+      "chain_key": "shufersal",
+      "item_code": "22200956932",
+      "item_name": "ספיד סטיק גל24/7כחול85ג",
+      "reason": "unsupported_barcode_kind:chain_private",
+      "source_row_ref": "PriceFull7290027600007-007-179-20260618-030825.gz#row=9&ItemCode=22200956932",
+      "store_code": "179"
+    },
+    {
+      "chain_key": "shufersal",
+      "item_code": "25675120037",
+      "item_name": "חמצוצים בטעם תות 100 גרם",
+      "reason": "unsupported_barcode_kind:chain_private",
+      "source_row_ref": "PriceFull7290027600007-007-179-20260618-030825.gz#row=10&ItemCode=25675120037",
+      "store_code": "179"
+    },
+    {
+      "chain_key": "shufersal",
+      "item_code": "25675120068",
+      "item_name": "חמצוצים בטעם קולה 100גרם",
+      "reason": "unsupported_barcode_kind:chain_private",
+      "source_row_ref": "PriceFull7290027600007-007-179-20260618-030825.gz#row=11&ItemCode=25675120068",
+      "store_code": "179"
+    },
+    {
+      "chain_key": "shufersal",
+      "item_code": "27000867044",
+      "item_name": "רוטב ברביקיו לתיבול510ג",
+      "reason": "unsupported_barcode_kind:chain_private",
+      "source_row_ref": "PriceFull7290027600007-007-179-20260618-030825.gz#row=12&ItemCode=27000867044",
+      "store_code": "179"
+    },
+    {
+      "chain_key": "shufersal",
+      "item_code": "30107014",
+      "item_name": "נייר גלגול גדול+פילטר יח",
+      "reason": "unsupported_barcode_kind:chain_private",
+      "source_row_ref": "PriceFull7290027600007-007-179-20260618-030825.gz#row=13&ItemCode=30107014",
+      "store_code": "179"
+    },
+    {
+      "chain_key": "shufersal",
+      "item_code": "30112902",
+      "item_name": "נייר גלגול קטן+פילטר יח",
+      "reason": "unsupported_barcode_kind:chain_private",
+      "source_row_ref": "PriceFull7290027600007-007-179-20260618-030825.gz#row=14&ItemCode=30112902",
+      "store_code": "179"
+    },
+    {
+      "chain_key": "shufersal",
+      "item_code": "30112919",
+      "item_name": "נייר גלגול בינוני+פילטר",
+      "reason": "unsupported_barcode_kind:chain_private",
+      "source_row_ref": "PriceFull7290027600007-007-179-20260618-030825.gz#row=15&ItemCode=30112919",
+      "store_code": "179"
+    },
+    {
+      "chain_key": "shufersal",
+      "item_code": "32700950682",
+      "item_name": "שמפו שלוש באחד",
+      "reason": "unsupported_barcode_kind:chain_private",
+      "source_row_ref": "PriceFull7290027600007-007-179-20260618-030825.gz#row=26&ItemCode=32700950682",
+      "store_code": "179"
+    },
+    {
+      "chain_key": "shufersal",
+      "item_code": "34000250103",
+      "item_name": "חט.שוקולד בוטנים39ג ריסז",
+      "reason": "unsupported_barcode_kind:chain_private",
+      "source_row_ref": "PriceFull7290027600007-007-179-20260618-030825.gz#row=28&ItemCode=34000250103",
+      "store_code": "179"
+    },
+    {
+      "chain_key": "shufersal",
+      "item_code": "34000312177",
+      "item_name": "סירופ שוקולד 680 גרם",
+      "reason": "unsupported_barcode_kind:chain_private",
+      "source_row_ref": "PriceFull7290027600007-007-179-20260618-030825.gz#row=29&ItemCode=34000312177",
+      "store_code": "179"
+    },
+    {
+      "chain_key": "shufersal",
+      "item_code": "36000183399",
+      "item_name": "12 האגיס חיתולי שחיה S",
+      "reason": "unsupported_barcode_kind:chain_private",
+      "source_row_ref": "PriceFull7290027600007-007-179-20260618-030825.gz#row=41&ItemCode=36000183399",
+      "store_code": "179"
+    },
+    {
+      "chain_key": "shufersal",
+      "item_code": "37600309417",
+      "item_name": "חמאת בוטנ.סקיפי קלאסי454",
+      "reason": "unsupported_barcode_kind:chain_private",
+      "source_row_ref": "PriceFull7290027600007-007-179-20260618-030825.gz#row=45&ItemCode=37600309417",
+      "store_code": "179"
+    },
+    {
+      "chain_key": "shufersal",
+      "item_code": "37600309424",
+      "item_name": "חמאת בוטנ.סקיפי שברים454",
+      "reason": "unsupported_barcode_kind:chain_private",
+      "source_row_ref": "PriceFull7290027600007-007-179-20260618-030825.gz#row=46&ItemCode=37600309424",
+      "store_code": "179"
+    },
+    {
+      "chain_key": "shufersal",
+      "item_code": "37600311571",
+      "item_name": "חמאת בוטנים ללת\"ס340",
+      "reason": "unsupported_barcode_kind:chain_private",
+      "source_row_ref": "PriceFull7290027600007-007-179-20260618-030825.gz#row=47&ItemCode=37600311571",
+      "store_code": "179"
+    },
+    {
+      "chain_key": "shufersal",
+      "item_code": "38000138430",
+      "item_name": "פרינגלס שמנת בצל 158 גרם",
+      "reason": "unsupported_barcode_kind:chain_private",
+      "source_row_ref": "PriceFull7290027600007-007-179-20260618-030825.gz#row=48&ItemCode=38000138430",
+      "store_code": "179"
+    },
+    {
+      "chain_key": "shufersal",
+      "item_code": "38000183713",
+      "item_name": "פרינגלס ברביקיו 158 גרם",
+      "reason": "unsupported_barcode_kind:chain_private",
+      "source_row_ref": "PriceFull7290027600007-007-179-20260618-030825.gz#row=49&ItemCode=38000183713",
+      "store_code": "179"
+    },
+    {
+      "chain_key": "shufersal",
+      "item_code": "40052403",
+      "item_name": "חטיף קיט קאט אצבעות41ג",
+      "reason": "unsupported_barcode_kind:chain_private",
+      "source_row_ref": "PriceFull7290027600007-007-179-20260618-030825.gz#row=56&ItemCode=40052403",
+      "store_code": "179"
+    },
+    {
+      "chain_key": "shufersal",
+      "item_code": "41390001079",
+      "item_name": "רוטב סויה דל נתרן 444מ\"ל",
+      "reason": "unsupported_barcode_kind:chain_private",
+      "source_row_ref": "PriceFull7290027600007-007-179-20260618-030825.gz#row=105&ItemCode=41390001079",
+      "store_code": "179"
+    },
+    {
+      "chain_key": "shufersal",
+      "item_code": "42138105",
+      "item_name": "וינסטון סופר סלמס כחול ח",
+      "reason": "unsupported_barcode_kind:chain_private",
+      "source_row_ref": "PriceFull7290027600007-007-179-20260618-030825.gz#row=106&ItemCode=42138105",
+      "store_code": "179"
+    },
+    {
+      "chain_key": "shufersal",
+      "item_code": "42138129",
+      "item_name": "וינסטון סופר סלמס מנטל ח",
+      "reason": "unsupported_barcode_kind:chain_private",
+      "source_row_ref": "PriceFull7290027600007-007-179-20260618-030825.gz#row=107&ItemCode=42138129",
+      "store_code": "179"
+    },
+    {
+      "chain_key": "shufersal",
+      "item_code": "46214731552",
+      "item_name": "עוגיות שוקולד ציפס225גר",
+      "reason": "unsupported_barcode_kind:chain_private",
+      "source_row_ref": "PriceFull7290027600007-007-179-20260618-030825.gz#row=118&ItemCode=46214731552",
+      "store_code": "179"
+    },
+    {
+      "chain_key": "shufersal",
+      "item_code": "50000170180",
+      "item_name": "פריסקיז עוף ברוטב 156גרם",
+      "reason": "unsupported_barcode_kind:chain_private",
+      "source_row_ref": "PriceFull7290027600007-007-179-20260618-030825.gz#row=197&ItemCode=50000170180",
+      "store_code": "179"
+    },
+    {
+      "chain_key": "shufersal",
+      "item_code": "50000543533",
+      "item_name": "פריסקיז פטה סלמון 156 גר",
+      "reason": "unsupported_barcode_kind:chain_private",
+      "source_row_ref": "PriceFull7290027600007-007-179-20260618-030825.gz#row=198&ItemCode=50000543533",
+      "store_code": "179"
+    },
+    {
+      "chain_key": "shufersal",
+      "item_code": "54034396",
+      "item_name": "נייר גלגול ריזלה אדום יח",
+      "reason": "unsupported_barcode_kind:chain_private",
+      "source_row_ref": "PriceFull7290027600007-007-179-20260618-030825.gz#row=250&ItemCode=54034396",
+      "store_code": "179"
+    },
+    {
+      "chain_key": "shufersal",
+      "item_code": "59039549",
+      "item_name": "ווג מנטה חפיסה",
+      "reason": "unsupported_barcode_kind:chain_private",
+      "source_row_ref": "PriceFull7290027600007-007-179-20260618-030825.gz#row=299&ItemCode=59039549",
+      "store_code": "179"
+    },
+    {
+      "chain_key": "shufersal",
+      "item_code": "59068907",
+      "item_name": "פאלמאל כחול דמי סלימס חפ",
+      "reason": "unsupported_barcode_kind:chain_private",
+      "source_row_ref": "PriceFull7290027600007-007-179-20260618-030825.gz#row=302&ItemCode=59068907",
+      "store_code": "179"
+    },
+    {
+      "chain_key": "shufersal",
+      "item_code": "59068914",
+      "item_name": "פאלמאל סילבר דמי סלימס ח",
+      "reason": "unsupported_barcode_kind:chain_private",
+      "source_row_ref": "PriceFull7290027600007-007-179-20260618-030825.gz#row=303&ItemCode=59068914",
+      "store_code": "179"
+    },
+    {
+      "chain_key": "shufersal",
+      "item_code": "59455233",
+      "item_name": "ווג כחול חפיסה",
+      "reason": "unsupported_barcode_kind:chain_private",
+      "source_row_ref": "PriceFull7290027600007-007-179-20260618-030825.gz#row=305&ItemCode=59455233",
+      "store_code": "179"
+    },
+    {
+      "chain_key": "shufersal",
+      "item_code": "59455240",
+      "item_name": "ווג לילך חפיסה",
+      "reason": "unsupported_barcode_kind:chain_private",
+      "source_row_ref": "PriceFull7290027600007-007-179-20260618-030825.gz#row=306&ItemCode=59455240",
+      "store_code": "179"
+    },
+    {
+      "chain_key": "shufersal",
+      "item_code": "60098764",
+      "item_name": "דאב רול און אורגינל 50מל",
+      "reason": "unsupported_barcode_kind:chain_private",
+      "source_row_ref": "PriceFull7290027600007-007-179-20260618-030825.gz#row=309&ItemCode=60098764",
+      "store_code": "179"
+    },
+    {
+      "chain_key": "shufersal",
+      "item_code": "64144090020",
+      "item_name": "תרסיס שמן זית 148 מ\"ל",
+      "reason": "unsupported_barcode_kind:chain_private",
+      "source_row_ref": "PriceFull7290027600007-007-179-20260618-030825.gz#row=313&ItemCode=64144090020",
+      "store_code": "179"
+    },
+    {
+      "chain_key": "shufersal",
+      "item_code": "70970475337",
+      "item_name": "סוכריות גלי אורגינל 120",
+      "reason": "unsupported_barcode_kind:chain_private",
+      "source_row_ref": "PriceFull7290027600007-007-179-20260618-030825.gz#row=327&ItemCode=70970475337",
+      "store_code": "179"
+    },
+    {
+      "chain_key": "shufersal",
+      "item_code": "70970475375",
+      "item_name": "סוכריות מגה מיקס חמוץ120",
+      "reason": "unsupported_barcode_kind:chain_private",
+      "source_row_ref": "PriceFull7290027600007-007-179-20260618-030825.gz#row=328&ItemCode=70970475375",
+      "store_code": "179"
+    },
+    {
+      "chain_key": "shufersal",
+      "item_code": "7290003444009",
+      "item_name": "חט.שוקו.חלב+חמאת בוטנ42ג",
+      "reason": "unsupported_barcode_kind:invalid",
+      "source_row_ref": "PriceFull7290027600007-007-179-20260618-030825.gz#row=936&ItemCode=7290003444009",
+      "store_code": "179"
+    },
+    {
+      "chain_key": "shufersal",
+      "item_code": "72917329",
+      "item_name": "חטיף שוקולד אגוזי 45 גרם",
+      "reason": "unsupported_barcode_kind:chain_private",
+      "source_row_ref": "PriceFull7290027600007-007-179-20260618-030825.gz#row=2598&ItemCode=72917329",
+      "store_code": "179"
+    },
+    {
+      "chain_key": "shufersal",
+      "item_code": "72917367",
+      "item_name": "חטיף טעמי 40ג עלית",
+      "reason": "unsupported_barcode_kind:chain_private",
+      "source_row_ref": "PriceFull7290027600007-007-179-20260618-030825.gz#row=2599&ItemCode=72917367",
+      "store_code": "179"
+    },
+    {
+      "chain_key": "shufersal",
+      "item_code": "72918388",
+      "item_name": "חטיף טוויסט 28 גרם עלית",
+      "reason": "unsupported_barcode_kind:chain_private",
+      "source_row_ref": "PriceFull7290027600007-007-179-20260618-030825.gz#row=2600&ItemCode=72918388",
+      "store_code": "179"
+    },
+    {
+      "chain_key": "shufersal",
+      "item_code": "72940754",
+      "item_name": "מילקי בטעם וניל 170 מ\"ל",
+      "reason": "unsupported_barcode_kind:chain_private",
+      "source_row_ref": "PriceFull7290027600007-007-179-20260618-030825.gz#row=2601&ItemCode=72940754",
+      "store_code": "179"
+    },
+    {
+      "chain_key": "shufersal",
+      "item_code": "72940761",
+      "item_name": "מילקי בטעם שוקולד 135ג",
+      "reason": "unsupported_barcode_kind:chain_private",
+      "source_row_ref": "PriceFull7290027600007-007-179-20260618-030825.gz#row=2602&ItemCode=72940761",
+      "store_code": "179"
+    },
+    {
+      "chain_key": "shufersal",
+      "item_code": "72940952",
+      "item_name": "מילקי אקסטרה קצפת 170מ\"ל",
+      "reason": "unsupported_barcode_kind:chain_private",
+      "source_row_ref": "PriceFull7290027600007-007-179-20260618-030825.gz#row=2603&ItemCode=72940952",
+      "store_code": "179"
+    },
+    {
+      "chain_key": "shufersal",
+      "item_code": "72941041",
+      "item_name": "מיני מילקי ט.שוקולד90מל",
+      "reason": "unsupported_barcode_kind:chain_private",
+      "source_row_ref": "PriceFull7290027600007-007-179-20260618-030825.gz#row=2604&ItemCode=72941041",
+      "store_code": "179"
+    },
+    {
+      "chain_key": "shufersal",
+      "item_code": "72961544",
+      "item_name": "באדי תות 3% 125 גרם",
+      "reason": "unsupported_barcode_kind:chain_private",
+      "source_row_ref": "PriceFull7290027600007-007-179-20260618-030825.gz#row=3138&ItemCode=72961544",
+      "store_code": "179"
+    }
+  ],
+  "acceptedCandidatesOmitted": 1581,
+  "acceptedCandidatesSample": [
+    {
+      "barcode_kind": "global_ean13",
+      "canonical_key": "cp_catalog_3046920028004",
+      "canonical_name": "שוק.מריר לינדט 70% 100ג",
+      "identity_rule": "same_valid_global_barcode_in_both_locked_selected_stores",
+      "manufacturer_name": null,
+      "normalized_name": "שוק מריר לינדט 70% 100ג",
+      "quantity_unit": null,
+      "quantity_value": 100,
+      "source_rows": [
+        {
+          "barcode_kind": "global_ean13",
+          "chain_code": "7290027600007",
+          "chain_key": "shufersal",
+          "item_price": 26.9,
+          "manufacturer_name": "לינדט ושפרונגלי",
+          "normalized_source_item_name": "שוק מריר לינדט 70% 100ג",
+          "price_update_date": "2025-02-02",
+          "quantity_unit": "גרם",
+          "quantity_value": 100,
+          "source_file": "PriceFull7290027600007-007-179-20260618-030825.gz",
+          "source_item_code": "3046920028004",
+          "source_item_name": "שוק.מריר לינדט 70% 100ג",
+          "source_row_ref": "PriceFull7290027600007-007-179-20260618-030825.gz#row=17&ItemCode=3046920028004",
+          "snapshot_date": "2026-06-18",
+          "store_code": "179",
+          "store_ref": "store_shufersal_express_ramat_gan_haraa_152",
+          "unit_of_measure": "100 גרם",
+          "unit_price": 26.9
+        },
+        {
+          "barcode_kind": "global_ean13",
+          "chain_code": "7290058140886",
+          "chain_key": "rami_levy",
+          "item_price": 22.7,
+          "manufacturer_name": "לינדט",
+          "normalized_source_item_name": "לינדט אקסלנס 70% מוצ",
+          "price_update_date": "2025-02-18",
+          "quantity_unit": "גרמים",
+          "quantity_value": 100,
+          "source_file": "PriceFull7290058140886-055-202606181800.gz",
+          "source_item_code": "3046920028004",
+          "source_item_name": "לינדט אקסלנס 70% מוצ",
+          "source_row_ref": "PriceFull7290058140886-055-202606181800.gz#row=5847&ItemCode=3046920028004",
+          "snapshot_date": "2026-06-18",
+          "store_code": "055",
+          "store_ref": "store_rami_levy_ramat_hahayal_dvora_127",
+          "unit_of_measure": "100 גרם",
+          "unit_price": 0.23
+        }
+      ],
+      "unit_of_measure": "100 גרם"
+    },
+    {
+      "barcode_kind": "global_ean13",
+      "canonical_key": "cp_catalog_3046920028752",
+      "canonical_name": "שוק.מריר לינדט מנטה 100ג",
+      "identity_rule": "same_valid_global_barcode_in_both_locked_selected_stores",
+      "manufacturer_name": null,
+      "normalized_name": "שוק מריר לינדט מנטה 100ג",
+      "quantity_unit": null,
+      "quantity_value": 100,
+      "source_rows": [
+        {
+          "barcode_kind": "global_ean13",
+          "chain_code": "7290027600007",
+          "chain_key": "shufersal",
+          "item_price": 26.9,
+          "manufacturer_name": "לינדט ושפרונגלי",
+          "normalized_source_item_name": "שוק מריר לינדט מנטה 100ג",
+          "price_update_date": "2025-02-02",
+          "quantity_unit": "גרם",
+          "quantity_value": 100,
+          "source_file": "PriceFull7290027600007-007-179-20260618-030825.gz",
+          "source_item_code": "3046920028752",
+          "source_item_name": "שוק.מריר לינדט מנטה 100ג",
+          "source_row_ref": "PriceFull7290027600007-007-179-20260618-030825.gz#row=19&ItemCode=3046920028752",
+          "snapshot_date": "2026-06-18",
+          "store_code": "179",
+          "store_ref": "store_shufersal_express_ramat_gan_haraa_152",
+          "unit_of_measure": "100 גרם",
+          "unit_price": 26.9
+        },
+        {
+          "barcode_kind": "global_ean13",
+          "chain_code": "7290058140886",
+          "chain_key": "rami_levy",
+          "item_price": 22.7,
+          "manufacturer_name": "לינדט",
+          "normalized_source_item_name": "לינדט אקסלנס מנטה 10",
+          "price_update_date": "2025-02-18",
+          "quantity_unit": "גרמים",
+          "quantity_value": 100,
+          "source_file": "PriceFull7290058140886-055-202606181800.gz",
+          "source_item_code": "3046920028752",
+          "source_item_name": "לינדט אקסלנס מנטה 10",
+          "source_row_ref": "PriceFull7290058140886-055-202606181800.gz#row=5848&ItemCode=3046920028752",
+          "snapshot_date": "2026-06-18",
+          "store_code": "055",
+          "store_ref": "store_rami_levy_ramat_hahayal_dvora_127",
+          "unit_of_measure": "100 גרם",
+          "unit_price": 0.23
+        }
+      ],
+      "unit_of_measure": "100 גרם"
+    },
+    {
+      "barcode_kind": "global_ean13",
+      "canonical_key": "cp_catalog_3046920029674",
+      "canonical_name": "שוקולד מריר לינדט מלח 10",
+      "identity_rule": "same_valid_global_barcode_in_both_locked_selected_stores",
+      "manufacturer_name": null,
+      "normalized_name": "שוקולד מריר לינדט מלח 10",
+      "quantity_unit": null,
+      "quantity_value": 100,
+      "source_rows": [
+        {
+          "barcode_kind": "global_ean13",
+          "chain_code": "7290027600007",
+          "chain_key": "shufersal",
+          "item_price": 26.9,
+          "manufacturer_name": "לינדט ושפרונגלי",
+          "normalized_source_item_name": "שוקולד מריר לינדט מלח 10",
+          "price_update_date": "2025-02-02",
+          "quantity_unit": "גרם",
+          "quantity_value": 100,
+          "source_file": "PriceFull7290027600007-007-179-20260618-030825.gz",
+          "source_item_code": "3046920029674",
+          "source_item_name": "שוקולד מריר לינדט מלח 10",
+          "source_row_ref": "PriceFull7290027600007-007-179-20260618-030825.gz#row=20&ItemCode=3046920029674",
+          "snapshot_date": "2026-06-18",
+          "store_code": "179",
+          "store_ref": "store_shufersal_express_ramat_gan_haraa_152",
+          "unit_of_measure": "100 גרם",
+          "unit_price": 26.9
+        },
+        {
+          "barcode_kind": "global_ean13",
+          "chain_code": "7290058140886",
+          "chain_key": "rami_levy",
+          "item_price": 22.7,
+          "manufacturer_name": "לינדט",
+          "normalized_source_item_name": "לינדט אקסלנס שבבי מל",
+          "price_update_date": "2025-02-18",
+          "quantity_unit": "גרמים",
+          "quantity_value": 100,
+          "source_file": "PriceFull7290058140886-055-202606181800.gz",
+          "source_item_code": "3046920029674",
+          "source_item_name": "לינדט אקסלנס שבבי מל",
+          "source_row_ref": "PriceFull7290058140886-055-202606181800.gz#row=5849&ItemCode=3046920029674",
+          "snapshot_date": "2026-06-18",
+          "store_code": "055",
+          "store_ref": "store_rami_levy_ramat_hahayal_dvora_127",
+          "unit_of_measure": "100 גרם",
+          "unit_price": 0.23
+        }
+      ],
+      "unit_of_measure": "100 גרם"
+    },
+    {
+      "barcode_kind": "global_ean13",
+      "canonical_key": "cp_catalog_3046920029759",
+      "canonical_name": "שוק.מריר לינדט 90% 100ג",
+      "identity_rule": "same_valid_global_barcode_in_both_locked_selected_stores",
+      "manufacturer_name": null,
+      "normalized_name": "שוק מריר לינדט 90% 100ג",
+      "quantity_unit": null,
+      "quantity_value": 100,
+      "source_rows": [
+        {
+          "barcode_kind": "global_ean13",
+          "chain_code": "7290027600007",
+          "chain_key": "shufersal",
+          "item_price": 26.9,
+          "manufacturer_name": "לינדט ושפרונגלי קילשברג",
+          "normalized_source_item_name": "שוק מריר לינדט 90% 100ג",
+          "price_update_date": "2025-02-02",
+          "quantity_unit": "גרם",
+          "quantity_value": 100,
+          "source_file": "PriceFull7290027600007-007-179-20260618-030825.gz",
+          "source_item_code": "3046920029759",
+          "source_item_name": "שוק.מריר לינדט 90% 100ג",
+          "source_row_ref": "PriceFull7290027600007-007-179-20260618-030825.gz#row=21&ItemCode=3046920029759",
+          "snapshot_date": "2026-06-18",
+          "store_code": "179",
+          "store_ref": "store_shufersal_express_ramat_gan_haraa_152",
+          "unit_of_measure": "100 גרם",
+          "unit_price": 26.9
+        },
+        {
+          "barcode_kind": "global_ean13",
+          "chain_code": "7290058140886",
+          "chain_key": "rami_levy",
+          "item_price": 22.7,
+          "manufacturer_name": "לינדט",
+          "normalized_source_item_name": "לינדט אקסלנס 90% מוצ",
+          "price_update_date": "2025-02-18",
+          "quantity_unit": "גרמים",
+          "quantity_value": 100,
+          "source_file": "PriceFull7290058140886-055-202606181800.gz",
+          "source_item_code": "3046920029759",
+          "source_item_name": "לינדט אקסלנס 90% מוצ",
+          "source_row_ref": "PriceFull7290058140886-055-202606181800.gz#row=5850&ItemCode=3046920029759",
+          "snapshot_date": "2026-06-18",
+          "store_code": "055",
+          "store_ref": "store_rami_levy_ramat_hahayal_dvora_127",
+          "unit_of_measure": "100 גרם",
+          "unit_price": 0.23
+        }
+      ],
+      "unit_of_measure": "100 גרם"
+    },
+    {
+      "barcode_kind": "global_upca",
+      "canonical_key": "cp_catalog_305213079004",
+      "canonical_name": "תחליב גוף וזלין 600 מ\"ל",
+      "identity_rule": "same_valid_global_barcode_in_both_locked_selected_stores",
+      "manufacturer_name": null,
+      "normalized_name": "תחליב גוף וזלין 600 מל",
+      "quantity_unit": null,
+      "quantity_value": null,
+      "source_rows": [
+        {
+          "barcode_kind": "global_upca",
+          "chain_code": "7290027600007",
+          "chain_key": "shufersal",
+          "item_price": 27.9,
+          "manufacturer_name": "יוניליוור גפרסון ארה\"ב",
+          "normalized_source_item_name": "תחליב גוף וזלין 600 מל",
+          "price_update_date": "2025-12-24",
+          "quantity_unit": "מיליליטר",
+          "quantity_value": 600,
+          "source_file": "PriceFull7290027600007-007-179-20260618-030825.gz",
+          "source_item_code": "305213079004",
+          "source_item_name": "תחליב גוף וזלין 600 מ\"ל",
+          "source_row_ref": "PriceFull7290027600007-007-179-20260618-030825.gz#row=22&ItemCode=305213079004",
+          "snapshot_date": "2026-06-18",
+          "store_code": "179",
+          "store_ref": "store_shufersal_express_ramat_gan_haraa_152",
+          "unit_of_measure": "100 מיליליטר",
+          "unit_price": 4.65
+        },
+        {
+          "barcode_kind": "global_upca",
+          "chain_code": "7290058140886",
+          "chain_key": "rami_levy",
+          "item_price": 25.9,
+          "manufacturer_name": "לא ידוע",
+          "normalized_source_item_name": "וזלין תחליב גוף להזנ",
+          "price_update_date": "2025-09-15",
+          "quantity_unit": "לא ידוע",
+          "quantity_value": 618,
+          "source_file": "PriceFull7290058140886-055-202606181800.gz",
+          "source_item_code": "305213079004",
+          "source_item_name": "וזלין תחליב גוף להזנ",
+          "source_row_ref": "PriceFull7290058140886-055-202606181800.gz#row=6293&ItemCode=305213079004",
+          "snapshot_date": "2026-06-18",
+          "store_code": "055",
+          "store_ref": "store_rami_levy_ramat_hahayal_dvora_127",
+          "unit_of_measure": "100 מיליליטר",
+          "unit_price": 0.04
+        }
+      ],
+      "unit_of_measure": "100 מיליליטר"
+    },
+    {
+      "barcode_kind": "global_ean13",
+      "canonical_key": "cp_catalog_3073781199918",
+      "canonical_name": "גבינת בייבי בל 5*20 גרם",
+      "identity_rule": "same_valid_global_barcode_in_both_locked_selected_stores",
+      "manufacturer_name": null,
+      "normalized_name": "גבינת בייבי בל 5*20 גרם",
+      "quantity_unit": null,
+      "quantity_value": 100,
+      "source_rows": [
+        {
+          "barcode_kind": "global_ean13",
+          "chain_code": "7290027600007",
+          "chain_key": "shufersal",
+          "item_price": 26.9,
+          "manufacturer_name": "מחלבות בל",
+          "normalized_source_item_name": "גבינת בייבי בל 5*20 גרם",
+          "price_update_date": "2024-12-10",
+          "quantity_unit": "גרם",
+          "quantity_value": 100,
+          "source_file": "PriceFull7290027600007-007-179-20260618-030825.gz",
+          "source_item_code": "3073781199918",
+          "source_item_name": "גבינת בייבי בל 5*20 גרם",
+          "source_row_ref": "PriceFull7290027600007-007-179-20260618-030825.gz#row=23&ItemCode=3073781199918",
+          "snapshot_date": "2026-06-18",
+          "store_code": "179",
+          "store_ref": "store_shufersal_express_ramat_gan_haraa_152",
+          "unit_of_measure": "100 גרם",
+          "unit_price": 26.9
+        },
+        {
+          "barcode_kind": "global_ean13",
+          "chain_code": "7290058140886",
+          "chain_key": "rami_levy",
+          "item_price": 22.9,
+          "manufacturer_name": "לא ידוע",
+          "normalized_source_item_name": "גבינה בייבי בל 5 יח",
+          "price_update_date": "2025-08-28",
+          "quantity_unit": "גרמים",
+          "quantity_value": 100,
+          "source_file": "PriceFull7290058140886-055-202606181800.gz",
+          "source_item_code": "3073781199918",
+          "source_item_name": "גבינה בייבי בל 5 יח",
+          "source_row_ref": "PriceFull7290058140886-055-202606181800.gz#row=3459&ItemCode=3073781199918",
+          "snapshot_date": "2026-06-18",
+          "store_code": "055",
+          "store_ref": "store_rami_levy_ramat_hahayal_dvora_127",
+          "unit_of_measure": "100 גרם",
+          "unit_price": 0.23
+        }
+      ],
+      "unit_of_measure": "100 גרם"
+    },
+    {
+      "barcode_kind": "global_ean13",
+      "canonical_key": "cp_catalog_3141360054405",
+      "canonical_name": "מ.ריח למדיח לימון4 פיניש",
+      "identity_rule": "same_valid_global_barcode_in_both_locked_selected_stores",
+      "manufacturer_name": null,
+      "normalized_name": "מ ריח למדיח לימון4 פיניש",
+      "quantity_unit": null,
+      "quantity_value": null,
+      "source_rows": [
+        {
+          "barcode_kind": "global_ean13",
+          "chain_code": "7290027600007",
+          "chain_key": "shufersal",
+          "item_price": 23.9,
+          "manufacturer_name": "רקיט בנקיזר",
+          "normalized_source_item_name": "מ ריח למדיח לימון4 פיניש",
+          "price_update_date": "2024-12-18",
+          "quantity_unit": "מיליליטר",
+          "quantity_value": 4,
+          "source_file": "PriceFull7290027600007-007-179-20260618-030825.gz",
+          "source_item_code": "3141360054405",
+          "source_item_name": "מ.ריח למדיח לימון4 פיניש",
+          "source_row_ref": "PriceFull7290027600007-007-179-20260618-030825.gz#row=25&ItemCode=3141360054405",
+          "snapshot_date": "2026-06-18",
+          "store_code": "179",
+          "store_ref": "store_shufersal_express_ramat_gan_haraa_152",
+          "unit_of_measure": "100 מיליליטר",
+          "unit_price": 597.5
+        },
+        {
+          "barcode_kind": "global_ean13",
+          "chain_code": "7290058140886",
+          "chain_key": "rami_levy",
+          "item_price": 17.9,
+          "manufacturer_name": "פיניש",
+          "normalized_source_item_name": "פיניש מפיץ ריח למדיח",
+          "price_update_date": "2025-02-12",
+          "quantity_unit": "לא ידוע",
+          "quantity_value": 1,
+          "source_file": "PriceFull7290058140886-055-202606181800.gz",
+          "source_item_code": "3141360054405",
+          "source_item_name": "פיניש מפיץ ריח למדיח",
+          "source_row_ref": "PriceFull7290058140886-055-202606181800.gz#row=4948&ItemCode=3141360054405",
+          "snapshot_date": "2026-06-18",
+          "store_code": "055",
+          "store_ref": "store_rami_levy_ramat_hahayal_dvora_127",
+          "unit_of_measure": "יחידות",
+          "unit_price": 17.9
+        }
+      ],
+      "unit_of_measure": null
+    },
+    {
+      "barcode_kind": "global_ean13",
+      "canonical_key": "cp_catalog_3387390525960",
+      "canonical_name": "קראנץ דגני בוקר 500 גרם",
+      "identity_rule": "same_valid_global_barcode_in_both_locked_selected_stores",
+      "manufacturer_name": null,
+      "normalized_name": "קראנץ דגני בוקר 500 גרם",
+      "quantity_unit": null,
+      "quantity_value": 500,
+      "source_rows": [
+        {
+          "barcode_kind": "global_ean13",
+          "chain_code": "7290027600007",
+          "chain_key": "shufersal",
+          "item_price": 27.9,
+          "manufacturer_name": "סי. פי. צרפת",
+          "normalized_source_item_name": "קראנץ דגני בוקר 500 גרם",
+          "price_update_date": "2024-12-30",
+          "quantity_unit": "גרם",
+          "quantity_value": 500,
+          "source_file": "PriceFull7290027600007-007-179-20260618-030825.gz",
+          "source_item_code": "3387390525960",
+          "source_item_name": "קראנץ דגני בוקר 500 גרם",
+          "source_row_ref": "PriceFull7290027600007-007-179-20260618-030825.gz#row=27&ItemCode=3387390525960",
+          "snapshot_date": "2026-06-18",
+          "store_code": "179",
+          "store_ref": "store_shufersal_express_ramat_gan_haraa_152",
+          "unit_of_measure": "100 גרם",
+          "unit_price": 5.58
+        },
+        {
+          "barcode_kind": "global_ean13",
+          "chain_code": "7290058140886",
+          "chain_key": "rami_levy",
+          "item_price": 19.9,
+          "manufacturer_name": "נסטלה",
+          "normalized_source_item_name": "קראנץ דגני בוקר בטע",
+          "price_update_date": "2026-04-07",
+          "quantity_unit": "גרמים",
+          "quantity_value": 500,
+          "source_file": "PriceFull7290058140886-055-202606181800.gz",
+          "source_item_code": "3387390525960",
+          "source_item_name": "קראנץ' דגני בוקר בטע",
+          "source_row_ref": "PriceFull7290058140886-055-202606181800.gz#row=4773&ItemCode=3387390525960",
+          "snapshot_date": "2026-06-18",
+          "store_code": "055",
+          "store_ref": "store_rami_levy_ramat_hahayal_dvora_127",
+          "unit_of_measure": "100 גרם",
+          "unit_price": 0.04
+        }
+      ],
+      "unit_of_measure": "100 גרם"
+    },
+    {
+      "barcode_kind": "global_ean13",
+      "canonical_key": "cp_catalog_3451790562990",
+      "canonical_name": "חמאה מלוחה אלוויר 200 גר",
+      "identity_rule": "same_valid_global_barcode_in_both_locked_selected_stores",
+      "manufacturer_name": null,
+      "normalized_name": "חמאה מלוחה אלוויר 200 גר",
+      "quantity_unit": null,
+      "quantity_value": 200,
+      "source_rows": [
+        {
+          "barcode_kind": "global_ean13",
+          "chain_code": "7290027600007",
+          "chain_key": "shufersal",
+          "item_price": 20.9,
+          "manufacturer_name": "סבנסיה",
+          "normalized_source_item_name": "חמאה מלוחה אלוויר 200 גר",
+          "price_update_date": "2025-10-10",
+          "quantity_unit": "גרם",
+          "quantity_value": 200,
+          "source_file": "PriceFull7290027600007-007-179-20260618-030825.gz",
+          "source_item_code": "3451790562990",
+          "source_item_name": "חמאה מלוחה אלוויר 200 גר",
+          "source_row_ref": "PriceFull7290027600007-007-179-20260618-030825.gz#row=30&ItemCode=3451790562990",
+          "snapshot_date": "2026-06-18",
+          "store_code": "179",
+          "store_ref": "store_shufersal_express_ramat_gan_haraa_152",
+          "unit_of_measure": "100 גרם",
+          "unit_price": 10.45
+        },
+        {
+          "barcode_kind": "global_ean13",
+          "chain_code": "7290058140886",
+          "chain_key": "rami_levy",
+          "item_price": 16.9,
+          "manufacturer_name": "לא ידוע",
+          "normalized_source_item_name": "חמאה מלוחה חצי שמנת",
+          "price_update_date": "2026-04-01",
+          "quantity_unit": "גרמים",
+          "quantity_value": 200,
+          "source_file": "PriceFull7290058140886-055-202606181800.gz",
+          "source_item_code": "3451790562990",
+          "source_item_name": "חמאה מלוחה חצי שמנת",
+          "source_row_ref": "PriceFull7290058140886-055-202606181800.gz#row=1338&ItemCode=3451790562990",
+          "snapshot_date": "2026-06-18",
+          "store_code": "055",
+          "store_ref": "store_rami_levy_ramat_hahayal_dvora_127",
+          "unit_of_measure": "100 גרם",
+          "unit_price": 0.08
+        }
+      ],
+      "unit_of_measure": "100 גרם"
+    },
+    {
+      "barcode_kind": "global_ean13",
+      "canonical_key": "cp_catalog_3523230038751",
+      "canonical_name": "גב.בושה עיזים טבעית125ג",
+      "identity_rule": "same_valid_global_barcode_in_both_locked_selected_stores",
+      "manufacturer_name": null,
+      "normalized_name": "גב בושה עיזים טבעית125ג",
+      "quantity_unit": null,
+      "quantity_value": 125,
+      "source_rows": [
+        {
+          "barcode_kind": "global_ean13",
+          "chain_code": "7290027600007",
+          "chain_key": "shufersal",
+          "item_price": 32.9,
+          "manufacturer_name": "אוריאל",
+          "normalized_source_item_name": "גב בושה עיזים טבעית125ג",
+          "price_update_date": "2026-03-12",
+          "quantity_unit": "גרם",
+          "quantity_value": 125,
+          "source_file": "PriceFull7290027600007-007-179-20260618-030825.gz",
+          "source_item_code": "3523230038751",
+          "source_item_name": "גב.בושה עיזים טבעית125ג",
+          "source_row_ref": "PriceFull7290027600007-007-179-20260618-030825.gz#row=32&ItemCode=3523230038751",
+          "snapshot_date": "2026-06-18",
+          "store_code": "179",
+          "store_ref": "store_shufersal_express_ramat_gan_haraa_152",
+          "unit_of_measure": "100 גרם",
+          "unit_price": 26.32
+        },
+        {
+          "barcode_kind": "global_ean13",
+          "chain_code": "7290058140886",
+          "chain_key": "rami_levy",
+          "item_price": 19.9,
+          "manufacturer_name": "לא ידוע",
+          "normalized_source_item_name": "גבינת עיזים מיני בוש",
+          "price_update_date": "2026-04-28",
+          "quantity_unit": "גרמים",
+          "quantity_value": 125,
+          "source_file": "PriceFull7290058140886-055-202606181800.gz",
+          "source_item_code": "3523230038751",
+          "source_item_name": "גבינת עיזים מיני בוש",
+          "source_row_ref": "PriceFull7290058140886-055-202606181800.gz#row=2464&ItemCode=3523230038751",
+          "snapshot_date": "2026-06-18",
+          "store_code": "055",
+          "store_ref": "store_rami_levy_ramat_hahayal_dvora_127",
+          "unit_of_measure": "100 גרם",
+          "unit_price": 0.16
+        }
+      ],
+      "unit_of_measure": "100 גרם"
+    },
+    {
+      "barcode_kind": "global_ean13",
+      "canonical_key": "cp_catalog_3574660058857",
+      "canonical_name": "גונסון בייבי שמן 500 מל",
+      "identity_rule": "same_valid_global_barcode_in_both_locked_selected_stores",
+      "manufacturer_name": null,
+      "normalized_name": "גונסון בייבי שמן 500 מל",
+      "quantity_unit": null,
+      "quantity_value": 500,
+      "source_rows": [
+        {
+          "barcode_kind": "global_ean13",
+          "chain_code": "7290027600007",
+          "chain_key": "shufersal",
+          "item_price": 33.9,
+          "manufacturer_name": "CILAG GMBH INTERNATIONAL",
+          "normalized_source_item_name": "גונסון בייבי שמן 500 מל",
+          "price_update_date": "2024-12-22",
+          "quantity_unit": "מיליליטר",
+          "quantity_value": 500,
+          "source_file": "PriceFull7290027600007-007-179-20260618-030825.gz",
+          "source_item_code": "3574660058857",
+          "source_item_name": "גונסון בייבי שמן 500 מל",
+          "source_row_ref": "PriceFull7290027600007-007-179-20260618-030825.gz#row=34&ItemCode=3574660058857",
+          "snapshot_date": "2026-06-18",
+          "store_code": "179",
+          "store_ref": "store_shufersal_express_ramat_gan_haraa_152",
+          "unit_of_measure": "100 מיליליטר",
+          "unit_price": 6.78
+        },
+        {
+          "barcode_kind": "global_ean13",
+          "chain_code": "7290058140886",
+          "chain_key": "rami_levy",
+          "item_price": 29.9,
+          "manufacturer_name": "לא ידוע",
+          "normalized_source_item_name": "גונסון בייבי שמן 500",
+          "price_update_date": "2025-02-12",
+          "quantity_unit": "לא ידוע",
+          "quantity_value": 500,
+          "source_file": "PriceFull7290058140886-055-202606181800.gz",
+          "source_item_code": "3574660058857",
+          "source_item_name": "גונסון בייבי שמן 500",
+          "source_row_ref": "PriceFull7290058140886-055-202606181800.gz#row=8976&ItemCode=3574660058857",
+          "snapshot_date": "2026-06-18",
+          "store_code": "055",
+          "store_ref": "store_rami_levy_ramat_hahayal_dvora_127",
+          "unit_of_measure": "100 מיליליטר",
+          "unit_price": 0.06
+        }
+      ],
+      "unit_of_measure": "100 מיליליטר"
+    },
+    {
+      "barcode_kind": "global_ean13",
+      "canonical_key": "cp_catalog_3574660089547",
+      "canonical_name": "טמפוני או בה נורמל 32 יח",
+      "identity_rule": "same_valid_global_barcode_in_both_locked_selected_stores",
+      "manufacturer_name": null,
+      "normalized_name": "טמפוני או בה נורמל 32 יח",
+      "quantity_unit": null,
+      "quantity_value": null,
+      "source_rows": [
+        {
+          "barcode_kind": "global_ean13",
+          "chain_code": "7290027600007",
+          "chain_key": "shufersal",
+          "item_price": 29.9,
+          "manufacturer_name": "JOHNSON&JOHNSON",
+          "normalized_source_item_name": "טמפוני או בה נורמל 32 יח",
+          "price_update_date": "2024-12-22",
+          "quantity_unit": "יחידות",
+          "quantity_value": 1,
+          "source_file": "PriceFull7290027600007-007-179-20260618-030825.gz",
+          "source_item_code": "3574660089547",
+          "source_item_name": "טמפוני או בה נורמל 32 יח",
+          "source_row_ref": "PriceFull7290027600007-007-179-20260618-030825.gz#row=35&ItemCode=3574660089547",
+          "snapshot_date": "2026-06-18",
+          "store_code": "179",
+          "store_ref": "store_shufersal_express_ramat_gan_haraa_152",
+          "unit_of_measure": "יחידות",
+          "unit_price": 29.9
+        },
+        {
+          "barcode_kind": "global_ean13",
+          "chain_code": "7290058140886",
+          "chain_key": "rami_levy",
+          "item_price": 19.9,
+          "manufacturer_name": "או בה",
+          "normalized_source_item_name": "טמפונים נורמל קלאסי",
+          "price_update_date": "2025-02-12",
+          "quantity_unit": "לא ידוע",
+          "quantity_value": 32,
+          "source_file": "PriceFull7290058140886-055-202606181800.gz",
+          "source_item_code": "3574660089547",
+          "source_item_name": "טמפונים נורמל קלאסי",
+          "source_row_ref": "PriceFull7290058140886-055-202606181800.gz#row=4345&ItemCode=3574660089547",
+          "snapshot_date": "2026-06-18",
+          "store_code": "055",
+          "store_ref": "store_rami_levy_ramat_hahayal_dvora_127",
+          "unit_of_measure": "יחידות",
+          "unit_price": 0.62
+        }
+      ],
+      "unit_of_measure": "יחידות"
+    },
+    {
+      "barcode_kind": "global_ean13",
+      "canonical_key": "cp_catalog_3600523816699",
+      "canonical_name": "פעולה משולשת גל קרם50מל",
+      "identity_rule": "same_valid_global_barcode_in_both_locked_selected_stores",
+      "manufacturer_name": null,
+      "normalized_name": "פעולה משולשת גל קרם50מל",
+      "quantity_unit": null,
+      "quantity_value": null,
+      "source_rows": [
+        {
+          "barcode_kind": "global_ean13",
+          "chain_code": "7290027600007",
+          "chain_key": "shufersal",
+          "item_price": 53,
+          "manufacturer_name": "קרלסרו, גרמניה",
+          "normalized_source_item_name": "פעולה משולשת גל קרם50מל",
+          "price_update_date": "2025-07-11",
+          "quantity_unit": "מיליליטר",
+          "quantity_value": 50,
+          "source_file": "PriceFull7290027600007-007-179-20260618-030825.gz",
+          "source_item_code": "3600523816699",
+          "source_item_name": "פעולה משולשת גל קרם50מל",
+          "source_row_ref": "PriceFull7290027600007-007-179-20260618-030825.gz#row=42&ItemCode=3600523816699",
+          "snapshot_date": "2026-06-18",
+          "store_code": "179",
+          "store_ref": "store_shufersal_express_ramat_gan_haraa_152",
+          "unit_of_measure": "100 מיליליטר",
+          "unit_price": 106
+        },
+        {
+          "barcode_kind": "global_ean13",
+          "chain_code": "7290058140886",
+          "chain_key": "rami_levy",
+          "item_price": 49.9,
+          "manufacturer_name": "לא ידוע",
+          "normalized_source_item_name": "דרמו פעולה משולשת פר",
+          "price_update_date": "2025-06-30",
+          "quantity_unit": "לא ידוע",
+          "quantity_value": 1,
+          "source_file": "PriceFull7290058140886-055-202606181800.gz",
+          "source_item_code": "3600523816699",
+          "source_item_name": "דרמו פעולה משולשת פר",
+          "source_row_ref": "PriceFull7290058140886-055-202606181800.gz#row=7209&ItemCode=3600523816699",
+          "snapshot_date": "2026-06-18",
+          "store_code": "055",
+          "store_ref": "store_rami_levy_ramat_hahayal_dvora_127",
+          "unit_of_measure": "יחידות",
+          "unit_price": 49.9
+        }
+      ],
+      "unit_of_measure": null
+    },
+    {
+      "barcode_kind": "global_ean13",
+      "canonical_key": "cp_catalog_4000417019004",
+      "canonical_name": "שוק.ריטר חלב אגוז שלם100",
+      "identity_rule": "same_valid_global_barcode_in_both_locked_selected_stores",
+      "manufacturer_name": null,
+      "normalized_name": "שוק ריטר חלב אגוז שלם100",
+      "quantity_unit": null,
+      "quantity_value": 100,
+      "source_rows": [
+        {
+          "barcode_kind": "global_ean13",
+          "chain_code": "7290027600007",
+          "chain_key": "shufersal",
+          "item_price": 15.9,
+          "manufacturer_name": "אלפרד ריטר",
+          "normalized_source_item_name": "שוק ריטר חלב אגוז שלם100",
+          "price_update_date": "2024-12-18",
+          "quantity_unit": "גרם",
+          "quantity_value": 100,
+          "source_file": "PriceFull7290027600007-007-179-20260618-030825.gz",
+          "source_item_code": "4000417019004",
+          "source_item_name": "שוק.ריטר חלב אגוז שלם100",
+          "source_row_ref": "PriceFull7290027600007-007-179-20260618-030825.gz#row=53&ItemCode=4000417019004",
+          "snapshot_date": "2026-06-18",
+          "store_code": "179",
+          "store_ref": "store_shufersal_express_ramat_gan_haraa_152",
+          "unit_of_measure": "100 גרם",
+          "unit_price": 15.9
+        },
+        {
+          "barcode_kind": "global_ean13",
+          "chain_code": "7290058140886",
+          "chain_key": "rami_levy",
+          "item_price": 12.8,
+          "manufacturer_name": "ריטר ספורט",
+          "normalized_source_item_name": "ריטר חלב אג 10 יח",
+          "price_update_date": "2025-12-21",
+          "quantity_unit": "גרמים",
+          "quantity_value": 100,
+          "source_file": "PriceFull7290058140886-055-202606181800.gz",
+          "source_item_code": "4000417019004",
+          "source_item_name": "ריטר חלב/אג 10 יח'",
+          "source_row_ref": "PriceFull7290058140886-055-202606181800.gz#row=6384&ItemCode=4000417019004",
+          "snapshot_date": "2026-06-18",
+          "store_code": "055",
+          "store_ref": "store_rami_levy_ramat_hahayal_dvora_127",
+          "unit_of_measure": "100 גרם",
+          "unit_price": 0.13
+        }
+      ],
+      "unit_of_measure": "100 גרם"
+    },
+    {
+      "barcode_kind": "global_ean13",
+      "canonical_key": "cp_catalog_4000417025005",
+      "canonical_name": "שוקולד מריר עם מרציפן100",
+      "identity_rule": "same_valid_global_barcode_in_both_locked_selected_stores",
+      "manufacturer_name": null,
+      "normalized_name": "שוקולד מריר עם מרציפן100",
+      "quantity_unit": null,
+      "quantity_value": 100,
+      "source_rows": [
+        {
+          "barcode_kind": "global_ean13",
+          "chain_code": "7290027600007",
+          "chain_key": "shufersal",
+          "item_price": 13.9,
+          "manufacturer_name": "אלפרד ריטר",
+          "normalized_source_item_name": "שוקולד מריר עם מרציפן100",
+          "price_update_date": "2024-12-18",
+          "quantity_unit": "גרם",
+          "quantity_value": 100,
+          "source_file": "PriceFull7290027600007-007-179-20260618-030825.gz",
+          "source_item_code": "4000417025005",
+          "source_item_name": "שוקולד מריר עם מרציפן100",
+          "source_row_ref": "PriceFull7290027600007-007-179-20260618-030825.gz#row=54&ItemCode=4000417025005",
+          "snapshot_date": "2026-06-18",
+          "store_code": "179",
+          "store_ref": "store_shufersal_express_ramat_gan_haraa_152",
+          "unit_of_measure": "100 גרם",
+          "unit_price": 13.9
+        },
+        {
+          "barcode_kind": "global_ean13",
+          "chain_code": "7290058140886",
+          "chain_key": "rami_levy",
+          "item_price": 10.8,
+          "manufacturer_name": "ריטר ספורט",
+          "normalized_source_item_name": "ריטר מרציפן 12 יח",
+          "price_update_date": "2025-12-21",
+          "quantity_unit": "גרמים",
+          "quantity_value": 100,
+          "source_file": "PriceFull7290058140886-055-202606181800.gz",
+          "source_item_code": "4000417025005",
+          "source_item_name": "ריטר מרציפן 12 יח'",
+          "source_row_ref": "PriceFull7290058140886-055-202606181800.gz#row=6386&ItemCode=4000417025005",
+          "snapshot_date": "2026-06-18",
+          "store_code": "055",
+          "store_ref": "store_rami_levy_ramat_hahayal_dvora_127",
+          "unit_of_measure": "100 גרם",
+          "unit_price": 0.11
+        }
+      ],
+      "unit_of_measure": "100 גרם"
+    },
+    {
+      "barcode_kind": "global_ean13",
+      "canonical_key": "cp_catalog_4005900513045",
+      "canonical_name": "ניוואה דאודורנט  לגבר150",
+      "identity_rule": "same_valid_global_barcode_in_both_locked_selected_stores",
+      "manufacturer_name": null,
+      "normalized_name": "ניוואה דאודורנט לגבר150",
+      "quantity_unit": null,
+      "quantity_value": 150,
+      "source_rows": [
+        {
+          "barcode_kind": "global_ean13",
+          "chain_code": "7290027600007",
+          "chain_key": "shufersal",
+          "item_price": 19.9,
+          "manufacturer_name": "BEIERSDORT",
+          "normalized_source_item_name": "ניוואה דאודורנט לגבר150",
+          "price_update_date": "2025-11-23",
+          "quantity_unit": "מיליליטר",
+          "quantity_value": 150,
+          "source_file": "PriceFull7290027600007-007-179-20260618-030825.gz",
+          "source_item_code": "4005900513045",
+          "source_item_name": "ניוואה דאודורנט  לגבר150",
+          "source_row_ref": "PriceFull7290027600007-007-179-20260618-030825.gz#row=57&ItemCode=4005900513045",
+          "snapshot_date": "2026-06-18",
+          "store_code": "179",
+          "store_ref": "store_shufersal_express_ramat_gan_haraa_152",
+          "unit_of_measure": "100 מיליליטר",
+          "unit_price": 13.27
+        },
+        {
+          "barcode_kind": "global_ean13",
+          "chain_code": "7290058140886",
+          "chain_key": "rami_levy",
+          "item_price": 19.9,
+          "manufacturer_name": "לא ידוע",
+          "normalized_source_item_name": "דאודורנט ספריי דיפ נ",
+          "price_update_date": "2025-07-01",
+          "quantity_unit": "לא ידוע",
+          "quantity_value": 150,
+          "source_file": "PriceFull7290058140886-055-202606181800.gz",
+          "source_item_code": "4005900513045",
+          "source_item_name": "דאודורנט ספריי דיפ נ",
+          "source_row_ref": "PriceFull7290058140886-055-202606181800.gz#row=8238&ItemCode=4005900513045",
+          "snapshot_date": "2026-06-18",
+          "store_code": "055",
+          "store_ref": "store_rami_levy_ramat_hahayal_dvora_127",
+          "unit_of_measure": "100 מיליליטר",
+          "unit_price": 0.13
+        }
+      ],
+      "unit_of_measure": "100 מיליליטר"
+    },
+    {
+      "barcode_kind": "global_ean13",
+      "canonical_key": "cp_catalog_4009300522935",
+      "canonical_name": "תה ירוק לימונית+לואיזה20",
+      "identity_rule": "same_valid_global_barcode_in_both_locked_selected_stores",
+      "manufacturer_name": null,
+      "normalized_name": "תה ירוק לימונית לואיזה20",
+      "quantity_unit": null,
+      "quantity_value": 30,
+      "source_rows": [
+        {
+          "barcode_kind": "global_ean13",
+          "chain_code": "7290027600007",
+          "chain_key": "shufersal",
+          "item_price": 21.9,
+          "manufacturer_name": "טיקנה גי.אם.בי.אייג",
+          "normalized_source_item_name": "תה ירוק לימונית לואיזה20",
+          "price_update_date": "2024-12-22",
+          "quantity_unit": "גרם",
+          "quantity_value": 30,
+          "source_file": "PriceFull7290027600007-007-179-20260618-030825.gz",
+          "source_item_code": "4009300522935",
+          "source_item_name": "תה ירוק לימונית+לואיזה20",
+          "source_row_ref": "PriceFull7290027600007-007-179-20260618-030825.gz#row=58&ItemCode=4009300522935",
+          "snapshot_date": "2026-06-18",
+          "store_code": "179",
+          "store_ref": "store_shufersal_express_ramat_gan_haraa_152",
+          "unit_of_measure": "100 גרם",
+          "unit_price": 73
+        },
+        {
+          "barcode_kind": "global_ean13",
+          "chain_code": "7290058140886",
+          "chain_key": "rami_levy",
+          "item_price": 18.9,
+          "manufacturer_name": "פומפדור",
+          "normalized_source_item_name": "תה ירוק לימונית ולוא",
+          "price_update_date": "2026-04-07",
+          "quantity_unit": "גרמים",
+          "quantity_value": 30,
+          "source_file": "PriceFull7290058140886-055-202606181800.gz",
+          "source_item_code": "4009300522935",
+          "source_item_name": "תה ירוק לימונית ולוא",
+          "source_row_ref": "PriceFull7290058140886-055-202606181800.gz#row=4353&ItemCode=4009300522935",
+          "snapshot_date": "2026-06-18",
+          "store_code": "055",
+          "store_ref": "store_rami_levy_ramat_hahayal_dvora_127",
+          "unit_of_measure": "100 גרם",
+          "unit_price": 0.63
+        }
+      ],
+      "unit_of_measure": "100 גרם"
+    },
+    {
+      "barcode_kind": "global_ean13",
+      "canonical_key": "cp_catalog_4009300524625",
+      "canonical_name": "תה צאי מאסלה20שק*2גר",
+      "identity_rule": "same_valid_global_barcode_in_both_locked_selected_stores",
+      "manufacturer_name": null,
+      "normalized_name": "תה צאי מאסלה20שק*2גר",
+      "quantity_unit": null,
+      "quantity_value": 40,
+      "source_rows": [
+        {
+          "barcode_kind": "global_ean13",
+          "chain_code": "7290027600007",
+          "chain_key": "shufersal",
+          "item_price": 18.9,
+          "manufacturer_name": "טיקנה",
+          "normalized_source_item_name": "תה צאי מאסלה20שק*2גר",
+          "price_update_date": "2024-12-22",
+          "quantity_unit": "גרם",
+          "quantity_value": 40,
+          "source_file": "PriceFull7290027600007-007-179-20260618-030825.gz",
+          "source_item_code": "4009300524625",
+          "source_item_name": "תה צאי מאסלה20שק*2גר",
+          "source_row_ref": "PriceFull7290027600007-007-179-20260618-030825.gz#row=59&ItemCode=4009300524625",
+          "snapshot_date": "2026-06-18",
+          "store_code": "179",
+          "store_ref": "store_shufersal_express_ramat_gan_haraa_152",
+          "unit_of_measure": "100 גרם",
+          "unit_price": 47.25
+        },
+        {
+          "barcode_kind": "global_ean13",
+          "chain_code": "7290058140886",
+          "chain_key": "rami_levy",
+          "item_price": 13.9,
+          "manufacturer_name": "פומפדור",
+          "normalized_source_item_name": "תה צאי מסאלה פומפדו",
+          "price_update_date": "2025-02-18",
+          "quantity_unit": "גרמים",
+          "quantity_value": 40,
+          "source_file": "PriceFull7290058140886-055-202606181800.gz",
+          "source_item_code": "4009300524625",
+          "source_item_name": "תה צ'אי מסאלה פומפדו",
+          "source_row_ref": "PriceFull7290058140886-055-202606181800.gz#row=4355&ItemCode=4009300524625",
+          "snapshot_date": "2026-06-18",
+          "store_code": "055",
+          "store_ref": "store_rami_levy_ramat_hahayal_dvora_127",
+          "unit_of_measure": "100 גרם",
+          "unit_price": 0.35
+        }
+      ],
+      "unit_of_measure": "100 גרם"
+    },
+    {
+      "barcode_kind": "global_ean13",
+      "canonical_key": "cp_catalog_4009900402965",
+      "canonical_name": "אורביט וייט פירות 64גרם",
+      "identity_rule": "same_valid_global_barcode_in_both_locked_selected_stores",
+      "manufacturer_name": null,
+      "normalized_name": "אורביט וייט פירות 64גרם",
+      "quantity_unit": null,
+      "quantity_value": null,
+      "source_rows": [
+        {
+          "barcode_kind": "global_ean13",
+          "chain_code": "7290027600007",
+          "chain_key": "shufersal",
+          "item_price": 13.9,
+          "manufacturer_name": "ריגלי פולין",
+          "normalized_source_item_name": "אורביט וייט פירות 64גרם",
+          "price_update_date": "2025-10-24",
+          "quantity_unit": "גרם",
+          "quantity_value": 64,
+          "source_file": "PriceFull7290027600007-007-179-20260618-030825.gz",
+          "source_item_code": "4009900402965",
+          "source_item_name": "אורביט וייט פירות 64גרם",
+          "source_row_ref": "PriceFull7290027600007-007-179-20260618-030825.gz#row=60&ItemCode=4009900402965",
+          "snapshot_date": "2026-06-18",
+          "store_code": "179",
+          "store_ref": "store_shufersal_express_ramat_gan_haraa_152",
+          "unit_of_measure": "100 גרם",
+          "unit_price": 21.72
+        },
+        {
+          "barcode_kind": "global_ean13",
+          "chain_code": "7290058140886",
+          "chain_key": "rami_levy",
+          "item_price": 10.7,
+          "manufacturer_name": "אורביט",
+          "normalized_source_item_name": "מסטיק אורביט בקבוקון",
+          "price_update_date": "2026-04-07",
+          "quantity_unit": "גרמים",
+          "quantity_value": 46,
+          "source_file": "PriceFull7290058140886-055-202606181800.gz",
+          "source_item_code": "4009900402965",
+          "source_item_name": "מסטיק אורביט בקבוקון",
+          "source_row_ref": "PriceFull7290058140886-055-202606181800.gz#row=8459&ItemCode=4009900402965",
+          "snapshot_date": "2026-06-18",
+          "store_code": "055",
+          "store_ref": "store_rami_levy_ramat_hahayal_dvora_127",
+          "unit_of_measure": "100 גרם",
+          "unit_price": 0.23
+        }
+      ],
+      "unit_of_measure": "100 גרם"
+    },
+    {
+      "barcode_kind": "global_ean13",
+      "canonical_key": "cp_catalog_4009900403023",
+      "canonical_name": "מסטיק אורביט ויט מנטה64ג",
+      "identity_rule": "same_valid_global_barcode_in_both_locked_selected_stores",
+      "manufacturer_name": null,
+      "normalized_name": "מסטיק אורביט ויט מנטה64ג",
+      "quantity_unit": null,
+      "quantity_value": null,
+      "source_rows": [
+        {
+          "barcode_kind": "global_ean13",
+          "chain_code": "7290027600007",
+          "chain_key": "shufersal",
+          "item_price": 13.9,
+          "manufacturer_name": "ריגלי פולין",
+          "normalized_source_item_name": "מסטיק אורביט ויט מנטה64ג",
+          "price_update_date": "2025-10-24",
+          "quantity_unit": "גרם",
+          "quantity_value": 64,
+          "source_file": "PriceFull7290027600007-007-179-20260618-030825.gz",
+          "source_item_code": "4009900403023",
+          "source_item_name": "מסטיק אורביט ויט מנטה64ג",
+          "source_row_ref": "PriceFull7290027600007-007-179-20260618-030825.gz#row=61&ItemCode=4009900403023",
+          "snapshot_date": "2026-06-18",
+          "store_code": "179",
+          "store_ref": "store_shufersal_express_ramat_gan_haraa_152",
+          "unit_of_measure": "100 גרם",
+          "unit_price": 21.72
+        },
+        {
+          "barcode_kind": "global_ean13",
+          "chain_code": "7290058140886",
+          "chain_key": "rami_levy",
+          "item_price": 10.7,
+          "manufacturer_name": "אורביט",
+          "normalized_source_item_name": "מסטיק אורביט בקבוקון",
+          "price_update_date": "2026-04-07",
+          "quantity_unit": "גרמים",
+          "quantity_value": 46,
+          "source_file": "PriceFull7290058140886-055-202606181800.gz",
+          "source_item_code": "4009900403023",
+          "source_item_name": "מסטיק אורביט בקבוקון",
+          "source_row_ref": "PriceFull7290058140886-055-202606181800.gz#row=8460&ItemCode=4009900403023",
+          "snapshot_date": "2026-06-18",
+          "store_code": "055",
+          "store_ref": "store_rami_levy_ramat_hahayal_dvora_127",
+          "unit_of_measure": "100 גרם",
+          "unit_price": 0.23
+        }
+      ],
+      "unit_of_measure": "100 גרם"
+    },
+    {
+      "barcode_kind": "global_ean13",
+      "canonical_key": "cp_catalog_4009900412087",
+      "canonical_name": "אורביט פפרמינט בקבוק64ג",
+      "identity_rule": "same_valid_global_barcode_in_both_locked_selected_stores",
+      "manufacturer_name": null,
+      "normalized_name": "אורביט פפרמינט בקבוק64ג",
+      "quantity_unit": null,
+      "quantity_value": 64,
+      "source_rows": [
+        {
+          "barcode_kind": "global_ean13",
+          "chain_code": "7290027600007",
+          "chain_key": "shufersal",
+          "item_price": 13.9,
+          "manufacturer_name": "ריגלי פולין",
+          "normalized_source_item_name": "אורביט פפרמינט בקבוק64ג",
+          "price_update_date": "2026-03-27",
+          "quantity_unit": "גרם",
+          "quantity_value": 64,
+          "source_file": "PriceFull7290027600007-007-179-20260618-030825.gz",
+          "source_item_code": "4009900412087",
+          "source_item_name": "אורביט פפרמינט בקבוק64ג",
+          "source_row_ref": "PriceFull7290027600007-007-179-20260618-030825.gz#row=62&ItemCode=4009900412087",
+          "snapshot_date": "2026-06-18",
+          "store_code": "179",
+          "store_ref": "store_shufersal_express_ramat_gan_haraa_152",
+          "unit_of_measure": "100 גרם",
+          "unit_price": 21.72
+        },
+        {
+          "barcode_kind": "global_ean13",
+          "chain_code": "7290058140886",
+          "chain_key": "rami_levy",
+          "item_price": 10.7,
+          "manufacturer_name": "אורביט",
+          "normalized_source_item_name": "אורביט מסטיק בקבוקון",
+          "price_update_date": "2026-03-23",
+          "quantity_unit": "גרמים",
+          "quantity_value": 64,
+          "source_file": "PriceFull7290058140886-055-202606181800.gz",
+          "source_item_code": "4009900412087",
+          "source_item_name": "אורביט מסטיק בקבוקון",
+          "source_row_ref": "PriceFull7290058140886-055-202606181800.gz#row=8554&ItemCode=4009900412087",
+          "snapshot_date": "2026-06-18",
+          "store_code": "055",
+          "store_ref": "store_rami_levy_ramat_hahayal_dvora_127",
+          "unit_of_measure": "100 גרם",
+          "unit_price": 0.17
+        }
+      ],
+      "unit_of_measure": "100 גרם"
+    },
+    {
+      "barcode_kind": "global_ean13",
+      "canonical_key": "cp_catalog_4009900420198",
+      "canonical_name": "מסטיק אורביט אבטיח 64 גר",
+      "identity_rule": "same_valid_global_barcode_in_both_locked_selected_stores",
+      "manufacturer_name": null,
+      "normalized_name": "מסטיק אורביט אבטיח 64 גר",
+      "quantity_unit": null,
+      "quantity_value": null,
+      "source_rows": [
+        {
+          "barcode_kind": "global_ean13",
+          "chain_code": "7290027600007",
+          "chain_key": "shufersal",
+          "item_price": 13.9,
+          "manufacturer_name": "ריגלי פולין",
+          "normalized_source_item_name": "מסטיק אורביט אבטיח 64 גר",
+          "price_update_date": "2025-10-24",
+          "quantity_unit": "גרם",
+          "quantity_value": 64,
+          "source_file": "PriceFull7290027600007-007-179-20260618-030825.gz",
+          "source_item_code": "4009900420198",
+          "source_item_name": "מסטיק אורביט אבטיח 64 גר",
+          "source_row_ref": "PriceFull7290027600007-007-179-20260618-030825.gz#row=63&ItemCode=4009900420198",
+          "snapshot_date": "2026-06-18",
+          "store_code": "179",
+          "store_ref": "store_shufersal_express_ramat_gan_haraa_152",
+          "unit_of_measure": "100 גרם",
+          "unit_price": 21.72
+        },
+        {
+          "barcode_kind": "global_ean13",
+          "chain_code": "7290058140886",
+          "chain_key": "rami_levy",
+          "item_price": 10.7,
+          "manufacturer_name": "לא ידוע",
+          "normalized_source_item_name": "אורביט אבטיח בקבוקון",
+          "price_update_date": "2026-04-07",
+          "quantity_unit": "לא ידוע",
+          "quantity_value": 1,
+          "source_file": "PriceFull7290058140886-055-202606181800.gz",
+          "source_item_code": "4009900420198",
+          "source_item_name": "אורביט אבטיח בקבוקון",
+          "source_row_ref": "PriceFull7290058140886-055-202606181800.gz#row=3575&ItemCode=4009900420198",
+          "snapshot_date": "2026-06-18",
+          "store_code": "055",
+          "store_ref": "store_rami_levy_ramat_hahayal_dvora_127",
+          "unit_of_measure": "יחידות",
+          "unit_price": 10.7
+        }
+      ],
+      "unit_of_measure": null
+    },
+    {
+      "barcode_kind": "global_ean13",
+      "canonical_key": "cp_catalog_4009900426039",
+      "canonical_name": "מסטיק איירוויבז מנטה64ג",
+      "identity_rule": "same_valid_global_barcode_in_both_locked_selected_stores",
+      "manufacturer_name": null,
+      "normalized_name": "מסטיק איירוויבז מנטה64ג",
+      "quantity_unit": null,
+      "quantity_value": 64,
+      "source_rows": [
+        {
+          "barcode_kind": "global_ean13",
+          "chain_code": "7290027600007",
+          "chain_key": "shufersal",
+          "item_price": 13.9,
+          "manufacturer_name": "ריגלי פולין",
+          "normalized_source_item_name": "מסטיק איירוויבז מנטה64ג",
+          "price_update_date": "2025-03-07",
+          "quantity_unit": "גרם",
+          "quantity_value": 64,
+          "source_file": "PriceFull7290027600007-007-179-20260618-030825.gz",
+          "source_item_code": "4009900426039",
+          "source_item_name": "מסטיק איירוויבז מנטה64ג",
+          "source_row_ref": "PriceFull7290027600007-007-179-20260618-030825.gz#row=64&ItemCode=4009900426039",
+          "snapshot_date": "2026-06-18",
+          "store_code": "179",
+          "store_ref": "store_shufersal_express_ramat_gan_haraa_152",
+          "unit_of_measure": "100 גרם",
+          "unit_price": 21.72
+        },
+        {
+          "barcode_kind": "global_ean13",
+          "chain_code": "7290058140886",
+          "chain_key": "rami_levy",
+          "item_price": 10.7,
+          "manufacturer_name": "לא ידוע",
+          "normalized_source_item_name": "מסטיק איירוויבז בקבו",
+          "price_update_date": "2026-04-07",
+          "quantity_unit": "גרמים",
+          "quantity_value": 64,
+          "source_file": "PriceFull7290058140886-055-202606181800.gz",
+          "source_item_code": "4009900426039",
+          "source_item_name": "מסטיק איירוויבז בקבו",
+          "source_row_ref": "PriceFull7290058140886-055-202606181800.gz#row=3798&ItemCode=4009900426039",
+          "snapshot_date": "2026-06-18",
+          "store_code": "055",
+          "store_ref": "store_rami_levy_ramat_hahayal_dvora_127",
+          "unit_of_measure": "100 גרם",
+          "unit_price": 0.17
+        }
+      ],
+      "unit_of_measure": "100 גרם"
+    },
+    {
+      "barcode_kind": "global_ean13",
+      "canonical_key": "cp_catalog_4009900426121",
+      "canonical_name": "מסטיק איירוויבז אוכמנ64ג",
+      "identity_rule": "same_valid_global_barcode_in_both_locked_selected_stores",
+      "manufacturer_name": null,
+      "normalized_name": "מסטיק איירוויבז אוכמנ64ג",
+      "quantity_unit": null,
+      "quantity_value": 64,
+      "source_rows": [
+        {
+          "barcode_kind": "global_ean13",
+          "chain_code": "7290027600007",
+          "chain_key": "shufersal",
+          "item_price": 13.9,
+          "manufacturer_name": "ריגלי פולין",
+          "normalized_source_item_name": "מסטיק איירוויבז אוכמנ64ג",
+          "price_update_date": "2025-03-07",
+          "quantity_unit": "גרם",
+          "quantity_value": 64,
+          "source_file": "PriceFull7290027600007-007-179-20260618-030825.gz",
+          "source_item_code": "4009900426121",
+          "source_item_name": "מסטיק איירוויבז אוכמנ64ג",
+          "source_row_ref": "PriceFull7290027600007-007-179-20260618-030825.gz#row=65&ItemCode=4009900426121",
+          "snapshot_date": "2026-06-18",
+          "store_code": "179",
+          "store_ref": "store_shufersal_express_ramat_gan_haraa_152",
+          "unit_of_measure": "100 גרם",
+          "unit_price": 21.72
+        },
+        {
+          "barcode_kind": "global_ean13",
+          "chain_code": "7290058140886",
+          "chain_key": "rami_levy",
+          "item_price": 10.7,
+          "manufacturer_name": "לא ידוע",
+          "normalized_source_item_name": "מסטיק איירוויבז בקבו",
+          "price_update_date": "2026-04-07",
+          "quantity_unit": "גרמים",
+          "quantity_value": 64,
+          "source_file": "PriceFull7290058140886-055-202606181800.gz",
+          "source_item_code": "4009900426121",
+          "source_item_name": "מסטיק איירוויבז בקבו",
+          "source_row_ref": "PriceFull7290058140886-055-202606181800.gz#row=3963&ItemCode=4009900426121",
+          "snapshot_date": "2026-06-18",
+          "store_code": "055",
+          "store_ref": "store_rami_levy_ramat_hahayal_dvora_127",
+          "unit_of_measure": "100 גרם",
+          "unit_price": 0.17
+        }
+      ],
+      "unit_of_measure": "100 גרם"
+    },
+    {
+      "barcode_kind": "global_ean13",
+      "canonical_key": "cp_catalog_4009900479998",
+      "canonical_name": "אורביט אוכמניות בקבוק64ג",
+      "identity_rule": "same_valid_global_barcode_in_both_locked_selected_stores",
+      "manufacturer_name": null,
+      "normalized_name": "אורביט אוכמניות בקבוק64ג",
+      "quantity_unit": null,
+      "quantity_value": null,
+      "source_rows": [
+        {
+          "barcode_kind": "global_ean13",
+          "chain_code": "7290027600007",
+          "chain_key": "shufersal",
+          "item_price": 13.9,
+          "manufacturer_name": "ריגלי פולין",
+          "normalized_source_item_name": "אורביט אוכמניות בקבוק64ג",
+          "price_update_date": "2025-10-24",
+          "quantity_unit": "גרם",
+          "quantity_value": 64,
+          "source_file": "PriceFull7290027600007-007-179-20260618-030825.gz",
+          "source_item_code": "4009900479998",
+          "source_item_name": "אורביט אוכמניות בקבוק64ג",
+          "source_row_ref": "PriceFull7290027600007-007-179-20260618-030825.gz#row=66&ItemCode=4009900479998",
+          "snapshot_date": "2026-06-18",
+          "store_code": "179",
+          "store_ref": "store_shufersal_express_ramat_gan_haraa_152",
+          "unit_of_measure": "100 גרם",
+          "unit_price": 21.72
+        },
+        {
+          "barcode_kind": "global_ean13",
+          "chain_code": "7290058140886",
+          "chain_key": "rami_levy",
+          "item_price": 10.7,
+          "manufacturer_name": "אורביט",
+          "normalized_source_item_name": "מסטיק אורביט בקבוקון",
+          "price_update_date": "2026-04-07",
+          "quantity_unit": "גרמים",
+          "quantity_value": 1.4,
+          "source_file": "PriceFull7290058140886-055-202606181800.gz",
+          "source_item_code": "4009900479998",
+          "source_item_name": "מסטיק אורביט בקבוקון",
+          "source_row_ref": "PriceFull7290058140886-055-202606181800.gz#row=8463&ItemCode=4009900479998",
+          "snapshot_date": "2026-06-18",
+          "store_code": "055",
+          "store_ref": "store_rami_levy_ramat_hahayal_dvora_127",
+          "unit_of_measure": "גרם",
+          "unit_price": 7.64
+        }
+      ],
+      "unit_of_measure": null
+    }
+  ]
+}

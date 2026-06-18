@@ -7,6 +7,7 @@ import {
   type DbApprovedActiveAliasGroup,
   type DbApprovedActiveAliasManifest,
   type DbActiveAliasSnapshotRow,
+  type DbControlledCatalogExpansionCounts,
   type DbInactiveAliasSnapshotRow,
   type DbSourceOfTruthCounts,
   type DbSourceOfTruthSnapshot,
@@ -55,6 +56,7 @@ const SEED_ALIAS_POLICY = "inactive_candidate_only_until_evaluator_promotion";
 
 interface Options {
   approvedActiveAliasManifestPath: string;
+  controlledCatalogExpansionReportPath: string | null;
   fixturePath: string;
   format: "json";
   goldSetPath: string;
@@ -82,6 +84,7 @@ interface PgClient {
 function parseArgs(argv: string[]): Options {
   const options: Options = {
     approvedActiveAliasManifestPath: DEFAULT_APPROVED_ACTIVE_ALIAS_MANIFEST_PATH,
+    controlledCatalogExpansionReportPath: null,
     fixturePath: DEFAULT_FIXTURE_PATH,
     format: "json",
     goldSetPath: DEFAULT_GOLD_SET_PATH,
@@ -145,6 +148,12 @@ function parseArgs(argv: string[]): Options {
 
     if (arg === "--approved-active-alias-manifest") {
       options.approvedActiveAliasManifestPath = requireNextArg(argv, index, arg);
+      index += 1;
+      continue;
+    }
+
+    if (arg === "--selected-store-expansion-report") {
+      options.controlledCatalogExpansionReportPath = requireNextArg(argv, index, arg);
       index += 1;
       continue;
     }
@@ -296,6 +305,142 @@ function loadStorePriceScope(storePriceApprovalPath: string): DbStorePriceScope 
     targetStorePriceRows: scope.target_store_price_rows,
     excludedSourceRows: scope.excluded_source_product_rows,
   };
+}
+
+function loadControlledCatalogExpansionCounts(
+  reportPath: string | null,
+): DbControlledCatalogExpansionCounts | undefined {
+  if (!reportPath) return undefined;
+
+  const report = JSON.parse(readFileSync(reportPath, "utf8")) as {
+    artifactKind?: unknown;
+    capabilityFlags?: {
+      activeAliasesWritten?: unknown;
+      aliasActivationAllowed?: unknown;
+      fuzzyMatchingAllowed?: unknown;
+      liveProofPromoted?: unknown;
+    };
+    counts?: {
+      accepted_candidates?: unknown;
+      accepted_source_rows?: unknown;
+      accepted_store_prices?: unknown;
+    };
+    databaseCounts?: {
+      active_aliases_for_expanded_barcodes?: unknown;
+      canonical_products?: unknown;
+      inactive_product_aliases?: unknown;
+      source_products?: unknown;
+      store_prices?: unknown;
+    };
+    policy?: {
+      arbitrary_hebrew_receipt_support_claimed?: unknown;
+      expansion_policy?: unknown;
+      fuzzy_matching_enabled?: unknown;
+      identity_rule?: unknown;
+      no_manual_receipt_codes_as_truth?: unknown;
+    };
+    selectedStores?: unknown;
+    status?: unknown;
+  };
+
+  if (report.artifactKind !== "selected_store_catalog_expansion_report") {
+    throw new Error(
+      "Unsupported selected-store expansion report: expected selected_store_catalog_expansion_report.",
+    );
+  }
+  if (report.status !== "verification_completed" && report.status !== "write_completed") {
+    throw new Error(
+      `Selected-store expansion report is not verified/written: ${String(report.status)}`,
+    );
+  }
+  const counts = report.databaseCounts;
+  if (!counts) {
+    throw new Error("Selected-store expansion report is missing databaseCounts.");
+  }
+  if (
+    report.policy?.expansion_policy !==
+      "selected_store_official_exact_code_expansion_2026_06_18" ||
+    report.policy?.identity_rule !== "same_valid_global_barcode_in_both_locked_selected_stores" ||
+    report.policy?.no_manual_receipt_codes_as_truth !== true ||
+    report.policy?.fuzzy_matching_enabled !== false ||
+    report.policy?.arbitrary_hebrew_receipt_support_claimed !== false
+  ) {
+    throw new Error("Selected-store expansion report policy is not fail-closed.");
+  }
+  if (
+    report.capabilityFlags?.activeAliasesWritten !== false ||
+    report.capabilityFlags?.aliasActivationAllowed !== false ||
+    report.capabilityFlags?.fuzzyMatchingAllowed !== false ||
+    report.capabilityFlags?.liveProofPromoted !== false
+  ) {
+    throw new Error("Selected-store expansion report capability flags are not fail-closed.");
+  }
+  if (!Array.isArray(report.selectedStores) || report.selectedStores.length !== 2) {
+    throw new Error("Selected-store expansion report must include exactly two selected stores.");
+  }
+  const selectedStoreKeys = new Set(
+    report.selectedStores.map((store) => {
+      const value = store as { chainKey?: unknown; externalStoreId?: unknown };
+      return `${String(value.chainKey)}:${String(value.externalStoreId)}`;
+    }),
+  );
+  if (!selectedStoreKeys.has("shufersal:179") || !selectedStoreKeys.has("rami_levy:055")) {
+    throw new Error("Selected-store expansion report is not for the locked proof stores.");
+  }
+
+  const acceptedCandidates = nonNegativeInteger(
+    report.counts?.accepted_candidates,
+    "counts.accepted_candidates",
+  );
+  const acceptedSourceRows = nonNegativeInteger(
+    report.counts?.accepted_source_rows,
+    "counts.accepted_source_rows",
+  );
+  const acceptedStorePrices = nonNegativeInteger(
+    report.counts?.accepted_store_prices,
+    "counts.accepted_store_prices",
+  );
+  const canonicalProducts = nonNegativeInteger(
+    counts.canonical_products,
+    "databaseCounts.canonical_products",
+  );
+  const inactiveProductAliases = nonNegativeInteger(
+    counts.inactive_product_aliases,
+    "databaseCounts.inactive_product_aliases",
+  );
+  const sourceProducts = nonNegativeInteger(
+    counts.source_products,
+    "databaseCounts.source_products",
+  );
+  const storePrices = nonNegativeInteger(counts.store_prices, "databaseCounts.store_prices");
+  const activeExpandedAliases = nonNegativeInteger(
+    counts.active_aliases_for_expanded_barcodes,
+    "databaseCounts.active_aliases_for_expanded_barcodes",
+  );
+  if (
+    canonicalProducts !== acceptedCandidates ||
+    inactiveProductAliases !== acceptedCandidates ||
+    sourceProducts !== acceptedSourceRows ||
+    storePrices !== acceptedStorePrices ||
+    activeExpandedAliases !== 0
+  ) {
+    throw new Error("Selected-store expansion report databaseCounts do not match accepted counts.");
+  }
+
+  return {
+    canonicalProducts,
+    inactiveProductAliases,
+    sourceProducts,
+    storePrices,
+  };
+}
+
+function nonNegativeInteger(value: unknown, fieldName: string): number {
+  const parsed = Number(value);
+  if (!Number.isInteger(parsed) || parsed < 0) {
+    throw new Error(`Selected-store expansion report has invalid ${fieldName}.`);
+  }
+  return parsed;
 }
 
 function loadApprovedActiveAliasManifest(
@@ -942,9 +1087,13 @@ async function main() {
   );
   const seedImportId = loadSeedImportId(options.seedApprovalPath);
   const storePriceScope = loadStorePriceScope(options.storePriceApprovalPath);
+  const controlledCatalogExpansionCounts = loadControlledCatalogExpansionCounts(
+    options.controlledCatalogExpansionReportPath,
+  );
   const snapshot = await loadSnapshot(options, seedImportId, storePriceScope);
   const report = buildDbSourceOfTruthEvaluatorReport({
     approvedActiveAliasManifest,
+    controlledCatalogExpansionCounts,
     fixture: sourceArtifacts.fixture,
     goldSet,
     snapshot,

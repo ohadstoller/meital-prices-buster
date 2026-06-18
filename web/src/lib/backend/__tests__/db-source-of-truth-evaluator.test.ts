@@ -8,6 +8,7 @@ import {
   buildDbSourceOfTruthEvaluatorReport,
   type DbApprovedActiveAliasManifest,
   type DbActiveAliasSnapshotRow,
+  type DbControlledCatalogExpansionCounts,
   type DbSourceOfTruthSnapshot,
   type DbSourceProductSnapshotRow,
   type DbStorePriceScope,
@@ -249,9 +250,11 @@ function buildReport(
   artifact = goldSet,
   scope?: DbStorePriceScope,
   manifest = approvedActiveAliasManifest,
+  controlledCatalogExpansionCounts?: DbControlledCatalogExpansionCounts,
 ) {
   return buildDbSourceOfTruthEvaluatorReport({
     approvedActiveAliasManifest: manifest,
+    controlledCatalogExpansionCounts,
     fixture: sourceTruthArtifacts.fixture,
     goldSet: artifact,
     snapshot,
@@ -671,6 +674,75 @@ describe("DB-backed source-of-truth evaluator", () => {
     expect(report.exitPolicy.exitCode).toBe(1);
   });
 
+  it("accepts count growth only when backed by a controlled catalog expansion report", () => {
+    const expansionCounts: DbControlledCatalogExpansionCounts = {
+      canonicalProducts: 3,
+      inactiveProductAliases: 3,
+      sourceProducts: 6,
+      storePrices: 6,
+    };
+    const report = buildReport(
+      buildSnapshot({
+        counts: {
+          activeProductAliases: 0,
+          canonicalProducts: expectedSeedCounts.canonicalProducts + 3,
+          chains: 2,
+          importSnapshots: 1,
+          inactiveProductAliases: expectedSeedCounts.inactiveProductAliases + 3,
+          sourceProducts: expectedSeedCounts.sourceProducts + 6,
+          storePrices: 6,
+          stores: 2,
+        },
+      }),
+      goldSet,
+      undefined,
+      approvedActiveAliasManifest,
+      expansionCounts,
+    );
+
+    expect(report.dbSnapshot.countFailures).toEqual([]);
+    expect(report.invalidReasons).not.toEqual(
+      expect.arrayContaining([
+        expect.stringMatching(/^count_drift:canonicalProducts/u),
+      ]),
+    );
+  });
+
+  it("fails closed when controlled catalog expansion price rows are missing", () => {
+    const expansionCounts: DbControlledCatalogExpansionCounts = {
+      canonicalProducts: 3,
+      inactiveProductAliases: 3,
+      sourceProducts: 6,
+      storePrices: 6,
+    };
+    const report = buildReport(
+      buildSnapshot({
+        counts: {
+          activeProductAliases: 0,
+          canonicalProducts: expectedSeedCounts.canonicalProducts + 3,
+          chains: 2,
+          importSnapshots: 1,
+          inactiveProductAliases: expectedSeedCounts.inactiveProductAliases + 3,
+          sourceProducts: expectedSeedCounts.sourceProducts + 6,
+          storePrices: 0,
+          stores: 2,
+        },
+      }),
+      goldSet,
+      undefined,
+      approvedActiveAliasManifest,
+      expansionCounts,
+    );
+
+    expect(report.status).toBe("invalid_db_source_of_truth_evaluator");
+    expect(report.invalidReasons).toEqual(
+      expect.arrayContaining([
+        "count_drift:storePrices:expected_at_least_6:actual_0",
+      ]),
+    );
+    expect(report.exitPolicy.exitCode).toBe(1);
+  });
+
   it("fails closed when one exact source code maps to multiple canonical products", () => {
     const baseSnapshot = buildSnapshot();
     const firstMilkRow = baseSnapshot.sourceRows.find(
@@ -732,7 +804,7 @@ describe("DB-backed source-of-truth evaluator CLI", { timeout: REPORT_CLI_TEST_T
   }, REPORT_CLI_TEST_TIMEOUT_MS);
 
   it("emits the blocked-valid report from a test snapshot without database access", () => {
-    withTempJson("snapshot.json", buildSnapshot(), (snapshotPath) => {
+    withTempJson("snapshot.json", buildStorePriceSnapshot(), (snapshotPath) => {
       const result = runCli(["--db-snapshot", snapshotPath, "--format=json"], {
         DATABASE_SSL: undefined,
         DATABASE_SSL_CA: undefined,
@@ -756,7 +828,73 @@ describe("DB-backed source-of-truth evaluator CLI", { timeout: REPORT_CLI_TEST_T
         mayActivateAliases: false,
         mayPromoteLiveProof: false,
       });
-      expect(report.storePriceProof.status).toBe("not_available_price_import_not_verified");
+      expect(report.storePriceProof.status).toBe("verified_first_live_subset");
+    });
+  }, REPORT_CLI_TEST_TIMEOUT_MS);
+
+  it("rejects selected-store expansion reports that relax fail-closed matching policy", () => {
+    withTempJson("snapshot.json", buildSnapshot(), (snapshotPath) => {
+      withTempJson(
+        "selected-store-expansion.json",
+        {
+          artifactKind: "selected_store_catalog_expansion_report",
+          capabilityFlags: {
+            activeAliasesWritten: false,
+            aliasActivationAllowed: false,
+            fuzzyMatchingAllowed: false,
+            liveProofPromoted: false,
+          },
+          counts: {
+            accepted_candidates: 1,
+            accepted_source_rows: 2,
+            accepted_store_prices: 2,
+          },
+          databaseCounts: {
+            active_aliases_for_expanded_barcodes: 0,
+            canonical_products: 1,
+            inactive_product_aliases: 1,
+            source_products: 2,
+            store_prices: 2,
+          },
+          policy: {
+            arbitrary_hebrew_receipt_support_claimed: false,
+            expansion_policy: "selected_store_official_exact_code_expansion_2026_06_18",
+            fuzzy_matching_enabled: true,
+            identity_rule: "same_valid_global_barcode_in_both_locked_selected_stores",
+            no_manual_receipt_codes_as_truth: true,
+          },
+          selectedStores: [
+            { chainKey: "shufersal", externalStoreId: "179" },
+            { chainKey: "rami_levy", externalStoreId: "055" },
+          ],
+          status: "verification_completed",
+        },
+        (expansionReportPath) => {
+          const result = runCli(
+            [
+              "--db-snapshot",
+              snapshotPath,
+              "--selected-store-expansion-report",
+              expansionReportPath,
+              "--format=json",
+            ],
+            {
+              DATABASE_SSL: undefined,
+              DATABASE_SSL_CA: undefined,
+              DATABASE_SSL_INSECURE: undefined,
+              DATABASE_URL: undefined,
+              PGSSLMODE: undefined,
+              TEST_DATABASE_URL: undefined,
+            },
+          );
+
+          expect(result.status).toBe(1);
+          expect(result.stdout).toBe("");
+          expect(result.stderr).toContain(
+            "Selected-store expansion report policy is not fail-closed.",
+          );
+        },
+      );
     });
   }, REPORT_CLI_TEST_TIMEOUT_MS);
 });

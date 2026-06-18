@@ -11,6 +11,13 @@ export interface DbSourceOfTruthSnapshot {
   storePriceRows?: DbStorePriceSnapshotRow[];
 }
 
+export interface DbControlledCatalogExpansionCounts {
+  canonicalProducts: number;
+  sourceProducts: number;
+  inactiveProductAliases: number;
+  storePrices: number;
+}
+
 export interface DbSourceOfTruthCounts {
   chains: number;
   stores: number;
@@ -262,12 +269,18 @@ const MVP_CHAIN_CODES = ["7290027600007", "7290058140886"] as const;
 
 export function buildDbSourceOfTruthEvaluatorReport(input: {
   approvedActiveAliasManifest: DbApprovedActiveAliasManifest;
+  controlledCatalogExpansionCounts?: DbControlledCatalogExpansionCounts;
   fixture: StaticCanonicalSeedFixture;
   goldSet: GoldSetArtifact;
   snapshot: DbSourceOfTruthSnapshot;
   storePriceScope?: DbStorePriceScope;
 }): DbSourceOfTruthEvaluatorReport {
-  const countExpectations = expectedCounts(input.fixture, input.snapshot);
+  const countExpectations = expectedCounts(
+    input.fixture,
+    input.snapshot,
+    input.controlledCatalogExpansionCounts,
+    input.storePriceScope,
+  );
   const countFailures = collectCountFailures(input.snapshot.counts, countExpectations);
   const sourceRowsByCode = groupSourceRowsByCode(input.snapshot.sourceRows);
   const cases = input.goldSet.cases.map((goldCase) =>
@@ -339,16 +352,27 @@ export function buildDbSourceOfTruthEvaluatorReport(input: {
 function expectedCounts(
   fixture: StaticCanonicalSeedFixture,
   snapshot: DbSourceOfTruthSnapshot,
+  controlledCatalogExpansionCounts?: DbControlledCatalogExpansionCounts,
+  storePriceScope?: DbStorePriceScope,
 ): DbSourceOfTruthCounts {
+  const expansion = controlledCatalogExpansionCounts ?? {
+    canonicalProducts: 0,
+    inactiveProductAliases: 0,
+    sourceProducts: 0,
+    storePrices: 0,
+  };
+  void snapshot;
+
   return {
     chains: 2,
     stores: 2,
-    canonicalProducts: fixture.validation_summary.canonical_product_count,
-    sourceProducts: fixture.validation_summary.source_product_row_count,
+    canonicalProducts:
+      fixture.validation_summary.canonical_product_count + expansion.canonicalProducts,
+    sourceProducts: fixture.validation_summary.source_product_row_count + expansion.sourceProducts,
     inactiveProductAliases:
-      fixture.validation_summary.barcode_alias_candidate_count,
+      fixture.validation_summary.barcode_alias_candidate_count + expansion.inactiveProductAliases,
     activeProductAliases: 0,
-    storePrices: snapshot.counts.storePrices,
+    storePrices: (storePriceScope?.targetStorePriceRows ?? 0) + expansion.storePrices,
     importSnapshots: 1,
   };
 }
@@ -375,6 +399,11 @@ function collectCountFailures(
   if (actual.importSnapshots < expected.importSnapshots) {
     failures.push(
       `count_drift:importSnapshots:expected_at_least_${expected.importSnapshots}:actual_${actual.importSnapshots}`,
+    );
+  }
+  if (expected.storePrices > 0 && actual.storePrices < expected.storePrices) {
+    failures.push(
+      `count_drift:storePrices:expected_at_least_${expected.storePrices}:actual_${actual.storePrices}`,
     );
   }
 

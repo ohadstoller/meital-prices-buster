@@ -1,0 +1,966 @@
+{
+  "artifactKind": "official_catalog_staging_report",
+  "artifactVersion": "1.0",
+  "capabilityFlags": {
+    "aliasActivationAllowed": false,
+    "canonicalWritesAllowed": false,
+    "fuzzyMatchingAllowed": false,
+    "liveProofPromoted": false,
+    "productAliasesWritten": false,
+    "sourceProductsWritten": false,
+    "sourceTruthWritesAllowed": false,
+    "stagingRowsWritten": false,
+    "storePricesWritten": false
+  },
+  "counts": {
+    "chain_counts": {
+      "shufersal": {
+        "chain_code": "7290027600007",
+        "source_files": 1,
+        "staging_rows": 3495,
+        "stores": [
+          "179"
+        ]
+      },
+      "rami_levy": {
+        "chain_code": "7290058140886",
+        "source_files": 1,
+        "staging_rows": 9546,
+        "stores": [
+          "055"
+        ]
+      }
+    },
+    "code_kind_counts": {
+      "chain_private": 315,
+      "global_ean13": 12441,
+      "global_upca": 141,
+      "invalid": 144
+    },
+    "duplicate_rows": 10,
+    "source_files": 2,
+    "source_rows_seen": 13051,
+    "staging_rows": 13041,
+    "warnings": 10
+  },
+  "generatedAt": "2026-06-18T15:02:43.389Z",
+  "inputRefs": {
+    "input_ref": "docs/data/mvp-canonical-seed-import-mapping-contract.json",
+    "input_type": "selected_store_official_portals"
+  },
+  "mode": "read-only",
+  "sourceFiles": [
+    {
+      "chain_code": "7290027600007",
+      "chain_key": "shufersal",
+      "download_url": "https://pricesprodpublic.blob.core.windows.net/pricefull/PriceFull7290027600007-007-179-20260618-030825.gz",
+      "duplicate_row_count": 0,
+      "external_store_id": "179",
+      "source_file": "PriceFull7290027600007-007-179-20260618-030825.gz",
+      "snapshot_date": "2026-06-18",
+      "source_row_count": 3495,
+      "staging_row_count": 3495,
+      "warning_count": 0
+    },
+    {
+      "chain_code": "7290058140886",
+      "chain_key": "rami_levy",
+      "download_url": "https://url.publishedprices.co.il/file/d/PriceFull7290058140886-055-202606181800.gz",
+      "duplicate_row_count": 10,
+      "external_store_id": "055",
+      "source_file": "PriceFull7290058140886-055-202606181800.gz",
+      "snapshot_date": "2026-06-18",
+      "source_row_count": 9556,
+      "staging_row_count": 9546,
+      "warning_count": 10
+    }
+  ],
+  "reportDetail": "summary",
+  "stagingRowsOmitted": 13041,
+  "stagingRowsSample": [
+    {
+      "chain_code": "7290027600007",
+      "chain_key": "shufersal",
+      "code_classification": {
+        "input": "11210000094",
+        "normalizedCode": "11210000094",
+        "barcodeKind": "chain_private",
+        "isGlobalBarcode": false,
+        "isWeighted": false,
+        "reason": "numeric_private_source_code"
+      },
+      "item_code": "11210000094",
+      "item_name": "רוטב טבסקו 60 מ\"ל",
+      "item_price": 14.9,
+      "manufacturer_name": "ניצן",
+      "normalized_name": "רוטב טבסקו 60 מל",
+      "price_update_date": "2025-04-21",
+      "quantity_unit": "מיליליטר",
+      "quantity_value": 60,
+      "raw": {
+        "ItemCode": "11210000094",
+        "ItemName": "רוטב טבסקו 60 מ\"ל",
+        "code_classification": {
+          "input": "11210000094",
+          "normalizedCode": "11210000094",
+          "barcodeKind": "chain_private",
+          "isGlobalBarcode": false,
+          "isWeighted": false,
+          "reason": "numeric_private_source_code"
+        },
+        "normalized_name": "רוטב טבסקו 60 מל",
+        "row_number": 1
+      },
+      "row_number": 1,
+      "snapshot_date": "2026-06-18",
+      "source_file": "PriceFull7290027600007-007-179-20260618-030825.gz",
+      "source_row_ref": "PriceFull7290027600007-007-179-20260618-030825.gz#row=1&ItemCode=11210000094",
+      "store_code": "179",
+      "unit_of_measure": "100 מיליליטר",
+      "unit_price": 24.83
+    },
+    {
+      "chain_code": "7290027600007",
+      "chain_key": "shufersal",
+      "code_classification": {
+        "input": "11210009387",
+        "normalizedCode": "11210009387",
+        "barcodeKind": "chain_private",
+        "isGlobalBarcode": false,
+        "isWeighted": false,
+        "reason": "numeric_private_source_code"
+      },
+      "item_code": "11210009387",
+      "item_name": "רוטב טבסקו ירוק 60 מ\"ל",
+      "item_price": 14.9,
+      "manufacturer_name": "ניצן",
+      "normalized_name": "רוטב טבסקו ירוק 60 מל",
+      "price_update_date": "2025-04-21",
+      "quantity_unit": "מיליליטר",
+      "quantity_value": 60,
+      "raw": {
+        "ItemCode": "11210009387",
+        "ItemName": "רוטב טבסקו ירוק 60 מ\"ל",
+        "code_classification": {
+          "input": "11210009387",
+          "normalizedCode": "11210009387",
+          "barcodeKind": "chain_private",
+          "isGlobalBarcode": false,
+          "isWeighted": false,
+          "reason": "numeric_private_source_code"
+        },
+        "normalized_name": "רוטב טבסקו ירוק 60 מל",
+        "row_number": 2
+      },
+      "row_number": 2,
+      "snapshot_date": "2026-06-18",
+      "source_file": "PriceFull7290027600007-007-179-20260618-030825.gz",
+      "source_row_ref": "PriceFull7290027600007-007-179-20260618-030825.gz#row=2&ItemCode=11210009387",
+      "store_code": "179",
+      "unit_of_measure": "100 מיליליטר",
+      "unit_price": 24.83
+    },
+    {
+      "chain_code": "7290027600007",
+      "chain_key": "shufersal",
+      "code_classification": {
+        "input": "11210698055",
+        "normalizedCode": "11210698055",
+        "barcodeKind": "chain_private",
+        "isGlobalBarcode": false,
+        "isWeighted": false,
+        "reason": "numeric_private_source_code"
+      },
+      "item_code": "11210698055",
+      "item_name": "טבסקו סרירצה 566 מ\"ל",
+      "item_price": 30.9,
+      "manufacturer_name": "מקאילהייני",
+      "normalized_name": "טבסקו סרירצה 566 מל",
+      "price_update_date": "2024-12-15",
+      "quantity_unit": "מיליליטר",
+      "quantity_value": 566,
+      "raw": {
+        "ItemCode": "11210698055",
+        "ItemName": "טבסקו סרירצה 566 מ\"ל",
+        "code_classification": {
+          "input": "11210698055",
+          "normalizedCode": "11210698055",
+          "barcodeKind": "chain_private",
+          "isGlobalBarcode": false,
+          "isWeighted": false,
+          "reason": "numeric_private_source_code"
+        },
+        "normalized_name": "טבסקו סרירצה 566 מל",
+        "row_number": 3
+      },
+      "row_number": 3,
+      "snapshot_date": "2026-06-18",
+      "source_file": "PriceFull7290027600007-007-179-20260618-030825.gz",
+      "source_row_ref": "PriceFull7290027600007-007-179-20260618-030825.gz#row=3&ItemCode=11210698055",
+      "store_code": "179",
+      "unit_of_measure": "100 מיליליטר",
+      "unit_price": 5.46
+    },
+    {
+      "chain_code": "7290027600007",
+      "chain_key": "shufersal",
+      "code_classification": {
+        "input": "16000423534",
+        "normalizedCode": "16000423534",
+        "barcodeKind": "chain_private",
+        "isGlobalBarcode": false,
+        "isWeighted": false,
+        "reason": "numeric_private_source_code"
+      },
+      "item_code": "16000423534",
+      "item_name": "חטיף שיבולת ושוקולד5",
+      "item_price": 22.9,
+      "manufacturer_name": "גנרל מילס סאן אדריאן",
+      "normalized_name": "חטיף שיבולת ושוקולד5",
+      "price_update_date": "2025-01-30",
+      "quantity_unit": "גרם",
+      "quantity_value": 210,
+      "raw": {
+        "ItemCode": "16000423534",
+        "ItemName": "חטיף שיבולת ושוקולד5",
+        "code_classification": {
+          "input": "16000423534",
+          "normalizedCode": "16000423534",
+          "barcodeKind": "chain_private",
+          "isGlobalBarcode": false,
+          "isWeighted": false,
+          "reason": "numeric_private_source_code"
+        },
+        "normalized_name": "חטיף שיבולת ושוקולד5",
+        "row_number": 4
+      },
+      "row_number": 4,
+      "snapshot_date": "2026-06-18",
+      "source_file": "PriceFull7290027600007-007-179-20260618-030825.gz",
+      "source_row_ref": "PriceFull7290027600007-007-179-20260618-030825.gz#row=4&ItemCode=16000423534",
+      "store_code": "179",
+      "unit_of_measure": "100 גרם",
+      "unit_price": 10.9
+    },
+    {
+      "chain_code": "7290027600007",
+      "chain_key": "shufersal",
+      "code_classification": {
+        "input": "16000548404",
+        "normalizedCode": "16000548404",
+        "barcodeKind": "chain_private",
+        "isGlobalBarcode": false,
+        "isWeighted": false,
+        "reason": "numeric_private_source_code"
+      },
+      "item_code": "16000548404",
+      "item_name": "חטיף נייטשר וואלי דבש5יח",
+      "item_price": 22.9,
+      "manufacturer_name": "גנרל מילס סאן אדריאן",
+      "normalized_name": "חטיף נייטשר וואלי דבש5יח",
+      "price_update_date": "2025-01-30",
+      "quantity_unit": "גרם",
+      "quantity_value": 210,
+      "raw": {
+        "ItemCode": "16000548404",
+        "ItemName": "חטיף נייטשר וואלי דבש5יח",
+        "code_classification": {
+          "input": "16000548404",
+          "normalizedCode": "16000548404",
+          "barcodeKind": "chain_private",
+          "isGlobalBarcode": false,
+          "isWeighted": false,
+          "reason": "numeric_private_source_code"
+        },
+        "normalized_name": "חטיף נייטשר וואלי דבש5יח",
+        "row_number": 5
+      },
+      "row_number": 5,
+      "snapshot_date": "2026-06-18",
+      "source_file": "PriceFull7290027600007-007-179-20260618-030825.gz",
+      "source_row_ref": "PriceFull7290027600007-007-179-20260618-030825.gz#row=5&ItemCode=16000548404",
+      "store_code": "179",
+      "unit_of_measure": "100 גרם",
+      "unit_price": 10.9
+    },
+    {
+      "chain_code": "7290027600007",
+      "chain_key": "shufersal",
+      "code_classification": {
+        "input": "18000701223",
+        "normalizedCode": "18000701223",
+        "barcodeKind": "chain_private",
+        "isGlobalBarcode": false,
+        "isWeighted": false,
+        "reason": "numeric_private_source_code"
+      },
+      "item_code": "18000701223",
+      "item_name": "תערובת לעוגת שוקולד425גר",
+      "item_price": 22.9,
+      "manufacturer_name": "גנרל מילס",
+      "normalized_name": "תערובת לעוגת שוקולד425גר",
+      "price_update_date": "2024-12-18",
+      "quantity_unit": "גרם",
+      "quantity_value": 425,
+      "raw": {
+        "ItemCode": "18000701223",
+        "ItemName": "תערובת לעוגת שוקולד425גר",
+        "code_classification": {
+          "input": "18000701223",
+          "normalizedCode": "18000701223",
+          "barcodeKind": "chain_private",
+          "isGlobalBarcode": false,
+          "isWeighted": false,
+          "reason": "numeric_private_source_code"
+        },
+        "normalized_name": "תערובת לעוגת שוקולד425גר",
+        "row_number": 6
+      },
+      "row_number": 6,
+      "snapshot_date": "2026-06-18",
+      "source_file": "PriceFull7290027600007-007-179-20260618-030825.gz",
+      "source_row_ref": "PriceFull7290027600007-007-179-20260618-030825.gz#row=6&ItemCode=18000701223",
+      "store_code": "179",
+      "unit_of_measure": "100 גרם",
+      "unit_price": 5.39
+    },
+    {
+      "chain_code": "7290027600007",
+      "chain_key": "shufersal",
+      "code_classification": {
+        "input": "18000703494",
+        "normalizedCode": "18000703494",
+        "barcodeKind": "chain_private",
+        "isGlobalBarcode": false,
+        "isWeighted": false,
+        "reason": "numeric_private_source_code"
+      },
+      "item_code": "18000703494",
+      "item_name": "תערובת לעוגת וניל 390גרם",
+      "item_price": 22.9,
+      "manufacturer_name": "גנרל מילס",
+      "normalized_name": "תערובת לעוגת וניל 390גרם",
+      "price_update_date": "2024-12-18",
+      "quantity_unit": "גרם",
+      "quantity_value": 390,
+      "raw": {
+        "ItemCode": "18000703494",
+        "ItemName": "תערובת לעוגת וניל 390גרם",
+        "code_classification": {
+          "input": "18000703494",
+          "normalizedCode": "18000703494",
+          "barcodeKind": "chain_private",
+          "isGlobalBarcode": false,
+          "isWeighted": false,
+          "reason": "numeric_private_source_code"
+        },
+        "normalized_name": "תערובת לעוגת וניל 390גרם",
+        "row_number": 7
+      },
+      "row_number": 7,
+      "snapshot_date": "2026-06-18",
+      "source_file": "PriceFull7290027600007-007-179-20260618-030825.gz",
+      "source_row_ref": "PriceFull7290027600007-007-179-20260618-030825.gz#row=7&ItemCode=18000703494",
+      "store_code": "179",
+      "unit_of_measure": "100 גרם",
+      "unit_price": 5.87
+    },
+    {
+      "chain_code": "7290027600007",
+      "chain_key": "shufersal",
+      "code_classification": {
+        "input": "18000766413",
+        "normalizedCode": "18000766413",
+        "barcodeKind": "chain_private",
+        "isGlobalBarcode": false,
+        "isWeighted": false,
+        "reason": "numeric_private_source_code"
+      },
+      "item_code": "18000766413",
+      "item_name": "תערובת לעוגה בראוניס415ג",
+      "item_price": 22.9,
+      "manufacturer_name": "גנרל מילס",
+      "normalized_name": "תערובת לעוגה בראוניס415ג",
+      "price_update_date": "2024-12-18",
+      "quantity_unit": "גרם",
+      "quantity_value": 415,
+      "raw": {
+        "ItemCode": "18000766413",
+        "ItemName": "תערובת לעוגה בראוניס415ג",
+        "code_classification": {
+          "input": "18000766413",
+          "normalizedCode": "18000766413",
+          "barcodeKind": "chain_private",
+          "isGlobalBarcode": false,
+          "isWeighted": false,
+          "reason": "numeric_private_source_code"
+        },
+        "normalized_name": "תערובת לעוגה בראוניס415ג",
+        "row_number": 8
+      },
+      "row_number": 8,
+      "snapshot_date": "2026-06-18",
+      "source_file": "PriceFull7290027600007-007-179-20260618-030825.gz",
+      "source_row_ref": "PriceFull7290027600007-007-179-20260618-030825.gz#row=8&ItemCode=18000766413",
+      "store_code": "179",
+      "unit_of_measure": "100 גרם",
+      "unit_price": 5.52
+    },
+    {
+      "chain_code": "7290027600007",
+      "chain_key": "shufersal",
+      "code_classification": {
+        "input": "22200956932",
+        "normalizedCode": "22200956932",
+        "barcodeKind": "chain_private",
+        "isGlobalBarcode": false,
+        "isWeighted": false,
+        "reason": "numeric_private_source_code"
+      },
+      "item_code": "22200956932",
+      "item_name": "ספיד סטיק גל24/7כחול85ג",
+      "item_price": 23.9,
+      "manufacturer_name": "קולגייט-פלמוליב",
+      "normalized_name": "ספיד סטיק גל24 7כחול85ג",
+      "price_update_date": "2024-12-22",
+      "quantity_unit": "גרם",
+      "quantity_value": 85,
+      "raw": {
+        "ItemCode": "22200956932",
+        "ItemName": "ספיד סטיק גל24/7כחול85ג",
+        "code_classification": {
+          "input": "22200956932",
+          "normalizedCode": "22200956932",
+          "barcodeKind": "chain_private",
+          "isGlobalBarcode": false,
+          "isWeighted": false,
+          "reason": "numeric_private_source_code"
+        },
+        "normalized_name": "ספיד סטיק גל24 7כחול85ג",
+        "row_number": 9
+      },
+      "row_number": 9,
+      "snapshot_date": "2026-06-18",
+      "source_file": "PriceFull7290027600007-007-179-20260618-030825.gz",
+      "source_row_ref": "PriceFull7290027600007-007-179-20260618-030825.gz#row=9&ItemCode=22200956932",
+      "store_code": "179",
+      "unit_of_measure": "100 גרם",
+      "unit_price": 28.12
+    },
+    {
+      "chain_code": "7290027600007",
+      "chain_key": "shufersal",
+      "code_classification": {
+        "input": "25675120037",
+        "normalizedCode": "25675120037",
+        "barcodeKind": "chain_private",
+        "isGlobalBarcode": false,
+        "isWeighted": false,
+        "reason": "numeric_private_source_code"
+      },
+      "item_code": "25675120037",
+      "item_name": "חמצוצים בטעם תות 100 גרם",
+      "item_price": 14.9,
+      "manufacturer_name": "ירוג",
+      "normalized_name": "חמצוצים בטעם תות 100 גרם",
+      "price_update_date": "2026-05-10",
+      "quantity_unit": "גרם",
+      "quantity_value": 100,
+      "raw": {
+        "ItemCode": "25675120037",
+        "ItemName": "חמצוצים בטעם תות 100 גרם",
+        "code_classification": {
+          "input": "25675120037",
+          "normalizedCode": "25675120037",
+          "barcodeKind": "chain_private",
+          "isGlobalBarcode": false,
+          "isWeighted": false,
+          "reason": "numeric_private_source_code"
+        },
+        "normalized_name": "חמצוצים בטעם תות 100 גרם",
+        "row_number": 10
+      },
+      "row_number": 10,
+      "snapshot_date": "2026-06-18",
+      "source_file": "PriceFull7290027600007-007-179-20260618-030825.gz",
+      "source_row_ref": "PriceFull7290027600007-007-179-20260618-030825.gz#row=10&ItemCode=25675120037",
+      "store_code": "179",
+      "unit_of_measure": "100 גרם",
+      "unit_price": 14.9
+    },
+    {
+      "chain_code": "7290027600007",
+      "chain_key": "shufersal",
+      "code_classification": {
+        "input": "25675120068",
+        "normalizedCode": "25675120068",
+        "barcodeKind": "chain_private",
+        "isGlobalBarcode": false,
+        "isWeighted": false,
+        "reason": "numeric_private_source_code"
+      },
+      "item_code": "25675120068",
+      "item_name": "חמצוצים בטעם קולה 100גרם",
+      "item_price": 14.9,
+      "manufacturer_name": "ירוג",
+      "normalized_name": "חמצוצים בטעם קולה 100גרם",
+      "price_update_date": "2026-05-10",
+      "quantity_unit": "גרם",
+      "quantity_value": 100,
+      "raw": {
+        "ItemCode": "25675120068",
+        "ItemName": "חמצוצים בטעם קולה 100גרם",
+        "code_classification": {
+          "input": "25675120068",
+          "normalizedCode": "25675120068",
+          "barcodeKind": "chain_private",
+          "isGlobalBarcode": false,
+          "isWeighted": false,
+          "reason": "numeric_private_source_code"
+        },
+        "normalized_name": "חמצוצים בטעם קולה 100גרם",
+        "row_number": 11
+      },
+      "row_number": 11,
+      "snapshot_date": "2026-06-18",
+      "source_file": "PriceFull7290027600007-007-179-20260618-030825.gz",
+      "source_row_ref": "PriceFull7290027600007-007-179-20260618-030825.gz#row=11&ItemCode=25675120068",
+      "store_code": "179",
+      "unit_of_measure": "100 גרם",
+      "unit_price": 14.9
+    },
+    {
+      "chain_code": "7290027600007",
+      "chain_key": "shufersal",
+      "code_classification": {
+        "input": "27000867044",
+        "normalizedCode": "27000867044",
+        "barcodeKind": "chain_private",
+        "isGlobalBarcode": false,
+        "isWeighted": false,
+        "reason": "numeric_private_source_code"
+      },
+      "item_code": "27000867044",
+      "item_name": "רוטב ברביקיו לתיבול510ג",
+      "item_price": 17.5,
+      "manufacturer_name": "---",
+      "normalized_name": "רוטב ברביקיו לתיבול510ג",
+      "price_update_date": "2025-05-19",
+      "quantity_unit": "גרם",
+      "quantity_value": 510,
+      "raw": {
+        "ItemCode": "27000867044",
+        "ItemName": "רוטב ברביקיו לתיבול510ג",
+        "code_classification": {
+          "input": "27000867044",
+          "normalizedCode": "27000867044",
+          "barcodeKind": "chain_private",
+          "isGlobalBarcode": false,
+          "isWeighted": false,
+          "reason": "numeric_private_source_code"
+        },
+        "normalized_name": "רוטב ברביקיו לתיבול510ג",
+        "row_number": 12
+      },
+      "row_number": 12,
+      "snapshot_date": "2026-06-18",
+      "source_file": "PriceFull7290027600007-007-179-20260618-030825.gz",
+      "source_row_ref": "PriceFull7290027600007-007-179-20260618-030825.gz#row=12&ItemCode=27000867044",
+      "store_code": "179",
+      "unit_of_measure": "100 גרם",
+      "unit_price": 3.43
+    },
+    {
+      "chain_code": "7290027600007",
+      "chain_key": "shufersal",
+      "code_classification": {
+        "input": "30107014",
+        "normalizedCode": "30107014",
+        "barcodeKind": "chain_private",
+        "isGlobalBarcode": false,
+        "isWeighted": false,
+        "reason": "numeric_private_source_code"
+      },
+      "item_code": "30107014",
+      "item_name": "נייר גלגול גדול+פילטר יח",
+      "item_price": 5.9,
+      "manufacturer_name": null,
+      "normalized_name": "נייר גלגול גדול פילטר יח",
+      "price_update_date": "2018-11-14",
+      "quantity_unit": "יחידות",
+      "quantity_value": 1,
+      "raw": {
+        "ItemCode": "30107014",
+        "ItemName": "נייר גלגול גדול+פילטר יח",
+        "code_classification": {
+          "input": "30107014",
+          "normalizedCode": "30107014",
+          "barcodeKind": "chain_private",
+          "isGlobalBarcode": false,
+          "isWeighted": false,
+          "reason": "numeric_private_source_code"
+        },
+        "normalized_name": "נייר גלגול גדול פילטר יח",
+        "row_number": 13
+      },
+      "row_number": 13,
+      "snapshot_date": "2026-06-18",
+      "source_file": "PriceFull7290027600007-007-179-20260618-030825.gz",
+      "source_row_ref": "PriceFull7290027600007-007-179-20260618-030825.gz#row=13&ItemCode=30107014",
+      "store_code": "179",
+      "unit_of_measure": "יחידות",
+      "unit_price": 5.9
+    },
+    {
+      "chain_code": "7290027600007",
+      "chain_key": "shufersal",
+      "code_classification": {
+        "input": "30112902",
+        "normalizedCode": "30112902",
+        "barcodeKind": "chain_private",
+        "isGlobalBarcode": false,
+        "isWeighted": false,
+        "reason": "numeric_private_source_code"
+      },
+      "item_code": "30112902",
+      "item_name": "נייר גלגול קטן+פילטר יח",
+      "item_price": 5,
+      "manufacturer_name": "REPUBLIC TECHNOLOGIES",
+      "normalized_name": "נייר גלגול קטן פילטר יח",
+      "price_update_date": "2022-12-16",
+      "quantity_unit": "יחידות",
+      "quantity_value": 1,
+      "raw": {
+        "ItemCode": "30112902",
+        "ItemName": "נייר גלגול קטן+פילטר יח",
+        "code_classification": {
+          "input": "30112902",
+          "normalizedCode": "30112902",
+          "barcodeKind": "chain_private",
+          "isGlobalBarcode": false,
+          "isWeighted": false,
+          "reason": "numeric_private_source_code"
+        },
+        "normalized_name": "נייר גלגול קטן פילטר יח",
+        "row_number": 14
+      },
+      "row_number": 14,
+      "snapshot_date": "2026-06-18",
+      "source_file": "PriceFull7290027600007-007-179-20260618-030825.gz",
+      "source_row_ref": "PriceFull7290027600007-007-179-20260618-030825.gz#row=14&ItemCode=30112902",
+      "store_code": "179",
+      "unit_of_measure": "יחידות",
+      "unit_price": 5
+    },
+    {
+      "chain_code": "7290027600007",
+      "chain_key": "shufersal",
+      "code_classification": {
+        "input": "30112919",
+        "normalizedCode": "30112919",
+        "barcodeKind": "chain_private",
+        "isGlobalBarcode": false,
+        "isWeighted": false,
+        "reason": "numeric_private_source_code"
+      },
+      "item_code": "30112919",
+      "item_name": "נייר גלגול בינוני+פילטר",
+      "item_price": 5,
+      "manufacturer_name": null,
+      "normalized_name": "נייר גלגול בינוני פילטר",
+      "price_update_date": "2018-11-14",
+      "quantity_unit": "יחידות",
+      "quantity_value": 1,
+      "raw": {
+        "ItemCode": "30112919",
+        "ItemName": "נייר גלגול בינוני+פילטר",
+        "code_classification": {
+          "input": "30112919",
+          "normalizedCode": "30112919",
+          "barcodeKind": "chain_private",
+          "isGlobalBarcode": false,
+          "isWeighted": false,
+          "reason": "numeric_private_source_code"
+        },
+        "normalized_name": "נייר גלגול בינוני פילטר",
+        "row_number": 15
+      },
+      "row_number": 15,
+      "snapshot_date": "2026-06-18",
+      "source_file": "PriceFull7290027600007-007-179-20260618-030825.gz",
+      "source_row_ref": "PriceFull7290027600007-007-179-20260618-030825.gz#row=15&ItemCode=30112919",
+      "store_code": "179",
+      "unit_of_measure": "יחידות",
+      "unit_price": 5
+    },
+    {
+      "chain_code": "7290027600007",
+      "chain_key": "shufersal",
+      "code_classification": {
+        "input": "3046920021777",
+        "normalizedCode": "3046920021777",
+        "barcodeKind": "global_ean13",
+        "isGlobalBarcode": true,
+        "isWeighted": false,
+        "reason": "valid_ean13"
+      },
+      "item_code": "3046920021777",
+      "item_name": "שוקולד אקסלנס קרמל100גרם",
+      "item_price": 26.9,
+      "manufacturer_name": "לינדט ושפרונגלי אס.איי.א",
+      "normalized_name": "שוקולד אקסלנס קרמל100גרם",
+      "price_update_date": "2025-02-02",
+      "quantity_unit": "גרם",
+      "quantity_value": 100,
+      "raw": {
+        "ItemCode": "3046920021777",
+        "ItemName": "שוקולד אקסלנס קרמל100גרם",
+        "code_classification": {
+          "input": "3046920021777",
+          "normalizedCode": "3046920021777",
+          "barcodeKind": "global_ean13",
+          "isGlobalBarcode": true,
+          "isWeighted": false,
+          "reason": "valid_ean13"
+        },
+        "normalized_name": "שוקולד אקסלנס קרמל100גרם",
+        "row_number": 16
+      },
+      "row_number": 16,
+      "snapshot_date": "2026-06-18",
+      "source_file": "PriceFull7290027600007-007-179-20260618-030825.gz",
+      "source_row_ref": "PriceFull7290027600007-007-179-20260618-030825.gz#row=16&ItemCode=3046920021777",
+      "store_code": "179",
+      "unit_of_measure": "100 גרם",
+      "unit_price": 26.9
+    },
+    {
+      "chain_code": "7290027600007",
+      "chain_key": "shufersal",
+      "code_classification": {
+        "input": "3046920028004",
+        "normalizedCode": "3046920028004",
+        "barcodeKind": "global_ean13",
+        "isGlobalBarcode": true,
+        "isWeighted": false,
+        "reason": "valid_ean13"
+      },
+      "item_code": "3046920028004",
+      "item_name": "שוק.מריר לינדט 70% 100ג",
+      "item_price": 26.9,
+      "manufacturer_name": "לינדט ושפרונגלי",
+      "normalized_name": "שוק מריר לינדט 70% 100ג",
+      "price_update_date": "2025-02-02",
+      "quantity_unit": "גרם",
+      "quantity_value": 100,
+      "raw": {
+        "ItemCode": "3046920028004",
+        "ItemName": "שוק.מריר לינדט 70% 100ג",
+        "code_classification": {
+          "input": "3046920028004",
+          "normalizedCode": "3046920028004",
+          "barcodeKind": "global_ean13",
+          "isGlobalBarcode": true,
+          "isWeighted": false,
+          "reason": "valid_ean13"
+        },
+        "normalized_name": "שוק מריר לינדט 70% 100ג",
+        "row_number": 17
+      },
+      "row_number": 17,
+      "snapshot_date": "2026-06-18",
+      "source_file": "PriceFull7290027600007-007-179-20260618-030825.gz",
+      "source_row_ref": "PriceFull7290027600007-007-179-20260618-030825.gz#row=17&ItemCode=3046920028004",
+      "store_code": "179",
+      "unit_of_measure": "100 גרם",
+      "unit_price": 26.9
+    },
+    {
+      "chain_code": "7290027600007",
+      "chain_key": "shufersal",
+      "code_classification": {
+        "input": "3046920028363",
+        "normalizedCode": "3046920028363",
+        "barcodeKind": "global_ean13",
+        "isGlobalBarcode": true,
+        "isWeighted": false,
+        "reason": "valid_ean13"
+      },
+      "item_code": "3046920028363",
+      "item_name": "שוק.מריר לינדט 85% 100ג",
+      "item_price": 26.9,
+      "manufacturer_name": "לינדט ושפרונגלי",
+      "normalized_name": "שוק מריר לינדט 85% 100ג",
+      "price_update_date": "2025-02-02",
+      "quantity_unit": "גרם",
+      "quantity_value": 100,
+      "raw": {
+        "ItemCode": "3046920028363",
+        "ItemName": "שוק.מריר לינדט 85% 100ג",
+        "code_classification": {
+          "input": "3046920028363",
+          "normalizedCode": "3046920028363",
+          "barcodeKind": "global_ean13",
+          "isGlobalBarcode": true,
+          "isWeighted": false,
+          "reason": "valid_ean13"
+        },
+        "normalized_name": "שוק מריר לינדט 85% 100ג",
+        "row_number": 18
+      },
+      "row_number": 18,
+      "snapshot_date": "2026-06-18",
+      "source_file": "PriceFull7290027600007-007-179-20260618-030825.gz",
+      "source_row_ref": "PriceFull7290027600007-007-179-20260618-030825.gz#row=18&ItemCode=3046920028363",
+      "store_code": "179",
+      "unit_of_measure": "100 גרם",
+      "unit_price": 26.9
+    },
+    {
+      "chain_code": "7290027600007",
+      "chain_key": "shufersal",
+      "code_classification": {
+        "input": "3046920028752",
+        "normalizedCode": "3046920028752",
+        "barcodeKind": "global_ean13",
+        "isGlobalBarcode": true,
+        "isWeighted": false,
+        "reason": "valid_ean13"
+      },
+      "item_code": "3046920028752",
+      "item_name": "שוק.מריר לינדט מנטה 100ג",
+      "item_price": 26.9,
+      "manufacturer_name": "לינדט ושפרונגלי",
+      "normalized_name": "שוק מריר לינדט מנטה 100ג",
+      "price_update_date": "2025-02-02",
+      "quantity_unit": "גרם",
+      "quantity_value": 100,
+      "raw": {
+        "ItemCode": "3046920028752",
+        "ItemName": "שוק.מריר לינדט מנטה 100ג",
+        "code_classification": {
+          "input": "3046920028752",
+          "normalizedCode": "3046920028752",
+          "barcodeKind": "global_ean13",
+          "isGlobalBarcode": true,
+          "isWeighted": false,
+          "reason": "valid_ean13"
+        },
+        "normalized_name": "שוק מריר לינדט מנטה 100ג",
+        "row_number": 19
+      },
+      "row_number": 19,
+      "snapshot_date": "2026-06-18",
+      "source_file": "PriceFull7290027600007-007-179-20260618-030825.gz",
+      "source_row_ref": "PriceFull7290027600007-007-179-20260618-030825.gz#row=19&ItemCode=3046920028752",
+      "store_code": "179",
+      "unit_of_measure": "100 גרם",
+      "unit_price": 26.9
+    },
+    {
+      "chain_code": "7290027600007",
+      "chain_key": "shufersal",
+      "code_classification": {
+        "input": "3046920029674",
+        "normalizedCode": "3046920029674",
+        "barcodeKind": "global_ean13",
+        "isGlobalBarcode": true,
+        "isWeighted": false,
+        "reason": "valid_ean13"
+      },
+      "item_code": "3046920029674",
+      "item_name": "שוקולד מריר לינדט מלח 10",
+      "item_price": 26.9,
+      "manufacturer_name": "לינדט ושפרונגלי",
+      "normalized_name": "שוקולד מריר לינדט מלח 10",
+      "price_update_date": "2025-02-02",
+      "quantity_unit": "גרם",
+      "quantity_value": 100,
+      "raw": {
+        "ItemCode": "3046920029674",
+        "ItemName": "שוקולד מריר לינדט מלח 10",
+        "code_classification": {
+          "input": "3046920029674",
+          "normalizedCode": "3046920029674",
+          "barcodeKind": "global_ean13",
+          "isGlobalBarcode": true,
+          "isWeighted": false,
+          "reason": "valid_ean13"
+        },
+        "normalized_name": "שוקולד מריר לינדט מלח 10",
+        "row_number": 20
+      },
+      "row_number": 20,
+      "snapshot_date": "2026-06-18",
+      "source_file": "PriceFull7290027600007-007-179-20260618-030825.gz",
+      "source_row_ref": "PriceFull7290027600007-007-179-20260618-030825.gz#row=20&ItemCode=3046920029674",
+      "store_code": "179",
+      "unit_of_measure": "100 גרם",
+      "unit_price": 26.9
+    }
+  ],
+  "status": "read_only_valid",
+  "warnings": [
+    {
+      "reason": "duplicate_chain_store_item_source_snapshot",
+      "row_number": 790,
+      "source_file": "PriceFull7290058140886-055-202606181800.gz",
+      "item_code": "7290005358869"
+    },
+    {
+      "reason": "duplicate_chain_store_item_source_snapshot",
+      "row_number": 1715,
+      "source_file": "PriceFull7290058140886-055-202606181800.gz",
+      "item_code": "7290000996117"
+    },
+    {
+      "reason": "duplicate_chain_store_item_source_snapshot",
+      "row_number": 2062,
+      "source_file": "PriceFull7290058140886-055-202606181800.gz",
+      "item_code": "7290001794852"
+    },
+    {
+      "reason": "duplicate_chain_store_item_source_snapshot",
+      "row_number": 2856,
+      "source_file": "PriceFull7290058140886-055-202606181800.gz",
+      "item_code": "7290008899512"
+    },
+    {
+      "reason": "duplicate_chain_store_item_source_snapshot",
+      "row_number": 3053,
+      "source_file": "PriceFull7290058140886-055-202606181800.gz",
+      "item_code": "7290001461457"
+    },
+    {
+      "reason": "duplicate_chain_store_item_source_snapshot",
+      "row_number": 4813,
+      "source_file": "PriceFull7290058140886-055-202606181800.gz",
+      "item_code": "7290000063140"
+    },
+    {
+      "reason": "duplicate_chain_store_item_source_snapshot",
+      "row_number": 7005,
+      "source_file": "PriceFull7290058140886-055-202606181800.gz",
+      "item_code": "7290002680147"
+    },
+    {
+      "reason": "duplicate_chain_store_item_source_snapshot",
+      "row_number": 7383,
+      "source_file": "PriceFull7290058140886-055-202606181800.gz",
+      "item_code": "7290003996117"
+    },
+    {
+      "reason": "duplicate_chain_store_item_source_snapshot",
+      "row_number": 8171,
+      "source_file": "PriceFull7290058140886-055-202606181800.gz",
+      "item_code": "7290000961804"
+    },
+    {
+      "reason": "duplicate_chain_store_item_source_snapshot",
+      "row_number": 9249,
+      "source_file": "PriceFull7290058140886-055-202606181800.gz",
+      "item_code": "7290002680451"
+    }
+  ],
+  "writeResult": null
+}

@@ -1,17 +1,27 @@
 #!/usr/bin/env node
 
+import { execFile } from "node:child_process";
 import { readdir, readFile } from "node:fs/promises";
+import { mkdtemp, rm, writeFile } from "node:fs/promises";
+import { tmpdir } from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { promisify } from "node:util";
 import { gunzipSync } from "node:zlib";
 import pg from "pg";
 
 const { Client } = pg;
+const execFileAsync = promisify(execFile);
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const WEB_ROOT = path.resolve(__dirname, "../..");
 const REPO_ROOT = path.resolve(WEB_ROOT, "..");
+const DEFAULT_NETWORK_TIMEOUT_MS = 45_000;
+const SHUFERSAL_LISTING_URL =
+  "https://prices.shufersal.co.il/FileObject/UpdateCategory?catID=2";
+const RAMI_BASE_URL = "https://url.publishedprices.co.il";
+const RAMI_USERNAME = "RamiLevi";
 
 const DIGIT_CODE_WITH_SEPARATORS = /^[0-9\s-]+$/u;
 const CODE_LIKE_ASCII = /^[A-Za-z0-9_.-]+$/u;
@@ -19,15 +29,26 @@ const HAS_CODE_SIGNAL = /[A-Za-z0-9]/u;
 const WEIGHTED_INTERNAL_PREFIX = /^2[0-9]/u;
 
 const CHAIN_CONFIGS = {
-  "7290027600007": "shufersal",
-  "7290058140886": "rami_levy",
+  "7290027600007": {
+    chainKey: "shufersal",
+    portalKind: "shufersal",
+  },
+  "7290058140886": {
+    chainKey: "rami_levy",
+    portalKind: "rami_levy",
+  },
 };
 
 async function main() {
   const options = parseArgs(process.argv.slice(2));
   const sourceFiles = options.officialSourceEvidencePath
     ? await loadSourceEvidenceFixture(options.officialSourceEvidencePath)
-    : await loadPriceSourceDir(options.priceSourceDir);
+    : options.selectedStoreMappingPath
+      ? await loadSelectedStorePriceFiles(
+          options.selectedStoreMappingPath,
+          options.networkTimeoutMs,
+        )
+      : await loadPriceSourceDir(options.priceSourceDir);
   const parsed = buildStagingRows(sourceFiles);
   let writeResult = null;
 
@@ -36,10 +57,18 @@ async function main() {
   }
 
   const report = buildReport({
-    inputRef: options.officialSourceEvidencePath ?? options.priceSourceDir,
-    inputType: options.officialSourceEvidencePath ? "official_source_evidence_fixture" : "price_source_dir",
+    inputRef:
+      options.officialSourceEvidencePath ??
+      options.selectedStoreMappingPath ??
+      options.priceSourceDir,
+    inputType: options.officialSourceEvidencePath
+      ? "official_source_evidence_fixture"
+      : options.selectedStoreMappingPath
+        ? "selected_store_official_portals"
+        : "price_source_dir",
     mode: options.writeStaging ? "write-staging" : "read-only",
     parsed,
+    reportDetail: options.reportDetail,
     writeResult,
   });
 
@@ -49,7 +78,10 @@ async function main() {
 function parseArgs(args) {
   const options = {
     officialSourceEvidencePath: null,
+    networkTimeoutMs: DEFAULT_NETWORK_TIMEOUT_MS,
     priceSourceDir: null,
+    reportDetail: "full",
+    selectedStoreMappingPath: null,
     writeStaging: false,
   };
 
@@ -69,6 +101,32 @@ function parseArgs(args) {
       continue;
     }
 
+    if (arg === "--selected-stores-from-mapping") {
+      options.selectedStoreMappingPath = path.resolve(requireNextArg(args, index, arg));
+      index += 1;
+      continue;
+    }
+
+    if (arg === "--network-timeout-ms") {
+      const value = Number(requireNextArg(args, index, arg));
+      if (!Number.isInteger(value) || value <= 0) {
+        throw new Error(`Unsupported --network-timeout-ms value: ${args[index + 1]}`);
+      }
+      options.networkTimeoutMs = value;
+      index += 1;
+      continue;
+    }
+
+    if (arg === "--report-detail") {
+      const value = requireNextArg(args, index, arg);
+      if (value !== "full" && value !== "summary") {
+        throw new Error(`Unsupported --report-detail value: ${value}`);
+      }
+      options.reportDetail = value;
+      index += 1;
+      continue;
+    }
+
     if (arg === "--write-staging") {
       options.writeStaging = true;
       continue;
@@ -82,8 +140,15 @@ function parseArgs(args) {
     throw new Error(`Unsupported argument: ${arg}`);
   }
 
-  if (Boolean(options.officialSourceEvidencePath) === Boolean(options.priceSourceDir)) {
-    throw new Error("Provide exactly one of --official-source-evidence or --price-source-dir.");
+  const sourceModeCount = [
+    options.officialSourceEvidencePath,
+    options.priceSourceDir,
+    options.selectedStoreMappingPath,
+  ].filter(Boolean).length;
+  if (sourceModeCount !== 1) {
+    throw new Error(
+      "Provide exactly one of --official-source-evidence, --price-source-dir, or --selected-stores-from-mapping.",
+    );
   }
 
   return options;
@@ -155,6 +220,183 @@ async function loadPriceSourceDir(sourceDir) {
     sourceFiles.push(parsePriceFullXml(gunzipSync(buffer).toString("utf8"), fileName));
   }
   return sourceFiles;
+}
+
+async function loadSelectedStorePriceFiles(mappingPath, timeoutMs) {
+  const mapping = JSON.parse(await readFile(mappingPath, "utf8"));
+  assert(
+    Array.isArray(mapping?.chain_store_prerequisites),
+    "Selected-store mapping must include chain_store_prerequisites[].",
+  );
+
+  const selectedStores = mapping.chain_store_prerequisites.map((store) => {
+    const chainCode = stringOrNull(store.chain_code);
+    const externalStoreId = stringOrNull(store.external_store_id);
+    const chainKey = stringOrNull(store.chain_key);
+    const storeRef = stringOrNull(store.store_ref);
+    const config = CHAIN_CONFIGS[chainCode];
+
+    assert(chainCode, "Selected-store mapping row is missing chain_code.");
+    assert(externalStoreId, `Selected-store mapping row for ${chainCode} is missing external_store_id.`);
+    assert(config, `Unsupported selected-store chain_code: ${chainCode}.`);
+    assert(
+      !chainKey || chainKey === config.chainKey,
+      `Selected-store mapping chain_key mismatch for ${chainCode}: expected ${config.chainKey}, got ${chainKey}.`,
+    );
+
+    return {
+      chainCode,
+      chainKey: config.chainKey,
+      externalStoreId,
+      storeRef: storeRef ?? `${config.chainKey}:${externalStoreId}`,
+    };
+  });
+
+  assert(selectedStores.length > 0, "Selected-store mapping contains no stores.");
+
+  const sourceFiles = [];
+  for (const store of selectedStores) {
+    const file =
+      CHAIN_CONFIGS[store.chainCode].portalKind === "shufersal"
+        ? await downloadShufersalPriceFile(store, timeoutMs)
+        : await downloadRamiLevyPriceFile(store, timeoutMs);
+    const parsed = parsePriceFullXml(gunzipSync(file.buffer).toString("utf8"), file.fileName);
+    assert(
+      parsed.chainCode === store.chainCode,
+      `Downloaded ${file.fileName} chain mismatch: expected ${store.chainCode}, got ${parsed.chainCode}.`,
+    );
+    assert(
+      parsed.storeCode === store.externalStoreId,
+      `Downloaded ${file.fileName} store mismatch: expected ${store.externalStoreId}, got ${parsed.storeCode}.`,
+    );
+    sourceFiles.push({
+      ...parsed,
+      downloadUrl: file.downloadUrl,
+      storeRef: store.storeRef,
+    });
+  }
+
+  return sourceFiles;
+}
+
+async function downloadShufersalPriceFile(target, timeoutMs) {
+  const listingUrl = `${SHUFERSAL_LISTING_URL}&storeId=${encodeURIComponent(target.externalStoreId)}&page=1`;
+  const listing = await fetchText(listingUrl, {}, timeoutMs);
+  const hrefs = [...listing.matchAll(/href=["']([^"']*PriceFull[^"']+?\.gz[^"']*)["']/giu)]
+    .map((match) => decodeHtmlEntities(match[1]))
+    .filter((href) => href.includes(`PriceFull${target.chainCode}`))
+    .filter((href) => href.includes(`-${target.externalStoreId}-`));
+
+  assert(hrefs.length > 0, `No Shufersal PriceFull file found for store ${target.externalStoreId}.`);
+
+  const selectedUrl = hrefs
+    .map((href) => new URL(href, "https://prices.shufersal.co.il/").toString())
+    .sort(comparePriceFileUrlsDesc)[0];
+  const fileName = priceFileNameFromUrl(selectedUrl);
+  const buffer = await fetchBuffer(selectedUrl, {}, timeoutMs);
+
+  return {
+    buffer,
+    downloadUrl: selectedUrl,
+    fileName,
+  };
+}
+
+async function downloadRamiLevyPriceFile(target, timeoutMs) {
+  const tempDir = await mkdtemp(path.join(tmpdir(), "rami-levy-price-cookies-"));
+  const cookiePath = path.join(tempDir, "cookies.txt");
+
+  try {
+    await writeFile(cookiePath, "", "utf8");
+    const cookieArgs = ["--cookie", cookiePath, "--cookie-jar", cookiePath];
+    const loginPage = (
+      await curlBuffer(`${RAMI_BASE_URL}/login`, cookieArgs, timeoutMs)
+    ).toString("utf8");
+    const loginToken = extractCsrfToken(loginPage);
+
+    await curlBuffer(
+      `${RAMI_BASE_URL}/login/user`,
+      [
+        ...cookieArgs,
+        "--location",
+        "--data-urlencode",
+        `username=${RAMI_USERNAME}`,
+        "--data-urlencode",
+        "password=",
+        "--data-urlencode",
+        "Submit=Sign in",
+        "--data-urlencode",
+        `csrftoken=${loginToken}`,
+      ],
+      timeoutMs,
+    );
+
+    const filePage = (
+      await curlBuffer(`${RAMI_BASE_URL}/file`, cookieArgs, timeoutMs)
+    ).toString("utf8");
+    const fileToken = extractCsrfToken(filePage);
+    const listing = (
+      await curlBuffer(
+        `${RAMI_BASE_URL}/file/json/dir`,
+        [
+          ...cookieArgs,
+          "--header",
+          "Content-Type: application/x-www-form-urlencoded",
+          "--header",
+          `X-CSRFToken: ${fileToken}`,
+          "--header",
+          "X-Requested-With: XMLHttpRequest",
+          "--referer",
+          `${RAMI_BASE_URL}/file`,
+          "--data-urlencode",
+          "bRegex=false",
+          "--data-urlencode",
+          "cd=/",
+          "--data-urlencode",
+          `csrftoken=${fileToken}`,
+          "--data-urlencode",
+          "iDisplayLength=20",
+          "--data-urlencode",
+          "iDisplayStart=0",
+          "--data-urlencode",
+          "iSortingCols=0",
+          "--data-urlencode",
+          "sEcho=1",
+          "--data-urlencode",
+          `sSearch=PriceFull${target.chainCode}-${target.externalStoreId}`,
+        ],
+        timeoutMs,
+      )
+    ).toString("utf8");
+    const listingJson = JSON.parse(listing);
+    const fileNames = (listingJson.aaData ?? [])
+      .map((row) => row?.name ?? row?.[0])
+      .filter((name) => typeof name === "string")
+      .filter((name) => name.includes(`PriceFull${target.chainCode}-${target.externalStoreId}`))
+      .filter((name) => name.endsWith(".gz"))
+      .sort(comparePriceFileNamesDesc);
+
+    assert(
+      fileNames.length > 0,
+      `No Rami Levy PriceFull file found for store ${target.externalStoreId}.`,
+    );
+
+    const fileName = fileNames[0];
+    const downloadUrl = `${RAMI_BASE_URL}/file/d/${encodeURIComponent(fileName)}?dm=0`;
+    const buffer = await curlBuffer(
+      downloadUrl,
+      [...cookieArgs, "--referer", `${RAMI_BASE_URL}/file`],
+      timeoutMs,
+    );
+
+    return {
+      buffer,
+      downloadUrl,
+      fileName,
+    };
+  } finally {
+    await rm(tempDir, { force: true, recursive: true });
+  }
 }
 
 function parsePriceFullXml(xmlText, sourceFile) {
@@ -242,6 +484,7 @@ function buildStagingRows(sourceFiles) {
     sourceFileSummaries.push({
       chain_code: sourceFile.chainCode,
       chain_key: sourceFile.chainKey,
+      download_url: sanitizeDownloadUrl(sourceFile.downloadUrl),
       duplicate_row_count: duplicateRows,
       external_store_id: sourceFile.storeCode,
       source_file: sourceFile.sourceFile,
@@ -320,7 +563,7 @@ function normalizeSourceRow(sourceFile, row, warnings) {
   };
 }
 
-function buildReport({ inputRef, inputType, mode, parsed, writeResult }) {
+function buildReport({ inputRef, inputType, mode, parsed, reportDetail, writeResult }) {
   const byChain = {};
   for (const row of parsed.stagingRows) {
     const chain = (byChain[row.chain_key] ??= {
@@ -355,6 +598,7 @@ function buildReport({ inputRef, inputType, mode, parsed, writeResult }) {
     ]),
   );
 
+  const fullDetail = reportDetail === "full";
   return {
     artifactKind: "official_catalog_staging_report",
     artifactVersion: "1.0",
@@ -390,7 +634,13 @@ function buildReport({ inputRef, inputType, mode, parsed, writeResult }) {
     },
     mode,
     sourceFiles: parsed.sourceFileSummaries,
-    stagingRows: parsed.stagingRows,
+    reportDetail,
+    ...(fullDetail
+      ? { stagingRows: parsed.stagingRows }
+      : {
+          stagingRowsOmitted: parsed.stagingRows.length,
+          stagingRowsSample: parsed.stagingRows.slice(0, 20),
+        }),
     status: mode === "write-staging" ? "staging_write_completed" : "read_only_valid",
     warnings: parsed.warnings,
     writeResult,
@@ -694,6 +944,97 @@ function decodeXmlEntities(value) {
     .replace(/&gt;/gu, ">");
 }
 
+function decodeHtmlEntities(value) {
+  return value
+    .replace(/&amp;/gu, "&")
+    .replace(/&quot;/gu, "\"")
+    .replace(/&#39;/gu, "'")
+    .replace(/&lt;/gu, "<")
+    .replace(/&gt;/gu, ">");
+}
+
+async function fetchText(url, options, timeoutMs) {
+  const response = await fetchWithTimeout(url, options, timeoutMs);
+  assert(response.ok, `HTTP ${response.status} while fetching ${url}.`);
+  return response.text();
+}
+
+async function fetchBuffer(url, options, timeoutMs) {
+  const response = await fetchWithTimeout(url, options, timeoutMs);
+  assert(response.ok, `HTTP ${response.status} while fetching ${url}.`);
+  return Buffer.from(await response.arrayBuffer());
+}
+
+async function fetchWithTimeout(url, options, timeoutMs) {
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), timeoutMs);
+  try {
+    return await fetch(url, {
+      ...options,
+      signal: controller.signal,
+    });
+  } finally {
+    clearTimeout(timeout);
+  }
+}
+
+async function curlBuffer(url, args, timeoutMs) {
+  try {
+    const { stdout } = await execFileAsync(
+      "curl",
+      [
+        "--fail",
+        "--silent",
+        "--show-error",
+        "--max-time",
+        String(Math.ceil(timeoutMs / 1000)),
+        ...args,
+        url,
+      ],
+      {
+        encoding: "buffer",
+        maxBuffer: 40 * 1024 * 1024,
+      },
+    );
+    return stdout;
+  } catch (error) {
+    const stderr = Buffer.isBuffer(error?.stderr)
+      ? error.stderr.toString("utf8").trim()
+      : "";
+    throw new Error(`curl failed for ${url}: ${stderr || error.message}`);
+  }
+}
+
+function extractCsrfToken(html) {
+  for (const meta of html.matchAll(/<meta\b[^>]*>/giu)) {
+    const tag = meta[0];
+    if (!/name=["']csrftoken["']/iu.test(tag)) continue;
+    const content = tag.match(/content=["']([^"']+)["']/iu);
+    if (content) return content[1];
+  }
+
+  throw new Error("Could not extract Cerberus CSRF token.");
+}
+
+function comparePriceFileNamesDesc(left, right) {
+  return priceFileSortKey(right).localeCompare(priceFileSortKey(left));
+}
+
+function comparePriceFileUrlsDesc(left, right) {
+  return comparePriceFileNamesDesc(priceFileNameFromUrl(left), priceFileNameFromUrl(right));
+}
+
+function priceFileSortKey(filename) {
+  const match = filename.match(/-(\d{8})(?:[-_]?(\d{4,6}))?\.gz$/iu);
+  if (!match) return filename;
+  return `${match[1]}${match[2] ?? ""}`;
+}
+
+function priceFileNameFromUrl(value) {
+  const url = new URL(value);
+  return decodeURIComponent(path.basename(url.pathname));
+}
+
 function stringOrNull(value) {
   if (value === null || value === undefined) return null;
   const text = String(value).trim();
@@ -715,7 +1056,7 @@ function rowWarning(sourceFile, row, reason, itemCode = null) {
 }
 
 function chainKeyFromChainCode(chainCode) {
-  return CHAIN_CONFIGS[chainCode] ?? "unknown";
+  return CHAIN_CONFIGS[chainCode]?.chainKey ?? "unknown";
 }
 
 function repoRelativeOrSanitized(filePath) {
@@ -728,6 +1069,18 @@ function repoRelativeOrSanitized(filePath) {
   return "local_sanitized_input";
 }
 
+function sanitizeDownloadUrl(value) {
+  if (!value) return null;
+  try {
+    const url = new URL(value);
+    url.search = "";
+    url.hash = "";
+    return url.toString();
+  } catch {
+    return "external_sanitized_input";
+  }
+}
+
 function printHelp() {
   console.log(`Usage: pnpm --dir web db:stage:official-catalog -- [options]
 
@@ -737,6 +1090,10 @@ Default mode is read-only and writes no database rows.
 Options:
   --official-source-evidence FILE   Deterministic JSON with source_files[] rows
   --price-source-dir DIR            Directory containing PriceFull*.gz files
+  --selected-stores-from-mapping FILE
+                                     Fetch PriceFull rows for mapping chain_store_prerequisites[]
+  --network-timeout-ms MS            Network timeout for selected-store portal fetch mode
+  --report-detail full|summary       Include all rows, or only counts/sample rows
   --write-staging                   Explicitly write import_snapshots + staging_price_rows only`);
 }
 

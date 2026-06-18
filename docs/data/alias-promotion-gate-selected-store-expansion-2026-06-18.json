@@ -1,0 +1,45 @@
+{
+  "artifact": "alias_promotion_gate_report",
+  "artifact_version": "1.0",
+  "status": "blocked_alias_promotion_gate_not_clear",
+  "generated_at": "2026-06-18T16:26:24.235Z",
+  "input_refs": {
+    "candidate_report_ref": "docs/data/source-backed-alias-candidates-selected-store-expansion-2026-06-18.json",
+    "gold_set_ref": "docs/data/mvp-gold-set.json",
+    "human_review_ref": "docs/data/human-review/mvp-gold-set-review-ohad-20260614.json",
+    "supplemental_gold_set_refs": [],
+    "supplemental_human_review_refs": []
+  },
+  "input_counts": {
+    "candidate_count": 15,
+    "evaluator_eligible_candidates": 1,
+    "gold_set_cases": 52,
+    "human_review_decisions": 52,
+    "supplemental_gold_set_files": 0,
+    "supplemental_human_review_files": 0
+  },
+  "evaluation": {
+    "ambiguous_alias_count": 0,
+    "candidate_without_true_positive_gold_match_count": 1,
+    "false_positive_count": 0,
+    "missing_source_review_decision_count": 0,
+    "simulated_match_count": 0,
+    "true_positive_count": 0,
+    "wrong_canonical_count": 0,
+    "zero_false_positives": true
+  },
+  "simulated_matches": [],
+  "ambiguous_aliases": [],
+  "promotion_candidates": [],
+  "capability_flags": {
+    "mayActivateAliases": false,
+    "mayEnableFuzzyMatching": false,
+    "mayMatchRuntimeFromAliases": false,
+    "mayPromoteLiveProof": false,
+    "mayWriteDb": false
+  },
+  "blockers": [
+    "eligible_alias_candidates_missing_true_positive_gold_match",
+    "separate_alias_activation_slice_required_after_clean_gate"
+  ]
+}

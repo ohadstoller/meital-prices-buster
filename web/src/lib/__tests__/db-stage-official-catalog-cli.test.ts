@@ -171,6 +171,41 @@ describe("official catalog staging CLI", () => {
     });
   });
 
+  it("can emit a compact summary report without embedding every staging row", () => {
+    const tempRoot = createTempRoot();
+    const sourceDir = path.join(tempRoot, "prices");
+    rmSync(sourceDir, { force: true, recursive: true });
+    mkdirSourceDir(sourceDir);
+    writeFileSync(
+      path.join(sourceDir, "PriceFull7290027600007-007-179-20260618-030000.gz"),
+      gzipSync(
+        buildPriceFullXml({
+          chainCode: "7290027600007",
+          itemCode: "7290119373048",
+          itemName: "דגני בוקר",
+          price: "12.30",
+          storeId: "179",
+        }),
+      ),
+    );
+
+    const result = runScript(["--price-source-dir", sourceDir, "--report-detail", "summary"]);
+
+    expect(result.status).toBe(0);
+    const report = JSON.parse(result.stdout);
+    expect(report).not.toHaveProperty("stagingRows");
+    expect(report).toMatchObject({
+      reportDetail: "summary",
+      stagingRowsOmitted: 1,
+      stagingRowsSample: [
+        {
+          item_code: "7290119373048",
+          item_price: 12.3,
+        },
+      ],
+    });
+  });
+
   it("requires an explicit database target before staging write mode", () => {
     const tempRoot = createTempRoot();
     const officialSourceEvidencePath = writeJson(tempRoot, "official-source-evidence.json", {
