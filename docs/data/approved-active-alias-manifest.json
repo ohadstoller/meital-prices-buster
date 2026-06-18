@@ -1,0 +1,55 @@
+{
+  "artifact_kind": "approved_active_alias_manifest",
+  "artifact_version": "1.0",
+  "generated_at": "2026-06-18T14:14:51Z",
+  "status": "approved_for_evaluator",
+  "activation_policy": "source_backed_gold_gate_exact_alias_only_2026_06_18",
+  "activation_scope": "runtime_exact_alias_only_no_fuzzy",
+  "summary": {
+    "approved_group_count": 1,
+    "source_backed_alias_rows": 2,
+    "canonical_keys": [
+      "cp_cocoa_pebbles_cereal_311g"
+    ],
+    "notes": [
+      "This manifest drives evaluator proof for active source-backed aliases.",
+      "It currently approves only the controlled Cocoa Pebbles exact-alias slice.",
+      "It does not approve fuzzy matching, broad aliases, broad canonical imports, or live-proof promotion."
+    ]
+  },
+  "approved_groups": [
+    {
+      "group_id": "approved_alias_cocoa_pebbles_884912129512_20260618",
+      "canonical_key": "cp_cocoa_pebbles_cereal_311g",
+      "alias_name": "דגני בוקר קוקו פבלס 311 גרם",
+      "normalized_alias": "דגני בוקר קוקו פבלס 311 גרם",
+      "receipt_code": "884912129512",
+      "expected_source_backed_alias_rows": 2,
+      "selected_chain_codes": [
+        "7290027600007",
+        "7290058140886"
+      ],
+      "candidate_ids": [
+        "ignored_local_receipt_023:parsed_row_01:884912129512->PriceFull7290027600007-001-001-20260617-030717.gz#row=6485&ItemCode=884912129512->cp_cocoa_pebbles_cereal_311g",
+        "ignored_local_receipt_023:parsed_row_01:884912129512->PriceFull7290027600007-001-002-20260617-030717.gz#row=7493&ItemCode=884912129512->cp_cocoa_pebbles_cereal_311g",
+        "ignored_local_receipt_023:parsed_row_01:884912129512->PriceFull7290027600007-001-003-20260617-030717.gz#row=6183&ItemCode=884912129512->cp_cocoa_pebbles_cereal_311g"
+      ],
+      "source_evidence_refs": [
+        "PriceFull7290027600007-001-001-20260617-030717.gz#row=6485&ItemCode=884912129512",
+        "PriceFull7290027600007-001-002-20260617-030717.gz#row=7493&ItemCode=884912129512",
+        "PriceFull7290027600007-001-003-20260617-030717.gz#row=6183&ItemCode=884912129512"
+      ],
+      "review_refs": [
+        "docs/data/source-backed-alias-gold-review-cocoa-pebbles-2026-06-18.json",
+        "docs/data/alias-promotion-gate-cocoa-pebbles-2026-06-18.json",
+        "docs/data/approved-alias-activation-cocoa-pebbles-railway-2026-06-18.json"
+      ],
+      "capability_flags": {
+        "may_match_runtime_from_alias": true,
+        "may_enable_fuzzy_matching": false,
+        "may_promote_live_proof": false,
+        "may_expand_canonical_truth": false
+      }
+    }
+  ]
+}

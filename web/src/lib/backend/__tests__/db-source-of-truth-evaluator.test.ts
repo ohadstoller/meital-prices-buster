@@ -6,6 +6,7 @@ import { describe, expect, it } from "vitest";
 
 import {
   buildDbSourceOfTruthEvaluatorReport,
+  type DbApprovedActiveAliasManifest,
   type DbActiveAliasSnapshotRow,
   type DbSourceOfTruthSnapshot,
   type DbSourceProductSnapshotRow,
@@ -35,6 +36,39 @@ const storePriceApproval = JSON.parse(
     included_canonical_keys: string[];
     target_store_price_rows: number;
   };
+};
+const approvedActiveAliasManifest: DbApprovedActiveAliasManifest = {
+  activationPolicy: "source_backed_gold_gate_exact_alias_only_2026_06_18",
+  activationScope: "runtime_exact_alias_only_no_fuzzy",
+  approvedGroups: [
+    {
+      aliasName: "דגני בוקר קוקו פבלס 311 גרם",
+      canonicalKey: "cp_cocoa_pebbles_cereal_311g",
+      candidateIds: [
+        "ignored_local_receipt_023:parsed_row_01:884912129512->PriceFull7290027600007-001-001-20260617-030717.gz#row=6485&ItemCode=884912129512->cp_cocoa_pebbles_cereal_311g",
+        "ignored_local_receipt_023:parsed_row_01:884912129512->PriceFull7290027600007-001-002-20260617-030717.gz#row=7493&ItemCode=884912129512->cp_cocoa_pebbles_cereal_311g",
+        "ignored_local_receipt_023:parsed_row_01:884912129512->PriceFull7290027600007-001-003-20260617-030717.gz#row=6183&ItemCode=884912129512->cp_cocoa_pebbles_cereal_311g",
+      ],
+      expectedSourceBackedAliasRows: 2,
+      groupId: "approved_alias_cocoa_pebbles_884912129512_20260618",
+      normalizedAlias: "דגני בוקר קוקו פבלס 311 גרם",
+      receiptCode: "884912129512",
+      reviewRefs: [
+        "docs/data/source-backed-alias-gold-review-cocoa-pebbles-2026-06-18.json",
+        "docs/data/alias-promotion-gate-cocoa-pebbles-2026-06-18.json",
+        "docs/data/approved-alias-activation-cocoa-pebbles-railway-2026-06-18.json",
+      ],
+      selectedChainCodes: ["7290027600007", "7290058140886"],
+      sourceEvidenceRefs: [
+        "PriceFull7290027600007-001-001-20260617-030717.gz#row=6485&ItemCode=884912129512",
+        "PriceFull7290027600007-001-002-20260617-030717.gz#row=7493&ItemCode=884912129512",
+        "PriceFull7290027600007-001-003-20260617-030717.gz#row=6183&ItemCode=884912129512",
+      ],
+    },
+  ],
+  artifactKind: "approved_active_alias_manifest",
+  artifactVersion: "1.0",
+  status: "approved_for_evaluator",
 };
 const storePriceScope: DbStorePriceScope = {
   priceImportId: storePriceApproval.price_import_id,
@@ -119,10 +153,10 @@ function buildApprovedCocoaActiveAliases(): DbActiveAliasSnapshotRow[] {
       reasons: {
         activationPolicy: "source_backed_gold_gate_exact_alias_only_2026_06_18",
         activationScope: "runtime_exact_alias_only_no_fuzzy",
-        candidateIds: [`candidate_${index + 1}`],
+        candidateIds: [approvedActiveAliasManifest.approvedGroups[0].candidateIds[index]],
         canonicalKey: row.canonical_key,
         receiptCode: "884912129512",
-        sourceEvidenceRefs: [row.source_row_ref],
+        sourceEvidenceRefs: [approvedActiveAliasManifest.approvedGroups[0].sourceEvidenceRefs[index]],
       },
     }));
 }
@@ -214,8 +248,10 @@ function buildReport(
   snapshot = buildSnapshot(),
   artifact = goldSet,
   scope?: DbStorePriceScope,
+  manifest = approvedActiveAliasManifest,
 ) {
   return buildDbSourceOfTruthEvaluatorReport({
+    approvedActiveAliasManifest: manifest,
     fixture: sourceTruthArtifacts.fixture,
     goldSet: artifact,
     snapshot,
@@ -369,6 +405,10 @@ describe("DB-backed source-of-truth evaluator", () => {
     expect(report.status).toBe("blocked_db_source_of_truth_evaluator");
     expect(report.activeAliasProof).toMatchObject({
       status: "verified_approved_active_aliases",
+      expected: {
+        approvedGroupCount: 1,
+        sourceBackedAliasRows: 2,
+      },
       counts: {
         activeAliasRows: 2,
         canonicalKeys: 1,
@@ -408,7 +448,7 @@ describe("DB-backed source-of-truth evaluator", () => {
           aliasName: "דגני בוקר",
           normalizedAlias: "דגני בוקר",
         })),
-      expectedReason: /^active_alias_names:דגני בוקר$/,
+      expectedReason: /^unapproved_active_alias:cp_cocoa_pebbles_cereal_311g:884912129512:דגני בוקר$/,
     },
     {
       name: "wrong activation policy",
@@ -458,6 +498,58 @@ describe("DB-backed source-of-truth evaluator", () => {
     );
     expect(report.capabilityFlags.activeAliasMatchingReady).toBe(false);
     expect(report.blockers).toEqual(expect.arrayContaining(["active_alias_proof_invalid"]));
+    expect(report.exitPolicy.exitCode).toBe(1);
+  });
+
+  it.each([
+    {
+      name: "manifest canonical drift",
+      mutate: (manifest: DbApprovedActiveAliasManifest) => ({
+        ...manifest,
+        approvedGroups: manifest.approvedGroups.map((group) => ({
+          ...group,
+          canonicalKey: "cp_wrong",
+        })),
+      }),
+      expectedReason:
+        /^unapproved_active_alias:cp_cocoa_pebbles_cereal_311g:884912129512:דגני בוקר קוקו פבלס 311 גרם$/,
+    },
+    {
+      name: "manifest source row count drift",
+      mutate: (manifest: DbApprovedActiveAliasManifest) => ({
+        ...manifest,
+        approvedGroups: manifest.approvedGroups.map((group) => ({
+          ...group,
+          expectedSourceBackedAliasRows: 3,
+        })),
+      }),
+      expectedReason: /^active_alias_row_count:expected_3:actual_2$/,
+    },
+    {
+      name: "manifest source evidence drift",
+      mutate: (manifest: DbApprovedActiveAliasManifest) => ({
+        ...manifest,
+        approvedGroups: manifest.approvedGroups.map((group) => ({
+          ...group,
+          sourceEvidenceRefs: ["PriceFull-different#row=1&ItemCode=884912129512"],
+        })),
+      }),
+      expectedReason: /^active_alias_source_evidence_unapproved:alias_cocoa_1$/,
+    },
+  ])("fails closed for invalid active alias manifest: $name", ({ mutate, expectedReason }) => {
+    const report = buildReport(
+      buildSnapshot({ activeAliases: buildApprovedCocoaActiveAliases() }),
+      goldSet,
+      undefined,
+      mutate(approvedActiveAliasManifest),
+    );
+
+    expect(report.status).toBe("invalid_db_source_of_truth_evaluator");
+    expect(report.activeAliasProof.status).toBe("invalid_active_aliases");
+    expect(report.activeAliasProof.invalidReasons).toEqual(
+      expect.arrayContaining([expect.stringMatching(expectedReason)]),
+    );
+    expect(report.capabilityFlags.activeAliasMatchingReady).toBe(false);
     expect(report.exitPolicy.exitCode).toBe(1);
   });
 

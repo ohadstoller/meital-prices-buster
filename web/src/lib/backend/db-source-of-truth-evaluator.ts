@@ -64,6 +64,28 @@ export interface DbActiveAliasSnapshotRow {
   };
 }
 
+export interface DbApprovedActiveAliasManifest {
+  artifactKind: "approved_active_alias_manifest";
+  artifactVersion: "1.0";
+  status: "approved_for_evaluator";
+  activationPolicy: string;
+  activationScope: string;
+  approvedGroups: DbApprovedActiveAliasGroup[];
+}
+
+export interface DbApprovedActiveAliasGroup {
+  groupId: string;
+  aliasName: string;
+  canonicalKey: string;
+  candidateIds: string[];
+  expectedSourceBackedAliasRows: number;
+  normalizedAlias: string;
+  receiptCode: string;
+  reviewRefs: string[];
+  selectedChainCodes: string[];
+  sourceEvidenceRefs: string[];
+}
+
 export interface DbStorePriceScope {
   priceImportId: string;
   includedCanonicalKeys: string[];
@@ -129,13 +151,12 @@ export interface DbActiveAliasProofReport {
     | "verified_approved_active_aliases"
     | "invalid_active_aliases";
   expected: {
-    aliasName: string;
     activationPolicy: string;
     activationScope: string;
-    canonicalKey: string;
-    normalizedAlias: string;
-    receiptCode: string;
+    approvedGroupCount: number;
+    manifestStatus: DbApprovedActiveAliasManifest["status"];
     sourceBackedAliasRows: number;
+    groups: DbApprovedActiveAliasGroup[];
   };
   counts: {
     activeAliasRows: number;
@@ -238,16 +259,9 @@ const EXPECTED_CASE_TYPE_COUNTS: Record<GoldSetCaseType, number> = {
   ambiguous_no_auto_match: 2,
 };
 const MVP_CHAIN_CODES = ["7290027600007", "7290058140886"] as const;
-const APPROVED_ACTIVE_ALIAS_POLICY =
-  "source_backed_gold_gate_exact_alias_only_2026_06_18";
-const APPROVED_ACTIVE_ALIAS_SCOPE = "runtime_exact_alias_only_no_fuzzy";
-const APPROVED_ACTIVE_ALIAS_CANONICAL_KEY = "cp_cocoa_pebbles_cereal_311g";
-const APPROVED_ACTIVE_ALIAS_RECEIPT_CODE = "884912129512";
-const APPROVED_ACTIVE_ALIAS_NAME = "דגני בוקר קוקו פבלס 311 גרם";
-const APPROVED_ACTIVE_ALIAS_NORMALIZED_ALIAS = "דגני בוקר קוקו פבלס 311 גרם";
-const APPROVED_ACTIVE_ALIAS_SOURCE_ROWS = 2;
 
 export function buildDbSourceOfTruthEvaluatorReport(input: {
+  approvedActiveAliasManifest: DbApprovedActiveAliasManifest;
   fixture: StaticCanonicalSeedFixture;
   goldSet: GoldSetArtifact;
   snapshot: DbSourceOfTruthSnapshot;
@@ -261,7 +275,10 @@ export function buildDbSourceOfTruthEvaluatorReport(input: {
   );
   const totals = summarizeCases(cases);
   const storePriceProof = buildStorePriceProof(input);
-  const activeAliasProof = buildActiveAliasProof(input.snapshot.activeAliases ?? []);
+  const activeAliasProof = buildActiveAliasProof(
+    input.snapshot.activeAliases ?? [],
+    input.approvedActiveAliasManifest,
+  );
   const invalidReasons = collectInvalidReasons({
     activeAliasProof,
     countFailures,
@@ -664,10 +681,16 @@ function buildStorePriceProof(input: {
 
 function buildActiveAliasProof(
   activeAliases: DbActiveAliasSnapshotRow[],
+  manifest: DbApprovedActiveAliasManifest,
 ): DbActiveAliasProofReport {
   const invalidReasons: string[] = [];
+  invalidReasons.push(...collectApprovedActiveAliasManifestInvalidReasons(manifest));
+  const expectedGroups = manifest.approvedGroups.map(normalizeApprovedActiveAliasGroup);
+  const expectedSourceBackedAliasRows = expectedGroups.reduce(
+    (total, group) => total + group.expectedSourceBackedAliasRows,
+    0,
+  );
   const canonicalKeys = uniqueStrings(activeAliases.map((alias) => alias.canonicalKey));
-  const aliasNames = uniqueStrings(activeAliases.map((alias) => alias.aliasName));
   const normalizedAliases = uniqueStrings(
     activeAliases.map((alias) => alias.normalizedAlias),
   );
@@ -676,13 +699,12 @@ function buildActiveAliasProof(
   );
   const selectedChains = uniqueStrings(activeAliases.map((alias) => alias.chainCode));
   const expected = {
-    aliasName: APPROVED_ACTIVE_ALIAS_NAME,
-    activationPolicy: APPROVED_ACTIVE_ALIAS_POLICY,
-    activationScope: APPROVED_ACTIVE_ALIAS_SCOPE,
-    canonicalKey: APPROVED_ACTIVE_ALIAS_CANONICAL_KEY,
-    normalizedAlias: APPROVED_ACTIVE_ALIAS_NORMALIZED_ALIAS,
-    receiptCode: APPROVED_ACTIVE_ALIAS_RECEIPT_CODE,
-    sourceBackedAliasRows: APPROVED_ACTIVE_ALIAS_SOURCE_ROWS,
+    activationPolicy: manifest.activationPolicy,
+    activationScope: manifest.activationScope,
+    approvedGroupCount: expectedGroups.length,
+    manifestStatus: manifest.status,
+    sourceBackedAliasRows: expectedSourceBackedAliasRows,
+    groups: expectedGroups,
   };
 
   if (activeAliases.length === 0) {
@@ -699,55 +721,41 @@ function buildActiveAliasProof(
       approvedCanonicalKeys: [],
       approvedNormalizedAliases: [],
       approvedSourceItemCodes: [],
-      invalidReasons: [],
-      blockers: ["active_alias_matching_unavailable_no_approved_active_aliases"],
+      invalidReasons,
+      blockers: [
+        expectedGroups.length > 0
+          ? "approved_active_aliases_missing_from_db"
+          : "active_alias_matching_unavailable_no_approved_active_aliases",
+      ],
     };
   }
 
-  if (activeAliases.length !== APPROVED_ACTIVE_ALIAS_SOURCE_ROWS) {
+  if (activeAliases.length !== expectedSourceBackedAliasRows) {
     invalidReasons.push(
-      `active_alias_row_count:expected_${APPROVED_ACTIVE_ALIAS_SOURCE_ROWS}:actual_${activeAliases.length}`,
-    );
-  }
-
-  if (canonicalKeys.length !== 1 || canonicalKeys[0] !== APPROVED_ACTIVE_ALIAS_CANONICAL_KEY) {
-    invalidReasons.push(
-      `active_alias_canonical_keys:${canonicalKeys.join(",") || "missing"}`,
-    );
-  }
-
-  if (aliasNames.length !== 1 || aliasNames[0] !== APPROVED_ACTIVE_ALIAS_NAME) {
-    invalidReasons.push(
-      `active_alias_names:${aliasNames.join(",") || "missing"}`,
-    );
-  }
-
-  if (
-    normalizedAliases.length !== 1 ||
-    normalizedAliases[0] !== APPROVED_ACTIVE_ALIAS_NORMALIZED_ALIAS
-  ) {
-    invalidReasons.push(
-      `active_alias_normalized_aliases:${normalizedAliases.join(",") || "missing"}`,
-    );
-  }
-
-  if (sourceItemCodes.length !== 1 || sourceItemCodes[0] !== APPROVED_ACTIVE_ALIAS_RECEIPT_CODE) {
-    invalidReasons.push(
-      `active_alias_source_item_codes:${sourceItemCodes.join(",") || "missing"}`,
-    );
-  }
-
-  const expectedChainCodes = [...MVP_CHAIN_CODES].sort();
-  if (selectedChains.sort().join(",") !== expectedChainCodes.join(",")) {
-    invalidReasons.push(
-      `active_alias_selected_chains:expected_${expectedChainCodes.join(",")}:actual_${selectedChains.join(",") || "missing"}`,
+      `active_alias_row_count:expected_${expectedSourceBackedAliasRows}:actual_${activeAliases.length}`,
     );
   }
 
   const canonicalKeysByAlias = new Map<string, Set<string>>();
   const sourceProducts = new Set<string>();
+  const activeAliasesByGroup = new Map<string, DbActiveAliasSnapshotRow[]>();
+  const expectedGroupsByKey = new Map(
+    expectedGroups.map((group) => [approvedActiveAliasGroupKey(group), group]),
+  );
 
   for (const alias of activeAliases) {
+    const groupKey = approvedActiveAliasRowKey(alias);
+    const group = expectedGroupsByKey.get(groupKey);
+    if (!group) {
+      invalidReasons.push(
+        `unapproved_active_alias:${alias.canonicalKey ?? "missing"}:${alias.sourceItemCode}:${alias.normalizedAlias}`,
+      );
+    } else {
+      const groupAliases = activeAliasesByGroup.get(group.groupId) ?? [];
+      groupAliases.push(alias);
+      activeAliasesByGroup.set(group.groupId, groupAliases);
+    }
+
     const aliasCanonicalKeys =
       canonicalKeysByAlias.get(alias.normalizedAlias) ?? new Set<string>();
     if (alias.canonicalKey) {
@@ -774,22 +782,25 @@ function buildActiveAliasProof(
     if (alias.confidence === null || alias.confidence <= 0 || alias.confidence > 1) {
       invalidReasons.push(`active_alias_confidence:${alias.aliasId}:${alias.confidence ?? "missing"}`);
     }
-    if (alias.reasons.activationPolicy !== APPROVED_ACTIVE_ALIAS_POLICY) {
+    if (alias.reasons.activationPolicy !== manifest.activationPolicy) {
       invalidReasons.push(
         `active_alias_policy:${alias.aliasId}:${alias.reasons.activationPolicy ?? "missing"}`,
       );
     }
-    if (alias.reasons.activationScope !== APPROVED_ACTIVE_ALIAS_SCOPE) {
+    if (alias.reasons.activationScope !== manifest.activationScope) {
       invalidReasons.push(
         `active_alias_scope:${alias.aliasId}:${alias.reasons.activationScope ?? "missing"}`,
       );
     }
-    if (alias.reasons.canonicalKey !== APPROVED_ACTIVE_ALIAS_CANONICAL_KEY) {
+    if (group && alias.aliasName !== group.aliasName) {
+      invalidReasons.push(`active_alias_name:${alias.aliasId}:${alias.aliasName}`);
+    }
+    if (group && alias.reasons.canonicalKey !== group.canonicalKey) {
       invalidReasons.push(
         `active_alias_reason_canonical:${alias.aliasId}:${alias.reasons.canonicalKey ?? "missing"}`,
       );
     }
-    if (alias.reasons.receiptCode !== APPROVED_ACTIVE_ALIAS_RECEIPT_CODE) {
+    if (group && alias.reasons.receiptCode !== group.receiptCode) {
       invalidReasons.push(
         `active_alias_reason_receipt_code:${alias.aliasId}:${alias.reasons.receiptCode ?? "missing"}`,
       );
@@ -797,8 +808,36 @@ function buildActiveAliasProof(
     if (alias.reasons.sourceEvidenceRefs.length === 0) {
       invalidReasons.push(`active_alias_source_evidence_missing:${alias.aliasId}`);
     }
+    if (
+      group &&
+      !alias.reasons.sourceEvidenceRefs.every((ref) => group.sourceEvidenceRefs.includes(ref))
+    ) {
+      invalidReasons.push(`active_alias_source_evidence_unapproved:${alias.aliasId}`);
+    }
     if (alias.reasons.candidateIds.length === 0) {
       invalidReasons.push(`active_alias_candidate_ids_missing:${alias.aliasId}`);
+    }
+    if (group && !alias.reasons.candidateIds.every((id) => group.candidateIds.includes(id))) {
+      invalidReasons.push(`active_alias_candidate_ids_unapproved:${alias.aliasId}`);
+    }
+  }
+
+  for (const group of expectedGroups) {
+    const groupAliases = activeAliasesByGroup.get(group.groupId) ?? [];
+    if (groupAliases.length === 0) {
+      invalidReasons.push(`approved_active_alias_group_missing:${group.groupId}`);
+      continue;
+    }
+    if (groupAliases.length !== group.expectedSourceBackedAliasRows) {
+      invalidReasons.push(
+        `approved_active_alias_group_row_count:${group.groupId}:expected_${group.expectedSourceBackedAliasRows}:actual_${groupAliases.length}`,
+      );
+    }
+    const groupSelectedChains = uniqueStrings(groupAliases.map((alias) => alias.chainCode)).sort();
+    if (groupSelectedChains.join(",") !== group.selectedChainCodes.join(",")) {
+      invalidReasons.push(
+        `approved_active_alias_group_chains:${group.groupId}:expected_${group.selectedChainCodes.join(",")}:actual_${groupSelectedChains.join(",") || "missing"}`,
+      );
     }
   }
 
@@ -832,6 +871,94 @@ function buildActiveAliasProof(
         ? ["active_alias_evaluator_read_only_no_broad_promotion"]
         : ["active_alias_proof_invalid"],
   };
+}
+
+function collectApprovedActiveAliasManifestInvalidReasons(
+  manifest: DbApprovedActiveAliasManifest,
+) {
+  const reasons: string[] = [];
+  if (manifest.artifactKind !== "approved_active_alias_manifest") {
+    reasons.push(`approved_active_alias_manifest_kind:${manifest.artifactKind}`);
+  }
+  if (manifest.artifactVersion !== "1.0") {
+    reasons.push(`approved_active_alias_manifest_version:${manifest.artifactVersion}`);
+  }
+  if (manifest.status !== "approved_for_evaluator") {
+    reasons.push(`approved_active_alias_manifest_status:${manifest.status}`);
+  }
+  if (!manifest.activationPolicy) {
+    reasons.push("approved_active_alias_manifest_policy_missing");
+  }
+  if (!manifest.activationScope) {
+    reasons.push("approved_active_alias_manifest_scope_missing");
+  }
+
+  const groupIds = new Set<string>();
+  const groupKeys = new Set<string>();
+  for (const group of manifest.approvedGroups) {
+    if (!group.groupId) {
+      reasons.push("approved_active_alias_group_id_missing");
+    } else if (groupIds.has(group.groupId)) {
+      reasons.push(`approved_active_alias_group_id_duplicate:${group.groupId}`);
+    }
+    groupIds.add(group.groupId);
+
+    const normalizedGroup = normalizeApprovedActiveAliasGroup(group);
+    const groupKey = approvedActiveAliasGroupKey(normalizedGroup);
+    if (groupKeys.has(groupKey)) {
+      reasons.push(`approved_active_alias_group_duplicate:${group.groupId}`);
+    }
+    groupKeys.add(groupKey);
+
+    if (!group.aliasName) reasons.push(`approved_active_alias_alias_name_missing:${group.groupId}`);
+    if (!group.normalizedAlias) {
+      reasons.push(`approved_active_alias_normalized_alias_missing:${group.groupId}`);
+    }
+    if (!group.canonicalKey) reasons.push(`approved_active_alias_canonical_missing:${group.groupId}`);
+    if (!/^\d{7,14}$/u.test(group.receiptCode)) {
+      reasons.push(`approved_active_alias_receipt_code:${group.groupId}:${group.receiptCode}`);
+    }
+    if (group.expectedSourceBackedAliasRows < 1) {
+      reasons.push(`approved_active_alias_expected_rows:${group.groupId}`);
+    }
+    if (normalizedGroup.selectedChainCodes.length === 0) {
+      reasons.push(`approved_active_alias_chains_missing:${group.groupId}`);
+    }
+    if (!normalizedGroup.selectedChainCodes.every((code) => MVP_CHAIN_CODES.includes(code as typeof MVP_CHAIN_CODES[number]))) {
+      reasons.push(`approved_active_alias_chains_invalid:${group.groupId}`);
+    }
+    if (normalizedGroup.candidateIds.length === 0) {
+      reasons.push(`approved_active_alias_candidates_missing:${group.groupId}`);
+    }
+    if (normalizedGroup.sourceEvidenceRefs.length === 0) {
+      reasons.push(`approved_active_alias_source_evidence_missing:${group.groupId}`);
+    }
+    if (normalizedGroup.reviewRefs.length === 0) {
+      reasons.push(`approved_active_alias_review_refs_missing:${group.groupId}`);
+    }
+  }
+
+  return uniqueStrings(reasons);
+}
+
+function normalizeApprovedActiveAliasGroup(
+  group: DbApprovedActiveAliasGroup,
+): DbApprovedActiveAliasGroup {
+  return {
+    ...group,
+    candidateIds: uniqueStrings(group.candidateIds).sort(),
+    reviewRefs: uniqueStrings(group.reviewRefs).sort(),
+    selectedChainCodes: uniqueStrings(group.selectedChainCodes).sort(),
+    sourceEvidenceRefs: uniqueStrings(group.sourceEvidenceRefs).sort(),
+  };
+}
+
+function approvedActiveAliasGroupKey(group: DbApprovedActiveAliasGroup) {
+  return `${group.canonicalKey}\u0000${group.receiptCode}\u0000${group.normalizedAlias}`;
+}
+
+function approvedActiveAliasRowKey(alias: DbActiveAliasSnapshotRow) {
+  return `${alias.canonicalKey ?? ""}\u0000${alias.sourceItemCode}\u0000${alias.normalizedAlias}`;
 }
 
 function emptyStorePriceProofCounts(): DbStorePriceProofReport["counts"] {

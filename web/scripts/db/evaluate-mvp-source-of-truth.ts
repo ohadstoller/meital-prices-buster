@@ -4,6 +4,8 @@ import path from "node:path";
 
 import {
   buildDbSourceOfTruthEvaluatorReport,
+  type DbApprovedActiveAliasGroup,
+  type DbApprovedActiveAliasManifest,
   type DbActiveAliasSnapshotRow,
   type DbInactiveAliasSnapshotRow,
   type DbSourceOfTruthCounts,
@@ -42,11 +44,17 @@ const DEFAULT_STORE_PRICE_APPROVAL_PATH = path.join(
   "..",
   "docs/data/mvp-store-price-import-approval.json",
 );
+const DEFAULT_APPROVED_ACTIVE_ALIAS_MANIFEST_PATH = path.join(
+  process.cwd(),
+  "..",
+  "docs/data/approved-active-alias-manifest.json",
+);
 
 const MVP_CHAIN_CODES = ["7290027600007", "7290058140886"];
 const SEED_ALIAS_POLICY = "inactive_candidate_only_until_evaluator_promotion";
 
 interface Options {
+  approvedActiveAliasManifestPath: string;
   fixturePath: string;
   format: "json";
   goldSetPath: string;
@@ -73,6 +81,7 @@ interface PgClient {
 
 function parseArgs(argv: string[]): Options {
   const options: Options = {
+    approvedActiveAliasManifestPath: DEFAULT_APPROVED_ACTIVE_ALIAS_MANIFEST_PATH,
     fixturePath: DEFAULT_FIXTURE_PATH,
     format: "json",
     goldSetPath: DEFAULT_GOLD_SET_PATH,
@@ -130,6 +139,12 @@ function parseArgs(argv: string[]): Options {
 
     if (arg === "--store-price-approval") {
       options.storePriceApprovalPath = requireNextArg(argv, index, arg);
+      index += 1;
+      continue;
+    }
+
+    if (arg === "--approved-active-alias-manifest") {
+      options.approvedActiveAliasManifestPath = requireNextArg(argv, index, arg);
       index += 1;
       continue;
     }
@@ -281,6 +296,98 @@ function loadStorePriceScope(storePriceApprovalPath: string): DbStorePriceScope 
     targetStorePriceRows: scope.target_store_price_rows,
     excludedSourceRows: scope.excluded_source_product_rows,
   };
+}
+
+function loadApprovedActiveAliasManifest(
+  manifestPath: string,
+): DbApprovedActiveAliasManifest {
+  const manifest = JSON.parse(readFileSync(manifestPath, "utf8")) as {
+    activation_policy?: unknown;
+    activation_scope?: unknown;
+    approved_groups?: unknown;
+    artifact_kind?: unknown;
+    artifact_version?: unknown;
+    status?: unknown;
+  };
+
+  if (manifest.artifact_kind !== "approved_active_alias_manifest") {
+    throw new Error(
+      "Unsupported approved active-alias manifest: expected approved_active_alias_manifest.",
+    );
+  }
+  if (manifest.artifact_version !== "1.0") {
+    throw new Error("Unsupported approved active-alias manifest version.");
+  }
+  if (manifest.status !== "approved_for_evaluator") {
+    throw new Error("Approved active-alias manifest is not approved_for_evaluator.");
+  }
+  if (
+    typeof manifest.activation_policy !== "string" ||
+    typeof manifest.activation_scope !== "string" ||
+    !Array.isArray(manifest.approved_groups)
+  ) {
+    throw new Error("Malformed approved active-alias manifest.");
+  }
+
+  return {
+    activationPolicy: manifest.activation_policy,
+    activationScope: manifest.activation_scope,
+    approvedGroups: manifest.approved_groups.map(normalizeApprovedActiveAliasGroup),
+    artifactKind: "approved_active_alias_manifest",
+    artifactVersion: "1.0",
+    status: "approved_for_evaluator",
+  };
+}
+
+function normalizeApprovedActiveAliasGroup(value: unknown): DbApprovedActiveAliasGroup {
+  if (!isJsonRecord(value)) {
+    throw new Error("Malformed approved active-alias manifest group.");
+  }
+
+  return {
+    aliasName: requiredString(value.alias_name, "approved_groups.alias_name"),
+    canonicalKey: requiredString(value.canonical_key, "approved_groups.canonical_key"),
+    candidateIds: requiredStringArray(value.candidate_ids, "approved_groups.candidate_ids"),
+    expectedSourceBackedAliasRows: requiredNumber(
+      value.expected_source_backed_alias_rows,
+      "approved_groups.expected_source_backed_alias_rows",
+    ),
+    groupId: requiredString(value.group_id, "approved_groups.group_id"),
+    normalizedAlias: requiredString(
+      value.normalized_alias,
+      "approved_groups.normalized_alias",
+    ),
+    receiptCode: requiredString(value.receipt_code, "approved_groups.receipt_code"),
+    reviewRefs: requiredStringArray(value.review_refs, "approved_groups.review_refs"),
+    selectedChainCodes: requiredStringArray(
+      value.selected_chain_codes,
+      "approved_groups.selected_chain_codes",
+    ),
+    sourceEvidenceRefs: requiredStringArray(
+      value.source_evidence_refs,
+      "approved_groups.source_evidence_refs",
+    ),
+  };
+}
+
+function requiredString(value: unknown, fieldName: string) {
+  if (typeof value === "string" && value.length > 0) return value;
+  throw new Error(`Malformed approved active-alias manifest: ${fieldName}.`);
+}
+
+function requiredNumber(value: unknown, fieldName: string) {
+  if (typeof value === "number" && Number.isFinite(value)) return value;
+  throw new Error(`Malformed approved active-alias manifest: ${fieldName}.`);
+}
+
+function requiredStringArray(value: unknown, fieldName: string) {
+  if (
+    Array.isArray(value) &&
+    value.every((item): item is string => typeof item === "string" && item.length > 0)
+  ) {
+    return [...value].sort();
+  }
+  throw new Error(`Malformed approved active-alias manifest: ${fieldName}.`);
 }
 
 function stringArray(values: unknown[], fieldName: string) {
@@ -705,6 +812,10 @@ function arrayValue<T>(value: T[] | null | undefined) {
   return Array.isArray(value) ? value : [];
 }
 
+function isJsonRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === "object" && value !== null && !Array.isArray(value);
+}
+
 function jsonStringArray(value: unknown): string[] {
   if (!Array.isArray(value)) return [];
 
@@ -826,10 +937,14 @@ async function main() {
     fixturePath: options.fixturePath,
     mappingContractPath: options.mappingContractPath,
   });
+  const approvedActiveAliasManifest = loadApprovedActiveAliasManifest(
+    options.approvedActiveAliasManifestPath,
+  );
   const seedImportId = loadSeedImportId(options.seedApprovalPath);
   const storePriceScope = loadStorePriceScope(options.storePriceApprovalPath);
   const snapshot = await loadSnapshot(options, seedImportId, storePriceScope);
   const report = buildDbSourceOfTruthEvaluatorReport({
+    approvedActiveAliasManifest,
     fixture: sourceArtifacts.fixture,
     goldSet,
     snapshot,
