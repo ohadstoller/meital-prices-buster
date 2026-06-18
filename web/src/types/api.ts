@@ -49,8 +49,8 @@ export interface MatchedProduct {
   cheapestChain: string;
   cheapestStore: string;
   cheapestCity: string;
-  /** "barcode" = exact EAN/source code, "source_code" = seed source-code proof, "fuzzy" = name threshold match. */
-  matchType: "barcode" | "source_code" | "fuzzy";
+  /** "barcode" = exact EAN/source code, "source_code" = seed source-code proof, "active_alias" = approved exact alias, "fuzzy" = name threshold match. */
+  matchType: "barcode" | "source_code" | "active_alias" | "fuzzy";
   /** True if an editorial insight matched this product. */
   hasInsight: boolean;
   insight?: {

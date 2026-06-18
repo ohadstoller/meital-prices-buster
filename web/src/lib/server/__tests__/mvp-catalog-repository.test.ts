@@ -60,10 +60,31 @@ describe("calculateScanSessionTotals", () => {
       path.join(process.cwd(), "src/lib/server/mvp-catalog-repository.ts"),
       "utf8",
     );
+    const manualSeedLoader = source.slice(
+      source.indexOf("export async function loadManualSeedDemoCatalog"),
+      source.indexOf("export async function loadActiveAliasCatalog"),
+    );
 
-    expect(source).toContain("pa.active = false");
     expect(source).toContain("inactive_candidate_only_until_evaluator_promotion");
-    expect(source).toContain("LEFT JOIN LATERAL");
-    expect(source).not.toContain("pa.active = true");
+    expect(manualSeedLoader).toContain("pa.active = false");
+    expect(manualSeedLoader).toContain("LEFT JOIN LATERAL");
+    expect(manualSeedLoader).not.toContain("pa.active = true");
+  });
+
+  it("loads runtime active aliases only from source-backed approved rows", () => {
+    const source = readFileSync(
+      path.join(process.cwd(), "src/lib/server/mvp-catalog-repository.ts"),
+      "utf8",
+    );
+    const activeAliasLoader = source.slice(
+      source.indexOf("export async function loadActiveAliasCatalog"),
+      source.indexOf("export async function saveScanSession"),
+    );
+
+    expect(activeAliasLoader).toContain("pa.active = true");
+    expect(activeAliasLoader).toContain("pa.source_product_id IS NOT NULL");
+    expect(activeAliasLoader).toContain("JOIN source_products sp");
+    expect(activeAliasLoader).toContain("LEFT JOIN LATERAL");
+    expect(activeAliasLoader).not.toContain("INSERT INTO product_aliases");
   });
 });

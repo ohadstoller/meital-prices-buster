@@ -27,8 +27,8 @@ Expand match coverage safely by using official Shufersal/Rami Levy catalog and p
    - Promote aliases only if candidates are source-backed, unique enough for runtime, and evaluator-approved.
 
 5. **Runtime active-alias exact-name matching**
-   - Implement only after promotion succeeds.
-   - Runtime order: exact code, active barcode alias, active exact normalized alias, unmatched on ambiguity.
+   - Runtime support can exist before activation, but it must remain dormant until active aliases exist.
+   - Runtime order: exact code, active exact normalized alias, unmatched on ambiguity.
    - Fuzzy remains disabled for a later strict gate.
 
 ## Acceptance
@@ -48,7 +48,8 @@ Expand match coverage safely by using official Shufersal/Rami Levy catalog and p
 
 - Task 2 is implemented in [`official-catalog-staging-implementation-2026-06-18.md`](./official-catalog-staging-implementation-2026-06-18.md).
 - Tasks 3 and 4 are implemented in [`source-backed-alias-promotion-gate-2026-06-18.md`](./source-backed-alias-promotion-gate-2026-06-18.md).
+- Task 5 runtime support is implemented in [`runtime-active-alias-exact-matching-2026-06-18.md`](./runtime-active-alias-exact-matching-2026-06-18.md), but it remains dormant because the current evidence path has 0 unambiguous active aliases.
 
 ## Next Execution Slice
 
-Feed row-bearing official `PriceFull` staging data into the candidate generator, review any source-backed candidates, then implement Task 5 only if the promotion gate approves a separate activation slice. Runtime active-alias matching, fuzzy matching, and live-proof promotion remain blocked until then.
+Feed row-bearing official `PriceFull` staging data into the candidate generator, review any source-backed candidates, rerun the promotion gate, and activate only aliases that pass the zero-false-positive evaluator. Runtime active-alias support is present but unavailable until active aliases exist; fuzzy matching and broad live-proof promotion remain blocked.

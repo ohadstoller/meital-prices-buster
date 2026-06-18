@@ -1,28 +1,37 @@
 {
   "artifact": "runtime_active_alias_matching_decision",
   "generated_at": "2026-06-18",
-  "status": "blocked_waiting_for_alias_promotion_evaluator",
+  "status": "runtime_support_implemented_dormant_waiting_for_active_aliases",
   "input_refs": {
     "alias_source_review_decision": "docs/data/alias-source-review-decision-2026-06-18.json",
     "alias_evaluator_prep": "docs/data/alias-evaluator-prep-2026-06-17.json"
   },
   "decision": {
-    "implement_active_alias_runtime_matching_now": false,
+    "implement_active_alias_runtime_matching_now": true,
     "activate_existing_aliases": false,
     "enable_fuzzy_runtime_matching": false,
     "keep_exact_code_runtime_matching_enabled": true,
     "keep_fail_closed_ambiguity_behavior": true
   },
-  "required_before_implementation": [
+  "implemented_runtime_support": [
+    "Read source-backed product_aliases rows where active=true and source_product_id IS NOT NULL.",
+    "Run exact source/global code matching before active-alias exact-name fallback.",
+    "Normalize receipt-line names before active alias lookup.",
+    "Return unmatched when a normalized active alias maps to multiple canonical products.",
+    "Keep fuzzy matching disabled."
+  ],
+  "required_before_activation_or_broader_proof": [
     "At least one source-backed alias promotion candidate with reviewed normalized alias text.",
     "Uniqueness proof for active normalized aliases and source-product references.",
     "Evaluator rerun proving zero false positives on positive, near-miss negative, barcode, and ambiguous cases.",
     "Migration/import step that marks only approved aliases active.",
-    "Runtime tests proving duplicate active aliases and ambiguous fuzzy candidates return unmatched."
+    "Local and live E2E reruns proving active aliases improve matches without false positives."
   ],
   "current_runtime_state": {
     "source_code_exact_matching_enabled": true,
     "active_alias_matching_enabled": false,
-    "fuzzy_matching_enabled": false
+    "fuzzy_matching_enabled": false,
+    "active_alias_blocker": "active_alias_matching_unavailable_no_unambiguous_active_aliases",
+    "evidence": "docs/data/runtime-active-alias-exact-matching-2026-06-18.md"
   }
 }

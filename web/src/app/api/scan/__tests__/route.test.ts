@@ -1,7 +1,11 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { POST } from "../route";
-import type { RuntimeCatalogRow } from "@/lib/backend/runtime-matcher";
+import type {
+  RuntimeActiveAliasRow,
+  RuntimeCatalogRow,
+} from "@/lib/backend/runtime-matcher";
 import {
+  loadActiveAliasCatalog,
   loadManualSeedDemoCatalog,
   saveScanSession,
 } from "@/lib/server/mvp-catalog-repository";
@@ -13,6 +17,7 @@ import {
 import type { ScanResponse } from "@/types/api";
 
 vi.mock("@/lib/server/mvp-catalog-repository", () => ({
+  loadActiveAliasCatalog: vi.fn(),
   loadManualSeedDemoCatalog: vi.fn(),
   saveScanSession: vi.fn(),
 }));
@@ -48,6 +53,7 @@ const catalogRows: RuntimeCatalogRow[] = [
 
 describe("POST /api/scan OCR intake", () => {
   beforeEach(() => {
+    vi.mocked(loadActiveAliasCatalog).mockResolvedValue([]);
     vi.mocked(loadManualSeedDemoCatalog).mockResolvedValue(catalogRows);
     vi.mocked(saveScanSession).mockResolvedValue("scan_session_1");
     vi.mocked(extractTextWithGoogleVision).mockReset();
@@ -130,7 +136,7 @@ describe("POST /api/scan OCR intake", () => {
       expect.arrayContaining([
         "ocr_output_exact_code_price_lines_only",
         "broad_ocr_live_proof_blocked_until_source_alias_expansion",
-        "active_alias_matching_blocked",
+        "active_alias_matching_unavailable_no_unambiguous_active_aliases",
         "fuzzy_matching_blocked_until_false_positive_evaluator",
         "live_price_comparison_first_subset_only_no_live_proof",
       ]),
@@ -213,7 +219,7 @@ describe("POST /api/scan OCR intake", () => {
       expect.arrayContaining([
         "ocr_output_exact_code_price_lines_only",
         "broad_ocr_live_proof_blocked_until_source_alias_expansion",
-        "active_alias_matching_blocked",
+        "active_alias_matching_unavailable_no_unambiguous_active_aliases",
         "fuzzy_matching_blocked_until_false_positive_evaluator",
         "live_price_comparison_first_subset_only_no_live_proof",
       ]),
@@ -227,6 +233,73 @@ describe("POST /api/scan OCR intake", () => {
       ocrProviderConfigured: true,
       ocrProviderExecutionAllowed: true,
       storePricesAvailable: true,
+      livePriceComparisonReady: true,
+    });
+  });
+
+  it("matches OCR text through approved active aliases without enabling fuzzy matching", async () => {
+    const activeAliasRows: RuntimeActiveAliasRow[] = [
+      {
+        ...catalogRows[0],
+        aliasId: "alias_toothpaste",
+        aliasName: "קולגייט טוטאל לבן",
+        normalizedAlias: "קולגייט טוטאל לבן",
+        aliasType: "receipt_name",
+        aliasCreationMethod: "manual_review",
+        aliasConfidence: 1,
+        sourceProductId: "sp_colgate_rami",
+        sourceItemCode: "7290119373048",
+        sourceItemName: "משחת שיניים קולגייט טוטאל",
+        normalizedSourceName: "משחת שיניים קולגייט טוטאל",
+        barcodeKind: "global_ean13",
+        canonicalProductId: "cp_colgate_total",
+        canonicalName: "משחת שיניים קולגייט טוטאל",
+        normalizedCanonicalName: "משחת שיניים קולגייט טוטאל",
+        chainName: "rami_levy",
+        chainHebrewName: "רמי לוי",
+        storeName: "רמי לוי רמת החייל",
+        price: 9.7,
+      },
+    ];
+
+    vi.mocked(isGoogleVisionConfigured).mockReturnValue(true);
+    vi.mocked(isGoogleVisionOcrExecutionAllowed).mockReturnValue(true);
+    vi.mocked(loadManualSeedDemoCatalog).mockResolvedValue([]);
+    vi.mocked(loadActiveAliasCatalog).mockResolvedValue(activeAliasRows);
+    vi.mocked(extractTextWithGoogleVision).mockResolvedValue({
+      provider: "google_vision",
+      text: "קולגייט טוטאל לבן 9999999999999 10.70\nלתשלום: 10.70",
+    });
+
+    const response = await POST(buildImageRequest());
+    const body = (await response.json()) as ScanResponse;
+
+    expect(response.status).toBe(200);
+    expect(body.products).toHaveLength(1);
+    expect(body.products[0]).toMatchObject({
+      name: "משחת שיניים קולגייט טוטאל",
+      barcode: null,
+      matchType: "active_alias",
+      pricePaid: 10.7,
+      priceFair: 9.7,
+      diff: 1,
+      cheapestChain: "רמי לוי",
+      cheapestStore: "רמי לוי רמת החייל",
+    });
+    expect(body.intake?.blockers).toEqual(
+      expect.arrayContaining([
+        "ocr_output_exact_code_price_lines_only",
+        "broad_ocr_live_proof_blocked_until_source_alias_expansion",
+        "fuzzy_matching_blocked_until_false_positive_evaluator",
+        "live_price_comparison_first_subset_only_no_live_proof",
+      ]),
+    );
+    expect(body.intake?.blockers).not.toContain(
+      "active_alias_matching_unavailable_no_unambiguous_active_aliases",
+    );
+    expect(body.capabilityFlags).toMatchObject({
+      activeAliasMatchingEnabled: true,
+      fuzzyMatchingEnabled: false,
       livePriceComparisonReady: true,
     });
   });

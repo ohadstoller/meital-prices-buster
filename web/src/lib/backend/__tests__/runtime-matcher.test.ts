@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   buildManualSeedDemoReceiptLines,
   buildRuntimeScanResponse,
+  type RuntimeActiveAliasRow,
   type RuntimeCatalogRow,
 } from "../runtime-matcher";
 
@@ -23,6 +24,20 @@ const baseRow: RuntimeCatalogRow = {
   price: null,
   unitPrice: null,
   priceUpdateDate: null,
+};
+
+const activeAliasRow: RuntimeActiveAliasRow = {
+  ...baseRow,
+  aliasId: "alias_1",
+  aliasName: "חלב תנובה שלוש אחוז",
+  normalizedAlias: "חלב תנובה שלוש אחוז",
+  aliasType: "receipt_name",
+  aliasCreationMethod: "manual_review",
+  aliasConfidence: 1,
+  price: 5.9,
+  storeName: "רמי לוי",
+  chainName: "rami_levy",
+  chainHebrewName: "רמי לוי",
 };
 
 describe("buildRuntimeScanResponse", () => {
@@ -84,6 +99,94 @@ describe("buildRuntimeScanResponse", () => {
       livePriceComparisonReady: false,
     });
     expect(report.blockerCodes).toContain("store_prices_missing_price_comparison_blocked");
+  });
+
+  it("matches an approved active alias by exact normalized receipt-line name", () => {
+    const report = buildRuntimeScanResponse({
+      receiptLines: [
+        {
+          id: "line_alias",
+          rawName: "חלב תנובה שלוש אחוז",
+          itemCode: "9999999999999",
+          lineTotal: 7.5,
+        },
+      ],
+      catalogRows: [],
+      activeAliasRows: [activeAliasRow],
+      enableLivePriceComparison: true,
+      receiptStore: { name: "demo", chain: "manual", city: "Ramat Gan" },
+      snapshotDate: "2026-06-10",
+    });
+
+    expect(report.scanResponse.products).toHaveLength(1);
+    expect(report.scanResponse.products[0]).toMatchObject({
+      name: "חלב תנובה 3% 1 ליטר",
+      barcode: null,
+      pricePaid: 7.5,
+      priceFair: 5.9,
+      diff: 1.6,
+      matchType: "active_alias",
+      cheapestChain: "רמי לוי",
+      cheapestStore: "רמי לוי",
+    });
+    expect(report.unmatchedLines).toEqual([]);
+    expect(report.capabilityFlags).toMatchObject({
+      dbSeedRead: true,
+      sourceCodeExactMatchingEnabled: false,
+      activeAliasMatchingEnabled: true,
+      fuzzyMatchingEnabled: false,
+      storePricesAvailable: true,
+      livePriceComparisonReady: true,
+    });
+    expect(report.blockerCodes).not.toContain(
+      "active_alias_matching_unavailable_no_unambiguous_active_aliases",
+    );
+    expect(report.blockerCodes).toContain(
+      "fuzzy_matching_blocked_until_false_positive_evaluator",
+    );
+  });
+
+  it("fails closed when an active alias resolves to multiple canonical products", () => {
+    const report = buildRuntimeScanResponse({
+      receiptLines: [
+        {
+          id: "line_alias",
+          rawName: "חלב תנובה שלוש אחוז",
+          itemCode: null,
+          lineTotal: 7.5,
+        },
+      ],
+      catalogRows: [],
+      activeAliasRows: [
+        activeAliasRow,
+        {
+          ...activeAliasRow,
+          aliasId: "alias_2",
+          sourceProductId: "sp_2",
+          canonicalProductId: "cp_2",
+          canonicalName: "מוצר אחר",
+          normalizedCanonicalName: "מוצר אחר",
+        },
+      ],
+      enableLivePriceComparison: true,
+      receiptStore: { name: "demo", chain: "manual", city: "Ramat Gan" },
+      snapshotDate: "2026-06-10",
+    });
+
+    expect(report.scanResponse.products).toEqual([]);
+    expect(report.unmatchedLines).toEqual([
+      {
+        lineId: "line_alias",
+        rawName: "חלב תנובה שלוש אחוז",
+        itemCode: null,
+        lineTotal: 7.5,
+        reason: "ambiguous_active_alias",
+      },
+    ]);
+    expect(report.capabilityFlags.activeAliasMatchingEnabled).toBe(false);
+    expect(report.blockerCodes).toContain(
+      "active_alias_matching_unavailable_no_unambiguous_active_aliases",
+    );
   });
 
   it("accepts the same exact source code across stores when it resolves to one canonical product", () => {
@@ -514,7 +617,7 @@ describe("buildRuntimeScanResponse", () => {
     expect(report.blockerCodes).not.toContain("ocr_provider_blocked_until_benchmark");
     expect(report.blockerCodes).toEqual(
       expect.arrayContaining([
-        "active_alias_matching_blocked",
+        "active_alias_matching_unavailable_no_unambiguous_active_aliases",
         "fuzzy_matching_blocked_until_false_positive_evaluator",
         "live_price_comparison_first_subset_only_no_live_proof",
       ]),

@@ -3,6 +3,7 @@ import {
   buildRuntimeScanResponse,
 } from "@/lib/backend/runtime-matcher";
 import {
+  loadActiveAliasCatalog,
   loadManualSeedDemoCatalog,
   saveScanSession,
 } from "@/lib/server/mvp-catalog-repository";
@@ -29,18 +30,24 @@ export const runtime = "nodejs";
  * POST /api/scan
  *
  * MVP proof route: reads the verified 2-chain seed from Postgres, runs exact
- * source-code matching, stores a scan session, and keeps broad OCR/fuzzy/alias
- * readiness explicitly blocked until their gates move.
+ * source-code matching plus approved active-alias exact-name matching, stores a
+ * scan session, and keeps broad OCR/fuzzy readiness explicitly blocked until
+ * their gates move.
  */
 export async function POST(request: Request) {
   try {
     const parsedRequest = await parseScanRequest(request);
     const intake = await resolveReceiptIntake(parsedRequest);
-    const catalogRows = await loadManualSeedDemoCatalog();
-    const snapshotDate = latestSnapshotDate(catalogRows) ?? currentDate();
+    const [catalogRows, activeAliasRows] = await Promise.all([
+      loadManualSeedDemoCatalog(),
+      loadActiveAliasCatalog(),
+    ]);
+    const snapshotDate =
+      latestSnapshotDate([...catalogRows, ...activeAliasRows]) ?? currentDate();
     const result = buildRuntimeScanResponse({
       receiptLines: intake.receiptLines,
       catalogRows,
+      activeAliasRows,
       enableLivePriceComparison: true,
       ocrExactCodeRuntimeFeedAccepted: intake.ocrExactCodeRuntimeFeedAccepted,
       receiptStore: parsedRequest.receiptStore,

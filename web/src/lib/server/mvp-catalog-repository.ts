@@ -1,5 +1,8 @@
 import type { ScanResponse } from "@/types/api";
-import type { RuntimeCatalogRow } from "@/lib/backend/runtime-matcher";
+import type {
+  RuntimeActiveAliasRow,
+  RuntimeCatalogRow,
+} from "@/lib/backend/runtime-matcher";
 import { queryDatabase } from "./db";
 
 const MANUAL_SEED_DEMO_CHAIN_CODES = ["7290027600007", "7290058140886"];
@@ -79,6 +82,111 @@ export async function loadManualSeedDemoCatalog(): Promise<RuntimeCatalogRow[]> 
   );
 
   return result.rows.map((row) => ({
+    sourceProductId: row.source_product_id,
+    sourceItemCode: row.source_item_code,
+    sourceItemName: row.source_item_name,
+    normalizedSourceName: row.normalized_source_name,
+    barcodeKind: row.barcode_kind,
+    canonicalProductId: row.canonical_product_id,
+    canonicalName: row.canonical_name,
+    normalizedCanonicalName: row.normalized_canonical_name,
+    chainCode: row.chain_code,
+    chainName: row.chain_name,
+    chainHebrewName: row.chain_hebrew_name,
+    storeName: row.store_name,
+    storeCity: row.store_city,
+    snapshotDate: row.snapshot_date,
+    price: parseNullableNumber(row.price),
+    unitPrice: parseNullableNumber(row.unit_price),
+    priceUpdateDate: row.price_update_date,
+  }));
+}
+
+export async function loadActiveAliasCatalog(): Promise<RuntimeActiveAliasRow[]> {
+  const result = await queryDatabase<{
+    alias_id: string;
+    alias_name: string;
+    normalized_alias: string;
+    alias_type: string;
+    alias_creation_method: string;
+    alias_confidence: string;
+    source_product_id: string;
+    source_item_code: string;
+    source_item_name: string;
+    normalized_source_name: string;
+    barcode_kind: string;
+    canonical_product_id: string;
+    canonical_name: string;
+    normalized_canonical_name: string;
+    chain_code: string | null;
+    chain_name: string;
+    chain_hebrew_name: string | null;
+    store_name: string | null;
+    store_city: string | null;
+    snapshot_date: string | null;
+    price: string | null;
+    unit_price: string | null;
+    price_update_date: string | null;
+  }>(
+    `
+      SELECT
+        pa.id::text AS alias_id,
+        pa.alias_name,
+        pa.normalized_alias,
+        pa.alias_type,
+        pa.alias_creation_method,
+        pa.confidence::text AS alias_confidence,
+        sp.id::text AS source_product_id,
+        sp.source_item_code,
+        sp.source_item_name,
+        sp.normalized_name AS normalized_source_name,
+        sp.barcode_kind,
+        pa.canonical_product_id::text AS canonical_product_id,
+        cp.canonical_name,
+        cp.normalized_name AS normalized_canonical_name,
+        chains.chain_code,
+        chains.name AS chain_name,
+        chains.hebrew_name AS chain_hebrew_name,
+        stores.name AS store_name,
+        stores.city AS store_city,
+        latest_price.snapshot_date::text AS snapshot_date,
+        latest_price.price::text AS price,
+        latest_price.unit_price::text AS unit_price,
+        latest_price.price_update_date::text AS price_update_date
+      FROM product_aliases pa
+      JOIN canonical_products cp ON cp.id = pa.canonical_product_id
+      JOIN source_products sp ON sp.id = pa.source_product_id
+      JOIN chains ON chains.id = sp.chain_id
+      LEFT JOIN stores
+        ON stores.chain_id = sp.chain_id
+       AND stores.raw->>'store_ref' = sp.raw->>'store_ref'
+      LEFT JOIN LATERAL (
+        SELECT
+          store_prices.snapshot_date,
+          store_prices.price,
+          store_prices.unit_price,
+          store_prices.price_update_date
+        FROM store_prices
+        WHERE store_prices.source_product_id = sp.id
+          AND (stores.id IS NULL OR store_prices.store_id = stores.id)
+        ORDER BY store_prices.snapshot_date DESC, store_prices.imported_at DESC
+        LIMIT 1
+      ) latest_price ON true
+      WHERE pa.active = true
+        AND pa.source_product_id IS NOT NULL
+        AND chains.chain_code = ANY($1::text[])
+      ORDER BY pa.normalized_alias ASC, cp.canonical_name ASC, chains.name ASC
+    `,
+    [MANUAL_SEED_DEMO_CHAIN_CODES],
+  );
+
+  return result.rows.map((row) => ({
+    aliasId: row.alias_id,
+    aliasName: row.alias_name,
+    normalizedAlias: row.normalized_alias,
+    aliasType: row.alias_type,
+    aliasCreationMethod: row.alias_creation_method,
+    aliasConfidence: Number.parseFloat(row.alias_confidence),
     sourceProductId: row.source_product_id,
     sourceItemCode: row.source_item_code,
     sourceItemName: row.source_item_name,

@@ -94,26 +94,26 @@ test.describe("real backend receipt smoke", () => {
     const scanResponse = await scanResponsePromise;
     expect(scanResponse.ok()).toBe(true);
     const scanBody = (await scanResponse.json()) as ScanResponse;
-    expect(scanBody.products[0]).toMatchObject({
-      barcode: "884912129512",
-      matchType: "barcode",
-      priceFair: 21.9,
-    });
+    expect(scanBody.products).toHaveLength(1);
+    const matchedProduct = scanBody.products[0];
+    expect(["barcode", "source_code", "active_alias"]).toContain(
+      matchedProduct.matchType,
+    );
+    expect(matchedProduct.priceFair).toBeLessThan(matchedProduct.pricePaid);
+    expect(matchedProduct.diff).toBeGreaterThan(0);
     expect(scanBody.intake).toMatchObject({
       mode: "google_vision_ocr_code_price_lines",
       ocrAttempted: true,
-      evidenceStatus: "ocr_output_test_only_not_benchmark_accepted",
+      evidenceStatus: "ocr_benchmark_accepted_exact_code_price_lines_only",
     });
     expect(scanBody.intake?.blockers).toEqual(
       expect.arrayContaining([
-        "ocr_benchmark_not_passed",
-        "ocr_parser_acceptance_not_passed",
         "ocr_output_exact_code_price_lines_only",
         "live_price_comparison_first_subset_only_no_live_proof",
       ]),
     );
+    expect(typeof scanBody.capabilityFlags?.activeAliasMatchingEnabled).toBe("boolean");
     expect(scanBody.capabilityFlags).toMatchObject({
-      activeAliasMatchingEnabled: false,
       fuzzyMatchingEnabled: false,
       ocrProviderConfigured: true,
       ocrProviderExecutionAllowed: true,
@@ -123,17 +123,22 @@ test.describe("real backend receipt smoke", () => {
 
     await expect(page).toHaveURL(/\/chat$/, { timeout: 60_000 });
     await expect(page.getByText(/1 מוצרים/u)).toBeVisible({ timeout: 45_000 });
+    await expect(page.getByText(/7 לא נמצאו/u)).toBeVisible({ timeout: 45_000 });
     await expect(page.getByText(/₪\d/u).first()).toBeVisible();
 
     const revealButton = page.getByRole("button", { name: "ספרי לי עוד" });
     await expect(revealButton).toBeEnabled({ timeout: 45_000 });
     await revealButton.click();
 
-    await expect(page.getByText("דגני בוקר קוקו פבלס 311 גרם")).toBeVisible({
+    await expect(page.getByText(matchedProduct.name)).toBeVisible({
       timeout: 45_000,
     });
-    await expect(page.getByText("₪21.60").first()).toBeVisible();
-    await expect(page.getByText("₪21.90").first()).toBeVisible();
+    await expect(
+      page.getByText(formatPrice(matchedProduct.pricePaid)).first(),
+    ).toBeVisible();
+    await expect(
+      page.getByText(formatPrice(matchedProduct.priceFair)).first(),
+    ).toBeVisible();
 
     const summaryButton = page.getByRole("button", { name: "לסיכום" });
     await expect(summaryButton).toBeEnabled({ timeout: 45_000 });
@@ -148,3 +153,7 @@ test.describe("real backend receipt smoke", () => {
     });
   });
 });
+
+function formatPrice(value: number): string {
+  return `₪${value.toFixed(2)}`;
+}

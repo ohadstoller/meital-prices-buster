@@ -27,7 +27,7 @@
       "blockers": [
         "ocr_output_exact_code_price_lines_only",
         "broad_ocr_live_proof_blocked_until_source_alias_expansion",
-        "active_alias_matching_blocked",
+        "active_alias_matching_unavailable_no_unambiguous_active_aliases",
         "fuzzy_matching_blocked_until_false_positive_evaluator",
         "live_price_comparison_first_subset_only_no_live_proof"
       ]
