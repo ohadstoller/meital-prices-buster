@@ -1,0 +1,146 @@
+{
+  "artifactKind": "one_store_exact_code_cheaper_import_report",
+  "artifactVersion": "1.0",
+  "mode": "dry-run",
+  "status": "dry_run_valid",
+  "capabilityFlags": {
+    "activeAliasesWritten": false,
+    "aliasActivationAllowed": false,
+    "canonicalProductsWritten": false,
+    "fuzzyMatchingAllowed": false,
+    "liveProofPromoted": false,
+    "sourceProductsWritten": false,
+    "stagingRowsWritten": false,
+    "storePricesWritten": false
+  },
+  "counts": {
+    "accepted_candidates": 1,
+    "accepted_source_rows": 1,
+    "accepted_store_prices": 1,
+    "rejected_candidates": 2,
+    "selected_source_files": 2,
+    "selected_stores": 2
+  },
+  "databaseCounts": null,
+  "generatedAt": "2026-06-18T22:38:55.250Z",
+  "inputRefs": {
+    "gap_report": "docs/data/receipt-overlap-gap-single-store-policy-2026-06-19.json",
+    "gap_report_sha256": "be243fc6bda23512b6be92d33ee14e0de1aa211c07d20a89aba5a053170b0a76",
+    "mapping_contract": "docs/data/mvp-canonical-seed-import-mapping-contract.json",
+    "staging_report": ".omx/tmp/selected-store-official-catalog-staging-full-2026-06-18.json",
+    "staging_report_sha256": "1dd95811f74a7d4e134ae46d96cb16a536a5f7801496ae490ba60ff7042a4a43"
+  },
+  "policy": {
+    "arbitrary_hebrew_receipt_support_claimed": false,
+    "fuzzy_matching_enabled": false,
+    "identity_rule": "official_one_selected_store_global_barcode_with_receipt_line_cheaper",
+    "import_policy": "one_store_exact_code_cheaper_import_2026_06_19",
+    "no_manual_receipt_codes_as_truth": true,
+    "runtime_use": "exact_code_match_only_when_ocr_or_input_supplies_same_source_code"
+  },
+  "selectedStores": [
+    {
+      "chainCode": "7290027600007",
+      "chainKey": "shufersal",
+      "externalStoreId": "179",
+      "storeRef": "store_shufersal_express_ramat_gan_haraa_152"
+    },
+    {
+      "chainCode": "7290058140886",
+      "chainKey": "rami_levy",
+      "externalStoreId": "055",
+      "storeRef": "store_rami_levy_ramat_hahayal_dvora_127"
+    }
+  ],
+  "sourceFiles": [
+    {
+      "chain_code": "7290027600007",
+      "chain_key": "shufersal",
+      "download_url": "https://pricesprodpublic.blob.core.windows.net/pricefull/PriceFull7290027600007-007-179-20260618-030825.gz",
+      "duplicate_row_count": 0,
+      "external_store_id": "179",
+      "source_file": "PriceFull7290027600007-007-179-20260618-030825.gz",
+      "snapshot_date": "2026-06-18",
+      "source_row_count": 3495,
+      "staging_row_count": 3495,
+      "warning_count": 0
+    },
+    {
+      "chain_code": "7290058140886",
+      "chain_key": "rami_levy",
+      "download_url": "https://url.publishedprices.co.il/file/d/PriceFull7290058140886-055-202606181800.gz",
+      "duplicate_row_count": 10,
+      "external_store_id": "055",
+      "source_file": "PriceFull7290058140886-055-202606181800.gz",
+      "snapshot_date": "2026-06-18",
+      "source_row_count": 9556,
+      "staging_row_count": 9546,
+      "warning_count": 10
+    }
+  ],
+  "blockers": [
+    "active_aliases_not_written",
+    "runtime_fuzzy_matching_disabled",
+    "broad_arbitrary_receipt_support_not_claimed",
+    "one_store_exact_code_import_does_not_clear_alias_or_live_proof_gates"
+  ],
+  "rejectedReasonCounts": {
+    "not_selected_candidate_code": 2
+  },
+  "rejectedSamples": [
+    {
+      "reason": "not_selected_candidate_code",
+      "receipt_code": "7290000189192",
+      "source_row_ref": null
+    },
+    {
+      "reason": "not_selected_candidate_code",
+      "receipt_code": "7290016272796",
+      "source_row_ref": null
+    }
+  ],
+  "acceptedCandidates": [
+    {
+      "barcode_kind": "global_ean13",
+      "canonical_key": "cp_one_store_exact_code_8410376037883",
+      "canonical_name": "עוגיות שוקולד ציפס ל",
+      "identity_rule": "official_one_selected_store_global_barcode_with_receipt_line_cheaper",
+      "line_total": 37.2,
+      "manufacturer_name": "GULLON",
+      "normalized_name": "עוגיות שוקולד ציפס ל",
+      "quantity_unit": "גרמים",
+      "quantity_value": 130,
+      "receipt_refs": [
+        {
+          "line_total": 37.2,
+          "parsed_name": "עוגיות שוקולד ציפ",
+          "receipt_id": "ignored_local_receipt_023",
+          "row_id": "parsed_row_03"
+        }
+      ],
+      "source_rows": [
+        {
+          "barcode_kind": "global_ean13",
+          "chain_code": "7290058140886",
+          "chain_key": "rami_levy",
+          "item_price": 11.9,
+          "manufacturer_name": "GULLON",
+          "normalized_source_item_name": "עוגיות שוקולד ציפס ל",
+          "price_update_date": "2026-04-07",
+          "quantity_unit": "גרמים",
+          "quantity_value": 130,
+          "source_file": "PriceFull7290058140886-055-202606181800.gz",
+          "source_item_code": "8410376037883",
+          "source_item_name": "עוגיות שוקולד ציפס ל",
+          "source_row_ref": "PriceFull7290058140886-055-202606181800.gz#row=7718&ItemCode=8410376037883",
+          "snapshot_date": "2026-06-18",
+          "store_code": "055",
+          "store_ref": "store_rami_levy_ramat_hahayal_dvora_127",
+          "unit_of_measure": "100 גרם",
+          "unit_price": 0.09
+        }
+      ],
+      "unit_of_measure": "100 גרם"
+    }
+  ]
+}

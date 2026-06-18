@@ -908,6 +908,76 @@ describe("DB-backed source-of-truth evaluator CLI", { timeout: REPORT_CLI_TEST_T
     });
   }, REPORT_CLI_TEST_TIMEOUT_MS);
 
+  it("accepts verified one-store exact-code import evidence as additive controlled counts", () => {
+    const snapshot = buildStorePriceSnapshot();
+    snapshot.counts.canonicalProducts += 1;
+    snapshot.counts.inactiveProductAliases += 1;
+    snapshot.counts.sourceProducts += 1;
+    snapshot.counts.storePrices += 1;
+
+    withTempJson("snapshot.json", snapshot, (snapshotPath) => {
+      withTempJson(
+        "one-store-exact-code-import.json",
+        {
+          artifactKind: "one_store_exact_code_cheaper_import_report",
+          capabilityFlags: {
+            activeAliasesWritten: false,
+            aliasActivationAllowed: false,
+            fuzzyMatchingAllowed: false,
+            liveProofPromoted: false,
+          },
+          counts: {
+            accepted_candidates: 1,
+            accepted_source_rows: 1,
+            accepted_store_prices: 1,
+          },
+          databaseCounts: {
+            active_aliases_for_imported_barcodes: 0,
+            canonical_products: 1,
+            inactive_product_aliases: 1,
+            source_products: 1,
+            store_prices: 1,
+            write_strategy: "row_by_row_upsert",
+          },
+          policy: {
+            arbitrary_hebrew_receipt_support_claimed: false,
+            fuzzy_matching_enabled: false,
+            identity_rule: "official_one_selected_store_global_barcode_with_receipt_line_cheaper",
+            import_policy: "one_store_exact_code_cheaper_import_2026_06_19",
+            no_manual_receipt_codes_as_truth: true,
+          },
+          status: "write_completed",
+        },
+        (importReportPath) => {
+          const result = runCli(
+            [
+              "--db-snapshot",
+              snapshotPath,
+              "--one-store-exact-code-import-report",
+              importReportPath,
+              "--format=json",
+            ],
+            {
+              DATABASE_SSL: undefined,
+              DATABASE_SSL_CA: undefined,
+              DATABASE_SSL_INSECURE: undefined,
+              DATABASE_URL: undefined,
+              PGSSLMODE: undefined,
+              TEST_DATABASE_URL: undefined,
+            },
+          );
+
+          expect(result.status).toBe(0);
+          expect(result.stderr).toBe("");
+          const report = JSON.parse(result.stdout) as ReturnType<typeof buildReport>;
+          expect(report.status).toBe("blocked_db_source_of_truth_evaluator");
+          expect(report.invalidReasons).toEqual([]);
+          expect(report.totals.falsePositives).toBe(0);
+        },
+      );
+    });
+  }, REPORT_CLI_TEST_TIMEOUT_MS);
+
   it("rejects selected-store expansion reports that relax fail-closed matching policy", () => {
     withTempJson("snapshot.json", buildSnapshot(), (snapshotPath) => {
       withTempJson(

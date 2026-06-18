@@ -61,6 +61,7 @@ interface Options {
   format: "json";
   goldSetPath: string;
   mappingContractPath: string;
+  oneStoreExactCodeImportReportPath: string | null;
   seedApprovalPath: string;
   snapshotPath: string | null;
   storePriceApprovalPath: string;
@@ -89,6 +90,7 @@ function parseArgs(argv: string[]): Options {
     format: "json",
     goldSetPath: DEFAULT_GOLD_SET_PATH,
     mappingContractPath: DEFAULT_MAPPING_CONTRACT_PATH,
+    oneStoreExactCodeImportReportPath: null,
     seedApprovalPath: DEFAULT_SEED_APPROVAL_PATH,
     snapshotPath: null,
     storePriceApprovalPath: DEFAULT_STORE_PRICE_APPROVAL_PATH,
@@ -154,6 +156,12 @@ function parseArgs(argv: string[]): Options {
 
     if (arg === "--selected-store-expansion-report") {
       options.controlledCatalogExpansionReportPath = requireNextArg(argv, index, arg);
+      index += 1;
+      continue;
+    }
+
+    if (arg === "--one-store-exact-code-import-report") {
+      options.oneStoreExactCodeImportReportPath = requireNextArg(argv, index, arg);
       index += 1;
       continue;
     }
@@ -432,6 +440,135 @@ function loadControlledCatalogExpansionCounts(
     inactiveProductAliases,
     sourceProducts,
     storePrices,
+  };
+}
+
+function loadOneStoreExactCodeImportCounts(
+  reportPath: string | null,
+): DbControlledCatalogExpansionCounts | undefined {
+  if (!reportPath) return undefined;
+
+  const report = JSON.parse(readFileSync(reportPath, "utf8")) as {
+    artifactKind?: unknown;
+    capabilityFlags?: {
+      activeAliasesWritten?: unknown;
+      aliasActivationAllowed?: unknown;
+      fuzzyMatchingAllowed?: unknown;
+      liveProofPromoted?: unknown;
+    };
+    counts?: {
+      accepted_candidates?: unknown;
+      accepted_source_rows?: unknown;
+      accepted_store_prices?: unknown;
+    };
+    databaseCounts?: {
+      active_aliases_for_imported_barcodes?: unknown;
+      canonical_products?: unknown;
+      inactive_product_aliases?: unknown;
+      source_products?: unknown;
+      store_prices?: unknown;
+    };
+    policy?: {
+      arbitrary_hebrew_receipt_support_claimed?: unknown;
+      fuzzy_matching_enabled?: unknown;
+      identity_rule?: unknown;
+      import_policy?: unknown;
+      no_manual_receipt_codes_as_truth?: unknown;
+    };
+    status?: unknown;
+  };
+
+  if (report.artifactKind !== "one_store_exact_code_cheaper_import_report") {
+    throw new Error(
+      "Unsupported one-store exact-code import report: expected one_store_exact_code_cheaper_import_report.",
+    );
+  }
+  if (!isVerifiedSelectedStoreExpansionStatus(report.status)) {
+    throw new Error(
+      `One-store exact-code import report is not verified/written: ${String(report.status)}`,
+    );
+  }
+  const counts = report.databaseCounts;
+  if (!counts) {
+    throw new Error("One-store exact-code import report is missing databaseCounts.");
+  }
+  if (
+    report.policy?.import_policy !== "one_store_exact_code_cheaper_import_2026_06_19" ||
+    report.policy?.identity_rule !==
+      "official_one_selected_store_global_barcode_with_receipt_line_cheaper" ||
+    report.policy?.no_manual_receipt_codes_as_truth !== true ||
+    report.policy?.fuzzy_matching_enabled !== false ||
+    report.policy?.arbitrary_hebrew_receipt_support_claimed !== false
+  ) {
+    throw new Error("One-store exact-code import report policy is not fail-closed.");
+  }
+  if (
+    report.capabilityFlags?.activeAliasesWritten !== false ||
+    report.capabilityFlags?.aliasActivationAllowed !== false ||
+    report.capabilityFlags?.fuzzyMatchingAllowed !== false ||
+    report.capabilityFlags?.liveProofPromoted !== false
+  ) {
+    throw new Error("One-store exact-code import report capability flags are not fail-closed.");
+  }
+
+  const acceptedCandidates = nonNegativeInteger(
+    report.counts?.accepted_candidates,
+    "counts.accepted_candidates",
+  );
+  const acceptedSourceRows = nonNegativeInteger(
+    report.counts?.accepted_source_rows,
+    "counts.accepted_source_rows",
+  );
+  const acceptedStorePrices = nonNegativeInteger(
+    report.counts?.accepted_store_prices,
+    "counts.accepted_store_prices",
+  );
+  const canonicalProducts = nonNegativeInteger(
+    counts.canonical_products,
+    "databaseCounts.canonical_products",
+  );
+  const inactiveProductAliases = nonNegativeInteger(
+    counts.inactive_product_aliases,
+    "databaseCounts.inactive_product_aliases",
+  );
+  const sourceProducts = nonNegativeInteger(
+    counts.source_products,
+    "databaseCounts.source_products",
+  );
+  const storePrices = nonNegativeInteger(counts.store_prices, "databaseCounts.store_prices");
+  const activeImportedAliases = nonNegativeInteger(
+    counts.active_aliases_for_imported_barcodes,
+    "databaseCounts.active_aliases_for_imported_barcodes",
+  );
+  if (
+    canonicalProducts !== acceptedCandidates ||
+    inactiveProductAliases !== acceptedCandidates ||
+    sourceProducts !== acceptedSourceRows ||
+    storePrices !== acceptedStorePrices ||
+    activeImportedAliases !== 0
+  ) {
+    throw new Error("One-store exact-code import report databaseCounts do not match accepted counts.");
+  }
+
+  return {
+    canonicalProducts,
+    inactiveProductAliases,
+    sourceProducts,
+    storePrices,
+  };
+}
+
+function addControlledCounts(
+  left: DbControlledCatalogExpansionCounts | undefined,
+  right: DbControlledCatalogExpansionCounts | undefined,
+): DbControlledCatalogExpansionCounts | undefined {
+  if (!left) return right;
+  if (!right) return left;
+  return {
+    canonicalProducts: left.canonicalProducts + right.canonicalProducts,
+    inactiveProductAliases: left.inactiveProductAliases + right.inactiveProductAliases,
+    sourceProducts: left.sourceProducts + right.sourceProducts,
+    storePrices: left.storePrices + right.storePrices,
   };
 }
 
@@ -1098,10 +1235,16 @@ async function main() {
   const controlledCatalogExpansionCounts = loadControlledCatalogExpansionCounts(
     options.controlledCatalogExpansionReportPath,
   );
+  const oneStoreExactCodeImportCounts = loadOneStoreExactCodeImportCounts(
+    options.oneStoreExactCodeImportReportPath,
+  );
   const snapshot = await loadSnapshot(options, seedImportId, storePriceScope);
   const report = buildDbSourceOfTruthEvaluatorReport({
     approvedActiveAliasManifest,
-    controlledCatalogExpansionCounts,
+    controlledCatalogExpansionCounts: addControlledCounts(
+      controlledCatalogExpansionCounts,
+      oneStoreExactCodeImportCounts,
+    ),
     fixture: sourceArtifacts.fixture,
     goldSet,
     snapshot,

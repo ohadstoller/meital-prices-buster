@@ -1,0 +1,167 @@
+import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import path from "node:path";
+import { afterEach, describe, expect, it } from "vitest";
+
+import {
+  createReportCliRunner,
+  REPORT_CLI_TEST_TIMEOUT_MS,
+} from "../../../../test-utils/report-cli";
+
+const runCli = createReportCliRunner(
+  "scripts/product-identity/offline-fuzzy-imported-catalog-report.ts",
+);
+const tempRoots: string[] = [];
+
+afterEach(() => {
+  for (const tempRoot of tempRoots.splice(0)) {
+    rmSync(tempRoot, { force: true, recursive: true });
+  }
+});
+
+describe(
+  "offline fuzzy imported catalog report CLI",
+  { timeout: REPORT_CLI_TEST_TIMEOUT_MS },
+  () => {
+    it("scores parsed receipt rows against imported-catalog-shaped products as review-only evidence", () => {
+      const tempRoot = createTempRoot();
+      const coveragePath = writeJson(tempRoot, "coverage.json", {
+        parsed_rows_included: true,
+        scans: [
+          {
+            receipt_id: "ignored_local_receipt_005",
+            parsedRows: [
+              {
+                row_id: "parsed_row_03",
+                code: "8410376037883",
+                code_shape: "global_ean13_shape",
+                name: "עוגיות שוקולד ציפס",
+                line_total: 37.2,
+              },
+            ],
+          },
+        ],
+      });
+      const catalogPath = writeJson(tempRoot, "catalog.json", {
+        canonical_products: [
+          {
+            canonical_product_id: "101",
+            canonical_key: "cp_one_store_exact_code_8410376037883",
+            canonical_name: "עוגיות שוקולד ציפס ל",
+            normalized_name: "עוגיות שוקולד ציפס ל",
+            brand: null,
+            manufacturer_name: null,
+            category: null,
+            quantity_value: null,
+            quantity_unit: null,
+            pack_count: null,
+            barcode_aliases: ["8410376037883"],
+            source_rows: [
+              {
+                source_product_id: "201",
+                canonical_key: "cp_one_store_exact_code_8410376037883",
+                source_item_code: "8410376037883",
+                source_item_name: "עוגיות שוקולד ציפס ל",
+                normalized_name: "עוגיות שוקולד ציפס ל",
+                barcode_kind: "global_ean13",
+              },
+            ],
+            current_prices: [
+              {
+                source_product_id: "201",
+                source_item_code: "8410376037883",
+                chain_code: "7290058140886",
+                external_store_id: "055",
+                price: 11.9,
+                snapshot_date: "2026-06-18",
+              },
+            ],
+          },
+          {
+            canonical_product_id: "102",
+            canonical_key: "cp_other",
+            canonical_name: "דגני בוקר קוקו פבלס 311 גרם",
+            normalized_name: "דגני בוקר קוקו פבלס 311 גרם",
+            barcode_aliases: ["884912129512"],
+            source_rows: [],
+            current_prices: [],
+          },
+        ],
+      });
+
+      const result = runCli([
+        "--coverage",
+        coveragePath,
+        "--catalog-fixture",
+        catalogPath,
+        "--max-candidates-per-row",
+        "2",
+      ]);
+      const report = JSON.parse(result.stdout);
+
+      expect(result.status).toBe(0);
+      expect(result.stderr).toBe("");
+      expect(report).toMatchObject({
+        artifact: "offline_fuzzy_imported_catalog_report",
+        status: "blocked_review_only_offline_fuzzy_imported_catalog",
+        input_counts: {
+          parsed_rows: 1,
+          parsed_rows_with_names: 1,
+          catalog_canonical_products: 2,
+          catalog_source_rows: 1,
+          catalog_current_price_rows: 1,
+          candidate_pairs_scored: 2,
+        },
+        capability_flags: {
+          mayAutoAcceptAliases: false,
+          mayActivateAliases: false,
+          mayMatchRuntime: false,
+          mayEnableFuzzyMatching: false,
+          mayWriteDb: false,
+          mayPromoteLiveProof: false,
+        },
+      });
+      expect(report.row_candidates[0].top_candidates[0]).toMatchObject({
+        canonical_key: "cp_one_store_exact_code_8410376037883",
+        barcode_aliases: ["8410376037883"],
+        current_price_count: 1,
+        may_auto_accept: false,
+        may_activate_alias: false,
+        may_match_runtime: false,
+        may_enable_fuzzy_matching: false,
+      });
+    });
+
+    it("fails closed in imported DB mode without a database URL", () => {
+      const tempRoot = createTempRoot();
+      const coveragePath = writeJson(tempRoot, "coverage.json", {
+        parsed_rows_included: true,
+        scans: [],
+      });
+
+      const result = runCli(
+        ["--coverage", coveragePath],
+        {
+          DATABASE_URL: undefined,
+          TEST_DATABASE_URL: undefined,
+        },
+      );
+
+      expect(result.status).not.toBe(0);
+      expect(result.stdout).toBe("");
+      expect(result.stderr).toContain("Set TEST_DATABASE_URL or DATABASE_URL");
+    });
+  },
+);
+
+function createTempRoot() {
+  const tempRoot = mkdtempSync(path.join(tmpdir(), "meital-fuzzy-imported-catalog-"));
+  tempRoots.push(tempRoot);
+  return tempRoot;
+}
+
+function writeJson(tempRoot: string, fileName: string, value: unknown) {
+  const filePath = path.join(tempRoot, fileName);
+  writeFileSync(filePath, JSON.stringify(value), "utf8");
+  return filePath;
+}
