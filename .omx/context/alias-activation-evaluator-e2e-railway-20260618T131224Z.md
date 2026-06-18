@@ -1,0 +1,26 @@
+# Alias Activation Evaluator E2E Railway Context
+
+- Task statement: restore usable Railway/Postgres access, activate only the approved Cocoa Pebbles active alias, rerun DB evaluator, run local OCR/API/browser E2E with active aliases, deploy/smoke live if gates pass, then update docs/status/evidence.
+- Desired outcome: the previously approved alias activation gate moves from `blocked_database_config_missing` to a real DB activation artifact, evaluator still proves zero false positives, local and live smoke evidence reflects the truth, and docs/status stop describing the activation as blocked if it succeeds.
+- Known evidence:
+  - `docs/data/alias-promotion-gate-cocoa-pebbles-2026-06-18.json` approves a separate activation slice with `mayActivateAliases=true`.
+  - `docs/data/approved-alias-activation-cocoa-pebbles-2026-06-18.json` is currently blocked because no `TEST_DATABASE_URL` or `DATABASE_URL` is available locally.
+  - Runtime active-alias exact matching is implemented but dormant while the DB has no active aliases.
+  - Railway CLI auth is expired with `invalid_grant`; browserless login or dashboard/API token recovery is the first blocker.
+- Constraints:
+  - Do not activate fuzzy matching or broad aliases.
+  - Do not write canonical truth rows, source rows, seed rows, or store prices in this slice.
+  - Do not revert unrelated dirty architecture/archive/tmp files.
+  - Do not print secrets or persist raw DB URLs into committed files.
+- Unknowns/open questions:
+  - Whether Railway CLI auth can be refreshed without user credential/2FA intervention.
+  - Whether a CLI `railway run` can provide the production `DATABASE_URL` to the activation/evaluator commands.
+  - Whether the existing DB has the source-product rows required by the approved Cocoa Pebbles alias activation.
+- Likely touchpoints:
+  - `.omx/plans/*alias-activation-evaluator-e2e-railway-20260618T131224Z.md`
+  - `docs/data/*alias-activation*2026-06-18*`
+  - `docs/data/*source-of-truth-evaluator*2026-06-18*`
+  - `docs/data/*local*e2e*2026-06-18*`
+  - `docs/data/*live*e2e*2026-06-18*`
+  - `docs/STATUS.md`
+  - Railway CLI/browser state only; no secret material in git.

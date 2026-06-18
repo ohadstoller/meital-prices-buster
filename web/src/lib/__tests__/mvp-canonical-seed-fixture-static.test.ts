@@ -669,7 +669,11 @@ describe("MVP canonical seed fixture artifact", () => {
     expect(fixtureText).not.toContain('"ready_for_evaluator": true');
     expect(fixtureText).not.toContain('"ready_for_live_proof": true');
     expect(statusDoc).toContain("the seed now has 11 canonical products, 22 source rows");
-    expect(statusDoc).toContain("active aliases remain 0, fuzzy matching remains disabled");
+    expect(statusDoc).toContain("11 inactive barcode aliases");
+    expect(statusDoc).toContain(
+      "the later Cocoa Pebbles activation adds 2 approved source-backed active receipt-name aliases",
+    );
+    expect(statusDoc).toContain("fuzzy matching remains disabled");
     expect(statusDoc).toContain("live proof remains controlled/test-only");
   });
 });

@@ -6,6 +6,7 @@ import { describe, expect, it } from "vitest";
 
 import {
   buildDbSourceOfTruthEvaluatorReport,
+  type DbActiveAliasSnapshotRow,
   type DbSourceOfTruthSnapshot,
   type DbSourceProductSnapshotRow,
   type DbStorePriceScope,
@@ -93,9 +94,43 @@ function buildSnapshot(
         normalizedAlias: alias.normalized_alias,
         supportingCanonicalKeys: [alias.canonical_key],
       })),
+    activeAliases: overrides.activeAliases ?? [],
     portalImportSnapshots: overrides.portalImportSnapshots,
     storePriceRows: overrides.storePriceRows,
   };
+}
+
+function buildApprovedCocoaActiveAliases(): DbActiveAliasSnapshotRow[] {
+  return sourceTruthArtifacts.fixture.source_product_rows
+    .filter((row) => row.canonical_key === "cp_cocoa_pebbles_cereal_311g")
+    .map((row, index) => ({
+      active: true,
+      aliasCreationMethod: "manual_review",
+      aliasId: `alias_cocoa_${index + 1}`,
+      aliasName: "דגני בוקר קוקו פבלס 311 גרם",
+      aliasType: "receipt_name",
+      canonicalKey: row.canonical_key,
+      chainCode:
+        row.chain_key === "shufersal" ? "7290027600007" : "7290058140886",
+      confidence: 0.6462,
+      normalizedAlias: "דגני בוקר קוקו פבלס 311 גרם",
+      sourceItemCode: row.source_item_code,
+      sourceProductId: row.source_row_ref,
+      reasons: {
+        activationPolicy: "source_backed_gold_gate_exact_alias_only_2026_06_18",
+        activationScope: "runtime_exact_alias_only_no_fuzzy",
+        candidateIds: [`candidate_${index + 1}`],
+        canonicalKey: row.canonical_key,
+        receiptCode: "884912129512",
+        sourceEvidenceRefs: [row.source_row_ref],
+      },
+    }));
+}
+
+function cloneApprovedCocoaActiveAliases(): DbActiveAliasSnapshotRow[] {
+  return JSON.parse(
+    JSON.stringify(buildApprovedCocoaActiveAliases()),
+  ) as DbActiveAliasSnapshotRow[];
 }
 
 function buildStorePriceSnapshot(
@@ -270,6 +305,9 @@ describe("DB-backed source-of-truth evaluator", () => {
       storePriceProof: {
         status: "not_available_price_import_not_verified",
       },
+      activeAliasProof: {
+        status: "not_available_no_approved_active_aliases",
+      },
       exitPolicy: {
         expectedCurrentState: "blocked_valid_db_source_of_truth_evaluator",
         exitCode: 0,
@@ -279,7 +317,7 @@ describe("DB-backed source-of-truth evaluator", () => {
     expect(report.blockers).toEqual(
       expect.arrayContaining([
         "db_evaluator_read_only_no_promotion",
-        "active_alias_matching_blocked",
+        "active_alias_matching_unavailable_no_approved_active_aliases",
         "fuzzy_matching_blocked_until_false_positive_evaluator",
         "store_prices_missing_price_comparison_blocked",
         "some_positive_barcode_cases_missing_db_source_rows",
@@ -321,6 +359,106 @@ describe("DB-backed source-of-truth evaluator", () => {
     );
     expect(report.totals.falsePositives).toBe(0);
     expect(report.exitPolicy.exitCode).toBe(0);
+  });
+
+  it("verifies approved source-backed active aliases without enabling fuzzy matching", () => {
+    const report = buildReport(
+      buildSnapshot({ activeAliases: buildApprovedCocoaActiveAliases() }),
+    );
+
+    expect(report.status).toBe("blocked_db_source_of_truth_evaluator");
+    expect(report.activeAliasProof).toMatchObject({
+      status: "verified_approved_active_aliases",
+      counts: {
+        activeAliasRows: 2,
+        canonicalKeys: 1,
+        normalizedAliases: 1,
+        sourceItemCodes: 1,
+        selectedChains: 2,
+      },
+      approvedCanonicalKeys: ["cp_cocoa_pebbles_cereal_311g"],
+      approvedSourceItemCodes: ["884912129512"],
+      invalidReasons: [],
+    });
+    expect(report.capabilityFlags).toMatchObject({
+      activeAliasMatchingReady: true,
+      mayActivateAliases: false,
+      mayRunRuntimeMatcher: false,
+      mayPromoteLiveProof: false,
+    });
+    expect(report.blockers).toEqual(
+      expect.arrayContaining([
+        "active_alias_evaluator_read_only_no_broad_promotion",
+        "fuzzy_matching_blocked_until_false_positive_evaluator",
+      ]),
+    );
+    expect(report.blockers).not.toContain(
+      "active_alias_matching_unavailable_no_approved_active_aliases",
+    );
+    expect(report.totals.falsePositives).toBe(0);
+    expect(report.exitPolicy.exitCode).toBe(0);
+  });
+
+  it.each([
+    {
+      name: "broad alias text",
+      mutate: (aliases: DbActiveAliasSnapshotRow[]) =>
+        aliases.map((alias) => ({
+          ...alias,
+          aliasName: "דגני בוקר",
+          normalizedAlias: "דגני בוקר",
+        })),
+      expectedReason: /^active_alias_names:דגני בוקר$/,
+    },
+    {
+      name: "wrong activation policy",
+      mutate: (aliases: DbActiveAliasSnapshotRow[]) =>
+        aliases.map((alias, index) =>
+          index === 0
+            ? {
+                ...alias,
+                reasons: {
+                  ...alias.reasons,
+                  activationPolicy: "wrong_policy",
+                },
+              }
+            : alias,
+        ),
+      expectedReason: /^active_alias_policy:alias_cocoa_1:wrong_policy$/,
+    },
+    {
+      name: "duplicate source product",
+      mutate: (aliases: DbActiveAliasSnapshotRow[]) =>
+        aliases.map((alias, index) =>
+          index === 1 ? { ...alias, sourceProductId: aliases[0].sourceProductId } : alias,
+        ),
+      expectedReason: /^duplicate_active_alias_source_product:/,
+    },
+    {
+      name: "extra active row",
+      mutate: (aliases: DbActiveAliasSnapshotRow[]) => [
+        ...aliases,
+        {
+          ...aliases[0],
+          aliasId: "alias_cocoa_extra",
+          sourceProductId: "source_row_extra",
+        },
+      ],
+      expectedReason: /^active_alias_row_count:expected_2:actual_3$/,
+    },
+  ])("fails closed for invalid active alias proof: $name", ({ mutate, expectedReason }) => {
+    const report = buildReport(
+      buildSnapshot({ activeAliases: mutate(cloneApprovedCocoaActiveAliases()) }),
+    );
+
+    expect(report.status).toBe("invalid_db_source_of_truth_evaluator");
+    expect(report.activeAliasProof.status).toBe("invalid_active_aliases");
+    expect(report.activeAliasProof.invalidReasons).toEqual(
+      expect.arrayContaining([expect.stringMatching(expectedReason)]),
+    );
+    expect(report.capabilityFlags.activeAliasMatchingReady).toBe(false);
+    expect(report.blockers).toEqual(expect.arrayContaining(["active_alias_proof_invalid"]));
+    expect(report.exitPolicy.exitCode).toBe(1);
   });
 
   it("fails closed when an included store-price row is missing", () => {
@@ -430,7 +568,7 @@ describe("DB-backed source-of-truth evaluator", () => {
         "count_drift:sourceProducts:expected_22:actual_17",
         "count_drift:inactiveProductAliases:expected_11:actual_8",
         "count_drift:activeProductAliases:expected_0:actual_1",
-        "active_product_aliases_present:1",
+        "active_seed_barcode_aliases_present:1",
       ]),
     );
     expect(report.capabilityFlags).toMatchObject({

@@ -4,6 +4,7 @@ import path from "node:path";
 
 import {
   buildDbSourceOfTruthEvaluatorReport,
+  type DbActiveAliasSnapshotRow,
   type DbInactiveAliasSnapshotRow,
   type DbSourceOfTruthCounts,
   type DbSourceOfTruthSnapshot,
@@ -204,6 +205,7 @@ function loadSnapshotFromFile(snapshotPath: string): DbSourceOfTruthSnapshot {
     counts: normalizeCounts(snapshot.counts),
     sourceRows: snapshot.sourceRows.map(normalizeSourceRow),
     inactiveAliases: snapshot.inactiveAliases.map(normalizeInactiveAlias),
+    activeAliases: (snapshot.activeAliases ?? []).map(normalizeActiveAlias),
     portalImportSnapshots: (snapshot.portalImportSnapshots ?? []).map(
       normalizePortalImportSnapshot,
     ),
@@ -297,6 +299,7 @@ async function loadSnapshotFromDatabase(
   const counts = await loadCounts(client, seedImportId);
   const sourceRows = await loadSourceRows(client);
   const inactiveAliases = await loadInactiveAliases(client);
+  const activeAliases = await loadActiveAliases(client);
   const storePriceRows = await loadStorePriceRows(client);
   const portalImportSnapshots = await loadPortalImportSnapshots(
     client,
@@ -308,6 +311,7 @@ async function loadSnapshotFromDatabase(
     counts,
     sourceRows,
     inactiveAliases,
+    activeAliases,
     portalImportSnapshots,
     storePriceRows,
   };
@@ -511,6 +515,81 @@ async function loadInactiveAliases(client: PgClient): Promise<DbInactiveAliasSna
   );
 }
 
+async function loadActiveAliases(client: PgClient): Promise<DbActiveAliasSnapshotRow[]> {
+  const result = await client.query<{
+    active: boolean;
+    alias_creation_method: string;
+    alias_id: string;
+    alias_name: string;
+    alias_type: string;
+    candidate_ids: unknown;
+    canonical_key: string | null;
+    chain_code: string | null;
+    confidence: string | null;
+    normalized_alias: string;
+    reason_activation_policy: string | null;
+    reason_activation_scope: string | null;
+    reason_canonical_key: string | null;
+    reason_receipt_code: string | null;
+    source_evidence_refs: unknown;
+    source_item_code: string;
+    source_product_id: string;
+  }>(
+    `
+      SELECT
+        pa.id::text AS alias_id,
+        pa.alias_name,
+        pa.normalized_alias,
+        pa.active,
+        pa.alias_type,
+        pa.alias_creation_method,
+        pa.confidence::text,
+        sp.id::text AS source_product_id,
+        sp.source_item_code,
+        sp.raw->>'canonical_key' AS canonical_key,
+        chains.chain_code,
+        pa.reasons->>'activation_policy' AS reason_activation_policy,
+        pa.reasons->>'activation_scope' AS reason_activation_scope,
+        pa.reasons->>'canonical_key' AS reason_canonical_key,
+        pa.reasons->>'receipt_code' AS reason_receipt_code,
+        pa.reasons->'candidate_ids' AS candidate_ids,
+        pa.reasons->'source_evidence_refs' AS source_evidence_refs
+      FROM product_aliases pa
+      JOIN source_products sp ON sp.id = pa.source_product_id
+      JOIN chains ON chains.id = sp.chain_id
+      WHERE pa.active = true
+        AND pa.source_product_id IS NOT NULL
+        AND chains.chain_code = ANY($1::text[])
+      ORDER BY pa.normalized_alias ASC, chains.chain_code ASC, sp.id ASC
+    `,
+    [MVP_CHAIN_CODES],
+  );
+
+  return result.rows.map((row) =>
+    normalizeActiveAlias({
+      active: row.active,
+      aliasCreationMethod: row.alias_creation_method,
+      aliasId: row.alias_id,
+      aliasName: row.alias_name,
+      aliasType: row.alias_type,
+      canonicalKey: row.canonical_key,
+      chainCode: row.chain_code,
+      confidence: nullableNumber(row.confidence),
+      normalizedAlias: row.normalized_alias,
+      sourceItemCode: row.source_item_code,
+      sourceProductId: row.source_product_id,
+      reasons: {
+        activationPolicy: row.reason_activation_policy,
+        activationScope: row.reason_activation_scope,
+        candidateIds: jsonStringArray(row.candidate_ids),
+        canonicalKey: row.reason_canonical_key,
+        receiptCode: row.reason_receipt_code,
+        sourceEvidenceRefs: jsonStringArray(row.source_evidence_refs),
+      },
+    }),
+  );
+}
+
 async function loadStorePriceRows(client: PgClient): Promise<DbStorePriceSnapshotRow[]> {
   const result = await client.query<{
     canonical_key: string | null;
@@ -626,6 +705,14 @@ function arrayValue<T>(value: T[] | null | undefined) {
   return Array.isArray(value) ? value : [];
 }
 
+function jsonStringArray(value: unknown): string[] {
+  if (!Array.isArray(value)) return [];
+
+  return value
+    .filter((item): item is string => typeof item === "string" && item.length > 0)
+    .sort();
+}
+
 function normalizeCounts(counts: {
   activeProductAliases: number | string;
   canonicalProducts: number | string;
@@ -669,6 +756,30 @@ function normalizeInactiveAlias(row: DbInactiveAliasSnapshotRow): DbInactiveAlia
     aliasType: row.aliasType,
     normalizedAlias: row.normalizedAlias,
     supportingCanonicalKeys: [...row.supportingCanonicalKeys].sort(),
+  };
+}
+
+function normalizeActiveAlias(row: DbActiveAliasSnapshotRow): DbActiveAliasSnapshotRow {
+  return {
+    active: row.active,
+    aliasCreationMethod: row.aliasCreationMethod,
+    aliasId: String(row.aliasId),
+    aliasName: row.aliasName,
+    aliasType: row.aliasType,
+    canonicalKey: row.canonicalKey,
+    chainCode: row.chainCode,
+    confidence: nullableNumber(row.confidence),
+    normalizedAlias: row.normalizedAlias,
+    sourceItemCode: row.sourceItemCode,
+    sourceProductId: String(row.sourceProductId),
+    reasons: {
+      activationPolicy: row.reasons.activationPolicy,
+      activationScope: row.reasons.activationScope,
+      candidateIds: [...row.reasons.candidateIds].sort(),
+      canonicalKey: row.reasons.canonicalKey,
+      receiptCode: row.reasons.receiptCode,
+      sourceEvidenceRefs: [...row.reasons.sourceEvidenceRefs].sort(),
+    },
   };
 }
 

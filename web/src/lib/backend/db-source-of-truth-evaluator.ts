@@ -6,6 +6,7 @@ export interface DbSourceOfTruthSnapshot {
   counts: DbSourceOfTruthCounts;
   sourceRows: DbSourceProductSnapshotRow[];
   inactiveAliases: DbInactiveAliasSnapshotRow[];
+  activeAliases?: DbActiveAliasSnapshotRow[];
   portalImportSnapshots?: DbStorePriceImportSnapshotRow[];
   storePriceRows?: DbStorePriceSnapshotRow[];
 }
@@ -39,6 +40,28 @@ export interface DbInactiveAliasSnapshotRow {
   aliasType: string;
   aliasCreationMethod: string;
   supportingCanonicalKeys: string[];
+}
+
+export interface DbActiveAliasSnapshotRow {
+  active: boolean;
+  aliasCreationMethod: string;
+  aliasId: string;
+  aliasName: string;
+  aliasType: string;
+  canonicalKey: string | null;
+  chainCode: string | null;
+  confidence: number | null;
+  normalizedAlias: string;
+  sourceItemCode: string;
+  sourceProductId: string;
+  reasons: {
+    activationPolicy: string | null;
+    activationScope: string | null;
+    candidateIds: string[];
+    canonicalKey: string | null;
+    receiptCode: string | null;
+    sourceEvidenceRefs: string[];
+  };
 }
 
 export interface DbStorePriceScope {
@@ -100,6 +123,34 @@ export interface DbStorePriceProofReport {
   blockers: string[];
 }
 
+export interface DbActiveAliasProofReport {
+  status:
+    | "not_available_no_approved_active_aliases"
+    | "verified_approved_active_aliases"
+    | "invalid_active_aliases";
+  expected: {
+    aliasName: string;
+    activationPolicy: string;
+    activationScope: string;
+    canonicalKey: string;
+    normalizedAlias: string;
+    receiptCode: string;
+    sourceBackedAliasRows: number;
+  };
+  counts: {
+    activeAliasRows: number;
+    canonicalKeys: number;
+    normalizedAliases: number;
+    sourceItemCodes: number;
+    selectedChains: number;
+  };
+  approvedCanonicalKeys: string[];
+  approvedNormalizedAliases: string[];
+  approvedSourceItemCodes: string[];
+  invalidReasons: string[];
+  blockers: string[];
+}
+
 export type DbGoldSetCaseOutcome =
   | "blocked_alias_or_fuzzy_not_executable"
   | "blocked_missing_resolved_barcode"
@@ -138,6 +189,7 @@ export interface DbSourceOfTruthEvaluatorReport {
     countFailures: string[];
   };
   storePriceProof: DbStorePriceProofReport;
+  activeAliasProof: DbActiveAliasProofReport;
   goldSet: {
     status: GoldSetArtifact["status"];
     cases: number;
@@ -167,6 +219,7 @@ export interface DbSourceOfTruthEvaluatorReport {
     mayPromoteGoldSet: false;
     mayPromoteLiveProof: false;
     storePricesAvailable: boolean;
+    activeAliasMatchingReady: boolean;
     livePriceComparisonReady: false;
   };
   blockers: string[];
@@ -184,6 +237,15 @@ const EXPECTED_CASE_TYPE_COUNTS: Record<GoldSetCaseType, number> = {
   negative_near_miss: 12,
   ambiguous_no_auto_match: 2,
 };
+const MVP_CHAIN_CODES = ["7290027600007", "7290058140886"] as const;
+const APPROVED_ACTIVE_ALIAS_POLICY =
+  "source_backed_gold_gate_exact_alias_only_2026_06_18";
+const APPROVED_ACTIVE_ALIAS_SCOPE = "runtime_exact_alias_only_no_fuzzy";
+const APPROVED_ACTIVE_ALIAS_CANONICAL_KEY = "cp_cocoa_pebbles_cereal_311g";
+const APPROVED_ACTIVE_ALIAS_RECEIPT_CODE = "884912129512";
+const APPROVED_ACTIVE_ALIAS_NAME = "דגני בוקר קוקו פבלס 311 גרם";
+const APPROVED_ACTIVE_ALIAS_NORMALIZED_ALIAS = "דגני בוקר קוקו פבלס 311 גרם";
+const APPROVED_ACTIVE_ALIAS_SOURCE_ROWS = 2;
 
 export function buildDbSourceOfTruthEvaluatorReport(input: {
   fixture: StaticCanonicalSeedFixture;
@@ -199,7 +261,9 @@ export function buildDbSourceOfTruthEvaluatorReport(input: {
   );
   const totals = summarizeCases(cases);
   const storePriceProof = buildStorePriceProof(input);
+  const activeAliasProof = buildActiveAliasProof(input.snapshot.activeAliases ?? []);
   const invalidReasons = collectInvalidReasons({
+    activeAliasProof,
     countFailures,
     fixture: input.fixture,
     goldSet: input.goldSet,
@@ -224,6 +288,7 @@ export function buildDbSourceOfTruthEvaluatorReport(input: {
       countFailures,
     },
     storePriceProof,
+    activeAliasProof,
     goldSet: {
       status: input.goldSet.status,
       cases: input.goldSet.cases.length,
@@ -240,9 +305,11 @@ export function buildDbSourceOfTruthEvaluatorReport(input: {
       mayPromoteGoldSet: false,
       mayPromoteLiveProof: false,
       storePricesAvailable: storePriceProof.status === "verified_first_live_subset",
+      activeAliasMatchingReady:
+        activeAliasProof.status === "verified_approved_active_aliases",
       livePriceComparisonReady: false,
     },
-    blockers: buildBlockers(totals, storePriceProof),
+    blockers: buildBlockers(totals, storePriceProof, activeAliasProof),
     invalidReasons,
     exitPolicy: {
       expectedCurrentState: "blocked_valid_db_source_of_truth_evaluator",
@@ -595,6 +662,178 @@ function buildStorePriceProof(input: {
   };
 }
 
+function buildActiveAliasProof(
+  activeAliases: DbActiveAliasSnapshotRow[],
+): DbActiveAliasProofReport {
+  const invalidReasons: string[] = [];
+  const canonicalKeys = uniqueStrings(activeAliases.map((alias) => alias.canonicalKey));
+  const aliasNames = uniqueStrings(activeAliases.map((alias) => alias.aliasName));
+  const normalizedAliases = uniqueStrings(
+    activeAliases.map((alias) => alias.normalizedAlias),
+  );
+  const sourceItemCodes = uniqueStrings(
+    activeAliases.map((alias) => alias.sourceItemCode),
+  );
+  const selectedChains = uniqueStrings(activeAliases.map((alias) => alias.chainCode));
+  const expected = {
+    aliasName: APPROVED_ACTIVE_ALIAS_NAME,
+    activationPolicy: APPROVED_ACTIVE_ALIAS_POLICY,
+    activationScope: APPROVED_ACTIVE_ALIAS_SCOPE,
+    canonicalKey: APPROVED_ACTIVE_ALIAS_CANONICAL_KEY,
+    normalizedAlias: APPROVED_ACTIVE_ALIAS_NORMALIZED_ALIAS,
+    receiptCode: APPROVED_ACTIVE_ALIAS_RECEIPT_CODE,
+    sourceBackedAliasRows: APPROVED_ACTIVE_ALIAS_SOURCE_ROWS,
+  };
+
+  if (activeAliases.length === 0) {
+    return {
+      status: "not_available_no_approved_active_aliases",
+      expected,
+      counts: {
+        activeAliasRows: 0,
+        canonicalKeys: 0,
+        normalizedAliases: 0,
+        sourceItemCodes: 0,
+        selectedChains: 0,
+      },
+      approvedCanonicalKeys: [],
+      approvedNormalizedAliases: [],
+      approvedSourceItemCodes: [],
+      invalidReasons: [],
+      blockers: ["active_alias_matching_unavailable_no_approved_active_aliases"],
+    };
+  }
+
+  if (activeAliases.length !== APPROVED_ACTIVE_ALIAS_SOURCE_ROWS) {
+    invalidReasons.push(
+      `active_alias_row_count:expected_${APPROVED_ACTIVE_ALIAS_SOURCE_ROWS}:actual_${activeAliases.length}`,
+    );
+  }
+
+  if (canonicalKeys.length !== 1 || canonicalKeys[0] !== APPROVED_ACTIVE_ALIAS_CANONICAL_KEY) {
+    invalidReasons.push(
+      `active_alias_canonical_keys:${canonicalKeys.join(",") || "missing"}`,
+    );
+  }
+
+  if (aliasNames.length !== 1 || aliasNames[0] !== APPROVED_ACTIVE_ALIAS_NAME) {
+    invalidReasons.push(
+      `active_alias_names:${aliasNames.join(",") || "missing"}`,
+    );
+  }
+
+  if (
+    normalizedAliases.length !== 1 ||
+    normalizedAliases[0] !== APPROVED_ACTIVE_ALIAS_NORMALIZED_ALIAS
+  ) {
+    invalidReasons.push(
+      `active_alias_normalized_aliases:${normalizedAliases.join(",") || "missing"}`,
+    );
+  }
+
+  if (sourceItemCodes.length !== 1 || sourceItemCodes[0] !== APPROVED_ACTIVE_ALIAS_RECEIPT_CODE) {
+    invalidReasons.push(
+      `active_alias_source_item_codes:${sourceItemCodes.join(",") || "missing"}`,
+    );
+  }
+
+  const expectedChainCodes = [...MVP_CHAIN_CODES].sort();
+  if (selectedChains.sort().join(",") !== expectedChainCodes.join(",")) {
+    invalidReasons.push(
+      `active_alias_selected_chains:expected_${expectedChainCodes.join(",")}:actual_${selectedChains.join(",") || "missing"}`,
+    );
+  }
+
+  const canonicalKeysByAlias = new Map<string, Set<string>>();
+  const sourceProducts = new Set<string>();
+
+  for (const alias of activeAliases) {
+    const aliasCanonicalKeys =
+      canonicalKeysByAlias.get(alias.normalizedAlias) ?? new Set<string>();
+    if (alias.canonicalKey) {
+      aliasCanonicalKeys.add(alias.canonicalKey);
+    }
+    canonicalKeysByAlias.set(alias.normalizedAlias, aliasCanonicalKeys);
+
+    if (sourceProducts.has(alias.sourceProductId)) {
+      invalidReasons.push(`duplicate_active_alias_source_product:${alias.sourceProductId}`);
+    }
+    sourceProducts.add(alias.sourceProductId);
+
+    if (!alias.active) {
+      invalidReasons.push(`active_alias_not_active:${alias.aliasId}`);
+    }
+    if (alias.aliasType !== "receipt_name") {
+      invalidReasons.push(`active_alias_type:${alias.aliasId}:${alias.aliasType}`);
+    }
+    if (alias.aliasCreationMethod !== "manual_review") {
+      invalidReasons.push(
+        `active_alias_creation_method:${alias.aliasId}:${alias.aliasCreationMethod}`,
+      );
+    }
+    if (alias.confidence === null || alias.confidence <= 0 || alias.confidence > 1) {
+      invalidReasons.push(`active_alias_confidence:${alias.aliasId}:${alias.confidence ?? "missing"}`);
+    }
+    if (alias.reasons.activationPolicy !== APPROVED_ACTIVE_ALIAS_POLICY) {
+      invalidReasons.push(
+        `active_alias_policy:${alias.aliasId}:${alias.reasons.activationPolicy ?? "missing"}`,
+      );
+    }
+    if (alias.reasons.activationScope !== APPROVED_ACTIVE_ALIAS_SCOPE) {
+      invalidReasons.push(
+        `active_alias_scope:${alias.aliasId}:${alias.reasons.activationScope ?? "missing"}`,
+      );
+    }
+    if (alias.reasons.canonicalKey !== APPROVED_ACTIVE_ALIAS_CANONICAL_KEY) {
+      invalidReasons.push(
+        `active_alias_reason_canonical:${alias.aliasId}:${alias.reasons.canonicalKey ?? "missing"}`,
+      );
+    }
+    if (alias.reasons.receiptCode !== APPROVED_ACTIVE_ALIAS_RECEIPT_CODE) {
+      invalidReasons.push(
+        `active_alias_reason_receipt_code:${alias.aliasId}:${alias.reasons.receiptCode ?? "missing"}`,
+      );
+    }
+    if (alias.reasons.sourceEvidenceRefs.length === 0) {
+      invalidReasons.push(`active_alias_source_evidence_missing:${alias.aliasId}`);
+    }
+    if (alias.reasons.candidateIds.length === 0) {
+      invalidReasons.push(`active_alias_candidate_ids_missing:${alias.aliasId}`);
+    }
+  }
+
+  for (const [normalizedAlias, aliasCanonicalKeys] of canonicalKeysByAlias) {
+    if (aliasCanonicalKeys.size > 1) {
+      invalidReasons.push(`ambiguous_active_alias:${normalizedAlias}`);
+    }
+  }
+
+  const status =
+    invalidReasons.length === 0
+      ? "verified_approved_active_aliases"
+      : "invalid_active_aliases";
+
+  return {
+    status,
+    expected,
+    counts: {
+      activeAliasRows: activeAliases.length,
+      canonicalKeys: canonicalKeys.length,
+      normalizedAliases: normalizedAliases.length,
+      sourceItemCodes: sourceItemCodes.length,
+      selectedChains: selectedChains.length,
+    },
+    approvedCanonicalKeys: canonicalKeys,
+    approvedNormalizedAliases: normalizedAliases,
+    approvedSourceItemCodes: sourceItemCodes,
+    invalidReasons,
+    blockers:
+      status === "verified_approved_active_aliases"
+        ? ["active_alias_evaluator_read_only_no_broad_promotion"]
+        : ["active_alias_proof_invalid"],
+  };
+}
+
 function emptyStorePriceProofCounts(): DbStorePriceProofReport["counts"] {
   return {
     includedSourceRowsFound: 0,
@@ -766,6 +1005,7 @@ function dateRange(values: Array<string | null | undefined>) {
 }
 
 function collectInvalidReasons(input: {
+  activeAliasProof: DbActiveAliasProofReport;
   countFailures: string[];
   fixture: StaticCanonicalSeedFixture;
   goldSet: GoldSetArtifact;
@@ -773,7 +1013,11 @@ function collectInvalidReasons(input: {
   storePriceProof: DbStorePriceProofReport;
   totals: DbSourceOfTruthEvaluatorReport["totals"];
 }) {
-  const reasons = [...input.countFailures, ...input.storePriceProof.invalidReasons];
+  const reasons = [
+    ...input.countFailures,
+    ...input.storePriceProof.invalidReasons,
+    ...input.activeAliasProof.invalidReasons,
+  ];
   const caseTypeCounts = countGoldSetCaseTypes(input.goldSet);
 
   if (input.goldSet.cases.length !== 52) {
@@ -812,7 +1056,9 @@ function collectInvalidReasons(input: {
   }
 
   if (input.snapshot.counts.activeProductAliases > 0) {
-    reasons.push(`active_product_aliases_present:${input.snapshot.counts.activeProductAliases}`);
+    reasons.push(
+      `active_seed_barcode_aliases_present:${input.snapshot.counts.activeProductAliases}`,
+    );
   }
 
   return reasons;
@@ -821,10 +1067,15 @@ function collectInvalidReasons(input: {
 function buildBlockers(
   totals: DbSourceOfTruthEvaluatorReport["totals"],
   storePriceProof: DbStorePriceProofReport,
+  activeAliasProof: DbActiveAliasProofReport,
 ) {
   return uniqueStrings([
     "db_evaluator_read_only_no_promotion",
-    "active_alias_matching_blocked",
+    ...(activeAliasProof.status === "verified_approved_active_aliases"
+      ? ["active_alias_evaluator_read_only_no_broad_promotion"]
+      : activeAliasProof.status === "invalid_active_aliases"
+        ? ["active_alias_proof_invalid"]
+        : ["active_alias_matching_unavailable_no_approved_active_aliases"]),
     "fuzzy_matching_blocked_until_false_positive_evaluator",
     "receipt_inputs_missing",
     "broad_ocr_live_proof_blocked_until_source_alias_expansion",
