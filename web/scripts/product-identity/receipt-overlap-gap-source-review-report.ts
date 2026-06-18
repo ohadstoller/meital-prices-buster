@@ -68,11 +68,26 @@ interface GapDecision {
   evidence_quality: {
     all_selected_rows_global_barcode: boolean;
     barcode_compatible_two_selected_store_evidence: boolean;
+    cheapest_one_store_exact_code_price: {
+      chain_key: string;
+      item_price: number;
+      line_total: number;
+      savings: number;
+      source_row_ref: string;
+      store_code: string | null;
+    } | null;
     global_barcode_mismatch_pruned_candidates: number;
+    one_store_exact_code_price_is_cheaper: boolean;
     pruned_candidate_score_count: number;
   };
   decisions: {
     canonical_source_expansion_candidate: boolean;
+    cheaper_finding_status:
+      | "blocked_no_selected_store_source_evidence"
+      | "blocked_non_global_barcode_source_evidence"
+      | "blocked_no_strictly_cheaper_official_price"
+      | "reviewable_one_store_exact_code_cheaper_evidence"
+      | "reviewable_two_store_exact_code_cheaper_evidence";
     gold_coverage_status:
       | "blocked_no_selected_store_source_evidence"
       | "blocked_one_selected_store_only"
@@ -83,6 +98,7 @@ interface GapDecision {
     may_write_db: false;
     review_decision:
       | "keep_blocked_missing_selected_store_evidence"
+      | "keep_review_only_one_store_cheaper_exact_code_evidence"
       | "keep_review_only_two_store_evidence";
   };
   blockers: string[];
@@ -106,8 +122,10 @@ interface GapSourceReviewReport {
     barcode_compatible_two_selected_store_candidates: number;
     canonical_source_expansion_candidates: number;
     gap_count: number;
+    one_store_exact_code_cheaper_candidates: number;
     one_selected_store_only_gaps: number;
     selected_store_staging_rows: number;
+    strictly_cheaper_official_price_gap_candidates: number;
     zero_selected_store_gaps: number;
   };
   gap_decisions: GapDecision[];
@@ -206,6 +224,14 @@ function run(options: CliOptions): GapSourceReviewReport {
   const twoStoreCandidates = gapDecisions.filter(
     (decision) => decision.decisions.canonical_source_expansion_candidate,
   ).length;
+  const oneStoreCheaperCandidates = gapDecisions.filter(
+    (decision) =>
+      decision.selected_store_presence.filter((presence) => presence.present).length === 1 &&
+      decision.evidence_quality.one_store_exact_code_price_is_cheaper,
+  ).length;
+  const strictlyCheaperOfficialPriceGapCandidates = gapDecisions.filter(
+    (decision) => decision.evidence_quality.cheapest_one_store_exact_code_price !== null,
+  ).length;
   const oneStoreGaps = gapDecisions.filter(
     (decision) =>
       decision.selected_store_presence.filter((presence) => presence.present).length === 1,
@@ -229,8 +255,11 @@ function run(options: CliOptions): GapSourceReviewReport {
       barcode_compatible_two_selected_store_candidates: twoStoreCandidates,
       canonical_source_expansion_candidates: twoStoreCandidates,
       gap_count: gapRows.length,
+      one_store_exact_code_cheaper_candidates: oneStoreCheaperCandidates,
       one_selected_store_only_gaps: oneStoreGaps,
       selected_store_staging_rows: stagingRows.length,
+      strictly_cheaper_official_price_gap_candidates:
+        strictlyCheaperOfficialPriceGapCandidates,
       zero_selected_store_gaps: zeroStoreGaps,
     },
     gap_decisions: gapDecisions,
@@ -420,6 +449,9 @@ function buildGapDecision(
   const barcodeCompatibleTwoStoreEvidence =
     missingSelectedStores.length === 0 && allSelectedRowsGlobalBarcode;
   const oneStoreOnly = selectedPresence.filter((presence) => presence.present).length === 1;
+  const cheapestExactCodePrice = allSelectedRowsGlobalBarcode
+    ? findCheapestExactCodePrice(gapRow, selectedRows)
+    : null;
   const goldCoverageStatus =
     selectedRows.length === 0
       ? "blocked_no_selected_store_source_evidence"
@@ -428,6 +460,16 @@ function buildGapDecision(
         : barcodeCompatibleTwoStoreEvidence
           ? "reviewable_two_selected_store_barcode_evidence"
           : "blocked_one_selected_store_only";
+  const cheaperFindingStatus =
+    selectedRows.length === 0
+      ? "blocked_no_selected_store_source_evidence"
+      : !allSelectedRowsGlobalBarcode
+        ? "blocked_non_global_barcode_source_evidence"
+        : !cheapestExactCodePrice
+          ? "blocked_no_strictly_cheaper_official_price"
+          : barcodeCompatibleTwoStoreEvidence
+            ? "reviewable_two_store_exact_code_cheaper_evidence"
+            : "reviewable_one_store_exact_code_cheaper_evidence";
 
   return {
     receipt_code: gapRow.receipt_code,
@@ -442,19 +484,25 @@ function buildGapDecision(
     evidence_quality: {
       all_selected_rows_global_barcode: allSelectedRowsGlobalBarcode,
       barcode_compatible_two_selected_store_evidence: barcodeCompatibleTwoStoreEvidence,
+      cheapest_one_store_exact_code_price: cheapestExactCodePrice,
       global_barcode_mismatch_pruned_candidates:
         gapRow.hard_gate_counts.global_barcode_mismatch ?? 0,
+      one_store_exact_code_price_is_cheaper:
+        oneStoreOnly && cheapestExactCodePrice !== null,
       pruned_candidate_score_count: gapRow.pruned_candidate_score_count,
     },
     decisions: {
       canonical_source_expansion_candidate: barcodeCompatibleTwoStoreEvidence,
+      cheaper_finding_status: cheaperFindingStatus,
       gold_coverage_status: goldCoverageStatus,
       may_activate_alias: false,
       may_run_ocr_e2e_release_gate_as_promotion: false,
       may_write_db: false,
-      review_decision: barcodeCompatibleTwoStoreEvidence
-        ? "keep_review_only_two_store_evidence"
-        : "keep_blocked_missing_selected_store_evidence",
+      review_decision: reviewDecisionForGap({
+        barcodeCompatibleTwoStoreEvidence,
+        cheapestExactCodePrice,
+        oneStoreOnly,
+      }),
     },
     blockers: blockersForGap({
       barcodeCompatibleTwoStoreEvidence,
@@ -462,6 +510,53 @@ function buildGapDecision(
       selectedRowCount: selectedRows.length,
     }),
   };
+}
+
+function findCheapestExactCodePrice(
+  gapRow: SourceBackedCoverageGapRow,
+  selectedRows: SourceRowEvidence[],
+): GapDecision["evidence_quality"]["cheapest_one_store_exact_code_price"] {
+  const receiptLineTotals = gapRow.receipt_refs
+    .map((ref) => ref.line_total)
+    .filter((value): value is number => typeof value === "number" && Number.isFinite(value));
+  if (receiptLineTotals.length === 0) return null;
+
+  const cheapestCandidates = selectedRows
+    .flatMap((row) =>
+      receiptLineTotals
+        .filter((lineTotal) => row.item_price !== null && row.item_price < lineTotal)
+        .map((lineTotal) => ({
+          chain_key: row.chain_key,
+          item_price: row.item_price as number,
+          line_total: lineTotal,
+          savings: roundMoney(lineTotal - (row.item_price as number)),
+          source_row_ref: row.source_row_ref,
+          store_code: row.store_code,
+        })),
+    )
+    .sort((left, right) => right.savings - left.savings || left.item_price - right.item_price);
+
+  return cheapestCandidates[0] ?? null;
+}
+
+function reviewDecisionForGap({
+  barcodeCompatibleTwoStoreEvidence,
+  cheapestExactCodePrice,
+  oneStoreOnly,
+}: {
+  barcodeCompatibleTwoStoreEvidence: boolean;
+  cheapestExactCodePrice: GapDecision["evidence_quality"]["cheapest_one_store_exact_code_price"];
+  oneStoreOnly: boolean;
+}): GapDecision["decisions"]["review_decision"] {
+  if (barcodeCompatibleTwoStoreEvidence) return "keep_review_only_two_store_evidence";
+  if (oneStoreOnly && cheapestExactCodePrice !== null) {
+    return "keep_review_only_one_store_cheaper_exact_code_evidence";
+  }
+  return "keep_blocked_missing_selected_store_evidence";
+}
+
+function roundMoney(value: number): number {
+  return Math.round(value * 100) / 100;
 }
 
 function blockersForGap({

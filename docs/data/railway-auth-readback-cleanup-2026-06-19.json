@@ -1,0 +1,32 @@
+{
+  "artifact": "railway_auth_readback_cleanup",
+  "artifact_version": "1.0",
+  "generated_at": "2026-06-19",
+  "railway_cli_version": "5.15.0",
+  "commands": [
+    {
+      "command": "railway whoami --json",
+      "exit_code": 1,
+      "sanitized_result": "unauthorized_invalid_oauth_refresh_token"
+    },
+    {
+      "command": "railway status --json",
+      "exit_code": 1,
+      "sanitized_result": "unauthorized_invalid_oauth_refresh_token"
+    }
+  ],
+  "environment": {
+    "railway_token_present": false
+  },
+  "public_app_smoke": {
+    "verified_in_previous_batch": true,
+    "url": "https://web-production-f564a.up.railway.app",
+    "authenticated_source_metadata_readback": false
+  },
+  "status": "blocked_requires_railway_relogin_or_api_token",
+  "blockers": [
+    "railway_cli_oauth_refresh_token_invalid_grant",
+    "railway_token_missing",
+    "authenticated_project_service_deployment_metadata_not_read_back"
+  ]
+}
