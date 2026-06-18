@@ -1,0 +1,28 @@
+{
+  "artifact": "runtime_active_alias_matching_decision",
+  "generated_at": "2026-06-18",
+  "status": "blocked_waiting_for_alias_promotion_evaluator",
+  "input_refs": {
+    "alias_source_review_decision": "docs/data/alias-source-review-decision-2026-06-18.json",
+    "alias_evaluator_prep": "docs/data/alias-evaluator-prep-2026-06-17.json"
+  },
+  "decision": {
+    "implement_active_alias_runtime_matching_now": false,
+    "activate_existing_aliases": false,
+    "enable_fuzzy_runtime_matching": false,
+    "keep_exact_code_runtime_matching_enabled": true,
+    "keep_fail_closed_ambiguity_behavior": true
+  },
+  "required_before_implementation": [
+    "At least one source-backed alias promotion candidate with reviewed normalized alias text.",
+    "Uniqueness proof for active normalized aliases and source-product references.",
+    "Evaluator rerun proving zero false positives on positive, near-miss negative, barcode, and ambiguous cases.",
+    "Migration/import step that marks only approved aliases active.",
+    "Runtime tests proving duplicate active aliases and ambiguous fuzzy candidates return unmatched."
+  ],
+  "current_runtime_state": {
+    "source_code_exact_matching_enabled": true,
+    "active_alias_matching_enabled": false,
+    "fuzzy_matching_enabled": false
+  }
+}

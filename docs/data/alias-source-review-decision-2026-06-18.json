@@ -1,0 +1,40 @@
+{
+  "artifact": "alias_source_review_decision",
+  "generated_at": "2026-06-18",
+  "status": "blocked_no_alias_activation_candidates",
+  "input_refs": {
+    "alias_source_review_packet": "docs/data/alias-source-review-packet-2026-06-17.json",
+    "alias_evaluator_prep": "docs/data/alias-evaluator-prep-2026-06-17.json",
+    "offline_alias_candidates": "docs/data/offline-alias-candidates-2026-06-17.json"
+  },
+  "input_snapshot": {
+    "benchmark_receipts": 10,
+    "labeled_product_lines": 36,
+    "unique_visible_codes": 28,
+    "existing_seed_code_packets": 2,
+    "offline_alias_review_candidate_packets": 1,
+    "broader_source_identity_candidate_packets": 1,
+    "strict_import_candidate_count": 0,
+    "review_candidate_count": 1
+  },
+  "decision": {
+    "may_auto_accept_aliases": false,
+    "may_activate_aliases": false,
+    "may_match_runtime_from_aliases": false,
+    "may_enable_fuzzy_matching": false,
+    "may_write_db": false,
+    "may_import_source_rows": false,
+    "may_promote_live_proof": false
+  },
+  "accepted_follow_up": [
+    "Prepare human-readable review packets for the single offline alias candidate and any future source-backed candidates.",
+    "Require source evidence and evaluator proof before any alias becomes active.",
+    "Keep OCR labels and OCR rows as review hints only, not source truth."
+  ],
+  "remaining_blockers": [
+    "strict_import_candidate_count_is_zero",
+    "no_active_alias_promotion_approval",
+    "alias_evaluator_not_ready",
+    "source_evidence_missing_for_runtime_alias_matching"
+  ]
+}

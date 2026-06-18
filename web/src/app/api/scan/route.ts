@@ -29,7 +29,7 @@ export const runtime = "nodejs";
  * POST /api/scan
  *
  * MVP proof route: reads the verified 2-chain seed from Postgres, runs exact
- * source-code matching, stores a scan session, and keeps OCR/fuzzy/alias/price
+ * source-code matching, stores a scan session, and keeps broad OCR/fuzzy/alias
  * readiness explicitly blocked until their gates move.
  */
 export async function POST(request: Request) {
@@ -42,6 +42,7 @@ export async function POST(request: Request) {
       receiptLines: intake.receiptLines,
       catalogRows,
       enableLivePriceComparison: true,
+      ocrExactCodeRuntimeFeedAccepted: intake.ocrExactCodeRuntimeFeedAccepted,
       receiptStore: parsedRequest.receiptStore,
       snapshotDate,
     });
@@ -108,6 +109,7 @@ async function resolveReceiptIntake(parsedRequest: ParsedScanRequest) {
       ocrAttempted: false,
       ocrProviderConfigured: isGoogleVisionConfigured(),
       ocrProviderExecutionAllowed: false,
+      ocrExactCodeRuntimeFeedAccepted: false,
       detectedReceiptTotal: null,
       receiptLines: parsedRequest.receiptLines,
     };
@@ -129,6 +131,7 @@ async function resolveReceiptIntake(parsedRequest: ParsedScanRequest) {
       ocrAttempted: false,
       ocrProviderConfigured,
       ocrProviderExecutionAllowed,
+      ocrExactCodeRuntimeFeedAccepted: false,
       detectedReceiptTotal: null,
       receiptLines: buildManualSeedDemoReceiptLines(),
     };
@@ -151,15 +154,15 @@ async function resolveReceiptIntake(parsedRequest: ParsedScanRequest) {
 
     return {
       blockers: [
-        "ocr_benchmark_not_passed",
-        "ocr_parser_acceptance_not_passed",
         "ocr_output_exact_code_price_lines_only",
+        "broad_ocr_live_proof_blocked_until_source_alias_expansion",
       ],
-      evidenceStatus: "ocr_output_test_only_not_benchmark_accepted" as const,
+      evidenceStatus: "ocr_benchmark_accepted_exact_code_price_lines_only" as const,
       mode: "google_vision_ocr_code_price_lines" as const,
       ocrAttempted: true,
       ocrProviderConfigured: true,
       ocrProviderExecutionAllowed: true,
+      ocrExactCodeRuntimeFeedAccepted: true,
       detectedReceiptTotal,
       receiptLines,
     };

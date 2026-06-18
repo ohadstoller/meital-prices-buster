@@ -492,6 +492,35 @@ describe("buildRuntimeScanResponse", () => {
     });
   });
 
+  it("does not return OCR benchmark blockers after exact-code OCR feed is accepted", () => {
+    const report = buildRuntimeScanResponse({
+      receiptLines: [
+        {
+          id: "line_1",
+          rawName: "חלב",
+          itemCode: "7290004131074",
+          lineTotal: 7.5,
+        },
+      ],
+      catalogRows: [
+        { ...baseRow, price: 6.2, storeName: "שופרסל" },
+      ],
+      enableLivePriceComparison: true,
+      ocrExactCodeRuntimeFeedAccepted: true,
+      receiptStore: { name: "demo", chain: "manual", city: "Ramat Gan" },
+      snapshotDate: "2026-06-10",
+    });
+
+    expect(report.blockerCodes).not.toContain("ocr_provider_blocked_until_benchmark");
+    expect(report.blockerCodes).toEqual(
+      expect.arrayContaining([
+        "active_alias_matching_blocked",
+        "fuzzy_matching_blocked_until_false_positive_evaluator",
+        "live_price_comparison_first_subset_only_no_live_proof",
+      ]),
+    );
+  });
+
   it("leaves exact source matches unmatched when live comparison is enabled but price is missing", () => {
     const report = buildRuntimeScanResponse({
       receiptLines: [

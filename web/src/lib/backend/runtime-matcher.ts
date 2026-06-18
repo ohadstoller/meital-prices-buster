@@ -38,6 +38,7 @@ export interface RuntimeMatcherInput {
   receiptStore: Store;
   snapshotDate: string;
   enableLivePriceComparison?: boolean;
+  ocrExactCodeRuntimeFeedAccepted?: boolean;
 }
 
 export interface RuntimeMatcherResult {
@@ -221,7 +222,9 @@ export function buildRuntimeScanResponse(
     blockerCodes: [
       "active_alias_matching_blocked",
       "fuzzy_matching_blocked_until_false_positive_evaluator",
-      "ocr_provider_blocked_until_benchmark",
+      ...(input.ocrExactCodeRuntimeFeedAccepted
+        ? []
+        : ["ocr_provider_blocked_until_benchmark"]),
       ...(livePriceComparisonReady
         ? ["live_price_comparison_first_subset_only_no_live_proof"]
         : ["price_comparison_evaluator_gate_blocked"]),

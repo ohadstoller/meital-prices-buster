@@ -99,7 +99,7 @@ describe("POST /api/scan OCR intake", () => {
     expect(extractTextWithGoogleVision).not.toHaveBeenCalled();
   });
 
-  it("marks Google Vision OCR output as exact-code test-only intake", async () => {
+  it("marks Google Vision OCR output as accepted exact-code intake only", async () => {
     vi.mocked(isGoogleVisionConfigured).mockReturnValue(true);
     vi.mocked(isGoogleVisionOcrExecutionAllowed).mockReturnValue(true);
     vi.mocked(extractTextWithGoogleVision).mockResolvedValue({
@@ -123,17 +123,21 @@ describe("POST /api/scan OCR intake", () => {
     expect(body.intake).toMatchObject({
       mode: "google_vision_ocr_code_price_lines",
       ocrAttempted: true,
-      evidenceStatus: "ocr_output_test_only_not_benchmark_accepted",
+      evidenceStatus: "ocr_benchmark_accepted_exact_code_price_lines_only",
       detectedReceiptTotal: 7.35,
     });
     expect(body.intake?.blockers).toEqual(
       expect.arrayContaining([
-        "ocr_benchmark_not_passed",
-        "ocr_parser_acceptance_not_passed",
         "ocr_output_exact_code_price_lines_only",
+        "broad_ocr_live_proof_blocked_until_source_alias_expansion",
+        "active_alias_matching_blocked",
+        "fuzzy_matching_blocked_until_false_positive_evaluator",
         "live_price_comparison_first_subset_only_no_live_proof",
       ]),
     );
+    expect(body.intake?.blockers).not.toContain("ocr_benchmark_not_passed");
+    expect(body.intake?.blockers).not.toContain("ocr_parser_acceptance_not_passed");
+    expect(body.intake?.blockers).not.toContain("ocr_provider_blocked_until_benchmark");
     expect(body.capabilityFlags).toMatchObject({
       ocrProviderConfigured: true,
       ocrProviderExecutionAllowed: true,
@@ -203,16 +207,20 @@ describe("POST /api/scan OCR intake", () => {
     expect(body.intake).toMatchObject({
       mode: "google_vision_ocr_code_price_lines",
       ocrAttempted: true,
-      evidenceStatus: "ocr_output_test_only_not_benchmark_accepted",
+      evidenceStatus: "ocr_benchmark_accepted_exact_code_price_lines_only",
     });
     expect(body.intake?.blockers).toEqual(
       expect.arrayContaining([
-        "ocr_benchmark_not_passed",
-        "ocr_parser_acceptance_not_passed",
         "ocr_output_exact_code_price_lines_only",
+        "broad_ocr_live_proof_blocked_until_source_alias_expansion",
+        "active_alias_matching_blocked",
+        "fuzzy_matching_blocked_until_false_positive_evaluator",
         "live_price_comparison_first_subset_only_no_live_proof",
       ]),
     );
+    expect(body.intake?.blockers).not.toContain("ocr_benchmark_not_passed");
+    expect(body.intake?.blockers).not.toContain("ocr_parser_acceptance_not_passed");
+    expect(body.intake?.blockers).not.toContain("ocr_provider_blocked_until_benchmark");
     expect(body.capabilityFlags).toMatchObject({
       activeAliasMatchingEnabled: false,
       fuzzyMatchingEnabled: false,

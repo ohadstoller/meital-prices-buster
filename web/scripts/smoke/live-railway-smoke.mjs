@@ -5,6 +5,10 @@ import path from "node:path";
 
 const DEFAULT_BASE_URL = "https://web-production-f564a.up.railway.app";
 const PNG_SIGNATURE = [137, 80, 78, 71, 13, 10, 26, 10];
+const EXACT_CODE_OCR_EVIDENCE_STATUSES = new Set([
+  "ocr_benchmark_accepted_exact_code_price_lines_only",
+  "ocr_output_test_only_not_benchmark_accepted",
+]);
 
 async function main() {
   const options = parseArgs(process.argv.slice(2));
@@ -40,7 +44,10 @@ async function main() {
     assert(scan.body.capabilityFlags?.ocrProviderExecutionAllowed === true, "OCR provider execution must be allowed.");
     assert(scan.body.intake?.ocrAttempted === true, "Image OCR smoke must attempt OCR.");
     assert(scan.body.intake?.mode === "google_vision_ocr_code_price_lines", "Image OCR smoke must use Google Vision OCR intake mode.");
-    assert(scan.body.intake?.evidenceStatus === "ocr_output_test_only_not_benchmark_accepted", "OCR output must remain test-only.");
+    assert(
+      EXACT_CODE_OCR_EVIDENCE_STATUSES.has(scan.body.intake?.evidenceStatus),
+      "OCR output must be conservative exact-code intake.",
+    );
   }
 
   const scanProductCount = scan.body.products.length;

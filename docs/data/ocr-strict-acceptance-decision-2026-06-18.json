@@ -1,0 +1,46 @@
+{
+  "artifact": "ocr_strict_acceptance_decision",
+  "generated_at": "2026-06-18",
+  "status": "accepted_exact_code_price_line_runtime_feed_only",
+  "input_refs": {
+    "metrics": "docs/data/ocr-benchmark-metrics-2026-06-17.json",
+    "ground_truth_report": "docs/data/ocr-benchmark-ground-truth-report-2026-06-17.json",
+    "coverage": "docs/data/receipt-overlap-coverage-2026-06-17.json"
+  },
+  "metrics_snapshot": {
+    "benchmark_receipts": 10,
+    "labeled_product_lines": 36,
+    "product_line_precision": 1,
+    "product_line_recall": 1,
+    "parser_row_pairing_recall": 1,
+    "exact_source_code_extraction": 1,
+    "exact_item_price_extraction": 1,
+    "receipt_total_detection": 1,
+    "parser_row_pairing_false_positives": 0
+  },
+  "decision": {
+    "provider": "google_vision",
+    "parser": "conservative_hebrew_receipt_code_price_lines",
+    "accepted_runtime_feed": "exact_source_code_or_global_barcode_plus_line_price_only",
+    "may_feed_runtime_matching_from_ocr": true,
+    "may_use_detected_receipt_total_as_diagnostic": true,
+    "may_treat_ocr_as_source_evidence": false,
+    "may_import_source_rows_from_ocr": false,
+    "may_activate_aliases_from_ocr": false,
+    "may_enable_fuzzy_matching": false,
+    "may_promote_broad_live_proof": false,
+    "arbitrary_hebrew_receipts_accepted": false
+  },
+  "runtime_requirements": [
+    "Only OCR rows with a conservative same-line product code and line price may feed matching.",
+    "Runtime must continue exact-code matching first and fail closed for missing, invalid, ambiguous, unpriced, or non-cheaper rows.",
+    "Runtime must keep active aliases and fuzzy matching disabled until the alias evaluator/promoter gate passes.",
+    "UI and API copy must not claim OCR works for every Hebrew receipt."
+  ],
+  "remaining_blockers": [
+    "source_catalog_coverage_is_still_small",
+    "active_aliases_not_promoted",
+    "fuzzy_matching_not_evaluator_approved",
+    "broad_live_proof_not_ready"
+  ]
+}

@@ -827,7 +827,7 @@ function buildBlockers(
     "active_alias_matching_blocked",
     "fuzzy_matching_blocked_until_false_positive_evaluator",
     "receipt_inputs_missing",
-    "ocr_benchmark_not_passed",
+    "broad_ocr_live_proof_blocked_until_source_alias_expansion",
     "barcode_live_proof_blocked",
     ...(storePriceProof.status === "verified_first_live_subset"
       ? ["store_prices_available_but_live_comparison_still_blocked"]
