@@ -65,4 +65,28 @@ describe("ProductCard", () => {
         Node.DOCUMENT_POSITION_FOLLOWING
     ).toBeTruthy();
   });
+
+  it("shows unit prices and quantity for multi-unit receipt rows", () => {
+    render(
+      <ProductCard
+        product={{
+          ...baseProduct,
+          name: "עוגיות שוקולד ציפס ל",
+          pricePaid: 37.2,
+          priceFair: 35.7,
+          diff: 1.5,
+          receiptQuantity: 3,
+          receiptUnitPrice: 12.4,
+          fairUnitPrice: 11.9,
+        }}
+        evidenceNum={1}
+      />
+    );
+
+    expect(screen.getByText("₪12.40")).toBeInTheDocument();
+    expect(screen.getByText("₪11.90")).toBeInTheDocument();
+    expect(screen.getByText(/3 יחידות/)).toBeInTheDocument();
+    expect(screen.getByText(/חיסכון כולל ₪1\.50/)).toBeInTheDocument();
+    expect(screen.queryByText(/₪37\.20/)).not.toBeInTheDocument();
+  });
 });

@@ -19,7 +19,8 @@ The controlled `8410376037883` exact-code cheaper candidate was imported into th
 - DB now reports 1,593 canonical products, 3,185 source products, 1,593 inactive barcode aliases, and 3,200 store-price rows.
 - The one-store import verify report proves 1 content-bound canonical/source/inactive-alias/store-price row for `8410376037883`.
 - The evaluator still reports `falsePositives=0` and keeps broad promotion blocked.
-- Local and live OCR/browser smokes show `2` matched cheaper findings and `6` unmatched/filtered rows on the controlled Rami Levy receipt fixture.
+- The original local/live OCR browser smokes showed `2` matched cheaper findings and `6` unmatched/filtered rows on the controlled Rami Levy fixture, but that evidence is superseded by the receipt unit-price normalization fix because the `8410376037883` row is a `12.40 X 3` purchase.
+- Corrected local evidence is tracked in [`receipt-unit-price-normalization-fix-2026-06-19.md`](./receipt-unit-price-normalization-fix-2026-06-19.md): the controlled receipt now has `1` matched cheaper finding and `7` unmatched/filtered rows, with the cookies row saving `1.50` instead of `25.30`.
 
 ## Boundaries
 

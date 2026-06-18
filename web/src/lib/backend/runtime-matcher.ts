@@ -10,6 +10,7 @@ export interface ReceiptLineInput {
   quantity?: number | null;
   unit?: string | null;
   unitPrice?: number | null;
+  priceComparisonBasis?: "line_total" | "unit_price" | "blocked_multiplier";
 }
 
 export interface RuntimeCatalogRow {
@@ -83,7 +84,8 @@ export interface RuntimeUnmatchedLine {
     | "matched_source_price_missing"
     | "matched_source_not_cheaper"
     | "matched_alias_price_missing"
-    | "matched_alias_not_cheaper";
+    | "matched_alias_not_cheaper"
+    | "ambiguous_receipt_unit_price";
 }
 
 interface CatalogGroup {
@@ -249,12 +251,18 @@ function matchGroupOrPushUnmatched(
     return;
   }
 
+  const receiptPrice = normalizeReceiptPriceEvidence(line);
+  if (priceComparisonRequested && receiptPrice.status === "blocked") {
+    pushUnmatchedLine(unmatchedLines, line, "ambiguous_receipt_unit_price");
+    return;
+  }
+
   const selectedRow = chooseBestCatalogRow(group.rows, canUseLivePriceComparison);
 
   if (
     canUseLivePriceComparison &&
     selectedRow.price !== null &&
-    !isStrictlyCheaper(selectedRow.price, line.lineTotal)
+    !isStrictlyCheaper(selectedRow.price, receiptPrice.comparableUnitPrice)
   ) {
     pushUnmatchedLine(unmatchedLines, line, notCheaperReason);
     return;
@@ -376,9 +384,13 @@ function toMatchedProduct(
   selectedRow?: RuntimeCatalogRow,
 ): MatchedProduct {
   const best = selectedRow ?? chooseBestCatalogRow(group.rows, livePriceComparisonReady);
+  const receiptPrice = normalizeReceiptPriceEvidence(line);
   const fairPrice =
-    livePriceComparisonReady && best.price !== null ? best.price : line.lineTotal;
+    livePriceComparisonReady && best.price !== null
+      ? roundMoney(best.price * receiptPrice.quantity)
+      : line.lineTotal;
   const diff = roundMoney(Math.max(0, line.lineTotal - fairPrice));
+  const usesUnitPrice = receiptPrice.basis === "unit_price";
 
   return {
     id: `mvp_${index + 1}_${group.canonicalProductId}`,
@@ -386,6 +398,13 @@ function toMatchedProduct(
     barcode: group.barcode,
     pricePaid: roundMoney(line.lineTotal),
     priceFair: roundMoney(fairPrice),
+    receiptUnitPrice: usesUnitPrice ? receiptPrice.comparableUnitPrice : null,
+    receiptQuantity: usesUnitPrice ? receiptPrice.quantity : null,
+    receiptLineTotal: usesUnitPrice ? roundMoney(line.lineTotal) : null,
+    fairUnitPrice:
+      usesUnitPrice && livePriceComparisonReady && best.price !== null
+        ? roundMoney(best.price)
+        : null,
     diff,
     cheapestChain: best.chainHebrewName ?? best.chainName,
     cheapestStore: best.storeName ?? best.chainHebrewName ?? best.chainName,
@@ -418,6 +437,62 @@ function chooseBestCatalogRow(
 
 function isStrictlyCheaper(candidatePrice: number, receiptLineTotal: number): boolean {
   return roundMoney(candidatePrice) < roundMoney(receiptLineTotal);
+}
+
+interface ReceiptPriceEvidence {
+  status: "usable" | "blocked";
+  basis: "line_total" | "unit_price";
+  comparableUnitPrice: number;
+  quantity: number;
+}
+
+function normalizeReceiptPriceEvidence(line: ReceiptLineInput): ReceiptPriceEvidence {
+  if (line.priceComparisonBasis === "blocked_multiplier") {
+    return {
+      status: "blocked",
+      basis: "line_total",
+      comparableUnitPrice: roundMoney(line.lineTotal),
+      quantity: 1,
+    };
+  }
+
+  const quantity = line.quantity ?? null;
+  const unitPrice = line.unitPrice ?? null;
+  if (
+    line.priceComparisonBasis === "unit_price" ||
+    (quantity !== null && unitPrice !== null)
+  ) {
+    if (
+      quantity === null ||
+      unitPrice === null ||
+      !Number.isFinite(quantity) ||
+      !Number.isFinite(unitPrice) ||
+      quantity <= 0 ||
+      unitPrice < 0 ||
+      Math.abs(roundMoney(unitPrice * quantity) - roundMoney(line.lineTotal)) > 0.02
+    ) {
+      return {
+        status: "blocked",
+        basis: "line_total",
+        comparableUnitPrice: roundMoney(line.lineTotal),
+        quantity: 1,
+      };
+    }
+
+    return {
+      status: "usable",
+      basis: "unit_price",
+      comparableUnitPrice: roundMoney(unitPrice),
+      quantity,
+    };
+  }
+
+  return {
+    status: "usable",
+    basis: "line_total",
+    comparableUnitPrice: roundMoney(line.lineTotal),
+    quantity: 1,
+  };
 }
 
 function buildSummary(

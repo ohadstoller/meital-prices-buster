@@ -22,6 +22,10 @@ interface Props {
   compact?: boolean;
   /** Optional cheapest-where summary, shown in the bottom row. */
   cheapest?: { chain: string; city?: string } | null;
+  /** Optional receipt quantity/unit context. */
+  priceNote?: string | null;
+  /** Optional total savings context for multi-unit receipt rows. */
+  savingsNote?: string | null;
 }
 
 /**
@@ -39,6 +43,8 @@ export function EvidenceProductCard({
   stampColor = "var(--color-red)",
   compact = false,
   cheapest,
+  priceNote,
+  savingsNote,
 }: Props) {
   const fairLocation = cheapest
     ? [cheapest.chain, cheapest.city].filter(Boolean).join(" ")
@@ -126,6 +132,13 @@ export function EvidenceProductCard({
             </div>
           )}
 
+          {showVerdict && (priceNote || savingsNote) && (
+            <div className="mt-2 flex flex-wrap gap-x-2 gap-y-1 text-[11px] font-semibold leading-snug text-ink-70">
+              {priceNote && <span>{priceNote}</span>}
+              {savingsNote && <span>{savingsNote}</span>}
+            </div>
+          )}
+
           {!showVerdict && (paid != null || fair != null) && (
             <div
               className="mt-3 flex items-start justify-between border-t border-ink-15 pt-2.5"
@@ -155,6 +168,13 @@ export function EvidenceProductCard({
                   )}
                 </div>
               )}
+            </div>
+          )}
+
+          {!showVerdict && (priceNote || savingsNote) && (
+            <div className="mt-2 flex flex-wrap gap-x-2 gap-y-1 text-[11px] font-semibold leading-snug text-ink-70">
+              {priceNote && <span>{priceNote}</span>}
+              {savingsNote && <span>{savingsNote}</span>}
             </div>
           )}
         </div>

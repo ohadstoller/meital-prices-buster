@@ -237,6 +237,60 @@ describe("POST /api/scan OCR intake", () => {
     });
   });
 
+  it("normalizes OCR quantity rows before returning cheaper evidence", async () => {
+    vi.mocked(isGoogleVisionConfigured).mockReturnValue(true);
+    vi.mocked(isGoogleVisionOcrExecutionAllowed).mockReturnValue(true);
+    vi.mocked(loadManualSeedDemoCatalog).mockResolvedValue([
+      {
+        ...catalogRows[0],
+        sourceProductId: "sp_cookies_rami_levy",
+        sourceItemCode: "8410376037883",
+        sourceItemName: "עוגיות שוקולד ציפס ל",
+        normalizedSourceName: "עוגיות שוקולד ציפס ל",
+        barcodeKind: "global_ean13",
+        canonicalProductId: "cp_cookies",
+        canonicalName: "עוגיות שוקולד ציפס ל",
+        normalizedCanonicalName: "עוגיות שוקולד ציפס ל",
+        chainCode: "7290058140886",
+        chainName: "rami_levy",
+        chainHebrewName: "רמי לוי",
+        storeName: "רמי לוי רמת החייל",
+        price: 11.9,
+        priceUpdateDate: "2026-06-13",
+      },
+    ]);
+    vi.mocked(extractTextWithGoogleVision).mockResolvedValue({
+      provider: "google_vision",
+      text: [
+        "37.20 עוגיות שוקולד ציפ 8410376037883",
+        "12.40 X 3",
+        "לתשלום: 37.20",
+      ].join("\n"),
+    });
+
+    const response = await POST(buildImageRequest());
+    const body = (await response.json()) as ScanResponse;
+
+    expect(response.status).toBe(200);
+    expect(body.products).toHaveLength(1);
+    expect(body.products[0]).toMatchObject({
+      barcode: "8410376037883",
+      matchType: "barcode",
+      pricePaid: 37.2,
+      priceFair: 35.7,
+      diff: 1.5,
+      receiptQuantity: 3,
+      receiptUnitPrice: 12.4,
+      fairUnitPrice: 11.9,
+    });
+    expect(body.summary).toMatchObject({
+      paidTotal: 37.2,
+      fairTotal: 35.7,
+      frayerTax: 1.5,
+      frayerTaxPct: 4.03,
+    });
+  });
+
   it("matches OCR text through approved active aliases without enabling fuzzy matching", async () => {
     const activeAliasRows: RuntimeActiveAliasRow[] = [
       {

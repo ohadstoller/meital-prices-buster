@@ -595,6 +595,114 @@ describe("buildRuntimeScanResponse", () => {
     });
   });
 
+  it("compares multi-quantity receipt rows by unit price and totals savings by quantity", () => {
+    const report = buildRuntimeScanResponse({
+      receiptLines: [
+        {
+          id: "line_cookies",
+          rawName: "עוגיות שוקולד ציפ",
+          itemCode: "8410376037883",
+          lineTotal: 37.2,
+          quantity: 3,
+          unitPrice: 12.4,
+        },
+      ],
+      catalogRows: [
+        {
+          ...baseRow,
+          sourceProductId: "sp_rami_cookies",
+          sourceItemCode: "8410376037883",
+          sourceItemName: "עוגיות שוקולד ציפס ל",
+          barcodeKind: "global_ean13",
+          canonicalProductId: "cp_cookies",
+          canonicalName: "עוגיות שוקולד ציפס ל",
+          normalizedCanonicalName: "עוגיות שוקולד ציפס ל",
+          chainName: "rami_levy",
+          chainHebrewName: "רמי לוי",
+          price: 11.9,
+          storeName: "רמי לוי",
+        },
+      ],
+      enableLivePriceComparison: true,
+      receiptStore: { name: "demo", chain: "manual", city: "Ramat Gan" },
+      snapshotDate: "2026-06-10",
+    });
+
+    expect(report.scanResponse.products).toHaveLength(1);
+    expect(report.scanResponse.products[0]).toMatchObject({
+      barcode: "8410376037883",
+      pricePaid: 37.2,
+      priceFair: 35.7,
+      diff: 1.5,
+      receiptQuantity: 3,
+      receiptUnitPrice: 12.4,
+      fairUnitPrice: 11.9,
+    });
+    expect(report.scanResponse.summary).toMatchObject({
+      paidTotal: 37.2,
+      fairTotal: 35.7,
+      frayerTax: 1.5,
+      frayerTaxPct: 4.03,
+    });
+  });
+
+  it("fails closed when receipt multiplier evidence is explicitly blocked", () => {
+    const report = buildRuntimeScanResponse({
+      receiptLines: [
+        {
+          id: "line_cookies",
+          rawName: "עוגיות שוקולד ציפ",
+          itemCode: "8410376037883",
+          lineTotal: 37.2,
+          quantity: null,
+          unitPrice: null,
+          priceComparisonBasis: "blocked_multiplier",
+        },
+      ],
+      catalogRows: [
+        {
+          ...baseRow,
+          sourceProductId: "sp_rami_cookies",
+          sourceItemCode: "8410376037883",
+          sourceItemName: "עוגיות שוקולד ציפס ל",
+          barcodeKind: "global_ean13",
+          canonicalProductId: "cp_cookies",
+          canonicalName: "עוגיות שוקולד ציפס ל",
+          normalizedCanonicalName: "עוגיות שוקולד ציפס ל",
+          chainName: "rami_levy",
+          chainHebrewName: "רמי לוי",
+          price: 11.9,
+          storeName: "רמי לוי",
+        },
+      ],
+      enableLivePriceComparison: true,
+      receiptStore: { name: "demo", chain: "manual", city: "Ramat Gan" },
+      snapshotDate: "2026-06-10",
+    });
+
+    expect(report.scanResponse.products).toEqual([]);
+    expect(report.unmatchedLines).toEqual([
+      {
+        lineId: "line_cookies",
+        rawName: "עוגיות שוקולד ציפ",
+        itemCode: "8410376037883",
+        lineTotal: 37.2,
+        reason: "ambiguous_receipt_unit_price",
+      },
+    ]);
+    expect(report.scanResponse.summary).toMatchObject({
+      paidTotal: 0,
+      receiptPaidTotal: 37.2,
+      matchedPaidTotal: 0,
+      unmatchedPaidTotal: 37.2,
+      fairTotal: 0,
+      frayerTax: 0,
+      matchedCount: 0,
+      unmatchedCount: 1,
+    });
+    expect(report.capabilityFlags.livePriceComparisonReady).toBe(false);
+  });
+
   it("does not return OCR benchmark blockers after exact-code OCR feed is accepted", () => {
     const report = buildRuntimeScanResponse({
       receiptLines: [

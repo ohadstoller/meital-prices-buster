@@ -44,6 +44,14 @@ export interface MatchedProduct {
   barcode: string | null;
   pricePaid: number;
   priceFair: number;
+  /** Receipt unit price when the receipt line contains quantity evidence. */
+  receiptUnitPrice?: number | null;
+  /** Quantity purchased on this receipt line. Defaults to 1 when absent. */
+  receiptQuantity?: number | null;
+  /** Full receipt line total when distinct from the displayed unit price. */
+  receiptLineTotal?: number | null;
+  /** Cheapest comparable store unit price when quantity evidence exists. */
+  fairUnitPrice?: number | null;
   /** ILS overpaid on this line item. May be 0. */
   diff: number;
   cheapestChain: string;

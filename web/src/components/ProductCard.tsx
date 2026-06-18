@@ -19,6 +19,17 @@ export function ProductCard({
   showVerdict,
   stamp,
 }: Props) {
+  const hasUnitComparison =
+    typeof product.receiptQuantity === "number" &&
+    product.receiptQuantity > 1 &&
+    typeof product.receiptUnitPrice === "number" &&
+    typeof product.fairUnitPrice === "number";
+  const paidDisplay = hasUnitComparison
+    ? product.receiptUnitPrice ?? product.pricePaid
+    : product.pricePaid;
+  const fairDisplay = hasUnitComparison
+    ? product.fairUnitPrice ?? product.priceFair
+    : product.priceFair;
   const pct = product.priceFair
     ? Math.round((product.diff / product.priceFair) * 100)
     : 0;
@@ -27,8 +38,8 @@ export function ProductCard({
   return (
     <EvidenceProductCard
       name={product.name}
-      paid={product.pricePaid.toFixed(2)}
-      fair={product.priceFair.toFixed(2)}
+      paid={paidDisplay.toFixed(2)}
+      fair={fairDisplay.toFixed(2)}
       pct={verdict ? pct : undefined}
       showVerdict={verdict && pct > 0}
       evidenceNum={evidenceNum}
@@ -39,6 +50,16 @@ export function ProductCard({
         chain: product.cheapestStore || product.cheapestChain,
         city: product.cheapestCity,
       }}
+      priceNote={
+        hasUnitComparison
+          ? `${product.receiptQuantity} יחידות`
+          : null
+      }
+      savingsNote={
+        hasUnitComparison && product.diff > 0
+          ? `חיסכון כולל ₪${product.diff.toFixed(2)}`
+          : null
+      }
     />
   );
 }

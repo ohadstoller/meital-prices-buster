@@ -50,3 +50,11 @@ Line totals are still used for receipt totals and matched/unmatched totals. Savi
 - Official comparison price `11.90` produces per-unit saving `0.50` and line saving `1.50`.
 - Local OCR browser smoke no longer displays `37.20` crossed against `11.90` as a unit comparison.
 - Live smoke is rerun after deploy before the fix is marked complete.
+
+## Implementation Evidence
+
+- Local API evidence: `docs/data/local-receipt-unit-price-normalization-api-evidence-2026-06-19.json`
+- Local mocks-off browser smoke: `docs/data/local-receipt-unit-price-normalization-browser-smoke-2026-06-19.json`
+- Result note: `docs/data/receipt-unit-price-normalization-fix-2026-06-19.md`
+
+The local implementation satisfies the unit-price comparison rule and keeps broad OCR/live-proof gates blocked. Live Railway smoke remains the post-deploy completion gate.

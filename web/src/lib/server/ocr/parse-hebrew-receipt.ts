@@ -8,8 +8,12 @@ const RECEIPT_TOTAL_HINT = /(?:לתשלום|ל\s*ת\s*ש\s*ל\s*ו\s*ם)/u;
 const TOTAL_NEARBY_ROWS = 6;
 const ITEM_CODE_PATTERN = /\b\d{7,14}\b/gu;
 const PRICE_PATTERN = /(?<!\d)(\d{1,4}[.,]\d{2})(?!\d)/gu;
-const UNIT_PRICE_MULTIPLIER_PATTERN = /^\s*(?:x|X|×)\s*\d+(?:\b|$)/u;
+const UNIT_PRICE_MULTIPLIER_PATTERN = /^\s*(?:x|X|×)\s*(\d+(?:[.,]\d+)?)(?:\b|$)/u;
 const UNIT_PRICE_MULTIPLIER_CLEANUP_PATTERN = /\b(?:x|X|×)\s*\d+\b/gu;
+const STANDALONE_UNIT_PRICE_MULTIPLIER_PATTERN =
+  /^\s*(\d{1,4}[.,]\d{2})\s*(?:x|X|×)\s*(\d+(?:[.,]\d+)?)\s*$/u;
+const MONEY_TOLERANCE = 0.02;
+const STANDALONE_MULTIPLIER_LOOKBACK_ROWS = 4;
 
 export interface ParsedOcrReceiptLine {
   id: string;
@@ -20,6 +24,7 @@ export interface ParsedOcrReceiptLine {
 
 export function parseHebrewReceiptTextToLines(text: string): ReceiptLineInput[] {
   const parsedLines: ReceiptLineInput[] = [];
+  const pendingStandaloneMultipliers: UnitPriceMultiplier[] = [];
   const rows = text
     .split(/\r?\n/u)
     .map((line) => normalizeOcrLine(line))
@@ -28,8 +33,19 @@ export function parseHebrewReceiptTextToLines(text: string): ReceiptLineInput[] 
   for (const row of rows) {
     if (parsedLines.length >= MAX_OCR_LINES) break;
     const parsed = parseReceiptRow(row, parsedLines.length);
-    if (!parsed) continue;
-    parsedLines.push(parsed);
+    if (!parsed) {
+      const multiplier = parseStandaloneMultiplierRow(row);
+      if (multiplier) {
+        const attachedToPreviousLine = attachStandaloneMultiplierToPreviousLines(
+          parsedLines,
+          multiplier,
+        );
+        if (!attachedToPreviousLine) pendingStandaloneMultipliers.push(multiplier);
+      }
+      continue;
+    }
+
+    parsedLines.push(attachPendingMultiplierIfPresent(parsed, pendingStandaloneMultipliers));
   }
 
   return parsedLines;
@@ -80,9 +96,9 @@ function parseReceiptRow(row: string, index: number): ReceiptLineInput | null {
 
   const itemCode = chooseItemCode(itemCodes);
   const lineTotal = chooseLineTotal(priceCandidates);
+  const multiplier = chooseMultiplier(priceCandidates);
   const rawName = cleanRawName(row, itemCode);
-
-  return {
+  const line: ReceiptLineInput = {
     id: `ocr_line_${index + 1}`,
     rawName: rawName || `OCR line ${index + 1}`,
     itemCode,
@@ -91,11 +107,14 @@ function parseReceiptRow(row: string, index: number): ReceiptLineInput | null {
     unit: null,
     unitPrice: null,
   };
+
+  return multiplier ? attachMultiplierToLine(line, multiplier) : line;
 }
 
 interface PriceCandidate {
   value: number;
   isUnitPriceMultiplier: boolean;
+  multiplierQuantity: number | null;
 }
 
 function collectPriceCandidates(row: string): PriceCandidate[] {
@@ -105,10 +124,15 @@ function collectPriceCandidates(row: string): PriceCandidate[] {
       if (value === null) return null;
       const matchIndex = match.index ?? 0;
       const afterPrice = row.slice(matchIndex + match[0].length);
+      const multiplierMatch = afterPrice.match(UNIT_PRICE_MULTIPLIER_PATTERN);
+      const multiplierQuantity = multiplierMatch
+        ? parseQuantity(multiplierMatch[1])
+        : null;
 
       return {
         value,
-        isUnitPriceMultiplier: UNIT_PRICE_MULTIPLIER_PATTERN.test(afterPrice),
+        isUnitPriceMultiplier: multiplierQuantity !== null,
+        multiplierQuantity,
       };
     })
     .filter((candidate): candidate is PriceCandidate => candidate !== null);
@@ -132,6 +156,19 @@ function chooseLineTotal(candidates: PriceCandidate[]): number {
   ).value;
 }
 
+function chooseMultiplier(candidates: PriceCandidate[]): UnitPriceMultiplier | null {
+  const candidate = candidates.find(
+    (priceCandidate) =>
+      priceCandidate.isUnitPriceMultiplier &&
+      priceCandidate.multiplierQuantity !== null,
+  );
+  if (!candidate || candidate.multiplierQuantity === null) return null;
+  return {
+    unitPrice: candidate.value,
+    quantity: candidate.multiplierQuantity,
+  };
+}
+
 function chooseItemCode(itemCodes: string[]) {
   const ean13 = itemCodes.find((code) => code.length === 13);
   return ean13 ?? itemCodes[0];
@@ -150,6 +187,125 @@ function parsePrice(value: string) {
   const parsed = Number(value.replace(",", "."));
   if (!Number.isFinite(parsed) || parsed < 0) return null;
   return Math.round(parsed * 100) / 100;
+}
+
+interface UnitPriceMultiplier {
+  unitPrice: number;
+  quantity: number;
+}
+
+function parseStandaloneMultiplierRow(row: string): UnitPriceMultiplier | null {
+  const match = row.match(STANDALONE_UNIT_PRICE_MULTIPLIER_PATTERN);
+  if (!match) return null;
+  const unitPrice = parsePrice(match[1]);
+  const quantity = parseQuantity(match[2]);
+  if (unitPrice === null || quantity === null) return null;
+  return { unitPrice, quantity };
+}
+
+function attachMultiplierToLine(
+  line: ReceiptLineInput,
+  multiplier: UnitPriceMultiplier,
+): ReceiptLineInput {
+  if (!doesMultiplierReconcile(line, multiplier)) {
+    return {
+      ...line,
+      quantity: null,
+      unitPrice: null,
+      priceComparisonBasis: "blocked_multiplier",
+    };
+  }
+
+  return {
+    ...line,
+    quantity: multiplier.quantity,
+    unit: null,
+    unitPrice: multiplier.unitPrice,
+    priceComparisonBasis: "unit_price",
+  };
+}
+
+function attachStandaloneMultiplierToPreviousLines(
+  parsedLines: ReceiptLineInput[],
+  multiplier: UnitPriceMultiplier,
+) {
+  if (parsedLines.length === 0) return false;
+
+  const matchIndexes: number[] = [];
+  const startIndex = Math.max(
+    0,
+    parsedLines.length - STANDALONE_MULTIPLIER_LOOKBACK_ROWS,
+  );
+
+  for (let index = parsedLines.length - 1; index >= startIndex; index -= 1) {
+    const line = parsedLines[index];
+    if (line.priceComparisonBasis) continue;
+    if (doesMultiplierReconcile(line, multiplier)) matchIndexes.push(index);
+  }
+
+  if (matchIndexes.length === 1) {
+    const [index] = matchIndexes;
+    parsedLines[index] = attachMultiplierToLine(parsedLines[index], multiplier);
+    return true;
+  }
+
+  if (matchIndexes.length > 1) {
+    for (const index of matchIndexes) {
+      parsedLines[index] = {
+        ...parsedLines[index],
+        quantity: null,
+        unitPrice: null,
+        priceComparisonBasis: "blocked_multiplier",
+      };
+    }
+    return true;
+  }
+
+  const previousLine = parsedLines.at(-1);
+  if (previousLine && !previousLine.priceComparisonBasis) {
+    parsedLines[parsedLines.length - 1] = attachMultiplierToLine(
+      previousLine,
+      multiplier,
+    );
+    return true;
+  }
+
+  return false;
+}
+
+function attachPendingMultiplierIfPresent(
+  line: ReceiptLineInput,
+  pendingStandaloneMultipliers: UnitPriceMultiplier[],
+) {
+  const multiplierIndex = pendingStandaloneMultipliers.findIndex((multiplier) =>
+    doesMultiplierReconcile(line, multiplier),
+  );
+  if (multiplierIndex === -1) return line;
+
+  const [multiplier] = pendingStandaloneMultipliers.splice(multiplierIndex, 1);
+  return attachMultiplierToLine(line, multiplier);
+}
+
+function doesMultiplierReconcile(
+  line: ReceiptLineInput,
+  multiplier: UnitPriceMultiplier,
+) {
+  return (
+    Math.abs(
+      roundMoney(multiplier.unitPrice * multiplier.quantity) -
+        roundMoney(line.lineTotal),
+    ) <= MONEY_TOLERANCE
+  );
+}
+
+function parseQuantity(value: string) {
+  const parsed = Number(value.replace(",", "."));
+  if (!Number.isFinite(parsed) || parsed <= 0) return null;
+  return Math.round(parsed * 1000) / 1000;
+}
+
+function roundMoney(value: number) {
+  return Math.round(value * 100) / 100;
 }
 
 function normalizeOcrLine(value: string) {

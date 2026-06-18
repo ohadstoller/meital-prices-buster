@@ -1,5 +1,11 @@
 # Receipt Unit-Price Normalization Fix Task - 2026-06-19
 
+## Completion Update
+
+Implemented locally on 2026-06-19. Evidence is documented in [`receipt-unit-price-normalization-fix-2026-06-19.md`](./receipt-unit-price-normalization-fix-2026-06-19.md), with API proof in [`local-receipt-unit-price-normalization-api-evidence-2026-06-19.json`](./local-receipt-unit-price-normalization-api-evidence-2026-06-19.json) and mocks-off browser proof in [`local-receipt-unit-price-normalization-browser-smoke-2026-06-19.json`](./local-receipt-unit-price-normalization-browser-smoke-2026-06-19.json).
+
+The old `2` matched / `6` unmatched controlled-smoke evidence is superseded for demo purposes. The corrected local evidence is `1` matched cheaper row and `7` unmatched/filtered rows, with `8410376037883` producing a `1.50` line saving rather than a `25.30` line-total/unit-price mismatch.
+
 ## Problem
 
 The controlled Rami Levy OCR fixture surfaced a customer-facing savings bug for source code `8410376037883`.

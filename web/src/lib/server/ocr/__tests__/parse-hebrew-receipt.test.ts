@@ -51,12 +51,101 @@ describe("parseHebrewReceiptTextToLines", () => {
       expect.objectContaining({
         itemCode: "8410376037883",
         lineTotal: 37.2,
+        quantity: 3,
+        unitPrice: 12.4,
         rawName: "עוגיות שוקולד ציפ",
       }),
       expect.objectContaining({
         itemCode: "8410376061772",
         lineTotal: 41.8,
+        quantity: 2,
+        unitPrice: 20.9,
         rawName: "גולבו ללא גלוטן",
+      }),
+    ]);
+  });
+
+  it("attaches a following standalone unit-price multiplier row to the previous product line", () => {
+    const lines = parseHebrewReceiptTextToLines(`
+      37.20 עוגיות שוקולד ציפ 8410376037883
+      12.40 X 3
+    `);
+
+    expect(lines).toEqual([
+      expect.objectContaining({
+        itemCode: "8410376037883",
+        lineTotal: 37.2,
+        quantity: 3,
+        unitPrice: 12.4,
+        rawName: "עוגיות שוקולד ציפ",
+      }),
+    ]);
+  });
+
+  it("blocks unit-price comparison when a following multiplier row does not reconcile", () => {
+    const lines = parseHebrewReceiptTextToLines(`
+      37.20 עוגיות שוקולד ציפ 8410376037883
+      12.40 X 4
+    `);
+
+    expect(lines).toEqual([
+      expect.objectContaining({
+        itemCode: "8410376037883",
+        lineTotal: 37.2,
+        quantity: null,
+        unitPrice: null,
+        priceComparisonBasis: "blocked_multiplier",
+        rawName: "עוגיות שוקולד ציפ",
+      }),
+    ]);
+  });
+
+  it("attaches a standalone multiplier to the recent line whose total reconciles", () => {
+    const lines = parseHebrewReceiptTextToLines(`
+      8410376037883 עוגיות שוקולד ציפ 37.20
+      7290000189192 סופר מטלית מטליות 15.90
+      884912129512 קוקו פבלס דגני בו 21.60
+      12.40 X 3
+    `);
+
+    expect(lines).toEqual([
+      expect.objectContaining({
+        itemCode: "8410376037883",
+        lineTotal: 37.2,
+        quantity: 3,
+        unitPrice: 12.4,
+        rawName: "עוגיות שוקולד ציפ",
+      }),
+      expect.objectContaining({
+        itemCode: "7290000189192",
+        lineTotal: 15.9,
+        quantity: null,
+        unitPrice: null,
+        rawName: "סופר מטלית מטליות",
+      }),
+      expect.objectContaining({
+        itemCode: "884912129512",
+        lineTotal: 21.6,
+        quantity: null,
+        unitPrice: null,
+        rawName: "קוקו פבלס דגני בו",
+      }),
+    ]);
+  });
+
+  it("attaches a pending standalone multiplier emitted before its product row", () => {
+    const lines = parseHebrewReceiptTextToLines(`
+      20.00 X 6
+      8410376064353 ביסקוויט עם מילוי 120.00
+    `);
+
+    expect(lines).toEqual([
+      expect.objectContaining({
+        itemCode: "8410376064353",
+        lineTotal: 120,
+        quantity: 6,
+        unitPrice: 20,
+        rawName: "ביסקוויט עם מילוי",
       }),
     ]);
   });

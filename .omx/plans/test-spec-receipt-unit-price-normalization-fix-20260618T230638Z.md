@@ -27,6 +27,12 @@
 - Local mocks-off OCR/browser smoke with `receipts/receipt-sample-20260610-05-rami-levy-long-327.jpg`.
 - Live OCR/browser smoke after deploy if local tests pass.
 
+## Verified Locally
+
+- Targeted parser/runtime/API/UI suite passed with `39` tests.
+- Local mocks-off OCR/browser smoke passed with `1` matched cheaper row, `7` unmatched/filtered rows, and share PNG rendering.
+- API evidence proves `8410376037883` uses receipt unit price `12.40`, quantity `3`, fair unit price `11.90`, fair line total `35.70`, and saving `1.50`.
+
 ## Non-Goals
 
 - Do not import catalog rows.

@@ -1,0 +1,76 @@
+{
+  "artifact": "local_receipt_unit_price_normalization_api_evidence",
+  "generated_at": "2026-06-18T23:27:09.853Z",
+  "base_url": "http://localhost:3000",
+  "receipt_input": "local_test_receipt_uploaded",
+  "receipt_fixture": "receipts/receipt-sample-20260610-05-rami-levy-long-327.jpg",
+  "http_status": 200,
+  "matched_products": 1,
+  "unmatched_products": 7,
+  "cookies_row": {
+    "barcode": "8410376037883",
+    "name": "עוגיות שוקולד ציפס ל",
+    "pricePaid": 37.2,
+    "receiptUnitPrice": 12.4,
+    "receiptQuantity": 3,
+    "receiptLineTotal": 37.2,
+    "fairUnitPrice": 11.9,
+    "priceFair": 35.7,
+    "diff": 1.5,
+    "matchType": "barcode"
+  },
+  "summary": {
+    "paidTotal": 37.2,
+    "receiptPaidTotal": 297.1,
+    "matchedPaidTotal": 37.2,
+    "unmatchedPaidTotal": 259.9,
+    "fairTotal": 35.7,
+    "frayerTax": 1.5,
+    "frayerTaxPct": 4.03,
+    "itemCount": 1,
+    "matchedCount": 1,
+    "receiptLineCount": 8,
+    "unmatchedCount": 7,
+    "outlierCount": 1,
+    "topOutliers": [
+      {
+        "id": "mvp_1_1895",
+        "name": "עוגיות שוקולד ציפס ל",
+        "diff": 1.5
+      }
+    ],
+    "annualProjection": 78
+  },
+  "intake": {
+    "mode": "google_vision_ocr_code_price_lines",
+    "ocrAttempted": true,
+    "evidenceStatus": "ocr_benchmark_accepted_exact_code_price_lines_only",
+    "detectedReceiptTotal": 327,
+    "blockers": [
+      "ocr_output_exact_code_price_lines_only",
+      "broad_ocr_live_proof_blocked_until_source_alias_expansion",
+      "fuzzy_matching_blocked_until_false_positive_evaluator",
+      "live_price_comparison_first_subset_only_no_live_proof"
+    ]
+  },
+  "capability_flags": {
+    "dbSeedRead": true,
+    "sourceCodeExactMatchingEnabled": true,
+    "activeAliasMatchingEnabled": true,
+    "fuzzyMatchingEnabled": false,
+    "ocrProviderConfigured": true,
+    "ocrProviderExecutionAllowed": true,
+    "storePricesAvailable": true,
+    "livePriceComparisonReady": true
+  },
+  "assertions": {
+    "cookies_row_present": true,
+    "cookies_receipt_unit_price_is_12_40": true,
+    "cookies_receipt_quantity_is_3": true,
+    "cookies_fair_unit_price_is_11_90": true,
+    "cookies_fair_line_total_is_35_70": true,
+    "cookies_saving_is_1_50": true,
+    "broad_live_proof_still_blocked": true,
+    "fuzzy_matching_disabled": true
+  }
+}
