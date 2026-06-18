@@ -44,6 +44,11 @@ Expand match coverage safely by using official Shufersal/Rami Levy catalog and p
 - `.omx/plans/prd-official-catalog-staging-alias-promotion-20260618T093924Z.md`
 - `.omx/plans/test-spec-official-catalog-staging-alias-promotion-20260618T093924Z.md`
 
+## Execution Status
+
+- Task 2 is implemented in [`official-catalog-staging-implementation-2026-06-18.md`](./official-catalog-staging-implementation-2026-06-18.md).
+- Tasks 3 and 4 are implemented in [`source-backed-alias-promotion-gate-2026-06-18.md`](./source-backed-alias-promotion-gate-2026-06-18.md).
+
 ## Next Execution Slice
 
-Implement Task 2 first: a read-only official catalog staging report/importer with fixture-backed tests and all capability flags false for canonical writes, alias activation, fuzzy matching, and live proof.
+Feed row-bearing official `PriceFull` staging data into the candidate generator, review any source-backed candidates, then implement Task 5 only if the promotion gate approves a separate activation slice. Runtime active-alias matching, fuzzy matching, and live-proof promotion remain blocked until then.
