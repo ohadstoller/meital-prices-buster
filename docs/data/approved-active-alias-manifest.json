@@ -30,16 +30,19 @@
         "7290058140886"
       ],
       "candidate_ids": [
+        "ignored_local_receipt_023:parsed_row_01:884912129512->PriceFull7290027600007-007-179-20260618-030825.gz#row=3472&ItemCode=884912129512->cp_cocoa_pebbles_cereal_311g",
         "ignored_local_receipt_023:parsed_row_01:884912129512->PriceFull7290027600007-001-001-20260617-030717.gz#row=6485&ItemCode=884912129512->cp_cocoa_pebbles_cereal_311g",
         "ignored_local_receipt_023:parsed_row_01:884912129512->PriceFull7290027600007-001-002-20260617-030717.gz#row=7493&ItemCode=884912129512->cp_cocoa_pebbles_cereal_311g",
         "ignored_local_receipt_023:parsed_row_01:884912129512->PriceFull7290027600007-001-003-20260617-030717.gz#row=6183&ItemCode=884912129512->cp_cocoa_pebbles_cereal_311g"
       ],
       "source_evidence_refs": [
+        "PriceFull7290027600007-007-179-20260618-030825.gz#row=3472&ItemCode=884912129512",
         "PriceFull7290027600007-001-001-20260617-030717.gz#row=6485&ItemCode=884912129512",
         "PriceFull7290027600007-001-002-20260617-030717.gz#row=7493&ItemCode=884912129512",
         "PriceFull7290027600007-001-003-20260617-030717.gz#row=6183&ItemCode=884912129512"
       ],
       "review_refs": [
+        "docs/data/alias-promotion-gate-selected-store-next-gate-with-review-2026-06-18.json",
         "docs/data/source-backed-alias-gold-review-cocoa-pebbles-2026-06-18.json",
         "docs/data/alias-promotion-gate-cocoa-pebbles-2026-06-18.json",
         "docs/data/approved-alias-activation-cocoa-pebbles-railway-2026-06-18.json"

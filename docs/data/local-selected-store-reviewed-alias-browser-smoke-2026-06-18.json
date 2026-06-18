@@ -1,0 +1,63 @@
+{
+  "artifact": "live_railway_smoke",
+  "baseUrl": "http://127.0.0.1:3000",
+  "receiptInput": "local_test_receipt_uploaded",
+  "health": {
+    "status": 200,
+    "seedCounts": {
+      "chains": 2,
+      "stores": 2,
+      "canonicalProducts": 1592,
+      "sourceProducts": 3184,
+      "inactiveProductAliases": 1592,
+      "storePrices": 3199
+    }
+  },
+  "scan": {
+    "status": 200,
+    "sessionIdPresent": true,
+    "products": 1,
+    "unmatched": 7,
+    "intake": {
+      "mode": "google_vision_ocr_code_price_lines",
+      "ocrAttempted": true,
+      "evidenceStatus": "ocr_benchmark_accepted_exact_code_price_lines_only",
+      "detectedReceiptTotal": 327,
+      "blockers": [
+        "ocr_output_exact_code_price_lines_only",
+        "broad_ocr_live_proof_blocked_until_source_alias_expansion",
+        "fuzzy_matching_blocked_until_false_positive_evaluator",
+        "live_price_comparison_first_subset_only_no_live_proof"
+      ]
+    },
+    "capabilityFlags": {
+      "dbSeedRead": true,
+      "sourceCodeExactMatchingEnabled": true,
+      "activeAliasMatchingEnabled": true,
+      "fuzzyMatchingEnabled": false,
+      "ocrProviderConfigured": true,
+      "ocrProviderExecutionAllowed": true,
+      "storePricesAvailable": true,
+      "livePriceComparisonReady": true
+    }
+  },
+  "chatStep": {
+    "status": 200,
+    "products": 1,
+    "totalPages": 1
+  },
+  "share": {
+    "status": 200,
+    "contentType": "image/png",
+    "bytes": 24035
+  },
+  "browser": {
+    "mode": "receipt_upload_to_share",
+    "homeStatus": 200,
+    "uploadEntryVisible": true,
+    "scanStatus": 200,
+    "products": 1,
+    "unmatched": 7,
+    "finalPath": "/share"
+  }
+}

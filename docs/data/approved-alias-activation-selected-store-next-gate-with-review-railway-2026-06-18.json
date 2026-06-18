@@ -1,0 +1,50 @@
+{
+  "artifact": "approved_alias_activation_report",
+  "artifact_version": "1.0",
+  "generated_at": "2026-06-18T18:49:45.175Z",
+  "mode": "write",
+  "status": "activated_aliases",
+  "input_refs": {
+    "env_ref": "web/.env.local",
+    "gate_report_ref": "docs/data/alias-promotion-gate-selected-store-next-gate-with-review-2026-06-18.json"
+  },
+  "gate": {
+    "status": "approved_for_separate_alias_activation_slice",
+    "false_positive_count": 0,
+    "wrong_canonical_count": 0,
+    "ambiguous_alias_count": 0
+  },
+  "plan": {
+    "activation_group_count": 1,
+    "groups": [
+      {
+        "alias_name": "דגני בוקר קוקו פבלס 311 גרם",
+        "candidate_ids": [
+          "ignored_local_receipt_023:parsed_row_01:884912129512->PriceFull7290027600007-007-179-20260618-030825.gz#row=3472&ItemCode=884912129512->cp_cocoa_pebbles_cereal_311g"
+        ],
+        "canonical_key": "cp_cocoa_pebbles_cereal_311g",
+        "confidence": 0.6462,
+        "normalized_alias": "דגני בוקר קוקו פבלס 311 גרם",
+        "receipt_code": "884912129512",
+        "source_evidence_refs": [
+          "PriceFull7290027600007-007-179-20260618-030825.gz#row=3472&ItemCode=884912129512"
+        ]
+      }
+    ]
+  },
+  "db_effects": {
+    "existing_alias_rows": 2,
+    "inserted_alias_rows": 0,
+    "planned_source_product_rows": 2,
+    "updated_alias_rows": 2
+  },
+  "conflicts": [],
+  "source_product_lookup_failures": [],
+  "blockers": [],
+  "capability_flags": {
+    "aliasesActivated": true,
+    "mayEnableFuzzyMatching": false,
+    "mayPromoteLiveProof": false,
+    "mayWriteDb": true
+  }
+}

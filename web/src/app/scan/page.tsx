@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, ChangeEvent } from "react";
+import { useRef, ChangeEvent, FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { motion } from "motion/react";
@@ -16,8 +16,10 @@ export default function UploadPicker() {
   const galleryRef = useRef<HTMLInputElement>(null);
   const setUploadPreview = useScanSession((s) => s.setUploadPreview);
 
-  function handleFileSelect(e: ChangeEvent<HTMLInputElement>) {
-    const file = e.target.files?.[0];
+  function handleFileSelect(
+    e: ChangeEvent<HTMLInputElement> | FormEvent<HTMLInputElement>,
+  ) {
+    const file = e.currentTarget.files?.[0];
     if (!file) return;
     if (file.size > MAX_FILE_BYTES) {
       router.push("/error?code=FILE_TOO_LARGE");
@@ -68,6 +70,7 @@ export default function UploadPicker() {
           capture="environment"
           className="hidden"
           onChange={handleFileSelect}
+          onInput={handleFileSelect}
         />
         <input
           ref={galleryRef}
@@ -75,6 +78,7 @@ export default function UploadPicker() {
           accept="image/*"
           className="hidden"
           onChange={handleFileSelect}
+          onInput={handleFileSelect}
         />
 
         {/* Primary tile — camera */}

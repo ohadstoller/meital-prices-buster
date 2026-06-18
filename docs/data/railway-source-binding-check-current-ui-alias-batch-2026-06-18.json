@@ -1,0 +1,41 @@
+{
+  "artifact": "railway_source_binding_check",
+  "generated_at": "2026-06-18T18:57:31Z",
+  "project": {
+    "id": "428884af-5dee-475e-ad1b-a258aa3add80",
+    "name": "Meital",
+    "workspace_name": "My Projects"
+  },
+  "environment": {
+    "id": "fafab17d-556b-4e30-9fae-2afccc140c1a",
+    "name": "production"
+  },
+  "web_service": {
+    "service_id": "ba0564ce-d5dd-4055-9fa6-b746003fabe5",
+    "service_instance_id": "0f6e0193-a804-4c1a-98b3-96ac54dac530",
+    "source_repo": null,
+    "source_image": null,
+    "latest_deployment": {
+      "id": "e91ac6cd-de4d-4dd4-9e78-bd6ab218f95e",
+      "status": "SUCCESS",
+      "instance_statuses": [
+        "RUNNING"
+      ],
+      "created_at": "2026-06-18T18:16:01.541Z",
+      "cli_message": "Deploy selected-store alias gate import refresh 95ec503"
+    },
+    "domain": "web-production-f564a.up.railway.app"
+  },
+  "status": "blocked_source_repo_null",
+  "blockers": [
+    "railway_web_source_repo_null",
+    "railway_cli_exposes_no_dedicated_source_connect_command",
+    "source_binding_requires_successful_dashboard_retry_or_known_safe_public_api_mutation"
+  ],
+  "capability_flags": {
+    "manualCliDeployAvailable": true,
+    "githubAutoDeployConnected": false,
+    "mayAssumePushTriggersDeploy": false
+  },
+  "evidence_command": "RAILWAY_CALLER=skill:use-railway@1.2.1 RAILWAY_AGENT_SESSION=railway-skill-20260618-current-ui-alias railway status --json"
+}

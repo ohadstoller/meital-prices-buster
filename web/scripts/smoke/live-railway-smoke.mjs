@@ -273,7 +273,7 @@ async function runBrowserSmoke(baseUrl, receiptPath, expectedCounts) {
       timeout: 30_000,
     });
     assert(response?.ok(), `Browser homepage failed with HTTP ${response?.status() ?? "unknown"}.`);
-    const uploadLink = page.getByRole("link", { name: "העלאת קבלה" });
+    const uploadLink = getReceiptUploadLink(page);
     await uploadLink.waitFor({ state: "visible", timeout: 15_000 });
 
     if (receiptPath) {
@@ -291,9 +291,9 @@ async function runBrowserSmoke(baseUrl, receiptPath, expectedCounts) {
 }
 
 async function runBrowserUploadFlow(page, homeStatus, receiptPath, expectedCounts) {
-  await page.getByRole("link", { name: "העלאת קבלה" }).click();
+  await getReceiptUploadLink(page).click();
   await page.waitForURL(/\/scan(?:\/)?$/u, { timeout: 15_000 });
-  await page.locator('input[type="file"]').last().setInputFiles(receiptPath);
+  await selectReceiptFile(page, receiptPath);
   const analyzeButton = page.getByRole("button", { name: /ניתוח/u });
   await analyzeButton.waitFor({
     state: "visible",
@@ -379,6 +379,37 @@ async function runBrowserUploadFlow(page, homeStatus, receiptPath, expectedCount
     unmatched: unmatchedCount,
     finalPath: new URL(page.url()).pathname,
   };
+}
+
+function getReceiptUploadLink(page) {
+  return page.getByRole("link", {
+    name: /(?:העלאת קבלה|לשליחת קבלה)/u,
+  });
+}
+
+async function selectReceiptFile(page, receiptPath) {
+  const galleryButton = page.getByRole("button", { name: /בחירה מהגלריה/u });
+  const fileChooserPromise = page
+    .waitForEvent("filechooser", { timeout: 5_000 })
+    .catch(() => null);
+
+  if (await galleryButton.isVisible().catch(() => false)) {
+    await galleryButton.click();
+    const fileChooser = await fileChooserPromise;
+    if (fileChooser) {
+      await fileChooser.setFiles(receiptPath);
+      await page.waitForURL(/\/scan\/preview(?:\?.*)?$/u, { timeout: 15_000 });
+      return;
+    }
+  }
+
+  const fileInput = page.locator('input[type="file"]').last();
+  await fileInput.setInputFiles(receiptPath);
+  await fileInput.evaluate((input) => {
+    input.dispatchEvent(new Event("input", { bubbles: true }));
+    input.dispatchEvent(new Event("change", { bubbles: true }));
+  });
+  await page.waitForURL(/\/scan\/preview(?:\?.*)?$/u, { timeout: 15_000 });
 }
 
 function mimeTypeForPath(filePath) {
