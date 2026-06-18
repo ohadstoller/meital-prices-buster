@@ -50,6 +50,7 @@ Use Ralph-style sequential execution. Commit and push only files owned by this s
 - The live DB evaluator rerun exits 0 in blocked-valid mode with `activeAliasProof.status=verified_approved_active_aliases`, `activeAliasMatchingReady=true`, `falsePositives=0`, and `wrongCanonicalMatches=0`.
 - Local mocks-off OCR/browser smoke passes against Railway Postgres with `activeAliasMatchingEnabled=true`, one cheaper product, seven unmatched/filtered rows, chat-step, share PNG, and browser upload -> share.
 - A direct local API smoke proves a code-less receipt line can match through `matchType=active_alias`.
+- Railway deployment `41ed47ad-c2ce-409c-b233-f9802976b5b0` for commit `3dd568b` is `SUCCESS`/`RUNNING`, and the live OCR/browser smoke passes with `activeAliasMatchingEnabled=true`, one cheaper product, seven unmatched/filtered rows, chat-step, share PNG, and browser upload -> share.
 - Fuzzy matching, broad alias promotion, broad source import, and arbitrary receipt live proof remain blocked.
 
 Evidence:
@@ -59,3 +60,4 @@ Evidence:
 - `docs/data/db-source-of-truth-evaluator-after-alias-activation-2026-06-18.json`
 - `docs/data/local-ocr-active-alias-browser-e2e-2026-06-18.json`
 - `docs/data/local-active-alias-api-smoke-2026-06-18.json`
+- `docs/data/live-active-alias-browser-e2e-2026-06-18.json`

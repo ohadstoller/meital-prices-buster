@@ -48,6 +48,8 @@ Passed:
 - `railway run --service Postgres -- sh -lc 'DATABASE_URL="$DATABASE_PUBLIC_URL" DATABASE_SSL_INSECURE=true pnpm --silent --dir web db:evaluate:mvp-source-of-truth -- --format=json'`
 - `pnpm --silent --dir web smoke:live -- --base-url http://127.0.0.1:3000 --receipt "<ignored local Rami Levy fixture>" --expect-ocr --expect-live-price-comparison --browser`
 - local `POST /api/scan` JSON smoke for a code-less approved alias line
+- `railway up --service web --detach -m "Deploy active alias proof 3dd568b"`
+- `pnpm --silent --dir web smoke:live -- --base-url https://web-production-f564a.up.railway.app --receipt "<ignored local Rami Levy fixture>" --expect-ocr --expect-live-price-comparison --browser`
 
 Observed:
 
@@ -56,7 +58,9 @@ Observed:
 - active alias proof: `verified_approved_active_aliases`
 - runtime active alias matching: enabled
 - local OCR/browser smoke: `1` cheaper product, `7` unmatched/filtered rows, valid share PNG
+- live Railway deployment: `41ed47ad-c2ce-409c-b233-f9802976b5b0`, status `SUCCESS`, instance `RUNNING`
+- live Railway OCR/browser smoke: `1` cheaper product, `7` unmatched/filtered rows, valid share PNG
 
 Not yet run in this slice:
 
-- deploy/live Railway smoke after commit
+- none
