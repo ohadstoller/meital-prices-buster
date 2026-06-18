@@ -1,0 +1,50 @@
+{
+  "artifact": "railway_source_binding_check",
+  "artifact_version": "1.0",
+  "generated_at": "2026-06-18T17:52:27.199Z",
+  "status": "blocked_github_source_not_connected",
+  "project": {
+    "id": "428884af-5dee-475e-ad1b-a258aa3add80",
+    "name": "Meital",
+    "workspace_name": "My Projects"
+  },
+  "environment": {
+    "id": "fafab17d-556b-4e30-9fae-2afccc140c1a",
+    "name": "production"
+  },
+  "web_service": {
+    "id": "ba0564ce-d5dd-4055-9fa6-b746003fabe5",
+    "name": "web",
+    "source": {
+      "image": null,
+      "repo": null
+    },
+    "latest_deployment": {
+      "id": "d7ca7564-6ad9-45a7-bab7-67e57fd92793",
+      "status": "SUCCESS",
+      "created_at": "2026-06-18T17:12:29.255Z",
+      "cli_message": "Deploy selected-store catalog expansion 7193b80"
+    },
+    "service_domain": "web-production-f564a.up.railway.app"
+  },
+  "postgres_service": {
+    "id": "dc03b052-9a18-4865-ae96-71a15e528029",
+    "name": "Postgres",
+    "source": {
+      "image": "ghcr.io/railwayapp-templates/postgres-ssl:18",
+      "repo": null
+    },
+    "latest_deployment_status": "SUCCESS"
+  },
+  "checked_capabilities": {
+    "railway_cli_version_checked": true,
+    "railway_service_help_has_source_connect_command": false,
+    "railway_status_reports_source_repo": true,
+    "manual_cli_deploy_available": true
+  },
+  "blockers": [
+    "web_service_source_repo_null",
+    "railway_cli_exposes_manual_deploy_but_no_source_connection_command",
+    "github_auto_deploy_requires_dashboard_or_known_graphql_source_binding_mutation"
+  ]
+}

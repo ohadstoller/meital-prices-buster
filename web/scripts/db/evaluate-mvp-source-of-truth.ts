@@ -348,7 +348,7 @@ function loadControlledCatalogExpansionCounts(
       "Unsupported selected-store expansion report: expected selected_store_catalog_expansion_report.",
     );
   }
-  if (report.status !== "verification_completed" && report.status !== "write_completed") {
+  if (!isVerifiedSelectedStoreExpansionStatus(report.status)) {
     throw new Error(
       `Selected-store expansion report is not verified/written: ${String(report.status)}`,
     );
@@ -433,6 +433,14 @@ function loadControlledCatalogExpansionCounts(
     sourceProducts,
     storePrices,
   };
+}
+
+function isVerifiedSelectedStoreExpansionStatus(status: unknown): boolean {
+  return (
+    status === "verification_completed" ||
+    status === "write_completed" ||
+    status === "write_verified_existing_noop"
+  );
 }
 
 function nonNegativeInteger(value: unknown, fieldName: string): number {

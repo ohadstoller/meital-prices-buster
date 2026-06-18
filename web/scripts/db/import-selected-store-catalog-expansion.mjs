@@ -3,7 +3,7 @@
 import { createHash } from "node:crypto";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
-import { fileURLToPath } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 import pg from "pg";
 
 const { Client } = pg;
@@ -540,7 +540,18 @@ async function acquireExpansionLock(client) {
 
 async function runExpansionImport(client, plan, artifacts) {
   if (plan.acceptedCandidates.length === 0) {
-    return verifyExpansion(client, plan);
+    return {
+      ...(await verifyExpansion(client, plan)),
+      write_strategy: "no_candidates_verify_only",
+    };
+  }
+
+  const existingExpansion = await tryVerifyExistingExpansion(client, plan);
+  if (existingExpansion) {
+    return {
+      ...existingExpansion,
+      write_strategy: "verified_existing_noop",
+    };
   }
 
   const snapshotId = await upsertImportSnapshot(client, plan, artifacts);
@@ -570,7 +581,34 @@ async function runExpansionImport(client, plan, artifacts) {
     }
   }
 
-  return verifyExpansion(client, plan);
+  return {
+    ...(await verifyExpansion(client, plan)),
+    write_strategy: "row_by_row_upsert",
+  };
+}
+
+async function tryVerifyExistingExpansion(client, plan) {
+  try {
+    return await verifyExpansion(client, plan);
+  } catch (error) {
+    if (isRecoverableExpansionVerificationFailure(error)) return null;
+    throw error;
+  }
+}
+
+function isRecoverableExpansionVerificationFailure(error) {
+  const message = error instanceof Error ? error.message : String(error);
+  return (
+    message.startsWith("Expansion alias content mismatches:") ||
+    message.startsWith("Expansion source content mismatches:") ||
+    message.startsWith("Expansion store-price content mismatches:") ||
+    message.startsWith("Missing expansion aliases:") ||
+    message.startsWith("Missing expansion source rows:") ||
+    message.startsWith("Missing expansion price rows:") ||
+    /^Expected \d+ expansion aliases, found \d+\.$/u.test(message) ||
+    /^Expected \d+ expansion source rows, found \d+\.$/u.test(message) ||
+    /^Expected \d+ expansion store-price rows, found \d+\.$/u.test(message)
+  );
 }
 
 async function upsertImportSnapshot(client, plan, artifacts) {
@@ -934,13 +972,32 @@ async function upsertStorePrice(
 
 async function verifyExpansion(client, plan) {
   const aliasTargets = plan.acceptedCandidates.map((candidate) => ({
+    barcode_kind: candidate.barcode_kind,
+    identity_rule: candidate.identity_rule,
     normalized_alias: candidate.source_rows[0].source_item_code,
+    source_evidence_refs: candidate.source_rows.map((row) => row.source_row_ref),
+    supporting_store_refs: candidate.source_rows.map((row) => row.store_ref),
   }));
   const sourceTargets = plan.acceptedCandidates.flatMap((candidate) =>
     candidate.source_rows.map((row) => ({
+      barcode_kind: row.barcode_kind,
       chain_code: row.chain_code,
+      canonical_key: candidate.canonical_key,
+      identity_rule: candidate.identity_rule,
+      item_price: row.item_price,
+      manufacturer_name: row.manufacturer_name,
+      normalized_source_item_name: row.normalized_source_item_name,
+      price_update_date: row.price_update_date,
+      quantity_unit: row.quantity_unit,
+      quantity_value: row.quantity_value,
+      source_file: row.source_file,
       source_item_code: row.source_item_code,
+      source_item_name: row.source_item_name,
+      source_row_ref: row.source_row_ref,
+      snapshot_date: row.snapshot_date,
       store_ref: row.store_ref,
+      unit_of_measure: row.unit_of_measure,
+      unit_price: row.unit_price,
     })),
   );
 
@@ -948,13 +1005,30 @@ async function verifyExpansion(client, plan) {
     `
       WITH targets AS (
         SELECT *
-        FROM jsonb_to_recordset($1::jsonb) AS target(normalized_alias text)
+        FROM jsonb_to_recordset($1::jsonb) AS target(
+          normalized_alias text,
+          barcode_kind text,
+          identity_rule text,
+          source_evidence_refs jsonb,
+          supporting_store_refs jsonb
+        )
       ),
       matched AS (
         SELECT
           targets.normalized_alias,
           product_aliases.canonical_product_id,
-          product_aliases.active
+          product_aliases.active,
+          (
+            product_aliases.canonical_product_id IS NOT NULL
+            AND product_aliases.active = false
+            AND product_aliases.confidence = 0
+            AND product_aliases.reasons->>'catalog_expansion_policy' = $2
+            AND product_aliases.reasons->>'seed_policy' = $3
+            AND product_aliases.reasons->>'barcode_kind' = targets.barcode_kind
+            AND product_aliases.reasons->>'identity_rule' = targets.identity_rule
+            AND product_aliases.reasons->'source_evidence_refs' = targets.source_evidence_refs
+            AND product_aliases.reasons->'supporting_store_refs' = targets.supporting_store_refs
+          ) AS alias_content_matches
         FROM targets
         LEFT JOIN product_aliases
           ON product_aliases.normalized_alias = targets.normalized_alias
@@ -966,16 +1040,26 @@ async function verifyExpansion(client, plan) {
         count(canonical_product_id)::int AS alias_rows,
         count(canonical_product_id) FILTER (WHERE active = false)::int AS inactive_alias_rows,
         count(canonical_product_id) FILTER (WHERE active = true)::int AS active_alias_rows,
+        count(canonical_product_id) FILTER (WHERE alias_content_matches)::int AS content_bound_alias_rows,
         coalesce(
           jsonb_agg(normalized_alias) FILTER (WHERE canonical_product_id IS NULL),
           '[]'::jsonb
-        ) AS missing_aliases
+        ) AS missing_aliases,
+        coalesce(
+          jsonb_agg(normalized_alias) FILTER (
+            WHERE canonical_product_id IS NOT NULL
+              AND active = false
+              AND alias_content_matches = false
+          ),
+          '[]'::jsonb
+        ) AS alias_content_mismatches
       FROM matched
     `,
-    [JSON.stringify(aliasTargets)],
+    [JSON.stringify(aliasTargets), EXPANSION_POLICY, SEED_ALIAS_POLICY],
   );
   const aliasCounts = aliasResult.rows[0];
   const missingAliases = aliasCounts.missing_aliases ?? [];
+  const aliasContentMismatches = aliasCounts.alias_content_mismatches ?? [];
   const expectedAliasRows = aliasTargets.length;
   assert(missingAliases.length === 0, `Missing expansion aliases: ${missingAliases.join(", ")}.`);
   assert(
@@ -983,12 +1067,16 @@ async function verifyExpansion(client, plan) {
     `Expected ${expectedAliasRows} expansion aliases, found ${aliasCounts.alias_rows}.`,
   );
   assert(
+    aliasCounts.active_alias_rows === 0,
+    "Selected-store catalog expansion must not activate aliases.",
+  );
+  assert(
     aliasCounts.inactive_alias_rows === expectedAliasRows,
     `Expected ${expectedAliasRows} inactive expansion aliases, found ${aliasCounts.inactive_alias_rows}.`,
   );
   assert(
-    aliasCounts.active_alias_rows === 0,
-    "Selected-store catalog expansion must not activate aliases.",
+    aliasCounts.content_bound_alias_rows === expectedAliasRows,
+    `Expansion alias content mismatches: ${aliasContentMismatches.join(", ")}.`,
   );
 
   const sourceResult = await client.query(
@@ -996,9 +1084,24 @@ async function verifyExpansion(client, plan) {
       WITH targets AS (
         SELECT *
         FROM jsonb_to_recordset($1::jsonb) AS target(
+          barcode_kind text,
           chain_code text,
+          canonical_key text,
+          identity_rule text,
+          item_price numeric,
+          manufacturer_name text,
+          normalized_source_item_name text,
+          price_update_date date,
+          quantity_unit text,
+          quantity_value numeric,
+          source_file text,
           source_item_code text,
-          store_ref text
+          source_item_name text,
+          source_row_ref text,
+          snapshot_date date,
+          store_ref text,
+          unit_of_measure text,
+          unit_price numeric
         )
       ),
       resolved AS (
@@ -1007,10 +1110,43 @@ async function verifyExpansion(client, plan) {
           targets.source_item_code,
           targets.store_ref,
           source_products.id AS source_product_id,
-          latest_price.price
+          store_prices.id AS store_price_id,
+          (
+            source_products.id IS NOT NULL
+            AND source_products.source_item_name IS NOT DISTINCT FROM targets.source_item_name
+            AND source_products.normalized_name IS NOT DISTINCT FROM targets.normalized_source_item_name
+            AND source_products.manufacturer_name IS NOT DISTINCT FROM targets.manufacturer_name
+            AND source_products.quantity_value IS NOT DISTINCT FROM targets.quantity_value
+            AND source_products.quantity_unit IS NOT DISTINCT FROM targets.quantity_unit
+            AND source_products.unit_of_measure IS NOT DISTINCT FROM targets.unit_of_measure
+            AND source_products.barcode_kind IS NOT DISTINCT FROM targets.barcode_kind
+            AND source_products.is_weighted = false
+            AND source_products.first_snapshot_date IS NOT DISTINCT FROM targets.snapshot_date
+            AND source_products.last_snapshot_date IS NOT DISTINCT FROM targets.snapshot_date
+            AND source_products.raw->>'catalog_expansion_policy' = $2
+            AND source_products.raw->>'canonical_key' = targets.canonical_key
+            AND source_products.raw->>'identity_rule' = targets.identity_rule
+            AND source_products.raw->>'price_update_date' = targets.price_update_date::text
+            AND source_products.raw->>'source_file' = targets.source_file
+            AND source_products.raw->>'source_row_ref' = targets.source_row_ref
+            AND source_products.raw->>'store_ref' = targets.store_ref
+          ) AS source_content_matches,
+          (
+            store_prices.id IS NOT NULL
+            AND store_prices.price IS NOT DISTINCT FROM targets.item_price
+            AND store_prices.unit_price IS NOT DISTINCT FROM targets.unit_price
+            AND store_prices.price_update_date IS NOT DISTINCT FROM targets.price_update_date
+            AND store_prices.snapshot_date IS NOT DISTINCT FROM targets.snapshot_date
+            AND store_prices.source = 'portal'
+            AND store_prices.canonical_product_id IS NOT DISTINCT FROM product_aliases.canonical_product_id
+          ) AS store_price_content_matches
         FROM targets
         LEFT JOIN chains
           ON chains.chain_code = targets.chain_code
+        LEFT JOIN product_aliases
+          ON product_aliases.normalized_alias = targets.source_item_code
+         AND product_aliases.alias_type = 'barcode'
+         AND product_aliases.alias_creation_method = 'barcode_global'
         LEFT JOIN source_products
           ON source_products.chain_id = chains.id
          AND source_products.source_item_code = targets.source_item_code
@@ -1018,34 +1154,48 @@ async function verifyExpansion(client, plan) {
         LEFT JOIN stores
           ON stores.chain_id = chains.id
          AND stores.raw->>'store_ref' = targets.store_ref
-        LEFT JOIN LATERAL (
-          SELECT price
-          FROM store_prices
-          WHERE store_prices.source_product_id = source_products.id
-            AND store_prices.store_id = stores.id
-          ORDER BY snapshot_date DESC, imported_at DESC
-          LIMIT 1
-        ) latest_price ON true
+        LEFT JOIN store_prices
+          ON store_prices.source_product_id = source_products.id
+         AND store_prices.store_id = stores.id
+         AND store_prices.snapshot_date = targets.snapshot_date
       )
       SELECT
         count(*)::int AS target_count,
         count(source_product_id)::int AS source_products,
-        count(price)::int AS store_prices,
+        count(store_price_id)::int AS store_prices,
+        count(source_product_id) FILTER (WHERE source_content_matches)::int AS content_bound_source_products,
+        count(store_price_id) FILTER (WHERE store_price_content_matches)::int AS content_bound_store_prices,
         coalesce(
           jsonb_agg(concat(store_ref, ':', source_item_code)) FILTER (WHERE source_product_id IS NULL),
           '[]'::jsonb
         ) AS missing_sources,
         coalesce(
-          jsonb_agg(concat(store_ref, ':', source_item_code)) FILTER (WHERE source_product_id IS NOT NULL AND price IS NULL),
+          jsonb_agg(concat(store_ref, ':', source_item_code)) FILTER (WHERE source_product_id IS NOT NULL AND store_price_id IS NULL),
           '[]'::jsonb
-        ) AS missing_prices
+        ) AS missing_prices,
+        coalesce(
+          jsonb_agg(concat(store_ref, ':', source_item_code)) FILTER (
+            WHERE source_product_id IS NOT NULL
+              AND source_content_matches = false
+          ),
+          '[]'::jsonb
+        ) AS source_content_mismatches,
+        coalesce(
+          jsonb_agg(concat(store_ref, ':', source_item_code)) FILTER (
+            WHERE store_price_id IS NOT NULL
+              AND store_price_content_matches = false
+          ),
+          '[]'::jsonb
+        ) AS store_price_content_mismatches
       FROM resolved
     `,
-    [JSON.stringify(sourceTargets)],
+    [JSON.stringify(sourceTargets), EXPANSION_POLICY],
   );
   const sourceCounts = sourceResult.rows[0];
   const missingSources = sourceCounts.missing_sources ?? [];
   const missingPrices = sourceCounts.missing_prices ?? [];
+  const sourceContentMismatches = sourceCounts.source_content_mismatches ?? [];
+  const storePriceContentMismatches = sourceCounts.store_price_content_mismatches ?? [];
   const expectedSourceRows = sourceTargets.length;
   assert(missingSources.length === 0, `Missing expansion source rows: ${missingSources.join(", ")}.`);
   assert(missingPrices.length === 0, `Missing expansion price rows: ${missingPrices.join(", ")}.`);
@@ -1057,9 +1207,20 @@ async function verifyExpansion(client, plan) {
     sourceCounts.store_prices === expectedSourceRows,
     `Expected ${expectedSourceRows} expansion store-price rows, found ${sourceCounts.store_prices}.`,
   );
+  assert(
+    sourceCounts.content_bound_source_products === expectedSourceRows,
+    `Expansion source content mismatches: ${sourceContentMismatches.join(", ")}.`,
+  );
+  assert(
+    sourceCounts.content_bound_store_prices === expectedSourceRows,
+    `Expansion store-price content mismatches: ${storePriceContentMismatches.join(", ")}.`,
+  );
 
   return {
     active_aliases_for_expanded_barcodes: aliasCounts.active_alias_rows,
+    content_bound_alias_rows: aliasCounts.content_bound_alias_rows,
+    content_bound_source_products: sourceCounts.content_bound_source_products,
+    content_bound_store_prices: sourceCounts.content_bound_store_prices,
     canonical_products: aliasCounts.alias_rows,
     inactive_product_aliases: aliasCounts.inactive_alias_rows,
     source_products: sourceCounts.source_products,
@@ -1069,6 +1230,11 @@ async function verifyExpansion(client, plan) {
 
 function buildResult({ artifacts, databaseCounts, mode, options, plan }) {
   const fullDetail = options.reportDetail === "full";
+  const writeStrategy =
+    databaseCounts && typeof databaseCounts.write_strategy === "string"
+      ? databaseCounts.write_strategy
+      : null;
+  const wroteTruthRows = mode === "write" && writeStrategy === "row_by_row_upsert";
   const counts = {
     accepted_candidates: plan.acceptedCandidates.length,
     accepted_source_rows: plan.acceptedCandidates.length * plan.selectedStores.length,
@@ -1087,16 +1253,18 @@ function buildResult({ artifacts, databaseCounts, mode, options, plan }) {
         ? "dry_run_valid"
         : mode === "verify-only"
           ? "verification_completed"
-          : "write_completed",
+          : writeStrategy === "verified_existing_noop"
+            ? "write_verified_existing_noop"
+            : "write_completed",
     capabilityFlags: {
       activeAliasesWritten: false,
       aliasActivationAllowed: false,
-      canonicalProductsWritten: mode === "write",
+      canonicalProductsWritten: wroteTruthRows,
       fuzzyMatchingAllowed: false,
       liveProofPromoted: false,
-      sourceProductsWritten: mode === "write",
+      sourceProductsWritten: wroteTruthRows,
       stagingRowsWritten: false,
-      storePricesWritten: mode === "write",
+      storePricesWritten: wroteTruthRows,
     },
     counts,
     databaseCounts,
@@ -1164,7 +1332,15 @@ Options:
   --verify-only               Verify previously written rows`);
 }
 
-main().catch((error) => {
-  console.error(error instanceof Error ? error.message : String(error));
-  process.exit(1);
-});
+export const __testExports = {
+  isRecoverableExpansionVerificationFailure,
+  runExpansionImport,
+  verifyExpansion,
+};
+
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  main().catch((error) => {
+    console.error(error instanceof Error ? error.message : String(error));
+    process.exit(1);
+  });
+}

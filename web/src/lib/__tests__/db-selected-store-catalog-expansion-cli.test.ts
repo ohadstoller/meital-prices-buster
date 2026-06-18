@@ -2,6 +2,7 @@ import { spawnSync } from "node:child_process";
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
+import { pathToFileURL } from "node:url";
 import { afterEach, describe, expect, it } from "vitest";
 
 const scriptPath = path.join(process.cwd(), "scripts/db/import-selected-store-catalog-expansion.mjs");
@@ -138,7 +139,163 @@ describe("selected-store catalog expansion CLI", () => {
     expect(scriptSource).toContain("store ref mismatch");
     expect(scriptSource).not.toContain("ON CONFLICT (chain_id, source_item_code) DO UPDATE");
   });
+
+  it("preflights repeated write mode with a verified no-op strategy", () => {
+    const scriptSource = readFileSync(scriptPath, "utf8");
+
+    expect(scriptSource).toContain("tryVerifyExistingExpansion");
+    expect(scriptSource).toContain('write_strategy: "verified_existing_noop"');
+    expect(scriptSource).toContain('write_strategy: "row_by_row_upsert"');
+    expect(scriptSource).toContain('"write_verified_existing_noop"');
+    expect(scriptSource).toContain("content_bound_alias_rows");
+    expect(scriptSource).toContain("content_bound_source_products");
+    expect(scriptSource).toContain("content_bound_store_prices");
+    expect(scriptSource).toContain("const wroteTruthRows");
+    expect(scriptSource).toContain("isRecoverableExpansionVerificationFailure");
+  });
+
+  it("verifies existing rows only when aliases, source rows, and prices are content-bound", async () => {
+    const { verifyExpansion } = await loadTestExports();
+
+    await expect(verifyExpansion(fakeExpansionClient(), buildVerifiedPlan())).resolves.toMatchObject({
+      content_bound_alias_rows: 1,
+      content_bound_source_products: 1,
+      content_bound_store_prices: 1,
+      store_prices: 1,
+    });
+
+    await expect(
+      verifyExpansion(fakeExpansionClient({ contentBoundStorePriceRows: 0 }), buildVerifiedPlan()),
+    ).rejects.toThrow("Expansion store-price content mismatches: store_shufersal_express_ramat_gan_haraa_152:8410376061772");
+  });
+
+  it("keeps active alias verification failures non-recoverable", async () => {
+    const { isRecoverableExpansionVerificationFailure, verifyExpansion } = await loadTestExports();
+
+    await expect(
+      verifyExpansion(
+        fakeExpansionClient({
+          activeAliasRows: 1,
+          contentBoundAliasRows: 0,
+          inactiveAliasRows: 0,
+        }),
+        buildVerifiedPlan(),
+      ),
+    ).rejects.toThrow("Selected-store catalog expansion must not activate aliases.");
+
+    expect(
+      isRecoverableExpansionVerificationFailure(
+        new Error("Selected-store catalog expansion must not activate aliases."),
+      ),
+    ).toBe(false);
+    expect(
+      isRecoverableExpansionVerificationFailure(
+        new Error(
+          "Expansion source content mismatches: store_shufersal_express_ramat_gan_haraa_152:8410376061772.",
+        ),
+      ),
+    ).toBe(true);
+  });
 });
+
+async function loadTestExports() {
+  const importedScript = (await import(pathToFileURL(scriptPath).href)) as {
+    __testExports: {
+      isRecoverableExpansionVerificationFailure(error: unknown): boolean;
+      verifyExpansion(client: FakeExpansionClient, plan: ReturnType<typeof buildVerifiedPlan>): Promise<unknown>;
+    };
+  };
+  return importedScript.__testExports;
+}
+
+type FakeExpansionClient = {
+  query(sql: string, values?: unknown[]): Promise<{ rows: Array<Record<string, unknown>> }>;
+};
+
+function fakeExpansionClient({
+  activeAliasRows = 0,
+  contentBoundAliasRows = 1,
+  contentBoundSourceRows = 1,
+  contentBoundStorePriceRows = 1,
+  inactiveAliasRows = 1,
+} = {}): FakeExpansionClient {
+  return {
+    async query(sql) {
+      if (sql.includes("content_bound_alias_rows")) {
+        return {
+          rows: [
+            {
+              active_alias_rows: activeAliasRows,
+              alias_content_mismatches:
+                contentBoundAliasRows === 1 ? [] : ["8410376061772"],
+              alias_rows: 1,
+              content_bound_alias_rows: contentBoundAliasRows,
+              inactive_alias_rows: inactiveAliasRows,
+              missing_aliases: [],
+              target_count: 1,
+            },
+          ],
+        };
+      }
+
+      if (sql.includes("content_bound_store_prices")) {
+        const mismatchRef = "store_shufersal_express_ramat_gan_haraa_152:8410376061772";
+        return {
+          rows: [
+            {
+              content_bound_source_products: contentBoundSourceRows,
+              content_bound_store_prices: contentBoundStorePriceRows,
+              missing_prices: [],
+              missing_sources: [],
+              source_content_mismatches: contentBoundSourceRows === 1 ? [] : [mismatchRef],
+              source_products: 1,
+              store_price_content_mismatches:
+                contentBoundStorePriceRows === 1 ? [] : [mismatchRef],
+              store_prices: 1,
+              target_count: 1,
+            },
+          ],
+        };
+      }
+
+      throw new Error(`Unexpected query in fake expansion client: ${sql}`);
+    },
+  };
+}
+
+function buildVerifiedPlan() {
+  return {
+    acceptedCandidates: [
+      {
+        barcode_kind: "global_ean13",
+        canonical_key: "cp_catalog_8410376061772",
+        identity_rule: "same_valid_global_barcode_in_both_locked_selected_stores",
+        source_rows: [
+          {
+            barcode_kind: "global_ean13",
+            chain_code: "7290027600007",
+            chain_key: "shufersal",
+            item_price: 37.2,
+            manufacturer_name: null,
+            normalized_source_item_name: "טורטיות שוקולד צ׳פ",
+            price_update_date: "2026-06-18",
+            quantity_unit: null,
+            quantity_value: null,
+            source_file: "PriceFull7290027600007-007-179-20260618-030000.gz",
+            source_item_code: "8410376061772",
+            source_item_name: "טורטיות שוקולד צ׳פ",
+            source_row_ref:
+              "PriceFull7290027600007-007-179-20260618-030000.gz#row=1&ItemCode=8410376061772",
+            snapshot_date: "2026-06-18",
+            store_ref: "store_shufersal_express_ramat_gan_haraa_152",
+            unit_of_measure: null,
+            unit_price: null,
+          },
+        ],
+      },
+    ],
+  };
+}
 
 function runScript(args: string[], envOverrides: Record<string, string | undefined> = {}) {
   const env = { ...process.env };

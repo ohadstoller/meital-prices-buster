@@ -1,0 +1,39 @@
+{
+  "artifact": "approved_alias_activation_report",
+  "artifact_version": "1.0",
+  "generated_at": "2026-06-18T17:40:53.589Z",
+  "mode": "dry-run",
+  "status": "blocked_gate_not_approved",
+  "input_refs": {
+    "env_ref": "web/.env.local",
+    "gate_report_ref": "docs/data/alias-promotion-gate-selected-store-next-gate-2026-06-18.json"
+  },
+  "gate": {
+    "status": "blocked_alias_promotion_gate_not_clear",
+    "false_positive_count": 0,
+    "wrong_canonical_count": 0,
+    "ambiguous_alias_count": 0
+  },
+  "plan": {
+    "activation_group_count": 0,
+    "groups": []
+  },
+  "db_effects": {
+    "existing_alias_rows": 0,
+    "inserted_alias_rows": 0,
+    "planned_source_product_rows": "requires_db_lookup",
+    "updated_alias_rows": 0
+  },
+  "conflicts": [],
+  "source_product_lookup_failures": [],
+  "blockers": [
+    "alias_promotion_gate_not_approved",
+    "alias_promotion_gate_does_not_allow_activation"
+  ],
+  "capability_flags": {
+    "aliasesActivated": false,
+    "mayEnableFuzzyMatching": false,
+    "mayPromoteLiveProof": false,
+    "mayWriteDb": false
+  }
+}

@@ -832,6 +832,82 @@ describe("DB-backed source-of-truth evaluator CLI", { timeout: REPORT_CLI_TEST_T
     });
   }, REPORT_CLI_TEST_TIMEOUT_MS);
 
+  it("accepts verified no-op selected-store expansion evidence", () => {
+    const snapshot = buildStorePriceSnapshot();
+    snapshot.counts.canonicalProducts += 1;
+    snapshot.counts.inactiveProductAliases += 1;
+    snapshot.counts.sourceProducts += 2;
+    snapshot.counts.storePrices += 2;
+
+    withTempJson("snapshot.json", snapshot, (snapshotPath) => {
+      withTempJson(
+        "selected-store-expansion-noop.json",
+        {
+          artifactKind: "selected_store_catalog_expansion_report",
+          capabilityFlags: {
+            activeAliasesWritten: false,
+            aliasActivationAllowed: false,
+            fuzzyMatchingAllowed: false,
+            liveProofPromoted: false,
+          },
+          counts: {
+            accepted_candidates: 1,
+            accepted_source_rows: 2,
+            accepted_store_prices: 2,
+          },
+          databaseCounts: {
+            active_aliases_for_expanded_barcodes: 0,
+            canonical_products: 1,
+            inactive_product_aliases: 1,
+            source_products: 2,
+            store_prices: 2,
+            write_strategy: "verified_existing_noop",
+          },
+          policy: {
+            arbitrary_hebrew_receipt_support_claimed: false,
+            expansion_policy: "selected_store_official_exact_code_expansion_2026_06_18",
+            fuzzy_matching_enabled: false,
+            identity_rule: "same_valid_global_barcode_in_both_locked_selected_stores",
+            no_manual_receipt_codes_as_truth: true,
+          },
+          selectedStores: [
+            { chainKey: "shufersal", externalStoreId: "179" },
+            { chainKey: "rami_levy", externalStoreId: "055" },
+          ],
+          status: "write_verified_existing_noop",
+        },
+        (expansionReportPath) => {
+          const result = runCli(
+            [
+              "--db-snapshot",
+              snapshotPath,
+              "--selected-store-expansion-report",
+              expansionReportPath,
+              "--format=json",
+            ],
+            {
+              DATABASE_SSL: undefined,
+              DATABASE_SSL_CA: undefined,
+              DATABASE_SSL_INSECURE: undefined,
+              DATABASE_URL: undefined,
+              PGSSLMODE: undefined,
+              TEST_DATABASE_URL: undefined,
+            },
+          );
+
+          expect(result.status).toBe(0);
+          expect(result.stderr).toBe("");
+          const report = JSON.parse(result.stdout) as ReturnType<typeof buildReport>;
+          expect(report.status).toBe("blocked_db_source_of_truth_evaluator");
+          expect(report.invalidReasons).toEqual([]);
+          expect(report.totals).toMatchObject({
+            falsePositives: 0,
+          });
+        },
+      );
+    });
+  }, REPORT_CLI_TEST_TIMEOUT_MS);
+
   it("rejects selected-store expansion reports that relax fail-closed matching policy", () => {
     withTempJson("snapshot.json", buildSnapshot(), (snapshotPath) => {
       withTempJson(

@@ -1,0 +1,1286 @@
+{
+  "artifact": "source_backed_alias_candidate_report",
+  "artifact_version": "1.0",
+  "status": "blocked_review_only_source_backed_alias_candidates",
+  "generated_at": "2026-06-18T17:40:44.427Z",
+  "input_refs": {
+    "coverage_ref": "docs/data/receipt-overlap-coverage-2026-06-17.json",
+    "fixture_ref": "docs/data/mvp-canonical-seed-fixture.json",
+    "staging_report_ref": ".omx/tmp/selected-store-official-catalog-staging-full-2026-06-18.json"
+  },
+  "input_counts": {
+    "canonical_products": 11,
+    "candidate_pairs_scored": 77,
+    "parsed_rows": 40,
+    "parsed_rows_with_names": 40,
+    "source_backed_receipt_rows": 5,
+    "staging_rows": 13041
+  },
+  "candidate_counts": {
+    "ambiguous_normalized_aliases": 10,
+    "evaluator_eligible_review_candidates": 1,
+    "review_only_candidates": 15,
+    "source_backed_codes": 5,
+    "source_rows_used": 7
+  },
+  "score_band_counts": {
+    "weak_candidate": 1,
+    "blocked": 76
+  },
+  "hard_gate_counts": {
+    "token_overlap_too_low": 75,
+    "quantity_unit_conflict": 61,
+    "brand_manufacturer_conflict": 65,
+    "quantity_value_conflict": 14,
+    "global_barcode_mismatch": 73,
+    "ambiguous_score_tie": 33
+  },
+  "candidates": [
+    {
+      "candidate_id": "ignored_local_receipt_023:parsed_row_01:884912129512->PriceFull7290027600007-007-179-20260618-030825.gz#row=3472&ItemCode=884912129512->cp_cocoa_pebbles_cereal_311g",
+      "receipt_code": "884912129512",
+      "receipt_code_shape": "global_upca_shape",
+      "receipt_refs": [
+        {
+          "line_total": 21.6,
+          "parsed_name": "דגני בוקר קוקו פבלס 311 גרם",
+          "receipt_id": "ignored_local_receipt_023",
+          "row_id": "parsed_row_01"
+        }
+      ],
+      "source_evidence_refs": [
+        "PriceFull7290027600007-007-179-20260618-030825.gz#row=3472&ItemCode=884912129512"
+      ],
+      "source_rows": [
+        {
+          "chain_key": "shufersal",
+          "item_code": "884912129512",
+          "item_name": "דגני קוקו פבלס 311 גרם",
+          "item_price": 26.9,
+          "price_update_date": "2024-12-23",
+          "source_file": "PriceFull7290027600007-007-179-20260618-030825.gz",
+          "source_row_ref": "PriceFull7290027600007-007-179-20260618-030825.gz#row=3472&ItemCode=884912129512",
+          "store_code": "179"
+        }
+      ],
+      "alias_names": [
+        "דגני קוקו פבלס 311 גרם",
+        "דגני בוקר קוקו פבלס 311 גרם"
+      ],
+      "normalized_aliases": [
+        "דגני קוקו פבלס 311 גרם",
+        "דגני בוקר קוקו פבלס 311 גרם"
+      ],
+      "canonical_key": "cp_cocoa_pebbles_cereal_311g",
+      "canonical_name": "דגני בוקר קוקו פבלס 311 גרם",
+      "score": 0.6462,
+      "score_band": "weak_candidate",
+      "hard_gates": [],
+      "blockers": [
+        "offline_scoring_only_not_runtime_match",
+        "not_auto_accept_allowed",
+        "alias_activation_not_allowed",
+        "gold_set_promotion_not_allowed",
+        "missing_brand_evidence",
+        "missing_category_evidence"
+      ],
+      "evaluator_eligible": true,
+      "evaluator_blockers": [
+        "offline_scoring_only_not_runtime_match",
+        "not_auto_accept_allowed",
+        "alias_activation_not_allowed",
+        "gold_set_promotion_not_allowed",
+        "missing_brand_evidence",
+        "missing_category_evidence",
+        "human_source_review_required_before_activation",
+        "zero_false_positive_promotion_gate_required"
+      ],
+      "permissions": {
+        "may_auto_accept_alias": false,
+        "may_activate_alias": false,
+        "may_match_runtime_from_alias": false,
+        "may_write_db": false
+      }
+    },
+    {
+      "candidate_id": "ignored_local_receipt_023:parsed_row_01:884912129512->PriceFull7290058140886-055-202606181800.gz#row=7588&ItemCode=884912129512->cp_cocoa_pebbles_cereal_311g",
+      "receipt_code": "884912129512",
+      "receipt_code_shape": "global_upca_shape",
+      "receipt_refs": [
+        {
+          "line_total": 21.6,
+          "parsed_name": "דגני בוקר קוקו פבלס 311 גרם",
+          "receipt_id": "ignored_local_receipt_023",
+          "row_id": "parsed_row_01"
+        }
+      ],
+      "source_evidence_refs": [
+        "PriceFull7290058140886-055-202606181800.gz#row=7588&ItemCode=884912129512"
+      ],
+      "source_rows": [
+        {
+          "chain_key": "rami_levy",
+          "item_code": "884912129512",
+          "item_name": "קוקו פבלס דגני בוקר",
+          "item_price": 21.9,
+          "price_update_date": "2026-04-07",
+          "source_file": "PriceFull7290058140886-055-202606181800.gz",
+          "source_row_ref": "PriceFull7290058140886-055-202606181800.gz#row=7588&ItemCode=884912129512",
+          "store_code": "055"
+        }
+      ],
+      "alias_names": [
+        "קוקו פבלס דגני בוקר",
+        "דגני בוקר קוקו פבלס 311 גרם"
+      ],
+      "normalized_aliases": [
+        "קוקו פבלס דגני בוקר",
+        "דגני בוקר קוקו פבלס 311 גרם"
+      ],
+      "canonical_key": "cp_cocoa_pebbles_cereal_311g",
+      "canonical_name": "דגני בוקר קוקו פבלס 311 גרם",
+      "score": 0.4108,
+      "score_band": "blocked",
+      "hard_gates": [
+        "quantity_unit_conflict",
+        "brand_manufacturer_conflict"
+      ],
+      "blockers": [
+        "offline_scoring_only_not_runtime_match",
+        "not_auto_accept_allowed",
+        "alias_activation_not_allowed",
+        "gold_set_promotion_not_allowed",
+        "missing_category_evidence",
+        "quantity_unit_conflict",
+        "brand_manufacturer_conflict"
+      ],
+      "evaluator_eligible": false,
+      "evaluator_blockers": [
+        "offline_scoring_only_not_runtime_match",
+        "not_auto_accept_allowed",
+        "alias_activation_not_allowed",
+        "gold_set_promotion_not_allowed",
+        "missing_category_evidence",
+        "quantity_unit_conflict",
+        "brand_manufacturer_conflict",
+        "human_source_review_required_before_activation",
+        "zero_false_positive_promotion_gate_required"
+      ],
+      "permissions": {
+        "may_auto_accept_alias": false,
+        "may_activate_alias": false,
+        "may_match_runtime_from_alias": false,
+        "may_write_db": false
+      }
+    },
+    {
+      "candidate_id": "ignored_local_receipt_023:parsed_row_01:884912129512->PriceFull7290027600007-007-179-20260618-030825.gz#row=3472&ItemCode=884912129512->cp_hashachar_spread_500g",
+      "receipt_code": "884912129512",
+      "receipt_code_shape": "global_upca_shape",
+      "receipt_refs": [
+        {
+          "line_total": 21.6,
+          "parsed_name": "דגני בוקר קוקו פבלס 311 גרם",
+          "receipt_id": "ignored_local_receipt_023",
+          "row_id": "parsed_row_01"
+        }
+      ],
+      "source_evidence_refs": [
+        "PriceFull7290027600007-007-179-20260618-030825.gz#row=3472&ItemCode=884912129512"
+      ],
+      "source_rows": [
+        {
+          "chain_key": "shufersal",
+          "item_code": "884912129512",
+          "item_name": "דגני קוקו פבלס 311 גרם",
+          "item_price": 26.9,
+          "price_update_date": "2024-12-23",
+          "source_file": "PriceFull7290027600007-007-179-20260618-030825.gz",
+          "source_row_ref": "PriceFull7290027600007-007-179-20260618-030825.gz#row=3472&ItemCode=884912129512",
+          "store_code": "179"
+        }
+      ],
+      "alias_names": [
+        "דגני קוקו פבלס 311 גרם",
+        "דגני בוקר קוקו פבלס 311 גרם"
+      ],
+      "normalized_aliases": [
+        "דגני קוקו פבלס 311 גרם",
+        "דגני בוקר קוקו פבלס 311 גרם"
+      ],
+      "canonical_key": "cp_hashachar_spread_500g",
+      "canonical_name": "ממרח השחר 500 גרם",
+      "score": 0.1695,
+      "score_band": "blocked",
+      "hard_gates": [
+        "token_overlap_too_low",
+        "quantity_value_conflict",
+        "global_barcode_mismatch"
+      ],
+      "blockers": [
+        "offline_scoring_only_not_runtime_match",
+        "not_auto_accept_allowed",
+        "alias_activation_not_allowed",
+        "gold_set_promotion_not_allowed",
+        "missing_brand_evidence",
+        "missing_category_evidence",
+        "token_overlap_too_low",
+        "quantity_value_conflict",
+        "global_barcode_mismatch"
+      ],
+      "evaluator_eligible": false,
+      "evaluator_blockers": [
+        "offline_scoring_only_not_runtime_match",
+        "not_auto_accept_allowed",
+        "alias_activation_not_allowed",
+        "gold_set_promotion_not_allowed",
+        "missing_brand_evidence",
+        "missing_category_evidence",
+        "token_overlap_too_low",
+        "quantity_value_conflict",
+        "global_barcode_mismatch",
+        "human_source_review_required_before_activation",
+        "zero_false_positive_promotion_gate_required"
+      ],
+      "permissions": {
+        "may_auto_accept_alias": false,
+        "may_activate_alias": false,
+        "may_match_runtime_from_alias": false,
+        "may_write_db": false
+      }
+    },
+    {
+      "candidate_id": "ignored_local_receipt_023:parsed_row_02:7290119373048->PriceFull7290027600007-007-179-20260618-030825.gz#row=2518&ItemCode=7290119373048->cp_pesek_zman_wafer_fingers_108g",
+      "receipt_code": "7290119373048",
+      "receipt_code_shape": "global_ean13_shape",
+      "receipt_refs": [
+        {
+          "line_total": 10.7,
+          "parsed_name": "פסק זמן אצבעות וופל קרמל 108 גרם",
+          "receipt_id": "ignored_local_receipt_023",
+          "row_id": "parsed_row_02"
+        }
+      ],
+      "source_evidence_refs": [
+        "PriceFull7290027600007-007-179-20260618-030825.gz#row=2518&ItemCode=7290119373048"
+      ],
+      "source_rows": [
+        {
+          "chain_key": "shufersal",
+          "item_code": "7290119373048",
+          "item_name": "אצבעות ש.קרמל פ.זמן108ג",
+          "item_price": 14.9,
+          "price_update_date": "2026-04-17",
+          "source_file": "PriceFull7290027600007-007-179-20260618-030825.gz",
+          "source_row_ref": "PriceFull7290027600007-007-179-20260618-030825.gz#row=2518&ItemCode=7290119373048",
+          "store_code": "179"
+        }
+      ],
+      "alias_names": [
+        "אצבעות ש.קרמל פ.זמן108ג",
+        "פסק זמן אצבעות וופל קרמל 108 גרם"
+      ],
+      "normalized_aliases": [
+        "אצבעות ש קרמל פ זמן108 גרם",
+        "פסק זמן אצבעות וופל קרמל 108 גרם"
+      ],
+      "canonical_key": "cp_pesek_zman_wafer_fingers_108g",
+      "canonical_name": "פסק זמן אצבעות וופל קרמל 108 גרם",
+      "score": 0.5675,
+      "score_band": "blocked",
+      "hard_gates": [
+        "token_overlap_too_low"
+      ],
+      "blockers": [
+        "offline_scoring_only_not_runtime_match",
+        "not_auto_accept_allowed",
+        "alias_activation_not_allowed",
+        "gold_set_promotion_not_allowed",
+        "missing_category_evidence",
+        "token_overlap_too_low"
+      ],
+      "evaluator_eligible": false,
+      "evaluator_blockers": [
+        "offline_scoring_only_not_runtime_match",
+        "not_auto_accept_allowed",
+        "alias_activation_not_allowed",
+        "gold_set_promotion_not_allowed",
+        "missing_category_evidence",
+        "token_overlap_too_low",
+        "human_source_review_required_before_activation",
+        "zero_false_positive_promotion_gate_required"
+      ],
+      "permissions": {
+        "may_auto_accept_alias": false,
+        "may_activate_alias": false,
+        "may_match_runtime_from_alias": false,
+        "may_write_db": false
+      }
+    },
+    {
+      "candidate_id": "ignored_local_receipt_023:parsed_row_02:7290119373048->PriceFull7290058140886-055-202606181800.gz#row=2822&ItemCode=7290119373048->cp_pesek_zman_wafer_fingers_108g",
+      "receipt_code": "7290119373048",
+      "receipt_code_shape": "global_ean13_shape",
+      "receipt_refs": [
+        {
+          "line_total": 10.7,
+          "parsed_name": "פסק זמן אצבעות וופל קרמל 108 גרם",
+          "receipt_id": "ignored_local_receipt_023",
+          "row_id": "parsed_row_02"
+        }
+      ],
+      "source_evidence_refs": [
+        "PriceFull7290058140886-055-202606181800.gz#row=2822&ItemCode=7290119373048"
+      ],
+      "source_rows": [
+        {
+          "chain_key": "rami_levy",
+          "item_code": "7290119373048",
+          "item_name": "פסק זמן מילוי וופל ו",
+          "item_price": 9.7,
+          "price_update_date": "2025-11-04",
+          "source_file": "PriceFull7290058140886-055-202606181800.gz",
+          "source_row_ref": "PriceFull7290058140886-055-202606181800.gz#row=2822&ItemCode=7290119373048",
+          "store_code": "055"
+        }
+      ],
+      "alias_names": [
+        "פסק זמן מילוי וופל ו",
+        "פסק זמן אצבעות וופל קרמל 108 גרם"
+      ],
+      "normalized_aliases": [
+        "פסק זמן מילוי וופל ו",
+        "פסק זמן אצבעות וופל קרמל 108 גרם"
+      ],
+      "canonical_key": "cp_pesek_zman_wafer_fingers_108g",
+      "canonical_name": "פסק זמן אצבעות וופל קרמל 108 גרם",
+      "score": 0.3042,
+      "score_band": "blocked",
+      "hard_gates": [
+        "token_overlap_too_low",
+        "quantity_unit_conflict",
+        "brand_manufacturer_conflict"
+      ],
+      "blockers": [
+        "offline_scoring_only_not_runtime_match",
+        "not_auto_accept_allowed",
+        "alias_activation_not_allowed",
+        "gold_set_promotion_not_allowed",
+        "missing_category_evidence",
+        "token_overlap_too_low",
+        "quantity_unit_conflict",
+        "brand_manufacturer_conflict"
+      ],
+      "evaluator_eligible": false,
+      "evaluator_blockers": [
+        "offline_scoring_only_not_runtime_match",
+        "not_auto_accept_allowed",
+        "alias_activation_not_allowed",
+        "gold_set_promotion_not_allowed",
+        "missing_category_evidence",
+        "token_overlap_too_low",
+        "quantity_unit_conflict",
+        "brand_manufacturer_conflict",
+        "human_source_review_required_before_activation",
+        "zero_false_positive_promotion_gate_required"
+      ],
+      "permissions": {
+        "may_auto_accept_alias": false,
+        "may_activate_alias": false,
+        "may_match_runtime_from_alias": false,
+        "may_write_db": false
+      }
+    },
+    {
+      "candidate_id": "ignored_local_receipt_023:parsed_row_02:7290119373048->PriceFull7290027600007-007-179-20260618-030825.gz#row=2518&ItemCode=7290119373048->cp_hashachar_spread_500g",
+      "receipt_code": "7290119373048",
+      "receipt_code_shape": "global_ean13_shape",
+      "receipt_refs": [
+        {
+          "line_total": 10.7,
+          "parsed_name": "פסק זמן אצבעות וופל קרמל 108 גרם",
+          "receipt_id": "ignored_local_receipt_023",
+          "row_id": "parsed_row_02"
+        }
+      ],
+      "source_evidence_refs": [
+        "PriceFull7290027600007-007-179-20260618-030825.gz#row=2518&ItemCode=7290119373048"
+      ],
+      "source_rows": [
+        {
+          "chain_key": "shufersal",
+          "item_code": "7290119373048",
+          "item_name": "אצבעות ש.קרמל פ.זמן108ג",
+          "item_price": 14.9,
+          "price_update_date": "2026-04-17",
+          "source_file": "PriceFull7290027600007-007-179-20260618-030825.gz",
+          "source_row_ref": "PriceFull7290027600007-007-179-20260618-030825.gz#row=2518&ItemCode=7290119373048",
+          "store_code": "179"
+        }
+      ],
+      "alias_names": [
+        "אצבעות ש.קרמל פ.זמן108ג",
+        "פסק זמן אצבעות וופל קרמל 108 גרם"
+      ],
+      "normalized_aliases": [
+        "אצבעות ש קרמל פ זמן108 גרם",
+        "פסק זמן אצבעות וופל קרמל 108 גרם"
+      ],
+      "canonical_key": "cp_hashachar_spread_500g",
+      "canonical_name": "ממרח השחר 500 גרם",
+      "score": 0.1247,
+      "score_band": "blocked",
+      "hard_gates": [
+        "token_overlap_too_low",
+        "quantity_value_conflict",
+        "brand_manufacturer_conflict",
+        "global_barcode_mismatch"
+      ],
+      "blockers": [
+        "offline_scoring_only_not_runtime_match",
+        "not_auto_accept_allowed",
+        "alias_activation_not_allowed",
+        "gold_set_promotion_not_allowed",
+        "missing_category_evidence",
+        "token_overlap_too_low",
+        "quantity_value_conflict",
+        "brand_manufacturer_conflict",
+        "global_barcode_mismatch"
+      ],
+      "evaluator_eligible": false,
+      "evaluator_blockers": [
+        "offline_scoring_only_not_runtime_match",
+        "not_auto_accept_allowed",
+        "alias_activation_not_allowed",
+        "gold_set_promotion_not_allowed",
+        "missing_category_evidence",
+        "token_overlap_too_low",
+        "quantity_value_conflict",
+        "brand_manufacturer_conflict",
+        "global_barcode_mismatch",
+        "human_source_review_required_before_activation",
+        "zero_false_positive_promotion_gate_required"
+      ],
+      "permissions": {
+        "may_auto_accept_alias": false,
+        "may_activate_alias": false,
+        "may_match_runtime_from_alias": false,
+        "may_write_db": false
+      }
+    },
+    {
+      "candidate_id": "ignored_local_receipt_023:parsed_row_03:8410376037883->PriceFull7290058140886-055-202606181800.gz#row=7718&ItemCode=8410376037883->cp_cocoa_pebbles_cereal_311g",
+      "receipt_code": "8410376037883",
+      "receipt_code_shape": "global_ean13_shape",
+      "receipt_refs": [
+        {
+          "line_total": 37.2,
+          "parsed_name": "עוגיות שוקולד ציפ",
+          "receipt_id": "ignored_local_receipt_023",
+          "row_id": "parsed_row_03"
+        }
+      ],
+      "source_evidence_refs": [
+        "PriceFull7290058140886-055-202606181800.gz#row=7718&ItemCode=8410376037883"
+      ],
+      "source_rows": [
+        {
+          "chain_key": "rami_levy",
+          "item_code": "8410376037883",
+          "item_name": "עוגיות שוקולד ציפס ל",
+          "item_price": 11.9,
+          "price_update_date": "2026-04-07",
+          "source_file": "PriceFull7290058140886-055-202606181800.gz",
+          "source_row_ref": "PriceFull7290058140886-055-202606181800.gz#row=7718&ItemCode=8410376037883",
+          "store_code": "055"
+        }
+      ],
+      "alias_names": [
+        "עוגיות שוקולד ציפס ל",
+        "עוגיות שוקולד ציפ"
+      ],
+      "normalized_aliases": [
+        "עוגיות שוקולד ציפס ל",
+        "עוגיות שוקולד ציפ"
+      ],
+      "canonical_key": "cp_cocoa_pebbles_cereal_311g",
+      "canonical_name": "דגני בוקר קוקו פבלס 311 גרם",
+      "score": 0.0775,
+      "score_band": "blocked",
+      "hard_gates": [
+        "token_overlap_too_low",
+        "quantity_unit_conflict",
+        "brand_manufacturer_conflict",
+        "global_barcode_mismatch",
+        "ambiguous_score_tie"
+      ],
+      "blockers": [
+        "offline_scoring_only_not_runtime_match",
+        "not_auto_accept_allowed",
+        "alias_activation_not_allowed",
+        "gold_set_promotion_not_allowed",
+        "missing_category_evidence",
+        "token_overlap_too_low",
+        "quantity_unit_conflict",
+        "brand_manufacturer_conflict",
+        "global_barcode_mismatch",
+        "ambiguous_score_tie"
+      ],
+      "evaluator_eligible": false,
+      "evaluator_blockers": [
+        "offline_scoring_only_not_runtime_match",
+        "not_auto_accept_allowed",
+        "alias_activation_not_allowed",
+        "gold_set_promotion_not_allowed",
+        "missing_category_evidence",
+        "token_overlap_too_low",
+        "quantity_unit_conflict",
+        "brand_manufacturer_conflict",
+        "global_barcode_mismatch",
+        "ambiguous_score_tie",
+        "human_source_review_required_before_activation",
+        "zero_false_positive_promotion_gate_required"
+      ],
+      "permissions": {
+        "may_auto_accept_alias": false,
+        "may_activate_alias": false,
+        "may_match_runtime_from_alias": false,
+        "may_write_db": false
+      }
+    },
+    {
+      "candidate_id": "ignored_local_receipt_023:parsed_row_03:8410376037883->PriceFull7290058140886-055-202606181800.gz#row=7718&ItemCode=8410376037883->cp_hashachar_spread_500g",
+      "receipt_code": "8410376037883",
+      "receipt_code_shape": "global_ean13_shape",
+      "receipt_refs": [
+        {
+          "line_total": 37.2,
+          "parsed_name": "עוגיות שוקולד ציפ",
+          "receipt_id": "ignored_local_receipt_023",
+          "row_id": "parsed_row_03"
+        }
+      ],
+      "source_evidence_refs": [
+        "PriceFull7290058140886-055-202606181800.gz#row=7718&ItemCode=8410376037883"
+      ],
+      "source_rows": [
+        {
+          "chain_key": "rami_levy",
+          "item_code": "8410376037883",
+          "item_name": "עוגיות שוקולד ציפס ל",
+          "item_price": 11.9,
+          "price_update_date": "2026-04-07",
+          "source_file": "PriceFull7290058140886-055-202606181800.gz",
+          "source_row_ref": "PriceFull7290058140886-055-202606181800.gz#row=7718&ItemCode=8410376037883",
+          "store_code": "055"
+        }
+      ],
+      "alias_names": [
+        "עוגיות שוקולד ציפס ל",
+        "עוגיות שוקולד ציפ"
+      ],
+      "normalized_aliases": [
+        "עוגיות שוקולד ציפס ל",
+        "עוגיות שוקולד ציפ"
+      ],
+      "canonical_key": "cp_hashachar_spread_500g",
+      "canonical_name": "ממרח השחר 500 גרם",
+      "score": 0.0775,
+      "score_band": "blocked",
+      "hard_gates": [
+        "token_overlap_too_low",
+        "quantity_unit_conflict",
+        "brand_manufacturer_conflict",
+        "global_barcode_mismatch",
+        "ambiguous_score_tie"
+      ],
+      "blockers": [
+        "offline_scoring_only_not_runtime_match",
+        "not_auto_accept_allowed",
+        "alias_activation_not_allowed",
+        "gold_set_promotion_not_allowed",
+        "missing_category_evidence",
+        "token_overlap_too_low",
+        "quantity_unit_conflict",
+        "brand_manufacturer_conflict",
+        "global_barcode_mismatch",
+        "ambiguous_score_tie"
+      ],
+      "evaluator_eligible": false,
+      "evaluator_blockers": [
+        "offline_scoring_only_not_runtime_match",
+        "not_auto_accept_allowed",
+        "alias_activation_not_allowed",
+        "gold_set_promotion_not_allowed",
+        "missing_category_evidence",
+        "token_overlap_too_low",
+        "quantity_unit_conflict",
+        "brand_manufacturer_conflict",
+        "global_barcode_mismatch",
+        "ambiguous_score_tie",
+        "human_source_review_required_before_activation",
+        "zero_false_positive_promotion_gate_required"
+      ],
+      "permissions": {
+        "may_auto_accept_alias": false,
+        "may_activate_alias": false,
+        "may_match_runtime_from_alias": false,
+        "may_write_db": false
+      }
+    },
+    {
+      "candidate_id": "ignored_local_receipt_023:parsed_row_03:8410376037883->PriceFull7290058140886-055-202606181800.gz#row=7718&ItemCode=8410376037883->cp_large_eggs_12",
+      "receipt_code": "8410376037883",
+      "receipt_code_shape": "global_ean13_shape",
+      "receipt_refs": [
+        {
+          "line_total": 37.2,
+          "parsed_name": "עוגיות שוקולד ציפ",
+          "receipt_id": "ignored_local_receipt_023",
+          "row_id": "parsed_row_03"
+        }
+      ],
+      "source_evidence_refs": [
+        "PriceFull7290058140886-055-202606181800.gz#row=7718&ItemCode=8410376037883"
+      ],
+      "source_rows": [
+        {
+          "chain_key": "rami_levy",
+          "item_code": "8410376037883",
+          "item_name": "עוגיות שוקולד ציפס ל",
+          "item_price": 11.9,
+          "price_update_date": "2026-04-07",
+          "source_file": "PriceFull7290058140886-055-202606181800.gz",
+          "source_row_ref": "PriceFull7290058140886-055-202606181800.gz#row=7718&ItemCode=8410376037883",
+          "store_code": "055"
+        }
+      ],
+      "alias_names": [
+        "עוגיות שוקולד ציפס ל",
+        "עוגיות שוקולד ציפ"
+      ],
+      "normalized_aliases": [
+        "עוגיות שוקולד ציפס ל",
+        "עוגיות שוקולד ציפ"
+      ],
+      "canonical_key": "cp_large_eggs_12",
+      "canonical_name": "ביצים L מארז 12 יחידות",
+      "score": 0.0775,
+      "score_band": "blocked",
+      "hard_gates": [
+        "token_overlap_too_low",
+        "quantity_unit_conflict",
+        "brand_manufacturer_conflict",
+        "global_barcode_mismatch",
+        "ambiguous_score_tie"
+      ],
+      "blockers": [
+        "offline_scoring_only_not_runtime_match",
+        "not_auto_accept_allowed",
+        "alias_activation_not_allowed",
+        "gold_set_promotion_not_allowed",
+        "missing_category_evidence",
+        "token_overlap_too_low",
+        "quantity_unit_conflict",
+        "brand_manufacturer_conflict",
+        "global_barcode_mismatch",
+        "ambiguous_score_tie"
+      ],
+      "evaluator_eligible": false,
+      "evaluator_blockers": [
+        "offline_scoring_only_not_runtime_match",
+        "not_auto_accept_allowed",
+        "alias_activation_not_allowed",
+        "gold_set_promotion_not_allowed",
+        "missing_category_evidence",
+        "token_overlap_too_low",
+        "quantity_unit_conflict",
+        "brand_manufacturer_conflict",
+        "global_barcode_mismatch",
+        "ambiguous_score_tie",
+        "human_source_review_required_before_activation",
+        "zero_false_positive_promotion_gate_required"
+      ],
+      "permissions": {
+        "may_auto_accept_alias": false,
+        "may_activate_alias": false,
+        "may_match_runtime_from_alias": false,
+        "may_write_db": false
+      }
+    },
+    {
+      "candidate_id": "ignored_local_receipt_023:parsed_row_04:7290000189192->PriceFull7290027600007-007-179-20260618-030825.gz#row=568&ItemCode=7290000189192->cp_cocoa_pebbles_cereal_311g",
+      "receipt_code": "7290000189192",
+      "receipt_code_shape": "global_ean13_shape",
+      "receipt_refs": [
+        {
+          "line_total": 15.9,
+          "parsed_name": "סופר מטלית מטליות",
+          "receipt_id": "ignored_local_receipt_023",
+          "row_id": "parsed_row_04"
+        }
+      ],
+      "source_evidence_refs": [
+        "PriceFull7290027600007-007-179-20260618-030825.gz#row=568&ItemCode=7290000189192"
+      ],
+      "source_rows": [
+        {
+          "chain_key": "shufersal",
+          "item_code": "7290000189192",
+          "item_name": "ניקול מגבת רב שימושית",
+          "item_price": 24.9,
+          "price_update_date": "2024-12-22",
+          "source_file": "PriceFull7290027600007-007-179-20260618-030825.gz",
+          "source_row_ref": "PriceFull7290027600007-007-179-20260618-030825.gz#row=568&ItemCode=7290000189192",
+          "store_code": "179"
+        }
+      ],
+      "alias_names": [
+        "ניקול מגבת רב שימושית",
+        "סופר מטלית מטליות"
+      ],
+      "normalized_aliases": [
+        "ניקול מגבת רב שימושית",
+        "סופר מטלית מטליות"
+      ],
+      "canonical_key": "cp_cocoa_pebbles_cereal_311g",
+      "canonical_name": "דגני בוקר קוקו פבלס 311 גרם",
+      "score": 0.0775,
+      "score_band": "blocked",
+      "hard_gates": [
+        "token_overlap_too_low",
+        "quantity_unit_conflict",
+        "brand_manufacturer_conflict",
+        "global_barcode_mismatch",
+        "ambiguous_score_tie"
+      ],
+      "blockers": [
+        "offline_scoring_only_not_runtime_match",
+        "not_auto_accept_allowed",
+        "alias_activation_not_allowed",
+        "gold_set_promotion_not_allowed",
+        "missing_category_evidence",
+        "token_overlap_too_low",
+        "quantity_unit_conflict",
+        "brand_manufacturer_conflict",
+        "global_barcode_mismatch",
+        "ambiguous_score_tie"
+      ],
+      "evaluator_eligible": false,
+      "evaluator_blockers": [
+        "offline_scoring_only_not_runtime_match",
+        "not_auto_accept_allowed",
+        "alias_activation_not_allowed",
+        "gold_set_promotion_not_allowed",
+        "missing_category_evidence",
+        "token_overlap_too_low",
+        "quantity_unit_conflict",
+        "brand_manufacturer_conflict",
+        "global_barcode_mismatch",
+        "ambiguous_score_tie",
+        "human_source_review_required_before_activation",
+        "zero_false_positive_promotion_gate_required"
+      ],
+      "permissions": {
+        "may_auto_accept_alias": false,
+        "may_activate_alias": false,
+        "may_match_runtime_from_alias": false,
+        "may_write_db": false
+      }
+    },
+    {
+      "candidate_id": "ignored_local_receipt_023:parsed_row_04:7290000189192->PriceFull7290027600007-007-179-20260618-030825.gz#row=568&ItemCode=7290000189192->cp_hashachar_spread_500g",
+      "receipt_code": "7290000189192",
+      "receipt_code_shape": "global_ean13_shape",
+      "receipt_refs": [
+        {
+          "line_total": 15.9,
+          "parsed_name": "סופר מטלית מטליות",
+          "receipt_id": "ignored_local_receipt_023",
+          "row_id": "parsed_row_04"
+        }
+      ],
+      "source_evidence_refs": [
+        "PriceFull7290027600007-007-179-20260618-030825.gz#row=568&ItemCode=7290000189192"
+      ],
+      "source_rows": [
+        {
+          "chain_key": "shufersal",
+          "item_code": "7290000189192",
+          "item_name": "ניקול מגבת רב שימושית",
+          "item_price": 24.9,
+          "price_update_date": "2024-12-22",
+          "source_file": "PriceFull7290027600007-007-179-20260618-030825.gz",
+          "source_row_ref": "PriceFull7290027600007-007-179-20260618-030825.gz#row=568&ItemCode=7290000189192",
+          "store_code": "179"
+        }
+      ],
+      "alias_names": [
+        "ניקול מגבת רב שימושית",
+        "סופר מטלית מטליות"
+      ],
+      "normalized_aliases": [
+        "ניקול מגבת רב שימושית",
+        "סופר מטלית מטליות"
+      ],
+      "canonical_key": "cp_hashachar_spread_500g",
+      "canonical_name": "ממרח השחר 500 גרם",
+      "score": 0.0775,
+      "score_band": "blocked",
+      "hard_gates": [
+        "token_overlap_too_low",
+        "quantity_unit_conflict",
+        "brand_manufacturer_conflict",
+        "global_barcode_mismatch",
+        "ambiguous_score_tie"
+      ],
+      "blockers": [
+        "offline_scoring_only_not_runtime_match",
+        "not_auto_accept_allowed",
+        "alias_activation_not_allowed",
+        "gold_set_promotion_not_allowed",
+        "missing_category_evidence",
+        "token_overlap_too_low",
+        "quantity_unit_conflict",
+        "brand_manufacturer_conflict",
+        "global_barcode_mismatch",
+        "ambiguous_score_tie"
+      ],
+      "evaluator_eligible": false,
+      "evaluator_blockers": [
+        "offline_scoring_only_not_runtime_match",
+        "not_auto_accept_allowed",
+        "alias_activation_not_allowed",
+        "gold_set_promotion_not_allowed",
+        "missing_category_evidence",
+        "token_overlap_too_low",
+        "quantity_unit_conflict",
+        "brand_manufacturer_conflict",
+        "global_barcode_mismatch",
+        "ambiguous_score_tie",
+        "human_source_review_required_before_activation",
+        "zero_false_positive_promotion_gate_required"
+      ],
+      "permissions": {
+        "may_auto_accept_alias": false,
+        "may_activate_alias": false,
+        "may_match_runtime_from_alias": false,
+        "may_write_db": false
+      }
+    },
+    {
+      "candidate_id": "ignored_local_receipt_023:parsed_row_04:7290000189192->PriceFull7290027600007-007-179-20260618-030825.gz#row=568&ItemCode=7290000189192->cp_large_eggs_12",
+      "receipt_code": "7290000189192",
+      "receipt_code_shape": "global_ean13_shape",
+      "receipt_refs": [
+        {
+          "line_total": 15.9,
+          "parsed_name": "סופר מטלית מטליות",
+          "receipt_id": "ignored_local_receipt_023",
+          "row_id": "parsed_row_04"
+        }
+      ],
+      "source_evidence_refs": [
+        "PriceFull7290027600007-007-179-20260618-030825.gz#row=568&ItemCode=7290000189192"
+      ],
+      "source_rows": [
+        {
+          "chain_key": "shufersal",
+          "item_code": "7290000189192",
+          "item_name": "ניקול מגבת רב שימושית",
+          "item_price": 24.9,
+          "price_update_date": "2024-12-22",
+          "source_file": "PriceFull7290027600007-007-179-20260618-030825.gz",
+          "source_row_ref": "PriceFull7290027600007-007-179-20260618-030825.gz#row=568&ItemCode=7290000189192",
+          "store_code": "179"
+        }
+      ],
+      "alias_names": [
+        "ניקול מגבת רב שימושית",
+        "סופר מטלית מטליות"
+      ],
+      "normalized_aliases": [
+        "ניקול מגבת רב שימושית",
+        "סופר מטלית מטליות"
+      ],
+      "canonical_key": "cp_large_eggs_12",
+      "canonical_name": "ביצים L מארז 12 יחידות",
+      "score": 0.0775,
+      "score_band": "blocked",
+      "hard_gates": [
+        "token_overlap_too_low",
+        "quantity_unit_conflict",
+        "brand_manufacturer_conflict",
+        "global_barcode_mismatch",
+        "ambiguous_score_tie"
+      ],
+      "blockers": [
+        "offline_scoring_only_not_runtime_match",
+        "not_auto_accept_allowed",
+        "alias_activation_not_allowed",
+        "gold_set_promotion_not_allowed",
+        "missing_category_evidence",
+        "token_overlap_too_low",
+        "quantity_unit_conflict",
+        "brand_manufacturer_conflict",
+        "global_barcode_mismatch",
+        "ambiguous_score_tie"
+      ],
+      "evaluator_eligible": false,
+      "evaluator_blockers": [
+        "offline_scoring_only_not_runtime_match",
+        "not_auto_accept_allowed",
+        "alias_activation_not_allowed",
+        "gold_set_promotion_not_allowed",
+        "missing_category_evidence",
+        "token_overlap_too_low",
+        "quantity_unit_conflict",
+        "brand_manufacturer_conflict",
+        "global_barcode_mismatch",
+        "ambiguous_score_tie",
+        "human_source_review_required_before_activation",
+        "zero_false_positive_promotion_gate_required"
+      ],
+      "permissions": {
+        "may_auto_accept_alias": false,
+        "may_activate_alias": false,
+        "may_match_runtime_from_alias": false,
+        "may_write_db": false
+      }
+    },
+    {
+      "candidate_id": "ignored_local_receipt_023:parsed_row_08:7290016272796->PriceFull7290058140886-055-202606181800.gz#row=6802&ItemCode=7290016272796->cp_cocoa_pebbles_cereal_311g",
+      "receipt_code": "7290016272796",
+      "receipt_code_shape": "global_ean13_shape",
+      "receipt_refs": [
+        {
+          "line_total": 29.9,
+          "parsed_name": "נייר טואלט רמי לו",
+          "receipt_id": "ignored_local_receipt_023",
+          "row_id": "parsed_row_08"
+        }
+      ],
+      "source_evidence_refs": [
+        "PriceFull7290058140886-055-202606181800.gz#row=6802&ItemCode=7290016272796"
+      ],
+      "source_rows": [
+        {
+          "chain_key": "rami_levy",
+          "item_code": "7290016272796",
+          "item_name": "נייר טואלט רמי לוי 3",
+          "item_price": 29.9,
+          "price_update_date": "2025-02-09",
+          "source_file": "PriceFull7290058140886-055-202606181800.gz",
+          "source_row_ref": "PriceFull7290058140886-055-202606181800.gz#row=6802&ItemCode=7290016272796",
+          "store_code": "055"
+        }
+      ],
+      "alias_names": [
+        "נייר טואלט רמי לוי 3",
+        "נייר טואלט רמי לו"
+      ],
+      "normalized_aliases": [
+        "נייר טואלט רמי לוי 3",
+        "נייר טואלט רמי לו"
+      ],
+      "canonical_key": "cp_cocoa_pebbles_cereal_311g",
+      "canonical_name": "דגני בוקר קוקו פבלס 311 גרם",
+      "score": 0.0775,
+      "score_band": "blocked",
+      "hard_gates": [
+        "token_overlap_too_low",
+        "quantity_unit_conflict",
+        "brand_manufacturer_conflict",
+        "global_barcode_mismatch",
+        "ambiguous_score_tie"
+      ],
+      "blockers": [
+        "offline_scoring_only_not_runtime_match",
+        "not_auto_accept_allowed",
+        "alias_activation_not_allowed",
+        "gold_set_promotion_not_allowed",
+        "missing_category_evidence",
+        "token_overlap_too_low",
+        "quantity_unit_conflict",
+        "brand_manufacturer_conflict",
+        "global_barcode_mismatch",
+        "ambiguous_score_tie"
+      ],
+      "evaluator_eligible": false,
+      "evaluator_blockers": [
+        "offline_scoring_only_not_runtime_match",
+        "not_auto_accept_allowed",
+        "alias_activation_not_allowed",
+        "gold_set_promotion_not_allowed",
+        "missing_category_evidence",
+        "token_overlap_too_low",
+        "quantity_unit_conflict",
+        "brand_manufacturer_conflict",
+        "global_barcode_mismatch",
+        "ambiguous_score_tie",
+        "human_source_review_required_before_activation",
+        "zero_false_positive_promotion_gate_required"
+      ],
+      "permissions": {
+        "may_auto_accept_alias": false,
+        "may_activate_alias": false,
+        "may_match_runtime_from_alias": false,
+        "may_write_db": false
+      }
+    },
+    {
+      "candidate_id": "ignored_local_receipt_023:parsed_row_08:7290016272796->PriceFull7290058140886-055-202606181800.gz#row=6802&ItemCode=7290016272796->cp_hashachar_spread_500g",
+      "receipt_code": "7290016272796",
+      "receipt_code_shape": "global_ean13_shape",
+      "receipt_refs": [
+        {
+          "line_total": 29.9,
+          "parsed_name": "נייר טואלט רמי לו",
+          "receipt_id": "ignored_local_receipt_023",
+          "row_id": "parsed_row_08"
+        }
+      ],
+      "source_evidence_refs": [
+        "PriceFull7290058140886-055-202606181800.gz#row=6802&ItemCode=7290016272796"
+      ],
+      "source_rows": [
+        {
+          "chain_key": "rami_levy",
+          "item_code": "7290016272796",
+          "item_name": "נייר טואלט רמי לוי 3",
+          "item_price": 29.9,
+          "price_update_date": "2025-02-09",
+          "source_file": "PriceFull7290058140886-055-202606181800.gz",
+          "source_row_ref": "PriceFull7290058140886-055-202606181800.gz#row=6802&ItemCode=7290016272796",
+          "store_code": "055"
+        }
+      ],
+      "alias_names": [
+        "נייר טואלט רמי לוי 3",
+        "נייר טואלט רמי לו"
+      ],
+      "normalized_aliases": [
+        "נייר טואלט רמי לוי 3",
+        "נייר טואלט רמי לו"
+      ],
+      "canonical_key": "cp_hashachar_spread_500g",
+      "canonical_name": "ממרח השחר 500 גרם",
+      "score": 0.0775,
+      "score_band": "blocked",
+      "hard_gates": [
+        "token_overlap_too_low",
+        "quantity_unit_conflict",
+        "brand_manufacturer_conflict",
+        "global_barcode_mismatch",
+        "ambiguous_score_tie"
+      ],
+      "blockers": [
+        "offline_scoring_only_not_runtime_match",
+        "not_auto_accept_allowed",
+        "alias_activation_not_allowed",
+        "gold_set_promotion_not_allowed",
+        "missing_category_evidence",
+        "token_overlap_too_low",
+        "quantity_unit_conflict",
+        "brand_manufacturer_conflict",
+        "global_barcode_mismatch",
+        "ambiguous_score_tie"
+      ],
+      "evaluator_eligible": false,
+      "evaluator_blockers": [
+        "offline_scoring_only_not_runtime_match",
+        "not_auto_accept_allowed",
+        "alias_activation_not_allowed",
+        "gold_set_promotion_not_allowed",
+        "missing_category_evidence",
+        "token_overlap_too_low",
+        "quantity_unit_conflict",
+        "brand_manufacturer_conflict",
+        "global_barcode_mismatch",
+        "ambiguous_score_tie",
+        "human_source_review_required_before_activation",
+        "zero_false_positive_promotion_gate_required"
+      ],
+      "permissions": {
+        "may_auto_accept_alias": false,
+        "may_activate_alias": false,
+        "may_match_runtime_from_alias": false,
+        "may_write_db": false
+      }
+    },
+    {
+      "candidate_id": "ignored_local_receipt_023:parsed_row_08:7290016272796->PriceFull7290058140886-055-202606181800.gz#row=6802&ItemCode=7290016272796->cp_large_eggs_12",
+      "receipt_code": "7290016272796",
+      "receipt_code_shape": "global_ean13_shape",
+      "receipt_refs": [
+        {
+          "line_total": 29.9,
+          "parsed_name": "נייר טואלט רמי לו",
+          "receipt_id": "ignored_local_receipt_023",
+          "row_id": "parsed_row_08"
+        }
+      ],
+      "source_evidence_refs": [
+        "PriceFull7290058140886-055-202606181800.gz#row=6802&ItemCode=7290016272796"
+      ],
+      "source_rows": [
+        {
+          "chain_key": "rami_levy",
+          "item_code": "7290016272796",
+          "item_name": "נייר טואלט רמי לוי 3",
+          "item_price": 29.9,
+          "price_update_date": "2025-02-09",
+          "source_file": "PriceFull7290058140886-055-202606181800.gz",
+          "source_row_ref": "PriceFull7290058140886-055-202606181800.gz#row=6802&ItemCode=7290016272796",
+          "store_code": "055"
+        }
+      ],
+      "alias_names": [
+        "נייר טואלט רמי לוי 3",
+        "נייר טואלט רמי לו"
+      ],
+      "normalized_aliases": [
+        "נייר טואלט רמי לוי 3",
+        "נייר טואלט רמי לו"
+      ],
+      "canonical_key": "cp_large_eggs_12",
+      "canonical_name": "ביצים L מארז 12 יחידות",
+      "score": 0.0775,
+      "score_band": "blocked",
+      "hard_gates": [
+        "token_overlap_too_low",
+        "quantity_unit_conflict",
+        "brand_manufacturer_conflict",
+        "global_barcode_mismatch",
+        "ambiguous_score_tie"
+      ],
+      "blockers": [
+        "offline_scoring_only_not_runtime_match",
+        "not_auto_accept_allowed",
+        "alias_activation_not_allowed",
+        "gold_set_promotion_not_allowed",
+        "missing_category_evidence",
+        "token_overlap_too_low",
+        "quantity_unit_conflict",
+        "brand_manufacturer_conflict",
+        "global_barcode_mismatch",
+        "ambiguous_score_tie"
+      ],
+      "evaluator_eligible": false,
+      "evaluator_blockers": [
+        "offline_scoring_only_not_runtime_match",
+        "not_auto_accept_allowed",
+        "alias_activation_not_allowed",
+        "gold_set_promotion_not_allowed",
+        "missing_category_evidence",
+        "token_overlap_too_low",
+        "quantity_unit_conflict",
+        "brand_manufacturer_conflict",
+        "global_barcode_mismatch",
+        "ambiguous_score_tie",
+        "human_source_review_required_before_activation",
+        "zero_false_positive_promotion_gate_required"
+      ],
+      "permissions": {
+        "may_auto_accept_alias": false,
+        "may_activate_alias": false,
+        "may_match_runtime_from_alias": false,
+        "may_write_db": false
+      }
+    }
+  ],
+  "ambiguous_aliases": [
+    {
+      "canonical_keys": [
+        "cp_hashachar_spread_500g",
+        "cp_pesek_zman_wafer_fingers_108g"
+      ],
+      "normalized_alias": "אצבעות ש קרמל פ זמן108 גרם"
+    },
+    {
+      "canonical_keys": [
+        "cp_cocoa_pebbles_cereal_311g",
+        "cp_hashachar_spread_500g"
+      ],
+      "normalized_alias": "דגני בוקר קוקו פבלס 311 גרם"
+    },
+    {
+      "canonical_keys": [
+        "cp_cocoa_pebbles_cereal_311g",
+        "cp_hashachar_spread_500g"
+      ],
+      "normalized_alias": "דגני קוקו פבלס 311 גרם"
+    },
+    {
+      "canonical_keys": [
+        "cp_cocoa_pebbles_cereal_311g",
+        "cp_hashachar_spread_500g",
+        "cp_large_eggs_12"
+      ],
+      "normalized_alias": "נייר טואלט רמי לו"
+    },
+    {
+      "canonical_keys": [
+        "cp_cocoa_pebbles_cereal_311g",
+        "cp_hashachar_spread_500g",
+        "cp_large_eggs_12"
+      ],
+      "normalized_alias": "נייר טואלט רמי לוי 3"
+    },
+    {
+      "canonical_keys": [
+        "cp_cocoa_pebbles_cereal_311g",
+        "cp_hashachar_spread_500g",
+        "cp_large_eggs_12"
+      ],
+      "normalized_alias": "ניקול מגבת רב שימושית"
+    },
+    {
+      "canonical_keys": [
+        "cp_cocoa_pebbles_cereal_311g",
+        "cp_hashachar_spread_500g",
+        "cp_large_eggs_12"
+      ],
+      "normalized_alias": "סופר מטלית מטליות"
+    },
+    {
+      "canonical_keys": [
+        "cp_cocoa_pebbles_cereal_311g",
+        "cp_hashachar_spread_500g",
+        "cp_large_eggs_12"
+      ],
+      "normalized_alias": "עוגיות שוקולד ציפ"
+    },
+    {
+      "canonical_keys": [
+        "cp_cocoa_pebbles_cereal_311g",
+        "cp_hashachar_spread_500g",
+        "cp_large_eggs_12"
+      ],
+      "normalized_alias": "עוגיות שוקולד ציפס ל"
+    },
+    {
+      "canonical_keys": [
+        "cp_hashachar_spread_500g",
+        "cp_pesek_zman_wafer_fingers_108g"
+      ],
+      "normalized_alias": "פסק זמן אצבעות וופל קרמל 108 גרם"
+    }
+  ],
+  "capability_flags": {
+    "mayAutoAcceptAliases": false,
+    "mayActivateAliases": false,
+    "mayEnableFuzzyMatching": false,
+    "mayMatchRuntimeFromAliases": false,
+    "mayPromoteLiveProof": false,
+    "mayRunPromotionEvaluator": true,
+    "mayWriteDb": false
+  },
+  "blockers": [
+    "source_backed_alias_candidates_are_review_only",
+    "human_source_review_required_before_activation",
+    "zero_false_positive_promotion_gate_required",
+    "runtime_alias_matching_not_enabled",
+    "db_writes_not_allowed_by_this_report"
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "artifact": "local_browser_smoke_blocker",
+  "artifact_version": "1.0",
+  "generated_at": "2026-06-18T17:52:46.000Z",
+  "status": "blocked_local_browser_upload_ui_drift",
+  "baseUrl": "http://127.0.0.1:3000",
+  "receiptInput": "local_test_receipt_uploaded",
+  "apiEvidenceRef": "docs/data/local-selected-store-next-gate-ocr-api-smoke-2026-06-18.json",
+  "liveBrowserEvidenceRef": "docs/data/live-selected-store-next-gate-ocr-browser-smoke-2026-06-18.json",
+  "observed": {
+    "localApiSmokePassed": true,
+    "liveBrowserSmokePassed": true,
+    "localBrowserHomeReachable": true,
+    "localBrowserUploadEntryVisible": true,
+    "localBrowserFailure": "Timed out waiting for preview/analyze step after the current local /scan upload controls. Direct hidden file input changes fire native input/change events but do not trigger the React upload-preview navigation in the current local server session."
+  },
+  "blockers": [
+    "local_browser_upload_flow_smoke_needs_current_ui_locator_or_test_hook",
+    "current_live_deployed_browser_smoke_still_passes",
+    "local_api_ocr_db_share_smoke_still_passes"
+  ],
+  "capability_flags": {
+    "ocrApiVerifiedLocally": true,
+    "browserVerifiedLocally": false,
+    "browserVerifiedLive": true,
+    "mayClaimBroadReceiptSupport": false
+  }
+}
