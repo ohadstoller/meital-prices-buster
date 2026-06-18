@@ -1,0 +1,264 @@
+{
+  "artifact": "receipt_overlap_gap_source_review_report",
+  "artifact_version": "1.0",
+  "status": "blocked_no_barcode_compatible_two_selected_store_gap_candidates",
+  "generated_at": "2026-06-18T20:40:50.902Z",
+  "input_refs": {
+    "candidate_report_ref": "docs/data/source-backed-alias-candidates-quality-pruned-2026-06-18.json",
+    "staging_report_ref": ".omx/tmp/selected-store-official-catalog-staging-full-2026-06-18.json"
+  },
+  "selected_store_scope": [
+    {
+      "chain_key": "shufersal",
+      "chain_code": "7290027600007",
+      "store_code": "179"
+    },
+    {
+      "chain_key": "rami_levy",
+      "chain_code": "7290058140886",
+      "store_code": "055"
+    }
+  ],
+  "counts": {
+    "alias_activation_candidates": 0,
+    "barcode_compatible_two_selected_store_candidates": 0,
+    "canonical_source_expansion_candidates": 0,
+    "gap_count": 3,
+    "one_selected_store_only_gaps": 3,
+    "selected_store_staging_rows": 13041,
+    "zero_selected_store_gaps": 0
+  },
+  "gap_decisions": [
+    {
+      "receipt_code": "8410376037883",
+      "receipt_code_shape": "global_ean13_shape",
+      "receipt_refs": [
+        {
+          "line_total": 37.2,
+          "parsed_name": "עוגיות שוקולד ציפ",
+          "receipt_id": "ignored_local_receipt_023",
+          "row_id": "parsed_row_03"
+        }
+      ],
+      "reviewed_source_evidence_refs": [
+        "PriceFull7290058140886-055-202606181800.gz#row=7718&ItemCode=8410376037883"
+      ],
+      "selected_store_presence": [
+        {
+          "chain_code": "7290027600007",
+          "chain_key": "shufersal",
+          "present": false,
+          "source_rows": [],
+          "store_code": "179"
+        },
+        {
+          "chain_code": "7290058140886",
+          "chain_key": "rami_levy",
+          "present": true,
+          "source_rows": [
+            {
+              "chain_key": "rami_levy",
+              "item_code": "8410376037883",
+              "item_name": "עוגיות שוקולד ציפס ל",
+              "item_price": 11.9,
+              "price_update_date": "2026-04-07",
+              "source_file": "PriceFull7290058140886-055-202606181800.gz",
+              "source_row_ref": "PriceFull7290058140886-055-202606181800.gz#row=7718&ItemCode=8410376037883",
+              "store_code": "055"
+            }
+          ],
+          "store_code": "055"
+        }
+      ],
+      "missing_selected_stores": [
+        {
+          "chain_code": "7290027600007",
+          "chain_key": "shufersal",
+          "store_code": "179"
+        }
+      ],
+      "evidence_quality": {
+        "all_selected_rows_global_barcode": true,
+        "barcode_compatible_two_selected_store_evidence": false,
+        "global_barcode_mismatch_pruned_candidates": 11,
+        "pruned_candidate_score_count": 11
+      },
+      "decisions": {
+        "canonical_source_expansion_candidate": false,
+        "gold_coverage_status": "blocked_one_selected_store_only",
+        "may_activate_alias": false,
+        "may_run_ocr_e2e_release_gate_as_promotion": false,
+        "may_write_db": false,
+        "review_decision": "keep_blocked_missing_selected_store_evidence"
+      },
+      "blockers": [
+        "one_selected_store_only",
+        "missing_second_selected_store_source_evidence",
+        "canonical_source_expansion_blocked",
+        "alias_activation_blocked"
+      ]
+    },
+    {
+      "receipt_code": "7290000189192",
+      "receipt_code_shape": "global_ean13_shape",
+      "receipt_refs": [
+        {
+          "line_total": 15.9,
+          "parsed_name": "סופר מטלית מטליות",
+          "receipt_id": "ignored_local_receipt_023",
+          "row_id": "parsed_row_04"
+        }
+      ],
+      "reviewed_source_evidence_refs": [
+        "PriceFull7290027600007-007-179-20260618-030825.gz#row=568&ItemCode=7290000189192"
+      ],
+      "selected_store_presence": [
+        {
+          "chain_code": "7290027600007",
+          "chain_key": "shufersal",
+          "present": true,
+          "source_rows": [
+            {
+              "chain_key": "shufersal",
+              "item_code": "7290000189192",
+              "item_name": "ניקול מגבת רב שימושית",
+              "item_price": 24.9,
+              "price_update_date": "2024-12-22",
+              "source_file": "PriceFull7290027600007-007-179-20260618-030825.gz",
+              "source_row_ref": "PriceFull7290027600007-007-179-20260618-030825.gz#row=568&ItemCode=7290000189192",
+              "store_code": "179"
+            }
+          ],
+          "store_code": "179"
+        },
+        {
+          "chain_code": "7290058140886",
+          "chain_key": "rami_levy",
+          "present": false,
+          "source_rows": [],
+          "store_code": "055"
+        }
+      ],
+      "missing_selected_stores": [
+        {
+          "chain_code": "7290058140886",
+          "chain_key": "rami_levy",
+          "store_code": "055"
+        }
+      ],
+      "evidence_quality": {
+        "all_selected_rows_global_barcode": true,
+        "barcode_compatible_two_selected_store_evidence": false,
+        "global_barcode_mismatch_pruned_candidates": 11,
+        "pruned_candidate_score_count": 11
+      },
+      "decisions": {
+        "canonical_source_expansion_candidate": false,
+        "gold_coverage_status": "blocked_one_selected_store_only",
+        "may_activate_alias": false,
+        "may_run_ocr_e2e_release_gate_as_promotion": false,
+        "may_write_db": false,
+        "review_decision": "keep_blocked_missing_selected_store_evidence"
+      },
+      "blockers": [
+        "one_selected_store_only",
+        "missing_second_selected_store_source_evidence",
+        "canonical_source_expansion_blocked",
+        "alias_activation_blocked"
+      ]
+    },
+    {
+      "receipt_code": "7290016272796",
+      "receipt_code_shape": "global_ean13_shape",
+      "receipt_refs": [
+        {
+          "line_total": 29.9,
+          "parsed_name": "נייר טואלט רמי לו",
+          "receipt_id": "ignored_local_receipt_023",
+          "row_id": "parsed_row_08"
+        }
+      ],
+      "reviewed_source_evidence_refs": [
+        "PriceFull7290058140886-055-202606181800.gz#row=6802&ItemCode=7290016272796"
+      ],
+      "selected_store_presence": [
+        {
+          "chain_code": "7290027600007",
+          "chain_key": "shufersal",
+          "present": false,
+          "source_rows": [],
+          "store_code": "179"
+        },
+        {
+          "chain_code": "7290058140886",
+          "chain_key": "rami_levy",
+          "present": true,
+          "source_rows": [
+            {
+              "chain_key": "rami_levy",
+              "item_code": "7290016272796",
+              "item_name": "נייר טואלט רמי לוי 3",
+              "item_price": 29.9,
+              "price_update_date": "2025-02-09",
+              "source_file": "PriceFull7290058140886-055-202606181800.gz",
+              "source_row_ref": "PriceFull7290058140886-055-202606181800.gz#row=6802&ItemCode=7290016272796",
+              "store_code": "055"
+            }
+          ],
+          "store_code": "055"
+        }
+      ],
+      "missing_selected_stores": [
+        {
+          "chain_code": "7290027600007",
+          "chain_key": "shufersal",
+          "store_code": "179"
+        }
+      ],
+      "evidence_quality": {
+        "all_selected_rows_global_barcode": true,
+        "barcode_compatible_two_selected_store_evidence": false,
+        "global_barcode_mismatch_pruned_candidates": 11,
+        "pruned_candidate_score_count": 11
+      },
+      "decisions": {
+        "canonical_source_expansion_candidate": false,
+        "gold_coverage_status": "blocked_one_selected_store_only",
+        "may_activate_alias": false,
+        "may_run_ocr_e2e_release_gate_as_promotion": false,
+        "may_write_db": false,
+        "review_decision": "keep_blocked_missing_selected_store_evidence"
+      },
+      "blockers": [
+        "one_selected_store_only",
+        "missing_second_selected_store_source_evidence",
+        "canonical_source_expansion_blocked",
+        "alias_activation_blocked"
+      ]
+    }
+  ],
+  "alias_candidate_quality": {
+    "coverage_gaps_are_not_alias_candidates": true,
+    "fuzzy_matching_enabled": false,
+    "one_store_gaps_excluded_from_alias_activation": 3
+  },
+  "capability_flags": {
+    "mayActivateAliases": false,
+    "mayEnableFuzzyMatching": false,
+    "mayPromoteLiveProof": false,
+    "mayRunOcrE2eReleaseGateAsPromotion": false,
+    "maySwitchRailwaySourceBranchToMain": false,
+    "mayWriteCanonicalProducts": false,
+    "mayWriteProductAliases": false,
+    "mayWriteSourceProducts": false,
+    "mayWriteStorePrices": false
+  },
+  "blockers": [
+    "db_writes_not_allowed_by_this_report",
+    "alias_activation_not_allowed_by_this_report",
+    "fuzzy_matching_disabled",
+    "railway_source_branch_switch_requires_merge_policy_agreement",
+    "no_barcode_compatible_two_selected_store_gap_candidates",
+    "ocr_e2e_release_gate_not_rerun_because_no_new_safe_coverage"
+  ]
+}

@@ -34,6 +34,7 @@
     "identity:gold-set:coverage-report": "tsx scripts/product-identity/gold-set-coverage-report.ts",
     "identity:offline-alias-candidates": "tsx scripts/product-identity/offline-alias-candidate-report.ts",
     "identity:source-backed-alias-candidates": "tsx scripts/product-identity/source-backed-alias-candidate-report.ts",
+    "identity:receipt-overlap-gap-source-review": "tsx scripts/product-identity/receipt-overlap-gap-source-review-report.ts",
     "identity:alias-promotion-gate": "tsx scripts/product-identity/alias-promotion-gate-report.ts",
     "identity:activate-approved-aliases": "tsx scripts/product-identity/activate-approved-aliases.ts",
     "identity:gold-set:review-triage": "tsx scripts/product-identity/gold-set-review-triage-report.ts",
