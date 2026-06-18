@@ -49,7 +49,8 @@ Expand match coverage safely by using official Shufersal/Rami Levy catalog and p
 - Task 2 is implemented in [`official-catalog-staging-implementation-2026-06-18.md`](./official-catalog-staging-implementation-2026-06-18.md).
 - Tasks 3 and 4 are implemented in [`source-backed-alias-promotion-gate-2026-06-18.md`](./source-backed-alias-promotion-gate-2026-06-18.md).
 - Task 5 runtime support is implemented in [`runtime-active-alias-exact-matching-2026-06-18.md`](./runtime-active-alias-exact-matching-2026-06-18.md), but it remains dormant because the current evidence path has 0 unambiguous active aliases.
+- The row-bearing execution slice is captured in [`row-bearing-official-staging-alias-gate-2026-06-18.md`](./row-bearing-official-staging-alias-gate-2026-06-18.md): 100 official broader-source rows now feed staging, 27 review-only candidates are generated, 3 are evaluator-eligible, false positives remain 0, and activation remains blocked because the eligible aliases do not yet have true-positive gold-set coverage.
 
 ## Next Execution Slice
 
-Feed row-bearing official `PriceFull` staging data into the candidate generator, review any source-backed candidates, rerun the promotion gate, and activate only aliases that pass the zero-false-positive evaluator. Runtime active-alias support is present but unavailable until active aliases exist; fuzzy matching and broad live-proof promotion remain blocked.
+Extend the gold/source-review coverage for the 3 evaluator-eligible row-bearing candidates, rerun the promotion gate, and only then run a separate activation/import slice if the gate approves. Runtime active-alias support is present but unavailable until active aliases exist; fuzzy matching and broad live-proof promotion remain blocked.

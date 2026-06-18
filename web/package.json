@@ -13,6 +13,7 @@
     "db:report:mvp-store-prices": "node scripts/db/report-mvp-store-price-readiness.mjs",
     "db:verify:mvp-store-prices": "node scripts/db/import-mvp-store-prices.mjs --verify-only",
     "db:evaluate:mvp-source-of-truth": "tsx scripts/db/evaluate-mvp-source-of-truth.ts",
+    "db:official-source-evidence-fixture": "node scripts/db/build-official-source-evidence-fixture.mjs",
     "db:stage:official-catalog": "node scripts/db/stage-official-catalog.mjs",
     "db:status": "node scripts/db/migrate.mjs status",
     "db:verify": "node scripts/db/verify-schema.mjs",
