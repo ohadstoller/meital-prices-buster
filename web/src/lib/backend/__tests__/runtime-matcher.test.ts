@@ -345,6 +345,153 @@ describe("buildRuntimeScanResponse", () => {
     expect(report.blockerCodes).not.toContain("price_comparison_evaluator_gate_blocked");
   });
 
+  it("does not return live comparison evidence when the selected store price is not cheaper", () => {
+    const report = buildRuntimeScanResponse({
+      receiptLines: [
+        {
+          id: "line_upca",
+          rawName: "דגני בוקר קוקו פבלס 311 גרם",
+          itemCode: "884912129512",
+          lineTotal: 21.6,
+        },
+      ],
+      catalogRows: [
+        {
+          ...baseRow,
+          sourceProductId: "sp_shufersal_cereal",
+          sourceItemCode: "884912129512",
+          sourceItemName: "דגני בוקר קוקו פבלס 311 גרם",
+          barcodeKind: "global_upca",
+          canonicalProductId: "cp_cereal",
+          canonicalName: "דגני בוקר קוקו פבלס 311 גרם",
+          normalizedCanonicalName: "דגני בוקר קוקו פבלס 311 גרם",
+          price: 23.9,
+          storeName: "שופרסל",
+        },
+        {
+          ...baseRow,
+          sourceProductId: "sp_rami_cereal",
+          sourceItemCode: "884912129512",
+          sourceItemName: "דגני בוקר קוקו פבלס 311 גרם",
+          barcodeKind: "global_upca",
+          canonicalProductId: "cp_cereal",
+          canonicalName: "דגני בוקר קוקו פבלס 311 גרם",
+          normalizedCanonicalName: "דגני בוקר קוקו פבלס 311 גרם",
+          chainName: "rami_levy",
+          chainHebrewName: "רמי לוי",
+          price: 21.9,
+          storeName: "רמי לוי",
+        },
+      ],
+      enableLivePriceComparison: true,
+      receiptStore: { name: "demo", chain: "manual", city: "Ramat Gan" },
+      snapshotDate: "2026-06-10",
+    });
+
+    expect(report.scanResponse.products).toEqual([]);
+    expect(report.unmatchedLines).toEqual([
+      {
+        lineId: "line_upca",
+        rawName: "דגני בוקר קוקו פבלס 311 גרם",
+        itemCode: "884912129512",
+        lineTotal: 21.6,
+        reason: "matched_source_not_cheaper",
+      },
+    ]);
+    expect(report.scanResponse.summary).toMatchObject({
+      paidTotal: 0,
+      receiptPaidTotal: 21.6,
+      matchedPaidTotal: 0,
+      unmatchedPaidTotal: 21.6,
+      fairTotal: 0,
+      frayerTax: 0,
+      matchedCount: 0,
+      unmatchedCount: 1,
+      outlierCount: 0,
+    });
+    expect(report.capabilityFlags.livePriceComparisonReady).toBe(false);
+  });
+
+  it("keeps only cheaper rows in live comparison evidence for mixed receipts", () => {
+    const report = buildRuntimeScanResponse({
+      receiptLines: [
+        {
+          id: "line_cereal",
+          rawName: "דגני בוקר קוקו פבלס 311 גרם",
+          itemCode: "884912129512",
+          lineTotal: 21.6,
+        },
+        {
+          id: "line_toothpaste",
+          rawName: "משחת שיניים קולגייט",
+          itemCode: "7290119373048",
+          lineTotal: 10.7,
+        },
+      ],
+      catalogRows: [
+        {
+          ...baseRow,
+          sourceProductId: "sp_rami_cereal",
+          sourceItemCode: "884912129512",
+          sourceItemName: "דגני בוקר קוקו פבלס 311 גרם",
+          barcodeKind: "global_upca",
+          canonicalProductId: "cp_cereal",
+          canonicalName: "דגני בוקר קוקו פבלס 311 גרם",
+          normalizedCanonicalName: "דגני בוקר קוקו פבלס 311 גרם",
+          chainName: "rami_levy",
+          chainHebrewName: "רמי לוי",
+          price: 21.9,
+          storeName: "רמי לוי",
+        },
+        {
+          ...baseRow,
+          sourceProductId: "sp_rami_toothpaste",
+          sourceItemCode: "7290119373048",
+          sourceItemName: "משחת שיניים קולגייט",
+          canonicalProductId: "cp_toothpaste",
+          canonicalName: "משחת שיניים קולגייט",
+          normalizedCanonicalName: "משחת שיניים קולגייט",
+          chainName: "rami_levy",
+          chainHebrewName: "רמי לוי",
+          price: 9.7,
+          storeName: "רמי לוי",
+        },
+      ],
+      enableLivePriceComparison: true,
+      receiptStore: { name: "demo", chain: "manual", city: "Ramat Gan" },
+      snapshotDate: "2026-06-10",
+    });
+
+    expect(report.scanResponse.products).toHaveLength(1);
+    expect(report.scanResponse.products[0]).toMatchObject({
+      name: "משחת שיניים קולגייט",
+      barcode: "7290119373048",
+      pricePaid: 10.7,
+      priceFair: 9.7,
+      diff: 1,
+    });
+    expect(report.unmatchedLines).toEqual([
+      {
+        lineId: "line_cereal",
+        rawName: "דגני בוקר קוקו פבלס 311 גרם",
+        itemCode: "884912129512",
+        lineTotal: 21.6,
+        reason: "matched_source_not_cheaper",
+      },
+    ]);
+    expect(report.scanResponse.summary).toMatchObject({
+      paidTotal: 10.7,
+      receiptPaidTotal: 32.3,
+      matchedPaidTotal: 10.7,
+      unmatchedPaidTotal: 21.6,
+      fairTotal: 9.7,
+      frayerTax: 1,
+      matchedCount: 1,
+      unmatchedCount: 1,
+      outlierCount: 1,
+    });
+  });
+
   it("leaves exact source matches unmatched when live comparison is enabled but price is missing", () => {
     const report = buildRuntimeScanResponse({
       receiptLines: [

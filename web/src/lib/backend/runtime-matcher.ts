@@ -68,7 +68,8 @@ export interface RuntimeUnmatchedLine {
     | "invalid_source_code"
     | "ambiguous_source_code"
     | "no_seed_source_match"
-    | "matched_source_price_missing";
+    | "matched_source_price_missing"
+    | "matched_source_not_cheaper";
 }
 
 interface CatalogGroup {
@@ -153,8 +154,31 @@ export function buildRuntimeScanResponse(
       continue;
     }
 
+    const selectedRow = chooseBestCatalogRow(group.rows, canUseLivePriceComparison);
+
+    if (
+      canUseLivePriceComparison &&
+      selectedRow.price !== null &&
+      !isStrictlyCheaper(selectedRow.price, line.lineTotal)
+    ) {
+      unmatchedLines.push({
+        lineId: line.id,
+        rawName: line.rawName,
+        itemCode: line.itemCode,
+        lineTotal: line.lineTotal,
+        reason: "matched_source_not_cheaper",
+      });
+      continue;
+    }
+
     products.push(
-      toMatchedProduct(line, group, products.length, canUseLivePriceComparison),
+      toMatchedProduct(
+        line,
+        group,
+        products.length,
+        canUseLivePriceComparison,
+        selectedRow,
+      ),
     );
   }
 
@@ -265,8 +289,9 @@ function toMatchedProduct(
   group: CatalogGroup,
   index: number,
   livePriceComparisonReady: boolean,
+  selectedRow?: RuntimeCatalogRow,
 ): MatchedProduct {
-  const best = chooseBestCatalogRow(group.rows, livePriceComparisonReady);
+  const best = selectedRow ?? chooseBestCatalogRow(group.rows, livePriceComparisonReady);
   const fairPrice =
     livePriceComparisonReady && best.price !== null ? best.price : line.lineTotal;
   const diff = roundMoney(Math.max(0, line.lineTotal - fairPrice));
@@ -301,6 +326,10 @@ function chooseBestCatalogRow(
       "he",
     ) || left.sourceProductId.localeCompare(right.sourceProductId);
   })[0];
+}
+
+function isStrictlyCheaper(candidatePrice: number, receiptLineTotal: number): boolean {
+  return roundMoney(candidatePrice) < roundMoney(receiptLineTotal);
 }
 
 function buildSummary(
