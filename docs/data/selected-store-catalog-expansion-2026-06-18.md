@@ -96,6 +96,7 @@ Evidence:
 
 Both local and Railway live smoke passed:
 
+- fresh manual Railway deployment `d7ca7564-6ad9-45a7-bab7-67e57fd92793` for commit `7193b80` reached `SUCCESS/RUNNING`.
 - health check succeeds.
 - Google Vision OCR executes.
 - parser returns exact code+price rows.
