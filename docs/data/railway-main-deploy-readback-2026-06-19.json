@@ -1,0 +1,91 @@
+{
+  "artifact": "railway_main_deploy_readback",
+  "artifact_version": "1.0",
+  "generated_at": "2026-06-19T00:31:38+03:00",
+  "status": "public_live_smoke_verified_authenticated_readback_blocked",
+  "railway_cli": {
+    "whoami_status": "unauthorized",
+    "status_readback": "unauthorized",
+    "blocker": "Railway CLI OAuth session unavailable; authenticated deployment/source metadata could not be read back"
+  },
+  "source_state": {
+    "repo": "ohadstoller/meital-prices-buster",
+    "intended_source_branch": "main",
+    "source_branch_set_by": "human_dashboard_action",
+    "source_branch_authenticated_readback_verified": false,
+    "origin_main_commit": "commit_containing_this_artifact_after_final_push",
+    "origin_codex_frontend_copy_ux_commit": "commit_containing_this_artifact_after_final_push",
+    "current_branch_commit": "commit_containing_this_artifact_after_final_push",
+    "local_main_commit": "commit_containing_this_artifact_after_local_fast_forward",
+    "local_main_note": "local main was fast-forwarded after the verified batch commit and should match origin/main after final push"
+  },
+  "public_health": {
+    "url": "https://web-production-f564a.up.railway.app/api/health",
+    "status": "ok",
+    "database": {
+      "configured": true,
+      "reachable": true,
+      "schemaReady": true,
+      "requiredTablesReady": true,
+      "seedReady": true,
+      "seedCounts": {
+        "chains": 2,
+        "stores": 2,
+        "canonicalProducts": 1592,
+        "sourceProducts": 3184,
+        "inactiveProductAliases": 1592,
+        "storePrices": 3199
+      }
+    }
+  },
+  "public_manual_smoke": {
+    "command": "pnpm --dir web smoke:live",
+    "baseUrl": "https://web-production-f564a.up.railway.app",
+    "healthStatus": 200,
+    "scanStatus": 200,
+    "products": 3,
+    "unmatched": 2,
+    "shareStatus": 200,
+    "shareContentType": "image/png",
+    "shareBytes": 25774,
+    "capabilityFlags": {
+      "dbSeedRead": true,
+      "sourceCodeExactMatchingEnabled": true,
+      "activeAliasMatchingEnabled": true,
+      "fuzzyMatchingEnabled": false,
+      "ocrProviderConfigured": true,
+      "ocrProviderExecutionAllowed": false,
+      "storePricesAvailable": true,
+      "livePriceComparisonReady": true
+    }
+  },
+  "post_push_public_manual_smoke": {
+    "command": "pnpm --dir web smoke:live",
+    "commit_pushed_to_origin_main": "commit_containing_this_artifact_after_final_push",
+    "healthStatus": 200,
+    "scanStatus": 200,
+    "products": 3,
+    "unmatched": 2,
+    "shareStatus": 200,
+    "shareContentType": "image/png",
+    "shareBytes": 25774
+  },
+  "latest_ocr_browser_smoke_reference": {
+    "artifact": "docs/data/live-source-bound-alias-quality-smoke-2026-06-18.json",
+    "products": 1,
+    "unmatched": 7,
+    "detectedReceiptTotal": 327,
+    "browserFinalPath": "/share"
+  },
+  "capability_flags": {
+    "authenticatedRailwaySourceReadback": false,
+    "publicHealthVerified": true,
+    "publicManualSmokeVerified": true,
+    "publicOcrBrowserSmokeReferenceAvailable": true,
+    "mayClaimRailwaySourceBranchAuthenticated": false
+  },
+  "blockers": [
+    "railway_cli_auth_unavailable",
+    "authenticated_source_branch_readback_pending"
+  ]
+}

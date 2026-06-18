@@ -4,6 +4,7 @@ import path from "node:path";
 import {
   normalizeProductName,
   scoreOfflineProductCandidatePairs,
+  type OfflineMatchBlockerKey,
   type OfflineMatchHardGateKey,
   type OfflineMatchProductIdentity,
   type OfflineMatchScoreBand,
@@ -59,6 +60,15 @@ interface CandidateMetadata {
   sourceRow: OfficialStagingRow;
 }
 
+type AliasCandidateQualityRisk =
+  | "ambiguous_match_disagreement"
+  | "barcode_disagreement"
+  | "brand_manufacturer_disagreement"
+  | "category_disagreement"
+  | "missing_metadata_evidence"
+  | "name_overlap_disagreement"
+  | "package_quantity_disagreement";
+
 interface SourceBackedAliasCandidate {
   candidate_id: string;
   receipt_code: string;
@@ -87,6 +97,7 @@ interface SourceBackedAliasCandidate {
   score: number;
   score_band: OfflineMatchScoreBand;
   hard_gates: OfflineMatchHardGateKey[];
+  quality_risks: AliasCandidateQualityRisk[];
   blockers: string[];
   evaluator_eligible: boolean;
   evaluator_blockers: string[];
@@ -120,6 +131,7 @@ interface SourceBackedCoverageGapRow {
   }>;
   pruned_candidate_score_count: number;
   hard_gate_counts: Record<string, number>;
+  quality_risks: AliasCandidateQualityRisk[];
 }
 
 interface SourceBackedAliasCandidateReport {
@@ -150,9 +162,11 @@ interface SourceBackedAliasCandidateReport {
   };
   candidate_quality: {
     barcode_compatible_filter_enabled: true;
+    coverage_gap_quality_risk_counts: Record<string, number>;
     lower_ranked_barcode_compatible_candidates_pruned: number;
     pruned_global_barcode_mismatch_candidates: number;
     selected_candidate_limit_per_receipt_row: number;
+    selected_candidate_quality_risk_counts: Record<string, number>;
     source_backed_rows_without_barcode_compatible_canonical: number;
   };
   score_band_counts: Record<string, number>;
@@ -305,11 +319,17 @@ function run(options: CliOptions): SourceBackedAliasCandidateReport {
     },
     candidate_quality: {
       barcode_compatible_filter_enabled: true,
+      coverage_gap_quality_risk_counts: countQualityRisks(
+        candidateBuild.coverageGapRows.flatMap((row) => row.quality_risks),
+      ),
       lower_ranked_barcode_compatible_candidates_pruned:
         candidateBuild.lowerRankedBarcodeCompatibleCandidatesPruned,
       pruned_global_barcode_mismatch_candidates:
         candidateBuild.prunedGlobalBarcodeMismatchCandidates,
       selected_candidate_limit_per_receipt_row: options.maxCandidatesPerReceiptRow,
+      selected_candidate_quality_risk_counts: countQualityRisks(
+        candidates.flatMap((candidate) => candidate.quality_risks),
+      ),
       source_backed_rows_without_barcode_compatible_canonical:
         candidateBuild.sourceBackedRowsWithoutBarcodeCompatibleCanonical,
     },
@@ -617,6 +637,7 @@ function toCoverageGapRow(
   const sourceRows = [...sourceRowsByRef.values()].sort((left, right) =>
     left.source_row_ref.localeCompare(right.source_row_ref),
   );
+  const hardGateCounts = countHardGates(scores);
 
   return {
     receipt_code: firstMetadata.receiptRow.code,
@@ -641,7 +662,11 @@ function toCoverageGapRow(
       store_code: sourceRow.store_code,
     })),
     pruned_candidate_score_count: scores.length,
-    hard_gate_counts: countHardGates(scores),
+    hard_gate_counts: hardGateCounts,
+    quality_risks: classifyQualityRisks(
+      Object.keys(hardGateCounts) as OfflineMatchHardGateKey[],
+      [],
+    ),
   };
 }
 
@@ -659,6 +684,7 @@ function toCandidate(
   ]);
   const normalizedAliases = uniqueStrings(aliasNames.map((alias) => normalizeProductName(alias)));
   const hardGates = score.hardGates.map((gate) => gate.key);
+  const qualityRisks = classifyQualityRisks(hardGates, score.blockers);
   const evaluatorBlockers = [
     ...score.blockers,
     "human_source_review_required_before_activation",
@@ -698,6 +724,7 @@ function toCandidate(
     score: score.score,
     score_band: score.scoreBand,
     hard_gates: hardGates,
+    quality_risks: qualityRisks,
     blockers: score.blockers,
     evaluator_eligible: evaluatorEligible,
     evaluator_blockers: evaluatorBlockers,
@@ -708,6 +735,57 @@ function toCandidate(
       may_write_db: false,
     },
   };
+}
+
+function classifyQualityRisks(
+  hardGates: OfflineMatchHardGateKey[],
+  blockers: OfflineMatchBlockerKey[],
+): AliasCandidateQualityRisk[] {
+  const risks = new Set<AliasCandidateQualityRisk>();
+
+  for (const gate of hardGates) {
+    switch (gate) {
+      case "missing_normalized_name":
+      case "token_overlap_too_low":
+        risks.add("name_overlap_disagreement");
+        break;
+      case "global_barcode_mismatch":
+      case "invalid_barcode":
+      case "weighted_or_internal_barcode":
+      case "private_code_without_chain_context":
+      case "private_code_conflict":
+        risks.add("barcode_disagreement");
+        break;
+      case "quantity_unit_conflict":
+      case "quantity_value_conflict":
+      case "pack_count_conflict":
+      case "percent_conflict":
+        risks.add("package_quantity_disagreement");
+        break;
+      case "brand_manufacturer_conflict":
+        risks.add("brand_manufacturer_disagreement");
+        break;
+      case "category_conflict":
+        risks.add("category_disagreement");
+        break;
+      case "same_normalized_name_unsafe_metadata":
+      case "ambiguous_score_tie":
+        risks.add("ambiguous_match_disagreement");
+        break;
+    }
+  }
+
+  for (const blocker of blockers) {
+    if (
+      blocker === "missing_quantity_evidence" ||
+      blocker === "missing_brand_evidence" ||
+      blocker === "missing_category_evidence"
+    ) {
+      risks.add("missing_metadata_evidence");
+    }
+  }
+
+  return [...risks].sort();
 }
 
 function collectAmbiguousAliases(candidates: SourceBackedAliasCandidate[]): Array<{
@@ -757,6 +835,13 @@ function countHardGates(
     }
   }
   return counts;
+}
+
+function countQualityRisks(risks: AliasCandidateQualityRisk[]): Record<string, number> {
+  return risks.reduce<Record<string, number>>((counts, risk) => {
+    counts[risk] = (counts[risk] ?? 0) + 1;
+    return counts;
+  }, {});
 }
 
 function uniqueStrings(values: Array<string | null | undefined>): string[] {

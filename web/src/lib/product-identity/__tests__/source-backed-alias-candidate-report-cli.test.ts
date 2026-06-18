@@ -144,9 +144,13 @@ describe(
         },
         candidate_quality: {
           barcode_compatible_filter_enabled: true,
+          coverage_gap_quality_risk_counts: {},
           lower_ranked_barcode_compatible_candidates_pruned: 0,
           pruned_global_barcode_mismatch_candidates: 1,
           selected_candidate_limit_per_receipt_row: 3,
+          selected_candidate_quality_risk_counts: {
+            missing_metadata_evidence: 1,
+          },
           source_backed_rows_without_barcode_compatible_canonical: 0,
         },
         capability_flags: {
@@ -166,6 +170,128 @@ describe(
         },
       });
       expect(report.candidates[0].normalized_aliases).toContain("חלב תנובה 3% 1 ליטר");
+      expect(report.candidates[0].quality_risks).toEqual(["missing_metadata_evidence"]);
+    });
+
+    it("surfaces package, quantity, name, and brand disagreement risks without enabling activation", () => {
+      const tempRoot = createTempRoot();
+      const coveragePath = writeJson(tempRoot, "coverage.json", {
+        parsed_rows_included: true,
+        scans: [
+          {
+            receipt_id: "ignored_local_receipt_001",
+            parsedRows: [
+              {
+                row_id: "parsed_row_01",
+                code: "7290004131074",
+                code_shape: "global_ean13_shape",
+                name: "חטיף שוקולד 100 גרם",
+                line_total: 8.9,
+              },
+            ],
+          },
+        ],
+      });
+      const fixturePath = writeJson(tempRoot, "fixture.json", {
+        canonical_products: [
+          {
+            canonical_key: "cp_orange_drink_1l",
+            canonical_name: "משקה תפוזים 1 ליטר",
+            normalized_name: "משקה תפוזים 1 ליטר",
+            category: "beverages",
+            brand: "מותג ב",
+            manufacturer_name: "יצרן ב",
+            quantity_value: 1,
+            quantity_unit: "ליטר",
+            pack_count: 1,
+            shared_global_barcode: "7290004131074",
+            source_row_refs: [],
+            seed_readiness: "fixture_only_not_import_ready",
+          },
+        ],
+      });
+      const stagingReportPath = writeJson(tempRoot, "staging-report.json", {
+        artifactKind: "official_catalog_staging_report",
+        capabilityFlags: {
+          aliasActivationAllowed: false,
+          canonicalWritesAllowed: false,
+          fuzzyMatchingAllowed: false,
+          liveProofPromoted: false,
+          sourceTruthWritesAllowed: false,
+        },
+        stagingRows: [
+          {
+            chain_code: "7290027600007",
+            chain_key: "shufersal",
+            code_classification: {
+              barcodeKind: "global_ean13",
+              isGlobalBarcode: true,
+              isWeighted: false,
+              normalizedCode: "7290004131074",
+            },
+            item_code: "7290004131074",
+            item_name: "חטיף שוקולד 100 גרם",
+            item_price: 8.9,
+            manufacturer_name: "יצרן א",
+            normalized_name: "חטיף שוקולד 100 גרם",
+            price_update_date: "2026-06-18",
+            quantity_unit: "גרם",
+            quantity_value: 100,
+            source_file: "PriceFull7290027600007-007-179-20260618-030000.gz",
+            source_row_ref:
+              "PriceFull7290027600007-007-179-20260618-030000.gz#row=2&ItemCode=7290004131074",
+            store_code: "179",
+          },
+        ],
+      });
+
+      const result = runCli([
+        "--coverage",
+        coveragePath,
+        "--fixture",
+        fixturePath,
+        "--staging-report",
+        stagingReportPath,
+      ]);
+      const report = JSON.parse(result.stdout);
+
+      expect(result.status).toBe(0);
+      expect(result.stderr).toBe("");
+      expect(report).toMatchObject({
+        candidate_counts: {
+          evaluator_eligible_review_candidates: 0,
+          review_only_candidates: 1,
+        },
+        candidate_quality: {
+          selected_candidate_quality_risk_counts: {
+            brand_manufacturer_disagreement: 1,
+            missing_metadata_evidence: 1,
+            name_overlap_disagreement: 1,
+            package_quantity_disagreement: 1,
+          },
+        },
+        capability_flags: {
+          mayActivateAliases: false,
+          mayEnableFuzzyMatching: false,
+          mayMatchRuntimeFromAliases: false,
+          mayWriteDb: false,
+        },
+      });
+      expect(report.candidates[0]).toMatchObject({
+        canonical_key: "cp_orange_drink_1l",
+        evaluator_eligible: false,
+        hard_gates: [
+          "token_overlap_too_low",
+          "quantity_unit_conflict",
+          "brand_manufacturer_conflict",
+        ],
+        quality_risks: [
+          "brand_manufacturer_disagreement",
+          "missing_metadata_evidence",
+          "name_overlap_disagreement",
+          "package_quantity_disagreement",
+        ],
+      });
     });
 
     it("records source-backed coverage gaps when all canonical candidates have barcode mismatches", () => {
@@ -258,6 +384,12 @@ describe(
           review_only_candidates: 0,
         },
         candidate_quality: {
+          coverage_gap_quality_risk_counts: {
+            barcode_disagreement: 1,
+            brand_manufacturer_disagreement: 1,
+            name_overlap_disagreement: 1,
+            package_quantity_disagreement: 1,
+          },
           pruned_global_barcode_mismatch_candidates: 1,
           source_backed_rows_without_barcode_compatible_canonical: 1,
         },
@@ -279,6 +411,12 @@ describe(
         hard_gate_counts: {
           global_barcode_mismatch: 1,
         },
+        quality_risks: [
+          "barcode_disagreement",
+          "brand_manufacturer_disagreement",
+          "name_overlap_disagreement",
+          "package_quantity_disagreement",
+        ],
       });
     });
 
