@@ -1,0 +1,63 @@
+{
+  "artifact": "ocr_benchmark_ground_truth_report",
+  "artifact_version": "1.0",
+  "status": "blocked_metrics_not_computed",
+  "generated_at": "2026-06-18T19:40:30.279Z",
+  "input_refs": {
+    "ground_truth_ref": "docs/data/ocr-benchmark-ground-truth-template.json",
+    "schema_ref": "docs/data/ocr-benchmark-ground-truth-template.schema.json"
+  },
+  "validation": {
+    "schema_id": "https://meital.local/schemas/ocr-benchmark-ground-truth-template.schema.json",
+    "valid": true,
+    "errors": []
+  },
+  "privacy_boundary": {
+    "raw_images_committed": false,
+    "raw_ocr_payloads_committed": false,
+    "receipt_paths_committed": false,
+    "secrets_committed": false,
+    "redaction_required": true
+  },
+  "label_counts": {
+    "receipts_total": 10,
+    "usable_redacted_receipts": 10,
+    "receipts_with_expected_total": 2,
+    "product_lines_total": 37,
+    "labeled_product_lines": 36,
+    "usable_redacted_receipts_with_labeled_product_lines": 10,
+    "product_lines_with_expected_price": 36,
+    "parser_feed_requests": 0
+  },
+  "acceptance_thresholds": {
+    "provider_selected": null,
+    "product_line_precision_min": 0.9,
+    "product_line_recall_min": 0.8,
+    "exact_item_price_extraction_min": 0.95,
+    "receipt_total_detection_min": 0.95,
+    "parser_row_pairing_false_positives_allowed": 0,
+    "may_feed_matching": false
+  },
+  "computed_metrics": {
+    "product_line_precision": null,
+    "product_line_recall": null,
+    "exact_item_price_extraction": null,
+    "receipt_total_detection": null,
+    "parser_row_pairing_false_positives": null,
+    "blocked_reason": "provider_output_and_labeled_benchmark_set_not_available"
+  },
+  "capability_flags": {
+    "ocrBenchmarkAccepted": false,
+    "parserAccepted": false,
+    "mayFeedRuntimeMatchingFromBenchmark": false,
+    "mayImportSourceRows": false,
+    "mayActivateAliases": false,
+    "mayEnableFuzzyMatching": false,
+    "mayPromoteLiveProof": false
+  },
+  "blockers": [
+    "provider_output_metrics_not_computed",
+    "parser_false_positive_gate_required",
+    "may_feed_matching_default_false"
+  ]
+}

@@ -98,6 +98,30 @@ interface SourceBackedAliasCandidate {
   };
 }
 
+interface SourceBackedCoverageGapRow {
+  receipt_code: string;
+  receipt_code_shape: string;
+  receipt_refs: Array<{
+    line_total: number | null;
+    parsed_name: string | null;
+    receipt_id: string;
+    row_id: string;
+  }>;
+  source_evidence_refs: string[];
+  source_rows: Array<{
+    chain_key: string;
+    item_code: string;
+    item_name: string;
+    item_price: number | null;
+    price_update_date: string | null;
+    source_file: string;
+    source_row_ref: string;
+    store_code: string | null;
+  }>;
+  pruned_candidate_score_count: number;
+  hard_gate_counts: Record<string, number>;
+}
+
 interface SourceBackedAliasCandidateReport {
   artifact: "source_backed_alias_candidate_report";
   artifact_version: "1.0";
@@ -117,15 +141,24 @@ interface SourceBackedAliasCandidateReport {
     staging_rows: number;
   };
   candidate_counts: {
+    activation_relevant_ambiguous_normalized_aliases: number;
     ambiguous_normalized_aliases: number;
     evaluator_eligible_review_candidates: number;
     review_only_candidates: number;
     source_backed_codes: number;
     source_rows_used: number;
   };
+  candidate_quality: {
+    barcode_compatible_filter_enabled: true;
+    lower_ranked_barcode_compatible_candidates_pruned: number;
+    pruned_global_barcode_mismatch_candidates: number;
+    selected_candidate_limit_per_receipt_row: number;
+    source_backed_rows_without_barcode_compatible_canonical: number;
+  };
   score_band_counts: Record<string, number>;
   hard_gate_counts: Record<string, number>;
   candidates: SourceBackedAliasCandidate[];
+  coverage_gap_rows: SourceBackedCoverageGapRow[];
   ambiguous_aliases: Array<{
     canonical_keys: string[];
     normalized_alias: string;
@@ -229,12 +262,16 @@ function run(options: CliOptions): SourceBackedAliasCandidateReport {
     sourceRowsByCode,
   });
   const scoreReport = scoreOfflineProductCandidatePairs(pairs);
-  const candidates = buildCandidates({
+  const candidateBuild = buildCandidates({
     maxCandidatesPerReceiptRow: options.maxCandidatesPerReceiptRow,
     metadataByPairId,
     scores: scoreReport.scores,
   });
+  const candidates = candidateBuild.candidates;
   const ambiguousAliases = collectAmbiguousAliases(candidates);
+  const activationRelevantAmbiguousAliases = collectAmbiguousAliases(
+    candidates.filter((candidate) => candidate.evaluator_eligible),
+  );
   const eligibleCandidates = candidates.filter((candidate) => candidate.evaluator_eligible);
 
   return {
@@ -256,6 +293,8 @@ function run(options: CliOptions): SourceBackedAliasCandidateReport {
       staging_rows: stagingRows.length,
     },
     candidate_counts: {
+      activation_relevant_ambiguous_normalized_aliases:
+        activationRelevantAmbiguousAliases.length,
       ambiguous_normalized_aliases: ambiguousAliases.length,
       evaluator_eligible_review_candidates: eligibleCandidates.length,
       review_only_candidates: candidates.length,
@@ -264,9 +303,20 @@ function run(options: CliOptions): SourceBackedAliasCandidateReport {
         candidates.flatMap((candidate) => candidate.source_evidence_refs),
       ).size,
     },
+    candidate_quality: {
+      barcode_compatible_filter_enabled: true,
+      lower_ranked_barcode_compatible_candidates_pruned:
+        candidateBuild.lowerRankedBarcodeCompatibleCandidatesPruned,
+      pruned_global_barcode_mismatch_candidates:
+        candidateBuild.prunedGlobalBarcodeMismatchCandidates,
+      selected_candidate_limit_per_receipt_row: options.maxCandidatesPerReceiptRow,
+      source_backed_rows_without_barcode_compatible_canonical:
+        candidateBuild.sourceBackedRowsWithoutBarcodeCompatibleCanonical,
+    },
     score_band_counts: countBy(scoreReport.scores, (score) => score.scoreBand),
     hard_gate_counts: countHardGates(scoreReport.scores),
     candidates,
+    coverage_gap_rows: candidateBuild.coverageGapRows,
     ambiguous_aliases: ambiguousAliases,
     capability_flags: {
       mayAutoAcceptAliases: false,
@@ -486,7 +536,13 @@ function buildCandidates({
   maxCandidatesPerReceiptRow: number;
   metadataByPairId: Map<string, CandidateMetadata>;
   scores: OfflineProductCandidatePairScore[];
-}): SourceBackedAliasCandidate[] {
+}): {
+  candidates: SourceBackedAliasCandidate[];
+  coverageGapRows: SourceBackedCoverageGapRow[];
+  lowerRankedBarcodeCompatibleCandidatesPruned: number;
+  prunedGlobalBarcodeMismatchCandidates: number;
+  sourceBackedRowsWithoutBarcodeCompatibleCanonical: number;
+} {
   const scoresByReceiptRow = new Map<string, OfflineProductCandidatePairScore[]>();
   for (const score of scores) {
     if (!score.pairId) continue;
@@ -497,12 +553,96 @@ function buildCandidates({
     scoresByReceiptRow.set(metadata.receiptRow.rowKey, rowScores);
   }
 
-  return [...scoresByReceiptRow.values()].flatMap((rowScores) =>
-    rowScores
-      .sort(compareScores)
-      .slice(0, maxCandidatesPerReceiptRow)
-      .map((score) => toCandidate(score, metadataByPairId)),
+  const candidates: SourceBackedAliasCandidate[] = [];
+  const coverageGapRows: SourceBackedCoverageGapRow[] = [];
+  let lowerRankedBarcodeCompatibleCandidatesPruned = 0;
+  let prunedGlobalBarcodeMismatchCandidates = 0;
+  let sourceBackedRowsWithoutBarcodeCompatibleCanonical = 0;
+
+  for (const rowScores of scoresByReceiptRow.values()) {
+    const sortedScores = [...rowScores].sort(compareScores);
+    const barcodeCompatibleScores = sortedScores.filter(
+      (score) => !hasHardGate(score, "global_barcode_mismatch"),
+    );
+
+    if (barcodeCompatibleScores.length === 0) {
+      sourceBackedRowsWithoutBarcodeCompatibleCanonical += 1;
+      prunedGlobalBarcodeMismatchCandidates += sortedScores.length;
+      coverageGapRows.push(toCoverageGapRow(sortedScores, metadataByPairId));
+      continue;
+    }
+
+    prunedGlobalBarcodeMismatchCandidates +=
+      sortedScores.length - barcodeCompatibleScores.length;
+    const selectedScores = barcodeCompatibleScores.slice(0, maxCandidatesPerReceiptRow);
+    lowerRankedBarcodeCompatibleCandidatesPruned += Math.max(
+      0,
+      barcodeCompatibleScores.length - selectedScores.length,
+    );
+    candidates.push(
+      ...selectedScores.map((score) => toCandidate(score, metadataByPairId)),
+    );
+  }
+
+  return {
+    candidates,
+    coverageGapRows,
+    lowerRankedBarcodeCompatibleCandidatesPruned,
+    prunedGlobalBarcodeMismatchCandidates,
+    sourceBackedRowsWithoutBarcodeCompatibleCanonical,
+  };
+}
+
+function hasHardGate(
+  score: OfflineProductCandidatePairScore,
+  key: OfflineMatchHardGateKey,
+): boolean {
+  return score.hardGates.some((gate) => gate.key === key);
+}
+
+function toCoverageGapRow(
+  scores: OfflineProductCandidatePairScore[],
+  metadataByPairId: Map<string, CandidateMetadata>,
+): SourceBackedCoverageGapRow {
+  const metadataRows = scores
+    .map((score) => (score.pairId ? metadataByPairId.get(score.pairId) : undefined))
+    .filter((metadata): metadata is CandidateMetadata => Boolean(metadata));
+  const firstMetadata = metadataRows[0];
+  if (!firstMetadata) throw new Error("Coverage gap row is missing metadata.");
+
+  const sourceRowsByRef = new Map<string, OfficialStagingRow>();
+  for (const metadata of metadataRows) {
+    sourceRowsByRef.set(metadata.sourceRow.source_row_ref, metadata.sourceRow);
+  }
+  const sourceRows = [...sourceRowsByRef.values()].sort((left, right) =>
+    left.source_row_ref.localeCompare(right.source_row_ref),
   );
+
+  return {
+    receipt_code: firstMetadata.receiptRow.code,
+    receipt_code_shape: firstMetadata.receiptRow.codeShape,
+    receipt_refs: [
+      {
+        line_total: firstMetadata.receiptRow.lineTotal,
+        parsed_name: firstMetadata.receiptRow.name,
+        receipt_id: firstMetadata.receiptRow.receiptId,
+        row_id: firstMetadata.receiptRow.rowId,
+      },
+    ],
+    source_evidence_refs: sourceRows.map((sourceRow) => sourceRow.source_row_ref),
+    source_rows: sourceRows.map((sourceRow) => ({
+      chain_key: sourceRow.chain_key,
+      item_code: sourceRow.item_code,
+      item_name: sourceRow.item_name,
+      item_price: sourceRow.item_price,
+      price_update_date: sourceRow.price_update_date,
+      source_file: sourceRow.source_file,
+      source_row_ref: sourceRow.source_row_ref,
+      store_code: sourceRow.store_code,
+    })),
+    pruned_candidate_score_count: scores.length,
+    hard_gate_counts: countHardGates(scores),
+  };
 }
 
 function toCandidate(

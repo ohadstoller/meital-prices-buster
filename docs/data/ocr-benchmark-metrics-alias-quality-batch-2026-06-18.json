@@ -1,0 +1,80 @@
+{
+  "artifact": "ocr_benchmark_metrics_report",
+  "artifact_version": "1.0",
+  "status": "blocked_metrics_pass_strict_acceptance_required",
+  "generated_at": "2026-06-18T19:41:24.312Z",
+  "input_refs": {
+    "coverage_ref": "docs/data/receipt-overlap-coverage-2026-06-17.json",
+    "ground_truth_ref": "docs/data/ocr-benchmark-ground-truth-template.json",
+    "ground_truth_report_ref": "docs/data/ocr-benchmark-ground-truth-report-alias-quality-batch-2026-06-18.json"
+  },
+  "input_summary": {
+    "benchmark_receipts": 10,
+    "labeled_product_lines": 36,
+    "labeled_non_product_lines": 1,
+    "mapped_source_receipts": 10,
+    "coverage_scans": 23,
+    "ground_truth_report_status": "blocked_metrics_not_computed"
+  },
+  "metrics": {
+    "product_line_precision": 1,
+    "product_line_recall": 1,
+    "parser_row_pairing_recall": 1,
+    "exact_source_code_extraction": 1,
+    "exact_item_price_extraction": 1,
+    "receipt_total_detection": 1,
+    "parser_row_pairing_false_positives": 0
+  },
+  "metric_counts": {
+    "expected_product_lines": 36,
+    "expected_non_product_lines": 1,
+    "product_lines_with_parser_row": 36,
+    "product_lines_with_exact_code": 36,
+    "product_lines_with_exact_price": 36,
+    "product_line_true_positives": 36,
+    "false_positive_rows": 0,
+    "receipts_with_expected_total": 2,
+    "receipts_with_detected_total": 2,
+    "receipts_with_exact_total": 2
+  },
+  "threshold_results": {
+    "product_line_precision": true,
+    "product_line_recall": true,
+    "exact_item_price_extraction": true,
+    "receipt_total_detection": true,
+    "parser_row_pairing_false_positives": true
+  },
+  "receipt_total_comparisons": [
+    {
+      "benchmark_receipt_id": "ocr-benchmark-0009",
+      "source_receipt_id": "ignored_local_receipt_022",
+      "expected_receipt_total": 47.7,
+      "parser_receipt_total": 47.7,
+      "total_matches": true,
+      "source_receipt_ambiguous": false
+    },
+    {
+      "benchmark_receipt_id": "ocr-benchmark-0010",
+      "source_receipt_id": "ignored_local_receipt_023",
+      "expected_receipt_total": 327,
+      "parser_receipt_total": 327,
+      "total_matches": true,
+      "source_receipt_ambiguous": false
+    }
+  ],
+  "false_positive_rows": [],
+  "sample_failures": [],
+  "capability_flags": {
+    "ocrBenchmarkAccepted": false,
+    "parserAccepted": false,
+    "mayFeedRuntimeMatchingFromBenchmark": false,
+    "mayImportSourceRows": false,
+    "mayActivateAliases": false,
+    "mayEnableFuzzyMatching": false,
+    "mayPromoteLiveProof": false
+  },
+  "blockers": [
+    "strict_ocr_acceptance_slice_required_before_runtime_feed",
+    "benchmark_acceptance_may_feed_matching_remains_false"
+  ]
+}

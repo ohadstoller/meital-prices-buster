@@ -75,7 +75,7 @@ describe(
             quantity_value: 750,
             quantity_unit: "גרם",
             pack_count: 1,
-            shared_global_barcode: "7290000090901",
+            shared_global_barcode: "7290002868996",
             source_row_refs: [],
             seed_readiness: "fixture_only_not_import_ready",
           },
@@ -137,7 +137,17 @@ describe(
           staging_rows: 1,
         },
         candidate_counts: {
+          activation_relevant_ambiguous_normalized_aliases: 0,
+          ambiguous_normalized_aliases: 0,
           source_backed_codes: 1,
+          review_only_candidates: 1,
+        },
+        candidate_quality: {
+          barcode_compatible_filter_enabled: true,
+          lower_ranked_barcode_compatible_candidates_pruned: 0,
+          pruned_global_barcode_mismatch_candidates: 1,
+          selected_candidate_limit_per_receipt_row: 3,
+          source_backed_rows_without_barcode_compatible_canonical: 0,
         },
         capability_flags: {
           mayAutoAcceptAliases: false,
@@ -156,6 +166,120 @@ describe(
         },
       });
       expect(report.candidates[0].normalized_aliases).toContain("חלב תנובה 3% 1 ליטר");
+    });
+
+    it("records source-backed coverage gaps when all canonical candidates have barcode mismatches", () => {
+      const tempRoot = createTempRoot();
+      const coveragePath = writeJson(tempRoot, "coverage.json", {
+        parsed_rows_included: true,
+        scans: [
+          {
+            receipt_id: "ignored_local_receipt_001",
+            parsedRows: [
+              {
+                row_id: "parsed_row_01",
+                code: "7290004131074",
+                code_shape: "global_ean13_shape",
+                name: "תנובה חלב 3 אחוז 1 ליטר",
+                line_total: 7.35,
+              },
+            ],
+          },
+        ],
+      });
+      const fixturePath = writeJson(tempRoot, "fixture.json", {
+        canonical_products: [
+          {
+            canonical_key: "cp_other",
+            canonical_name: "קורנפלקס תלמה 750 גרם",
+            normalized_name: "קורנפלקס תלמה 750 גרם",
+            category: "breakfast_cereal",
+            brand: "תלמה",
+            manufacturer_name: "יוניליוור",
+            quantity_value: 750,
+            quantity_unit: "גרם",
+            pack_count: 1,
+            shared_global_barcode: "7290002868996",
+            source_row_refs: [],
+            seed_readiness: "fixture_only_not_import_ready",
+          },
+        ],
+      });
+      const stagingReportPath = writeJson(tempRoot, "staging-report.json", {
+        artifactKind: "official_catalog_staging_report",
+        capabilityFlags: {
+          aliasActivationAllowed: false,
+          canonicalWritesAllowed: false,
+          fuzzyMatchingAllowed: false,
+          liveProofPromoted: false,
+          sourceTruthWritesAllowed: false,
+        },
+        stagingRows: [
+          {
+            chain_code: "7290027600007",
+            chain_key: "shufersal",
+            code_classification: {
+              barcodeKind: "global_ean13",
+              isGlobalBarcode: true,
+              isWeighted: false,
+              normalizedCode: "7290004131074",
+            },
+            item_code: "7290004131074",
+            item_name: "חלב תנובה 3% 1 ליטר",
+            item_price: 7.35,
+            manufacturer_name: "תנובה",
+            normalized_name: "חלב תנובה 3% 1 ליטר",
+            price_update_date: "2026-06-18",
+            quantity_unit: "ליטר",
+            quantity_value: 1,
+            source_file: "PriceFull7290027600007-007-179-20260618-030000.gz",
+            source_row_ref:
+              "PriceFull7290027600007-007-179-20260618-030000.gz#row=1&ItemCode=7290004131074",
+            store_code: "179",
+          },
+        ],
+      });
+
+      const result = runCli([
+        "--coverage",
+        coveragePath,
+        "--fixture",
+        fixturePath,
+        "--staging-report",
+        stagingReportPath,
+      ]);
+      const report = JSON.parse(result.stdout);
+
+      expect(result.status).toBe(0);
+      expect(result.stderr).toBe("");
+      expect(report).toMatchObject({
+        candidate_counts: {
+          source_backed_codes: 1,
+          review_only_candidates: 0,
+        },
+        candidate_quality: {
+          pruned_global_barcode_mismatch_candidates: 1,
+          source_backed_rows_without_barcode_compatible_canonical: 1,
+        },
+      });
+      expect(report.candidates).toHaveLength(0);
+      expect(report.coverage_gap_rows).toHaveLength(1);
+      expect(report.coverage_gap_rows[0]).toMatchObject({
+        receipt_code: "7290004131074",
+        receipt_refs: [
+          {
+            receipt_id: "ignored_local_receipt_001",
+            row_id: "parsed_row_01",
+          },
+        ],
+        source_evidence_refs: [
+          "PriceFull7290027600007-007-179-20260618-030000.gz#row=1&ItemCode=7290004131074",
+        ],
+        pruned_candidate_score_count: 1,
+        hard_gate_counts: {
+          global_barcode_mismatch: 1,
+        },
+      });
     });
 
     it("fails closed when the staging report claims alias activation is allowed", () => {

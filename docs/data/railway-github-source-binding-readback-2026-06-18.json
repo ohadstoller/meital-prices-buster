@@ -1,0 +1,67 @@
+{
+  "artifact": "railway_github_source_binding_readback",
+  "artifact_version": "1.0",
+  "generated_at": "2026-06-18T19:53:18.050531Z",
+  "status": "source_bound_deploy_verification_pending",
+  "authenticated_user": {
+    "email": "ohadstoller@gmail.com",
+    "name": "Ohad Mark Stoller"
+  },
+  "railway_context": {
+    "project_id": "428884af-5dee-475e-ad1b-a258aa3add80",
+    "project_name": "Meital",
+    "workspace_name": "My Projects",
+    "environment_id": "fafab17d-556b-4e30-9fae-2afccc140c1a",
+    "environment_name": "production",
+    "service_id": "ba0564ce-d5dd-4055-9fa6-b746003fabe5",
+    "service_name": "web"
+  },
+  "source_binding": {
+    "repo": "ohadstoller/meital-prices-buster",
+    "branch": "codex/frontend-copy-ux",
+    "checkSuites": false,
+    "rootDirectory": null,
+    "rootDirectoryReadbackAvailable": false,
+    "expectedRootDirectory": "web"
+  },
+  "latest_deployment": {
+    "id": "94fc58cc-f173-4390-9b34-8cda863c1fdd",
+    "status": "FAILED",
+    "createdAt": "2026-06-18T19:35:35.199Z",
+    "deploymentStopped": true,
+    "meta": {
+      "repo": "ohadstoller/meital-prices-buster",
+      "branch": "codex/frontend-copy-ux",
+      "rootDirectory": null,
+      "commitHash": "f66056ebf00ab26a3b94030d7258458957ebc9e4",
+      "reason": "deploy",
+      "cliMessage": null
+    }
+  },
+  "active_deployments": [
+    {
+      "id": "d73afb53-23e9-4924-80cd-8c7f50199477",
+      "status": "SUCCESS",
+      "createdAt": "2026-06-18T19:06:01.008Z",
+      "meta": {
+        "repo": null,
+        "branch": null,
+        "rootDirectory": null,
+        "commitHash": null,
+        "reason": "deploy",
+        "cliMessage": "Deploy current UI upload alias gate 7d17101"
+      }
+    }
+  ],
+  "blockers": [
+    "github_source_deploy_not_yet_verified_after_latest_push",
+    "first_source_triggered_deployment_failed_before_web_root_build_was_proven",
+    "manual_railway_up_remains_last_successful_deploy_path"
+  ],
+  "capability_flags": {
+    "githubSourceBound": true,
+    "githubSourceDeployVerified": false,
+    "manualDeployStillFallback": true,
+    "mayTreatAsProductionAutodeployReady": false
+  }
+}
