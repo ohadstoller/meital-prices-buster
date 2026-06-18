@@ -1,0 +1,85 @@
+{
+  "artifact": "source_backed_alias_supplemental_gold_review",
+  "artifact_version": "1.0",
+  "generated_at": "2026-06-18T12:45:55Z",
+  "status": "complete_for_alias_promotion_gate_only",
+  "scope": {
+    "canonical_key": "cp_cocoa_pebbles_cereal_311g",
+    "canonical_name": "דגני בוקר קוקו פבלס 311 גרם",
+    "receipt_code": "884912129512",
+    "source_chain_scope": [
+      "shufersal",
+      "rami_levy"
+    ],
+    "policy": "supplemental_gold_and_source_review_only_original_52_case_gold_set_unchanged"
+  },
+  "cases": [
+    {
+      "case_id": "GC-P31",
+      "case_type": "positive_alias",
+      "raw_name": "דגני קוקו פבלס 311 גרם",
+      "normalized_name": "דגני קוקו פבלס 311 גרם",
+      "expected_decision": "accept",
+      "expected_canonical_key": "cp_cocoa_pebbles_cereal_311g",
+      "receipt_code": "884912129512",
+      "notes": "Official Shufersal source-name variant for the same UPC-A product. Supplemental case only; not part of original 52-case MVP gold set."
+    },
+    {
+      "case_id": "GC-P32",
+      "case_type": "positive_alias",
+      "raw_name": "דגני בוקר קוקו פבלס 311 גרם",
+      "normalized_name": "דגני בוקר קוקו פבלס 311 גרם",
+      "expected_decision": "accept",
+      "expected_canonical_key": "cp_cocoa_pebbles_cereal_311g",
+      "receipt_code": "884912129512",
+      "notes": "Receipt/canonical visible-name variant for the same UPC-A product. Supplemental case only; not part of original 52-case MVP gold set."
+    }
+  ],
+  "decisions": [
+    {
+      "case_id": "GC-P31",
+      "human_decision": "approve_gold_label_after_review",
+      "source_review_decision": "approve_source_review",
+      "review_scope": "source_backed_alias_promotion_gate_only",
+      "reviewed_at": "2026-06-18T12:45:55Z"
+    },
+    {
+      "case_id": "GC-P32",
+      "human_decision": "approve_gold_label_after_review",
+      "source_review_decision": "approve_source_review",
+      "review_scope": "source_backed_alias_promotion_gate_only",
+      "reviewed_at": "2026-06-18T12:45:55Z"
+    }
+  ],
+  "source_review_evidence": {
+    "selected_proof_rows": [
+      {
+        "chain_key": "shufersal",
+        "source_row_ref": "PriceFull7290027600007-007-179-20260616-030000.gz#row=3473&ItemCode=884912129512",
+        "source_item_code": "884912129512",
+        "source_item_name": "דגני קוקו פבלס 311 גרם"
+      },
+      {
+        "chain_key": "rami_levy",
+        "source_row_ref": "PriceFull7290058140886-055-202606170010.gz#row=7755&ItemCode=884912129512",
+        "source_item_code": "884912129512",
+        "source_item_name": "קוקו פבלס דגני בוקר"
+      }
+    ],
+    "row_bearing_candidate_refs": [
+      "PriceFull7290027600007-001-001-20260617-030717.gz#row=6485&ItemCode=884912129512",
+      "PriceFull7290027600007-001-002-20260617-030717.gz#row=7493&ItemCode=884912129512",
+      "PriceFull7290027600007-001-003-20260617-030717.gz#row=6183&ItemCode=884912129512"
+    ],
+    "receipt_label_refs": [
+      "ignored_local_receipt_023:parsed_row_01:884912129512"
+    ]
+  },
+  "capability_flags": {
+    "mayActivateAliasesDirectly": false,
+    "mayEnableFuzzyMatching": false,
+    "mayPromoteLiveProof": false,
+    "mayUseAsBroadSourceEvidence": false,
+    "mayWriteDb": false
+  }
+}

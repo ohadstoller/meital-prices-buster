@@ -7,6 +7,8 @@ interface CliOptions {
   candidateReportPath: string;
   goldSetPath: string;
   humanReviewPath: string;
+  supplementalGoldSetPaths: string[];
+  supplementalHumanReviewPaths: string[];
 }
 
 interface SourceBackedCandidate {
@@ -18,6 +20,7 @@ interface SourceBackedCandidate {
   score: number;
   score_band: string;
   source_evidence_refs: string[];
+  receipt_code?: string;
 }
 
 interface GoldCase {
@@ -58,12 +61,16 @@ interface PromotionGateReport {
     candidate_report_ref: string;
     gold_set_ref: string;
     human_review_ref: string;
+    supplemental_gold_set_refs: string[];
+    supplemental_human_review_refs: string[];
   };
   input_counts: {
     candidate_count: number;
     evaluator_eligible_candidates: number;
     gold_set_cases: number;
     human_review_decisions: number;
+    supplemental_gold_set_files: number;
+    supplemental_human_review_files: number;
   };
   evaluation: {
     ambiguous_alias_count: number;
@@ -83,7 +90,9 @@ interface PromotionGateReport {
   promotion_candidates: Array<{
     candidate_id: string;
     canonical_key: string;
+    canonical_name: string;
     normalized_aliases: string[];
+    receipt_code?: string;
     score: number;
     source_evidence_refs: string[];
   }>;
@@ -108,6 +117,8 @@ function parseArgs(argv: string[]): CliOptions {
   const options: Partial<CliOptions> = {
     goldSetPath: DEFAULT_GOLD_SET_PATH,
     humanReviewPath: DEFAULT_HUMAN_REVIEW_PATH,
+    supplementalGoldSetPaths: [],
+    supplementalHumanReviewPaths: [],
   };
 
   for (let index = 0; index < argv.length; index += 1) {
@@ -128,6 +139,20 @@ function parseArgs(argv: string[]): CliOptions {
 
     if (arg === "--human-review") {
       options.humanReviewPath = path.resolve(requireNextArg(argv, index, arg));
+      index += 1;
+      continue;
+    }
+
+    if (arg === "--supplemental-gold-set") {
+      options.supplementalGoldSetPaths?.push(path.resolve(requireNextArg(argv, index, arg)));
+      index += 1;
+      continue;
+    }
+
+    if (arg === "--supplemental-human-review") {
+      options.supplementalHumanReviewPaths?.push(
+        path.resolve(requireNextArg(argv, index, arg)),
+      );
       index += 1;
       continue;
     }
@@ -160,10 +185,15 @@ function run(options: CliOptions): PromotionGateReport {
   const candidateReport = loadJson(options.candidateReportPath);
   const goldSet = loadJson(options.goldSetPath);
   const humanReview = loadJson(options.humanReviewPath);
+  const supplementalGoldSets = options.supplementalGoldSetPaths.map(loadJson);
+  const supplementalHumanReviews = options.supplementalHumanReviewPaths.map(loadJson);
   const candidates = collectCandidates(candidateReport);
   const eligibleCandidates = candidates.filter((candidate) => candidate.evaluator_eligible);
-  const goldCases = collectGoldCases(goldSet);
-  const humanDecisions = collectHumanReviewDecisions(humanReview);
+  const goldCases = collectGoldCases([goldSet, ...supplementalGoldSets]);
+  const humanDecisions = collectHumanReviewDecisions([
+    humanReview,
+    ...supplementalHumanReviews,
+  ]);
   const simulatedMatches = simulateAliasMatches(eligibleCandidates, goldCases);
   const ambiguousAliases = collectAmbiguousAliases(eligibleCandidates);
   const missingSourceReviewDecisionCount = countMissingSourceReviewDecisions(
@@ -199,12 +229,17 @@ function run(options: CliOptions): PromotionGateReport {
       candidate_report_ref: repoRelativeOrSanitized(options.candidateReportPath),
       gold_set_ref: repoRelativeOrSanitized(options.goldSetPath),
       human_review_ref: repoRelativeOrSanitized(options.humanReviewPath),
+      supplemental_gold_set_refs: options.supplementalGoldSetPaths.map(repoRelativeOrSanitized),
+      supplemental_human_review_refs:
+        options.supplementalHumanReviewPaths.map(repoRelativeOrSanitized),
     },
     input_counts: {
       candidate_count: candidates.length,
       evaluator_eligible_candidates: eligibleCandidates.length,
       gold_set_cases: goldCases.length,
       human_review_decisions: humanDecisions.size,
+      supplemental_gold_set_files: options.supplementalGoldSetPaths.length,
+      supplemental_human_review_files: options.supplementalHumanReviewPaths.length,
     },
     evaluation: {
       ambiguous_alias_count: ambiguousAliases.length,
@@ -225,7 +260,9 @@ function run(options: CliOptions): PromotionGateReport {
       ? eligibleCandidates.map((candidate) => ({
           candidate_id: candidate.candidate_id,
           canonical_key: candidate.canonical_key,
+          canonical_name: candidate.canonical_name,
           normalized_aliases: candidate.normalized_aliases,
+          receipt_code: candidate.receipt_code,
           score: candidate.score,
           source_evidence_refs: candidate.source_evidence_refs,
         }))
@@ -286,52 +323,81 @@ function collectCandidates(candidateReport: unknown): SourceBackedCandidate[] {
             (value): value is string => typeof value === "string" && value.length > 0,
           )
         : [],
+      receipt_code:
+        typeof candidate.receipt_code === "string" && candidate.receipt_code.length > 0
+          ? candidate.receipt_code
+          : undefined,
     }));
 }
 
-function collectGoldCases(goldSet: unknown): GoldCase[] {
-  if (!isRecord(goldSet) || !Array.isArray(goldSet.cases)) {
-    throw new Error("Gold set input must include cases[].");
+function collectGoldCases(goldSets: unknown[]): GoldCase[] {
+  const cases: GoldCase[] = [];
+  const seenCaseIds = new Set<string>();
+  for (const goldSet of goldSets) {
+    if (!isRecord(goldSet) || !Array.isArray(goldSet.cases)) {
+      throw new Error("Gold set input must include cases[].");
+    }
+
+    for (const goldCase of arrayOfRecords(goldSet.cases)) {
+      if (typeof goldCase.case_id !== "string") continue;
+      if (seenCaseIds.has(goldCase.case_id)) {
+        throw new Error(`Duplicate gold case_id across inputs: ${goldCase.case_id}`);
+      }
+      seenCaseIds.add(goldCase.case_id);
+      cases.push({
+        case_id: goldCase.case_id,
+        case_type:
+          typeof goldCase.case_type === "string" ? goldCase.case_type : "unknown",
+        expected_canonical_key:
+          typeof goldCase.expected_canonical_key === "string"
+            ? goldCase.expected_canonical_key
+            : null,
+        expected_decision:
+          typeof goldCase.expected_decision === "string" ? goldCase.expected_decision : null,
+        normalized_name:
+          typeof goldCase.normalized_name === "string" ? goldCase.normalized_name : null,
+        raw_name: typeof goldCase.raw_name === "string" ? goldCase.raw_name : null,
+      });
+    }
   }
-  return arrayOfRecords(goldSet.cases)
-    .filter((goldCase) => typeof goldCase.case_id === "string")
-    .map((goldCase) => ({
-      case_id: goldCase.case_id as string,
-      case_type: typeof goldCase.case_type === "string" ? goldCase.case_type : "unknown",
-      expected_canonical_key:
-        typeof goldCase.expected_canonical_key === "string"
-          ? goldCase.expected_canonical_key
-          : null,
-      expected_decision:
-        typeof goldCase.expected_decision === "string" ? goldCase.expected_decision : null,
-      normalized_name:
-        typeof goldCase.normalized_name === "string" ? goldCase.normalized_name : null,
-      raw_name: typeof goldCase.raw_name === "string" ? goldCase.raw_name : null,
-    }));
+  return cases;
 }
 
-function collectHumanReviewDecisions(humanReview: unknown): Map<string, HumanReviewDecision> {
-  if (!isRecord(humanReview) || !Array.isArray(humanReview.decisions)) {
-    throw new Error("Human review input must include decisions[].");
+function collectHumanReviewDecisions(
+  humanReviews: unknown[],
+): Map<string, HumanReviewDecision> {
+  const decisions = new Map<string, HumanReviewDecision>();
+  for (const humanReview of humanReviews) {
+    if (!isRecord(humanReview) || !Array.isArray(humanReview.decisions)) {
+      throw new Error("Human review input must include decisions[].");
+    }
+
+    for (const decision of arrayOfRecords(humanReview.decisions)) {
+      if (typeof decision.case_id !== "string") continue;
+      const parsedDecision = {
+        case_id: decision.case_id,
+        human_decision:
+          typeof decision.human_decision === "string" ? decision.human_decision : "unknown",
+        source_review_decision:
+          typeof decision.source_review_decision === "string"
+            ? decision.source_review_decision
+            : null,
+      };
+      const existing = decisions.get(parsedDecision.case_id);
+      if (existing) {
+        const existingJson = JSON.stringify(existing);
+        const parsedJson = JSON.stringify(parsedDecision);
+        if (existingJson !== parsedJson) {
+          throw new Error(
+            `Conflicting human review decision across inputs: ${parsedDecision.case_id}`,
+          );
+        }
+        continue;
+      }
+      decisions.set(parsedDecision.case_id, parsedDecision);
+    }
   }
-  return new Map(
-    arrayOfRecords(humanReview.decisions)
-      .filter((decision) => typeof decision.case_id === "string")
-      .map((decision) => [
-        decision.case_id as string,
-        {
-          case_id: decision.case_id as string,
-          human_decision:
-            typeof decision.human_decision === "string"
-              ? decision.human_decision
-              : "unknown",
-          source_review_decision:
-            typeof decision.source_review_decision === "string"
-              ? decision.source_review_decision
-              : null,
-        },
-      ]),
-  );
+  return decisions;
 }
 
 function simulateAliasMatches(
@@ -507,7 +573,7 @@ function repoRelativeOrSanitized(filePath: string): string {
 }
 
 function printHelp(): void {
-  process.stdout.write(`Usage: pnpm --dir web identity:alias-promotion-gate -- --candidate-report FILE [--gold-set FILE] [--human-review FILE]
+  process.stdout.write(`Usage: pnpm --dir web identity:alias-promotion-gate -- --candidate-report FILE [--gold-set FILE] [--human-review FILE] [--supplemental-gold-set FILE] [--supplemental-human-review FILE]
 
 Evaluates source-backed alias candidates against the MVP gold set and human
 review artifact. It writes no DB rows and only reports whether a later alias

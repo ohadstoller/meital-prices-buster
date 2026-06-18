@@ -1,0 +1,54 @@
+{
+  "artifact": "approved_alias_activation_report",
+  "artifact_version": "1.0",
+  "generated_at": "2026-06-18T12:54:01.110Z",
+  "mode": "dry-run",
+  "status": "dry_run_ready_for_write",
+  "input_refs": {
+    "env_ref": "web/.env.local",
+    "gate_report_ref": "docs/data/alias-promotion-gate-cocoa-pebbles-2026-06-18.json"
+  },
+  "gate": {
+    "status": "approved_for_separate_alias_activation_slice",
+    "false_positive_count": 0,
+    "wrong_canonical_count": 0,
+    "ambiguous_alias_count": 0
+  },
+  "plan": {
+    "activation_group_count": 1,
+    "groups": [
+      {
+        "alias_name": "דגני בוקר קוקו פבלס 311 גרם",
+        "candidate_ids": [
+          "ignored_local_receipt_023:parsed_row_01:884912129512->PriceFull7290027600007-001-001-20260617-030717.gz#row=6485&ItemCode=884912129512->cp_cocoa_pebbles_cereal_311g",
+          "ignored_local_receipt_023:parsed_row_01:884912129512->PriceFull7290027600007-001-002-20260617-030717.gz#row=7493&ItemCode=884912129512->cp_cocoa_pebbles_cereal_311g",
+          "ignored_local_receipt_023:parsed_row_01:884912129512->PriceFull7290027600007-001-003-20260617-030717.gz#row=6183&ItemCode=884912129512->cp_cocoa_pebbles_cereal_311g"
+        ],
+        "canonical_key": "cp_cocoa_pebbles_cereal_311g",
+        "confidence": 0.6462,
+        "normalized_alias": "דגני בוקר קוקו פבלס 311 גרם",
+        "receipt_code": "884912129512",
+        "source_evidence_refs": [
+          "PriceFull7290027600007-001-001-20260617-030717.gz#row=6485&ItemCode=884912129512",
+          "PriceFull7290027600007-001-002-20260617-030717.gz#row=7493&ItemCode=884912129512",
+          "PriceFull7290027600007-001-003-20260617-030717.gz#row=6183&ItemCode=884912129512"
+        ]
+      }
+    ]
+  },
+  "db_effects": {
+    "existing_alias_rows": 0,
+    "inserted_alias_rows": 0,
+    "planned_source_product_rows": "requires_db_lookup",
+    "updated_alias_rows": 0
+  },
+  "conflicts": [],
+  "source_product_lookup_failures": [],
+  "blockers": [],
+  "capability_flags": {
+    "aliasesActivated": false,
+    "mayEnableFuzzyMatching": false,
+    "mayPromoteLiveProof": false,
+    "mayWriteDb": false
+  }
+}
