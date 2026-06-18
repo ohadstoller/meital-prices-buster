@@ -254,6 +254,8 @@ The aggregate-only live OCR corpus smoke harness is documented in [`data/live-oc
 
 ## Open — Price Import & Matching
 
+- [x] Plan the strict official catalog staging plus source-backed alias promotion path in [`data/official-catalog-staging-alias-promotion-plan-2026-06-18.md`](./data/official-catalog-staging-alias-promotion-plan-2026-06-18.md), with detailed PRD/test-spec artifacts under `../.omx/plans/`: broad Shufersal/Rami Levy rows must land in read-only/staging evidence first, OCR labels remain review hints only, active aliases stay blocked until source-backed evaluator proof, and fuzzy matching remains out of scope.
+- [ ] Implement the next slice from that plan: a read-only official catalog staging report/importer with fixture-backed tests and capability flags that keep canonical writes, alias activation, fuzzy matching, and live proof disabled.
 - [ ] Verify Kaggle dataset freshness and coverage for the selected 2 MVP chains
 - [ ] Review OpenIsraeliSupermarkets scraper/parser code for import adapters
 - [ ] Build import staging into `staging_price_rows` for the selected 2-chain proof slice
