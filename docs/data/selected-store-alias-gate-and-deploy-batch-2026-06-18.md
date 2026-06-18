@@ -57,7 +57,7 @@ This batch follows the selected-store catalog expansion and covers:
   - Local browser upload smoke is blocked by current local UI locator/upload-flow drift while live browser smoke still passes: [`local-selected-store-next-gate-ocr-browser-smoke-2026-06-18.json`](./local-selected-store-next-gate-ocr-browser-smoke-2026-06-18.json)
 - Railway source binding:
   - [`railway-source-binding-check-selected-store-next-gate-2026-06-18.json`](./railway-source-binding-check-selected-store-next-gate-2026-06-18.json) still reports `web.source.repo = null`.
-  - Manual CLI deploy remains available; GitHub auto-deploy remains pending.
+  - Manual CLI deploy remains available; deployment `e91ac6cd-de4d-4dd4-9e78-bd6ab218f95e` from commit `95ec503` reached `SUCCESS`/`RUNNING` after this batch, and GitHub auto-deploy remains pending.
 
 ## Next Blockers
 
