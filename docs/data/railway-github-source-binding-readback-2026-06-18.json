@@ -1,8 +1,8 @@
 {
   "artifact": "railway_github_source_binding_readback",
   "artifact_version": "1.0",
-  "generated_at": "2026-06-18T19:53:18.050531Z",
-  "status": "source_bound_deploy_verification_pending",
+  "generated_at": "2026-06-18T20:05:15Z",
+  "status": "source_bound_deploy_verified",
   "authenticated_user": {
     "email": "ohadstoller@gmail.com",
     "name": "Ohad Mark Stoller"
@@ -20,48 +20,44 @@
     "repo": "ohadstoller/meital-prices-buster",
     "branch": "codex/frontend-copy-ux",
     "checkSuites": false,
-    "rootDirectory": null,
-    "rootDirectoryReadbackAvailable": false,
+    "rootDirectory": "/web",
+    "rootDirectoryReadbackAvailable": true,
     "expectedRootDirectory": "web"
   },
   "latest_deployment": {
-    "id": "94fc58cc-f173-4390-9b34-8cda863c1fdd",
-    "status": "FAILED",
-    "createdAt": "2026-06-18T19:35:35.199Z",
-    "deploymentStopped": true,
+    "id": "d6335db4-9bd5-4935-b8c1-fb19f60f8bef",
+    "status": "SUCCESS",
+    "createdAt": "2026-06-18T20:01:27.602Z",
+    "deploymentStopped": false,
     "meta": {
       "repo": "ohadstoller/meital-prices-buster",
       "branch": "codex/frontend-copy-ux",
-      "rootDirectory": null,
-      "commitHash": "f66056ebf00ab26a3b94030d7258458957ebc9e4",
+      "rootDirectory": "/web",
+      "commitHash": "879e0dc3d2c6accb5491caca571451016b491f47",
       "reason": "deploy",
       "cliMessage": null
     }
   },
   "active_deployments": [
     {
-      "id": "d73afb53-23e9-4924-80cd-8c7f50199477",
+      "id": "d6335db4-9bd5-4935-b8c1-fb19f60f8bef",
       "status": "SUCCESS",
-      "createdAt": "2026-06-18T19:06:01.008Z",
+      "createdAt": "2026-06-18T20:01:27.602Z",
       "meta": {
-        "repo": null,
-        "branch": null,
-        "rootDirectory": null,
-        "commitHash": null,
+        "repo": "ohadstoller/meital-prices-buster",
+        "branch": "codex/frontend-copy-ux",
+        "rootDirectory": "/web",
+        "commitHash": "879e0dc3d2c6accb5491caca571451016b491f47",
         "reason": "deploy",
-        "cliMessage": "Deploy current UI upload alias gate 7d17101"
+        "cliMessage": null
       }
     }
   ],
-  "blockers": [
-    "github_source_deploy_not_yet_verified_after_latest_push",
-    "first_source_triggered_deployment_failed_before_web_root_build_was_proven",
-    "manual_railway_up_remains_last_successful_deploy_path"
-  ],
+  "blockers": [],
   "capability_flags": {
     "githubSourceBound": true,
-    "githubSourceDeployVerified": false,
+    "githubSourceDeployVerified": true,
     "manualDeployStillFallback": true,
-    "mayTreatAsProductionAutodeployReady": false
+    "mayTreatAsProductionAutodeployReady": true
   }
 }

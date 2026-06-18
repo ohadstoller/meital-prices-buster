@@ -114,17 +114,20 @@ Metrics still report perfect results for the current labeled corpus, but the ben
 
 ## Railway Source Binding
 
-The client-owned Railway `web` service is now connected to GitHub source:
+The client-owned Railway `web` service is now connected to GitHub source and verified by a source-triggered deployment:
 
 - Evidence: [`railway-github-source-binding-readback-2026-06-18.json`](./railway-github-source-binding-readback-2026-06-18.json)
+- Live smoke: [`live-source-bound-alias-quality-smoke-2026-06-18.json`](./live-source-bound-alias-quality-smoke-2026-06-18.json)
 - repo: `ohadstoller/meital-prices-buster`,
-- branch: `codex/frontend-copy-ux`.
+- branch: `codex/frontend-copy-ux`,
+- deployment: `d6335db4-9bd5-4935-b8c1-fb19f60f8bef`,
+- commit: `879e0dc3d2c6accb5491caca571451016b491f47`,
+- root directory: `/web`.
 
-The first source-triggered deployment for commit `f66056e` failed before this batch because the deployment metadata still showed `rootDirectory=null`. A root-directory config edit was applied through the Railway CLI path, but redacted config readback does not expose that field (`rootDirectoryReadbackAvailable=false`). The next deploy verification must confirm the GitHub-source build uses the `web` root and succeeds.
+The first source-triggered deployment for commit `f66056e` failed because the deployment metadata showed `rootDirectory=null` and Railpack analyzed the repository root. The follow-up Railway config patch set `source.rootDirectory=/web`, the next source deployment succeeded, and the live smoke passed health -> OCR upload -> chat-step -> share PNG with `1` matched product and `7` unmatched or filtered OCR rows. This verifies GitHub source deployment, not broad OCR/name-alias coverage.
 
 ## Next Tasks
 
-1. Verify the GitHub-source deployment after this batch is pushed.
-2. Add source-review/gold coverage for additional selected-store receipt-overlap candidates only when official source evidence is barcode-compatible.
-3. Continue alias candidate quality work to reduce non-evaluator candidate noise without enabling runtime fuzzy matching.
-4. Keep broad OCR, fuzzy matching, and arbitrary receipt proof blocked until evaluator and browser/live smoke evidence justify promotion.
+1. Add source-review/gold coverage for additional selected-store receipt-overlap candidates only when official source evidence is barcode-compatible.
+2. Continue alias candidate quality work to reduce non-evaluator candidate noise without enabling runtime fuzzy matching.
+3. Keep broad OCR, fuzzy matching, and arbitrary receipt proof blocked until evaluator and browser/live smoke evidence justify promotion.
