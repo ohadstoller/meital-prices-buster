@@ -701,6 +701,7 @@ describe("MVP canonical seed fixture artifact", () => {
       "the pushed `main` Railway browser smoke now returns the same corrected behavior",
     );
     expect(statusDoc).toContain("Authenticated Railway metadata readback remains a separate infra cleanup task");
+    expect(statusDoc).toContain("latest Railway DB evaluator reports `canonicalCacheMismatches=0`");
     expect(statusDoc).toContain("fuzzy matching remains disabled");
     expect(statusDoc).toContain("live proof remains controlled/test-only");
     expect(blockedNameCleanupActivationReport.status).toBe("blocked_conflicting_active_aliases");
