@@ -275,6 +275,29 @@ const selectedStoreStagingWriteReport = JSON.parse(
     storePricesWritten: boolean;
   };
 };
+const selectedStoreStagingDriftReport = JSON.parse(
+  readFileSync(path.join(repoRoot, "docs/data/selected-store-staging-drift-report-2026-06-19.json"), "utf8"),
+) as {
+  status: string;
+  mode: string;
+  counts: {
+    driftRows: number;
+    importedCurrentPriceRowsMissingFromStaging: number;
+    stagingRows: number;
+    stagingRowsWithCurrentStorePrice: number;
+  };
+  reasonCounts: Record<string, number>;
+  capabilityFlags: {
+    aliasActivationAllowed: boolean;
+    canonicalWritesAllowed: boolean;
+    fuzzyMatchingAllowed: boolean;
+    liveProofPromoted: boolean;
+    productAliasesWritten: boolean;
+    sourceProductsWritten: boolean;
+    sourceTruthWritesAllowed: boolean;
+    storePricesWritten: boolean;
+  };
+};
 
 function coverageStatusCounts() {
   return sourceEvidence.selected_product_coverage.reduce(
@@ -731,6 +754,8 @@ describe("MVP canonical seed fixture artifact", () => {
     expect(statusDoc).toContain("Authenticated Railway metadata readback remains a separate infra cleanup task");
     expect(statusDoc).toContain("latest Railway DB evaluator reports `canonicalCacheMismatches=0`");
     expect(statusDoc).toContain("Import snapshot `23` wrote 13,036 `staging_price_rows`");
+    expect(statusDoc).toContain("3,179 staged rows with current selected-store prices");
+    expect(statusDoc).toContain("1 price/unit-price drift row");
     expect(statusDoc).toContain("fuzzy matching remains disabled");
     expect(statusDoc).toContain("live proof remains controlled/test-only");
     expect(blockedNameCleanupActivationReport.status).toBe("blocked_conflicting_active_aliases");
@@ -762,5 +787,30 @@ describe("MVP canonical seed fixture artifact", () => {
       selectedStoreStagingWriteReport.counts.staging_rows,
     );
     expect(selectedStoreStagingWriteReport.writeResult.batchesWritten).toBeGreaterThan(1);
+    expect(selectedStoreStagingDriftReport).toMatchObject({
+      mode: "postgres",
+      status: "blocked_review_only_selected_store_staging_drift",
+      counts: {
+        importedCurrentPriceRowsMissingFromStaging: 4,
+        stagingRows: 13036,
+        stagingRowsWithCurrentStorePrice: 3179,
+      },
+      reasonCounts: {
+        missing_imported_source_product: 9398,
+        price_changed: 1,
+        unit_price_changed: 1,
+      },
+      capabilityFlags: {
+        aliasActivationAllowed: false,
+        canonicalWritesAllowed: false,
+        fuzzyMatchingAllowed: false,
+        liveProofPromoted: false,
+        productAliasesWritten: false,
+        sourceProductsWritten: false,
+        sourceTruthWritesAllowed: false,
+        storePricesWritten: false,
+      },
+    });
+    expect(selectedStoreStagingDriftReport.counts.driftRows).toBeGreaterThan(0);
   });
 });

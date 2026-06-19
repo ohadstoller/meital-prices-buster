@@ -1,0 +1,347 @@
+{
+  "artifactKind": "selected_store_staging_drift_report",
+  "artifactVersion": "1.0",
+  "status": "blocked_review_only_selected_store_staging_drift",
+  "generatedAt": "2026-06-19T01:30:32.123Z",
+  "mode": "postgres",
+  "inputRefs": {
+    "inputRef": "postgres_staging_price_rows",
+    "snapshotId": "23",
+    "snapshotDate": "2026-06-19",
+    "source": "portal",
+    "requestedSnapshotId": "23"
+  },
+  "counts": {
+    "catalogCurrentPriceRows": 3183,
+    "catalogSourceRows": 3185,
+    "driftRows": 9874,
+    "importedCurrentPriceRowsMissingFromStaging": 4,
+    "stagingRows": 13036,
+    "stagingRowsWithImportedSource": 3180,
+    "stagingRowsWithCurrentStorePrice": 3179
+  },
+  "reasonCounts": {
+    "unsupported_barcode_kind:chain_private": 314,
+    "missing_imported_source_product": 9398,
+    "unsupported_barcode_kind:invalid": 144,
+    "price_changed": 1,
+    "unit_price_changed": 1,
+    "quantity_unit_changed": 8,
+    "normalized_name_changed": 10,
+    "quantity_value_changed": 2,
+    "missing_current_selected_store_price": 1
+  },
+  "samples": {
+    "driftRows": [
+      {
+        "chain_key": "rami_levy",
+        "item_code": "10002227",
+        "item_name": "שקית בד ללקוחות 40*4",
+        "reasons": [
+          "unsupported_barcode_kind:chain_private"
+        ],
+        "source_row_ref": "PriceFull7290058140886-055-202606190010.gz#ItemCode=10002227",
+        "store_code": "055"
+      },
+      {
+        "chain_key": "rami_levy",
+        "item_code": "10900035194",
+        "item_name": "שקיות זיפר L",
+        "reasons": [
+          "unsupported_barcode_kind:chain_private"
+        ],
+        "source_row_ref": "PriceFull7290058140886-055-202606190010.gz#ItemCode=10900035194",
+        "store_code": "055"
+      },
+      {
+        "chain_key": "rami_levy",
+        "item_code": "11210000094",
+        "item_name": "רוטב חריף טבסקו 60 מ",
+        "reasons": [
+          "unsupported_barcode_kind:chain_private"
+        ],
+        "source_row_ref": "PriceFull7290058140886-055-202606190010.gz#ItemCode=11210000094",
+        "store_code": "055"
+      },
+      {
+        "chain_key": "rami_levy",
+        "item_code": "11210007253",
+        "item_name": "רוטב שום ופלפל טבסקו",
+        "reasons": [
+          "unsupported_barcode_kind:chain_private"
+        ],
+        "source_row_ref": "PriceFull7290058140886-055-202606190010.gz#ItemCode=11210007253",
+        "store_code": "055"
+      },
+      {
+        "chain_key": "rami_levy",
+        "item_code": "11210009387",
+        "item_name": "רוטב פלפל ירוק טבסקו",
+        "reasons": [
+          "unsupported_barcode_kind:chain_private"
+        ],
+        "source_row_ref": "PriceFull7290058140886-055-202606190010.gz#ItemCode=11210009387",
+        "store_code": "055"
+      },
+      {
+        "chain_key": "rami_levy",
+        "item_code": "11210607040",
+        "item_name": "טבסקו מעושן צ'יפוטלי",
+        "reasons": [
+          "unsupported_barcode_kind:chain_private"
+        ],
+        "source_row_ref": "PriceFull7290058140886-055-202606190010.gz#ItemCode=11210607040",
+        "store_code": "055"
+      },
+      {
+        "chain_key": "rami_levy",
+        "item_code": "11210698055",
+        "item_name": "טבסקו סוריצ'ה חריף 5",
+        "reasons": [
+          "unsupported_barcode_kind:chain_private"
+        ],
+        "source_row_ref": "PriceFull7290058140886-055-202606190010.gz#ItemCode=11210698055",
+        "store_code": "055"
+      },
+      {
+        "chain_key": "rami_levy",
+        "item_code": "1230000116022",
+        "item_name": "המבורגר ביונד מיט 2*",
+        "reasons": [
+          "missing_imported_source_product"
+        ],
+        "source_row_ref": "PriceFull7290058140886-055-202606190010.gz#ItemCode=1230000116022",
+        "store_code": "055"
+      },
+      {
+        "chain_key": "rami_levy",
+        "item_code": "1230000116466",
+        "item_name": "בשר טחון ביונד מיט 2",
+        "reasons": [
+          "missing_imported_source_product"
+        ],
+        "source_row_ref": "PriceFull7290058140886-055-202606190010.gz#ItemCode=1230000116466",
+        "store_code": "055"
+      },
+      {
+        "chain_key": "rami_levy",
+        "item_code": "16000423534",
+        "item_name": "חטיף ש'ש ושוק' מריר1",
+        "reasons": [
+          "unsupported_barcode_kind:chain_private"
+        ],
+        "source_row_ref": "PriceFull7290058140886-055-202606190010.gz#ItemCode=16000423534",
+        "store_code": "055"
+      },
+      {
+        "chain_key": "rami_levy",
+        "item_code": "16000548404",
+        "item_name": "חטיף 1/5 שבולת שועל",
+        "reasons": [
+          "unsupported_barcode_kind:chain_private"
+        ],
+        "source_row_ref": "PriceFull7290058140886-055-202606190010.gz#ItemCode=16000548404",
+        "store_code": "055"
+      },
+      {
+        "chain_key": "rami_levy",
+        "item_code": "16000548503",
+        "item_name": "חטיף 1/5 מייפל וסוכר",
+        "reasons": [
+          "unsupported_barcode_kind:chain_private"
+        ],
+        "source_row_ref": "PriceFull7290058140886-055-202606190010.gz#ItemCode=16000548503",
+        "store_code": "055"
+      },
+      {
+        "chain_key": "rami_levy",
+        "item_code": "16000548909",
+        "item_name": "חטיף 1/5 בריאות מעור",
+        "reasons": [
+          "unsupported_barcode_kind:chain_private"
+        ],
+        "source_row_ref": "PriceFull7290058140886-055-202606190010.gz#ItemCode=16000548909",
+        "store_code": "055"
+      },
+      {
+        "chain_key": "rami_levy",
+        "item_code": "16006025",
+        "item_name": "שוופס סודה 500 מ\"ל",
+        "reasons": [
+          "unsupported_barcode_kind:chain_private"
+        ],
+        "source_row_ref": "PriceFull7290058140886-055-202606190010.gz#ItemCode=16006025",
+        "store_code": "055"
+      },
+      {
+        "chain_key": "rami_levy",
+        "item_code": "16229924263",
+        "item_name": "קרם קוקוס AROY-D 250",
+        "reasons": [
+          "unsupported_barcode_kind:chain_private"
+        ],
+        "source_row_ref": "PriceFull7290058140886-055-202606190010.gz#ItemCode=16229924263",
+        "store_code": "055"
+      },
+      {
+        "chain_key": "rami_levy",
+        "item_code": "18000701223",
+        "item_name": "פילסברי שוקולד תערוב",
+        "reasons": [
+          "unsupported_barcode_kind:chain_private"
+        ],
+        "source_row_ref": "PriceFull7290058140886-055-202606190010.gz#ItemCode=18000701223",
+        "store_code": "055"
+      },
+      {
+        "chain_key": "rami_levy",
+        "item_code": "18000703494",
+        "item_name": "פילסברי וניל תערובת",
+        "reasons": [
+          "unsupported_barcode_kind:chain_private"
+        ],
+        "source_row_ref": "PriceFull7290058140886-055-202606190010.gz#ItemCode=18000703494",
+        "store_code": "055"
+      },
+      {
+        "chain_key": "rami_levy",
+        "item_code": "18000703517",
+        "item_name": "פילסברי שיש תערובת ל",
+        "reasons": [
+          "unsupported_barcode_kind:chain_private"
+        ],
+        "source_row_ref": "PriceFull7290058140886-055-202606190010.gz#ItemCode=18000703517",
+        "store_code": "055"
+      },
+      {
+        "chain_key": "rami_levy",
+        "item_code": "18000766413",
+        "item_name": "פילסברי בראוניס תערו",
+        "reasons": [
+          "unsupported_barcode_kind:chain_private"
+        ],
+        "source_row_ref": "PriceFull7290058140886-055-202606190010.gz#ItemCode=18000766413",
+        "store_code": "055"
+      },
+      {
+        "chain_key": "rami_levy",
+        "item_code": "18176785508",
+        "item_name": "שוקולד טורינו חלב מי",
+        "reasons": [
+          "unsupported_barcode_kind:chain_private"
+        ],
+        "source_row_ref": "PriceFull7290058140886-055-202606190010.gz#ItemCode=18176785508",
+        "store_code": "055"
+      },
+      {
+        "chain_key": "rami_levy",
+        "item_code": "183837123408",
+        "item_name": "טריז'רז אורז בסמטי 5",
+        "reasons": [
+          "missing_imported_source_product"
+        ],
+        "source_row_ref": "PriceFull7290058140886-055-202606190010.gz#ItemCode=183837123408",
+        "store_code": "055"
+      },
+      {
+        "chain_key": "rami_levy",
+        "item_code": "19153450",
+        "item_name": "סודה מי עדן 1.5 לי",
+        "reasons": [
+          "unsupported_barcode_kind:chain_private"
+        ],
+        "source_row_ref": "PriceFull7290058140886-055-202606190010.gz#ItemCode=19153450",
+        "store_code": "055"
+      },
+      {
+        "chain_key": "rami_levy",
+        "item_code": "195480030088",
+        "item_name": "צמקאו בטעם שוקלד מרי",
+        "reasons": [
+          "missing_imported_source_product"
+        ],
+        "source_row_ref": "PriceFull7290058140886-055-202606190010.gz#ItemCode=195480030088",
+        "store_code": "055"
+      },
+      {
+        "chain_key": "rami_levy",
+        "item_code": "19548003107",
+        "item_name": "צמקאו לבן 300 גר",
+        "reasons": [
+          "unsupported_barcode_kind:chain_private"
+        ],
+        "source_row_ref": "PriceFull7290058140886-055-202606190010.gz#ItemCode=19548003107",
+        "store_code": "055"
+      },
+      {
+        "chain_key": "rami_levy",
+        "item_code": "21200572357",
+        "item_name": "סקוטש ברייט שלישייה",
+        "reasons": [
+          "unsupported_barcode_kind:chain_private"
+        ],
+        "source_row_ref": "PriceFull7290058140886-055-202606190010.gz#ItemCode=21200572357",
+        "store_code": "055"
+      }
+    ],
+    "importedCurrentPriceRowsMissingFromStaging": [
+      {
+        "chain_key": "shufersal",
+        "item_code": "7290000345048",
+        "item_name": "תה ויסוצקי 74 - 125 גרם",
+        "price": 14.9,
+        "source_product_id": "1375",
+        "store_code": "179"
+      },
+      {
+        "chain_key": "shufersal",
+        "item_code": "7290005996740",
+        "item_name": "סלמי פפרוני 300 גרם",
+        "price": 29.9,
+        "source_product_id": "1829",
+        "store_code": "179"
+      },
+      {
+        "chain_key": "shufersal",
+        "item_code": "7290014749887",
+        "item_name": "שניצל דק קריספי קלאסי720",
+        "price": 42.9,
+        "source_product_id": "2177",
+        "store_code": "179"
+      },
+      {
+        "chain_key": "shufersal",
+        "item_code": "8801055709458",
+        "item_name": "נסקפה קפוצינו קרמל170גר",
+        "price": 26.9,
+        "source_product_id": "3811",
+        "store_code": "179"
+      }
+    ]
+  },
+  "candidateSemantics": {
+    "missingImportedSourceProduct": "review_only_possible_source_expansion_input",
+    "missingCurrentSelectedStorePrice": "review_only_possible_store_price_refresh_input",
+    "priceChanged": "review_only_possible_store_price_refresh_input",
+    "metadataChanged": "review_only_source_review_required_before_truth_update",
+    "removedCurrentPrice": "review_only_possible_catalog_retirement_or_stale_price_input"
+  },
+  "capabilityFlags": {
+    "aliasActivationAllowed": false,
+    "canonicalWritesAllowed": false,
+    "fuzzyMatchingAllowed": false,
+    "liveProofPromoted": false,
+    "productAliasesWritten": false,
+    "sourceProductsWritten": false,
+    "sourceTruthWritesAllowed": false,
+    "storePricesWritten": false
+  },
+  "blockers": [
+    "read_only_drift_report_not_an_import",
+    "source_review_required_before_truth_updates",
+    "separate_import_evaluator_slice_required_before_db_writes",
+    "alias_activation_not_allowed_by_this_report",
+    "fuzzy_matching_not_enabled",
+    "live_proof_not_promoted"
+  ]
+}
