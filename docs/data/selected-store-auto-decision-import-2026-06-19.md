@@ -14,6 +14,7 @@ It does not import rejected or blocked rows, activate aliases, enable fuzzy matc
 - Write: [`selected-store-auto-decision-import-write-2026-06-19.json`](./selected-store-auto-decision-import-write-2026-06-19.json)
 - Verify-only: [`selected-store-auto-decision-import-verify-2026-06-19.json`](./selected-store-auto-decision-import-verify-2026-06-19.json)
 - DB evaluator: [`db-source-of-truth-evaluator-after-selected-store-auto-decision-import-2026-06-19.json`](./db-source-of-truth-evaluator-after-selected-store-auto-decision-import-2026-06-19.json)
+- Local OCR/browser smoke after import: [`local-selected-store-auto-decision-import-ocr-browser-smoke-2026-06-19.json`](./local-selected-store-auto-decision-import-ocr-browser-smoke-2026-06-19.json)
 
 ## Result
 
@@ -22,11 +23,12 @@ It does not import rejected or blocked rows, activate aliases, enable fuzzy matc
 - Import guard: the importer filters by the accepted auto-decision artifact and rebinds each accepted code to the evaluated selected-store source identities before dry-run/write/verify.
 - DB evaluator: exits valid in blocked-safe mode with `falsePositives=0`, `wrongCanonicalMatches=0`, `ambiguousDbSourceCodes=0`, and `activeAliasProof.status=verified_approved_active_aliases`.
 - Current DB snapshot after this slice: 1,597 canonical products, 3,193 source products, 1,597 inactive barcode aliases, 4 approved source-backed active alias rows, and 3,214 total store-price rows.
+- Local mocks-off OCR/API/browser smoke still returns `1` safe cheaper finding and `7` unmatched or filtered rows on the controlled Rami Levy receipt fixture. The newly imported products expand selected-store truth but do not overlap that fixture enough to improve the visible local proof.
 
 ## Gates
 
 - Active aliases: not written by this slice.
-- Runtime fuzzy matching: still disabled.
+- Broad fuzzy promotion: not changed by this slice; runtime candidate matching remains separately flag-gated and writes no truth rows.
 - Broad arbitrary-receipt support: still blocked.
 - Broad live proof: still blocked.
-- Next useful proof step: rerun local/live OCR browser smoke only if the newly imported products create observable receipt overlap, otherwise continue improving runtime candidate quality and source-backed coverage.
+- Next useful proof step: improve runtime candidate quality and source-backed OCR overlap; do not rerun live release smoke as a promotion unless new safe coverage changes the local proof.
