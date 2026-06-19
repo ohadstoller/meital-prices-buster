@@ -66,8 +66,13 @@ describe("calculateScanSessionTotals", () => {
     );
 
     expect(source).toContain("inactive_candidate_only_until_evaluator_promotion");
+    expect(source).toContain("const LATEST_PORTAL_STAGING_SNAPSHOT_DATE_SQL");
+    expect(source).toContain("import_snapshots.source = 'portal'");
+    expect(source).toContain("row_counts->>'staging_rows'");
     expect(manualSeedLoader).toContain("pa.active = false");
     expect(manualSeedLoader).toContain("LEFT JOIN LATERAL");
+    expect(manualSeedLoader).toContain("store_prices.snapshot_date = (");
+    expect(manualSeedLoader).toContain("LATEST_PORTAL_STAGING_SNAPSHOT_DATE_SQL");
     expect(manualSeedLoader).not.toContain("pa.active = true");
   });
 
@@ -85,6 +90,8 @@ describe("calculateScanSessionTotals", () => {
     expect(activeAliasLoader).toContain("pa.source_product_id IS NOT NULL");
     expect(activeAliasLoader).toContain("JOIN source_products sp");
     expect(activeAliasLoader).toContain("LEFT JOIN LATERAL");
+    expect(activeAliasLoader).toContain("store_prices.snapshot_date = (");
+    expect(activeAliasLoader).toContain("LATEST_PORTAL_STAGING_SNAPSHOT_DATE_SQL");
     expect(activeAliasLoader).not.toContain("INSERT INTO product_aliases");
   });
 });

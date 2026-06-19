@@ -8,6 +8,15 @@ import { queryDatabase } from "./db";
 const MANUAL_SEED_DEMO_CHAIN_CODES = ["7290027600007", "7290058140886"];
 const MANUAL_SEED_DEMO_ALIAS_POLICY =
   "inactive_candidate_only_until_evaluator_promotion";
+const LATEST_PORTAL_STAGING_SNAPSHOT_DATE_SQL = `
+          SELECT import_snapshots.snapshot_date::date
+          FROM import_snapshots
+          WHERE import_snapshots.source = 'portal'
+            AND import_snapshots.status = 'completed'
+            AND COALESCE((import_snapshots.row_counts->>'staging_rows')::int, 0) > 0
+          ORDER BY import_snapshots.id DESC
+          LIMIT 1
+        `;
 
 export async function loadManualSeedDemoCatalog(): Promise<RuntimeCatalogRow[]> {
   // This is an internal demo bridge over inactive seed aliases. Runtime alias
@@ -72,6 +81,7 @@ export async function loadManualSeedDemoCatalog(): Promise<RuntimeCatalogRow[]> 
         FROM store_prices
         WHERE store_prices.source_product_id = sp.id
           AND (stores.id IS NULL OR store_prices.store_id = stores.id)
+          AND store_prices.snapshot_date = (${LATEST_PORTAL_STAGING_SNAPSHOT_DATE_SQL})
         ORDER BY store_prices.snapshot_date DESC, store_prices.imported_at DESC
         LIMIT 1
       ) latest_price ON true
@@ -169,6 +179,7 @@ export async function loadActiveAliasCatalog(): Promise<RuntimeActiveAliasRow[]>
         FROM store_prices
         WHERE store_prices.source_product_id = sp.id
           AND (stores.id IS NULL OR store_prices.store_id = stores.id)
+          AND store_prices.snapshot_date = (${LATEST_PORTAL_STAGING_SNAPSHOT_DATE_SQL})
         ORDER BY store_prices.snapshot_date DESC, store_prices.imported_at DESC
         LIMIT 1
       ) latest_price ON true
