@@ -1,0 +1,124 @@
+{
+  "artifact": "runtime_name_ocr_coverage_improvement",
+  "generatedAt": "2026-06-19T20:09:03Z",
+  "status": "blocked_valid_no_runtime_name_photo_promotion",
+  "input_artifacts": {
+    "corpus": "docs/data/ocr-name-only-runtime-feed-corpus-coverage-after-filter-2026-06-19.json",
+    "source_coverage_probe": "docs/data/ocr-name-only-source-coverage-probe-2026-06-19.json",
+    "runtime_candidate_evaluator": "docs/data/runtime-candidate-evaluator-expanded-source-names-2026-06-19.json"
+  },
+  "corpus_counts": {
+    "receipt_images": 23,
+    "ocr_attempted": 23,
+    "http_200_scans": 12,
+    "no_product_scans": 11,
+    "total_parsed_rows": 42,
+    "rows_with_code": 39,
+    "rows_without_code": 3,
+    "matched_products": 3,
+    "unmatched_products": 39,
+    "no_seed_source_match_rows": 34,
+    "matched_source_not_cheaper_rows": 2
+  },
+  "source_code_shape": {
+    "total_codes": 39,
+    "unique_codes": 31,
+    "global_ean13_codes": 14,
+    "global_upca_codes": 3,
+    "other_numeric_codes": 22,
+    "non_numeric_codes": 0,
+    "parsed_code_source_hits": 2,
+    "parsed_code_source_misses": 37
+  },
+  "name_only_rows": {
+    "rows_without_code": 3,
+    "accepted_runtime_name_matches": 0,
+    "blocked_runtime_name_candidates": 3,
+    "normalized_labels": [
+      "שניצל דק טרי פרימיום קג"
+    ],
+    "rows": [
+      {
+        "receipt_id": "ignored_local_receipt_001",
+        "row_id": "parsed_row_03",
+        "normalized_label": "שניצל דק טרי פרימיום קג",
+        "line_total": 3,
+        "blocker": "missing_code_and_no_deterministic_imported_source_identity"
+      },
+      {
+        "receipt_id": "ignored_local_receipt_002",
+        "row_id": "parsed_row_02",
+        "normalized_label": "שניצל דק טרי פרימיום קג",
+        "line_total": 3,
+        "blocker": "missing_code_and_no_deterministic_imported_source_identity"
+      },
+      {
+        "receipt_id": "ignored_local_receipt_003",
+        "row_id": "parsed_row_02",
+        "normalized_label": "שניצל דק טרי פרימיום קג",
+        "line_total": 4,
+        "blocker": "missing_code_and_no_deterministic_imported_source_identity"
+      }
+    ]
+  },
+  "private_or_other_numeric_code_rows": {
+    "total_other_numeric_code_rows": 22,
+    "source_hits": 0,
+    "runtime_name_fallback_allowed_live": false,
+    "blocker": "code_bearing_rows_should_continue_through_source_coverage_before_name_only_runtime_fallback"
+  },
+  "truncated_or_noisy_name_examples": {
+    "reviewed_sample_count": 8,
+    "examples": [
+      "שניצל דק טרי פרימיום קג ימ",
+      "ימ שניצל דק טרי פרימיום קג",
+      "קמח חיטה לבן +ם",
+      "מוע2ב22 שוקולד חלב אצבעות קינדר 0",
+      "עגבניות מרוסק/מחית/חומוס/שוע",
+      "טורטיה חיטה/פשתן וציה/כוסמת/",
+      "קטשופ היינץ רפ ?",
+      "ליפטון ילו לייבל100ש1.5*"
+    ],
+    "decision": "needs_targeted_parser_or_source_coverage_before_runtime_name_photo_promotion"
+  },
+  "schnitzel_source_probe": {
+    "staged_schnitzel_rows": 72,
+    "staged_schnitzel_rows_by_chain": {
+      "rami_levy": 56,
+      "shufersal": 16
+    },
+    "strongest_direct_candidate": {
+      "decision": "blocked_one_store_staging_only",
+      "chain_key": "rami_levy",
+      "store_code": "055",
+      "item_code": "7290002681137",
+      "item_name": "שניצל דק דק פרימיום",
+      "unit_price": 59.9
+    },
+    "direct_candidate_imported_source_rows": 0,
+    "direct_candidate_imported_price_rows": 0,
+    "blocker": "closest_fresh_by_weight_candidate_is_staging_only_and_not_barcode_compatible_across_imported_truth"
+  },
+  "runtime_candidate_evaluator": {
+    "guardrail_cases": 147,
+    "positive_source_name_cases": 50,
+    "negative_near_miss_cases": 97,
+    "false_positives": 0,
+    "wrong_canonical_matches": 0,
+    "accepted_false_negatives": 4,
+    "may_enable_runtime_candidate_matching_for_guarded_tests": true
+  },
+  "capability_flags": {
+    "runtimeCandidateMatchingEnabledByDefault": false,
+    "runtimeNamePhotoPromotionAllowed": false,
+    "fuzzyMatchingAllowed": false,
+    "dbWritesAllowed": false,
+    "aliasActivationAllowed": false,
+    "arbitraryReceiptSupportClaimAllowed": false
+  },
+  "next_recommended_tasks": [
+    "Continue code-bearing OCR miss source coverage before name-only fallback, because exact source codes are safer than no-code labels.",
+    "Add targeted parser tests for noisy Hebrew truncation only when a fixture has source-backed expected output.",
+    "Do not enable runtime-name photo matching live until at least one OCR fixture emits a no-code or private-code row that matches imported source truth with evaluator proof."
+  ]
+}
