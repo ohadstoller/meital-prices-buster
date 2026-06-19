@@ -1,0 +1,51 @@
+{
+  "artifact": "approved_alias_activation_report",
+  "artifact_version": "1.0",
+  "generated_at": "2026-06-19T00:13:12.721Z",
+  "mode": "write",
+  "status": "activated_aliases",
+  "input_refs": {
+    "env_ref": "web/.env.local",
+    "gate_report_ref": "docs/data/alias-promotion-gate-name-cleanup-pesek-only-2026-06-19.json"
+  },
+  "gate": {
+    "status": "approved_for_separate_alias_activation_slice",
+    "false_positive_count": 0,
+    "wrong_canonical_count": 0,
+    "ambiguous_alias_count": 0
+  },
+  "plan": {
+    "activation_group_count": 1,
+    "groups": [
+      {
+        "alias_name": "אצבעות ש קרמל פ זמן 108 גרם",
+        "candidate_ids": [
+          "ignored_local_receipt_023:parsed_row_02:7290119373048->PriceFull7290027600007-001-002-20260617-030717.gz#row=5434&ItemCode=7290119373048->cp_pesek_zman_wafer_fingers_108g"
+        ],
+        "canonical_key": "cp_pesek_zman_wafer_fingers_108g",
+        "confidence": 0.64,
+        "normalized_alias": "אצבעות ש קרמל פ זמן 108 גרם",
+        "receipt_code": "7290119373048",
+        "source_evidence_refs": [
+          "PriceFull7290027600007-001-002-20260617-030717.gz#row=5434&ItemCode=7290119373048"
+        ]
+      }
+    ]
+  },
+  "db_effects": {
+    "existing_alias_rows": 0,
+    "inserted_alias_rows": 2,
+    "planned_source_product_rows": 2,
+    "updated_alias_rows": 0
+  },
+  "transaction_outcome": "committed",
+  "conflicts": [],
+  "source_product_lookup_failures": [],
+  "blockers": [],
+  "capability_flags": {
+    "aliasesActivated": true,
+    "mayEnableFuzzyMatching": false,
+    "mayPromoteLiveProof": false,
+    "mayWriteDb": true
+  }
+}

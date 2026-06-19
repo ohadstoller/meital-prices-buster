@@ -229,6 +229,24 @@ const receiptOverlapSourceCrossReference = JSON.parse(
     }>;
   }>;
 };
+const blockedNameCleanupActivationReport = JSON.parse(
+  readFileSync(
+    path.join(repoRoot, "docs/data/approved-alias-activation-name-cleanup-railway-2026-06-19.json"),
+    "utf8",
+  ),
+) as {
+  status: string;
+  transaction_outcome: string;
+  db_effects: {
+    inserted_alias_rows: number;
+  };
+  rolled_back_db_effects?: {
+    inserted_alias_rows: number;
+  };
+  capability_flags: {
+    aliasesActivated: boolean;
+  };
+};
 
 function coverageStatusCounts() {
   return sourceEvidence.selected_product_coverage.reduce(
@@ -671,9 +689,21 @@ describe("MVP canonical seed fixture artifact", () => {
     expect(statusDoc).toContain("the seed now has 11 canonical products, 22 source rows");
     expect(statusDoc).toContain("11 inactive barcode aliases");
     expect(statusDoc).toContain(
-      "the later Cocoa Pebbles activation adds 2 approved source-backed active receipt-name aliases",
+      "the later Cocoa Pebbles and Pesek Zman activations add 4 approved source-backed active receipt-name alias rows across 2 alias groups",
+    );
+    expect(statusDoc).toContain(
+      "returns the corrected `1` cheaper finding / `7` unmatched or filtered rows",
+    );
+    expect(statusDoc).toContain("it still returns the stale `2` products / `6` unmatched result");
+    expect(statusDoc).toContain(
+      "live browser proof is not accepted until Railway deploys the latest unit-price-corrected branch/main state",
     );
     expect(statusDoc).toContain("fuzzy matching remains disabled");
     expect(statusDoc).toContain("live proof remains controlled/test-only");
+    expect(blockedNameCleanupActivationReport.status).toBe("blocked_conflicting_active_aliases");
+    expect(blockedNameCleanupActivationReport.transaction_outcome).toBe("rolled_back");
+    expect(blockedNameCleanupActivationReport.db_effects.inserted_alias_rows).toBe(0);
+    expect(blockedNameCleanupActivationReport.rolled_back_db_effects?.inserted_alias_rows).toBe(2);
+    expect(blockedNameCleanupActivationReport.capability_flags.aliasesActivated).toBe(false);
   });
 });

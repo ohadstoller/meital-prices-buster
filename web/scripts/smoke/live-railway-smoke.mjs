@@ -97,6 +97,7 @@ async function main() {
     artifact: "live_railway_smoke",
     baseUrl,
     receiptInput: options.receiptPath ? "local_test_receipt_uploaded" : "manual_seed_demo_without_receipt",
+    proofContext: buildProofContext(baseUrl),
     health: {
       status: health.response.status,
       seedCounts: health.body.database?.seedCounts ?? null,
@@ -330,18 +331,16 @@ async function runBrowserUploadFlow(page, homeStatus, receiptPath, expectedCount
   assert(receiptLineCount >= matchedCount, "Browser upload flow must report coherent row counts.");
 
   await page.waitForURL(/\/chat$/u, { timeout: 60_000 });
-  await page.getByText(
-    "טוב, אז עברתי על הקבלה שהעלאת. החדשות הרעות גנבו אותך די בגדול. החדשות הטובות, יש לך מה לעשות.",
-  ).waitFor({
+  await page.getByText(/אני מציגה רק שורות שבהן מצאתי ראיה בטוחה למחיר זול יותר/u).waitFor({
     state: "visible",
     timeout: 45_000,
   });
-  await page.getByText("שילמת בשורות שהתאמתי").waitFor({
+  await page.getByText(/שילמת בשורות עם ראיה/u).waitFor({
     state: "visible",
     timeout: 45_000,
   });
   if (unmatchedCount > 0) {
-    await page.getByText(`${unmatchedCount} שורות בלי התאמה בטוחה לא נכנסו לחישוב.`).waitFor({
+    await page.getByText(`${unmatchedCount} שורות שלא נמצאה להן ראיה זולה בטוחה לא נכנסו לחישוב.`).waitFor({
       state: "visible",
       timeout: 45_000,
     });
@@ -422,6 +421,25 @@ function mimeTypeForPath(filePath) {
 
 function trimTrailingSlash(value) {
   return value.replace(/\/+$/u, "");
+}
+
+function buildProofContext(baseUrl) {
+  const environment = isLocalBaseUrl(baseUrl) ? "local" : "remote";
+  return {
+    environment,
+    acceptedAsLatestProof: environment === "local",
+    freshness:
+      environment === "local" ? "current_local_branch" : "remote_deploy_freshness_unverified",
+  };
+}
+
+function isLocalBaseUrl(baseUrl) {
+  try {
+    const { hostname } = new URL(baseUrl);
+    return hostname === "localhost" || hostname === "127.0.0.1" || hostname === "::1";
+  } catch {
+    return false;
+  }
 }
 
 function assert(condition, message) {

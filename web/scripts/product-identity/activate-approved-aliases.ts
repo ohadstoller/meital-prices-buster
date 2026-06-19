@@ -103,6 +103,17 @@ interface ActivationReport {
     planned_source_product_rows: number | "requires_db_lookup";
     updated_alias_rows: number;
   };
+  rolled_back_db_effects?: {
+    existing_alias_rows: number;
+    inserted_alias_rows: number;
+    planned_source_product_rows: number | "requires_db_lookup";
+    updated_alias_rows: number;
+  };
+  transaction_outcome:
+    | "not_started"
+    | "dry_run"
+    | "committed"
+    | "rolled_back";
   conflicts: Array<{
     existing_alias_id: string;
     existing_canonical_product_id: string;
@@ -222,13 +233,13 @@ async function run(options: CliOptions): Promise<ActivationReport> {
     const writeReport = await applyActivationGroups(client, base, groups);
     if (writeReport.conflicts.length > 0) {
       await client.query("ROLLBACK");
-      return finishReport(writeReport, "blocked_conflicting_active_aliases", [
+      return finishReport(rolledBackReport(writeReport), "blocked_conflicting_active_aliases", [
         "conflicting_active_alias_for_source_product",
       ]);
     }
     if (writeReport.source_product_lookup_failures.length > 0) {
       await client.query("ROLLBACK");
-      return finishReport(writeReport, "blocked_source_products_missing", [
+      return finishReport(rolledBackReport(writeReport), "blocked_source_products_missing", [
         "approved_alias_source_products_missing_from_db",
       ]);
     }
@@ -492,6 +503,7 @@ function buildBaseReport(
       planned_source_product_rows: options.mode === "write" ? 0 : "requires_db_lookup",
       updated_alias_rows: 0,
     },
+    transaction_outcome: options.mode === "dry-run" ? "dry_run" : "not_started",
     conflicts: [],
     source_product_lookup_failures: [],
     blockers: [],
@@ -509,9 +521,14 @@ function finishReport(
   status: ActivationReport["status"],
   blockers: string[],
 ): ActivationReport {
+  const transaction_outcome =
+    status === "activated_aliases"
+      ? "committed"
+      : report.transaction_outcome;
   return {
     ...report,
     status,
+    transaction_outcome,
     blockers,
     capability_flags: {
       ...report.capability_flags,
@@ -519,6 +536,19 @@ function finishReport(
         status === "activated_aliases" &&
         report.db_effects.inserted_alias_rows + report.db_effects.updated_alias_rows > 0,
       mayWriteDb: status === "activated_aliases",
+    },
+  };
+}
+
+function rolledBackReport(report: ActivationReport): ActivationReport {
+  return {
+    ...report,
+    rolled_back_db_effects: report.db_effects,
+    transaction_outcome: "rolled_back",
+    db_effects: {
+      ...report.db_effects,
+      inserted_alias_rows: 0,
+      updated_alias_rows: 0,
     },
   };
 }

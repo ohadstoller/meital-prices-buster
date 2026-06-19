@@ -20,6 +20,7 @@ The receipt-label and imported-catalog alias path was tightened without enabling
 - Supplemental source/gold review: [`source-backed-alias-gold-review-name-cleanup-2026-06-19.json`](./source-backed-alias-gold-review-name-cleanup-2026-06-19.json)
 - Promotion gate: [`alias-promotion-gate-name-cleanup-2026-06-19.json`](./alias-promotion-gate-name-cleanup-2026-06-19.json)
 - Activation dry-run: [`approved-alias-activation-name-cleanup-dry-run-2026-06-19.json`](./approved-alias-activation-name-cleanup-dry-run-2026-06-19.json)
+- Activation follow-up: [`name-cleanup-pesek-alias-activation-2026-06-19.md`](./name-cleanup-pesek-alias-activation-2026-06-19.md)
 
 ## Counts
 
@@ -42,9 +43,9 @@ The receipt-label and imported-catalog alias path was tightened without enabling
 ## Boundaries
 
 - Runtime fuzzy matching remains disabled.
-- No aliases were activated in this slice.
+- No aliases were activated in this prep slice; the separate follow-up activated only the approved Pesek Zman exact aliases.
 - No canonical/source/store-price rows were written.
 - Adjacent OCR names are not promotion evidence; they are retained only for audit/display.
 - Active aliases remain exact and code-compatible when the OCR row has a source code.
 - Broad arbitrary Hebrew receipt support remains blocked.
-- Live proof is not promoted by this report; activation/evaluator/live smoke must run in a separate strict write/release slice.
+- Live proof is not promoted by this report; the separate write slice verified local OCR/browser proof, while live proof remains pending a fresh Railway deploy of the latest unit-price-corrected code.

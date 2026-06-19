@@ -1,19 +1,20 @@
 {
   "artifact_kind": "approved_active_alias_manifest",
   "artifact_version": "1.0",
-  "generated_at": "2026-06-18T14:14:51Z",
+  "generated_at": "2026-06-19T00:14:11Z",
   "status": "approved_for_evaluator",
   "activation_policy": "source_backed_gold_gate_exact_alias_only_2026_06_18",
   "activation_scope": "runtime_exact_alias_only_no_fuzzy",
   "summary": {
-    "approved_group_count": 1,
-    "source_backed_alias_rows": 2,
+    "approved_group_count": 2,
+    "source_backed_alias_rows": 4,
     "canonical_keys": [
-      "cp_cocoa_pebbles_cereal_311g"
+      "cp_cocoa_pebbles_cereal_311g",
+      "cp_pesek_zman_wafer_fingers_108g"
     ],
     "notes": [
       "This manifest drives evaluator proof for active source-backed aliases.",
-      "It currently approves only the controlled Cocoa Pebbles exact-alias slice.",
+      "It currently approves only controlled Cocoa Pebbles and Pesek Zman exact-alias slices.",
       "It does not approve fuzzy matching, broad aliases, broad canonical imports, or live-proof promotion."
     ]
   },
@@ -46,6 +47,36 @@
         "docs/data/source-backed-alias-gold-review-cocoa-pebbles-2026-06-18.json",
         "docs/data/alias-promotion-gate-cocoa-pebbles-2026-06-18.json",
         "docs/data/approved-alias-activation-cocoa-pebbles-railway-2026-06-18.json"
+      ],
+      "capability_flags": {
+        "may_match_runtime_from_alias": true,
+        "may_enable_fuzzy_matching": false,
+        "may_promote_live_proof": false,
+        "may_expand_canonical_truth": false
+      }
+    },
+    {
+      "group_id": "approved_alias_pesek_zman_7290119373048_20260619",
+      "canonical_key": "cp_pesek_zman_wafer_fingers_108g",
+      "alias_name": "אצבעות ש קרמל פ זמן 108 גרם",
+      "normalized_alias": "אצבעות ש קרמל פ זמן 108 גרם",
+      "receipt_code": "7290119373048",
+      "expected_source_backed_alias_rows": 2,
+      "selected_chain_codes": [
+        "7290027600007",
+        "7290058140886"
+      ],
+      "candidate_ids": [
+        "ignored_local_receipt_023:parsed_row_02:7290119373048->PriceFull7290027600007-001-002-20260617-030717.gz#row=5434&ItemCode=7290119373048->cp_pesek_zman_wafer_fingers_108g"
+      ],
+      "source_evidence_refs": [
+        "PriceFull7290027600007-001-002-20260617-030717.gz#row=5434&ItemCode=7290119373048"
+      ],
+      "review_refs": [
+        "docs/data/source-backed-alias-gold-review-name-cleanup-2026-06-19.json",
+        "docs/data/alias-promotion-gate-name-cleanup-2026-06-19.json",
+        "docs/data/alias-promotion-gate-name-cleanup-pesek-only-2026-06-19.json",
+        "docs/data/approved-alias-activation-name-cleanup-pesek-only-railway-2026-06-19.json"
       ],
       "capability_flags": {
         "may_match_runtime_from_alias": true,
