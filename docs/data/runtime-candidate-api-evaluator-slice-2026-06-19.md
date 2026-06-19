@@ -55,6 +55,7 @@ Expanded source-name guardrail evidence:
 - [`local-runtime-candidate-chain-private-fallback-api-smoke-2026-06-19.json`](./local-runtime-candidate-chain-private-fallback-api-smoke-2026-06-19.json)
 - [`local-runtime-candidate-chain-private-fallback-browser-smoke-2026-06-19.json`](./local-runtime-candidate-chain-private-fallback-browser-smoke-2026-06-19.json)
 - [`local-runtime-candidate-chain-private-fallback-scan-detail-2026-06-19.json`](./local-runtime-candidate-chain-private-fallback-scan-detail-2026-06-19.json)
+- [`local-runtime-name-candidate-manual-api-smoke-2026-06-19.json`](./local-runtime-name-candidate-manual-api-smoke-2026-06-19.json)
 
 The baseline smoke proved the stale-price guard: a local server could reach
 Postgres and Google Vision OCR, but runtime candidate matching was disabled and
@@ -96,6 +97,22 @@ OCR upload flow, price freshness, unit-price normalization, chat-step, and
 share path. It does not prove a new runtime-only name-candidate match from this
 fixture, and it does not clear broad arbitrary-receipt support.
 
+A separate controlled manual request proves the runtime-name path itself:
+
+- request mode: `manual_request_lines`
+- input shape: a no-code line using an OCR-visible product name and unit-price
+  evidence from the local receipt fixture
+- matched products: `1`
+- unmatched rows: `0`
+- `matchEvidence.kind=runtime_candidate`
+- `matchEvidence.runtimeOnly=true`
+- `matchEvidence.evaluatorGuarded=true`
+
+This is API/runtime proof, not OCR proof. The current OCR image intake still
+parses conservative exact code+price lines only, so photo uploads will not gain
+runtime-name matches until a separate conservative name-only/low-code OCR parser
+slice is implemented and benchmarked.
+
 ## Verification
 
 - `pnpm --silent --dir web identity:runtime-candidate-evaluator -- --format=json > docs/data/runtime-candidate-evaluator-expanded-source-names-2026-06-19.json`
@@ -112,9 +129,8 @@ Before claiming runtime-candidate live or broad OCR/browser support:
 
 1. intentionally decide whether to enable runtime candidate flags outside the
    controlled local environment;
-2. prove a receipt fixture that actually exercises runtime-only name-candidate
-   matching, or keep the runtime-name path as evaluator-proven but unexercised
-   by current receipts;
+2. implement conservative OCR name-only/low-code line extraction if runtime-name
+   matching should improve photo-upload results;
 3. rerun deployed Railway OCR/API/browser smoke after the intended deploy/auth
    path is available;
 4. keep exact code and active aliases ahead of runtime candidates;

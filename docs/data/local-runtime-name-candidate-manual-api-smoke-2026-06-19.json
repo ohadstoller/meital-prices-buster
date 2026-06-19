@@ -1,0 +1,52 @@
+{
+  "artifact": "local_runtime_name_candidate_manual_api_smoke",
+  "baseUrl": "http://localhost:3001",
+  "receiptInput": "manual_no_code_line_from_existing_fixture",
+  "status": 200,
+  "products": [
+    {
+      "name": "עוגיות שוקולד ציפס ל",
+      "barcode": null,
+      "matchType": "fuzzy",
+      "matchEvidence": {
+        "kind": "runtime_candidate",
+        "label": "התאמת שם שמורה",
+        "matchedValue": "עוגיות שוקולד ציפס ל",
+        "sourceName": "עוגיות שוקולד ציפס ל",
+        "sourceBacked": true,
+        "runtimeOnly": true,
+        "evaluatorGuarded": true
+      },
+      "fairUnitPrice": 11.9,
+      "pricePaid": 37.2,
+      "receiptLineTotal": 37.2,
+      "receiptQuantity": 3,
+      "receiptUnitPrice": 12.4,
+      "diff": 1.5
+    }
+  ],
+  "unmatchedCount": 0,
+  "capabilityFlags": {
+    "dbSeedRead": true,
+    "sourceCodeExactMatchingEnabled": true,
+    "activeAliasMatchingEnabled": true,
+    "fuzzyMatchingEnabled": true,
+    "runtimeCandidateMatchingEnabled": true,
+    "ocrProviderConfigured": true,
+    "ocrProviderExecutionAllowed": false,
+    "storePricesAvailable": true,
+    "livePriceComparisonReady": true
+  },
+  "intake": {
+    "mode": "manual_request_lines",
+    "ocrAttempted": false,
+    "evidenceStatus": "demo_only_not_ocr_or_live_proof",
+    "detectedReceiptTotal": null,
+    "blockers": [
+      "ocr_provider_not_configured_or_not_benchmarked",
+      "manual_seed_demo_not_receipt_evidence",
+      "ocr_provider_blocked_until_benchmark",
+      "live_price_comparison_first_subset_only_no_live_proof"
+    ]
+  }
+}
