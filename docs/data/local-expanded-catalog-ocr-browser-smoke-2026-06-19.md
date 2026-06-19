@@ -24,6 +24,10 @@ Machine-readable evidence:
 - Matched cheaper products: `3`
 - Unmatched or filtered rows: `4`
 - Detected receipt total: `327.00`
+- Comparison scope: `approved_evidence_store_set`
+- Evidence chains: `2`
+- Evidence stores: `4`
+- Broader proof stores included: `true`
 - Runtime candidate matching: disabled
 - Fuzzy matching: disabled
 
@@ -46,6 +50,9 @@ only the originally locked selected Rami Levy store. That is valid for proving
 the current local DB/browser wiring and cheaper-only safeguards, but it is not
 strict two-selected-store-only proof.
 
+The API now exposes this explicitly under
+`capabilityFlags.comparisonScope.mode=approved_evidence_store_set`.
+
 ## Blockers Kept
 
 - Broad arbitrary Hebrew receipt support remains blocked.
@@ -55,10 +62,9 @@ strict two-selected-store-only proof.
 
 ## Next Gate
 
-Decide and implement the runtime store-scope policy:
-
-- either keep the MVP proof scoped to the locked selected stores and filter
-  runtime cheapest rows accordingly, or
-- explicitly promote broader proof stores into the MVP comparison scope with
-  source/readiness evidence and UI copy that says Meital compares against the
-  current evidence store set, not only the original two stores.
+The immediate store-scope cleanup is complete for API evidence: current runtime
+comparison scope is explicit as the approved evidence store set, with
+`releaseStatus=diagnostic_until_live_smoke`. The next gate is deciding whether
+Railway/live should deploy this same broader evidence-store scope now, or
+whether production should remain strict selected-store-only until broader
+proof-store source policy is accepted.

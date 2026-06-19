@@ -1,6 +1,6 @@
 {
   "artifact": "local_expanded_catalog_ocr_scan_detail",
-  "generatedAt": "2026-06-19T19:38:35.750Z",
+  "generatedAt": "2026-06-19T19:55:29.574Z",
   "baseUrl": "http://127.0.0.1:3000",
   "receiptInput": "receipts/receipt-sample-20260610-05-rami-levy-long-327.jpg",
   "httpStatus": 200,
@@ -140,7 +140,21 @@
     "ocrProviderConfigured": true,
     "ocrProviderExecutionAllowed": true,
     "storePricesAvailable": true,
-    "livePriceComparisonReady": true
+    "livePriceComparisonReady": true,
+    "comparisonScope": {
+      "mode": "approved_evidence_store_set",
+      "chainCount": 2,
+      "storeCount": 4,
+      "includesBroaderProofStores": true,
+      "releaseStatus": "diagnostic_until_live_smoke"
+    }
+  },
+  "comparisonScope": {
+    "mode": "approved_evidence_store_set",
+    "chainCount": 2,
+    "storeCount": 4,
+    "includesBroaderProofStores": true,
+    "releaseStatus": "diagnostic_until_live_smoke"
   },
   "assertions": {
     "products": 3,

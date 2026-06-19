@@ -45,7 +45,14 @@
       "ocrProviderConfigured": true,
       "ocrProviderExecutionAllowed": true,
       "storePricesAvailable": true,
-      "livePriceComparisonReady": true
+      "livePriceComparisonReady": true,
+      "comparisonScope": {
+        "mode": "approved_evidence_store_set",
+        "chainCount": 2,
+        "storeCount": 4,
+        "includesBroaderProofStores": true,
+        "releaseStatus": "diagnostic_until_live_smoke"
+      }
     }
   },
   "chatStep": {

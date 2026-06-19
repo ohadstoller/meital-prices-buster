@@ -19,6 +19,7 @@ const baseRow: RuntimeCatalogRow = {
   chainName: "shufersal",
   chainHebrewName: "שופרסל",
   storeName: "שופרסל אקספרס רמת גן",
+  storeRef: "store_shufersal_selected_179",
   storeCity: "רמת גן",
   snapshotDate: "2026-06-10",
   price: null,
@@ -783,6 +784,50 @@ describe("buildRuntimeScanResponse", () => {
       "live_price_comparison_first_subset_only_no_live_proof",
     );
     expect(report.blockerCodes).not.toContain("price_comparison_evaluator_gate_blocked");
+  });
+
+  it("reports the approved evidence store-set comparison scope", () => {
+    const report = buildRuntimeScanResponse({
+      receiptLines: [
+        {
+          id: "line_1",
+          rawName: "חלב",
+          itemCode: "7290004131074",
+          lineTotal: 7.5,
+        },
+      ],
+      catalogRows: [
+        { ...baseRow, price: 6.2, storeName: "שופרסל" },
+        {
+          ...baseRow,
+          sourceProductId: "sp_2",
+          chainName: "rami_levy",
+          chainHebrewName: "רמי לוי",
+          chainCode: "7290058140886",
+          price: 5.9,
+          storeName: "Rami Levy broader proof store 005",
+          storeRef: "store_rami_levy_broader_005",
+        },
+      ],
+      enableLivePriceComparison: true,
+      receiptStore: { name: "demo", chain: "manual", city: "Ramat Gan" },
+      snapshotDate: "2026-06-10",
+    });
+
+    expect(report.capabilityFlags).toMatchObject({
+      fuzzyMatchingEnabled: false,
+      runtimeCandidateMatchingEnabled: false,
+      comparisonScope: {
+        mode: "approved_evidence_store_set",
+        chainCount: 2,
+        storeCount: 2,
+        includesBroaderProofStores: true,
+        releaseStatus: "diagnostic_until_live_smoke",
+      },
+    });
+    expect(report.scanResponse.capabilityFlags?.comparisonScope).toEqual(
+      report.capabilityFlags.comparisonScope,
+    );
   });
 
   it("does not return live comparison evidence when the selected store price is not cheaper", () => {

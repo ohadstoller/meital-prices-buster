@@ -121,6 +121,14 @@ export interface Store {
   city: string;
 }
 
+export interface ComparisonScope {
+  mode: "approved_evidence_store_set";
+  chainCount: number;
+  storeCount: number;
+  includesBroaderProofStores: boolean;
+  releaseStatus: "diagnostic_until_live_smoke";
+}
+
 export interface ScanResponse {
   sessionId: string;
   /** ISO date (YYYY-MM-DD) — when the price dataset was last refreshed. */
@@ -170,6 +178,7 @@ export interface ScanResponse {
     ocrProviderExecutionAllowed: boolean;
     storePricesAvailable: boolean;
     livePriceComparisonReady: boolean;
+    comparisonScope?: ComparisonScope;
   };
 }
 

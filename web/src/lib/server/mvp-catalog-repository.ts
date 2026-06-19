@@ -34,6 +34,7 @@ export async function loadManualSeedDemoCatalog(): Promise<RuntimeCatalogRow[]> 
     chain_name: string;
     chain_hebrew_name: string | null;
     store_name: string | null;
+    store_ref: string | null;
     store_city: string | null;
     snapshot_date: string | null;
     price: string | null;
@@ -60,6 +61,7 @@ export async function loadManualSeedDemoCatalog(): Promise<RuntimeCatalogRow[]> 
         chains.name AS chain_name,
         chains.hebrew_name AS chain_hebrew_name,
         stores.name AS store_name,
+        COALESCE(stores.raw->>'store_ref', sp.raw->>'store_ref') AS store_ref,
         stores.city AS store_city,
         latest_price.snapshot_date::text AS snapshot_date,
         latest_price.price::text AS price,
@@ -116,6 +118,7 @@ export async function loadManualSeedDemoCatalog(): Promise<RuntimeCatalogRow[]> 
     chainName: row.chain_name,
     chainHebrewName: row.chain_hebrew_name,
     storeName: row.store_name,
+    storeRef: row.store_ref,
     storeCity: row.store_city,
     snapshotDate: row.snapshot_date,
     price: parseNullableNumber(row.price),
@@ -150,6 +153,7 @@ export async function loadActiveAliasCatalog(): Promise<RuntimeActiveAliasRow[]>
     chain_name: string;
     chain_hebrew_name: string | null;
     store_name: string | null;
+    store_ref: string | null;
     store_city: string | null;
     snapshot_date: string | null;
     price: string | null;
@@ -182,6 +186,7 @@ export async function loadActiveAliasCatalog(): Promise<RuntimeActiveAliasRow[]>
         chains.name AS chain_name,
         chains.hebrew_name AS chain_hebrew_name,
         stores.name AS store_name,
+        COALESCE(stores.raw->>'store_ref', sp.raw->>'store_ref') AS store_ref,
         stores.city AS store_city,
         latest_price.snapshot_date::text AS snapshot_date,
         latest_price.price::text AS price,
@@ -240,6 +245,7 @@ export async function loadActiveAliasCatalog(): Promise<RuntimeActiveAliasRow[]>
     chainName: row.chain_name,
     chainHebrewName: row.chain_hebrew_name,
     storeName: row.store_name,
+    storeRef: row.store_ref,
     storeCity: row.store_city,
     snapshotDate: row.snapshot_date,
     price: parseNullableNumber(row.price),

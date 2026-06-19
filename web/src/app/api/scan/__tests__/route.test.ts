@@ -43,6 +43,7 @@ const catalogRows: RuntimeCatalogRow[] = [
     chainName: "shufersal",
     chainHebrewName: "שופרסל",
     storeName: "אבן גבירול",
+    storeRef: "store_shufersal_selected_179",
     storeCity: "תל אביב",
     snapshotDate: "2026-06-16",
     price: 6.2,
@@ -226,6 +227,13 @@ describe("POST /api/scan OCR intake", () => {
       ocrProviderExecutionAllowed: true,
       livePriceComparisonReady: true,
       storePricesAvailable: true,
+      comparisonScope: {
+        mode: "approved_evidence_store_set",
+        chainCount: 1,
+        storeCount: 1,
+        includesBroaderProofStores: false,
+        releaseStatus: "diagnostic_until_live_smoke",
+      },
     });
   });
 

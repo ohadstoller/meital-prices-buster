@@ -4,7 +4,12 @@ import {
   selectRuntimeCatalogCandidate,
   type RuntimeCandidateCatalogRow,
 } from "@/lib/product-identity/runtime-candidate-scorer";
-import type { MatchedProduct, ScanResponse, Store } from "@/types/api";
+import type {
+  ComparisonScope,
+  MatchedProduct,
+  ScanResponse,
+  Store,
+} from "@/types/api";
 
 export interface ReceiptLineInput {
   id: string;
@@ -31,6 +36,7 @@ export interface RuntimeCatalogRow {
   chainName: string;
   chainHebrewName: string | null;
   storeName: string | null;
+  storeRef?: string | null;
   storeCity: string | null;
   snapshotDate: string | null;
   price: number | null;
@@ -82,6 +88,7 @@ export interface RuntimeCapabilityFlags {
   ocrProviderExecutionAllowed: boolean;
   storePricesAvailable: boolean;
   livePriceComparisonReady: boolean;
+  comparisonScope: ComparisonScope;
 }
 
 export interface RuntimeUnmatchedLine {
@@ -127,6 +134,13 @@ const ZERO_FLAGS: RuntimeCapabilityFlags = {
   ocrProviderExecutionAllowed: false,
   storePricesAvailable: false,
   livePriceComparisonReady: false,
+  comparisonScope: {
+    mode: "approved_evidence_store_set",
+    chainCount: 0,
+    storeCount: 0,
+    includesBroaderProofStores: false,
+    releaseStatus: "diagnostic_until_live_smoke",
+  },
 };
 const RUNTIME_SOURCE_CODE = /^[0-9]{7,14}$/;
 
@@ -146,6 +160,10 @@ export function buildRuntimeScanResponse(
   const storePricesAvailable = [...input.catalogRows, ...activeAliasRows].some(
     (row) => row.price !== null,
   );
+  const comparisonScope = buildComparisonScope([
+    ...input.catalogRows,
+    ...activeAliasRows,
+  ]);
   const priceComparisonRequested = input.enableLivePriceComparison === true;
   const canUseLivePriceComparison =
     priceComparisonRequested &&
@@ -264,6 +282,7 @@ export function buildRuntimeScanResponse(
         ocrProviderExecutionAllowed: false,
         storePricesAvailable,
         livePriceComparisonReady,
+        comparisonScope,
       },
     },
     unmatchedLines,
@@ -276,6 +295,7 @@ export function buildRuntimeScanResponse(
       runtimeCandidateMatchingEnabled,
       storePricesAvailable,
       livePriceComparisonReady,
+      comparisonScope,
     },
     blockerCodes: [
       ...(activeAliasMatchingEnabled
@@ -298,6 +318,41 @@ export function buildRuntimeScanResponse(
         : ["source_code_exact_matching_unavailable"]),
       ...(storePricesAvailable ? [] : ["store_prices_missing_price_comparison_blocked"]),
     ],
+  };
+}
+
+function buildComparisonScope(rows: RuntimeCatalogRow[]): ComparisonScope {
+  const pricedRows = rows.filter((row) => row.price !== null);
+  const chainKeys = new Set<string>();
+  const storeKeys = new Set<string>();
+  let includesBroaderProofStores = false;
+
+  for (const row of pricedRows) {
+    const chainKey = row.chainCode ?? row.chainName;
+    if (chainKey) chainKeys.add(chainKey);
+
+    const storeKey = [
+      chainKey,
+      row.storeRef,
+      row.storeName,
+      row.storeCity,
+    ]
+      .filter(Boolean)
+      .join(":");
+    if (storeKey) storeKeys.add(storeKey);
+
+    const scopeText = `${row.storeRef ?? ""} ${row.storeName ?? ""}`.toLowerCase();
+    if (scopeText.includes("broader")) {
+      includesBroaderProofStores = true;
+    }
+  }
+
+  return {
+    mode: "approved_evidence_store_set",
+    chainCount: chainKeys.size,
+    storeCount: storeKeys.size,
+    includesBroaderProofStores,
+    releaseStatus: "diagnostic_until_live_smoke",
   };
 }
 
