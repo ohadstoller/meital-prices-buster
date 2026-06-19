@@ -694,10 +694,13 @@ describe("MVP canonical seed fixture artifact", () => {
     expect(statusDoc).toContain(
       "returns the corrected `1` cheaper finding / `7` unmatched or filtered rows",
     );
-    expect(statusDoc).toContain("it still returns the stale `2` products / `6` unmatched result");
     expect(statusDoc).toContain(
-      "live browser proof is not accepted until Railway deploys the latest unit-price-corrected branch/main state",
+      "public Railway live proof in [`data/main-deploy-live-proof-2026-06-19.md`]",
     );
+    expect(statusDoc).toContain(
+      "the pushed `main` Railway browser smoke now returns the same corrected behavior",
+    );
+    expect(statusDoc).toContain("Authenticated Railway metadata readback remains a separate infra cleanup task");
     expect(statusDoc).toContain("fuzzy matching remains disabled");
     expect(statusDoc).toContain("live proof remains controlled/test-only");
     expect(blockedNameCleanupActivationReport.status).toBe("blocked_conflicting_active_aliases");
