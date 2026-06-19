@@ -67,6 +67,13 @@ interface SmokeReport {
       unmatched_no_seed_source_match_rows: number;
       matching_or_proof_ready: false;
     };
+    parsed_row_shape: {
+      total_rows: number;
+      rows_with_code: number;
+      rows_without_code: number;
+      matched_rows_without_code: number;
+      unmatched_rows_without_code: number;
+    };
   };
   scans: Array<{
     ordinal: number;
@@ -84,6 +91,23 @@ interface SmokeReport {
       other_numeric_codes: number;
       non_numeric_codes: number;
     };
+    parsedRowShape: {
+      total_rows: number;
+      rows_with_code: number;
+      rows_without_code: number;
+      matched_rows_without_code: number;
+      unmatched_rows_without_code: number;
+    };
+    parsedRows?: Array<{
+      row_id: string;
+      code: string | null;
+      code_shape: string | null;
+      name: string | null;
+      name_source: string | null;
+      line_total: number | null;
+      matched_seed_source: boolean;
+      unmatched_reason: string | null;
+    }>;
   }>;
   evidence_boundaries: Record<string, false>;
   failure_summary: {
@@ -267,6 +291,109 @@ describe("live OCR corpus smoke harness", () => {
       }
       expect(api.scanRequestBodies[0]).toContain('filename="receipt-001.jpg"');
       expect(api.scanRequestBodies[1]).toContain('filename="receipt-002.jpeg"');
+    } finally {
+      await api.close();
+    }
+  });
+
+  it("keeps sanitized no-code rows in parsed-row diagnostics when requested", async () => {
+    const receiptCorpus = createReceiptCorpus([["name-only-row.jpg", "image"]]);
+    const api = await startFakeApi({
+      scanResponseForOrdinal: () => ({
+        sessionId: "scan_name_only",
+        products: [
+          {
+            id: "name_only_match",
+            barcode: null,
+            name: "עוגיות שוקולד ציפס",
+            pricePaid: 37.2,
+          },
+        ],
+        unmatchedProducts: [
+          {
+            id: "name_only_unmatched",
+            barcode: null,
+            name: "נייר טואלט",
+            pricePaid: 29.9,
+            reason: "no_runtime_candidate_match",
+          },
+        ],
+        intake: {
+          mode: "google_vision_ocr_code_name_price_lines",
+          ocrAttempted: true,
+          evidenceStatus: "ocr_benchmark_accepted_exact_code_and_name_price_lines",
+          detectedReceiptTotal: 67.1,
+        },
+        capabilityFlags: {
+          storePricesAvailable: true,
+          livePriceComparisonReady: true,
+        },
+      }),
+    });
+
+    try {
+      const { stdout } = await execFileAsync(
+        "node",
+        [
+          scriptPath,
+          "--base-url",
+          api.baseUrl,
+          "--receipts-dir",
+          receiptCorpus.receiptsDir,
+          "--expect-ocr",
+          "--include-parsed-rows",
+        ],
+        {
+          cwd: repoRoot,
+          encoding: "utf8",
+          timeout: 10_000,
+        },
+      );
+      const report = JSON.parse(stdout) as SmokeReport;
+
+      expect(report.parsed_rows_included).toBe(true);
+      expect(report.aggregate.parsed_code_shape).toMatchObject({
+        total_codes: 0,
+        unique_codes: 0,
+      });
+      expect(report.aggregate.parsed_row_shape).toEqual({
+        total_rows: 2,
+        rows_with_code: 0,
+        rows_without_code: 2,
+        matched_rows_without_code: 1,
+        unmatched_rows_without_code: 1,
+      });
+      expect(report.scans[0].parsedRowShape).toEqual({
+        total_rows: 2,
+        rows_with_code: 0,
+        rows_without_code: 2,
+        matched_rows_without_code: 1,
+        unmatched_rows_without_code: 1,
+      });
+      expect(report.scans[0].parsedRows).toEqual([
+        {
+          row_id: "parsed_row_01",
+          code: null,
+          code_shape: null,
+          name: "עוגיות שוקולד ציפס",
+          name_source: null,
+          line_total: 37.2,
+          matched_seed_source: true,
+          unmatched_reason: null,
+        },
+        {
+          row_id: "parsed_row_02",
+          code: null,
+          code_shape: null,
+          name: "נייר טואלט",
+          name_source: null,
+          line_total: 29.9,
+          matched_seed_source: false,
+          unmatched_reason: "no_runtime_candidate_match",
+        },
+      ]);
+      expect(stdout).not.toContain(receiptCorpus.receiptsDir);
+      expect(stdout).not.toContain("name-only-row");
     } finally {
       await api.close();
     }

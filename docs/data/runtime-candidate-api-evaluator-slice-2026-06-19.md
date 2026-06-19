@@ -58,6 +58,8 @@ Expanded source-name guardrail evidence:
 - [`local-runtime-name-candidate-manual-api-smoke-2026-06-19.json`](./local-runtime-name-candidate-manual-api-smoke-2026-06-19.json)
 - [`local-ocr-name-only-runtime-feed-browser-smoke-2026-06-19.json`](./local-ocr-name-only-runtime-feed-browser-smoke-2026-06-19.json)
 - [`local-ocr-name-only-runtime-feed-scan-detail-2026-06-19.json`](./local-ocr-name-only-runtime-feed-scan-detail-2026-06-19.json)
+- [`ocr-name-only-corpus-filter-2026-06-19.md`](./ocr-name-only-corpus-filter-2026-06-19.md)
+- [`ocr-name-only-runtime-feed-corpus-coverage-after-filter-2026-06-19.json`](./ocr-name-only-runtime-feed-corpus-coverage-after-filter-2026-06-19.json)
 
 The baseline smoke proved the stale-price guard: a local server could reach
 Postgres and Google Vision OCR, but runtime candidate matching was disabled and
@@ -127,6 +129,19 @@ reports:
 So the gate is wired, but this photo still does not exercise a runtime-only
 name-candidate match. The next coverage work is finding receipt/OCR fixtures or
 parser cases that emit no-code/low-code product rows with enough price evidence.
+
+The follow-up corpus diagnostic now preserves sanitized no-code rows and applies
+stricter name-only filters. Across 23 ignored local receipt images it reports:
+
+- accepted parsed rows: `42`
+- rows with code: `39`
+- rows without code: `3`
+- matched rows without code: `0`
+- unmatched rows without code: `3`
+
+The remaining no-code rows are product-looking `שניצל דק טרי פרימיום קג` rows,
+but they still return `missing_code`, not `runtime_candidate`. This keeps the
+runtime-name photo gate blocked while giving a narrower source-coverage target.
 
 ## Verification
 

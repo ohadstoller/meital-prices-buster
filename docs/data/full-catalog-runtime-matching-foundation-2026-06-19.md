@@ -34,6 +34,8 @@ explicit server flags:
 - Controlled no-code runtime-name API proof: [`local-runtime-name-candidate-manual-api-smoke-2026-06-19.json`](./local-runtime-name-candidate-manual-api-smoke-2026-06-19.json)
 - Opt-in OCR name-only feed browser smoke: [`local-ocr-name-only-runtime-feed-browser-smoke-2026-06-19.json`](./local-ocr-name-only-runtime-feed-browser-smoke-2026-06-19.json)
 - Opt-in OCR name-only feed scan detail: [`local-ocr-name-only-runtime-feed-scan-detail-2026-06-19.json`](./local-ocr-name-only-runtime-feed-scan-detail-2026-06-19.json)
+- OCR name-only corpus filter: [`ocr-name-only-corpus-filter-2026-06-19.md`](./ocr-name-only-corpus-filter-2026-06-19.md)
+- OCR name-only corpus coverage JSON: [`ocr-name-only-runtime-feed-corpus-coverage-after-filter-2026-06-19.json`](./ocr-name-only-runtime-feed-corpus-coverage-after-filter-2026-06-19.json)
 - Pivot PRD: [`../../.omx/plans/prd-full-catalog-runtime-matching-mvp-pivot-20260619T113305Z.md`](../../.omx/plans/prd-full-catalog-runtime-matching-mvp-pivot-20260619T113305Z.md)
 - Pivot test spec: [`../../.omx/plans/test-spec-full-catalog-runtime-matching-mvp-pivot-20260619T113305Z.md`](../../.omx/plans/test-spec-full-catalog-runtime-matching-mvp-pivot-20260619T113305Z.md)
 
@@ -69,7 +71,7 @@ The scorer always keeps `mayPersistAlias=false` and `mayWriteDb=false`.
 
 - `runtime_candidate_matching_disabled_by_default`
 - `runtime_candidate_guardrail_env_flag_required`
-- `runtime_name_candidate_not_yet_exercised_by_current_ocr_photo_fixture`
+- `runtime_name_candidate_not_yet_exercised_by_current_ocr_corpus`
 - `railway_runtime_candidate_flags_not_enabled_or_smoked`
 - `runtime_candidate_matches_not_persisted_as_aliases`
 - `broad_arbitrary_receipt_support_not_claimed`
@@ -84,7 +86,10 @@ source-backed, evaluator-guarded `runtime_candidate` match, but OCR photo intake
 now emits opt-in name-only/low-code rows only behind
 `OCR_NAME_ONLY_RUNTIME_FEED_ENABLED=true` plus the runtime candidate flags. The
 current photo fixture still returns 3 official global-barcode matches / 4
-unmatched rows, so the next slice should focus on OCR fixture/corpus coverage or
-parser cases that actually produce safe no-code/low-code product rows. Keep
-exact source-code matching first and active exact aliases second. Runtime
-candidate matches should remain non-persistent and fail closed on ambiguity.
+unmatched rows. The broader ignored local receipt corpus now reports 42 accepted
+parsed rows after stricter name-only filtering: 39 code rows, 3 no-code rows,
+and 0 no-code runtime matches. The next slice should either source-cover those
+three remaining no-code product-looking rows or add labeled OCR fixtures that
+can prove a runtime-name match from photo upload. Keep exact source-code matching
+first and active exact aliases second. Runtime candidate matches should remain
+non-persistent and fail closed on ambiguity.

@@ -200,6 +200,7 @@ async function scanReceiptImage(baseUrl, imagePath, ordinal) {
       }),
     ),
   ].filter(Boolean);
+  const parsedRowShape = summarizeParsedRowShape(parsedRows);
 
   return {
     receipt_id: `ignored_local_receipt_${String(ordinal).padStart(3, "0")}`,
@@ -221,6 +222,7 @@ async function scanReceiptImage(baseUrl, imagePath, ordinal) {
     unmatched: unmatchedProducts.length,
     parsedCodes,
     parsedRows,
+    parsedRowShape,
     parsedCodeShape: summarizeCodeShape(parsedCodes),
     unmatchedReasonCounts: countBy(
       unmatchedProducts,
@@ -233,24 +235,26 @@ async function scanReceiptImage(baseUrl, imagePath, ordinal) {
 
 function sanitizeParsedRow(row) {
   const code = typeof row.barcode === "string" && row.barcode.length > 0 ? row.barcode : null;
-  if (!code) return null;
+  const name =
+    typeof row.name === "string" && row.name.length > 0
+      ? collapseWhitespace(row.name)
+      : null;
+  const lineTotal =
+    typeof row.pricePaid === "number" && Number.isFinite(row.pricePaid)
+      ? Math.round(row.pricePaid * 100) / 100
+      : null;
+  if (!code && !name && lineTotal === null) return null;
 
   return {
     row_id: `parsed_row_${String(row.rowIndex + 1).padStart(2, "0")}`,
     code,
-    code_shape: codeShape(code),
-    name:
-      typeof row.name === "string" && row.name.length > 0
-        ? collapseWhitespace(row.name)
-        : null,
+    code_shape: code ? codeShape(code) : null,
+    name,
     name_source:
       typeof row.nameSource === "string" && row.nameSource.length > 0
         ? row.nameSource
         : null,
-    line_total:
-      typeof row.pricePaid === "number" && Number.isFinite(row.pricePaid)
-        ? Math.round(row.pricePaid * 100) / 100
-        : null,
+    line_total: lineTotal,
     matched_seed_source: row.matched,
     unmatched_reason: row.matched ? null : row.reason,
   };
@@ -285,6 +289,7 @@ function buildReport({
   );
   const parsedCodes = scans.flatMap((scan) => scan.parsedCodes);
   const parsedCodeShape = summarizeAggregateCodeShape(scans);
+  const parsedRowShape = summarizeAggregateParsedRowShape(scans);
   const sourceOverlap = summarizeSourceOverlap(parsedCodes, sourceCatalog.sourceCodeSet);
 
   return {
@@ -325,6 +330,7 @@ function buildReport({
       scans_with_store_prices_available: countWhere(scans, (scan) => scan.storePricesAvailable),
       unmatched_reason_counts: unmatchedReasonCounts,
       parsed_code_shape: parsedCodeShape,
+      parsed_row_shape: parsedRowShape,
       parsed_source_overlap: {
         ...sourceOverlap,
         unmatched_no_seed_source_match_rows: unmatchedReasonCounts.no_seed_source_match ?? 0,
@@ -409,6 +415,41 @@ function summarizeAggregateCodeShape(scans) {
     ...summarizeCodeShape(parsedCodes),
     sum_unique_codes_per_scan: sum(scans, (scan) => scan.parsedCodeShape.unique_codes),
   };
+}
+
+function summarizeParsedRowShape(parsedRows) {
+  return {
+    total_rows: parsedRows.length,
+    rows_with_code: parsedRows.filter((row) => typeof row.code === "string").length,
+    rows_without_code: parsedRows.filter((row) => row.code === null).length,
+    matched_rows_without_code: parsedRows.filter(
+      (row) => row.code === null && row.matched_seed_source === true,
+    ).length,
+    unmatched_rows_without_code: parsedRows.filter(
+      (row) => row.code === null && row.matched_seed_source !== true,
+    ).length,
+  };
+}
+
+function summarizeAggregateParsedRowShape(scans) {
+  return scans.reduce(
+    (summary, scan) => ({
+      total_rows: summary.total_rows + scan.parsedRowShape.total_rows,
+      rows_with_code: summary.rows_with_code + scan.parsedRowShape.rows_with_code,
+      rows_without_code: summary.rows_without_code + scan.parsedRowShape.rows_without_code,
+      matched_rows_without_code:
+        summary.matched_rows_without_code + scan.parsedRowShape.matched_rows_without_code,
+      unmatched_rows_without_code:
+        summary.unmatched_rows_without_code + scan.parsedRowShape.unmatched_rows_without_code,
+    }),
+    {
+      total_rows: 0,
+      rows_with_code: 0,
+      rows_without_code: 0,
+      matched_rows_without_code: 0,
+      unmatched_rows_without_code: 0,
+    },
+  );
 }
 
 function summarizeSourceOverlap(parsedCodes, sourceCodeSet) {

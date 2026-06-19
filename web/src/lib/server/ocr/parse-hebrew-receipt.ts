@@ -7,6 +7,10 @@ const NON_PRODUCT_SERVICE_LINE_HINTS = /(?:דמי\s*משלוח|משלוח\s*[-�
 const RECEIPT_TOTAL_HINT = /(?:לתשלום|ל\s*ת\s*ש\s*ל\s*ו\s*ם)/u;
 const COLUMN_OR_HEADER_HINTS = /(?:שם\s*פריט|פריט|מחיר|סכום|כמות|קוד|ברקוד)/u;
 const ADJACENT_NON_PRODUCT_NAME_HINTS = /(?:מועדון|לקוחות|מצטרפים|קופון|תודה|סניף)/u;
+const NAME_ONLY_NON_PRODUCT_HINTS =
+  /(?:ישראכרט|ישרכארט|שלום|ליחידה|ליחידת|לק["'״׳]?ג|ק["'״׳]?ג\s*[×xX]|[×xX]\s*ק["'״׳]?ג)/u;
+const NAME_ONLY_HEBREW_TOKEN_PATTERN = /[\u0590-\u05ff]{2,}/gu;
+const MIN_NAME_ONLY_LINE_TOTAL = 3;
 const TOTAL_NEARBY_ROWS = 6;
 const ITEM_CODE_PATTERN = /\b\d{7,14}\b/gu;
 const PRICE_PATTERN = /(?<!\d)(\d{1,4}[.,]\d{2})(?!\d)/gu;
@@ -152,9 +156,11 @@ function parseNameOnlyPriceRow(row: string, index: number): ReceiptLineInput | n
     (candidate) => !candidate.isUnitPriceMultiplier,
   );
   if (!lineTotalCandidate) return null;
+  if (lineTotalCandidate.value < MIN_NAME_ONLY_LINE_TOTAL) return null;
 
   const rawName = cleanStandaloneNameCandidate(row);
   if (!rawName) return null;
+  if (!hasSafeNameOnlyProductSignal(rawName)) return null;
 
   const line: ReceiptLineInput = {
     id: `ocr_line_${index + 1}`,
@@ -168,6 +174,15 @@ function parseNameOnlyPriceRow(row: string, index: number): ReceiptLineInput | n
   };
   const multiplier = chooseMultiplier(priceCandidates);
   return multiplier ? attachMultiplierToLine(line, multiplier) : line;
+}
+
+function hasSafeNameOnlyProductSignal(rawName: string) {
+  if (NAME_ONLY_NON_PRODUCT_HINTS.test(rawName)) return false;
+
+  const hebrewTokens = rawName.match(NAME_ONLY_HEBREW_TOKEN_PATTERN) ?? [];
+  const productTokens = hebrewTokens.filter((token) => token !== "ימ" && token !== "קג");
+
+  return productTokens.length >= 2;
 }
 
 interface PriceCandidate {
