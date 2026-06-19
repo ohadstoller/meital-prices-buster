@@ -30,6 +30,7 @@
     "db:report:selected-store-catalog-search-import-plan": "node scripts/db/report-selected-store-catalog-search-import-plan.mjs",
     "db:import:selected-store-catalog-search": "node scripts/db/import-selected-store-catalog-search.mjs",
     "db:verify:selected-store-catalog-search": "node scripts/db/import-selected-store-catalog-search.mjs --verify-only",
+    "db:report:expanded-catalog-readiness": "node scripts/db/report-expanded-catalog-readiness.mjs",
     "db:expand:selected-store-catalog": "node scripts/db/import-selected-store-catalog-expansion.mjs",
     "db:refresh:runtime-matched-store-prices": "node scripts/db/refresh-runtime-matched-store-prices.mjs",
     "db:refresh:selected-store-prices": "node scripts/db/refresh-selected-store-prices.mjs",

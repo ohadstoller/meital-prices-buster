@@ -1,0 +1,113 @@
+{
+  "artifactKind": "expanded_catalog_readiness_report",
+  "artifactVersion": "1.0",
+  "mode": "read-only",
+  "status": "blocked_valid_expanded_catalog_readiness",
+  "generatedAt": "2026-06-19T19:23:05.422Z",
+  "inputRefs": {
+    "databaseSnapshotLoadedFrom": "database",
+    "dbSnapshotRef": null,
+    "importReportRef": "docs/data/selected-store-catalog-search-import-local-verify-2026-06-19.json",
+    "importReportStatus": "verification_completed",
+    "importReportMode": "verify-only",
+    "sourceSnapshotDate": "2026-06-19"
+  },
+  "strictVerification": {
+    "checkedImportSnapshotDate": "2026-06-19",
+    "checkedImportSnapshotId": "11",
+    "error": null,
+    "passed": true
+  },
+  "selectedStores": [
+    {
+      "chainCode": "7290027600007",
+      "chainKey": "shufersal",
+      "externalStoreId": "179",
+      "storeRef": "store_shufersal_express_ramat_gan_haraa_152"
+    },
+    {
+      "chainCode": "7290058140886",
+      "chainKey": "rami_levy",
+      "externalStoreId": "055",
+      "storeRef": "store_rami_levy_ramat_hahayal_dvora_127"
+    }
+  ],
+  "counts": {
+    "importReport": {
+      "acceptedNewCandidates": 10312,
+      "acceptedNewSourceRows": 11320,
+      "blockedCandidates": 1045,
+      "selectedStores": 2
+    },
+    "expectedDatabase": {
+      "activeAliasesForImportedBarcodes": 0,
+      "contentBoundAliasRows": 10303,
+      "contentBoundSourceProducts": 11304,
+      "contentBoundStorePrices": 11304,
+      "inactiveProductAliases": 10303,
+      "skippedConflictingCandidates": 9,
+      "sourceProducts": 11304,
+      "storePrices": 11304
+    },
+    "observedDatabase": {
+      "activeAliasesForImportedBarcodes": 0,
+      "contentBoundAliasRows": 10303,
+      "contentBoundSourceProducts": 11304,
+      "contentBoundStorePrices": 11304,
+      "importedCanonicalKeys": 10303,
+      "importSnapshots": 1,
+      "inactiveProductAliases": 10303,
+      "priceSnapshotDateRange": {
+        "max": "2026-06-19",
+        "min": "2026-06-19"
+      },
+      "selectedStoreRefs": 2,
+      "skippedConflictingCandidates": 9,
+      "sourceProducts": 11304,
+      "storePrices": 11304
+    }
+  },
+  "validation": {
+    "activeImportedBarcodeAliasesZero": true,
+    "inactiveAliasRowsMatchReport": true,
+    "sourceRowsMatchReport": true,
+    "storePriceRowsMatchReport": true,
+    "contentBoundAliasRowsMatchReport": true,
+    "contentBoundSourceRowsMatchReport": true,
+    "contentBoundStorePriceRowsMatchReport": true,
+    "selectedProofStoresPresent": true,
+    "importSnapshotPresent": true,
+    "priceSnapshotMatchesImportReport": true,
+    "strictImportVerificationPassed": true
+  },
+  "capabilityFlags": {
+    "evaluatorExecuted": true,
+    "expandedCatalogSearchRowsAvailable": true,
+    "mayUseForRuntimeExactCodeLookup": false,
+    "mayUseForLocalRuntimeExactCodeDiagnostic": true,
+    "mayRunLocalSmokeAsDiagnostic": true,
+    "mayActivateAliases": false,
+    "mayEnableFuzzyMatching": false,
+    "mayPromoteLiveProof": false,
+    "mayClaimArbitraryHebrewReceiptSupport": false,
+    "releaseGateCleared": false,
+    "runtimeUseScope": "local_diagnostic_only"
+  },
+  "blockers": [
+    "active_aliases_require_separate_manifest_evaluator_gate",
+    "runtime_fuzzy_matching_disabled",
+    "broad_arbitrary_receipt_support_not_claimed",
+    "release_gate_requires_local_ocr_api_browser_smoke",
+    "railway_live_smoke_not_proven_by_this_report",
+    "old_mvp_gold_set_evaluator_not_repurposed_for_broad_catalog_counts",
+    "skipped_conflicting_candidates_require_review:9",
+    "active_aliases_still_require_manifest_evaluator_gate",
+    "chain_private_source_code_alias_policy_pending"
+  ],
+  "invalidReasons": [],
+  "exitPolicy": {
+    "expectedCurrentState": "blocked_valid_expanded_catalog_readiness",
+    "exitCode": 0,
+    "failureReasons": []
+  }
+}

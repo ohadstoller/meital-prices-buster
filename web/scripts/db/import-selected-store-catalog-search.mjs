@@ -1424,5 +1424,8 @@ if (import.meta.url === `file://${process.argv[1]}`) {
 export const __testExports = {
   buildImportPlan,
   existingSourceConflict,
+  loadSnapshot,
+  loadStagingRows,
+  resolveDatabaseTargets,
   verifyImport,
 };

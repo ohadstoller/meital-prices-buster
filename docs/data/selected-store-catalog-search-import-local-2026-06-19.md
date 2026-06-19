@@ -127,7 +127,12 @@ evaluator/readiness gate is implemented.
 
 ## Next Gate
 
-Implement an expanded-catalog evaluator/readiness report that can distinguish:
+The expanded-catalog evaluator/readiness report is now implemented in
+[`expanded-catalog-readiness-2026-06-19.md`](./expanded-catalog-readiness-2026-06-19.md)
+and [`expanded-catalog-readiness-2026-06-19.json`](./expanded-catalog-readiness-2026-06-19.json).
+
+The next gate is local mocks-off OCR/API/browser E2E against the expanded local
+DB. That smoke should distinguish:
 
 - safe searchable exact-code source truth;
 - inactive import aliases;
@@ -137,5 +142,5 @@ Implement an expanded-catalog evaluator/readiness report that can distinguish:
 - blocked ambiguous global-code groups;
 - disabled fuzzy/runtime candidate gates.
 
-Only after that gate passes should local OCR/API/browser smoke and Railway live
-smoke be rerun as release evidence.
+Only after that local gate passes should Railway live smoke be rerun as release
+evidence.
