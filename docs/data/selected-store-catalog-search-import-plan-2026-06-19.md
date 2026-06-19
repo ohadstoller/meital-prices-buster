@@ -66,10 +66,10 @@ risky groups visible:
 Customer-facing product cards still require strictly cheaper official evidence
 after import. Searchable catalog coverage is not the same as a cheaper finding.
 
-## Next Gate
+## Controlled Import Follow-Up
 
-The next strict implementation slice is controlled import dry-run/write for the
-planner-approved rows:
+The next strict implementation slice was controlled import dry-run/write for
+the planner-approved rows:
 
 1. import grouped global-code candidates and single-source searchable rows from
    the selected-store snapshot;
@@ -78,3 +78,15 @@ planner-approved rows:
 4. rerun evaluator/readiness checks;
 5. run local OCR/API/browser smoke and verify equal/more-expensive matches stay
    filtered.
+
+Status: the controlled local import is implemented and documented in
+[`selected-store-catalog-search-import-local-2026-06-19.md`](./selected-store-catalog-search-import-local-2026-06-19.md).
+The local import verified `10,303` inactive barcode aliases, `11,304` source
+rows, and `11,304` store-price rows with content-bound DB checks and no active
+aliases or fuzzy matching.
+
+The evaluator/readiness part is still open: the existing MVP evaluator is
+proof-scope-specific and invalidates after the broader local catalog import.
+The next strict slice is an expanded-catalog evaluator/readiness report, before
+any local/browser/Railway smoke can be used as release evidence for the broader
+catalog.

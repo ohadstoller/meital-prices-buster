@@ -40,10 +40,11 @@ explicit server flags:
 - OCR code-miss source coverage probe: [`ocr-code-miss-source-coverage-probe-2026-06-19.md`](./ocr-code-miss-source-coverage-probe-2026-06-19.md)
 - Broader catalog search expansion policy: [`broader-catalog-search-expansion-policy-2026-06-19.md`](./broader-catalog-search-expansion-policy-2026-06-19.md)
 - Selected-store catalog search import plan: [`selected-store-catalog-search-import-plan-2026-06-19.md`](./selected-store-catalog-search-import-plan-2026-06-19.md)
+- Selected-store catalog search local import evidence: [`selected-store-catalog-search-import-local-2026-06-19.md`](./selected-store-catalog-search-import-local-2026-06-19.md)
 - Pivot PRD: [`../../.omx/plans/prd-full-catalog-runtime-matching-mvp-pivot-20260619T113305Z.md`](../../.omx/plans/prd-full-catalog-runtime-matching-mvp-pivot-20260619T113305Z.md)
 - Pivot test spec: [`../../.omx/plans/test-spec-full-catalog-runtime-matching-mvp-pivot-20260619T113305Z.md`](../../.omx/plans/test-spec-full-catalog-runtime-matching-mvp-pivot-20260619T113305Z.md)
 
-Current static readiness from the existing selected-store expansion evidence:
+Current static readiness from the earlier selected-store expansion evidence:
 
 - imported selected-store canonical products: `1581`
 - imported selected-store source products: `3162`
@@ -52,6 +53,19 @@ Current static readiness from the existing selected-store expansion evidence:
 - staged global-code rows: `12582`
 - offline OCR/catalog fuzzy report rows with review candidates: `2`
 - offline ambiguous pair count: `3508`
+
+Current local searchable-catalog import evidence:
+
+- local imported searchable catalog aliases: `10303` inactive;
+- local imported searchable source rows: `11304`;
+- local imported searchable store-price rows: `11304`;
+- content-bound local verify rows: `10303` aliases, `11304` source rows,
+  `11304` store-price rows;
+- active aliases written: `0`;
+- fuzzy/runtime-name promotions: `0`;
+- broad live-proof promotions: `0`;
+- current old proof-scope evaluator status:
+  `invalid_db_source_of_truth_evaluator`.
 
 ## Safety Boundary
 
@@ -82,28 +96,18 @@ The scorer always keeps `mayPersistAlias=false` and `mayWriteDb=false`.
 
 ## Next Slice
 
-The controlled local OCR/API/browser E2E now passes with runtime candidate flags
-enabled and current selected-store price freshness, but the available receipt
-fixture still matches through official global barcodes only. A controlled
-manual no-code API request now proves the runtime-name path can return a
-source-backed, evaluator-guarded `runtime_candidate` match, but OCR photo intake
-now emits opt-in name-only/low-code rows only behind
-`OCR_NAME_ONLY_RUNTIME_FEED_ENABLED=true` plus the runtime candidate flags. The
-current photo fixture still returns 3 official global-barcode matches / 4
-unmatched rows. The broader ignored local receipt corpus now reports 42 accepted
-parsed rows after stricter name-only filtering: 39 code rows, 3 no-code rows,
-and 0 no-code runtime matches. The follow-up source-coverage probe keeps those
-three no-code schnitzel rows blocked: staging has plausible fresh/by-weight
-schnitzel rows, but no barcode-compatible imported source truth or deterministic
-cross-chain identity evidence. The code-bearing miss probe found 26 unique
-`no_seed_source_match` codes, with only 2 selected-store staging hits and 0
-imported source-truth hits; both selected-store hits are one-store-only and not
-strictly cheaper than the receipt row, so they remain report-only. The next
-slice should use the selected-store catalog search import plan: the dry-run now
-classifies `12,959` staging rows into `11,632` searchable source rows, `1,008`
-grouped global-code candidates, `9,616` single-source searchable rows, `594`
-ambiguous global-code groups, and `139` unsupported rows. The next slice can
-import searchable source truth without active aliases or fuzzy matching, then
-keep customer-facing cards limited to strictly cheaper official evidence. Keep
-exact source-code matching first and active exact aliases second. Runtime
-candidate matches should remain non-persistent and fail closed on ambiguity.
+The selected-store catalog search import path now writes planner-approved rows
+into a disposable local Postgres database with content-bound verification:
+`10303` inactive aliases, `11304` source rows, and `11304` store-price rows.
+No active aliases, fuzzy matches, runtime-name promotions, or broad live-proof
+claims were enabled.
+
+The next slice is not a browser release smoke yet. The existing MVP
+source-of-truth evaluator still expects the older proof-scope catalog and
+exits `invalid_db_source_of_truth_evaluator` after the broader local import,
+including expected count drift and old 52-case exact-code mismatches. The next
+strict implementation should add expanded-catalog evaluator/readiness semantics
+that can validate searchable exact-code source truth, inactive import aliases,
+single-source searchable canonicals, customer-facing strictly-cheaper evidence,
+and blocked ambiguous groups. Only after that gate passes should local
+OCR/API/browser smoke and Railway live smoke be rerun as release evidence.

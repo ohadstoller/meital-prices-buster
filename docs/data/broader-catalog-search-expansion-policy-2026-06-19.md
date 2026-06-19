@@ -82,10 +82,22 @@ Future full selected-store catalog import should separate these concepts:
    inactive barcode aliases, and `store_prices` with no active aliases and no
    fuzzy runtime changes.
 
+   Status: implemented locally in
+   [`selected-store-catalog-search-import-local-2026-06-19.md`](./selected-store-catalog-search-import-local-2026-06-19.md).
+   The import wrote `10,303` inactive imported barcode aliases, `11,304`
+   source rows, and `11,304` store-price rows into a disposable local Postgres
+   database, with content-bound verification and zero active aliases. This has
+   not yet been promoted as release proof.
+
 3. **Evaluator/readiness rerun**
    Prove exact-code matching has no false positives, canonical grouping
    conflicts are blocked, and store-price canonical cache consistency remains
    valid.
+
+   Status: next strict gate. The existing MVP source-of-truth evaluator still
+   expects the older proof-scope counts and invalidates after the broader local
+   import. The next task must add expanded-catalog evaluator/readiness
+   semantics before local/live release smoke can claim broader catalog proof.
 
 4. **Runtime exact-code/browser E2E rerun**
    Run the local OCR/browser smoke with mocks off. More rows may resolve, but
@@ -120,3 +132,22 @@ The first local dry-run classified `12,959` selected-store staging rows:
 - `139` unsupported rows.
 
 All write/promotion flags remain false.
+
+## Current Local Import Evidence
+
+The controlled local import from the planner-approved rows verified:
+
+- `10,303` inactive imported barcode aliases;
+- `11,304` source rows;
+- `11,304` store-price rows;
+- `10,303` content-bound alias rows;
+- `11,304` content-bound source rows;
+- `11,304` content-bound store-price rows;
+- `0` active aliases;
+- `0` fuzzy/runtime-name promotions;
+- `0` broad live-proof promotions.
+
+The old proof-scope evaluator currently exits invalid against the expanded
+local catalog because it still expects 11 canonical products and 22 source
+rows. That is the next strict implementation gate, not a rollback signal for
+the import.
