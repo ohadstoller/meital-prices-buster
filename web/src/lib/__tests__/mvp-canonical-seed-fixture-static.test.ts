@@ -751,7 +751,10 @@ describe("MVP canonical seed fixture artifact", () => {
       "the later Cocoa Pebbles and Pesek Zman activations add 4 approved source-backed active receipt-name alias rows across 2 alias groups",
     );
     expect(statusDoc).toContain(
-      "returns the corrected `1` cheaper finding / `7` unmatched or filtered rows",
+      "returns `4` matched cheaper findings / `4` unmatched or filtered rows",
+    );
+    expect(statusDoc).toContain(
+      "remains the latest deployed public proof at `1` cheaper finding / `7` unmatched or filtered rows",
     );
     expect(statusDoc).toContain(
       "public Railway live proof in [`data/main-deploy-live-proof-2026-06-19.md`]",

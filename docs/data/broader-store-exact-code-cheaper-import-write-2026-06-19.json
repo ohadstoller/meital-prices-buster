@@ -1,0 +1,181 @@
+{
+  "artifactKind": "broader_store_exact_code_cheaper_import_report",
+  "artifactVersion": "1.0",
+  "mode": "write",
+  "status": "write_completed",
+  "capabilityFlags": {
+    "activeAliasesWritten": false,
+    "aliasActivationAllowed": false,
+    "canonicalProductsWritten": true,
+    "fuzzyMatchingAllowed": false,
+    "liveProofPromoted": false,
+    "sourceProductsWritten": true,
+    "stagingRowsWritten": false,
+    "storePricesWritten": true
+  },
+  "counts": {
+    "accepted_candidates": 2,
+    "accepted_source_rows": 2,
+    "accepted_store_prices": 2,
+    "broader_proof_stores": 2,
+    "rejected_candidates": 6
+  },
+  "databaseCounts": {
+    "active_aliases_for_imported_barcodes": 0,
+    "broader_proof_stores": 2,
+    "canonical_products": 2,
+    "content_bound_alias_rows": 2,
+    "content_bound_source_products": 2,
+    "content_bound_store_prices": 2,
+    "content_bound_store_rows": 2,
+    "inactive_product_aliases": 2,
+    "source_products": 2,
+    "store_prices": 2,
+    "write_strategy": "row_by_row_upsert"
+  },
+  "generatedAt": "2026-06-19T15:20:36.521Z",
+  "inputRefs": {
+    "gap_report": "docs/data/current-receipt-runtime-gap-report-2026-06-19.json",
+    "gap_report_sha256": "ae9d222d958bfb2faa1df80b77a2b2169b289b3327a84e36e2dae7a5877266a1"
+  },
+  "policy": {
+    "arbitrary_hebrew_receipt_support_claimed": false,
+    "fuzzy_matching_enabled": false,
+    "identity_rule": "official_broader_store_global_barcode_with_receipt_unit_cheaper",
+    "import_policy": "broader_store_exact_code_cheaper_import_2026_06_19",
+    "no_manual_receipt_codes_as_truth": true,
+    "runtime_use": "exact_code_match_only_when_ocr_or_input_supplies_same_source_code"
+  },
+  "broaderProofStores": [
+    {
+      "chain_code": "7290058140886",
+      "chain_key": "rami_levy",
+      "external_store_id": "001",
+      "name": "Rami Levy broader proof store 001",
+      "store_ref": "store_rami_levy_broader_001"
+    },
+    {
+      "chain_code": "7290058140886",
+      "chain_key": "rami_levy",
+      "external_store_id": "005",
+      "name": "Rami Levy broader proof store 005",
+      "store_ref": "store_rami_levy_broader_005"
+    }
+  ],
+  "blockers": [
+    "active_aliases_not_written",
+    "runtime_fuzzy_matching_disabled",
+    "broad_arbitrary_receipt_support_not_claimed",
+    "broader_store_exact_code_import_does_not_clear_alias_or_live_proof_gates"
+  ],
+  "rejectedReasonCounts": {
+    "not_broader_store_exact_code_candidate": 5,
+    "unit_price_evidence_missing": 1
+  },
+  "rejectedSamples": [
+    {
+      "reason": "not_broader_store_exact_code_candidate",
+      "receipt_code": "8410376037883",
+      "source_row_ref": "PriceFull7290058140886-002-202606171215.gz#row=6112&ItemCode=8410376037883"
+    },
+    {
+      "reason": "not_broader_store_exact_code_candidate",
+      "receipt_code": "7290000189192",
+      "source_row_ref": "PriceFull7290058140886-001-202606171215.gz#row=5448&ItemCode=7290000189192"
+    },
+    {
+      "reason": "not_broader_store_exact_code_candidate",
+      "receipt_code": "884912129512",
+      "source_row_ref": null
+    },
+    {
+      "reason": "not_broader_store_exact_code_candidate",
+      "receipt_code": "7290119373048",
+      "source_row_ref": null
+    },
+    {
+      "reason": "unit_price_evidence_missing",
+      "receipt_code": "8410376064353",
+      "source_row_ref": "PriceFull7290058140886-001-202606171215.gz#row=2176&ItemCode=8410376064353"
+    },
+    {
+      "reason": "not_broader_store_exact_code_candidate",
+      "receipt_code": "7290016272796",
+      "source_row_ref": "PriceFull7290058140886-001-202606171215.gz#row=3951&ItemCode=7290016272796"
+    }
+  ],
+  "acceptedCandidates": [
+    {
+      "barcode_kind": "global_ean13",
+      "canonical_key": "cp_broader_store_exact_code_8410376061772",
+      "canonical_name": "גולון-ביסקויט ל.גלוט",
+      "identity_rule": "official_broader_store_global_barcode_with_receipt_unit_cheaper",
+      "manufacturer_name": null,
+      "normalized_name": "גולון-ביסקויט ל.גלוט",
+      "quantity_unit": null,
+      "quantity_value": null,
+      "receipt_line_total": 41.8,
+      "receipt_quantity": 2,
+      "receipt_unit_price": 20.9,
+      "source_rows": [
+        {
+          "barcode_kind": "global_ean13",
+          "chain_code": "7290058140886",
+          "chain_key": "rami_levy",
+          "item_price": 17.9,
+          "manufacturer_name": null,
+          "normalized_source_item_name": "גולון-ביסקויט ל.גלוט",
+          "price_update_date": "2026-04-07",
+          "quantity_unit": null,
+          "quantity_value": null,
+          "source_file": "PriceFull7290058140886-005-202606171800.gz",
+          "source_item_code": "8410376061772",
+          "source_item_name": "גולון-ביסקויט ל.גלוט",
+          "source_row_ref": "PriceFull7290058140886-005-202606171800.gz#row=2407&ItemCode=8410376061772",
+          "snapshot_date": "2026-06-19",
+          "store_code": "005",
+          "store_ref": "store_rami_levy_broader_005",
+          "unit_of_measure": null,
+          "unit_price": 17.9
+        }
+      ],
+      "unit_of_measure": null
+    },
+    {
+      "barcode_kind": "global_ean13",
+      "canonical_key": "cp_broader_store_exact_code_8410376064353",
+      "canonical_name": "ביסקוויט עם מילוי קר",
+      "identity_rule": "official_broader_store_global_barcode_with_receipt_unit_cheaper",
+      "manufacturer_name": null,
+      "normalized_name": "ביסקוויט עם מילוי קר",
+      "quantity_unit": null,
+      "quantity_value": null,
+      "receipt_line_total": 120,
+      "receipt_quantity": 6,
+      "receipt_unit_price": 20,
+      "source_rows": [
+        {
+          "barcode_kind": "global_ean13",
+          "chain_code": "7290058140886",
+          "chain_key": "rami_levy",
+          "item_price": 18.9,
+          "manufacturer_name": null,
+          "normalized_source_item_name": "ביסקוויט עם מילוי קר",
+          "price_update_date": "2026-05-14",
+          "quantity_unit": null,
+          "quantity_value": null,
+          "source_file": "PriceFull7290058140886-001-202606171215.gz",
+          "source_item_code": "8410376064353",
+          "source_item_name": "ביסקוויט עם מילוי קר",
+          "source_row_ref": "PriceFull7290058140886-001-202606171215.gz#row=2176&ItemCode=8410376064353",
+          "snapshot_date": "2026-06-19",
+          "store_code": "001",
+          "store_ref": "store_rami_levy_broader_001",
+          "unit_of_measure": null,
+          "unit_price": 18.9
+        }
+      ],
+      "unit_of_measure": null
+    }
+  ]
+}

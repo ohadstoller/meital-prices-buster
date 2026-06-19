@@ -1,0 +1,26 @@
+# Broader Store Exact-Code Import Context
+
+- Task statement: execute the next strict MVP slice after the current receipt runtime gap report surfaced two broader-store exact-code import candidates.
+- Desired outcome: import only safe official broader-store exact-code source/price evidence for `8410376061772` and `8410376064353`, then rerun evaluator and local OCR/API/browser smoke if the gate remains clean.
+- Known evidence:
+  - `docs/data/current-receipt-runtime-gap-report-2026-06-19.json` reports status `review_only_broader_store_exact_code_candidates_present`.
+  - Candidate `8410376061772` has receipt unit price `20.90`, quantity `2`, and official Rami Levy store `005` price `17.90`.
+  - Candidate `8410376064353` has receipt unit price `20.00`, quantity `6`, and official Rami Levy store `001` price `18.90`.
+  - Source evidence comes from official PriceFull rows referenced in the report; no manual receipt codes may be production truth.
+- Constraints:
+  - No active alias writes.
+  - No fuzzy matching activation.
+  - No broad arbitrary Hebrew receipt support claim.
+  - No broad live-proof gate clearing unless evaluator and smoke evidence prove it.
+  - Preserve unrelated dirty files.
+- Unknowns/open questions:
+  - Whether broader Rami Levy store rows already exist in the live/local DB.
+  - Whether evaluator count expectations need explicit broader proof-store counts.
+  - Whether local OCR/browser smoke match count improves after import.
+- Likely touchpoints:
+  - `web/scripts/db/import-one-store-exact-code-cheaper-candidates.mjs`
+  - `web/scripts/db/evaluate-mvp-source-of-truth.ts`
+  - `web/src/lib/backend/db-source-of-truth-evaluator.ts`
+  - `web/src/lib/backend/__tests__/db-source-of-truth-evaluator.test.ts`
+  - `docs/data/current-receipt-runtime-gap-report-2026-06-19.json`
+  - `docs/STATUS.md`

@@ -292,13 +292,13 @@ async function runBrowserSmoke(baseUrl, receiptPath, expectedCounts) {
 }
 
 async function runBrowserUploadFlow(page, homeStatus, receiptPath, expectedCounts) {
-  await Promise.all([
-    page.waitForURL(/\/scan(?:\/)?$/u, {
+  await getReceiptUploadLink(page).click();
+  if (!isPath(page.url(), "/scan")) {
+    await page.waitForURL(/\/scan(?:\/)?$/u, {
       timeout: 15_000,
       waitUntil: "domcontentloaded",
-    }),
-    getReceiptUploadLink(page).click(),
-  ]);
+    });
+  }
   await selectReceiptFile(page, receiptPath);
   const analyzeButton = page.getByRole("button", { name: /ניתוח/u });
   await analyzeButton.waitFor({
@@ -408,10 +408,7 @@ async function selectReceiptFile(page, receiptPath) {
     const fileChooser = await fileChooserPromise;
     if (fileChooser) {
       await fileChooser.setFiles(receiptPath);
-      await page.waitForURL(/\/scan\/preview(?:\?.*)?$/u, {
-        timeout: 15_000,
-        waitUntil: "domcontentloaded",
-      });
+      await requireScanPreview(page);
       return;
     }
   }
@@ -422,10 +419,24 @@ async function selectReceiptFile(page, receiptPath) {
     input.dispatchEvent(new Event("input", { bubbles: true }));
     input.dispatchEvent(new Event("change", { bubbles: true }));
   });
-  await page.waitForURL(/\/scan\/preview(?:\?.*)?$/u, {
-    timeout: 15_000,
-    waitUntil: "domcontentloaded",
-  });
+  await requireScanPreview(page);
+}
+
+async function waitForScanPreview(page, timeoutMs = 15_000) {
+  if (isPath(page.url(), "/scan/preview")) return true;
+  try {
+    await page.waitForURL(/\/scan\/preview(?:\?.*)?$/u, {
+      timeout: timeoutMs,
+      waitUntil: "domcontentloaded",
+    });
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+async function requireScanPreview(page) {
+  assert(await waitForScanPreview(page), "Browser receipt upload did not reach /scan/preview.");
 }
 
 function mimeTypeForPath(filePath) {
@@ -438,6 +449,14 @@ function mimeTypeForPath(filePath) {
 
 function trimTrailingSlash(value) {
   return value.replace(/\/+$/u, "");
+}
+
+function isPath(value, expectedPath) {
+  try {
+    return new URL(value).pathname === expectedPath;
+  } catch {
+    return false;
+  }
 }
 
 function buildProofContext(baseUrl) {

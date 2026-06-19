@@ -16,6 +16,7 @@ export interface DbControlledCatalogExpansionCounts {
   sourceProducts: number;
   inactiveProductAliases: number;
   storePrices: number;
+  stores?: number;
 }
 
 export interface DbSourceOfTruthCounts {
@@ -361,12 +362,13 @@ function expectedCounts(
     inactiveProductAliases: 0,
     sourceProducts: 0,
     storePrices: 0,
+    stores: 0,
   };
   void snapshot;
 
   return {
     chains: 2,
-    stores: 2,
+    stores: 2 + (expansion.stores ?? 0),
     canonicalProducts:
       fixture.validation_summary.canonical_product_count + expansion.canonicalProducts,
     sourceProducts: fixture.validation_summary.source_product_row_count + expansion.sourceProducts,

@@ -15,6 +15,8 @@
     "db:evaluate:mvp-source-of-truth": "tsx scripts/db/evaluate-mvp-source-of-truth.ts",
     "db:import:one-store-exact-code-cheaper": "node scripts/db/import-one-store-exact-code-cheaper-candidates.mjs",
     "db:verify:one-store-exact-code-cheaper": "node scripts/db/import-one-store-exact-code-cheaper-candidates.mjs --verify-only",
+    "db:import:broader-store-exact-code-cheaper": "node scripts/db/import-broader-store-exact-code-cheaper-candidates.mjs",
+    "db:verify:broader-store-exact-code-cheaper": "node scripts/db/import-broader-store-exact-code-cheaper-candidates.mjs --verify-only",
     "db:official-source-evidence-fixture": "node scripts/db/build-official-source-evidence-fixture.mjs",
     "db:stage:official-catalog": "node scripts/db/stage-official-catalog.mjs",
     "db:report:selected-store-staging-drift": "node scripts/db/report-selected-store-staging-drift.mjs",

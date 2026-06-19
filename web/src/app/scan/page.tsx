@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, ChangeEvent, FormEvent } from "react";
+import { useCallback, useEffect, useRef } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { motion } from "motion/react";
@@ -16,10 +16,7 @@ export default function UploadPicker() {
   const galleryRef = useRef<HTMLInputElement>(null);
   const setUploadPreview = useScanSession((s) => s.setUploadPreview);
 
-  function handleFileSelect(
-    e: ChangeEvent<HTMLInputElement> | FormEvent<HTMLInputElement>,
-  ) {
-    const file = e.currentTarget.files?.[0];
+  const handleFile = useCallback((file: File | undefined) => {
     if (!file) return;
     if (file.size > MAX_FILE_BYTES) {
       router.push("/error?code=FILE_TOO_LARGE");
@@ -32,7 +29,23 @@ export default function UploadPicker() {
     const url = URL.createObjectURL(file);
     setUploadPreview(url, file);
     router.push("/scan/preview");
-  }
+  }, [router, setUploadPreview]);
+
+  useEffect(() => {
+    const inputs = [cameraRef.current, galleryRef.current].filter(
+      (input): input is HTMLInputElement => input !== null,
+    );
+    const removers = inputs.map((input) => {
+      const handleInput = () => handleFile(input.files?.[0]);
+      input.addEventListener("change", handleInput);
+      return () => {
+        input.removeEventListener("change", handleInput);
+      };
+    });
+    return () => {
+      removers.forEach((remove) => remove());
+    };
+  }, [handleFile]);
 
   return (
     <main dir="rtl" className="flex min-h-0 flex-1 flex-col bg-cream">
@@ -69,16 +82,12 @@ export default function UploadPicker() {
           accept="image/*"
           capture="environment"
           className="hidden"
-          onChange={handleFileSelect}
-          onInput={handleFileSelect}
         />
         <input
           ref={galleryRef}
           type="file"
           accept="image/*"
           className="hidden"
-          onChange={handleFileSelect}
-          onInput={handleFileSelect}
         />
 
         {/* Primary tile — camera */}
