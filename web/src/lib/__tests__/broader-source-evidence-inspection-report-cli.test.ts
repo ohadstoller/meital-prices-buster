@@ -31,6 +31,9 @@ describe("broader source evidence inspection report CLI", () => {
               code: "7290000000001",
               code_shape: "global_ean13_shape",
               line_total: 12.9,
+              receipt_line_total: 25.8,
+              receipt_quantity: 2,
+              receipt_unit_price: 12.9,
               name: "מוצר בדיקה",
             },
             {
@@ -155,6 +158,12 @@ describe("broader source evidence inspection report CLI", () => {
     expect(decisionFor(report, "7290000000001")).toBe(
       "source_identity_candidate_only_missing_selected_store_price_proof",
     );
+    expect(receiptRowFor(report, "7290000000001")).toMatchObject({
+      line_total: 12.9,
+      receipt_line_total: 25.8,
+      receipt_quantity: 2,
+      receipt_unit_price: 12.9,
+    });
     expect(decisionFor(report, "12345")).toBe("blocked_private_or_non_global_code");
     expect(decisionFor(report, "7290000000091")).toBe("blocked_non_product_or_shipping");
     expect(decisionFor(report, "884912129512")).toBe("already_seeded_keep_existing");
@@ -264,6 +273,12 @@ function writeJson(tempRoot: string, fileName: string, value: unknown) {
 type BroaderSourceEvidenceReport = {
   candidates: Array<{
     code: string;
+    receipt_rows: Array<{
+      line_total: number | null;
+      receipt_line_total: number | null;
+      receipt_quantity: number | null;
+      receipt_unit_price: number | null;
+    }>;
     decision: {
       status: string;
     };
@@ -272,4 +287,8 @@ type BroaderSourceEvidenceReport = {
 
 function decisionFor(report: BroaderSourceEvidenceReport, code: string) {
   return report.candidates.find((candidate) => candidate.code === code)?.decision.status;
+}
+
+function receiptRowFor(report: BroaderSourceEvidenceReport, code: string) {
+  return report.candidates.find((candidate) => candidate.code === code)?.receipt_rows[0];
 }
