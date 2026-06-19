@@ -1,0 +1,91 @@
+{
+  "artifact": "code_bearing_ocr_miss_broader_source_coverage",
+  "generatedAt": "2026-06-19T20:14:23Z",
+  "status": "blocked_valid_no_new_code_bearing_cheaper_candidates",
+  "input_artifacts": {
+    "current_receipt_gap_report": "docs/data/current-receipt-runtime-gap-report-after-parser-duplicate-fix-2026-06-19.json",
+    "broader_proof_store_policy": "docs/data/broader-proof-store-policy-2026-06-19.json",
+    "runtime_name_coverage": "docs/data/runtime-name-ocr-coverage-improvement-2026-06-19.json"
+  },
+  "scope": {
+    "receipt_fixture": "receipts/receipt-sample-20260610-05-rami-levy-long-327.jpg",
+    "comparison_scope_mode": "approved_evidence_store_set",
+    "customer_facing_rule": "official_source_identity_and_strictly_cheaper_comparable_price"
+  },
+  "counts": {
+    "current_scan_rows": 7,
+    "current_customer_facing_cheaper_rows": 3,
+    "current_unmatched_or_filtered_rows": 4,
+    "current_no_seed_source_match_rows": 2,
+    "current_no_seed_source_match_rows_with_broader_source_evidence": 2,
+    "new_customer_facing_cheaper_candidates": 0,
+    "new_import_candidates": 0,
+    "live_smoke_rerun_required": false
+  },
+  "rows": [
+    {
+      "receipt_code": "7290000189192",
+      "parsed_name": "סופר מטלית מטליות",
+      "receipt_price": 15.9,
+      "official_source_row_count": 21,
+      "cheapest_official_source": {
+        "chain_key": "rami_levy",
+        "store_code": "001",
+        "item_code": "7290000189192",
+        "item_name": "סופר מטלית מטליות ני",
+        "item_price": 15.9,
+        "source_file": "PriceFull7290058140886-001-202606171215.gz",
+        "source_row_ref": "PriceFull7290058140886-001-202606171215.gz#row=5448&ItemCode=7290000189192"
+      },
+      "decision": "blocked_no_strictly_cheaper_official_price",
+      "blockers": [
+        "cheapest_official_price_equals_receipt_price",
+        "customer_facing_card_requires_strictly_cheaper_evidence"
+      ],
+      "next_action": "keep_unmatched_or_filtered"
+    },
+    {
+      "receipt_code": "7290016272796",
+      "parsed_name": "נייר טואלט רמי לו",
+      "receipt_price": 29.9,
+      "official_source_row_count": 11,
+      "cheapest_official_source": {
+        "chain_key": "rami_levy",
+        "store_code": "001",
+        "item_code": "7290016272796",
+        "item_name": "נייר טואלט רמי לוי 3",
+        "item_price": 29.9,
+        "source_file": "PriceFull7290058140886-001-202606171215.gz",
+        "source_row_ref": "PriceFull7290058140886-001-202606171215.gz#row=3951&ItemCode=7290016272796"
+      },
+      "decision": "blocked_no_strictly_cheaper_official_price",
+      "blockers": [
+        "cheapest_official_price_equals_receipt_price",
+        "customer_facing_card_requires_strictly_cheaper_evidence"
+      ],
+      "next_action": "keep_unmatched_or_filtered"
+    }
+  ],
+  "corpus_context": {
+    "code_bearing_no_seed_source_match_rows": 34,
+    "unique_codes_inspected_in_prior_probe": 26,
+    "prior_selected_store_exact_code_hits": 2,
+    "remaining_priority": "broader_corpus_source_coverage_or_more_receipt_fixtures_before_runtime_name_fallback"
+  },
+  "capability_flags": {
+    "may_write_db": false,
+    "may_write_canonical_products": false,
+    "may_write_source_products": false,
+    "may_write_store_prices": false,
+    "may_activate_aliases": false,
+    "may_enable_fuzzy_matching": false,
+    "may_enable_runtime_candidate_matching": false,
+    "may_promote_live_proof": false,
+    "may_claim_arbitrary_receipt_support": false
+  },
+  "next_recommended_tasks": [
+    "Extend source coverage beyond the current controlled receipt if the goal is broader catalog coverage.",
+    "Keep current fixture live proof at 3 cheaper exact-code matches and 4 unmatched or filtered rows.",
+    "Do not rerun local/live browser smoke until a new safe import or runtime behavior change occurs."
+  ]
+}
