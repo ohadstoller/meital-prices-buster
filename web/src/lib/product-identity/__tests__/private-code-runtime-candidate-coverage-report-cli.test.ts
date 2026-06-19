@@ -1,0 +1,378 @@
+import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import path from "node:path";
+import { afterEach, describe, expect, it } from "vitest";
+
+import {
+  createReportCliRunner,
+  REPORT_CLI_TEST_TIMEOUT_MS,
+} from "../../../../test-utils/report-cli";
+
+const runCli = createReportCliRunner(
+  "scripts/product-identity/private-code-runtime-candidate-coverage-report.ts",
+);
+const tempRoots: string[] = [];
+
+afterEach(() => {
+  for (const tempRoot of tempRoots.splice(0)) {
+    rmSync(tempRoot, { force: true, recursive: true });
+  }
+});
+
+describe(
+  "private-code runtime candidate coverage report CLI",
+  { timeout: REPORT_CLI_TEST_TIMEOUT_MS },
+  () => {
+    it("keeps private-code fuzzy candidates blocked when every top candidate is hard-gated", () => {
+      const tempRoot = createTempRoot();
+      const broaderSourcePath = writeJson(tempRoot, "broader-source.json", {
+        artifact: "broader_source_evidence_inspection_report",
+        capability_flags: failClosedBroaderFlags(),
+        candidates: [
+          {
+            decision: { status: "blocked_private_or_non_global_code" },
+            receipt_rows: [
+              {
+                receipt_id: "ignored_local_receipt_001",
+                row_id: "parsed_row_01",
+                code: "3833648",
+                code_shape: "other_numeric_shape",
+                line_total: 18.9,
+                receipt_line_total: 18.9,
+                receipt_quantity: 1,
+                receipt_unit_price: 18.9,
+                name: "שעועית לבנה 1 קג",
+                matched_seed_source: false,
+                unmatched_reason: "no_seed_source_match",
+              },
+            ],
+          },
+        ],
+      });
+      const offlineFuzzyPath = writeJson(tempRoot, "offline-fuzzy.json", {
+        artifact: "offline_fuzzy_imported_catalog_report",
+        capability_flags: failClosedOfflineFlags(),
+        row_candidates: [
+          {
+            row_key: "ignored_local_receipt_001:parsed_row_01:3833648",
+            receipt_id: "ignored_local_receipt_001",
+            row_id: "parsed_row_01",
+            code: "3833648",
+            code_shape: "other_numeric_shape",
+            parsed_name: "מבצע: שעועית לבנה 1 קג",
+            normalized_name: "שעועית לבנה 1 קג",
+            top_candidates: [
+              blockedCandidate({
+                canonicalKey: "cp_catalog_7290008343626",
+                canonicalName: "פלאפל 1קג",
+                hardGates: [
+                  "token_overlap_too_low",
+                  "private_code_without_chain_context",
+                  "ambiguous_score_tie",
+                ],
+              }),
+            ],
+          },
+        ],
+      });
+
+      const result = runCli([
+        "--broader-source-evidence",
+        broaderSourcePath,
+        "--offline-fuzzy-report",
+        offlineFuzzyPath,
+      ]);
+      const report = JSON.parse(result.stdout);
+
+      expect(result.status).toBe(0);
+      expect(result.stderr).toBe("");
+      expect(report).toMatchObject({
+        artifact: "private_code_runtime_candidate_coverage_report",
+        status: "blocked_no_evaluator_ready_private_code_candidates",
+        counts: {
+          private_or_non_global_candidate_codes: 1,
+          private_or_non_global_receipt_rows: 1,
+          offline_rows_found: 1,
+          rows_with_all_candidates_blocked: 1,
+          rows_with_review_candidates: 0,
+          private_code_hard_gate_candidate_pairs: 1,
+          ambiguous_score_tie_candidate_pairs: 1,
+          token_overlap_too_low_candidate_pairs: 1,
+        },
+        capability_flags: {
+          mayActivateAliases: false,
+          mayClaimArbitraryHebrewReceiptSupport: false,
+          mayEnableFuzzyMatching: false,
+          mayEnableRuntimeCandidateMatching: false,
+          mayPromoteLiveProof: false,
+          mayWriteDb: false,
+        },
+      });
+      expect(report.rows[0]).toMatchObject({
+        receipt_code: "3833648",
+        receipt_quantity: 1,
+        receipt_unit_price: 18.9,
+        decision: {
+          status: "blocked_no_evaluator_ready_candidate",
+          next_action: "keep_unmatched_or_filtered",
+        },
+      });
+    });
+
+    it("surfaces review-only candidates without enabling runtime matching", () => {
+      const tempRoot = createTempRoot();
+      const broaderSourcePath = writeJson(tempRoot, "broader-source.json", {
+        artifact: "broader_source_evidence_inspection_report",
+        capability_flags: failClosedBroaderFlags(),
+        candidates: [
+          {
+            decision: { status: "blocked_private_or_non_global_code" },
+            receipt_rows: [
+              {
+                receipt_id: "ignored_local_receipt_003",
+                row_id: "parsed_row_01",
+                code: "3834413",
+                code_shape: "other_numeric_shape",
+                name: "גל כביסה פרסיל 2.5 ליטר",
+              },
+            ],
+          },
+        ],
+      });
+      const offlineFuzzyPath = writeJson(tempRoot, "offline-fuzzy.json", {
+        artifact: "offline_fuzzy_imported_catalog_report",
+        capability_flags: failClosedOfflineFlags(),
+        row_candidates: [
+          {
+            row_key: "ignored_local_receipt_003:parsed_row_01:3834413",
+            receipt_id: "ignored_local_receipt_003",
+            row_id: "parsed_row_01",
+            code: "3834413",
+            code_shape: "other_numeric_shape",
+            parsed_name: "מבצע: גל כביסה פרסיל 2.5 ליטר",
+            normalized_name: "גל כביסה פרסיל 25 ליטר",
+            top_candidates: [
+              reviewCandidate({
+                canonicalKey: "cp_catalog_7290000000000",
+                canonicalName: "גל כביסה פרסיל 2.5 ליטר",
+              }),
+            ],
+          },
+        ],
+      });
+
+      const result = runCli([
+        "--broader-source-evidence",
+        broaderSourcePath,
+        "--offline-fuzzy-report",
+        offlineFuzzyPath,
+      ]);
+      const report = JSON.parse(result.stdout);
+
+      expect(result.status).toBe(0);
+      expect(report).toMatchObject({
+        status: "review_only_private_code_candidates_present",
+        counts: {
+          rows_with_review_candidates: 1,
+          rows_with_strong_review_candidates: 0,
+        },
+      });
+      expect(report.blockers).toContain("separate_evaluator_gate_required_for_review_candidates");
+      expect(report.rows[0].decision).toMatchObject({
+        status: "review_only_private_code_candidate_present",
+        next_action: "separate_evaluator_review_required",
+      });
+      expect(report.rows[0].top_candidates[0]).toMatchObject({
+        may_match_runtime: false,
+        may_enable_fuzzy_matching: false,
+        may_activate_alias: false,
+      });
+    });
+
+    it("fails closed if an input report advertises writable or runtime capabilities", () => {
+      const tempRoot = createTempRoot();
+      const broaderSourcePath = writeJson(tempRoot, "broader-source.json", {
+        artifact: "broader_source_evidence_inspection_report",
+        capability_flags: {
+          ...failClosedBroaderFlags(),
+          dbWritesAllowed: true,
+        },
+        candidates: [],
+      });
+      const offlineFuzzyPath = writeJson(tempRoot, "offline-fuzzy.json", {
+        artifact: "offline_fuzzy_imported_catalog_report",
+        capability_flags: failClosedOfflineFlags(),
+        row_candidates: [],
+      });
+
+      const result = runCli([
+        "--broader-source-evidence",
+        broaderSourcePath,
+        "--offline-fuzzy-report",
+        offlineFuzzyPath,
+      ]);
+
+      expect(result.status).not.toBe(0);
+      expect(result.stdout).toBe("");
+      expect(result.stderr).toContain("dbWritesAllowed must be false");
+    });
+
+    it("fails closed if an offline candidate advertises runtime matching capability", () => {
+      const tempRoot = createTempRoot();
+      const broaderSourcePath = writeJson(tempRoot, "broader-source.json", {
+        artifact: "broader_source_evidence_inspection_report",
+        capability_flags: failClosedBroaderFlags(),
+        candidates: [
+          {
+            decision: { status: "blocked_private_or_non_global_code" },
+            receipt_rows: [
+              {
+                receipt_id: "ignored_local_receipt_001",
+                row_id: "parsed_row_01",
+                code: "3833648",
+                code_shape: "other_numeric_shape",
+                name: "שעועית לבנה 1 קג",
+              },
+            ],
+          },
+        ],
+      });
+      const badCandidate = blockedCandidate({
+        canonicalKey: "cp_catalog_7290008343626",
+        canonicalName: "פלאפל 1קג",
+        hardGates: ["private_code_without_chain_context"],
+      });
+      const offlineFuzzyPath = writeJson(tempRoot, "offline-fuzzy.json", {
+        artifact: "offline_fuzzy_imported_catalog_report",
+        capability_flags: failClosedOfflineFlags(),
+        row_candidates: [
+          {
+            row_key: "ignored_local_receipt_001:parsed_row_01:3833648",
+            receipt_id: "ignored_local_receipt_001",
+            row_id: "parsed_row_01",
+            code: "3833648",
+            code_shape: "other_numeric_shape",
+            parsed_name: "מבצע: שעועית לבנה 1 קג",
+            normalized_name: "שעועית לבנה 1 קג",
+            top_candidates: [
+              {
+                ...badCandidate,
+                may_match_runtime: true,
+              },
+            ],
+          },
+        ],
+      });
+
+      const result = runCli([
+        "--broader-source-evidence",
+        broaderSourcePath,
+        "--offline-fuzzy-report",
+        offlineFuzzyPath,
+      ]);
+
+      expect(result.status).not.toBe(0);
+      expect(result.stdout).toBe("");
+      expect(result.stderr).toContain("may_match_runtime must be false");
+    });
+  },
+);
+
+function createTempRoot() {
+  const tempRoot = mkdtempSync(path.join(tmpdir(), "meital-private-code-coverage-"));
+  tempRoots.push(tempRoot);
+  return tempRoot;
+}
+
+function writeJson(tempRoot: string, fileName: string, value: unknown) {
+  const filePath = path.join(tempRoot, fileName);
+  writeFileSync(filePath, JSON.stringify(value), "utf8");
+  return filePath;
+}
+
+function failClosedBroaderFlags() {
+  return {
+    aliasActivationAllowed: false,
+    broadLiveProofAllowed: false,
+    dbWritesAllowed: false,
+    evaluatorPromotionAllowed: false,
+    fuzzyMatchingAllowed: false,
+    manualProductEntryUsed: false,
+    ocrBenchmarkAccepted: false,
+    sourceRowsAcceptedByThisReport: false,
+    storePriceImportAllowed: false,
+  };
+}
+
+function failClosedOfflineFlags() {
+  return {
+    mayAutoAcceptAliases: false,
+    mayActivateAliases: false,
+    mayMatchRuntime: false,
+    mayEnableFuzzyMatching: false,
+    mayWriteDb: false,
+    mayPromoteLiveProof: false,
+  };
+}
+
+function blockedCandidate({
+  canonicalKey,
+  canonicalName,
+  hardGates,
+}: {
+  canonicalKey: string;
+  canonicalName: string;
+  hardGates: string[];
+}) {
+  return candidate({
+    canonicalKey,
+    canonicalName,
+    hardGates,
+    scoreBand: "blocked",
+  });
+}
+
+function reviewCandidate({
+  canonicalKey,
+  canonicalName,
+}: {
+  canonicalKey: string;
+  canonicalName: string;
+}) {
+  return candidate({
+    canonicalKey,
+    canonicalName,
+    hardGates: ["private_code_without_chain_context"],
+    scoreBand: "review_candidate",
+  });
+}
+
+function candidate({
+  canonicalKey,
+  canonicalName,
+  hardGates,
+  scoreBand,
+}: {
+  canonicalKey: string;
+  canonicalName: string;
+  hardGates: string[];
+  scoreBand: string;
+}) {
+  return {
+    pair_id: `private-code->${canonicalKey}`,
+    canonical_product_id: "101",
+    canonical_key: canonicalKey,
+    canonical_name: canonicalName,
+    barcode_aliases: ["7290000000000"],
+    current_price_count: 2,
+    source_row_count: 2,
+    score: scoreBand === "blocked" ? 0.41 : 0.88,
+    score_band: scoreBand,
+    hard_gates: hardGates,
+    blockers: ["offline_scoring_only_not_runtime_match"],
+    may_auto_accept: false,
+    may_activate_alias: false,
+    may_match_runtime: false,
+    may_enable_fuzzy_matching: false,
+  };
+}
