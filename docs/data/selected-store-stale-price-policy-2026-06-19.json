@@ -1,0 +1,85 @@
+{
+  "artifactKind": "selected_store_stale_price_policy_report",
+  "artifactVersion": "1.0",
+  "status": "policy_decided_no_retirement_write",
+  "generatedAt": "2026-06-19T02:03:34.626Z",
+  "inputRefs": {
+    "reviewQueuesRef": "docs/data/selected-store-review-queues-2026-06-19.json",
+    "snapshotId": "23",
+    "snapshotDate": "2026-06-19"
+  },
+  "policy": {
+    "staleRowTreatment": "retain_for_audit_exclude_from_runtime_current_prices",
+    "runtimeGuardRef": "docs/data/selected-store-stale-price-runtime-guard-2026-06-19.md",
+    "futureRetirementWriteRequired": false,
+    "futureRefreshWriteRequiresMaterializedRows": true
+  },
+  "counts": {
+    "staleRows": 4,
+    "runtimeEligibleRows": 0,
+    "dbWritesApproved": 0,
+    "dbDeletesApproved": 0
+  },
+  "decisions": [
+    {
+      "chain_key": "shufersal",
+      "item_code": "7290000345048",
+      "item_name": "תה ויסוצקי 74 - 125 גרם",
+      "policy_decision": "retain_for_audit_exclude_from_runtime_current_prices",
+      "price": 14.9,
+      "runtime_current_price_eligible": false,
+      "source_product_id": "1375",
+      "store_code": "179",
+      "write_decision": "no_db_write_or_delete_in_this_slice"
+    },
+    {
+      "chain_key": "shufersal",
+      "item_code": "7290005996740",
+      "item_name": "סלמי פפרוני 300 גרם",
+      "policy_decision": "retain_for_audit_exclude_from_runtime_current_prices",
+      "price": 29.9,
+      "runtime_current_price_eligible": false,
+      "source_product_id": "1829",
+      "store_code": "179",
+      "write_decision": "no_db_write_or_delete_in_this_slice"
+    },
+    {
+      "chain_key": "shufersal",
+      "item_code": "7290014749887",
+      "item_name": "שניצל דק קריספי קלאסי720",
+      "policy_decision": "retain_for_audit_exclude_from_runtime_current_prices",
+      "price": 42.9,
+      "runtime_current_price_eligible": false,
+      "source_product_id": "2177",
+      "store_code": "179",
+      "write_decision": "no_db_write_or_delete_in_this_slice"
+    },
+    {
+      "chain_key": "shufersal",
+      "item_code": "8801055709458",
+      "item_name": "נסקפה קפוצינו קרמל170גר",
+      "policy_decision": "retain_for_audit_exclude_from_runtime_current_prices",
+      "price": 26.9,
+      "runtime_current_price_eligible": false,
+      "source_product_id": "3811",
+      "store_code": "179",
+      "write_decision": "no_db_write_or_delete_in_this_slice"
+    }
+  ],
+  "capabilityFlags": {
+    "aliasActivationAllowed": false,
+    "canonicalWritesAllowed": false,
+    "fuzzyMatchingAllowed": false,
+    "liveProofPromoted": false,
+    "priceDeletesAllowed": false,
+    "productAliasesWritten": false,
+    "sourceProductsWritten": false,
+    "sourceTruthWritesAllowed": false,
+    "storePricesWritten": false
+  },
+  "blockers": [
+    "no_retirement_write_in_this_slice",
+    "store_price_refresh_rows_must_be_materialized_before_refresh",
+    "evaluator_required_before_any_new_live_proof"
+  ]
+}
