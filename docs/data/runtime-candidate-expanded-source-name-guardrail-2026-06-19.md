@@ -20,11 +20,11 @@ not promote broad arbitrary-receipt support.
 ## Result
 
 - Imported catalog sample candidates: `25`
-- Guardrail cases: `97`
+- Guardrail cases: `147`
 - Positive source-name cases: `50`
-- Near-miss negative cases: `47`
+- Near-miss negative cases: `97`
 - True positive matches: `46`
-- True negative blocks: `47`
+- True negative blocks: `97`
 - False positives: `0`
 - Wrong-canonical matches: `0`
 - False negatives: `4`
@@ -38,6 +38,13 @@ mostly quantity or generic-truncated-label ambiguity cases.
 Runtime candidate scoring now blocks one-sided percent evidence. For example,
 a receipt label containing `70%` cannot runtime-match a catalog candidate whose
 name lacks that percent evidence.
+
+Runtime candidate scoring may now evaluate a name fallback after an exact-code
+lookup misses when the receipt code is chain-private, but it still blocks
+invalid barcode-shaped codes and any candidate where a receipt global barcode
+conflicts with the candidate global barcode. The expanded evaluator adds those
+global-code conflict negatives to prove the fallback cannot turn a known
+different barcode into a name match.
 
 The evaluator also skips hard-negative cases where competing official source
 rows have indistinguishable normalized labels or the same token bag. Those rows

@@ -62,6 +62,44 @@ describe("runtime catalog candidate scorer", () => {
     expect(result.selected).toBeNull();
   });
 
+  it("allows explicit name fallback for private receipt codes", () => {
+    const result = selectRuntimeCatalogCandidate(
+      receipt({ itemCode: "12345" }),
+      [catalog()],
+      { allowNameFallbackWhenReceiptCodePresent: true },
+    );
+
+    expect(result.status).toBe("matched");
+    expect(result.selected).toMatchObject({
+      canonicalProductId: "cp_milk_tnuva_3pct_1l",
+      mayMatchRuntime: true,
+    });
+  });
+
+  it("blocks explicit name fallback when global barcodes conflict", () => {
+    const result = selectRuntimeCatalogCandidate(
+      receipt({ itemCode: "4006381333931" }),
+      [catalog()],
+      { allowNameFallbackWhenReceiptCodePresent: true },
+    );
+
+    expect(result.status).toBe("no_match");
+    expect(result.selected).toBeNull();
+    expect(result.blockers).toContain("global_barcode_mismatch");
+  });
+
+  it("blocks explicit name fallback for invalid barcode-shaped receipt codes", () => {
+    const result = selectRuntimeCatalogCandidate(
+      receipt({ itemCode: "4006381333932" }),
+      [catalog()],
+      { allowNameFallbackWhenReceiptCodePresent: true },
+    );
+
+    expect(result.status).toBe("blocked");
+    expect(result.selected).toBeNull();
+    expect(result.blockers).toContain("receipt_source_code_requires_exact_match");
+  });
+
   it("rejects package conflicts even when the names look similar", () => {
     const result = scoreRuntimeCatalogCandidate(
       receipt({ rawName: "שוקולד ציפס 250 גרם" }),

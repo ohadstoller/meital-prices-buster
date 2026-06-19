@@ -271,7 +271,7 @@ describe("buildRuntimeScanResponse", () => {
     );
   });
 
-  it("does not fall back to runtime candidate matching when a receipt source code is present", () => {
+  it("does not fall back to runtime candidate matching when a global receipt code conflicts", () => {
     const report = buildRuntimeScanResponse({
       receiptLines: [
         {
@@ -300,6 +300,63 @@ describe("buildRuntimeScanResponse", () => {
       }),
     ]);
     expect(report.capabilityFlags.runtimeCandidateMatchingEnabled).toBe(true);
+  });
+
+  it("falls back to guarded runtime candidate matching for private receipt codes after exact lookup misses", () => {
+    const report = buildRuntimeScanResponse({
+      receiptLines: [
+        {
+          id: "line_private_runtime_candidate",
+          rawName: "חלב תנובה 3% 1 ליטר",
+          itemCode: "12345",
+          lineTotal: 7.5,
+        },
+      ],
+      catalogRows: [
+        {
+          ...baseRow,
+          sourceProductId: "sp_milk_shufersal",
+          sourceItemName: "חלב תנובה 3% 1 ליטר",
+          normalizedSourceName: "חלב תנובה 3% 1 ליטר",
+          price: 6.2,
+          storeName: "שופרסל",
+        },
+        {
+          ...baseRow,
+          sourceProductId: "sp_milk_rami",
+          sourceItemName: "חלב תנובה 3% 1 ליטר",
+          normalizedSourceName: "חלב תנובה 3% 1 ליטר",
+          chainName: "rami_levy",
+          chainHebrewName: "רמי לוי",
+          price: 5.9,
+          storeName: "רמי לוי",
+        },
+      ],
+      enableLivePriceComparison: true,
+      enableRuntimeCandidateMatching: true,
+      runtimeCandidateGuardrailAccepted: true,
+      receiptStore: { name: "demo", chain: "manual", city: "Ramat Gan" },
+      snapshotDate: "2026-06-10",
+    });
+
+    expect(report.scanResponse.products).toHaveLength(1);
+    expect(report.scanResponse.products[0]).toMatchObject({
+      name: "חלב תנובה 3% 1 ליטר",
+      barcode: null,
+      matchType: "fuzzy",
+      matchEvidence: {
+        kind: "runtime_candidate",
+        label: "התאמת שם שמורה",
+        matchedValue: "חלב תנובה 3% 1 ליטר",
+        sourceBacked: true,
+        runtimeOnly: true,
+        evaluatorGuarded: true,
+      },
+      pricePaid: 7.5,
+      priceFair: 5.9,
+      diff: 1.6,
+    });
+    expect(report.unmatchedLines).toEqual([]);
   });
 
   it("fails closed when runtime catalog candidates are ambiguous", () => {

@@ -4,6 +4,7 @@ import {
   type RuntimeCandidateGuardrailCase,
   type RuntimeCandidateGuardrailReport,
 } from "./runtime-candidate-scorer";
+import { classifySourceCode } from "./classify-source-code";
 import { normalizeProductName } from "./normalize-product-name";
 
 export interface RuntimeCandidateEvaluatorInputs {
@@ -71,7 +72,9 @@ export function buildRuntimeCandidateEvaluatorReport(
     inputs.maxPositiveCases ?? DEFAULT_MAX_POSITIVE_CASES,
     inputs.maxSourceRowsPerCandidate ?? DEFAULT_MAX_SOURCE_ROWS_PER_CANDIDATE,
   );
-  const guardrail = evaluateRuntimeCandidateGuardrails(cases);
+  const guardrail = evaluateRuntimeCandidateGuardrails(cases, {
+    allowNameFallbackWhenReceiptCodePresent: true,
+  });
   const status = resolveStatus(cases, guardrail);
 
   return {
@@ -149,7 +152,7 @@ function buildImportedCatalogGuardrailCases(
         receiptLine: {
           id: `imported_receipt_positive_${index + 1}_${rowIndex + 1}`,
           rawName: receiptSourceRow.source_item_name ?? candidate.canonical_name,
-          itemCode: null,
+          itemCode: `LOCAL-${index + 1}-${rowIndex + 1}`,
           lineTotal: receiptSourceRow.item_price ?? null,
           manufacturerName: receiptSourceRow.manufacturer_name ?? null,
         },
@@ -174,10 +177,47 @@ function buildImportedCatalogGuardrailCases(
           candidates: negativeCandidateRows,
         });
       }
+
+      const conflictingGlobalCode = firstConflictingGlobalSourceCode(
+        hardNegative.source_rows,
+        receiptSourceRow.source_item_code ?? null,
+      );
+      if (conflictingGlobalCode) {
+        cases.push({
+          caseId: `imported-negative-global-code-${index + 1}-${rowIndex + 1}-${hardNegative.canonical_key}`,
+          expected: "no_match",
+          receiptLine: {
+            id: `imported_receipt_negative_global_code_${index + 1}_${rowIndex + 1}`,
+            rawName: receiptSourceRow.source_item_name ?? candidate.canonical_name,
+            itemCode: conflictingGlobalCode,
+            lineTotal: receiptSourceRow.item_price ?? null,
+            manufacturerName: receiptSourceRow.manufacturer_name ?? null,
+          },
+          candidates: candidate.source_rows.map((row) =>
+            toRuntimeCandidateCatalogRow(candidate, row),
+          ),
+        });
+      }
     }
   }
 
   return cases;
+}
+
+function firstConflictingGlobalSourceCode(
+  sourceRows: ImportedCatalogSourceRow[],
+  sourceCodeToAvoid: string | null,
+): string | null {
+  const normalizedAvoid = classifySourceCode(sourceCodeToAvoid).normalizedCode;
+
+  for (const row of sourceRows) {
+    const classified = classifySourceCode(row.source_item_code);
+    if (!classified.isGlobalBarcode || !classified.normalizedCode) continue;
+    if (classified.normalizedCode === normalizedAvoid) continue;
+    return classified.normalizedCode;
+  }
+
+  return null;
 }
 
 function buildNegativeCandidateRows(

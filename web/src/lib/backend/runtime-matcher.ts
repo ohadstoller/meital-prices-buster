@@ -482,7 +482,6 @@ function chooseRuntimeCandidateGroup(
   runtimeCandidateMatchingEnabled: boolean,
 ): CatalogGroup | "ambiguous" | undefined {
   if (!runtimeCandidateMatchingEnabled) return undefined;
-  if (hasProvidedSourceCode(line.itemCode)) return undefined;
 
   const selection = selectRuntimeCatalogCandidate(
     {
@@ -492,6 +491,9 @@ function chooseRuntimeCandidateGroup(
       lineTotal: line.lineTotal,
     },
     catalogRows.map(toRuntimeCandidateCatalogRow),
+    {
+      allowNameFallbackWhenReceiptCodePresent: true,
+    },
   );
 
   if (selection.status === "blocked") {

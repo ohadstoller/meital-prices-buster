@@ -12,8 +12,12 @@ The matching ladder remains fail closed:
 
 1. exact source code;
 2. approved active alias;
-3. runtime candidate scorer, only when both flags are true and the OCR row has
-   no provided source code.
+3. runtime candidate scorer, only when both flags are true, exact-code lookup
+   has missed, and guardrails accept the OCR/catalog name evidence.
+
+Runtime candidates can evaluate a name fallback for chain-private receipt codes
+after exact lookup misses. Invalid barcode-shaped codes and conflicting global
+barcodes still fail closed; global conflicts report `global_barcode_mismatch`.
 
 Runtime candidate matches are API/runtime-only. They do not persist aliases,
 canonical products, source products, or store prices, and fuzzy matching remains
@@ -38,9 +42,9 @@ Expanded source-name guardrail evidence:
 
 - [`runtime-candidate-evaluator-expanded-source-names-2026-06-19.json`](./runtime-candidate-evaluator-expanded-source-names-2026-06-19.json)
 - summary: [`runtime-candidate-expanded-source-name-guardrail-2026-06-19.md`](./runtime-candidate-expanded-source-name-guardrail-2026-06-19.md)
-- guardrail cases: `97`
+- guardrail cases: `147`
 - positive source-name cases: `50`
-- near-miss negative cases: `47`
+- near-miss negative cases: `97`
 - false positives: `0`
 - wrong-canonical matches: `0`
 - false negatives: `4`
@@ -66,9 +70,13 @@ cheaper evidence.
 
 ## Verification
 
+- `pnpm --silent --dir web identity:runtime-candidate-evaluator -- --format=json > docs/data/runtime-candidate-evaluator-expanded-source-names-2026-06-19.json`
+- `jq empty docs/data/runtime-candidate-evaluator-expanded-source-names-2026-06-19.json`
 - `pnpm --dir web exec vitest run src/lib/product-identity/__tests__/runtime-candidate-scorer.test.ts src/lib/product-identity/__tests__/runtime-candidate-evaluator-report.test.ts src/lib/product-identity/__tests__/runtime-candidate-evaluator-report-cli.test.ts src/lib/backend/__tests__/runtime-matcher.test.ts src/app/api/scan/__tests__/route.test.ts --pool=forks --maxWorkers=1`
 - `pnpm --dir web exec vitest run src/lib/product-identity/__tests__/full-catalog-runtime-readiness-report-cli.test.ts src/lib/product-identity/__tests__/runtime-candidate-evaluator-report.test.ts src/lib/product-identity/__tests__/runtime-candidate-evaluator-report-cli.test.ts src/lib/backend/__tests__/runtime-matcher.test.ts src/app/api/scan/__tests__/route.test.ts --pool=forks --maxWorkers=1`
 - `pnpm --dir web exec tsc --noEmit --pretty false`
+- `pnpm --dir web lint`
+- `pnpm --dir web test -- --pool=forks --maxWorkers=1`
 
 ## Remaining Gate
 

@@ -17,10 +17,10 @@ describe("runtime candidate evaluator report", () => {
       artifact: "runtime_candidate_evaluator_report",
       status: "runtime_candidate_guardrail_passed",
       counts: {
-        guardrailCases: 4,
+        guardrailCases: 6,
         importedCatalogCandidates: 2,
         positiveMatchCases: 2,
-        negativeNoMatchCases: 2,
+        negativeNoMatchCases: 4,
       },
       guardrail: {
         status: "guardrail_passed",
@@ -28,7 +28,7 @@ describe("runtime candidate evaluator report", () => {
           falsePositives: 0,
           wrongCanonicalMatches: 0,
           truePositiveMatches: 2,
-          trueNegativeBlocks: 2,
+          trueNegativeBlocks: 4,
         },
       },
       capabilityFlags: {
@@ -92,15 +92,15 @@ describe("runtime candidate evaluator report", () => {
     });
 
     expect(report.counts).toMatchObject({
-      guardrailCases: 1,
+      guardrailCases: 2,
       positiveMatchCases: 1,
-      negativeNoMatchCases: 0,
+      negativeNoMatchCases: 1,
     });
     expect(report.guardrail.counts).toMatchObject({
       falseNegatives: 1,
       falsePositives: 0,
       truePositiveMatches: 0,
-      trueNegativeBlocks: 0,
+      trueNegativeBlocks: 1,
     });
   });
 });

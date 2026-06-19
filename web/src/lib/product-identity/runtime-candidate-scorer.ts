@@ -256,10 +256,7 @@ export function selectRuntimeCatalogCandidate(
   const context = normalizeOptions(options);
   const receiptCode = classifySourceCode(receiptLine.itemCode);
 
-  if (
-    receiptCode.normalizedCode &&
-    !context.allowNameFallbackWhenReceiptCodePresent
-  ) {
+  if (receiptCode.normalizedCode && !canUseReceiptCodeNameFallback(context, receiptCode)) {
     return selection(
       "blocked",
       null,
@@ -287,6 +284,14 @@ export function selectRuntimeCatalogCandidate(
   }
 
   return selection("matched", top, scored, []);
+}
+
+function canUseReceiptCodeNameFallback(
+  context: ScoreContext,
+  receiptCode: ReturnType<typeof classifySourceCode>,
+): boolean {
+  if (!context.allowNameFallbackWhenReceiptCodePresent) return false;
+  return receiptCode.barcodeKind === "chain_private" || receiptCode.isGlobalBarcode;
 }
 
 export function evaluateRuntimeCandidateGuardrails(
@@ -475,9 +480,10 @@ function addGlobalBarcodeBlocker(
 ): void {
   const receiptCode = classifySourceCode(receiptLine.itemCode);
   const candidateCode = classifySourceCode(candidate.sourceItemCode);
+  if (!receiptCode.isGlobalBarcode) return;
+
   if (
-    receiptCode.isGlobalBarcode &&
-    candidateCode.isGlobalBarcode &&
+    !candidateCode.isGlobalBarcode ||
     receiptCode.normalizedCode !== candidateCode.normalizedCode
   ) {
     blockers.push("global_barcode_mismatch");

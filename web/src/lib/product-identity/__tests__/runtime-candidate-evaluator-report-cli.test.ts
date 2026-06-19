@@ -93,9 +93,9 @@ describe(
         artifact: "runtime_candidate_evaluator_report",
         status: "runtime_candidate_guardrail_passed",
         counts: {
-          guardrailCases: 2,
+          guardrailCases: 3,
           positiveMatchCases: 1,
-          negativeNoMatchCases: 1,
+          negativeNoMatchCases: 2,
         },
         capabilityFlags: {
           mayEnableRuntimeCandidateMatching: true,

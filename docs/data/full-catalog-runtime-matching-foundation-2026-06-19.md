@@ -53,7 +53,9 @@ Runtime name/package candidates may match only when:
 - one-sided percent evidence is absent;
 - brand/manufacturer evidence does not conflict when present;
 - the top candidate is separated from other canonicals by the ambiguity margin;
-- the OCR row does not already include a normalized source code that the exact-code ladder should handle.
+- exact source-code lookup has already missed, and any present receipt code is
+  chain-private. Invalid barcode-shaped codes and conflicting global barcodes
+  block runtime candidate fallback.
 
 The scorer always keeps `mayPersistAlias=false` and `mayWriteDb=false`.
 
