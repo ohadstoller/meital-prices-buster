@@ -37,7 +37,7 @@ describe("selected-store review queues report CLI", () => {
         staleCurrentPriceDetailsComplete: true,
       },
       detailStatus: {
-        storePriceRefresh: "review_rows_materialized_from_sample",
+        storePriceRefresh: "review_rows_materialized_from_full_report",
         staleCurrentPrice: "review_rows_materialized_from_sample",
       },
       capabilityFlags: {
@@ -75,6 +75,7 @@ describe("selected-store review queues report CLI", () => {
     const tempRoot = createTempRoot();
     const driftReport = buildDriftReportFixture();
     driftReport.samples.driftRows = [];
+    driftReport.reviewQueues.storePriceRefreshRows = [];
     const driftReportPath = writeJson(tempRoot, "drift-report.json", driftReport);
 
     const result = runScript(["--drift-report", driftReportPath]);
@@ -100,6 +101,39 @@ function runScript(args: string[]) {
 }
 
 function buildDriftReportFixture() {
+  const expansionCandidate = {
+    item_code: "7290000000004",
+    identity_risks: ["normalized_name_disagreement"],
+    source_rows: [
+      {
+        chain_key: "shufersal",
+        item_name: "מוצר לא מיובא",
+        store_code: "179",
+      },
+      {
+        chain_key: "rami_levy",
+        item_name: "שם אחר לאותו קוד",
+        store_code: "055",
+      },
+    ],
+  };
+  const storePriceRefreshRow = {
+    chain_key: "shufersal",
+    item_code: "7290000000001",
+    item_name: "מוצר מחיר חדש",
+    reasons: ["price_changed", "unit_price_changed"],
+    source_row_ref: "PriceFull-test.gz#ItemCode=7290000000001",
+    store_code: "179",
+  };
+  const staleCurrentPriceRow = {
+    chain_key: "rami_levy",
+    item_code: "7290000000003",
+    item_name: "נעלם מהסטייגינג",
+    price: 9,
+    source_product_id: "3",
+    store_code: "055",
+  };
+
   return {
     artifactKind: "selected_store_staging_drift_report",
     inputRefs: {
@@ -114,46 +148,16 @@ function buildDriftReportFixture() {
       unit_price_changed: 1,
     },
     expansionCandidateSummary: {
-      candidates: [
-        {
-          item_code: "7290000000004",
-          identity_risks: ["normalized_name_disagreement"],
-          source_rows: [
-            {
-              chain_key: "shufersal",
-              item_name: "מוצר לא מיובא",
-              store_code: "179",
-            },
-            {
-              chain_key: "rami_levy",
-              item_name: "שם אחר לאותו קוד",
-              store_code: "055",
-            },
-          ],
-        },
-      ],
+      candidates: [expansionCandidate],
+    },
+    reviewQueues: {
+      sourceExpansionCandidates: [expansionCandidate],
+      staleCurrentPriceRows: [staleCurrentPriceRow],
+      storePriceRefreshRows: [storePriceRefreshRow],
     },
     samples: {
-      driftRows: [
-        {
-          chain_key: "shufersal",
-          item_code: "7290000000001",
-          item_name: "מוצר מחיר חדש",
-          reasons: ["price_changed", "unit_price_changed"],
-          source_row_ref: "PriceFull-test.gz#ItemCode=7290000000001",
-          store_code: "179",
-        },
-      ],
-      importedCurrentPriceRowsMissingFromStaging: [
-        {
-          chain_key: "rami_levy",
-          item_code: "7290000000003",
-          item_name: "נעלם מהסטייגינג",
-          price: 9,
-          source_product_id: "3",
-          store_code: "055",
-        },
-      ],
+      driftRows: [storePriceRefreshRow],
+      importedCurrentPriceRowsMissingFromStaging: [staleCurrentPriceRow],
     },
   };
 }

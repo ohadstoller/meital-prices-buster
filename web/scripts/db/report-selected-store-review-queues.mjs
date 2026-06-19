@@ -58,7 +58,10 @@ function buildReviewQueueReport(driftReport, driftReportPath) {
     "Drift report input must be selected_store_staging_drift_report.",
   );
 
-  const expansionCandidates = driftReport.expansionCandidateSummary?.candidates ?? [];
+  const expansionCandidates =
+    driftReport.reviewQueues?.sourceExpansionCandidates ??
+    driftReport.expansionCandidateSummary?.candidates ??
+    [];
   const sourceExpansionReviewQueue = expansionCandidates.map((candidate) => ({
     item_code: candidate.item_code,
     identity_risks: candidate.identity_risks ?? [],
@@ -71,7 +74,8 @@ function buildReviewQueueReport(driftReport, driftReportPath) {
     source_rows: candidate.source_rows ?? [],
   }));
 
-  const sampledDriftRows = driftReport.samples?.driftRows ?? [];
+  const fullStorePriceRefreshRows = driftReport.reviewQueues?.storePriceRefreshRows;
+  const sampledDriftRows = fullStorePriceRefreshRows ?? driftReport.samples?.driftRows ?? [];
   const storePriceRefreshRows = sampledDriftRows
     .filter((row) => (row.reasons ?? []).some((reason) => PRICE_REFRESH_REASONS.has(reason)))
     .map((row) => ({
@@ -91,20 +95,24 @@ function buildReviewQueueReport(driftReport, driftReportPath) {
   const storePriceRefreshDetailStatus =
     storePriceRefreshReasonSignals > 0 && storePriceRefreshRows.length === 0
       ? "blocked_count_only_requires_db_materialization"
-      : "review_rows_materialized_from_sample";
+      : Array.isArray(fullStorePriceRefreshRows)
+        ? "review_rows_materialized_from_full_report"
+        : "review_rows_materialized_from_sample";
 
-  const staleCurrentPriceReviewQueue = (driftReport.samples?.importedCurrentPriceRowsMissingFromStaging ?? []).map(
-    (row) => ({
-      chain_key: row.chain_key,
-      item_code: row.item_code,
-      item_name: row.item_name,
-      price: row.price ?? null,
-      review_status: "needs_stale_or_retired_price_policy_decision",
-      permissions: disabledQueuePermissions(),
-      source_product_id: row.source_product_id ?? null,
-      store_code: row.store_code,
-    }),
-  );
+  const staleInputRows =
+    driftReport.reviewQueues?.staleCurrentPriceRows ??
+    driftReport.samples?.importedCurrentPriceRowsMissingFromStaging ??
+    [];
+  const staleCurrentPriceReviewQueue = staleInputRows.map((row) => ({
+    chain_key: row.chain_key,
+    item_code: row.item_code,
+    item_name: row.item_name,
+    price: row.price ?? null,
+    review_status: "needs_stale_or_retired_price_policy_decision",
+    permissions: disabledQueuePermissions(),
+    source_product_id: row.source_product_id ?? null,
+    store_code: row.store_code,
+  }));
   const staleDetailComplete =
     staleCurrentPriceReviewQueue.length ===
     (driftReport.counts?.importedCurrentPriceRowsMissingFromStaging ?? 0);

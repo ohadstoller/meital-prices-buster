@@ -38,7 +38,7 @@ The upstream drift report contains three store-price refresh signals:
 - `unit_price_changed`
 - `missing_current_selected_store_price`
 
-The row details are not materialized in the checked-in sampled drift JSON, so this queue is blocked with `store_price_refresh_row_details_require_db_mode_report_materialization`. A later DB-mode rerun should materialize these rows before any price refresh write is considered.
+The row details are not materialized in the checked-in sampled drift JSON, so this queue is blocked with `store_price_refresh_row_details_require_db_mode_report_materialization`. The drift report tooling now emits full `reviewQueues.storePriceRefreshRows` when rerun in DB mode; that rerun must happen before any price refresh write is considered.
 
 ### Stale Current-Price Review
 

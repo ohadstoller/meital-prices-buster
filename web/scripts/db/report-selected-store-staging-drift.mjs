@@ -16,6 +16,11 @@ const SELECTED_PROOF_STORES = [
   { chain_key: "shufersal", store_code: "179" },
   { chain_key: "rami_levy", store_code: "055" },
 ];
+const PRICE_REFRESH_REASONS = new Set([
+  "missing_current_selected_store_price",
+  "price_changed",
+  "unit_price_changed",
+]);
 
 async function main() {
   const options = parseArgs(process.argv.slice(2));
@@ -298,6 +303,7 @@ function buildDriftReport(input, options) {
     }
   }
   const expansionCandidateSummary = buildExpansionCandidateSummary(stagingRows, catalogBySourceKey);
+  const storePriceRefreshRows = buildStorePriceRefreshRows(rowClassifications);
 
   return {
     artifactKind: "selected_store_staging_drift_report",
@@ -323,6 +329,11 @@ function buildDriftReport(input, options) {
     },
     reasonCounts,
     expansionCandidateSummary,
+    reviewQueues: {
+      sourceExpansionCandidates: expansionCandidateSummary.candidates,
+      staleCurrentPriceRows: removedCatalogRows,
+      storePriceRefreshRows,
+    },
     samples: {
       expansionCandidates: expansionCandidateSummary.candidates.slice(0, SAMPLE_LIMIT),
       driftRows: rowClassifications.slice(0, SAMPLE_LIMIT),
@@ -354,6 +365,19 @@ function buildDriftReport(input, options) {
       "live_proof_not_promoted",
     ],
   };
+}
+
+function buildStorePriceRefreshRows(rowClassifications) {
+  return rowClassifications
+    .filter((row) => row.reasons.some((reason) => PRICE_REFRESH_REASONS.has(reason)))
+    .map((row) => ({
+      chain_key: row.chain_key,
+      item_code: row.item_code,
+      item_name: row.item_name,
+      reasons: row.reasons.filter((reason) => PRICE_REFRESH_REASONS.has(reason)),
+      source_row_ref: row.source_row_ref,
+      store_code: row.store_code,
+    }));
 }
 
 function buildExpansionCandidateSummary(stagingRows, catalogBySourceKey) {

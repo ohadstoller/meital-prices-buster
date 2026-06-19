@@ -69,6 +69,24 @@ describe("selected-store staging drift report CLI", () => {
       item_code: "7290000000004",
       status: "review_only_two_store_global_candidate_with_identity_risks",
     });
+    expect(report.reviewQueues).toMatchObject({
+      sourceExpansionCandidates: [
+        expect.objectContaining({
+          item_code: "7290000000004",
+        }),
+      ],
+      staleCurrentPriceRows: [
+        expect.objectContaining({
+          item_code: "7290000000003",
+        }),
+      ],
+      storePriceRefreshRows: [
+        expect.objectContaining({
+          item_code: "7290000000001",
+          reasons: ["price_changed"],
+        }),
+      ],
+    });
     expect(report.samples.driftRows).toEqual(
       expect.arrayContaining([
         expect.objectContaining({
