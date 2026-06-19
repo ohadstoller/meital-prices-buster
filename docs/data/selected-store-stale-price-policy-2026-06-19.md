@@ -25,9 +25,16 @@ Runtime loaders already require store prices to match the latest completed offic
 
 That means these retained rows are audit data only. They cannot support a customer-facing cheaper finding unless a future official-source refresh imports a current row and the evaluator passes.
 
-## Remaining Blocker
+## Store-Price Refresh Follow-up
 
-The store-price refresh queue still needs a DB-mode rerun with `DATABASE_URL`/Railway DB access so full `storePriceRefreshRows` are materialized. Do not refresh prices from aggregate drift counts alone.
+The store-price refresh queue has since been materialized and consumed by the controlled refresh slice in [`selected-store-price-refresh-2026-06-19.md`](./selected-store-price-refresh-2026-06-19.md).
+
+The follow-up result is still conservative:
+
+- Rami Levy `055` / `7290000000138` is current at the latest staging snapshot price `7.60`.
+- Shufersal `179` / `7290000047621` remains blocked because `cp_tnuva_white_cheese_5pct_250g` is excluded from the first live store-price proof subset.
+- No stale rows are deleted or retired.
+- Do not refresh future prices from aggregate drift counts alone.
 
 ## Safety
 

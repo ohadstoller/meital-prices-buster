@@ -43,7 +43,7 @@ The row details are now materialized from the DB-mode drift report. They remain 
 - `7290000000138` - Rami Levy `055` - בטטה: current imported price/unit price `6.90`, latest staged price/unit price `7.60`.
 - `7290000047621` - Shufersal `179` - גבינה לבנה 5% 250ג תנובה: imported source row exists, but current selected-store price is missing; latest staged price `5.87`, unit price `2.35`.
 
-A later controlled store-price refresh slice may consume these rows, but this report does not approve that write.
+A later controlled store-price refresh slice consumed these rows in [`selected-store-price-refresh-2026-06-19.md`](./selected-store-price-refresh-2026-06-19.md). Final state: the Rami Levy `7290000000138` row is current at `7.60`; the Shufersal `7290000047621` row remains blocked because its canonical key is excluded from the first live store-price proof subset. This report still does not approve store-price writes by itself.
 
 ### Stale Current-Price Review
 
@@ -67,5 +67,5 @@ All capability flags remain false:
 ## Next Tasks
 
 - Source-review the 14 identity-risked two-store candidates.
-- Decide and run a controlled store-price refresh slice for the 2 materialized refresh rows only if the import/evaluator gate approves it.
+- Keep the controlled store-price refresh slice as the enforcement path for future materialized refresh rows; it must continue blocking excluded canonical keys and must not write from aggregate reason counts.
 - Keep stale imported current prices retained for audit and excluded from runtime current-price evidence unless a later retirement/refresh policy changes that behavior.

@@ -25,6 +25,7 @@
     "db:report:selected-store-source-review-precheck": "node scripts/db/report-selected-store-source-review-precheck.mjs",
     "db:report:selected-store-stale-price-policy": "node scripts/db/report-selected-store-stale-price-policy.mjs",
     "db:expand:selected-store-catalog": "node scripts/db/import-selected-store-catalog-expansion.mjs",
+    "db:refresh:selected-store-prices": "node scripts/db/refresh-selected-store-prices.mjs",
     "db:status": "node scripts/db/migrate.mjs status",
     "db:verify": "node scripts/db/verify-schema.mjs",
     "ocr:live-corpus-smoke": "node scripts/ocr/live-ocr-corpus-smoke.mjs",

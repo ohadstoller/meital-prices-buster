@@ -1,0 +1,127 @@
+{
+  "artifactKind": "selected_store_price_refresh_report",
+  "artifactVersion": "1.0",
+  "mode": "dry-run",
+  "status": "dry_run_valid",
+  "generatedAt": "2026-06-19T13:03:59.732Z",
+  "inputRefs": {
+    "reviewQueues": "docs/data/selected-store-review-queues-2026-06-19.json",
+    "storePriceApproval": "docs/data/mvp-store-price-import-approval.json",
+    "snapshotId": "23",
+    "snapshotDate": "2026-06-19"
+  },
+  "policy": {
+    "refresh_policy": "selected_store_price_refresh_2026_06_19",
+    "writes_from_aggregate_reason_counts": false,
+    "canonical_source_alias_truth_writes_allowed": false,
+    "fuzzy_matching_enabled": false,
+    "arbitrary_hebrew_receipt_support_claimed": false
+  },
+  "counts": {
+    "materialized_refresh_rows": 2,
+    "accepted_existing_noop_rows": 1,
+    "accepted_write_rows": 0,
+    "blocked_rows": 1,
+    "rows_written": 0
+  },
+  "databaseSnapshot": {
+    "import_snapshot_id": "23",
+    "latest_portal_staging_snapshot_date": "2026-06-19"
+  },
+  "decisions": [
+    {
+      "chain_key": "rami_levy",
+      "item_code": "7290000000138",
+      "item_name": "בטטה",
+      "old_price": 6.9,
+      "old_snapshot_date": "2026-06-18",
+      "refresh_reasons": [
+        "price_changed",
+        "unit_price_changed"
+      ],
+      "source_row_ref": "PriceFull7290058140886-055-202606190010.gz#ItemCode=7290000000138",
+      "staged_price": 7.6,
+      "staged_price_update_date": "2026-06-18",
+      "staged_unit_price": 7.6,
+      "store_code": "055",
+      "target_snapshot_date": "2026-06-19",
+      "dbEvidence": {
+        "alias_canonical_ids": [
+          "443"
+        ],
+        "canonical_candidates": [
+          "443"
+        ],
+        "existing_target_snapshot_price": {
+          "canonical_product_id": "443",
+          "price": 7.6,
+          "price_update_date": "2026-06-18",
+          "snapshot_date": "2026-06-19",
+          "unit_price": 7.6
+        },
+        "source_canonical_key": "cp_catalog_7290000000138",
+        "selected_store_id": "5",
+        "source_product_id": "954"
+      },
+      "writePayload": {
+        "canonical_product_id": "443",
+        "price": 7.6,
+        "price_update_date": "2026-06-18",
+        "source_product_id": "954",
+        "store_id": "5",
+        "unit_price": 7.6
+      },
+      "write_decision": "accepted_existing_row_already_current",
+      "blockers": []
+    },
+    {
+      "chain_key": "shufersal",
+      "item_code": "7290000047621",
+      "item_name": "גבינה לבנה 5% 250ג תנובה",
+      "old_price": null,
+      "old_snapshot_date": null,
+      "refresh_reasons": [
+        "missing_current_selected_store_price"
+      ],
+      "source_row_ref": "PriceFull7290027600007-007-179-20260619-030000.gz#ItemCode=7290000047621",
+      "staged_price": 5.87,
+      "staged_price_update_date": "2026-04-30",
+      "staged_unit_price": 2.35,
+      "store_code": "179",
+      "target_snapshot_date": "2026-06-19",
+      "dbEvidence": {
+        "alias_canonical_ids": [
+          "9"
+        ],
+        "canonical_candidates": [
+          "9"
+        ],
+        "existing_target_snapshot_price": null,
+        "source_canonical_key": "cp_tnuva_white_cheese_5pct_250g",
+        "selected_store_id": "4",
+        "source_product_id": "23"
+      },
+      "writePayload": null,
+      "write_decision": "blocked_no_write",
+      "blockers": [
+        "store_price_scope_excluded_canonical_key"
+      ]
+    }
+  ],
+  "blockers": [
+    "store_price_scope_excluded_canonical_key",
+    "evaluator_required_before_any_new_live_proof",
+    "canonical_source_alias_fuzzy_gates_unchanged"
+  ],
+  "capabilityFlags": {
+    "aliasActivationAllowed": false,
+    "canonicalWritesAllowed": false,
+    "fuzzyMatchingAllowed": false,
+    "liveProofPromoted": false,
+    "productAliasesWritten": false,
+    "sourceProductsWritten": false,
+    "sourceTruthWritesAllowed": false,
+    "storePricesWritten": false
+  },
+  "writeResult": null
+}
