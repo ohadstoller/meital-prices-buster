@@ -1,0 +1,3046 @@
+{
+  "artifactKind": "official_catalog_staging_report",
+  "artifactVersion": "1.0",
+  "capabilityFlags": {
+    "aliasActivationAllowed": false,
+    "canonicalWritesAllowed": false,
+    "fuzzyMatchingAllowed": false,
+    "liveProofPromoted": false,
+    "productAliasesWritten": false,
+    "sourceProductsWritten": false,
+    "sourceTruthWritesAllowed": false,
+    "stagingRowsWritten": true,
+    "storePricesWritten": false
+  },
+  "counts": {
+    "chain_counts": {
+      "shufersal": {
+        "chain_code": "7290027600007",
+        "source_files": 1,
+        "staging_rows": 3490,
+        "stores": [
+          "179"
+        ]
+      },
+      "rami_levy": {
+        "chain_code": "7290058140886",
+        "source_files": 1,
+        "staging_rows": 9546,
+        "stores": [
+          "055"
+        ]
+      }
+    },
+    "code_kind_counts": {
+      "chain_private": 314,
+      "global_ean13": 12437,
+      "global_upca": 141,
+      "invalid": 144
+    },
+    "duplicate_rows": 10,
+    "source_files": 2,
+    "source_rows_seen": 13046,
+    "staging_rows": 13036,
+    "warnings": 356
+  },
+  "generatedAt": "2026-06-19T01:11:57.019Z",
+  "inputRefs": {
+    "input_ref": "docs/data/mvp-canonical-seed-import-mapping-contract.json",
+    "input_type": "selected_store_official_portals"
+  },
+  "mode": "write-staging",
+  "sourceFiles": [
+    {
+      "chain_code": "7290027600007",
+      "chain_key": "shufersal",
+      "download_url": "https://pricesprodpublic.blob.core.windows.net/pricefull/PriceFull7290027600007-007-179-20260619-030000.gz",
+      "duplicate_row_count": 0,
+      "external_store_id": "179",
+      "source_file": "PriceFull7290027600007-007-179-20260619-030000.gz",
+      "snapshot_date": "2026-06-19",
+      "source_row_count": 3490,
+      "staging_row_count": 3490,
+      "warning_count": 1
+    },
+    {
+      "chain_code": "7290058140886",
+      "chain_key": "rami_levy",
+      "download_url": "https://url.publishedprices.co.il/file/d/PriceFull7290058140886-055-202606190010.gz",
+      "duplicate_row_count": 10,
+      "external_store_id": "055",
+      "source_file": "PriceFull7290058140886-055-202606190010.gz",
+      "snapshot_date": "2026-06-19",
+      "source_row_count": 9556,
+      "staging_row_count": 9546,
+      "warning_count": 355
+    }
+  ],
+  "reportDetail": "summary",
+  "stagingRowsOmitted": 13036,
+  "stagingRowsSample": [
+    {
+      "chain_code": "7290027600007",
+      "chain_key": "shufersal",
+      "code_classification": {
+        "input": "11210000094",
+        "normalizedCode": "11210000094",
+        "barcodeKind": "chain_private",
+        "isGlobalBarcode": false,
+        "isWeighted": false,
+        "reason": "numeric_private_source_code"
+      },
+      "item_code": "11210000094",
+      "item_name": "רוטב טבסקו 60 מ\"ל",
+      "item_price": 14.9,
+      "manufacturer_name": "ניצן",
+      "normalized_name": "רוטב טבסקו 60 מל",
+      "price_update_date": "2025-04-21",
+      "quantity_unit": "מיליליטר",
+      "quantity_value": 60,
+      "raw": {
+        "ItemCode": "11210000094",
+        "ItemName": "רוטב טבסקו 60 מ\"ל",
+        "code_classification": {
+          "input": "11210000094",
+          "normalizedCode": "11210000094",
+          "barcodeKind": "chain_private",
+          "isGlobalBarcode": false,
+          "isWeighted": false,
+          "reason": "numeric_private_source_code"
+        },
+        "normalized_name": "רוטב טבסקו 60 מל",
+        "row_number": 1
+      },
+      "row_number": 1,
+      "snapshot_date": "2026-06-19",
+      "source_file": "PriceFull7290027600007-007-179-20260619-030000.gz",
+      "source_row_ref": "PriceFull7290027600007-007-179-20260619-030000.gz#row=1&ItemCode=11210000094",
+      "store_code": "179",
+      "unit_of_measure": "100 מיליליטר",
+      "unit_price": 24.83
+    },
+    {
+      "chain_code": "7290027600007",
+      "chain_key": "shufersal",
+      "code_classification": {
+        "input": "11210009387",
+        "normalizedCode": "11210009387",
+        "barcodeKind": "chain_private",
+        "isGlobalBarcode": false,
+        "isWeighted": false,
+        "reason": "numeric_private_source_code"
+      },
+      "item_code": "11210009387",
+      "item_name": "רוטב טבסקו ירוק 60 מ\"ל",
+      "item_price": 14.9,
+      "manufacturer_name": "ניצן",
+      "normalized_name": "רוטב טבסקו ירוק 60 מל",
+      "price_update_date": "2025-04-21",
+      "quantity_unit": "מיליליטר",
+      "quantity_value": 60,
+      "raw": {
+        "ItemCode": "11210009387",
+        "ItemName": "רוטב טבסקו ירוק 60 מ\"ל",
+        "code_classification": {
+          "input": "11210009387",
+          "normalizedCode": "11210009387",
+          "barcodeKind": "chain_private",
+          "isGlobalBarcode": false,
+          "isWeighted": false,
+          "reason": "numeric_private_source_code"
+        },
+        "normalized_name": "רוטב טבסקו ירוק 60 מל",
+        "row_number": 2
+      },
+      "row_number": 2,
+      "snapshot_date": "2026-06-19",
+      "source_file": "PriceFull7290027600007-007-179-20260619-030000.gz",
+      "source_row_ref": "PriceFull7290027600007-007-179-20260619-030000.gz#row=2&ItemCode=11210009387",
+      "store_code": "179",
+      "unit_of_measure": "100 מיליליטר",
+      "unit_price": 24.83
+    },
+    {
+      "chain_code": "7290027600007",
+      "chain_key": "shufersal",
+      "code_classification": {
+        "input": "11210698055",
+        "normalizedCode": "11210698055",
+        "barcodeKind": "chain_private",
+        "isGlobalBarcode": false,
+        "isWeighted": false,
+        "reason": "numeric_private_source_code"
+      },
+      "item_code": "11210698055",
+      "item_name": "טבסקו סרירצה 566 מ\"ל",
+      "item_price": 30.9,
+      "manufacturer_name": "מקאילהייני",
+      "normalized_name": "טבסקו סרירצה 566 מל",
+      "price_update_date": "2024-12-15",
+      "quantity_unit": "מיליליטר",
+      "quantity_value": 566,
+      "raw": {
+        "ItemCode": "11210698055",
+        "ItemName": "טבסקו סרירצה 566 מ\"ל",
+        "code_classification": {
+          "input": "11210698055",
+          "normalizedCode": "11210698055",
+          "barcodeKind": "chain_private",
+          "isGlobalBarcode": false,
+          "isWeighted": false,
+          "reason": "numeric_private_source_code"
+        },
+        "normalized_name": "טבסקו סרירצה 566 מל",
+        "row_number": 3
+      },
+      "row_number": 3,
+      "snapshot_date": "2026-06-19",
+      "source_file": "PriceFull7290027600007-007-179-20260619-030000.gz",
+      "source_row_ref": "PriceFull7290027600007-007-179-20260619-030000.gz#row=3&ItemCode=11210698055",
+      "store_code": "179",
+      "unit_of_measure": "100 מיליליטר",
+      "unit_price": 5.46
+    },
+    {
+      "chain_code": "7290027600007",
+      "chain_key": "shufersal",
+      "code_classification": {
+        "input": "16000423534",
+        "normalizedCode": "16000423534",
+        "barcodeKind": "chain_private",
+        "isGlobalBarcode": false,
+        "isWeighted": false,
+        "reason": "numeric_private_source_code"
+      },
+      "item_code": "16000423534",
+      "item_name": "חטיף שיבולת ושוקולד5",
+      "item_price": 22.9,
+      "manufacturer_name": "גנרל מילס סאן אדריאן",
+      "normalized_name": "חטיף שיבולת ושוקולד5",
+      "price_update_date": "2025-01-30",
+      "quantity_unit": "גרם",
+      "quantity_value": 210,
+      "raw": {
+        "ItemCode": "16000423534",
+        "ItemName": "חטיף שיבולת ושוקולד5",
+        "code_classification": {
+          "input": "16000423534",
+          "normalizedCode": "16000423534",
+          "barcodeKind": "chain_private",
+          "isGlobalBarcode": false,
+          "isWeighted": false,
+          "reason": "numeric_private_source_code"
+        },
+        "normalized_name": "חטיף שיבולת ושוקולד5",
+        "row_number": 4
+      },
+      "row_number": 4,
+      "snapshot_date": "2026-06-19",
+      "source_file": "PriceFull7290027600007-007-179-20260619-030000.gz",
+      "source_row_ref": "PriceFull7290027600007-007-179-20260619-030000.gz#row=4&ItemCode=16000423534",
+      "store_code": "179",
+      "unit_of_measure": "100 גרם",
+      "unit_price": 10.9
+    },
+    {
+      "chain_code": "7290027600007",
+      "chain_key": "shufersal",
+      "code_classification": {
+        "input": "16000548404",
+        "normalizedCode": "16000548404",
+        "barcodeKind": "chain_private",
+        "isGlobalBarcode": false,
+        "isWeighted": false,
+        "reason": "numeric_private_source_code"
+      },
+      "item_code": "16000548404",
+      "item_name": "חטיף נייטשר וואלי דבש5יח",
+      "item_price": 22.9,
+      "manufacturer_name": "גנרל מילס סאן אדריאן",
+      "normalized_name": "חטיף נייטשר וואלי דבש5יח",
+      "price_update_date": "2025-01-30",
+      "quantity_unit": "גרם",
+      "quantity_value": 210,
+      "raw": {
+        "ItemCode": "16000548404",
+        "ItemName": "חטיף נייטשר וואלי דבש5יח",
+        "code_classification": {
+          "input": "16000548404",
+          "normalizedCode": "16000548404",
+          "barcodeKind": "chain_private",
+          "isGlobalBarcode": false,
+          "isWeighted": false,
+          "reason": "numeric_private_source_code"
+        },
+        "normalized_name": "חטיף נייטשר וואלי דבש5יח",
+        "row_number": 5
+      },
+      "row_number": 5,
+      "snapshot_date": "2026-06-19",
+      "source_file": "PriceFull7290027600007-007-179-20260619-030000.gz",
+      "source_row_ref": "PriceFull7290027600007-007-179-20260619-030000.gz#row=5&ItemCode=16000548404",
+      "store_code": "179",
+      "unit_of_measure": "100 גרם",
+      "unit_price": 10.9
+    },
+    {
+      "chain_code": "7290027600007",
+      "chain_key": "shufersal",
+      "code_classification": {
+        "input": "18000701223",
+        "normalizedCode": "18000701223",
+        "barcodeKind": "chain_private",
+        "isGlobalBarcode": false,
+        "isWeighted": false,
+        "reason": "numeric_private_source_code"
+      },
+      "item_code": "18000701223",
+      "item_name": "תערובת לעוגת שוקולד425גר",
+      "item_price": 22.9,
+      "manufacturer_name": "גנרל מילס",
+      "normalized_name": "תערובת לעוגת שוקולד425גר",
+      "price_update_date": "2024-12-18",
+      "quantity_unit": "גרם",
+      "quantity_value": 425,
+      "raw": {
+        "ItemCode": "18000701223",
+        "ItemName": "תערובת לעוגת שוקולד425גר",
+        "code_classification": {
+          "input": "18000701223",
+          "normalizedCode": "18000701223",
+          "barcodeKind": "chain_private",
+          "isGlobalBarcode": false,
+          "isWeighted": false,
+          "reason": "numeric_private_source_code"
+        },
+        "normalized_name": "תערובת לעוגת שוקולד425גר",
+        "row_number": 6
+      },
+      "row_number": 6,
+      "snapshot_date": "2026-06-19",
+      "source_file": "PriceFull7290027600007-007-179-20260619-030000.gz",
+      "source_row_ref": "PriceFull7290027600007-007-179-20260619-030000.gz#row=6&ItemCode=18000701223",
+      "store_code": "179",
+      "unit_of_measure": "100 גרם",
+      "unit_price": 5.39
+    },
+    {
+      "chain_code": "7290027600007",
+      "chain_key": "shufersal",
+      "code_classification": {
+        "input": "18000703494",
+        "normalizedCode": "18000703494",
+        "barcodeKind": "chain_private",
+        "isGlobalBarcode": false,
+        "isWeighted": false,
+        "reason": "numeric_private_source_code"
+      },
+      "item_code": "18000703494",
+      "item_name": "תערובת לעוגת וניל 390גרם",
+      "item_price": 22.9,
+      "manufacturer_name": "גנרל מילס",
+      "normalized_name": "תערובת לעוגת וניל 390גרם",
+      "price_update_date": "2024-12-18",
+      "quantity_unit": "גרם",
+      "quantity_value": 390,
+      "raw": {
+        "ItemCode": "18000703494",
+        "ItemName": "תערובת לעוגת וניל 390גרם",
+        "code_classification": {
+          "input": "18000703494",
+          "normalizedCode": "18000703494",
+          "barcodeKind": "chain_private",
+          "isGlobalBarcode": false,
+          "isWeighted": false,
+          "reason": "numeric_private_source_code"
+        },
+        "normalized_name": "תערובת לעוגת וניל 390גרם",
+        "row_number": 7
+      },
+      "row_number": 7,
+      "snapshot_date": "2026-06-19",
+      "source_file": "PriceFull7290027600007-007-179-20260619-030000.gz",
+      "source_row_ref": "PriceFull7290027600007-007-179-20260619-030000.gz#row=7&ItemCode=18000703494",
+      "store_code": "179",
+      "unit_of_measure": "100 גרם",
+      "unit_price": 5.87
+    },
+    {
+      "chain_code": "7290027600007",
+      "chain_key": "shufersal",
+      "code_classification": {
+        "input": "18000766413",
+        "normalizedCode": "18000766413",
+        "barcodeKind": "chain_private",
+        "isGlobalBarcode": false,
+        "isWeighted": false,
+        "reason": "numeric_private_source_code"
+      },
+      "item_code": "18000766413",
+      "item_name": "תערובת לעוגה בראוניס415ג",
+      "item_price": 22.9,
+      "manufacturer_name": "גנרל מילס",
+      "normalized_name": "תערובת לעוגה בראוניס415ג",
+      "price_update_date": "2024-12-18",
+      "quantity_unit": "גרם",
+      "quantity_value": 415,
+      "raw": {
+        "ItemCode": "18000766413",
+        "ItemName": "תערובת לעוגה בראוניס415ג",
+        "code_classification": {
+          "input": "18000766413",
+          "normalizedCode": "18000766413",
+          "barcodeKind": "chain_private",
+          "isGlobalBarcode": false,
+          "isWeighted": false,
+          "reason": "numeric_private_source_code"
+        },
+        "normalized_name": "תערובת לעוגה בראוניס415ג",
+        "row_number": 8
+      },
+      "row_number": 8,
+      "snapshot_date": "2026-06-19",
+      "source_file": "PriceFull7290027600007-007-179-20260619-030000.gz",
+      "source_row_ref": "PriceFull7290027600007-007-179-20260619-030000.gz#row=8&ItemCode=18000766413",
+      "store_code": "179",
+      "unit_of_measure": "100 גרם",
+      "unit_price": 5.52
+    },
+    {
+      "chain_code": "7290027600007",
+      "chain_key": "shufersal",
+      "code_classification": {
+        "input": "22200956932",
+        "normalizedCode": "22200956932",
+        "barcodeKind": "chain_private",
+        "isGlobalBarcode": false,
+        "isWeighted": false,
+        "reason": "numeric_private_source_code"
+      },
+      "item_code": "22200956932",
+      "item_name": "ספיד סטיק גל24/7כחול85ג",
+      "item_price": 23.9,
+      "manufacturer_name": "קולגייט-פלמוליב",
+      "normalized_name": "ספיד סטיק גל24 7כחול85ג",
+      "price_update_date": "2024-12-22",
+      "quantity_unit": "גרם",
+      "quantity_value": 85,
+      "raw": {
+        "ItemCode": "22200956932",
+        "ItemName": "ספיד סטיק גל24/7כחול85ג",
+        "code_classification": {
+          "input": "22200956932",
+          "normalizedCode": "22200956932",
+          "barcodeKind": "chain_private",
+          "isGlobalBarcode": false,
+          "isWeighted": false,
+          "reason": "numeric_private_source_code"
+        },
+        "normalized_name": "ספיד סטיק גל24 7כחול85ג",
+        "row_number": 9
+      },
+      "row_number": 9,
+      "snapshot_date": "2026-06-19",
+      "source_file": "PriceFull7290027600007-007-179-20260619-030000.gz",
+      "source_row_ref": "PriceFull7290027600007-007-179-20260619-030000.gz#row=9&ItemCode=22200956932",
+      "store_code": "179",
+      "unit_of_measure": "100 גרם",
+      "unit_price": 28.12
+    },
+    {
+      "chain_code": "7290027600007",
+      "chain_key": "shufersal",
+      "code_classification": {
+        "input": "25675120037",
+        "normalizedCode": "25675120037",
+        "barcodeKind": "chain_private",
+        "isGlobalBarcode": false,
+        "isWeighted": false,
+        "reason": "numeric_private_source_code"
+      },
+      "item_code": "25675120037",
+      "item_name": "חמצוצים בטעם תות 100 גרם",
+      "item_price": 14.9,
+      "manufacturer_name": "ירוג",
+      "normalized_name": "חמצוצים בטעם תות 100 גרם",
+      "price_update_date": "2026-05-10",
+      "quantity_unit": "גרם",
+      "quantity_value": 100,
+      "raw": {
+        "ItemCode": "25675120037",
+        "ItemName": "חמצוצים בטעם תות 100 גרם",
+        "code_classification": {
+          "input": "25675120037",
+          "normalizedCode": "25675120037",
+          "barcodeKind": "chain_private",
+          "isGlobalBarcode": false,
+          "isWeighted": false,
+          "reason": "numeric_private_source_code"
+        },
+        "normalized_name": "חמצוצים בטעם תות 100 גרם",
+        "row_number": 10
+      },
+      "row_number": 10,
+      "snapshot_date": "2026-06-19",
+      "source_file": "PriceFull7290027600007-007-179-20260619-030000.gz",
+      "source_row_ref": "PriceFull7290027600007-007-179-20260619-030000.gz#row=10&ItemCode=25675120037",
+      "store_code": "179",
+      "unit_of_measure": "100 גרם",
+      "unit_price": 14.9
+    },
+    {
+      "chain_code": "7290027600007",
+      "chain_key": "shufersal",
+      "code_classification": {
+        "input": "25675120068",
+        "normalizedCode": "25675120068",
+        "barcodeKind": "chain_private",
+        "isGlobalBarcode": false,
+        "isWeighted": false,
+        "reason": "numeric_private_source_code"
+      },
+      "item_code": "25675120068",
+      "item_name": "חמצוצים בטעם קולה 100גרם",
+      "item_price": 14.9,
+      "manufacturer_name": "ירוג",
+      "normalized_name": "חמצוצים בטעם קולה 100גרם",
+      "price_update_date": "2026-05-10",
+      "quantity_unit": "גרם",
+      "quantity_value": 100,
+      "raw": {
+        "ItemCode": "25675120068",
+        "ItemName": "חמצוצים בטעם קולה 100גרם",
+        "code_classification": {
+          "input": "25675120068",
+          "normalizedCode": "25675120068",
+          "barcodeKind": "chain_private",
+          "isGlobalBarcode": false,
+          "isWeighted": false,
+          "reason": "numeric_private_source_code"
+        },
+        "normalized_name": "חמצוצים בטעם קולה 100גרם",
+        "row_number": 11
+      },
+      "row_number": 11,
+      "snapshot_date": "2026-06-19",
+      "source_file": "PriceFull7290027600007-007-179-20260619-030000.gz",
+      "source_row_ref": "PriceFull7290027600007-007-179-20260619-030000.gz#row=11&ItemCode=25675120068",
+      "store_code": "179",
+      "unit_of_measure": "100 גרם",
+      "unit_price": 14.9
+    },
+    {
+      "chain_code": "7290027600007",
+      "chain_key": "shufersal",
+      "code_classification": {
+        "input": "27000867044",
+        "normalizedCode": "27000867044",
+        "barcodeKind": "chain_private",
+        "isGlobalBarcode": false,
+        "isWeighted": false,
+        "reason": "numeric_private_source_code"
+      },
+      "item_code": "27000867044",
+      "item_name": "רוטב ברביקיו לתיבול510ג",
+      "item_price": 17.5,
+      "manufacturer_name": "---",
+      "normalized_name": "רוטב ברביקיו לתיבול510ג",
+      "price_update_date": "2025-05-19",
+      "quantity_unit": "גרם",
+      "quantity_value": 510,
+      "raw": {
+        "ItemCode": "27000867044",
+        "ItemName": "רוטב ברביקיו לתיבול510ג",
+        "code_classification": {
+          "input": "27000867044",
+          "normalizedCode": "27000867044",
+          "barcodeKind": "chain_private",
+          "isGlobalBarcode": false,
+          "isWeighted": false,
+          "reason": "numeric_private_source_code"
+        },
+        "normalized_name": "רוטב ברביקיו לתיבול510ג",
+        "row_number": 12
+      },
+      "row_number": 12,
+      "snapshot_date": "2026-06-19",
+      "source_file": "PriceFull7290027600007-007-179-20260619-030000.gz",
+      "source_row_ref": "PriceFull7290027600007-007-179-20260619-030000.gz#row=12&ItemCode=27000867044",
+      "store_code": "179",
+      "unit_of_measure": "100 גרם",
+      "unit_price": 3.43
+    },
+    {
+      "chain_code": "7290027600007",
+      "chain_key": "shufersal",
+      "code_classification": {
+        "input": "30107014",
+        "normalizedCode": "30107014",
+        "barcodeKind": "chain_private",
+        "isGlobalBarcode": false,
+        "isWeighted": false,
+        "reason": "numeric_private_source_code"
+      },
+      "item_code": "30107014",
+      "item_name": "נייר גלגול גדול+פילטר יח",
+      "item_price": 5.9,
+      "manufacturer_name": null,
+      "normalized_name": "נייר גלגול גדול פילטר יח",
+      "price_update_date": "2018-11-14",
+      "quantity_unit": "יחידות",
+      "quantity_value": 1,
+      "raw": {
+        "ItemCode": "30107014",
+        "ItemName": "נייר גלגול גדול+פילטר יח",
+        "code_classification": {
+          "input": "30107014",
+          "normalizedCode": "30107014",
+          "barcodeKind": "chain_private",
+          "isGlobalBarcode": false,
+          "isWeighted": false,
+          "reason": "numeric_private_source_code"
+        },
+        "normalized_name": "נייר גלגול גדול פילטר יח",
+        "row_number": 13
+      },
+      "row_number": 13,
+      "snapshot_date": "2026-06-19",
+      "source_file": "PriceFull7290027600007-007-179-20260619-030000.gz",
+      "source_row_ref": "PriceFull7290027600007-007-179-20260619-030000.gz#row=13&ItemCode=30107014",
+      "store_code": "179",
+      "unit_of_measure": "יחידות",
+      "unit_price": 5.9
+    },
+    {
+      "chain_code": "7290027600007",
+      "chain_key": "shufersal",
+      "code_classification": {
+        "input": "30112902",
+        "normalizedCode": "30112902",
+        "barcodeKind": "chain_private",
+        "isGlobalBarcode": false,
+        "isWeighted": false,
+        "reason": "numeric_private_source_code"
+      },
+      "item_code": "30112902",
+      "item_name": "נייר גלגול קטן+פילטר יח",
+      "item_price": 5,
+      "manufacturer_name": "REPUBLIC TECHNOLOGIES",
+      "normalized_name": "נייר גלגול קטן פילטר יח",
+      "price_update_date": "2022-12-16",
+      "quantity_unit": "יחידות",
+      "quantity_value": 1,
+      "raw": {
+        "ItemCode": "30112902",
+        "ItemName": "נייר גלגול קטן+פילטר יח",
+        "code_classification": {
+          "input": "30112902",
+          "normalizedCode": "30112902",
+          "barcodeKind": "chain_private",
+          "isGlobalBarcode": false,
+          "isWeighted": false,
+          "reason": "numeric_private_source_code"
+        },
+        "normalized_name": "נייר גלגול קטן פילטר יח",
+        "row_number": 14
+      },
+      "row_number": 14,
+      "snapshot_date": "2026-06-19",
+      "source_file": "PriceFull7290027600007-007-179-20260619-030000.gz",
+      "source_row_ref": "PriceFull7290027600007-007-179-20260619-030000.gz#row=14&ItemCode=30112902",
+      "store_code": "179",
+      "unit_of_measure": "יחידות",
+      "unit_price": 5
+    },
+    {
+      "chain_code": "7290027600007",
+      "chain_key": "shufersal",
+      "code_classification": {
+        "input": "30112919",
+        "normalizedCode": "30112919",
+        "barcodeKind": "chain_private",
+        "isGlobalBarcode": false,
+        "isWeighted": false,
+        "reason": "numeric_private_source_code"
+      },
+      "item_code": "30112919",
+      "item_name": "נייר גלגול בינוני+פילטר",
+      "item_price": 5,
+      "manufacturer_name": null,
+      "normalized_name": "נייר גלגול בינוני פילטר",
+      "price_update_date": "2018-11-14",
+      "quantity_unit": "יחידות",
+      "quantity_value": 1,
+      "raw": {
+        "ItemCode": "30112919",
+        "ItemName": "נייר גלגול בינוני+פילטר",
+        "code_classification": {
+          "input": "30112919",
+          "normalizedCode": "30112919",
+          "barcodeKind": "chain_private",
+          "isGlobalBarcode": false,
+          "isWeighted": false,
+          "reason": "numeric_private_source_code"
+        },
+        "normalized_name": "נייר גלגול בינוני פילטר",
+        "row_number": 15
+      },
+      "row_number": 15,
+      "snapshot_date": "2026-06-19",
+      "source_file": "PriceFull7290027600007-007-179-20260619-030000.gz",
+      "source_row_ref": "PriceFull7290027600007-007-179-20260619-030000.gz#row=15&ItemCode=30112919",
+      "store_code": "179",
+      "unit_of_measure": "יחידות",
+      "unit_price": 5
+    },
+    {
+      "chain_code": "7290027600007",
+      "chain_key": "shufersal",
+      "code_classification": {
+        "input": "3046920021777",
+        "normalizedCode": "3046920021777",
+        "barcodeKind": "global_ean13",
+        "isGlobalBarcode": true,
+        "isWeighted": false,
+        "reason": "valid_ean13"
+      },
+      "item_code": "3046920021777",
+      "item_name": "שוקולד אקסלנס קרמל100גרם",
+      "item_price": 26.9,
+      "manufacturer_name": "לינדט ושפרונגלי אס.איי.א",
+      "normalized_name": "שוקולד אקסלנס קרמל100גרם",
+      "price_update_date": "2025-02-02",
+      "quantity_unit": "גרם",
+      "quantity_value": 100,
+      "raw": {
+        "ItemCode": "3046920021777",
+        "ItemName": "שוקולד אקסלנס קרמל100גרם",
+        "code_classification": {
+          "input": "3046920021777",
+          "normalizedCode": "3046920021777",
+          "barcodeKind": "global_ean13",
+          "isGlobalBarcode": true,
+          "isWeighted": false,
+          "reason": "valid_ean13"
+        },
+        "normalized_name": "שוקולד אקסלנס קרמל100גרם",
+        "row_number": 16
+      },
+      "row_number": 16,
+      "snapshot_date": "2026-06-19",
+      "source_file": "PriceFull7290027600007-007-179-20260619-030000.gz",
+      "source_row_ref": "PriceFull7290027600007-007-179-20260619-030000.gz#row=16&ItemCode=3046920021777",
+      "store_code": "179",
+      "unit_of_measure": "100 גרם",
+      "unit_price": 26.9
+    },
+    {
+      "chain_code": "7290027600007",
+      "chain_key": "shufersal",
+      "code_classification": {
+        "input": "3046920028004",
+        "normalizedCode": "3046920028004",
+        "barcodeKind": "global_ean13",
+        "isGlobalBarcode": true,
+        "isWeighted": false,
+        "reason": "valid_ean13"
+      },
+      "item_code": "3046920028004",
+      "item_name": "שוק.מריר לינדט 70% 100ג",
+      "item_price": 26.9,
+      "manufacturer_name": "לינדט ושפרונגלי",
+      "normalized_name": "שוק מריר לינדט 70% 100ג",
+      "price_update_date": "2025-02-02",
+      "quantity_unit": "גרם",
+      "quantity_value": 100,
+      "raw": {
+        "ItemCode": "3046920028004",
+        "ItemName": "שוק.מריר לינדט 70% 100ג",
+        "code_classification": {
+          "input": "3046920028004",
+          "normalizedCode": "3046920028004",
+          "barcodeKind": "global_ean13",
+          "isGlobalBarcode": true,
+          "isWeighted": false,
+          "reason": "valid_ean13"
+        },
+        "normalized_name": "שוק מריר לינדט 70% 100ג",
+        "row_number": 17
+      },
+      "row_number": 17,
+      "snapshot_date": "2026-06-19",
+      "source_file": "PriceFull7290027600007-007-179-20260619-030000.gz",
+      "source_row_ref": "PriceFull7290027600007-007-179-20260619-030000.gz#row=17&ItemCode=3046920028004",
+      "store_code": "179",
+      "unit_of_measure": "100 גרם",
+      "unit_price": 26.9
+    },
+    {
+      "chain_code": "7290027600007",
+      "chain_key": "shufersal",
+      "code_classification": {
+        "input": "3046920028363",
+        "normalizedCode": "3046920028363",
+        "barcodeKind": "global_ean13",
+        "isGlobalBarcode": true,
+        "isWeighted": false,
+        "reason": "valid_ean13"
+      },
+      "item_code": "3046920028363",
+      "item_name": "שוק.מריר לינדט 85% 100ג",
+      "item_price": 26.9,
+      "manufacturer_name": "לינדט ושפרונגלי",
+      "normalized_name": "שוק מריר לינדט 85% 100ג",
+      "price_update_date": "2025-02-02",
+      "quantity_unit": "גרם",
+      "quantity_value": 100,
+      "raw": {
+        "ItemCode": "3046920028363",
+        "ItemName": "שוק.מריר לינדט 85% 100ג",
+        "code_classification": {
+          "input": "3046920028363",
+          "normalizedCode": "3046920028363",
+          "barcodeKind": "global_ean13",
+          "isGlobalBarcode": true,
+          "isWeighted": false,
+          "reason": "valid_ean13"
+        },
+        "normalized_name": "שוק מריר לינדט 85% 100ג",
+        "row_number": 18
+      },
+      "row_number": 18,
+      "snapshot_date": "2026-06-19",
+      "source_file": "PriceFull7290027600007-007-179-20260619-030000.gz",
+      "source_row_ref": "PriceFull7290027600007-007-179-20260619-030000.gz#row=18&ItemCode=3046920028363",
+      "store_code": "179",
+      "unit_of_measure": "100 גרם",
+      "unit_price": 26.9
+    },
+    {
+      "chain_code": "7290027600007",
+      "chain_key": "shufersal",
+      "code_classification": {
+        "input": "3046920028752",
+        "normalizedCode": "3046920028752",
+        "barcodeKind": "global_ean13",
+        "isGlobalBarcode": true,
+        "isWeighted": false,
+        "reason": "valid_ean13"
+      },
+      "item_code": "3046920028752",
+      "item_name": "שוק.מריר לינדט מנטה 100ג",
+      "item_price": 26.9,
+      "manufacturer_name": "לינדט ושפרונגלי",
+      "normalized_name": "שוק מריר לינדט מנטה 100ג",
+      "price_update_date": "2025-02-02",
+      "quantity_unit": "גרם",
+      "quantity_value": 100,
+      "raw": {
+        "ItemCode": "3046920028752",
+        "ItemName": "שוק.מריר לינדט מנטה 100ג",
+        "code_classification": {
+          "input": "3046920028752",
+          "normalizedCode": "3046920028752",
+          "barcodeKind": "global_ean13",
+          "isGlobalBarcode": true,
+          "isWeighted": false,
+          "reason": "valid_ean13"
+        },
+        "normalized_name": "שוק מריר לינדט מנטה 100ג",
+        "row_number": 19
+      },
+      "row_number": 19,
+      "snapshot_date": "2026-06-19",
+      "source_file": "PriceFull7290027600007-007-179-20260619-030000.gz",
+      "source_row_ref": "PriceFull7290027600007-007-179-20260619-030000.gz#row=19&ItemCode=3046920028752",
+      "store_code": "179",
+      "unit_of_measure": "100 גרם",
+      "unit_price": 26.9
+    },
+    {
+      "chain_code": "7290027600007",
+      "chain_key": "shufersal",
+      "code_classification": {
+        "input": "3046920029674",
+        "normalizedCode": "3046920029674",
+        "barcodeKind": "global_ean13",
+        "isGlobalBarcode": true,
+        "isWeighted": false,
+        "reason": "valid_ean13"
+      },
+      "item_code": "3046920029674",
+      "item_name": "שוקולד מריר לינדט מלח 10",
+      "item_price": 26.9,
+      "manufacturer_name": "לינדט ושפרונגלי",
+      "normalized_name": "שוקולד מריר לינדט מלח 10",
+      "price_update_date": "2025-02-02",
+      "quantity_unit": "גרם",
+      "quantity_value": 100,
+      "raw": {
+        "ItemCode": "3046920029674",
+        "ItemName": "שוקולד מריר לינדט מלח 10",
+        "code_classification": {
+          "input": "3046920029674",
+          "normalizedCode": "3046920029674",
+          "barcodeKind": "global_ean13",
+          "isGlobalBarcode": true,
+          "isWeighted": false,
+          "reason": "valid_ean13"
+        },
+        "normalized_name": "שוקולד מריר לינדט מלח 10",
+        "row_number": 20
+      },
+      "row_number": 20,
+      "snapshot_date": "2026-06-19",
+      "source_file": "PriceFull7290027600007-007-179-20260619-030000.gz",
+      "source_row_ref": "PriceFull7290027600007-007-179-20260619-030000.gz#row=20&ItemCode=3046920029674",
+      "store_code": "179",
+      "unit_of_measure": "100 גרם",
+      "unit_price": 26.9
+    }
+  ],
+  "status": "staging_write_completed",
+  "warnings": [
+    {
+      "item_code": "8693495409438",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 3403,
+      "source_file": "PriceFull7290027600007-007-179-20260619-030000.gz"
+    },
+    {
+      "item_code": "7290119672332",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 25,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7290000189215",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 36,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7290018940921",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 67,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7290116514260",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 98,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7290123640181",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 167,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7290111347863",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 169,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7298171937536",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 176,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7290111347856",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 185,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7290122182002",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 225,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7290018940938",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 231,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7290122182019",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 338,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7290119672325",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 344,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "8683659925096",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 349,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "8901571011070",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 360,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7290122182026",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 361,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7290121045223",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 377,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "5063270100752",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 384,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "8006530097710",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 387,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7290119382279",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 389,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7290120125902",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 396,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7298171251755",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 410,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "8683659925140",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 416,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7298171251762",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 423,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "8683659925157",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 426,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7290122182033",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 446,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7290118377092",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 448,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "8683659925164",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 455,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7290121045247",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 459,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7290122182040",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 463,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "8718951758209",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 504,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7290103702649",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 534,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7290122182057",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 539,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7290120129139",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 542,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7290008351461",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 547,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "8410372242304",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 553,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7290020238672",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 555,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7290122182064",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 568,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "70970475375",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 594,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7290122182088",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 619,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "8691707057149",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 636,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7290120120457",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 637,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7290122182095",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 669,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7298171943063",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 739,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7290122182101",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 743,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7290121750134",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 794,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7290121042796",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 809,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "80906889",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 823,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7298171943094",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 842,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "reason": "duplicate_chain_store_item_source_snapshot",
+      "row_number": 847,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz",
+      "item_code": "7290005358869"
+    },
+    {
+      "item_code": "7298171943100",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 854,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7290121042819",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 855,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7290122182118",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 858,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "4008576010641",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 863,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "8718951700857",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 876,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7298171943124",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 881,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7290011882440",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 942,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7290121043465",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 946,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7290111346538",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 950,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7622202355172",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 954,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7290122182125",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 955,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7290014110014",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 958,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7290120125964",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 976,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7622202365829",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 980,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7290122182149",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 981,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "5002048274226",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 1006,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7290118660491",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 1018,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7290122182156",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 1023,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7298171943131",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 1031,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7290122182163",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 1074,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "6911316003712",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 1082,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7290122182170",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 1106,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "4008576030144",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 1117,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7290121046107",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 1127,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7290118661092",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 1165,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "4008576103138",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 1184,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "8033413430708",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 1191,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7290111342738",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 1198,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7290121049658",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 1212,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7290122182187",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 1216,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "8700216116527",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 1218,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7290122182194",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 1229,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "70970475351",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 1242,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "5063270104224",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 1247,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7290122182200",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 1250,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "4008576104074",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 1256,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "70970475368",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 1270,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7290121049665",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 1278,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7290112006660",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 1292,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7290120129177",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 1306,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7290122182217",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 1315,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7290121045346",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 1331,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7290120122314",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 1342,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "5063270101353",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 1380,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7290019014614",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 1389,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7290122182224",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 1398,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7290116053714",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 1407,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7290119670765",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 1410,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7290120129184",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 1435,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7290122182231",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 1437,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7290120124325",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 1447,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "8718951111035",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 1456,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7290122182248",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 1457,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "8595657302734",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 1467,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "4008576104081",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 1474,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7290120129191",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 1476,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7290015521338",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 1479,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "8858577135104",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 1489,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7290122182255",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 1490,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7290120124752",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 1495,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7290121046114",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 1504,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7290122182262",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 1526,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "8850006947913",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 1528,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7290019865292",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 1548,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7290122182279",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 1561,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7290118660514",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 1573,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7290122182286",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 1578,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7290119670772",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 1582,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7290122182293",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 1600,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "8595657302772",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 1626,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "847922039097",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 1646,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "5999143919247",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 1660,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7290122182309",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 1668,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7290122182316",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 1674,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7290121041935",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 1729,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7262626183779",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 1736,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7290121041942",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 1756,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7290122182323",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 1765,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "reason": "duplicate_chain_store_item_source_snapshot",
+      "row_number": 1772,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz",
+      "item_code": "7290000996117"
+    },
+    {
+      "item_code": "7290121046121",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 1779,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7298171939530",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 1788,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7290121041263",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 1800,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7290122182347",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 1807,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7290108357615",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 1811,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7290121047395",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 1813,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7298171939547",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 1823,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7290119670789",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 1824,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7290117389300",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 1829,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7290117389317",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 1838,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7290122182361",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 1840,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7290121046138",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 1858,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7290121046343",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 1862,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7290118660521",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 1866,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "8683659925034",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 1870,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7290121041669",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 1873,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7290122182378",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 1875,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7290122182385",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 1908,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "8683659925058",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 1934,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7290121041676",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 1942,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7290122182392",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 1964,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7290108359312",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 1978,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7262626183854",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 1980,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "4008576106016",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 1989,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7290110570897",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 1990,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7262626183878",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 2001,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7290016379709",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 2043,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7262626183915",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 2056,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7262626183922",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 2060,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "8595657306572",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 2061,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "3858887585205",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 2099,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7290118660538",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 2101,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7290111347559",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 2110,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7290119380411",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 2116,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "reason": "duplicate_chain_store_item_source_snapshot",
+      "row_number": 2119,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz",
+      "item_code": "7290001794852"
+    },
+    {
+      "item_code": "7290018225158",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 2125,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7290121041980",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 2127,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7290121047456",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 2132,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7290118663928",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 2135,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7290118666424",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 2137,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7290118661429",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 2138,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7290118666431",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 2141,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7290121041997",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 2149,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7290118666448",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 2151,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7290118666455",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 2158,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7290118661443",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 2164,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7290019014652",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 2165,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "8683659925102",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 2170,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7262626183991",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 2172,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7290121047388",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 2180,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7290110117931",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 2185,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7290108074871",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 2202,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7290019462538",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 2204,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "8683659925171",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 2205,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7290121162548",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 2207,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7290121162555",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 2212,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7290120124295",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 2213,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7290019351023",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 2216,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7290118661450",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 2220,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7290120124301",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 2222,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "8683659925263",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 2226,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "8683659925270",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 2248,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7290120099074",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 2250,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "4008576106023",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 2256,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "4008576107013",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 2271,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "5900095031451",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 2272,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7290019462545",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 2286,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7290118660569",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 2294,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7290120124318",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 2303,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7290121040754",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 2342,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "86945172",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 2350,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7290120099227",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 2357,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7290121049757",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 2360,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "847922080938",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 2361,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7290121040761",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 2365,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7290121042147",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 2392,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7290019462552",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 2406,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7290121042161",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 2419,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7290120127418",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 2423,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7290118663935",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 2426,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7290020238856",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 2459,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7290121041058",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 2461,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7262626184417",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 2464,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7290120126244",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 2465,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7290020238900",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 2467,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7290120128309",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 2505,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7290120128316",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 2518,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7290120126268",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 2531,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7290120124905",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 2545,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7290120124028",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 2547,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "8886467515989",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 2562,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7290004736156",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 2563,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7290019014706",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 2595,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7290121041928",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 2610,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "4008576316873",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 2612,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7290019014737",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 2650,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7290121041966",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 2678,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7290117389096",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 2723,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7290121041973",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 2724,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7290117389102",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 2728,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "4008576394543",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 2745,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7290120124066",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 2762,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7290019014744",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 2780,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7290019014751",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 2784,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7290118660736",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 2846,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7290121041034",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 2870,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7298171240582",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 2887,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "reason": "duplicate_chain_store_item_source_snapshot",
+      "row_number": 2913,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz",
+      "item_code": "7290008899512"
+    },
+    {
+      "item_code": "7290121041386",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 2921,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7290019014782",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 2942,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7290118660750",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 2948,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7290019014805",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 2972,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "reason": "duplicate_chain_store_item_source_snapshot",
+      "row_number": 3110,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz",
+      "item_code": "7290001461457"
+    },
+    {
+      "item_code": "8411660522900",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 3144,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7290118660781",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 3149,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7290005902604",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 3187,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7290118660798",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 3203,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7290112006011",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 3217,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "8595657305575",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 3228,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "8595657305582",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 3231,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7290118660811",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 3232,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7290118660828",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 3256,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7290019014843",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 3290,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7290019014850",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 3297,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7290118660842",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 3386,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7290019014973",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 3560,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7290120129665",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 3631,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7290118660880",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 3669,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7613036962230",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 3795,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7290117221907",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 3824,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "9000101830767",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 3826,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7290118660910",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 3842,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7290118660934",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 3875,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7290120129689",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 3876,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7290118660941",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 3878,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7290120124370",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 3879,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7290118660958",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 3949,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7290019489788",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 4072,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7290019274100",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 4109,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7290019274254",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 4188,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7290019274261",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 4394,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7290120125445",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 4455,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7290019489849",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 4461,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7290111347672",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 4477,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "6975439400629",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 4488,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7290019274315",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 4500,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7290019274544",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 4507,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7290120125476",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 4516,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "reason": "duplicate_chain_store_item_source_snapshot",
+      "row_number": 4870,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz",
+      "item_code": "7290000063140"
+    },
+    {
+      "item_code": "7290121045551",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 5143,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7290121048682",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 5324,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7290111350740",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 5333,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7290019274735",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 5418,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7290019274773",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 5448,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7290019611417",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 6055,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7290000197463",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 6641,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7290000197548",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 6643,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7290000197678",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 6644,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7290120125582",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 6842,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7290103702489",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 6861,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "reason": "duplicate_chain_store_item_source_snapshot",
+      "row_number": 7062,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz",
+      "item_code": "7290002680147"
+    },
+    {
+      "item_code": "7290120125643",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 7067,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "reason": "duplicate_chain_store_item_source_snapshot",
+      "row_number": 7440,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz",
+      "item_code": "7290003996117"
+    },
+    {
+      "item_code": "7622202265648",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 7662,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7290120125704",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 7835,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7622202262593",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 7836,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7290120125728",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 7905,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7290111098086",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 7934,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7622202268298",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 7986,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7290108271621",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 8125,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "reason": "duplicate_chain_store_item_source_snapshot",
+      "row_number": 8228,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz",
+      "item_code": "7290000961804"
+    },
+    {
+      "item_code": "7290103704957",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 8359,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7290103705602",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 8499,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7290121040907",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 8784,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7290121040914",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 8965,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7290121805254",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 9167,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7290016995718",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 9180,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7290016995725",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 9181,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7290121042697",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 9284,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7290019431619",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 9287,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "reason": "duplicate_chain_store_item_source_snapshot",
+      "row_number": 9306,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz",
+      "item_code": "7290002680451"
+    },
+    {
+      "item_code": "7290121042710",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 9311,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7290018338964",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 9349,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7290018338988",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 9351,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7290019431671",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 9364,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "8700216237420",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 9460,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7290121041331",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 9467,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7290121041355",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 9468,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7290121041362",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 9469,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7290121807609",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 9483,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7290121043175",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 9511,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7290121043182",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 9512,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7290121043205",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 9513,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7290121043694",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 9514,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7290121044233",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 9515,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7290121045704",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 9516,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7290121045735",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 9517,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7290121045759",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 9518,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7290121045766",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 9519,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7290121045810",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 9520,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7290121045827",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 9521,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7290121045858",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 9522,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7290121045872",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 9523,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7290121045889",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 9524,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7290121045896",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 9525,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7290121045902",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 9526,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7290121045940",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 9527,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7290121045964",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 9528,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7290121046619",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 9529,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7290121046886",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 9530,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7290116053622",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 9531,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7290116053639",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 9532,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7290121043212",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 9533,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7290121043359",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 9534,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7290121043366",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 9535,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7290121043380",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 9536,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7290121043403",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 9537,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7290121043427",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 9538,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7290121043502",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 9539,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7290121046145",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 9540,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7290121046732",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 9541,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7290121046787",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 9542,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7290121046794",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 9543,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7290121046800",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 9544,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7290121046923",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 9545,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "7290121046947",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 9546,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    },
+    {
+      "item_code": "8532122020205",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 9548,
+      "source_file": "PriceFull7290058140886-055-202606190010.gz"
+    }
+  ],
+  "writeResult": {
+    "batchesWritten": 27,
+    "importSnapshotId": "23",
+    "stagingRowsWritten": 13036
+  }
+}

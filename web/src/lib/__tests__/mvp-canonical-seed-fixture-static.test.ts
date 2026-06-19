@@ -247,6 +247,34 @@ const blockedNameCleanupActivationReport = JSON.parse(
     aliasesActivated: boolean;
   };
 };
+const selectedStoreStagingWriteReport = JSON.parse(
+  readFileSync(path.join(repoRoot, "docs/data/selected-store-staging-write-2026-06-19.json"), "utf8"),
+) as {
+  status: string;
+  mode: string;
+  counts: {
+    source_files: number;
+    source_rows_seen: number;
+    staging_rows: number;
+    warnings: number;
+  };
+  writeResult: {
+    batchesWritten: number;
+    importSnapshotId: string;
+    stagingRowsWritten: number;
+  };
+  capabilityFlags: {
+    aliasActivationAllowed: boolean;
+    canonicalWritesAllowed: boolean;
+    fuzzyMatchingAllowed: boolean;
+    liveProofPromoted: boolean;
+    productAliasesWritten: boolean;
+    sourceProductsWritten: boolean;
+    sourceTruthWritesAllowed: boolean;
+    stagingRowsWritten: boolean;
+    storePricesWritten: boolean;
+  };
+};
 
 function coverageStatusCounts() {
   return sourceEvidence.selected_product_coverage.reduce(
@@ -702,6 +730,7 @@ describe("MVP canonical seed fixture artifact", () => {
     );
     expect(statusDoc).toContain("Authenticated Railway metadata readback remains a separate infra cleanup task");
     expect(statusDoc).toContain("latest Railway DB evaluator reports `canonicalCacheMismatches=0`");
+    expect(statusDoc).toContain("Import snapshot `23` wrote 13,036 `staging_price_rows`");
     expect(statusDoc).toContain("fuzzy matching remains disabled");
     expect(statusDoc).toContain("live proof remains controlled/test-only");
     expect(blockedNameCleanupActivationReport.status).toBe("blocked_conflicting_active_aliases");
@@ -709,5 +738,29 @@ describe("MVP canonical seed fixture artifact", () => {
     expect(blockedNameCleanupActivationReport.db_effects.inserted_alias_rows).toBe(0);
     expect(blockedNameCleanupActivationReport.rolled_back_db_effects?.inserted_alias_rows).toBe(2);
     expect(blockedNameCleanupActivationReport.capability_flags.aliasesActivated).toBe(false);
+    expect(selectedStoreStagingWriteReport).toMatchObject({
+      mode: "write-staging",
+      status: "staging_write_completed",
+      counts: {
+        source_files: 2,
+        source_rows_seen: 13046,
+        staging_rows: 13036,
+      },
+      capabilityFlags: {
+        aliasActivationAllowed: false,
+        canonicalWritesAllowed: false,
+        fuzzyMatchingAllowed: false,
+        liveProofPromoted: false,
+        productAliasesWritten: false,
+        sourceProductsWritten: false,
+        sourceTruthWritesAllowed: false,
+        stagingRowsWritten: true,
+        storePricesWritten: false,
+      },
+    });
+    expect(selectedStoreStagingWriteReport.writeResult.stagingRowsWritten).toBe(
+      selectedStoreStagingWriteReport.counts.staging_rows,
+    );
+    expect(selectedStoreStagingWriteReport.writeResult.batchesWritten).toBeGreaterThan(1);
   });
 });

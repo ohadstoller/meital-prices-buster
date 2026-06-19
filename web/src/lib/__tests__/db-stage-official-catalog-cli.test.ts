@@ -39,6 +39,7 @@ describe("official catalog staging CLI", () => {
               item_name: "דגני בוקר קוקו פבלס 311 גרם",
               price: 21.9,
               price_update_date: "20260618",
+              quantity: "0",
             },
             {
               item_code: "2000000000008",
@@ -107,7 +108,7 @@ describe("official catalog staging CLI", () => {
         source_files: 1,
         source_rows_seen: 8,
         staging_rows: 5,
-        warnings: 3,
+        warnings: 4,
         code_kind_counts: {
           chain_private: 1,
           global_ean13: 1,
@@ -124,7 +125,12 @@ describe("official catalog staging CLI", () => {
       source_row_ref:
         "PriceFull7290027600007-007-179-20260618-030000.gz#row=1&ItemCode=7290119373048",
     });
+    expect(report.stagingRows[1]).toMatchObject({
+      item_code: "884912129512",
+      quantity_value: null,
+    });
     expect(report.warnings.map((warning: { reason: string }) => warning.reason)).toEqual([
+      "invalid_quantity_value:0",
       "duplicate_chain_store_item_source_snapshot",
       "invalid_item_price:not-a-price",
       "invalid_price_update_date:18/06/2026",

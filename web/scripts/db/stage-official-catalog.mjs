@@ -22,6 +22,7 @@ const SHUFERSAL_LISTING_URL =
   "https://prices.shufersal.co.il/FileObject/UpdateCategory?catID=2";
 const RAMI_BASE_URL = "https://url.publishedprices.co.il";
 const RAMI_USERNAME = "RamiLevi";
+const STAGING_WRITE_BATCH_SIZE = 500;
 
 const DIGIT_CODE_WITH_SEPARATORS = /^[0-9\s-]+$/u;
 const CODE_LIKE_ASCII = /^[A-Za-z0-9_.-]+$/u;
@@ -508,7 +509,7 @@ function normalizeSourceRow(sourceFile, row, warnings) {
   const itemName = stringOrNull(row.itemName);
   const itemPrice = parseNullableMoney(row.itemPrice);
   const unitPrice = parseNullableMoney(row.unitPrice);
-  const quantityValue = parseNullableNumber(row.quantity);
+  const quantityValue = parseNullablePositiveNumber(row.quantity);
   const priceUpdateDate = parseDatePart(row.priceUpdateDate);
 
   if (!itemCode) {
@@ -531,6 +532,9 @@ function normalizeSourceRow(sourceFile, row, warnings) {
     warnings.push(rowWarning(sourceFile, row, `invalid_price_update_date:${row.priceUpdateDate}`, itemCode));
     return null;
   }
+  if (!quantityValue.ok) {
+    warnings.push(rowWarning(sourceFile, row, `invalid_quantity_value:${row.quantity}`, itemCode));
+  }
 
   const codeClassification = classifySourceCode(itemCode);
   const normalizedName = normalizeProductNameLite(itemName);
@@ -546,7 +550,7 @@ function normalizeSourceRow(sourceFile, row, warnings) {
     normalized_name: normalizedName,
     price_update_date: priceUpdateDate ?? sourceFile.snapshotDate,
     quantity_unit: stringOrNull(row.quantityUnit),
-    quantity_value: quantityValue,
+    quantity_value: quantityValue.value,
     raw: {
       ...row.raw,
       code_classification: codeClassification,
@@ -678,35 +682,16 @@ async function writeStagingRows(parsed) {
     );
     const importSnapshotId = snapshot.rows[0].id;
 
-    for (const row of parsed.stagingRows) {
-      await client.query(
-        `INSERT INTO staging_price_rows
-          (import_snapshot_id, source_file, chain_key, chain_code, store_code, item_code,
-           item_name, manufacturer_name, item_price, unit_price, quantity_value, quantity_unit,
-           price_update_date, raw)
-         VALUES
-          ($1, $2, $3, $4, $5, $6, $7, $8, $9::numeric, $10::numeric, $11::numeric, $12, $13::date, $14::jsonb)`,
-        [
-          importSnapshotId,
-          row.source_file,
-          row.chain_key,
-          row.chain_code,
-          row.store_code,
-          row.item_code,
-          row.item_name,
-          row.manufacturer_name,
-          row.item_price,
-          row.unit_price,
-          row.quantity_value,
-          row.quantity_unit,
-          row.price_update_date,
-          JSON.stringify(row.raw),
-        ],
-      );
+    let batchesWritten = 0;
+    for (let offset = 0; offset < parsed.stagingRows.length; offset += STAGING_WRITE_BATCH_SIZE) {
+      const batch = parsed.stagingRows.slice(offset, offset + STAGING_WRITE_BATCH_SIZE);
+      await client.query(buildStagingRowsInsertQuery(importSnapshotId, batch));
+      batchesWritten += 1;
     }
 
     await client.query("COMMIT");
     return {
+      batchesWritten,
       importSnapshotId: String(importSnapshotId),
       stagingRowsWritten: parsed.stagingRows.length,
     };
@@ -716,6 +701,40 @@ async function writeStagingRows(parsed) {
   } finally {
     await client.end();
   }
+}
+
+function buildStagingRowsInsertQuery(importSnapshotId, rows) {
+  const values = [];
+  const placeholders = rows.map((row, rowIndex) => {
+    const base = rowIndex * 14;
+    values.push(
+      importSnapshotId,
+      row.source_file,
+      row.chain_key,
+      row.chain_code,
+      row.store_code,
+      row.item_code,
+      row.item_name,
+      row.manufacturer_name,
+      row.item_price,
+      row.unit_price,
+      row.quantity_value,
+      row.quantity_unit,
+      row.price_update_date,
+      JSON.stringify(row.raw),
+    );
+
+    return `($${base + 1}, $${base + 2}, $${base + 3}, $${base + 4}, $${base + 5}, $${base + 6}, $${base + 7}, $${base + 8}, $${base + 9}::numeric, $${base + 10}::numeric, $${base + 11}::numeric, $${base + 12}, $${base + 13}::date, $${base + 14}::jsonb)`;
+  });
+
+  return {
+    text: `INSERT INTO staging_price_rows
+      (import_snapshot_id, source_file, chain_key, chain_code, store_code, item_code,
+       item_name, manufacturer_name, item_price, unit_price, quantity_value, quantity_unit,
+       price_update_date, raw)
+     VALUES ${placeholders.join(", ")}`,
+    values,
+  };
 }
 
 function databaseUrl() {
@@ -906,10 +925,15 @@ function parseNullableMoney(value) {
   return { ok: true, value: Math.round(parsed * 100) / 100 };
 }
 
-function parseNullableNumber(value) {
-  if (value === null || value === undefined || value === "") return null;
+function parseNullablePositiveNumber(value) {
+  if (value === null || value === undefined || value === "") {
+    return { ok: true, value: null };
+  }
   const parsed = Number(value);
-  return Number.isFinite(parsed) ? parsed : null;
+  if (!Number.isFinite(parsed) || parsed <= 0) {
+    return { ok: false, value: null };
+  }
+  return { ok: true, value: parsed };
 }
 
 function parseDatePart(value) {
