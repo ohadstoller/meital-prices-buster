@@ -40,6 +40,7 @@ describe("selected-store staging drift report CLI", () => {
         missing_imported_source_product: 2,
         normalized_name_changed: 1,
         price_changed: 1,
+        unit_price_changed: 1,
         quantity_value_changed: 1,
         "unsupported_barcode_kind:chain_private": 1,
       },
@@ -82,8 +83,23 @@ describe("selected-store staging drift report CLI", () => {
       ],
       storePriceRefreshRows: [
         expect.objectContaining({
+          current_store_price_row: expect.objectContaining({
+            price: 10,
+            snapshot_date: "2026-06-18",
+            source_product_id: "1",
+            unit_price: 10,
+          }),
           item_code: "7290000000001",
-          reasons: ["price_changed"],
+          imported_source_rows: [
+            expect.objectContaining({
+              source_product_id: "1",
+            }),
+          ],
+          reasons: ["price_changed", "unit_price_changed"],
+          staging_row: expect.objectContaining({
+            item_price: 11,
+            unit_price: 11,
+          }),
         }),
       ],
     });
@@ -91,7 +107,7 @@ describe("selected-store staging drift report CLI", () => {
       expect.arrayContaining([
         expect.objectContaining({
           item_code: "7290000000001",
-          reasons: ["price_changed"],
+          reasons: ["price_changed", "unit_price_changed"],
         }),
         expect.objectContaining({
           item_code: "7290000000002",
@@ -159,6 +175,7 @@ function buildFixture() {
         item_price: 11,
         normalized_name: "מוצר מחיר חדש",
         store_code: "179",
+        unit_price: 11,
       },
       {
         chain_key: "rami_levy",
@@ -205,8 +222,10 @@ function buildFixture() {
         item_name: "מוצר מחיר חדש",
         normalized_name: "מוצר מחיר חדש",
         price: 10,
+        snapshot_date: "2026-06-18",
         source_product_id: "1",
         store_code: "179",
+        unit_price: 10,
       },
       {
         chain_key: "rami_levy",
@@ -225,6 +244,7 @@ function buildFixture() {
         item_name: "נעלם מהסטייגינג",
         normalized_name: "נעלם מהסטייגינג",
         price: 9,
+        snapshot_date: "2026-06-18",
         source_product_id: "3",
         store_code: "055",
       },

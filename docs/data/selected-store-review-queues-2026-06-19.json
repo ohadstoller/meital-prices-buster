@@ -2,7 +2,7 @@
   "artifactKind": "selected_store_review_queue_report",
   "artifactVersion": "1.0",
   "status": "blocked_review_queues_ready_no_writes",
-  "generatedAt": "2026-06-19T01:42:54.471Z",
+  "generatedAt": "2026-06-19T12:45:31.688Z",
   "inputRefs": {
     "driftReportRef": "docs/data/selected-store-staging-drift-report-2026-06-19.json",
     "snapshotId": "23",
@@ -14,13 +14,13 @@
     "sourceExpansionCandidatesWithoutIdentityRisks": 0,
     "sourceExpansionImportApprovedByThisReport": 0,
     "storePriceRefreshReasonSignals": 3,
-    "storePriceRefreshRowsWithDetails": 0,
+    "storePriceRefreshRowsWithDetails": 2,
     "staleCurrentPriceRows": 4,
     "staleCurrentPriceDetailsComplete": true
   },
   "detailStatus": {
-    "storePriceRefresh": "blocked_count_only_requires_db_materialization",
-    "staleCurrentPrice": "review_rows_materialized_from_sample"
+    "storePriceRefresh": "review_rows_materialized_from_full_report",
+    "staleCurrentPrice": "review_rows_materialized_from_full_report"
   },
   "queues": {
     "sourceExpansionReviewQueue": [
@@ -543,13 +543,111 @@
         ]
       }
     ],
-    "storePriceRefreshReviewQueue": [],
+    "storePriceRefreshReviewQueue": [
+      {
+        "chain_key": "rami_levy",
+        "current_store_price_row": {
+          "canonical_product_id": "443",
+          "item_name": "בטטה",
+          "normalized_name": "בטטה",
+          "price": 6.9,
+          "price_update_date": "2026-04-09",
+          "quantity_unit": "קילוגרמים",
+          "quantity_value": 1,
+          "snapshot_date": "2026-06-18",
+          "source_product_id": "954",
+          "unit_of_measure": "ק\"ג",
+          "unit_price": 6.9
+        },
+        "item_code": "7290000000138",
+        "item_name": "בטטה",
+        "imported_source_rows": [
+          {
+            "barcode_kind": "global_ean13",
+            "canonical_product_id": "443",
+            "item_name": "בטטה",
+            "normalized_name": "בטטה",
+            "quantity_unit": "קילוגרמים",
+            "quantity_value": 1,
+            "source_product_id": "954",
+            "unit_of_measure": "ק\"ג"
+          }
+        ],
+        "reasons": [
+          "price_changed",
+          "unit_price_changed"
+        ],
+        "review_status": "needs_db_materialized_price_refresh_review",
+        "permissions": {
+          "mayApproveImport": false,
+          "mayWriteDb": false,
+          "mayActivateAlias": false,
+          "mayPromoteLiveProof": false
+        },
+        "source_row_ref": "PriceFull7290058140886-055-202606190010.gz#ItemCode=7290000000138",
+        "staging_row": {
+          "item_name": "בטטה",
+          "item_price": 7.6,
+          "normalized_name": "בטטה",
+          "price_update_date": "2026-06-18",
+          "quantity_unit": "קילוגרמים",
+          "quantity_value": 1,
+          "source_row_ref": "PriceFull7290058140886-055-202606190010.gz#ItemCode=7290000000138",
+          "unit_of_measure": null,
+          "unit_price": 7.6
+        },
+        "store_code": "055"
+      },
+      {
+        "chain_key": "shufersal",
+        "current_store_price_row": null,
+        "item_code": "7290000047621",
+        "item_name": "גבינה לבנה 5% 250ג תנובה",
+        "imported_source_rows": [
+          {
+            "barcode_kind": "global_ean13",
+            "canonical_product_id": null,
+            "item_name": "גבינה לבנה 5% 250ג תנובה",
+            "normalized_name": "גבינה לבנה 5% 250ג תנובה",
+            "quantity_unit": "גרם",
+            "quantity_value": 250,
+            "source_product_id": "23",
+            "unit_of_measure": null
+          }
+        ],
+        "reasons": [
+          "missing_current_selected_store_price"
+        ],
+        "review_status": "needs_db_materialized_price_refresh_review",
+        "permissions": {
+          "mayApproveImport": false,
+          "mayWriteDb": false,
+          "mayActivateAlias": false,
+          "mayPromoteLiveProof": false
+        },
+        "source_row_ref": "PriceFull7290027600007-007-179-20260619-030000.gz#ItemCode=7290000047621",
+        "staging_row": {
+          "item_name": "גבינה לבנה 5% 250ג תנובה",
+          "item_price": 5.87,
+          "normalized_name": "גבינה לבנה 5% 250ג תנובה",
+          "price_update_date": "2026-04-30",
+          "quantity_unit": "גרם",
+          "quantity_value": 250,
+          "source_row_ref": "PriceFull7290027600007-007-179-20260619-030000.gz#ItemCode=7290000047621",
+          "unit_of_measure": null,
+          "unit_price": 2.35
+        },
+        "store_code": "179"
+      }
+    ],
     "staleCurrentPriceReviewQueue": [
       {
+        "canonical_product_id": "654",
         "chain_key": "shufersal",
         "item_code": "7290000345048",
         "item_name": "תה ויסוצקי 74 - 125 גרם",
         "price": 14.9,
+        "price_update_date": "2024-12-18",
         "review_status": "needs_stale_or_retired_price_policy_decision",
         "permissions": {
           "mayApproveImport": false,
@@ -557,14 +655,18 @@
           "mayActivateAlias": false,
           "mayPromoteLiveProof": false
         },
+        "snapshot_date": "2026-06-18",
         "source_product_id": "1375",
-        "store_code": "179"
+        "store_code": "179",
+        "unit_price": 11.92
       },
       {
+        "canonical_product_id": "881",
         "chain_key": "shufersal",
         "item_code": "7290005996740",
         "item_name": "סלמי פפרוני 300 גרם",
         "price": 29.9,
+        "price_update_date": "2024-05-23",
         "review_status": "needs_stale_or_retired_price_policy_decision",
         "permissions": {
           "mayApproveImport": false,
@@ -572,14 +674,18 @@
           "mayActivateAlias": false,
           "mayPromoteLiveProof": false
         },
+        "snapshot_date": "2026-06-18",
         "source_product_id": "1829",
-        "store_code": "179"
+        "store_code": "179",
+        "unit_price": 9.97
       },
       {
+        "canonical_product_id": "1055",
         "chain_key": "shufersal",
         "item_code": "7290014749887",
         "item_name": "שניצל דק קריספי קלאסי720",
         "price": 42.9,
+        "price_update_date": "2025-04-09",
         "review_status": "needs_stale_or_retired_price_policy_decision",
         "permissions": {
           "mayApproveImport": false,
@@ -587,14 +693,18 @@
           "mayActivateAlias": false,
           "mayPromoteLiveProof": false
         },
+        "snapshot_date": "2026-06-18",
         "source_product_id": "2177",
-        "store_code": "179"
+        "store_code": "179",
+        "unit_price": 5.96
       },
       {
+        "canonical_product_id": "1872",
         "chain_key": "shufersal",
         "item_code": "8801055709458",
         "item_name": "נסקפה קפוצינו קרמל170גר",
         "price": 26.9,
+        "price_update_date": "2024-12-30",
         "review_status": "needs_stale_or_retired_price_policy_decision",
         "permissions": {
           "mayApproveImport": false,
@@ -602,8 +712,10 @@
           "mayActivateAlias": false,
           "mayPromoteLiveProof": false
         },
+        "snapshot_date": "2026-06-18",
         "source_product_id": "3811",
-        "store_code": "179"
+        "store_code": "179",
+        "unit_price": 15.82
       }
     ]
   },
@@ -621,7 +733,6 @@
     "review_queues_only_no_db_writes",
     "source_review_required_before_any_import",
     "evaluator_required_before_any_truth_or_alias_promotion",
-    "identity_risks_block_all_source_expansion_imports",
-    "store_price_refresh_row_details_require_db_mode_report_materialization"
+    "identity_risks_block_all_source_expansion_imports"
   ]
 }

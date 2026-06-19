@@ -38,7 +38,7 @@ describe("selected-store review queues report CLI", () => {
       },
       detailStatus: {
         storePriceRefresh: "review_rows_materialized_from_full_report",
-        staleCurrentPrice: "review_rows_materialized_from_sample",
+        staleCurrentPrice: "review_rows_materialized_from_full_report",
       },
       capabilityFlags: {
         aliasActivationAllowed: false,
@@ -61,13 +61,29 @@ describe("selected-store review queues report CLI", () => {
       },
     });
     expect(report.queues.storePriceRefreshReviewQueue[0]).toMatchObject({
+      current_store_price_row: {
+        price: 10,
+        snapshot_date: "2026-06-18",
+        source_product_id: "1",
+        unit_price: 10,
+      },
       item_code: "7290000000001",
+      imported_source_rows: [
+        expect.objectContaining({
+          source_product_id: "1",
+        }),
+      ],
       reasons: ["price_changed", "unit_price_changed"],
       review_status: "needs_db_materialized_price_refresh_review",
+      staging_row: {
+        item_price: 11,
+        unit_price: 11,
+      },
     });
     expect(report.queues.staleCurrentPriceReviewQueue[0]).toMatchObject({
       item_code: "7290000000003",
       review_status: "needs_stale_or_retired_price_policy_decision",
+      snapshot_date: "2026-06-18",
     });
   });
 
@@ -119,10 +135,25 @@ function buildDriftReportFixture() {
   };
   const storePriceRefreshRow = {
     chain_key: "shufersal",
+    current_store_price_row: {
+      price: 10,
+      snapshot_date: "2026-06-18",
+      source_product_id: "1",
+      unit_price: 10,
+    },
     item_code: "7290000000001",
     item_name: "מוצר מחיר חדש",
+    imported_source_rows: [
+      {
+        source_product_id: "1",
+      },
+    ],
     reasons: ["price_changed", "unit_price_changed"],
     source_row_ref: "PriceFull-test.gz#ItemCode=7290000000001",
+    staging_row: {
+      item_price: 11,
+      unit_price: 11,
+    },
     store_code: "179",
   };
   const staleCurrentPriceRow = {
@@ -130,6 +161,7 @@ function buildDriftReportFixture() {
     item_code: "7290000000003",
     item_name: "נעלם מהסטייגינג",
     price: 9,
+    snapshot_date: "2026-06-18",
     source_product_id: "3",
     store_code: "055",
   };

@@ -16,7 +16,7 @@ Counts:
 - source-expansion candidates with identity risks: `14`
 - source-expansion candidates import-approved by this report: `0`
 - store-price refresh reason signals: `3`
-- store-price refresh rows with row details in the sampled drift artifact: `0`
+- store-price refresh rows with row details: `2`
 - stale current-price rows with details: `4`
 
 ## Queues
@@ -38,7 +38,12 @@ The upstream drift report contains three store-price refresh signals:
 - `unit_price_changed`
 - `missing_current_selected_store_price`
 
-The row details are not materialized in the checked-in sampled drift JSON, so this queue is blocked with `store_price_refresh_row_details_require_db_mode_report_materialization`. The drift report tooling now emits full `reviewQueues.storePriceRefreshRows` when rerun in DB mode; that rerun must happen before any price refresh write is considered.
+The row details are now materialized from the DB-mode drift report. They remain review-only and write-blocked:
+
+- `7290000000138` - Rami Levy `055` - בטטה: current imported price/unit price `6.90`, latest staged price/unit price `7.60`.
+- `7290000047621` - Shufersal `179` - גבינה לבנה 5% 250ג תנובה: imported source row exists, but current selected-store price is missing; latest staged price `5.87`, unit price `2.35`.
+
+A later controlled store-price refresh slice may consume these rows, but this report does not approve that write.
 
 ### Stale Current-Price Review
 
@@ -62,5 +67,5 @@ All capability flags remain false:
 ## Next Tasks
 
 - Source-review the 14 identity-risked two-store candidates.
-- Rerun the DB-mode staging drift report when a `DATABASE_URL`/Railway DB env is available, so the store-price refresh row details are materialized.
-- Define stale-price retention/retirement behavior for imported rows missing from latest selected-store staging.
+- Decide and run a controlled store-price refresh slice for the 2 materialized refresh rows only if the import/evaluator gate approves it.
+- Keep stale imported current prices retained for audit and excluded from runtime current-price evidence unless a later retirement/refresh policy changes that behavior.

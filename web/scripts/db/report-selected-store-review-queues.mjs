@@ -80,12 +80,15 @@ function buildReviewQueueReport(driftReport, driftReportPath) {
     .filter((row) => (row.reasons ?? []).some((reason) => PRICE_REFRESH_REASONS.has(reason)))
     .map((row) => ({
       chain_key: row.chain_key,
+      current_store_price_row: row.current_store_price_row ?? null,
       item_code: row.item_code,
       item_name: row.item_name,
+      imported_source_rows: row.imported_source_rows ?? [],
       reasons: (row.reasons ?? []).filter((reason) => PRICE_REFRESH_REASONS.has(reason)),
       review_status: "needs_db_materialized_price_refresh_review",
       permissions: disabledQueuePermissions(),
       source_row_ref: row.source_row_ref ?? null,
+      staging_row: row.staging_row ?? null,
       store_code: row.store_code,
     }));
   const storePriceRefreshReasonSignals = [...PRICE_REFRESH_REASONS].reduce(
@@ -99,19 +102,22 @@ function buildReviewQueueReport(driftReport, driftReportPath) {
         ? "review_rows_materialized_from_full_report"
         : "review_rows_materialized_from_sample";
 
+  const fullStaleCurrentPriceRows = driftReport.reviewQueues?.staleCurrentPriceRows;
   const staleInputRows =
-    driftReport.reviewQueues?.staleCurrentPriceRows ??
-    driftReport.samples?.importedCurrentPriceRowsMissingFromStaging ??
-    [];
+    fullStaleCurrentPriceRows ?? driftReport.samples?.importedCurrentPriceRowsMissingFromStaging ?? [];
   const staleCurrentPriceReviewQueue = staleInputRows.map((row) => ({
+    canonical_product_id: row.canonical_product_id ?? null,
     chain_key: row.chain_key,
     item_code: row.item_code,
     item_name: row.item_name,
     price: row.price ?? null,
+    price_update_date: row.price_update_date ?? null,
     review_status: "needs_stale_or_retired_price_policy_decision",
     permissions: disabledQueuePermissions(),
+    snapshot_date: row.snapshot_date ?? null,
     source_product_id: row.source_product_id ?? null,
     store_code: row.store_code,
+    unit_price: row.unit_price ?? null,
   }));
   const staleDetailComplete =
     staleCurrentPriceReviewQueue.length ===
@@ -159,7 +165,9 @@ function buildReviewQueueReport(driftReport, driftReportPath) {
     detailStatus: {
       storePriceRefresh: storePriceRefreshDetailStatus,
       staleCurrentPrice: staleDetailComplete
-        ? "review_rows_materialized_from_sample"
+        ? Array.isArray(fullStaleCurrentPriceRows)
+          ? "review_rows_materialized_from_full_report"
+          : "review_rows_materialized_from_sample"
         : "blocked_incomplete_sample_requires_db_materialization",
     },
     queues: {

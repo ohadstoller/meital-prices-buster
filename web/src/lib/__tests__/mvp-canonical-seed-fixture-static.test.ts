@@ -763,7 +763,7 @@ describe("MVP canonical seed fixture artifact", () => {
     expect(statusDoc).toContain("latest Railway DB evaluator reports `canonicalCacheMismatches=0`");
     expect(statusDoc).toContain("Import snapshot `23` wrote 13,036 `staging_price_rows`");
     expect(statusDoc).toContain("3,179 staged rows with current selected-store prices");
-    expect(statusDoc).toContain("1 price/unit-price drift row");
+    expect(statusDoc).toContain("2 materialized store-price refresh rows");
     expect(statusDoc).toContain("14 two-store missing global-code candidates");
     expect(statusDoc).toContain("all 14 have normalized-name and quantity-unit identity risks");
     expect(statusDoc).toContain("fuzzy matching remains disabled");

@@ -249,10 +249,13 @@ function buildDriftReport(input, options) {
     const currentPriceRow = catalogByStoreKey.get(storeKey(row)) ?? null;
     const classification = {
       chain_key: row.chain_key,
+      current_store_price_row: currentPriceRow ? storePriceRefreshCurrentEvidence(currentPriceRow) : null,
       item_code: row.item_code,
       item_name: row.item_name,
+      imported_source_rows: sourceRows.map((sourceRow) => importedSourceEvidence(sourceRow)),
       reasons: [],
       source_row_ref: row.source_row_ref,
+      staging_row: storePriceRefreshStagingEvidence(row),
       store_code: row.store_code,
     };
 
@@ -288,12 +291,16 @@ function buildDriftReport(input, options) {
   const removedCatalogRows = catalogRows
     .filter((row) => row.store_code && row.price !== null && !stagingStoreKeys.has(storeKey(row)))
     .map((row) => ({
+      canonical_product_id: row.canonical_product_id,
       chain_key: row.chain_key,
       item_code: row.item_code,
       item_name: row.item_name,
       price: row.price,
+      price_update_date: row.price_update_date,
       source_product_id: row.source_product_id,
+      snapshot_date: row.snapshot_date,
       store_code: row.store_code,
+      unit_price: row.unit_price,
     }));
 
   const reasonCounts = {};
@@ -372,12 +379,58 @@ function buildStorePriceRefreshRows(rowClassifications) {
     .filter((row) => row.reasons.some((reason) => PRICE_REFRESH_REASONS.has(reason)))
     .map((row) => ({
       chain_key: row.chain_key,
+      current_store_price_row: row.current_store_price_row,
       item_code: row.item_code,
       item_name: row.item_name,
+      imported_source_rows: row.imported_source_rows,
       reasons: row.reasons.filter((reason) => PRICE_REFRESH_REASONS.has(reason)),
       source_row_ref: row.source_row_ref,
+      staging_row: row.staging_row,
       store_code: row.store_code,
     }));
+}
+
+function storePriceRefreshStagingEvidence(row) {
+  return {
+    item_name: row.item_name,
+    item_price: row.item_price,
+    normalized_name: row.normalized_name,
+    price_update_date: row.price_update_date,
+    quantity_unit: row.quantity_unit,
+    quantity_value: row.quantity_value,
+    source_row_ref: row.source_row_ref,
+    unit_of_measure: row.unit_of_measure,
+    unit_price: row.unit_price,
+  };
+}
+
+function storePriceRefreshCurrentEvidence(row) {
+  return {
+    canonical_product_id: row.canonical_product_id,
+    item_name: row.item_name,
+    normalized_name: row.normalized_name,
+    price: row.price,
+    price_update_date: row.price_update_date,
+    quantity_unit: row.quantity_unit,
+    quantity_value: row.quantity_value,
+    snapshot_date: row.snapshot_date,
+    source_product_id: row.source_product_id,
+    unit_of_measure: row.unit_of_measure,
+    unit_price: row.unit_price,
+  };
+}
+
+function importedSourceEvidence(row) {
+  return {
+    barcode_kind: row.barcode_kind,
+    canonical_product_id: row.canonical_product_id,
+    item_name: row.item_name,
+    normalized_name: row.normalized_name,
+    quantity_unit: row.quantity_unit,
+    quantity_value: row.quantity_value,
+    source_product_id: row.source_product_id,
+    unit_of_measure: row.unit_of_measure,
+  };
 }
 
 function buildExpansionCandidateSummary(stagingRows, catalogBySourceKey) {
@@ -508,6 +561,7 @@ function normalizeCatalogRows(rows) {
     price_update_date: nullableString(row.price_update_date),
     quantity_unit: nullableString(row.quantity_unit),
     quantity_value: nullableNumber(row.quantity_value),
+    snapshot_date: nullableString(row.snapshot_date),
     source_product_id: nullableString(row.source_product_id),
     store_code: nullableString(row.store_code),
     unit_of_measure: nullableString(row.unit_of_measure),

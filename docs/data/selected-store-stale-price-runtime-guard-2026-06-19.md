@@ -23,5 +23,5 @@ If a source product exists but has no price row for the latest portal staging sn
 
 - No stale rows were deleted or retired.
 - The 4 stale current-price rows still need a separate retention/retirement policy.
-- The price-refresh queue still needs DB-mode materialization before any write.
+- The price-refresh queue is now DB-mode materialized, but any write still needs a separate controlled refresh/evaluator slice.
 - No canonical/source imports, alias activation, fuzzy matching, or live-proof promotion happened in this slice.

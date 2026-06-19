@@ -62,7 +62,7 @@ This report creates follow-up review queues only:
 
 - missing source rows can feed a later source-backed expansion candidate generator;
 - the 14 two-store missing global-code candidates are not import-approved because all 14 carry identity risks;
-- price/unit-price drift can feed a later controlled store-price refresh slice;
+- 2 materialized store-price refresh rows can feed a later controlled store-price refresh slice;
 - name/package drift requires source-review before truth updates;
 - removed current-price rows require a later stale-price/retirement policy before writes.
 
@@ -82,5 +82,5 @@ All promotion/write flags remain false:
 ## Next Tasks
 
 - Source-review the 14 two-store missing global-code candidates before any controlled import decision.
-- Add a controlled store-price refresh decision for the single price/unit-price drift row, with evaluator verification before any write.
+- Add a controlled store-price refresh decision for the 2 materialized refresh rows, with evaluator verification before any write.
 - Keep alias/fuzzy/runtime changes blocked until source-review and evaluator gates approve them.

@@ -14,9 +14,14 @@ The selected-store review-queue report now prefers these full queues and only fa
 
 ## Current DB Artifact State
 
-The checked-in DB-derived drift artifact remains the prior snapshot output because this shell does not have `DATABASE_URL` or `TEST_DATABASE_URL`.
+The checked-in DB-derived drift artifact has been rerun against selected-store staging snapshot `23`.
 
-That means the current checked-in review queue still correctly marks store-price refresh row details as blocked until DB-mode materialization is run.
+The checked-in review queue now materializes 2 store-price refresh rows:
+
+- `7290000000138` - Rami Levy `055` - בטטה: imported current price/unit price `6.90`, latest staged price/unit price `7.60`.
+- `7290000047621` - Shufersal `179` - גבינה לבנה 5% 250ג תנובה: imported source row exists, current selected-store price is missing, latest staged price `5.87`, unit price `2.35`.
+
+Both rows remain review-only. Their queue permissions still have `mayWriteDb=false`.
 
 ## Safety
 
@@ -24,11 +29,4 @@ This slice adds reporting support only. It does not import rows, refresh prices,
 
 ## Next Task
 
-When Railway DB env is available, rerun:
-
-```bash
-pnpm --silent --dir web db:report:selected-store-staging-drift -- --snapshot-id 23 > ../docs/data/selected-store-staging-drift-report-2026-06-19.json
-pnpm --silent --dir web db:report:selected-store-review-queues > ../docs/data/selected-store-review-queues-2026-06-19.json
-```
-
-Then review the materialized `storePriceRefreshRows` before any controlled price refresh write.
+Define and run a controlled store-price refresh slice only for these materialized rows, with evaluator verification before any customer-facing runtime/live-proof claim changes.

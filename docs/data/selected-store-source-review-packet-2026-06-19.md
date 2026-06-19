@@ -38,4 +38,4 @@ This packet does not write DB rows, import source rows, refresh prices, activate
 
 - Review the 14 candidate packets and choose an explicit source-review option only where evidence is strong enough.
 - Keep all candidates blocked until selected decisions are recorded and a later controlled import/evaluator slice proves zero false positives.
-- Continue DB-mode materialization for the store-price refresh queue once Railway DB env is available.
+- Keep store-price refresh writes blocked until the separate controlled refresh/evaluator slice consumes the materialized queue.
