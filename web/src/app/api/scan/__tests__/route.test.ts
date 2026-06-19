@@ -359,6 +359,42 @@ describe("POST /api/scan OCR intake", () => {
     });
   });
 
+  it("preserves OCR quantity evidence on unmatched rows", async () => {
+    vi.mocked(isGoogleVisionConfigured).mockReturnValue(true);
+    vi.mocked(isGoogleVisionOcrExecutionAllowed).mockReturnValue(true);
+    vi.mocked(loadManualSeedDemoCatalog).mockResolvedValue([]);
+    vi.mocked(extractTextWithGoogleVision).mockResolvedValue({
+      provider: "google_vision",
+      text: [
+        "20.90 X 2 41.80 גולון ללא גלוטן ש 8410376061772",
+        "לתשלום: 41.80",
+      ].join("\n"),
+    });
+
+    const response = await POST(buildImageRequest());
+    const body = (await response.json()) as ScanResponse;
+
+    expect(response.status).toBe(200);
+    expect(body.products).toEqual([]);
+    expect(body.unmatchedProducts).toEqual([
+      expect.objectContaining({
+        barcode: "8410376061772",
+        name: "גולון ללא גלוטן ש",
+        pricePaid: 41.8,
+        receiptLineTotal: 41.8,
+        receiptQuantity: 2,
+        receiptUnitPrice: 20.9,
+        reason: "no_seed_source_match",
+      }),
+    ]);
+    expect(body.summary).toMatchObject({
+      matchedCount: 0,
+      receiptLineCount: 1,
+      unmatchedCount: 1,
+      unmatchedPaidTotal: 41.8,
+    });
+  });
+
   it("matches OCR text through approved active aliases without enabling fuzzy matching", async () => {
     const activeAliasRows: RuntimeActiveAliasRow[] = [
       {

@@ -31,4 +31,4 @@ It does not import rejected or blocked rows, activate aliases, enable fuzzy matc
 - Broad fuzzy promotion: not changed by this slice; runtime candidate matching remains separately flag-gated and writes no truth rows.
 - Broad arbitrary-receipt support: still blocked.
 - Broad live proof: still blocked.
-- Next useful proof step: preserve unmatched OCR `receiptUnitPrice` and `receiptQuantity` evidence through the API/reporting path, then rerun [`current-receipt-runtime-gap-report-2026-06-19.json`](./current-receipt-runtime-gap-report-2026-06-19.json). Do not import broader-store exact-code rows or rerun live release smoke as a promotion unless the report proves official prices are strictly cheaper than receipt unit prices.
+- Next useful proof step: run a controlled broader-store exact-code import/evaluator slice for the two candidates surfaced by [`current-receipt-runtime-gap-report-2026-06-19.json`](./current-receipt-runtime-gap-report-2026-06-19.json). Do not activate aliases, fuzzy matching, or broad live proof; only import rows whose official source prices are strictly cheaper than receipt unit prices.

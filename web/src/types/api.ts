@@ -116,6 +116,12 @@ export interface ScanResponse {
     nameSource?: "inline" | "adjacent" | "fallback" | "manual";
     barcode: string | null;
     pricePaid: number;
+    /** Receipt unit price when OCR/manual input found quantity evidence. */
+    receiptUnitPrice?: number | null;
+    /** Quantity purchased on this unmatched receipt line when known. */
+    receiptQuantity?: number | null;
+    /** Full receipt line total when quantity evidence is present. */
+    receiptLineTotal?: number | null;
     reason: string;
   }>;
   intake?: {

@@ -27,16 +27,15 @@ pnpm --dir web identity:current-receipt-runtime-gaps -- \
 - Rows with broader official exact-code source evidence: `6`
 - Existing source matches filtered as not cheaper: `2`
 - Rows with no strictly cheaper official source price: `2`
-- Safe broader-store exact-code import candidates: `0`
-- Unit-price-evidence blocked rows: `3`
+- Safe broader-store exact-code import candidates: `2`
+- Unit-price-evidence blocked rows: `1`
 
-The three blocked rows have official broader-store source rows that are lower than the displayed line total, but the current API output for unmatched rows does not expose receipt unit price and quantity:
+The runtime/API path now preserves receipt unit price and quantity for unmatched multiplier rows. Two rows are ready for the next controlled broader-store exact-code import/evaluator slice:
 
-- `8410376061772` / `גולון ללא גלוטן ש`: displayed line total `41.80`, cheapest broader official unit price `17.90`.
-- `8410376064353` / `ביסקוויט עם מילוי`: displayed line total `120.00`, cheapest broader official unit price `18.90`.
-- `8410376064353` / `ביסקוויט עם מילוי`: displayed line total `20.00`, cheapest broader official unit price `18.90`.
+- `8410376061772` / `גולון ללא גלוטן ש`: receipt unit price `20.90`, quantity `2`, cheapest broader official unit price `17.90`, estimated line savings `6.00`.
+- `8410376064353` / `ביסקוויט עם מילוי`: receipt unit price `20.00`, quantity `6`, cheapest broader official unit price `18.90`, estimated line savings `6.60`.
 
-Because line totals can include multipliers such as `12.40 X 3`, these rows are blocked until unmatched OCR rows carry explicit `receiptUnitPrice` and `receiptQuantity` evidence. This prevents repeating the line-total/unit-price mistake fixed for the cookies row.
+The second `8410376064353` row remains blocked because it has only line-total evidence (`20.00`) and no multiplier/unit-price evidence. This prevents repeating the line-total/unit-price mistake fixed for the cookies row.
 
 ## Gates
 
@@ -44,4 +43,4 @@ Because line totals can include multipliers such as `12.40 X 3`, these rows are 
 - Alias activation: disabled by this report.
 - Runtime fuzzy promotion: disabled by this report.
 - Live proof promotion: disabled by this report.
-- Next strict task: expose/preserve unmatched OCR unit price and quantity through `/api/scan`, then rerun this report. Only rows with official price strictly lower than receipt unit price may enter a controlled broader-store exact-code import/evaluator slice.
+- Next strict task: run a controlled broader-store exact-code import/evaluator slice for the two candidate rows only. Do not activate aliases, fuzzy matching, or broad live proof; import only if the official source rows remain exact-code compatible and evaluator proof stays clean.

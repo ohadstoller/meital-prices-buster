@@ -6,7 +6,8 @@
     "alias_activation_not_allowed_by_this_report",
     "runtime_fuzzy_promotion_not_allowed_by_this_report",
     "live_proof_promotion_not_allowed_by_this_report",
-    "receipt_unit_price_evidence_required_before_broader_store_import"
+    "receipt_unit_price_evidence_required_before_broader_store_import",
+    "separate_controlled_import_and_evaluator_required"
   ],
   "capability_flags": {
     "mayActivateAliases": false,
@@ -24,12 +25,12 @@
     "no_official_source_rows": 0,
     "no_seed_source_match_rows": 5,
     "no_strictly_cheaper_official_source_rows": 2,
-    "safe_broader_store_exact_code_import_candidates": 0,
+    "safe_broader_store_exact_code_import_candidates": 2,
     "total_scan_rows": 8,
-    "unit_price_evidence_blocked_rows": 3,
+    "unit_price_evidence_blocked_rows": 1,
     "unmatched_or_filtered_rows": 7
   },
-  "generated_at": "2026-06-19T14:46:12.339Z",
+  "generated_at": "2026-06-19T14:55:02.939Z",
   "input_refs": {
     "scan_response_ref": ".omx/tmp/local-api-scan-current.json",
     "source_backed_report_ref": "docs/data/source-backed-alias-candidates-name-cleanup-2026-06-19.json"
@@ -418,20 +419,18 @@
       "api_status": "unmatched_or_filtered",
       "decision": {
         "blockers": [
-          "receipt_unit_price_missing",
-          "line_total_may_include_quantity",
-          "controlled_import_blocked_until_unit_price_evidence_exists"
+          "separate_controlled_broader_store_import_required"
         ],
-        "next_action": "expose_or_parse_receipt_unit_price_before_import",
-        "status": "blocked_unit_price_evidence_missing"
+        "next_action": "controlled_broader_store_exact_code_import",
+        "status": "candidate_for_broader_store_exact_code_import"
       },
       "line_id": "ocr_line_4",
       "match_type": null,
       "parsed_name": "גולון ללא גלוטן ש",
       "receipt_code": "8410376061772",
       "receipt_line_total": 41.8,
-      "receipt_quantity": null,
-      "receipt_unit_price": null,
+      "receipt_quantity": 2,
+      "receipt_unit_price": 20.9,
       "source_evidence": {
         "broader_source_rows": [
           {
@@ -456,7 +455,7 @@
           }
         ],
         "cheaper_than_displayed_line_total": true,
-        "cheaper_than_receipt_unit_price": null,
+        "cheaper_than_receipt_unit_price": true,
         "cheapest_official_source_row": {
           "chain_key": "rami_levy",
           "item_code": "8410376061772",
@@ -468,8 +467,8 @@
           "store_code": "005"
         },
         "cheapest_official_unit_price": 17.9,
-        "estimated_line_savings": null,
-        "estimated_unit_savings": null,
+        "estimated_line_savings": 6,
+        "estimated_unit_savings": 3,
         "exact_code_source_row_count": 2,
         "receipt_refs": [
           {
@@ -486,20 +485,18 @@
       "api_status": "unmatched_or_filtered",
       "decision": {
         "blockers": [
-          "receipt_unit_price_missing",
-          "line_total_may_include_quantity",
-          "controlled_import_blocked_until_unit_price_evidence_exists"
+          "separate_controlled_broader_store_import_required"
         ],
-        "next_action": "expose_or_parse_receipt_unit_price_before_import",
-        "status": "blocked_unit_price_evidence_missing"
+        "next_action": "controlled_broader_store_exact_code_import",
+        "status": "candidate_for_broader_store_exact_code_import"
       },
       "line_id": "ocr_line_5",
       "match_type": null,
       "parsed_name": "ביסקוויט עם מילוי",
       "receipt_code": "8410376064353",
       "receipt_line_total": 120,
-      "receipt_quantity": null,
-      "receipt_unit_price": null,
+      "receipt_quantity": 6,
+      "receipt_unit_price": 20,
       "source_evidence": {
         "broader_source_rows": [
           {
@@ -584,7 +581,7 @@
           }
         ],
         "cheaper_than_displayed_line_total": true,
-        "cheaper_than_receipt_unit_price": null,
+        "cheaper_than_receipt_unit_price": true,
         "cheapest_official_source_row": {
           "chain_key": "rami_levy",
           "item_code": "8410376064353",
@@ -596,8 +593,8 @@
           "store_code": "001"
         },
         "cheapest_official_unit_price": 18.9,
-        "estimated_line_savings": null,
-        "estimated_unit_savings": null,
+        "estimated_line_savings": 6.6,
+        "estimated_unit_savings": 1.1,
         "exact_code_source_row_count": 8,
         "receipt_refs": [
           {
@@ -630,8 +627,8 @@
       "parsed_name": "פסק זמן מילוי וופ",
       "receipt_code": "7290119373048",
       "receipt_line_total": 10.7,
-      "receipt_quantity": null,
-      "receipt_unit_price": null,
+      "receipt_quantity": 2,
+      "receipt_unit_price": 5.35,
       "source_evidence": {
         "broader_source_rows": [],
         "cheaper_than_displayed_line_total": null,
@@ -936,5 +933,5 @@
       "unmatched_reason": "no_seed_source_match"
     }
   ],
-  "status": "blocked_unit_price_evidence_missing_for_broader_source_candidates"
+  "status": "review_only_broader_store_exact_code_candidates_present"
 }

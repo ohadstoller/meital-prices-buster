@@ -950,6 +950,47 @@ describe("buildRuntimeScanResponse", () => {
     expect(report.capabilityFlags.livePriceComparisonReady).toBe(false);
   });
 
+  it("preserves unit-price evidence on unmatched receipt rows", () => {
+    const report = buildRuntimeScanResponse({
+      receiptLines: [
+        {
+          id: "line_gluten_free",
+          rawName: "גולון ללא גלוטן ש",
+          itemCode: "8410376061772",
+          lineTotal: 41.8,
+          quantity: 2,
+          unitPrice: 20.9,
+        },
+      ],
+      catalogRows: [],
+      enableLivePriceComparison: true,
+      receiptStore: { name: "demo", chain: "manual", city: "Ramat Gan" },
+      snapshotDate: "2026-06-10",
+    });
+
+    expect(report.unmatchedLines).toEqual([
+      expect.objectContaining({
+        lineId: "line_gluten_free",
+        itemCode: "8410376061772",
+        lineTotal: 41.8,
+        quantity: 2,
+        unitPrice: 20.9,
+        reason: "no_seed_source_match",
+      }),
+    ]);
+    expect(report.scanResponse.unmatchedProducts).toEqual([
+      expect.objectContaining({
+        id: "line_gluten_free",
+        barcode: "8410376061772",
+        pricePaid: 41.8,
+        receiptLineTotal: 41.8,
+        receiptQuantity: 2,
+        receiptUnitPrice: 20.9,
+        reason: "no_seed_source_match",
+      }),
+    ]);
+  });
+
   it("does not return OCR benchmark blockers after exact-code OCR feed is accepted", () => {
     const report = buildRuntimeScanResponse({
       receiptLines: [

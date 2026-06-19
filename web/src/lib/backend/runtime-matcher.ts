@@ -90,6 +90,7 @@ export interface RuntimeUnmatchedLine {
   rawNameSource?: ReceiptLineInput["rawNameSource"];
   itemCode: string | null;
   lineTotal: number;
+  quantity?: number | null;
   reason:
     | "missing_code"
     | "invalid_source_code"
@@ -104,6 +105,8 @@ export interface RuntimeUnmatchedLine {
     | "matched_runtime_candidate_price_missing"
     | "matched_runtime_candidate_not_cheaper"
     | "ambiguous_receipt_unit_price";
+  unit?: string | null;
+  unitPrice?: number | null;
 }
 
 interface CatalogGroup {
@@ -242,6 +245,13 @@ export function buildRuntimeScanResponse(
         nameSource: line.rawNameSource,
         barcode: line.itemCode,
         pricePaid: line.lineTotal,
+        ...(hasReceiptUnitPriceEvidence(line)
+          ? {
+              receiptLineTotal: line.lineTotal,
+              receiptQuantity: line.quantity,
+              receiptUnitPrice: line.unitPrice,
+            }
+          : {}),
         reason: line.reason,
       })),
       capabilityFlags: {
@@ -356,8 +366,29 @@ function pushUnmatchedLine(
     rawNameSource: line.rawNameSource,
     itemCode: line.itemCode,
     lineTotal: line.lineTotal,
+    ...(line.quantity !== null && line.quantity !== undefined
+      ? { quantity: line.quantity }
+      : {}),
     reason,
+    ...(line.unit !== null && line.unit !== undefined ? { unit: line.unit } : {}),
+    ...(line.unitPrice !== null && line.unitPrice !== undefined
+      ? { unitPrice: line.unitPrice }
+      : {}),
   });
+}
+
+function hasReceiptUnitPriceEvidence(
+  line: RuntimeUnmatchedLine,
+): line is RuntimeUnmatchedLine & {
+  quantity: number;
+  unitPrice: number;
+} {
+  return (
+    typeof line.quantity === "number" &&
+    Number.isFinite(line.quantity) &&
+    typeof line.unitPrice === "number" &&
+    Number.isFinite(line.unitPrice)
+  );
 }
 
 function buildExactSourceCodeIndex(catalogRows: RuntimeCatalogRow[]) {
