@@ -12,6 +12,10 @@ const __dirname = path.dirname(__filename);
 const WEB_ROOT = path.resolve(__dirname, "../..");
 const REPO_ROOT = path.resolve(WEB_ROOT, "..");
 const SAMPLE_LIMIT = 25;
+const SELECTED_PROOF_STORES = [
+  { chain_key: "shufersal", store_code: "179" },
+  { chain_key: "rami_levy", store_code: "055" },
+];
 
 async function main() {
   const options = parseArgs(process.argv.slice(2));
@@ -293,6 +297,7 @@ function buildDriftReport(input, options) {
       reasonCounts[reason] = (reasonCounts[reason] ?? 0) + 1;
     }
   }
+  const expansionCandidateSummary = buildExpansionCandidateSummary(stagingRows, catalogBySourceKey);
 
   return {
     artifactKind: "selected_store_staging_drift_report",
@@ -317,7 +322,9 @@ function buildDriftReport(input, options) {
       stagingRowsWithCurrentStorePrice: stagingRows.filter((row) => catalogByStoreKey.has(storeKey(row))).length,
     },
     reasonCounts,
+    expansionCandidateSummary,
     samples: {
+      expansionCandidates: expansionCandidateSummary.candidates.slice(0, SAMPLE_LIMIT),
       driftRows: rowClassifications.slice(0, SAMPLE_LIMIT),
       importedCurrentPriceRowsMissingFromStaging: removedCatalogRows.slice(0, SAMPLE_LIMIT),
     },
@@ -347,6 +354,86 @@ function buildDriftReport(input, options) {
       "live_proof_not_promoted",
     ],
   };
+}
+
+function buildExpansionCandidateSummary(stagingRows, catalogBySourceKey) {
+  const missingSupportedRows = stagingRows.filter(
+    (row) => !unsupportedStagingReason(row) && !catalogBySourceKey.has(sourceKey(row)),
+  );
+  const rowsByCode = groupBy(missingSupportedRows, (row) => row.item_code);
+  const candidates = [];
+  let oneStoreMissingRows = 0;
+
+  for (const [itemCode, rows] of [...rowsByCode.entries()].sort(([left], [right]) => left.localeCompare(right))) {
+    const rowsByProofStore = new Map(rows.map((row) => [proofStoreKey(row), row]));
+    const selectedRows = SELECTED_PROOF_STORES.map((store) =>
+      rowsByProofStore.get(proofStoreKey(store)),
+    );
+
+    if (selectedRows.some((row) => !row)) {
+      oneStoreMissingRows += rows.length;
+      continue;
+    }
+
+    const sourceRows = selectedRows.map((row) => ({
+      chain_key: row.chain_key,
+      item_name: row.item_name,
+      item_price: row.item_price,
+      price_update_date: row.price_update_date,
+      quantity_unit: row.quantity_unit,
+      quantity_value: row.quantity_value,
+      source_row_ref: row.source_row_ref,
+      store_code: row.store_code,
+    }));
+    const identityRisks = candidateIdentityRisks(selectedRows);
+    candidates.push({
+      item_code: itemCode,
+      status:
+        identityRisks.length === 0
+          ? "review_only_two_store_global_candidate"
+          : "review_only_two_store_global_candidate_with_identity_risks",
+      identity_risks: identityRisks,
+      source_rows: sourceRows,
+    });
+  }
+
+  const identityRiskCounts = {};
+  for (const candidate of candidates) {
+    for (const risk of candidate.identity_risks) {
+      identityRiskCounts[risk] = (identityRiskCounts[risk] ?? 0) + 1;
+    }
+  }
+
+  return {
+    candidates,
+    counts: {
+      oneStoreMissingSupportedRows: oneStoreMissingRows,
+      twoStoreMissingGlobalCandidates: candidates.length,
+      twoStoreMissingGlobalCandidatesWithIdentityRisks: candidates.filter(
+        (candidate) => candidate.identity_risks.length > 0,
+      ).length,
+      twoStoreMissingGlobalCandidatesWithoutIdentityRisks: candidates.filter(
+        (candidate) => candidate.identity_risks.length === 0,
+      ).length,
+    },
+    identityRiskCounts,
+    semantics:
+      "Two-store missing global candidates are review-only inputs for a later controlled import/evaluator slice.",
+  };
+}
+
+function candidateIdentityRisks(rows) {
+  const risks = [];
+  if (uniqueNonNull(rows.map((row) => normalizeComparableText(row.normalized_name))).length > 1) {
+    risks.push("normalized_name_disagreement");
+  }
+  if (uniqueNonNull(rows.map((row) => nullableText(row.quantity_unit))).length > 1) {
+    risks.push("quantity_unit_disagreement");
+  }
+  if (uniqueNonNull(rows.map((row) => row.quantity_value)).length > 1) {
+    risks.push("quantity_value_disagreement");
+  }
+  return risks;
 }
 
 function normalizeStagingRows(rows) {
@@ -433,6 +520,10 @@ function storeKey(row) {
   return `${row.chain_key}:${row.store_code ?? "missing_store"}:${row.item_code}`;
 }
 
+function proofStoreKey(row) {
+  return `${row.chain_key}:${row.store_code ?? "missing_store"}`;
+}
+
 function moneyEqual(left, right) {
   if (left === null && right === null) return true;
   if (left === null || right === null) return false;
@@ -468,6 +559,10 @@ function nullableNumber(value) {
   if (value === null || value === undefined || value === "") return null;
   const parsed = Number(value);
   return Number.isFinite(parsed) ? parsed : null;
+}
+
+function uniqueNonNull(values) {
+  return [...new Set(values.filter((value) => value !== null && value !== undefined && value !== ""))];
 }
 
 function isRecord(value) {

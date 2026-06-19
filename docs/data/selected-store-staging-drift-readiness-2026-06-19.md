@@ -44,6 +44,16 @@ Reason counts:
 - unit price changed: `1`
 - missing current selected-store price: `1`
 
+Expansion candidate summary:
+
+- one-store missing supported rows: `9,370`
+- two-store missing global-code candidates: `14`
+- two-store candidates with identity risks: `14`
+- two-store candidates without identity risks: `0`
+- identity-risk counts:
+  - normalized-name disagreement: `14`
+  - quantity-unit disagreement: `14`
+
 ## Interpretation
 
 The large `missing_imported_source_product` count is expected: the current imported selected-store catalog was intentionally limited to deterministic same-global-barcode candidates and controlled one-store proof rows, while raw staging contains the full selected-store `PriceFull` files.
@@ -51,6 +61,7 @@ The large `missing_imported_source_product` count is expected: the current impor
 This report creates follow-up review queues only:
 
 - missing source rows can feed a later source-backed expansion candidate generator;
+- the 14 two-store missing global-code candidates are not import-approved because all 14 carry identity risks;
 - price/unit-price drift can feed a later controlled store-price refresh slice;
 - name/package drift requires source-review before truth updates;
 - removed current-price rows require a later stale-price/retirement policy before writes.
@@ -70,6 +81,6 @@ All promotion/write flags remain false:
 
 ## Next Tasks
 
-- Generate stricter source-backed expansion candidates from snapshot `23`, filtering to deterministic global-code rules and excluding private/invalid codes.
+- Source-review the 14 two-store missing global-code candidates before any controlled import decision.
 - Add a controlled store-price refresh decision for the single price/unit-price drift row, with evaluator verification before any write.
 - Keep alias/fuzzy/runtime changes blocked until source-review and evaluator gates approve them.

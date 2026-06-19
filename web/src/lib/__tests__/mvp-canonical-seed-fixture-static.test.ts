@@ -287,6 +287,14 @@ const selectedStoreStagingDriftReport = JSON.parse(
     stagingRowsWithCurrentStorePrice: number;
   };
   reasonCounts: Record<string, number>;
+  expansionCandidateSummary: {
+    counts: {
+      twoStoreMissingGlobalCandidates: number;
+      twoStoreMissingGlobalCandidatesWithIdentityRisks: number;
+      twoStoreMissingGlobalCandidatesWithoutIdentityRisks: number;
+    };
+    identityRiskCounts: Record<string, number>;
+  };
   capabilityFlags: {
     aliasActivationAllowed: boolean;
     canonicalWritesAllowed: boolean;
@@ -756,6 +764,8 @@ describe("MVP canonical seed fixture artifact", () => {
     expect(statusDoc).toContain("Import snapshot `23` wrote 13,036 `staging_price_rows`");
     expect(statusDoc).toContain("3,179 staged rows with current selected-store prices");
     expect(statusDoc).toContain("1 price/unit-price drift row");
+    expect(statusDoc).toContain("14 two-store missing global-code candidates");
+    expect(statusDoc).toContain("all 14 have normalized-name and quantity-unit identity risks");
     expect(statusDoc).toContain("fuzzy matching remains disabled");
     expect(statusDoc).toContain("live proof remains controlled/test-only");
     expect(blockedNameCleanupActivationReport.status).toBe("blocked_conflicting_active_aliases");
@@ -799,6 +809,17 @@ describe("MVP canonical seed fixture artifact", () => {
         missing_imported_source_product: 9398,
         price_changed: 1,
         unit_price_changed: 1,
+      },
+      expansionCandidateSummary: {
+        counts: {
+          twoStoreMissingGlobalCandidates: 14,
+          twoStoreMissingGlobalCandidatesWithIdentityRisks: 14,
+          twoStoreMissingGlobalCandidatesWithoutIdentityRisks: 0,
+        },
+        identityRiskCounts: {
+          normalized_name_disagreement: 14,
+          quantity_unit_disagreement: 14,
+        },
       },
       capabilityFlags: {
         aliasActivationAllowed: false,

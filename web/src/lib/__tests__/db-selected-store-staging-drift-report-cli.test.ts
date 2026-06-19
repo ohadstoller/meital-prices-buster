@@ -30,14 +30,14 @@ describe("selected-store staging drift report CLI", () => {
       counts: {
         catalogCurrentPriceRows: 3,
         catalogSourceRows: 3,
-        driftRows: 4,
+        driftRows: 5,
         importedCurrentPriceRowsMissingFromStaging: 1,
-        stagingRows: 4,
+        stagingRows: 5,
         stagingRowsWithCurrentStorePrice: 2,
         stagingRowsWithImportedSource: 2,
       },
       reasonCounts: {
-        missing_imported_source_product: 1,
+        missing_imported_source_product: 2,
         normalized_name_changed: 1,
         price_changed: 1,
         quantity_value_changed: 1,
@@ -53,6 +53,21 @@ describe("selected-store staging drift report CLI", () => {
         sourceTruthWritesAllowed: false,
         storePricesWritten: false,
       },
+    });
+    expect(report.expansionCandidateSummary).toMatchObject({
+      counts: {
+        oneStoreMissingSupportedRows: 0,
+        twoStoreMissingGlobalCandidates: 1,
+        twoStoreMissingGlobalCandidatesWithIdentityRisks: 1,
+        twoStoreMissingGlobalCandidatesWithoutIdentityRisks: 0,
+      },
+      identityRiskCounts: {
+        normalized_name_disagreement: 1,
+      },
+    });
+    expect(report.samples.expansionCandidates[0]).toMatchObject({
+      item_code: "7290000000004",
+      status: "review_only_two_store_global_candidate_with_identity_risks",
     });
     expect(report.samples.driftRows).toEqual(
       expect.arrayContaining([
@@ -152,7 +167,17 @@ function buildFixture() {
         item_code: "7290000000004",
         item_name: "מוצר לא מיובא",
         item_price: 7,
+        normalized_name: "מוצר לא מיובא",
         store_code: "179",
+      },
+      {
+        chain_key: "rami_levy",
+        code_classification: { barcodeKind: "global_ean13" },
+        item_code: "7290000000004",
+        item_name: "שם אחר לאותו קוד",
+        item_price: 6,
+        normalized_name: "שם אחר לאותו קוד",
+        store_code: "055",
       },
     ],
     catalogRows: [
