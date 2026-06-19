@@ -22,6 +22,7 @@
     "db:report:selected-store-source-review-packet": "node scripts/db/report-selected-store-source-review-packet.mjs",
     "db:report:selected-store-source-review-decision-inputs": "node scripts/db/report-selected-store-source-review-decision-inputs.mjs",
     "db:report:selected-store-source-review-human-worksheet": "node scripts/db/report-selected-store-source-review-human-worksheet.mjs",
+    "db:report:selected-store-source-review-precheck": "node scripts/db/report-selected-store-source-review-precheck.mjs",
     "db:report:selected-store-stale-price-policy": "node scripts/db/report-selected-store-stale-price-policy.mjs",
     "db:expand:selected-store-catalog": "node scripts/db/import-selected-store-catalog-expansion.mjs",
     "db:status": "node scripts/db/migrate.mjs status",
