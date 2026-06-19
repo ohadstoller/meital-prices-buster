@@ -1,0 +1,110 @@
+{
+  "artifact": "live_runtime_match_evidence_api_detail",
+  "baseUrl": "https://web-production-f564a.up.railway.app",
+  "receiptInput": "local_test_receipt_uploaded",
+  "status": 200,
+  "summary": {
+    "paidTotal": 199,
+    "receiptPaidTotal": 277.1,
+    "matchedPaidTotal": 199,
+    "unmatchedPaidTotal": 78.1,
+    "fairTotal": 184.9,
+    "frayerTax": 14.1,
+    "frayerTaxPct": 7.09,
+    "matchedCount": 3,
+    "receiptLineCount": 7,
+    "unmatchedCount": 4,
+    "outlierCount": 3
+  },
+  "products": [
+    {
+      "name": "עוגיות שוקולד ציפס ל",
+      "barcode": "8410376037883",
+      "matchType": "barcode",
+      "matchEvidence": {
+        "kind": "global_barcode",
+        "label": "ברקוד רשמי",
+        "matchedValue": "8410376037883",
+        "sourceName": "עוגיות שוקולד ציפס ל",
+        "sourceBacked": true,
+        "runtimeOnly": false,
+        "evaluatorGuarded": false
+      },
+      "pricePaid": 37.2,
+      "receiptUnitPrice": 12.4,
+      "receiptQuantity": 3,
+      "priceFair": 35.7,
+      "fairUnitPrice": 11.9,
+      "diff": 1.5
+    },
+    {
+      "name": "גולון-ביסקויט ל.גלוט",
+      "barcode": "8410376061772",
+      "matchType": "barcode",
+      "matchEvidence": {
+        "kind": "global_barcode",
+        "label": "ברקוד רשמי",
+        "matchedValue": "8410376061772",
+        "sourceName": "גולון-ביסקויט ל.גלוט",
+        "sourceBacked": true,
+        "runtimeOnly": false,
+        "evaluatorGuarded": false
+      },
+      "pricePaid": 41.8,
+      "receiptUnitPrice": 20.9,
+      "receiptQuantity": 2,
+      "priceFair": 35.8,
+      "fairUnitPrice": 17.9,
+      "diff": 6
+    },
+    {
+      "name": "ביסקוויט עם מילוי קר",
+      "barcode": "8410376064353",
+      "matchType": "barcode",
+      "matchEvidence": {
+        "kind": "global_barcode",
+        "label": "ברקוד רשמי",
+        "matchedValue": "8410376064353",
+        "sourceName": "ביסקוויט עם מילוי קר",
+        "sourceBacked": true,
+        "runtimeOnly": false,
+        "evaluatorGuarded": false
+      },
+      "pricePaid": 120,
+      "receiptUnitPrice": 20,
+      "receiptQuantity": 6,
+      "priceFair": 113.4,
+      "fairUnitPrice": 18.9,
+      "diff": 6.6
+    }
+  ],
+  "unmatched": [
+    {
+      "name": "סופר מטלית מטליות",
+      "barcode": "7290000189192",
+      "reason": "no_seed_source_match"
+    },
+    {
+      "name": "קוקו פבלס דגני בו",
+      "barcode": "884912129512",
+      "reason": "matched_source_not_cheaper"
+    },
+    {
+      "name": "פסק זמן מילוי וופ",
+      "barcode": "7290119373048",
+      "reason": "matched_source_not_cheaper"
+    },
+    {
+      "name": "נייר טואלט רמי לו",
+      "barcode": "7290016272796",
+      "reason": "no_seed_source_match"
+    }
+  ],
+  "capabilityFlags": {
+    "sourceCodeExactMatchingEnabled": true,
+    "activeAliasMatchingEnabled": true,
+    "fuzzyMatchingEnabled": false,
+    "runtimeCandidateMatchingEnabled": false,
+    "livePriceComparisonReady": true
+  }
+}

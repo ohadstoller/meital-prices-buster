@@ -27,6 +27,7 @@ explicit server flags:
 - Expanded source-name guardrail: [`runtime-candidate-expanded-source-name-guardrail-2026-06-19.md`](./runtime-candidate-expanded-source-name-guardrail-2026-06-19.md)
 - API/evaluator slice evidence: [`runtime-candidate-api-evaluator-slice-2026-06-19.md`](./runtime-candidate-api-evaluator-slice-2026-06-19.md)
 - API/UI match evidence slice: [`runtime-match-evidence-api-ui-2026-06-19.md`](./runtime-match-evidence-api-ui-2026-06-19.md)
+- Pushed-main live API/UI smoke: [`live-runtime-match-evidence-browser-smoke-2026-06-19.json`](./live-runtime-match-evidence-browser-smoke-2026-06-19.json)
 - Pivot PRD: [`../../.omx/plans/prd-full-catalog-runtime-matching-mvp-pivot-20260619T113305Z.md`](../../.omx/plans/prd-full-catalog-runtime-matching-mvp-pivot-20260619T113305Z.md)
 - Pivot test spec: [`../../.omx/plans/test-spec-full-catalog-runtime-matching-mvp-pivot-20260619T113305Z.md`](../../.omx/plans/test-spec-full-catalog-runtime-matching-mvp-pivot-20260619T113305Z.md)
 

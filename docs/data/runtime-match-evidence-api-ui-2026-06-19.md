@@ -30,9 +30,18 @@ This slice is read/write-neutral for product truth:
 
 - `pnpm --dir web exec vitest run src/lib/backend/__tests__/runtime-matcher.test.ts src/app/api/scan/__tests__/route.test.ts src/components/__tests__/ProductCard.test.tsx --pool=forks --maxWorkers=1`
 - `pnpm --dir web exec tsc --noEmit --pretty false`
+- `pnpm --silent --dir web smoke:live -- --base-url https://web-production-f564a.up.railway.app --receipt ../receipts/receipt-sample-20260610-05-rami-levy-long-327.jpg --expect-ocr --expect-live-price-comparison --expect-products 3 --expect-unmatched 4 --browser`
+
+Live evidence:
+
+- Browser/API smoke: [`live-runtime-match-evidence-browser-smoke-2026-06-19.json`](./live-runtime-match-evidence-browser-smoke-2026-06-19.json)
+- Sanitized API detail: [`live-runtime-match-evidence-api-detail-2026-06-19.json`](./live-runtime-match-evidence-api-detail-2026-06-19.json)
+- Deployed matched products: `3`
+- Deployed unmatched/filtered rows: `4`
+- Match evidence labels present on all 3 deployed matched rows.
 
 ## Next
 
 Run a mocks-off local browser smoke with runtime candidate flags enabled after
-the next backend behavior change that can improve visible match count. Do not
-rerun it as a release gate for this metadata-only slice.
+the next backend behavior change that can improve candidate/name match count.
+Do not treat this exact-code live smoke as broad arbitrary-receipt proof.
