@@ -27,6 +27,7 @@ interface ParsedReceiptRow {
   code: string;
   codeShape: string;
   name: string | null;
+  nameSource: string | null;
   normalizedName: string | null;
   lineTotal: number | null;
 }
@@ -76,6 +77,7 @@ interface SourceBackedAliasCandidate {
   receipt_refs: Array<{
     line_total: number | null;
     parsed_name: string | null;
+    parsed_name_source: string | null;
     receipt_id: string;
     row_id: string;
   }>;
@@ -115,6 +117,7 @@ interface SourceBackedCoverageGapRow {
   receipt_refs: Array<{
     line_total: number | null;
     parsed_name: string | null;
+    parsed_name_source: string | null;
     receipt_id: string;
     row_id: string;
   }>;
@@ -370,6 +373,10 @@ function collectParsedRows(coverage: unknown): ParsedReceiptRow[] {
       if (typeof row.code !== "string" || row.code.length === 0) continue;
       const rowId = typeof row.row_id === "string" ? row.row_id : `row_${rows.length + 1}`;
       const name = typeof row.name === "string" && row.name.length > 0 ? row.name : null;
+      const nameSource =
+        typeof row.name_source === "string" && row.name_source.length > 0
+          ? row.name_source
+          : null;
       rows.push({
         rowKey: `${receiptId}:${rowId}:${row.code}`,
         receiptId,
@@ -377,6 +384,7 @@ function collectParsedRows(coverage: unknown): ParsedReceiptRow[] {
         code: row.code,
         codeShape: typeof row.code_shape === "string" ? row.code_shape : codeShape(row.code),
         name,
+        nameSource,
         normalizedName: name ? normalizeProductName(name) : null,
         lineTotal:
           typeof row.line_total === "number" && Number.isFinite(row.line_total)
@@ -442,10 +450,7 @@ function collectStagingRows(stagingReport: unknown): OfficialStagingRow[] {
       item_price: typeof row.item_price === "number" ? row.item_price : null,
       manufacturer_name:
         typeof row.manufacturer_name === "string" ? row.manufacturer_name : null,
-      normalized_name:
-        typeof row.normalized_name === "string"
-          ? row.normalized_name
-          : normalizeProductName(row.item_name as string),
+      normalized_name: normalizeProductName(row.item_name as string),
       price_update_date:
         typeof row.price_update_date === "string" ? row.price_update_date : null,
       quantity_unit: typeof row.quantity_unit === "string" ? row.quantity_unit : null,
@@ -646,6 +651,7 @@ function toCoverageGapRow(
       {
         line_total: firstMetadata.receiptRow.lineTotal,
         parsed_name: firstMetadata.receiptRow.name,
+        parsed_name_source: firstMetadata.receiptRow.nameSource,
         receipt_id: firstMetadata.receiptRow.receiptId,
         row_id: firstMetadata.receiptRow.rowId,
       },
@@ -680,7 +686,9 @@ function toCandidate(
 
   const aliasNames = uniqueStrings([
     metadata.sourceRow.item_name,
-    metadata.receiptRow.name,
+    receiptNameAllowedForAliasEvidence(metadata.receiptRow)
+      ? metadata.receiptRow.name
+      : null,
   ]);
   const normalizedAliases = uniqueStrings(aliasNames.map((alias) => normalizeProductName(alias)));
   const hardGates = score.hardGates.map((gate) => gate.key);
@@ -700,6 +708,7 @@ function toCandidate(
       {
         line_total: metadata.receiptRow.lineTotal,
         parsed_name: metadata.receiptRow.name,
+        parsed_name_source: metadata.receiptRow.nameSource,
         receipt_id: metadata.receiptRow.receiptId,
         row_id: metadata.receiptRow.rowId,
       },
@@ -735,6 +744,10 @@ function toCandidate(
       may_write_db: false,
     },
   };
+}
+
+function receiptNameAllowedForAliasEvidence(row: ParsedReceiptRow): boolean {
+  return row.nameSource === "inline" || row.nameSource === "manual";
 }
 
 function classifyQualityRisks(

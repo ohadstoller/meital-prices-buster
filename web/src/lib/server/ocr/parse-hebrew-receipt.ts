@@ -5,6 +5,8 @@ const SUMMARY_OR_PAYMENT_HINTS =
   /(?:סה["'״׳]?כ|לתשלום|מע["'״׳]?מ|אשראי|מזומן|עודף|כרטיס|חשבונית|קבלה|טלפון|ת\.פ|ח\.פ)/u;
 const NON_PRODUCT_SERVICE_LINE_HINTS = /(?:דמי\s*משלוח|משלוח\s*[-–—]|משלוח\s*$)/u;
 const RECEIPT_TOTAL_HINT = /(?:לתשלום|ל\s*ת\s*ש\s*ל\s*ו\s*ם)/u;
+const COLUMN_OR_HEADER_HINTS = /(?:שם\s*פריט|פריט|מחיר|סכום|כמות|קוד|ברקוד)/u;
+const ADJACENT_NON_PRODUCT_NAME_HINTS = /(?:מועדון|לקוחות|מצטרפים|קופון|תודה|סניף)/u;
 const TOTAL_NEARBY_ROWS = 6;
 const ITEM_CODE_PATTERN = /\b\d{7,14}\b/gu;
 const PRICE_PATTERN = /(?<!\d)(\d{1,4}[.,]\d{2})(?!\d)/gu;
@@ -14,6 +16,12 @@ const STANDALONE_UNIT_PRICE_MULTIPLIER_PATTERN =
   /^\s*(\d{1,4}[.,]\d{2})\s*(?:x|X|×)\s*(\d+(?:[.,]\d+)?)\s*$/u;
 const MONEY_TOLERANCE = 0.02;
 const STANDALONE_MULTIPLIER_LOOKBACK_ROWS = 4;
+const ADJACENT_NAME_LOOKAROUND_ROWS = 2;
+const FALLBACK_OCR_LINE_NAME = /^OCR line \d+$/u;
+const PROMOTION_PREFIX_PATTERN =
+  /^(?:מבצע\s+ש\s+|מבצע\s*[:：]?\s*|קופ[.]?\s*אישי\s*הנחה\s*)+/u;
+const LEADING_PROMOTION_CODE_PATTERN =
+  /^\s*\d{1,4}(?:[.,]\d{1,4})?\s+(?=[\p{L}])/u;
 
 export interface ParsedOcrReceiptLine {
   id: string;
@@ -30,9 +38,9 @@ export function parseHebrewReceiptTextToLines(text: string): ReceiptLineInput[] 
     .map((line) => normalizeOcrLine(line))
     .filter((line) => line.length > 0);
 
-  for (const row of rows) {
+  for (const [rowIndex, row] of rows.entries()) {
     if (parsedLines.length >= MAX_OCR_LINES) break;
-    const parsed = parseReceiptRow(row, parsedLines.length);
+    const parsed = parseReceiptRow(row, parsedLines.length, rows, rowIndex);
     if (!parsed) {
       const multiplier = parseStandaloneMultiplierRow(row);
       if (multiplier) {
@@ -85,7 +93,12 @@ export function parseHebrewReceiptTotal(text: string): number | null {
   return Math.max(...totalCandidates);
 }
 
-function parseReceiptRow(row: string, index: number): ReceiptLineInput | null {
+function parseReceiptRow(
+  row: string,
+  index: number,
+  rows: string[],
+  rowIndex: number,
+): ReceiptLineInput | null {
   if (SUMMARY_OR_PAYMENT_HINTS.test(row) || NON_PRODUCT_SERVICE_LINE_HINTS.test(row)) return null;
 
   const itemCodes = [...row.matchAll(ITEM_CODE_PATTERN)].map((match) => match[0]);
@@ -97,10 +110,11 @@ function parseReceiptRow(row: string, index: number): ReceiptLineInput | null {
   const itemCode = chooseItemCode(itemCodes);
   const lineTotal = chooseLineTotal(priceCandidates);
   const multiplier = chooseMultiplier(priceCandidates);
-  const rawName = cleanRawName(row, itemCode);
+  const rawNameEvidence = resolveRawName(row, itemCode, rows, rowIndex, index);
   const line: ReceiptLineInput = {
     id: `ocr_line_${index + 1}`,
-    rawName: rawName || `OCR line ${index + 1}`,
+    rawName: rawNameEvidence.name,
+    rawNameSource: rawNameEvidence.source,
     itemCode,
     lineTotal,
     quantity: null,
@@ -175,10 +189,80 @@ function chooseItemCode(itemCodes: string[]) {
 }
 
 function cleanRawName(row: string, itemCode: string) {
-  return row
-    .replace(itemCode, " ")
+  return cleanProductNameNoise(
+    row
+      .replace(itemCode, " ")
+      .replace(PRICE_PATTERN, " ")
+      .replace(UNIT_PRICE_MULTIPLIER_CLEANUP_PATTERN, " ")
+      .replace(/\s+/gu, " ")
+      .trim(),
+  );
+}
+
+function resolveRawName(
+  row: string,
+  itemCode: string,
+  rows: string[],
+  rowIndex: number,
+  parsedIndex: number,
+) {
+  const inlineName = cleanRawName(row, itemCode);
+  if (inlineName) return { name: inlineName, source: "inline" as const };
+
+  const adjacentName = inferAdjacentProductName(rows, rowIndex);
+  if (adjacentName) return { name: adjacentName, source: "adjacent" as const };
+
+  return { name: `OCR line ${parsedIndex + 1}`, source: "fallback" as const };
+}
+
+function inferAdjacentProductName(rows: string[], rowIndex: number) {
+  for (let distance = 1; distance <= ADJACENT_NAME_LOOKAROUND_ROWS; distance += 1) {
+    const previous = rows[rowIndex - distance];
+    const previousName = previous ? cleanStandaloneNameCandidate(previous) : null;
+    if (previousName) return previousName;
+
+    const next = rows[rowIndex + distance];
+    const nextName = next ? cleanStandaloneNameCandidate(next) : null;
+    if (nextName) return nextName;
+  }
+
+  return null;
+}
+
+function cleanStandaloneNameCandidate(row: string) {
+  if (
+    SUMMARY_OR_PAYMENT_HINTS.test(row) ||
+    NON_PRODUCT_SERVICE_LINE_HINTS.test(row) ||
+    COLUMN_OR_HEADER_HINTS.test(row) ||
+    ADJACENT_NON_PRODUCT_NAME_HINTS.test(row) ||
+    ITEM_CODE_PATTERN.test(row) ||
+    isStandaloneAmountRow(row) ||
+    parseStandaloneMultiplierRow(row)
+  ) {
+    ITEM_CODE_PATTERN.lastIndex = 0;
+    return null;
+  }
+  ITEM_CODE_PATTERN.lastIndex = 0;
+
+  const withoutPrices = row
     .replace(PRICE_PATTERN, " ")
     .replace(UNIT_PRICE_MULTIPLIER_CLEANUP_PATTERN, " ")
+    .replace(/\s+/gu, " ")
+    .trim();
+  const cleaned = cleanProductNameNoise(withoutPrices);
+  if (!/[\p{L}]/u.test(cleaned)) return null;
+  if (FALLBACK_OCR_LINE_NAME.test(cleaned)) return null;
+  return cleaned;
+}
+
+function cleanProductNameNoise(value: string) {
+  const withoutPromotionPrefix = value.replace(PROMOTION_PREFIX_PATTERN, "");
+  const hadPromotionPrefix = withoutPromotionPrefix !== value;
+  const withoutLeadingPromotionCode = hadPromotionPrefix
+    ? withoutPromotionPrefix.replace(LEADING_PROMOTION_CODE_PATTERN, "")
+    : withoutPromotionPrefix;
+
+  return withoutLeadingPromotionCode
     .replace(/\s+/gu, " ")
     .trim();
 }

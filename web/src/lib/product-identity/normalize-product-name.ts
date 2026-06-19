@@ -20,6 +20,8 @@ const LITER_UNIT = new RegExp(
   `${NUMBER}\\s*(?:ליטרים?|ל|l)${TOKEN_END}`,
   "giu",
 );
+const HEBREW_LETTER_NUMBER_BOUNDARY = /([\u0590-\u05FF])(?=\d)/g;
+const NUMBER_HEBREW_LETTER_BOUNDARY = /(\d)(?=[\u0590-\u05FF])/g;
 
 function normalizeDecimalComma(value: string): string {
   return value.replace(/(\d),(?=\d)/g, "$1.");
@@ -44,6 +46,8 @@ export function normalizeProductName(input: string): string {
       .replace(HEBREW_DOUBLE_QUOTES, '"')
       .replace(/(\d+(?:\.\d+)?)\s*(?:אחוזים|אחוז|%)/g, "$1%")
       .replace(/([\u0590-\u05FF])['"]/g, "$1")
+      .replace(HEBREW_LETTER_NUMBER_BOUNDARY, "$1 ")
+      .replace(NUMBER_HEBREW_LETTER_BOUNDARY, "$1 ")
       .replace(DASHES_AND_UNDERSCORES, " ")
       .replace(SEPARATOR_PUNCTUATION, " "),
   )

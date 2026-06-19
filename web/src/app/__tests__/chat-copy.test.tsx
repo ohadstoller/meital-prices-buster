@@ -28,7 +28,7 @@ describe("Chat copy", () => {
     useScanSession.getState().reset();
   });
 
-  it("uses the client-approved intro and first CTA after receipt upload", () => {
+  it("frames upload results as safe cheaper evidence and keeps the first CTA", () => {
     render(<ChatPage />);
 
     act(() => {
@@ -37,7 +37,7 @@ describe("Chat copy", () => {
 
     expect(
       screen.getByText(
-        "טוב, אז עברתי על הקבלה שהעלאת. החדשות הרעות גנבו אותך די בגדול. החדשות הטובות, יש לך מה לעשות."
+        "טוב, עברתי על הקבלה שהעלאת. אני מציגה רק שורות שבהן מצאתי ראיה בטוחה למחיר זול יותר."
       )
     ).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "ספרי לי עוד" })).toBeInTheDocument();

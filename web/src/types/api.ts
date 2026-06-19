@@ -40,7 +40,7 @@ export interface MatchedProduct {
   /** Stable per-session id for chat-step pagination & sharing. */
   id: string;
   name: string;
-  /** EAN-13 if extracted, otherwise null (matched via fuzzy threshold). */
+  /** Global barcode when the matched source exposes one; null for approved name aliases. */
   barcode: string | null;
   pricePaid: number;
   priceFair: number;
@@ -112,6 +112,8 @@ export interface ScanResponse {
   unmatchedProducts?: Array<{
     id: string;
     name: string;
+    /** OCR/parser provenance for the displayed unmatched name when available. */
+    nameSource?: "inline" | "adjacent" | "fallback" | "manual";
     barcode: string | null;
     pricePaid: number;
     reason: string;

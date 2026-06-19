@@ -516,10 +516,7 @@ function normalizeCatalogProduct(input: unknown): ImportedCatalogProduct {
     canonical_product_id: stringField(input.canonical_product_id, "canonical_product_id"),
     canonical_key: canonicalKey,
     canonical_name: stringField(input.canonical_name, "canonical_name"),
-    normalized_name:
-      typeof input.normalized_name === "string" && input.normalized_name.length > 0
-        ? input.normalized_name
-        : normalizeProductName(stringField(input.canonical_name, "canonical_name")),
+    normalized_name: normalizeProductName(stringField(input.canonical_name, "canonical_name")),
     brand: nullableString(input.brand),
     manufacturer_name: nullableString(input.manufacturer_name),
     category: nullableString(input.category),
@@ -543,10 +540,7 @@ function normalizeSourceRow(input: unknown): ImportedCatalogSourceRow {
     chain_key: nullableString(input.chain_key),
     canonical_key: nullableString(input.canonical_key),
     manufacturer_name: nullableString(input.manufacturer_name),
-    normalized_name:
-      typeof input.normalized_name === "string" && input.normalized_name.length > 0
-        ? input.normalized_name
-        : normalizeProductName(stringField(input.source_item_name, "source_item_name")),
+    normalized_name: normalizeProductName(stringField(input.source_item_name, "source_item_name")),
     quantity_unit: nullableString(input.quantity_unit),
     quantity_value: nullableNumber(input.quantity_value),
     source_item_code: stringField(input.source_item_code, "source_item_code"),

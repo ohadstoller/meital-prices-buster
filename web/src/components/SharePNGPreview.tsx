@@ -67,7 +67,7 @@ export function SharePNGPreview({
           className="mt-1 font-medium text-ink-70"
           style={{ fontSize: small ? 9 : 12 }}
         >
-          <span className="num">{pct.toFixed(1)}%</span> יותר ממה שצריך
+          <span className="num">{pct.toFixed(1)}%</span> מעל הראיה הזולה שמצאתי
         </div>
 
       </div>

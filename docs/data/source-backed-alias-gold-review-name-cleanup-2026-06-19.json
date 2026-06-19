@@ -1,0 +1,130 @@
+{
+  "artifact": "source_backed_alias_supplemental_gold_review",
+  "artifact_version": "1.0",
+  "generated_at": "2026-06-19T00:45:00Z",
+  "status": "complete_for_alias_promotion_gate_only",
+  "scope": {
+    "canonical_keys": [
+      "cp_cocoa_pebbles_cereal_311g",
+      "cp_pesek_zman_wafer_fingers_108g"
+    ],
+    "policy": "supplemental_gold_and_source_review_only_original_52_case_gold_set_unchanged",
+    "source_review_basis": "official_row_bearing_pricefull_rows_plus_receipt_ocr_labels_after_name_cleanup"
+  },
+  "cases": [
+    {
+      "case_id": "GC-P31",
+      "case_type": "positive_alias",
+      "raw_name": "דגני קוקו פבלס 311 גרם",
+      "normalized_name": "דגני קוקו פבלס 311 גרם",
+      "expected_decision": "accept",
+      "expected_canonical_key": "cp_cocoa_pebbles_cereal_311g",
+      "receipt_code": "884912129512",
+      "notes": "Official Shufersal source-name variant for the same UPC-A product. Supplemental case only; not part of the original MVP gold set."
+    },
+    {
+      "case_id": "GC-P32",
+      "case_type": "positive_alias",
+      "raw_name": "דגני בוקר קוקו פבלס 311 גרם",
+      "normalized_name": "דגני בוקר קוקו פבלס 311 גרם",
+      "expected_decision": "accept",
+      "expected_canonical_key": "cp_cocoa_pebbles_cereal_311g",
+      "receipt_code": "884912129512",
+      "notes": "Receipt/canonical visible-name variant for the same UPC-A product. Supplemental case only; not part of the original MVP gold set."
+    },
+    {
+      "case_id": "GC-P33",
+      "case_type": "positive_alias",
+      "raw_name": "אצבעות ש.קרמל פ.זמן108ג",
+      "normalized_name": "אצבעות ש קרמל פ זמן 108 גרם",
+      "expected_decision": "accept",
+      "expected_canonical_key": "cp_pesek_zman_wafer_fingers_108g",
+      "receipt_code": "7290119373048",
+      "notes": "Official Shufersal source-name variant for the same EAN-13 product. The parser/name cleanup only normalizes compressed number/unit text; it does not infer fuzzy runtime matching."
+    },
+    {
+      "case_id": "GC-P34",
+      "case_type": "positive_alias",
+      "raw_name": "פסק זמן אצבעות וופל קרמל 108 גרם",
+      "normalized_name": "פסק זמן אצבעות וופל קרמל 108 גרם",
+      "expected_decision": "accept",
+      "expected_canonical_key": "cp_pesek_zman_wafer_fingers_108g",
+      "receipt_code": "7290119373048",
+      "notes": "Receipt/canonical visible-name variant for the same EAN-13 product. Supplemental case only; not part of the original MVP gold set."
+    },
+    {
+      "case_id": "GC-N53",
+      "case_type": "negative_near_miss",
+      "raw_name": "פסק זמן שוקולד חלב 45 גרם",
+      "normalized_name": "פסק זמן שוקולד חלב 45 גרם",
+      "expected_decision": "reject",
+      "expected_canonical_key": null,
+      "receipt_code": null,
+      "notes": "Near-miss family product used to keep the Pesek Zman exact-alias path from becoming broad fuzzy matching."
+    }
+  ],
+  "decisions": [
+    {
+      "case_id": "GC-P31",
+      "human_decision": "approve_gold_label_after_review",
+      "source_review_decision": "approve_source_review",
+      "review_scope": "source_backed_alias_promotion_gate_only",
+      "reviewed_at": "2026-06-19T00:45:00Z"
+    },
+    {
+      "case_id": "GC-P32",
+      "human_decision": "approve_gold_label_after_review",
+      "source_review_decision": "approve_source_review",
+      "review_scope": "source_backed_alias_promotion_gate_only",
+      "reviewed_at": "2026-06-19T00:45:00Z"
+    },
+    {
+      "case_id": "GC-P33",
+      "human_decision": "approve_gold_label_after_review",
+      "source_review_decision": "approve_source_review",
+      "review_scope": "source_backed_alias_promotion_gate_only",
+      "reviewed_at": "2026-06-19T00:45:00Z"
+    },
+    {
+      "case_id": "GC-P34",
+      "human_decision": "approve_gold_label_after_review",
+      "source_review_decision": "approve_source_review",
+      "review_scope": "source_backed_alias_promotion_gate_only",
+      "reviewed_at": "2026-06-19T00:45:00Z"
+    },
+    {
+      "case_id": "GC-N53",
+      "human_decision": "confirm_no_auto_match",
+      "source_review_decision": "reviewed_negative",
+      "review_scope": "source_backed_alias_promotion_gate_only",
+      "reviewed_at": "2026-06-19T00:45:00Z"
+    }
+  ],
+  "source_review_evidence": {
+    "candidate_report_ref": "docs/data/source-backed-alias-candidates-name-cleanup-2026-06-19.json",
+    "offline_fuzzy_report_ref": "docs/data/offline-fuzzy-imported-catalog-candidates-2026-06-19.json",
+    "selected_candidates": [
+      {
+        "canonical_key": "cp_cocoa_pebbles_cereal_311g",
+        "receipt_code": "884912129512",
+        "source_row_ref": "PriceFull7290027600007-001-001-20260617-030717.gz#row=6485&ItemCode=884912129512",
+        "source_item_name": "דגני קוקו פבלס 311 גרם",
+        "receipt_label_ref": "ignored_local_receipt_023:parsed_row_01:884912129512"
+      },
+      {
+        "canonical_key": "cp_pesek_zman_wafer_fingers_108g",
+        "receipt_code": "7290119373048",
+        "source_row_ref": "PriceFull7290027600007-001-002-20260617-030717.gz#row=5434&ItemCode=7290119373048",
+        "source_item_name": "אצבעות ש.קרמל פ.זמן108ג",
+        "receipt_label_ref": "ignored_local_receipt_023:parsed_row_02:7290119373048"
+      }
+    ]
+  },
+  "capability_flags": {
+    "mayActivateAliasesDirectly": false,
+    "mayEnableFuzzyMatching": false,
+    "mayPromoteLiveProof": false,
+    "mayUseAsBroadSourceEvidence": false,
+    "mayWriteDb": false
+  }
+}

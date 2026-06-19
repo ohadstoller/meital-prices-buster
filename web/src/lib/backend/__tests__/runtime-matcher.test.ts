@@ -107,7 +107,7 @@ describe("buildRuntimeScanResponse", () => {
         {
           id: "line_alias",
           rawName: "חלב תנובה שלוש אחוז",
-          itemCode: "9999999999999",
+          itemCode: null,
           lineTotal: 7.5,
         },
       ],
@@ -144,6 +144,71 @@ describe("buildRuntimeScanResponse", () => {
     expect(report.blockerCodes).toContain(
       "fuzzy_matching_blocked_until_false_positive_evaluator",
     );
+  });
+
+  it("matches an approved active alias with a compatible receipt source code", () => {
+    const report = buildRuntimeScanResponse({
+      receiptLines: [
+        {
+          id: "line_alias",
+          rawName: "חלב תנובה שלוש אחוז",
+          itemCode: "7290004131074",
+          lineTotal: 7.5,
+        },
+      ],
+      catalogRows: [],
+      activeAliasRows: [activeAliasRow],
+      enableLivePriceComparison: true,
+      receiptStore: { name: "demo", chain: "manual", city: "Ramat Gan" },
+      snapshotDate: "2026-06-10",
+    });
+
+    expect(report.scanResponse.products).toHaveLength(1);
+    expect(report.scanResponse.products[0]).toMatchObject({
+      name: "חלב תנובה 3% 1 ליטר",
+      matchType: "active_alias",
+      priceFair: 5.9,
+    });
+    expect(report.unmatchedLines).toEqual([]);
+  });
+
+  it("fails closed when active alias text has a conflicting receipt source code", () => {
+    const report = buildRuntimeScanResponse({
+      receiptLines: [
+        {
+          id: "line_alias",
+          rawName: "חלב תנובה שלוש אחוז",
+          rawNameSource: "adjacent",
+          itemCode: "7290002868996",
+          lineTotal: 7.5,
+        },
+      ],
+      catalogRows: [],
+      activeAliasRows: [activeAliasRow],
+      enableLivePriceComparison: true,
+      receiptStore: { name: "demo", chain: "manual", city: "Ramat Gan" },
+      snapshotDate: "2026-06-10",
+    });
+
+    expect(report.scanResponse.products).toEqual([]);
+    expect(report.unmatchedLines).toEqual([
+      expect.objectContaining({
+        lineId: "line_alias",
+        rawName: "חלב תנובה שלוש אחוז",
+        rawNameSource: "adjacent",
+        itemCode: "7290002868996",
+        reason: "no_seed_source_match",
+      }),
+    ]);
+    expect(report.scanResponse.unmatchedProducts).toEqual([
+      expect.objectContaining({
+        id: "line_alias",
+        name: "חלב תנובה שלוש אחוז",
+        nameSource: "adjacent",
+        barcode: "7290002868996",
+        reason: "no_seed_source_match",
+      }),
+    ]);
   });
 
   it("fails closed when an active alias resolves to multiple canonical products", () => {

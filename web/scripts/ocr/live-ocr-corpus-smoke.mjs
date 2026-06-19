@@ -193,6 +193,7 @@ async function scanReceiptImage(baseUrl, imagePath, ordinal) {
         barcode: product?.barcode,
         matched: false,
         name: product?.name,
+        nameSource: product?.nameSource,
         pricePaid: product?.pricePaid,
         reason: product?.reason ?? "unknown",
         rowIndex: products.length + rowIndex,
@@ -241,6 +242,10 @@ function sanitizeParsedRow(row) {
     name:
       typeof row.name === "string" && row.name.length > 0
         ? collapseWhitespace(row.name)
+        : null,
+    name_source:
+      typeof row.nameSource === "string" && row.nameSource.length > 0
+        ? row.nameSource
         : null,
     line_total:
       typeof row.pricePaid === "number" && Number.isFinite(row.pricePaid)

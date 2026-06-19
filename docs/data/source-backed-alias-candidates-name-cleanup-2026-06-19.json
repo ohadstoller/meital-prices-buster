@@ -1,0 +1,1155 @@
+{
+  "artifact": "source_backed_alias_candidate_report",
+  "artifact_version": "1.0",
+  "status": "blocked_review_only_source_backed_alias_candidates",
+  "generated_at": "2026-06-18T23:59:10.145Z",
+  "input_refs": {
+    "coverage_ref": "docs/data/receipt-overlap-coverage-2026-06-17.json",
+    "fixture_ref": "docs/data/mvp-canonical-seed-fixture.json",
+    "staging_report_ref": "docs/data/official-catalog-staging-row-bearing-2026-06-18.json"
+  },
+  "input_counts": {
+    "canonical_products": 11,
+    "candidate_pairs_scored": 1188,
+    "parsed_rows": 40,
+    "parsed_rows_with_names": 40,
+    "source_backed_receipt_rows": 9,
+    "staging_rows": 100
+  },
+  "candidate_counts": {
+    "activation_relevant_ambiguous_normalized_aliases": 0,
+    "ambiguous_normalized_aliases": 0,
+    "evaluator_eligible_review_candidates": 2,
+    "review_only_candidates": 2,
+    "source_backed_codes": 8,
+    "source_rows_used": 2
+  },
+  "candidate_quality": {
+    "barcode_compatible_filter_enabled": true,
+    "coverage_gap_quality_risk_counts": {
+      "ambiguous_match_disagreement": 7,
+      "barcode_disagreement": 7,
+      "brand_manufacturer_disagreement": 7,
+      "name_overlap_disagreement": 7,
+      "package_quantity_disagreement": 7
+    },
+    "lower_ranked_barcode_compatible_candidates_pruned": 41,
+    "pruned_global_barcode_mismatch_candidates": 1145,
+    "selected_candidate_limit_per_receipt_row": 1,
+    "selected_candidate_quality_risk_counts": {
+      "missing_metadata_evidence": 2
+    },
+    "source_backed_rows_without_barcode_compatible_canonical": 7
+  },
+  "score_band_counts": {
+    "weak_candidate": 20,
+    "blocked": 1168
+  },
+  "hard_gate_counts": {
+    "brand_manufacturer_conflict": 1048,
+    "quantity_unit_conflict": 900,
+    "token_overlap_too_low": 1157,
+    "quantity_value_conflict": 247,
+    "global_barcode_mismatch": 1145,
+    "ambiguous_score_tie": 625
+  },
+  "candidates": [
+    {
+      "candidate_id": "ignored_local_receipt_023:parsed_row_01:884912129512->PriceFull7290027600007-001-001-20260617-030717.gz#row=6485&ItemCode=884912129512->cp_cocoa_pebbles_cereal_311g",
+      "receipt_code": "884912129512",
+      "receipt_code_shape": "global_upca_shape",
+      "receipt_refs": [
+        {
+          "line_total": 21.6,
+          "parsed_name": "דגני בוקר קוקו פבלס 311 גרם",
+          "parsed_name_source": null,
+          "receipt_id": "ignored_local_receipt_023",
+          "row_id": "parsed_row_01"
+        }
+      ],
+      "source_evidence_refs": [
+        "PriceFull7290027600007-001-001-20260617-030717.gz#row=6485&ItemCode=884912129512"
+      ],
+      "source_rows": [
+        {
+          "chain_key": "shufersal",
+          "item_code": "884912129512",
+          "item_name": "דגני קוקו פבלס 311 גרם",
+          "item_price": 25.9,
+          "price_update_date": "2024-12-24",
+          "source_file": "PriceFull7290027600007-001-001-20260617-030717.gz",
+          "source_row_ref": "PriceFull7290027600007-001-001-20260617-030717.gz#row=6485&ItemCode=884912129512",
+          "store_code": "001"
+        }
+      ],
+      "alias_names": [
+        "דגני קוקו פבלס 311 גרם"
+      ],
+      "normalized_aliases": [
+        "דגני קוקו פבלס 311 גרם"
+      ],
+      "canonical_key": "cp_cocoa_pebbles_cereal_311g",
+      "canonical_name": "דגני בוקר קוקו פבלס 311 גרם",
+      "score": 0.6462,
+      "score_band": "weak_candidate",
+      "hard_gates": [],
+      "quality_risks": [
+        "missing_metadata_evidence"
+      ],
+      "blockers": [
+        "offline_scoring_only_not_runtime_match",
+        "not_auto_accept_allowed",
+        "alias_activation_not_allowed",
+        "gold_set_promotion_not_allowed",
+        "missing_brand_evidence",
+        "missing_category_evidence"
+      ],
+      "evaluator_eligible": true,
+      "evaluator_blockers": [
+        "offline_scoring_only_not_runtime_match",
+        "not_auto_accept_allowed",
+        "alias_activation_not_allowed",
+        "gold_set_promotion_not_allowed",
+        "missing_brand_evidence",
+        "missing_category_evidence",
+        "human_source_review_required_before_activation",
+        "zero_false_positive_promotion_gate_required"
+      ],
+      "permissions": {
+        "may_auto_accept_alias": false,
+        "may_activate_alias": false,
+        "may_match_runtime_from_alias": false,
+        "may_write_db": false
+      }
+    },
+    {
+      "candidate_id": "ignored_local_receipt_023:parsed_row_02:7290119373048->PriceFull7290027600007-001-002-20260617-030717.gz#row=5434&ItemCode=7290119373048->cp_pesek_zman_wafer_fingers_108g",
+      "receipt_code": "7290119373048",
+      "receipt_code_shape": "global_ean13_shape",
+      "receipt_refs": [
+        {
+          "line_total": 10.7,
+          "parsed_name": "פסק זמן אצבעות וופל קרמל 108 גרם",
+          "parsed_name_source": null,
+          "receipt_id": "ignored_local_receipt_023",
+          "row_id": "parsed_row_02"
+        }
+      ],
+      "source_evidence_refs": [
+        "PriceFull7290027600007-001-002-20260617-030717.gz#row=5434&ItemCode=7290119373048"
+      ],
+      "source_rows": [
+        {
+          "chain_key": "shufersal",
+          "item_code": "7290119373048",
+          "item_name": "אצבעות ש.קרמל פ.זמן108ג",
+          "item_price": 14.9,
+          "price_update_date": "2026-04-21",
+          "source_file": "PriceFull7290027600007-001-002-20260617-030717.gz",
+          "source_row_ref": "PriceFull7290027600007-001-002-20260617-030717.gz#row=5434&ItemCode=7290119373048",
+          "store_code": "002"
+        }
+      ],
+      "alias_names": [
+        "אצבעות ש.קרמל פ.זמן108ג"
+      ],
+      "normalized_aliases": [
+        "אצבעות ש קרמל פ זמן 108 גרם"
+      ],
+      "canonical_key": "cp_pesek_zman_wafer_fingers_108g",
+      "canonical_name": "פסק זמן אצבעות וופל קרמל 108 גרם",
+      "score": 0.64,
+      "score_band": "weak_candidate",
+      "hard_gates": [],
+      "quality_risks": [
+        "missing_metadata_evidence"
+      ],
+      "blockers": [
+        "offline_scoring_only_not_runtime_match",
+        "not_auto_accept_allowed",
+        "alias_activation_not_allowed",
+        "gold_set_promotion_not_allowed",
+        "missing_category_evidence"
+      ],
+      "evaluator_eligible": true,
+      "evaluator_blockers": [
+        "offline_scoring_only_not_runtime_match",
+        "not_auto_accept_allowed",
+        "alias_activation_not_allowed",
+        "gold_set_promotion_not_allowed",
+        "missing_category_evidence",
+        "human_source_review_required_before_activation",
+        "zero_false_positive_promotion_gate_required"
+      ],
+      "permissions": {
+        "may_auto_accept_alias": false,
+        "may_activate_alias": false,
+        "may_match_runtime_from_alias": false,
+        "may_write_db": false
+      }
+    }
+  ],
+  "coverage_gap_rows": [
+    {
+      "receipt_code": "7296073515357",
+      "receipt_code_shape": "global_ean13_shape",
+      "receipt_refs": [
+        {
+          "line_total": 10,
+          "parsed_name": "פיתו אסליות 5ית",
+          "parsed_name_source": null,
+          "receipt_id": "ignored_local_receipt_019",
+          "row_id": "parsed_row_01"
+        }
+      ],
+      "source_evidence_refs": [
+        "PriceFull7290027600007-001-001-20260617-030717.gz#row=5231&ItemCode=7296073515357",
+        "PriceFull7290027600007-001-002-20260617-030717.gz#row=6025&ItemCode=7296073515357",
+        "PriceFull7290027600007-001-003-20260617-030717.gz#row=4990&ItemCode=7296073515357",
+        "PriceFull7290027600007-001-004-20260617-030717.gz#row=5718&ItemCode=7296073515357",
+        "PriceFull7290027600007-001-007-20260617-030717.gz#row=5366&ItemCode=7296073515357",
+        "PriceFull7290027600007-001-009-20260617-030717.gz#row=4768&ItemCode=7296073515357",
+        "PriceFull7290027600007-001-017-20260617-030717.gz#row=5892&ItemCode=7296073515357",
+        "PriceFull7290027600007-001-019-20260617-030717.gz#row=5222&ItemCode=7296073515357",
+        "PriceFull7290027600007-001-020-20260617-030717.gz#row=5064&ItemCode=7296073515357",
+        "PriceFull7290027600007-001-022-20260617-030717.gz#row=5248&ItemCode=7296073515357"
+      ],
+      "source_rows": [
+        {
+          "chain_key": "shufersal",
+          "item_code": "7296073515357",
+          "item_name": "פיתות אסליות 5*100גרם",
+          "item_price": 10,
+          "price_update_date": "2024-12-11",
+          "source_file": "PriceFull7290027600007-001-001-20260617-030717.gz",
+          "source_row_ref": "PriceFull7290027600007-001-001-20260617-030717.gz#row=5231&ItemCode=7296073515357",
+          "store_code": "001"
+        },
+        {
+          "chain_key": "shufersal",
+          "item_code": "7296073515357",
+          "item_name": "פיתות אסליות 5*100גרם",
+          "item_price": 10,
+          "price_update_date": "2024-12-09",
+          "source_file": "PriceFull7290027600007-001-002-20260617-030717.gz",
+          "source_row_ref": "PriceFull7290027600007-001-002-20260617-030717.gz#row=6025&ItemCode=7296073515357",
+          "store_code": "002"
+        },
+        {
+          "chain_key": "shufersal",
+          "item_code": "7296073515357",
+          "item_name": "פיתות אסליות 5*100גרם",
+          "item_price": 10,
+          "price_update_date": "2024-12-09",
+          "source_file": "PriceFull7290027600007-001-003-20260617-030717.gz",
+          "source_row_ref": "PriceFull7290027600007-001-003-20260617-030717.gz#row=4990&ItemCode=7296073515357",
+          "store_code": "003"
+        },
+        {
+          "chain_key": "shufersal",
+          "item_code": "7296073515357",
+          "item_name": "פיתות אסליות 5*100גרם",
+          "item_price": 10,
+          "price_update_date": "2024-12-10",
+          "source_file": "PriceFull7290027600007-001-004-20260617-030717.gz",
+          "source_row_ref": "PriceFull7290027600007-001-004-20260617-030717.gz#row=5718&ItemCode=7296073515357",
+          "store_code": "004"
+        },
+        {
+          "chain_key": "shufersal",
+          "item_code": "7296073515357",
+          "item_name": "פיתות אסליות 5*100גרם",
+          "item_price": 10,
+          "price_update_date": "2024-12-11",
+          "source_file": "PriceFull7290027600007-001-007-20260617-030717.gz",
+          "source_row_ref": "PriceFull7290027600007-001-007-20260617-030717.gz#row=5366&ItemCode=7296073515357",
+          "store_code": "007"
+        },
+        {
+          "chain_key": "shufersal",
+          "item_code": "7296073515357",
+          "item_name": "פיתות אסליות 5*100גרם",
+          "item_price": 10,
+          "price_update_date": "2024-12-09",
+          "source_file": "PriceFull7290027600007-001-009-20260617-030717.gz",
+          "source_row_ref": "PriceFull7290027600007-001-009-20260617-030717.gz#row=4768&ItemCode=7296073515357",
+          "store_code": "009"
+        },
+        {
+          "chain_key": "shufersal",
+          "item_code": "7296073515357",
+          "item_name": "פיתות אסליות 5*100גרם",
+          "item_price": 10,
+          "price_update_date": "2024-12-09",
+          "source_file": "PriceFull7290027600007-001-017-20260617-030717.gz",
+          "source_row_ref": "PriceFull7290027600007-001-017-20260617-030717.gz#row=5892&ItemCode=7296073515357",
+          "store_code": "017"
+        },
+        {
+          "chain_key": "shufersal",
+          "item_code": "7296073515357",
+          "item_name": "פיתות אסליות 5*100גרם",
+          "item_price": 10,
+          "price_update_date": "2024-12-09",
+          "source_file": "PriceFull7290027600007-001-019-20260617-030717.gz",
+          "source_row_ref": "PriceFull7290027600007-001-019-20260617-030717.gz#row=5222&ItemCode=7296073515357",
+          "store_code": "019"
+        },
+        {
+          "chain_key": "shufersal",
+          "item_code": "7296073515357",
+          "item_name": "פיתות אסליות 5*100גרם",
+          "item_price": 10,
+          "price_update_date": "2024-12-09",
+          "source_file": "PriceFull7290027600007-001-020-20260617-030717.gz",
+          "source_row_ref": "PriceFull7290027600007-001-020-20260617-030717.gz#row=5064&ItemCode=7296073515357",
+          "store_code": "020"
+        },
+        {
+          "chain_key": "shufersal",
+          "item_code": "7296073515357",
+          "item_name": "פיתות אסליות 5*100גרם",
+          "item_price": 10,
+          "price_update_date": "2024-12-09",
+          "source_file": "PriceFull7290027600007-001-022-20260617-030717.gz",
+          "source_row_ref": "PriceFull7290027600007-001-022-20260617-030717.gz#row=5248&ItemCode=7296073515357",
+          "store_code": "022"
+        }
+      ],
+      "pruned_candidate_score_count": 110,
+      "hard_gate_counts": {
+        "token_overlap_too_low": 110,
+        "brand_manufacturer_conflict": 110,
+        "global_barcode_mismatch": 110,
+        "ambiguous_score_tie": 20,
+        "quantity_value_conflict": 60,
+        "quantity_unit_conflict": 30
+      },
+      "quality_risks": [
+        "ambiguous_match_disagreement",
+        "barcode_disagreement",
+        "brand_manufacturer_disagreement",
+        "name_overlap_disagreement",
+        "package_quantity_disagreement"
+      ]
+    },
+    {
+      "receipt_code": "8410376037883",
+      "receipt_code_shape": "global_ean13_shape",
+      "receipt_refs": [
+        {
+          "line_total": 37.2,
+          "parsed_name": "עוגיות שוקולד ציפ",
+          "parsed_name_source": null,
+          "receipt_id": "ignored_local_receipt_023",
+          "row_id": "parsed_row_03"
+        }
+      ],
+      "source_evidence_refs": [
+        "PriceFull7290058140886-001-044-20260617-180016.gz#row=13577&ItemCode=8410376037883",
+        "PriceFull7290058140886-002-202606171215.gz#row=6112&ItemCode=8410376037883",
+        "PriceFull7290058140886-006-202606171800.gz#row=8191&ItemCode=8410376037883",
+        "PriceFull7290058140886-010-202606171800.gz#row=7166&ItemCode=8410376037883",
+        "PriceFull7290058140886-014-202606171800.gz#row=7291&ItemCode=8410376037883"
+      ],
+      "source_rows": [
+        {
+          "chain_key": "rami_levy",
+          "item_code": "8410376037883",
+          "item_name": "עוגיות שוקולד ציפס ל",
+          "item_price": 11.9,
+          "price_update_date": "2026-04-07",
+          "source_file": "PriceFull7290058140886-001-044-20260617-180016.gz",
+          "source_row_ref": "PriceFull7290058140886-001-044-20260617-180016.gz#row=13577&ItemCode=8410376037883",
+          "store_code": "044"
+        },
+        {
+          "chain_key": "rami_levy",
+          "item_code": "8410376037883",
+          "item_name": "עוגיות שוקולד ציפס ל",
+          "item_price": 11.9,
+          "price_update_date": "2025-04-20",
+          "source_file": "PriceFull7290058140886-002-202606171215.gz",
+          "source_row_ref": "PriceFull7290058140886-002-202606171215.gz#row=6112&ItemCode=8410376037883",
+          "store_code": "002"
+        },
+        {
+          "chain_key": "rami_levy",
+          "item_code": "8410376037883",
+          "item_name": "עוגיות שוקולד ציפס ל",
+          "item_price": 11.9,
+          "price_update_date": "2026-04-07",
+          "source_file": "PriceFull7290058140886-006-202606171800.gz",
+          "source_row_ref": "PriceFull7290058140886-006-202606171800.gz#row=8191&ItemCode=8410376037883",
+          "store_code": "006"
+        },
+        {
+          "chain_key": "rami_levy",
+          "item_code": "8410376037883",
+          "item_name": "עוגיות שוקולד ציפס ל",
+          "item_price": 11.9,
+          "price_update_date": "2026-04-08",
+          "source_file": "PriceFull7290058140886-010-202606171800.gz",
+          "source_row_ref": "PriceFull7290058140886-010-202606171800.gz#row=7166&ItemCode=8410376037883",
+          "store_code": "010"
+        },
+        {
+          "chain_key": "rami_levy",
+          "item_code": "8410376037883",
+          "item_name": "עוגיות שוקולד ציפס ל",
+          "item_price": 11.9,
+          "price_update_date": "2026-04-07",
+          "source_file": "PriceFull7290058140886-014-202606171800.gz",
+          "source_row_ref": "PriceFull7290058140886-014-202606171800.gz#row=7291&ItemCode=8410376037883",
+          "store_code": "014"
+        }
+      ],
+      "pruned_candidate_score_count": 55,
+      "hard_gate_counts": {
+        "token_overlap_too_low": 55,
+        "quantity_value_conflict": 8,
+        "brand_manufacturer_conflict": 55,
+        "global_barcode_mismatch": 55,
+        "ambiguous_score_tie": 55,
+        "quantity_unit_conflict": 47
+      },
+      "quality_risks": [
+        "ambiguous_match_disagreement",
+        "barcode_disagreement",
+        "brand_manufacturer_disagreement",
+        "name_overlap_disagreement",
+        "package_quantity_disagreement"
+      ]
+    },
+    {
+      "receipt_code": "7290000189192",
+      "receipt_code_shape": "global_ean13_shape",
+      "receipt_refs": [
+        {
+          "line_total": 15.9,
+          "parsed_name": "סופר מטלית מטליות",
+          "parsed_name_source": null,
+          "receipt_id": "ignored_local_receipt_023",
+          "row_id": "parsed_row_04"
+        }
+      ],
+      "source_evidence_refs": [
+        "PriceFull7290027600007-001-001-20260617-030717.gz#row=949&ItemCode=7290000189192",
+        "PriceFull7290027600007-001-002-20260617-030717.gz#row=1068&ItemCode=7290000189192",
+        "PriceFull7290027600007-001-003-20260617-030717.gz#row=899&ItemCode=7290000189192",
+        "PriceFull7290027600007-001-004-20260617-030717.gz#row=1033&ItemCode=7290000189192",
+        "PriceFull7290027600007-001-007-20260617-030717.gz#row=926&ItemCode=7290000189192",
+        "PriceFull7290027600007-001-009-20260617-030717.gz#row=881&ItemCode=7290000189192",
+        "PriceFull7290027600007-001-011-20260617-030717.gz#row=824&ItemCode=7290000189192",
+        "PriceFull7290027600007-001-017-20260617-030717.gz#row=1007&ItemCode=7290000189192",
+        "PriceFull7290027600007-001-019-20260617-030717.gz#row=911&ItemCode=7290000189192",
+        "PriceFull7290027600007-001-020-20260617-030717.gz#row=907&ItemCode=7290000189192",
+        "PriceFull7290027600007-001-022-20260617-030717.gz#row=931&ItemCode=7290000189192",
+        "PriceFull7290058140886-001-044-20260617-180016.gz#row=11712&ItemCode=7290000189192",
+        "PriceFull7290058140886-001-202606171215.gz#row=5448&ItemCode=7290000189192",
+        "PriceFull7290058140886-002-202606171215.gz#row=5479&ItemCode=7290000189192",
+        "PriceFull7290058140886-005-202606171800.gz#row=7345&ItemCode=7290000189192",
+        "PriceFull7290058140886-006-202606171800.gz#row=7371&ItemCode=7290000189192",
+        "PriceFull7290058140886-008-202606171800.gz#row=6331&ItemCode=7290000189192",
+        "PriceFull7290058140886-012-202606171215.gz#row=5002&ItemCode=7290000189192",
+        "PriceFull7290058140886-013-202606171800.gz#row=5289&ItemCode=7290000189192",
+        "PriceFull7290058140886-014-202606171800.gz#row=5915&ItemCode=7290000189192",
+        "PriceFull7290058140886-015-202606171800.gz#row=5558&ItemCode=7290000189192"
+      ],
+      "source_rows": [
+        {
+          "chain_key": "shufersal",
+          "item_code": "7290000189192",
+          "item_name": "ניקול מגבת רב שימושית",
+          "item_price": 24.9,
+          "price_update_date": "2024-12-22",
+          "source_file": "PriceFull7290027600007-001-001-20260617-030717.gz",
+          "source_row_ref": "PriceFull7290027600007-001-001-20260617-030717.gz#row=949&ItemCode=7290000189192",
+          "store_code": "001"
+        },
+        {
+          "chain_key": "shufersal",
+          "item_code": "7290000189192",
+          "item_name": "ניקול מגבת רב שימושית",
+          "item_price": 24.9,
+          "price_update_date": "2024-12-24",
+          "source_file": "PriceFull7290027600007-001-002-20260617-030717.gz",
+          "source_row_ref": "PriceFull7290027600007-001-002-20260617-030717.gz#row=1068&ItemCode=7290000189192",
+          "store_code": "002"
+        },
+        {
+          "chain_key": "shufersal",
+          "item_code": "7290000189192",
+          "item_name": "ניקול מגבת רב שימושית",
+          "item_price": 24.9,
+          "price_update_date": "2024-12-23",
+          "source_file": "PriceFull7290027600007-001-003-20260617-030717.gz",
+          "source_row_ref": "PriceFull7290027600007-001-003-20260617-030717.gz#row=899&ItemCode=7290000189192",
+          "store_code": "003"
+        },
+        {
+          "chain_key": "shufersal",
+          "item_code": "7290000189192",
+          "item_name": "ניקול מגבת רב שימושית",
+          "item_price": 24.9,
+          "price_update_date": "2024-12-22",
+          "source_file": "PriceFull7290027600007-001-004-20260617-030717.gz",
+          "source_row_ref": "PriceFull7290027600007-001-004-20260617-030717.gz#row=1033&ItemCode=7290000189192",
+          "store_code": "004"
+        },
+        {
+          "chain_key": "shufersal",
+          "item_code": "7290000189192",
+          "item_name": "ניקול מגבת רב שימושית",
+          "item_price": 24.9,
+          "price_update_date": "2024-12-23",
+          "source_file": "PriceFull7290027600007-001-007-20260617-030717.gz",
+          "source_row_ref": "PriceFull7290027600007-001-007-20260617-030717.gz#row=926&ItemCode=7290000189192",
+          "store_code": "007"
+        },
+        {
+          "chain_key": "shufersal",
+          "item_code": "7290000189192",
+          "item_name": "ניקול מגבת רב שימושית",
+          "item_price": 24.9,
+          "price_update_date": "2024-12-23",
+          "source_file": "PriceFull7290027600007-001-009-20260617-030717.gz",
+          "source_row_ref": "PriceFull7290027600007-001-009-20260617-030717.gz#row=881&ItemCode=7290000189192",
+          "store_code": "009"
+        },
+        {
+          "chain_key": "shufersal",
+          "item_code": "7290000189192",
+          "item_name": "ניקול מגבת רב שימושית",
+          "item_price": 24.9,
+          "price_update_date": "2024-12-23",
+          "source_file": "PriceFull7290027600007-001-011-20260617-030717.gz",
+          "source_row_ref": "PriceFull7290027600007-001-011-20260617-030717.gz#row=824&ItemCode=7290000189192",
+          "store_code": "011"
+        },
+        {
+          "chain_key": "shufersal",
+          "item_code": "7290000189192",
+          "item_name": "ניקול מגבת רב שימושית",
+          "item_price": 24.9,
+          "price_update_date": "2024-12-23",
+          "source_file": "PriceFull7290027600007-001-017-20260617-030717.gz",
+          "source_row_ref": "PriceFull7290027600007-001-017-20260617-030717.gz#row=1007&ItemCode=7290000189192",
+          "store_code": "017"
+        },
+        {
+          "chain_key": "shufersal",
+          "item_code": "7290000189192",
+          "item_name": "ניקול מגבת רב שימושית",
+          "item_price": 24.9,
+          "price_update_date": "2024-12-23",
+          "source_file": "PriceFull7290027600007-001-019-20260617-030717.gz",
+          "source_row_ref": "PriceFull7290027600007-001-019-20260617-030717.gz#row=911&ItemCode=7290000189192",
+          "store_code": "019"
+        },
+        {
+          "chain_key": "shufersal",
+          "item_code": "7290000189192",
+          "item_name": "ניקול מגבת רב שימושית",
+          "item_price": 24.9,
+          "price_update_date": "2024-12-23",
+          "source_file": "PriceFull7290027600007-001-020-20260617-030717.gz",
+          "source_row_ref": "PriceFull7290027600007-001-020-20260617-030717.gz#row=907&ItemCode=7290000189192",
+          "store_code": "020"
+        },
+        {
+          "chain_key": "shufersal",
+          "item_code": "7290000189192",
+          "item_name": "ניקול מגבת רב שימושית",
+          "item_price": 24.9,
+          "price_update_date": "2024-12-22",
+          "source_file": "PriceFull7290027600007-001-022-20260617-030717.gz",
+          "source_row_ref": "PriceFull7290027600007-001-022-20260617-030717.gz#row=931&ItemCode=7290000189192",
+          "store_code": "022"
+        },
+        {
+          "chain_key": "rami_levy",
+          "item_code": "7290000189192",
+          "item_name": "סופר מטלית מטליות ני",
+          "item_price": 15.9,
+          "price_update_date": "2025-10-30",
+          "source_file": "PriceFull7290058140886-001-044-20260617-180016.gz",
+          "source_row_ref": "PriceFull7290058140886-001-044-20260617-180016.gz#row=11712&ItemCode=7290000189192",
+          "store_code": "044"
+        },
+        {
+          "chain_key": "rami_levy",
+          "item_code": "7290000189192",
+          "item_name": "סופר מטלית מטליות ני",
+          "item_price": 15.9,
+          "price_update_date": "2025-10-29",
+          "source_file": "PriceFull7290058140886-001-202606171215.gz",
+          "source_row_ref": "PriceFull7290058140886-001-202606171215.gz#row=5448&ItemCode=7290000189192",
+          "store_code": "001"
+        },
+        {
+          "chain_key": "rami_levy",
+          "item_code": "7290000189192",
+          "item_name": "סופר מטלית מטליות ני",
+          "item_price": 15.9,
+          "price_update_date": "2025-10-30",
+          "source_file": "PriceFull7290058140886-002-202606171215.gz",
+          "source_row_ref": "PriceFull7290058140886-002-202606171215.gz#row=5479&ItemCode=7290000189192",
+          "store_code": "002"
+        },
+        {
+          "chain_key": "rami_levy",
+          "item_code": "7290000189192",
+          "item_name": "סופר מטלית מטליות ני",
+          "item_price": 15.9,
+          "price_update_date": "2025-10-29",
+          "source_file": "PriceFull7290058140886-005-202606171800.gz",
+          "source_row_ref": "PriceFull7290058140886-005-202606171800.gz#row=7345&ItemCode=7290000189192",
+          "store_code": "005"
+        },
+        {
+          "chain_key": "rami_levy",
+          "item_code": "7290000189192",
+          "item_name": "סופר מטלית מטליות ני",
+          "item_price": 15.9,
+          "price_update_date": "2025-10-30",
+          "source_file": "PriceFull7290058140886-006-202606171800.gz",
+          "source_row_ref": "PriceFull7290058140886-006-202606171800.gz#row=7371&ItemCode=7290000189192",
+          "store_code": "006"
+        },
+        {
+          "chain_key": "rami_levy",
+          "item_code": "7290000189192",
+          "item_name": "סופר מטלית מטליות ני",
+          "item_price": 15.9,
+          "price_update_date": "2025-10-30",
+          "source_file": "PriceFull7290058140886-008-202606171800.gz",
+          "source_row_ref": "PriceFull7290058140886-008-202606171800.gz#row=6331&ItemCode=7290000189192",
+          "store_code": "008"
+        },
+        {
+          "chain_key": "rami_levy",
+          "item_code": "7290000189192",
+          "item_name": "סופר מטלית מטליות ני",
+          "item_price": 15.9,
+          "price_update_date": "2025-10-29",
+          "source_file": "PriceFull7290058140886-012-202606171215.gz",
+          "source_row_ref": "PriceFull7290058140886-012-202606171215.gz#row=5002&ItemCode=7290000189192",
+          "store_code": "012"
+        },
+        {
+          "chain_key": "rami_levy",
+          "item_code": "7290000189192",
+          "item_name": "סופר מטלית מטליות ני",
+          "item_price": 15.9,
+          "price_update_date": "2025-10-29",
+          "source_file": "PriceFull7290058140886-013-202606171800.gz",
+          "source_row_ref": "PriceFull7290058140886-013-202606171800.gz#row=5289&ItemCode=7290000189192",
+          "store_code": "013"
+        },
+        {
+          "chain_key": "rami_levy",
+          "item_code": "7290000189192",
+          "item_name": "סופר מטלית מטליות ני",
+          "item_price": 15.9,
+          "price_update_date": "2025-10-29",
+          "source_file": "PriceFull7290058140886-014-202606171800.gz",
+          "source_row_ref": "PriceFull7290058140886-014-202606171800.gz#row=5915&ItemCode=7290000189192",
+          "store_code": "014"
+        },
+        {
+          "chain_key": "rami_levy",
+          "item_code": "7290000189192",
+          "item_name": "סופר מטלית מטליות ני",
+          "item_price": 15.9,
+          "price_update_date": "2025-10-29",
+          "source_file": "PriceFull7290058140886-015-202606171800.gz",
+          "source_row_ref": "PriceFull7290058140886-015-202606171800.gz#row=5558&ItemCode=7290000189192",
+          "store_code": "015"
+        }
+      ],
+      "pruned_candidate_score_count": 231,
+      "hard_gate_counts": {
+        "token_overlap_too_low": 231,
+        "quantity_unit_conflict": 231,
+        "brand_manufacturer_conflict": 231,
+        "global_barcode_mismatch": 231,
+        "ambiguous_score_tie": 231
+      },
+      "quality_risks": [
+        "ambiguous_match_disagreement",
+        "barcode_disagreement",
+        "brand_manufacturer_disagreement",
+        "name_overlap_disagreement",
+        "package_quantity_disagreement"
+      ]
+    },
+    {
+      "receipt_code": "8410376061772",
+      "receipt_code_shape": "global_ean13_shape",
+      "receipt_refs": [
+        {
+          "line_total": 41.8,
+          "parsed_name": "גולון ללא גלוטן ש",
+          "parsed_name_source": null,
+          "receipt_id": "ignored_local_receipt_023",
+          "row_id": "parsed_row_05"
+        }
+      ],
+      "source_evidence_refs": [
+        "PriceFull7290058140886-001-044-20260617-180016.gz#row=6178&ItemCode=8410376061772",
+        "PriceFull7290058140886-005-202606171800.gz#row=2407&ItemCode=8410376061772"
+      ],
+      "source_rows": [
+        {
+          "chain_key": "rami_levy",
+          "item_code": "8410376061772",
+          "item_name": "גולון-ביסקויט ל.גלוט",
+          "item_price": 17.9,
+          "price_update_date": "2026-04-07",
+          "source_file": "PriceFull7290058140886-001-044-20260617-180016.gz",
+          "source_row_ref": "PriceFull7290058140886-001-044-20260617-180016.gz#row=6178&ItemCode=8410376061772",
+          "store_code": "044"
+        },
+        {
+          "chain_key": "rami_levy",
+          "item_code": "8410376061772",
+          "item_name": "גולון-ביסקויט ל.גלוט",
+          "item_price": 17.9,
+          "price_update_date": "2026-04-07",
+          "source_file": "PriceFull7290058140886-005-202606171800.gz",
+          "source_row_ref": "PriceFull7290058140886-005-202606171800.gz#row=2407&ItemCode=8410376061772",
+          "store_code": "005"
+        }
+      ],
+      "pruned_candidate_score_count": 22,
+      "hard_gate_counts": {
+        "token_overlap_too_low": 22,
+        "quantity_value_conflict": 8,
+        "brand_manufacturer_conflict": 22,
+        "global_barcode_mismatch": 22,
+        "ambiguous_score_tie": 22,
+        "quantity_unit_conflict": 14
+      },
+      "quality_risks": [
+        "ambiguous_match_disagreement",
+        "barcode_disagreement",
+        "brand_manufacturer_disagreement",
+        "name_overlap_disagreement",
+        "package_quantity_disagreement"
+      ]
+    },
+    {
+      "receipt_code": "8410376064353",
+      "receipt_code_shape": "global_ean13_shape",
+      "receipt_refs": [
+        {
+          "line_total": 120,
+          "parsed_name": "ביסקוויט עם מילוי",
+          "parsed_name_source": null,
+          "receipt_id": "ignored_local_receipt_023",
+          "row_id": "parsed_row_06"
+        }
+      ],
+      "source_evidence_refs": [
+        "PriceFull7290058140886-001-044-20260617-180016.gz#row=4994&ItemCode=8410376064353",
+        "PriceFull7290058140886-001-202606171215.gz#row=2176&ItemCode=8410376064353",
+        "PriceFull7290058140886-005-202606171800.gz#row=2472&ItemCode=8410376064353",
+        "PriceFull7290058140886-006-202606171800.gz#row=1860&ItemCode=8410376064353",
+        "PriceFull7290058140886-008-202606171800.gz#row=2062&ItemCode=8410376064353",
+        "PriceFull7290058140886-010-202606171800.gz#row=2462&ItemCode=8410376064353",
+        "PriceFull7290058140886-014-202606171800.gz#row=1407&ItemCode=8410376064353",
+        "PriceFull7290058140886-015-202606171800.gz#row=2103&ItemCode=8410376064353"
+      ],
+      "source_rows": [
+        {
+          "chain_key": "rami_levy",
+          "item_code": "8410376064353",
+          "item_name": "ביסקוויט עם מילוי קר",
+          "item_price": 18.9,
+          "price_update_date": "2026-05-13",
+          "source_file": "PriceFull7290058140886-001-044-20260617-180016.gz",
+          "source_row_ref": "PriceFull7290058140886-001-044-20260617-180016.gz#row=4994&ItemCode=8410376064353",
+          "store_code": "044"
+        },
+        {
+          "chain_key": "rami_levy",
+          "item_code": "8410376064353",
+          "item_name": "ביסקוויט עם מילוי קר",
+          "item_price": 18.9,
+          "price_update_date": "2026-05-14",
+          "source_file": "PriceFull7290058140886-001-202606171215.gz",
+          "source_row_ref": "PriceFull7290058140886-001-202606171215.gz#row=2176&ItemCode=8410376064353",
+          "store_code": "001"
+        },
+        {
+          "chain_key": "rami_levy",
+          "item_code": "8410376064353",
+          "item_name": "ביסקוויט עם מילוי קר",
+          "item_price": 18.9,
+          "price_update_date": "2026-05-13",
+          "source_file": "PriceFull7290058140886-005-202606171800.gz",
+          "source_row_ref": "PriceFull7290058140886-005-202606171800.gz#row=2472&ItemCode=8410376064353",
+          "store_code": "005"
+        },
+        {
+          "chain_key": "rami_levy",
+          "item_code": "8410376064353",
+          "item_name": "ביסקוויט עם מילוי קר",
+          "item_price": 18.9,
+          "price_update_date": "2026-05-13",
+          "source_file": "PriceFull7290058140886-006-202606171800.gz",
+          "source_row_ref": "PriceFull7290058140886-006-202606171800.gz#row=1860&ItemCode=8410376064353",
+          "store_code": "006"
+        },
+        {
+          "chain_key": "rami_levy",
+          "item_code": "8410376064353",
+          "item_name": "ביסקוויט עם מילוי קר",
+          "item_price": 18.9,
+          "price_update_date": "2026-05-13",
+          "source_file": "PriceFull7290058140886-008-202606171800.gz",
+          "source_row_ref": "PriceFull7290058140886-008-202606171800.gz#row=2062&ItemCode=8410376064353",
+          "store_code": "008"
+        },
+        {
+          "chain_key": "rami_levy",
+          "item_code": "8410376064353",
+          "item_name": "ביסקוויט עם מילוי קר",
+          "item_price": 18.9,
+          "price_update_date": "2026-05-14",
+          "source_file": "PriceFull7290058140886-010-202606171800.gz",
+          "source_row_ref": "PriceFull7290058140886-010-202606171800.gz#row=2462&ItemCode=8410376064353",
+          "store_code": "010"
+        },
+        {
+          "chain_key": "rami_levy",
+          "item_code": "8410376064353",
+          "item_name": "ביסקוויט עם מילוי קר",
+          "item_price": 18.9,
+          "price_update_date": "2026-05-13",
+          "source_file": "PriceFull7290058140886-014-202606171800.gz",
+          "source_row_ref": "PriceFull7290058140886-014-202606171800.gz#row=1407&ItemCode=8410376064353",
+          "store_code": "014"
+        },
+        {
+          "chain_key": "rami_levy",
+          "item_code": "8410376064353",
+          "item_name": "ביסקוויט עם מילוי קר",
+          "item_price": 18.9,
+          "price_update_date": "2026-05-13",
+          "source_file": "PriceFull7290058140886-015-202606171800.gz",
+          "source_row_ref": "PriceFull7290058140886-015-202606171800.gz#row=2103&ItemCode=8410376064353",
+          "store_code": "015"
+        }
+      ],
+      "pruned_candidate_score_count": 88,
+      "hard_gate_counts": {
+        "token_overlap_too_low": 88,
+        "quantity_value_conflict": 8,
+        "brand_manufacturer_conflict": 88,
+        "global_barcode_mismatch": 88,
+        "ambiguous_score_tie": 88,
+        "quantity_unit_conflict": 80
+      },
+      "quality_risks": [
+        "ambiguous_match_disagreement",
+        "barcode_disagreement",
+        "brand_manufacturer_disagreement",
+        "name_overlap_disagreement",
+        "package_quantity_disagreement"
+      ]
+    },
+    {
+      "receipt_code": "8410376064353",
+      "receipt_code_shape": "global_ean13_shape",
+      "receipt_refs": [
+        {
+          "line_total": 20,
+          "parsed_name": "ביסקוויט עם מילוי",
+          "parsed_name_source": null,
+          "receipt_id": "ignored_local_receipt_023",
+          "row_id": "parsed_row_07"
+        }
+      ],
+      "source_evidence_refs": [
+        "PriceFull7290058140886-001-044-20260617-180016.gz#row=4994&ItemCode=8410376064353",
+        "PriceFull7290058140886-001-202606171215.gz#row=2176&ItemCode=8410376064353",
+        "PriceFull7290058140886-005-202606171800.gz#row=2472&ItemCode=8410376064353",
+        "PriceFull7290058140886-006-202606171800.gz#row=1860&ItemCode=8410376064353",
+        "PriceFull7290058140886-008-202606171800.gz#row=2062&ItemCode=8410376064353",
+        "PriceFull7290058140886-010-202606171800.gz#row=2462&ItemCode=8410376064353",
+        "PriceFull7290058140886-014-202606171800.gz#row=1407&ItemCode=8410376064353",
+        "PriceFull7290058140886-015-202606171800.gz#row=2103&ItemCode=8410376064353"
+      ],
+      "source_rows": [
+        {
+          "chain_key": "rami_levy",
+          "item_code": "8410376064353",
+          "item_name": "ביסקוויט עם מילוי קר",
+          "item_price": 18.9,
+          "price_update_date": "2026-05-13",
+          "source_file": "PriceFull7290058140886-001-044-20260617-180016.gz",
+          "source_row_ref": "PriceFull7290058140886-001-044-20260617-180016.gz#row=4994&ItemCode=8410376064353",
+          "store_code": "044"
+        },
+        {
+          "chain_key": "rami_levy",
+          "item_code": "8410376064353",
+          "item_name": "ביסקוויט עם מילוי קר",
+          "item_price": 18.9,
+          "price_update_date": "2026-05-14",
+          "source_file": "PriceFull7290058140886-001-202606171215.gz",
+          "source_row_ref": "PriceFull7290058140886-001-202606171215.gz#row=2176&ItemCode=8410376064353",
+          "store_code": "001"
+        },
+        {
+          "chain_key": "rami_levy",
+          "item_code": "8410376064353",
+          "item_name": "ביסקוויט עם מילוי קר",
+          "item_price": 18.9,
+          "price_update_date": "2026-05-13",
+          "source_file": "PriceFull7290058140886-005-202606171800.gz",
+          "source_row_ref": "PriceFull7290058140886-005-202606171800.gz#row=2472&ItemCode=8410376064353",
+          "store_code": "005"
+        },
+        {
+          "chain_key": "rami_levy",
+          "item_code": "8410376064353",
+          "item_name": "ביסקוויט עם מילוי קר",
+          "item_price": 18.9,
+          "price_update_date": "2026-05-13",
+          "source_file": "PriceFull7290058140886-006-202606171800.gz",
+          "source_row_ref": "PriceFull7290058140886-006-202606171800.gz#row=1860&ItemCode=8410376064353",
+          "store_code": "006"
+        },
+        {
+          "chain_key": "rami_levy",
+          "item_code": "8410376064353",
+          "item_name": "ביסקוויט עם מילוי קר",
+          "item_price": 18.9,
+          "price_update_date": "2026-05-13",
+          "source_file": "PriceFull7290058140886-008-202606171800.gz",
+          "source_row_ref": "PriceFull7290058140886-008-202606171800.gz#row=2062&ItemCode=8410376064353",
+          "store_code": "008"
+        },
+        {
+          "chain_key": "rami_levy",
+          "item_code": "8410376064353",
+          "item_name": "ביסקוויט עם מילוי קר",
+          "item_price": 18.9,
+          "price_update_date": "2026-05-14",
+          "source_file": "PriceFull7290058140886-010-202606171800.gz",
+          "source_row_ref": "PriceFull7290058140886-010-202606171800.gz#row=2462&ItemCode=8410376064353",
+          "store_code": "010"
+        },
+        {
+          "chain_key": "rami_levy",
+          "item_code": "8410376064353",
+          "item_name": "ביסקוויט עם מילוי קר",
+          "item_price": 18.9,
+          "price_update_date": "2026-05-13",
+          "source_file": "PriceFull7290058140886-014-202606171800.gz",
+          "source_row_ref": "PriceFull7290058140886-014-202606171800.gz#row=1407&ItemCode=8410376064353",
+          "store_code": "014"
+        },
+        {
+          "chain_key": "rami_levy",
+          "item_code": "8410376064353",
+          "item_name": "ביסקוויט עם מילוי קר",
+          "item_price": 18.9,
+          "price_update_date": "2026-05-13",
+          "source_file": "PriceFull7290058140886-015-202606171800.gz",
+          "source_row_ref": "PriceFull7290058140886-015-202606171800.gz#row=2103&ItemCode=8410376064353",
+          "store_code": "015"
+        }
+      ],
+      "pruned_candidate_score_count": 88,
+      "hard_gate_counts": {
+        "token_overlap_too_low": 88,
+        "quantity_value_conflict": 8,
+        "brand_manufacturer_conflict": 88,
+        "global_barcode_mismatch": 88,
+        "ambiguous_score_tie": 88,
+        "quantity_unit_conflict": 80
+      },
+      "quality_risks": [
+        "ambiguous_match_disagreement",
+        "barcode_disagreement",
+        "brand_manufacturer_disagreement",
+        "name_overlap_disagreement",
+        "package_quantity_disagreement"
+      ]
+    },
+    {
+      "receipt_code": "7290016272796",
+      "receipt_code_shape": "global_ean13_shape",
+      "receipt_refs": [
+        {
+          "line_total": 29.9,
+          "parsed_name": "נייר טואלט רמי לו",
+          "parsed_name_source": null,
+          "receipt_id": "ignored_local_receipt_023",
+          "row_id": "parsed_row_08"
+        }
+      ],
+      "source_evidence_refs": [
+        "PriceFull7290058140886-001-044-20260617-180016.gz#row=12116&ItemCode=7290016272796",
+        "PriceFull7290058140886-001-202606171215.gz#row=3951&ItemCode=7290016272796",
+        "PriceFull7290058140886-002-202606171215.gz#row=2658&ItemCode=7290016272796",
+        "PriceFull7290058140886-003-202606171800.gz#row=2729&ItemCode=7290016272796",
+        "PriceFull7290058140886-005-202606171800.gz#row=5642&ItemCode=7290016272796",
+        "PriceFull7290058140886-006-202606171800.gz#row=4238&ItemCode=7290016272796",
+        "PriceFull7290058140886-008-202606171800.gz#row=4638&ItemCode=7290016272796",
+        "PriceFull7290058140886-012-202606171215.gz#row=2390&ItemCode=7290016272796",
+        "PriceFull7290058140886-013-202606171800.gz#row=3059&ItemCode=7290016272796",
+        "PriceFull7290058140886-014-202606171800.gz#row=2503&ItemCode=7290016272796",
+        "PriceFull7290058140886-015-202606171800.gz#row=4005&ItemCode=7290016272796"
+      ],
+      "source_rows": [
+        {
+          "chain_key": "rami_levy",
+          "item_code": "7290016272796",
+          "item_name": "נייר טואלט רמי לוי 3",
+          "item_price": 29.9,
+          "price_update_date": "2025-02-11",
+          "source_file": "PriceFull7290058140886-001-044-20260617-180016.gz",
+          "source_row_ref": "PriceFull7290058140886-001-044-20260617-180016.gz#row=12116&ItemCode=7290016272796",
+          "store_code": "044"
+        },
+        {
+          "chain_key": "rami_levy",
+          "item_code": "7290016272796",
+          "item_name": "נייר טואלט רמי לוי 3",
+          "item_price": 29.9,
+          "price_update_date": "2025-02-09",
+          "source_file": "PriceFull7290058140886-001-202606171215.gz",
+          "source_row_ref": "PriceFull7290058140886-001-202606171215.gz#row=3951&ItemCode=7290016272796",
+          "store_code": "001"
+        },
+        {
+          "chain_key": "rami_levy",
+          "item_code": "7290016272796",
+          "item_name": "נייר טואלט רמי לוי 3",
+          "item_price": 29.9,
+          "price_update_date": "2025-02-10",
+          "source_file": "PriceFull7290058140886-002-202606171215.gz",
+          "source_row_ref": "PriceFull7290058140886-002-202606171215.gz#row=2658&ItemCode=7290016272796",
+          "store_code": "002"
+        },
+        {
+          "chain_key": "rami_levy",
+          "item_code": "7290016272796",
+          "item_name": "נייר טואלט רמי לוי 3",
+          "item_price": 29.9,
+          "price_update_date": "2025-12-25",
+          "source_file": "PriceFull7290058140886-003-202606171800.gz",
+          "source_row_ref": "PriceFull7290058140886-003-202606171800.gz#row=2729&ItemCode=7290016272796",
+          "store_code": "003"
+        },
+        {
+          "chain_key": "rami_levy",
+          "item_code": "7290016272796",
+          "item_name": "נייר טואלט רמי לוי 3",
+          "item_price": 29.9,
+          "price_update_date": "2025-02-10",
+          "source_file": "PriceFull7290058140886-005-202606171800.gz",
+          "source_row_ref": "PriceFull7290058140886-005-202606171800.gz#row=5642&ItemCode=7290016272796",
+          "store_code": "005"
+        },
+        {
+          "chain_key": "rami_levy",
+          "item_code": "7290016272796",
+          "item_name": "נייר טואלט רמי לוי 3",
+          "item_price": 29.9,
+          "price_update_date": "2025-02-09",
+          "source_file": "PriceFull7290058140886-006-202606171800.gz",
+          "source_row_ref": "PriceFull7290058140886-006-202606171800.gz#row=4238&ItemCode=7290016272796",
+          "store_code": "006"
+        },
+        {
+          "chain_key": "rami_levy",
+          "item_code": "7290016272796",
+          "item_name": "נייר טואלט רמי לוי 3",
+          "item_price": 29.9,
+          "price_update_date": "2025-02-09",
+          "source_file": "PriceFull7290058140886-008-202606171800.gz",
+          "source_row_ref": "PriceFull7290058140886-008-202606171800.gz#row=4638&ItemCode=7290016272796",
+          "store_code": "008"
+        },
+        {
+          "chain_key": "rami_levy",
+          "item_code": "7290016272796",
+          "item_name": "נייר טואלט רמי לוי 3",
+          "item_price": 29.9,
+          "price_update_date": "2025-02-09",
+          "source_file": "PriceFull7290058140886-012-202606171215.gz",
+          "source_row_ref": "PriceFull7290058140886-012-202606171215.gz#row=2390&ItemCode=7290016272796",
+          "store_code": "012"
+        },
+        {
+          "chain_key": "rami_levy",
+          "item_code": "7290016272796",
+          "item_name": "נייר טואלט רמי לוי 3",
+          "item_price": 29.9,
+          "price_update_date": "2025-02-13",
+          "source_file": "PriceFull7290058140886-013-202606171800.gz",
+          "source_row_ref": "PriceFull7290058140886-013-202606171800.gz#row=3059&ItemCode=7290016272796",
+          "store_code": "013"
+        },
+        {
+          "chain_key": "rami_levy",
+          "item_code": "7290016272796",
+          "item_name": "נייר טואלט רמי לוי 3",
+          "item_price": 29.9,
+          "price_update_date": "2025-02-09",
+          "source_file": "PriceFull7290058140886-014-202606171800.gz",
+          "source_row_ref": "PriceFull7290058140886-014-202606171800.gz#row=2503&ItemCode=7290016272796",
+          "store_code": "014"
+        },
+        {
+          "chain_key": "rami_levy",
+          "item_code": "7290016272796",
+          "item_name": "נייר טואלט רמי לוי 3",
+          "item_price": 29.9,
+          "price_update_date": "2025-02-09",
+          "source_file": "PriceFull7290058140886-015-202606171800.gz",
+          "source_row_ref": "PriceFull7290058140886-015-202606171800.gz#row=4005&ItemCode=7290016272796",
+          "store_code": "015"
+        }
+      ],
+      "pruned_candidate_score_count": 121,
+      "hard_gate_counts": {
+        "token_overlap_too_low": 121,
+        "quantity_unit_conflict": 121,
+        "brand_manufacturer_conflict": 121,
+        "global_barcode_mismatch": 121,
+        "ambiguous_score_tie": 121
+      },
+      "quality_risks": [
+        "ambiguous_match_disagreement",
+        "barcode_disagreement",
+        "brand_manufacturer_disagreement",
+        "name_overlap_disagreement",
+        "package_quantity_disagreement"
+      ]
+    }
+  ],
+  "ambiguous_aliases": [],
+  "capability_flags": {
+    "mayAutoAcceptAliases": false,
+    "mayActivateAliases": false,
+    "mayEnableFuzzyMatching": false,
+    "mayMatchRuntimeFromAliases": false,
+    "mayPromoteLiveProof": false,
+    "mayRunPromotionEvaluator": true,
+    "mayWriteDb": false
+  },
+  "blockers": [
+    "source_backed_alias_candidates_are_review_only",
+    "human_source_review_required_before_activation",
+    "zero_false_positive_promotion_gate_required",
+    "runtime_alias_matching_not_enabled",
+    "db_writes_not_allowed_by_this_report"
+  ]
+}

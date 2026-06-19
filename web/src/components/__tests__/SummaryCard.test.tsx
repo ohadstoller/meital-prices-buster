@@ -18,14 +18,14 @@ describe("SummaryCard", () => {
     expect(screen.getByText("שילמת בפועל")).toBeInTheDocument();
     expect(screen.getByText(/₪247\.80/)).toBeInTheDocument();
 
-    expect(screen.getByText("הזול ביותר")).toBeInTheDocument();
+    expect(screen.getByText("מחיר זול שמצאתי")).toBeInTheDocument();
     expect(screen.getByText(/₪194\.20/)).toBeInTheDocument();
 
-    expect(screen.getByText("הפסדת")).toBeInTheDocument();
+    expect(screen.getByText("מצאתי חיסכון")).toBeInTheDocument();
     expect(screen.getByText(/₪53\.60/)).toBeInTheDocument();
 
     expect(
-      screen.getByText(/14\s*מוצרים\s*·\s*5\s*חורגים בולטים/)
+      screen.getByText(/14\s*ראיות זולות\s*·\s*5\s*חיסכונות בולטים/)
     ).toBeInTheDocument();
     expect(screen.getByText("סיכום הקבלה · קבלה זו")).toBeInTheDocument();
     expect(screen.queryByText(/מס הפראייר/)).not.toBeInTheDocument();
@@ -46,10 +46,10 @@ describe("SummaryCard", () => {
       />
     );
 
-    expect(screen.getByText("סיכום הקבלה · שורות שהתאמתי")).toBeInTheDocument();
-    expect(screen.getByText("שילמת בשורות שהתאמתי")).toBeInTheDocument();
+    expect(screen.getByText("סיכום הקבלה · ראיות זולות בלבד")).toBeInTheDocument();
+    expect(screen.getByText("שילמת בשורות עם ראיה")).toBeInTheDocument();
     expect(
-      screen.getByText("7 שורות בלי התאמה בטוחה לא נכנסו לחישוב.")
+      screen.getByText("7 שורות שלא נמצאה להן ראיה זולה בטוחה לא נכנסו לחישוב.")
     ).toBeInTheDocument();
   });
 
@@ -67,7 +67,7 @@ describe("SummaryCard", () => {
     );
 
     expect(
-      screen.getByText("3 שורות בלי התאמה בטוחה לא נכנסו לחישוב.")
+      screen.getByText("3 שורות שלא נמצאה להן ראיה זולה בטוחה לא נכנסו לחישוב.")
     ).toBeInTheDocument();
   });
 });

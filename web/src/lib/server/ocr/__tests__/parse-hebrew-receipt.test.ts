@@ -41,6 +41,87 @@ describe("parseHebrewReceiptTextToLines", () => {
     expect(lines).toEqual([]);
   });
 
+  it("uses adjacent Hebrew product text when OCR splits the name away from the code row", () => {
+    const lines = parseHebrewReceiptTextToLines(`
+      כבש רמי לוי
+      15.90 7290117264492
+      15.90 7290117264492
+      כבש רמי לוי
+    `);
+
+    expect(lines).toEqual([
+      expect.objectContaining({
+        itemCode: "7290117264492",
+        lineTotal: 15.9,
+        rawName: "כבש רמי לוי",
+        rawNameSource: "adjacent",
+      }),
+      expect.objectContaining({
+        itemCode: "7290117264492",
+        lineTotal: 15.9,
+        rawName: "כבש רמי לוי",
+        rawNameSource: "adjacent",
+      }),
+    ]);
+  });
+
+  it("does not infer receipt/customer-club text as an adjacent product name", () => {
+    const lines = parseHebrewReceiptTextToLines(`
+      מועדון לקוחות מצטרפים היום
+      15.90 7290117264492
+    `);
+
+    expect(lines).toEqual([
+      expect.objectContaining({
+        itemCode: "7290117264492",
+        lineTotal: 15.9,
+        rawName: "OCR line 1",
+        rawNameSource: "fallback",
+      }),
+    ]);
+  });
+
+  it("removes promotion and coupon noise from private-code product labels", () => {
+    const lines = parseHebrewReceiptTextToLines(`
+      מבצע: 13.6012 פתיתים אפויים אסם 400-500 3695518 1.00
+      מבצע ש 13.6012 פתיתים אפויים אסם 400-500 4695518 1.00
+      קופ. אישי הנחה קמח חיטה לבן +ם 3579979 3.00
+    `);
+
+    expect(lines).toEqual([
+      expect.objectContaining({
+        itemCode: "3695518",
+        lineTotal: 1,
+        rawName: "פתיתים אפויים אסם 400-500",
+      }),
+      expect.objectContaining({
+        itemCode: "4695518",
+        lineTotal: 1,
+        rawName: "פתיתים אפויים אסם 400-500",
+      }),
+      expect.objectContaining({
+        itemCode: "3579979",
+        lineTotal: 3,
+        rawName: "קמח חיטה לבן +ם",
+      }),
+    ]);
+  });
+
+  it("preserves leading quantity words when the row is not marked as promotion noise", () => {
+    const lines = parseHebrewReceiptTextToLines(`
+      12 ביצים טריות 7290012345678 18.90
+    `);
+
+    expect(lines).toEqual([
+      expect.objectContaining({
+        itemCode: "7290012345678",
+        lineTotal: 18.9,
+        rawName: "12 ביצים טריות",
+        rawNameSource: "inline",
+      }),
+    ]);
+  });
+
   it("prefers a row total over unit-price multiplication fragments", () => {
     const lines = parseHebrewReceiptTextToLines(`
       12.40 X 3 37.20 עוגיות שוקולד ציפ 8410376037883

@@ -43,7 +43,7 @@ export default function ChatPage() {
   const introItems = useMemo<SequenceItem[]>(() => {
     if (!session.sessionId) return [];
     const intro =
-      "טוב, אז עברתי על הקבלה שהעלאת. החדשות הרעות גנבו אותך די בגדול. החדשות הטובות, יש לך מה לעשות.";
+      "טוב, עברתי על הקבלה שהעלאת. אני מציגה רק שורות שבהן מצאתי ראיה בטוחה למחיר זול יותר.";
     return [
       {
         key: "intro-message",
@@ -299,15 +299,15 @@ function buildPageItems(
 }
 
 function openerFor(products: MatchedProduct[]): string {
-  if (products.length === 0) return "אין עוד מה לחשוף.";
+  if (products.length === 0) return "אין עוד ראיה זולה בטוחה להציג.";
   const hasInsight = products.some((p) => p.hasInsight);
   if (hasInsight) return "הא, מצאתי משהו שכואב.";
-  if (products.length === 1) return "הנה עוד אחד שמצאתי.";
-  return `הנה ${products.length} מוצרים נוספים. זה מפתיע.`;
+  if (products.length === 1) return "הנה עוד ראיה זולה שמצאתי.";
+  return `הנה ${products.length} ראיות זולות נוספות.`;
 }
 
 function remainingLabel(remaining: number) {
   if (remaining <= 0) return "לסיכום";
-  if (remaining === 1) return "מוצר אחד";
-  return `עוד ${Math.min(remaining, 2)} מוצרים`;
+  if (remaining === 1) return "ראיה אחת";
+  return `עוד ${Math.min(remaining, 2)} ראיות`;
 }

@@ -5,6 +5,7 @@ import type { MatchedProduct, ScanResponse, Store } from "@/types/api";
 export interface ReceiptLineInput {
   id: string;
   rawName: string;
+  rawNameSource?: "inline" | "adjacent" | "fallback" | "manual";
   itemCode: string | null;
   lineTotal: number;
   quantity?: number | null;
@@ -73,6 +74,7 @@ export interface RuntimeCapabilityFlags {
 export interface RuntimeUnmatchedLine {
   lineId: string;
   rawName: string;
+  rawNameSource?: ReceiptLineInput["rawNameSource"];
   itemCode: string | null;
   lineTotal: number;
   reason:
@@ -151,7 +153,11 @@ export function buildRuntimeScanResponse(
       }
     }
 
-    const aliasGroup = activeAliasIndex.get(normalizeReceiptLineName(line.rawName));
+    const aliasGroup = chooseActiveAliasGroup(
+      activeAliasIndex,
+      normalizeReceiptLineName(line.rawName),
+      sourceCode,
+    );
 
     if (aliasGroup === "ambiguous") {
       pushUnmatchedLine(unmatchedLines, line, "ambiguous_active_alias");
@@ -186,6 +192,7 @@ export function buildRuntimeScanResponse(
       unmatchedProducts: unmatchedLines.map((line) => ({
         id: line.lineId,
         name: line.rawName,
+        nameSource: line.rawNameSource,
         barcode: line.itemCode,
         pricePaid: line.lineTotal,
         reason: line.reason,
@@ -287,6 +294,7 @@ function pushUnmatchedLine(
   unmatchedLines.push({
     lineId: line.id,
     rawName: line.rawName,
+    rawNameSource: line.rawNameSource,
     itemCode: line.itemCode,
     lineTotal: line.lineTotal,
     reason,
@@ -357,6 +365,25 @@ function buildActiveAliasIndex(activeAliasRows: RuntimeActiveAliasRow[]) {
   }
 
   return grouped;
+}
+
+function chooseActiveAliasGroup(
+  activeAliasIndex: Map<string, CatalogGroup | "ambiguous">,
+  normalizedAlias: string,
+  sourceCode: string | null,
+) {
+  const group = activeAliasIndex.get(normalizedAlias);
+  if (!group || group === "ambiguous" || !sourceCode) return group;
+
+  const codeCompatibleRows = group.rows.filter(
+    (row) => normalizeSourceCode(row.sourceItemCode) === sourceCode,
+  );
+  if (codeCompatibleRows.length === 0) return undefined;
+
+  return {
+    ...group,
+    rows: codeCompatibleRows,
+  };
 }
 
 function isGlobalCatalogBarcodeKind(value: string): boolean {

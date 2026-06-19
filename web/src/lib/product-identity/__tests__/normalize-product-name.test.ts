@@ -38,6 +38,11 @@ describe("normalizeProductName", () => {
     expect(normalizeProductName("קוטג 250 ג'")).toBe("קוטג 250 גרם");
   });
 
+  it("separates OCR-compressed Hebrew and numeric tokens before unit normalization", () => {
+    expect(normalizeProductName("פסק זמן108ג")).toBe("פסק זמן 108 גרם");
+    expect(normalizeProductName("פ.זמן108ג")).toBe("פ זמן 108 גרם");
+  });
+
   it("lowercases Latin text without dropping numeric or unit facts", () => {
     expect(normalizeProductName("Shufersal MILK 3% 1L")).toBe(
       "shufersal milk 3% 1 ליטר",

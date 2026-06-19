@@ -36,6 +36,7 @@ describe(
                 code: "7290004131074",
                 code_shape: "global_ean13_shape",
                 name: "תנובה חלב 3 אחוז 1 ליטר",
+                name_source: "inline",
                 line_total: 7.35,
               },
               {
@@ -171,6 +172,105 @@ describe(
       });
       expect(report.candidates[0].normalized_aliases).toContain("חלב תנובה 3% 1 ליטר");
       expect(report.candidates[0].quality_risks).toEqual(["missing_metadata_evidence"]);
+    });
+
+    it("keeps adjacent OCR names out of alias evidence while preserving them for audit refs", () => {
+      const tempRoot = createTempRoot();
+      const coveragePath = writeJson(tempRoot, "coverage.json", {
+        parsed_rows_included: true,
+        scans: [
+          {
+            receipt_id: "ignored_local_receipt_001",
+            parsedRows: [
+              {
+                row_id: "parsed_row_01",
+                code: "7290004131074",
+                code_shape: "global_ean13_shape",
+                name: "מועדון לקוחות מצטרפים היום",
+                name_source: "adjacent",
+                line_total: 7.35,
+              },
+            ],
+          },
+        ],
+      });
+      const fixturePath = writeJson(tempRoot, "fixture.json", {
+        canonical_products: [
+          {
+            canonical_key: "cp_tnuva_milk_3pct_1l",
+            canonical_name: "חלב תנובה 3% 1 ליטר",
+            normalized_name: "חלב תנובה 3% 1 ליטר",
+            category: "dairy_chilled",
+            brand: "תנובה",
+            manufacturer_name: "תנובה",
+            quantity_value: 1,
+            quantity_unit: "ליטר",
+            pack_count: 1,
+            shared_global_barcode: "7290004131074",
+            source_row_refs: [],
+            seed_readiness: "fixture_only_not_import_ready",
+          },
+        ],
+      });
+      const stagingReportPath = writeJson(tempRoot, "staging-report.json", {
+        artifactKind: "official_catalog_staging_report",
+        capabilityFlags: {
+          aliasActivationAllowed: false,
+          canonicalWritesAllowed: false,
+          fuzzyMatchingAllowed: false,
+          liveProofPromoted: false,
+          sourceTruthWritesAllowed: false,
+        },
+        stagingRows: [
+          {
+            chain_code: "7290027600007",
+            chain_key: "shufersal",
+            code_classification: {
+              barcodeKind: "global_ean13",
+              isGlobalBarcode: true,
+              isWeighted: false,
+              normalizedCode: "7290004131074",
+            },
+            item_code: "7290004131074",
+            item_name: "חלב תנובה 3% 1 ליטר",
+            item_price: 7.35,
+            manufacturer_name: "תנובה",
+            normalized_name: "חלב תנובה 3% 1 ליטר",
+            price_update_date: "2026-06-18",
+            quantity_unit: "ליטר",
+            quantity_value: 1,
+            source_file: "PriceFull7290027600007-007-179-20260618-030000.gz",
+            source_row_ref:
+              "PriceFull7290027600007-007-179-20260618-030000.gz#row=1&ItemCode=7290004131074",
+            store_code: "179",
+          },
+        ],
+      });
+
+      const result = runCli([
+        "--coverage",
+        coveragePath,
+        "--fixture",
+        fixturePath,
+        "--staging-report",
+        stagingReportPath,
+      ]);
+      const report = JSON.parse(result.stdout);
+
+      expect(result.status).toBe(0);
+      expect(report.candidates).toHaveLength(1);
+      expect(report.candidates[0]).toMatchObject({
+        alias_names: ["חלב תנובה 3% 1 ליטר"],
+        receipt_refs: [
+          {
+            parsed_name: "מועדון לקוחות מצטרפים היום",
+            parsed_name_source: "adjacent",
+          },
+        ],
+      });
+      expect(report.candidates[0].normalized_aliases).not.toContain(
+        "מועדון לקוחות מצטרפים היום",
+      );
     });
 
     it("surfaces package, quantity, name, and brand disagreement risks without enabling activation", () => {

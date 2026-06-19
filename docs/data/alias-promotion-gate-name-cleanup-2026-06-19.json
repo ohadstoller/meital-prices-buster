@@ -1,0 +1,94 @@
+{
+  "artifact": "alias_promotion_gate_report",
+  "artifact_version": "1.0",
+  "status": "approved_for_separate_alias_activation_slice",
+  "generated_at": "2026-06-18T23:59:16.319Z",
+  "input_refs": {
+    "candidate_report_ref": "docs/data/source-backed-alias-candidates-name-cleanup-2026-06-19.json",
+    "gold_set_ref": "docs/data/mvp-gold-set.json",
+    "human_review_ref": "docs/data/human-review/mvp-gold-set-review-ohad-20260614.json",
+    "supplemental_gold_set_refs": [
+      "docs/data/source-backed-alias-gold-review-name-cleanup-2026-06-19.json"
+    ],
+    "supplemental_human_review_refs": [
+      "docs/data/source-backed-alias-gold-review-name-cleanup-2026-06-19.json"
+    ]
+  },
+  "input_counts": {
+    "candidate_count": 2,
+    "evaluator_eligible_candidates": 2,
+    "gold_set_cases": 57,
+    "human_review_decisions": 57,
+    "supplemental_gold_set_files": 1,
+    "supplemental_human_review_files": 1
+  },
+  "evaluation": {
+    "ambiguous_alias_count": 0,
+    "candidate_without_true_positive_gold_match_count": 0,
+    "false_positive_count": 0,
+    "missing_source_review_decision_count": 0,
+    "simulated_match_count": 2,
+    "true_positive_count": 2,
+    "wrong_canonical_count": 0,
+    "zero_false_positives": true
+  },
+  "simulated_matches": [
+    {
+      "candidate_id": "ignored_local_receipt_023:parsed_row_01:884912129512->PriceFull7290027600007-001-001-20260617-030717.gz#row=6485&ItemCode=884912129512->cp_cocoa_pebbles_cereal_311g",
+      "canonical_key": "cp_cocoa_pebbles_cereal_311g",
+      "case_id": "GC-P31",
+      "case_type": "positive_alias",
+      "expected_canonical_key": "cp_cocoa_pebbles_cereal_311g",
+      "expected_decision": "accept",
+      "normalized_alias": "דגני קוקו פבלס 311 גרם",
+      "outcome": "true_positive"
+    },
+    {
+      "candidate_id": "ignored_local_receipt_023:parsed_row_02:7290119373048->PriceFull7290027600007-001-002-20260617-030717.gz#row=5434&ItemCode=7290119373048->cp_pesek_zman_wafer_fingers_108g",
+      "canonical_key": "cp_pesek_zman_wafer_fingers_108g",
+      "case_id": "GC-P33",
+      "case_type": "positive_alias",
+      "expected_canonical_key": "cp_pesek_zman_wafer_fingers_108g",
+      "expected_decision": "accept",
+      "normalized_alias": "אצבעות ש קרמל פ זמן 108 גרם",
+      "outcome": "true_positive"
+    }
+  ],
+  "ambiguous_aliases": [],
+  "promotion_candidates": [
+    {
+      "candidate_id": "ignored_local_receipt_023:parsed_row_01:884912129512->PriceFull7290027600007-001-001-20260617-030717.gz#row=6485&ItemCode=884912129512->cp_cocoa_pebbles_cereal_311g",
+      "canonical_key": "cp_cocoa_pebbles_cereal_311g",
+      "canonical_name": "דגני בוקר קוקו פבלס 311 גרם",
+      "normalized_aliases": [
+        "דגני קוקו פבלס 311 גרם"
+      ],
+      "receipt_code": "884912129512",
+      "score": 0.6462,
+      "source_evidence_refs": [
+        "PriceFull7290027600007-001-001-20260617-030717.gz#row=6485&ItemCode=884912129512"
+      ]
+    },
+    {
+      "candidate_id": "ignored_local_receipt_023:parsed_row_02:7290119373048->PriceFull7290027600007-001-002-20260617-030717.gz#row=5434&ItemCode=7290119373048->cp_pesek_zman_wafer_fingers_108g",
+      "canonical_key": "cp_pesek_zman_wafer_fingers_108g",
+      "canonical_name": "פסק זמן אצבעות וופל קרמל 108 גרם",
+      "normalized_aliases": [
+        "אצבעות ש קרמל פ זמן 108 גרם"
+      ],
+      "receipt_code": "7290119373048",
+      "score": 0.64,
+      "source_evidence_refs": [
+        "PriceFull7290027600007-001-002-20260617-030717.gz#row=5434&ItemCode=7290119373048"
+      ]
+    }
+  ],
+  "capability_flags": {
+    "mayActivateAliases": true,
+    "mayEnableFuzzyMatching": false,
+    "mayMatchRuntimeFromAliases": true,
+    "mayPromoteLiveProof": false,
+    "mayWriteDb": false
+  },
+  "blockers": []
+}

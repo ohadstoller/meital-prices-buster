@@ -227,6 +227,7 @@ function normalizeReceiptLine(
   return {
     id: stringValue(line.id) || `manual_line_${index + 1}`,
     rawName,
+    rawNameSource: "manual",
     itemCode: nullableStringValue(line.itemCode),
     lineTotal,
     quantity: nullableNumberValue(line.quantity),
