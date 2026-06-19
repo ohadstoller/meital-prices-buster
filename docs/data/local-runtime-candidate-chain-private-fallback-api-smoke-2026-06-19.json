@@ -1,0 +1,60 @@
+{
+  "artifact": "live_railway_smoke",
+  "baseUrl": "http://127.0.0.1:3001",
+  "receiptInput": "local_test_receipt_uploaded",
+  "proofContext": {
+    "environment": "local",
+    "acceptedAsLatestProof": true,
+    "freshness": "current_local_branch"
+  },
+  "health": {
+    "status": 200,
+    "seedCounts": {
+      "chains": 2,
+      "stores": 4,
+      "canonicalProducts": 1606,
+      "sourceProducts": 3209,
+      "inactiveProductAliases": 1606,
+      "storePrices": 3208
+    }
+  },
+  "scan": {
+    "status": 200,
+    "sessionIdPresent": true,
+    "products": 3,
+    "unmatched": 4,
+    "intake": {
+      "mode": "google_vision_ocr_code_price_lines",
+      "ocrAttempted": true,
+      "evidenceStatus": "ocr_benchmark_accepted_exact_code_price_lines_only",
+      "detectedReceiptTotal": 327,
+      "blockers": [
+        "ocr_output_exact_code_price_lines_only",
+        "broad_ocr_live_proof_blocked_until_source_alias_expansion",
+        "live_price_comparison_first_subset_only_no_live_proof"
+      ]
+    },
+    "capabilityFlags": {
+      "dbSeedRead": true,
+      "sourceCodeExactMatchingEnabled": true,
+      "activeAliasMatchingEnabled": true,
+      "fuzzyMatchingEnabled": true,
+      "runtimeCandidateMatchingEnabled": true,
+      "ocrProviderConfigured": true,
+      "ocrProviderExecutionAllowed": true,
+      "storePricesAvailable": true,
+      "livePriceComparisonReady": true
+    }
+  },
+  "chatStep": {
+    "status": 200,
+    "products": 2,
+    "totalPages": 2
+  },
+  "share": {
+    "status": 200,
+    "contentType": "image/png",
+    "bytes": 26526
+  },
+  "browser": null
+}

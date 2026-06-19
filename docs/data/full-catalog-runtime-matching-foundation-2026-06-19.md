@@ -28,6 +28,9 @@ explicit server flags:
 - API/evaluator slice evidence: [`runtime-candidate-api-evaluator-slice-2026-06-19.md`](./runtime-candidate-api-evaluator-slice-2026-06-19.md)
 - API/UI match evidence slice: [`runtime-match-evidence-api-ui-2026-06-19.md`](./runtime-match-evidence-api-ui-2026-06-19.md)
 - Pushed-main live API/UI smoke: [`live-runtime-match-evidence-browser-smoke-2026-06-19.json`](./live-runtime-match-evidence-browser-smoke-2026-06-19.json)
+- Controlled local runtime-flag API smoke: [`local-runtime-candidate-chain-private-fallback-api-smoke-2026-06-19.json`](./local-runtime-candidate-chain-private-fallback-api-smoke-2026-06-19.json)
+- Controlled local runtime-flag browser smoke: [`local-runtime-candidate-chain-private-fallback-browser-smoke-2026-06-19.json`](./local-runtime-candidate-chain-private-fallback-browser-smoke-2026-06-19.json)
+- Controlled local scan detail: [`local-runtime-candidate-chain-private-fallback-scan-detail-2026-06-19.json`](./local-runtime-candidate-chain-private-fallback-scan-detail-2026-06-19.json)
 - Pivot PRD: [`../../.omx/plans/prd-full-catalog-runtime-matching-mvp-pivot-20260619T113305Z.md`](../../.omx/plans/prd-full-catalog-runtime-matching-mvp-pivot-20260619T113305Z.md)
 - Pivot test spec: [`../../.omx/plans/test-spec-full-catalog-runtime-matching-mvp-pivot-20260619T113305Z.md`](../../.omx/plans/test-spec-full-catalog-runtime-matching-mvp-pivot-20260619T113305Z.md)
 
@@ -63,15 +66,19 @@ The scorer always keeps `mayPersistAlias=false` and `mayWriteDb=false`.
 
 - `runtime_candidate_matching_disabled_by_default`
 - `runtime_candidate_guardrail_env_flag_required`
-- `local_browser_release_gate_not_rerun_for_runtime_candidates`
+- `runtime_name_candidate_not_exercised_by_current_receipt_fixture`
+- `railway_runtime_candidate_flags_not_enabled_or_smoked`
 - `runtime_candidate_matches_not_persisted_as_aliases`
 - `broad_arbitrary_receipt_support_not_claimed`
 
 ## Next Slice
 
-Refresh/materialize current selected-store price rows or run the local app with a
-DB/OCR environment whose store-price snapshot matches the latest official portal
-staging snapshot. Then rerun the local OCR/API/browser E2E with runtime
-candidate flags enabled and mocks off. Keep exact source-code matching first and
-active exact aliases second. Runtime candidate matches should remain
+The controlled local OCR/API/browser E2E now passes with runtime candidate flags
+enabled and current selected-store price freshness, but the available receipt
+fixture still matches through official global barcodes only. The next slice
+should either find or construct a source-backed receipt fixture that exercises a
+runtime-only name/package candidate without a matching official receipt code, or
+keep runtime-name matching evaluator-proven but disabled by default while moving
+to deployed Railway flag/readback cleanup. Keep exact source-code matching first
+and active exact aliases second. Runtime candidate matches should remain
 non-persistent and fail closed on ambiguity.

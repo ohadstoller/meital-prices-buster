@@ -1,0 +1,96 @@
+{
+  "artifact": "local_runtime_candidate_chain_private_fallback_scan_detail",
+  "baseUrl": "http://localhost:3001",
+  "receiptInput": "receipt-sample-20260610-05-rami-levy-long-327.jpg",
+  "products": [
+    {
+      "name": "עוגיות שוקולד ציפס ל",
+      "barcode": "8410376037883",
+      "cheapestChain": "rami_levy",
+      "cheapestStore": "rami_levy",
+      "fairUnitPrice": 11.9,
+      "pricePaid": 37.2,
+      "receiptLineTotal": 37.2,
+      "receiptQuantity": 3,
+      "receiptUnitPrice": 12.4,
+      "diff": 1.5,
+      "matchType": "barcode",
+      "matchEvidence": {
+        "kind": "global_barcode",
+        "label": "ברקוד רשמי",
+        "matchedValue": "8410376037883",
+        "sourceName": "עוגיות שוקולד ציפס ל",
+        "sourceBacked": true,
+        "runtimeOnly": false,
+        "evaluatorGuarded": false
+      }
+    },
+    {
+      "name": "גולון-ביסקויט ל.גלוט",
+      "barcode": "8410376061772",
+      "cheapestChain": "rami_levy",
+      "cheapestStore": "Rami Levy broader proof store 005",
+      "fairUnitPrice": 17.9,
+      "pricePaid": 41.8,
+      "receiptLineTotal": 41.8,
+      "receiptQuantity": 2,
+      "receiptUnitPrice": 20.9,
+      "diff": 6,
+      "matchType": "barcode",
+      "matchEvidence": {
+        "kind": "global_barcode",
+        "label": "ברקוד רשמי",
+        "matchedValue": "8410376061772",
+        "sourceName": "גולון-ביסקויט ל.גלוט",
+        "sourceBacked": true,
+        "runtimeOnly": false,
+        "evaluatorGuarded": false
+      }
+    },
+    {
+      "name": "ביסקוויט עם מילוי קר",
+      "barcode": "8410376064353",
+      "cheapestChain": "rami_levy",
+      "cheapestStore": "Rami Levy broader proof store 001",
+      "fairUnitPrice": 18.9,
+      "pricePaid": 120,
+      "receiptLineTotal": 120,
+      "receiptQuantity": 6,
+      "receiptUnitPrice": 20,
+      "diff": 6.6,
+      "matchType": "barcode",
+      "matchEvidence": {
+        "kind": "global_barcode",
+        "label": "ברקוד רשמי",
+        "matchedValue": "8410376064353",
+        "sourceName": "ביסקוויט עם מילוי קר",
+        "sourceBacked": true,
+        "runtimeOnly": false,
+        "evaluatorGuarded": false
+      }
+    }
+  ],
+  "unmatchedCount": 4,
+  "capabilityFlags": {
+    "dbSeedRead": true,
+    "sourceCodeExactMatchingEnabled": true,
+    "activeAliasMatchingEnabled": true,
+    "fuzzyMatchingEnabled": true,
+    "runtimeCandidateMatchingEnabled": true,
+    "ocrProviderConfigured": true,
+    "ocrProviderExecutionAllowed": true,
+    "storePricesAvailable": true,
+    "livePriceComparisonReady": true
+  },
+  "intake": {
+    "mode": "google_vision_ocr_code_price_lines",
+    "ocrAttempted": true,
+    "evidenceStatus": "ocr_benchmark_accepted_exact_code_price_lines_only",
+    "detectedReceiptTotal": 327,
+    "blockers": [
+      "ocr_output_exact_code_price_lines_only",
+      "broad_ocr_live_proof_blocked_until_source_alias_expansion",
+      "live_price_comparison_first_subset_only_no_live_proof"
+    ]
+  }
+}

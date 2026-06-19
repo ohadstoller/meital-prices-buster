@@ -52,11 +52,14 @@ Expanded source-name guardrail evidence:
 ## Local Smoke Evidence
 
 - [`local-runtime-candidate-baseline-smoke-2026-06-19.json`](./local-runtime-candidate-baseline-smoke-2026-06-19.json)
+- [`local-runtime-candidate-chain-private-fallback-api-smoke-2026-06-19.json`](./local-runtime-candidate-chain-private-fallback-api-smoke-2026-06-19.json)
+- [`local-runtime-candidate-chain-private-fallback-browser-smoke-2026-06-19.json`](./local-runtime-candidate-chain-private-fallback-browser-smoke-2026-06-19.json)
+- [`local-runtime-candidate-chain-private-fallback-scan-detail-2026-06-19.json`](./local-runtime-candidate-chain-private-fallback-scan-detail-2026-06-19.json)
 
-The current local server can reach Postgres and Google Vision OCR, but runtime
-candidate matching is disabled in the running server environment and the strict
-runtime price freshness guard currently returns `storePricesAvailable=false`.
-The smoke therefore remains a blocked baseline, not a release-gate pass:
+The baseline smoke proved the stale-price guard: a local server could reach
+Postgres and Google Vision OCR, but runtime candidate matching was disabled and
+the strict runtime price freshness guard returned `storePricesAvailable=false`.
+That baseline intentionally stayed blocked:
 
 - matched products: `0`
 - unmatched rows: `8`
@@ -64,9 +67,34 @@ The smoke therefore remains a blocked baseline, not a release-gate pass:
 - `storePricesAvailable=false`
 - `livePriceComparisonReady=false`
 
-This is intentional. The runtime stale-price guard must not be weakened to make
-a demo pass; retained audit-only price rows cannot create customer-facing
-cheaper evidence.
+A later controlled local run used a disposable Postgres DB with:
+
+- full selected-store official staging rows loaded for Shufersal store `179`
+  and Rami Levy store `055`;
+- imported selected-store catalog/source/store-price rows;
+- selected exact-code cheaper rows and approved active aliases loaded;
+- the selected-store staging snapshot written so current price freshness could
+  pass;
+- one runtime matched-store-price refresh for a matched source row that had
+  current source evidence but no current `store_prices` row yet.
+
+With `RUNTIME_CANDIDATE_MATCHING_ENABLED=true`,
+`RUNTIME_CANDIDATE_GUARDRAIL_ACCEPTED=true`, and mocks off, the local
+API/browser smoke passes:
+
+- matched products: `3`
+- unmatched rows: `4`
+- `runtimeCandidateMatchingEnabled=true`
+- `storePricesAvailable=true`
+- `livePriceComparisonReady=true`
+- browser upload reached `/share`
+- share PNG returned HTTP 200 and `image/png`
+
+The scan-detail artifact shows all 3 matched rows in this receipt fixture are
+official global-barcode matches. This proves the local flagged runtime wiring,
+OCR upload flow, price freshness, unit-price normalization, chat-step, and
+share path. It does not prove a new runtime-only name-candidate match from this
+fixture, and it does not clear broad arbitrary-receipt support.
 
 ## Verification
 
@@ -80,13 +108,15 @@ cheaper evidence.
 
 ## Remaining Gate
 
-Before claiming runtime-candidate OCR/browser E2E:
+Before claiming runtime-candidate live or broad OCR/browser support:
 
-1. refresh/materialize current selected-store prices, or run with a DB whose
-   `store_prices.snapshot_date` matches the latest completed official portal
-   staging snapshot;
-2. start the app with both runtime candidate flags enabled;
-3. rerun mocks-off OCR/API/browser smoke;
-4. confirm exact code and active aliases still run before runtime candidates;
-5. keep broad arbitrary Hebrew receipt support blocked unless that smoke and
-   future corpus evidence prove it.
+1. intentionally decide whether to enable runtime candidate flags outside the
+   controlled local environment;
+2. prove a receipt fixture that actually exercises runtime-only name-candidate
+   matching, or keep the runtime-name path as evaluator-proven but unexercised
+   by current receipts;
+3. rerun deployed Railway OCR/API/browser smoke after the intended deploy/auth
+   path is available;
+4. keep exact code and active aliases ahead of runtime candidates;
+5. keep broad arbitrary Hebrew receipt support blocked unless corpus evidence
+   proves it.
