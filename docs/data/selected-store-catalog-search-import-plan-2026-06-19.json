@@ -1,0 +1,1357 @@
+{
+  "artifactKind": "selected_store_catalog_search_import_plan_report",
+  "artifactVersion": "1.0",
+  "status": "dry_run_review_required",
+  "generatedAt": "2026-06-19T18:07:55.217Z",
+  "mode": "postgres",
+  "inputRef": "postgres_staging_price_rows",
+  "snapshot": {
+    "id": "11",
+    "source": "portal",
+    "snapshot_date": "2026-06-19",
+    "row_counts": {
+      "source_files": 2,
+      "staging_rows": 12959
+    }
+  },
+  "policy": {
+    "active_aliases_enabled": false,
+    "customer_facing_cheaper_evidence_requires_strictly_cheaper_price": true,
+    "fuzzy_matching_enabled": false,
+    "no_manual_receipt_codes_as_truth": true,
+    "searchable_catalog_import_only": true
+  },
+  "counts": {
+    "ambiguousGlobalCodeGroups": 594,
+    "duplicateStoreRows": 0,
+    "groupedGlobalCodeCandidates": 1008,
+    "groupedGlobalSourceRows": 2016,
+    "searchableSourceRows": 11632,
+    "singleSourceSearchableRows": 9616,
+    "stagingRows": 12959,
+    "unsupportedRows": 139
+  },
+  "dispositionCounts": {
+    "single_source_searchable_candidate": 9616,
+    "grouped_global_canonical_candidate": 2016,
+    "blocked_ambiguous_global_group": 1188,
+    "blocked_unsupported_source_code": 139
+  },
+  "codeKindCounts": {
+    "chain_private": 312,
+    "global_ean13": 12373,
+    "global_upca": 135,
+    "invalid": 139
+  },
+  "capabilityFlags": {
+    "activeAliasesWritten": false,
+    "aliasActivationAllowed": false,
+    "canonicalProductsWritten": false,
+    "fuzzyMatchingAllowed": false,
+    "liveProofPromoted": false,
+    "sourceProductsWritten": false,
+    "storePricesWritten": false
+  },
+  "blockerSemantics": [
+    "dry_run_review_required_before_db_writes",
+    "active_aliases_remain_disabled",
+    "runtime_fuzzy_matching_remains_disabled",
+    "customer_facing_findings_require_strictly_cheaper_price"
+  ],
+  "samples": {
+    "groupedGlobalCandidates": [
+      {
+        "item_code": "3046920028004",
+        "identity_conflicts": [],
+        "identity_warnings": [
+          "normalized_name_disagreement_report_only"
+        ],
+        "source_rows": [
+          {
+            "chain_key": "rami_levy",
+            "item_name": "לינדט אקסלנס 70% מוצ",
+            "price_update_date": "2025-02-18",
+            "quantity_unit": "גרמים",
+            "quantity_value": 100,
+            "store_code": "055"
+          },
+          {
+            "chain_key": "shufersal",
+            "item_name": "שוק.מריר לינדט 70% 100ג",
+            "price_update_date": "2025-02-02",
+            "quantity_unit": "גרם",
+            "quantity_value": 100,
+            "store_code": "179"
+          }
+        ]
+      },
+      {
+        "item_code": "3046920028752",
+        "identity_conflicts": [],
+        "identity_warnings": [
+          "normalized_name_disagreement_report_only"
+        ],
+        "source_rows": [
+          {
+            "chain_key": "rami_levy",
+            "item_name": "לינדט אקסלנס מנטה 10",
+            "price_update_date": "2025-02-18",
+            "quantity_unit": "גרמים",
+            "quantity_value": 100,
+            "store_code": "055"
+          },
+          {
+            "chain_key": "shufersal",
+            "item_name": "שוק.מריר לינדט מנטה 100ג",
+            "price_update_date": "2025-02-02",
+            "quantity_unit": "גרם",
+            "quantity_value": 100,
+            "store_code": "179"
+          }
+        ]
+      },
+      {
+        "item_code": "3046920029674",
+        "identity_conflicts": [],
+        "identity_warnings": [
+          "normalized_name_disagreement_report_only"
+        ],
+        "source_rows": [
+          {
+            "chain_key": "rami_levy",
+            "item_name": "לינדט אקסלנס שבבי מל",
+            "price_update_date": "2025-02-18",
+            "quantity_unit": "גרמים",
+            "quantity_value": 100,
+            "store_code": "055"
+          },
+          {
+            "chain_key": "shufersal",
+            "item_name": "שוקולד מריר לינדט מלח 10",
+            "price_update_date": "2025-02-02",
+            "quantity_unit": "גרם",
+            "quantity_value": 100,
+            "store_code": "179"
+          }
+        ]
+      },
+      {
+        "item_code": "3046920029759",
+        "identity_conflicts": [],
+        "identity_warnings": [
+          "normalized_name_disagreement_report_only"
+        ],
+        "source_rows": [
+          {
+            "chain_key": "rami_levy",
+            "item_name": "לינדט אקסלנס 90% מוצ",
+            "price_update_date": "2025-02-18",
+            "quantity_unit": "גרמים",
+            "quantity_value": 100,
+            "store_code": "055"
+          },
+          {
+            "chain_key": "shufersal",
+            "item_name": "שוק.מריר לינדט 90% 100ג",
+            "price_update_date": "2025-02-02",
+            "quantity_unit": "גרם",
+            "quantity_value": 100,
+            "store_code": "179"
+          }
+        ]
+      },
+      {
+        "item_code": "3073781199918",
+        "identity_conflicts": [],
+        "identity_warnings": [
+          "normalized_name_disagreement_report_only"
+        ],
+        "source_rows": [
+          {
+            "chain_key": "rami_levy",
+            "item_name": "גבינה בייבי בל 5 יח",
+            "price_update_date": "2025-08-28",
+            "quantity_unit": "גרמים",
+            "quantity_value": 100,
+            "store_code": "055"
+          },
+          {
+            "chain_key": "shufersal",
+            "item_name": "גבינת בייבי בל 5*20 גרם",
+            "price_update_date": "2024-12-10",
+            "quantity_unit": "גרם",
+            "quantity_value": 100,
+            "store_code": "179"
+          }
+        ]
+      },
+      {
+        "item_code": "3387390525960",
+        "identity_conflicts": [],
+        "identity_warnings": [
+          "normalized_name_disagreement_report_only"
+        ],
+        "source_rows": [
+          {
+            "chain_key": "rami_levy",
+            "item_name": "קראנץ' דגני בוקר בטע",
+            "price_update_date": "2026-04-07",
+            "quantity_unit": "גרמים",
+            "quantity_value": 500,
+            "store_code": "055"
+          },
+          {
+            "chain_key": "shufersal",
+            "item_name": "קראנץ דגני בוקר 500 גרם",
+            "price_update_date": "2024-12-30",
+            "quantity_unit": "גרם",
+            "quantity_value": 500,
+            "store_code": "179"
+          }
+        ]
+      },
+      {
+        "item_code": "3451790562990",
+        "identity_conflicts": [],
+        "identity_warnings": [
+          "normalized_name_disagreement_report_only"
+        ],
+        "source_rows": [
+          {
+            "chain_key": "rami_levy",
+            "item_name": "חמאה מלוחה חצי שמנת",
+            "price_update_date": "2026-04-01",
+            "quantity_unit": "גרמים",
+            "quantity_value": 200,
+            "store_code": "055"
+          },
+          {
+            "chain_key": "shufersal",
+            "item_name": "חמאה מלוחה אלוויר 200 גר",
+            "price_update_date": "2025-10-10",
+            "quantity_unit": "גרם",
+            "quantity_value": 200,
+            "store_code": "179"
+          }
+        ]
+      },
+      {
+        "item_code": "3523230038751",
+        "identity_conflicts": [],
+        "identity_warnings": [
+          "normalized_name_disagreement_report_only"
+        ],
+        "source_rows": [
+          {
+            "chain_key": "rami_levy",
+            "item_name": "גבינת עיזים מיני בוש",
+            "price_update_date": "2026-04-28",
+            "quantity_unit": "גרמים",
+            "quantity_value": 125,
+            "store_code": "055"
+          },
+          {
+            "chain_key": "shufersal",
+            "item_name": "גב.בושה עיזים טבעית125ג",
+            "price_update_date": "2026-03-12",
+            "quantity_unit": "גרם",
+            "quantity_value": 125,
+            "store_code": "179"
+          }
+        ]
+      },
+      {
+        "item_code": "4000417019004",
+        "identity_conflicts": [],
+        "identity_warnings": [
+          "normalized_name_disagreement_report_only"
+        ],
+        "source_rows": [
+          {
+            "chain_key": "rami_levy",
+            "item_name": "ריטר חלב/אג 10 יח'",
+            "price_update_date": "2025-12-21",
+            "quantity_unit": "גרמים",
+            "quantity_value": 100,
+            "store_code": "055"
+          },
+          {
+            "chain_key": "shufersal",
+            "item_name": "שוק.ריטר חלב אגוז שלם100",
+            "price_update_date": "2024-12-18",
+            "quantity_unit": "גרם",
+            "quantity_value": 100,
+            "store_code": "179"
+          }
+        ]
+      },
+      {
+        "item_code": "4000417025005",
+        "identity_conflicts": [],
+        "identity_warnings": [
+          "normalized_name_disagreement_report_only"
+        ],
+        "source_rows": [
+          {
+            "chain_key": "rami_levy",
+            "item_name": "ריטר מרציפן 12 יח'",
+            "price_update_date": "2025-12-21",
+            "quantity_unit": "גרמים",
+            "quantity_value": 100,
+            "store_code": "055"
+          },
+          {
+            "chain_key": "shufersal",
+            "item_name": "שוקולד מריר עם מרציפן100",
+            "price_update_date": "2024-12-18",
+            "quantity_unit": "גרם",
+            "quantity_value": 100,
+            "store_code": "179"
+          }
+        ]
+      },
+      {
+        "item_code": "4009300522935",
+        "identity_conflicts": [],
+        "identity_warnings": [
+          "normalized_name_disagreement_report_only"
+        ],
+        "source_rows": [
+          {
+            "chain_key": "rami_levy",
+            "item_name": "תה ירוק לימונית ולוא",
+            "price_update_date": "2026-04-07",
+            "quantity_unit": "גרמים",
+            "quantity_value": 30,
+            "store_code": "055"
+          },
+          {
+            "chain_key": "shufersal",
+            "item_name": "תה ירוק לימונית+לואיזה20",
+            "price_update_date": "2024-12-22",
+            "quantity_unit": "גרם",
+            "quantity_value": 30,
+            "store_code": "179"
+          }
+        ]
+      },
+      {
+        "item_code": "4009300524625",
+        "identity_conflicts": [],
+        "identity_warnings": [
+          "normalized_name_disagreement_report_only"
+        ],
+        "source_rows": [
+          {
+            "chain_key": "rami_levy",
+            "item_name": "תה צ'אי מסאלה פומפדו",
+            "price_update_date": "2025-02-18",
+            "quantity_unit": "גרמים",
+            "quantity_value": 40,
+            "store_code": "055"
+          },
+          {
+            "chain_key": "shufersal",
+            "item_name": "תה צאי מאסלה20שק*2גר",
+            "price_update_date": "2024-12-22",
+            "quantity_unit": "גרם",
+            "quantity_value": 40,
+            "store_code": "179"
+          }
+        ]
+      },
+      {
+        "item_code": "4009900412087",
+        "identity_conflicts": [],
+        "identity_warnings": [
+          "normalized_name_disagreement_report_only"
+        ],
+        "source_rows": [
+          {
+            "chain_key": "rami_levy",
+            "item_name": "אורביט מסטיק בקבוקון",
+            "price_update_date": "2026-03-23",
+            "quantity_unit": "גרמים",
+            "quantity_value": 64,
+            "store_code": "055"
+          },
+          {
+            "chain_key": "shufersal",
+            "item_name": "אורביט פפרמינט בקבוק64ג",
+            "price_update_date": "2026-03-27",
+            "quantity_unit": "גרם",
+            "quantity_value": 64,
+            "store_code": "179"
+          }
+        ]
+      },
+      {
+        "item_code": "4009900426039",
+        "identity_conflicts": [],
+        "identity_warnings": [
+          "normalized_name_disagreement_report_only"
+        ],
+        "source_rows": [
+          {
+            "chain_key": "rami_levy",
+            "item_name": "מסטיק איירוויבז בקבו",
+            "price_update_date": "2026-04-07",
+            "quantity_unit": "גרמים",
+            "quantity_value": 64,
+            "store_code": "055"
+          },
+          {
+            "chain_key": "shufersal",
+            "item_name": "מסטיק איירוויבז מנטה64ג",
+            "price_update_date": "2025-03-07",
+            "quantity_unit": "גרם",
+            "quantity_value": 64,
+            "store_code": "179"
+          }
+        ]
+      },
+      {
+        "item_code": "4009900426121",
+        "identity_conflicts": [],
+        "identity_warnings": [
+          "normalized_name_disagreement_report_only"
+        ],
+        "source_rows": [
+          {
+            "chain_key": "rami_levy",
+            "item_name": "מסטיק איירוויבז בקבו",
+            "price_update_date": "2026-04-07",
+            "quantity_unit": "גרמים",
+            "quantity_value": 64,
+            "store_code": "055"
+          },
+          {
+            "chain_key": "shufersal",
+            "item_name": "מסטיק איירוויבז אוכמנ64ג",
+            "price_update_date": "2025-03-07",
+            "quantity_unit": "גרם",
+            "quantity_value": 64,
+            "store_code": "179"
+          }
+        ]
+      },
+      {
+        "item_code": "4009900482967",
+        "identity_conflicts": [],
+        "identity_warnings": [
+          "normalized_name_disagreement_report_only"
+        ],
+        "source_rows": [
+          {
+            "chain_key": "rami_levy",
+            "item_name": "סוכריות סקיטלס חמוצי",
+            "price_update_date": "2026-04-07",
+            "quantity_unit": "גרמים",
+            "quantity_value": 152,
+            "store_code": "055"
+          },
+          {
+            "chain_key": "shufersal",
+            "item_name": "סקיטלס בטעם פירות 152 גר",
+            "price_update_date": "2025-05-13",
+            "quantity_unit": "גרם",
+            "quantity_value": 152,
+            "store_code": "179"
+          }
+        ]
+      },
+      {
+        "item_code": "4009900513791",
+        "identity_conflicts": [],
+        "identity_warnings": [
+          "normalized_name_disagreement_report_only"
+        ],
+        "source_rows": [
+          {
+            "chain_key": "rami_levy",
+            "item_name": "סקיטלס ג'איינט פירות",
+            "price_update_date": "2026-04-07",
+            "quantity_unit": "גרמים",
+            "quantity_value": 152,
+            "store_code": "055"
+          },
+          {
+            "chain_key": "shufersal",
+            "item_name": "סקיטלס פירות חמוצים 152ג",
+            "price_update_date": "2025-05-13",
+            "quantity_unit": "גרם",
+            "quantity_value": 152,
+            "store_code": "179"
+          }
+        ]
+      },
+      {
+        "item_code": "4011800000349",
+        "identity_conflicts": [],
+        "identity_warnings": [
+          "normalized_name_disagreement_report_only"
+        ],
+        "source_rows": [
+          {
+            "chain_key": "rami_levy",
+            "item_name": "קורני בייס קרמל אנד",
+            "price_update_date": "2026-04-07",
+            "quantity_unit": "גרמים",
+            "quantity_value": 138,
+            "store_code": "055"
+          },
+          {
+            "chain_key": "shufersal",
+            "item_name": "קורני בייס קרמל סולט138ג",
+            "price_update_date": "2025-02-02",
+            "quantity_unit": "גרם",
+            "quantity_value": 138,
+            "store_code": "179"
+          }
+        ]
+      },
+      {
+        "item_code": "4011800000738",
+        "identity_conflicts": [],
+        "identity_warnings": [
+          "normalized_name_disagreement_report_only"
+        ],
+        "source_rows": [
+          {
+            "chain_key": "rami_levy",
+            "item_name": "קורני בייס קוקי קרם",
+            "price_update_date": "2026-04-07",
+            "quantity_unit": "גרמים",
+            "quantity_value": 138,
+            "store_code": "055"
+          },
+          {
+            "chain_key": "shufersal",
+            "item_name": "קורני בייס קוקי&קרם138ג",
+            "price_update_date": "2025-02-02",
+            "quantity_unit": "גרם",
+            "quantity_value": 138,
+            "store_code": "179"
+          }
+        ]
+      },
+      {
+        "item_code": "4011800567613",
+        "identity_conflicts": [],
+        "identity_warnings": [
+          "normalized_name_disagreement_report_only"
+        ],
+        "source_rows": [
+          {
+            "chain_key": "rami_levy",
+            "item_name": "קורני בייס מילק דארק",
+            "price_update_date": "2026-04-07",
+            "quantity_unit": "גרמים",
+            "quantity_value": 120,
+            "store_code": "055"
+          },
+          {
+            "chain_key": "shufersal",
+            "item_name": "קורני סנדוויץ שחור לבן4י",
+            "price_update_date": "2025-02-02",
+            "quantity_unit": "גרם",
+            "quantity_value": 120,
+            "store_code": "179"
+          }
+        ]
+      },
+      {
+        "item_code": "4011800628512",
+        "identity_conflicts": [],
+        "identity_warnings": [
+          "normalized_name_disagreement_report_only"
+        ],
+        "source_rows": [
+          {
+            "chain_key": "rami_levy",
+            "item_name": "קורני בייס שוקולד חל",
+            "price_update_date": "2026-04-07",
+            "quantity_unit": "גרמים",
+            "quantity_value": 150,
+            "store_code": "055"
+          },
+          {
+            "chain_key": "shufersal",
+            "item_name": "קורני חט.דגנים+שוקולד6יח",
+            "price_update_date": "2025-02-02",
+            "quantity_unit": "גרם",
+            "quantity_value": 150,
+            "store_code": "179"
+          }
+        ]
+      },
+      {
+        "item_code": "4011800630515",
+        "identity_conflicts": [],
+        "identity_warnings": [
+          "normalized_name_disagreement_report_only"
+        ],
+        "source_rows": [
+          {
+            "chain_key": "rami_levy",
+            "item_name": "קורני בייס עם שוקולד",
+            "price_update_date": "2026-04-07",
+            "quantity_unit": "גרמים",
+            "quantity_value": 150,
+            "store_code": "055"
+          },
+          {
+            "chain_key": "shufersal",
+            "item_name": "קורני 6חט.דגנים+שוק+בננה",
+            "price_update_date": "2025-02-02",
+            "quantity_unit": "גרם",
+            "quantity_value": 150,
+            "store_code": "179"
+          }
+        ]
+      },
+      {
+        "item_code": "4011800633516",
+        "identity_conflicts": [],
+        "identity_warnings": [
+          "normalized_name_disagreement_report_only"
+        ],
+        "source_rows": [
+          {
+            "chain_key": "rami_levy",
+            "item_name": "קורני בייס שוקולד מר",
+            "price_update_date": "2026-04-07",
+            "quantity_unit": "גרמים",
+            "quantity_value": 138,
+            "store_code": "055"
+          },
+          {
+            "chain_key": "shufersal",
+            "item_name": "ח.דגנים שוקו.מריר6 קורני",
+            "price_update_date": "2025-02-02",
+            "quantity_unit": "גרם",
+            "quantity_value": 138,
+            "store_code": "179"
+          }
+        ]
+      },
+      {
+        "item_code": "4011800636517",
+        "identity_conflicts": [],
+        "identity_warnings": [
+          "normalized_name_disagreement_report_only"
+        ],
+        "source_rows": [
+          {
+            "chain_key": "rami_levy",
+            "item_name": "קורני \"פרי \"עם שוקול",
+            "price_update_date": "2026-04-07",
+            "quantity_unit": "גרמים",
+            "quantity_value": 120,
+            "store_code": "055"
+          },
+          {
+            "chain_key": "shufersal",
+            "item_name": "קורני FREE שוקולד חלב6יח",
+            "price_update_date": "2025-02-02",
+            "quantity_unit": "גרם",
+            "quantity_value": 120,
+            "store_code": "179"
+          }
+        ]
+      },
+      {
+        "item_code": "4014400901191",
+        "identity_conflicts": [],
+        "identity_warnings": [
+          "normalized_name_disagreement_report_only"
+        ],
+        "source_rows": [
+          {
+            "chain_key": "rami_levy",
+            "item_name": "מרסי 250 גרם",
+            "price_update_date": "2025-01-01",
+            "quantity_unit": "גרמים",
+            "quantity_value": 250,
+            "store_code": "055"
+          },
+          {
+            "chain_key": "shufersal",
+            "item_name": "בונבוניירה מרסי 250 גרם",
+            "price_update_date": "2024-12-18",
+            "quantity_unit": "גרם",
+            "quantity_value": 250,
+            "store_code": "179"
+          }
+        ]
+      }
+    ],
+    "singleSourceSearchableRows": [
+      {
+        "blockers": [],
+        "chain_key": "rami_levy",
+        "disposition": "single_source_searchable_candidate",
+        "item_code": "10002227",
+        "item_name": "שקית בד ללקוחות 40*4",
+        "price_update_date": "2025-11-18",
+        "quantity_unit": "לא ידוע",
+        "quantity_value": 1,
+        "source_row_ref": "rami_levy:055:10002227",
+        "store_code": "055"
+      },
+      {
+        "blockers": [],
+        "chain_key": "rami_levy",
+        "disposition": "single_source_searchable_candidate",
+        "item_code": "10900035194",
+        "item_name": "שקיות זיפר L",
+        "price_update_date": "2026-01-04",
+        "quantity_unit": "לא ידוע",
+        "quantity_value": 1,
+        "source_row_ref": "rami_levy:055:10900035194",
+        "store_code": "055"
+      },
+      {
+        "blockers": [],
+        "chain_key": "rami_levy",
+        "disposition": "single_source_searchable_candidate",
+        "item_code": "11210000094",
+        "item_name": "רוטב חריף טבסקו 60 מ",
+        "price_update_date": "2026-04-07",
+        "quantity_unit": "לא ידוע",
+        "quantity_value": 60,
+        "source_row_ref": "rami_levy:055:11210000094",
+        "store_code": "055"
+      },
+      {
+        "blockers": [],
+        "chain_key": "shufersal",
+        "disposition": "single_source_searchable_candidate",
+        "item_code": "11210000094",
+        "item_name": "רוטב טבסקו 60 מ\"ל",
+        "price_update_date": "2025-04-21",
+        "quantity_unit": "מיליליטר",
+        "quantity_value": 60,
+        "source_row_ref": "shufersal:179:11210000094",
+        "store_code": "179"
+      },
+      {
+        "blockers": [],
+        "chain_key": "rami_levy",
+        "disposition": "single_source_searchable_candidate",
+        "item_code": "11210007253",
+        "item_name": "רוטב שום ופלפל טבסקו",
+        "price_update_date": "2026-04-07",
+        "quantity_unit": "לא ידוע",
+        "quantity_value": 60,
+        "source_row_ref": "rami_levy:055:11210007253",
+        "store_code": "055"
+      },
+      {
+        "blockers": [],
+        "chain_key": "rami_levy",
+        "disposition": "single_source_searchable_candidate",
+        "item_code": "11210009387",
+        "item_name": "רוטב פלפל ירוק טבסקו",
+        "price_update_date": "2026-04-07",
+        "quantity_unit": "לא ידוע",
+        "quantity_value": 60,
+        "source_row_ref": "rami_levy:055:11210009387",
+        "store_code": "055"
+      },
+      {
+        "blockers": [],
+        "chain_key": "shufersal",
+        "disposition": "single_source_searchable_candidate",
+        "item_code": "11210009387",
+        "item_name": "רוטב טבסקו ירוק 60 מ\"ל",
+        "price_update_date": "2025-04-21",
+        "quantity_unit": "מיליליטר",
+        "quantity_value": 60,
+        "source_row_ref": "shufersal:179:11210009387",
+        "store_code": "179"
+      },
+      {
+        "blockers": [],
+        "chain_key": "rami_levy",
+        "disposition": "single_source_searchable_candidate",
+        "item_code": "11210607040",
+        "item_name": "טבסקו מעושן צ'יפוטלי",
+        "price_update_date": "2026-04-07",
+        "quantity_unit": "לא ידוע",
+        "quantity_value": 60,
+        "source_row_ref": "rami_levy:055:11210607040",
+        "store_code": "055"
+      },
+      {
+        "blockers": [],
+        "chain_key": "rami_levy",
+        "disposition": "single_source_searchable_candidate",
+        "item_code": "11210618503",
+        "item_name": "טבסקו פלפל חריף סקור",
+        "price_update_date": "2026-04-07",
+        "quantity_unit": "לא ידוע",
+        "quantity_value": 1,
+        "source_row_ref": "rami_levy:055:11210618503",
+        "store_code": "055"
+      },
+      {
+        "blockers": [],
+        "chain_key": "rami_levy",
+        "disposition": "single_source_searchable_candidate",
+        "item_code": "11210698055",
+        "item_name": "טבסקו סוריצ'ה חריף 5",
+        "price_update_date": "2026-04-07",
+        "quantity_unit": "גרמים",
+        "quantity_value": 566,
+        "source_row_ref": "rami_levy:055:11210698055",
+        "store_code": "055"
+      },
+      {
+        "blockers": [],
+        "chain_key": "shufersal",
+        "disposition": "single_source_searchable_candidate",
+        "item_code": "11210698055",
+        "item_name": "טבסקו סרירצה 566 מ\"ל",
+        "price_update_date": "2024-12-15",
+        "quantity_unit": "מיליליטר",
+        "quantity_value": 566,
+        "source_row_ref": "shufersal:179:11210698055",
+        "store_code": "179"
+      },
+      {
+        "blockers": [],
+        "chain_key": "rami_levy",
+        "disposition": "single_source_searchable_candidate",
+        "item_code": "1230000068413",
+        "item_name": "ביונד מיט בורגר טעם",
+        "price_update_date": "2026-06-11",
+        "quantity_unit": "גרמים",
+        "quantity_value": 200,
+        "source_row_ref": "rami_levy:055:1230000068413",
+        "store_code": "055"
+      },
+      {
+        "blockers": [],
+        "chain_key": "rami_levy",
+        "disposition": "single_source_searchable_candidate",
+        "item_code": "1230000116022",
+        "item_name": "המבורגר ביונד מיט 2*",
+        "price_update_date": "2026-06-11",
+        "quantity_unit": "גרמים",
+        "quantity_value": 226,
+        "source_row_ref": "rami_levy:055:1230000116022",
+        "store_code": "055"
+      },
+      {
+        "blockers": [],
+        "chain_key": "rami_levy",
+        "disposition": "single_source_searchable_candidate",
+        "item_code": "1230000116466",
+        "item_name": "בשר טחון ביונד מיט 2",
+        "price_update_date": "2026-06-11",
+        "quantity_unit": "גרמים",
+        "quantity_value": 250,
+        "source_row_ref": "rami_levy:055:1230000116466",
+        "store_code": "055"
+      },
+      {
+        "blockers": [],
+        "chain_key": "rami_levy",
+        "disposition": "single_source_searchable_candidate",
+        "item_code": "16000423534",
+        "item_name": "חטיף ש'ש ושוק' מריר1",
+        "price_update_date": "2026-04-07",
+        "quantity_unit": "גרמים",
+        "quantity_value": 210,
+        "source_row_ref": "rami_levy:055:16000423534",
+        "store_code": "055"
+      },
+      {
+        "blockers": [],
+        "chain_key": "shufersal",
+        "disposition": "single_source_searchable_candidate",
+        "item_code": "16000423534",
+        "item_name": "חטיף שיבולת ושוקולד5",
+        "price_update_date": "2025-01-30",
+        "quantity_unit": "גרם",
+        "quantity_value": 210,
+        "source_row_ref": "shufersal:179:16000423534",
+        "store_code": "179"
+      },
+      {
+        "blockers": [],
+        "chain_key": "rami_levy",
+        "disposition": "single_source_searchable_candidate",
+        "item_code": "16000548404",
+        "item_name": "חטיף 1/5 שבולת שועל",
+        "price_update_date": "2026-04-07",
+        "quantity_unit": "גרמים",
+        "quantity_value": 210,
+        "source_row_ref": "rami_levy:055:16000548404",
+        "store_code": "055"
+      },
+      {
+        "blockers": [],
+        "chain_key": "shufersal",
+        "disposition": "single_source_searchable_candidate",
+        "item_code": "16000548404",
+        "item_name": "חטיף נייטשר וואלי דבש5יח",
+        "price_update_date": "2025-01-30",
+        "quantity_unit": "גרם",
+        "quantity_value": 210,
+        "source_row_ref": "shufersal:179:16000548404",
+        "store_code": "179"
+      },
+      {
+        "blockers": [],
+        "chain_key": "rami_levy",
+        "disposition": "single_source_searchable_candidate",
+        "item_code": "16000548503",
+        "item_name": "חטיף 1/5 מייפל וסוכר",
+        "price_update_date": "2026-04-07",
+        "quantity_unit": "גרמים",
+        "quantity_value": 210,
+        "source_row_ref": "rami_levy:055:16000548503",
+        "store_code": "055"
+      },
+      {
+        "blockers": [],
+        "chain_key": "rami_levy",
+        "disposition": "single_source_searchable_candidate",
+        "item_code": "16000548909",
+        "item_name": "חטיף 1/5 בריאות מעור",
+        "price_update_date": "2026-04-07",
+        "quantity_unit": "גרמים",
+        "quantity_value": 210,
+        "source_row_ref": "rami_levy:055:16000548909",
+        "store_code": "055"
+      },
+      {
+        "blockers": [],
+        "chain_key": "rami_levy",
+        "disposition": "single_source_searchable_candidate",
+        "item_code": "16229924263",
+        "item_name": "קרם קוקוס AROY-D 250",
+        "price_update_date": "2025-05-04",
+        "quantity_unit": "לא ידוע",
+        "quantity_value": 250,
+        "source_row_ref": "rami_levy:055:16229924263",
+        "store_code": "055"
+      },
+      {
+        "blockers": [],
+        "chain_key": "rami_levy",
+        "disposition": "single_source_searchable_candidate",
+        "item_code": "18000701223",
+        "item_name": "פילסברי שוקולד תערוב",
+        "price_update_date": "2026-04-07",
+        "quantity_unit": "גרמים",
+        "quantity_value": 500,
+        "source_row_ref": "rami_levy:055:18000701223",
+        "store_code": "055"
+      },
+      {
+        "blockers": [],
+        "chain_key": "shufersal",
+        "disposition": "single_source_searchable_candidate",
+        "item_code": "18000701223",
+        "item_name": "תערובת לעוגת שוקולד425גר",
+        "price_update_date": "2024-12-18",
+        "quantity_unit": "גרם",
+        "quantity_value": 425,
+        "source_row_ref": "shufersal:179:18000701223",
+        "store_code": "179"
+      },
+      {
+        "blockers": [],
+        "chain_key": "rami_levy",
+        "disposition": "single_source_searchable_candidate",
+        "item_code": "18000703494",
+        "item_name": "פילסברי וניל תערובת",
+        "price_update_date": "2026-04-07",
+        "quantity_unit": "גרמים",
+        "quantity_value": 500,
+        "source_row_ref": "rami_levy:055:18000703494",
+        "store_code": "055"
+      },
+      {
+        "blockers": [],
+        "chain_key": "shufersal",
+        "disposition": "single_source_searchable_candidate",
+        "item_code": "18000703494",
+        "item_name": "תערובת לעוגת וניל 390גרם",
+        "price_update_date": "2024-12-18",
+        "quantity_unit": "גרם",
+        "quantity_value": 390,
+        "source_row_ref": "shufersal:179:18000703494",
+        "store_code": "179"
+      }
+    ],
+    "blockedRows": [
+      {
+        "blockers": [
+          "quantity_value_disagreement",
+          "quantity_unit_disagreement"
+        ],
+        "chain_key": "rami_levy",
+        "disposition": "blocked_ambiguous_global_group",
+        "item_code": "305213079004",
+        "item_name": "וזלין תחליב גוף להזנ",
+        "price_update_date": "2025-09-15",
+        "quantity_unit": "לא ידוע",
+        "quantity_value": 618,
+        "source_row_ref": "rami_levy:055:305213079004",
+        "store_code": "055"
+      },
+      {
+        "blockers": [
+          "quantity_value_disagreement",
+          "quantity_unit_disagreement"
+        ],
+        "chain_key": "shufersal",
+        "disposition": "blocked_ambiguous_global_group",
+        "item_code": "305213079004",
+        "item_name": "תחליב גוף וזלין 600 מ\"ל",
+        "price_update_date": "2025-12-24",
+        "quantity_unit": "מיליליטר",
+        "quantity_value": 600,
+        "source_row_ref": "shufersal:179:305213079004",
+        "store_code": "179"
+      },
+      {
+        "blockers": [
+          "quantity_value_disagreement",
+          "quantity_unit_disagreement"
+        ],
+        "chain_key": "rami_levy",
+        "disposition": "blocked_ambiguous_global_group",
+        "item_code": "3141360054405",
+        "item_name": "פיניש מפיץ ריח למדיח",
+        "price_update_date": "2025-02-12",
+        "quantity_unit": "לא ידוע",
+        "quantity_value": 1,
+        "source_row_ref": "rami_levy:055:3141360054405",
+        "store_code": "055"
+      },
+      {
+        "blockers": [
+          "quantity_value_disagreement",
+          "quantity_unit_disagreement"
+        ],
+        "chain_key": "shufersal",
+        "disposition": "blocked_ambiguous_global_group",
+        "item_code": "3141360054405",
+        "item_name": "מ.ריח למדיח לימון4 פיניש",
+        "price_update_date": "2024-12-18",
+        "quantity_unit": "מיליליטר",
+        "quantity_value": 4,
+        "source_row_ref": "shufersal:179:3141360054405",
+        "store_code": "179"
+      },
+      {
+        "blockers": [
+          "quantity_unit_disagreement"
+        ],
+        "chain_key": "rami_levy",
+        "disposition": "blocked_ambiguous_global_group",
+        "item_code": "3574660058857",
+        "item_name": "גונסון בייבי שמן 500",
+        "price_update_date": "2025-02-12",
+        "quantity_unit": "לא ידוע",
+        "quantity_value": 500,
+        "source_row_ref": "rami_levy:055:3574660058857",
+        "store_code": "055"
+      },
+      {
+        "blockers": [
+          "quantity_unit_disagreement"
+        ],
+        "chain_key": "shufersal",
+        "disposition": "blocked_ambiguous_global_group",
+        "item_code": "3574660058857",
+        "item_name": "גונסון בייבי שמן 500 מל",
+        "price_update_date": "2024-12-22",
+        "quantity_unit": "מיליליטר",
+        "quantity_value": 500,
+        "source_row_ref": "shufersal:179:3574660058857",
+        "store_code": "179"
+      },
+      {
+        "blockers": [
+          "quantity_value_disagreement",
+          "quantity_unit_disagreement"
+        ],
+        "chain_key": "rami_levy",
+        "disposition": "blocked_ambiguous_global_group",
+        "item_code": "3574660089547",
+        "item_name": "טמפונים נורמל קלאסי",
+        "price_update_date": "2025-02-12",
+        "quantity_unit": "לא ידוע",
+        "quantity_value": 32,
+        "source_row_ref": "rami_levy:055:3574660089547",
+        "store_code": "055"
+      },
+      {
+        "blockers": [
+          "quantity_value_disagreement",
+          "quantity_unit_disagreement"
+        ],
+        "chain_key": "shufersal",
+        "disposition": "blocked_ambiguous_global_group",
+        "item_code": "3574660089547",
+        "item_name": "טמפוני או בה נורמל 32 יח",
+        "price_update_date": "2024-12-22",
+        "quantity_unit": "יחידות",
+        "quantity_value": 1,
+        "source_row_ref": "shufersal:179:3574660089547",
+        "store_code": "179"
+      },
+      {
+        "blockers": [
+          "quantity_value_disagreement",
+          "quantity_unit_disagreement"
+        ],
+        "chain_key": "rami_levy",
+        "disposition": "blocked_ambiguous_global_group",
+        "item_code": "3574660333466",
+        "item_name": "טמפונים מיני פרו קומ",
+        "price_update_date": "2025-09-15",
+        "quantity_unit": "לא ידוע",
+        "quantity_value": 32,
+        "source_row_ref": "rami_levy:055:3574660333466",
+        "store_code": "055"
+      },
+      {
+        "blockers": [
+          "quantity_value_disagreement",
+          "quantity_unit_disagreement"
+        ],
+        "chain_key": "shufersal",
+        "disposition": "blocked_ambiguous_global_group",
+        "item_code": "3574660333466",
+        "item_name": "32טמפ. או-בה פרוקומפ.מינ",
+        "price_update_date": "2024-12-22",
+        "quantity_unit": "יחידות",
+        "quantity_value": 1,
+        "source_row_ref": "shufersal:179:3574660333466",
+        "store_code": "179"
+      },
+      {
+        "blockers": [
+          "quantity_value_disagreement",
+          "quantity_unit_disagreement"
+        ],
+        "chain_key": "rami_levy",
+        "disposition": "blocked_ambiguous_global_group",
+        "item_code": "3600523816699",
+        "item_name": "דרמו פעולה משולשת פר",
+        "price_update_date": "2025-06-30",
+        "quantity_unit": "לא ידוע",
+        "quantity_value": 1,
+        "source_row_ref": "rami_levy:055:3600523816699",
+        "store_code": "055"
+      },
+      {
+        "blockers": [
+          "quantity_value_disagreement",
+          "quantity_unit_disagreement"
+        ],
+        "chain_key": "shufersal",
+        "disposition": "blocked_ambiguous_global_group",
+        "item_code": "3600523816699",
+        "item_name": "פעולה משולשת גל קרם50מל",
+        "price_update_date": "2025-07-11",
+        "quantity_unit": "מיליליטר",
+        "quantity_value": 50,
+        "source_row_ref": "shufersal:179:3600523816699",
+        "store_code": "179"
+      },
+      {
+        "blockers": [
+          "quantity_unit_disagreement"
+        ],
+        "chain_key": "rami_levy",
+        "disposition": "blocked_ambiguous_global_group",
+        "item_code": "4005900513045",
+        "item_name": "דאודורנט ספריי דיפ נ",
+        "price_update_date": "2025-07-01",
+        "quantity_unit": "לא ידוע",
+        "quantity_value": 150,
+        "source_row_ref": "rami_levy:055:4005900513045",
+        "store_code": "055"
+      },
+      {
+        "blockers": [
+          "quantity_unit_disagreement"
+        ],
+        "chain_key": "shufersal",
+        "disposition": "blocked_ambiguous_global_group",
+        "item_code": "4005900513045",
+        "item_name": "ניוואה דאודורנט  לגבר150",
+        "price_update_date": "2025-11-23",
+        "quantity_unit": "מיליליטר",
+        "quantity_value": 150,
+        "source_row_ref": "shufersal:179:4005900513045",
+        "store_code": "179"
+      },
+      {
+        "blockers": [
+          "quantity_value_disagreement"
+        ],
+        "chain_key": "rami_levy",
+        "disposition": "blocked_ambiguous_global_group",
+        "item_code": "4009900402965",
+        "item_name": "מסטיק אורביט בקבוקון",
+        "price_update_date": "2026-04-07",
+        "quantity_unit": "גרמים",
+        "quantity_value": 46,
+        "source_row_ref": "rami_levy:055:4009900402965",
+        "store_code": "055"
+      },
+      {
+        "blockers": [
+          "quantity_value_disagreement"
+        ],
+        "chain_key": "shufersal",
+        "disposition": "blocked_ambiguous_global_group",
+        "item_code": "4009900402965",
+        "item_name": "אורביט וייט פירות 64גרם",
+        "price_update_date": "2025-10-24",
+        "quantity_unit": "גרם",
+        "quantity_value": 64,
+        "source_row_ref": "shufersal:179:4009900402965",
+        "store_code": "179"
+      },
+      {
+        "blockers": [
+          "quantity_value_disagreement"
+        ],
+        "chain_key": "rami_levy",
+        "disposition": "blocked_ambiguous_global_group",
+        "item_code": "4009900403023",
+        "item_name": "מסטיק אורביט בקבוקון",
+        "price_update_date": "2026-04-07",
+        "quantity_unit": "גרמים",
+        "quantity_value": 46,
+        "source_row_ref": "rami_levy:055:4009900403023",
+        "store_code": "055"
+      },
+      {
+        "blockers": [
+          "quantity_value_disagreement"
+        ],
+        "chain_key": "shufersal",
+        "disposition": "blocked_ambiguous_global_group",
+        "item_code": "4009900403023",
+        "item_name": "מסטיק אורביט ויט מנטה64ג",
+        "price_update_date": "2025-10-24",
+        "quantity_unit": "גרם",
+        "quantity_value": 64,
+        "source_row_ref": "shufersal:179:4009900403023",
+        "store_code": "179"
+      },
+      {
+        "blockers": [
+          "quantity_value_disagreement",
+          "quantity_unit_disagreement"
+        ],
+        "chain_key": "rami_levy",
+        "disposition": "blocked_ambiguous_global_group",
+        "item_code": "4009900420198",
+        "item_name": "אורביט אבטיח בקבוקון",
+        "price_update_date": "2026-04-07",
+        "quantity_unit": "לא ידוע",
+        "quantity_value": 1,
+        "source_row_ref": "rami_levy:055:4009900420198",
+        "store_code": "055"
+      },
+      {
+        "blockers": [
+          "quantity_value_disagreement",
+          "quantity_unit_disagreement"
+        ],
+        "chain_key": "shufersal",
+        "disposition": "blocked_ambiguous_global_group",
+        "item_code": "4009900420198",
+        "item_name": "מסטיק אורביט אבטיח 64 גר",
+        "price_update_date": "2025-10-24",
+        "quantity_unit": "גרם",
+        "quantity_value": 64,
+        "source_row_ref": "shufersal:179:4009900420198",
+        "store_code": "179"
+      },
+      {
+        "blockers": [
+          "quantity_value_disagreement"
+        ],
+        "chain_key": "rami_levy",
+        "disposition": "blocked_ambiguous_global_group",
+        "item_code": "4009900479998",
+        "item_name": "מסטיק אורביט בקבוקון",
+        "price_update_date": "2026-04-07",
+        "quantity_unit": "גרמים",
+        "quantity_value": 1.4,
+        "source_row_ref": "rami_levy:055:4009900479998",
+        "store_code": "055"
+      },
+      {
+        "blockers": [
+          "quantity_value_disagreement"
+        ],
+        "chain_key": "shufersal",
+        "disposition": "blocked_ambiguous_global_group",
+        "item_code": "4009900479998",
+        "item_name": "אורביט אוכמניות בקבוק64ג",
+        "price_update_date": "2025-10-24",
+        "quantity_unit": "גרם",
+        "quantity_value": 64,
+        "source_row_ref": "shufersal:179:4009900479998",
+        "store_code": "179"
+      },
+      {
+        "blockers": [
+          "quantity_value_disagreement"
+        ],
+        "chain_key": "rami_levy",
+        "disposition": "blocked_ambiguous_global_group",
+        "item_code": "4009900482417",
+        "item_name": "מסטיק אורביט בקבוקון",
+        "price_update_date": "2026-04-07",
+        "quantity_unit": "גרמים",
+        "quantity_value": 46,
+        "source_row_ref": "rami_levy:055:4009900482417",
+        "store_code": "055"
+      },
+      {
+        "blockers": [
+          "quantity_value_disagreement"
+        ],
+        "chain_key": "shufersal",
+        "disposition": "blocked_ambiguous_global_group",
+        "item_code": "4009900482417",
+        "item_name": "אורביט באבל מינט בקבוק64",
+        "price_update_date": "2025-10-24",
+        "quantity_unit": "גרם",
+        "quantity_value": 64,
+        "source_row_ref": "shufersal:179:4009900482417",
+        "store_code": "179"
+      },
+      {
+        "blockers": [
+          "quantity_value_disagreement",
+          "quantity_unit_disagreement"
+        ],
+        "chain_key": "rami_levy",
+        "disposition": "blocked_ambiguous_global_group",
+        "item_code": "4009900536257",
+        "item_name": "מסטיק אורביט רפרשרס",
+        "price_update_date": "2026-04-13",
+        "quantity_unit": "לא ידוע",
+        "quantity_value": 1,
+        "source_row_ref": "rami_levy:055:4009900536257",
+        "store_code": "055"
+      }
+    ]
+  }
+}

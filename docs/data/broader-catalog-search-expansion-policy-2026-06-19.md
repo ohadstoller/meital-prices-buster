@@ -74,6 +74,9 @@ Future full selected-store catalog import should separate these concepts:
    selected-store row by source-code kind, parse quality, duplicate state,
    grouping eligibility, and import disposition.
 
+   Status: implemented in
+   [`selected-store-catalog-search-import-plan-2026-06-19.md`](./selected-store-catalog-search-import-plan-2026-06-19.md).
+
 2. **Controlled full selected-store catalog import**
    Import approved rows into `canonical_products`, `source_products`,
    inactive barcode aliases, and `store_prices` with no active aliases and no
@@ -105,3 +108,15 @@ Future full selected-store catalog import should separate these concepts:
   findings.
 - Docs and `docs/STATUS.md` distinguish "searchable catalog" from
   "customer-facing cheaper proof."
+
+## Current Planner Evidence
+
+The first local dry-run classified `12,959` selected-store staging rows:
+
+- `11,632` searchable source rows;
+- `1,008` grouped global-code candidates;
+- `9,616` single-source searchable rows;
+- `594` ambiguous global-code groups;
+- `139` unsupported rows.
+
+All write/promotion flags remain false.

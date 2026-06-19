@@ -39,6 +39,7 @@ explicit server flags:
 - OCR name-only source coverage probe: [`ocr-name-only-source-coverage-probe-2026-06-19.md`](./ocr-name-only-source-coverage-probe-2026-06-19.md)
 - OCR code-miss source coverage probe: [`ocr-code-miss-source-coverage-probe-2026-06-19.md`](./ocr-code-miss-source-coverage-probe-2026-06-19.md)
 - Broader catalog search expansion policy: [`broader-catalog-search-expansion-policy-2026-06-19.md`](./broader-catalog-search-expansion-policy-2026-06-19.md)
+- Selected-store catalog search import plan: [`selected-store-catalog-search-import-plan-2026-06-19.md`](./selected-store-catalog-search-import-plan-2026-06-19.md)
 - Pivot PRD: [`../../.omx/plans/prd-full-catalog-runtime-matching-mvp-pivot-20260619T113305Z.md`](../../.omx/plans/prd-full-catalog-runtime-matching-mvp-pivot-20260619T113305Z.md)
 - Pivot test spec: [`../../.omx/plans/test-spec-full-catalog-runtime-matching-mvp-pivot-20260619T113305Z.md`](../../.omx/plans/test-spec-full-catalog-runtime-matching-mvp-pivot-20260619T113305Z.md)
 
@@ -98,9 +99,11 @@ cross-chain identity evidence. The code-bearing miss probe found 26 unique
 `no_seed_source_match` codes, with only 2 selected-store staging hits and 0
 imported source-truth hits; both selected-store hits are one-store-only and not
 strictly cheaper than the receipt row, so they remain report-only. The next
-slice should follow the broader catalog-search expansion policy: classify the
-full selected-store staging catalog, import searchable source truth without
-active aliases or fuzzy matching, and keep customer-facing cards limited to
-strictly cheaper official evidence. Keep exact source-code matching first and
-active exact aliases second. Runtime candidate matches should remain
-non-persistent and fail closed on ambiguity.
+slice should use the selected-store catalog search import plan: the dry-run now
+classifies `12,959` staging rows into `11,632` searchable source rows, `1,008`
+grouped global-code candidates, `9,616` single-source searchable rows, `594`
+ambiguous global-code groups, and `139` unsupported rows. The next slice can
+import searchable source truth without active aliases or fuzzy matching, then
+keep customer-facing cards limited to strictly cheaper official evidence. Keep
+exact source-code matching first and active exact aliases second. Runtime
+candidate matches should remain non-persistent and fail closed on ambiguity.
