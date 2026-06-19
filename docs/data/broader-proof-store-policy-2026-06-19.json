@@ -1,0 +1,99 @@
+{
+  "artifact": "broader_proof_store_policy",
+  "generatedAt": "2026-06-19T20:06:02Z",
+  "policy_status": "approved_evidence_store_set_documented",
+  "comparison_scope": {
+    "mode": "approved_evidence_store_set",
+    "selected_store_only": false,
+    "chain_count": 2,
+    "store_count": 4,
+    "includes_broader_proof_stores": true,
+    "release_status": "diagnostic_until_live_smoke"
+  },
+  "approved_evidence_stores": [
+    {
+      "store_ref": "store_shufersal_selected_179",
+      "chain_key": "shufersal",
+      "store_code": "179",
+      "scope_role": "selected_proof_store",
+      "customer_facing_eligible": true,
+      "evidence_ref": "docs/data/selected-store-catalog-expansion-2026-06-18.md"
+    },
+    {
+      "store_ref": "store_rami_levy_selected_055",
+      "chain_key": "rami_levy",
+      "store_code": "055",
+      "scope_role": "selected_proof_store",
+      "customer_facing_eligible": true,
+      "evidence_ref": "docs/data/selected-store-catalog-expansion-2026-06-18.md"
+    },
+    {
+      "store_ref": "store_rami_levy_broader_001",
+      "chain_key": "rami_levy",
+      "store_code": "001",
+      "scope_role": "broader_exact_code_proof_store",
+      "customer_facing_eligible": true,
+      "evidence_ref": "docs/data/broader-store-exact-code-cheaper-import-2026-06-19.md"
+    },
+    {
+      "store_ref": "store_rami_levy_broader_005",
+      "chain_key": "rami_levy",
+      "store_code": "005",
+      "scope_role": "broader_exact_code_proof_store",
+      "customer_facing_eligible": true,
+      "evidence_ref": "docs/data/broader-store-exact-code-cheaper-import-2026-06-19.md"
+    }
+  ],
+  "broader_store_customer_facing_rows": [
+    {
+      "chain_key": "rami_levy",
+      "store_code": "005",
+      "store_ref": "store_rami_levy_broader_005",
+      "source_file": "PriceFull7290058140886-005-202606171800.gz",
+      "source_row_ref": "PriceFull7290058140886-005-202606171800.gz#row=2407&ItemCode=8410376061772",
+      "source_item_code": "8410376061772",
+      "canonical_key": "cp_broader_store_exact_code_8410376061772",
+      "source_item_name": "גולון-ביסקויט ל.גלוט",
+      "receipt_unit_price": 20.9,
+      "official_unit_price": 17.9,
+      "customer_facing_eligible": true,
+      "eligibility_rule": "official_global_ean13_exact_code_and_strictly_cheaper_unit_price"
+    },
+    {
+      "chain_key": "rami_levy",
+      "store_code": "001",
+      "store_ref": "store_rami_levy_broader_001",
+      "source_file": "PriceFull7290058140886-001-202606171215.gz",
+      "source_row_ref": "PriceFull7290058140886-001-202606171215.gz#row=2176&ItemCode=8410376064353",
+      "source_item_code": "8410376064353",
+      "canonical_key": "cp_broader_store_exact_code_8410376064353",
+      "source_item_name": "ביסקוויט עם מילוי קר",
+      "receipt_unit_price": 20,
+      "official_unit_price": 18.9,
+      "customer_facing_eligible": true,
+      "eligibility_rule": "official_global_ean13_exact_code_and_strictly_cheaper_unit_price"
+    }
+  ],
+  "future_store_inclusion_requirements": [
+    "official_source_file_and_row_ref",
+    "deterministic_source_code_identity_or_approved_evaluator_guardrail",
+    "imported_source_product_and_store_price_row",
+    "strictly_cheaper_comparable_unit_price_for_customer_facing_card",
+    "runtime_smoke_evidence_when used in live flow",
+    "no_fuzzy_or_alias_activation_without_separate_evaluator_gate"
+  ],
+  "capability_flags": {
+    "sourceProductsWrittenByThisPolicy": false,
+    "storePricesWrittenByThisPolicy": false,
+    "aliasActivationAllowed": false,
+    "fuzzyMatchingAllowed": false,
+    "runtimeCandidateMatchingAllowed": false,
+    "arbitraryReceiptSupportClaimAllowed": false,
+    "liveBroadProofPromoted": false
+  },
+  "evidence": {
+    "import_summary": "docs/data/broader-store-exact-code-cheaper-import-2026-06-19.md",
+    "live_scope_smoke": "docs/data/live-broader-evidence-scope-browser-smoke-2026-06-19.md",
+    "status": "docs/STATUS.md"
+  }
+}
