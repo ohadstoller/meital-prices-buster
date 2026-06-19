@@ -20,6 +20,7 @@ It did not manually enter receipt codes as production truth, activate aliases, e
 - Evaluator report: [`db-source-of-truth-evaluator-after-broader-store-exact-code-import-2026-06-19.json`](./db-source-of-truth-evaluator-after-broader-store-exact-code-import-2026-06-19.json)
 - Local OCR/API smoke: [`local-broader-store-exact-code-import-ocr-api-smoke-2026-06-19.json`](./local-broader-store-exact-code-import-ocr-api-smoke-2026-06-19.json)
 - Local OCR/browser smoke: [`local-broader-store-exact-code-import-browser-smoke-2026-06-19.json`](./local-broader-store-exact-code-import-browser-smoke-2026-06-19.json)
+- Public Railway smoke: [`live-broader-store-exact-code-import-browser-smoke-2026-06-19.json`](./live-broader-store-exact-code-import-browser-smoke-2026-06-19.json)
 
 ## Imported Rows
 
@@ -57,6 +58,19 @@ With `NEXT_PUBLIC_ENABLE_MOCKS=false`, the local browser smoke passes:
 - browser path: upload -> chat -> reveal -> share, final path `/share`
 
 This is a controlled exact-code proof for the local Rami Levy receipt fixture. It does not prove arbitrary Hebrew receipt support.
+
+## Public E2E Result
+
+After pushing commit `caf25a44fd3220dbec5d91ebd9286af412e2202c` to `main`, the public Railway browser smoke also passes against `https://web-production-f564a.up.railway.app`:
+
+- health: `200`
+- Google Vision OCR upload: `200`
+- matched cheaper rows: `4`
+- unmatched or filtered rows: `4`
+- share PNG: `200`
+- browser path: upload -> chat -> reveal -> share, final path `/share`
+
+Authenticated Railway deployment metadata readback remains blocked, so this is public behavior proof rather than authenticated deployment-identity proof.
 
 ## Next Tasks
 

@@ -754,13 +754,10 @@ describe("MVP canonical seed fixture artifact", () => {
       "returns `4` matched cheaper findings / `4` unmatched or filtered rows",
     );
     expect(statusDoc).toContain(
-      "remains the latest deployed public proof at `1` cheaper finding / `7` unmatched or filtered rows",
+      "public Railway live proof in [`data/live-broader-store-exact-code-import-2026-06-19.md`]",
     );
     expect(statusDoc).toContain(
-      "public Railway live proof in [`data/main-deploy-live-proof-2026-06-19.md`]",
-    );
-    expect(statusDoc).toContain(
-      "the pushed `main` Railway browser smoke now returns the same corrected behavior",
+      "now reaches `/share` and returns the same `4` matched cheaper findings / `4` unmatched or filtered rows",
     );
     expect(statusDoc).toContain("Authenticated Railway metadata readback remains a separate infra cleanup task");
     expect(statusDoc).toContain("latest Railway DB evaluator reports `canonicalCacheMismatches=0`");
