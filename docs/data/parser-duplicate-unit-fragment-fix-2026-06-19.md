@@ -28,6 +28,7 @@ The parser keeps the real quantity row and removes only the duplicate unit-price
 
 - Local API response: [`local-parser-duplicate-unit-fragment-api-smoke-2026-06-19.json`](./local-parser-duplicate-unit-fragment-api-smoke-2026-06-19.json)
 - Local browser smoke: [`local-parser-duplicate-unit-fragment-browser-smoke-2026-06-19.json`](./local-parser-duplicate-unit-fragment-browser-smoke-2026-06-19.json)
+- Public Railway browser smoke: [`live-parser-duplicate-unit-fragment-browser-smoke-2026-06-19.json`](./live-parser-duplicate-unit-fragment-browser-smoke-2026-06-19.json)
 - Corrected gap report: [`current-receipt-runtime-gap-report-after-parser-duplicate-fix-2026-06-19.json`](./current-receipt-runtime-gap-report-after-parser-duplicate-fix-2026-06-19.json)
 - Corrected gap summary: [`current-receipt-runtime-gap-report-after-parser-duplicate-fix-2026-06-19.md`](./current-receipt-runtime-gap-report-after-parser-duplicate-fix-2026-06-19.md)
 
@@ -50,11 +51,22 @@ Matched cheaper rows:
 | `8410376061772` | `20.90` | `2` | `17.90` | `6.00` |
 | `8410376064353` | `20.00` | `6` | `18.90` | `6.60` |
 
-The earlier broader-store import evidence that reported `4` matched rows is now historical only for this receipt. The corrected parser state is `3` matched / `4` unmatched locally until the fix is pushed and re-smoked live.
+## Public Railway Result
+
+After pushing commit `418c354b74970732d666fc131b12619f8c1122dc` to `main`, the public Railway browser smoke against `https://web-production-f564a.up.railway.app` passes with the same corrected result:
+
+- health: `200`
+- Google Vision OCR upload: `200`
+- matched cheaper rows: `3`
+- unmatched or filtered rows: `4`
+- share PNG: `200`
+- browser path: upload -> chat -> reveal -> share, final path `/share`
+
+The earlier broader-store import evidence that reported `4` matched rows is now historical only for this receipt. The corrected parser state is `3` matched / `4` unmatched locally and live.
 
 ## Remaining Gates
 
 - Broad OCR/live-proof remains blocked.
 - Runtime fuzzy matching remains disabled.
 - No additional exact-code import candidates are created by this fix.
-- Live Railway evidence must be rerun after this parser fix is pushed to `main`.
+- Authenticated Railway deployment metadata readback remains blocked, so this is public behavior proof rather than authenticated deployment-identity proof.

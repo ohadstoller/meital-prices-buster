@@ -70,9 +70,8 @@ After pushing commit `caf25a44fd3220dbec5d91ebd9286af412e2202c` to `main`, the p
 - share PNG: `200`
 - browser path: upload -> chat -> reveal -> share, final path `/share`
 
-Authenticated Railway deployment metadata readback remains blocked, so this is public behavior proof rather than authenticated deployment-identity proof. This public `4` / `4` evidence is historical until the parser duplicate-fragment fix is pushed and re-smoked live.
+Authenticated Railway deployment metadata readback remains blocked, so this is public behavior proof rather than authenticated deployment-identity proof. This public `4` / `4` evidence is historical. The parser duplicate-fragment follow-up in [`parser-duplicate-unit-fragment-fix-2026-06-19.md`](./parser-duplicate-unit-fragment-fix-2026-06-19.md) is now pushed and re-smoked live at `3` matched cheaper rows / `4` unmatched or filtered rows.
 
 ## Next Tasks
 
-1. Push and live-smoke the parser duplicate-fragment fix.
-2. Continue runtime candidate scorer guardrail work for rows without source codes or with OCR-truncated names, still without broad fuzzy activation.
+1. Continue runtime candidate scorer guardrail work for rows without source codes or with OCR-truncated names, still without broad fuzzy activation.

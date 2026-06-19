@@ -754,10 +754,10 @@ describe("MVP canonical seed fixture artifact", () => {
       "returns `3` matched cheaper findings / `4` unmatched or filtered rows",
     );
     expect(statusDoc).toContain(
-      "latest public Railway proof is still the pre-parser-fix `4` / `4` evidence",
+      "latest local and public Railway mocks-off OCR/browser proof is now the parser duplicate-fragment fix evidence",
     );
     expect(statusDoc).toContain(
-      "until the parser fix is pushed and re-smoked live",
+      "Latest local and public OCR/browser proof now reports `3` cheaper findings and `4` unmatched or filtered rows",
     );
     expect(statusDoc).toContain("Authenticated Railway metadata readback remains a separate infra cleanup task");
     expect(statusDoc).toContain("latest Railway DB evaluator reports `canonicalCacheMismatches=0`");
