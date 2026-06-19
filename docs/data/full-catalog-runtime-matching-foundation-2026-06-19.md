@@ -37,6 +37,7 @@ explicit server flags:
 - OCR name-only corpus filter: [`ocr-name-only-corpus-filter-2026-06-19.md`](./ocr-name-only-corpus-filter-2026-06-19.md)
 - OCR name-only corpus coverage JSON: [`ocr-name-only-runtime-feed-corpus-coverage-after-filter-2026-06-19.json`](./ocr-name-only-runtime-feed-corpus-coverage-after-filter-2026-06-19.json)
 - OCR name-only source coverage probe: [`ocr-name-only-source-coverage-probe-2026-06-19.md`](./ocr-name-only-source-coverage-probe-2026-06-19.md)
+- OCR code-miss source coverage probe: [`ocr-code-miss-source-coverage-probe-2026-06-19.md`](./ocr-code-miss-source-coverage-probe-2026-06-19.md)
 - Pivot PRD: [`../../.omx/plans/prd-full-catalog-runtime-matching-mvp-pivot-20260619T113305Z.md`](../../.omx/plans/prd-full-catalog-runtime-matching-mvp-pivot-20260619T113305Z.md)
 - Pivot test spec: [`../../.omx/plans/test-spec-full-catalog-runtime-matching-mvp-pivot-20260619T113305Z.md`](../../.omx/plans/test-spec-full-catalog-runtime-matching-mvp-pivot-20260619T113305Z.md)
 
@@ -92,8 +93,12 @@ parsed rows after stricter name-only filtering: 39 code rows, 3 no-code rows,
 and 0 no-code runtime matches. The follow-up source-coverage probe keeps those
 three no-code schnitzel rows blocked: staging has plausible fresh/by-weight
 schnitzel rows, but no barcode-compatible imported source truth or deterministic
-cross-chain identity evidence. The next slice should continue code-bearing OCR
-coverage first or add labeled OCR fixtures that can prove a runtime-name match
-from photo upload. Keep exact source-code matching first and active exact
-aliases second. Runtime candidate matches should remain non-persistent and fail
-closed on ambiguity.
+cross-chain identity evidence. The code-bearing miss probe found 26 unique
+`no_seed_source_match` codes, with only 2 selected-store staging hits and 0
+imported source-truth hits; both selected-store hits are one-store-only and not
+strictly cheaper than the receipt row, so they remain report-only. The next
+slice should either pursue source-backed rows that create strictly cheaper
+evidence, or explicitly pivot from cheaper-proof import to a broader
+catalog-search expansion policy. Keep exact source-code matching first and
+active exact aliases second. Runtime candidate matches should remain
+non-persistent and fail closed on ambiguity.
