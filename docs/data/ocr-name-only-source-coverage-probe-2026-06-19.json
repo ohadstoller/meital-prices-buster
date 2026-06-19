@@ -1,0 +1,127 @@
+{
+  "artifact": "ocr_name_only_source_coverage_probe",
+  "artifact_version": "1.0",
+  "status": "blocked_no_safe_source_identity",
+  "generated_at": "2026-06-19",
+  "scope": {
+    "mode": "read_only_local_probe",
+    "database": "disposable_local_postgres",
+    "corpus_artifact": "docs/data/ocr-name-only-runtime-feed-corpus-coverage-after-filter-2026-06-19.json",
+    "staging_table": "staging_price_rows",
+    "truth_tables_checked": [
+      "source_products",
+      "store_prices"
+    ]
+  },
+  "input_rows": {
+    "rows_without_code": 3,
+    "matched_rows_without_code": 0,
+    "unmatched_rows_without_code": 3,
+    "sanitized_no_code_rows": [
+      {
+        "receipt_id": "ignored_local_receipt_001",
+        "row_id": "parsed_row_03",
+        "normalized_label": "שניצל דק טרי פרימיום קג",
+        "line_total": 3,
+        "unmatched_reason": "missing_code"
+      },
+      {
+        "receipt_id": "ignored_local_receipt_002",
+        "row_id": "parsed_row_02",
+        "normalized_label": "שניצל דק טרי פרימיום קג",
+        "line_total": 3,
+        "unmatched_reason": "missing_code"
+      },
+      {
+        "receipt_id": "ignored_local_receipt_003",
+        "row_id": "parsed_row_02",
+        "normalized_label": "שניצל דק טרי פרימיום קג",
+        "line_total": 4,
+        "unmatched_reason": "missing_code"
+      }
+    ]
+  },
+  "staging_probe": {
+    "schnitzel_rows": 72,
+    "schnitzel_rows_by_chain": {
+      "rami_levy": 56,
+      "shufersal": 16
+    },
+    "schnitzel_distinct_codes": 64,
+    "strongest_direct_candidate": {
+      "decision": "blocked_one_store_staging_only",
+      "chain_key": "rami_levy",
+      "store_code": "055",
+      "item_code": "7290002681137",
+      "item_name": "שניצל דק דק פרימיום",
+      "item_price": 59.9,
+      "unit_price": 59.9,
+      "quantity_value": 1,
+      "quantity_unit": "קילוגרמים",
+      "price_update_date": "2025-10-15",
+      "reason": "closest staged source row for the no-code OCR label, but it appears only in the Rami Levy selected store and is not imported into source truth"
+    },
+    "possible_shufersal_by_weight_rows": [
+      {
+        "decision": "not_equivalent_without_more_evidence",
+        "chain_key": "shufersal",
+        "store_code": "179",
+        "item_code": "7290000616889",
+        "item_name": "שניצל עוף טרי ארוז שלי",
+        "item_price": 49.9,
+        "unit_price": 49.9,
+        "quantity_value": 1,
+        "quantity_unit": "קילוגרם",
+        "price_update_date": "2024-12-29"
+      },
+      {
+        "decision": "not_equivalent_without_more_evidence",
+        "chain_key": "shufersal",
+        "store_code": "179",
+        "item_code": "7290005590252",
+        "item_name": "שניצל עוף טרי ארוז שלי ק",
+        "item_price": 49.9,
+        "unit_price": 49.9,
+        "quantity_value": 1,
+        "quantity_unit": "קילוגרם",
+        "price_update_date": "2024-09-17"
+      },
+      {
+        "decision": "not_equivalent_without_more_evidence",
+        "chain_key": "shufersal",
+        "store_code": "179",
+        "item_code": "7290002285816",
+        "item_name": "שניצל פרימ טרי אר עטרה",
+        "item_price": 59.9,
+        "unit_price": 59.9,
+        "quantity_value": 1,
+        "quantity_unit": "קילוגרם",
+        "price_update_date": "2025-05-06"
+      }
+    ]
+  },
+  "truth_probe": {
+    "direct_candidate_imported_source_rows": 0,
+    "direct_candidate_imported_price_rows": 0,
+    "imported_schnitzel_source_rows": {
+      "rami_levy": 9,
+      "shufersal": 8
+    },
+    "imported_schnitzel_scope": "packaged_or_frozen_global_code_rows_only_for_this_probe",
+    "reason_no_runtime_name_match_is_allowed": "the OCR row has no source code and the closest fresh/by-weight staged rows do not have barcode-compatible or otherwise deterministic source identity across imported truth"
+  },
+  "capability_flags": {
+    "may_write_canonical_products": false,
+    "may_write_source_products": false,
+    "may_write_store_prices": false,
+    "may_activate_aliases": false,
+    "may_enable_runtime_name_photo_proof": false,
+    "may_clear_broad_ocr_gate": false,
+    "may_claim_arbitrary_receipt_support": false
+  },
+  "next_recommended_tasks": [
+    "Keep the no-code schnitzel OCR rows blocked until source-backed identity evidence can distinguish the fresh/by-weight products safely.",
+    "Continue source coverage on code-bearing OCR misses first, because exact source codes are safer than no-code runtime name matches.",
+    "Add labeled receipt fixtures for no-code product rows before using name-only OCR rows as release evidence."
+  ]
+}

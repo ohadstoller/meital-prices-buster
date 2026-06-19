@@ -36,6 +36,7 @@ explicit server flags:
 - Opt-in OCR name-only feed scan detail: [`local-ocr-name-only-runtime-feed-scan-detail-2026-06-19.json`](./local-ocr-name-only-runtime-feed-scan-detail-2026-06-19.json)
 - OCR name-only corpus filter: [`ocr-name-only-corpus-filter-2026-06-19.md`](./ocr-name-only-corpus-filter-2026-06-19.md)
 - OCR name-only corpus coverage JSON: [`ocr-name-only-runtime-feed-corpus-coverage-after-filter-2026-06-19.json`](./ocr-name-only-runtime-feed-corpus-coverage-after-filter-2026-06-19.json)
+- OCR name-only source coverage probe: [`ocr-name-only-source-coverage-probe-2026-06-19.md`](./ocr-name-only-source-coverage-probe-2026-06-19.md)
 - Pivot PRD: [`../../.omx/plans/prd-full-catalog-runtime-matching-mvp-pivot-20260619T113305Z.md`](../../.omx/plans/prd-full-catalog-runtime-matching-mvp-pivot-20260619T113305Z.md)
 - Pivot test spec: [`../../.omx/plans/test-spec-full-catalog-runtime-matching-mvp-pivot-20260619T113305Z.md`](../../.omx/plans/test-spec-full-catalog-runtime-matching-mvp-pivot-20260619T113305Z.md)
 
@@ -88,8 +89,11 @@ now emits opt-in name-only/low-code rows only behind
 current photo fixture still returns 3 official global-barcode matches / 4
 unmatched rows. The broader ignored local receipt corpus now reports 42 accepted
 parsed rows after stricter name-only filtering: 39 code rows, 3 no-code rows,
-and 0 no-code runtime matches. The next slice should either source-cover those
-three remaining no-code product-looking rows or add labeled OCR fixtures that
-can prove a runtime-name match from photo upload. Keep exact source-code matching
-first and active exact aliases second. Runtime candidate matches should remain
-non-persistent and fail closed on ambiguity.
+and 0 no-code runtime matches. The follow-up source-coverage probe keeps those
+three no-code schnitzel rows blocked: staging has plausible fresh/by-weight
+schnitzel rows, but no barcode-compatible imported source truth or deterministic
+cross-chain identity evidence. The next slice should continue code-bearing OCR
+coverage first or add labeled OCR fixtures that can prove a runtime-name match
+from photo upload. Keep exact source-code matching first and active exact
+aliases second. Runtime candidate matches should remain non-persistent and fail
+closed on ambiguity.

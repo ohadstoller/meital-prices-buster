@@ -62,3 +62,13 @@ The next useful backend/OCR slice is one of:
 Runtime-name photo matching remains unproven until at least one OCR fixture
 emits a no-code/low-code row that the source-backed runtime scorer matches with
 0 false positives and smoke evidence.
+
+## Source Coverage Follow-Up
+
+The first read-only source-coverage probe is documented in
+[`ocr-name-only-source-coverage-probe-2026-06-19.md`](./ocr-name-only-source-coverage-probe-2026-06-19.md)
+and
+[`ocr-name-only-source-coverage-probe-2026-06-19.json`](./ocr-name-only-source-coverage-probe-2026-06-19.json).
+It keeps the three no-code schnitzel rows blocked: staging has plausible
+fresh/by-weight schnitzel rows, but no barcode-compatible imported source truth
+or deterministic cross-chain identity evidence.
