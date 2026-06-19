@@ -55,6 +55,7 @@
     "identity:full-catalog-runtime-readiness": "tsx scripts/product-identity/full-catalog-runtime-readiness-report.ts",
     "identity:runtime-candidate-evaluator": "tsx scripts/product-identity/runtime-candidate-evaluator-report.ts",
     "identity:current-receipt-runtime-gaps": "tsx scripts/product-identity/current-receipt-runtime-gap-report.ts",
+    "identity:receipt-corpus-source-coverage": "tsx scripts/product-identity/receipt-corpus-source-coverage-report.ts",
     "identity:source-backed-alias-candidates": "tsx scripts/product-identity/source-backed-alias-candidate-report.ts",
     "identity:receipt-overlap-gap-source-review": "tsx scripts/product-identity/receipt-overlap-gap-source-review-report.ts",
     "identity:alias-promotion-gate": "tsx scripts/product-identity/alias-promotion-gate-report.ts",

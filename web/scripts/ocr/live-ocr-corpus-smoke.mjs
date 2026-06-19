@@ -185,6 +185,9 @@ async function scanReceiptImage(baseUrl, imagePath, ordinal) {
         name: product?.name,
         pricePaid: product?.pricePaid,
         reason: null,
+        receiptLineTotal: product?.receiptLineTotal,
+        receiptQuantity: product?.receiptQuantity,
+        receiptUnitPrice: product?.receiptUnitPrice,
         rowIndex,
       }),
     ),
@@ -196,6 +199,9 @@ async function scanReceiptImage(baseUrl, imagePath, ordinal) {
         nameSource: product?.nameSource,
         pricePaid: product?.pricePaid,
         reason: product?.reason ?? "unknown",
+        receiptLineTotal: product?.receiptLineTotal,
+        receiptQuantity: product?.receiptQuantity,
+        receiptUnitPrice: product?.receiptUnitPrice,
         rowIndex: products.length + rowIndex,
       }),
     ),
@@ -240,9 +246,10 @@ function sanitizeParsedRow(row) {
       ? collapseWhitespace(row.name)
       : null;
   const lineTotal =
-    typeof row.pricePaid === "number" && Number.isFinite(row.pricePaid)
-      ? Math.round(row.pricePaid * 100) / 100
-      : null;
+    finiteNumber(row.receiptLineTotal) ?? finiteNumber(row.pricePaid);
+  const receiptLineTotal = finiteNumber(row.receiptLineTotal);
+  const receiptQuantity = finiteQuantity(row.receiptQuantity);
+  const receiptUnitPrice = finiteNumber(row.receiptUnitPrice);
   if (!code && !name && lineTotal === null) return null;
 
   return {
@@ -255,9 +262,22 @@ function sanitizeParsedRow(row) {
         ? row.nameSource
         : null,
     line_total: lineTotal,
+    receipt_line_total: receiptLineTotal,
+    receipt_quantity: receiptQuantity,
+    receipt_unit_price: receiptUnitPrice,
     matched_seed_source: row.matched,
     unmatched_reason: row.matched ? null : row.reason,
   };
+}
+
+function finiteNumber(value) {
+  return typeof value === "number" && Number.isFinite(value) ? Math.round(value * 100) / 100 : null;
+}
+
+function finiteQuantity(value) {
+  return typeof value === "number" && Number.isFinite(value)
+    ? Math.round(value * 1000) / 1000
+    : null;
 }
 
 async function readJsonResponse(response) {
@@ -422,6 +442,11 @@ function summarizeParsedRowShape(parsedRows) {
     total_rows: parsedRows.length,
     rows_with_code: parsedRows.filter((row) => typeof row.code === "string").length,
     rows_without_code: parsedRows.filter((row) => row.code === null).length,
+    rows_with_receipt_line_total: parsedRows.filter((row) => row.receipt_line_total !== null)
+      .length,
+    rows_with_receipt_quantity: parsedRows.filter((row) => row.receipt_quantity !== null).length,
+    rows_with_receipt_unit_price: parsedRows.filter((row) => row.receipt_unit_price !== null)
+      .length,
     matched_rows_without_code: parsedRows.filter(
       (row) => row.code === null && row.matched_seed_source === true,
     ).length,
@@ -437,6 +462,12 @@ function summarizeAggregateParsedRowShape(scans) {
       total_rows: summary.total_rows + scan.parsedRowShape.total_rows,
       rows_with_code: summary.rows_with_code + scan.parsedRowShape.rows_with_code,
       rows_without_code: summary.rows_without_code + scan.parsedRowShape.rows_without_code,
+      rows_with_receipt_line_total:
+        summary.rows_with_receipt_line_total + scan.parsedRowShape.rows_with_receipt_line_total,
+      rows_with_receipt_quantity:
+        summary.rows_with_receipt_quantity + scan.parsedRowShape.rows_with_receipt_quantity,
+      rows_with_receipt_unit_price:
+        summary.rows_with_receipt_unit_price + scan.parsedRowShape.rows_with_receipt_unit_price,
       matched_rows_without_code:
         summary.matched_rows_without_code + scan.parsedRowShape.matched_rows_without_code,
       unmatched_rows_without_code:
@@ -446,6 +477,9 @@ function summarizeAggregateParsedRowShape(scans) {
       total_rows: 0,
       rows_with_code: 0,
       rows_without_code: 0,
+      rows_with_receipt_line_total: 0,
+      rows_with_receipt_quantity: 0,
+      rows_with_receipt_unit_price: 0,
       matched_rows_without_code: 0,
       unmatched_rows_without_code: 0,
     },

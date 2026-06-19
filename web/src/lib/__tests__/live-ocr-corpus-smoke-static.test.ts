@@ -71,6 +71,9 @@ interface SmokeReport {
       total_rows: number;
       rows_with_code: number;
       rows_without_code: number;
+      rows_with_receipt_line_total: number;
+      rows_with_receipt_quantity: number;
+      rows_with_receipt_unit_price: number;
       matched_rows_without_code: number;
       unmatched_rows_without_code: number;
     };
@@ -95,6 +98,9 @@ interface SmokeReport {
       total_rows: number;
       rows_with_code: number;
       rows_without_code: number;
+      rows_with_receipt_line_total: number;
+      rows_with_receipt_quantity: number;
+      rows_with_receipt_unit_price: number;
       matched_rows_without_code: number;
       unmatched_rows_without_code: number;
     };
@@ -105,6 +111,9 @@ interface SmokeReport {
       name: string | null;
       name_source: string | null;
       line_total: number | null;
+      receipt_line_total: number | null;
+      receipt_quantity: number | null;
+      receipt_unit_price: number | null;
       matched_seed_source: boolean;
       unmatched_reason: string | null;
     }>;
@@ -307,6 +316,9 @@ describe("live OCR corpus smoke harness", () => {
             barcode: null,
             name: "עוגיות שוקולד ציפס",
             pricePaid: 37.2,
+            receiptLineTotal: 37.2,
+            receiptQuantity: 3,
+            receiptUnitPrice: 12.4,
           },
         ],
         unmatchedProducts: [
@@ -316,6 +328,9 @@ describe("live OCR corpus smoke harness", () => {
             name: "נייר טואלט",
             pricePaid: 29.9,
             reason: "no_runtime_candidate_match",
+            receiptLineTotal: 29.9,
+            receiptQuantity: null,
+            receiptUnitPrice: null,
           },
         ],
         intake: {
@@ -360,6 +375,9 @@ describe("live OCR corpus smoke harness", () => {
         total_rows: 2,
         rows_with_code: 0,
         rows_without_code: 2,
+        rows_with_receipt_line_total: 2,
+        rows_with_receipt_quantity: 1,
+        rows_with_receipt_unit_price: 1,
         matched_rows_without_code: 1,
         unmatched_rows_without_code: 1,
       });
@@ -367,6 +385,9 @@ describe("live OCR corpus smoke harness", () => {
         total_rows: 2,
         rows_with_code: 0,
         rows_without_code: 2,
+        rows_with_receipt_line_total: 2,
+        rows_with_receipt_quantity: 1,
+        rows_with_receipt_unit_price: 1,
         matched_rows_without_code: 1,
         unmatched_rows_without_code: 1,
       });
@@ -378,6 +399,9 @@ describe("live OCR corpus smoke harness", () => {
           name: "עוגיות שוקולד ציפס",
           name_source: null,
           line_total: 37.2,
+          receipt_line_total: 37.2,
+          receipt_quantity: 3,
+          receipt_unit_price: 12.4,
           matched_seed_source: true,
           unmatched_reason: null,
         },
@@ -388,6 +412,9 @@ describe("live OCR corpus smoke harness", () => {
           name: "נייר טואלט",
           name_source: null,
           line_total: 29.9,
+          receipt_line_total: 29.9,
+          receipt_quantity: null,
+          receipt_unit_price: null,
           matched_seed_source: false,
           unmatched_reason: "no_runtime_candidate_match",
         },
