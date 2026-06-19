@@ -147,12 +147,14 @@ export interface ScanResponse {
     mode:
       | "manual_request_lines"
       | "manual_seed_demo_without_ocr"
-      | "google_vision_ocr_code_price_lines";
+      | "google_vision_ocr_code_price_lines"
+      | "google_vision_ocr_code_name_price_lines";
     ocrAttempted: boolean;
     evidenceStatus:
       | "demo_only_not_ocr_or_live_proof"
       | "ocr_output_test_only_not_benchmark_accepted"
-      | "ocr_benchmark_accepted_exact_code_price_lines_only";
+      | "ocr_benchmark_accepted_exact_code_price_lines_only"
+      | "ocr_benchmark_accepted_exact_code_and_name_price_lines";
     /** OCR/parser diagnostic. Accepted exact-code OCR is still not broad live proof. */
     detectedReceiptTotal?: number | null;
     blockers: string[];

@@ -27,11 +27,18 @@ const LEADING_PROMOTION_CODE_PATTERN =
 export interface ParsedOcrReceiptLine {
   id: string;
   rawName: string;
-  itemCode: string;
+  itemCode: string | null;
   lineTotal: number;
 }
 
-export function parseHebrewReceiptTextToLines(text: string): ReceiptLineInput[] {
+export interface HebrewReceiptParserOptions {
+  includeNameOnlyPriceLines?: boolean;
+}
+
+export function parseHebrewReceiptTextToLines(
+  text: string,
+  options: HebrewReceiptParserOptions = {},
+): ReceiptLineInput[] {
   const parsedLines: ReceiptLineInput[] = [];
   const pendingStandaloneMultipliers: UnitPriceMultiplier[] = [];
   const rows = text
@@ -41,7 +48,13 @@ export function parseHebrewReceiptTextToLines(text: string): ReceiptLineInput[] 
 
   for (const [rowIndex, row] of rows.entries()) {
     if (parsedLines.length >= MAX_OCR_LINES) break;
-    const parsed = parseReceiptRow(row, parsedLines.length, rows, rowIndex);
+    const parsed = parseReceiptRow(
+      row,
+      parsedLines.length,
+      rows,
+      rowIndex,
+      options,
+    );
     if (!parsed) {
       const multiplier = parseStandaloneMultiplierRow(row);
       if (multiplier) {
@@ -99,11 +112,16 @@ function parseReceiptRow(
   index: number,
   rows: string[],
   rowIndex: number,
+  options: HebrewReceiptParserOptions,
 ): ReceiptLineInput | null {
   if (SUMMARY_OR_PAYMENT_HINTS.test(row) || NON_PRODUCT_SERVICE_LINE_HINTS.test(row)) return null;
 
   const itemCodes = [...row.matchAll(ITEM_CODE_PATTERN)].map((match) => match[0]);
-  if (itemCodes.length === 0) return null;
+  if (itemCodes.length === 0) {
+    return options.includeNameOnlyPriceLines === true
+      ? parseNameOnlyPriceRow(row, index)
+      : null;
+  }
 
   const priceCandidates = collectPriceCandidates(row);
   if (priceCandidates.length === 0) return null;
@@ -123,6 +141,32 @@ function parseReceiptRow(
     unitPrice: null,
   };
 
+  return multiplier ? attachMultiplierToLine(line, multiplier) : line;
+}
+
+function parseNameOnlyPriceRow(row: string, index: number): ReceiptLineInput | null {
+  const priceCandidates = collectPriceCandidates(row);
+  if (priceCandidates.length === 0) return null;
+
+  const lineTotalCandidate = priceCandidates.find(
+    (candidate) => !candidate.isUnitPriceMultiplier,
+  );
+  if (!lineTotalCandidate) return null;
+
+  const rawName = cleanStandaloneNameCandidate(row);
+  if (!rawName) return null;
+
+  const line: ReceiptLineInput = {
+    id: `ocr_line_${index + 1}`,
+    rawName,
+    rawNameSource: "inline",
+    itemCode: null,
+    lineTotal: lineTotalCandidate.value,
+    quantity: null,
+    unit: null,
+    unitPrice: null,
+  };
+  const multiplier = chooseMultiplier(priceCandidates);
   return multiplier ? attachMultiplierToLine(line, multiplier) : line;
 }
 

@@ -151,7 +151,10 @@ async function resolveReceiptIntake(parsedRequest: ParsedScanRequest) {
       bytes: parsedRequest.uploadedImage.bytes,
       mimeType: parsedRequest.uploadedImage.mimeType,
     });
-    const receiptLines = parseHebrewReceiptTextToLines(ocrResult.text);
+    const includeNameOnlyPriceLines = isOcrNameOnlyRuntimeFeedEnabled();
+    const receiptLines = parseHebrewReceiptTextToLines(ocrResult.text, {
+      includeNameOnlyPriceLines,
+    });
     const detectedReceiptTotal = parseHebrewReceiptTotal(ocrResult.text);
 
     if (receiptLines.length === 0) {
@@ -163,11 +166,17 @@ async function resolveReceiptIntake(parsedRequest: ParsedScanRequest) {
 
     return {
       blockers: [
-        "ocr_output_exact_code_price_lines_only",
+        includeNameOnlyPriceLines
+          ? "ocr_output_name_only_rows_runtime_candidate_gated"
+          : "ocr_output_exact_code_price_lines_only",
         "broad_ocr_live_proof_blocked_until_source_alias_expansion",
       ],
-      evidenceStatus: "ocr_benchmark_accepted_exact_code_price_lines_only" as const,
-      mode: "google_vision_ocr_code_price_lines" as const,
+      evidenceStatus: includeNameOnlyPriceLines
+        ? "ocr_benchmark_accepted_exact_code_and_name_price_lines" as const
+        : "ocr_benchmark_accepted_exact_code_price_lines_only" as const,
+      mode: includeNameOnlyPriceLines
+        ? "google_vision_ocr_code_name_price_lines" as const
+        : "google_vision_ocr_code_price_lines" as const,
       ocrAttempted: true,
       ocrProviderConfigured: true,
       ocrProviderExecutionAllowed: true,
@@ -202,4 +211,12 @@ function isRuntimeCandidateMatchingEnabled() {
 
 function isRuntimeCandidateGuardrailAccepted() {
   return process.env.RUNTIME_CANDIDATE_GUARDRAIL_ACCEPTED === "true";
+}
+
+function isOcrNameOnlyRuntimeFeedEnabled() {
+  return (
+    process.env.OCR_NAME_ONLY_RUNTIME_FEED_ENABLED === "true" &&
+    isRuntimeCandidateMatchingEnabled() &&
+    isRuntimeCandidateGuardrailAccepted()
+  );
 }

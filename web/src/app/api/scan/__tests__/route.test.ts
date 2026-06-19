@@ -55,6 +55,7 @@ describe("POST /api/scan OCR intake", () => {
   beforeEach(() => {
     delete process.env.RUNTIME_CANDIDATE_MATCHING_ENABLED;
     delete process.env.RUNTIME_CANDIDATE_GUARDRAIL_ACCEPTED;
+    delete process.env.OCR_NAME_ONLY_RUNTIME_FEED_ENABLED;
     vi.mocked(loadActiveAliasCatalog).mockResolvedValue([]);
     vi.mocked(loadManualSeedDemoCatalog).mockResolvedValue(catalogRows);
     vi.mocked(saveScanSession).mockResolvedValue("scan_session_1");
@@ -309,6 +310,81 @@ describe("POST /api/scan OCR intake", () => {
       ocrProviderConfigured: true,
       ocrProviderExecutionAllowed: true,
       storePricesAvailable: true,
+      livePriceComparisonReady: true,
+    });
+  });
+
+  it("feeds OCR name-only lines to runtime candidates only behind explicit gates", async () => {
+    process.env.RUNTIME_CANDIDATE_MATCHING_ENABLED = "true";
+    process.env.RUNTIME_CANDIDATE_GUARDRAIL_ACCEPTED = "true";
+    process.env.OCR_NAME_ONLY_RUNTIME_FEED_ENABLED = "true";
+    vi.mocked(isGoogleVisionConfigured).mockReturnValue(true);
+    vi.mocked(isGoogleVisionOcrExecutionAllowed).mockReturnValue(true);
+    vi.mocked(loadManualSeedDemoCatalog).mockResolvedValue([
+      {
+        ...catalogRows[0],
+        sourceProductId: "sp_cookies_rami_levy",
+        sourceItemCode: "8410376037883",
+        sourceItemName: "עוגיות שוקולד ציפס ל",
+        normalizedSourceName: "עוגיות שוקולד ציפס ל",
+        barcodeKind: "global_ean13",
+        canonicalProductId: "cp_cookies",
+        canonicalName: "עוגיות שוקולד ציפס ל",
+        normalizedCanonicalName: "עוגיות שוקולד ציפס ל",
+        chainCode: "7290058140886",
+        chainName: "rami_levy",
+        chainHebrewName: "רמי לוי",
+        storeName: "רמי לוי רמת החייל",
+        price: 11.9,
+        priceUpdateDate: "2026-06-13",
+      },
+    ]);
+    vi.mocked(extractTextWithGoogleVision).mockResolvedValue({
+      provider: "google_vision",
+      text: [
+        "37.20 עוגיות שוקולד ציפס ל",
+        "12.40 X 3",
+        "לתשלום: 37.20",
+      ].join("\n"),
+    });
+
+    const response = await POST(buildImageRequest());
+    const body = (await response.json()) as ScanResponse;
+
+    expect(response.status).toBe(200);
+    expect(body.products).toHaveLength(1);
+    expect(body.products[0]).toMatchObject({
+      barcode: null,
+      matchType: "fuzzy",
+      matchEvidence: {
+        kind: "runtime_candidate",
+        sourceBacked: true,
+        runtimeOnly: true,
+        evaluatorGuarded: true,
+      },
+      pricePaid: 37.2,
+      priceFair: 35.7,
+      diff: 1.5,
+      receiptQuantity: 3,
+      receiptUnitPrice: 12.4,
+      fairUnitPrice: 11.9,
+    });
+    expect(body.intake).toMatchObject({
+      mode: "google_vision_ocr_code_name_price_lines",
+      ocrAttempted: true,
+      evidenceStatus: "ocr_benchmark_accepted_exact_code_and_name_price_lines",
+      detectedReceiptTotal: 37.2,
+    });
+    expect(body.intake?.blockers).toEqual(
+      expect.arrayContaining([
+        "ocr_output_name_only_rows_runtime_candidate_gated",
+        "broad_ocr_live_proof_blocked_until_source_alias_expansion",
+        "live_price_comparison_first_subset_only_no_live_proof",
+      ]),
+    );
+    expect(body.capabilityFlags).toMatchObject({
+      fuzzyMatchingEnabled: true,
+      runtimeCandidateMatchingEnabled: true,
       livePriceComparisonReady: true,
     });
   });

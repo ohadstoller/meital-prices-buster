@@ -41,6 +41,54 @@ describe("parseHebrewReceiptTextToLines", () => {
     expect(lines).toEqual([]);
   });
 
+  it("extracts name-only price rows only when explicitly enabled", () => {
+    const text = `
+      חלב תנובה 3% 1 ליטר 7290004131074 7.35
+      גבינה לבנה 250 גרם 5.80
+    `;
+
+    expect(parseHebrewReceiptTextToLines(text)).toEqual([
+      expect.objectContaining({
+        itemCode: "7290004131074",
+        lineTotal: 7.35,
+        rawName: "חלב תנובה 3% 1 ליטר",
+      }),
+    ]);
+
+    expect(
+      parseHebrewReceiptTextToLines(text, {
+        includeNameOnlyPriceLines: true,
+      }),
+    ).toEqual([
+      expect.objectContaining({
+        itemCode: "7290004131074",
+        lineTotal: 7.35,
+        rawName: "חלב תנובה 3% 1 ליטר",
+      }),
+      expect.objectContaining({
+        itemCode: null,
+        lineTotal: 5.8,
+        rawName: "גבינה לבנה 250 גרם",
+        rawNameSource: "inline",
+      }),
+    ]);
+  });
+
+  it("keeps non-product name-only rows out of the opt-in OCR feed", () => {
+    const lines = parseHebrewReceiptTextToLines(
+      `
+        מחיר סכום כמות
+        כרטיס אשראי 18.36
+        מע"מ 3.25
+        מועדון לקוחות 12.00
+        דמי משלוח - אחר א 29.90
+      `,
+      { includeNameOnlyPriceLines: true },
+    );
+
+    expect(lines).toEqual([]);
+  });
+
   it("uses adjacent Hebrew product text when OCR splits the name away from the code row", () => {
     const lines = parseHebrewReceiptTextToLines(`
       כבש רמי לוי

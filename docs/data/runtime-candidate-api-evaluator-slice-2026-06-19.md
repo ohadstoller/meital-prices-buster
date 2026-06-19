@@ -56,6 +56,8 @@ Expanded source-name guardrail evidence:
 - [`local-runtime-candidate-chain-private-fallback-browser-smoke-2026-06-19.json`](./local-runtime-candidate-chain-private-fallback-browser-smoke-2026-06-19.json)
 - [`local-runtime-candidate-chain-private-fallback-scan-detail-2026-06-19.json`](./local-runtime-candidate-chain-private-fallback-scan-detail-2026-06-19.json)
 - [`local-runtime-name-candidate-manual-api-smoke-2026-06-19.json`](./local-runtime-name-candidate-manual-api-smoke-2026-06-19.json)
+- [`local-ocr-name-only-runtime-feed-browser-smoke-2026-06-19.json`](./local-ocr-name-only-runtime-feed-browser-smoke-2026-06-19.json)
+- [`local-ocr-name-only-runtime-feed-scan-detail-2026-06-19.json`](./local-ocr-name-only-runtime-feed-scan-detail-2026-06-19.json)
 
 The baseline smoke proved the stale-price guard: a local server could reach
 Postgres and Google Vision OCR, but runtime candidate matching was disabled and
@@ -108,10 +110,23 @@ A separate controlled manual request proves the runtime-name path itself:
 - `matchEvidence.runtimeOnly=true`
 - `matchEvidence.evaluatorGuarded=true`
 
-This is API/runtime proof, not OCR proof. The current OCR image intake still
-parses conservative exact code+price lines only, so photo uploads will not gain
-runtime-name matches until a separate conservative name-only/low-code OCR parser
-slice is implemented and benchmarked.
+This is API/runtime proof, not OCR proof. The OCR parser now has an opt-in
+name-only/low-code feed behind `OCR_NAME_ONLY_RUNTIME_FEED_ENABLED=true` plus
+the two runtime candidate flags. Parser and route tests verify default exact-code
+behavior remains unchanged and non-product/payment/header rows stay excluded.
+
+With the new OCR feed gate enabled locally, the current Rami Levy photo fixture
+reports:
+
+- mode: `google_vision_ocr_code_name_price_lines`
+- evidence status: `ocr_benchmark_accepted_exact_code_and_name_price_lines`
+- matched products: `3`
+- unmatched rows: `4`
+- all matched rows remain official global-barcode matches
+
+So the gate is wired, but this photo still does not exercise a runtime-only
+name-candidate match. The next coverage work is finding receipt/OCR fixtures or
+parser cases that emit no-code/low-code product rows with enough price evidence.
 
 ## Verification
 
@@ -129,8 +144,9 @@ Before claiming runtime-candidate live or broad OCR/browser support:
 
 1. intentionally decide whether to enable runtime candidate flags outside the
    controlled local environment;
-2. implement conservative OCR name-only/low-code line extraction if runtime-name
-   matching should improve photo-upload results;
+2. expand the OCR fixture corpus or parser cases until at least one photo upload
+   emits a safe no-code/low-code product row that runtime-name matching can
+   evaluate;
 3. rerun deployed Railway OCR/API/browser smoke after the intended deploy/auth
    path is available;
 4. keep exact code and active aliases ahead of runtime candidates;
