@@ -57,7 +57,7 @@ With `NEXT_PUBLIC_ENABLE_MOCKS=false`, the local browser smoke passes:
 - share PNG: `200`
 - browser path: upload -> chat -> reveal -> share, final path `/share`
 
-This is a controlled exact-code proof for the local Rami Levy receipt fixture. It does not prove arbitrary Hebrew receipt support.
+This is a controlled exact-code proof for the local Rami Levy receipt fixture. It does not prove arbitrary Hebrew receipt support. The later parser duplicate-fragment fix in [`parser-duplicate-unit-fragment-fix-2026-06-19.md`](./parser-duplicate-unit-fragment-fix-2026-06-19.md) supersedes this local count for the same receipt: the corrected local state is `3` matched cheaper rows and `4` unmatched or filtered rows.
 
 ## Public E2E Result
 
@@ -70,10 +70,9 @@ After pushing commit `caf25a44fd3220dbec5d91ebd9286af412e2202c` to `main`, the p
 - share PNG: `200`
 - browser path: upload -> chat -> reveal -> share, final path `/share`
 
-Authenticated Railway deployment metadata readback remains blocked, so this is public behavior proof rather than authenticated deployment-identity proof.
+Authenticated Railway deployment metadata readback remains blocked, so this is public behavior proof rather than authenticated deployment-identity proof. This public `4` / `4` evidence is historical until the parser duplicate-fragment fix is pushed and re-smoked live.
 
 ## Next Tasks
 
-1. Generate the next current-receipt gap report after the 4-match proof.
-2. Improve parser handling for the second `8410376064353` line that has line-total evidence but no reliable unit multiplier.
-3. Continue runtime candidate scorer guardrail work for rows without source codes or with OCR-truncated names, still without broad fuzzy activation.
+1. Push and live-smoke the parser duplicate-fragment fix.
+2. Continue runtime candidate scorer guardrail work for rows without source codes or with OCR-truncated names, still without broad fuzzy activation.

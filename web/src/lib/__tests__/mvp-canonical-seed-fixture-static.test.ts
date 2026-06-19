@@ -751,13 +751,13 @@ describe("MVP canonical seed fixture artifact", () => {
       "the later Cocoa Pebbles and Pesek Zman activations add 4 approved source-backed active receipt-name alias rows across 2 alias groups",
     );
     expect(statusDoc).toContain(
-      "returns `4` matched cheaper findings / `4` unmatched or filtered rows",
+      "returns `3` matched cheaper findings / `4` unmatched or filtered rows",
     );
     expect(statusDoc).toContain(
-      "public Railway live proof in [`data/live-broader-store-exact-code-import-2026-06-19.md`]",
+      "latest public Railway proof is still the pre-parser-fix `4` / `4` evidence",
     );
     expect(statusDoc).toContain(
-      "now reaches `/share` and returns the same `4` matched cheaper findings / `4` unmatched or filtered rows",
+      "until the parser fix is pushed and re-smoked live",
     );
     expect(statusDoc).toContain("Authenticated Railway metadata readback remains a separate infra cleanup task");
     expect(statusDoc).toContain("latest Railway DB evaluator reports `canonicalCacheMismatches=0`");

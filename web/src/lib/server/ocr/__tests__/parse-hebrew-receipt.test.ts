@@ -163,6 +163,51 @@ describe("parseHebrewReceiptTextToLines", () => {
     ]);
   });
 
+  it("drops duplicate code rows that only repeat an attached unit-price fragment", () => {
+    const lines = parseHebrewReceiptTextToLines(`
+      120.00 ביסקוויט עם מילוי 8410376064353
+      20.00 X 6
+      20.00 ביסקוויט עם מילוי 8410376064353
+    `);
+
+    expect(lines).toEqual([
+      expect.objectContaining({
+        itemCode: "8410376064353",
+        lineTotal: 120,
+        quantity: 6,
+        unitPrice: 20,
+        rawName: "ביסקוויט עם מילוי",
+      }),
+    ]);
+  });
+
+  it("drops duplicate unit-price fragments even when another item appears between the total row and duplicate", () => {
+    const lines = parseHebrewReceiptTextToLines(`
+      120.00 ביסקוויט עם מילוי 8410376064353
+      20.00 X 6
+      10.70 פסק זמן מילוי וופ 7290119373048
+      5.35 X 2
+      20.00 ביסקוויט עם מילוי 8410376064353
+    `);
+
+    expect(lines).toEqual([
+      expect.objectContaining({
+        itemCode: "8410376064353",
+        lineTotal: 120,
+        quantity: 6,
+        unitPrice: 20,
+        rawName: "ביסקוויט עם מילוי",
+      }),
+      expect.objectContaining({
+        itemCode: "7290119373048",
+        lineTotal: 10.7,
+        quantity: 2,
+        unitPrice: 5.35,
+        rawName: "פסק זמן מילוי וופ",
+      }),
+    ]);
+  });
+
   it("blocks unit-price comparison when a following multiplier row does not reconcile", () => {
     const lines = parseHebrewReceiptTextToLines(`
       37.20 עוגיות שוקולד ציפ 8410376037883

@@ -16,6 +16,7 @@ const STANDALONE_UNIT_PRICE_MULTIPLIER_PATTERN =
   /^\s*(\d{1,4}[.,]\d{2})\s*(?:x|X|×)\s*(\d+(?:[.,]\d+)?)\s*$/u;
 const MONEY_TOLERANCE = 0.02;
 const STANDALONE_MULTIPLIER_LOOKBACK_ROWS = 4;
+const DUPLICATE_UNIT_PRICE_FRAGMENT_LOOKBACK_ROWS = 4;
 const ADJACENT_NAME_LOOKAROUND_ROWS = 2;
 const FALLBACK_OCR_LINE_NAME = /^OCR line \d+$/u;
 const PROMOTION_PREFIX_PATTERN =
@@ -56,7 +57,7 @@ export function parseHebrewReceiptTextToLines(text: string): ReceiptLineInput[] 
     parsedLines.push(attachPendingMultiplierIfPresent(parsed, pendingStandaloneMultipliers));
   }
 
-  return parsedLines;
+  return dropDuplicateUnitPriceFragments(parsedLines);
 }
 
 export function parseHebrewReceiptTotal(text: string): number | null {
@@ -368,6 +369,55 @@ function attachPendingMultiplierIfPresent(
 
   const [multiplier] = pendingStandaloneMultipliers.splice(multiplierIndex, 1);
   return attachMultiplierToLine(line, multiplier);
+}
+
+function dropDuplicateUnitPriceFragments(lines: ReceiptLineInput[]) {
+  const keptLines: ReceiptLineInput[] = [];
+
+  for (const line of lines) {
+    if (hasRecentDuplicateUnitPriceFragmentSource(line, keptLines)) {
+      continue;
+    }
+
+    keptLines.push(line);
+  }
+
+  return keptLines;
+}
+
+function hasRecentDuplicateUnitPriceFragmentSource(
+  line: ReceiptLineInput,
+  previousLines: ReceiptLineInput[],
+) {
+  const startIndex = Math.max(
+    0,
+    previousLines.length - DUPLICATE_UNIT_PRICE_FRAGMENT_LOOKBACK_ROWS,
+  );
+
+  for (let index = previousLines.length - 1; index >= startIndex; index -= 1) {
+    if (isDuplicateUnitPriceFragment(line, previousLines[index])) return true;
+  }
+
+  return false;
+}
+
+function isDuplicateUnitPriceFragment(
+  line: ReceiptLineInput,
+  previousLine: ReceiptLineInput,
+) {
+  if (!line.itemCode || line.itemCode !== previousLine.itemCode) return false;
+  if (line.quantity !== null || line.unitPrice !== null || line.priceComparisonBasis) {
+    return false;
+  }
+  if (
+    typeof previousLine.quantity !== "number" ||
+    typeof previousLine.unitPrice !== "number" ||
+    previousLine.quantity <= 1
+  ) {
+    return false;
+  }
+
+  return Math.abs(roundMoney(line.lineTotal) - roundMoney(previousLine.unitPrice)) <= MONEY_TOLERANCE;
 }
 
 function doesMultiplierReconcile(
