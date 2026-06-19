@@ -1,0 +1,70 @@
+import { describe, expect, it } from "vitest";
+
+import {
+  compareProductNameSignals,
+  extractProductNameSignals,
+  normalizeProductQuantityUnit,
+} from "..";
+
+describe("product name signals", () => {
+  it("shares Hebrew normalization, tokens, percent, and package extraction", () => {
+    const signals = extractProductNameSignals('תנובה חלב 3 אחוז 1ליטר');
+
+    expect(signals.normalizedName).toBe("תנובה חלב 3% 1 ליטר");
+    expect(signals.tokens).toEqual(["תנובה", "חלב", "3%", "1", "ליטר"]);
+    expect(signals.percents).toEqual([3]);
+    expect(signals.package.quantity).toMatchObject({
+      baseUnit: "מל",
+      baseValue: 1000,
+      unit: "ליטר",
+      value: 1,
+    });
+  });
+
+  it("normalizes compressed gram and pack-count signals", () => {
+    const signals = extractProductNameSignals("עוגיות שוקולד ציפס 250גרם 6 יחידות");
+
+    expect(signals.normalizedName).toBe("עוגיות שוקולד ציפס 250 גרם 6 יחידות");
+    expect(signals.package.quantity).toMatchObject({
+      baseUnit: "גרם",
+      baseValue: 250,
+      unit: "גרם",
+      value: 250,
+    });
+    expect(signals.package.packCount).toBe(6);
+  });
+
+  it("compares compatible kg/gram and liter/ml package evidence", () => {
+    const left = extractProductNameSignals("שעועית לבנה 1 קג");
+    const right = extractProductNameSignals("שעועית לבנה 1000 גרם");
+    const milkLeft = extractProductNameSignals("חלב תנובה 1 ליטר");
+    const milkRight = extractProductNameSignals("חלב תנובה 1000 מל");
+
+    expect(compareProductNameSignals(left, right).blockers).not.toContain(
+      "quantity_value_conflict",
+    );
+    expect(compareProductNameSignals(milkLeft, milkRight).blockers).not.toContain(
+      "quantity_value_conflict",
+    );
+  });
+
+  it("reports package and percent blockers for unsafe name matches", () => {
+    const packageComparison = compareProductNameSignals(
+      extractProductNameSignals("שוקולד ציפס 250 גרם"),
+      extractProductNameSignals("שוקולד ציפס 500 גרם"),
+    );
+    const percentComparison = compareProductNameSignals(
+      extractProductNameSignals("חלב תנובה 1% 1 ליטר"),
+      extractProductNameSignals("חלב תנובה 3% 1 ליטר"),
+    );
+
+    expect(packageComparison.blockers).toContain("quantity_value_conflict");
+    expect(percentComparison.blockers).toContain("percent_conflict");
+  });
+
+  it("keeps unit aliases stable for scorer consumers", () => {
+    expect(normalizeProductQuantityUnit("גרמים")).toBe("גרם");
+    expect(normalizeProductQuantityUnit("מיליליטר")).toBe("מל");
+    expect(normalizeProductQuantityUnit("ל")).toBe("ליטר");
+  });
+});

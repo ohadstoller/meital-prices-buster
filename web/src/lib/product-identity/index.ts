@@ -18,6 +18,17 @@ export {
   scoreOfflineProductCandidatePairs,
 } from "./offline-match-scorer";
 export {
+  compareProductNameSignals,
+  extractProductNameSignals,
+  normalizeProductQuantityUnit,
+} from "./product-name-signals";
+export {
+  evaluateRuntimeCandidateGuardrails,
+  scoreRuntimeCatalogCandidate,
+  selectRuntimeCatalogCandidate,
+} from "./runtime-candidate-scorer";
+export { buildFullCatalogRuntimeReadinessReport } from "./full-catalog-runtime-readiness-report";
+export {
   buildStaticSourceOfTruthIndex,
   evaluateStaticSourceOfTruthReadiness,
   inspectInactiveBarcodeAliasCandidate,
@@ -121,6 +132,36 @@ export type {
   OfflineProductCandidatePair,
   OfflineProductCandidatePairScore,
 } from "./offline-match-scorer";
+export type {
+  FullCatalogRuntimeReadinessInputs,
+  FullCatalogRuntimeReadinessReport,
+  OfficialCatalogStagingReport,
+  OfflineFuzzyImportedCatalogReport,
+  SelectedStoreCatalogVerifyReport,
+} from "./full-catalog-runtime-readiness-report";
+export type {
+  ProductNameSignalBlocker,
+  ProductNameSignalComparison,
+  ProductNameSignals,
+  ProductPackageSignals,
+  ProductQuantityBaseUnit,
+  ProductQuantitySignal,
+} from "./product-name-signals";
+export type {
+  RuntimeCandidateBlocker,
+  RuntimeCandidateCatalogRow,
+  RuntimeCandidateComponentScore,
+  RuntimeCandidateGuardrailCase,
+  RuntimeCandidateGuardrailCaseResult,
+  RuntimeCandidateGuardrailExpectation,
+  RuntimeCandidateGuardrailReport,
+  RuntimeCandidateReceiptLine,
+  RuntimeCandidateScoreStatus,
+  RuntimeCandidateScoringOptions,
+  RuntimeCandidateSelection,
+  RuntimeCandidateSelectionStatus,
+  RuntimeCatalogCandidateScore,
+} from "./runtime-candidate-scorer";
 export type {
   SeedImportDryRunBlockedColumn,
   SeedImportDryRunBlockedTarget,
