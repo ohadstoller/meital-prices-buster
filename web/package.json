@@ -19,6 +19,7 @@
     "db:stage:official-catalog": "node scripts/db/stage-official-catalog.mjs",
     "db:report:selected-store-staging-drift": "node scripts/db/report-selected-store-staging-drift.mjs",
     "db:report:selected-store-review-queues": "node scripts/db/report-selected-store-review-queues.mjs",
+    "db:report:selected-store-source-review-packet": "node scripts/db/report-selected-store-source-review-packet.mjs",
     "db:expand:selected-store-catalog": "node scripts/db/import-selected-store-catalog-expansion.mjs",
     "db:status": "node scripts/db/migrate.mjs status",
     "db:verify": "node scripts/db/verify-schema.mjs",

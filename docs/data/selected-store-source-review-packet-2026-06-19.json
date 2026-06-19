@@ -1,0 +1,737 @@
+{
+  "artifactKind": "selected_store_source_review_packet",
+  "artifactVersion": "1.0",
+  "status": "blocked_source_review_pending_no_imports",
+  "generatedAt": "2026-06-19T01:53:21.840Z",
+  "inputRefs": {
+    "reviewQueuesRef": "docs/data/selected-store-review-queues-2026-06-19.json",
+    "snapshotId": "23",
+    "snapshotDate": "2026-06-19"
+  },
+  "summary": {
+    "totalCandidates": 14,
+    "pendingIdentityReviewCandidates": 14,
+    "pendingSourceReviewCandidates": 0,
+    "approvedForControlledImport": 0,
+    "rejectedCandidates": 0,
+    "importEligibleNow": 0
+  },
+  "packets": [
+    {
+      "item_code": "7290000197463",
+      "code_shape": "global_ean13_shape",
+      "decision_status": "pending_identity_review",
+      "import_readiness": "blocked_identity_risks_unresolved",
+      "identity_risks": [
+        "normalized_name_disagreement",
+        "quantity_unit_disagreement"
+      ],
+      "source_rows": [
+        {
+          "chain_key": "shufersal",
+          "item_name": "האגיס פרידום דריי 4+",
+          "item_price": 48.9,
+          "price_update_date": "2024-12-22",
+          "quantity_unit": "יחידות",
+          "quantity_value": 1,
+          "source_row_ref": "PriceFull7290027600007-007-179-20260619-030000.gz#ItemCode=7290000197463",
+          "store_code": "179"
+        },
+        {
+          "chain_key": "rami_levy",
+          "item_name": "חיתולים פרידום דריי",
+          "item_price": 41.5,
+          "price_update_date": "2025-06-30",
+          "quantity_unit": "יחידה",
+          "quantity_value": null,
+          "source_row_ref": "PriceFull7290058140886-055-202606190010.gz#ItemCode=7290000197463",
+          "store_code": "055"
+        }
+      ],
+      "reviewer_options": [
+        "approve_same_product_metadata_normalization_needed",
+        "reject_different_product_or_package",
+        "keep_pending_need_external_evidence"
+      ],
+      "selected_review_option": null,
+      "required_before_import": [
+        "source_review_option_selected",
+        "canonical_identity_mapping_defined",
+        "store_price_rows_materialized",
+        "db_evaluator_zero_false_positives"
+      ],
+      "permissions": {
+        "mayApproveImport": false,
+        "mayWriteDb": false,
+        "mayActivateAlias": false,
+        "mayPromoteLiveProof": false
+      }
+    },
+    {
+      "item_code": "7290000197548",
+      "code_shape": "global_ean13_shape",
+      "decision_status": "pending_identity_review",
+      "import_readiness": "blocked_identity_risks_unresolved",
+      "identity_risks": [
+        "normalized_name_disagreement",
+        "quantity_unit_disagreement"
+      ],
+      "source_rows": [
+        {
+          "chain_key": "shufersal",
+          "item_name": "האגיס פרידום דריי מידה 5",
+          "item_price": 48.9,
+          "price_update_date": "2024-12-22",
+          "quantity_unit": "יחידות",
+          "quantity_value": 1,
+          "source_row_ref": "PriceFull7290027600007-007-179-20260619-030000.gz#ItemCode=7290000197548",
+          "store_code": "179"
+        },
+        {
+          "chain_key": "rami_levy",
+          "item_name": "חיתולים פרידום דריי",
+          "item_price": 41.5,
+          "price_update_date": "2025-06-30",
+          "quantity_unit": "יחידה",
+          "quantity_value": null,
+          "source_row_ref": "PriceFull7290058140886-055-202606190010.gz#ItemCode=7290000197548",
+          "store_code": "055"
+        }
+      ],
+      "reviewer_options": [
+        "approve_same_product_metadata_normalization_needed",
+        "reject_different_product_or_package",
+        "keep_pending_need_external_evidence"
+      ],
+      "selected_review_option": null,
+      "required_before_import": [
+        "source_review_option_selected",
+        "canonical_identity_mapping_defined",
+        "store_price_rows_materialized",
+        "db_evaluator_zero_false_positives"
+      ],
+      "permissions": {
+        "mayApproveImport": false,
+        "mayWriteDb": false,
+        "mayActivateAlias": false,
+        "mayPromoteLiveProof": false
+      }
+    },
+    {
+      "item_code": "7290000197678",
+      "code_shape": "global_ean13_shape",
+      "decision_status": "pending_identity_review",
+      "import_readiness": "blocked_identity_risks_unresolved",
+      "identity_risks": [
+        "normalized_name_disagreement",
+        "quantity_unit_disagreement"
+      ],
+      "source_rows": [
+        {
+          "chain_key": "shufersal",
+          "item_name": "האגיס פרידום דריי מידה 6",
+          "item_price": 48.9,
+          "price_update_date": "2024-12-22",
+          "quantity_unit": "יחידות",
+          "quantity_value": 1,
+          "source_row_ref": "PriceFull7290027600007-007-179-20260619-030000.gz#ItemCode=7290000197678",
+          "store_code": "179"
+        },
+        {
+          "chain_key": "rami_levy",
+          "item_name": "חיתולים פרידום דריי",
+          "item_price": 41.5,
+          "price_update_date": "2025-06-30",
+          "quantity_unit": "יחידה",
+          "quantity_value": null,
+          "source_row_ref": "PriceFull7290058140886-055-202606190010.gz#ItemCode=7290000197678",
+          "store_code": "055"
+        }
+      ],
+      "reviewer_options": [
+        "approve_same_product_metadata_normalization_needed",
+        "reject_different_product_or_package",
+        "keep_pending_need_external_evidence"
+      ],
+      "selected_review_option": null,
+      "required_before_import": [
+        "source_review_option_selected",
+        "canonical_identity_mapping_defined",
+        "store_price_rows_materialized",
+        "db_evaluator_zero_false_positives"
+      ],
+      "permissions": {
+        "mayApproveImport": false,
+        "mayWriteDb": false,
+        "mayActivateAlias": false,
+        "mayPromoteLiveProof": false
+      }
+    },
+    {
+      "item_code": "7290019014706",
+      "code_shape": "global_ean13_shape",
+      "decision_status": "pending_identity_review",
+      "import_readiness": "blocked_identity_risks_unresolved",
+      "identity_risks": [
+        "normalized_name_disagreement",
+        "quantity_unit_disagreement"
+      ],
+      "source_rows": [
+        {
+          "chain_key": "shufersal",
+          "item_name": "נוזל רצפות פרש וויט1.35ל",
+          "item_price": 27.9,
+          "price_update_date": "2024-12-11",
+          "quantity_unit": "ליטר",
+          "quantity_value": 1.35,
+          "source_row_ref": "PriceFull7290027600007-007-179-20260619-030000.gz#ItemCode=7290019014706",
+          "store_code": "179"
+        },
+        {
+          "chain_key": "rami_levy",
+          "item_name": "נוזל רצפות פרש ווייט",
+          "item_price": 24.9,
+          "price_update_date": "2025-02-18",
+          "quantity_unit": "יחידה",
+          "quantity_value": null,
+          "source_row_ref": "PriceFull7290058140886-055-202606190010.gz#ItemCode=7290019014706",
+          "store_code": "055"
+        }
+      ],
+      "reviewer_options": [
+        "approve_same_product_metadata_normalization_needed",
+        "reject_different_product_or_package",
+        "keep_pending_need_external_evidence"
+      ],
+      "selected_review_option": null,
+      "required_before_import": [
+        "source_review_option_selected",
+        "canonical_identity_mapping_defined",
+        "store_price_rows_materialized",
+        "db_evaluator_zero_false_positives"
+      ],
+      "permissions": {
+        "mayApproveImport": false,
+        "mayWriteDb": false,
+        "mayActivateAlias": false,
+        "mayPromoteLiveProof": false
+      }
+    },
+    {
+      "item_code": "7290019014782",
+      "code_shape": "global_ean13_shape",
+      "decision_status": "pending_identity_review",
+      "import_readiness": "blocked_identity_risks_unresolved",
+      "identity_risks": [
+        "normalized_name_disagreement",
+        "quantity_unit_disagreement"
+      ],
+      "source_rows": [
+        {
+          "chain_key": "shufersal",
+          "item_name": "מרסס אקונומיקה לבנדר750מ",
+          "item_price": 16.9,
+          "price_update_date": "2022-03-18",
+          "quantity_unit": "מיליליטר",
+          "quantity_value": 750,
+          "source_row_ref": "PriceFull7290027600007-007-179-20260619-030000.gz#ItemCode=7290019014782",
+          "store_code": "179"
+        },
+        {
+          "chain_key": "rami_levy",
+          "item_name": "מרסס אקונומיקה מבושמ",
+          "item_price": 14.9,
+          "price_update_date": "2025-01-01",
+          "quantity_unit": "יחידה",
+          "quantity_value": null,
+          "source_row_ref": "PriceFull7290058140886-055-202606190010.gz#ItemCode=7290019014782",
+          "store_code": "055"
+        }
+      ],
+      "reviewer_options": [
+        "approve_same_product_metadata_normalization_needed",
+        "reject_different_product_or_package",
+        "keep_pending_need_external_evidence"
+      ],
+      "selected_review_option": null,
+      "required_before_import": [
+        "source_review_option_selected",
+        "canonical_identity_mapping_defined",
+        "store_price_rows_materialized",
+        "db_evaluator_zero_false_positives"
+      ],
+      "permissions": {
+        "mayApproveImport": false,
+        "mayWriteDb": false,
+        "mayActivateAlias": false,
+        "mayPromoteLiveProof": false
+      }
+    },
+    {
+      "item_code": "7290019274315",
+      "code_shape": "global_ean13_shape",
+      "decision_status": "pending_identity_review",
+      "import_readiness": "blocked_identity_risks_unresolved",
+      "identity_risks": [
+        "normalized_name_disagreement",
+        "quantity_unit_disagreement"
+      ],
+      "source_rows": [
+        {
+          "chain_key": "shufersal",
+          "item_name": "קוקהנומיקה לבנדר 1.25 ל",
+          "item_price": 14.9,
+          "price_update_date": "2022-11-11",
+          "quantity_unit": "ליטר",
+          "quantity_value": 1.25,
+          "source_row_ref": "PriceFull7290027600007-007-179-20260619-030000.gz#ItemCode=7290019274315",
+          "store_code": "179"
+        },
+        {
+          "chain_key": "rami_levy",
+          "item_name": "קוקהנומיקה בריח לבנד",
+          "item_price": 12.9,
+          "price_update_date": "2025-01-01",
+          "quantity_unit": "יחידה",
+          "quantity_value": null,
+          "source_row_ref": "PriceFull7290058140886-055-202606190010.gz#ItemCode=7290019274315",
+          "store_code": "055"
+        }
+      ],
+      "reviewer_options": [
+        "approve_same_product_metadata_normalization_needed",
+        "reject_different_product_or_package",
+        "keep_pending_need_external_evidence"
+      ],
+      "selected_review_option": null,
+      "required_before_import": [
+        "source_review_option_selected",
+        "canonical_identity_mapping_defined",
+        "store_price_rows_materialized",
+        "db_evaluator_zero_false_positives"
+      ],
+      "permissions": {
+        "mayApproveImport": false,
+        "mayWriteDb": false,
+        "mayActivateAlias": false,
+        "mayPromoteLiveProof": false
+      }
+    },
+    {
+      "item_code": "7290104504228",
+      "code_shape": "global_ean13_shape",
+      "decision_status": "pending_identity_review",
+      "import_readiness": "blocked_identity_risks_unresolved",
+      "identity_risks": [
+        "normalized_name_disagreement",
+        "quantity_unit_disagreement"
+      ],
+      "source_rows": [
+        {
+          "chain_key": "shufersal",
+          "item_name": "מיני דובונים 5*20 גרם",
+          "item_price": 18.9,
+          "price_update_date": "2025-06-01",
+          "quantity_unit": "גרם",
+          "quantity_value": 100,
+          "source_row_ref": "PriceFull7290027600007-007-179-20260619-030000.gz#ItemCode=7290104504228",
+          "store_code": "179"
+        },
+        {
+          "chain_key": "rami_levy",
+          "item_name": "דובונים חטיף תפוחי א",
+          "item_price": 12.9,
+          "price_update_date": "2025-02-12",
+          "quantity_unit": "גרמים",
+          "quantity_value": 100,
+          "source_row_ref": "PriceFull7290058140886-055-202606190010.gz#ItemCode=7290104504228",
+          "store_code": "055"
+        }
+      ],
+      "reviewer_options": [
+        "approve_same_product_metadata_normalization_needed",
+        "reject_different_product_or_package",
+        "keep_pending_need_external_evidence"
+      ],
+      "selected_review_option": null,
+      "required_before_import": [
+        "source_review_option_selected",
+        "canonical_identity_mapping_defined",
+        "store_price_rows_materialized",
+        "db_evaluator_zero_false_positives"
+      ],
+      "permissions": {
+        "mayApproveImport": false,
+        "mayWriteDb": false,
+        "mayActivateAlias": false,
+        "mayPromoteLiveProof": false
+      }
+    },
+    {
+      "item_code": "7290111342738",
+      "code_shape": "global_ean13_shape",
+      "decision_status": "pending_identity_review",
+      "import_readiness": "blocked_identity_risks_unresolved",
+      "identity_risks": [
+        "normalized_name_disagreement",
+        "quantity_unit_disagreement"
+      ],
+      "source_rows": [
+        {
+          "chain_key": "shufersal",
+          "item_name": "לילי לח קידס מארז 4",
+          "item_price": 25.9,
+          "price_update_date": "2024-12-22",
+          "quantity_unit": "יחידות",
+          "quantity_value": 1,
+          "source_row_ref": "PriceFull7290027600007-007-179-20260619-030000.gz#ItemCode=7290111342738",
+          "store_code": "179"
+        },
+        {
+          "chain_key": "rami_levy",
+          "item_name": "לילי לח קידס 4יח",
+          "item_price": 21.9,
+          "price_update_date": "2025-10-29",
+          "quantity_unit": "יחידה",
+          "quantity_value": null,
+          "source_row_ref": "PriceFull7290058140886-055-202606190010.gz#ItemCode=7290111342738",
+          "store_code": "055"
+        }
+      ],
+      "reviewer_options": [
+        "approve_same_product_metadata_normalization_needed",
+        "reject_different_product_or_package",
+        "keep_pending_need_external_evidence"
+      ],
+      "selected_review_option": null,
+      "required_before_import": [
+        "source_review_option_selected",
+        "canonical_identity_mapping_defined",
+        "store_price_rows_materialized",
+        "db_evaluator_zero_false_positives"
+      ],
+      "permissions": {
+        "mayApproveImport": false,
+        "mayWriteDb": false,
+        "mayActivateAlias": false,
+        "mayPromoteLiveProof": false
+      }
+    },
+    {
+      "item_code": "7290111346538",
+      "code_shape": "global_ean13_shape",
+      "decision_status": "pending_identity_review",
+      "import_readiness": "blocked_identity_risks_unresolved",
+      "identity_risks": [
+        "normalized_name_disagreement",
+        "quantity_unit_disagreement"
+      ],
+      "source_rows": [
+        {
+          "chain_key": "shufersal",
+          "item_name": "האגיס פרידום דריי5+ 28יח",
+          "item_price": 48.9,
+          "price_update_date": "2024-12-22",
+          "quantity_unit": "יחידות",
+          "quantity_value": 1,
+          "source_row_ref": "PriceFull7290027600007-007-179-20260619-030000.gz#ItemCode=7290111346538",
+          "store_code": "179"
+        },
+        {
+          "chain_key": "rami_levy",
+          "item_name": "חיתולים פרידום דריי",
+          "item_price": 41.5,
+          "price_update_date": "2025-06-30",
+          "quantity_unit": "יחידה",
+          "quantity_value": null,
+          "source_row_ref": "PriceFull7290058140886-055-202606190010.gz#ItemCode=7290111346538",
+          "store_code": "055"
+        }
+      ],
+      "reviewer_options": [
+        "approve_same_product_metadata_normalization_needed",
+        "reject_different_product_or_package",
+        "keep_pending_need_external_evidence"
+      ],
+      "selected_review_option": null,
+      "required_before_import": [
+        "source_review_option_selected",
+        "canonical_identity_mapping_defined",
+        "store_price_rows_materialized",
+        "db_evaluator_zero_false_positives"
+      ],
+      "permissions": {
+        "mayApproveImport": false,
+        "mayWriteDb": false,
+        "mayActivateAlias": false,
+        "mayPromoteLiveProof": false
+      }
+    },
+    {
+      "item_code": "7290112006011",
+      "code_shape": "global_ean13_shape",
+      "decision_status": "pending_identity_review",
+      "import_readiness": "blocked_identity_risks_unresolved",
+      "identity_risks": [
+        "normalized_name_disagreement",
+        "quantity_unit_disagreement"
+      ],
+      "source_rows": [
+        {
+          "chain_key": "shufersal",
+          "item_name": "קפס.למדיח מרענן50י פיניש",
+          "item_price": 69.9,
+          "price_update_date": "2024-06-07",
+          "quantity_unit": "יחידות",
+          "quantity_value": 1,
+          "source_row_ref": "PriceFull7290027600007-007-179-20260619-030000.gz#ItemCode=7290112006011",
+          "store_code": "179"
+        },
+        {
+          "chain_key": "rami_levy",
+          "item_name": "פיניש קפסולות אולטימ",
+          "item_price": 64.9,
+          "price_update_date": "2025-02-12",
+          "quantity_unit": "יחידה",
+          "quantity_value": null,
+          "source_row_ref": "PriceFull7290058140886-055-202606190010.gz#ItemCode=7290112006011",
+          "store_code": "055"
+        }
+      ],
+      "reviewer_options": [
+        "approve_same_product_metadata_normalization_needed",
+        "reject_different_product_or_package",
+        "keep_pending_need_external_evidence"
+      ],
+      "selected_review_option": null,
+      "required_before_import": [
+        "source_review_option_selected",
+        "canonical_identity_mapping_defined",
+        "store_price_rows_materialized",
+        "db_evaluator_zero_false_positives"
+      ],
+      "permissions": {
+        "mayApproveImport": false,
+        "mayWriteDb": false,
+        "mayActivateAlias": false,
+        "mayPromoteLiveProof": false
+      }
+    },
+    {
+      "item_code": "7290119371617",
+      "code_shape": "global_ean13_shape",
+      "decision_status": "pending_identity_review",
+      "import_readiness": "blocked_identity_risks_unresolved",
+      "identity_risks": [
+        "normalized_name_disagreement",
+        "quantity_unit_disagreement"
+      ],
+      "source_rows": [
+        {
+          "chain_key": "shufersal",
+          "item_name": "פרו לל\"ס 40 קפה 350 מ\"ל",
+          "item_price": 13.5,
+          "price_update_date": "2026-05-04",
+          "quantity_unit": "מיליליטר",
+          "quantity_value": 350,
+          "source_row_ref": "PriceFull7290027600007-007-179-20260619-030000.gz#ItemCode=7290119371617",
+          "store_code": "179"
+        },
+        {
+          "chain_key": "rami_levy",
+          "item_name": "יטבתה משקה פרו קפה ל",
+          "item_price": 10.7,
+          "price_update_date": "2026-05-14",
+          "quantity_unit": "לא ידוע",
+          "quantity_value": 350,
+          "source_row_ref": "PriceFull7290058140886-055-202606190010.gz#ItemCode=7290119371617",
+          "store_code": "055"
+        }
+      ],
+      "reviewer_options": [
+        "approve_same_product_metadata_normalization_needed",
+        "reject_different_product_or_package",
+        "keep_pending_need_external_evidence"
+      ],
+      "selected_review_option": null,
+      "required_before_import": [
+        "source_review_option_selected",
+        "canonical_identity_mapping_defined",
+        "store_price_rows_materialized",
+        "db_evaluator_zero_false_positives"
+      ],
+      "permissions": {
+        "mayApproveImport": false,
+        "mayWriteDb": false,
+        "mayActivateAlias": false,
+        "mayPromoteLiveProof": false
+      }
+    },
+    {
+      "item_code": "7622202262593",
+      "code_shape": "global_ean13_shape",
+      "decision_status": "pending_identity_review",
+      "import_readiness": "blocked_identity_risks_unresolved",
+      "identity_risks": [
+        "normalized_name_disagreement",
+        "quantity_unit_disagreement"
+      ],
+      "source_rows": [
+        {
+          "chain_key": "shufersal",
+          "item_name": "שוקולד חלב+אגוזים 90 גרם",
+          "item_price": 10.9,
+          "price_update_date": "2026-01-13",
+          "quantity_unit": "גרם",
+          "quantity_value": 90,
+          "source_row_ref": "PriceFull7290027600007-007-179-20260619-030000.gz#ItemCode=7622202262593",
+          "store_code": "179"
+        },
+        {
+          "chain_key": "rami_levy",
+          "item_name": "שוקולד חלב מילקה עם",
+          "item_price": 7.9,
+          "price_update_date": "2025-06-09",
+          "quantity_unit": "יחידה",
+          "quantity_value": null,
+          "source_row_ref": "PriceFull7290058140886-055-202606190010.gz#ItemCode=7622202262593",
+          "store_code": "055"
+        }
+      ],
+      "reviewer_options": [
+        "approve_same_product_metadata_normalization_needed",
+        "reject_different_product_or_package",
+        "keep_pending_need_external_evidence"
+      ],
+      "selected_review_option": null,
+      "required_before_import": [
+        "source_review_option_selected",
+        "canonical_identity_mapping_defined",
+        "store_price_rows_materialized",
+        "db_evaluator_zero_false_positives"
+      ],
+      "permissions": {
+        "mayApproveImport": false,
+        "mayWriteDb": false,
+        "mayActivateAlias": false,
+        "mayPromoteLiveProof": false
+      }
+    },
+    {
+      "item_code": "7622202265648",
+      "code_shape": "global_ean13_shape",
+      "decision_status": "pending_identity_review",
+      "import_readiness": "blocked_identity_risks_unresolved",
+      "identity_risks": [
+        "normalized_name_disagreement",
+        "quantity_unit_disagreement"
+      ],
+      "source_rows": [
+        {
+          "chain_key": "shufersal",
+          "item_name": "שוקולד לבן מילקה 90 גרם",
+          "item_price": 10.9,
+          "price_update_date": "2026-01-13",
+          "quantity_unit": "גרם",
+          "quantity_value": 90,
+          "source_row_ref": "PriceFull7290027600007-007-179-20260619-030000.gz#ItemCode=7622202265648",
+          "store_code": "179"
+        },
+        {
+          "chain_key": "rami_levy",
+          "item_name": "מילקה שוקולד לבן 90",
+          "item_price": 7.9,
+          "price_update_date": "2026-04-07",
+          "quantity_unit": "יחידה",
+          "quantity_value": null,
+          "source_row_ref": "PriceFull7290058140886-055-202606190010.gz#ItemCode=7622202265648",
+          "store_code": "055"
+        }
+      ],
+      "reviewer_options": [
+        "approve_same_product_metadata_normalization_needed",
+        "reject_different_product_or_package",
+        "keep_pending_need_external_evidence"
+      ],
+      "selected_review_option": null,
+      "required_before_import": [
+        "source_review_option_selected",
+        "canonical_identity_mapping_defined",
+        "store_price_rows_materialized",
+        "db_evaluator_zero_false_positives"
+      ],
+      "permissions": {
+        "mayApproveImport": false,
+        "mayWriteDb": false,
+        "mayActivateAlias": false,
+        "mayPromoteLiveProof": false
+      }
+    },
+    {
+      "item_code": "7622202268298",
+      "code_shape": "global_ean13_shape",
+      "decision_status": "pending_identity_review",
+      "import_readiness": "blocked_identity_risks_unresolved",
+      "identity_risks": [
+        "normalized_name_disagreement",
+        "quantity_unit_disagreement"
+      ],
+      "source_rows": [
+        {
+          "chain_key": "shufersal",
+          "item_name": "שוקולד חלב מילקה 90 גרם",
+          "item_price": 10.9,
+          "price_update_date": "2026-01-13",
+          "quantity_unit": "גרם",
+          "quantity_value": 90,
+          "source_row_ref": "PriceFull7290027600007-007-179-20260619-030000.gz#ItemCode=7622202268298",
+          "store_code": "179"
+        },
+        {
+          "chain_key": "rami_levy",
+          "item_name": "שוקולד חלב מילקה 90",
+          "item_price": 7.9,
+          "price_update_date": "2025-06-09",
+          "quantity_unit": "יחידה",
+          "quantity_value": null,
+          "source_row_ref": "PriceFull7290058140886-055-202606190010.gz#ItemCode=7622202268298",
+          "store_code": "055"
+        }
+      ],
+      "reviewer_options": [
+        "approve_same_product_metadata_normalization_needed",
+        "reject_different_product_or_package",
+        "keep_pending_need_external_evidence"
+      ],
+      "selected_review_option": null,
+      "required_before_import": [
+        "source_review_option_selected",
+        "canonical_identity_mapping_defined",
+        "store_price_rows_materialized",
+        "db_evaluator_zero_false_positives"
+      ],
+      "permissions": {
+        "mayApproveImport": false,
+        "mayWriteDb": false,
+        "mayActivateAlias": false,
+        "mayPromoteLiveProof": false
+      }
+    }
+  ],
+  "capabilityFlags": {
+    "aliasActivationAllowed": false,
+    "canonicalWritesAllowed": false,
+    "fuzzyMatchingAllowed": false,
+    "liveProofPromoted": false,
+    "productAliasesWritten": false,
+    "sourceProductsWritten": false,
+    "sourceTruthWritesAllowed": false,
+    "storePricesWritten": false
+  },
+  "blockers": [
+    "source_review_packet_only_no_decisions_recorded",
+    "identity_risks_require_explicit_review",
+    "evaluator_required_before_any_truth_or_alias_promotion",
+    "controlled_import_slice_required_after_approval"
+  ]
+}
