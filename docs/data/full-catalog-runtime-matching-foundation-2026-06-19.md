@@ -22,6 +22,7 @@ explicit server flags:
 
 - Readiness JSON: [`full-catalog-runtime-readiness-2026-06-19.json`](./full-catalog-runtime-readiness-2026-06-19.json)
 - Runtime candidate evaluator JSON: [`runtime-candidate-evaluator-2026-06-19.json`](./runtime-candidate-evaluator-2026-06-19.json)
+- Expanded source-name guardrail: [`runtime-candidate-expanded-source-name-guardrail-2026-06-19.md`](./runtime-candidate-expanded-source-name-guardrail-2026-06-19.md)
 - API/evaluator slice evidence: [`runtime-candidate-api-evaluator-slice-2026-06-19.md`](./runtime-candidate-api-evaluator-slice-2026-06-19.md)
 - Pivot PRD: [`../../.omx/plans/prd-full-catalog-runtime-matching-mvp-pivot-20260619T113305Z.md`](../../.omx/plans/prd-full-catalog-runtime-matching-mvp-pivot-20260619T113305Z.md)
 - Pivot test spec: [`../../.omx/plans/test-spec-full-catalog-runtime-matching-mvp-pivot-20260619T113305Z.md`](../../.omx/plans/test-spec-full-catalog-runtime-matching-mvp-pivot-20260619T113305Z.md)
@@ -45,6 +46,7 @@ Runtime name/package candidates may match only when:
 
 - normalized Hebrew token evidence is strong enough;
 - package size/unit/pack/percent evidence does not conflict;
+- one-sided percent evidence is absent;
 - brand/manufacturer evidence does not conflict when present;
 - the top candidate is separated from other canonicals by the ambiguity margin;
 - the OCR row does not already include a normalized source code that the exact-code ladder should handle.

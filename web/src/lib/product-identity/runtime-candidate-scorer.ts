@@ -199,6 +199,7 @@ export function scoreRuntimeCatalogCandidate(
     ),
   );
   blockers.push(...signalComparison.blockers);
+  addOneSidedPercentBlocker(receiptSignals, candidateSignals.signals, blockers);
 
   if (!nameExact && tokenJaccard < context.minimumTokenJaccard) {
     blockers.push("token_overlap_too_low");
@@ -411,6 +412,19 @@ function scorePercentEvidence(
     return 0.55;
   }
   return sameNumbers(receiptSignals.percents, candidateSignals.percents) ? 1 : 0;
+}
+
+function addOneSidedPercentBlocker(
+  receiptSignals: ProductNameSignals,
+  candidateSignals: ProductNameSignals,
+  blockers: RuntimeCandidateBlocker[],
+): void {
+  const receiptHasPercent = receiptSignals.percents.length > 0;
+  const candidateHasPercent = candidateSignals.percents.length > 0;
+
+  if (receiptHasPercent !== candidateHasPercent) {
+    blockers.push("percent_conflict");
+  }
 }
 
 function scorePackageEvidence(

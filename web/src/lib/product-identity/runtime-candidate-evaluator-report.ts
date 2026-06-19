@@ -4,10 +4,12 @@ import {
   type RuntimeCandidateGuardrailCase,
   type RuntimeCandidateGuardrailReport,
 } from "./runtime-candidate-scorer";
+import { normalizeProductName } from "./normalize-product-name";
 
 export interface RuntimeCandidateEvaluatorInputs {
   catalogVerifyReport: ImportedCatalogVerifyReport;
   maxPositiveCases?: number;
+  maxSourceRowsPerCandidate?: number;
 }
 
 export interface ImportedCatalogVerifyReport {
@@ -57,7 +59,8 @@ export interface RuntimeCandidateEvaluatorReport {
   blockers: string[];
 }
 
-const DEFAULT_MAX_POSITIVE_CASES = 3;
+const DEFAULT_MAX_POSITIVE_CASES = 25;
+const DEFAULT_MAX_SOURCE_ROWS_PER_CANDIDATE = 2;
 
 export function buildRuntimeCandidateEvaluatorReport(
   inputs: RuntimeCandidateEvaluatorInputs,
@@ -66,6 +69,7 @@ export function buildRuntimeCandidateEvaluatorReport(
   const cases = buildImportedCatalogGuardrailCases(
     importedCandidates,
     inputs.maxPositiveCases ?? DEFAULT_MAX_POSITIVE_CASES,
+    inputs.maxSourceRowsPerCandidate ?? DEFAULT_MAX_SOURCE_ROWS_PER_CANDIDATE,
   );
   const guardrail = evaluateRuntimeCandidateGuardrails(cases);
   const status = resolveStatus(cases, guardrail);
@@ -110,60 +114,114 @@ function collectImportedCandidates(
 function buildImportedCatalogGuardrailCases(
   importedCandidates: ImportedCatalogAcceptedCandidate[],
   maxPositiveCases: number,
+  maxSourceRowsPerCandidate: number,
 ): RuntimeCandidateGuardrailCase[] {
   const cases: RuntimeCandidateGuardrailCase[] = [];
   const positiveCandidates = importedCandidates.slice(
     0,
     Math.max(0, maxPositiveCases),
   );
+  const sourceRowsPerCandidate = Math.max(0, maxSourceRowsPerCandidate);
 
   for (const [index, candidate] of positiveCandidates.entries()) {
-    const receiptSourceRow = firstNamedSourceRow(candidate);
     const hardNegative = findHardNegative(importedCandidates, candidate, index);
-    if (!receiptSourceRow || !hardNegative) continue;
+    if (!hardNegative) continue;
 
-    const positiveCandidatesRows = [
-      ...candidate.source_rows.map((row) => toRuntimeCandidateCatalogRow(candidate, row)),
-      ...hardNegative.source_rows.map((row) =>
-        toRuntimeCandidateCatalogRow(hardNegative, row),
-      ),
-    ];
+    const receiptSourceRows = namedSourceRows(candidate).slice(
+      0,
+      sourceRowsPerCandidate,
+    );
 
-    cases.push({
-      caseId: `imported-positive-${index + 1}-${candidate.canonical_key}`,
-      expected: "match",
-      expectedCanonicalProductId: candidate.canonical_key,
-      receiptLine: {
-        id: `imported_receipt_positive_${index + 1}`,
-        rawName: receiptSourceRow.source_item_name ?? candidate.canonical_name,
-        itemCode: null,
-        lineTotal: receiptSourceRow.item_price ?? null,
-        manufacturerName: receiptSourceRow.manufacturer_name ?? null,
-      },
-      candidates: positiveCandidatesRows,
-    });
+    for (const [rowIndex, receiptSourceRow] of receiptSourceRows.entries()) {
+      const positiveCandidatesRows = [
+        ...candidate.source_rows.map((row) =>
+          toRuntimeCandidateCatalogRow(candidate, row),
+        ),
+        ...hardNegative.source_rows.map((row) =>
+          toRuntimeCandidateCatalogRow(hardNegative, row),
+        ),
+      ];
 
-    cases.push({
-      caseId: `imported-negative-${index + 1}-${hardNegative.canonical_key}`,
-      expected: "no_match",
-      receiptLine: {
-        id: `imported_receipt_negative_${index + 1}`,
-        rawName: receiptSourceRow.source_item_name ?? candidate.canonical_name,
-        itemCode: null,
-        lineTotal: receiptSourceRow.item_price ?? null,
-        manufacturerName: receiptSourceRow.manufacturer_name ?? null,
-      },
-      candidates: hardNegative.source_rows.map((row) =>
-        toRuntimeCandidateCatalogRow(hardNegative, row),
-      ),
-    });
+      cases.push({
+        caseId: `imported-positive-${index + 1}-${rowIndex + 1}-${candidate.canonical_key}`,
+        expected: "match",
+        expectedCanonicalProductId: candidate.canonical_key,
+        receiptLine: {
+          id: `imported_receipt_positive_${index + 1}_${rowIndex + 1}`,
+          rawName: receiptSourceRow.source_item_name ?? candidate.canonical_name,
+          itemCode: null,
+          lineTotal: receiptSourceRow.item_price ?? null,
+          manufacturerName: receiptSourceRow.manufacturer_name ?? null,
+        },
+        candidates: positiveCandidatesRows,
+      });
+
+      const negativeCandidateRows = buildNegativeCandidateRows(
+        hardNegative,
+        receiptSourceRow,
+      );
+      if (negativeCandidateRows.length > 0) {
+        cases.push({
+          caseId: `imported-negative-${index + 1}-${rowIndex + 1}-${hardNegative.canonical_key}`,
+          expected: "no_match",
+          receiptLine: {
+            id: `imported_receipt_negative_${index + 1}_${rowIndex + 1}`,
+            rawName: receiptSourceRow.source_item_name ?? candidate.canonical_name,
+            itemCode: null,
+            lineTotal: receiptSourceRow.item_price ?? null,
+            manufacturerName: receiptSourceRow.manufacturer_name ?? null,
+          },
+          candidates: negativeCandidateRows,
+        });
+      }
+    }
   }
 
   return cases;
 }
 
-function firstNamedSourceRow(candidate: ImportedCatalogAcceptedCandidate) {
-  return candidate.source_rows.find((row) => Boolean(row.source_item_name)) ?? null;
+function buildNegativeCandidateRows(
+  hardNegative: ImportedCatalogAcceptedCandidate,
+  receiptSourceRow: ImportedCatalogSourceRow,
+): RuntimeCandidateCatalogRow[] {
+  const receiptName = normalizeCatalogRowName(receiptSourceRow);
+  if (
+    receiptName &&
+    hardNegative.source_rows.some((row) =>
+      hasEquivalentCatalogRowName(row, receiptName),
+    )
+  ) {
+    return [];
+  }
+
+  return hardNegative.source_rows.map((row) =>
+    toRuntimeCandidateCatalogRow(hardNegative, row),
+  );
+}
+
+function normalizeCatalogRowName(row: ImportedCatalogSourceRow): string {
+  return normalizeProductName(
+    row.normalized_source_item_name ?? row.source_item_name ?? "",
+  );
+}
+
+function hasEquivalentCatalogRowName(
+  row: ImportedCatalogSourceRow,
+  normalizedReceiptName: string,
+): boolean {
+  const normalizedRowName = normalizeCatalogRowName(row);
+  return (
+    normalizedRowName === normalizedReceiptName ||
+    tokenBagSignature(normalizedRowName) === tokenBagSignature(normalizedReceiptName)
+  );
+}
+
+function tokenBagSignature(normalizedName: string): string {
+  return normalizedName.split(/\s+/u).filter(Boolean).sort().join(" ");
+}
+
+function namedSourceRows(candidate: ImportedCatalogAcceptedCandidate) {
+  return candidate.source_rows.filter((row) => Boolean(row.source_item_name));
 }
 
 function findHardNegative(

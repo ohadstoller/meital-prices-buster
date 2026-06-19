@@ -10,24 +10,25 @@ describe("runtime candidate evaluator report", () => {
     const report = buildRuntimeCandidateEvaluatorReport({
       catalogVerifyReport: importedCatalogFixture(),
       maxPositiveCases: 1,
+      maxSourceRowsPerCandidate: 2,
     });
 
     expect(report).toMatchObject({
       artifact: "runtime_candidate_evaluator_report",
       status: "runtime_candidate_guardrail_passed",
       counts: {
-        guardrailCases: 2,
+        guardrailCases: 4,
         importedCatalogCandidates: 2,
-        positiveMatchCases: 1,
-        negativeNoMatchCases: 1,
+        positiveMatchCases: 2,
+        negativeNoMatchCases: 2,
       },
       guardrail: {
         status: "guardrail_passed",
         counts: {
           falsePositives: 0,
           wrongCanonicalMatches: 0,
-          truePositiveMatches: 1,
-          trueNegativeBlocks: 1,
+          truePositiveMatches: 2,
+          trueNegativeBlocks: 2,
         },
       },
       capabilityFlags: {
@@ -54,6 +55,53 @@ describe("runtime candidate evaluator report", () => {
     expect(report.counts.guardrailCases).toBe(0);
     expect(report.capabilityFlags.mayEnableRuntimeCandidateMatching).toBe(false);
     expect(report.blockers).toContain("runtime_candidate_evaluator_cases_missing");
+  });
+
+  it("does not count indistinguishable token-bag labels as hard negatives", () => {
+    const report = buildRuntimeCandidateEvaluatorReport({
+      catalogVerifyReport: {
+        acceptedCandidatesSample: [
+          {
+            canonical_key: "cp_orbit_mint",
+            canonical_name: "מסטיק אורביט מנטה 64 גרם",
+            source_rows: [
+              {
+                barcode_kind: "global_ean13",
+                normalized_source_item_name: "מסטיק אורביט בקבוקון",
+                source_item_code: "4009900403023",
+                source_item_name: "מסטיק אורביט בקבוקון",
+              },
+            ],
+          },
+          {
+            canonical_key: "cp_orbit_peppermint",
+            canonical_name: "אורביט פפרמינט בקבוק 64 גרם",
+            source_rows: [
+              {
+                barcode_kind: "global_ean13",
+                normalized_source_item_name: "אורביט מסטיק בקבוקון",
+                source_item_code: "4009900412087",
+                source_item_name: "אורביט מסטיק בקבוקון",
+              },
+            ],
+          },
+        ],
+      },
+      maxPositiveCases: 1,
+      maxSourceRowsPerCandidate: 1,
+    });
+
+    expect(report.counts).toMatchObject({
+      guardrailCases: 1,
+      positiveMatchCases: 1,
+      negativeNoMatchCases: 0,
+    });
+    expect(report.guardrail.counts).toMatchObject({
+      falseNegatives: 1,
+      falsePositives: 0,
+      truePositiveMatches: 0,
+      trueNegativeBlocks: 0,
+    });
   });
 });
 

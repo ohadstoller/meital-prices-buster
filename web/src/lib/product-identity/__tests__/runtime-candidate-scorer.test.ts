@@ -100,6 +100,26 @@ describe("runtime catalog candidate scorer", () => {
     expect(result.blockers).toContain("brand_manufacturer_conflict");
   });
 
+  it("rejects one-sided percent evidence as a near-miss risk", () => {
+    const result = scoreRuntimeCatalogCandidate(
+      receipt({ rawName: "שוקולד מריר לינדט 70% 100 גרם" }),
+      catalog({
+        canonicalProductId: "cp_lindt_mint_100g",
+        canonicalName: "שוקולד מריר לינדט מנטה 100 גרם",
+        sourceItemName: "שוקולד מריר לינדט מנטה 100 גרם",
+        normalizedSourceName: "שוקולד מריר לינדט מנטה 100 גרם",
+        brand: "לינדט",
+        manufacturerName: "לינדט",
+        quantityValue: 100,
+        quantityUnit: "גרם",
+        unitOfMeasure: "100 גרם",
+      }),
+    );
+
+    expect(result.status).toBe("blocked");
+    expect(result.blockers).toContain("percent_conflict");
+  });
+
   it("blocks ambiguous top candidates instead of choosing a product", () => {
     const result = selectRuntimeCatalogCandidate(receipt(), [
       catalog({ canonicalProductId: "cp_a", sourceProductId: "sp_a" }),

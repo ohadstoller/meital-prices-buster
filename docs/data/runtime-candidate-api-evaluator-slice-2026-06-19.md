@@ -34,6 +34,17 @@ disabled.
 - `mayWriteDb=false`
 - `mayPromoteBroadLiveProof=false`
 
+Expanded source-name guardrail evidence:
+
+- [`runtime-candidate-evaluator-expanded-source-names-2026-06-19.json`](./runtime-candidate-evaluator-expanded-source-names-2026-06-19.json)
+- summary: [`runtime-candidate-expanded-source-name-guardrail-2026-06-19.md`](./runtime-candidate-expanded-source-name-guardrail-2026-06-19.md)
+- guardrail cases: `97`
+- positive source-name cases: `50`
+- near-miss negative cases: `47`
+- false positives: `0`
+- wrong-canonical matches: `0`
+- false negatives: `4`
+
 ## Local Smoke Evidence
 
 - [`local-runtime-candidate-baseline-smoke-2026-06-19.json`](./local-runtime-candidate-baseline-smoke-2026-06-19.json)

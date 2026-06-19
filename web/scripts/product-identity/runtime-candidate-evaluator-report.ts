@@ -9,6 +9,7 @@ import {
 interface CliOptions {
   catalogVerifyPath: string;
   maxPositiveCases: number;
+  maxSourceRowsPerCandidate: number;
 }
 
 const REPO_ROOT = path.resolve(process.cwd(), "..");
@@ -20,7 +21,8 @@ const DEFAULT_CATALOG_VERIFY = path.join(
 function parseArgs(argv: string[]): CliOptions {
   const options: CliOptions = {
     catalogVerifyPath: DEFAULT_CATALOG_VERIFY,
-    maxPositiveCases: 3,
+    maxPositiveCases: 25,
+    maxSourceRowsPerCandidate: 2,
   };
 
   for (let index = 0; index < argv.length; index += 1) {
@@ -35,6 +37,15 @@ function parseArgs(argv: string[]): CliOptions {
 
     if (arg === "--max-positive-cases") {
       options.maxPositiveCases = parsePositiveInteger(
+        requireNextArg(argv, index, arg),
+        arg,
+      );
+      index += 1;
+      continue;
+    }
+
+    if (arg === "--max-source-rows-per-candidate") {
+      options.maxSourceRowsPerCandidate = parsePositiveInteger(
         requireNextArg(argv, index, arg),
         arg,
       );
@@ -69,6 +80,7 @@ function main() {
       options.catalogVerifyPath,
     ),
     maxPositiveCases: options.maxPositiveCases,
+    maxSourceRowsPerCandidate: options.maxSourceRowsPerCandidate,
   });
 
   process.stdout.write(`${JSON.stringify(report, null, 2)}\n`);
@@ -103,6 +115,9 @@ Usage:
 Options:
   --catalog-verify <path>      Selected-store catalog verification JSON.
   --max-positive-cases <n>     Number of imported positive cases to derive.
+  --max-source-rows-per-candidate <n>
+                                Number of official source-name variants to test
+                                for each imported candidate.
   --format json                Emit JSON.
 
 This report is read-only. It does not write aliases, source truth, prices, or DB
