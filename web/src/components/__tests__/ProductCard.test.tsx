@@ -35,6 +35,28 @@ describe("ProductCard", () => {
     expect(screen.getByText(/גבעת שמואל/)).toBeInTheDocument();
   });
 
+  it("shows compact match evidence when the API provides it", () => {
+    render(
+      <ProductCard
+        product={{
+          ...baseProduct,
+          matchEvidence: {
+            kind: "runtime_candidate",
+            label: "התאמת שם שמורה",
+            matchedValue: "קוטג תנובה",
+            sourceName: "קוטג׳ תנובה 250ג׳",
+            sourceBacked: true,
+            runtimeOnly: true,
+            evaluatorGuarded: true,
+          },
+        }}
+        evidenceNum={3}
+      />
+    );
+
+    expect(screen.getByText("התאמת שם שמורה")).toBeInTheDocument();
+  });
+
   it("keeps the header focused on the product number", () => {
     render(<ProductCard product={baseProduct} evidenceNum={3} />);
 

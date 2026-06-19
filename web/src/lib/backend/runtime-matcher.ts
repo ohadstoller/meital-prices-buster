@@ -593,8 +593,67 @@ function toMatchedProduct(
         : group.matchKind === "runtime_candidate"
           ? "fuzzy"
           : "source_code",
+    matchEvidence: buildMatchEvidence(line, group, best),
     hasInsight: false,
   };
+}
+
+function buildMatchEvidence(
+  line: ReceiptLineInput,
+  group: CatalogGroup,
+  selectedRow: RuntimeCatalogRow,
+): MatchedProduct["matchEvidence"] {
+  if (group.barcode) {
+    return {
+      kind: "global_barcode",
+      label: "ברקוד רשמי",
+      matchedValue: group.barcode,
+      sourceName: selectedRow.sourceItemName,
+      sourceBacked: true,
+      runtimeOnly: false,
+      evaluatorGuarded: false,
+    };
+  }
+
+  if (group.matchKind === "active_alias") {
+    return {
+      kind: "active_alias",
+      label: "שם מאושר",
+      matchedValue: extractAliasName(selectedRow) ?? line.rawName,
+      sourceName: selectedRow.sourceItemName,
+      sourceBacked: true,
+      runtimeOnly: false,
+      evaluatorGuarded: true,
+    };
+  }
+
+  if (group.matchKind === "runtime_candidate") {
+    return {
+      kind: "runtime_candidate",
+      label: "התאמת שם שמורה",
+      matchedValue: line.rawName,
+      sourceName: selectedRow.sourceItemName,
+      sourceBacked: true,
+      runtimeOnly: true,
+      evaluatorGuarded: true,
+    };
+  }
+
+  return {
+    kind: "private_source_code",
+    label: "קוד מקור רשמי",
+    matchedValue: normalizeSourceCode(line.itemCode),
+    sourceName: selectedRow.sourceItemName,
+    sourceBacked: true,
+    runtimeOnly: false,
+    evaluatorGuarded: false,
+  };
+}
+
+function extractAliasName(row: RuntimeCatalogRow): string | null {
+  return "aliasName" in row && typeof row.aliasName === "string"
+    ? row.aliasName
+    : null;
 }
 
 function chooseBestCatalogRow(

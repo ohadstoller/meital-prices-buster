@@ -87,6 +87,15 @@ describe("buildRuntimeScanResponse", () => {
       priceFair: 6.9,
       diff: 0,
       matchType: "barcode",
+      matchEvidence: {
+        kind: "global_barcode",
+        label: "ברקוד רשמי",
+        matchedValue: "7290004131074",
+        sourceName: "חלב טרי 3% בקרטון",
+        sourceBacked: true,
+        runtimeOnly: false,
+        evaluatorGuarded: false,
+      },
     });
     expect(report.capabilityFlags).toMatchObject({
       dbSeedRead: true,
@@ -126,6 +135,14 @@ describe("buildRuntimeScanResponse", () => {
       priceFair: 5.9,
       diff: 1.6,
       matchType: "active_alias",
+      matchEvidence: {
+        kind: "active_alias",
+        label: "שם מאושר",
+        matchedValue: "חלב תנובה שלוש אחוז",
+        sourceBacked: true,
+        runtimeOnly: false,
+        evaluatorGuarded: true,
+      },
       cheapestChain: "רמי לוי",
       cheapestStore: "רמי לוי",
     });
@@ -229,6 +246,14 @@ describe("buildRuntimeScanResponse", () => {
       priceFair: 5.9,
       diff: 1.6,
       matchType: "fuzzy",
+      matchEvidence: {
+        kind: "runtime_candidate",
+        label: "התאמת שם שמורה",
+        matchedValue: "חלב תנובה 3% 1 ליטר",
+        sourceBacked: true,
+        runtimeOnly: true,
+        evaluatorGuarded: true,
+      },
       cheapestChain: "רמי לוי",
       cheapestStore: "רמי לוי",
     });
@@ -496,6 +521,14 @@ describe("buildRuntimeScanResponse", () => {
     expect(report.scanResponse.products[0]).toMatchObject({
       barcode: null,
       matchType: "source_code",
+      matchEvidence: {
+        kind: "private_source_code",
+        label: "קוד מקור רשמי",
+        matchedValue: "12345678",
+        sourceBacked: true,
+        runtimeOnly: false,
+        evaluatorGuarded: false,
+      },
     });
   });
 

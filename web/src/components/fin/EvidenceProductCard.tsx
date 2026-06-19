@@ -22,6 +22,8 @@ interface Props {
   compact?: boolean;
   /** Optional cheapest-where summary, shown in the bottom row. */
   cheapest?: { chain: string; city?: string } | null;
+  /** Optional concise evidence label for the match path. */
+  matchEvidence?: string | null;
   /** Optional receipt quantity/unit context. */
   priceNote?: string | null;
   /** Optional total savings context for multi-unit receipt rows. */
@@ -43,6 +45,7 @@ export function EvidenceProductCard({
   stampColor = "var(--color-red)",
   compact = false,
   cheapest,
+  matchEvidence,
   priceNote,
   savingsNote,
 }: Props) {
@@ -83,6 +86,15 @@ export function EvidenceProductCard({
           >
             {name}
           </div>
+
+          {matchEvidence && (
+            <div
+              data-testid="match-evidence-label"
+              className="mt-1 text-[11px] font-semibold leading-snug text-ink-50"
+            >
+              {matchEvidence}
+            </div>
+          )}
 
           {showVerdict && (paid != null || fair != null) && (
             <div

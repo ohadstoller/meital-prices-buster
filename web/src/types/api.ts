@@ -59,6 +59,25 @@ export interface MatchedProduct {
   cheapestCity: string;
   /** "barcode" = exact EAN/source code, "source_code" = seed source-code proof, "active_alias" = approved exact alias, "fuzzy" = guarded runtime name/package candidate. */
   matchType: "barcode" | "source_code" | "active_alias" | "fuzzy";
+  matchEvidence?: {
+    kind:
+      | "global_barcode"
+      | "private_source_code"
+      | "active_alias"
+      | "runtime_candidate";
+    /** Short user-facing match evidence label. */
+    label: string;
+    /** OCR/source value that selected the candidate when available. */
+    matchedValue?: string | null;
+    /** Official source row name used for the selected comparable price. */
+    sourceName?: string | null;
+    /** True when the match came from official source/catalog data. */
+    sourceBacked: boolean;
+    /** True when this match is runtime-only and must not be persisted as truth. */
+    runtimeOnly: boolean;
+    /** True when the match mode is allowed only after evaluator guardrails pass. */
+    evaluatorGuarded: boolean;
+  };
   /** True if an editorial insight matched this product. */
   hasInsight: boolean;
   insight?: {

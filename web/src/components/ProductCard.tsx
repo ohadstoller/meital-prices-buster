@@ -50,6 +50,7 @@ export function ProductCard({
         chain: product.cheapestStore || product.cheapestChain,
         city: product.cheapestCity,
       }}
+      matchEvidence={product.matchEvidence?.label ?? null}
       priceNote={
         hasUnitComparison
           ? `${product.receiptQuantity} יחידות`
