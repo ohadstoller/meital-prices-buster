@@ -74,7 +74,7 @@ expanded catalog without treating broader row counts as proof-scope drift.
 - active aliases still require the manifest/evaluator gate;
 - runtime fuzzy matching remains disabled;
 - arbitrary Hebrew receipt support is not claimed;
-- a local OCR/API/browser smoke must be rerun before release proof;
+- local OCR/API/browser smoke has run as diagnostic evidence only;
 - Railway/live smoke is not proven by this report;
 - skipped conflicting candidates remain auditable blockers.
 
@@ -90,9 +90,11 @@ The tests include fail-closed regressions for active imported barcode aliases,
 same-count content drift, stale snapshot dates, unsafe import capability flags,
 and strict target-level import verification failures.
 
-## Next Gate
+## Local Smoke Follow-Up
 
-Run the local OCR/API/browser E2E with mocks off against the local DB that has
-the expanded catalog-search rows. Treat that smoke as release-gate evidence
-only if the UI shows strictly cheaper official evidence, matched/unmatched
-counts are clear, and share output still works.
+The local OCR/API/browser E2E with mocks off is documented in
+[`local-expanded-catalog-ocr-browser-smoke-2026-06-19.md`](./local-expanded-catalog-ocr-browser-smoke-2026-06-19.md).
+It passes upload -> OCR -> matching -> chat -> share with strictly cheaper
+official-barcode evidence and clear matched/unmatched counts. It remains
+diagnostic because the local DB contains broader proof-store rows; store-scope
+policy must be settled before turning this into Railway/live release evidence.

@@ -131,16 +131,8 @@ The expanded-catalog evaluator/readiness report is now implemented in
 [`expanded-catalog-readiness-2026-06-19.md`](./expanded-catalog-readiness-2026-06-19.md)
 and [`expanded-catalog-readiness-2026-06-19.json`](./expanded-catalog-readiness-2026-06-19.json).
 
-The next gate is local mocks-off OCR/API/browser E2E against the expanded local
-DB. That smoke should distinguish:
-
-- safe searchable exact-code source truth;
-- inactive import aliases;
-- active approved receipt-name aliases;
-- single-source searchable canonicals that do not prove cross-store equivalence;
-- customer-facing strictly-cheaper evidence;
-- blocked ambiguous global-code groups;
-- disabled fuzzy/runtime candidate gates.
-
-Only after that local gate passes should Railway live smoke be rerun as release
-evidence.
+The next local mocks-off OCR/API/browser E2E gate has now run and is documented
+in [`local-expanded-catalog-ocr-browser-smoke-2026-06-19.md`](./local-expanded-catalog-ocr-browser-smoke-2026-06-19.md).
+It passes as local diagnostic evidence with `3` matched cheaper products and
+`4` unmatched or filtered rows. It does not claim Railway/live readiness, broad
+receipt support, alias activation, or fuzzy matching.
