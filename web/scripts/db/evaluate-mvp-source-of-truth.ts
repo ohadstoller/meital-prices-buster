@@ -56,7 +56,7 @@ const SEED_ALIAS_POLICY = "inactive_candidate_only_until_evaluator_promotion";
 
 interface Options {
   approvedActiveAliasManifestPath: string;
-  controlledCatalogExpansionReportPath: string | null;
+  controlledCatalogExpansionReportPaths: string[];
   fixturePath: string;
   format: "json";
   goldSetPath: string;
@@ -86,7 +86,7 @@ interface PgClient {
 function parseArgs(argv: string[]): Options {
   const options: Options = {
     approvedActiveAliasManifestPath: DEFAULT_APPROVED_ACTIVE_ALIAS_MANIFEST_PATH,
-    controlledCatalogExpansionReportPath: null,
+    controlledCatalogExpansionReportPaths: [],
     fixturePath: DEFAULT_FIXTURE_PATH,
     format: "json",
     goldSetPath: DEFAULT_GOLD_SET_PATH,
@@ -157,7 +157,7 @@ function parseArgs(argv: string[]): Options {
     }
 
     if (arg === "--selected-store-expansion-report") {
-      options.controlledCatalogExpansionReportPath = requireNextArg(argv, index, arg);
+      options.controlledCatalogExpansionReportPaths.push(requireNextArg(argv, index, arg));
       index += 1;
       continue;
     }
@@ -337,6 +337,7 @@ function loadStorePriceRefreshSnapshotDatesFromReport(filePath: string) {
     };
     inputRefs?: {
       latestPortalSnapshotDate?: unknown;
+      snapshotDate?: unknown;
     };
     mode?: unknown;
   };
@@ -358,9 +359,9 @@ function loadStorePriceRefreshSnapshotDatesFromReport(filePath: string) {
     );
   }
 
-  const snapshotDate = report.inputRefs?.latestPortalSnapshotDate;
+  const snapshotDate = report.inputRefs?.latestPortalSnapshotDate ?? report.inputRefs?.snapshotDate;
   if (typeof snapshotDate !== "string" || !/^\d{4}-\d{2}-\d{2}$/u.test(snapshotDate)) {
-    throw new Error(`Store-price refresh report ${filePath} is missing latestPortalSnapshotDate.`);
+    throw new Error(`Store-price refresh report ${filePath} is missing a valid snapshot date.`);
   }
 
   return [snapshotDate];
@@ -625,6 +626,15 @@ function addControlledCounts(
     sourceProducts: left.sourceProducts + right.sourceProducts,
     storePrices: left.storePrices + right.storePrices,
   };
+}
+
+function addAllControlledCounts(
+  counts: Array<DbControlledCatalogExpansionCounts | undefined>,
+): DbControlledCatalogExpansionCounts | undefined {
+  return counts.reduce<DbControlledCatalogExpansionCounts | undefined>(
+    (sum, next) => addControlledCounts(sum, next),
+    undefined,
+  );
 }
 
 function isVerifiedSelectedStoreExpansionStatus(status: unknown): boolean {
@@ -1290,8 +1300,10 @@ async function main() {
   storePriceScope.allowedRefreshSnapshotDates = loadStorePriceRefreshSnapshotDates(
     options.storePriceRefreshReportPaths,
   );
-  const controlledCatalogExpansionCounts = loadControlledCatalogExpansionCounts(
-    options.controlledCatalogExpansionReportPath,
+  const controlledCatalogExpansionCounts = addAllControlledCounts(
+    options.controlledCatalogExpansionReportPaths.map((reportPath) =>
+      loadControlledCatalogExpansionCounts(reportPath),
+    ),
   );
   const oneStoreExactCodeImportCounts = loadOneStoreExactCodeImportCounts(
     options.oneStoreExactCodeImportReportPath,

@@ -131,6 +131,108 @@ describe("selected-store catalog expansion CLI", () => {
     );
   });
 
+  it("filters dry-run candidates through an auto-decision artifact", () => {
+    const tempRoot = createTempRoot();
+    const stagingReportPath = writeJson(tempRoot, "staging-report.json", buildStagingReport());
+    const mappingContractPath = writeJson(tempRoot, "mapping-contract.json", buildMappingContract());
+    const fixturePath = writeJson(tempRoot, "fixture.json", { barcode_alias_candidates: [] });
+    const autoDecisionsPath = writeJson(tempRoot, "auto-decisions.json", buildAutoDecisionReport());
+
+    const result = runScript([
+      "--staging-report",
+      stagingReportPath,
+      "--auto-decisions",
+      autoDecisionsPath,
+      "--mapping-contract",
+      mappingContractPath,
+      "--fixture",
+      fixturePath,
+    ]);
+
+    expect(result.status).toBe(0);
+    expect(result.stderr).toBe("");
+    const report = JSON.parse(result.stdout);
+    expect(report).toMatchObject({
+      artifactKind: "selected_store_catalog_expansion_report",
+      mode: "dry-run",
+      inputRefs: {
+        auto_decisions: expect.stringContaining("auto-decisions.json"),
+        auto_decisions_sha256: expect.any(String),
+      },
+      counts: {
+        accepted_candidates: 1,
+        accepted_source_rows: 2,
+      },
+      rejectedReasonCounts: {
+        not_auto_decision_accepted_candidate: 2,
+      },
+    });
+    expect(report.acceptedCandidatesSample).toHaveLength(1);
+    expect(report.acceptedCandidatesSample[0]).toMatchObject({
+      canonical_key: "cp_catalog_8410376061772",
+    });
+  });
+
+  it("rejects auto-decision artifacts that accept rows without identity proof", () => {
+    const tempRoot = createTempRoot();
+    const stagingReportPath = writeJson(tempRoot, "staging-report.json", buildStagingReport());
+    const mappingContractPath = writeJson(tempRoot, "mapping-contract.json", buildMappingContract());
+    const fixturePath = writeJson(tempRoot, "fixture.json", { barcode_alias_candidates: [] });
+    const unsafeAutoDecisions = buildAutoDecisionReport();
+    const unsafeAutoDecision = unsafeAutoDecisions.rows.at(0);
+    if (!unsafeAutoDecision?.identity_signals) {
+      throw new Error("Expected auto-decision fixture row with identity signals.");
+    }
+    unsafeAutoDecision.identity_signals.strong_name_evidence = false;
+    const autoDecisionsPath = writeJson(tempRoot, "auto-decisions.json", unsafeAutoDecisions);
+
+    const result = runScript([
+      "--staging-report",
+      stagingReportPath,
+      "--auto-decisions",
+      autoDecisionsPath,
+      "--mapping-contract",
+      mappingContractPath,
+      "--fixture",
+      fixturePath,
+    ]);
+
+    expect(result.status).toBe(1);
+    expect(result.stderr).toContain(
+      "Auto-accepted row 8410376061772 must prove strong name evidence.",
+    );
+  });
+
+  it("rejects auto-decision artifacts whose accepted source identities do not match staging rows", () => {
+    const tempRoot = createTempRoot();
+    const stagingReportPath = writeJson(tempRoot, "staging-report.json", buildStagingReport());
+    const mappingContractPath = writeJson(tempRoot, "mapping-contract.json", buildMappingContract());
+    const fixturePath = writeJson(tempRoot, "fixture.json", { barcode_alias_candidates: [] });
+    const mismatchedAutoDecisions = buildAutoDecisionReport();
+    const mismatchedAutoDecision = mismatchedAutoDecisions.rows.at(0);
+    if (!mismatchedAutoDecision?.source_rows?.[0]) {
+      throw new Error("Expected auto-decision fixture row with source rows.");
+    }
+    mismatchedAutoDecision.source_rows[0].item_name = "מוצר אחר";
+    const autoDecisionsPath = writeJson(tempRoot, "auto-decisions.json", mismatchedAutoDecisions);
+
+    const result = runScript([
+      "--staging-report",
+      stagingReportPath,
+      "--auto-decisions",
+      autoDecisionsPath,
+      "--mapping-contract",
+      mappingContractPath,
+      "--fixture",
+      fixturePath,
+    ]);
+
+    expect(result.status).toBe(1);
+    expect(result.stderr).toContain(
+      "Auto-accepted code 8410376061772 does not match evaluated source identities",
+    );
+  });
+
   it("keeps source_product updates guarded against existing truth-row conflicts", () => {
     const scriptSource = readFileSync(scriptPath, "utf8");
 
@@ -433,6 +535,62 @@ function buildStagingReport() {
         sourceFile: "PriceFull7290058140886-055-202606181800.gz",
         storeCode: "055",
       }),
+    ],
+  };
+}
+
+function buildAutoDecisionReport() {
+  return {
+    artifactKind: "selected_store_source_review_auto_decisions",
+    capabilityFlags: {
+      canonicalWritesAllowed: false,
+      fuzzyMatchingAllowed: false,
+      productAliasesWritten: false,
+      sourceProductsWritten: false,
+      storePricesWritten: false,
+    },
+    rows: [
+      {
+        item_code: "8410376061772",
+        automated_decision: "auto_accept_same_product_candidate",
+        code_shape: "global_ean13_shape",
+        confidence: "high",
+        decision_blockers: [],
+        identity_signals: {
+          package_conflict_detected: false,
+          strong_name_evidence: true,
+          variant_conflicts: [],
+        },
+        source_evidence: {
+          selected_store_rows_present: true,
+        },
+        import_gate: {
+          may_import_in_separate_controlled_slice: true,
+        },
+        source_rows: [
+          {
+            chain_key: "shufersal",
+            item_name: "טורטיות שוקולד צ׳פ",
+            source_row_ref:
+              "PriceFull7290027600007-007-179-20260618-030000.gz#row=1&ItemCode=8410376061772",
+            store_code: "179",
+          },
+          {
+            chain_key: "rami_levy",
+            item_name: "טורטיות שוקולד צ׳פ גרם",
+            source_row_ref:
+              "PriceFull7290058140886-055-202606181800.gz#row=2&ItemCode=8410376061772",
+            store_code: "055",
+          },
+        ],
+      },
+      {
+        item_code: "7290000189192",
+        automated_decision: "blocked_need_more_evidence",
+        import_gate: {
+          may_import_in_separate_controlled_slice: false,
+        },
+      },
     ],
   };
 }

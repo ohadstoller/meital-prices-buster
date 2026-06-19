@@ -901,6 +901,57 @@ describe("DB-backed source-of-truth evaluator CLI", { timeout: REPORT_CLI_TEST_T
     });
   }, REPORT_CLI_TEST_TIMEOUT_MS);
 
+  it("accepts selected-store refresh reports that expose snapshotDate", () => {
+    const refreshedSnapshot = buildStorePriceSnapshot();
+    refreshedSnapshot.storePriceRows = refreshedSnapshot.storePriceRows?.map((row) =>
+      row.price === null ? row : { ...row, snapshotDate: "2026-06-19" },
+    );
+
+    withTempJson("snapshot.json", refreshedSnapshot, (snapshotPath) => {
+      withTempJson(
+        "selected-store-refresh-report.json",
+        {
+          artifactKind: "selected_store_price_refresh_report",
+          counts: {
+            accepted_existing_noop_rows: 1,
+            rows_written: 0,
+          },
+          inputRefs: {
+            snapshotDate: "2026-06-19",
+          },
+          mode: "verify",
+        },
+        (refreshReportPath) => {
+          const result = runCli(
+            [
+              "--db-snapshot",
+              snapshotPath,
+              "--store-price-refresh-report",
+              refreshReportPath,
+              "--format=json",
+            ],
+            {
+              DATABASE_SSL: undefined,
+              DATABASE_SSL_CA: undefined,
+              DATABASE_SSL_INSECURE: undefined,
+              DATABASE_URL: undefined,
+              PGSSLMODE: undefined,
+              TEST_DATABASE_URL: undefined,
+            },
+          );
+
+          expect(result.status).toBe(0);
+          expect(result.stderr).toBe("");
+          const report = JSON.parse(result.stdout) as ReturnType<typeof buildReport>;
+          expect(report.storePriceProof.status).toBe("verified_first_live_subset");
+          expect(report.invalidReasons).not.toContain(
+            "store_price_snapshot_date_not_in_source_files:2026-06-19",
+          );
+        },
+      );
+    });
+  }, REPORT_CLI_TEST_TIMEOUT_MS);
+
   it("accepts verified no-op selected-store expansion evidence", () => {
     const snapshot = buildStorePriceSnapshot();
     snapshot.counts.canonicalProducts += 1;
@@ -974,6 +1025,85 @@ describe("DB-backed source-of-truth evaluator CLI", { timeout: REPORT_CLI_TEST_T
           });
         },
       );
+    });
+  }, REPORT_CLI_TEST_TIMEOUT_MS);
+
+  it("accepts multiple verified selected-store expansion reports as additive controlled counts", () => {
+    const snapshot = buildStorePriceSnapshot();
+    snapshot.counts.canonicalProducts += 3;
+    snapshot.counts.inactiveProductAliases += 3;
+    snapshot.counts.sourceProducts += 6;
+    snapshot.counts.storePrices += 6;
+    const selectedStoreExpansionReport = (acceptedCandidates: number) => ({
+      artifactKind: "selected_store_catalog_expansion_report",
+      capabilityFlags: {
+        activeAliasesWritten: false,
+        aliasActivationAllowed: false,
+        fuzzyMatchingAllowed: false,
+        liveProofPromoted: false,
+      },
+      counts: {
+        accepted_candidates: acceptedCandidates,
+        accepted_source_rows: acceptedCandidates * 2,
+        accepted_store_prices: acceptedCandidates * 2,
+      },
+      databaseCounts: {
+        active_aliases_for_expanded_barcodes: 0,
+        canonical_products: acceptedCandidates,
+        inactive_product_aliases: acceptedCandidates,
+        source_products: acceptedCandidates * 2,
+        store_prices: acceptedCandidates * 2,
+        write_strategy: "row_by_row_upsert",
+      },
+      policy: {
+        arbitrary_hebrew_receipt_support_claimed: false,
+        expansion_policy: "selected_store_official_exact_code_expansion_2026_06_18",
+        fuzzy_matching_enabled: false,
+        identity_rule: "same_valid_global_barcode_in_both_locked_selected_stores",
+        no_manual_receipt_codes_as_truth: true,
+      },
+      selectedStores: [
+        { chainKey: "shufersal", externalStoreId: "179" },
+        { chainKey: "rami_levy", externalStoreId: "055" },
+      ],
+      status: "verification_completed",
+    });
+
+    withTempJson("snapshot.json", snapshot, (snapshotPath) => {
+      withTempJson("selected-store-expansion-a.json", selectedStoreExpansionReport(1), (firstPath) => {
+        withTempJson(
+          "selected-store-expansion-b.json",
+          selectedStoreExpansionReport(2),
+          (secondPath) => {
+            const result = runCli(
+              [
+                "--db-snapshot",
+                snapshotPath,
+                "--selected-store-expansion-report",
+                firstPath,
+                "--selected-store-expansion-report",
+                secondPath,
+                "--format=json",
+              ],
+              {
+                DATABASE_SSL: undefined,
+                DATABASE_SSL_CA: undefined,
+                DATABASE_SSL_INSECURE: undefined,
+                DATABASE_URL: undefined,
+                PGSSLMODE: undefined,
+                TEST_DATABASE_URL: undefined,
+              },
+            );
+
+            expect(result.status).toBe(0);
+            expect(result.stderr).toBe("");
+            const report = JSON.parse(result.stdout) as ReturnType<typeof buildReport>;
+            expect(report.status).toBe("blocked_db_source_of_truth_evaluator");
+            expect(report.invalidReasons).toEqual([]);
+            expect(report.totals.falsePositives).toBe(0);
+          },
+        );
+      });
     });
   }, REPORT_CLI_TEST_TIMEOUT_MS);
 

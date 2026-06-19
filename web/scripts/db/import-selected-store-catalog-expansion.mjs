@@ -73,6 +73,7 @@ async function main() {
 
 function parseArgs(argv) {
   const options = {
+    autoDecisionsPath: null,
     fixturePath: DEFAULT_FIXTURE_PATH,
     format: "json",
     mappingContractPath: DEFAULT_MAPPING_CONTRACT_PATH,
@@ -88,6 +89,12 @@ function parseArgs(argv) {
 
     if (arg === "--staging-report") {
       options.stagingReportPath = path.resolve(requireNextArg(argv, index, arg));
+      index += 1;
+      continue;
+    }
+
+    if (arg === "--auto-decisions") {
+      options.autoDecisionsPath = path.resolve(requireNextArg(argv, index, arg));
       index += 1;
       continue;
     }
@@ -163,17 +170,23 @@ function requireNextArg(argv, index, flag) {
 }
 
 async function loadArtifacts(options) {
-  const [stagingFile, mappingFile, fixtureFile] = await Promise.all([
+  const [stagingFile, mappingFile, fixtureFile, autoDecisionFile] = await Promise.all([
     loadJsonWithText(options.stagingReportPath),
     loadJsonWithText(options.mappingContractPath),
     loadJsonWithText(options.fixturePath),
+    options.autoDecisionsPath ? loadJsonWithText(options.autoDecisionsPath) : Promise.resolve(null),
   ]);
-  validateArtifacts(stagingFile.value, mappingFile.value, fixtureFile.value);
+  validateArtifacts(stagingFile.value, mappingFile.value, fixtureFile.value, autoDecisionFile?.value);
   return {
+    autoDecisionReport: autoDecisionFile?.value ?? null,
+    autoDecisionReportSha256: autoDecisionFile ? sha256(autoDecisionFile.text) : null,
     fixture: fixtureFile.value,
     fixtureSha256: sha256(fixtureFile.text),
     mappingContract: mappingFile.value,
     paths: {
+      autoDecisionsPath: options.autoDecisionsPath
+        ? path.relative(REPO_ROOT, options.autoDecisionsPath)
+        : null,
       fixturePath: path.relative(REPO_ROOT, options.fixturePath),
       mappingContractPath: path.relative(REPO_ROOT, options.mappingContractPath),
       stagingReportPath: path.relative(REPO_ROOT, options.stagingReportPath),
@@ -191,7 +204,7 @@ async function loadJsonWithText(filePath) {
   };
 }
 
-function validateArtifacts(stagingReport, mappingContract, fixture) {
+function validateArtifacts(stagingReport, mappingContract, fixture, autoDecisionReport) {
   assert(
     stagingReport?.artifactKind === "official_catalog_staging_report",
     "Unsupported staging report: expected official_catalog_staging_report.",
@@ -212,10 +225,26 @@ function validateArtifacts(stagingReport, mappingContract, fixture) {
     Array.isArray(fixture?.barcode_alias_candidates),
     "Fixture must include barcode_alias_candidates[].",
   );
+  if (autoDecisionReport) {
+    assert(
+      autoDecisionReport.artifactKind === "selected_store_source_review_auto_decisions",
+      "Unsupported auto-decisions report: expected selected_store_source_review_auto_decisions.",
+    );
+    assert(Array.isArray(autoDecisionReport.rows), "Auto-decisions report must include rows[].");
+    assert(
+      autoDecisionReport.capabilityFlags?.canonicalWritesAllowed === false &&
+        autoDecisionReport.capabilityFlags?.sourceProductsWritten === false &&
+        autoDecisionReport.capabilityFlags?.productAliasesWritten === false &&
+        autoDecisionReport.capabilityFlags?.storePricesWritten === false &&
+        autoDecisionReport.capabilityFlags?.fuzzyMatchingAllowed === false,
+      "Auto-decisions report must be fail-closed for DB writes and fuzzy matching.",
+    );
+  }
 }
 
 function buildExpansionPlan(artifacts) {
   const selectedStores = loadSelectedStores(artifacts.mappingContract);
+  const autoDecisionFilter = buildAutoDecisionFilter(artifacts.autoDecisionReport);
   const existingFixtureCodes = new Set(
     artifacts.fixture.barcode_alias_candidates.map((alias) => String(alias.normalized_alias)),
   );
@@ -243,6 +272,11 @@ function buildExpansionPlan(artifacts) {
   for (const [code, rows] of [...rowsByCode.entries()].sort(([left], [right]) =>
     left.localeCompare(right),
   )) {
+    if (autoDecisionFilter && !autoDecisionFilter.acceptedCodes.has(code)) {
+      addRejected(rejectedReasonCounts, rejectedSamples, "not_auto_decision_accepted_candidate", rows[0]);
+      continue;
+    }
+
     if (existingFixtureCodes.has(code)) {
       addRejected(rejectedReasonCounts, rejectedSamples, "existing_exact_code_in_seed_fixture", rows[0]);
       continue;
@@ -274,7 +308,22 @@ function buildExpansionPlan(artifacts) {
         store_ref: store.storeRef,
       };
     });
+    if (autoDecisionFilter) {
+      assertAutoDecisionSourceRowsMatch(autoDecisionFilter, code, orderedRows);
+    }
     acceptedCandidates.push(buildAcceptedCandidate(code, orderedRows));
+  }
+  if (autoDecisionFilter) {
+    const acceptedCodes = new Set(
+      acceptedCandidates.map((candidate) => candidate.source_rows[0].source_item_code),
+    );
+    const missingAcceptedCodes = [...autoDecisionFilter.acceptedCodes].filter(
+      (code) => !acceptedCodes.has(code),
+    );
+    assert(
+      missingAcceptedCodes.length === 0,
+      `Auto-accepted codes missing from selected-store staging candidates: ${missingAcceptedCodes.join(", ")}.`,
+    );
   }
 
   return {
@@ -292,6 +341,88 @@ function buildExpansionPlan(artifacts) {
     selectedStores,
     sourceFiles: artifacts.stagingReport.sourceFiles.map(sanitizeSourceFileForEvidence),
   };
+}
+
+function buildAutoDecisionFilter(autoDecisionReport) {
+  if (!autoDecisionReport) return null;
+  const acceptedCodes = new Set();
+  const acceptedSourceIdentityKeysByCode = new Map();
+  for (const row of autoDecisionReport.rows) {
+    if (row.automated_decision !== "auto_accept_same_product_candidate") continue;
+    assert(!acceptedCodes.has(String(row.item_code)), `Duplicate auto-accepted row ${row.item_code}.`);
+    assert(row.code_shape === "global_ean13_shape", `Auto-accepted row ${row.item_code} must be global EAN-13.`);
+    assert(row.confidence === "high", `Auto-accepted row ${row.item_code} must be high confidence.`);
+    assert(
+      Array.isArray(row.decision_blockers) && row.decision_blockers.length === 0,
+      `Auto-accepted row ${row.item_code} must not include decision blockers.`,
+    );
+    assert(
+      row.source_evidence?.selected_store_rows_present === true,
+      `Auto-accepted row ${row.item_code} must prove selected-store source rows.`,
+    );
+    assert(
+      row.identity_signals?.strong_name_evidence === true,
+      `Auto-accepted row ${row.item_code} must prove strong name evidence.`,
+    );
+    assert(
+      row.identity_signals?.package_conflict_detected === false,
+      `Auto-accepted row ${row.item_code} must not include package conflicts.`,
+    );
+    assert(
+      Array.isArray(row.identity_signals?.variant_conflicts) &&
+        row.identity_signals.variant_conflicts.length === 0,
+      `Auto-accepted row ${row.item_code} must not include variant conflicts.`,
+    );
+    assert(
+      row.import_gate?.may_import_in_separate_controlled_slice === true,
+      `Auto-accepted row ${row.item_code} must set may_import_in_separate_controlled_slice=true.`,
+    );
+    const sourceRows = Array.isArray(row.source_rows) ? row.source_rows : [];
+    const sourceIdentityKeys = new Set(
+      sourceRows.map((sourceRow) => sourceIdentityKey(sourceRow)).filter(Boolean),
+    );
+    const sourceRefs = new Set(
+      sourceRows
+        .map((sourceRow) => sourceRow?.source_row_ref)
+        .filter((sourceRef) => typeof sourceRef === "string" && sourceRef.length > 0),
+    );
+    assert(sourceRefs.size === 2, `Auto-accepted row ${row.item_code} must include two source refs.`);
+    assert(sourceIdentityKeys.size === 2, `Auto-accepted row ${row.item_code} must include two source identity keys.`);
+    acceptedCodes.add(String(row.item_code));
+    acceptedSourceIdentityKeysByCode.set(String(row.item_code), sourceIdentityKeys);
+  }
+  assert(acceptedCodes.size > 0, "Auto-decisions report has no accepted candidates to import.");
+  return { acceptedCodes, acceptedSourceIdentityKeysByCode };
+}
+
+function assertAutoDecisionSourceRowsMatch(autoDecisionFilter, code, orderedRows) {
+  const expectedSourceIdentityKeys = autoDecisionFilter.acceptedSourceIdentityKeysByCode.get(code);
+  assert(expectedSourceIdentityKeys, `Auto-accepted code ${code} is missing source identity evidence.`);
+  const actualSourceIdentityKeys = new Set(orderedRows.map((row) => sourceIdentityKey(row)).filter(Boolean));
+  const missingIdentityKeys = [...expectedSourceIdentityKeys].filter(
+    (identityKey) => !actualSourceIdentityKeys.has(identityKey),
+  );
+  assert(
+    missingIdentityKeys.length === 0,
+    `Auto-accepted code ${code} does not match evaluated source identities: ${missingIdentityKeys.join(", ")}.`,
+  );
+}
+
+function sourceIdentityKey(row) {
+  if (!row?.chain_key || !row?.store_code || !row?.item_name) return null;
+  return [row.chain_key, String(row.store_code), normalizeIdentityName(row.item_name)].join(":");
+}
+
+function normalizeIdentityName(value) {
+  return String(value)
+    .replace(/[״׳"']/gu, "")
+    .replace(/[+]/gu, " ")
+    .replace(/([א-ת])(\d)/gu, "$1 $2")
+    .replace(/(\d)([א-ת])/gu, "$1 $2")
+    .replace(/[^\p{L}\p{N}.]+/gu, " ")
+    .replace(/\s+/gu, " ")
+    .trim()
+    .toLowerCase();
 }
 
 function sanitizeSourceFileForEvidence(sourceFile) {
@@ -618,6 +749,12 @@ async function upsertImportSnapshot(client, plan, artifacts) {
     ),
   );
   const sourceMetadata = {
+    ...(artifacts.paths.autoDecisionsPath
+      ? {
+          auto_decisions_artifact: artifacts.paths.autoDecisionsPath,
+          auto_decisions_sha256: artifacts.autoDecisionReportSha256,
+        }
+      : {}),
     expansion_policy: EXPANSION_POLICY,
     fixture_artifact: artifacts.paths.fixturePath,
     fixture_sha256: artifacts.fixtureSha256,
@@ -1270,6 +1407,8 @@ function buildResult({ artifacts, databaseCounts, mode, options, plan }) {
     databaseCounts,
     generatedAt: new Date().toISOString(),
     inputRefs: {
+      auto_decisions: artifacts.paths.autoDecisionsPath,
+      auto_decisions_sha256: artifacts.autoDecisionReportSha256,
       fixture: artifacts.paths.fixturePath,
       mapping_contract: artifacts.paths.mappingContractPath,
       staging_report: artifacts.paths.stagingReportPath,
@@ -1298,7 +1437,10 @@ function buildResult({ artifacts, databaseCounts, mode, options, plan }) {
 }
 
 function expansionId(artifacts) {
-  return `selected_store_catalog_expansion:${artifacts.stagingReportSha256.slice(0, 16)}`;
+  const autoDecisionPart = artifacts.autoDecisionReportSha256
+    ? `:${artifacts.autoDecisionReportSha256.slice(0, 16)}`
+    : "";
+  return `selected_store_catalog_expansion:${artifacts.stagingReportSha256.slice(0, 16)}${autoDecisionPart}`;
 }
 
 function maxDate(values) {
@@ -1325,6 +1467,7 @@ Default mode is dry-run and writes nothing.
 
 Options:
   --staging-report FILE       Full official catalog staging report with stagingRows[]
+  --auto-decisions FILE       Optional auto-decision report; imports only accepted candidates
   --mapping-contract FILE     Mapping contract for locked selected stores
   --fixture FILE              Existing MVP fixture, used to exclude already-seeded codes
   --report-detail full|summary

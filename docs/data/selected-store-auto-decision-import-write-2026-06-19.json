@@ -1,0 +1,875 @@
+{
+  "artifactKind": "selected_store_catalog_expansion_report",
+  "artifactVersion": "1.0",
+  "mode": "write",
+  "status": "write_verified_existing_noop",
+  "capabilityFlags": {
+    "activeAliasesWritten": false,
+    "aliasActivationAllowed": false,
+    "canonicalProductsWritten": false,
+    "fuzzyMatchingAllowed": false,
+    "liveProofPromoted": false,
+    "sourceProductsWritten": false,
+    "stagingRowsWritten": false,
+    "storePricesWritten": false
+  },
+  "counts": {
+    "accepted_candidates": 4,
+    "accepted_source_rows": 8,
+    "accepted_store_prices": 8,
+    "rejected_candidates": 11353,
+    "selected_source_files": 2,
+    "selected_stores": 2
+  },
+  "databaseCounts": {
+    "active_aliases_for_expanded_barcodes": 0,
+    "content_bound_alias_rows": 4,
+    "content_bound_source_products": 8,
+    "content_bound_store_prices": 8,
+    "canonical_products": 4,
+    "inactive_product_aliases": 4,
+    "source_products": 8,
+    "store_prices": 8,
+    "write_strategy": "verified_existing_noop"
+  },
+  "generatedAt": "2026-06-19T14:24:43.535Z",
+  "inputRefs": {
+    "auto_decisions": "docs/data/selected-store-source-review-auto-decisions-2026-06-19.json",
+    "auto_decisions_sha256": "095a8f59ca12bba4d29f735661eaa5cc9efe4ed644943e8248bb0222a42b4697",
+    "fixture": "docs/data/mvp-canonical-seed-fixture.json",
+    "mapping_contract": "docs/data/mvp-canonical-seed-import-mapping-contract.json",
+    "staging_report": ".omx/tmp/selected-store-staging-auto-decision-full-2026-06-19.json",
+    "staging_report_sha256": "2df1648b9bf5723f0dd27988f81ade05030ff63cbee0816136df5630b3b7b754"
+  },
+  "policy": {
+    "expansion_policy": "selected_store_official_exact_code_expansion_2026_06_18",
+    "identity_rule": "same_valid_global_barcode_in_both_locked_selected_stores",
+    "no_manual_receipt_codes_as_truth": true,
+    "fuzzy_matching_enabled": false,
+    "arbitrary_hebrew_receipt_support_claimed": false
+  },
+  "selectedStores": [
+    {
+      "chainCode": "7290027600007",
+      "chainKey": "shufersal",
+      "externalStoreId": "179",
+      "storeRef": "store_shufersal_express_ramat_gan_haraa_152"
+    },
+    {
+      "chainCode": "7290058140886",
+      "chainKey": "rami_levy",
+      "externalStoreId": "055",
+      "storeRef": "store_rami_levy_ramat_hahayal_dvora_127"
+    }
+  ],
+  "sourceFiles": [
+    {
+      "chain_code": "7290027600007",
+      "chain_key": "shufersal",
+      "download_url": "https://pricesprodpublic.blob.core.windows.net/pricefull/PriceFull7290027600007-007-179-20260619-030000.gz",
+      "duplicate_row_count": 0,
+      "external_store_id": "179",
+      "source_file": "PriceFull7290027600007-007-179-20260619-030000.gz",
+      "snapshot_date": "2026-06-19",
+      "source_row_count": 3490,
+      "staging_row_count": 3490,
+      "warning_count": 1
+    },
+    {
+      "chain_code": "7290058140886",
+      "chain_key": "rami_levy",
+      "download_url": "https://url.publishedprices.co.il/file/d/PriceFull7290058140886-055-202606191200.gz",
+      "duplicate_row_count": 9,
+      "external_store_id": "055",
+      "source_file": "PriceFull7290058140886-055-202606191200.gz",
+      "snapshot_date": "2026-06-19",
+      "source_row_count": 9478,
+      "staging_row_count": 9469,
+      "warning_count": 351
+    }
+  ],
+  "identityCompatibility": {
+    "status": "report_only_cross_store_identity_field_disagreements_present",
+    "counts": {
+      "accepted_candidates": 4,
+      "manufacturer_name_disagreement_candidates": 4,
+      "normalized_name_disagreement_candidates": 4,
+      "quantity_unit_disagreement_candidates": 4,
+      "quantity_value_disagreement_candidates": 0,
+      "unit_of_measure_disagreement_candidates": 4
+    },
+    "samples": [
+      {
+        "canonical_key": "cp_catalog_7290019014706",
+        "identity_rule": "same_valid_global_barcode_in_both_locked_selected_stores",
+        "issues": [
+          "manufacturer_name_disagreement",
+          "normalized_name_disagreement",
+          "quantity_unit_disagreement",
+          "unit_of_measure_disagreement"
+        ],
+        "source_rows": [
+          {
+            "chain_key": "shufersal",
+            "manufacturer_name": "סאסאטק אגש\"ח בע\"מ",
+            "normalized_source_item_name": "נוזל רצפות פרש וויט1.35ל",
+            "quantity_unit": "ליטר",
+            "quantity_value": 1.35,
+            "source_item_code": "7290019014706",
+            "source_item_name": "נוזל רצפות פרש וויט1.35ל",
+            "source_row_ref": "PriceFull7290027600007-007-179-20260619-030000.gz#row=1566&ItemCode=7290019014706",
+            "store_ref": "store_shufersal_express_ramat_gan_haraa_152",
+            "unit_of_measure": "1ליטר"
+          },
+          {
+            "chain_key": "rami_levy",
+            "manufacturer_name": "לא ידוע",
+            "normalized_source_item_name": "נוזל רצפות פרש ווייט",
+            "quantity_unit": "יחידה",
+            "quantity_value": null,
+            "source_item_code": "7290019014706",
+            "source_item_name": "נוזל רצפות פרש ווייט",
+            "source_row_ref": "PriceFull7290058140886-055-202606191200.gz#row=2483&ItemCode=7290019014706",
+            "store_ref": "store_rami_levy_ramat_hahayal_dvora_127",
+            "unit_of_measure": "יחידה"
+          }
+        ]
+      },
+      {
+        "canonical_key": "cp_catalog_7290111342738",
+        "identity_rule": "same_valid_global_barcode_in_both_locked_selected_stores",
+        "issues": [
+          "manufacturer_name_disagreement",
+          "normalized_name_disagreement",
+          "quantity_unit_disagreement",
+          "unit_of_measure_disagreement"
+        ],
+        "source_rows": [
+          {
+            "chain_key": "shufersal",
+            "manufacturer_name": "---",
+            "normalized_source_item_name": "לילי לח קידס מארז 4",
+            "quantity_unit": "יחידות",
+            "quantity_value": 1,
+            "source_item_code": "7290111342738",
+            "source_item_name": "לילי לח קידס מארז 4",
+            "source_row_ref": "PriceFull7290027600007-007-179-20260619-030000.gz#row=2121&ItemCode=7290111342738",
+            "store_ref": "store_shufersal_express_ramat_gan_haraa_152",
+            "unit_of_measure": "יחידות"
+          },
+          {
+            "chain_key": "rami_levy",
+            "manufacturer_name": "לא ידוע",
+            "normalized_source_item_name": "לילי לח קידס 4יח",
+            "quantity_unit": "יחידה",
+            "quantity_value": null,
+            "source_item_code": "7290111342738",
+            "source_item_name": "לילי לח קידס 4יח",
+            "source_row_ref": "PriceFull7290058140886-055-202606191200.gz#row=1104&ItemCode=7290111342738",
+            "store_ref": "store_rami_levy_ramat_hahayal_dvora_127",
+            "unit_of_measure": "יחידה"
+          }
+        ]
+      },
+      {
+        "canonical_key": "cp_catalog_7622202265648",
+        "identity_rule": "same_valid_global_barcode_in_both_locked_selected_stores",
+        "issues": [
+          "manufacturer_name_disagreement",
+          "normalized_name_disagreement",
+          "quantity_unit_disagreement",
+          "unit_of_measure_disagreement"
+        ],
+        "source_rows": [
+          {
+            "chain_key": "shufersal",
+            "manufacturer_name": "---",
+            "normalized_source_item_name": "שוקולד לבן מילקה 90 גרם",
+            "quantity_unit": "גרם",
+            "quantity_value": 90,
+            "source_item_code": "7622202265648",
+            "source_item_name": "שוקולד לבן מילקה 90 גרם",
+            "source_row_ref": "PriceFull7290027600007-007-179-20260619-030000.gz#row=3196&ItemCode=7622202265648",
+            "store_ref": "store_shufersal_express_ramat_gan_haraa_152",
+            "unit_of_measure": "100 גרם"
+          },
+          {
+            "chain_key": "rami_levy",
+            "manufacturer_name": "לא ידוע",
+            "normalized_source_item_name": "מילקה שוקולד לבן 90",
+            "quantity_unit": "יחידה",
+            "quantity_value": null,
+            "source_item_code": "7622202265648",
+            "source_item_name": "מילקה שוקולד לבן 90",
+            "source_row_ref": "PriceFull7290058140886-055-202606191200.gz#row=7505&ItemCode=7622202265648",
+            "store_ref": "store_rami_levy_ramat_hahayal_dvora_127",
+            "unit_of_measure": "יחידה"
+          }
+        ]
+      },
+      {
+        "canonical_key": "cp_catalog_7622202268298",
+        "identity_rule": "same_valid_global_barcode_in_both_locked_selected_stores",
+        "issues": [
+          "manufacturer_name_disagreement",
+          "normalized_name_disagreement",
+          "quantity_unit_disagreement",
+          "unit_of_measure_disagreement"
+        ],
+        "source_rows": [
+          {
+            "chain_key": "shufersal",
+            "manufacturer_name": "---",
+            "normalized_source_item_name": "שוקולד חלב מילקה 90 גרם",
+            "quantity_unit": "גרם",
+            "quantity_value": 90,
+            "source_item_code": "7622202268298",
+            "source_item_name": "שוקולד חלב מילקה 90 גרם",
+            "source_row_ref": "PriceFull7290027600007-007-179-20260619-030000.gz#row=3197&ItemCode=7622202268298",
+            "store_ref": "store_shufersal_express_ramat_gan_haraa_152",
+            "unit_of_measure": "100 גרם"
+          },
+          {
+            "chain_key": "rami_levy",
+            "manufacturer_name": "לא ידוע",
+            "normalized_source_item_name": "שוקולד חלב מילקה 90",
+            "quantity_unit": "יחידה",
+            "quantity_value": null,
+            "source_item_code": "7622202268298",
+            "source_item_name": "שוקולד חלב מילקה 90",
+            "source_row_ref": "PriceFull7290058140886-055-202606191200.gz#row=7826&ItemCode=7622202268298",
+            "store_ref": "store_rami_levy_ramat_hahayal_dvora_127",
+            "unit_of_measure": "יחידה"
+          }
+        ]
+      }
+    ],
+    "blockerSemantics": "Report-only compatibility disagreements do not block exact same-code staging/import, but they cannot approve aliases, fuzzy matching, or arbitrary receipt support."
+  },
+  "blockers": [
+    "active_aliases_still_require_manifest_evaluator_gate",
+    "fuzzy_matching_disabled",
+    "broad_arbitrary_receipt_support_not_claimed"
+  ],
+  "rejectedReasonCounts": {
+    "unsupported_barcode_kind:chain_private": 312,
+    "unsupported_barcode_kind:invalid": 139,
+    "not_auto_decision_accepted_candidate": 10902
+  },
+  "rejectedSamples": [
+    {
+      "chain_key": "shufersal",
+      "item_code": "11210000094",
+      "item_name": "רוטב טבסקו 60 מ\"ל",
+      "reason": "unsupported_barcode_kind:chain_private",
+      "source_row_ref": "PriceFull7290027600007-007-179-20260619-030000.gz#row=1&ItemCode=11210000094",
+      "store_code": "179"
+    },
+    {
+      "chain_key": "shufersal",
+      "item_code": "11210009387",
+      "item_name": "רוטב טבסקו ירוק 60 מ\"ל",
+      "reason": "unsupported_barcode_kind:chain_private",
+      "source_row_ref": "PriceFull7290027600007-007-179-20260619-030000.gz#row=2&ItemCode=11210009387",
+      "store_code": "179"
+    },
+    {
+      "chain_key": "shufersal",
+      "item_code": "11210698055",
+      "item_name": "טבסקו סרירצה 566 מ\"ל",
+      "reason": "unsupported_barcode_kind:chain_private",
+      "source_row_ref": "PriceFull7290027600007-007-179-20260619-030000.gz#row=3&ItemCode=11210698055",
+      "store_code": "179"
+    },
+    {
+      "chain_key": "shufersal",
+      "item_code": "16000423534",
+      "item_name": "חטיף שיבולת ושוקולד5",
+      "reason": "unsupported_barcode_kind:chain_private",
+      "source_row_ref": "PriceFull7290027600007-007-179-20260619-030000.gz#row=4&ItemCode=16000423534",
+      "store_code": "179"
+    },
+    {
+      "chain_key": "shufersal",
+      "item_code": "16000548404",
+      "item_name": "חטיף נייטשר וואלי דבש5יח",
+      "reason": "unsupported_barcode_kind:chain_private",
+      "source_row_ref": "PriceFull7290027600007-007-179-20260619-030000.gz#row=5&ItemCode=16000548404",
+      "store_code": "179"
+    },
+    {
+      "chain_key": "shufersal",
+      "item_code": "18000701223",
+      "item_name": "תערובת לעוגת שוקולד425גר",
+      "reason": "unsupported_barcode_kind:chain_private",
+      "source_row_ref": "PriceFull7290027600007-007-179-20260619-030000.gz#row=6&ItemCode=18000701223",
+      "store_code": "179"
+    },
+    {
+      "chain_key": "shufersal",
+      "item_code": "18000703494",
+      "item_name": "תערובת לעוגת וניל 390גרם",
+      "reason": "unsupported_barcode_kind:chain_private",
+      "source_row_ref": "PriceFull7290027600007-007-179-20260619-030000.gz#row=7&ItemCode=18000703494",
+      "store_code": "179"
+    },
+    {
+      "chain_key": "shufersal",
+      "item_code": "18000766413",
+      "item_name": "תערובת לעוגה בראוניס415ג",
+      "reason": "unsupported_barcode_kind:chain_private",
+      "source_row_ref": "PriceFull7290027600007-007-179-20260619-030000.gz#row=8&ItemCode=18000766413",
+      "store_code": "179"
+    },
+    {
+      "chain_key": "shufersal",
+      "item_code": "22200956932",
+      "item_name": "ספיד סטיק גל24/7כחול85ג",
+      "reason": "unsupported_barcode_kind:chain_private",
+      "source_row_ref": "PriceFull7290027600007-007-179-20260619-030000.gz#row=9&ItemCode=22200956932",
+      "store_code": "179"
+    },
+    {
+      "chain_key": "shufersal",
+      "item_code": "25675120037",
+      "item_name": "חמצוצים בטעם תות 100 גרם",
+      "reason": "unsupported_barcode_kind:chain_private",
+      "source_row_ref": "PriceFull7290027600007-007-179-20260619-030000.gz#row=10&ItemCode=25675120037",
+      "store_code": "179"
+    },
+    {
+      "chain_key": "shufersal",
+      "item_code": "25675120068",
+      "item_name": "חמצוצים בטעם קולה 100גרם",
+      "reason": "unsupported_barcode_kind:chain_private",
+      "source_row_ref": "PriceFull7290027600007-007-179-20260619-030000.gz#row=11&ItemCode=25675120068",
+      "store_code": "179"
+    },
+    {
+      "chain_key": "shufersal",
+      "item_code": "27000867044",
+      "item_name": "רוטב ברביקיו לתיבול510ג",
+      "reason": "unsupported_barcode_kind:chain_private",
+      "source_row_ref": "PriceFull7290027600007-007-179-20260619-030000.gz#row=12&ItemCode=27000867044",
+      "store_code": "179"
+    },
+    {
+      "chain_key": "shufersal",
+      "item_code": "30107014",
+      "item_name": "נייר גלגול גדול+פילטר יח",
+      "reason": "unsupported_barcode_kind:chain_private",
+      "source_row_ref": "PriceFull7290027600007-007-179-20260619-030000.gz#row=13&ItemCode=30107014",
+      "store_code": "179"
+    },
+    {
+      "chain_key": "shufersal",
+      "item_code": "30112902",
+      "item_name": "נייר גלגול קטן+פילטר יח",
+      "reason": "unsupported_barcode_kind:chain_private",
+      "source_row_ref": "PriceFull7290027600007-007-179-20260619-030000.gz#row=14&ItemCode=30112902",
+      "store_code": "179"
+    },
+    {
+      "chain_key": "shufersal",
+      "item_code": "30112919",
+      "item_name": "נייר גלגול בינוני+פילטר",
+      "reason": "unsupported_barcode_kind:chain_private",
+      "source_row_ref": "PriceFull7290027600007-007-179-20260619-030000.gz#row=15&ItemCode=30112919",
+      "store_code": "179"
+    },
+    {
+      "chain_key": "shufersal",
+      "item_code": "32700950682",
+      "item_name": "שמפו שלוש באחד",
+      "reason": "unsupported_barcode_kind:chain_private",
+      "source_row_ref": "PriceFull7290027600007-007-179-20260619-030000.gz#row=26&ItemCode=32700950682",
+      "store_code": "179"
+    },
+    {
+      "chain_key": "shufersal",
+      "item_code": "34000250103",
+      "item_name": "חט.שוקולד בוטנים39ג ריסז",
+      "reason": "unsupported_barcode_kind:chain_private",
+      "source_row_ref": "PriceFull7290027600007-007-179-20260619-030000.gz#row=28&ItemCode=34000250103",
+      "store_code": "179"
+    },
+    {
+      "chain_key": "shufersal",
+      "item_code": "34000312177",
+      "item_name": "סירופ שוקולד 680 גרם",
+      "reason": "unsupported_barcode_kind:chain_private",
+      "source_row_ref": "PriceFull7290027600007-007-179-20260619-030000.gz#row=29&ItemCode=34000312177",
+      "store_code": "179"
+    },
+    {
+      "chain_key": "shufersal",
+      "item_code": "36000183399",
+      "item_name": "12 האגיס חיתולי שחיה S",
+      "reason": "unsupported_barcode_kind:chain_private",
+      "source_row_ref": "PriceFull7290027600007-007-179-20260619-030000.gz#row=41&ItemCode=36000183399",
+      "store_code": "179"
+    },
+    {
+      "chain_key": "shufersal",
+      "item_code": "37600309417",
+      "item_name": "חמאת בוטנ.סקיפי קלאסי454",
+      "reason": "unsupported_barcode_kind:chain_private",
+      "source_row_ref": "PriceFull7290027600007-007-179-20260619-030000.gz#row=45&ItemCode=37600309417",
+      "store_code": "179"
+    },
+    {
+      "chain_key": "shufersal",
+      "item_code": "37600309424",
+      "item_name": "חמאת בוטנ.סקיפי שברים454",
+      "reason": "unsupported_barcode_kind:chain_private",
+      "source_row_ref": "PriceFull7290027600007-007-179-20260619-030000.gz#row=46&ItemCode=37600309424",
+      "store_code": "179"
+    },
+    {
+      "chain_key": "shufersal",
+      "item_code": "37600311571",
+      "item_name": "חמאת בוטנים ללת\"ס340",
+      "reason": "unsupported_barcode_kind:chain_private",
+      "source_row_ref": "PriceFull7290027600007-007-179-20260619-030000.gz#row=47&ItemCode=37600311571",
+      "store_code": "179"
+    },
+    {
+      "chain_key": "shufersal",
+      "item_code": "38000138430",
+      "item_name": "פרינגלס שמנת בצל 158 גרם",
+      "reason": "unsupported_barcode_kind:chain_private",
+      "source_row_ref": "PriceFull7290027600007-007-179-20260619-030000.gz#row=48&ItemCode=38000138430",
+      "store_code": "179"
+    },
+    {
+      "chain_key": "shufersal",
+      "item_code": "38000183713",
+      "item_name": "פרינגלס ברביקיו 158 גרם",
+      "reason": "unsupported_barcode_kind:chain_private",
+      "source_row_ref": "PriceFull7290027600007-007-179-20260619-030000.gz#row=49&ItemCode=38000183713",
+      "store_code": "179"
+    },
+    {
+      "chain_key": "shufersal",
+      "item_code": "40052403",
+      "item_name": "חטיף קיט קאט אצבעות41ג",
+      "reason": "unsupported_barcode_kind:chain_private",
+      "source_row_ref": "PriceFull7290027600007-007-179-20260619-030000.gz#row=56&ItemCode=40052403",
+      "store_code": "179"
+    },
+    {
+      "chain_key": "shufersal",
+      "item_code": "42138105",
+      "item_name": "וינסטון סופר סלמס כחול ח",
+      "reason": "unsupported_barcode_kind:chain_private",
+      "source_row_ref": "PriceFull7290027600007-007-179-20260619-030000.gz#row=104&ItemCode=42138105",
+      "store_code": "179"
+    },
+    {
+      "chain_key": "shufersal",
+      "item_code": "42138129",
+      "item_name": "וינסטון סופר סלמס מנטל ח",
+      "reason": "unsupported_barcode_kind:chain_private",
+      "source_row_ref": "PriceFull7290027600007-007-179-20260619-030000.gz#row=105&ItemCode=42138129",
+      "store_code": "179"
+    },
+    {
+      "chain_key": "shufersal",
+      "item_code": "46214731552",
+      "item_name": "עוגיות שוקולד ציפס225גר",
+      "reason": "unsupported_barcode_kind:chain_private",
+      "source_row_ref": "PriceFull7290027600007-007-179-20260619-030000.gz#row=116&ItemCode=46214731552",
+      "store_code": "179"
+    },
+    {
+      "chain_key": "shufersal",
+      "item_code": "50000170180",
+      "item_name": "פריסקיז עוף ברוטב 156גרם",
+      "reason": "unsupported_barcode_kind:chain_private",
+      "source_row_ref": "PriceFull7290027600007-007-179-20260619-030000.gz#row=194&ItemCode=50000170180",
+      "store_code": "179"
+    },
+    {
+      "chain_key": "shufersal",
+      "item_code": "50000543533",
+      "item_name": "פריסקיז פטה סלמון 156 גר",
+      "reason": "unsupported_barcode_kind:chain_private",
+      "source_row_ref": "PriceFull7290027600007-007-179-20260619-030000.gz#row=195&ItemCode=50000543533",
+      "store_code": "179"
+    },
+    {
+      "chain_key": "shufersal",
+      "item_code": "54034396",
+      "item_name": "נייר גלגול ריזלה אדום יח",
+      "reason": "unsupported_barcode_kind:chain_private",
+      "source_row_ref": "PriceFull7290027600007-007-179-20260619-030000.gz#row=247&ItemCode=54034396",
+      "store_code": "179"
+    },
+    {
+      "chain_key": "shufersal",
+      "item_code": "59039549",
+      "item_name": "ווג מנטה חפיסה",
+      "reason": "unsupported_barcode_kind:chain_private",
+      "source_row_ref": "PriceFull7290027600007-007-179-20260619-030000.gz#row=296&ItemCode=59039549",
+      "store_code": "179"
+    },
+    {
+      "chain_key": "shufersal",
+      "item_code": "59068907",
+      "item_name": "פאלמאל כחול דמי סלימס חפ",
+      "reason": "unsupported_barcode_kind:chain_private",
+      "source_row_ref": "PriceFull7290027600007-007-179-20260619-030000.gz#row=299&ItemCode=59068907",
+      "store_code": "179"
+    },
+    {
+      "chain_key": "shufersal",
+      "item_code": "59068914",
+      "item_name": "פאלמאל סילבר דמי סלימס ח",
+      "reason": "unsupported_barcode_kind:chain_private",
+      "source_row_ref": "PriceFull7290027600007-007-179-20260619-030000.gz#row=300&ItemCode=59068914",
+      "store_code": "179"
+    },
+    {
+      "chain_key": "shufersal",
+      "item_code": "59455233",
+      "item_name": "ווג כחול חפיסה",
+      "reason": "unsupported_barcode_kind:chain_private",
+      "source_row_ref": "PriceFull7290027600007-007-179-20260619-030000.gz#row=302&ItemCode=59455233",
+      "store_code": "179"
+    },
+    {
+      "chain_key": "shufersal",
+      "item_code": "59455240",
+      "item_name": "ווג לילך חפיסה",
+      "reason": "unsupported_barcode_kind:chain_private",
+      "source_row_ref": "PriceFull7290027600007-007-179-20260619-030000.gz#row=303&ItemCode=59455240",
+      "store_code": "179"
+    },
+    {
+      "chain_key": "shufersal",
+      "item_code": "60098764",
+      "item_name": "דאב רול און אורגינל 50מל",
+      "reason": "unsupported_barcode_kind:chain_private",
+      "source_row_ref": "PriceFull7290027600007-007-179-20260619-030000.gz#row=306&ItemCode=60098764",
+      "store_code": "179"
+    },
+    {
+      "chain_key": "shufersal",
+      "item_code": "64144090020",
+      "item_name": "תרסיס שמן זית 148 מ\"ל",
+      "reason": "unsupported_barcode_kind:chain_private",
+      "source_row_ref": "PriceFull7290027600007-007-179-20260619-030000.gz#row=310&ItemCode=64144090020",
+      "store_code": "179"
+    },
+    {
+      "chain_key": "shufersal",
+      "item_code": "70970475337",
+      "item_name": "סוכריות גלי אורגינל 120",
+      "reason": "unsupported_barcode_kind:chain_private",
+      "source_row_ref": "PriceFull7290027600007-007-179-20260619-030000.gz#row=324&ItemCode=70970475337",
+      "store_code": "179"
+    },
+    {
+      "chain_key": "shufersal",
+      "item_code": "70970475375",
+      "item_name": "סוכריות מגה מיקס חמוץ120",
+      "reason": "unsupported_barcode_kind:chain_private",
+      "source_row_ref": "PriceFull7290027600007-007-179-20260619-030000.gz#row=325&ItemCode=70970475375",
+      "store_code": "179"
+    },
+    {
+      "chain_key": "shufersal",
+      "item_code": "7290003444009",
+      "item_name": "חט.שוקו.חלב+חמאת בוטנ42ג",
+      "reason": "unsupported_barcode_kind:invalid",
+      "source_row_ref": "PriceFull7290027600007-007-179-20260619-030000.gz#row=933&ItemCode=7290003444009",
+      "store_code": "179"
+    },
+    {
+      "chain_key": "shufersal",
+      "item_code": "72917329",
+      "item_name": "חטיף שוקולד אגוזי 45 גרם",
+      "reason": "unsupported_barcode_kind:chain_private",
+      "source_row_ref": "PriceFull7290027600007-007-179-20260619-030000.gz#row=2595&ItemCode=72917329",
+      "store_code": "179"
+    },
+    {
+      "chain_key": "shufersal",
+      "item_code": "72917367",
+      "item_name": "חטיף טעמי 40ג עלית",
+      "reason": "unsupported_barcode_kind:chain_private",
+      "source_row_ref": "PriceFull7290027600007-007-179-20260619-030000.gz#row=2596&ItemCode=72917367",
+      "store_code": "179"
+    },
+    {
+      "chain_key": "shufersal",
+      "item_code": "72918388",
+      "item_name": "חטיף טוויסט 28 גרם עלית",
+      "reason": "unsupported_barcode_kind:chain_private",
+      "source_row_ref": "PriceFull7290027600007-007-179-20260619-030000.gz#row=2597&ItemCode=72918388",
+      "store_code": "179"
+    },
+    {
+      "chain_key": "shufersal",
+      "item_code": "72940754",
+      "item_name": "מילקי בטעם וניל 170 מ\"ל",
+      "reason": "unsupported_barcode_kind:chain_private",
+      "source_row_ref": "PriceFull7290027600007-007-179-20260619-030000.gz#row=2598&ItemCode=72940754",
+      "store_code": "179"
+    },
+    {
+      "chain_key": "shufersal",
+      "item_code": "72940761",
+      "item_name": "מילקי בטעם שוקולד 135ג",
+      "reason": "unsupported_barcode_kind:chain_private",
+      "source_row_ref": "PriceFull7290027600007-007-179-20260619-030000.gz#row=2599&ItemCode=72940761",
+      "store_code": "179"
+    },
+    {
+      "chain_key": "shufersal",
+      "item_code": "72940952",
+      "item_name": "מילקי אקסטרה קצפת 170מ\"ל",
+      "reason": "unsupported_barcode_kind:chain_private",
+      "source_row_ref": "PriceFull7290027600007-007-179-20260619-030000.gz#row=2600&ItemCode=72940952",
+      "store_code": "179"
+    },
+    {
+      "chain_key": "shufersal",
+      "item_code": "72941041",
+      "item_name": "מיני מילקי ט.שוקולד90מל",
+      "reason": "unsupported_barcode_kind:chain_private",
+      "source_row_ref": "PriceFull7290027600007-007-179-20260619-030000.gz#row=2601&ItemCode=72941041",
+      "store_code": "179"
+    },
+    {
+      "chain_key": "shufersal",
+      "item_code": "72961544",
+      "item_name": "באדי תות 3% 125 גרם",
+      "reason": "unsupported_barcode_kind:chain_private",
+      "source_row_ref": "PriceFull7290027600007-007-179-20260619-030000.gz#row=3136&ItemCode=72961544",
+      "store_code": "179"
+    },
+    {
+      "chain_key": "shufersal",
+      "item_code": "72963753",
+      "item_name": "שמ.של פעם חמוצה27% 200ג",
+      "reason": "unsupported_barcode_kind:chain_private",
+      "source_row_ref": "PriceFull7290027600007-007-179-20260619-030000.gz#row=3137&ItemCode=72963753",
+      "store_code": "179"
+    }
+  ],
+  "acceptedCandidates": [
+    {
+      "barcode_kind": "global_ean13",
+      "canonical_key": "cp_catalog_7290019014706",
+      "canonical_name": "נוזל רצפות פרש וויט1.35ל",
+      "identity_rule": "same_valid_global_barcode_in_both_locked_selected_stores",
+      "manufacturer_name": null,
+      "normalized_name": "נוזל רצפות פרש וויט1.35ל",
+      "quantity_unit": null,
+      "quantity_value": 1.35,
+      "source_rows": [
+        {
+          "barcode_kind": "global_ean13",
+          "chain_code": "7290027600007",
+          "chain_key": "shufersal",
+          "item_price": 27.9,
+          "manufacturer_name": "סאסאטק אגש\"ח בע\"מ",
+          "normalized_source_item_name": "נוזל רצפות פרש וויט1.35ל",
+          "price_update_date": "2024-12-11",
+          "quantity_unit": "ליטר",
+          "quantity_value": 1.35,
+          "source_file": "PriceFull7290027600007-007-179-20260619-030000.gz",
+          "source_item_code": "7290019014706",
+          "source_item_name": "נוזל רצפות פרש וויט1.35ל",
+          "source_row_ref": "PriceFull7290027600007-007-179-20260619-030000.gz#row=1566&ItemCode=7290019014706",
+          "snapshot_date": "2026-06-19",
+          "store_code": "179",
+          "store_ref": "store_shufersal_express_ramat_gan_haraa_152",
+          "unit_of_measure": "1ליטר",
+          "unit_price": 20.67
+        },
+        {
+          "barcode_kind": "global_ean13",
+          "chain_code": "7290058140886",
+          "chain_key": "rami_levy",
+          "item_price": 24.9,
+          "manufacturer_name": "לא ידוע",
+          "normalized_source_item_name": "נוזל רצפות פרש ווייט",
+          "price_update_date": "2025-02-18",
+          "quantity_unit": "יחידה",
+          "quantity_value": null,
+          "source_file": "PriceFull7290058140886-055-202606191200.gz",
+          "source_item_code": "7290019014706",
+          "source_item_name": "נוזל רצפות פרש ווייט",
+          "source_row_ref": "PriceFull7290058140886-055-202606191200.gz#row=2483&ItemCode=7290019014706",
+          "snapshot_date": "2026-06-19",
+          "store_code": "055",
+          "store_ref": "store_rami_levy_ramat_hahayal_dvora_127",
+          "unit_of_measure": "יחידה",
+          "unit_price": 0
+        }
+      ],
+      "unit_of_measure": null
+    },
+    {
+      "barcode_kind": "global_ean13",
+      "canonical_key": "cp_catalog_7290111342738",
+      "canonical_name": "לילי לח קידס מארז 4",
+      "identity_rule": "same_valid_global_barcode_in_both_locked_selected_stores",
+      "manufacturer_name": null,
+      "normalized_name": "לילי לח קידס מארז 4",
+      "quantity_unit": null,
+      "quantity_value": 1,
+      "source_rows": [
+        {
+          "barcode_kind": "global_ean13",
+          "chain_code": "7290027600007",
+          "chain_key": "shufersal",
+          "item_price": 25.9,
+          "manufacturer_name": "---",
+          "normalized_source_item_name": "לילי לח קידס מארז 4",
+          "price_update_date": "2024-12-22",
+          "quantity_unit": "יחידות",
+          "quantity_value": 1,
+          "source_file": "PriceFull7290027600007-007-179-20260619-030000.gz",
+          "source_item_code": "7290111342738",
+          "source_item_name": "לילי לח קידס מארז 4",
+          "source_row_ref": "PriceFull7290027600007-007-179-20260619-030000.gz#row=2121&ItemCode=7290111342738",
+          "snapshot_date": "2026-06-19",
+          "store_code": "179",
+          "store_ref": "store_shufersal_express_ramat_gan_haraa_152",
+          "unit_of_measure": "יחידות",
+          "unit_price": 25.9
+        },
+        {
+          "barcode_kind": "global_ean13",
+          "chain_code": "7290058140886",
+          "chain_key": "rami_levy",
+          "item_price": 21.9,
+          "manufacturer_name": "לא ידוע",
+          "normalized_source_item_name": "לילי לח קידס 4יח",
+          "price_update_date": "2025-10-29",
+          "quantity_unit": "יחידה",
+          "quantity_value": null,
+          "source_file": "PriceFull7290058140886-055-202606191200.gz",
+          "source_item_code": "7290111342738",
+          "source_item_name": "לילי לח קידס 4יח",
+          "source_row_ref": "PriceFull7290058140886-055-202606191200.gz#row=1104&ItemCode=7290111342738",
+          "snapshot_date": "2026-06-19",
+          "store_code": "055",
+          "store_ref": "store_rami_levy_ramat_hahayal_dvora_127",
+          "unit_of_measure": "יחידה",
+          "unit_price": 0
+        }
+      ],
+      "unit_of_measure": null
+    },
+    {
+      "barcode_kind": "global_ean13",
+      "canonical_key": "cp_catalog_7622202265648",
+      "canonical_name": "שוקולד לבן מילקה 90 גרם",
+      "identity_rule": "same_valid_global_barcode_in_both_locked_selected_stores",
+      "manufacturer_name": null,
+      "normalized_name": "שוקולד לבן מילקה 90 גרם",
+      "quantity_unit": null,
+      "quantity_value": 90,
+      "source_rows": [
+        {
+          "barcode_kind": "global_ean13",
+          "chain_code": "7290027600007",
+          "chain_key": "shufersal",
+          "item_price": 10.9,
+          "manufacturer_name": "---",
+          "normalized_source_item_name": "שוקולד לבן מילקה 90 גרם",
+          "price_update_date": "2026-01-13",
+          "quantity_unit": "גרם",
+          "quantity_value": 90,
+          "source_file": "PriceFull7290027600007-007-179-20260619-030000.gz",
+          "source_item_code": "7622202265648",
+          "source_item_name": "שוקולד לבן מילקה 90 גרם",
+          "source_row_ref": "PriceFull7290027600007-007-179-20260619-030000.gz#row=3196&ItemCode=7622202265648",
+          "snapshot_date": "2026-06-19",
+          "store_code": "179",
+          "store_ref": "store_shufersal_express_ramat_gan_haraa_152",
+          "unit_of_measure": "100 גרם",
+          "unit_price": 12.11
+        },
+        {
+          "barcode_kind": "global_ean13",
+          "chain_code": "7290058140886",
+          "chain_key": "rami_levy",
+          "item_price": 7.9,
+          "manufacturer_name": "לא ידוע",
+          "normalized_source_item_name": "מילקה שוקולד לבן 90",
+          "price_update_date": "2026-04-07",
+          "quantity_unit": "יחידה",
+          "quantity_value": null,
+          "source_file": "PriceFull7290058140886-055-202606191200.gz",
+          "source_item_code": "7622202265648",
+          "source_item_name": "מילקה שוקולד לבן 90",
+          "source_row_ref": "PriceFull7290058140886-055-202606191200.gz#row=7505&ItemCode=7622202265648",
+          "snapshot_date": "2026-06-19",
+          "store_code": "055",
+          "store_ref": "store_rami_levy_ramat_hahayal_dvora_127",
+          "unit_of_measure": "יחידה",
+          "unit_price": 0
+        }
+      ],
+      "unit_of_measure": null
+    },
+    {
+      "barcode_kind": "global_ean13",
+      "canonical_key": "cp_catalog_7622202268298",
+      "canonical_name": "שוקולד חלב מילקה 90 גרם",
+      "identity_rule": "same_valid_global_barcode_in_both_locked_selected_stores",
+      "manufacturer_name": null,
+      "normalized_name": "שוקולד חלב מילקה 90 גרם",
+      "quantity_unit": null,
+      "quantity_value": 90,
+      "source_rows": [
+        {
+          "barcode_kind": "global_ean13",
+          "chain_code": "7290027600007",
+          "chain_key": "shufersal",
+          "item_price": 10.9,
+          "manufacturer_name": "---",
+          "normalized_source_item_name": "שוקולד חלב מילקה 90 גרם",
+          "price_update_date": "2026-01-13",
+          "quantity_unit": "גרם",
+          "quantity_value": 90,
+          "source_file": "PriceFull7290027600007-007-179-20260619-030000.gz",
+          "source_item_code": "7622202268298",
+          "source_item_name": "שוקולד חלב מילקה 90 גרם",
+          "source_row_ref": "PriceFull7290027600007-007-179-20260619-030000.gz#row=3197&ItemCode=7622202268298",
+          "snapshot_date": "2026-06-19",
+          "store_code": "179",
+          "store_ref": "store_shufersal_express_ramat_gan_haraa_152",
+          "unit_of_measure": "100 גרם",
+          "unit_price": 12.11
+        },
+        {
+          "barcode_kind": "global_ean13",
+          "chain_code": "7290058140886",
+          "chain_key": "rami_levy",
+          "item_price": 7.9,
+          "manufacturer_name": "לא ידוע",
+          "normalized_source_item_name": "שוקולד חלב מילקה 90",
+          "price_update_date": "2025-06-09",
+          "quantity_unit": "יחידה",
+          "quantity_value": null,
+          "source_file": "PriceFull7290058140886-055-202606191200.gz",
+          "source_item_code": "7622202268298",
+          "source_item_name": "שוקולד חלב מילקה 90",
+          "source_row_ref": "PriceFull7290058140886-055-202606191200.gz#row=7826&ItemCode=7622202268298",
+          "snapshot_date": "2026-06-19",
+          "store_code": "055",
+          "store_ref": "store_rami_levy_ramat_hahayal_dvora_127",
+          "unit_of_measure": "יחידה",
+          "unit_price": 0
+        }
+      ],
+      "unit_of_measure": null
+    }
+  ]
+}
