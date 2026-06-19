@@ -39,6 +39,12 @@ export async function loadManualSeedDemoCatalog(): Promise<RuntimeCatalogRow[]> 
     price: string | null;
     unit_price: string | null;
     price_update_date: string | null;
+    brand: string | null;
+    manufacturer_name: string | null;
+    quantity_value: string | null;
+    quantity_unit: string | null;
+    unit_of_measure: string | null;
+    pack_count: number | null;
   }>(
     `
       SELECT
@@ -58,7 +64,13 @@ export async function loadManualSeedDemoCatalog(): Promise<RuntimeCatalogRow[]> 
         latest_price.snapshot_date::text AS snapshot_date,
         latest_price.price::text AS price,
         latest_price.unit_price::text AS unit_price,
-        latest_price.price_update_date::text AS price_update_date
+        latest_price.price_update_date::text AS price_update_date,
+        sp.brand,
+        sp.manufacturer_name,
+        sp.quantity_value::text AS quantity_value,
+        sp.quantity_unit,
+        sp.unit_of_measure,
+        sp.pack_count
       FROM source_products sp
       JOIN chains ON chains.id = sp.chain_id
       JOIN product_aliases pa
@@ -109,6 +121,12 @@ export async function loadManualSeedDemoCatalog(): Promise<RuntimeCatalogRow[]> 
     price: parseNullableNumber(row.price),
     unitPrice: parseNullableNumber(row.unit_price),
     priceUpdateDate: row.price_update_date,
+    brand: row.brand,
+    manufacturerName: row.manufacturer_name,
+    quantityValue: parseNullableNumber(row.quantity_value),
+    quantityUnit: row.quantity_unit,
+    unitOfMeasure: row.unit_of_measure,
+    packCount: row.pack_count,
   }));
 }
 
@@ -137,6 +155,12 @@ export async function loadActiveAliasCatalog(): Promise<RuntimeActiveAliasRow[]>
     price: string | null;
     unit_price: string | null;
     price_update_date: string | null;
+    brand: string | null;
+    manufacturer_name: string | null;
+    quantity_value: string | null;
+    quantity_unit: string | null;
+    unit_of_measure: string | null;
+    pack_count: number | null;
   }>(
     `
       SELECT
@@ -162,7 +186,13 @@ export async function loadActiveAliasCatalog(): Promise<RuntimeActiveAliasRow[]>
         latest_price.snapshot_date::text AS snapshot_date,
         latest_price.price::text AS price,
         latest_price.unit_price::text AS unit_price,
-        latest_price.price_update_date::text AS price_update_date
+        latest_price.price_update_date::text AS price_update_date,
+        sp.brand,
+        sp.manufacturer_name,
+        sp.quantity_value::text AS quantity_value,
+        sp.quantity_unit,
+        sp.unit_of_measure,
+        sp.pack_count
       FROM product_aliases pa
       JOIN canonical_products cp ON cp.id = pa.canonical_product_id
       JOIN source_products sp ON sp.id = pa.source_product_id
@@ -215,6 +245,12 @@ export async function loadActiveAliasCatalog(): Promise<RuntimeActiveAliasRow[]>
     price: parseNullableNumber(row.price),
     unitPrice: parseNullableNumber(row.unit_price),
     priceUpdateDate: row.price_update_date,
+    brand: row.brand,
+    manufacturerName: row.manufacturer_name,
+    quantityValue: parseNullableNumber(row.quantity_value),
+    quantityUnit: row.quantity_unit,
+    unitOfMeasure: row.unit_of_measure,
+    packCount: row.pack_count,
   }));
 }
 

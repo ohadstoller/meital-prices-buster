@@ -1,7 +1,7 @@
 {
   "artifact": "full_catalog_runtime_readiness_report",
   "artifactVersion": "1.0",
-  "status": "blocked_api_runtime_candidate_matching_not_enabled",
+  "status": "blocked_runtime_candidate_matching_disabled_by_default",
   "counts": {
     "importedCanonicalProducts": 1581,
     "importedSourceProducts": 3162,
@@ -39,13 +39,15 @@
   },
   "capabilityFlags": {
     "apiRuntimeCandidateMatchingEnabled": false,
+    "apiRuntimeCandidateMatchingWired": true,
     "catalogSearchableByExactCode": true,
     "mayPersistRuntimeCandidateMatches": false,
     "mayPromoteBroadLiveProof": false,
     "runtimeCandidateScorerImplemented": true
   },
   "blockers": [
-    "api_runtime_candidate_matching_not_wired",
+    "runtime_candidate_matching_disabled_by_default",
+    "runtime_candidate_guardrail_env_flag_required",
     "local_browser_release_gate_not_rerun_for_runtime_candidates",
     "runtime_candidate_matches_not_persisted_as_aliases",
     "broad_arbitrary_receipt_support_not_claimed"

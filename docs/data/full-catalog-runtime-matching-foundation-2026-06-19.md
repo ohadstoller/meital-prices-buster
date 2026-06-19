@@ -12,9 +12,17 @@ This slice adds:
 - a DB-independent guardrail evaluator that reports false positives, wrong-canonical matches, false negatives, and true positives separately;
 - a static full-catalog runtime readiness report CLI.
 
+The successor runtime/API slice now wires this scorer into `/api/scan` behind
+explicit server flags:
+
+- `RUNTIME_CANDIDATE_MATCHING_ENABLED=true`
+- `RUNTIME_CANDIDATE_GUARDRAIL_ACCEPTED=true`
+
 ## Evidence
 
 - Readiness JSON: [`full-catalog-runtime-readiness-2026-06-19.json`](./full-catalog-runtime-readiness-2026-06-19.json)
+- Runtime candidate evaluator JSON: [`runtime-candidate-evaluator-2026-06-19.json`](./runtime-candidate-evaluator-2026-06-19.json)
+- API/evaluator slice evidence: [`runtime-candidate-api-evaluator-slice-2026-06-19.md`](./runtime-candidate-api-evaluator-slice-2026-06-19.md)
 - Pivot PRD: [`../../.omx/plans/prd-full-catalog-runtime-matching-mvp-pivot-20260619T113305Z.md`](../../.omx/plans/prd-full-catalog-runtime-matching-mvp-pivot-20260619T113305Z.md)
 - Pivot test spec: [`../../.omx/plans/test-spec-full-catalog-runtime-matching-mvp-pivot-20260619T113305Z.md`](../../.omx/plans/test-spec-full-catalog-runtime-matching-mvp-pivot-20260619T113305Z.md)
 
@@ -30,7 +38,8 @@ Current static readiness from the existing selected-store expansion evidence:
 
 ## Safety Boundary
 
-The runtime scorer is not wired into `/api/scan` yet. It does not write canonical products, source products, store prices, or aliases.
+The runtime scorer is wired into `/api/scan`, but it is disabled by default.
+It does not write canonical products, source products, store prices, or aliases.
 
 Runtime name/package candidates may match only when:
 
@@ -44,11 +53,17 @@ The scorer always keeps `mayPersistAlias=false` and `mayWriteDb=false`.
 
 ## Remaining Blockers
 
-- `api_runtime_candidate_matching_not_wired`
+- `runtime_candidate_matching_disabled_by_default`
+- `runtime_candidate_guardrail_env_flag_required`
 - `local_browser_release_gate_not_rerun_for_runtime_candidates`
 - `runtime_candidate_matches_not_persisted_as_aliases`
 - `broad_arbitrary_receipt_support_not_claimed`
 
 ## Next Slice
 
-Wire the scorer into the runtime matcher/API behind explicit capability flags, then rerun the local OCR/API/browser E2E with mocks off. Keep exact source-code matching first and active exact aliases second. Runtime candidate matches should remain non-persistent and fail closed on ambiguity.
+Refresh/materialize current selected-store price rows or run the local app with a
+DB/OCR environment whose store-price snapshot matches the latest official portal
+staging snapshot. Then rerun the local OCR/API/browser E2E with runtime
+candidate flags enabled and mocks off. Keep exact source-code matching first and
+active exact aliases second. Runtime candidate matches should remain
+non-persistent and fail closed on ambiguity.

@@ -1,0 +1,241 @@
+import {
+  evaluateRuntimeCandidateGuardrails,
+  type RuntimeCandidateCatalogRow,
+  type RuntimeCandidateGuardrailCase,
+  type RuntimeCandidateGuardrailReport,
+} from "./runtime-candidate-scorer";
+
+export interface RuntimeCandidateEvaluatorInputs {
+  catalogVerifyReport: ImportedCatalogVerifyReport;
+  maxPositiveCases?: number;
+}
+
+export interface ImportedCatalogVerifyReport {
+  artifactKind?: string;
+  acceptedCandidatesSample?: ImportedCatalogAcceptedCandidate[];
+}
+
+export interface ImportedCatalogAcceptedCandidate {
+  canonical_key: string;
+  canonical_name: string;
+  source_rows: ImportedCatalogSourceRow[];
+}
+
+export interface ImportedCatalogSourceRow {
+  barcode_kind?: string | null;
+  item_price?: number | null;
+  manufacturer_name?: string | null;
+  normalized_source_item_name?: string | null;
+  quantity_unit?: string | null;
+  quantity_value?: number | null;
+  source_item_code?: string | null;
+  source_item_name?: string | null;
+  source_row_ref?: string | null;
+  unit_of_measure?: string | null;
+}
+
+export interface RuntimeCandidateEvaluatorReport {
+  artifact: "runtime_candidate_evaluator_report";
+  artifactVersion: "1.0";
+  status:
+    | "blocked_no_imported_catalog_cases"
+    | "runtime_candidate_guardrail_failed"
+    | "runtime_candidate_guardrail_passed";
+  counts: {
+    guardrailCases: number;
+    importedCatalogCandidates: number;
+    positiveMatchCases: number;
+    negativeNoMatchCases: number;
+  };
+  guardrail: RuntimeCandidateGuardrailReport;
+  capabilityFlags: {
+    mayEnableRuntimeCandidateMatching: boolean;
+    mayPersistAliases: false;
+    mayPromoteBroadLiveProof: false;
+    mayWriteDb: false;
+  };
+  blockers: string[];
+}
+
+const DEFAULT_MAX_POSITIVE_CASES = 3;
+
+export function buildRuntimeCandidateEvaluatorReport(
+  inputs: RuntimeCandidateEvaluatorInputs,
+): RuntimeCandidateEvaluatorReport {
+  const importedCandidates = collectImportedCandidates(inputs.catalogVerifyReport);
+  const cases = buildImportedCatalogGuardrailCases(
+    importedCandidates,
+    inputs.maxPositiveCases ?? DEFAULT_MAX_POSITIVE_CASES,
+  );
+  const guardrail = evaluateRuntimeCandidateGuardrails(cases);
+  const status = resolveStatus(cases, guardrail);
+
+  return {
+    artifact: "runtime_candidate_evaluator_report",
+    artifactVersion: "1.0",
+    status,
+    counts: {
+      guardrailCases: cases.length,
+      importedCatalogCandidates: importedCandidates.length,
+      positiveMatchCases: cases.filter((testCase) => testCase.expected === "match")
+        .length,
+      negativeNoMatchCases: cases.filter((testCase) => testCase.expected === "no_match")
+        .length,
+    },
+    guardrail,
+    capabilityFlags: {
+      mayEnableRuntimeCandidateMatching:
+        status === "runtime_candidate_guardrail_passed" &&
+        guardrail.capabilityFlags.mayEnableRuntimeCandidateMatching,
+      mayPersistAliases: false,
+      mayPromoteBroadLiveProof: false,
+      mayWriteDb: false,
+    },
+    blockers: buildBlockers(cases, guardrail),
+  };
+}
+
+function collectImportedCandidates(
+  report: ImportedCatalogVerifyReport,
+): ImportedCatalogAcceptedCandidate[] {
+  return (report.acceptedCandidatesSample ?? []).filter(
+    (candidate) =>
+      Boolean(candidate.canonical_key) &&
+      Boolean(candidate.canonical_name) &&
+      Array.isArray(candidate.source_rows) &&
+      candidate.source_rows.some((row) => Boolean(row.source_item_name)),
+  );
+}
+
+function buildImportedCatalogGuardrailCases(
+  importedCandidates: ImportedCatalogAcceptedCandidate[],
+  maxPositiveCases: number,
+): RuntimeCandidateGuardrailCase[] {
+  const cases: RuntimeCandidateGuardrailCase[] = [];
+  const positiveCandidates = importedCandidates.slice(
+    0,
+    Math.max(0, maxPositiveCases),
+  );
+
+  for (const [index, candidate] of positiveCandidates.entries()) {
+    const receiptSourceRow = firstNamedSourceRow(candidate);
+    const hardNegative = findHardNegative(importedCandidates, candidate, index);
+    if (!receiptSourceRow || !hardNegative) continue;
+
+    const positiveCandidatesRows = [
+      ...candidate.source_rows.map((row) => toRuntimeCandidateCatalogRow(candidate, row)),
+      ...hardNegative.source_rows.map((row) =>
+        toRuntimeCandidateCatalogRow(hardNegative, row),
+      ),
+    ];
+
+    cases.push({
+      caseId: `imported-positive-${index + 1}-${candidate.canonical_key}`,
+      expected: "match",
+      expectedCanonicalProductId: candidate.canonical_key,
+      receiptLine: {
+        id: `imported_receipt_positive_${index + 1}`,
+        rawName: receiptSourceRow.source_item_name ?? candidate.canonical_name,
+        itemCode: null,
+        lineTotal: receiptSourceRow.item_price ?? null,
+        manufacturerName: receiptSourceRow.manufacturer_name ?? null,
+      },
+      candidates: positiveCandidatesRows,
+    });
+
+    cases.push({
+      caseId: `imported-negative-${index + 1}-${hardNegative.canonical_key}`,
+      expected: "no_match",
+      receiptLine: {
+        id: `imported_receipt_negative_${index + 1}`,
+        rawName: receiptSourceRow.source_item_name ?? candidate.canonical_name,
+        itemCode: null,
+        lineTotal: receiptSourceRow.item_price ?? null,
+        manufacturerName: receiptSourceRow.manufacturer_name ?? null,
+      },
+      candidates: hardNegative.source_rows.map((row) =>
+        toRuntimeCandidateCatalogRow(hardNegative, row),
+      ),
+    });
+  }
+
+  return cases;
+}
+
+function firstNamedSourceRow(candidate: ImportedCatalogAcceptedCandidate) {
+  return candidate.source_rows.find((row) => Boolean(row.source_item_name)) ?? null;
+}
+
+function findHardNegative(
+  candidates: ImportedCatalogAcceptedCandidate[],
+  candidate: ImportedCatalogAcceptedCandidate,
+  startIndex: number,
+) {
+  return candidates
+    .slice(startIndex + 1)
+    .concat(candidates.slice(0, startIndex))
+    .find(
+      (other) =>
+        other.canonical_key !== candidate.canonical_key &&
+        other.source_rows.some((row) => Boolean(row.source_item_name)),
+    );
+}
+
+function toRuntimeCandidateCatalogRow(
+  candidate: ImportedCatalogAcceptedCandidate,
+  row: ImportedCatalogSourceRow,
+): RuntimeCandidateCatalogRow {
+  return {
+    canonicalProductId: candidate.canonical_key,
+    canonicalName: candidate.canonical_name,
+    sourceProductId:
+      row.source_row_ref ??
+      `${candidate.canonical_key}:${row.source_item_code ?? row.source_item_name ?? "row"}`,
+    sourceItemCode: row.source_item_code ?? null,
+    sourceItemName: row.source_item_name ?? candidate.canonical_name,
+    normalizedSourceName: row.normalized_source_item_name ?? row.source_item_name ?? null,
+    barcodeKind: row.barcode_kind ?? null,
+    brand: null,
+    manufacturerName: row.manufacturer_name ?? null,
+    quantityValue: row.quantity_value ?? null,
+    quantityUnit: row.quantity_unit ?? null,
+    unitOfMeasure: row.unit_of_measure ?? null,
+    packCount: null,
+  };
+}
+
+function resolveStatus(
+  cases: RuntimeCandidateGuardrailCase[],
+  guardrail: RuntimeCandidateGuardrailReport,
+): RuntimeCandidateEvaluatorReport["status"] {
+  if (cases.length === 0) return "blocked_no_imported_catalog_cases";
+  if (
+    guardrail.counts.falsePositives > 0 ||
+    guardrail.counts.wrongCanonicalMatches > 0
+  ) {
+    return "runtime_candidate_guardrail_failed";
+  }
+  return "runtime_candidate_guardrail_passed";
+}
+
+function buildBlockers(
+  cases: RuntimeCandidateGuardrailCase[],
+  guardrail: RuntimeCandidateGuardrailReport,
+): string[] {
+  const blockers: string[] = [];
+  if (cases.length === 0) blockers.push("runtime_candidate_evaluator_cases_missing");
+  if (guardrail.counts.falsePositives > 0) {
+    blockers.push("runtime_candidate_false_positives_present");
+  }
+  if (guardrail.counts.wrongCanonicalMatches > 0) {
+    blockers.push("runtime_candidate_wrong_canonical_matches_present");
+  }
+  if (guardrail.counts.truePositiveMatches === 0) {
+    blockers.push("runtime_candidate_true_positive_cases_missing");
+  }
+  blockers.push(
+    "runtime_candidate_matches_not_persisted_as_aliases",
+    "broad_arbitrary_receipt_support_not_claimed",
+  );
+  return blockers;
+}

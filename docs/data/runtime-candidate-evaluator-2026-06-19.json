@@ -1,0 +1,89 @@
+{
+  "artifact": "runtime_candidate_evaluator_report",
+  "artifactVersion": "1.0",
+  "status": "runtime_candidate_guardrail_passed",
+  "counts": {
+    "guardrailCases": 6,
+    "importedCatalogCandidates": 25,
+    "positiveMatchCases": 3,
+    "negativeNoMatchCases": 3
+  },
+  "guardrail": {
+    "status": "guardrail_passed",
+    "counts": {
+      "falseNegatives": 0,
+      "falsePositives": 0,
+      "totalCases": 6,
+      "trueNegativeBlocks": 3,
+      "truePositiveMatches": 3,
+      "wrongCanonicalMatches": 0
+    },
+    "capabilityFlags": {
+      "mayEnableRuntimeCandidateMatching": true,
+      "mayPersistAliases": false,
+      "mayPromoteBroadLiveProof": false,
+      "mayWriteDb": false
+    },
+    "caseResults": [
+      {
+        "caseId": "imported-positive-1-cp_catalog_3046920028004",
+        "expected": "match",
+        "selectedCanonicalProductId": "cp_catalog_3046920028004",
+        "status": "true_positive",
+        "blockers": []
+      },
+      {
+        "caseId": "imported-negative-1-cp_catalog_3046920028752",
+        "expected": "no_match",
+        "selectedCanonicalProductId": null,
+        "status": "true_negative",
+        "blockers": [
+          "low_score"
+        ]
+      },
+      {
+        "caseId": "imported-positive-2-cp_catalog_3046920028752",
+        "expected": "match",
+        "selectedCanonicalProductId": "cp_catalog_3046920028752",
+        "status": "true_positive",
+        "blockers": []
+      },
+      {
+        "caseId": "imported-negative-2-cp_catalog_3046920029674",
+        "expected": "no_match",
+        "selectedCanonicalProductId": null,
+        "status": "true_negative",
+        "blockers": [
+          "token_overlap_too_low"
+        ]
+      },
+      {
+        "caseId": "imported-positive-3-cp_catalog_3046920029674",
+        "expected": "match",
+        "selectedCanonicalProductId": "cp_catalog_3046920029674",
+        "status": "true_positive",
+        "blockers": []
+      },
+      {
+        "caseId": "imported-negative-3-cp_catalog_3046920029759",
+        "expected": "no_match",
+        "selectedCanonicalProductId": null,
+        "status": "true_negative",
+        "blockers": [
+          "token_overlap_too_low",
+          "brand_manufacturer_conflict"
+        ]
+      }
+    ]
+  },
+  "capabilityFlags": {
+    "mayEnableRuntimeCandidateMatching": true,
+    "mayPersistAliases": false,
+    "mayPromoteBroadLiveProof": false,
+    "mayWriteDb": false
+  },
+  "blockers": [
+    "runtime_candidate_matches_not_persisted_as_aliases",
+    "broad_arbitrary_receipt_support_not_claimed"
+  ]
+}

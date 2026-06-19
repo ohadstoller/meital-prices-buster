@@ -53,6 +53,8 @@ const catalogRows: RuntimeCatalogRow[] = [
 
 describe("POST /api/scan OCR intake", () => {
   beforeEach(() => {
+    delete process.env.RUNTIME_CANDIDATE_MATCHING_ENABLED;
+    delete process.env.RUNTIME_CANDIDATE_GUARDRAIL_ACCEPTED;
     vi.mocked(loadActiveAliasCatalog).mockResolvedValue([]);
     vi.mocked(loadManualSeedDemoCatalog).mockResolvedValue(catalogRows);
     vi.mocked(saveScanSession).mockResolvedValue("scan_session_1");
@@ -80,6 +82,72 @@ describe("POST /api/scan OCR intake", () => {
       ocrProviderExecutionAllowed: false,
     });
     expect(extractTextWithGoogleVision).not.toHaveBeenCalled();
+  });
+
+  it("wires runtime candidate matching through explicit server flags for manual candidate smokes", async () => {
+    process.env.RUNTIME_CANDIDATE_MATCHING_ENABLED = "true";
+    process.env.RUNTIME_CANDIDATE_GUARDRAIL_ACCEPTED = "true";
+    vi.mocked(isGoogleVisionConfigured).mockReturnValue(false);
+    vi.mocked(isGoogleVisionOcrExecutionAllowed).mockReturnValue(false);
+    vi.mocked(loadManualSeedDemoCatalog).mockResolvedValue([
+      {
+        ...catalogRows[0],
+        sourceProductId: "sp_milk_shufersal",
+        sourceItemName: "חלב תנובה 3% 1 ליטר",
+        normalizedSourceName: "חלב תנובה 3% 1 ליטר",
+        price: 6.2,
+        storeName: "שופרסל אבן גבירול",
+      },
+      {
+        ...catalogRows[0],
+        sourceProductId: "sp_milk_rami",
+        sourceItemName: "חלב תנובה 3% 1 ליטר",
+        normalizedSourceName: "חלב תנובה 3% 1 ליטר",
+        chainCode: "7290058140886",
+        chainName: "rami_levy",
+        chainHebrewName: "רמי לוי",
+        price: 5.9,
+        storeName: "רמי לוי רמת החייל",
+      },
+    ]);
+
+    const response = await POST(
+      buildJsonRequest({
+        lines: [
+          {
+            id: "manual_candidate_1",
+            rawName: "חלב תנובה 3% 1 ליטר",
+            itemCode: null,
+            lineTotal: 7.5,
+          },
+        ],
+      }),
+    );
+    const body = (await response.json()) as ScanResponse;
+
+    expect(response.status).toBe(200);
+    expect(body.products).toHaveLength(1);
+    expect(body.products[0]).toMatchObject({
+      name: "חלב תנובה 3% 1 ליטר",
+      barcode: null,
+      matchType: "fuzzy",
+      pricePaid: 7.5,
+      priceFair: 5.9,
+      diff: 1.6,
+      cheapestChain: "רמי לוי",
+      cheapestStore: "רמי לוי רמת החייל",
+    });
+    expect(body.capabilityFlags).toMatchObject({
+      fuzzyMatchingEnabled: true,
+      runtimeCandidateMatchingEnabled: true,
+      livePriceComparisonReady: true,
+    });
+    expect(body.intake?.blockers).not.toContain(
+      "runtime_candidate_matching_blocked_until_guardrail",
+    );
+    expect(body.intake?.blockers).not.toContain(
+      "fuzzy_matching_blocked_until_false_positive_evaluator",
+    );
   });
 
   it("does not call Google Vision when the key exists but test-only execution is disabled", async () => {
@@ -371,5 +439,13 @@ function buildImageRequest() {
     method: "POST",
     headers: { "content-length": "512" },
     body: form,
+  });
+}
+
+function buildJsonRequest(body: unknown) {
+  return new Request("http://localhost/api/scan", {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify(body),
   });
 }

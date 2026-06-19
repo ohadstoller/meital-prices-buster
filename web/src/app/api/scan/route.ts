@@ -49,6 +49,8 @@ export async function POST(request: Request) {
       catalogRows,
       activeAliasRows,
       enableLivePriceComparison: true,
+      enableRuntimeCandidateMatching: isRuntimeCandidateMatchingEnabled(),
+      runtimeCandidateGuardrailAccepted: isRuntimeCandidateGuardrailAccepted(),
       ocrExactCodeRuntimeFeedAccepted: intake.ocrExactCodeRuntimeFeedAccepted,
       receiptStore: parsedRequest.receiptStore,
       snapshotDate,
@@ -192,4 +194,12 @@ function latestSnapshotDate(rows: Array<{ snapshotDate: string | null }>) {
 
 function currentDate() {
   return new Date().toISOString().slice(0, 10);
+}
+
+function isRuntimeCandidateMatchingEnabled() {
+  return process.env.RUNTIME_CANDIDATE_MATCHING_ENABLED === "true";
+}
+
+function isRuntimeCandidateGuardrailAccepted() {
+  return process.env.RUNTIME_CANDIDATE_GUARDRAIL_ACCEPTED === "true";
 }

@@ -146,6 +146,188 @@ describe("buildRuntimeScanResponse", () => {
     );
   });
 
+  it("keeps runtime catalog candidate matching off unless both explicit gates are enabled", () => {
+    const report = buildRuntimeScanResponse({
+      receiptLines: [
+        {
+          id: "line_runtime_candidate",
+          rawName: "חלב תנובה 3% 1 ליטר",
+          itemCode: null,
+          lineTotal: 7.5,
+        },
+      ],
+      catalogRows: [
+        { ...baseRow, sourceItemName: "חלב תנובה 3% 1 ליטר", price: 5.9 },
+      ],
+      enableLivePriceComparison: true,
+      receiptStore: { name: "demo", chain: "manual", city: "Ramat Gan" },
+      snapshotDate: "2026-06-10",
+    });
+
+    expect(report.scanResponse.products).toEqual([]);
+    expect(report.unmatchedLines).toEqual([
+      expect.objectContaining({
+        lineId: "line_runtime_candidate",
+        rawName: "חלב תנובה 3% 1 ליטר",
+        itemCode: null,
+        lineTotal: 7.5,
+        reason: "missing_code",
+      }),
+    ]);
+    expect(report.capabilityFlags).toMatchObject({
+      fuzzyMatchingEnabled: false,
+      runtimeCandidateMatchingEnabled: false,
+      livePriceComparisonReady: false,
+    });
+    expect(report.blockerCodes).toContain(
+      "runtime_candidate_matching_blocked_until_guardrail",
+    );
+  });
+
+  it("matches high-confidence runtime catalog candidates only after evaluator gates are explicit", () => {
+    const report = buildRuntimeScanResponse({
+      receiptLines: [
+        {
+          id: "line_runtime_candidate",
+          rawName: "חלב תנובה 3% 1 ליטר",
+          itemCode: null,
+          lineTotal: 7.5,
+        },
+      ],
+      catalogRows: [
+        {
+          ...baseRow,
+          sourceProductId: "sp_milk_shufersal",
+          sourceItemName: "חלב תנובה 3% 1 ליטר",
+          normalizedSourceName: "חלב תנובה 3% 1 ליטר",
+          price: 6.2,
+          storeName: "שופרסל",
+        },
+        {
+          ...baseRow,
+          sourceProductId: "sp_milk_rami",
+          sourceItemName: "חלב תנובה 3% 1 ליטר",
+          normalizedSourceName: "חלב תנובה 3% 1 ליטר",
+          chainName: "rami_levy",
+          chainHebrewName: "רמי לוי",
+          price: 5.9,
+          storeName: "רמי לוי",
+        },
+      ],
+      enableLivePriceComparison: true,
+      enableRuntimeCandidateMatching: true,
+      runtimeCandidateGuardrailAccepted: true,
+      receiptStore: { name: "demo", chain: "manual", city: "Ramat Gan" },
+      snapshotDate: "2026-06-10",
+    });
+
+    expect(report.scanResponse.products).toHaveLength(1);
+    expect(report.scanResponse.products[0]).toMatchObject({
+      name: "חלב תנובה 3% 1 ליטר",
+      barcode: null,
+      pricePaid: 7.5,
+      priceFair: 5.9,
+      diff: 1.6,
+      matchType: "fuzzy",
+      cheapestChain: "רמי לוי",
+      cheapestStore: "רמי לוי",
+    });
+    expect(report.unmatchedLines).toEqual([]);
+    expect(report.capabilityFlags).toMatchObject({
+      fuzzyMatchingEnabled: true,
+      runtimeCandidateMatchingEnabled: true,
+      livePriceComparisonReady: true,
+    });
+    expect(report.blockerCodes).not.toContain(
+      "runtime_candidate_matching_blocked_until_guardrail",
+    );
+    expect(report.blockerCodes).not.toContain(
+      "fuzzy_matching_blocked_until_false_positive_evaluator",
+    );
+  });
+
+  it("does not fall back to runtime candidate matching when a receipt source code is present", () => {
+    const report = buildRuntimeScanResponse({
+      receiptLines: [
+        {
+          id: "line_runtime_candidate",
+          rawName: "חלב תנובה 3% 1 ליטר",
+          itemCode: "7290002868996",
+          lineTotal: 7.5,
+        },
+      ],
+      catalogRows: [
+        { ...baseRow, sourceItemName: "חלב תנובה 3% 1 ליטר", price: 5.9 },
+      ],
+      enableLivePriceComparison: true,
+      enableRuntimeCandidateMatching: true,
+      runtimeCandidateGuardrailAccepted: true,
+      receiptStore: { name: "demo", chain: "manual", city: "Ramat Gan" },
+      snapshotDate: "2026-06-10",
+    });
+
+    expect(report.scanResponse.products).toEqual([]);
+    expect(report.unmatchedLines).toEqual([
+      expect.objectContaining({
+        lineId: "line_runtime_candidate",
+        itemCode: "7290002868996",
+        reason: "no_seed_source_match",
+      }),
+    ]);
+    expect(report.capabilityFlags.runtimeCandidateMatchingEnabled).toBe(true);
+  });
+
+  it("fails closed when runtime catalog candidates are ambiguous", () => {
+    const report = buildRuntimeScanResponse({
+      receiptLines: [
+        {
+          id: "line_ambiguous_candidate",
+          rawName: "חלב תנובה 3% 1 ליטר",
+          itemCode: null,
+          lineTotal: 7.5,
+        },
+      ],
+      catalogRows: [
+        {
+          ...baseRow,
+          sourceProductId: "sp_runtime_a",
+          sourceItemName: "חלב תנובה 3% 1 ליטר",
+          normalizedSourceName: "חלב תנובה 3% 1 ליטר",
+          canonicalProductId: "cp_runtime_a",
+          canonicalName: "חלב תנובה 3% 1 ליטר",
+          normalizedCanonicalName: "חלב תנובה 3% 1 ליטר",
+          price: 5.9,
+        },
+        {
+          ...baseRow,
+          sourceProductId: "sp_runtime_b",
+          sourceItemName: "חלב תנובה 3% 1 ליטר",
+          normalizedSourceName: "חלב תנובה 3% 1 ליטר",
+          canonicalProductId: "cp_runtime_b",
+          canonicalName: "חלב תנובה 3% 1 ליטר - אחר",
+          normalizedCanonicalName: "חלב תנובה 3% 1 ליטר אחר",
+          price: 5.8,
+        },
+      ],
+      enableLivePriceComparison: true,
+      enableRuntimeCandidateMatching: true,
+      runtimeCandidateGuardrailAccepted: true,
+      receiptStore: { name: "demo", chain: "manual", city: "Ramat Gan" },
+      snapshotDate: "2026-06-10",
+    });
+
+    expect(report.scanResponse.products).toEqual([]);
+    expect(report.unmatchedLines).toEqual([
+      expect.objectContaining({
+        lineId: "line_ambiguous_candidate",
+        rawName: "חלב תנובה 3% 1 ליטר",
+        itemCode: null,
+        lineTotal: 7.5,
+        reason: "ambiguous_runtime_candidate",
+      }),
+    ]);
+  });
+
   it("matches an approved active alias with a compatible receipt source code", () => {
     const report = buildRuntimeScanResponse({
       receiptLines: [

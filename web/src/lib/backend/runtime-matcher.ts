@@ -1,5 +1,9 @@
 import { classifySourceCode } from "@/lib/product-identity/classify-source-code";
 import { normalizeProductName } from "@/lib/product-identity/normalize-product-name";
+import {
+  selectRuntimeCatalogCandidate,
+  type RuntimeCandidateCatalogRow,
+} from "@/lib/product-identity/runtime-candidate-scorer";
 import type { MatchedProduct, ScanResponse, Store } from "@/types/api";
 
 export interface ReceiptLineInput {
@@ -32,6 +36,12 @@ export interface RuntimeCatalogRow {
   price: number | null;
   unitPrice: number | null;
   priceUpdateDate: string | null;
+  brand?: string | null;
+  manufacturerName?: string | null;
+  quantityValue?: number | null;
+  quantityUnit?: string | null;
+  unitOfMeasure?: string | null;
+  packCount?: number | null;
 }
 
 export interface RuntimeActiveAliasRow extends RuntimeCatalogRow {
@@ -50,6 +60,8 @@ export interface RuntimeMatcherInput {
   receiptStore: Store;
   snapshotDate: string;
   enableLivePriceComparison?: boolean;
+  enableRuntimeCandidateMatching?: boolean;
+  runtimeCandidateGuardrailAccepted?: boolean;
   ocrExactCodeRuntimeFeedAccepted?: boolean;
 }
 
@@ -64,7 +76,8 @@ export interface RuntimeCapabilityFlags {
   dbSeedRead: boolean;
   sourceCodeExactMatchingEnabled: boolean;
   activeAliasMatchingEnabled: boolean;
-  fuzzyMatchingEnabled: false;
+  fuzzyMatchingEnabled: boolean;
+  runtimeCandidateMatchingEnabled: boolean;
   ocrProviderConfigured: boolean;
   ocrProviderExecutionAllowed: boolean;
   storePricesAvailable: boolean;
@@ -87,6 +100,9 @@ export interface RuntimeUnmatchedLine {
     | "matched_source_not_cheaper"
     | "matched_alias_price_missing"
     | "matched_alias_not_cheaper"
+    | "ambiguous_runtime_candidate"
+    | "matched_runtime_candidate_price_missing"
+    | "matched_runtime_candidate_not_cheaper"
     | "ambiguous_receipt_unit_price";
 }
 
@@ -94,7 +110,7 @@ interface CatalogGroup {
   canonicalProductId: string;
   canonicalName: string;
   barcode: string | null;
-  matchKind: "source_code" | "active_alias";
+  matchKind: "source_code" | "active_alias" | "runtime_candidate";
   rows: RuntimeCatalogRow[];
 }
 
@@ -103,6 +119,7 @@ const ZERO_FLAGS: RuntimeCapabilityFlags = {
   sourceCodeExactMatchingEnabled: false,
   activeAliasMatchingEnabled: false,
   fuzzyMatchingEnabled: false,
+  runtimeCandidateMatchingEnabled: false,
   ocrProviderConfigured: false,
   ocrProviderExecutionAllowed: false,
   storePricesAvailable: false,
@@ -118,6 +135,9 @@ export function buildRuntimeScanResponse(
   const activeAliasIndex = buildActiveAliasIndex(activeAliasRows);
   const sourceCodeExactMatchingEnabled = hasExactSourceCodeMatches(exactSourceIndex);
   const activeAliasMatchingEnabled = hasExactSourceCodeMatches(activeAliasIndex);
+  const runtimeCandidateMatchingEnabled =
+    input.enableRuntimeCandidateMatching === true &&
+    input.runtimeCandidateGuardrailAccepted === true;
   const products: MatchedProduct[] = [];
   const unmatchedLines: RuntimeUnmatchedLine[] = [];
   const storePricesAvailable = [...input.catalogRows, ...activeAliasRows].some(
@@ -126,7 +146,11 @@ export function buildRuntimeScanResponse(
   const priceComparisonRequested = input.enableLivePriceComparison === true;
   const canUseLivePriceComparison =
     priceComparisonRequested &&
-    (sourceCodeExactMatchingEnabled || activeAliasMatchingEnabled) &&
+    (
+      sourceCodeExactMatchingEnabled ||
+      activeAliasMatchingEnabled ||
+      runtimeCandidateMatchingEnabled
+    ) &&
     storePricesAvailable;
 
   for (const line of input.receiptLines) {
@@ -176,6 +200,29 @@ export function buildRuntimeScanResponse(
       continue;
     }
 
+    const runtimeCandidateGroup = chooseRuntimeCandidateGroup(
+      input.catalogRows,
+      line,
+      runtimeCandidateMatchingEnabled,
+    );
+
+    if (runtimeCandidateGroup === "ambiguous") {
+      pushUnmatchedLine(unmatchedLines, line, "ambiguous_runtime_candidate");
+      continue;
+    }
+
+    if (runtimeCandidateGroup) {
+      matchGroupOrPushUnmatched(
+        line,
+        runtimeCandidateGroup,
+        products,
+        unmatchedLines,
+        priceComparisonRequested,
+        canUseLivePriceComparison,
+      );
+      continue;
+    }
+
     pushUnmatchedLine(unmatchedLines, line, fallbackUnmatchedReason(line, sourceCode));
   }
 
@@ -201,7 +248,8 @@ export function buildRuntimeScanResponse(
         dbSeedRead: input.catalogRows.length > 0 || activeAliasRows.length > 0,
         sourceCodeExactMatchingEnabled,
         activeAliasMatchingEnabled,
-        fuzzyMatchingEnabled: false,
+        fuzzyMatchingEnabled: runtimeCandidateMatchingEnabled,
+        runtimeCandidateMatchingEnabled,
         ocrProviderConfigured: false,
         ocrProviderExecutionAllowed: false,
         storePricesAvailable,
@@ -214,6 +262,8 @@ export function buildRuntimeScanResponse(
       dbSeedRead: input.catalogRows.length > 0 || activeAliasRows.length > 0,
       sourceCodeExactMatchingEnabled,
       activeAliasMatchingEnabled,
+      fuzzyMatchingEnabled: runtimeCandidateMatchingEnabled,
+      runtimeCandidateMatchingEnabled,
       storePricesAvailable,
       livePriceComparisonReady,
     },
@@ -221,7 +271,12 @@ export function buildRuntimeScanResponse(
       ...(activeAliasMatchingEnabled
         ? []
         : ["active_alias_matching_unavailable_no_unambiguous_active_aliases"]),
-      "fuzzy_matching_blocked_until_false_positive_evaluator",
+      ...(runtimeCandidateMatchingEnabled
+        ? []
+        : [
+            "runtime_candidate_matching_blocked_until_guardrail",
+            "fuzzy_matching_blocked_until_false_positive_evaluator",
+          ]),
       ...(input.ocrExactCodeRuntimeFeedAccepted
         ? []
         : ["ocr_provider_blocked_until_benchmark"]),
@@ -247,11 +302,15 @@ function matchGroupOrPushUnmatched(
   const priceMissingReason =
     group.matchKind === "active_alias"
       ? "matched_alias_price_missing"
-      : "matched_source_price_missing";
+      : group.matchKind === "runtime_candidate"
+        ? "matched_runtime_candidate_price_missing"
+        : "matched_source_price_missing";
   const notCheaperReason =
     group.matchKind === "active_alias"
       ? "matched_alias_not_cheaper"
-      : "matched_source_not_cheaper";
+      : group.matchKind === "runtime_candidate"
+        ? "matched_runtime_candidate_not_cheaper"
+        : "matched_source_not_cheaper";
 
   if (priceComparisonRequested && !hasPricedCatalogRow(group.rows)) {
     pushUnmatchedLine(unmatchedLines, line, priceMissingReason);
@@ -386,6 +445,66 @@ function chooseActiveAliasGroup(
   };
 }
 
+function chooseRuntimeCandidateGroup(
+  catalogRows: RuntimeCatalogRow[],
+  line: ReceiptLineInput,
+  runtimeCandidateMatchingEnabled: boolean,
+): CatalogGroup | "ambiguous" | undefined {
+  if (!runtimeCandidateMatchingEnabled) return undefined;
+  if (hasProvidedSourceCode(line.itemCode)) return undefined;
+
+  const selection = selectRuntimeCatalogCandidate(
+    {
+      id: line.id,
+      rawName: line.rawName,
+      itemCode: line.itemCode,
+      lineTotal: line.lineTotal,
+    },
+    catalogRows.map(toRuntimeCandidateCatalogRow),
+  );
+
+  if (selection.status === "blocked") {
+    return selection.blockers.includes("ambiguous_top_candidate")
+      ? "ambiguous"
+      : undefined;
+  }
+  if (selection.status !== "matched" || !selection.selected) return undefined;
+
+  const canonicalProductId = selection.selected.canonicalProductId;
+  const rows = catalogRows.filter(
+    (row) => row.canonicalProductId === canonicalProductId,
+  );
+  if (rows.length === 0) return undefined;
+
+  return {
+    canonicalProductId,
+    canonicalName: rows[0].canonicalName,
+    barcode: null,
+    matchKind: "runtime_candidate",
+    rows,
+  };
+}
+
+function toRuntimeCandidateCatalogRow(
+  row: RuntimeCatalogRow,
+): RuntimeCandidateCatalogRow {
+  return {
+    canonicalProductId: row.canonicalProductId,
+    canonicalName: row.canonicalName,
+    sourceProductId: row.sourceProductId,
+    sourceItemCode: row.sourceItemCode,
+    sourceItemName: row.sourceItemName,
+    normalizedSourceName: row.normalizedSourceName,
+    barcodeKind: row.barcodeKind,
+    brand: row.brand,
+    manufacturerName: row.manufacturerName,
+    quantityValue: row.quantityValue,
+    quantityUnit: row.quantityUnit,
+    unitOfMeasure: row.unitOfMeasure,
+    packCount: row.packCount,
+  };
+}
+
 function isGlobalCatalogBarcodeKind(value: string): boolean {
   return value === "global_ean13" || value === "global_upca";
 }
@@ -440,7 +559,9 @@ function toMatchedProduct(
       ? "barcode"
       : group.matchKind === "active_alias"
         ? "active_alias"
-        : "source_code",
+        : group.matchKind === "runtime_candidate"
+          ? "fuzzy"
+          : "source_code",
     hasInsight: false,
   };
 }

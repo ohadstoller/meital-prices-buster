@@ -57,7 +57,7 @@ export interface MatchedProduct {
   cheapestChain: string;
   cheapestStore: string;
   cheapestCity: string;
-  /** "barcode" = exact EAN/source code, "source_code" = seed source-code proof, "active_alias" = approved exact alias, "fuzzy" = name threshold match. */
+  /** "barcode" = exact EAN/source code, "source_code" = seed source-code proof, "active_alias" = approved exact alias, "fuzzy" = guarded runtime name/package candidate. */
   matchType: "barcode" | "source_code" | "active_alias" | "fuzzy";
   /** True if an editorial insight matched this product. */
   hasInsight: boolean;
@@ -136,7 +136,9 @@ export interface ScanResponse {
     dbSeedRead: boolean;
     sourceCodeExactMatchingEnabled: boolean;
     activeAliasMatchingEnabled: boolean;
+    /** Legacy umbrella flag for guarded runtime candidate/name matching. Prefer runtimeCandidateMatchingEnabled for new UI. */
     fuzzyMatchingEnabled: boolean;
+    runtimeCandidateMatchingEnabled?: boolean;
     ocrProviderConfigured: boolean;
     ocrProviderExecutionAllowed: boolean;
     storePricesAvailable: boolean;

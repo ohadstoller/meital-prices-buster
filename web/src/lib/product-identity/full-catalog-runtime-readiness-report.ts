@@ -7,7 +7,7 @@ export interface FullCatalogRuntimeReadinessInputs {
 export interface FullCatalogRuntimeReadinessReport {
   artifact: "full_catalog_runtime_readiness_report";
   artifactVersion: "1.0";
-  status: "blocked_api_runtime_candidate_matching_not_enabled";
+  status: "blocked_runtime_candidate_matching_disabled_by_default";
   counts: {
     importedCanonicalProducts: number;
     importedSourceProducts: number;
@@ -35,6 +35,7 @@ export interface FullCatalogRuntimeReadinessReport {
   };
   capabilityFlags: {
     apiRuntimeCandidateMatchingEnabled: false;
+    apiRuntimeCandidateMatchingWired: true;
     catalogSearchableByExactCode: boolean;
     mayPersistRuntimeCandidateMatches: false;
     mayPromoteBroadLiveProof: false;
@@ -88,7 +89,7 @@ export function buildFullCatalogRuntimeReadinessReport(
   return {
     artifact: "full_catalog_runtime_readiness_report",
     artifactVersion: "1.0",
-    status: "blocked_api_runtime_candidate_matching_not_enabled",
+    status: "blocked_runtime_candidate_matching_disabled_by_default",
     counts: {
       importedCanonicalProducts: count(
         inputs.catalogVerifyReport.databaseCounts?.canonical_products,
@@ -124,13 +125,15 @@ export function buildFullCatalogRuntimeReadinessReport(
     },
     capabilityFlags: {
       apiRuntimeCandidateMatchingEnabled: false,
+      apiRuntimeCandidateMatchingWired: true,
       catalogSearchableByExactCode: sourceProducts > 0,
       mayPersistRuntimeCandidateMatches: false,
       mayPromoteBroadLiveProof: false,
       runtimeCandidateScorerImplemented: true,
     },
     blockers: [
-      "api_runtime_candidate_matching_not_wired",
+      "runtime_candidate_matching_disabled_by_default",
+      "runtime_candidate_guardrail_env_flag_required",
       "local_browser_release_gate_not_rerun_for_runtime_candidates",
       "runtime_candidate_matches_not_persisted_as_aliases",
       "broad_arbitrary_receipt_support_not_claimed",

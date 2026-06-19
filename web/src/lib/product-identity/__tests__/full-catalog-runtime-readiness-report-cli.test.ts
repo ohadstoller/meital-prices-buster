@@ -134,7 +134,7 @@ describe(
       expect(result.stderr).toBe("");
       expect(report).toMatchObject({
         artifact: "full_catalog_runtime_readiness_report",
-        status: "blocked_api_runtime_candidate_matching_not_enabled",
+        status: "blocked_runtime_candidate_matching_disabled_by_default",
         counts: {
           importedCanonicalProducts: 5,
           importedSourceProducts: 10,
@@ -152,13 +152,15 @@ describe(
           catalogSearchableByExactCode: true,
           runtimeCandidateScorerImplemented: true,
           apiRuntimeCandidateMatchingEnabled: false,
+          apiRuntimeCandidateMatchingWired: true,
           mayPersistRuntimeCandidateMatches: false,
           mayPromoteBroadLiveProof: false,
         },
       });
       expect(report.blockers).toEqual(
         expect.arrayContaining([
-          "api_runtime_candidate_matching_not_wired",
+          "runtime_candidate_matching_disabled_by_default",
+          "runtime_candidate_guardrail_env_flag_required",
           "local_browser_release_gate_not_rerun_for_runtime_candidates",
         ]),
       );

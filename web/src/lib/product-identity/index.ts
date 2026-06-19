@@ -27,6 +27,7 @@ export {
   scoreRuntimeCatalogCandidate,
   selectRuntimeCatalogCandidate,
 } from "./runtime-candidate-scorer";
+export { buildRuntimeCandidateEvaluatorReport } from "./runtime-candidate-evaluator-report";
 export { buildFullCatalogRuntimeReadinessReport } from "./full-catalog-runtime-readiness-report";
 export {
   buildStaticSourceOfTruthIndex,
@@ -162,6 +163,13 @@ export type {
   RuntimeCandidateSelectionStatus,
   RuntimeCatalogCandidateScore,
 } from "./runtime-candidate-scorer";
+export type {
+  ImportedCatalogAcceptedCandidate,
+  ImportedCatalogSourceRow,
+  ImportedCatalogVerifyReport,
+  RuntimeCandidateEvaluatorInputs,
+  RuntimeCandidateEvaluatorReport,
+} from "./runtime-candidate-evaluator-report";
 export type {
   SeedImportDryRunBlockedColumn,
   SeedImportDryRunBlockedTarget,
