@@ -65,6 +65,7 @@ interface Options {
   seedApprovalPath: string;
   snapshotPath: string | null;
   storePriceApprovalPath: string;
+  storePriceRefreshReportPaths: string[];
 }
 
 interface QueryResult<Row> {
@@ -94,6 +95,7 @@ function parseArgs(argv: string[]): Options {
     seedApprovalPath: DEFAULT_SEED_APPROVAL_PATH,
     snapshotPath: null,
     storePriceApprovalPath: DEFAULT_STORE_PRICE_APPROVAL_PATH,
+    storePriceRefreshReportPaths: [],
   };
 
   for (let index = 0; index < argv.length; index += 1) {
@@ -162,6 +164,12 @@ function parseArgs(argv: string[]): Options {
 
     if (arg === "--one-store-exact-code-import-report") {
       options.oneStoreExactCodeImportReportPath = requireNextArg(argv, index, arg);
+      index += 1;
+      continue;
+    }
+
+    if (arg === "--store-price-refresh-report") {
+      options.storePriceRefreshReportPaths.push(requireNextArg(argv, index, arg));
       index += 1;
       continue;
     }
@@ -301,6 +309,7 @@ function loadStorePriceScope(storePriceApprovalPath: string): DbStorePriceScope 
   }
 
   return {
+    allowedRefreshSnapshotDates: [],
     priceImportId: approval.price_import_id,
     includedCanonicalKeys: stringArray(
       scope.included_canonical_keys,
@@ -313,6 +322,52 @@ function loadStorePriceScope(storePriceApprovalPath: string): DbStorePriceScope 
     targetStorePriceRows: scope.target_store_price_rows,
     excludedSourceRows: scope.excluded_source_product_rows,
   };
+}
+
+function loadStorePriceRefreshSnapshotDates(paths: string[]) {
+  return uniqueStrings(paths.flatMap((filePath) => loadStorePriceRefreshSnapshotDatesFromReport(filePath)));
+}
+
+function loadStorePriceRefreshSnapshotDatesFromReport(filePath: string) {
+  const report = JSON.parse(readFileSync(filePath, "utf8")) as {
+    artifactKind?: unknown;
+    counts?: {
+      accepted_existing_noop_rows?: unknown;
+      rows_written?: unknown;
+    };
+    inputRefs?: {
+      latestPortalSnapshotDate?: unknown;
+    };
+    mode?: unknown;
+  };
+
+  if (
+    report.artifactKind !== "runtime_matched_store_price_refresh_report" &&
+    report.artifactKind !== "selected_store_price_refresh_report"
+  ) {
+    throw new Error(
+      `Unsupported store-price refresh report: ${filePath} must be a controlled refresh report.`,
+    );
+  }
+
+  const rowsWritten = Number(report.counts?.rows_written ?? 0);
+  const noopRows = Number(report.counts?.accepted_existing_noop_rows ?? 0);
+  if (rowsWritten <= 0 && noopRows <= 0) {
+    throw new Error(
+      `Store-price refresh report ${filePath} must be write evidence or post-write no-op evidence.`,
+    );
+  }
+
+  const snapshotDate = report.inputRefs?.latestPortalSnapshotDate;
+  if (typeof snapshotDate !== "string" || !/^\d{4}-\d{2}-\d{2}$/u.test(snapshotDate)) {
+    throw new Error(`Store-price refresh report ${filePath} is missing latestPortalSnapshotDate.`);
+  }
+
+  return [snapshotDate];
+}
+
+function uniqueStrings(values: Array<string | null | undefined>) {
+  return [...new Set(values.filter((value): value is string => Boolean(value)))].sort();
 }
 
 function loadControlledCatalogExpansionCounts(
@@ -1232,6 +1287,9 @@ async function main() {
   );
   const seedImportId = loadSeedImportId(options.seedApprovalPath);
   const storePriceScope = loadStorePriceScope(options.storePriceApprovalPath);
+  storePriceScope.allowedRefreshSnapshotDates = loadStorePriceRefreshSnapshotDates(
+    options.storePriceRefreshReportPaths,
+  );
   const controlledCatalogExpansionCounts = loadControlledCatalogExpansionCounts(
     options.controlledCatalogExpansionReportPath,
   );

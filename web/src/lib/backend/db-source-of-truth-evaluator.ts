@@ -94,6 +94,7 @@ export interface DbApprovedActiveAliasGroup {
 }
 
 export interface DbStorePriceScope {
+  allowedRefreshSnapshotDates?: string[];
   priceImportId: string;
   includedCanonicalKeys: string[];
   excludedCanonicalKeys: string[];
@@ -1102,6 +1103,10 @@ function collectStorePriceInvalidReasons(input: {
   const sourceFileSnapshotDates = uniqueStrings(
     importSnapshots.flatMap((snapshot) => snapshot.sourceFileSnapshotDates),
   );
+  const allowedStorePriceSnapshotDates = uniqueStrings([
+    ...sourceFileSnapshotDates,
+    ...(input.scope.allowedRefreshSnapshotDates ?? []),
+  ]);
   const storePriceSnapshotDates = uniqueStrings(
     input.includedRows.map((row) => row?.snapshotDate),
   );
@@ -1117,7 +1122,7 @@ function collectStorePriceInvalidReasons(input: {
   }
 
   for (const date of storePriceSnapshotDates) {
-    if (!sourceFileSnapshotDates.includes(date)) {
+    if (!allowedStorePriceSnapshotDates.includes(date)) {
       reasons.push(`store_price_snapshot_date_not_in_source_files:${date}`);
     }
   }

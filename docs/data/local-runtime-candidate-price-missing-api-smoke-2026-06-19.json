@@ -1,0 +1,76 @@
+{
+  "artifactKind": "local_runtime_candidate_price_missing_scan_response",
+  "artifactVersion": "1.0",
+  "generatedAt": "2026-06-19T13:26:00.017Z",
+  "baseUrl": "http://127.0.0.1:3000",
+  "proofContext": {
+    "environment": "local",
+    "acceptedAsLatestProof": false,
+    "blockedReason": "runtime matched source rows lacked current latest-snapshot store prices before refresh"
+  },
+  "capabilityFlags": {
+    "dbSeedRead": true,
+    "sourceCodeExactMatchingEnabled": true,
+    "activeAliasMatchingEnabled": true,
+    "fuzzyMatchingEnabled": true,
+    "runtimeCandidateMatchingEnabled": true,
+    "ocrProviderConfigured": true,
+    "ocrProviderExecutionAllowed": true,
+    "storePricesAvailable": true,
+    "livePriceComparisonReady": false
+  },
+  "intake": {
+    "mode": "google_vision_ocr_code_price_lines",
+    "ocrAttempted": true,
+    "evidenceStatus": "ocr_benchmark_accepted_exact_code_price_lines_only",
+    "detectedReceiptTotal": 327,
+    "blockers": [
+      "ocr_output_exact_code_price_lines_only",
+      "broad_ocr_live_proof_blocked_until_source_alias_expansion",
+      "price_comparison_evaluator_gate_blocked"
+    ]
+  },
+  "products": [],
+  "unmatchedProducts": [
+    {
+      "name": "עוגיות שוקולד ציפ",
+      "barcode": "8410376037883",
+      "reason": "matched_source_price_missing"
+    },
+    {
+      "name": "סופר מטלית מטליות",
+      "barcode": "7290000189192",
+      "reason": "no_seed_source_match"
+    },
+    {
+      "name": "קוקו פבלס דגני בו",
+      "barcode": "884912129512",
+      "reason": "matched_source_price_missing"
+    },
+    {
+      "name": "גולון ללא גלוטן ש",
+      "barcode": "8410376061772",
+      "reason": "no_seed_source_match"
+    },
+    {
+      "name": "ביסקוויט עם מילוי",
+      "barcode": "8410376064353",
+      "reason": "no_seed_source_match"
+    },
+    {
+      "name": "פסק זמן מילוי וופ",
+      "barcode": "7290119373048",
+      "reason": "matched_source_price_missing"
+    },
+    {
+      "name": "ביסקוויט עם מילוי",
+      "barcode": "8410376064353",
+      "reason": "no_seed_source_match"
+    },
+    {
+      "name": "נייר טואלט רמי לו",
+      "barcode": "7290016272796",
+      "reason": "no_seed_source_match"
+    }
+  ]
+}

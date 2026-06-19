@@ -1,0 +1,231 @@
+{
+  "artifactKind": "runtime_matched_store_price_refresh_report",
+  "artifactVersion": "1.0",
+  "mode": "dry-run",
+  "status": "dry_run_valid",
+  "generatedAt": "2026-06-19T13:27:32.675Z",
+  "inputRefs": {
+    "scanResponse": "docs/data/local-runtime-candidate-price-missing-api-smoke-2026-06-19.json",
+    "storePriceApproval": "docs/data/mvp-store-price-import-approval.json",
+    "latestPortalSnapshotId": "23",
+    "latestPortalSnapshotDate": "2026-06-19"
+  },
+  "policy": {
+    "refresh_policy": "runtime_matched_store_price_refresh_2026_06_19",
+    "candidate_source": "runtime_scan_matched_source_price_missing_rows",
+    "source_truth_writes_allowed": false,
+    "alias_writes_allowed": false,
+    "fuzzy_promotion_allowed": false,
+    "arbitrary_hebrew_receipt_support_claimed": false
+  },
+  "counts": {
+    "scan_matched_source_price_missing_rows": 3,
+    "unique_item_codes": 3,
+    "accepted_existing_noop_rows": 0,
+    "accepted_write_rows": 5,
+    "blocked_rows": 0,
+    "rows_written": 0
+  },
+  "candidateCodes": [
+    "7290119373048",
+    "8410376037883",
+    "884912129512"
+  ],
+  "decisions": [
+    {
+      "item_code": "7290119373048",
+      "chain_key": "shufersal",
+      "store_code": "179",
+      "item_name": "אצבעות ש.קרמל פ.זמן108ג",
+      "source_file": "PriceFull7290027600007-007-179-20260619-030000.gz",
+      "staged_price": 14.9,
+      "staged_unit_price": 13.8,
+      "staged_price_update_date": "2026-04-17",
+      "target_snapshot_date": "2026-06-19",
+      "dbEvidence": {
+        "canonical_candidates": [
+          "20"
+        ],
+        "canonical_keys": [
+          "cp_pesek_zman_wafer_fingers_108g"
+        ],
+        "existing_target_snapshot_price": null,
+        "selected_store_ids": [
+          "4"
+        ],
+        "source_product_ids": [
+          "104"
+        ]
+      },
+      "writePayload": {
+        "canonical_product_id": "20",
+        "price": 14.9,
+        "price_update_date": "2026-04-17",
+        "source_product_id": "104",
+        "store_id": "4",
+        "unit_price": 13.8
+      },
+      "write_decision": "accepted_for_write",
+      "blockers": []
+    },
+    {
+      "item_code": "7290119373048",
+      "chain_key": "rami_levy",
+      "store_code": "055",
+      "item_name": "פסק זמן מילוי וופל ו",
+      "source_file": "PriceFull7290058140886-055-202606190010.gz",
+      "staged_price": 9.7,
+      "staged_unit_price": 0.1,
+      "staged_price_update_date": "2025-11-04",
+      "target_snapshot_date": "2026-06-19",
+      "dbEvidence": {
+        "canonical_candidates": [
+          "20"
+        ],
+        "canonical_keys": [
+          "cp_pesek_zman_wafer_fingers_108g"
+        ],
+        "existing_target_snapshot_price": null,
+        "selected_store_ids": [
+          "5"
+        ],
+        "source_product_ids": [
+          "105"
+        ]
+      },
+      "writePayload": {
+        "canonical_product_id": "20",
+        "price": 9.7,
+        "price_update_date": "2025-11-04",
+        "source_product_id": "105",
+        "store_id": "5",
+        "unit_price": 0.1
+      },
+      "write_decision": "accepted_for_write",
+      "blockers": []
+    },
+    {
+      "item_code": "8410376037883",
+      "chain_key": "rami_levy",
+      "store_code": "055",
+      "item_name": "עוגיות שוקולד ציפס ל",
+      "source_file": "PriceFull7290058140886-055-202606190010.gz",
+      "staged_price": 11.9,
+      "staged_unit_price": 0.09,
+      "staged_price_update_date": "2026-04-07",
+      "target_snapshot_date": "2026-06-19",
+      "dbEvidence": {
+        "canonical_candidates": [
+          "1895"
+        ],
+        "canonical_keys": [
+          "cp_one_store_exact_code_8410376037883"
+        ],
+        "existing_target_snapshot_price": null,
+        "selected_store_ids": [
+          "5"
+        ],
+        "source_product_ids": [
+          "3863"
+        ]
+      },
+      "writePayload": {
+        "canonical_product_id": "1895",
+        "price": 11.9,
+        "price_update_date": "2026-04-07",
+        "source_product_id": "3863",
+        "store_id": "5",
+        "unit_price": 0.09
+      },
+      "write_decision": "accepted_for_write",
+      "blockers": []
+    },
+    {
+      "item_code": "884912129512",
+      "chain_key": "shufersal",
+      "store_code": "179",
+      "item_name": "דגני קוקו פבלס 311 גרם",
+      "source_file": "PriceFull7290027600007-007-179-20260619-030000.gz",
+      "staged_price": 26.9,
+      "staged_unit_price": 8.65,
+      "staged_price_update_date": "2024-12-23",
+      "target_snapshot_date": "2026-06-19",
+      "dbEvidence": {
+        "canonical_candidates": [
+          "19"
+        ],
+        "canonical_keys": [
+          "cp_cocoa_pebbles_cereal_311g"
+        ],
+        "existing_target_snapshot_price": null,
+        "selected_store_ids": [
+          "4"
+        ],
+        "source_product_ids": [
+          "82"
+        ]
+      },
+      "writePayload": {
+        "canonical_product_id": "19",
+        "price": 26.9,
+        "price_update_date": "2024-12-23",
+        "source_product_id": "82",
+        "store_id": "4",
+        "unit_price": 8.65
+      },
+      "write_decision": "accepted_for_write",
+      "blockers": []
+    },
+    {
+      "item_code": "884912129512",
+      "chain_key": "rami_levy",
+      "store_code": "055",
+      "item_name": "קוקו פבלס דגני בוקר",
+      "source_file": "PriceFull7290058140886-055-202606190010.gz",
+      "staged_price": 21.9,
+      "staged_unit_price": 0.07,
+      "staged_price_update_date": "2026-04-07",
+      "target_snapshot_date": "2026-06-19",
+      "dbEvidence": {
+        "canonical_candidates": [
+          "19"
+        ],
+        "canonical_keys": [
+          "cp_cocoa_pebbles_cereal_311g"
+        ],
+        "existing_target_snapshot_price": null,
+        "selected_store_ids": [
+          "5"
+        ],
+        "source_product_ids": [
+          "83"
+        ]
+      },
+      "writePayload": {
+        "canonical_product_id": "19",
+        "price": 21.9,
+        "price_update_date": "2026-04-07",
+        "source_product_id": "83",
+        "store_id": "5",
+        "unit_price": 0.07
+      },
+      "write_decision": "accepted_for_write",
+      "blockers": []
+    }
+  ],
+  "blockers": [
+    "evaluator_required_before_runtime_candidate_release_gate",
+    "canonical_source_alias_fuzzy_gates_unchanged"
+  ],
+  "capabilityFlags": {
+    "aliasActivationAllowed": false,
+    "canonicalWritesAllowed": false,
+    "fuzzyMatchingAllowed": false,
+    "liveProofPromoted": false,
+    "productAliasesWritten": false,
+    "sourceProductsWritten": false,
+    "sourceTruthWritesAllowed": false,
+    "storePricesWritten": false
+  },
+  "writeResult": null
+}

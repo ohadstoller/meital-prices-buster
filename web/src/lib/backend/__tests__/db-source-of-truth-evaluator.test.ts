@@ -574,6 +574,33 @@ describe("DB-backed source-of-truth evaluator", () => {
     expect(report.capabilityFlags.livePriceComparisonReady).toBe(false);
   });
 
+  it("accepts included store-price snapshot dates only when controlled refresh evidence allows them", () => {
+    const refreshedSnapshot = buildStorePriceSnapshot();
+    refreshedSnapshot.storePriceRows = refreshedSnapshot.storePriceRows?.map((row) =>
+      row.price === null
+        ? row
+        : {
+            ...row,
+            snapshotDate: "2026-06-19",
+          },
+    );
+
+    const blocked = buildReport(refreshedSnapshot, goldSet, storePriceScope);
+    expect(blocked.status).toBe("invalid_db_source_of_truth_evaluator");
+    expect(blocked.storePriceProof.invalidReasons).toContain(
+      "store_price_snapshot_date_not_in_source_files:2026-06-19",
+    );
+
+    const allowed = buildReport(refreshedSnapshot, goldSet, {
+      ...storePriceScope,
+      allowedRefreshSnapshotDates: ["2026-06-19"],
+    });
+    expect(allowed.storePriceProof.status).toBe("verified_first_live_subset");
+    expect(allowed.invalidReasons).not.toContain(
+      "store_price_snapshot_date_not_in_source_files:2026-06-19",
+    );
+  });
+
   it("fails closed when an excluded source row has a store price", () => {
     const report = buildReport(
       buildStorePriceSnapshot({ excludedPricePresent: true }),
@@ -829,6 +856,48 @@ describe("DB-backed source-of-truth evaluator CLI", { timeout: REPORT_CLI_TEST_T
         mayPromoteLiveProof: false,
       });
       expect(report.storePriceProof.status).toBe("verified_first_live_subset");
+    });
+  }, REPORT_CLI_TEST_TIMEOUT_MS);
+
+  it("rejects empty store-price refresh reports before allowing refresh snapshot dates", () => {
+    withTempJson("snapshot.json", buildStorePriceSnapshot(), (snapshotPath) => {
+      withTempJson(
+        "empty-refresh-report.json",
+        {
+          artifactKind: "runtime_matched_store_price_refresh_report",
+          counts: {
+            accepted_existing_noop_rows: 0,
+            rows_written: 0,
+          },
+          inputRefs: {
+            latestPortalSnapshotDate: "2026-06-19",
+          },
+          mode: "write",
+        },
+        (refreshReportPath) => {
+          const result = runCli(
+            [
+              "--db-snapshot",
+              snapshotPath,
+              "--store-price-refresh-report",
+              refreshReportPath,
+              "--format=json",
+            ],
+            {
+              DATABASE_SSL: undefined,
+              DATABASE_SSL_CA: undefined,
+              DATABASE_SSL_INSECURE: undefined,
+              DATABASE_URL: undefined,
+              PGSSLMODE: undefined,
+              TEST_DATABASE_URL: undefined,
+            },
+          );
+
+          expect(result.status).toBe(1);
+          expect(result.stdout).toBe("");
+          expect(result.stderr).toContain("must be write evidence or post-write no-op evidence");
+        },
+      );
     });
   }, REPORT_CLI_TEST_TIMEOUT_MS);
 

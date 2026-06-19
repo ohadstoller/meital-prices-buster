@@ -292,8 +292,13 @@ async function runBrowserSmoke(baseUrl, receiptPath, expectedCounts) {
 }
 
 async function runBrowserUploadFlow(page, homeStatus, receiptPath, expectedCounts) {
-  await getReceiptUploadLink(page).click();
-  await page.waitForURL(/\/scan(?:\/)?$/u, { timeout: 15_000 });
+  await Promise.all([
+    page.waitForURL(/\/scan(?:\/)?$/u, {
+      timeout: 15_000,
+      waitUntil: "domcontentloaded",
+    }),
+    getReceiptUploadLink(page).click(),
+  ]);
   await selectReceiptFile(page, receiptPath);
   const analyzeButton = page.getByRole("button", { name: /ניתוח/u });
   await analyzeButton.waitFor({
@@ -330,7 +335,10 @@ async function runBrowserUploadFlow(page, homeStatus, receiptPath, expectedCount
   assert(matchedCount > 0, "Browser upload flow must produce at least one matched product.");
   assert(receiptLineCount >= matchedCount, "Browser upload flow must report coherent row counts.");
 
-  await page.waitForURL(/\/chat$/u, { timeout: 60_000 });
+  await page.waitForURL(/\/chat$/u, {
+    timeout: 60_000,
+    waitUntil: "domcontentloaded",
+  });
   await page.getByText(/אני מציגה רק שורות שבהן מצאתי ראיה בטוחה למחיר זול יותר/u).waitFor({
     state: "visible",
     timeout: 45_000,
@@ -363,7 +371,10 @@ async function runBrowserUploadFlow(page, homeStatus, receiptPath, expectedCount
   const shareButton = page.getByRole("button", { name: /^(?:שיתוף|שתפי את זה)$/u });
   await shareButton.waitFor({ state: "visible", timeout: 45_000 });
   await shareButton.click();
-  await page.waitForURL(/\/share$/u, { timeout: 30_000 });
+  await page.waitForURL(/\/share$/u, {
+    timeout: 30_000,
+    waitUntil: "domcontentloaded",
+  });
   await page.getByText(/הנה התמונה\..*קבוצה/u).waitFor({
     state: "visible",
     timeout: 30_000,
@@ -397,7 +408,10 @@ async function selectReceiptFile(page, receiptPath) {
     const fileChooser = await fileChooserPromise;
     if (fileChooser) {
       await fileChooser.setFiles(receiptPath);
-      await page.waitForURL(/\/scan\/preview(?:\?.*)?$/u, { timeout: 15_000 });
+      await page.waitForURL(/\/scan\/preview(?:\?.*)?$/u, {
+        timeout: 15_000,
+        waitUntil: "domcontentloaded",
+      });
       return;
     }
   }
@@ -408,7 +422,10 @@ async function selectReceiptFile(page, receiptPath) {
     input.dispatchEvent(new Event("input", { bubbles: true }));
     input.dispatchEvent(new Event("change", { bubbles: true }));
   });
-  await page.waitForURL(/\/scan\/preview(?:\?.*)?$/u, { timeout: 15_000 });
+  await page.waitForURL(/\/scan\/preview(?:\?.*)?$/u, {
+    timeout: 15_000,
+    waitUntil: "domcontentloaded",
+  });
 }
 
 function mimeTypeForPath(filePath) {
