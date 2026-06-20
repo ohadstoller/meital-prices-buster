@@ -294,7 +294,7 @@ function buildPrivateCodeCoverageRow({
   const sourceContext = sourceContextForRow({ offlineRow, receiptRow });
   return {
     broader_source_decision_status: broaderDecisionStatus,
-    decision: decisionForRow({ offlineRow, topCandidates }),
+    decision: decisionForRow({ offlineRow, sourceContext, topCandidates }),
     offline_fuzzy_row_found: offlineRow !== undefined,
     offline_row_key: rowKey,
     parsed_name: receiptRow.name,
@@ -323,9 +323,11 @@ function buildPrivateCodeCoverageRow({
 
 function decisionForRow({
   offlineRow,
+  sourceContext,
   topCandidates,
 }: {
   offlineRow: OfflineRow | undefined;
+  sourceContext: ReturnType<typeof sourceContextForRow>;
   topCandidates: OfflineCandidate[];
 }): PrivateCodeCoverageRow["decision"] {
   if (!offlineRow) {
@@ -357,14 +359,23 @@ function decisionForRow({
   }
 
   return {
-    blockers: [
-      "no_evaluator_ready_private_code_candidate",
-      "private_code_without_chain_context",
-      "runtime_matching_not_enabled_by_this_report",
-    ],
+    blockers: blockedCandidateDecisionBlockers(sourceContext),
     next_action: "keep_unmatched_or_filtered",
     status: "blocked_no_evaluator_ready_candidate",
   };
+}
+
+function blockedCandidateDecisionBlockers(
+  sourceContext: ReturnType<typeof sourceContextForRow>,
+): string[] {
+  const blockers = ["no_evaluator_ready_private_code_candidate"];
+  if (!sourceContext.chainContextAvailable) {
+    blockers.push("private_code_without_chain_context");
+  } else if (!sourceContext.storeContextAvailable) {
+    blockers.push("private_code_without_store_context");
+  }
+  blockers.push("runtime_matching_not_enabled_by_this_report");
+  return blockers;
 }
 
 function sourceContextForRow({

@@ -1,0 +1,62 @@
+# PRD — OCR Store Context / Private-Code Matching Slice
+
+## Purpose
+
+Improve the fail-closed evidence path for receipt rows that have no global barcode, especially private-code and no-code rows, by extracting and propagating real chain/store context from sanitized receipt metadata. The goal is better offline coverage and clearer blockers, not runtime matching enablement.
+
+## Scope
+
+### In Scope
+
+- Extend the receipt source-context overlay to accept sanitized store context from fixture manifests and compatible future OCR/header metadata when present.
+- Keep manifest/header context categorized as receipt source context only, not product identity evidence.
+- Rerun the source-context overlay, imported-catalog offline fuzzy report, and private-code runtime-candidate coverage report against the current corpus.
+- Fix row-level private-code blocker semantics so missing store context is reported distinctly from missing chain context.
+- Add focused tests for:
+  - manifest/header store context propagation,
+  - privacy-preserving report output,
+  - read-only capability flags,
+  - missing-store-context blocker semantics.
+- Update docs/status/evidence when the gate reality changes.
+
+### Conditional Scope
+
+- Controlled import/evaluator may run only if the refreshed report produces strict candidates that are:
+  - source-backed,
+  - store-context backed,
+  - unambiguous,
+  - evaluator-ready,
+  - and do not require runtime fuzzy matching.
+- Local OCR/browser smoke may run only after safe coverage activates through that controlled gate.
+
+### Out of Scope
+
+- Runtime fuzzy matching.
+- Permanent alias activation unless a separate clean evaluator proof exists.
+- Manual receipt-code entry as production truth.
+- New canonical/source/store-price DB writes unless strict candidates appear and the plan gate explicitly allows it.
+- OCR provider changes.
+- Broad arbitrary Hebrew receipt support claims.
+- Frontend UI changes.
+- Railway deploy/auth changes.
+
+## Required Behavior
+
+- All new/updated reports must keep capability flags false for DB writes, runtime matching, fuzzy matching, alias activation, and live proof.
+- Store context can narrow offline candidate evidence; it cannot create customer-facing matches by itself.
+- If the current corpus/manifest still lacks usable store context or strict candidates, reports must say so directly and keep import/evaluator/browser-smoke gates blocked.
+- Row-level private-code decisions must identify missing store context when chain context exists but store context does not.
+- Sanitized output must not leak local receipt filenames or raw receipt text.
+
+## Acceptance Criteria
+
+- PRD and test spec exist for the strict batch.
+- Targeted report CLI tests pass.
+- Refreshed evidence artifacts are generated under `docs/data/`.
+- `docs/STATUS.md` reflects the current gate result if it changes.
+- No unrelated dirty files are staged or reverted.
+- Commit follows the Lore protocol and is pushed if verification passes.
+
+## Handoff to Ralph
+
+Implement the scoped read-only reporting changes first. Then rerun the overlay -> offline fuzzy -> private-code reports. Continue to import/evaluator/browser smoke only if strict candidates appear; otherwise document that the gate remains blocked.

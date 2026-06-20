@@ -1,0 +1,56 @@
+# Test Spec — OCR Store Context / Private-Code Matching Slice
+
+## Test Matrix
+
+### Receipt Source-Context Overlay
+
+- Emits chain-only contexts from sanitized manifests without leaking filenames.
+- Emits store-level contexts only when explicit `store_ref` or `external_store_id` exists.
+- Supports sanitized OCR/header metadata fields when present in a corpus scan.
+- Keeps `mayWriteDb`, `mayEnableRuntimeMatching`, `mayEnableFuzzyMatching`, and `mayPromoteLiveProof` false.
+- Counts no-code and private/non-global rows with chain/store context correctly.
+
+### Offline Imported-Catalog Candidate Report
+
+- Applies receipt source context to parsed rows.
+- Preserves store context in row candidates.
+- Keeps all offline candidates review-only with runtime/fuzzy/DB flags false.
+- Uses same-chain/source-row selection and keeps private-code candidates hard-gated without store context.
+
+### Private-Code Runtime Candidate Coverage
+
+- Counts chain and store context separately.
+- Reports `private_code_without_store_context` when chain context exists but store context is missing.
+- Reports `private_code_without_chain_context` only when chain context is missing.
+- Surfaces review-only candidates without enabling runtime matching.
+- Fails closed if any input advertises writable/runtime/fuzzy capability.
+
+## Verification Commands
+
+Run from the repository root:
+
+```bash
+pnpm --dir web exec vitest run \
+  src/lib/product-identity/__tests__/receipt-source-context-overlay-report-cli.test.ts \
+  src/lib/product-identity/__tests__/offline-fuzzy-imported-catalog-report-cli.test.ts \
+  src/lib/product-identity/__tests__/private-code-runtime-candidate-coverage-report-cli.test.ts \
+  --pool=forks --maxWorkers=1
+```
+
+Generate fresh evidence:
+
+```bash
+pnpm --silent --dir web identity:receipt-source-context-overlay -- --format=json
+pnpm --silent --dir web identity:offline-fuzzy-imported-catalog -- --receipt-source-context ../docs/data/<new-overlay>.json --format=json
+pnpm --silent --dir web identity:private-code-runtime-candidates -- --offline-fuzzy-report ../docs/data/<new-offline-fuzzy>.json --format=json
+```
+
+If and only if strict candidates appear, run the controlled import/evaluator/local browser smoke path selected by the candidate report. Otherwise, explicitly document the skipped gate.
+
+## Review Criteria
+
+- No code path enables runtime fuzzy matching.
+- No report writes database rows or product truth.
+- No alias activation occurs.
+- No arbitrary Hebrew receipt support is claimed.
+- Docs distinguish source-context evidence from product/source truth.

@@ -274,6 +274,12 @@ describe(
           source_context_required: true,
         },
       });
+      expect(report.rows[0].decision.blockers).toContain(
+        "private_code_without_store_context",
+      );
+      expect(report.rows[0].decision.blockers).not.toContain(
+        "private_code_without_chain_context",
+      );
     });
 
     it("fails closed if an input report advertises writable or runtime capabilities", () => {
