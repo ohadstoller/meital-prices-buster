@@ -62,6 +62,29 @@ non-secret deployment metadata in the JSON artifact:
 For remote runs, `proofContext.acceptedAsLatestProof` is true only when
 `MEITAL_EXPECTED_DEPLOY_COMMIT_SHA` is set and matches `/api/version`.
 
+Live Railway evidence:
+
+- [`live-runtime-candidate-code-missing-private-code-browser-smoke-2026-06-20.json`](./live-runtime-candidate-code-missing-private-code-browser-smoke-2026-06-20.json)
+
+The live smoke ran against deployed commit
+`1ba35f95a586c6f4c531a826b4eaf0b8ae975097` after the guarded runtime
+candidate flags were enabled on the `web` service:
+
+- `RUNTIME_CANDIDATE_MATCHING_ENABLED=true`
+- `RUNTIME_CANDIDATE_GUARDRAIL_ACCEPTED=true`
+- `OCR_NAME_ONLY_RUNTIME_FEED_ENABLED=true`
+
+The browser path passed with `3` matched products and `4` unmatched rows. Those
+matches are still safe official-code matches for the current receipt fixture; the
+run verifies deployed wiring, `/api/version` proof, OCR execution, guarded
+runtime-candidate availability, and share generation, but it does not prove a new
+runtime-name match from the photo corpus.
+
+In the current API shape, `capabilityFlags.fuzzyMatchingEnabled=true` means the
+guarded runtime candidate scorer is available behind the explicit flags above.
+It does not mean aliases were persisted, DB truth was written, or arbitrary
+runtime fuzzy matching was accepted.
+
 ## Verification
 
 - `pnpm --dir web exec vitest run src/lib/product-identity/__tests__/runtime-candidate-scorer.test.ts src/lib/product-identity/__tests__/runtime-candidate-evaluator-report.test.ts src/lib/product-identity/__tests__/runtime-candidate-evaluator-report-cli.test.ts src/lib/server/ocr/__tests__/parse-hebrew-receipt.test.ts src/lib/__tests__/live-railway-smoke-static.test.ts --pool=forks --maxWorkers=1`
@@ -72,6 +95,6 @@ For remote runs, `proofContext.acceptedAsLatestProof` is true only when
 ## Remaining Gate
 
 This does not claim arbitrary Hebrew receipt support and does not enable broad
-runtime fuzzy matching. Local/live OCR browser release evidence still needs a
-DB-backed environment with the runtime candidate flags intentionally enabled and
-must continue to show no unsafe cheaper claims.
+runtime fuzzy matching. New runtime-name photo coverage still needs source-backed
+rows that the OCR parser can extract without a global code. Future browser
+release evidence must continue to show no unsafe cheaper claims.
