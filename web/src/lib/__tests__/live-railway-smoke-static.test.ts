@@ -114,6 +114,11 @@ async function startFakeApi() {
         intake: null,
         capabilityFlags: {
           dbSeedRead: true,
+          broadFuzzyMatchingEnabled: false,
+          fuzzyMatchingEnabled: false,
+          guardedRuntimeCandidateMatchingEnabled: true,
+          matchingMode: "guarded_runtime_candidates",
+          runtimeCandidateMatchingEnabled: true,
           livePriceComparisonReady: false,
         },
       });

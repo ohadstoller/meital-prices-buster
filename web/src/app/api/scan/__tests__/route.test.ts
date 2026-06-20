@@ -132,10 +132,10 @@ describe("POST /api/scan OCR intake", () => {
     expect(body.products[0]).toMatchObject({
       name: "חלב תנובה 3% 1 ליטר",
       barcode: null,
-      matchType: "fuzzy",
+      matchType: "runtime_candidate",
       matchEvidence: {
         kind: "runtime_candidate",
-        label: "התאמת שם שמורה",
+        label: "התאמת שם מבוקרת",
         matchedValue: "חלב תנובה 3% 1 ליטר",
         sourceBacked: true,
         runtimeOnly: true,
@@ -148,7 +148,10 @@ describe("POST /api/scan OCR intake", () => {
       cheapestStore: "רמי לוי רמת החייל",
     });
     expect(body.capabilityFlags).toMatchObject({
-      fuzzyMatchingEnabled: true,
+      broadFuzzyMatchingEnabled: false,
+      fuzzyMatchingEnabled: false,
+      guardedRuntimeCandidateMatchingEnabled: true,
+      matchingMode: "guarded_runtime_candidates",
       runtimeCandidateMatchingEnabled: true,
       livePriceComparisonReady: true,
     });
@@ -463,7 +466,7 @@ describe("POST /api/scan OCR intake", () => {
     expect(body.products).toHaveLength(1);
     expect(body.products[0]).toMatchObject({
       barcode: null,
-      matchType: "fuzzy",
+      matchType: "runtime_candidate",
       matchEvidence: {
         kind: "runtime_candidate",
         sourceBacked: true,
@@ -491,7 +494,10 @@ describe("POST /api/scan OCR intake", () => {
       ]),
     );
     expect(body.capabilityFlags).toMatchObject({
-      fuzzyMatchingEnabled: true,
+      broadFuzzyMatchingEnabled: false,
+      fuzzyMatchingEnabled: false,
+      guardedRuntimeCandidateMatchingEnabled: true,
+      matchingMode: "guarded_runtime_candidates",
       runtimeCandidateMatchingEnabled: true,
       livePriceComparisonReady: true,
     });

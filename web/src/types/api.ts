@@ -57,8 +57,14 @@ export interface MatchedProduct {
   cheapestChain: string;
   cheapestStore: string;
   cheapestCity: string;
-  /** "barcode" = exact EAN/source code, "source_code" = seed source-code proof, "active_alias" = approved exact alias, "fuzzy" = guarded runtime name/package candidate. */
-  matchType: "barcode" | "source_code" | "active_alias" | "fuzzy";
+  /** "barcode" = exact EAN/source code, "source_code" = seed source-code proof, "active_alias" = approved exact alias, "runtime_candidate" = guarded runtime-only name/package candidate. */
+  matchType:
+    | "barcode"
+    | "source_code"
+    | "active_alias"
+    | "runtime_candidate"
+    /** @deprecated Legacy name retained for old persisted/mock sessions only. */
+    | "fuzzy";
   matchEvidence?: {
     kind:
       | "global_barcode"
@@ -192,8 +198,11 @@ export interface ScanResponse {
     dbSeedRead: boolean;
     sourceCodeExactMatchingEnabled: boolean;
     activeAliasMatchingEnabled: boolean;
-    /** Legacy umbrella flag for guarded runtime candidate/name matching. Prefer runtimeCandidateMatchingEnabled for new UI. */
+    /** @deprecated Broad fuzzy matching is not enabled for the MVP runtime. Use guardedRuntimeCandidateMatchingEnabled for guarded runtime-only candidate matching. */
     fuzzyMatchingEnabled: boolean;
+    broadFuzzyMatchingEnabled?: boolean;
+    guardedRuntimeCandidateMatchingEnabled?: boolean;
+    matchingMode?: "exact_and_alias_only" | "guarded_runtime_candidates";
     runtimeCandidateMatchingEnabled?: boolean;
     ocrProviderConfigured: boolean;
     ocrProviderExecutionAllowed: boolean;

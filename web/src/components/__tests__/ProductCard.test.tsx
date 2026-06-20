@@ -42,7 +42,7 @@ describe("ProductCard", () => {
           ...baseProduct,
           matchEvidence: {
             kind: "runtime_candidate",
-            label: "התאמת שם שמורה",
+            label: "התאמת שם מבוקרת",
             matchedValue: "קוטג תנובה",
             sourceName: "קוטג׳ תנובה 250ג׳",
             sourceBacked: true,
@@ -54,7 +54,7 @@ describe("ProductCard", () => {
       />
     );
 
-    expect(screen.getByText("התאמת שם שמורה")).toBeInTheDocument();
+    expect(screen.getByText("התאמת שם מבוקרת")).toBeInTheDocument();
   });
 
   it("keeps the header focused on the product number", () => {

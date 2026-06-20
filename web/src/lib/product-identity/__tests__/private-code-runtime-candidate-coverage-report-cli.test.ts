@@ -93,6 +93,7 @@ describe(
           private_or_non_global_candidate_codes: 1,
           private_or_non_global_receipt_rows: 1,
           offline_rows_found: 1,
+          rows_missing_chain_context: 1,
           rows_with_all_candidates_blocked: 1,
           rows_with_review_candidates: 0,
           private_code_hard_gate_candidate_pairs: 1,
@@ -110,6 +111,12 @@ describe(
       });
       expect(report.rows[0]).toMatchObject({
         receipt_code: "3833648",
+        source_context: {
+          chain_context_available: false,
+          receipt_code_scope: "private_or_non_global_code",
+          runtime_candidate_allowed_by_report: false,
+          source_context_required: true,
+        },
         receipt_quantity: 1,
         receipt_unit_price: 18.9,
         decision: {
@@ -178,6 +185,7 @@ describe(
         },
       });
       expect(report.blockers).toContain("separate_evaluator_gate_required_for_review_candidates");
+      expect(report.blockers).toContain("private_code_rows_require_chain_or_source_context");
       expect(report.rows[0].decision).toMatchObject({
         status: "review_only_private_code_candidate_present",
         next_action: "separate_evaluator_review_required",

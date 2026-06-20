@@ -28,7 +28,9 @@ describe(
       const scanResponsePath = writeJson(tempRoot, "scan-response.json", {
         capabilityFlags: {
           runtimeCandidateMatchingEnabled: true,
-          fuzzyMatchingEnabled: true,
+          broadFuzzyMatchingEnabled: false,
+          fuzzyMatchingEnabled: false,
+          guardedRuntimeCandidateMatchingEnabled: true,
         },
         products: [
           {
@@ -62,6 +64,20 @@ describe(
             name: "נייר טואלט רמי לו",
             barcode: "7290016272796",
             pricePaid: 29.9,
+            reason: "no_seed_source_match",
+          },
+          {
+            id: "ocr_line_9",
+            name: "שם בלי קוד",
+            barcode: null,
+            pricePaid: 10.9,
+            reason: "missing_code",
+          },
+          {
+            id: "ocr_line_10",
+            name: "קוד פרטי",
+            barcode: "3833648",
+            pricePaid: 18.9,
             reason: "no_seed_source_match",
           },
         ],
@@ -109,7 +125,10 @@ describe(
           safe_broader_store_exact_code_import_candidates: 0,
           unit_price_evidence_blocked_rows: 1,
           already_customer_facing_cheaper_rows: 1,
+          name_or_private_code_context_blocked_rows: 2,
+          no_code_rows: 1,
           no_strictly_cheaper_official_source_rows: 1,
+          private_or_non_global_code_rows: 1,
         },
         capability_flags: {
           mayEnableRuntimeFuzzyMatching: false,
@@ -135,9 +154,26 @@ describe(
           }),
           expect.objectContaining({
             receipt_code: "7290016272796",
+            receipt_code_scope: "global_or_source_code",
             decision: expect.objectContaining({
               status: "blocked_no_strictly_cheaper_official_price",
               next_action: "keep_unmatched_or_filtered",
+            }),
+          }),
+          expect.objectContaining({
+            receipt_code: null,
+            receipt_code_scope: "no_code",
+            decision: expect.objectContaining({
+              status: "blocked_name_only_source_context_required",
+              next_action: "generate_guarded_runtime_candidate_source_context",
+            }),
+          }),
+          expect.objectContaining({
+            receipt_code: "3833648",
+            receipt_code_scope: "private_or_non_global_code",
+            decision: expect.objectContaining({
+              status: "blocked_private_code_source_context_required",
+              next_action: "regenerate_private_code_source_context",
             }),
           }),
         ]),

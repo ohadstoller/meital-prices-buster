@@ -1,0 +1,1677 @@
+{
+  "artifact": "runtime_candidate_evaluator_report",
+  "artifactVersion": "1.0",
+  "status": "runtime_candidate_guardrail_passed",
+  "counts": {
+    "guardrailCases": 197,
+    "importedCatalogCandidates": 25,
+    "positiveMatchCases": 100,
+    "negativeNoMatchCases": 97
+  },
+  "guardrail": {
+    "status": "guardrail_passed",
+    "counts": {
+      "falseNegatives": 10,
+      "falsePositives": 0,
+      "totalCases": 197,
+      "trueNegativeBlocks": 97,
+      "truePositiveMatches": 90,
+      "wrongCanonicalMatches": 0
+    },
+    "capabilityFlags": {
+      "mayEnableRuntimeCandidateMatching": true,
+      "mayPersistAliases": false,
+      "mayPromoteBroadLiveProof": false,
+      "mayWriteDb": false
+    },
+    "caseResults": [
+      {
+        "caseId": "imported-positive-no-code-1-1-cp_catalog_3046920028004",
+        "expected": "match",
+        "selectedCanonicalProductId": "cp_catalog_3046920028004",
+        "status": "true_positive",
+        "blockers": []
+      },
+      {
+        "caseId": "imported-positive-private-code-1-1-cp_catalog_3046920028004",
+        "expected": "match",
+        "selectedCanonicalProductId": "cp_catalog_3046920028004",
+        "status": "true_positive",
+        "blockers": []
+      },
+      {
+        "caseId": "imported-negative-1-1-cp_catalog_3046920028752",
+        "expected": "no_match",
+        "selectedCanonicalProductId": null,
+        "status": "true_negative",
+        "blockers": [
+          "percent_conflict"
+        ]
+      },
+      {
+        "caseId": "imported-negative-global-code-1-1-cp_catalog_3046920028752",
+        "expected": "no_match",
+        "selectedCanonicalProductId": null,
+        "status": "true_negative",
+        "blockers": [
+          "receipt_source_code_requires_exact_match"
+        ]
+      },
+      {
+        "caseId": "imported-positive-no-code-1-2-cp_catalog_3046920028004",
+        "expected": "match",
+        "selectedCanonicalProductId": "cp_catalog_3046920028004",
+        "status": "true_positive",
+        "blockers": []
+      },
+      {
+        "caseId": "imported-positive-private-code-1-2-cp_catalog_3046920028004",
+        "expected": "match",
+        "selectedCanonicalProductId": "cp_catalog_3046920028004",
+        "status": "true_positive",
+        "blockers": []
+      },
+      {
+        "caseId": "imported-negative-1-2-cp_catalog_3046920028752",
+        "expected": "no_match",
+        "selectedCanonicalProductId": null,
+        "status": "true_negative",
+        "blockers": [
+          "percent_conflict",
+          "token_overlap_too_low"
+        ]
+      },
+      {
+        "caseId": "imported-negative-global-code-1-2-cp_catalog_3046920028752",
+        "expected": "no_match",
+        "selectedCanonicalProductId": null,
+        "status": "true_negative",
+        "blockers": [
+          "receipt_source_code_requires_exact_match"
+        ]
+      },
+      {
+        "caseId": "imported-positive-no-code-2-1-cp_catalog_3046920028752",
+        "expected": "match",
+        "selectedCanonicalProductId": "cp_catalog_3046920028752",
+        "status": "true_positive",
+        "blockers": []
+      },
+      {
+        "caseId": "imported-positive-private-code-2-1-cp_catalog_3046920028752",
+        "expected": "match",
+        "selectedCanonicalProductId": "cp_catalog_3046920028752",
+        "status": "true_positive",
+        "blockers": []
+      },
+      {
+        "caseId": "imported-negative-2-1-cp_catalog_3046920029674",
+        "expected": "no_match",
+        "selectedCanonicalProductId": null,
+        "status": "true_negative",
+        "blockers": [
+          "token_overlap_too_low"
+        ]
+      },
+      {
+        "caseId": "imported-negative-global-code-2-1-cp_catalog_3046920029674",
+        "expected": "no_match",
+        "selectedCanonicalProductId": null,
+        "status": "true_negative",
+        "blockers": [
+          "receipt_source_code_requires_exact_match"
+        ]
+      },
+      {
+        "caseId": "imported-positive-no-code-2-2-cp_catalog_3046920028752",
+        "expected": "match",
+        "selectedCanonicalProductId": "cp_catalog_3046920028752",
+        "status": "true_positive",
+        "blockers": []
+      },
+      {
+        "caseId": "imported-positive-private-code-2-2-cp_catalog_3046920028752",
+        "expected": "match",
+        "selectedCanonicalProductId": "cp_catalog_3046920028752",
+        "status": "true_positive",
+        "blockers": []
+      },
+      {
+        "caseId": "imported-negative-2-2-cp_catalog_3046920029674",
+        "expected": "no_match",
+        "selectedCanonicalProductId": null,
+        "status": "true_negative",
+        "blockers": [
+          "token_overlap_too_low"
+        ]
+      },
+      {
+        "caseId": "imported-negative-global-code-2-2-cp_catalog_3046920029674",
+        "expected": "no_match",
+        "selectedCanonicalProductId": null,
+        "status": "true_negative",
+        "blockers": [
+          "receipt_source_code_requires_exact_match"
+        ]
+      },
+      {
+        "caseId": "imported-positive-no-code-3-1-cp_catalog_3046920029674",
+        "expected": "match",
+        "selectedCanonicalProductId": "cp_catalog_3046920029674",
+        "status": "true_positive",
+        "blockers": []
+      },
+      {
+        "caseId": "imported-positive-private-code-3-1-cp_catalog_3046920029674",
+        "expected": "match",
+        "selectedCanonicalProductId": "cp_catalog_3046920029674",
+        "status": "true_positive",
+        "blockers": []
+      },
+      {
+        "caseId": "imported-negative-3-1-cp_catalog_3046920029759",
+        "expected": "no_match",
+        "selectedCanonicalProductId": null,
+        "status": "true_negative",
+        "blockers": [
+          "percent_conflict",
+          "token_overlap_too_low",
+          "brand_manufacturer_conflict"
+        ]
+      },
+      {
+        "caseId": "imported-negative-global-code-3-1-cp_catalog_3046920029759",
+        "expected": "no_match",
+        "selectedCanonicalProductId": null,
+        "status": "true_negative",
+        "blockers": [
+          "receipt_source_code_requires_exact_match"
+        ]
+      },
+      {
+        "caseId": "imported-positive-no-code-3-2-cp_catalog_3046920029674",
+        "expected": "match",
+        "selectedCanonicalProductId": "cp_catalog_3046920029674",
+        "status": "true_positive",
+        "blockers": []
+      },
+      {
+        "caseId": "imported-positive-private-code-3-2-cp_catalog_3046920029674",
+        "expected": "match",
+        "selectedCanonicalProductId": "cp_catalog_3046920029674",
+        "status": "true_positive",
+        "blockers": []
+      },
+      {
+        "caseId": "imported-negative-3-2-cp_catalog_3046920029759",
+        "expected": "no_match",
+        "selectedCanonicalProductId": null,
+        "status": "true_negative",
+        "blockers": [
+          "percent_conflict",
+          "token_overlap_too_low"
+        ]
+      },
+      {
+        "caseId": "imported-negative-global-code-3-2-cp_catalog_3046920029759",
+        "expected": "no_match",
+        "selectedCanonicalProductId": null,
+        "status": "true_negative",
+        "blockers": [
+          "receipt_source_code_requires_exact_match"
+        ]
+      },
+      {
+        "caseId": "imported-positive-no-code-4-1-cp_catalog_3046920029759",
+        "expected": "match",
+        "selectedCanonicalProductId": "cp_catalog_3046920029759",
+        "status": "true_positive",
+        "blockers": []
+      },
+      {
+        "caseId": "imported-positive-private-code-4-1-cp_catalog_3046920029759",
+        "expected": "match",
+        "selectedCanonicalProductId": "cp_catalog_3046920029759",
+        "status": "true_positive",
+        "blockers": []
+      },
+      {
+        "caseId": "imported-negative-4-1-cp_catalog_305213079004",
+        "expected": "no_match",
+        "selectedCanonicalProductId": null,
+        "status": "true_negative",
+        "blockers": [
+          "percent_conflict",
+          "token_overlap_too_low",
+          "brand_manufacturer_conflict"
+        ]
+      },
+      {
+        "caseId": "imported-negative-global-code-4-1-cp_catalog_305213079004",
+        "expected": "no_match",
+        "selectedCanonicalProductId": null,
+        "status": "true_negative",
+        "blockers": [
+          "receipt_source_code_requires_exact_match"
+        ]
+      },
+      {
+        "caseId": "imported-positive-no-code-4-2-cp_catalog_3046920029759",
+        "expected": "match",
+        "selectedCanonicalProductId": "cp_catalog_3046920029759",
+        "status": "true_positive",
+        "blockers": []
+      },
+      {
+        "caseId": "imported-positive-private-code-4-2-cp_catalog_3046920029759",
+        "expected": "match",
+        "selectedCanonicalProductId": "cp_catalog_3046920029759",
+        "status": "true_positive",
+        "blockers": []
+      },
+      {
+        "caseId": "imported-negative-4-2-cp_catalog_305213079004",
+        "expected": "no_match",
+        "selectedCanonicalProductId": null,
+        "status": "true_negative",
+        "blockers": [
+          "percent_conflict",
+          "token_overlap_too_low",
+          "brand_manufacturer_conflict"
+        ]
+      },
+      {
+        "caseId": "imported-negative-global-code-4-2-cp_catalog_305213079004",
+        "expected": "no_match",
+        "selectedCanonicalProductId": null,
+        "status": "true_negative",
+        "blockers": [
+          "receipt_source_code_requires_exact_match"
+        ]
+      },
+      {
+        "caseId": "imported-positive-no-code-5-1-cp_catalog_305213079004",
+        "expected": "match",
+        "selectedCanonicalProductId": "cp_catalog_305213079004",
+        "status": "true_positive",
+        "blockers": []
+      },
+      {
+        "caseId": "imported-positive-private-code-5-1-cp_catalog_305213079004",
+        "expected": "match",
+        "selectedCanonicalProductId": "cp_catalog_305213079004",
+        "status": "true_positive",
+        "blockers": []
+      },
+      {
+        "caseId": "imported-negative-5-1-cp_catalog_3073781199918",
+        "expected": "no_match",
+        "selectedCanonicalProductId": null,
+        "status": "true_negative",
+        "blockers": [
+          "quantity_unit_conflict",
+          "quantity_value_conflict",
+          "token_overlap_too_low",
+          "brand_manufacturer_conflict"
+        ]
+      },
+      {
+        "caseId": "imported-negative-global-code-5-1-cp_catalog_3073781199918",
+        "expected": "no_match",
+        "selectedCanonicalProductId": null,
+        "status": "true_negative",
+        "blockers": [
+          "receipt_source_code_requires_exact_match"
+        ]
+      },
+      {
+        "caseId": "imported-positive-no-code-5-2-cp_catalog_305213079004",
+        "expected": "match",
+        "selectedCanonicalProductId": "cp_catalog_305213079004",
+        "status": "true_positive",
+        "blockers": []
+      },
+      {
+        "caseId": "imported-positive-private-code-5-2-cp_catalog_305213079004",
+        "expected": "match",
+        "selectedCanonicalProductId": "cp_catalog_305213079004",
+        "status": "true_positive",
+        "blockers": []
+      },
+      {
+        "caseId": "imported-negative-5-2-cp_catalog_3073781199918",
+        "expected": "no_match",
+        "selectedCanonicalProductId": null,
+        "status": "true_negative",
+        "blockers": [
+          "token_overlap_too_low"
+        ]
+      },
+      {
+        "caseId": "imported-negative-global-code-5-2-cp_catalog_3073781199918",
+        "expected": "no_match",
+        "selectedCanonicalProductId": null,
+        "status": "true_negative",
+        "blockers": [
+          "receipt_source_code_requires_exact_match"
+        ]
+      },
+      {
+        "caseId": "imported-positive-no-code-6-1-cp_catalog_3073781199918",
+        "expected": "match",
+        "selectedCanonicalProductId": null,
+        "status": "false_negative",
+        "blockers": [
+          "quantity_value_conflict"
+        ]
+      },
+      {
+        "caseId": "imported-positive-private-code-6-1-cp_catalog_3073781199918",
+        "expected": "match",
+        "selectedCanonicalProductId": null,
+        "status": "false_negative",
+        "blockers": [
+          "quantity_value_conflict"
+        ]
+      },
+      {
+        "caseId": "imported-negative-6-1-cp_catalog_3141360054405",
+        "expected": "no_match",
+        "selectedCanonicalProductId": null,
+        "status": "true_negative",
+        "blockers": [
+          "token_overlap_too_low",
+          "brand_manufacturer_conflict"
+        ]
+      },
+      {
+        "caseId": "imported-negative-global-code-6-1-cp_catalog_3141360054405",
+        "expected": "no_match",
+        "selectedCanonicalProductId": null,
+        "status": "true_negative",
+        "blockers": [
+          "receipt_source_code_requires_exact_match"
+        ]
+      },
+      {
+        "caseId": "imported-positive-no-code-6-2-cp_catalog_3073781199918",
+        "expected": "match",
+        "selectedCanonicalProductId": "cp_catalog_3073781199918",
+        "status": "true_positive",
+        "blockers": []
+      },
+      {
+        "caseId": "imported-positive-private-code-6-2-cp_catalog_3073781199918",
+        "expected": "match",
+        "selectedCanonicalProductId": "cp_catalog_3073781199918",
+        "status": "true_positive",
+        "blockers": []
+      },
+      {
+        "caseId": "imported-negative-6-2-cp_catalog_3141360054405",
+        "expected": "no_match",
+        "selectedCanonicalProductId": null,
+        "status": "true_negative",
+        "blockers": [
+          "token_overlap_too_low",
+          "brand_manufacturer_conflict"
+        ]
+      },
+      {
+        "caseId": "imported-negative-global-code-6-2-cp_catalog_3141360054405",
+        "expected": "no_match",
+        "selectedCanonicalProductId": null,
+        "status": "true_negative",
+        "blockers": [
+          "receipt_source_code_requires_exact_match"
+        ]
+      },
+      {
+        "caseId": "imported-positive-no-code-7-1-cp_catalog_3141360054405",
+        "expected": "match",
+        "selectedCanonicalProductId": "cp_catalog_3141360054405",
+        "status": "true_positive",
+        "blockers": []
+      },
+      {
+        "caseId": "imported-positive-private-code-7-1-cp_catalog_3141360054405",
+        "expected": "match",
+        "selectedCanonicalProductId": "cp_catalog_3141360054405",
+        "status": "true_positive",
+        "blockers": []
+      },
+      {
+        "caseId": "imported-negative-7-1-cp_catalog_3387390525960",
+        "expected": "no_match",
+        "selectedCanonicalProductId": null,
+        "status": "true_negative",
+        "blockers": [
+          "token_overlap_too_low",
+          "brand_manufacturer_conflict"
+        ]
+      },
+      {
+        "caseId": "imported-negative-global-code-7-1-cp_catalog_3387390525960",
+        "expected": "no_match",
+        "selectedCanonicalProductId": null,
+        "status": "true_negative",
+        "blockers": [
+          "receipt_source_code_requires_exact_match"
+        ]
+      },
+      {
+        "caseId": "imported-positive-no-code-7-2-cp_catalog_3141360054405",
+        "expected": "match",
+        "selectedCanonicalProductId": "cp_catalog_3141360054405",
+        "status": "true_positive",
+        "blockers": []
+      },
+      {
+        "caseId": "imported-positive-private-code-7-2-cp_catalog_3141360054405",
+        "expected": "match",
+        "selectedCanonicalProductId": "cp_catalog_3141360054405",
+        "status": "true_positive",
+        "blockers": []
+      },
+      {
+        "caseId": "imported-negative-7-2-cp_catalog_3387390525960",
+        "expected": "no_match",
+        "selectedCanonicalProductId": null,
+        "status": "true_negative",
+        "blockers": [
+          "token_overlap_too_low",
+          "brand_manufacturer_conflict"
+        ]
+      },
+      {
+        "caseId": "imported-negative-global-code-7-2-cp_catalog_3387390525960",
+        "expected": "no_match",
+        "selectedCanonicalProductId": null,
+        "status": "true_negative",
+        "blockers": [
+          "receipt_source_code_requires_exact_match"
+        ]
+      },
+      {
+        "caseId": "imported-positive-no-code-8-1-cp_catalog_3387390525960",
+        "expected": "match",
+        "selectedCanonicalProductId": "cp_catalog_3387390525960",
+        "status": "true_positive",
+        "blockers": []
+      },
+      {
+        "caseId": "imported-positive-private-code-8-1-cp_catalog_3387390525960",
+        "expected": "match",
+        "selectedCanonicalProductId": "cp_catalog_3387390525960",
+        "status": "true_positive",
+        "blockers": []
+      },
+      {
+        "caseId": "imported-negative-8-1-cp_catalog_3451790562990",
+        "expected": "no_match",
+        "selectedCanonicalProductId": null,
+        "status": "true_negative",
+        "blockers": [
+          "quantity_value_conflict",
+          "token_overlap_too_low",
+          "brand_manufacturer_conflict"
+        ]
+      },
+      {
+        "caseId": "imported-negative-global-code-8-1-cp_catalog_3451790562990",
+        "expected": "no_match",
+        "selectedCanonicalProductId": null,
+        "status": "true_negative",
+        "blockers": [
+          "receipt_source_code_requires_exact_match"
+        ]
+      },
+      {
+        "caseId": "imported-positive-no-code-8-2-cp_catalog_3387390525960",
+        "expected": "match",
+        "selectedCanonicalProductId": "cp_catalog_3387390525960",
+        "status": "true_positive",
+        "blockers": []
+      },
+      {
+        "caseId": "imported-positive-private-code-8-2-cp_catalog_3387390525960",
+        "expected": "match",
+        "selectedCanonicalProductId": "cp_catalog_3387390525960",
+        "status": "true_positive",
+        "blockers": []
+      },
+      {
+        "caseId": "imported-negative-8-2-cp_catalog_3451790562990",
+        "expected": "no_match",
+        "selectedCanonicalProductId": null,
+        "status": "true_negative",
+        "blockers": [
+          "token_overlap_too_low",
+          "brand_manufacturer_conflict"
+        ]
+      },
+      {
+        "caseId": "imported-negative-global-code-8-2-cp_catalog_3451790562990",
+        "expected": "no_match",
+        "selectedCanonicalProductId": null,
+        "status": "true_negative",
+        "blockers": [
+          "receipt_source_code_requires_exact_match"
+        ]
+      },
+      {
+        "caseId": "imported-positive-no-code-9-1-cp_catalog_3451790562990",
+        "expected": "match",
+        "selectedCanonicalProductId": "cp_catalog_3451790562990",
+        "status": "true_positive",
+        "blockers": []
+      },
+      {
+        "caseId": "imported-positive-private-code-9-1-cp_catalog_3451790562990",
+        "expected": "match",
+        "selectedCanonicalProductId": "cp_catalog_3451790562990",
+        "status": "true_positive",
+        "blockers": []
+      },
+      {
+        "caseId": "imported-negative-9-1-cp_catalog_3523230038751",
+        "expected": "no_match",
+        "selectedCanonicalProductId": null,
+        "status": "true_negative",
+        "blockers": [
+          "quantity_value_conflict",
+          "token_overlap_too_low",
+          "brand_manufacturer_conflict"
+        ]
+      },
+      {
+        "caseId": "imported-negative-global-code-9-1-cp_catalog_3523230038751",
+        "expected": "no_match",
+        "selectedCanonicalProductId": null,
+        "status": "true_negative",
+        "blockers": [
+          "receipt_source_code_requires_exact_match"
+        ]
+      },
+      {
+        "caseId": "imported-positive-no-code-9-2-cp_catalog_3451790562990",
+        "expected": "match",
+        "selectedCanonicalProductId": "cp_catalog_3451790562990",
+        "status": "true_positive",
+        "blockers": []
+      },
+      {
+        "caseId": "imported-positive-private-code-9-2-cp_catalog_3451790562990",
+        "expected": "match",
+        "selectedCanonicalProductId": "cp_catalog_3451790562990",
+        "status": "true_positive",
+        "blockers": []
+      },
+      {
+        "caseId": "imported-negative-9-2-cp_catalog_3523230038751",
+        "expected": "no_match",
+        "selectedCanonicalProductId": null,
+        "status": "true_negative",
+        "blockers": [
+          "token_overlap_too_low"
+        ]
+      },
+      {
+        "caseId": "imported-negative-global-code-9-2-cp_catalog_3523230038751",
+        "expected": "no_match",
+        "selectedCanonicalProductId": null,
+        "status": "true_negative",
+        "blockers": [
+          "receipt_source_code_requires_exact_match"
+        ]
+      },
+      {
+        "caseId": "imported-positive-no-code-10-1-cp_catalog_3523230038751",
+        "expected": "match",
+        "selectedCanonicalProductId": "cp_catalog_3523230038751",
+        "status": "true_positive",
+        "blockers": []
+      },
+      {
+        "caseId": "imported-positive-private-code-10-1-cp_catalog_3523230038751",
+        "expected": "match",
+        "selectedCanonicalProductId": "cp_catalog_3523230038751",
+        "status": "true_positive",
+        "blockers": []
+      },
+      {
+        "caseId": "imported-negative-10-1-cp_catalog_3574660058857",
+        "expected": "no_match",
+        "selectedCanonicalProductId": null,
+        "status": "true_negative",
+        "blockers": [
+          "token_overlap_too_low",
+          "brand_manufacturer_conflict"
+        ]
+      },
+      {
+        "caseId": "imported-negative-global-code-10-1-cp_catalog_3574660058857",
+        "expected": "no_match",
+        "selectedCanonicalProductId": null,
+        "status": "true_negative",
+        "blockers": [
+          "receipt_source_code_requires_exact_match"
+        ]
+      },
+      {
+        "caseId": "imported-positive-no-code-10-2-cp_catalog_3523230038751",
+        "expected": "match",
+        "selectedCanonicalProductId": "cp_catalog_3523230038751",
+        "status": "true_positive",
+        "blockers": []
+      },
+      {
+        "caseId": "imported-positive-private-code-10-2-cp_catalog_3523230038751",
+        "expected": "match",
+        "selectedCanonicalProductId": "cp_catalog_3523230038751",
+        "status": "true_positive",
+        "blockers": []
+      },
+      {
+        "caseId": "imported-negative-10-2-cp_catalog_3574660058857",
+        "expected": "no_match",
+        "selectedCanonicalProductId": null,
+        "status": "true_negative",
+        "blockers": [
+          "token_overlap_too_low"
+        ]
+      },
+      {
+        "caseId": "imported-negative-global-code-10-2-cp_catalog_3574660058857",
+        "expected": "no_match",
+        "selectedCanonicalProductId": null,
+        "status": "true_negative",
+        "blockers": [
+          "receipt_source_code_requires_exact_match"
+        ]
+      },
+      {
+        "caseId": "imported-positive-no-code-11-1-cp_catalog_3574660058857",
+        "expected": "match",
+        "selectedCanonicalProductId": "cp_catalog_3574660058857",
+        "status": "true_positive",
+        "blockers": []
+      },
+      {
+        "caseId": "imported-positive-private-code-11-1-cp_catalog_3574660058857",
+        "expected": "match",
+        "selectedCanonicalProductId": "cp_catalog_3574660058857",
+        "status": "true_positive",
+        "blockers": []
+      },
+      {
+        "caseId": "imported-negative-11-1-cp_catalog_3574660089547",
+        "expected": "no_match",
+        "selectedCanonicalProductId": null,
+        "status": "true_negative",
+        "blockers": [
+          "token_overlap_too_low",
+          "brand_manufacturer_conflict"
+        ]
+      },
+      {
+        "caseId": "imported-negative-global-code-11-1-cp_catalog_3574660089547",
+        "expected": "no_match",
+        "selectedCanonicalProductId": null,
+        "status": "true_negative",
+        "blockers": [
+          "receipt_source_code_requires_exact_match"
+        ]
+      },
+      {
+        "caseId": "imported-positive-no-code-11-2-cp_catalog_3574660058857",
+        "expected": "match",
+        "selectedCanonicalProductId": "cp_catalog_3574660058857",
+        "status": "true_positive",
+        "blockers": []
+      },
+      {
+        "caseId": "imported-positive-private-code-11-2-cp_catalog_3574660058857",
+        "expected": "match",
+        "selectedCanonicalProductId": "cp_catalog_3574660058857",
+        "status": "true_positive",
+        "blockers": []
+      },
+      {
+        "caseId": "imported-negative-11-2-cp_catalog_3574660089547",
+        "expected": "no_match",
+        "selectedCanonicalProductId": null,
+        "status": "true_negative",
+        "blockers": [
+          "token_overlap_too_low",
+          "brand_manufacturer_conflict"
+        ]
+      },
+      {
+        "caseId": "imported-negative-global-code-11-2-cp_catalog_3574660089547",
+        "expected": "no_match",
+        "selectedCanonicalProductId": null,
+        "status": "true_negative",
+        "blockers": [
+          "receipt_source_code_requires_exact_match"
+        ]
+      },
+      {
+        "caseId": "imported-positive-no-code-12-1-cp_catalog_3574660089547",
+        "expected": "match",
+        "selectedCanonicalProductId": "cp_catalog_3574660089547",
+        "status": "true_positive",
+        "blockers": []
+      },
+      {
+        "caseId": "imported-positive-private-code-12-1-cp_catalog_3574660089547",
+        "expected": "match",
+        "selectedCanonicalProductId": "cp_catalog_3574660089547",
+        "status": "true_positive",
+        "blockers": []
+      },
+      {
+        "caseId": "imported-negative-12-1-cp_catalog_3600523816699",
+        "expected": "no_match",
+        "selectedCanonicalProductId": null,
+        "status": "true_negative",
+        "blockers": [
+          "token_overlap_too_low",
+          "brand_manufacturer_conflict"
+        ]
+      },
+      {
+        "caseId": "imported-negative-global-code-12-1-cp_catalog_3600523816699",
+        "expected": "no_match",
+        "selectedCanonicalProductId": null,
+        "status": "true_negative",
+        "blockers": [
+          "receipt_source_code_requires_exact_match"
+        ]
+      },
+      {
+        "caseId": "imported-positive-no-code-12-2-cp_catalog_3574660089547",
+        "expected": "match",
+        "selectedCanonicalProductId": "cp_catalog_3574660089547",
+        "status": "true_positive",
+        "blockers": []
+      },
+      {
+        "caseId": "imported-positive-private-code-12-2-cp_catalog_3574660089547",
+        "expected": "match",
+        "selectedCanonicalProductId": "cp_catalog_3574660089547",
+        "status": "true_positive",
+        "blockers": []
+      },
+      {
+        "caseId": "imported-negative-12-2-cp_catalog_3600523816699",
+        "expected": "no_match",
+        "selectedCanonicalProductId": null,
+        "status": "true_negative",
+        "blockers": [
+          "token_overlap_too_low",
+          "brand_manufacturer_conflict"
+        ]
+      },
+      {
+        "caseId": "imported-negative-global-code-12-2-cp_catalog_3600523816699",
+        "expected": "no_match",
+        "selectedCanonicalProductId": null,
+        "status": "true_negative",
+        "blockers": [
+          "receipt_source_code_requires_exact_match"
+        ]
+      },
+      {
+        "caseId": "imported-positive-no-code-13-1-cp_catalog_3600523816699",
+        "expected": "match",
+        "selectedCanonicalProductId": "cp_catalog_3600523816699",
+        "status": "true_positive",
+        "blockers": []
+      },
+      {
+        "caseId": "imported-positive-private-code-13-1-cp_catalog_3600523816699",
+        "expected": "match",
+        "selectedCanonicalProductId": "cp_catalog_3600523816699",
+        "status": "true_positive",
+        "blockers": []
+      },
+      {
+        "caseId": "imported-negative-13-1-cp_catalog_4000417019004",
+        "expected": "no_match",
+        "selectedCanonicalProductId": null,
+        "status": "true_negative",
+        "blockers": [
+          "quantity_unit_conflict",
+          "quantity_value_conflict",
+          "token_overlap_too_low",
+          "brand_manufacturer_conflict"
+        ]
+      },
+      {
+        "caseId": "imported-negative-global-code-13-1-cp_catalog_4000417019004",
+        "expected": "no_match",
+        "selectedCanonicalProductId": null,
+        "status": "true_negative",
+        "blockers": [
+          "receipt_source_code_requires_exact_match"
+        ]
+      },
+      {
+        "caseId": "imported-positive-no-code-13-2-cp_catalog_3600523816699",
+        "expected": "match",
+        "selectedCanonicalProductId": "cp_catalog_3600523816699",
+        "status": "true_positive",
+        "blockers": []
+      },
+      {
+        "caseId": "imported-positive-private-code-13-2-cp_catalog_3600523816699",
+        "expected": "match",
+        "selectedCanonicalProductId": "cp_catalog_3600523816699",
+        "status": "true_positive",
+        "blockers": []
+      },
+      {
+        "caseId": "imported-negative-13-2-cp_catalog_4000417019004",
+        "expected": "no_match",
+        "selectedCanonicalProductId": null,
+        "status": "true_negative",
+        "blockers": [
+          "token_overlap_too_low",
+          "brand_manufacturer_conflict"
+        ]
+      },
+      {
+        "caseId": "imported-negative-global-code-13-2-cp_catalog_4000417019004",
+        "expected": "no_match",
+        "selectedCanonicalProductId": null,
+        "status": "true_negative",
+        "blockers": [
+          "receipt_source_code_requires_exact_match"
+        ]
+      },
+      {
+        "caseId": "imported-positive-no-code-14-1-cp_catalog_4000417019004",
+        "expected": "match",
+        "selectedCanonicalProductId": "cp_catalog_4000417019004",
+        "status": "true_positive",
+        "blockers": []
+      },
+      {
+        "caseId": "imported-positive-private-code-14-1-cp_catalog_4000417019004",
+        "expected": "match",
+        "selectedCanonicalProductId": "cp_catalog_4000417019004",
+        "status": "true_positive",
+        "blockers": []
+      },
+      {
+        "caseId": "imported-negative-14-1-cp_catalog_4000417025005",
+        "expected": "no_match",
+        "selectedCanonicalProductId": null,
+        "status": "true_negative",
+        "blockers": [
+          "token_overlap_too_low"
+        ]
+      },
+      {
+        "caseId": "imported-negative-global-code-14-1-cp_catalog_4000417025005",
+        "expected": "no_match",
+        "selectedCanonicalProductId": null,
+        "status": "true_negative",
+        "blockers": [
+          "receipt_source_code_requires_exact_match"
+        ]
+      },
+      {
+        "caseId": "imported-positive-no-code-14-2-cp_catalog_4000417019004",
+        "expected": "match",
+        "selectedCanonicalProductId": "cp_catalog_4000417019004",
+        "status": "true_positive",
+        "blockers": []
+      },
+      {
+        "caseId": "imported-positive-private-code-14-2-cp_catalog_4000417019004",
+        "expected": "match",
+        "selectedCanonicalProductId": "cp_catalog_4000417019004",
+        "status": "true_positive",
+        "blockers": []
+      },
+      {
+        "caseId": "imported-negative-14-2-cp_catalog_4000417025005",
+        "expected": "no_match",
+        "selectedCanonicalProductId": null,
+        "status": "true_negative",
+        "blockers": [
+          "pack_count_conflict",
+          "token_overlap_too_low"
+        ]
+      },
+      {
+        "caseId": "imported-negative-global-code-14-2-cp_catalog_4000417025005",
+        "expected": "no_match",
+        "selectedCanonicalProductId": null,
+        "status": "true_negative",
+        "blockers": [
+          "receipt_source_code_requires_exact_match"
+        ]
+      },
+      {
+        "caseId": "imported-positive-no-code-15-1-cp_catalog_4000417025005",
+        "expected": "match",
+        "selectedCanonicalProductId": "cp_catalog_4000417025005",
+        "status": "true_positive",
+        "blockers": []
+      },
+      {
+        "caseId": "imported-positive-private-code-15-1-cp_catalog_4000417025005",
+        "expected": "match",
+        "selectedCanonicalProductId": "cp_catalog_4000417025005",
+        "status": "true_positive",
+        "blockers": []
+      },
+      {
+        "caseId": "imported-negative-15-1-cp_catalog_4005900513045",
+        "expected": "no_match",
+        "selectedCanonicalProductId": null,
+        "status": "true_negative",
+        "blockers": [
+          "token_overlap_too_low",
+          "brand_manufacturer_conflict"
+        ]
+      },
+      {
+        "caseId": "imported-negative-global-code-15-1-cp_catalog_4005900513045",
+        "expected": "no_match",
+        "selectedCanonicalProductId": null,
+        "status": "true_negative",
+        "blockers": [
+          "receipt_source_code_requires_exact_match"
+        ]
+      },
+      {
+        "caseId": "imported-positive-no-code-15-2-cp_catalog_4000417025005",
+        "expected": "match",
+        "selectedCanonicalProductId": "cp_catalog_4000417025005",
+        "status": "true_positive",
+        "blockers": []
+      },
+      {
+        "caseId": "imported-positive-private-code-15-2-cp_catalog_4000417025005",
+        "expected": "match",
+        "selectedCanonicalProductId": "cp_catalog_4000417025005",
+        "status": "true_positive",
+        "blockers": []
+      },
+      {
+        "caseId": "imported-negative-15-2-cp_catalog_4005900513045",
+        "expected": "no_match",
+        "selectedCanonicalProductId": null,
+        "status": "true_negative",
+        "blockers": [
+          "token_overlap_too_low",
+          "brand_manufacturer_conflict"
+        ]
+      },
+      {
+        "caseId": "imported-negative-global-code-15-2-cp_catalog_4005900513045",
+        "expected": "no_match",
+        "selectedCanonicalProductId": null,
+        "status": "true_negative",
+        "blockers": [
+          "receipt_source_code_requires_exact_match"
+        ]
+      },
+      {
+        "caseId": "imported-positive-no-code-16-1-cp_catalog_4005900513045",
+        "expected": "match",
+        "selectedCanonicalProductId": "cp_catalog_4005900513045",
+        "status": "true_positive",
+        "blockers": []
+      },
+      {
+        "caseId": "imported-positive-private-code-16-1-cp_catalog_4005900513045",
+        "expected": "match",
+        "selectedCanonicalProductId": "cp_catalog_4005900513045",
+        "status": "true_positive",
+        "blockers": []
+      },
+      {
+        "caseId": "imported-negative-16-1-cp_catalog_4009300522935",
+        "expected": "no_match",
+        "selectedCanonicalProductId": null,
+        "status": "true_negative",
+        "blockers": [
+          "token_overlap_too_low",
+          "brand_manufacturer_conflict"
+        ]
+      },
+      {
+        "caseId": "imported-negative-global-code-16-1-cp_catalog_4009300522935",
+        "expected": "no_match",
+        "selectedCanonicalProductId": null,
+        "status": "true_negative",
+        "blockers": [
+          "receipt_source_code_requires_exact_match"
+        ]
+      },
+      {
+        "caseId": "imported-positive-no-code-16-2-cp_catalog_4005900513045",
+        "expected": "match",
+        "selectedCanonicalProductId": "cp_catalog_4005900513045",
+        "status": "true_positive",
+        "blockers": []
+      },
+      {
+        "caseId": "imported-positive-private-code-16-2-cp_catalog_4005900513045",
+        "expected": "match",
+        "selectedCanonicalProductId": "cp_catalog_4005900513045",
+        "status": "true_positive",
+        "blockers": []
+      },
+      {
+        "caseId": "imported-negative-16-2-cp_catalog_4009300522935",
+        "expected": "no_match",
+        "selectedCanonicalProductId": null,
+        "status": "true_negative",
+        "blockers": [
+          "token_overlap_too_low",
+          "brand_manufacturer_conflict"
+        ]
+      },
+      {
+        "caseId": "imported-negative-global-code-16-2-cp_catalog_4009300522935",
+        "expected": "no_match",
+        "selectedCanonicalProductId": null,
+        "status": "true_negative",
+        "blockers": [
+          "receipt_source_code_requires_exact_match"
+        ]
+      },
+      {
+        "caseId": "imported-positive-no-code-17-1-cp_catalog_4009300522935",
+        "expected": "match",
+        "selectedCanonicalProductId": "cp_catalog_4009300522935",
+        "status": "true_positive",
+        "blockers": []
+      },
+      {
+        "caseId": "imported-positive-private-code-17-1-cp_catalog_4009300522935",
+        "expected": "match",
+        "selectedCanonicalProductId": "cp_catalog_4009300522935",
+        "status": "true_positive",
+        "blockers": []
+      },
+      {
+        "caseId": "imported-negative-17-1-cp_catalog_4009300524625",
+        "expected": "no_match",
+        "selectedCanonicalProductId": null,
+        "status": "true_negative",
+        "blockers": [
+          "token_overlap_too_low",
+          "brand_manufacturer_conflict"
+        ]
+      },
+      {
+        "caseId": "imported-negative-global-code-17-1-cp_catalog_4009300524625",
+        "expected": "no_match",
+        "selectedCanonicalProductId": null,
+        "status": "true_negative",
+        "blockers": [
+          "receipt_source_code_requires_exact_match"
+        ]
+      },
+      {
+        "caseId": "imported-positive-no-code-17-2-cp_catalog_4009300522935",
+        "expected": "match",
+        "selectedCanonicalProductId": "cp_catalog_4009300522935",
+        "status": "true_positive",
+        "blockers": []
+      },
+      {
+        "caseId": "imported-positive-private-code-17-2-cp_catalog_4009300522935",
+        "expected": "match",
+        "selectedCanonicalProductId": "cp_catalog_4009300522935",
+        "status": "true_positive",
+        "blockers": []
+      },
+      {
+        "caseId": "imported-negative-17-2-cp_catalog_4009300524625",
+        "expected": "no_match",
+        "selectedCanonicalProductId": null,
+        "status": "true_negative",
+        "blockers": [
+          "token_overlap_too_low"
+        ]
+      },
+      {
+        "caseId": "imported-negative-global-code-17-2-cp_catalog_4009300524625",
+        "expected": "no_match",
+        "selectedCanonicalProductId": null,
+        "status": "true_negative",
+        "blockers": [
+          "receipt_source_code_requires_exact_match"
+        ]
+      },
+      {
+        "caseId": "imported-positive-no-code-18-1-cp_catalog_4009300524625",
+        "expected": "match",
+        "selectedCanonicalProductId": null,
+        "status": "false_negative",
+        "blockers": [
+          "quantity_value_conflict"
+        ]
+      },
+      {
+        "caseId": "imported-positive-private-code-18-1-cp_catalog_4009300524625",
+        "expected": "match",
+        "selectedCanonicalProductId": null,
+        "status": "false_negative",
+        "blockers": [
+          "quantity_value_conflict"
+        ]
+      },
+      {
+        "caseId": "imported-negative-18-1-cp_catalog_4009900402965",
+        "expected": "no_match",
+        "selectedCanonicalProductId": null,
+        "status": "true_negative",
+        "blockers": [
+          "quantity_value_conflict",
+          "token_overlap_too_low",
+          "brand_manufacturer_conflict"
+        ]
+      },
+      {
+        "caseId": "imported-negative-global-code-18-1-cp_catalog_4009900402965",
+        "expected": "no_match",
+        "selectedCanonicalProductId": null,
+        "status": "true_negative",
+        "blockers": [
+          "receipt_source_code_requires_exact_match"
+        ]
+      },
+      {
+        "caseId": "imported-positive-no-code-18-2-cp_catalog_4009300524625",
+        "expected": "match",
+        "selectedCanonicalProductId": "cp_catalog_4009300524625",
+        "status": "true_positive",
+        "blockers": []
+      },
+      {
+        "caseId": "imported-positive-private-code-18-2-cp_catalog_4009300524625",
+        "expected": "match",
+        "selectedCanonicalProductId": "cp_catalog_4009300524625",
+        "status": "true_positive",
+        "blockers": []
+      },
+      {
+        "caseId": "imported-negative-18-2-cp_catalog_4009900402965",
+        "expected": "no_match",
+        "selectedCanonicalProductId": null,
+        "status": "true_negative",
+        "blockers": [
+          "token_overlap_too_low",
+          "brand_manufacturer_conflict"
+        ]
+      },
+      {
+        "caseId": "imported-negative-global-code-18-2-cp_catalog_4009900402965",
+        "expected": "no_match",
+        "selectedCanonicalProductId": null,
+        "status": "true_negative",
+        "blockers": [
+          "receipt_source_code_requires_exact_match"
+        ]
+      },
+      {
+        "caseId": "imported-positive-no-code-19-1-cp_catalog_4009900402965",
+        "expected": "match",
+        "selectedCanonicalProductId": "cp_catalog_4009900402965",
+        "status": "true_positive",
+        "blockers": []
+      },
+      {
+        "caseId": "imported-positive-private-code-19-1-cp_catalog_4009900402965",
+        "expected": "match",
+        "selectedCanonicalProductId": "cp_catalog_4009900402965",
+        "status": "true_positive",
+        "blockers": []
+      },
+      {
+        "caseId": "imported-negative-19-1-cp_catalog_4009900403023",
+        "expected": "no_match",
+        "selectedCanonicalProductId": null,
+        "status": "true_negative",
+        "blockers": [
+          "token_overlap_too_low"
+        ]
+      },
+      {
+        "caseId": "imported-negative-global-code-19-1-cp_catalog_4009900403023",
+        "expected": "no_match",
+        "selectedCanonicalProductId": null,
+        "status": "true_negative",
+        "blockers": [
+          "receipt_source_code_requires_exact_match"
+        ]
+      },
+      {
+        "caseId": "imported-positive-no-code-19-2-cp_catalog_4009900402965",
+        "expected": "match",
+        "selectedCanonicalProductId": null,
+        "status": "false_negative",
+        "blockers": [
+          "ambiguous_top_candidate"
+        ]
+      },
+      {
+        "caseId": "imported-positive-private-code-19-2-cp_catalog_4009900402965",
+        "expected": "match",
+        "selectedCanonicalProductId": null,
+        "status": "false_negative",
+        "blockers": [
+          "ambiguous_top_candidate"
+        ]
+      },
+      {
+        "caseId": "imported-negative-global-code-19-2-cp_catalog_4009900403023",
+        "expected": "no_match",
+        "selectedCanonicalProductId": null,
+        "status": "true_negative",
+        "blockers": [
+          "receipt_source_code_requires_exact_match"
+        ]
+      },
+      {
+        "caseId": "imported-positive-no-code-20-1-cp_catalog_4009900403023",
+        "expected": "match",
+        "selectedCanonicalProductId": "cp_catalog_4009900403023",
+        "status": "true_positive",
+        "blockers": []
+      },
+      {
+        "caseId": "imported-positive-private-code-20-1-cp_catalog_4009900403023",
+        "expected": "match",
+        "selectedCanonicalProductId": "cp_catalog_4009900403023",
+        "status": "true_positive",
+        "blockers": []
+      },
+      {
+        "caseId": "imported-negative-20-1-cp_catalog_4009900412087",
+        "expected": "no_match",
+        "selectedCanonicalProductId": null,
+        "status": "true_negative",
+        "blockers": [
+          "token_overlap_too_low"
+        ]
+      },
+      {
+        "caseId": "imported-negative-global-code-20-1-cp_catalog_4009900412087",
+        "expected": "no_match",
+        "selectedCanonicalProductId": null,
+        "status": "true_negative",
+        "blockers": [
+          "receipt_source_code_requires_exact_match"
+        ]
+      },
+      {
+        "caseId": "imported-positive-no-code-20-2-cp_catalog_4009900403023",
+        "expected": "match",
+        "selectedCanonicalProductId": null,
+        "status": "false_negative",
+        "blockers": [
+          "ambiguous_top_candidate"
+        ]
+      },
+      {
+        "caseId": "imported-positive-private-code-20-2-cp_catalog_4009900403023",
+        "expected": "match",
+        "selectedCanonicalProductId": null,
+        "status": "false_negative",
+        "blockers": [
+          "ambiguous_top_candidate"
+        ]
+      },
+      {
+        "caseId": "imported-negative-global-code-20-2-cp_catalog_4009900412087",
+        "expected": "no_match",
+        "selectedCanonicalProductId": null,
+        "status": "true_negative",
+        "blockers": [
+          "receipt_source_code_requires_exact_match"
+        ]
+      },
+      {
+        "caseId": "imported-positive-no-code-21-1-cp_catalog_4009900412087",
+        "expected": "match",
+        "selectedCanonicalProductId": "cp_catalog_4009900412087",
+        "status": "true_positive",
+        "blockers": []
+      },
+      {
+        "caseId": "imported-positive-private-code-21-1-cp_catalog_4009900412087",
+        "expected": "match",
+        "selectedCanonicalProductId": "cp_catalog_4009900412087",
+        "status": "true_positive",
+        "blockers": []
+      },
+      {
+        "caseId": "imported-negative-21-1-cp_catalog_4009900420198",
+        "expected": "no_match",
+        "selectedCanonicalProductId": null,
+        "status": "true_negative",
+        "blockers": [
+          "token_overlap_too_low"
+        ]
+      },
+      {
+        "caseId": "imported-negative-global-code-21-1-cp_catalog_4009900420198",
+        "expected": "no_match",
+        "selectedCanonicalProductId": null,
+        "status": "true_negative",
+        "blockers": [
+          "receipt_source_code_requires_exact_match"
+        ]
+      },
+      {
+        "caseId": "imported-positive-no-code-21-2-cp_catalog_4009900412087",
+        "expected": "match",
+        "selectedCanonicalProductId": "cp_catalog_4009900412087",
+        "status": "true_positive",
+        "blockers": []
+      },
+      {
+        "caseId": "imported-positive-private-code-21-2-cp_catalog_4009900412087",
+        "expected": "match",
+        "selectedCanonicalProductId": "cp_catalog_4009900412087",
+        "status": "true_positive",
+        "blockers": []
+      },
+      {
+        "caseId": "imported-negative-21-2-cp_catalog_4009900420198",
+        "expected": "no_match",
+        "selectedCanonicalProductId": null,
+        "status": "true_negative",
+        "blockers": [
+          "brand_manufacturer_conflict"
+        ]
+      },
+      {
+        "caseId": "imported-negative-global-code-21-2-cp_catalog_4009900420198",
+        "expected": "no_match",
+        "selectedCanonicalProductId": null,
+        "status": "true_negative",
+        "blockers": [
+          "receipt_source_code_requires_exact_match"
+        ]
+      },
+      {
+        "caseId": "imported-positive-no-code-22-1-cp_catalog_4009900420198",
+        "expected": "match",
+        "selectedCanonicalProductId": "cp_catalog_4009900420198",
+        "status": "true_positive",
+        "blockers": []
+      },
+      {
+        "caseId": "imported-positive-private-code-22-1-cp_catalog_4009900420198",
+        "expected": "match",
+        "selectedCanonicalProductId": "cp_catalog_4009900420198",
+        "status": "true_positive",
+        "blockers": []
+      },
+      {
+        "caseId": "imported-negative-22-1-cp_catalog_4009900426039",
+        "expected": "no_match",
+        "selectedCanonicalProductId": null,
+        "status": "true_negative",
+        "blockers": [
+          "token_overlap_too_low"
+        ]
+      },
+      {
+        "caseId": "imported-negative-global-code-22-1-cp_catalog_4009900426039",
+        "expected": "no_match",
+        "selectedCanonicalProductId": null,
+        "status": "true_negative",
+        "blockers": [
+          "receipt_source_code_requires_exact_match"
+        ]
+      },
+      {
+        "caseId": "imported-positive-no-code-22-2-cp_catalog_4009900420198",
+        "expected": "match",
+        "selectedCanonicalProductId": "cp_catalog_4009900420198",
+        "status": "true_positive",
+        "blockers": []
+      },
+      {
+        "caseId": "imported-positive-private-code-22-2-cp_catalog_4009900420198",
+        "expected": "match",
+        "selectedCanonicalProductId": "cp_catalog_4009900420198",
+        "status": "true_positive",
+        "blockers": []
+      },
+      {
+        "caseId": "imported-negative-22-2-cp_catalog_4009900426039",
+        "expected": "no_match",
+        "selectedCanonicalProductId": null,
+        "status": "true_negative",
+        "blockers": [
+          "token_overlap_too_low"
+        ]
+      },
+      {
+        "caseId": "imported-negative-global-code-22-2-cp_catalog_4009900426039",
+        "expected": "no_match",
+        "selectedCanonicalProductId": null,
+        "status": "true_negative",
+        "blockers": [
+          "receipt_source_code_requires_exact_match"
+        ]
+      },
+      {
+        "caseId": "imported-positive-no-code-23-1-cp_catalog_4009900426039",
+        "expected": "match",
+        "selectedCanonicalProductId": "cp_catalog_4009900426039",
+        "status": "true_positive",
+        "blockers": []
+      },
+      {
+        "caseId": "imported-positive-private-code-23-1-cp_catalog_4009900426039",
+        "expected": "match",
+        "selectedCanonicalProductId": "cp_catalog_4009900426039",
+        "status": "true_positive",
+        "blockers": []
+      },
+      {
+        "caseId": "imported-negative-23-1-cp_catalog_4009900426121",
+        "expected": "no_match",
+        "selectedCanonicalProductId": null,
+        "status": "true_negative",
+        "blockers": [
+          "low_score"
+        ]
+      },
+      {
+        "caseId": "imported-negative-global-code-23-1-cp_catalog_4009900426121",
+        "expected": "no_match",
+        "selectedCanonicalProductId": null,
+        "status": "true_negative",
+        "blockers": [
+          "receipt_source_code_requires_exact_match"
+        ]
+      },
+      {
+        "caseId": "imported-positive-no-code-23-2-cp_catalog_4009900426039",
+        "expected": "match",
+        "selectedCanonicalProductId": null,
+        "status": "false_negative",
+        "blockers": [
+          "ambiguous_top_candidate"
+        ]
+      },
+      {
+        "caseId": "imported-positive-private-code-23-2-cp_catalog_4009900426039",
+        "expected": "match",
+        "selectedCanonicalProductId": null,
+        "status": "false_negative",
+        "blockers": [
+          "ambiguous_top_candidate"
+        ]
+      },
+      {
+        "caseId": "imported-negative-global-code-23-2-cp_catalog_4009900426121",
+        "expected": "no_match",
+        "selectedCanonicalProductId": null,
+        "status": "true_negative",
+        "blockers": [
+          "receipt_source_code_requires_exact_match"
+        ]
+      },
+      {
+        "caseId": "imported-positive-no-code-24-1-cp_catalog_4009900426121",
+        "expected": "match",
+        "selectedCanonicalProductId": "cp_catalog_4009900426121",
+        "status": "true_positive",
+        "blockers": []
+      },
+      {
+        "caseId": "imported-positive-private-code-24-1-cp_catalog_4009900426121",
+        "expected": "match",
+        "selectedCanonicalProductId": "cp_catalog_4009900426121",
+        "status": "true_positive",
+        "blockers": []
+      },
+      {
+        "caseId": "imported-negative-24-1-cp_catalog_4009900479998",
+        "expected": "no_match",
+        "selectedCanonicalProductId": null,
+        "status": "true_negative",
+        "blockers": [
+          "token_overlap_too_low"
+        ]
+      },
+      {
+        "caseId": "imported-negative-global-code-24-1-cp_catalog_4009900479998",
+        "expected": "no_match",
+        "selectedCanonicalProductId": null,
+        "status": "true_negative",
+        "blockers": [
+          "receipt_source_code_requires_exact_match"
+        ]
+      },
+      {
+        "caseId": "imported-positive-no-code-24-2-cp_catalog_4009900426121",
+        "expected": "match",
+        "selectedCanonicalProductId": "cp_catalog_4009900426121",
+        "status": "true_positive",
+        "blockers": []
+      },
+      {
+        "caseId": "imported-positive-private-code-24-2-cp_catalog_4009900426121",
+        "expected": "match",
+        "selectedCanonicalProductId": "cp_catalog_4009900426121",
+        "status": "true_positive",
+        "blockers": []
+      },
+      {
+        "caseId": "imported-negative-24-2-cp_catalog_4009900479998",
+        "expected": "no_match",
+        "selectedCanonicalProductId": null,
+        "status": "true_negative",
+        "blockers": [
+          "token_overlap_too_low",
+          "brand_manufacturer_conflict"
+        ]
+      },
+      {
+        "caseId": "imported-negative-global-code-24-2-cp_catalog_4009900479998",
+        "expected": "no_match",
+        "selectedCanonicalProductId": null,
+        "status": "true_negative",
+        "blockers": [
+          "receipt_source_code_requires_exact_match"
+        ]
+      },
+      {
+        "caseId": "imported-positive-no-code-25-1-cp_catalog_4009900479998",
+        "expected": "match",
+        "selectedCanonicalProductId": "cp_catalog_4009900479998",
+        "status": "true_positive",
+        "blockers": []
+      },
+      {
+        "caseId": "imported-positive-private-code-25-1-cp_catalog_4009900479998",
+        "expected": "match",
+        "selectedCanonicalProductId": "cp_catalog_4009900479998",
+        "status": "true_positive",
+        "blockers": []
+      },
+      {
+        "caseId": "imported-negative-25-1-cp_catalog_3046920028004",
+        "expected": "no_match",
+        "selectedCanonicalProductId": null,
+        "status": "true_negative",
+        "blockers": [
+          "quantity_value_conflict",
+          "percent_conflict",
+          "token_overlap_too_low",
+          "brand_manufacturer_conflict"
+        ]
+      },
+      {
+        "caseId": "imported-negative-global-code-25-1-cp_catalog_3046920028004",
+        "expected": "no_match",
+        "selectedCanonicalProductId": null,
+        "status": "true_negative",
+        "blockers": [
+          "receipt_source_code_requires_exact_match"
+        ]
+      },
+      {
+        "caseId": "imported-positive-no-code-25-2-cp_catalog_4009900479998",
+        "expected": "match",
+        "selectedCanonicalProductId": "cp_catalog_4009900479998",
+        "status": "true_positive",
+        "blockers": []
+      },
+      {
+        "caseId": "imported-positive-private-code-25-2-cp_catalog_4009900479998",
+        "expected": "match",
+        "selectedCanonicalProductId": "cp_catalog_4009900479998",
+        "status": "true_positive",
+        "blockers": []
+      },
+      {
+        "caseId": "imported-negative-25-2-cp_catalog_3046920028004",
+        "expected": "no_match",
+        "selectedCanonicalProductId": null,
+        "status": "true_negative",
+        "blockers": [
+          "percent_conflict",
+          "token_overlap_too_low",
+          "brand_manufacturer_conflict"
+        ]
+      },
+      {
+        "caseId": "imported-negative-global-code-25-2-cp_catalog_3046920028004",
+        "expected": "no_match",
+        "selectedCanonicalProductId": null,
+        "status": "true_negative",
+        "blockers": [
+          "receipt_source_code_requires_exact_match"
+        ]
+      }
+    ]
+  },
+  "capabilityFlags": {
+    "mayEnableRuntimeCandidateMatching": true,
+    "mayPersistAliases": false,
+    "mayPromoteBroadLiveProof": false,
+    "mayWriteDb": false
+  },
+  "blockers": [
+    "runtime_candidate_matches_not_persisted_as_aliases",
+    "broad_arbitrary_receipt_support_not_claimed"
+  ]
+}

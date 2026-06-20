@@ -36,11 +36,17 @@ interface ScanLine {
   match_type: string | null;
   parsed_name: string;
   receipt_code: string | null;
+  receipt_code_scope: ReceiptCodeScope;
   receipt_line_total: number | null;
   receipt_quantity: number | null;
   receipt_unit_price: number | null;
   unmatched_reason: string | null;
 }
+
+type ReceiptCodeScope =
+  | "global_or_source_code"
+  | "no_code"
+  | "private_or_non_global_code";
 
 interface SourceRowEvidence {
   chain_key: string;
@@ -71,12 +77,16 @@ interface RuntimeGapRow {
     next_action:
       | "controlled_broader_store_exact_code_import"
       | "expose_or_parse_receipt_unit_price_before_import"
+      | "generate_guarded_runtime_candidate_source_context"
+      | "regenerate_private_code_source_context"
       | "keep_current_customer_facing_match"
       | "keep_unmatched_or_filtered";
     status:
       | "already_customer_facing_cheaper_evidence"
+      | "blocked_name_only_source_context_required"
       | "blocked_no_official_source_evidence"
       | "blocked_no_strictly_cheaper_official_price"
+      | "blocked_private_code_source_context_required"
       | "blocked_unit_price_evidence_missing"
       | "candidate_for_broader_store_exact_code_import"
       | "filtered_existing_source_not_cheaper";
@@ -85,6 +95,7 @@ interface RuntimeGapRow {
   match_type: string | null;
   parsed_name: string;
   receipt_code: string | null;
+  receipt_code_scope: ReceiptCodeScope;
   receipt_line_total: number | null;
   receipt_quantity: number | null;
   receipt_unit_price: number | null;
@@ -120,7 +131,10 @@ interface RuntimeGapReport {
     broader_source_exact_code_rows: number;
     matched_source_not_cheaper_rows: number;
     no_official_source_rows: number;
+    no_code_rows: number;
     no_seed_source_match_rows: number;
+    name_or_private_code_context_blocked_rows: number;
+    private_or_non_global_code_rows: number;
     no_strictly_cheaper_official_source_rows: number;
     safe_broader_store_exact_code_import_candidates: number;
     total_scan_rows: number;
@@ -136,6 +150,7 @@ interface RuntimeGapReport {
   status:
     | "blocked_no_current_scan_rows"
     | "blocked_no_additional_broader_source_candidates"
+    | "blocked_name_or_private_code_source_context_required"
     | "blocked_unit_price_evidence_missing_for_broader_source_candidates"
     | "review_only_broader_store_exact_code_candidates_present";
 }
@@ -211,8 +226,23 @@ function run(options: CliOptions): RuntimeGapReport {
     no_official_source_rows: rows.filter(
       (row) => row.decision.status === "blocked_no_official_source_evidence",
     ).length,
+    no_code_rows: rows.filter(
+      (row) =>
+        row.api_status === "unmatched_or_filtered" &&
+        row.receipt_code_scope === "no_code",
+    ).length,
     no_seed_source_match_rows: rows.filter(
       (row) => row.unmatched_reason === "no_seed_source_match",
+    ).length,
+    name_or_private_code_context_blocked_rows: rows.filter(
+      (row) =>
+        row.decision.status === "blocked_name_only_source_context_required" ||
+        row.decision.status === "blocked_private_code_source_context_required",
+    ).length,
+    private_or_non_global_code_rows: rows.filter(
+      (row) =>
+        row.api_status === "unmatched_or_filtered" &&
+        row.receipt_code_scope === "private_or_non_global_code",
     ).length,
     no_strictly_cheaper_official_source_rows: rows.filter(
       (row) => row.decision.status === "blocked_no_strictly_cheaper_official_price",
@@ -269,6 +299,7 @@ function collectScanLines(scanResponse: unknown): ScanLine[] {
       match_type: product.matchType,
       parsed_name: product.name,
       receipt_code: product.barcode,
+      receipt_code_scope: classifyReceiptCodeScope(product.barcode),
       receipt_line_total: product.receiptLineTotal ?? product.pricePaid,
       receipt_quantity: product.receiptQuantity,
       receipt_unit_price: product.receiptUnitPrice,
@@ -280,6 +311,7 @@ function collectScanLines(scanResponse: unknown): ScanLine[] {
       match_type: null,
       parsed_name: product.name,
       receipt_code: product.barcode,
+      receipt_code_scope: classifyReceiptCodeScope(product.barcode),
       receipt_line_total: product.receiptLineTotal ?? product.pricePaid,
       receipt_quantity: product.receiptQuantity,
       receipt_unit_price: product.receiptUnitPrice,
@@ -417,6 +449,7 @@ function buildRuntimeGapRow(line: ScanLine, coverageGaps: CoverageGapRow[]): Run
     match_type: line.match_type,
     parsed_name: line.parsed_name,
     receipt_code: line.receipt_code,
+    receipt_code_scope: line.receipt_code_scope,
     receipt_line_total: line.receipt_line_total,
     receipt_quantity: line.receipt_quantity,
     receipt_unit_price: line.receipt_unit_price,
@@ -459,6 +492,30 @@ function decisionForLine({
       blockers: ["existing_source_match_is_not_strictly_cheaper"],
       next_action: "keep_unmatched_or_filtered",
       status: "filtered_existing_source_not_cheaper",
+    };
+  }
+
+  if (!line.receipt_code) {
+    return {
+      blockers: [
+        "receipt_line_has_no_code",
+        "guarded_runtime_candidate_source_context_required",
+        "runtime_name_candidate_must_stay_evaluator_guarded",
+      ],
+      next_action: "generate_guarded_runtime_candidate_source_context",
+      status: "blocked_name_only_source_context_required",
+    };
+  }
+
+  if (line.receipt_code_scope === "private_or_non_global_code") {
+    return {
+      blockers: [
+        "receipt_code_is_private_or_non_global",
+        "private_code_requires_chain_or_source_context",
+        "runtime_name_candidate_must_stay_evaluator_guarded",
+      ],
+      next_action: "regenerate_private_code_source_context",
+      status: "blocked_private_code_source_context_required",
     };
   }
 
@@ -505,6 +562,9 @@ function statusForReport(counts: RuntimeGapReport["counts"]): RuntimeGapReport["
   if (counts.unit_price_evidence_blocked_rows > 0) {
     return "blocked_unit_price_evidence_missing_for_broader_source_candidates";
   }
+  if (counts.name_or_private_code_context_blocked_rows > 0) {
+    return "blocked_name_or_private_code_source_context_required";
+  }
   return "blocked_no_additional_broader_source_candidates";
 }
 
@@ -518,10 +578,21 @@ function blockersForReport(counts: RuntimeGapReport["counts"]): string[] {
   if (counts.unit_price_evidence_blocked_rows > 0) {
     blockers.push("receipt_unit_price_evidence_required_before_broader_store_import");
   }
+  if (counts.name_or_private_code_context_blocked_rows > 0) {
+    blockers.push("name_or_private_code_rows_require_guarded_runtime_candidate_context");
+  }
   if (counts.safe_broader_store_exact_code_import_candidates > 0) {
     blockers.push("separate_controlled_import_and_evaluator_required");
   }
   return blockers;
+}
+
+function classifyReceiptCodeScope(code: string | null): ReceiptCodeScope {
+  if (!code) return "no_code";
+  const digitsOnly = code.replace(/\D/g, "");
+  if (digitsOnly.length !== code.length) return "private_or_non_global_code";
+  if ([8, 12, 13, 14].includes(digitsOnly.length)) return "global_or_source_code";
+  return "private_or_non_global_code";
 }
 
 function dedupeSourceRows(rows: SourceRowEvidence[]): SourceRowEvidence[] {

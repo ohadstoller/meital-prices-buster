@@ -71,6 +71,12 @@ interface PrivateCodeCoverageRow {
   parsed_name: string | null;
   receipt_code: string | null;
   receipt_code_shape: string | null;
+  source_context: {
+    chain_context_available: boolean;
+    receipt_code_scope: "private_or_non_global_code";
+    runtime_candidate_allowed_by_report: false;
+    source_context_required: true;
+  };
   receipt_id: string;
   receipt_line_total: number | null;
   receipt_quantity: number | null;
@@ -101,6 +107,7 @@ interface PrivateCodeCoverageReport {
     private_code_hard_gate_candidate_pairs: number;
     private_or_non_global_candidate_codes: number;
     private_or_non_global_receipt_rows: number;
+    rows_missing_chain_context: number;
     rows_with_all_candidates_blocked: number;
     rows_with_review_candidates: number;
     rows_with_strong_review_candidates: number;
@@ -275,6 +282,12 @@ function buildPrivateCodeCoverageRow({
     parsed_name: receiptRow.name,
     receipt_code: receiptRow.code,
     receipt_code_shape: receiptRow.code_shape,
+    source_context: {
+      chain_context_available: false,
+      receipt_code_scope: "private_or_non_global_code",
+      runtime_candidate_allowed_by_report: false,
+      source_context_required: true,
+    },
     receipt_id: receiptRow.receipt_id,
     receipt_line_total: receiptRow.receipt_line_total,
     receipt_quantity: receiptRow.receipt_quantity,
@@ -352,6 +365,9 @@ function buildCounts(
       privateRows.map((row) => row.receiptRow.code).filter(Boolean),
     ).size,
     private_or_non_global_receipt_rows: rows.length,
+    rows_missing_chain_context: rows.filter(
+      (row) => row.source_context.chain_context_available === false,
+    ).length,
     rows_with_all_candidates_blocked: rows.filter(
       (row) =>
         row.top_candidates.length > 0 &&
@@ -394,6 +410,9 @@ function blockersForCounts(counts: PrivateCodeCoverageReport["counts"]): string[
   }
   if (counts.rows_with_all_candidates_blocked > 0) {
     blockers.push("blocked_candidates_are_not_customer_facing_matches");
+  }
+  if (counts.rows_missing_chain_context > 0) {
+    blockers.push("private_code_rows_require_chain_or_source_context");
   }
   return blockers;
 }

@@ -83,7 +83,10 @@ export interface RuntimeCapabilityFlags {
   dbSeedRead: boolean;
   sourceCodeExactMatchingEnabled: boolean;
   activeAliasMatchingEnabled: boolean;
+  broadFuzzyMatchingEnabled: boolean;
   fuzzyMatchingEnabled: boolean;
+  guardedRuntimeCandidateMatchingEnabled: boolean;
+  matchingMode: "exact_and_alias_only" | "guarded_runtime_candidates";
   runtimeCandidateMatchingEnabled: boolean;
   ocrProviderConfigured: boolean;
   ocrProviderExecutionAllowed: boolean;
@@ -132,7 +135,10 @@ const ZERO_FLAGS: RuntimeCapabilityFlags = {
   dbSeedRead: false,
   sourceCodeExactMatchingEnabled: false,
   activeAliasMatchingEnabled: false,
+  broadFuzzyMatchingEnabled: false,
   fuzzyMatchingEnabled: false,
+  guardedRuntimeCandidateMatchingEnabled: false,
+  matchingMode: "exact_and_alias_only",
   runtimeCandidateMatchingEnabled: false,
   ocrProviderConfigured: false,
   ocrProviderExecutionAllowed: false,
@@ -159,6 +165,9 @@ export function buildRuntimeScanResponse(
   const runtimeCandidateMatchingEnabled =
     input.enableRuntimeCandidateMatching === true &&
     input.runtimeCandidateGuardrailAccepted === true;
+  const matchingMode = runtimeCandidateMatchingEnabled
+    ? "guarded_runtime_candidates"
+    : "exact_and_alias_only";
   const products: MatchedProduct[] = [];
   const unmatchedLines: RuntimeUnmatchedLine[] = [];
   const matchDiagnostics: MatchDiagnostic[] = [];
@@ -307,7 +316,10 @@ export function buildRuntimeScanResponse(
         dbSeedRead: input.catalogRows.length > 0 || activeAliasRows.length > 0,
         sourceCodeExactMatchingEnabled,
         activeAliasMatchingEnabled,
-        fuzzyMatchingEnabled: runtimeCandidateMatchingEnabled,
+        broadFuzzyMatchingEnabled: false,
+        fuzzyMatchingEnabled: false,
+        guardedRuntimeCandidateMatchingEnabled: runtimeCandidateMatchingEnabled,
+        matchingMode,
         runtimeCandidateMatchingEnabled,
         ocrProviderConfigured: false,
         ocrProviderExecutionAllowed: false,
@@ -322,7 +334,10 @@ export function buildRuntimeScanResponse(
       dbSeedRead: input.catalogRows.length > 0 || activeAliasRows.length > 0,
       sourceCodeExactMatchingEnabled,
       activeAliasMatchingEnabled,
-      fuzzyMatchingEnabled: runtimeCandidateMatchingEnabled,
+      broadFuzzyMatchingEnabled: false,
+      fuzzyMatchingEnabled: false,
+      guardedRuntimeCandidateMatchingEnabled: runtimeCandidateMatchingEnabled,
+      matchingMode,
       runtimeCandidateMatchingEnabled,
       storePricesAvailable,
       livePriceComparisonReady,
@@ -748,7 +763,7 @@ function toMatchedProduct(
       : group.matchKind === "active_alias"
         ? "active_alias"
         : group.matchKind === "runtime_candidate"
-          ? "fuzzy"
+          ? "runtime_candidate"
           : "source_code",
     matchEvidence: buildMatchEvidence(line, group, best),
     hasInsight: false,
@@ -787,7 +802,7 @@ function buildMatchEvidence(
   if (group.matchKind === "runtime_candidate") {
     return {
       kind: "runtime_candidate",
-      label: "התאמת שם שמורה",
+      label: "התאמת שם מבוקרת",
       matchedValue: line.rawName,
       sourceName: selectedRow.sourceItemName,
       sourceBacked: true,

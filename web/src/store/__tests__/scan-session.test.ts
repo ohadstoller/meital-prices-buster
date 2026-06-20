@@ -30,7 +30,7 @@ const fixture: ScanResponse = {
       cheapestChain: "Y",
       cheapestStore: "Y",
       cheapestCity: "Z",
-      matchType: "fuzzy",
+      matchType: "runtime_candidate",
       hasInsight: false,
     },
   ],
