@@ -235,3 +235,23 @@ export interface HealthResponse {
     error?: string;
   };
 }
+
+// ────────────────────────────────────────────────────────────────────────────
+// /api/version
+// ────────────────────────────────────────────────────────────────────────────
+
+export interface VersionResponse {
+  status: "ok";
+  timestamp: string;
+  git: {
+    commitSha: string | null;
+    branch: string | null;
+  };
+  railway: {
+    deploymentId: string | null;
+    environmentName: string | null;
+    projectId: string | null;
+    serviceId: string | null;
+    serviceName: string | null;
+  };
+}
