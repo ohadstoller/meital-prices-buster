@@ -261,10 +261,11 @@ ranked by rows it can safely unlock. The aggregation combines:
 
 Current result: the corpus still needs `17` additional located rows to reach the
 diagnostic `60%` majority target. Strict exact-code source coverage currently
-has `0` import candidates, and the offline fuzzy/name report was generated from
-`40` parsed rows while the match-rate corpus has `42`, so current-corpus
-name-candidate scoring must be optimized or refreshed before its evidence can
-drive release decisions.
+has `0` import candidates. Current-corpus name-candidate scoring now refreshes
+against all `42` parsed rows using conservative prefilters: `259,725` pairs
+considered, `248,547` prefiltered, and `11,178` scored. The next safe product
+work is guarded name/package scorer quality for the `1` review-only candidate
+and `7` weak candidate pairs.
 
 This aggregation remains diagnostic only. It does not write DB rows, activate
 aliases, enable runtime candidate matching, enable broad fuzzy matching, promote

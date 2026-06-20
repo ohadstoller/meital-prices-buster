@@ -299,12 +299,17 @@ jq empty docs/data/receipt-corpus-match-rate-gate-2026-06-20.json
 - Current generated evidence remains blocked below the diagnostic `60%` target:
   `42` accepted parsed product rows, `9` located/matched rows, `17` additional
   rows needed, `0` strict exact-code import candidates, and offline fuzzy/name
-  evidence drifted by `2` rows.
+  evidence aligned with the `42`-row corpus.
 
 Verification command:
 
 ```bash
 pnpm --dir web exec vitest run src/lib/product-identity/__tests__/receipt-corpus-mvp-coverage-action-report-cli.test.ts --pool=forks --maxWorkers=1
+pnpm --dir web exec vitest run src/lib/product-identity/__tests__/offline-fuzzy-imported-catalog-report-cli.test.ts --pool=forks --maxWorkers=1
+pnpm --silent --dir web identity:offline-fuzzy-imported-catalog -- --catalog-fixture ../tmp/offline-fuzzy-imported-catalog-fixture-2026-06-20.json --coverage ../docs/data/receipt-overlap-coverage-sanitized-header-hints-2026-06-20.json --receipt-source-context ../docs/data/receipt-source-context-overlay-sanitized-header-hints-2026-06-20.json --format=json > docs/data/offline-fuzzy-imported-catalog-current-corpus-2026-06-21.json
+pnpm --silent --dir web identity:unsupported-code-name-candidates -- --offline-fuzzy-report ../docs/data/offline-fuzzy-imported-catalog-current-corpus-2026-06-21.json --format=json > docs/data/unsupported-code-name-candidates-current-corpus-2026-06-21.json
 pnpm --silent --dir web identity:receipt-corpus-mvp-coverage-actions -- --format=json > docs/data/receipt-corpus-mvp-coverage-actions-2026-06-21.json
+jq empty docs/data/offline-fuzzy-imported-catalog-current-corpus-2026-06-21.json
+jq empty docs/data/unsupported-code-name-candidates-current-corpus-2026-06-21.json
 jq empty docs/data/receipt-corpus-mvp-coverage-actions-2026-06-21.json
 ```

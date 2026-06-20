@@ -26,29 +26,26 @@ The current strict source-coverage report has `0` exact-code import candidates,
 so exact-code import alone cannot move the corpus to majority from the current
 evidence packet.
 
-The offline fuzzy/name candidate report is also not aligned with the latest
-match-rate corpus: it was generated from `40` parsed rows, while the match-rate
-gate uses `42` accepted parsed rows. The delta is `-2`, so the next safe action
-is to optimize or refresh the current-corpus name-candidate scorer before using
-its output as release evidence.
+The offline fuzzy/name candidate report is now aligned with the latest
+match-rate corpus: both use `42` parsed rows. The scorer considered `259,725`
+candidate pairs, prefiltered `248,547` pairs before expensive scoring, and
+scored `11,178` pairs.
 
 Current potential unlocks:
 
 - Strict exact-code import candidates: `0`
 - Unsupported/private name-package candidate rows: `1`
-- Weak name-candidate pairs: `4`
+- Weak name-candidate pairs: `7`
 - Strong name-candidate rows: `0`
 - Source-backed but not cheaper rows: `5`
 
 ## Next Safe Work
 
-1. Optimize or refresh current-corpus name-candidate scoring so it can rerun on
-   all `42` rows without timing out.
-2. Improve guarded name/package scorer quality for private-code and no-code rows
+1. Improve guarded name/package scorer quality for private-code and no-code rows
    without enabling runtime fuzzy matching.
-3. Expand official source coverage for exact-code misses only if new source
+2. Expand official source coverage for exact-code misses only if new source
    evidence appears.
-4. Rerun the match-rate gate and local browser smoke only after a safe scorer or
+3. Rerun the match-rate gate and local browser smoke only after a safe scorer or
    source-coverage gate moves.
 
 ## Boundaries

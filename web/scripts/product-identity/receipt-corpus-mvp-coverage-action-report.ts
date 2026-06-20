@@ -128,11 +128,11 @@ const DEFAULT_SOURCE_COVERAGE_REPORT_PATH = path.join(
 );
 const DEFAULT_OFFLINE_FUZZY_REPORT_PATH = path.join(
   REPO_ROOT,
-  "docs/data/offline-fuzzy-imported-catalog-sanitized-header-hints-2026-06-20.json",
+  "docs/data/offline-fuzzy-imported-catalog-current-corpus-2026-06-21.json",
 );
 const DEFAULT_UNSUPPORTED_NAME_CANDIDATE_REPORT_PATH = path.join(
   REPO_ROOT,
-  "docs/data/unsupported-code-name-candidates-sanitized-header-hints-2026-06-20.json",
+  "docs/data/unsupported-code-name-candidates-current-corpus-2026-06-21.json",
 );
 
 function parseArgs(argv: string[]): CliOptions {

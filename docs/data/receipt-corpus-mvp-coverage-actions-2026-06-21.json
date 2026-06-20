@@ -10,7 +10,6 @@
     "live_proof_not_promoted_by_this_report",
     "arbitrary_hebrew_receipt_support_not_claimed",
     "receipt_corpus_majority_match_rate_not_met",
-    "offline_fuzzy_report_input_drift",
     "no_strict_exact_code_import_candidates"
   ],
   "capability_flags": {
@@ -32,30 +31,24 @@
     "majority_target_rows": 26,
     "rows_needed_for_majority": 17
   },
-  "generated_at": "2026-06-20T22:21:20.457Z",
+  "generated_at": "2026-06-20T22:33:19.421Z",
   "input_consistency": {
-    "offline_fuzzy_count_delta_vs_match_rate": -2,
-    "offline_fuzzy_parsed_rows": 40,
-    "status": "warning_offline_fuzzy_input_drift"
+    "offline_fuzzy_count_delta_vs_match_rate": 0,
+    "offline_fuzzy_parsed_rows": 42,
+    "status": "aligned"
   },
   "input_refs": {
     "match_rate_report_ref": "docs/data/receipt-corpus-match-rate-gate-2026-06-20.json",
-    "offline_fuzzy_report_ref": "docs/data/offline-fuzzy-imported-catalog-sanitized-header-hints-2026-06-20.json",
+    "offline_fuzzy_report_ref": "docs/data/offline-fuzzy-imported-catalog-current-corpus-2026-06-21.json",
     "source_coverage_report_ref": "docs/data/receipt-corpus-source-coverage-after-private-code-guard-2026-06-20.json",
-    "unsupported_name_candidate_report_ref": "docs/data/unsupported-code-name-candidates-sanitized-header-hints-2026-06-20.json"
+    "unsupported_name_candidate_report_ref": "docs/data/unsupported-code-name-candidates-current-corpus-2026-06-21.json"
   },
   "next_actions": [
-    {
-      "action": "optimize_or_refresh_current_corpus_name_candidate_scoring",
-      "expected_effect": "Align name-candidate evidence with the current match-rate corpus before using it as a release metric.",
-      "priority": 1,
-      "row_count": 2
-    },
     {
       "action": "improve_guarded_name_package_scorer_quality",
       "expected_effect": "Move plausible private/no-code rows from weak or blocked diagnostics into evaluator-ready candidates without enabling runtime fuzzy matching.",
       "priority": 2,
-      "row_count": 5
+      "row_count": 8
     },
     {
       "action": "expand_official_source_coverage_for_exact_code_misses",
@@ -71,12 +64,12 @@
     }
   ],
   "potential_unlocks": {
-    "blocked_name_candidate_pairs": 239971,
+    "blocked_name_candidate_pairs": 11170,
     "exact_code_import_candidates": 0,
     "source_backed_not_cheaper_rows": 5,
     "strong_name_candidate_rows": 0,
     "unsupported_name_candidate_rows": 1,
-    "weak_name_candidate_pairs": 4
+    "weak_name_candidate_pairs": 7
   },
   "status": "blocked_below_majority_match_rate"
 }

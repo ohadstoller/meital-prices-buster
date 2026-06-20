@@ -435,6 +435,60 @@ describe(
             ],
             current_prices: [],
           },
+          {
+            canonical_product_id: "202",
+            canonical_key: "cp_wrong_chain_laundry_gel",
+            canonical_name: "גל כביסה פרסיל 2.5 ליטר",
+            normalized_name: "גל כביסה פרסיל 2.5 ליטר",
+            brand: "פרסיל",
+            manufacturer_name: "פרסיל",
+            category: "cleaning",
+            quantity_value: 2.5,
+            quantity_unit: "ליטר",
+            pack_count: null,
+            barcode_aliases: ["4006381333931"],
+            source_rows: [
+              {
+                source_product_id: "303",
+                canonical_key: "cp_wrong_chain_laundry_gel",
+                source_item_code: "4006381333931",
+                source_item_name: "גל כביסה פרסיל 2.5 ליטר",
+                normalized_name: "גל כביסה פרסיל 2.5 ליטר",
+                barcode_kind: "global_ean13",
+                chain_key: "rami_levy",
+                chain_code: "7290058140886",
+                store_ref: "rami_levy:055",
+              },
+            ],
+            current_prices: [],
+          },
+          {
+            canonical_product_id: "203",
+            canonical_key: "cp_same_chain_no_token_overlap",
+            canonical_name: "נייר אפיה",
+            normalized_name: "נייר אפיה",
+            brand: null,
+            manufacturer_name: null,
+            category: "baking",
+            quantity_value: null,
+            quantity_unit: null,
+            pack_count: null,
+            barcode_aliases: ["7290000000000"],
+            source_rows: [
+              {
+                source_product_id: "304",
+                canonical_key: "cp_same_chain_no_token_overlap",
+                source_item_code: "7290000000000",
+                source_item_name: "נייר אפיה",
+                normalized_name: "נייר אפיה",
+                barcode_kind: "global_ean13",
+                chain_key: "shufersal",
+                chain_code: "7290027600007",
+                store_ref: "shufersal:179",
+              },
+            ],
+            current_prices: [],
+          },
         ],
       });
 
@@ -451,6 +505,11 @@ describe(
       const report = JSON.parse(result.stdout);
 
       expect(result.status).toBe(0);
+      expect(report.input_counts).toMatchObject({
+        candidate_pairs_considered: 3,
+        candidate_pairs_prefiltered: 2,
+        candidate_pairs_scored: 1,
+      });
       expect(report.row_candidates[0].top_candidates[0]).toMatchObject({
         score_band: "review_candidate",
         may_match_runtime: false,

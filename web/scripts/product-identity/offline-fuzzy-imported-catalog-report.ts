@@ -24,6 +24,16 @@ const DEFAULT_COVERAGE_PATH = path.join(
   REPO_ROOT,
   "docs/data/receipt-overlap-coverage-2026-06-17.json",
 );
+const NOISE_NAME_TOKENS = new Set([
+  "אישי",
+  "הנחה",
+  "ימ",
+  "מבצע",
+  "מבצעים",
+  "קופ",
+  "קופה",
+  "ש",
+]);
 
 interface PgClientConfig {
   connectionString: string;
@@ -112,6 +122,12 @@ interface CandidateMetadata {
   receiptRow: ParsedReceiptRow;
 }
 
+interface CatalogSearchEntry {
+  chainKeys: Set<string>;
+  meaningfulTokens: Set<string>;
+  product: ImportedCatalogProduct;
+}
+
 interface ReceiptSourceContext {
   chain_code: string | null;
   chain_key: string | null;
@@ -173,6 +189,8 @@ interface OfflineFuzzyImportedCatalogReport {
     catalog_canonical_products: number;
     catalog_source_rows: number;
     catalog_current_price_rows: number;
+    candidate_pairs_considered: number;
+    candidate_pairs_prefiltered: number;
     candidate_pairs_scored: number;
   };
   score_band_counts: Record<string, number>;
@@ -294,7 +312,10 @@ async function run(options: CliOptions): Promise<OfflineFuzzyImportedCatalogRepo
   const catalogProducts = options.catalogFixturePath
     ? loadCatalogFixture(options.catalogFixturePath)
     : await loadImportedCatalogFromDatabase();
-  const { metadataByPairId, pairs } = buildCandidatePairs(receiptRows, catalogProducts);
+  const { candidatePairsConsidered, metadataByPairId, pairs } = buildCandidatePairs(
+    receiptRows,
+    catalogProducts,
+  );
   const scoreReport = scoreOfflineProductCandidatePairs(pairs);
   const rowCandidates = buildRowCandidates({
     maxCandidatesPerRow: options.maxCandidatesPerRow,
@@ -332,6 +353,8 @@ async function run(options: CliOptions): Promise<OfflineFuzzyImportedCatalogRepo
         (total, product) => total + product.current_prices.length,
         0,
       ),
+      candidate_pairs_considered: candidatePairsConsidered,
+      candidate_pairs_prefiltered: candidatePairsConsidered - pairs.length,
       candidate_pairs_scored: pairs.length,
     },
     score_band_counts: countBy(scoreReport.scores, (score) => score.scoreBand),
@@ -682,16 +705,23 @@ function buildCandidatePairs(
   receiptRows: ParsedReceiptRow[],
   catalogProducts: ImportedCatalogProduct[],
 ): {
+  candidatePairsConsidered: number;
   metadataByPairId: Map<string, CandidateMetadata>;
   pairs: OfflineProductCandidatePair[];
 } {
   const metadataByPairId = new Map<string, CandidateMetadata>();
   const pairs: OfflineProductCandidatePair[] = [];
+  const catalogEntries = catalogProducts.map(toCatalogSearchEntry);
+  let candidatePairsConsidered = 0;
 
   for (const row of receiptRows) {
     if (requiresExactCodePath(row)) continue;
+    candidatePairsConsidered += catalogEntries.length;
+    const rowTokens = meaningfulNameTokens(row.normalized_name);
 
-    for (const catalogProduct of catalogProducts) {
+    for (const catalogEntry of catalogEntries) {
+      if (!shouldScoreCandidatePair(row, rowTokens, catalogEntry)) continue;
+      const { product: catalogProduct } = catalogEntry;
       const pairId = `${row.row_key}->cp:${catalogProduct.canonical_product_id}`;
       metadataByPairId.set(pairId, { catalogProduct, receiptRow: row });
       pairs.push({
@@ -703,7 +733,7 @@ function buildCandidatePairs(
     }
   }
 
-  return { metadataByPairId, pairs };
+  return { candidatePairsConsidered, metadataByPairId, pairs };
 }
 
 function requiresExactCodePath(row: ParsedReceiptRow): boolean {
@@ -717,6 +747,72 @@ function requiresExactCodePath(row: ParsedReceiptRow): boolean {
   }
 
   return classifySourceCode(row.code).isGlobalBarcode;
+}
+
+function toCatalogSearchEntry(product: ImportedCatalogProduct): CatalogSearchEntry {
+  return {
+    chainKeys: new Set(
+      product.source_rows
+        .flatMap((sourceRow) => [sourceRow.chain_code, sourceRow.chain_key])
+        .filter((chain): chain is string => Boolean(chain)),
+    ),
+    meaningfulTokens: meaningfulNameTokens(
+      [
+        product.normalized_name,
+        product.canonical_name,
+        ...product.source_rows.map((sourceRow) => sourceRow.normalized_name),
+      ].join(" "),
+    ),
+    product,
+  };
+}
+
+function shouldScoreCandidatePair(
+  row: ParsedReceiptRow,
+  rowTokens: Set<string>,
+  catalogEntry: CatalogSearchEntry,
+): boolean {
+  if (!hasTokenOverlap(rowTokens, catalogEntry.meaningfulTokens)) {
+    return false;
+  }
+
+  if (row.code && isPrivateOrInternalReceiptCode(row)) {
+    const receiptChain = row.chain_code ?? row.chain_key;
+    if (receiptChain && !catalogEntry.chainKeys.has(receiptChain)) {
+      return false;
+    }
+  }
+
+  return true;
+}
+
+function hasTokenOverlap(left: Set<string>, right: Set<string>): boolean {
+  if (left.size === 0 || right.size === 0) return false;
+  for (const token of left) {
+    if (right.has(token)) return true;
+  }
+  return false;
+}
+
+function meaningfulNameTokens(normalizedName: string): Set<string> {
+  return new Set(
+    normalizeProductName(normalizedName)
+      .split(/\s+/u)
+      .map((token) => token.trim())
+      .filter(isMeaningfulNameToken),
+  );
+}
+
+function isMeaningfulNameToken(token: string): boolean {
+  if (!token) return false;
+  if (/^\d+$/u.test(token)) return true;
+  if (token.length < 2) return false;
+  return !NOISE_NAME_TOKENS.has(token);
+}
+
+function isPrivateOrInternalReceiptCode(row: ParsedReceiptRow): boolean {
+  if (!row.code || requiresExactCodePath(row)) return false;
+  return true;
 }
 
 function selectCatalogSourceRowForReceipt(
