@@ -1,0 +1,704 @@
+{
+  "artifact": "private_code_exact_source_evidence_report",
+  "artifact_version": "1.0",
+  "blockers": [
+    "private_code_exact_source_evidence_is_read_only",
+    "db_writes_not_allowed_by_this_report",
+    "alias_activation_not_allowed_by_this_report",
+    "fuzzy_matching_not_enabled_by_this_report",
+    "runtime_enablement_requires_separate_evaluator_and_smoke",
+    "live_proof_not_promoted_by_this_report",
+    "no_exact_same_chain_private_source_candidates"
+  ],
+  "capability_flags": {
+    "mayActivateAliases": false,
+    "mayClaimArbitraryHebrewReceiptSupport": false,
+    "mayEnableExactPrivateSourceCodeRuntimeMatching": false,
+    "mayEnableFuzzyMatching": false,
+    "mayPromoteLiveProof": false,
+    "mayWriteDb": false
+  },
+  "counts": {
+    "ambiguous_exact_same_chain_rows": 0,
+    "exact_same_chain_current_price_rows": 0,
+    "exact_same_chain_source_rows": 0,
+    "private_code_rows": 22,
+    "review_only_exact_chain_private_source_candidates": 0,
+    "rows_missing_chain_context": 0,
+    "rows_with_chain_context": 22,
+    "rows_with_exact_other_chain_only": 0,
+    "rows_with_exact_same_chain_current_price": 0,
+    "rows_with_exact_same_chain_source_code": 0
+  },
+  "decision_counts": {
+    "blocked_exact_private_source_code_not_found": 22
+  },
+  "generated_at": "2026-06-20T13:47:27.963Z",
+  "input_refs": {
+    "catalog_fixture_ref": "tmp/offline-fuzzy-imported-catalog-fixture-2026-06-20.json",
+    "private_code_coverage_ref": "docs/data/private-code-runtime-candidate-coverage-sanitized-fixture-manifest-2026-06-20.json"
+  },
+  "rows": [
+    {
+      "decision": {
+        "blockers": [
+          "exact_private_source_code_not_found_in_imported_catalog_for_receipt_chain"
+        ],
+        "next_action": "keep_unmatched_or_filtered",
+        "status": "blocked_exact_private_source_code_not_found"
+      },
+      "exact_source_evidence": {
+        "matching_chain_source_rows": [],
+        "matching_chain_current_prices": [],
+        "matching_other_chain_source_rows": []
+      },
+      "parsed_name": "שעועית לבנה 1 ק\"ג",
+      "receipt_code": "3833648",
+      "receipt_code_shape": "other_numeric_shape",
+      "receipt_id": "ignored_local_receipt_001",
+      "receipt_line_total": 18.9,
+      "receipt_quantity": null,
+      "receipt_unit_price": null,
+      "row_id": "parsed_row_01",
+      "source_context": {
+        "chain_context_available": true,
+        "receipt_chain_code": "7290027600007",
+        "receipt_chain_key": "shufersal",
+        "receipt_chain_context_source": "receipt_source_manifest_chain_only_not_store_evidence",
+        "receipt_store_ref": null,
+        "store_context_available": false
+      }
+    },
+    {
+      "decision": {
+        "blockers": [
+          "exact_private_source_code_not_found_in_imported_catalog_for_receipt_chain"
+        ],
+        "next_action": "keep_unmatched_or_filtered",
+        "status": "blocked_exact_private_source_code_not_found"
+      },
+      "exact_source_evidence": {
+        "matching_chain_source_rows": [],
+        "matching_chain_current_prices": [],
+        "matching_other_chain_source_rows": []
+      },
+      "parsed_name": "פקדון תירוש סגל 1 ליטר",
+      "receipt_code": "3834365",
+      "receipt_code_shape": "other_numeric_shape",
+      "receipt_id": "ignored_local_receipt_001",
+      "receipt_line_total": 12.6,
+      "receipt_quantity": null,
+      "receipt_unit_price": null,
+      "row_id": "parsed_row_02",
+      "source_context": {
+        "chain_context_available": true,
+        "receipt_chain_code": "7290027600007",
+        "receipt_chain_key": "shufersal",
+        "receipt_chain_context_source": "receipt_source_manifest_chain_only_not_store_evidence",
+        "receipt_store_ref": null,
+        "store_context_available": false
+      }
+    },
+    {
+      "decision": {
+        "blockers": [
+          "exact_private_source_code_not_found_in_imported_catalog_for_receipt_chain"
+        ],
+        "next_action": "keep_unmatched_or_filtered",
+        "status": "blocked_exact_private_source_code_not_found"
+      },
+      "exact_source_evidence": {
+        "matching_chain_source_rows": [],
+        "matching_chain_current_prices": [],
+        "matching_other_chain_source_rows": []
+      },
+      "parsed_name": "חטיפים מתוקים עלית 390 גרם",
+      "receipt_code": "3806851",
+      "receipt_code_shape": "other_numeric_shape",
+      "receipt_id": "ignored_local_receipt_002",
+      "receipt_line_total": 23.5,
+      "receipt_quantity": null,
+      "receipt_unit_price": null,
+      "row_id": "parsed_row_01",
+      "source_context": {
+        "chain_context_available": true,
+        "receipt_chain_code": "7290027600007",
+        "receipt_chain_key": "shufersal",
+        "receipt_chain_context_source": "receipt_source_manifest_chain_only_not_store_evidence",
+        "receipt_store_ref": null,
+        "store_context_available": false
+      }
+    },
+    {
+      "decision": {
+        "blockers": [
+          "exact_private_source_code_not_found_in_imported_catalog_for_receipt_chain"
+        ],
+        "next_action": "keep_unmatched_or_filtered",
+        "status": "blocked_exact_private_source_code_not_found"
+      },
+      "exact_source_evidence": {
+        "matching_chain_source_rows": [],
+        "matching_chain_current_prices": [],
+        "matching_other_chain_source_rows": []
+      },
+      "parsed_name": "גל כביסה פרסיל 2.5 ליטר",
+      "receipt_code": "3834413",
+      "receipt_code_shape": "other_numeric_shape",
+      "receipt_id": "ignored_local_receipt_003",
+      "receipt_line_total": 29.9,
+      "receipt_quantity": null,
+      "receipt_unit_price": null,
+      "row_id": "parsed_row_01",
+      "source_context": {
+        "chain_context_available": true,
+        "receipt_chain_code": "7290027600007",
+        "receipt_chain_key": "shufersal",
+        "receipt_chain_context_source": "receipt_source_manifest_chain_only_not_store_evidence",
+        "receipt_store_ref": null,
+        "store_context_available": false
+      }
+    },
+    {
+      "decision": {
+        "blockers": [
+          "exact_private_source_code_not_found_in_imported_catalog_for_receipt_chain"
+        ],
+        "next_action": "keep_unmatched_or_filtered",
+        "status": "blocked_exact_private_source_code_not_found"
+      },
+      "exact_source_evidence": {
+        "matching_chain_source_rows": [],
+        "matching_chain_current_prices": [],
+        "matching_other_chain_source_rows": []
+      },
+      "parsed_name": "פתיתים אפויים אסם 400-500",
+      "receipt_code": "3695518",
+      "receipt_code_shape": "other_numeric_shape",
+      "receipt_id": "ignored_local_receipt_004",
+      "receipt_line_total": 1,
+      "receipt_quantity": null,
+      "receipt_unit_price": null,
+      "row_id": "parsed_row_01",
+      "source_context": {
+        "chain_context_available": true,
+        "receipt_chain_code": "7290027600007",
+        "receipt_chain_key": "shufersal",
+        "receipt_chain_context_source": "receipt_source_manifest_chain_only_not_store_evidence",
+        "receipt_store_ref": null,
+        "store_context_available": false
+      }
+    },
+    {
+      "decision": {
+        "blockers": [
+          "exact_private_source_code_not_found_in_imported_catalog_for_receipt_chain"
+        ],
+        "next_action": "keep_unmatched_or_filtered",
+        "status": "blocked_exact_private_source_code_not_found"
+      },
+      "exact_source_evidence": {
+        "matching_chain_source_rows": [],
+        "matching_chain_current_prices": [],
+        "matching_other_chain_source_rows": []
+      },
+      "parsed_name": "מוע2ב22 שוקולד חלב אצבעות קינדר 0",
+      "receipt_code": "3709565",
+      "receipt_code_shape": "other_numeric_shape",
+      "receipt_id": "ignored_local_receipt_004",
+      "receipt_line_total": 1,
+      "receipt_quantity": null,
+      "receipt_unit_price": null,
+      "row_id": "parsed_row_02",
+      "source_context": {
+        "chain_context_available": true,
+        "receipt_chain_code": "7290027600007",
+        "receipt_chain_key": "shufersal",
+        "receipt_chain_context_source": "receipt_source_manifest_chain_only_not_store_evidence",
+        "receipt_store_ref": null,
+        "store_context_available": false
+      }
+    },
+    {
+      "decision": {
+        "blockers": [
+          "exact_private_source_code_not_found_in_imported_catalog_for_receipt_chain"
+        ],
+        "next_action": "keep_unmatched_or_filtered",
+        "status": "blocked_exact_private_source_code_not_found"
+      },
+      "exact_source_evidence": {
+        "matching_chain_source_rows": [],
+        "matching_chain_current_prices": [],
+        "matching_other_chain_source_rows": []
+      },
+      "parsed_name": "ליפטון ילו לייבל100ש1.5*",
+      "receipt_code": "2118195",
+      "receipt_code_shape": "other_numeric_shape",
+      "receipt_id": "ignored_local_receipt_005",
+      "receipt_line_total": 11.9,
+      "receipt_quantity": null,
+      "receipt_unit_price": null,
+      "row_id": "parsed_row_01",
+      "source_context": {
+        "chain_context_available": true,
+        "receipt_chain_code": "7290027600007",
+        "receipt_chain_key": "shufersal",
+        "receipt_chain_context_source": "receipt_source_manifest_chain_only_not_store_evidence",
+        "receipt_store_ref": null,
+        "store_context_available": false
+      }
+    },
+    {
+      "decision": {
+        "blockers": [
+          "exact_private_source_code_not_found_in_imported_catalog_for_receipt_chain"
+        ],
+        "next_action": "keep_unmatched_or_filtered",
+        "status": "blocked_exact_private_source_code_not_found"
+      },
+      "exact_source_evidence": {
+        "matching_chain_source_rows": [],
+        "matching_chain_current_prices": [],
+        "matching_other_chain_source_rows": []
+      },
+      "parsed_name": "קונפיטורה שקדיה 450 גרם",
+      "receipt_code": "2120839",
+      "receipt_code_shape": "other_numeric_shape",
+      "receipt_id": "ignored_local_receipt_005",
+      "receipt_line_total": 11.9,
+      "receipt_quantity": null,
+      "receipt_unit_price": null,
+      "row_id": "parsed_row_02",
+      "source_context": {
+        "chain_context_available": true,
+        "receipt_chain_code": "7290027600007",
+        "receipt_chain_key": "shufersal",
+        "receipt_chain_context_source": "receipt_source_manifest_chain_only_not_store_evidence",
+        "receipt_store_ref": null,
+        "store_context_available": false
+      }
+    },
+    {
+      "decision": {
+        "blockers": [
+          "exact_private_source_code_not_found_in_imported_catalog_for_receipt_chain"
+        ],
+        "next_action": "keep_unmatched_or_filtered",
+        "status": "blocked_exact_private_source_code_not_found"
+      },
+      "exact_source_evidence": {
+        "matching_chain_source_rows": [],
+        "matching_chain_current_prices": [],
+        "matching_other_chain_source_rows": []
+      },
+      "parsed_name": "שוקולד לינדט אקסלנס 50-100 ג",
+      "receipt_code": "3624298",
+      "receipt_code_shape": "other_numeric_shape",
+      "receipt_id": "ignored_local_receipt_006",
+      "receipt_line_total": 1,
+      "receipt_quantity": null,
+      "receipt_unit_price": null,
+      "row_id": "parsed_row_01",
+      "source_context": {
+        "chain_context_available": true,
+        "receipt_chain_code": "7290027600007",
+        "receipt_chain_key": "shufersal",
+        "receipt_chain_context_source": "receipt_source_manifest_chain_only_not_store_evidence",
+        "receipt_store_ref": null,
+        "store_context_available": false
+      }
+    },
+    {
+      "decision": {
+        "blockers": [
+          "exact_private_source_code_not_found_in_imported_catalog_for_receipt_chain"
+        ],
+        "next_action": "keep_unmatched_or_filtered",
+        "status": "blocked_exact_private_source_code_not_found"
+      },
+      "exact_source_evidence": {
+        "matching_chain_source_rows": [],
+        "matching_chain_current_prices": [],
+        "matching_other_chain_source_rows": []
+      },
+      "parsed_name": "קמח חיטה לבן +ם",
+      "receipt_code": "3579979",
+      "receipt_code_shape": "other_numeric_shape",
+      "receipt_id": "ignored_local_receipt_006",
+      "receipt_line_total": 3,
+      "receipt_quantity": null,
+      "receipt_unit_price": null,
+      "row_id": "parsed_row_02",
+      "source_context": {
+        "chain_context_available": true,
+        "receipt_chain_code": "7290027600007",
+        "receipt_chain_key": "shufersal",
+        "receipt_chain_context_source": "receipt_source_manifest_chain_only_not_store_evidence",
+        "receipt_store_ref": null,
+        "store_context_available": false
+      }
+    },
+    {
+      "decision": {
+        "blockers": [
+          "exact_private_source_code_not_found_in_imported_catalog_for_receipt_chain"
+        ],
+        "next_action": "keep_unmatched_or_filtered",
+        "status": "blocked_exact_private_source_code_not_found"
+      },
+      "exact_source_evidence": {
+        "matching_chain_source_rows": [],
+        "matching_chain_current_prices": [],
+        "matching_other_chain_source_rows": []
+      },
+      "parsed_name": "קמח חיטה לבן +סיבים 1 קג",
+      "receipt_code": "3636350",
+      "receipt_code_shape": "other_numeric_shape",
+      "receipt_id": "ignored_local_receipt_006",
+      "receipt_line_total": 6.9,
+      "receipt_quantity": null,
+      "receipt_unit_price": null,
+      "row_id": "parsed_row_03",
+      "source_context": {
+        "chain_context_available": true,
+        "receipt_chain_code": "7290027600007",
+        "receipt_chain_key": "shufersal",
+        "receipt_chain_context_source": "receipt_source_manifest_chain_only_not_store_evidence",
+        "receipt_store_ref": null,
+        "store_context_available": false
+      }
+    },
+    {
+      "decision": {
+        "blockers": [
+          "exact_private_source_code_not_found_in_imported_catalog_for_receipt_chain"
+        ],
+        "next_action": "keep_unmatched_or_filtered",
+        "status": "blocked_exact_private_source_code_not_found"
+      },
+      "exact_source_evidence": {
+        "matching_chain_source_rows": [],
+        "matching_chain_current_prices": [],
+        "matching_other_chain_source_rows": []
+      },
+      "parsed_name": "עגבניות מרוסק/מחית/חומוס/שוע",
+      "receipt_code": "3624441",
+      "receipt_code_shape": "other_numeric_shape",
+      "receipt_id": "ignored_local_receipt_006",
+      "receipt_line_total": 1,
+      "receipt_quantity": null,
+      "receipt_unit_price": null,
+      "row_id": "parsed_row_04",
+      "source_context": {
+        "chain_context_available": true,
+        "receipt_chain_code": "7290027600007",
+        "receipt_chain_key": "shufersal",
+        "receipt_chain_context_source": "receipt_source_manifest_chain_only_not_store_evidence",
+        "receipt_store_ref": null,
+        "store_context_available": false
+      }
+    },
+    {
+      "decision": {
+        "blockers": [
+          "exact_private_source_code_not_found_in_imported_catalog_for_receipt_chain"
+        ],
+        "next_action": "keep_unmatched_or_filtered",
+        "status": "blocked_exact_private_source_code_not_found"
+      },
+      "exact_source_evidence": {
+        "matching_chain_source_rows": [],
+        "matching_chain_current_prices": [],
+        "matching_other_chain_source_rows": []
+      },
+      "parsed_name": "עגבניות מרוסק/מחית/חומוס/שוע",
+      "receipt_code": "3624441",
+      "receipt_code_shape": "other_numeric_shape",
+      "receipt_id": "ignored_local_receipt_006",
+      "receipt_line_total": 1,
+      "receipt_quantity": null,
+      "receipt_unit_price": null,
+      "row_id": "parsed_row_05",
+      "source_context": {
+        "chain_context_available": true,
+        "receipt_chain_code": "7290027600007",
+        "receipt_chain_key": "shufersal",
+        "receipt_chain_context_source": "receipt_source_manifest_chain_only_not_store_evidence",
+        "receipt_store_ref": null,
+        "store_context_available": false
+      }
+    },
+    {
+      "decision": {
+        "blockers": [
+          "exact_private_source_code_not_found_in_imported_catalog_for_receipt_chain"
+        ],
+        "next_action": "keep_unmatched_or_filtered",
+        "status": "blocked_exact_private_source_code_not_found"
+      },
+      "exact_source_evidence": {
+        "matching_chain_source_rows": [],
+        "matching_chain_current_prices": [],
+        "matching_other_chain_source_rows": []
+      },
+      "parsed_name": "קופ. אישי 2ב טורטיה זרעי ציה/",
+      "receipt_code": "3603257",
+      "receipt_code_shape": "other_numeric_shape",
+      "receipt_id": "ignored_local_receipt_006",
+      "receipt_line_total": 11.9,
+      "receipt_quantity": null,
+      "receipt_unit_price": null,
+      "row_id": "parsed_row_06",
+      "source_context": {
+        "chain_context_available": true,
+        "receipt_chain_code": "7290027600007",
+        "receipt_chain_key": "shufersal",
+        "receipt_chain_context_source": "receipt_source_manifest_chain_only_not_store_evidence",
+        "receipt_store_ref": null,
+        "store_context_available": false
+      }
+    },
+    {
+      "decision": {
+        "blockers": [
+          "exact_private_source_code_not_found_in_imported_catalog_for_receipt_chain"
+        ],
+        "next_action": "keep_unmatched_or_filtered",
+        "status": "blocked_exact_private_source_code_not_found"
+      },
+      "exact_source_evidence": {
+        "matching_chain_source_rows": [],
+        "matching_chain_current_prices": [],
+        "matching_other_chain_source_rows": []
+      },
+      "parsed_name": "טורטיה חיטה/פשתן וציה/כוסמת/",
+      "receipt_code": "3623169",
+      "receipt_code_shape": "other_numeric_shape",
+      "receipt_id": "ignored_local_receipt_006",
+      "receipt_line_total": 1,
+      "receipt_quantity": null,
+      "receipt_unit_price": null,
+      "row_id": "parsed_row_07",
+      "source_context": {
+        "chain_context_available": true,
+        "receipt_chain_code": "7290027600007",
+        "receipt_chain_key": "shufersal",
+        "receipt_chain_context_source": "receipt_source_manifest_chain_only_not_store_evidence",
+        "receipt_store_ref": null,
+        "store_context_available": false
+      }
+    },
+    {
+      "decision": {
+        "blockers": [
+          "exact_private_source_code_not_found_in_imported_catalog_for_receipt_chain"
+        ],
+        "next_action": "keep_unmatched_or_filtered",
+        "status": "blocked_exact_private_source_code_not_found"
+      },
+      "exact_source_evidence": {
+        "matching_chain_source_rows": [],
+        "matching_chain_current_prices": [],
+        "matching_other_chain_source_rows": []
+      },
+      "parsed_name": "פסטה רומן 500 ג",
+      "receipt_code": "3579610",
+      "receipt_code_shape": "other_numeric_shape",
+      "receipt_id": "ignored_local_receipt_006",
+      "receipt_line_total": 3,
+      "receipt_quantity": null,
+      "receipt_unit_price": null,
+      "row_id": "parsed_row_08",
+      "source_context": {
+        "chain_context_available": true,
+        "receipt_chain_code": "7290027600007",
+        "receipt_chain_key": "shufersal",
+        "receipt_chain_context_source": "receipt_source_manifest_chain_only_not_store_evidence",
+        "receipt_store_ref": null,
+        "store_context_available": false
+      }
+    },
+    {
+      "decision": {
+        "blockers": [
+          "exact_private_source_code_not_found_in_imported_catalog_for_receipt_chain"
+        ],
+        "next_action": "keep_unmatched_or_filtered",
+        "status": "blocked_exact_private_source_code_not_found"
+      },
+      "exact_source_evidence": {
+        "matching_chain_source_rows": [],
+        "matching_chain_current_prices": [],
+        "matching_other_chain_source_rows": []
+      },
+      "parsed_name": "חמאה שופרסל 200",
+      "receipt_code": "3580313",
+      "receipt_code_shape": "other_numeric_shape",
+      "receipt_id": "ignored_local_receipt_006",
+      "receipt_line_total": 2,
+      "receipt_quantity": null,
+      "receipt_unit_price": null,
+      "row_id": "parsed_row_09",
+      "source_context": {
+        "chain_context_available": true,
+        "receipt_chain_code": "7290027600007",
+        "receipt_chain_key": "shufersal",
+        "receipt_chain_context_source": "receipt_source_manifest_chain_only_not_store_evidence",
+        "receipt_store_ref": null,
+        "store_context_available": false
+      }
+    },
+    {
+      "decision": {
+        "blockers": [
+          "exact_private_source_code_not_found_in_imported_catalog_for_receipt_chain"
+        ],
+        "next_action": "keep_unmatched_or_filtered",
+        "status": "blocked_exact_private_source_code_not_found"
+      },
+      "exact_source_evidence": {
+        "matching_chain_source_rows": [],
+        "matching_chain_current_prices": [],
+        "matching_other_chain_source_rows": []
+      },
+      "parsed_name": "חמאה שופרסל 200 גרם",
+      "receipt_code": "3631824",
+      "receipt_code_shape": "other_numeric_shape",
+      "receipt_id": "ignored_local_receipt_006",
+      "receipt_line_total": 4.9,
+      "receipt_quantity": null,
+      "receipt_unit_price": null,
+      "row_id": "parsed_row_10",
+      "source_context": {
+        "chain_context_available": true,
+        "receipt_chain_code": "7290027600007",
+        "receipt_chain_key": "shufersal",
+        "receipt_chain_context_source": "receipt_source_manifest_chain_only_not_store_evidence",
+        "receipt_store_ref": null,
+        "store_context_available": false
+      }
+    },
+    {
+      "decision": {
+        "blockers": [
+          "exact_private_source_code_not_found_in_imported_catalog_for_receipt_chain"
+        ],
+        "next_action": "keep_unmatched_or_filtered",
+        "status": "blocked_exact_private_source_code_not_found"
+      },
+      "exact_source_evidence": {
+        "matching_chain_source_rows": [],
+        "matching_chain_current_prices": [],
+        "matching_other_chain_source_rows": []
+      },
+      "parsed_name": "קוקטייל זיתים/מרוקאי/חרוזית 27",
+      "receipt_code": "3290801",
+      "receipt_code_shape": "other_numeric_shape",
+      "receipt_id": "ignored_local_receipt_011",
+      "receipt_line_total": 1,
+      "receipt_quantity": null,
+      "receipt_unit_price": null,
+      "row_id": "parsed_row_01",
+      "source_context": {
+        "chain_context_available": true,
+        "receipt_chain_code": "7290027600007",
+        "receipt_chain_key": "shufersal",
+        "receipt_chain_context_source": "receipt_source_manifest_chain_only_not_store_evidence",
+        "receipt_store_ref": null,
+        "store_context_available": false
+      }
+    },
+    {
+      "decision": {
+        "blockers": [
+          "exact_private_source_code_not_found_in_imported_catalog_for_receipt_chain"
+        ],
+        "next_action": "keep_unmatched_or_filtered",
+        "status": "blocked_exact_private_source_code_not_found"
+      },
+      "exact_source_evidence": {
+        "matching_chain_source_rows": [],
+        "matching_chain_current_prices": [],
+        "matching_other_chain_source_rows": []
+      },
+      "parsed_name": "קוקטייל זיתים/מרוקאי/חרוזית 27",
+      "receipt_code": "3290801",
+      "receipt_code_shape": "other_numeric_shape",
+      "receipt_id": "ignored_local_receipt_011",
+      "receipt_line_total": 1,
+      "receipt_quantity": null,
+      "receipt_unit_price": null,
+      "row_id": "parsed_row_02",
+      "source_context": {
+        "chain_context_available": true,
+        "receipt_chain_code": "7290027600007",
+        "receipt_chain_key": "shufersal",
+        "receipt_chain_context_source": "receipt_source_manifest_chain_only_not_store_evidence",
+        "receipt_store_ref": null,
+        "store_context_available": false
+      }
+    },
+    {
+      "decision": {
+        "blockers": [
+          "exact_private_source_code_not_found_in_imported_catalog_for_receipt_chain"
+        ],
+        "next_action": "keep_unmatched_or_filtered",
+        "status": "blocked_exact_private_source_code_not_found"
+      },
+      "exact_source_evidence": {
+        "matching_chain_source_rows": [],
+        "matching_chain_current_prices": [],
+        "matching_other_chain_source_rows": []
+      },
+      "parsed_name": "קוקטייל זיתים/מרוקאי/חרוזית 27",
+      "receipt_code": "3290801",
+      "receipt_code_shape": "other_numeric_shape",
+      "receipt_id": "ignored_local_receipt_011",
+      "receipt_line_total": 1,
+      "receipt_quantity": null,
+      "receipt_unit_price": null,
+      "row_id": "parsed_row_03",
+      "source_context": {
+        "chain_context_available": true,
+        "receipt_chain_code": "7290027600007",
+        "receipt_chain_key": "shufersal",
+        "receipt_chain_context_source": "receipt_source_manifest_chain_only_not_store_evidence",
+        "receipt_store_ref": null,
+        "store_context_available": false
+      }
+    },
+    {
+      "decision": {
+        "blockers": [
+          "exact_private_source_code_not_found_in_imported_catalog_for_receipt_chain"
+        ],
+        "next_action": "keep_unmatched_or_filtered",
+        "status": "blocked_exact_private_source_code_not_found"
+      },
+      "exact_source_evidence": {
+        "matching_chain_source_rows": [],
+        "matching_chain_current_prices": [],
+        "matching_other_chain_source_rows": []
+      },
+      "parsed_name": "נוזל כלים אקולר",
+      "receipt_code": "3281765",
+      "receipt_code_shape": "other_numeric_shape",
+      "receipt_id": "ignored_local_receipt_011",
+      "receipt_line_total": 2,
+      "receipt_quantity": null,
+      "receipt_unit_price": null,
+      "row_id": "parsed_row_04",
+      "source_context": {
+        "chain_context_available": true,
+        "receipt_chain_code": "7290027600007",
+        "receipt_chain_key": "shufersal",
+        "receipt_chain_context_source": "receipt_source_manifest_chain_only_not_store_evidence",
+        "receipt_store_ref": null,
+        "store_context_available": false
+      }
+    }
+  ],
+  "status": "blocked_no_exact_chain_private_source_candidates"
+}
