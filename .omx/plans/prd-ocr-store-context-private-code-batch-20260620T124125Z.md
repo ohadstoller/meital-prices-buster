@@ -92,6 +92,22 @@ Runtime exact source-code matching now enforces that follow-up decision:
 This implementation did not write DB rows, activate aliases, enable broad
 fuzzy matching, or promote live proof.
 
+## Follow-up Unsupported-Code Name Candidate Prep - 2026-06-20
+
+The unsupported/private-code path now has a separate read-only evaluator-prep
+artifact:
+
+- unsupported/private receipt codes are still ignored as source truth;
+- valid global-code rows are excluded from name fallback;
+- OCR name/package text can surface review-only candidates for later evaluator
+  guardrails.
+
+The current sanitized-header run found `1` review-only name/package candidate:
+`גל כביסה פרסיל 2.5 ליטר` from receipt code `3834413`, pointing at catalog
+candidate barcode `7290016509786`. It remains blocked with `0` evaluator-ready
+rows. The next implementation lane is positive/near-miss/ambiguity guardrail
+coverage for this candidate class before any runtime candidate path can move.
+
 ## Follow-up Sanitized OCR Header Hints - 2026-06-20
 
 The API/corpus path now emits only fixed sanitized OCR header hints for

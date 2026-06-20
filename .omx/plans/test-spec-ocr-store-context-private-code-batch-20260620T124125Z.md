@@ -83,6 +83,23 @@ Verification command:
 pnpm --dir web exec vitest run src/lib/backend/__tests__/runtime-matcher.test.ts --pool=forks --maxWorkers=1
 ```
 
+## Follow-up Unsupported-Code Name Candidate Verification - 2026-06-20
+
+- The unsupported-code name-candidate report excludes valid global EAN/UPC rows
+  from name fallback.
+- Private/non-global and missing-code rows can surface only review-only
+  name/package candidates.
+- Upstream offline-fuzzy reports and candidate rows must keep runtime, fuzzy,
+  alias, DB-write, and live-proof capability flags false.
+- The report must keep `evaluator_ready_rows=0` until separate positive,
+  near-miss negative, and ambiguity guardrail cases exist.
+
+Verification command:
+
+```bash
+pnpm --dir web exec vitest run src/lib/product-identity/__tests__/unsupported-code-name-candidate-report-cli.test.ts --pool=forks --maxWorkers=1
+```
+
 ## Follow-up Sanitized OCR Header Verification - 2026-06-20
 
 - OCR parser tests prove supported headers produce fixed sanitized hints and
