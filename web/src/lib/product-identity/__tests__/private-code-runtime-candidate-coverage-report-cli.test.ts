@@ -108,9 +108,32 @@ describe(
           mayPromoteLiveProof: false,
           mayWriteDb: false,
         },
+        next_required_data: {
+          blocked_rows_by_required_input: {
+            candidate_quality_improvement: 0,
+            same_corpus_offline_fuzzy_row: 0,
+            selected_store_receipt_context: 1,
+            source_review_evaluator_packet: 0,
+          },
+          primary_unlock: "selected_store_receipt_context",
+          safe_next_actions: ["collect_selected_store_receipt_or_manifest_context"],
+          must_not_do: [
+            "do_not_manually_enter_private_receipt_codes_as_product_truth",
+            "do_not_activate_aliases_from_this_report",
+            "do_not_enable_runtime_matching_from_this_report",
+            "do_not_enable_fuzzy_matching_from_this_report",
+            "do_not_write_db_rows_from_this_report",
+            "do_not_claim_arbitrary_hebrew_receipt_support",
+          ],
+        },
       });
       expect(report.rows[0]).toMatchObject({
         receipt_code: "3833648",
+        next_required_data: {
+          evidence_role: "receipt_source_context_only_not_product_truth",
+          required_input: "selected_store_receipt_context",
+          safe_next_action: "collect_selected_store_receipt_or_manifest_context",
+        },
         source_context: {
           chain_context_available: false,
           receipt_code_scope: "private_or_non_global_code",
@@ -126,7 +149,7 @@ describe(
       });
     });
 
-    it("surfaces review-only candidates without enabling runtime matching", () => {
+    it("keeps review-only private-code candidates blocked on selected-store context first", () => {
       const tempRoot = createTempRoot();
       const broaderSourcePath = writeJson(tempRoot, "broader-source.json", {
         artifact: "broader_source_evidence_inspection_report",
@@ -183,12 +206,27 @@ describe(
           rows_with_review_candidates: 1,
           rows_with_strong_review_candidates: 0,
         },
+        next_required_data: {
+          blocked_rows_by_required_input: {
+            candidate_quality_improvement: 0,
+            same_corpus_offline_fuzzy_row: 0,
+            selected_store_receipt_context: 1,
+            source_review_evaluator_packet: 0,
+          },
+          primary_unlock: "selected_store_receipt_context",
+          safe_next_actions: ["collect_selected_store_receipt_or_manifest_context"],
+        },
       });
       expect(report.blockers).toContain("separate_evaluator_gate_required_for_review_candidates");
       expect(report.blockers).toContain("private_code_rows_require_chain_or_source_context");
       expect(report.rows[0].decision).toMatchObject({
         status: "review_only_private_code_candidate_present",
         next_action: "separate_evaluator_review_required",
+      });
+      expect(report.rows[0].next_required_data).toMatchObject({
+        evidence_role: "receipt_source_context_only_not_product_truth",
+        required_input: "selected_store_receipt_context",
+        safe_next_action: "collect_selected_store_receipt_or_manifest_context",
       });
       expect(report.rows[0].top_candidates[0]).toMatchObject({
         may_match_runtime: false,
@@ -257,6 +295,12 @@ describe(
           rows_missing_chain_context: 0,
           rows_with_chain_context: 1,
         },
+        next_required_data: {
+          blocked_rows_by_required_input: {
+            selected_store_receipt_context: 1,
+          },
+          primary_unlock: "selected_store_receipt_context",
+        },
         capability_flags: {
           mayEnableFuzzyMatching: false,
           mayEnableRuntimeCandidateMatching: false,
@@ -280,6 +324,140 @@ describe(
       expect(report.rows[0].decision.blockers).not.toContain(
         "private_code_without_chain_context",
       );
+      expect(report.rows[0].next_required_data).toMatchObject({
+        evidence_role: "receipt_source_context_only_not_product_truth",
+        required_input: "selected_store_receipt_context",
+        safe_next_action: "collect_selected_store_receipt_or_manifest_context",
+      });
+    });
+
+    it("asks for the same-corpus offline fuzzy row when coverage is stale", () => {
+      const tempRoot = createTempRoot();
+      const broaderSourcePath = writeJson(tempRoot, "broader-source.json", {
+        artifact: "broader_source_evidence_inspection_report",
+        capability_flags: failClosedBroaderFlags(),
+        candidates: [
+          {
+            decision: { status: "blocked_private_or_non_global_code" },
+            receipt_rows: [
+              {
+                receipt_id: "ignored_local_receipt_009",
+                row_id: "parsed_row_01",
+                code: "3839999",
+                code_shape: "other_numeric_shape",
+                name: "מוצר בלי שורת סקור",
+              },
+            ],
+          },
+        ],
+      });
+      const offlineFuzzyPath = writeJson(tempRoot, "offline-fuzzy.json", {
+        artifact: "offline_fuzzy_imported_catalog_report",
+        capability_flags: failClosedOfflineFlags(),
+        row_candidates: [],
+      });
+
+      const result = runCli([
+        "--broader-source-evidence",
+        broaderSourcePath,
+        "--offline-fuzzy-report",
+        offlineFuzzyPath,
+      ]);
+      const report = JSON.parse(result.stdout);
+
+      expect(result.status).toBe(0);
+      expect(report.next_required_data).toMatchObject({
+        blocked_rows_by_required_input: {
+          same_corpus_offline_fuzzy_row: 1,
+        },
+        primary_unlock: "same_corpus_offline_fuzzy_row",
+        safe_next_actions: ["rerun_offline_fuzzy_for_same_corpus"],
+      });
+      expect(report.rows[0]).toMatchObject({
+        decision: {
+          next_action: "regenerate_offline_fuzzy_report_for_same_corpus",
+          status: "blocked_no_offline_fuzzy_row",
+        },
+        next_required_data: {
+          evidence_role: "offline_scoring_refresh_only",
+          required_input: "same_corpus_offline_fuzzy_row",
+          safe_next_action: "rerun_offline_fuzzy_for_same_corpus",
+        },
+      });
+    });
+
+    it("surfaces review-only candidates for evaluator packets after selected-store context exists", () => {
+      const tempRoot = createTempRoot();
+      const broaderSourcePath = writeJson(tempRoot, "broader-source.json", {
+        artifact: "broader_source_evidence_inspection_report",
+        capability_flags: failClosedBroaderFlags(),
+        candidates: [
+          {
+            decision: { status: "blocked_private_or_non_global_code" },
+            receipt_rows: [
+              {
+                receipt_id: "ignored_local_receipt_010",
+                row_id: "parsed_row_01",
+                code: "3834413",
+                code_shape: "other_numeric_shape",
+                name: "גל כביסה פרסיל 2.5 ליטר",
+                receipt_chain_key: "shufersal",
+                receipt_store_ref: "179",
+              },
+            ],
+          },
+        ],
+      });
+      const offlineFuzzyPath = writeJson(tempRoot, "offline-fuzzy.json", {
+        artifact: "offline_fuzzy_imported_catalog_report",
+        capability_flags: failClosedOfflineFlags(),
+        row_candidates: [
+          {
+            row_key: "ignored_local_receipt_010:parsed_row_01:3834413",
+            receipt_id: "ignored_local_receipt_010",
+            row_id: "parsed_row_01",
+            code: "3834413",
+            code_shape: "other_numeric_shape",
+            parsed_name: "גל כביסה פרסיל 2.5 ליטר",
+            normalized_name: "גל כביסה פרסיל 25 ליטר",
+            chain_key: "shufersal",
+            store_ref: "179",
+            top_candidates: [
+              reviewCandidate({
+                canonicalKey: "cp_catalog_7290000000000",
+                canonicalName: "גל כביסה פרסיל 2.5 ליטר",
+              }),
+            ],
+          },
+        ],
+      });
+
+      const result = runCli([
+        "--broader-source-evidence",
+        broaderSourcePath,
+        "--offline-fuzzy-report",
+        offlineFuzzyPath,
+      ]);
+      const report = JSON.parse(result.stdout);
+
+      expect(result.status).toBe(0);
+      expect(report.next_required_data).toMatchObject({
+        blocked_rows_by_required_input: {
+          selected_store_receipt_context: 0,
+          source_review_evaluator_packet: 1,
+        },
+        primary_unlock: "source_review_evaluator_packet",
+        safe_next_actions: ["prepare_separate_read_only_evaluator_packet"],
+      });
+      expect(report.rows[0].source_context).toMatchObject({
+        chain_context_available: true,
+        store_context_available: true,
+      });
+      expect(report.rows[0].next_required_data).toMatchObject({
+        evidence_role: "evaluator_packet_only",
+        required_input: "source_review_evaluator_packet",
+        safe_next_action: "prepare_separate_read_only_evaluator_packet",
+      });
     });
 
     it("fails closed if an input report advertises writable or runtime capabilities", () => {
@@ -308,6 +486,34 @@ describe(
       expect(result.status).not.toBe(0);
       expect(result.stdout).toBe("");
       expect(result.stderr).toContain("dbWritesAllowed must be false");
+    });
+
+    it("fails closed if broader evidence used manual product entry", () => {
+      const tempRoot = createTempRoot();
+      const broaderSourcePath = writeJson(tempRoot, "broader-source.json", {
+        artifact: "broader_source_evidence_inspection_report",
+        capability_flags: {
+          ...failClosedBroaderFlags(),
+          manualProductEntryUsed: true,
+        },
+        candidates: [],
+      });
+      const offlineFuzzyPath = writeJson(tempRoot, "offline-fuzzy.json", {
+        artifact: "offline_fuzzy_imported_catalog_report",
+        capability_flags: failClosedOfflineFlags(),
+        row_candidates: [],
+      });
+
+      const result = runCli([
+        "--broader-source-evidence",
+        broaderSourcePath,
+        "--offline-fuzzy-report",
+        offlineFuzzyPath,
+      ]);
+
+      expect(result.status).not.toBe(0);
+      expect(result.stdout).toBe("");
+      expect(result.stderr).toContain("manualProductEntryUsed must be false");
     });
 
     it("fails closed if an offline candidate advertises runtime matching capability", () => {

@@ -146,3 +146,20 @@ selected-store contexts. Private/no-code rows therefore still have no
 store-level evidence, and the refreshed reports keep controlled import,
 runtime candidate enablement, alias activation, broad fuzzy matching, and
 live-proof promotion blocked.
+
+## Follow-up Next Required Data Reporting - 2026-06-20
+
+The private-code coverage report now emits explicit `next_required_data` at the
+row and report levels. The current evidence has `22` private/non-global receipt
+rows, `22` same-corpus offline fuzzy rows, `22` rows with chain context, and
+`0` rows with selected-store context.
+
+The primary unlock is therefore `selected_store_receipt_context`, with the safe
+next action `collect_selected_store_receipt_or_manifest_context`. This artifact
+does not permit DB writes, alias activation, runtime matching, fuzzy matching,
+manual private-code truth entry, or broad Hebrew receipt support.
+
+Selected-store context outranks evaluator-packet prep for private codes. If an
+upstream private-code candidate looks reviewable but lacks selected-store
+context, the next required input remains selected-store receipt context, not
+alias/evaluator promotion work.

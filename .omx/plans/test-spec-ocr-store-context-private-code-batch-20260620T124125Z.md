@@ -159,3 +159,25 @@ node web/scripts/smoke/local-e2e-ocr-browser-smoke.mjs --port 3016 --receipt /Us
   context (`10` OCR-header contexts, `0` selected-store contexts), so import,
   evaluator, browser release-gate, alias activation, runtime fuzzy, and
   live-proof gates remain blocked.
+
+## Follow-up Next Required Data Verification - 2026-06-20
+
+- The private-code runtime candidate coverage report emits row-level
+  `next_required_data`.
+- The report aggregates blocked rows by required input and chooses the primary
+  unlock deterministically.
+- The current corpus reports `selected_store_receipt_context` as the primary
+  unlock because all private/non-global rows have chain context and none have
+  selected-store context.
+- Selected-store context outranks evaluator-packet prep for private-code rows,
+  and manual product-entry inputs fail closed.
+- The report-level `must_not_do` list keeps manual private-code truth entry,
+  alias activation, runtime matching, fuzzy matching, DB writes, and arbitrary
+  Hebrew receipt support blocked.
+
+Verification command:
+
+```bash
+pnpm --dir web exec vitest run src/lib/product-identity/__tests__/private-code-runtime-candidate-coverage-report-cli.test.ts --pool=forks --maxWorkers=1
+jq empty docs/data/private-code-next-required-data-2026-06-20.json
+```
