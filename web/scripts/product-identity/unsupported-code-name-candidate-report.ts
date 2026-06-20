@@ -127,7 +127,7 @@ interface UnsupportedCodeNameCandidateRow {
 const REPO_ROOT = path.resolve(process.cwd(), "..");
 const DEFAULT_OFFLINE_FUZZY_REPORT_PATH = path.join(
   REPO_ROOT,
-  "docs/data/offline-fuzzy-imported-catalog-sanitized-header-hints-2026-06-20.json",
+  "docs/data/offline-fuzzy-imported-catalog-current-corpus-2026-06-21.json",
 );
 
 function parseArgs(argv: string[]): CliOptions {
@@ -508,7 +508,7 @@ function requireNextArg(argv: string[], index: number, flag: string): string {
 function printHelp(): void {
   process.stdout.write(`Usage:
   pnpm --dir web identity:unsupported-code-name-candidates -- \\
-    --offline-fuzzy-report docs/data/offline-fuzzy-imported-catalog-sanitized-header-hints-2026-06-20.json \\
+    --offline-fuzzy-report docs/data/offline-fuzzy-imported-catalog-current-corpus-2026-06-21.json \\
     --format=json
 
 Builds a read-only report for receipt rows with missing, private, or otherwise

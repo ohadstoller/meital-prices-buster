@@ -330,6 +330,33 @@ describe(
               },
             ],
           },
+          {
+            canonical_product_id: "202",
+            canonical_key: "cp_wrong_chain_schnitzel",
+            canonical_name: "שניצל דק דק פרימיום",
+            normalized_name: "שניצל דק דק פרימיום",
+            brand: null,
+            manufacturer_name: null,
+            category: "meat",
+            quantity_value: null,
+            quantity_unit: null,
+            pack_count: null,
+            barcode_aliases: ["7290002681137"],
+            source_rows: [
+              {
+                source_product_id: "302",
+                canonical_key: "cp_wrong_chain_schnitzel",
+                source_item_code: "7290002681137",
+                source_item_name: "שניצל דק דק פרימיום",
+                normalized_name: "שניצל דק דק פרימיום",
+                barcode_kind: "global_ean13",
+                chain_key: "rami_levy",
+                chain_code: "7290058140886",
+                store_ref: "rami_levy:055",
+              },
+            ],
+            current_prices: [],
+          },
         ],
       });
 
@@ -348,6 +375,9 @@ describe(
       expect(result.status).toBe(0);
       expect(result.stderr).toBe("");
       expect(report.input_counts).toMatchObject({
+        candidate_pairs_considered: 2,
+        candidate_pairs_prefiltered: 1,
+        candidate_pairs_scored: 1,
         receipt_source_contexts_loaded: 1,
         receipt_source_contexts_applied: 1,
       });

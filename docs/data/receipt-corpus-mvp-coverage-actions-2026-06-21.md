@@ -28,24 +28,32 @@ evidence packet.
 
 The offline fuzzy/name candidate report is now aligned with the latest
 match-rate corpus: both use `42` parsed rows. The scorer considered `259,725`
-candidate pairs, prefiltered `248,547` pairs before expensive scoring, and
-scored `11,178` pairs.
+candidate pairs, prefiltered `249,630` pairs before expensive scoring, and
+scored `10,095` pairs after requiring same-chain catalog context for both
+private-code and missing-code rows with OCR/header chain context.
+
+The single unsupported/private name-package candidate now has a read-only
+guardrail evaluator artifact with `6` cases, `0` false positives, and `0`
+wrong-canonical matches. Runtime candidate matching still remains disabled until
+a local OCR/API/browser smoke proves the candidate works in the real flow.
 
 Current potential unlocks:
 
 - Strict exact-code import candidates: `0`
 - Unsupported/private name-package candidate rows: `1`
-- Weak name-candidate pairs: `7`
+- Weak name-candidate pairs: `4`
 - Strong name-candidate rows: `0`
 - Source-backed but not cheaper rows: `5`
 
 ## Next Safe Work
 
-1. Improve guarded name/package scorer quality for private-code and no-code rows
-   without enabling runtime fuzzy matching.
-2. Expand official source coverage for exact-code misses only if new source
+1. Run a local OCR/API/browser smoke with runtime candidate flags for the single
+   evaluator-passed Persil candidate, without enabling broad fuzzy matching.
+2. Improve guarded name/package scorer quality for remaining private-code and
+   no-code rows without enabling runtime fuzzy matching.
+3. Expand official source coverage for exact-code misses only if new source
    evidence appears.
-3. Rerun the match-rate gate and local browser smoke only after a safe scorer or
+4. Rerun the match-rate gate and local browser smoke only after a safe scorer or
    source-coverage gate moves.
 
 ## Boundaries

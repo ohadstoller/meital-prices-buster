@@ -263,9 +263,13 @@ Current result: the corpus still needs `17` additional located rows to reach the
 diagnostic `60%` majority target. Strict exact-code source coverage currently
 has `0` import candidates. Current-corpus name-candidate scoring now refreshes
 against all `42` parsed rows using conservative prefilters: `259,725` pairs
-considered, `248,547` prefiltered, and `11,178` scored. The next safe product
-work is guarded name/package scorer quality for the `1` review-only candidate
-and `7` weak candidate pairs.
+considered, `249,630` prefiltered, and `10,095` scored. Same-chain catalog
+context is required for both private-code and missing-code rows with OCR/header
+chain context. The unsupported-code/name evaluator now passes `6` guardrail
+cases for the single Persil review-only candidate with `0` false positives and
+`0` wrong-canonical matches. The next safe product work is local OCR/API/browser
+smoke with runtime candidate flags for that single candidate; broad fuzzy
+matching remains disabled.
 
 This aggregation remains diagnostic only. It does not write DB rows, activate
 aliases, enable runtime candidate matching, enable broad fuzzy matching, promote

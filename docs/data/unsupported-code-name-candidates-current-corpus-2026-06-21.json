@@ -28,7 +28,7 @@
     "private_or_non_global_code_rows": 21,
     "unsupported_or_missing_code_rows": 25
   },
-  "generated_at": "2026-06-20T22:31:56.258Z",
+  "generated_at": "2026-06-20T22:45:41.987Z",
   "input_refs": {
     "offline_fuzzy_report_ref": "docs/data/offline-fuzzy-imported-catalog-current-corpus-2026-06-21.json"
   },

@@ -776,11 +776,9 @@ function shouldScoreCandidatePair(
     return false;
   }
 
-  if (row.code && isPrivateOrInternalReceiptCode(row)) {
-    const receiptChain = row.chain_code ?? row.chain_key;
-    if (receiptChain && !catalogEntry.chainKeys.has(receiptChain)) {
-      return false;
-    }
+  const receiptChain = row.chain_code ?? row.chain_key;
+  if (receiptChain && !catalogEntry.chainKeys.has(receiptChain)) {
+    return false;
   }
 
   return true;
@@ -808,11 +806,6 @@ function isMeaningfulNameToken(token: string): boolean {
   if (/^\d+$/u.test(token)) return true;
   if (token.length < 2) return false;
   return !NOISE_NAME_TOKENS.has(token);
-}
-
-function isPrivateOrInternalReceiptCode(row: ParsedReceiptRow): boolean {
-  if (!row.code || requiresExactCodePath(row)) return false;
-  return true;
 }
 
 function selectCatalogSourceRowForReceipt(

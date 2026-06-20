@@ -299,7 +299,11 @@ jq empty docs/data/receipt-corpus-match-rate-gate-2026-06-20.json
 - Current generated evidence remains blocked below the diagnostic `60%` target:
   `42` accepted parsed product rows, `9` located/matched rows, `17` additional
   rows needed, `0` strict exact-code import candidates, and offline fuzzy/name
-  evidence aligned with the `42`-row corpus.
+  evidence aligned with the `42`-row corpus. Same-chain private/missing-code
+  filtering leaves `1` review-only candidate, `4` weak pairs, and `0`
+  strong-review rows. The unsupported-code/name evaluator passes `6` guardrail
+  cases with `0` false positives and `0` wrong-canonical matches, while keeping
+  runtime matching disabled until local OCR/API/browser smoke.
 
 Verification command:
 
@@ -308,8 +312,10 @@ pnpm --dir web exec vitest run src/lib/product-identity/__tests__/receipt-corpus
 pnpm --dir web exec vitest run src/lib/product-identity/__tests__/offline-fuzzy-imported-catalog-report-cli.test.ts --pool=forks --maxWorkers=1
 pnpm --silent --dir web identity:offline-fuzzy-imported-catalog -- --catalog-fixture ../tmp/offline-fuzzy-imported-catalog-fixture-2026-06-20.json --coverage ../docs/data/receipt-overlap-coverage-sanitized-header-hints-2026-06-20.json --receipt-source-context ../docs/data/receipt-source-context-overlay-sanitized-header-hints-2026-06-20.json --format=json > docs/data/offline-fuzzy-imported-catalog-current-corpus-2026-06-21.json
 pnpm --silent --dir web identity:unsupported-code-name-candidates -- --offline-fuzzy-report ../docs/data/offline-fuzzy-imported-catalog-current-corpus-2026-06-21.json --format=json > docs/data/unsupported-code-name-candidates-current-corpus-2026-06-21.json
+pnpm --silent --dir web identity:unsupported-code-name-candidate-evaluator -- --offline-fuzzy-report ../docs/data/offline-fuzzy-imported-catalog-current-corpus-2026-06-21.json --format=json > docs/data/unsupported-code-name-candidate-evaluator-current-corpus-2026-06-21.json
 pnpm --silent --dir web identity:receipt-corpus-mvp-coverage-actions -- --format=json > docs/data/receipt-corpus-mvp-coverage-actions-2026-06-21.json
 jq empty docs/data/offline-fuzzy-imported-catalog-current-corpus-2026-06-21.json
 jq empty docs/data/unsupported-code-name-candidates-current-corpus-2026-06-21.json
+jq empty docs/data/unsupported-code-name-candidate-evaluator-current-corpus-2026-06-21.json
 jq empty docs/data/receipt-corpus-mvp-coverage-actions-2026-06-21.json
 ```
