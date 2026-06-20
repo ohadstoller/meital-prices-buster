@@ -733,7 +733,7 @@ function receiptRowIdentity(row: ParsedReceiptRow): OfflineMatchProductIdentity 
 }
 
 function hasReceiptSourceContext(row: ParsedReceiptRow): boolean {
-  return Boolean((row.chain_code ?? row.chain_key) && row.store_ref);
+  return Boolean(row.chain_code ?? row.chain_key ?? row.source_context_status);
 }
 
 function catalogProductIdentity(

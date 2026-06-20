@@ -258,6 +258,109 @@ describe(
       });
     });
 
+    it("counts chain-only receipt source context as applied while preserving storeless evidence", () => {
+      const tempRoot = createTempRoot();
+      const coveragePath = writeJson(tempRoot, "coverage.json", {
+        parsed_rows_included: true,
+        scans: [
+          {
+            receipt_id: "ignored_local_receipt_001",
+            parsedRows: [
+              {
+                row_id: "parsed_row_01",
+                code: null,
+                code_shape: null,
+                name: "שניצל דק טרי פרימיום קג",
+                line_total: 3,
+              },
+            ],
+          },
+        ],
+      });
+      const contextPath = writeJson(tempRoot, "receipt-source-context.json", {
+        artifact: "receipt_source_context_overlay",
+        capability_flags: {
+          mayWriteDb: false,
+          mayEnableRuntimeMatching: false,
+          mayEnableFuzzyMatching: false,
+          mayPromoteLiveProof: false,
+        },
+        contexts: [
+          {
+            receipt_id: "ignored_local_receipt_001",
+            chain_key: "shufersal",
+            chain_code: "7290027600007",
+            store_ref: null,
+            source_context_status: "receipt_source_manifest_chain_only_not_store_evidence",
+          },
+        ],
+      });
+      const catalogPath = writeJson(tempRoot, "catalog.json", {
+        canonical_products: [
+          {
+            canonical_product_id: "201",
+            canonical_key: "cp_catalog_schnitzel",
+            canonical_name: "שניצל דק דק פרימיום",
+            normalized_name: "שניצל דק דק פרימיום",
+            brand: null,
+            manufacturer_name: null,
+            category: "meat",
+            quantity_value: null,
+            quantity_unit: null,
+            pack_count: null,
+            barcode_aliases: ["7290002681137"],
+            source_rows: [
+              {
+                source_product_id: "301",
+                canonical_key: "cp_catalog_schnitzel",
+                source_item_code: "7290002681137",
+                source_item_name: "שניצל דק דק פרימיום",
+                normalized_name: "שניצל דק דק פרימיום",
+                barcode_kind: "global_ean13",
+                chain_key: "shufersal",
+                chain_code: "7290027600007",
+                store_ref: "shufersal:179",
+              },
+            ],
+            current_prices: [
+              {
+                source_product_id: "301",
+                source_item_code: "7290002681137",
+                chain_code: "7290027600007",
+                external_store_id: "179",
+                price: 59.9,
+                snapshot_date: "2026-06-20",
+              },
+            ],
+          },
+        ],
+      });
+
+      const result = runCli([
+        "--coverage",
+        coveragePath,
+        "--catalog-fixture",
+        catalogPath,
+        "--receipt-source-context",
+        contextPath,
+        "--max-candidates-per-row",
+        "1",
+      ]);
+      const report = JSON.parse(result.stdout);
+
+      expect(result.status).toBe(0);
+      expect(result.stderr).toBe("");
+      expect(report.input_counts).toMatchObject({
+        receipt_source_contexts_loaded: 1,
+        receipt_source_contexts_applied: 1,
+      });
+      expect(report.row_candidates[0]).toMatchObject({
+        chain_key: "shufersal",
+        source_context_status: "receipt_source_manifest_chain_only_not_store_evidence",
+        store_ref: null,
+      });
+    });
+
     it("fails closed in imported DB mode without a database URL", () => {
       const tempRoot = createTempRoot();
       const coveragePath = writeJson(tempRoot, "coverage.json", {
