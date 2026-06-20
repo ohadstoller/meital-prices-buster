@@ -1,0 +1,90 @@
+{
+  "artifact": "private_code_chain_only_evaluator_report",
+  "artifact_version": "1.0",
+  "blockers": [
+    "private_code_chain_only_evaluator_is_read_only",
+    "runtime_candidate_matching_not_enabled_by_this_report",
+    "fuzzy_matching_not_enabled_by_this_report",
+    "alias_activation_not_allowed_by_this_report",
+    "db_writes_not_allowed_by_this_report",
+    "live_proof_not_promoted_by_this_report",
+    "positive_negative_guardrail_cases_required",
+    "private_code_rows_require_selected_store_context",
+    "no_store_context_private_code_review_candidates_are_evaluator_ready"
+  ],
+  "capability_flags": {
+    "mayActivateAliases": false,
+    "mayClaimArbitraryHebrewReceiptSupport": false,
+    "mayEnableFuzzyMatching": false,
+    "mayEnableRuntimeCandidateMatching": false,
+    "mayPromoteLiveProof": false,
+    "mayWriteDb": false
+  },
+  "counts": {
+    "candidate_pairs_listed": 110,
+    "evaluator_ready_rows": 0,
+    "negative_guardrail_cases": 0,
+    "positive_guardrail_cases": 0,
+    "private_or_non_global_receipt_rows": 22,
+    "review_candidate_pairs": 1,
+    "review_only_candidate_rows": 1,
+    "rows_missing_store_context": 22,
+    "rows_with_chain_context": 22,
+    "rows_with_store_context": 0,
+    "rows_with_strong_review_candidates": 0
+  },
+  "generated_at": "2026-06-20T14:37:36.155Z",
+  "guardrail_requirements": [
+    "selected_store_context_required_for_private_codes",
+    "positive_case_required_for_each_candidate_class",
+    "near_miss_negative_case_required_for_each_candidate_class",
+    "ambiguous_or_tied_candidate_must_fail_closed",
+    "valid_global_barcode_misses_must_not_fallback_to_name_matching"
+  ],
+  "input_refs": {
+    "private_code_coverage_ref": "docs/data/private-code-runtime-candidate-coverage-chain-only-private-context-2026-06-20.json"
+  },
+  "review_rows": [
+    {
+      "candidate_count": 5,
+      "evaluator_status": "blocked_missing_store_context",
+      "offline_row_key": "ignored_local_receipt_003:parsed_row_01:3834413",
+      "parsed_name": "גל כביסה פרסיל 2.5 ליטר",
+      "receipt_code": "3834413",
+      "receipt_code_shape": "other_numeric_shape",
+      "receipt_id": "ignored_local_receipt_003",
+      "row_id": "parsed_row_01",
+      "source_context": {
+        "chain_context_available": true,
+        "receipt_chain_code": "7290027600007",
+        "receipt_chain_context_source": "receipt_source_manifest_chain_only_not_store_evidence",
+        "receipt_chain_key": "shufersal",
+        "receipt_store_ref": null,
+        "runtime_candidate_allowed_by_report": false,
+        "source_context_required": true,
+        "store_context_available": false
+      },
+      "top_review_candidate": {
+        "barcode_aliases": [
+          "7290016509786"
+        ],
+        "blockers": [
+          "offline_scoring_only_not_runtime_match",
+          "not_auto_accept_allowed",
+          "alias_activation_not_allowed",
+          "gold_set_promotion_not_allowed",
+          "missing_brand_evidence",
+          "private_code_chain_only_review_only",
+          "missing_category_evidence"
+        ],
+        "canonical_key": "cp_catalog_search_single_shufersal_179_7290016509786",
+        "canonical_name": "גל כביסה פרסיל 2.5 ליטר",
+        "current_price_count": 1,
+        "score": 0.7295,
+        "score_band": "review_candidate",
+        "source_row_count": 1
+      }
+    }
+  ],
+  "status": "blocked_chain_only_private_code_candidates_require_store_context"
+}
