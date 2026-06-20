@@ -27,10 +27,12 @@ Public endpoints are reachable:
 - DB health remains configured/reachable/schema-ready
 - Seed counts from public health: `chains=2`, `stores=4`, `canonicalProducts=1599`, `sourceProducts=3195`, `inactiveProductAliases=1599`, `storePrices=3216`
 
-Public `/api/version` still reported live commit `ec30d41dbb2f0112131078cf61973e319bdd5fee` on branch `main`, deployment `a33f7fc2-4602-4c3a-8bf3-aa9bc09da170`, after local `main` was pushed to `6c9cc86`.
+Public `/api/version` initially still reported live commit `ec30d41dbb2f0112131078cf61973e319bdd5fee` after local `main` was pushed to `6c9cc86`.
+
+After the follow-up push, public `/api/version` reported live commit `6c9cc86ebb11ec7d43cce79195290c3952e484d2` on branch `main`, deployment `64b16380-65bd-4d50-a32a-1392205d79b7`. The later docs-only commit `d7bbeb2` has not been observed through public readback yet.
 
 ## Decision
 
-Railway auth/deploy readback remains blocked until OAuth is refreshed or a non-interactive `RAILWAY_TOKEN` is available in the shell environment.
+Railway authenticated readback remains blocked until OAuth is refreshed or a non-interactive `RAILWAY_TOKEN` is available in the shell environment.
 
-Local/backend work can continue. Do not claim the latest pushed commit is live on Railway until `/api/version` reports the new commit or authenticated deployment metadata confirms it.
+Local/backend work can continue. The fresh catalog evidence code commit `6c9cc86` is publicly live; do not claim the docs-only follow-up commit `d7bbeb2` is live until `/api/version` reports it or authenticated deployment metadata confirms it.
