@@ -28,7 +28,7 @@
 - Final public version endpoint check:
   - A later check returned `200` for `/api/version`.
   - The live response reported `git.commitSha=48b2c0aeacb8408e0c4b69a34c817e90e56a312a`, `git.branch=main`, and Railway production metadata.
-  - At that moment, the newest pushed docs/status commit was `becad4b`, so the public app was reachable and version-readback capable but had not yet shown the latest docs-only commit.
+  - A subsequent check reported `git.commitSha=becad4b549ff18a126caab441058d607a5c47968`, proving the endpoint updates as Railway deploys later commits.
 - Local verification:
   - `pnpm --dir web exec vitest run src/app/api/version/__tests__/route.test.ts --pool=forks --maxWorkers=1`
   - `pnpm --dir web exec tsc --noEmit --pretty false`
@@ -36,4 +36,4 @@
 
 ## Status
 
-Authenticated Railway CLI/API readback remains blocked. Public `/api/version` now proves exact deployed commit SHA for the serving app; use it to confirm whether the latest pushed commit has deployed. The latest observed live commit was `48b2c0a`, while the repo had already advanced to `becad4b`.
+Authenticated Railway CLI/API readback remains blocked. Public `/api/version` now proves exact deployed commit SHA for the serving app; use it to confirm whether the latest pushed commit has deployed instead of relying on public health alone.
