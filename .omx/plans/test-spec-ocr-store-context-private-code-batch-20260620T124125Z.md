@@ -246,3 +246,22 @@ Verification command:
 pnpm --dir web exec vitest run src/lib/product-identity/__tests__/selected-store-receipt-context-manifest-patch-preview-report-cli.test.ts --pool=forks --maxWorkers=1
 jq empty docs/data/selected-store-receipt-context-manifest-patch-preview-2026-06-20.json
 ```
+
+## Follow-up Candidate-Input Template Verification - 2026-06-20
+
+- The template report emits redacted candidate shapes from missing intake rows.
+- It includes explicit selected-store field shape and sanitized-header
+  placeholder shape only.
+- It does not include receipt filenames, source URLs, raw OCR/header text,
+  product names, source codes, or product-truth notes.
+- Unsupported `entry_ref` values fail closed.
+- Capability flags keep manifest writes, DB writes, alias activation, runtime
+  matching, fuzzy matching, product-truth use, broad OCR support, and live proof
+  false.
+
+Verification command:
+
+```bash
+pnpm --dir web exec vitest run src/lib/product-identity/__tests__/selected-store-receipt-context-candidate-template-report-cli.test.ts --pool=forks --maxWorkers=1
+jq empty docs/data/selected-store-receipt-context-candidate-template-2026-06-20.json
+```

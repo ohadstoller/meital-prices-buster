@@ -217,3 +217,17 @@ sanitized manifest update operations that would be reviewed later:
 This stage does not write the receipt manifest, write DB rows, activate aliases,
 enable runtime/fuzzy matching, use receipt codes as product truth, or promote
 live proof.
+
+## Follow-up Candidate-Input Template - 2026-06-20
+
+The selected-store context path now includes a read-only candidate-input
+template report. It consumes the intake report's missing rows and emits
+copy-safe candidate shapes:
+
+- explicit selected-store context with `entry_ref`, `external_store_id`, and
+  `store_ref`;
+- sanitized-header context with `entry_ref` and a redacted placeholder.
+
+The template does not create actual candidate inputs, edit the receipt manifest,
+write DB rows, activate aliases, enable runtime/fuzzy matching, use receipt
+codes as product truth, or promote live proof.
