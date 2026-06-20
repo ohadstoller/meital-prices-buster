@@ -1,0 +1,76 @@
+{
+  "artifact": "local_e2e_proof_store_decision_refresh",
+  "artifact_version": "1.0",
+  "generated_at": "2026-06-20T16:55:00.000Z",
+  "status": "passed",
+  "base_url": "http://127.0.0.1:3014",
+  "receipt_ref": "receipts/receipt-sample-20260610-05-rami-levy-long-327.jpg",
+  "database_ref": "postgresql:///meital_runtime_candidate_e2e_20260619_2008",
+  "local_db_counts": {
+    "chains": 2,
+    "stores": 4,
+    "canonicalProducts": 10908,
+    "sourceProducts": 12511,
+    "storePrices": 12510
+  },
+  "scan": {
+    "status": 200,
+    "products": 3,
+    "unmatched_or_filtered_rows": 4,
+    "ocr_attempted": true,
+    "intake_mode": "google_vision_ocr_code_name_price_lines",
+    "detected_receipt_total": 327,
+    "sanitized_header_text": null,
+    "capability_flags": {
+      "dbSeedRead": true,
+      "sourceCodeExactMatchingEnabled": true,
+      "activeAliasMatchingEnabled": true,
+      "broadFuzzyMatchingEnabled": false,
+      "fuzzyMatchingEnabled": false,
+      "guardedRuntimeCandidateMatchingEnabled": true,
+      "matchingMode": "guarded_runtime_candidates",
+      "runtimeCandidateMatchingEnabled": true,
+      "ocrProviderConfigured": true,
+      "ocrProviderExecutionAllowed": true,
+      "storePricesAvailable": true,
+      "livePriceComparisonReady": true
+    }
+  },
+  "chat_step": {
+    "status": 200,
+    "products": 2,
+    "totalPages": 2
+  },
+  "share": {
+    "status": 200,
+    "contentType": "image/png",
+    "bytes": 26526
+  },
+  "browser": {
+    "mode": "receipt_upload_to_share",
+    "homeStatus": 200,
+    "uploadEntryVisible": true,
+    "scanStatus": 200,
+    "products": 3,
+    "unmatched_or_filtered_rows": 4,
+    "finalPath": "/share"
+  },
+  "capability_decision": {
+    "may_write_db": false,
+    "may_activate_aliases": false,
+    "may_enable_broad_fuzzy": false,
+    "may_claim_arbitrary_receipts": false,
+    "may_promote_live_proof": false,
+    "may_widen_private_code_proof_store_scope": false
+  },
+  "blockers": [
+    "private_code_proof_store_widening_still_blocked",
+    "chain_only_private_code_context_not_runtime_eligible",
+    "broad_ocr_live_proof_blocked_until_source_alias_expansion",
+    "live_price_comparison_first_subset_only_no_live_proof"
+  ],
+  "verification": {
+    "command": "pnpm --dir web smoke:local:e2e -- --port 3014 --expect-products 3 --expect-unmatched 4",
+    "result": "passed"
+  }
+}
