@@ -22,6 +22,9 @@ meital-raz-petel/
 # Logs
 *.log
 
+# Local scratch outputs may contain source-row identifiers or raw diagnostics.
+/tmp/
+
 # Loose PDF specs in the repo root (designs live in docs/)
 /*.pdf
 

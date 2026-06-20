@@ -1,0 +1,39 @@
+{
+  "artifact": "selected_store_receipt_context_manifest_patch_preview_report",
+  "artifact_version": "1.0",
+  "blockers": [
+    "manifest_patch_preview_is_read_only",
+    "receipt_context_is_not_product_identity_evidence",
+    "manifest_writes_not_allowed_by_this_report",
+    "db_writes_not_allowed_by_this_report",
+    "runtime_matching_not_enabled_by_this_report",
+    "fuzzy_matching_not_enabled_by_this_report",
+    "alias_activation_not_allowed_by_this_report",
+    "live_proof_not_promoted_by_this_report",
+    "valid_selected_store_context_intake_required",
+    "intake_report_must_have_no_invalid_or_missing_candidates"
+  ],
+  "capability_flags": {
+    "mayActivateAliases": false,
+    "mayClaimArbitraryHebrewReceiptSupport": false,
+    "mayEnableFuzzyMatching": false,
+    "mayEnableRuntimeCandidateMatching": false,
+    "mayPromoteLiveProof": false,
+    "mayUseAsProductTruth": false,
+    "mayWriteDb": false,
+    "mayWriteManifest": false
+  },
+  "counts": {
+    "explicit_manifest_store_patch_rows": 0,
+    "header_patch_rows_requiring_redacted_value": 0,
+    "invalid_or_partial_intake_inputs": 14,
+    "patch_preview_rows": 0,
+    "valid_intake_rows": 0
+  },
+  "generated_at": "2026-06-20T21:27:14.987Z",
+  "input_refs": {
+    "intake_report_ref": "docs/data/selected-store-receipt-context-intake-2026-06-20.json"
+  },
+  "patch_preview_rows": [],
+  "status": "blocked_no_valid_intake_candidates"
+}

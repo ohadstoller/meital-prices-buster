@@ -199,3 +199,21 @@ output.
 It does not write the receipt manifest, write DB rows, activate aliases, enable
 runtime/fuzzy matching, use private receipt codes as product truth, or promote
 live proof.
+
+## Follow-up Manifest Patch Preview - 2026-06-20
+
+The selected-store context path now includes a read-only manifest patch preview
+stage. It consumes a selected-store context intake report and emits only the
+sanitized manifest update operations that would be reviewed later:
+
+- explicit store context previews `external_store_id` and `store_ref` updates;
+- sanitized header context previews a placeholder requiring the reviewed
+  redacted value from the candidate-input file;
+- invalid or partial intake reports remain blocked;
+- the preview boundary revalidates valid-row counts, explicit-store field
+  completeness, selected-store target agreement, and sanitized-header placeholder
+  shape.
+
+This stage does not write the receipt manifest, write DB rows, activate aliases,
+enable runtime/fuzzy matching, use receipt codes as product truth, or promote
+live proof.

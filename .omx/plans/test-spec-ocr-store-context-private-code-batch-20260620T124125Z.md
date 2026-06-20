@@ -224,3 +224,25 @@ Verification command:
 pnpm --dir web exec vitest run src/lib/product-identity/__tests__/selected-store-receipt-context-intake-report-cli.test.ts --pool=forks --maxWorkers=1
 jq empty docs/data/selected-store-receipt-context-intake-2026-06-20.json
 ```
+
+## Follow-up Manifest Patch Preview Verification - 2026-06-20
+
+- With no valid intake candidates, the patch preview report remains blocked.
+- Explicit selected-store intake rows preview `external_store_id` and `store_ref`
+  operations without writing them.
+- Sanitized-header intake rows preview only a redacted-value placeholder.
+- Intake reports with invalid or missing candidates remain blocked.
+- Malformed valid intake rows fail closed, including valid-row count mismatches,
+  partial explicit-store fields, explicit-store target disagreement, and
+  method-inconsistent sanitized-header rows.
+- Malformed intake reports fail closed.
+- Capability flags keep manifest writes, DB writes, alias activation, runtime
+  matching, fuzzy matching, product-truth use, broad OCR support, and live proof
+  false.
+
+Verification command:
+
+```bash
+pnpm --dir web exec vitest run src/lib/product-identity/__tests__/selected-store-receipt-context-manifest-patch-preview-report-cli.test.ts --pool=forks --maxWorkers=1
+jq empty docs/data/selected-store-receipt-context-manifest-patch-preview-2026-06-20.json
+```
