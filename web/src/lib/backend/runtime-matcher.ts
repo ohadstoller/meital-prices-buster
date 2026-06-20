@@ -171,6 +171,10 @@ export function buildRuntimeScanResponse(
   const products: MatchedProduct[] = [];
   const unmatchedLines: RuntimeUnmatchedLine[] = [];
   const matchDiagnostics: MatchDiagnostic[] = [];
+  const receiptChainKey = classifySupportedChain(
+    input.receiptStore.chain,
+    input.receiptStore.name,
+  );
   const storePricesAvailable = [...input.catalogRows, ...activeAliasRows].some(
     (row) => row.price !== null,
   );
@@ -192,6 +196,7 @@ export function buildRuntimeScanResponse(
     currentStorePricesAvailable;
 
   for (const line of input.receiptLines) {
+    const sourceCodeClassification = classifySourceCode(line.itemCode);
     const sourceCode = normalizeSourceCode(line.itemCode);
     if (hasBlockingInvalidBarcodeCode(line.itemCode)) {
       pushUnmatchedLine(unmatchedLines, line, "invalid_source_code");
@@ -202,15 +207,46 @@ export function buildRuntimeScanResponse(
     if (sourceCode) {
       const group = exactSourceIndex.get(sourceCode);
 
-      if (group === "ambiguous") {
+      if (sourceCodeClassification.barcodeKind === "chain_private") {
+        const compatibleGroup = choosePrivateSourceCodeGroup(
+          group,
+          receiptChainKey,
+        );
+
+        if (compatibleGroup === "ambiguous") {
+          pushUnmatchedLine(unmatchedLines, line, "ambiguous_source_code");
+          pushMatchDiagnostic(
+            matchDiagnostics,
+            line,
+            "ambiguous_conflict",
+            "ambiguous_source_code",
+            {
+              matchKind: "source_code",
+            },
+          );
+          continue;
+        }
+
+        if (compatibleGroup) {
+          matchGroupOrPushUnmatched(
+            line,
+            compatibleGroup,
+            products,
+            unmatchedLines,
+            matchDiagnostics,
+            priceComparisonRequested,
+            canUseLivePriceComparison,
+            input.snapshotDate,
+          );
+          continue;
+        }
+      } else if (group === "ambiguous") {
         pushUnmatchedLine(unmatchedLines, line, "ambiguous_source_code");
         pushMatchDiagnostic(matchDiagnostics, line, "ambiguous_conflict", "ambiguous_source_code", {
           matchKind: "source_code",
         });
         continue;
-      }
-
-      if (group) {
+      } else if (group) {
         matchGroupOrPushUnmatched(
           line,
           group,
@@ -229,6 +265,8 @@ export function buildRuntimeScanResponse(
       activeAliasIndex,
       normalizeReceiptLineName(line.rawName),
       sourceCode,
+      sourceCodeClassification.barcodeKind,
+      receiptChainKey,
     );
 
     if (aliasGroup === "ambiguous") {
@@ -619,17 +657,81 @@ function buildActiveAliasIndex(activeAliasRows: RuntimeActiveAliasRow[]) {
   return grouped;
 }
 
+type SupportedChainKey = "shufersal" | "rami_levy";
+
+function choosePrivateSourceCodeGroup(
+  group: CatalogGroup | "ambiguous" | undefined,
+  receiptChainKey: SupportedChainKey | null,
+): CatalogGroup | "ambiguous" | undefined {
+  if (!group || !receiptChainKey) return undefined;
+  if (group === "ambiguous") return "ambiguous";
+
+  const rows = group.rows.filter(
+    (row) => classifyCatalogRowChain(row) === receiptChainKey,
+  );
+  if (rows.length === 0) return undefined;
+
+  return {
+    ...group,
+    rows,
+  };
+}
+
+function classifyCatalogRowChain(row: RuntimeCatalogRow): SupportedChainKey | null {
+  return classifySupportedChain(
+    row.chainCode,
+    row.chainName,
+    row.chainHebrewName,
+  );
+}
+
+function classifySupportedChain(
+  ...values: Array<string | null | undefined>
+): SupportedChainKey | null {
+  const normalized = values
+    .filter((value): value is string => typeof value === "string")
+    .join(" ")
+    .toLowerCase();
+
+  if (
+    normalized.includes("7290027600007") ||
+    normalized.includes("shufersal") ||
+    normalized.includes("שופרסל")
+  ) {
+    return "shufersal";
+  }
+
+  if (
+    normalized.includes("7290058140886") ||
+    normalized.includes("rami_levy") ||
+    normalized.includes("rami levy") ||
+    normalized.includes("רמי לוי")
+  ) {
+    return "rami_levy";
+  }
+
+  return null;
+}
+
 function chooseActiveAliasGroup(
   activeAliasIndex: Map<string, CatalogGroup | "ambiguous">,
   normalizedAlias: string,
   sourceCode: string | null,
+  sourceCodeKind: string,
+  receiptChainKey: SupportedChainKey | null,
 ) {
+  if (sourceCode && sourceCodeKind === "chain_private" && !receiptChainKey) {
+    return undefined;
+  }
+
   const group = activeAliasIndex.get(normalizedAlias);
   if (!group || group === "ambiguous" || !sourceCode) return group;
 
-  const codeCompatibleRows = group.rows.filter(
-    (row) => normalizeSourceCode(row.sourceItemCode) === sourceCode,
-  );
+  const codeCompatibleRows = group.rows.filter((row) => {
+    if (normalizeSourceCode(row.sourceItemCode) !== sourceCode) return false;
+    if (sourceCodeKind !== "chain_private") return true;
+    return classifyCatalogRowChain(row) === receiptChainKey;
+  });
   if (codeCompatibleRows.length === 0) return undefined;
 
   return {

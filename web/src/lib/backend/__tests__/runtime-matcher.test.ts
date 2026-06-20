@@ -528,6 +528,85 @@ describe("buildRuntimeScanResponse", () => {
     ]);
   });
 
+  it("does not active-alias match private source codes without compatible receipt chain context", () => {
+    const report = buildRuntimeScanResponse({
+      receiptLines: [
+        {
+          id: "line_private_alias",
+          rawName: "חלב תנובה שלוש אחוז",
+          itemCode: "12345678",
+          lineTotal: 7.5,
+        },
+      ],
+      catalogRows: [],
+      activeAliasRows: [
+        {
+          ...activeAliasRow,
+          sourceItemCode: "12345678",
+          barcodeKind: "chain_private",
+          chainName: "shufersal",
+          chainHebrewName: "שופרסל",
+        },
+      ],
+      enableLivePriceComparison: true,
+      receiptStore: { name: "חצי חינם", chain: "חצי חינם", city: "Holon" },
+      snapshotDate: "2026-06-10",
+    });
+
+    expect(report.scanResponse.products).toEqual([]);
+    expect(report.unmatchedLines).toEqual([
+      expect.objectContaining({
+        lineId: "line_private_alias",
+        itemCode: "12345678",
+        reason: "no_seed_source_match",
+      }),
+    ]);
+    expect(report.scanResponse.matchDiagnostics).toEqual([
+      expect.objectContaining({
+        lineId: "line_private_alias",
+        status: "no_safe_match",
+        reason: "no_seed_source_match",
+      }),
+    ]);
+  });
+
+  it("active-alias matches private source codes with compatible receipt chain context", () => {
+    const report = buildRuntimeScanResponse({
+      receiptLines: [
+        {
+          id: "line_private_alias_supported_chain",
+          rawName: "חלב תנובה שלוש אחוז",
+          itemCode: "12345678",
+          lineTotal: 7.5,
+        },
+      ],
+      catalogRows: [],
+      activeAliasRows: [
+        {
+          ...activeAliasRow,
+          sourceItemCode: "12345678",
+          barcodeKind: "chain_private",
+          chainName: "shufersal",
+          chainHebrewName: "שופרסל",
+        },
+      ],
+      enableLivePriceComparison: true,
+      receiptStore: { name: "שופרסל", chain: "שופרסל", city: "Ramat Gan" },
+      snapshotDate: "2026-06-10",
+    });
+
+    expect(report.scanResponse.products).toHaveLength(1);
+    expect(report.scanResponse.products[0]).toMatchObject({
+      matchType: "active_alias",
+      matchEvidence: {
+        kind: "active_alias",
+        evaluatorGuarded: true,
+      },
+      priceFair: 5.9,
+    });
+    expect(report.unmatchedLines).toEqual([]);
+  });
+
   it("fails closed when an active alias resolves to multiple canonical products", () => {
     const report = buildRuntimeScanResponse({
       receiptLines: [
@@ -623,7 +702,7 @@ describe("buildRuntimeScanResponse", () => {
           barcodeKind: "chain_private",
         },
       ],
-      receiptStore: { name: "demo", chain: "manual", city: "Ramat Gan" },
+      receiptStore: { name: "שופרסל", chain: "שופרסל", city: "Ramat Gan" },
       snapshotDate: "2026-06-10",
     });
 
@@ -640,6 +719,87 @@ describe("buildRuntimeScanResponse", () => {
         evaluatorGuarded: false,
       },
     });
+  });
+
+  it("does not exact-match private source codes without compatible receipt chain context", () => {
+    const report = buildRuntimeScanResponse({
+      receiptLines: [
+        {
+          id: "line_private_unsupported_chain",
+          rawName: "פרטי",
+          itemCode: "12345678",
+          lineTotal: 4.2,
+        },
+      ],
+      catalogRows: [
+        {
+          ...baseRow,
+          sourceProductId: "sp_private",
+          sourceItemCode: "12345678",
+          barcodeKind: "chain_private",
+        },
+      ],
+      receiptStore: { name: "חצי חינם", chain: "חצי חינם", city: "Holon" },
+      snapshotDate: "2026-06-10",
+    });
+
+    expect(report.scanResponse.products).toEqual([]);
+    expect(report.unmatchedLines).toEqual([
+      expect.objectContaining({
+        lineId: "line_private_unsupported_chain",
+        itemCode: "12345678",
+        reason: "no_seed_source_match",
+      }),
+    ]);
+    expect(report.scanResponse.matchDiagnostics).toEqual([
+      expect.objectContaining({
+        lineId: "line_private_unsupported_chain",
+        status: "no_safe_match",
+        reason: "no_seed_source_match",
+      }),
+    ]);
+  });
+
+  it("can ignore an unsupported private receipt code and use guarded runtime candidate evidence", () => {
+    const report = buildRuntimeScanResponse({
+      receiptLines: [
+        {
+          id: "line_private_guarded_candidate",
+          rawName: "חלב תנובה 3% 1 ליטר",
+          itemCode: "12345678",
+          lineTotal: 7.5,
+        },
+      ],
+      catalogRows: [
+        {
+          ...baseRow,
+          sourceProductId: "sp_private",
+          sourceItemCode: "12345678",
+          sourceItemName: "חלב תנובה 3% 1 ליטר",
+          normalizedSourceName: "חלב תנובה 3% 1 ליטר",
+          barcodeKind: "chain_private",
+          price: 5.9,
+        },
+      ],
+      enableLivePriceComparison: true,
+      enableRuntimeCandidateMatching: true,
+      runtimeCandidateGuardrailAccepted: true,
+      receiptStore: { name: "חצי חינם", chain: "חצי חינם", city: "Holon" },
+      snapshotDate: "2026-06-10",
+    });
+
+    expect(report.scanResponse.products).toHaveLength(1);
+    expect(report.scanResponse.products[0]).toMatchObject({
+      barcode: null,
+      matchType: "runtime_candidate",
+      matchEvidence: {
+        kind: "runtime_candidate",
+        runtimeOnly: true,
+        evaluatorGuarded: true,
+      },
+      priceFair: 5.9,
+    });
+    expect(report.unmatchedLines).toEqual([]);
   });
 
   it("treats accepted UPC-A catalog rows as global barcode matches", () => {

@@ -77,3 +77,17 @@ Next implementation should choose one safe path:
 - separate chain onboarding for the real receipt source chain; or
 - guarded name/package matching for unsupported-chain receipts with private
   codes ignored.
+
+## Follow-up Implementation - 2026-06-20
+
+Runtime exact source-code matching now enforces that follow-up decision:
+
+- global EAN-13 / UPC-A codes remain globally matchable;
+- `chain_private` codes exact-match only when the receipt chain is supported and
+  matches the catalog row chain;
+- unsupported-chain private codes are ignored as exact source truth and can
+  proceed only through the guarded runtime name/package candidate path when its
+  explicit flags are enabled.
+
+This implementation did not write DB rows, activate aliases, enable broad
+fuzzy matching, or promote live proof.

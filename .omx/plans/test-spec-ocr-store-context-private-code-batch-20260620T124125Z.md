@@ -66,3 +66,19 @@ For the proof-store widening decision artifact:
   Shufersal/Rami Levy runtime matching.
 - The decision preserves exact global-code lookup and existing approved broader
   exact-code proof stores as separate from private-code widening.
+
+## Follow-up Runtime Guard Verification - 2026-06-20
+
+- A compatible Shufersal receipt context can still exact-match a Shufersal
+  `chain_private` source code.
+- An unsupported Hazi Hinam receipt context cannot exact-match a Shufersal/Rami
+  Levy `chain_private` source code.
+- The same unsupported private-code row may use guarded runtime candidate
+  evidence only when the explicit runtime candidate flags are enabled.
+- Existing global barcode exact-code behavior remains unchanged.
+
+Verification command:
+
+```bash
+pnpm --dir web exec vitest run src/lib/backend/__tests__/runtime-matcher.test.ts --pool=forks --maxWorkers=1
+```

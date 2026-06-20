@@ -1,0 +1,31 @@
+{
+  "artifact": "runtime-private-code-source-context-guard",
+  "created_at": "2026-06-20",
+  "status": "implemented",
+  "scope": "runtime matcher exact source-code guard",
+  "decision": {
+    "global_barcode_exact_match": "allowed_across_supported_catalog_rows",
+    "chain_private_exact_match": "requires_supported_matching_receipt_chain_context",
+    "unsupported_chain_private_code": "not_accepted_as_exact_source_truth",
+    "guarded_name_candidate_fallback": "allowed_only_when_runtime_candidate_flags_are_explicitly_enabled",
+    "broad_fuzzy_matching": "disabled"
+  },
+  "supported_receipt_chains_for_private_exact_match": [
+    "shufersal",
+    "rami_levy"
+  ],
+  "capability_flags_moved": {
+    "db_writes": false,
+    "alias_activation": false,
+    "broad_fuzzy_matching": false,
+    "runtime_candidate_matching_default": false,
+    "live_proof_promotion": false
+  },
+  "verification": [
+    {
+      "command": "pnpm --dir web exec vitest run src/lib/backend/__tests__/runtime-matcher.test.ts --pool=forks --maxWorkers=1",
+      "result": "passed",
+      "evidence": "34 tests passed"
+    }
+  ]
+}
