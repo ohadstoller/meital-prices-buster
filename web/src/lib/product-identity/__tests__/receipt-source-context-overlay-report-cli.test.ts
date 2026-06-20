@@ -301,6 +301,62 @@ describe(
       expect(JSON.stringify(report)).not.toContain("receipt-001-unknown-redacted.jpg");
     });
 
+    it("derives selected-store context from fixed sanitized OCR header hint tokens", () => {
+      const tempRoot = createTempRoot();
+      const corpusPath = writeJson(tempRoot, "corpus.json", {
+        artifact: "live_ocr_corpus_smoke",
+        parsed_rows_included: true,
+        scans: [
+          {
+            receipt_id: "ignored_local_receipt_001",
+            ordinal: 1,
+            sanitized_header_text: "rami_levy selected_store_id 055",
+            parsedRows: [
+              {
+                row_id: "parsed_row_01",
+                code: "2118195",
+                code_shape: "other_numeric_shape",
+                name: "ליפטון ילו לייבל100ש",
+                line_total: 14.9,
+              },
+            ],
+          },
+        ],
+      });
+      const sourceManifestPath = writeJson(tempRoot, "sources.json", {
+        entries: [
+          {
+            filename: "receipt-001-unknown-redacted.jpg",
+            retailer: "Unknown public receipt",
+          },
+        ],
+      });
+      writeText(tempRoot, "receipt-001-unknown-redacted.jpg", "fake-image-1");
+
+      const result = runCli([
+        "--corpus",
+        corpusPath,
+        "--receipts-dir",
+        tempRoot,
+        "--source-manifest",
+        sourceManifestPath,
+      ]);
+      const report = JSON.parse(result.stdout);
+
+      expect(result.status).toBe(0);
+      expect(report.contexts).toEqual([
+        expect.objectContaining({
+          chain_key: "rami_levy",
+          context_source: "sanitized_ocr_header",
+          external_store_id: "055",
+          source_context_status: "ocr_header_store_context_not_product_evidence",
+          store_ref: "store_rami_levy_ramat_hahayal_dvora_127",
+          store_context_match_method: "selected_store_id",
+        }),
+      ]);
+      expect(JSON.stringify(report)).not.toContain("רמת החייל");
+    });
+
     it("derives selected-store context from sanitized manifest header text", () => {
       const tempRoot = createTempRoot();
       const corpusPath = writeJson(tempRoot, "corpus.json", {

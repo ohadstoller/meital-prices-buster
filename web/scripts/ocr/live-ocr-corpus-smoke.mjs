@@ -223,6 +223,7 @@ async function scanReceiptImage(baseUrl, imagePath, ordinal) {
       Number.isFinite(body.intake.detectedReceiptTotal)
         ? Math.round(body.intake.detectedReceiptTotal * 100) / 100
         : null,
+    sanitized_header_text: sanitizeHeaderHint(body?.intake?.sanitizedHeaderText),
     ocrAttempted: body?.intake?.ocrAttempted === true || ocrAttemptedFromError,
     products: products.length,
     unmatched: unmatchedProducts.length,
@@ -514,6 +515,15 @@ function codeShape(code) {
 
 function collapseWhitespace(value) {
   return value.replace(/\s+/gu, " ").trim();
+}
+
+function sanitizeHeaderHint(value) {
+  if (typeof value !== "string") return null;
+  const collapsed = collapseWhitespace(value);
+  if (/^(?:rami_levy|shufersal) (?:chain_only|selected_store_id (?:055|179))$/u.test(collapsed)) {
+    return collapsed;
+  }
+  return null;
 }
 
 function mergeCountRecords(records) {

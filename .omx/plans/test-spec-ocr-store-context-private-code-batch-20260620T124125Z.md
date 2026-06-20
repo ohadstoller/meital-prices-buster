@@ -82,3 +82,18 @@ Verification command:
 ```bash
 pnpm --dir web exec vitest run src/lib/backend/__tests__/runtime-matcher.test.ts --pool=forks --maxWorkers=1
 ```
+
+## Follow-up Sanitized OCR Header Verification - 2026-06-20
+
+- OCR parser tests prove supported headers produce fixed sanitized hints and
+  unsupported headers do not emit source context.
+- API route tests prove `/api/scan` returns `intake.sanitizedHeaderText` without
+  leaking raw addresses or phone numbers.
+- Corpus-smoke static tests prove only whitelisted sanitized hints are persisted
+  and raw header fields are ignored.
+- Overlay CLI tests prove fixed sanitized OCR header tokens can create
+  selected-store context when the token contains a supported selected-store ID.
+- Current corpus rerun proves the real local fixture set yields chain-only
+  context (`10` OCR-header contexts, `0` selected-store contexts), so import,
+  evaluator, browser release-gate, alias activation, runtime fuzzy, and
+  live-proof gates remain blocked.

@@ -192,6 +192,8 @@ export interface ScanResponse {
       | "ocr_benchmark_accepted_exact_code_and_name_price_lines";
     /** OCR/parser diagnostic. Accepted exact-code OCR is still not broad live proof. */
     detectedReceiptTotal?: number | null;
+    /** Sanitized source-context hint for diagnostics only; never raw OCR/header text. */
+    sanitizedHeaderText?: string | null;
     blockers: string[];
   };
   capabilityFlags?: {

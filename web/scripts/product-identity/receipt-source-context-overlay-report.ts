@@ -580,7 +580,7 @@ function inferChainKeyFromHeaderText(
 ): "rami_levy" | "shufersal" | null {
   const normalized = headerText.toLowerCase();
   if (/שופרסל|shufersal/.test(normalized)) return "shufersal";
-  if (/רמי\s*לוי|rami\s+levy/.test(normalized)) return "rami_levy";
+  if (/רמי\s*לוי|rami[_\s-]+levy/.test(normalized)) return "rami_levy";
   return null;
 }
 
@@ -701,7 +701,7 @@ function hasStoreConflict(sources: ContextEvidence[]): boolean {
 
 function explicitStoreIdFromHeaderText(headerText: string): string | null {
   const match = headerText.match(
-    /(?:StoreID|StoreId|store\s*id|store\s*no|סניף|חנות|מספר\s*חנות)\D{0,12}(\d{1,3})/i,
+    /(?:selected[_\s-]*store[_\s-]*id|StoreID|StoreId|store\s*id|store\s*no|סניף|חנות|מספר\s*חנות)\D{0,12}(\d{1,3})/i,
   );
   return match?.[1] ?? null;
 }

@@ -250,6 +250,33 @@ describe("POST /api/scan OCR intake", () => {
     });
   });
 
+  it("returns only sanitized OCR header source-context hints", async () => {
+    vi.mocked(isGoogleVisionConfigured).mockReturnValue(true);
+    vi.mocked(isGoogleVisionOcrExecutionAllowed).mockReturnValue(true);
+    vi.mocked(extractTextWithGoogleVision).mockResolvedValue({
+      provider: "google_vision",
+      text: `
+        רמי לוי שיווק השקמה
+        דבורה הנביאה 127 רמת החייל
+        טלפון 03-1234567
+        חלב תנובה 3% 1 ליטר 7290004131074 7.35
+        לתשלום: 7.35
+      `,
+    });
+
+    const response = await POST(buildImageRequest());
+    const body = (await response.json()) as ScanResponse;
+    const serializedBody = JSON.stringify(body);
+
+    expect(response.status).toBe(200);
+    expect(body.intake).toMatchObject({
+      mode: "google_vision_ocr_code_price_lines",
+      sanitizedHeaderText: "rami_levy selected_store_id 055",
+    });
+    expect(serializedBody).not.toContain("דבורה הנביאה");
+    expect(serializedBody).not.toContain("03-1234567");
+  });
+
   it("reports exact-code hits that are found but not cheaper without returning product cards", async () => {
     vi.mocked(isGoogleVisionConfigured).mockReturnValue(true);
     vi.mocked(isGoogleVisionOcrExecutionAllowed).mockReturnValue(true);

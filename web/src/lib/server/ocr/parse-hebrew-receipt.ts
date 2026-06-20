@@ -28,6 +28,13 @@ const PROMOTION_PREFIX_PATTERN =
 const LEADING_PROMOTION_CODE_PATTERN =
   /^\s*\d{1,4}(?:[.,]\d{1,4})?\s+(?=[\p{L}])/u;
 const TRAILING_NAME_ONLY_PRIVATE_CODE_FRAGMENT_PATTERN = /\s+\d{4,6}$/u;
+const HEADER_SOURCE_CONTEXT_SCAN_LINES = 24;
+const RAMI_LEVY_HEADER_PATTERN = /(?:רמי\s*לוי|rami\s*[_\s-]*levy)/iu;
+const SHUFERSAL_HEADER_PATTERN = /(?:שופרסל|shufersal)/iu;
+const RAMI_LEVY_SELECTED_STORE_PATTERN =
+  /(?:רמת\s*החייל|דבורה\s*הנביאה\s*127|selected[_\s-]*store[_\s-]*id\s*0?55|(?:StoreID|StoreId|store\s*id|סניף|חנות|מספר\s*חנות)\D{0,12}0?55\b)/iu;
+const SHUFERSAL_SELECTED_STORE_PATTERN =
+  /(?:הרואה\s*152|הרא.?ה\s*152|selected[_\s-]*store[_\s-]*id\s*179|(?:StoreID|StoreId|store\s*id|סניף|חנות|מספר\s*חנות)\D{0,12}179\b)/iu;
 
 export interface ParsedOcrReceiptLine {
   id: string;
@@ -110,6 +117,31 @@ export function parseHebrewReceiptTotal(text: string): number | null {
 
   if (totalCandidates.length === 0) return null;
   return Math.max(...totalCandidates);
+}
+
+export function extractSanitizedReceiptHeaderText(text: string): string | null {
+  const headerText = text
+    .split(/\r?\n/u)
+    .map((line) => normalizeOcrLine(line))
+    .filter((line) => line.length > 0)
+    .slice(0, HEADER_SOURCE_CONTEXT_SCAN_LINES)
+    .join(" ");
+
+  if (!headerText) return null;
+
+  const hasRamiLevy = RAMI_LEVY_HEADER_PATTERN.test(headerText);
+  const hasShufersal = SHUFERSAL_HEADER_PATTERN.test(headerText);
+  if (hasRamiLevy === hasShufersal) return null;
+
+  if (hasRamiLevy) {
+    return RAMI_LEVY_SELECTED_STORE_PATTERN.test(headerText)
+      ? "rami_levy selected_store_id 055"
+      : "rami_levy chain_only";
+  }
+
+  return SHUFERSAL_SELECTED_STORE_PATTERN.test(headerText)
+    ? "shufersal selected_store_id 179"
+    : "shufersal chain_only";
 }
 
 function parseReceiptRow(

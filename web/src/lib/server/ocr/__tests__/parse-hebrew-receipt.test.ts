@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
+  extractSanitizedReceiptHeaderText,
   parseHebrewReceiptTextToLines,
   parseHebrewReceiptTotal,
 } from "../parse-hebrew-receipt";
@@ -417,5 +418,46 @@ describe("parseHebrewReceiptTextToLines", () => {
         סה"כ פריטים 3
       `),
     ).toBeNull();
+  });
+});
+
+describe("extractSanitizedReceiptHeaderText", () => {
+  it("returns only fixed selected-store hints for supported OCR headers", () => {
+    expect(
+      extractSanitizedReceiptHeaderText(`
+        רמי לוי שיווק השקמה
+        סניף רמת החייל
+        דבורה הנביאה 127 תל אביב
+        טלפון 03-1234567
+        8410376037883 עוגיות שוקולד ציפ 37.20
+      `),
+    ).toBe("rami_levy selected_store_id 055");
+
+    expect(
+      extractSanitizedReceiptHeaderText(`
+        שופרסל שלי
+        רחוב הרואה 152 רמת גן
+        חשבונית / קבלה 02343002588226
+        חלב תנובה 7290004131074 7.35
+      `),
+    ).toBe("shufersal selected_store_id 179");
+  });
+
+  it("keeps unsupported or chain-only receipt headers out of store evidence", () => {
+    expect(
+      extractSanitizedReceiptHeaderText(`
+        חצי חינם
+        רחוב לא רלוונטי 15
+        8410376037883 עוגיות שוקולד ציפ 37.20
+      `),
+    ).toBeNull();
+
+    expect(
+      extractSanitizedReceiptHeaderText(`
+        רמי לוי שיווק השקמה
+        סניף אחר 034
+        7290012345678 מוצר בדיקה 9.90
+      `),
+    ).toBe("rami_levy chain_only");
   });
 });

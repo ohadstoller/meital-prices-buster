@@ -86,6 +86,7 @@ interface SmokeReport {
     products: number;
     unmatched: number;
     unmatchedReasonCounts: Record<string, number>;
+    sanitized_header_text?: string | null;
     parsedCodeShape: {
       total_codes: number;
       unique_codes: number;
@@ -421,6 +422,68 @@ describe("live OCR corpus smoke harness", () => {
       ]);
       expect(stdout).not.toContain(receiptCorpus.receiptsDir);
       expect(stdout).not.toContain("name-only-row");
+    } finally {
+      await api.close();
+    }
+  });
+
+  it("passes through sanitized header hints without persisting raw OCR header text", async () => {
+    const receiptCorpus = createReceiptCorpus([["rami-levy-header.jpg", "image"]]);
+    const api = await startFakeApi({
+      scanResponseForOrdinal: () => ({
+        sessionId: "scan_header",
+        products: [],
+        unmatchedProducts: [
+          {
+            id: "private_code_unmatched",
+            barcode: "3834413",
+            name: "גל כביסה פרסיל 2.5 ליטר",
+            pricePaid: 29.9,
+            reason: "no_runtime_candidate_match",
+          },
+        ],
+        intake: {
+          mode: "google_vision_ocr_code_name_price_lines",
+          ocrAttempted: true,
+          evidenceStatus: "ocr_benchmark_accepted_exact_code_and_name_price_lines",
+          detectedReceiptTotal: 29.9,
+          sanitizedHeaderText: "rami_levy selected_store_id 055",
+          rawHeaderText: "רמי לוי שיווק השקמה סניף רמת החייל",
+        },
+        capabilityFlags: {
+          storePricesAvailable: true,
+          livePriceComparisonReady: false,
+        },
+      }),
+    });
+
+    try {
+      const { stdout } = await execFileAsync(
+        "node",
+        [
+          scriptPath,
+          "--base-url",
+          api.baseUrl,
+          "--receipts-dir",
+          receiptCorpus.receiptsDir,
+          "--expect-ocr",
+          "--include-parsed-rows",
+        ],
+        {
+          cwd: repoRoot,
+          encoding: "utf8",
+          timeout: 10_000,
+        },
+      );
+      const report = JSON.parse(stdout) as SmokeReport;
+
+      expect(report.scans[0]).toMatchObject({
+        sanitized_header_text: "rami_levy selected_store_id 055",
+      });
+      expect(stdout).toContain("rami_levy selected_store_id 055");
+      expect(stdout).not.toContain("רמת החייל");
+      expect(stdout).not.toContain("rawHeaderText");
+      expect(stdout).not.toContain("rami-levy-header");
     } finally {
       await api.close();
     }

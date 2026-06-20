@@ -91,3 +91,14 @@ Runtime exact source-code matching now enforces that follow-up decision:
 
 This implementation did not write DB rows, activate aliases, enable broad
 fuzzy matching, or promote live proof.
+
+## Follow-up Sanitized OCR Header Hints - 2026-06-20
+
+The API/corpus path now emits only fixed sanitized OCR header hints for
+supported chains, such as `rami_levy chain_only` or `shufersal chain_only`, and
+the overlay consumes those hints as receipt source context only. The refreshed
+local corpus produced `10` OCR-header-derived chain-only contexts and `0`
+selected-store contexts. Private/no-code rows therefore still have no
+store-level evidence, and the refreshed reports keep controlled import,
+runtime candidate enablement, alias activation, broad fuzzy matching, and
+live-proof promotion blocked.
