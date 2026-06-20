@@ -1,0 +1,95 @@
+{
+  "artifact": "live_railway_smoke",
+  "baseUrl": "https://web-production-f564a.up.railway.app",
+  "receiptInput": "local_test_receipt_uploaded",
+  "proofContext": {
+    "environment": "remote",
+    "acceptedAsLatestProof": false,
+    "freshness": "remote_deploy_version_readback_latest_unasserted",
+    "deployedCommitSha": "4924679801844a99686b46bd22ba2f855e2352ee",
+    "deployedBranch": "main",
+    "expectedCommitSha": null
+  },
+  "version": {
+    "status": 200,
+    "git": {
+      "commitSha": "4924679801844a99686b46bd22ba2f855e2352ee",
+      "branch": "main"
+    },
+    "railway": {
+      "deploymentId": "1a30205a-1d2e-4689-b9db-c74f9fd0d720",
+      "environmentName": "production",
+      "projectId": "428884af-5dee-475e-ad1b-a258aa3add80",
+      "serviceId": "ba0564ce-d5dd-4055-9fa6-b746003fabe5",
+      "serviceName": "web"
+    }
+  },
+  "health": {
+    "status": 200,
+    "seedCounts": {
+      "chains": 2,
+      "stores": 4,
+      "canonicalProducts": 1599,
+      "sourceProducts": 3195,
+      "inactiveProductAliases": 1599,
+      "storePrices": 3216
+    }
+  },
+  "scan": {
+    "status": 200,
+    "sessionIdPresent": true,
+    "products": 3,
+    "unmatched": 4,
+    "intake": {
+      "mode": "google_vision_ocr_code_name_price_lines",
+      "ocrAttempted": true,
+      "evidenceStatus": "ocr_benchmark_accepted_exact_code_and_name_price_lines",
+      "detectedReceiptTotal": 327,
+      "blockers": [
+        "ocr_output_name_only_rows_runtime_candidate_gated",
+        "broad_ocr_live_proof_blocked_until_source_alias_expansion",
+        "live_price_comparison_first_subset_only_no_live_proof"
+      ]
+    },
+    "capabilityFlags": {
+      "dbSeedRead": true,
+      "sourceCodeExactMatchingEnabled": true,
+      "activeAliasMatchingEnabled": true,
+      "broadFuzzyMatchingEnabled": false,
+      "fuzzyMatchingEnabled": false,
+      "guardedRuntimeCandidateMatchingEnabled": true,
+      "matchingMode": "guarded_runtime_candidates",
+      "runtimeCandidateMatchingEnabled": true,
+      "ocrProviderConfigured": true,
+      "ocrProviderExecutionAllowed": true,
+      "storePricesAvailable": true,
+      "livePriceComparisonReady": true,
+      "comparisonScope": {
+        "mode": "approved_evidence_store_set",
+        "chainCount": 2,
+        "storeCount": 4,
+        "includesBroaderProofStores": true,
+        "releaseStatus": "diagnostic_until_live_smoke"
+      }
+    }
+  },
+  "chatStep": {
+    "status": 200,
+    "products": 2,
+    "totalPages": 2
+  },
+  "share": {
+    "status": 200,
+    "contentType": "image/png",
+    "bytes": 26509
+  },
+  "browser": {
+    "mode": "receipt_upload_to_share",
+    "homeStatus": 200,
+    "uploadEntryVisible": true,
+    "scanStatus": 200,
+    "products": 3,
+    "unmatched": 4,
+    "finalPath": "/share"
+  }
+}

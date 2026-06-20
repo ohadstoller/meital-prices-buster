@@ -1,0 +1,163 @@
+{
+  "artifact": "local_e2e_ocr_browser_smoke",
+  "status": "passed",
+  "base_url": "http://127.0.0.1:3011",
+  "command_report": {
+    "artifact": "local_e2e_ocr_browser_smoke_command",
+    "status": "command_ready",
+    "base_url": "http://127.0.0.1:3011",
+    "database_ref": "postgresql:///meital_runtime_candidate_e2e_20260619_2008",
+    "output_sanitized": true,
+    "recommended_env": {
+      "DATABASE_URL": "postgresql:///meital_runtime_candidate_e2e_20260619_2008",
+      "NEXT_PUBLIC_ENABLE_MOCKS": "false",
+      "OCR_GOOGLE_VISION_TEST_ONLY_ENABLE_EXECUTION": "true",
+      "OCR_NAME_ONLY_RUNTIME_FEED_ENABLED": "true",
+      "RUNTIME_CANDIDATE_GUARDRAIL_ACCEPTED": "true",
+      "RUNTIME_CANDIDATE_MATCHING_ENABLED": "true"
+    },
+    "server_command": [
+      "pnpm",
+      "--dir",
+      "web",
+      "dev",
+      "-H",
+      "127.0.0.1",
+      "-p",
+      "3011"
+    ],
+    "smoke_command": [
+      "node",
+      "web/scripts/smoke/live-railway-smoke.mjs",
+      "--base-url",
+      "http://127.0.0.1:3011",
+      "--receipt",
+      "/Users/ohadstoller/Development/meital-prices-buster/receipts/receipt-sample-20260610-05-rami-levy-long-327.jpg",
+      "--expect-ocr",
+      "--expect-live-price-comparison",
+      "--expect-products",
+      "3",
+      "--expect-unmatched",
+      "4",
+      "--browser"
+    ]
+  },
+  "local_db": {
+    "artifact": "local_e2e_db_access_path",
+    "artifact_version": "1.0",
+    "status": "ready",
+    "database_ref": "postgresql:///meital_runtime_candidate_e2e_20260619_2008",
+    "output_sanitized": true,
+    "recommended_env": {
+      "DATABASE_URL": "postgresql:///meital_runtime_candidate_e2e_20260619_2008",
+      "NEXT_PUBLIC_ENABLE_MOCKS": "false",
+      "OCR_GOOGLE_VISION_TEST_ONLY_ENABLE_EXECUTION": "true",
+      "RUNTIME_CANDIDATE_GUARDRAIL_ACCEPTED": "true",
+      "RUNTIME_CANDIDATE_MATCHING_ENABLED": "true",
+      "OCR_NAME_ONLY_RUNTIME_FEED_ENABLED": "true"
+    },
+    "counts": {
+      "chains": 2,
+      "stores": 4,
+      "canonicalProducts": 10908,
+      "sourceProducts": 12511,
+      "storePrices": 12510
+    },
+    "blockers": []
+  },
+  "smoke": {
+    "artifact": "live_railway_smoke",
+    "baseUrl": "http://127.0.0.1:3011",
+    "receiptInput": "local_test_receipt_uploaded",
+    "proofContext": {
+      "environment": "local",
+      "acceptedAsLatestProof": true,
+      "freshness": "current_local_branch",
+      "deployedCommitSha": null,
+      "deployedBranch": null,
+      "expectedCommitSha": null
+    },
+    "version": {
+      "status": 200,
+      "git": {
+        "commitSha": null,
+        "branch": null
+      },
+      "railway": {
+        "deploymentId": null,
+        "environmentName": null,
+        "projectId": null,
+        "serviceId": null,
+        "serviceName": null
+      }
+    },
+    "health": {
+      "status": 200,
+      "seedCounts": {
+        "chains": 2,
+        "stores": 4,
+        "canonicalProducts": 10908,
+        "sourceProducts": 12511,
+        "inactiveProductAliases": 10908,
+        "storePrices": 12510
+      }
+    },
+    "scan": {
+      "status": 200,
+      "sessionIdPresent": true,
+      "products": 3,
+      "unmatched": 4,
+      "intake": {
+        "mode": "google_vision_ocr_code_name_price_lines",
+        "ocrAttempted": true,
+        "evidenceStatus": "ocr_benchmark_accepted_exact_code_and_name_price_lines",
+        "detectedReceiptTotal": 327,
+        "blockers": [
+          "ocr_output_name_only_rows_runtime_candidate_gated",
+          "broad_ocr_live_proof_blocked_until_source_alias_expansion",
+          "live_price_comparison_first_subset_only_no_live_proof"
+        ]
+      },
+      "capabilityFlags": {
+        "dbSeedRead": true,
+        "sourceCodeExactMatchingEnabled": true,
+        "activeAliasMatchingEnabled": true,
+        "broadFuzzyMatchingEnabled": false,
+        "fuzzyMatchingEnabled": false,
+        "guardedRuntimeCandidateMatchingEnabled": true,
+        "matchingMode": "guarded_runtime_candidates",
+        "runtimeCandidateMatchingEnabled": true,
+        "ocrProviderConfigured": true,
+        "ocrProviderExecutionAllowed": true,
+        "storePricesAvailable": true,
+        "livePriceComparisonReady": true,
+        "comparisonScope": {
+          "mode": "approved_evidence_store_set",
+          "chainCount": 2,
+          "storeCount": 4,
+          "includesBroaderProofStores": true,
+          "releaseStatus": "diagnostic_until_live_smoke"
+        }
+      }
+    },
+    "chatStep": {
+      "status": 200,
+      "products": 2,
+      "totalPages": 2
+    },
+    "share": {
+      "status": 200,
+      "contentType": "image/png",
+      "bytes": 26526
+    },
+    "browser": {
+      "mode": "receipt_upload_to_share",
+      "homeStatus": 200,
+      "uploadEntryVisible": true,
+      "scanStatus": 200,
+      "products": 3,
+      "unmatched": 4,
+      "finalPath": "/share"
+    }
+  }
+}

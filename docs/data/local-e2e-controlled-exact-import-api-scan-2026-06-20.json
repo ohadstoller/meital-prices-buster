@@ -1,0 +1,276 @@
+{
+  "sessionId": "c375fa60-ac5d-41a2-a9ef-bc522f9d64d1",
+  "snapshotDate": "2026-06-19",
+  "store": {
+    "name": "MVP proof receipt",
+    "chain": "manual-demo",
+    "city": "Ramat Gan"
+  },
+  "summary": {
+    "paidTotal": 199,
+    "receiptPaidTotal": 277.1,
+    "matchedPaidTotal": 199,
+    "unmatchedPaidTotal": 78.1,
+    "fairTotal": 184.9,
+    "frayerTax": 14.1,
+    "frayerTaxPct": 7.09,
+    "itemCount": 3,
+    "matchedCount": 3,
+    "receiptLineCount": 7,
+    "unmatchedCount": 4,
+    "outlierCount": 3,
+    "topOutliers": [
+      {
+        "id": "mvp_3_20",
+        "name": "ביסקוויט עם מילוי קר",
+        "diff": 6.6
+      },
+      {
+        "id": "mvp_2_19",
+        "name": "גולון-ביסקויט ל.גלוט",
+        "diff": 6
+      },
+      {
+        "id": "mvp_1_18",
+        "name": "עוגיות שוקולד ציפס ל",
+        "diff": 1.5
+      }
+    ],
+    "annualProjection": 733.2
+  },
+  "products": [
+    {
+      "id": "mvp_1_18",
+      "name": "עוגיות שוקולד ציפס ל",
+      "barcode": "8410376037883",
+      "pricePaid": 37.2,
+      "priceFair": 35.7,
+      "receiptUnitPrice": 12.4,
+      "receiptQuantity": 3,
+      "receiptLineTotal": 37.2,
+      "fairUnitPrice": 11.9,
+      "diff": 1.5,
+      "cheapestChain": "rami_levy",
+      "cheapestStore": "rami_levy",
+      "cheapestCity": "",
+      "matchType": "barcode",
+      "matchEvidence": {
+        "kind": "global_barcode",
+        "label": "ברקוד רשמי",
+        "matchedValue": "8410376037883",
+        "sourceName": "עוגיות שוקולד ציפס ל",
+        "sourceBacked": true,
+        "runtimeOnly": false,
+        "evaluatorGuarded": false
+      },
+      "hasInsight": false
+    },
+    {
+      "id": "mvp_2_19",
+      "name": "גולון-ביסקויט ל.גלוט",
+      "barcode": "8410376061772",
+      "pricePaid": 41.8,
+      "priceFair": 35.8,
+      "receiptUnitPrice": 20.9,
+      "receiptQuantity": 2,
+      "receiptLineTotal": 41.8,
+      "fairUnitPrice": 17.9,
+      "diff": 6,
+      "cheapestChain": "rami_levy",
+      "cheapestStore": "Rami Levy broader proof store 005",
+      "cheapestCity": "",
+      "matchType": "barcode",
+      "matchEvidence": {
+        "kind": "global_barcode",
+        "label": "ברקוד רשמי",
+        "matchedValue": "8410376061772",
+        "sourceName": "גולון-ביסקויט ל.גלוט",
+        "sourceBacked": true,
+        "runtimeOnly": false,
+        "evaluatorGuarded": false
+      },
+      "hasInsight": false
+    },
+    {
+      "id": "mvp_3_20",
+      "name": "ביסקוויט עם מילוי קר",
+      "barcode": "8410376064353",
+      "pricePaid": 120,
+      "priceFair": 113.4,
+      "receiptUnitPrice": 20,
+      "receiptQuantity": 6,
+      "receiptLineTotal": 120,
+      "fairUnitPrice": 18.9,
+      "diff": 6.6,
+      "cheapestChain": "rami_levy",
+      "cheapestStore": "Rami Levy broader proof store 001",
+      "cheapestCity": "",
+      "matchType": "barcode",
+      "matchEvidence": {
+        "kind": "global_barcode",
+        "label": "ברקוד רשמי",
+        "matchedValue": "8410376064353",
+        "sourceName": "ביסקוויט עם מילוי קר",
+        "sourceBacked": true,
+        "runtimeOnly": false,
+        "evaluatorGuarded": false
+      },
+      "hasInsight": false
+    }
+  ],
+  "matchDiagnostics": [
+    {
+      "lineId": "ocr_line_1",
+      "name": "עוגיות שוקולד ציפ",
+      "barcode": "8410376037883",
+      "status": "found_cheaper",
+      "reason": "found_strictly_cheaper",
+      "canonicalProductId": "18",
+      "matchKind": "source_code",
+      "receiptComparableUnitPrice": 12.4,
+      "receiptQuantity": 3,
+      "selectedPrice": 11.9
+    },
+    {
+      "lineId": "ocr_line_2",
+      "name": "סופר מטלית מטליות",
+      "barcode": "7290000189192",
+      "status": "found_not_cheaper",
+      "reason": "matched_source_not_cheaper",
+      "canonicalProductId": "9385",
+      "matchKind": "source_code",
+      "receiptComparableUnitPrice": 15.9,
+      "receiptQuantity": 1,
+      "selectedPrice": 24.9
+    },
+    {
+      "lineId": "ocr_line_3",
+      "name": "קוקו פבלס דגני בו",
+      "barcode": "884912129512",
+      "status": "found_not_cheaper",
+      "reason": "matched_source_not_cheaper",
+      "canonicalProductId": "10",
+      "matchKind": "source_code",
+      "receiptComparableUnitPrice": 21.6,
+      "receiptQuantity": 1,
+      "selectedPrice": 21.9
+    },
+    {
+      "lineId": "ocr_line_4",
+      "name": "גולון ללא גלוטן ש",
+      "barcode": "8410376061772",
+      "status": "found_cheaper",
+      "reason": "found_strictly_cheaper",
+      "canonicalProductId": "19",
+      "matchKind": "source_code",
+      "receiptComparableUnitPrice": 20.9,
+      "receiptQuantity": 2,
+      "selectedPrice": 17.9
+    },
+    {
+      "lineId": "ocr_line_5",
+      "name": "ביסקוויט עם מילוי",
+      "barcode": "8410376064353",
+      "status": "found_cheaper",
+      "reason": "found_strictly_cheaper",
+      "canonicalProductId": "20",
+      "matchKind": "source_code",
+      "receiptComparableUnitPrice": 20,
+      "receiptQuantity": 6,
+      "selectedPrice": 18.9
+    },
+    {
+      "lineId": "ocr_line_6",
+      "name": "פסק זמן מילוי וופ",
+      "barcode": "7290119373048",
+      "status": "found_not_cheaper",
+      "reason": "matched_source_not_cheaper",
+      "canonicalProductId": "11",
+      "matchKind": "source_code",
+      "receiptComparableUnitPrice": 5.35,
+      "receiptQuantity": 2,
+      "selectedPrice": 9.7
+    },
+    {
+      "lineId": "ocr_line_8",
+      "name": "נייר טואלט רמי לו",
+      "barcode": "7290016272796",
+      "status": "found_not_cheaper",
+      "reason": "matched_source_not_cheaper",
+      "canonicalProductId": "4881",
+      "matchKind": "source_code",
+      "receiptComparableUnitPrice": 29.9,
+      "receiptQuantity": 1,
+      "selectedPrice": 29.9
+    }
+  ],
+  "unmatchedProducts": [
+    {
+      "id": "ocr_line_2",
+      "name": "סופר מטלית מטליות",
+      "nameSource": "inline",
+      "barcode": "7290000189192",
+      "pricePaid": 15.9,
+      "reason": "matched_source_not_cheaper"
+    },
+    {
+      "id": "ocr_line_3",
+      "name": "קוקו פבלס דגני בו",
+      "nameSource": "inline",
+      "barcode": "884912129512",
+      "pricePaid": 21.6,
+      "reason": "matched_source_not_cheaper"
+    },
+    {
+      "id": "ocr_line_6",
+      "name": "פסק זמן מילוי וופ",
+      "nameSource": "inline",
+      "barcode": "7290119373048",
+      "pricePaid": 10.7,
+      "receiptLineTotal": 10.7,
+      "receiptQuantity": 2,
+      "receiptUnitPrice": 5.35,
+      "reason": "matched_source_not_cheaper"
+    },
+    {
+      "id": "ocr_line_8",
+      "name": "נייר טואלט רמי לו",
+      "nameSource": "inline",
+      "barcode": "7290016272796",
+      "pricePaid": 29.9,
+      "reason": "matched_source_not_cheaper"
+    }
+  ],
+  "capabilityFlags": {
+    "dbSeedRead": true,
+    "sourceCodeExactMatchingEnabled": true,
+    "activeAliasMatchingEnabled": true,
+    "broadFuzzyMatchingEnabled": false,
+    "fuzzyMatchingEnabled": false,
+    "guardedRuntimeCandidateMatchingEnabled": true,
+    "matchingMode": "guarded_runtime_candidates",
+    "runtimeCandidateMatchingEnabled": true,
+    "ocrProviderConfigured": true,
+    "ocrProviderExecutionAllowed": true,
+    "storePricesAvailable": true,
+    "livePriceComparisonReady": true,
+    "comparisonScope": {
+      "mode": "approved_evidence_store_set",
+      "chainCount": 2,
+      "storeCount": 4,
+      "includesBroaderProofStores": true,
+      "releaseStatus": "diagnostic_until_live_smoke"
+    }
+  },
+  "intake": {
+    "mode": "google_vision_ocr_code_name_price_lines",
+    "ocrAttempted": true,
+    "evidenceStatus": "ocr_benchmark_accepted_exact_code_and_name_price_lines",
+    "detectedReceiptTotal": 327,
+    "blockers": [
+      "ocr_output_name_only_rows_runtime_candidate_gated",
+      "broad_ocr_live_proof_blocked_until_source_alias_expansion",
+      "live_price_comparison_first_subset_only_no_live_proof"
+    ]
+  }
+}

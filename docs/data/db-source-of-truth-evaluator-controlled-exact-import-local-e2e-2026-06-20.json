@@ -1,0 +1,1475 @@
+{
+  "artifactKind": "mvp_db_source_of_truth_evaluator",
+  "artifactVersion": "1.0",
+  "status": "invalid_db_source_of_truth_evaluator",
+  "mode": "read-only",
+  "dbSnapshot": {
+    "loadedFrom": "database",
+    "counts": {
+      "activeProductAliases": 0,
+      "canonicalProducts": 10908,
+      "chains": 2,
+      "importSnapshots": 1,
+      "inactiveProductAliases": 10908,
+      "sourceProducts": 12511,
+      "storePrices": 12510,
+      "stores": 4
+    },
+    "countExpectations": {
+      "chains": 2,
+      "stores": 4,
+      "canonicalProducts": 13,
+      "sourceProducts": 24,
+      "inactiveProductAliases": 13,
+      "activeProductAliases": 0,
+      "storePrices": 22,
+      "importSnapshots": 1
+    },
+    "countFailures": [
+      "count_drift:canonicalProducts:expected_13:actual_10908",
+      "count_drift:sourceProducts:expected_24:actual_12511",
+      "count_drift:inactiveProductAliases:expected_13:actual_10908"
+    ]
+  },
+  "storePriceProof": {
+    "status": "verified_first_live_subset",
+    "priceImportId": "mvp-store-price-import-v1-receipt-overlap",
+    "counts": {
+      "includedSourceRowsFound": 20,
+      "includedStorePricesFound": 20,
+      "excludedSourceRowsFound": 2,
+      "excludedStorePricesFound": 0,
+      "canonicalCacheMismatches": 0,
+      "portalImportSnapshots": 1
+    },
+    "freshness": {
+      "importSnapshotDates": [
+        "2026-06-19"
+      ],
+      "sourceFileSnapshotDates": [
+        "2026-06-19"
+      ],
+      "storePriceSnapshotDates": [
+        "2026-06-19"
+      ],
+      "priceUpdateDateRange": {
+        "min": "2024-09-15",
+        "max": "2026-06-13"
+      }
+    },
+    "invalidReasons": [],
+    "blockers": [
+      "store_price_evaluator_read_only_no_promotion",
+      "live_price_comparison_still_blocked",
+      "some_seeded_products_excluded_from_first_price_proof"
+    ]
+  },
+  "activeAliasProof": {
+    "status": "invalid_active_aliases",
+    "expected": {
+      "activationPolicy": "source_backed_gold_gate_exact_alias_only_2026_06_18",
+      "activationScope": "runtime_exact_alias_only_no_fuzzy",
+      "approvedGroupCount": 2,
+      "manifestStatus": "approved_for_evaluator",
+      "sourceBackedAliasRows": 4,
+      "groups": [
+        {
+          "aliasName": "דגני בוקר קוקו פבלס 311 גרם",
+          "canonicalKey": "cp_cocoa_pebbles_cereal_311g",
+          "candidateIds": [
+            "ignored_local_receipt_023:parsed_row_01:884912129512->PriceFull7290027600007-001-001-20260617-030717.gz#row=6485&ItemCode=884912129512->cp_cocoa_pebbles_cereal_311g",
+            "ignored_local_receipt_023:parsed_row_01:884912129512->PriceFull7290027600007-001-002-20260617-030717.gz#row=7493&ItemCode=884912129512->cp_cocoa_pebbles_cereal_311g",
+            "ignored_local_receipt_023:parsed_row_01:884912129512->PriceFull7290027600007-001-003-20260617-030717.gz#row=6183&ItemCode=884912129512->cp_cocoa_pebbles_cereal_311g",
+            "ignored_local_receipt_023:parsed_row_01:884912129512->PriceFull7290027600007-007-179-20260618-030825.gz#row=3472&ItemCode=884912129512->cp_cocoa_pebbles_cereal_311g"
+          ],
+          "expectedSourceBackedAliasRows": 2,
+          "groupId": "approved_alias_cocoa_pebbles_884912129512_20260618",
+          "normalizedAlias": "דגני בוקר קוקו פבלס 311 גרם",
+          "receiptCode": "884912129512",
+          "reviewRefs": [
+            "docs/data/alias-promotion-gate-cocoa-pebbles-2026-06-18.json",
+            "docs/data/alias-promotion-gate-selected-store-next-gate-with-review-2026-06-18.json",
+            "docs/data/approved-alias-activation-cocoa-pebbles-railway-2026-06-18.json",
+            "docs/data/source-backed-alias-gold-review-cocoa-pebbles-2026-06-18.json"
+          ],
+          "selectedChainCodes": [
+            "7290027600007",
+            "7290058140886"
+          ],
+          "sourceEvidenceRefs": [
+            "PriceFull7290027600007-001-001-20260617-030717.gz#row=6485&ItemCode=884912129512",
+            "PriceFull7290027600007-001-002-20260617-030717.gz#row=7493&ItemCode=884912129512",
+            "PriceFull7290027600007-001-003-20260617-030717.gz#row=6183&ItemCode=884912129512",
+            "PriceFull7290027600007-007-179-20260618-030825.gz#row=3472&ItemCode=884912129512"
+          ]
+        },
+        {
+          "aliasName": "אצבעות ש קרמל פ זמן 108 גרם",
+          "canonicalKey": "cp_pesek_zman_wafer_fingers_108g",
+          "candidateIds": [
+            "ignored_local_receipt_023:parsed_row_02:7290119373048->PriceFull7290027600007-001-002-20260617-030717.gz#row=5434&ItemCode=7290119373048->cp_pesek_zman_wafer_fingers_108g"
+          ],
+          "expectedSourceBackedAliasRows": 2,
+          "groupId": "approved_alias_pesek_zman_7290119373048_20260619",
+          "normalizedAlias": "אצבעות ש קרמל פ זמן 108 גרם",
+          "receiptCode": "7290119373048",
+          "reviewRefs": [
+            "docs/data/alias-promotion-gate-name-cleanup-2026-06-19.json",
+            "docs/data/alias-promotion-gate-name-cleanup-pesek-only-2026-06-19.json",
+            "docs/data/approved-alias-activation-name-cleanup-pesek-only-railway-2026-06-19.json",
+            "docs/data/source-backed-alias-gold-review-name-cleanup-2026-06-19.json"
+          ],
+          "selectedChainCodes": [
+            "7290027600007",
+            "7290058140886"
+          ],
+          "sourceEvidenceRefs": [
+            "PriceFull7290027600007-001-002-20260617-030717.gz#row=5434&ItemCode=7290119373048"
+          ]
+        }
+      ]
+    },
+    "counts": {
+      "activeAliasRows": 4,
+      "canonicalKeys": 2,
+      "normalizedAliases": 2,
+      "sourceItemCodes": 2,
+      "selectedChains": 2
+    },
+    "approvedCanonicalKeys": [
+      "cp_pesek_zman_wafer_fingers_108g",
+      "cp_cocoa_pebbles_cereal_311g"
+    ],
+    "approvedNormalizedAliases": [
+      "אצבעות ש קרמל פ זמן 108 גרם",
+      "דגני קוקו פבלס 311 גרם"
+    ],
+    "approvedSourceItemCodes": [
+      "7290119373048",
+      "884912129512"
+    ],
+    "invalidReasons": [
+      "unapproved_active_alias:cp_cocoa_pebbles_cereal_311g:884912129512:דגני קוקו פבלס 311 גרם",
+      "unapproved_active_alias:cp_cocoa_pebbles_cereal_311g:884912129512:דגני קוקו פבלס 311 גרם",
+      "approved_active_alias_group_missing:approved_alias_cocoa_pebbles_884912129512_20260618"
+    ],
+    "blockers": [
+      "active_alias_proof_invalid"
+    ]
+  },
+  "goldSet": {
+    "status": "draft_review_required",
+    "cases": 52,
+    "caseTypeCounts": {
+      "positive_alias": 30,
+      "barcode_positive": 8,
+      "negative_near_miss": 12,
+      "ambiguous_no_auto_match": 2
+    }
+  },
+  "totals": {
+    "cases": 52,
+    "executableExactCodeCases": 6,
+    "exactPositivePass": 3,
+    "missingPositiveSourceRows": 0,
+    "unresolvedBarcodeCases": 2,
+    "blockedAliasOrFuzzyCases": 30,
+    "negativeOrAmbiguousNoExecutable": 14,
+    "exactNoMatchNegatives": 0,
+    "ambiguousDbSourceCodes": 0,
+    "wrongCanonicalMatches": 3,
+    "falsePositives": 3,
+    "promotionAllowed": 0
+  },
+  "cases": [
+    {
+      "caseId": "GC-P01",
+      "caseType": "positive_alias",
+      "expectedCanonicalKey": "cp_tnuva_milk_3pct_1l",
+      "expectedDecision": "accept",
+      "executableSourceCode": null,
+      "promotionAllowed": false,
+      "outcome": "blocked_alias_or_fuzzy_not_executable",
+      "matchedCanonicalKeys": [],
+      "matchedSourceRowRefs": [],
+      "falsePositive": false,
+      "wrongCanonicalMatch": false,
+      "blockers": [
+        "alias_or_fuzzy_case_not_executable_by_exact_source_code_evaluator",
+        "source_evidence_not_collected",
+        "human_review_pending",
+        "receipt_input_missing",
+        "source_resolution_partial",
+        "draft_gold_label_not_human_reviewed",
+        "not_ready_for_evaluator",
+        "not_ready_for_live_proof"
+      ]
+    },
+    {
+      "caseId": "GC-P02",
+      "caseType": "positive_alias",
+      "expectedCanonicalKey": "cp_tnuva_milk_3pct_1l",
+      "expectedDecision": "accept",
+      "executableSourceCode": null,
+      "promotionAllowed": false,
+      "outcome": "blocked_alias_or_fuzzy_not_executable",
+      "matchedCanonicalKeys": [],
+      "matchedSourceRowRefs": [],
+      "falsePositive": false,
+      "wrongCanonicalMatch": false,
+      "blockers": [
+        "alias_or_fuzzy_case_not_executable_by_exact_source_code_evaluator",
+        "source_evidence_not_collected",
+        "human_review_pending",
+        "receipt_input_missing",
+        "source_resolution_partial",
+        "draft_gold_label_not_human_reviewed",
+        "not_ready_for_evaluator",
+        "not_ready_for_live_proof"
+      ]
+    },
+    {
+      "caseId": "GC-P03",
+      "caseType": "positive_alias",
+      "expectedCanonicalKey": "cp_tara_milk_3pct_1l",
+      "expectedDecision": "accept",
+      "executableSourceCode": null,
+      "promotionAllowed": false,
+      "outcome": "blocked_alias_or_fuzzy_not_executable",
+      "matchedCanonicalKeys": [],
+      "matchedSourceRowRefs": [],
+      "falsePositive": false,
+      "wrongCanonicalMatch": false,
+      "blockers": [
+        "alias_or_fuzzy_case_not_executable_by_exact_source_code_evaluator",
+        "source_evidence_not_collected",
+        "human_review_pending",
+        "receipt_input_missing",
+        "source_resolution_partial",
+        "draft_gold_label_not_human_reviewed",
+        "not_ready_for_evaluator",
+        "not_ready_for_live_proof"
+      ]
+    },
+    {
+      "caseId": "GC-P04",
+      "caseType": "positive_alias",
+      "expectedCanonicalKey": "cp_tara_milk_3pct_1l",
+      "expectedDecision": "accept",
+      "executableSourceCode": null,
+      "promotionAllowed": false,
+      "outcome": "blocked_alias_or_fuzzy_not_executable",
+      "matchedCanonicalKeys": [],
+      "matchedSourceRowRefs": [],
+      "falsePositive": false,
+      "wrongCanonicalMatch": false,
+      "blockers": [
+        "alias_or_fuzzy_case_not_executable_by_exact_source_code_evaluator",
+        "source_evidence_not_collected",
+        "human_review_pending",
+        "receipt_input_missing",
+        "source_resolution_partial",
+        "draft_gold_label_not_human_reviewed",
+        "not_ready_for_evaluator",
+        "not_ready_for_live_proof"
+      ]
+    },
+    {
+      "caseId": "GC-P05",
+      "caseType": "positive_alias",
+      "expectedCanonicalKey": "cp_tnuva_cottage_5pct_250g",
+      "expectedDecision": "accept",
+      "executableSourceCode": null,
+      "promotionAllowed": false,
+      "outcome": "blocked_alias_or_fuzzy_not_executable",
+      "matchedCanonicalKeys": [],
+      "matchedSourceRowRefs": [],
+      "falsePositive": false,
+      "wrongCanonicalMatch": false,
+      "blockers": [
+        "alias_or_fuzzy_case_not_executable_by_exact_source_code_evaluator",
+        "source_evidence_not_collected",
+        "human_review_pending",
+        "receipt_input_missing",
+        "source_resolution_partial",
+        "draft_gold_label_not_human_reviewed",
+        "not_ready_for_evaluator",
+        "not_ready_for_live_proof"
+      ]
+    },
+    {
+      "caseId": "GC-P06",
+      "caseType": "positive_alias",
+      "expectedCanonicalKey": "cp_tnuva_cottage_5pct_250g",
+      "expectedDecision": "accept",
+      "executableSourceCode": null,
+      "promotionAllowed": false,
+      "outcome": "blocked_alias_or_fuzzy_not_executable",
+      "matchedCanonicalKeys": [],
+      "matchedSourceRowRefs": [],
+      "falsePositive": false,
+      "wrongCanonicalMatch": false,
+      "blockers": [
+        "alias_or_fuzzy_case_not_executable_by_exact_source_code_evaluator",
+        "source_evidence_not_collected",
+        "human_review_pending",
+        "receipt_input_missing",
+        "source_resolution_partial",
+        "draft_gold_label_not_human_reviewed",
+        "not_ready_for_evaluator",
+        "not_ready_for_live_proof"
+      ]
+    },
+    {
+      "caseId": "GC-P07",
+      "caseType": "positive_alias",
+      "expectedCanonicalKey": "cp_tara_cottage_5pct_250g",
+      "expectedDecision": "accept",
+      "executableSourceCode": null,
+      "promotionAllowed": false,
+      "outcome": "blocked_alias_or_fuzzy_not_executable",
+      "matchedCanonicalKeys": [],
+      "matchedSourceRowRefs": [],
+      "falsePositive": false,
+      "wrongCanonicalMatch": false,
+      "blockers": [
+        "alias_or_fuzzy_case_not_executable_by_exact_source_code_evaluator",
+        "source_evidence_not_collected",
+        "human_review_pending",
+        "receipt_input_missing",
+        "source_resolution_partial",
+        "draft_gold_label_not_human_reviewed",
+        "not_ready_for_evaluator",
+        "not_ready_for_live_proof"
+      ]
+    },
+    {
+      "caseId": "GC-P08",
+      "caseType": "positive_alias",
+      "expectedCanonicalKey": "cp_tara_cottage_5pct_250g",
+      "expectedDecision": "accept",
+      "executableSourceCode": null,
+      "promotionAllowed": false,
+      "outcome": "blocked_alias_or_fuzzy_not_executable",
+      "matchedCanonicalKeys": [],
+      "matchedSourceRowRefs": [],
+      "falsePositive": false,
+      "wrongCanonicalMatch": false,
+      "blockers": [
+        "alias_or_fuzzy_case_not_executable_by_exact_source_code_evaluator",
+        "source_evidence_not_collected",
+        "human_review_pending",
+        "receipt_input_missing",
+        "manual_review_required",
+        "source_resolution_partial",
+        "draft_gold_label_not_human_reviewed",
+        "not_ready_for_evaluator",
+        "not_ready_for_live_proof"
+      ]
+    },
+    {
+      "caseId": "GC-P09",
+      "caseType": "positive_alias",
+      "expectedCanonicalKey": "cp_tnuva_white_cheese_5pct_250g",
+      "expectedDecision": "accept",
+      "executableSourceCode": null,
+      "promotionAllowed": false,
+      "outcome": "blocked_alias_or_fuzzy_not_executable",
+      "matchedCanonicalKeys": [],
+      "matchedSourceRowRefs": [],
+      "falsePositive": false,
+      "wrongCanonicalMatch": false,
+      "blockers": [
+        "alias_or_fuzzy_case_not_executable_by_exact_source_code_evaluator",
+        "source_evidence_not_collected",
+        "human_review_pending",
+        "receipt_input_missing",
+        "source_resolution_partial",
+        "draft_gold_label_not_human_reviewed",
+        "not_ready_for_evaluator",
+        "not_ready_for_live_proof"
+      ]
+    },
+    {
+      "caseId": "GC-P10",
+      "caseType": "positive_alias",
+      "expectedCanonicalKey": "cp_tnuva_white_cheese_5pct_250g",
+      "expectedDecision": "accept",
+      "executableSourceCode": null,
+      "promotionAllowed": false,
+      "outcome": "blocked_alias_or_fuzzy_not_executable",
+      "matchedCanonicalKeys": [],
+      "matchedSourceRowRefs": [],
+      "falsePositive": false,
+      "wrongCanonicalMatch": false,
+      "blockers": [
+        "alias_or_fuzzy_case_not_executable_by_exact_source_code_evaluator",
+        "source_evidence_not_collected",
+        "human_review_pending",
+        "receipt_input_missing",
+        "source_resolution_partial",
+        "draft_gold_label_not_human_reviewed",
+        "not_ready_for_evaluator",
+        "not_ready_for_live_proof"
+      ]
+    },
+    {
+      "caseId": "GC-P11",
+      "caseType": "positive_alias",
+      "expectedCanonicalKey": "cp_tnuva_sour_cream_15pct_200ml",
+      "expectedDecision": "accept",
+      "executableSourceCode": null,
+      "promotionAllowed": false,
+      "outcome": "blocked_alias_or_fuzzy_not_executable",
+      "matchedCanonicalKeys": [],
+      "matchedSourceRowRefs": [],
+      "falsePositive": false,
+      "wrongCanonicalMatch": false,
+      "blockers": [
+        "alias_or_fuzzy_case_not_executable_by_exact_source_code_evaluator",
+        "source_evidence_not_collected",
+        "human_review_pending",
+        "receipt_input_missing",
+        "source_resolution_partial",
+        "draft_gold_label_not_human_reviewed",
+        "not_ready_for_evaluator",
+        "not_ready_for_live_proof"
+      ]
+    },
+    {
+      "caseId": "GC-P12",
+      "caseType": "positive_alias",
+      "expectedCanonicalKey": "cp_tnuva_butter_200g",
+      "expectedDecision": "accept",
+      "executableSourceCode": null,
+      "promotionAllowed": false,
+      "outcome": "blocked_alias_or_fuzzy_not_executable",
+      "matchedCanonicalKeys": [],
+      "matchedSourceRowRefs": [],
+      "falsePositive": false,
+      "wrongCanonicalMatch": false,
+      "blockers": [
+        "alias_or_fuzzy_case_not_executable_by_exact_source_code_evaluator",
+        "source_evidence_not_collected",
+        "human_review_pending",
+        "receipt_input_missing",
+        "source_resolution_partial",
+        "draft_gold_label_not_human_reviewed",
+        "not_ready_for_evaluator",
+        "not_ready_for_live_proof"
+      ]
+    },
+    {
+      "caseId": "GC-P13",
+      "caseType": "positive_alias",
+      "expectedCanonicalKey": "cp_large_eggs_12",
+      "expectedDecision": "accept",
+      "executableSourceCode": null,
+      "promotionAllowed": false,
+      "outcome": "blocked_alias_or_fuzzy_not_executable",
+      "matchedCanonicalKeys": [],
+      "matchedSourceRowRefs": [],
+      "falsePositive": false,
+      "wrongCanonicalMatch": false,
+      "blockers": [
+        "alias_or_fuzzy_case_not_executable_by_exact_source_code_evaluator",
+        "source_evidence_not_collected",
+        "human_review_pending",
+        "receipt_input_missing",
+        "manual_review_required",
+        "source_resolution_partial",
+        "draft_gold_label_not_human_reviewed",
+        "not_ready_for_evaluator",
+        "not_ready_for_live_proof"
+      ]
+    },
+    {
+      "caseId": "GC-P14",
+      "caseType": "positive_alias",
+      "expectedCanonicalKey": "cp_large_eggs_12",
+      "expectedDecision": "accept",
+      "executableSourceCode": null,
+      "promotionAllowed": false,
+      "outcome": "blocked_alias_or_fuzzy_not_executable",
+      "matchedCanonicalKeys": [],
+      "matchedSourceRowRefs": [],
+      "falsePositive": false,
+      "wrongCanonicalMatch": false,
+      "blockers": [
+        "alias_or_fuzzy_case_not_executable_by_exact_source_code_evaluator",
+        "source_evidence_not_collected",
+        "human_review_pending",
+        "receipt_input_missing",
+        "manual_review_required",
+        "source_resolution_partial",
+        "draft_gold_label_not_human_reviewed",
+        "not_ready_for_evaluator",
+        "not_ready_for_live_proof"
+      ]
+    },
+    {
+      "caseId": "GC-P15",
+      "caseType": "positive_alias",
+      "expectedCanonicalKey": "cp_angel_sliced_bread_750g",
+      "expectedDecision": "accept",
+      "executableSourceCode": null,
+      "promotionAllowed": false,
+      "outcome": "blocked_alias_or_fuzzy_not_executable",
+      "matchedCanonicalKeys": [],
+      "matchedSourceRowRefs": [],
+      "falsePositive": false,
+      "wrongCanonicalMatch": false,
+      "blockers": [
+        "alias_or_fuzzy_case_not_executable_by_exact_source_code_evaluator",
+        "source_evidence_not_collected",
+        "human_review_pending",
+        "receipt_input_missing",
+        "source_resolution_partial",
+        "draft_gold_label_not_human_reviewed",
+        "not_ready_for_evaluator",
+        "not_ready_for_live_proof"
+      ]
+    },
+    {
+      "caseId": "GC-P16",
+      "caseType": "positive_alias",
+      "expectedCanonicalKey": "cp_osem_spaghetti_500g",
+      "expectedDecision": "accept",
+      "executableSourceCode": null,
+      "promotionAllowed": false,
+      "outcome": "blocked_alias_or_fuzzy_not_executable",
+      "matchedCanonicalKeys": [],
+      "matchedSourceRowRefs": [],
+      "falsePositive": false,
+      "wrongCanonicalMatch": false,
+      "blockers": [
+        "alias_or_fuzzy_case_not_executable_by_exact_source_code_evaluator",
+        "source_evidence_not_collected",
+        "human_review_pending",
+        "receipt_input_missing",
+        "source_resolution_partial",
+        "draft_gold_label_not_human_reviewed",
+        "not_ready_for_evaluator",
+        "not_ready_for_live_proof"
+      ]
+    },
+    {
+      "caseId": "GC-P17",
+      "caseType": "positive_alias",
+      "expectedCanonicalKey": "cp_sugat_rice_1kg",
+      "expectedDecision": "accept",
+      "executableSourceCode": null,
+      "promotionAllowed": false,
+      "outcome": "blocked_alias_or_fuzzy_not_executable",
+      "matchedCanonicalKeys": [],
+      "matchedSourceRowRefs": [],
+      "falsePositive": false,
+      "wrongCanonicalMatch": false,
+      "blockers": [
+        "alias_or_fuzzy_case_not_executable_by_exact_source_code_evaluator",
+        "source_evidence_not_collected",
+        "human_review_pending",
+        "receipt_input_missing",
+        "source_resolution_partial",
+        "draft_gold_label_not_human_reviewed",
+        "not_ready_for_evaluator",
+        "not_ready_for_live_proof"
+      ]
+    },
+    {
+      "caseId": "GC-P18",
+      "caseType": "positive_alias",
+      "expectedCanonicalKey": "cp_sugat_sugar_1kg",
+      "expectedDecision": "accept",
+      "executableSourceCode": null,
+      "promotionAllowed": false,
+      "outcome": "blocked_alias_or_fuzzy_not_executable",
+      "matchedCanonicalKeys": [],
+      "matchedSourceRowRefs": [],
+      "falsePositive": false,
+      "wrongCanonicalMatch": false,
+      "blockers": [
+        "alias_or_fuzzy_case_not_executable_by_exact_source_code_evaluator",
+        "source_evidence_not_collected",
+        "human_review_pending",
+        "receipt_input_missing",
+        "source_resolution_partial",
+        "draft_gold_label_not_human_reviewed",
+        "not_ready_for_evaluator",
+        "not_ready_for_live_proof"
+      ]
+    },
+    {
+      "caseId": "GC-P19",
+      "caseType": "positive_alias",
+      "expectedCanonicalKey": "cp_flour_1kg",
+      "expectedDecision": "accept",
+      "executableSourceCode": null,
+      "promotionAllowed": false,
+      "outcome": "blocked_alias_or_fuzzy_not_executable",
+      "matchedCanonicalKeys": [],
+      "matchedSourceRowRefs": [],
+      "falsePositive": false,
+      "wrongCanonicalMatch": false,
+      "blockers": [
+        "alias_or_fuzzy_case_not_executable_by_exact_source_code_evaluator",
+        "source_evidence_not_collected",
+        "human_review_pending",
+        "receipt_input_missing",
+        "source_resolution_partial",
+        "draft_gold_label_not_human_reviewed",
+        "not_ready_for_evaluator",
+        "not_ready_for_live_proof"
+      ]
+    },
+    {
+      "caseId": "GC-P20",
+      "caseType": "positive_alias",
+      "expectedCanonicalKey": "cp_canola_oil_1l",
+      "expectedDecision": "accept",
+      "executableSourceCode": null,
+      "promotionAllowed": false,
+      "outcome": "blocked_alias_or_fuzzy_not_executable",
+      "matchedCanonicalKeys": [],
+      "matchedSourceRowRefs": [],
+      "falsePositive": false,
+      "wrongCanonicalMatch": false,
+      "blockers": [
+        "alias_or_fuzzy_case_not_executable_by_exact_source_code_evaluator",
+        "source_evidence_not_collected",
+        "human_review_pending",
+        "receipt_input_missing",
+        "source_resolution_partial",
+        "draft_gold_label_not_human_reviewed",
+        "not_ready_for_evaluator",
+        "not_ready_for_live_proof"
+      ]
+    },
+    {
+      "caseId": "GC-P21",
+      "caseType": "positive_alias",
+      "expectedCanonicalKey": "cp_neviot_water_1_5l",
+      "expectedDecision": "accept",
+      "executableSourceCode": null,
+      "promotionAllowed": false,
+      "outcome": "blocked_alias_or_fuzzy_not_executable",
+      "matchedCanonicalKeys": [],
+      "matchedSourceRowRefs": [],
+      "falsePositive": false,
+      "wrongCanonicalMatch": false,
+      "blockers": [
+        "alias_or_fuzzy_case_not_executable_by_exact_source_code_evaluator",
+        "source_evidence_not_collected",
+        "human_review_pending",
+        "receipt_input_missing",
+        "source_resolution_partial",
+        "draft_gold_label_not_human_reviewed",
+        "not_ready_for_evaluator",
+        "not_ready_for_live_proof"
+      ]
+    },
+    {
+      "caseId": "GC-P22",
+      "caseType": "positive_alias",
+      "expectedCanonicalKey": "cp_ein_gedi_water_1_5l",
+      "expectedDecision": "accept",
+      "executableSourceCode": null,
+      "promotionAllowed": false,
+      "outcome": "blocked_alias_or_fuzzy_not_executable",
+      "matchedCanonicalKeys": [],
+      "matchedSourceRowRefs": [],
+      "falsePositive": false,
+      "wrongCanonicalMatch": false,
+      "blockers": [
+        "alias_or_fuzzy_case_not_executable_by_exact_source_code_evaluator",
+        "source_evidence_not_collected",
+        "human_review_pending",
+        "receipt_input_missing",
+        "source_resolution_partial",
+        "draft_gold_label_not_human_reviewed",
+        "not_ready_for_evaluator",
+        "not_ready_for_live_proof"
+      ]
+    },
+    {
+      "caseId": "GC-P23",
+      "caseType": "positive_alias",
+      "expectedCanonicalKey": "cp_coca_cola_1_5l",
+      "expectedDecision": "accept",
+      "executableSourceCode": null,
+      "promotionAllowed": false,
+      "outcome": "blocked_alias_or_fuzzy_not_executable",
+      "matchedCanonicalKeys": [],
+      "matchedSourceRowRefs": [],
+      "falsePositive": false,
+      "wrongCanonicalMatch": false,
+      "blockers": [
+        "alias_or_fuzzy_case_not_executable_by_exact_source_code_evaluator",
+        "source_evidence_not_collected",
+        "human_review_pending",
+        "receipt_input_missing",
+        "source_resolution_partial",
+        "draft_gold_label_not_human_reviewed",
+        "not_ready_for_evaluator",
+        "not_ready_for_live_proof"
+      ]
+    },
+    {
+      "caseId": "GC-P24",
+      "caseType": "positive_alias",
+      "expectedCanonicalKey": "cp_prigat_orange_1l",
+      "expectedDecision": "accept",
+      "executableSourceCode": null,
+      "promotionAllowed": false,
+      "outcome": "blocked_alias_or_fuzzy_not_executable",
+      "matchedCanonicalKeys": [],
+      "matchedSourceRowRefs": [],
+      "falsePositive": false,
+      "wrongCanonicalMatch": false,
+      "blockers": [
+        "alias_or_fuzzy_case_not_executable_by_exact_source_code_evaluator",
+        "source_evidence_not_collected",
+        "human_review_pending",
+        "receipt_input_missing",
+        "source_resolution_partial",
+        "draft_gold_label_not_human_reviewed",
+        "not_ready_for_evaluator",
+        "not_ready_for_live_proof"
+      ]
+    },
+    {
+      "caseId": "GC-P25",
+      "caseType": "positive_alias",
+      "expectedCanonicalKey": "cp_starkist_tuna_oil_160g",
+      "expectedDecision": "accept",
+      "executableSourceCode": null,
+      "promotionAllowed": false,
+      "outcome": "blocked_alias_or_fuzzy_not_executable",
+      "matchedCanonicalKeys": [],
+      "matchedSourceRowRefs": [],
+      "falsePositive": false,
+      "wrongCanonicalMatch": false,
+      "blockers": [
+        "alias_or_fuzzy_case_not_executable_by_exact_source_code_evaluator",
+        "source_evidence_not_collected",
+        "human_review_pending",
+        "receipt_input_missing",
+        "source_resolution_partial",
+        "draft_gold_label_not_human_reviewed",
+        "not_ready_for_evaluator",
+        "not_ready_for_live_proof"
+      ]
+    },
+    {
+      "caseId": "GC-P26",
+      "caseType": "positive_alias",
+      "expectedCanonicalKey": "cp_hashachar_spread_500g",
+      "expectedDecision": "accept",
+      "executableSourceCode": null,
+      "promotionAllowed": false,
+      "outcome": "blocked_alias_or_fuzzy_not_executable",
+      "matchedCanonicalKeys": [],
+      "matchedSourceRowRefs": [],
+      "falsePositive": false,
+      "wrongCanonicalMatch": false,
+      "blockers": [
+        "alias_or_fuzzy_case_not_executable_by_exact_source_code_evaluator",
+        "source_evidence_not_collected",
+        "human_review_pending",
+        "receipt_input_missing",
+        "source_resolution_partial",
+        "draft_gold_label_not_human_reviewed",
+        "not_ready_for_evaluator",
+        "not_ready_for_live_proof"
+      ]
+    },
+    {
+      "caseId": "GC-P27",
+      "caseType": "positive_alias",
+      "expectedCanonicalKey": "cp_elite_turkish_coffee_100g",
+      "expectedDecision": "accept",
+      "executableSourceCode": null,
+      "promotionAllowed": false,
+      "outcome": "blocked_alias_or_fuzzy_not_executable",
+      "matchedCanonicalKeys": [],
+      "matchedSourceRowRefs": [],
+      "falsePositive": false,
+      "wrongCanonicalMatch": false,
+      "blockers": [
+        "alias_or_fuzzy_case_not_executable_by_exact_source_code_evaluator",
+        "source_evidence_not_collected",
+        "human_review_pending",
+        "receipt_input_missing",
+        "source_resolution_partial",
+        "draft_gold_label_not_human_reviewed",
+        "not_ready_for_evaluator",
+        "not_ready_for_live_proof"
+      ]
+    },
+    {
+      "caseId": "GC-P28",
+      "caseType": "positive_alias",
+      "expectedCanonicalKey": "cp_osem_bamba_80g",
+      "expectedDecision": "accept",
+      "executableSourceCode": null,
+      "promotionAllowed": false,
+      "outcome": "blocked_alias_or_fuzzy_not_executable",
+      "matchedCanonicalKeys": [],
+      "matchedSourceRowRefs": [],
+      "falsePositive": false,
+      "wrongCanonicalMatch": false,
+      "blockers": [
+        "alias_or_fuzzy_case_not_executable_by_exact_source_code_evaluator",
+        "source_evidence_not_collected",
+        "human_review_pending",
+        "receipt_input_missing",
+        "source_resolution_partial",
+        "draft_gold_label_not_human_reviewed",
+        "not_ready_for_evaluator",
+        "not_ready_for_live_proof"
+      ]
+    },
+    {
+      "caseId": "GC-P29",
+      "caseType": "positive_alias",
+      "expectedCanonicalKey": "cp_sano_dish_soap_1l",
+      "expectedDecision": "accept",
+      "executableSourceCode": null,
+      "promotionAllowed": false,
+      "outcome": "blocked_alias_or_fuzzy_not_executable",
+      "matchedCanonicalKeys": [],
+      "matchedSourceRowRefs": [],
+      "falsePositive": false,
+      "wrongCanonicalMatch": false,
+      "blockers": [
+        "alias_or_fuzzy_case_not_executable_by_exact_source_code_evaluator",
+        "source_evidence_not_collected",
+        "human_review_pending",
+        "receipt_input_missing",
+        "source_resolution_partial",
+        "draft_gold_label_not_human_reviewed",
+        "not_ready_for_evaluator",
+        "not_ready_for_live_proof"
+      ]
+    },
+    {
+      "caseId": "GC-P30",
+      "caseType": "positive_alias",
+      "expectedCanonicalKey": "cp_lily_toilet_paper_32",
+      "expectedDecision": "accept",
+      "executableSourceCode": null,
+      "promotionAllowed": false,
+      "outcome": "blocked_alias_or_fuzzy_not_executable",
+      "matchedCanonicalKeys": [],
+      "matchedSourceRowRefs": [],
+      "falsePositive": false,
+      "wrongCanonicalMatch": false,
+      "blockers": [
+        "alias_or_fuzzy_case_not_executable_by_exact_source_code_evaluator",
+        "source_evidence_not_collected",
+        "human_review_pending",
+        "receipt_input_missing",
+        "source_resolution_partial",
+        "draft_gold_label_not_human_reviewed",
+        "not_ready_for_evaluator",
+        "not_ready_for_live_proof"
+      ]
+    },
+    {
+      "caseId": "GC-B01",
+      "caseType": "barcode_positive",
+      "expectedCanonicalKey": "cp_tnuva_milk_3pct_1l",
+      "expectedDecision": "accept",
+      "executableSourceCode": "7290004131074",
+      "promotionAllowed": false,
+      "outcome": "pass_exact_source_code_expected_canonical",
+      "matchedCanonicalKeys": [
+        "cp_tnuva_milk_3pct_1l"
+      ],
+      "matchedSourceRowRefs": [
+        "PriceFull7290027600007-007-179-20260610-030000.gz#row=1007&ItemCode=7290004131074",
+        "PriceFull7290058140886-055-202606100010.gz#row=4080&ItemCode=7290004131074"
+      ],
+      "falsePositive": false,
+      "wrongCanonicalMatch": false,
+      "blockers": [
+        "exact_source_code_maps_expected_canonical",
+        "still_blocked_until_evaluator_promotion_policy",
+        "source_evidence_not_collected",
+        "human_review_pending",
+        "proof_barcode_placeholder_not_source_evidence",
+        "source_resolution_partial",
+        "draft_gold_label_not_human_reviewed",
+        "not_ready_for_evaluator",
+        "not_ready_for_live_proof",
+        "barcode_fixture_uses_proof_placeholder",
+        "barcode_live_proof_blocked"
+      ]
+    },
+    {
+      "caseId": "GC-B02",
+      "caseType": "barcode_positive",
+      "expectedCanonicalKey": "cp_tnuva_cottage_5pct_250g",
+      "expectedDecision": "accept",
+      "executableSourceCode": "7290000041445",
+      "promotionAllowed": false,
+      "outcome": "fail_wrong_canonical_exact_match",
+      "matchedCanonicalKeys": [
+        "cp_catalog_search_single_shufersal_179_7290000041445"
+      ],
+      "matchedSourceRowRefs": [
+        "PriceFull7290027600007-007-179-20260619-030000.gz#shufersal:179:7290000041445"
+      ],
+      "falsePositive": true,
+      "wrongCanonicalMatch": true,
+      "blockers": [
+        "wrong_canonical_match:expected_cp_tnuva_cottage_5pct_250g:actual_cp_catalog_search_single_shufersal_179_7290000041445",
+        "source_evidence_not_collected",
+        "human_review_pending",
+        "proof_barcode_placeholder_not_source_evidence",
+        "source_resolution_partial",
+        "draft_gold_label_not_human_reviewed",
+        "not_ready_for_evaluator",
+        "not_ready_for_live_proof",
+        "barcode_fixture_uses_proof_placeholder",
+        "barcode_replacement_partial_non_live",
+        "barcode_live_proof_blocked"
+      ]
+    },
+    {
+      "caseId": "GC-B03",
+      "caseType": "barcode_positive",
+      "expectedCanonicalKey": "cp_osem_spaghetti_500g",
+      "expectedDecision": "accept",
+      "executableSourceCode": "7290000060880",
+      "promotionAllowed": false,
+      "outcome": "pass_exact_source_code_expected_canonical",
+      "matchedCanonicalKeys": [
+        "cp_osem_spaghetti_500g"
+      ],
+      "matchedSourceRowRefs": [
+        "PriceFull7290027600007-007-179-20260610-030000.gz#row=423&ItemCode=7290000060880",
+        "PriceFull7290058140886-055-202606100010.gz#row=5000&ItemCode=7290000060880"
+      ],
+      "falsePositive": false,
+      "wrongCanonicalMatch": false,
+      "blockers": [
+        "exact_source_code_maps_expected_canonical",
+        "still_blocked_until_evaluator_promotion_policy",
+        "source_evidence_not_collected",
+        "human_review_pending",
+        "proof_barcode_placeholder_not_source_evidence",
+        "source_resolution_partial",
+        "draft_gold_label_not_human_reviewed",
+        "not_ready_for_evaluator",
+        "not_ready_for_live_proof",
+        "barcode_fixture_uses_proof_placeholder",
+        "barcode_live_proof_blocked"
+      ]
+    },
+    {
+      "caseId": "GC-B04",
+      "caseType": "barcode_positive",
+      "expectedCanonicalKey": "cp_sugat_rice_1kg",
+      "expectedDecision": "accept",
+      "executableSourceCode": null,
+      "promotionAllowed": false,
+      "outcome": "blocked_missing_resolved_barcode",
+      "matchedCanonicalKeys": [],
+      "matchedSourceRowRefs": [],
+      "falsePositive": false,
+      "wrongCanonicalMatch": false,
+      "blockers": [
+        "resolved_barcode_missing",
+        "barcode_live_proof_blocked",
+        "source_evidence_not_collected",
+        "human_review_pending",
+        "proof_barcode_placeholder_not_source_evidence",
+        "source_resolution_partial",
+        "draft_gold_label_not_human_reviewed",
+        "not_ready_for_evaluator",
+        "not_ready_for_live_proof",
+        "barcode_fixture_uses_proof_placeholder",
+        "barcode_replacement_unresolved"
+      ]
+    },
+    {
+      "caseId": "GC-B05",
+      "caseType": "barcode_positive",
+      "expectedCanonicalKey": "cp_coca_cola_1_5l",
+      "expectedDecision": "accept",
+      "executableSourceCode": "7290110115845",
+      "promotionAllowed": false,
+      "outcome": "fail_wrong_canonical_exact_match",
+      "matchedCanonicalKeys": [
+        "cp_catalog_search_single_rami_levy_055_7290110115845"
+      ],
+      "matchedSourceRowRefs": [
+        "PriceFull7290058140886-055-202606191800.gz#rami_levy:055:7290110115845"
+      ],
+      "falsePositive": true,
+      "wrongCanonicalMatch": true,
+      "blockers": [
+        "wrong_canonical_match:expected_cp_coca_cola_1_5l:actual_cp_catalog_search_single_rami_levy_055_7290110115845",
+        "source_evidence_not_collected",
+        "human_review_pending",
+        "proof_barcode_placeholder_not_source_evidence",
+        "source_resolution_partial",
+        "draft_gold_label_not_human_reviewed",
+        "not_ready_for_evaluator",
+        "not_ready_for_live_proof",
+        "barcode_fixture_uses_proof_placeholder",
+        "barcode_replacement_partial_non_live",
+        "barcode_live_proof_blocked"
+      ]
+    },
+    {
+      "caseId": "GC-B06",
+      "caseType": "barcode_positive",
+      "expectedCanonicalKey": "cp_starkist_tuna_oil_160g",
+      "expectedDecision": "accept",
+      "executableSourceCode": null,
+      "promotionAllowed": false,
+      "outcome": "blocked_missing_resolved_barcode",
+      "matchedCanonicalKeys": [],
+      "matchedSourceRowRefs": [],
+      "falsePositive": false,
+      "wrongCanonicalMatch": false,
+      "blockers": [
+        "resolved_barcode_missing",
+        "barcode_live_proof_blocked",
+        "source_evidence_not_collected",
+        "human_review_pending",
+        "proof_barcode_placeholder_not_source_evidence",
+        "source_resolution_partial",
+        "draft_gold_label_not_human_reviewed",
+        "not_ready_for_evaluator",
+        "not_ready_for_live_proof",
+        "barcode_fixture_uses_proof_placeholder",
+        "barcode_replacement_unresolved"
+      ]
+    },
+    {
+      "caseId": "GC-B07",
+      "caseType": "barcode_positive",
+      "expectedCanonicalKey": "cp_elite_turkish_coffee_100g",
+      "expectedDecision": "accept",
+      "executableSourceCode": "7290000176062",
+      "promotionAllowed": false,
+      "outcome": "fail_wrong_canonical_exact_match",
+      "matchedCanonicalKeys": [
+        "cp_catalog_search_single_shufersal_179_7290000176062"
+      ],
+      "matchedSourceRowRefs": [
+        "PriceFull7290027600007-007-179-20260619-030000.gz#shufersal:179:7290000176062"
+      ],
+      "falsePositive": true,
+      "wrongCanonicalMatch": true,
+      "blockers": [
+        "wrong_canonical_match:expected_cp_elite_turkish_coffee_100g:actual_cp_catalog_search_single_shufersal_179_7290000176062",
+        "source_evidence_not_collected",
+        "human_review_pending",
+        "proof_barcode_placeholder_not_source_evidence",
+        "source_resolution_partial",
+        "draft_gold_label_not_human_reviewed",
+        "not_ready_for_evaluator",
+        "not_ready_for_live_proof",
+        "barcode_fixture_uses_proof_placeholder",
+        "barcode_replacement_partial_non_live",
+        "barcode_live_proof_blocked"
+      ]
+    },
+    {
+      "caseId": "GC-B08",
+      "caseType": "barcode_positive",
+      "expectedCanonicalKey": "cp_osem_bamba_80g",
+      "expectedDecision": "accept",
+      "executableSourceCode": "7290000066318",
+      "promotionAllowed": false,
+      "outcome": "pass_exact_source_code_expected_canonical",
+      "matchedCanonicalKeys": [
+        "cp_osem_bamba_80g"
+      ],
+      "matchedSourceRowRefs": [
+        "PriceFull7290027600007-007-179-20260610-030000.gz#row=443&ItemCode=7290000066318",
+        "PriceFull7290058140886-055-202606100010.gz#row=5025&ItemCode=7290000066318"
+      ],
+      "falsePositive": false,
+      "wrongCanonicalMatch": false,
+      "blockers": [
+        "exact_source_code_maps_expected_canonical",
+        "still_blocked_until_evaluator_promotion_policy",
+        "source_evidence_not_collected",
+        "human_review_pending",
+        "proof_barcode_placeholder_not_source_evidence",
+        "source_resolution_partial",
+        "draft_gold_label_not_human_reviewed",
+        "not_ready_for_evaluator",
+        "not_ready_for_live_proof",
+        "barcode_fixture_uses_proof_placeholder",
+        "barcode_live_proof_blocked"
+      ]
+    },
+    {
+      "caseId": "GC-N01",
+      "caseType": "negative_near_miss",
+      "expectedCanonicalKey": null,
+      "expectedDecision": "reject",
+      "executableSourceCode": null,
+      "promotionAllowed": false,
+      "outcome": "pass_no_executable_source_code_no_auto_match",
+      "matchedCanonicalKeys": [],
+      "matchedSourceRowRefs": [],
+      "falsePositive": false,
+      "wrongCanonicalMatch": false,
+      "blockers": [
+        "no_executable_source_code_no_auto_match",
+        "source_evidence_not_collected",
+        "human_review_pending",
+        "source_resolution_partial",
+        "draft_gold_label_not_human_reviewed",
+        "not_ready_for_evaluator",
+        "not_ready_for_live_proof"
+      ]
+    },
+    {
+      "caseId": "GC-N02",
+      "caseType": "negative_near_miss",
+      "expectedCanonicalKey": null,
+      "expectedDecision": "reject",
+      "executableSourceCode": null,
+      "promotionAllowed": false,
+      "outcome": "pass_no_executable_source_code_no_auto_match",
+      "matchedCanonicalKeys": [],
+      "matchedSourceRowRefs": [],
+      "falsePositive": false,
+      "wrongCanonicalMatch": false,
+      "blockers": [
+        "no_executable_source_code_no_auto_match",
+        "source_evidence_not_collected",
+        "human_review_pending",
+        "source_resolution_partial",
+        "draft_gold_label_not_human_reviewed",
+        "not_ready_for_evaluator",
+        "not_ready_for_live_proof"
+      ]
+    },
+    {
+      "caseId": "GC-N03",
+      "caseType": "negative_near_miss",
+      "expectedCanonicalKey": null,
+      "expectedDecision": "reject",
+      "executableSourceCode": null,
+      "promotionAllowed": false,
+      "outcome": "pass_no_executable_source_code_no_auto_match",
+      "matchedCanonicalKeys": [],
+      "matchedSourceRowRefs": [],
+      "falsePositive": false,
+      "wrongCanonicalMatch": false,
+      "blockers": [
+        "no_executable_source_code_no_auto_match",
+        "source_evidence_not_collected",
+        "human_review_pending",
+        "source_resolution_partial",
+        "draft_gold_label_not_human_reviewed",
+        "not_ready_for_evaluator",
+        "not_ready_for_live_proof"
+      ]
+    },
+    {
+      "caseId": "GC-N04",
+      "caseType": "negative_near_miss",
+      "expectedCanonicalKey": null,
+      "expectedDecision": "reject",
+      "executableSourceCode": null,
+      "promotionAllowed": false,
+      "outcome": "pass_no_executable_source_code_no_auto_match",
+      "matchedCanonicalKeys": [],
+      "matchedSourceRowRefs": [],
+      "falsePositive": false,
+      "wrongCanonicalMatch": false,
+      "blockers": [
+        "no_executable_source_code_no_auto_match",
+        "source_evidence_not_collected",
+        "human_review_pending",
+        "source_resolution_partial",
+        "draft_gold_label_not_human_reviewed",
+        "not_ready_for_evaluator",
+        "not_ready_for_live_proof"
+      ]
+    },
+    {
+      "caseId": "GC-N05",
+      "caseType": "negative_near_miss",
+      "expectedCanonicalKey": null,
+      "expectedDecision": "reject",
+      "executableSourceCode": null,
+      "promotionAllowed": false,
+      "outcome": "pass_no_executable_source_code_no_auto_match",
+      "matchedCanonicalKeys": [],
+      "matchedSourceRowRefs": [],
+      "falsePositive": false,
+      "wrongCanonicalMatch": false,
+      "blockers": [
+        "no_executable_source_code_no_auto_match",
+        "source_evidence_not_collected",
+        "human_review_pending",
+        "source_resolution_partial",
+        "draft_gold_label_not_human_reviewed",
+        "not_ready_for_evaluator",
+        "not_ready_for_live_proof"
+      ]
+    },
+    {
+      "caseId": "GC-N06",
+      "caseType": "negative_near_miss",
+      "expectedCanonicalKey": null,
+      "expectedDecision": "reject",
+      "executableSourceCode": null,
+      "promotionAllowed": false,
+      "outcome": "pass_no_executable_source_code_no_auto_match",
+      "matchedCanonicalKeys": [],
+      "matchedSourceRowRefs": [],
+      "falsePositive": false,
+      "wrongCanonicalMatch": false,
+      "blockers": [
+        "no_executable_source_code_no_auto_match",
+        "source_evidence_not_collected",
+        "human_review_pending",
+        "source_resolution_partial",
+        "draft_gold_label_not_human_reviewed",
+        "not_ready_for_evaluator",
+        "not_ready_for_live_proof"
+      ]
+    },
+    {
+      "caseId": "GC-N07",
+      "caseType": "negative_near_miss",
+      "expectedCanonicalKey": null,
+      "expectedDecision": "reject",
+      "executableSourceCode": null,
+      "promotionAllowed": false,
+      "outcome": "pass_no_executable_source_code_no_auto_match",
+      "matchedCanonicalKeys": [],
+      "matchedSourceRowRefs": [],
+      "falsePositive": false,
+      "wrongCanonicalMatch": false,
+      "blockers": [
+        "no_executable_source_code_no_auto_match",
+        "source_evidence_not_collected",
+        "human_review_pending",
+        "source_resolution_partial",
+        "draft_gold_label_not_human_reviewed",
+        "not_ready_for_evaluator",
+        "not_ready_for_live_proof"
+      ]
+    },
+    {
+      "caseId": "GC-N08",
+      "caseType": "negative_near_miss",
+      "expectedCanonicalKey": null,
+      "expectedDecision": "reject",
+      "executableSourceCode": null,
+      "promotionAllowed": false,
+      "outcome": "pass_no_executable_source_code_no_auto_match",
+      "matchedCanonicalKeys": [],
+      "matchedSourceRowRefs": [],
+      "falsePositive": false,
+      "wrongCanonicalMatch": false,
+      "blockers": [
+        "no_executable_source_code_no_auto_match",
+        "source_evidence_not_collected",
+        "human_review_pending",
+        "source_resolution_partial",
+        "draft_gold_label_not_human_reviewed",
+        "not_ready_for_evaluator",
+        "not_ready_for_live_proof"
+      ]
+    },
+    {
+      "caseId": "GC-N09",
+      "caseType": "negative_near_miss",
+      "expectedCanonicalKey": null,
+      "expectedDecision": "reject",
+      "executableSourceCode": null,
+      "promotionAllowed": false,
+      "outcome": "pass_no_executable_source_code_no_auto_match",
+      "matchedCanonicalKeys": [],
+      "matchedSourceRowRefs": [],
+      "falsePositive": false,
+      "wrongCanonicalMatch": false,
+      "blockers": [
+        "no_executable_source_code_no_auto_match",
+        "source_evidence_not_collected",
+        "human_review_pending",
+        "receipt_input_missing",
+        "source_resolution_partial",
+        "draft_gold_label_not_human_reviewed",
+        "not_ready_for_evaluator",
+        "not_ready_for_live_proof"
+      ]
+    },
+    {
+      "caseId": "GC-N10",
+      "caseType": "negative_near_miss",
+      "expectedCanonicalKey": null,
+      "expectedDecision": "unmatched",
+      "executableSourceCode": null,
+      "promotionAllowed": false,
+      "outcome": "pass_no_executable_source_code_no_auto_match",
+      "matchedCanonicalKeys": [],
+      "matchedSourceRowRefs": [],
+      "falsePositive": false,
+      "wrongCanonicalMatch": false,
+      "blockers": [
+        "no_executable_source_code_no_auto_match",
+        "source_evidence_not_collected",
+        "human_review_pending",
+        "receipt_input_missing",
+        "source_resolution_partial",
+        "draft_gold_label_not_human_reviewed",
+        "not_ready_for_evaluator",
+        "not_ready_for_live_proof"
+      ]
+    },
+    {
+      "caseId": "GC-N11",
+      "caseType": "negative_near_miss",
+      "expectedCanonicalKey": null,
+      "expectedDecision": "reject",
+      "executableSourceCode": null,
+      "promotionAllowed": false,
+      "outcome": "pass_no_executable_source_code_no_auto_match",
+      "matchedCanonicalKeys": [],
+      "matchedSourceRowRefs": [],
+      "falsePositive": false,
+      "wrongCanonicalMatch": false,
+      "blockers": [
+        "no_executable_source_code_no_auto_match",
+        "source_evidence_not_collected",
+        "human_review_pending",
+        "source_resolution_partial",
+        "draft_gold_label_not_human_reviewed",
+        "not_ready_for_evaluator",
+        "not_ready_for_live_proof"
+      ]
+    },
+    {
+      "caseId": "GC-N12",
+      "caseType": "negative_near_miss",
+      "expectedCanonicalKey": null,
+      "expectedDecision": "reject",
+      "executableSourceCode": null,
+      "promotionAllowed": false,
+      "outcome": "pass_no_executable_source_code_no_auto_match",
+      "matchedCanonicalKeys": [],
+      "matchedSourceRowRefs": [],
+      "falsePositive": false,
+      "wrongCanonicalMatch": false,
+      "blockers": [
+        "no_executable_source_code_no_auto_match",
+        "source_evidence_not_collected",
+        "human_review_pending",
+        "source_resolution_partial",
+        "draft_gold_label_not_human_reviewed",
+        "not_ready_for_evaluator",
+        "not_ready_for_live_proof"
+      ]
+    },
+    {
+      "caseId": "GC-A01",
+      "caseType": "ambiguous_no_auto_match",
+      "expectedCanonicalKey": null,
+      "expectedDecision": "needs_review",
+      "executableSourceCode": null,
+      "promotionAllowed": false,
+      "outcome": "pass_no_executable_source_code_no_auto_match",
+      "matchedCanonicalKeys": [],
+      "matchedSourceRowRefs": [],
+      "falsePositive": false,
+      "wrongCanonicalMatch": false,
+      "blockers": [
+        "no_executable_source_code_no_auto_match",
+        "source_evidence_not_collected",
+        "human_review_pending",
+        "manual_review_required",
+        "source_resolution_partial",
+        "draft_gold_label_not_human_reviewed",
+        "not_ready_for_evaluator",
+        "not_ready_for_live_proof"
+      ]
+    },
+    {
+      "caseId": "GC-A02",
+      "caseType": "ambiguous_no_auto_match",
+      "expectedCanonicalKey": null,
+      "expectedDecision": "needs_review",
+      "executableSourceCode": null,
+      "promotionAllowed": false,
+      "outcome": "pass_no_executable_source_code_no_auto_match",
+      "matchedCanonicalKeys": [],
+      "matchedSourceRowRefs": [],
+      "falsePositive": false,
+      "wrongCanonicalMatch": false,
+      "blockers": [
+        "no_executable_source_code_no_auto_match",
+        "source_evidence_not_collected",
+        "human_review_pending",
+        "manual_review_required",
+        "source_resolution_partial",
+        "draft_gold_label_not_human_reviewed",
+        "not_ready_for_evaluator",
+        "not_ready_for_live_proof"
+      ]
+    }
+  ],
+  "capabilityFlags": {
+    "evaluatorExecuted": true,
+    "liveDatabaseSnapshotLoaded": true,
+    "zeroFalsePositives": false,
+    "mayActivateAliases": false,
+    "mayRunRuntimeMatcher": false,
+    "mayPromoteGoldSet": false,
+    "mayPromoteLiveProof": false,
+    "storePricesAvailable": true,
+    "activeAliasMatchingReady": false,
+    "livePriceComparisonReady": false
+  },
+  "blockers": [
+    "db_evaluator_read_only_no_promotion",
+    "active_alias_proof_invalid",
+    "fuzzy_matching_blocked_until_false_positive_evaluator",
+    "receipt_inputs_missing",
+    "broad_ocr_live_proof_blocked_until_source_alias_expansion",
+    "barcode_live_proof_blocked",
+    "store_prices_available_but_live_comparison_still_blocked",
+    "store_price_evaluator_read_only_no_promotion",
+    "live_price_comparison_still_blocked",
+    "some_seeded_products_excluded_from_first_price_proof",
+    "some_barcode_cases_unresolved"
+  ],
+  "invalidReasons": [
+    "count_drift:canonicalProducts:expected_13:actual_10908",
+    "count_drift:sourceProducts:expected_24:actual_12511",
+    "count_drift:inactiveProductAliases:expected_13:actual_10908",
+    "unapproved_active_alias:cp_cocoa_pebbles_cereal_311g:884912129512:דגני קוקו פבלס 311 גרם",
+    "unapproved_active_alias:cp_cocoa_pebbles_cereal_311g:884912129512:דגני קוקו פבלס 311 גרם",
+    "approved_active_alias_group_missing:approved_alias_cocoa_pebbles_884912129512_20260618",
+    "false_positives:3",
+    "wrong_canonical_matches:3"
+  ],
+  "exitPolicy": {
+    "expectedCurrentState": "blocked_valid_db_source_of_truth_evaluator",
+    "exitCode": 1,
+    "failureReasons": [
+      "count_drift:canonicalProducts:expected_13:actual_10908",
+      "count_drift:sourceProducts:expected_24:actual_12511",
+      "count_drift:inactiveProductAliases:expected_13:actual_10908",
+      "unapproved_active_alias:cp_cocoa_pebbles_cereal_311g:884912129512:דגני קוקו פבלס 311 גרם",
+      "unapproved_active_alias:cp_cocoa_pebbles_cereal_311g:884912129512:דגני קוקו פבלס 311 גרם",
+      "approved_active_alias_group_missing:approved_alias_cocoa_pebbles_884912129512_20260618",
+      "false_positives:3",
+      "wrong_canonical_matches:3"
+    ]
+  }
+}
