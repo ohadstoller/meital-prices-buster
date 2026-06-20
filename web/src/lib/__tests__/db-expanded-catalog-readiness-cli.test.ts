@@ -27,23 +27,43 @@ describe("expanded catalog readiness CLI", () => {
     expect(report).toMatchObject({
       artifactKind: "expanded_catalog_readiness_report",
       mode: "read-only",
-      status: "blocked_valid_expanded_catalog_readiness",
+      status: "local_runtime_exact_code_eligible",
       validation: {
         activeImportedBarcodeAliasesZero: true,
         contentBoundAliasRowsMatchReport: true,
         contentBoundSourceRowsMatchReport: true,
         contentBoundStorePriceRowsMatchReport: true,
       },
+      promotionContract: {
+        currentState: "local_runtime_exact_code_eligible",
+        states: {
+          diagnosticOnly: {
+            eligible: true,
+          },
+          localRuntimeExactCodeEligible: {
+            eligible: true,
+          },
+          liveRuntimeExactCodeEligible: {
+            eligible: false,
+          },
+          customerFacingCheaperEligible: {
+            eligible: false,
+          },
+        },
+      },
       capabilityFlags: {
         expandedCatalogSearchRowsAvailable: true,
         mayUseForLocalRuntimeExactCodeDiagnostic: true,
+        mayUseForLocalRuntimeExactCodeLookup: true,
+        mayUseForLiveRuntimeExactCodeLookup: false,
+        mayUseForCustomerFacingCheaperEvidence: false,
         mayActivateAliases: false,
         mayClaimArbitraryHebrewReceiptSupport: false,
         mayEnableFuzzyMatching: false,
         mayPromoteLiveProof: false,
-        mayUseForRuntimeExactCodeLookup: false,
+        mayUseForRuntimeExactCodeLookup: true,
         releaseGateCleared: false,
-        runtimeUseScope: "local_diagnostic_only",
+        runtimeUseScope: "local_runtime_exact_code_eligible",
       },
       strictVerification: {
         passed: true,

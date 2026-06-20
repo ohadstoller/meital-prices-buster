@@ -13,6 +13,16 @@ Machine-readable local evidence:
 
 - [`expanded-catalog-readiness-2026-06-19.json`](./expanded-catalog-readiness-2026-06-19.json)
 
+2026-06-20 follow-up: this historical report has been superseded for runtime
+promotion semantics by
+[`runtime-exact-code-promotion-contract-2026-06-20.md`](./runtime-exact-code-promotion-contract-2026-06-20.md)
+and
+[`full-catalog-runtime-readiness-2026-06-20.json`](./full-catalog-runtime-readiness-2026-06-20.json).
+The 2026-06-20 contract allows local runtime exact-code lookup over imported
+selected-store source rows, while live runtime lookup, aliases, fuzzy/name
+matching, arbitrary Hebrew receipt support, and customer-facing cheaper proof
+remain separately gated.
+
 The report validates the controlled local catalog-search import as searchable
 exact-code catalog evidence, while keeping release proof blocked.
 

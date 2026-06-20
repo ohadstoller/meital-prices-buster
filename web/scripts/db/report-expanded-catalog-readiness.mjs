@@ -424,13 +424,14 @@ function buildReadinessReport({ databaseSnapshot, importReport, options }) {
   );
   const blockedValid = invalidReasons.length === 0;
   const blockers = buildBlockers(importReport, actual);
+  const promotionContract = buildPromotionContract(blockedValid, actual);
 
   return {
     artifactKind: "expanded_catalog_readiness_report",
-    artifactVersion: "1.0",
+    artifactVersion: "1.1",
     mode: "read-only",
     status: blockedValid
-      ? "blocked_valid_expanded_catalog_readiness"
+      ? promotionContract.currentState
       : "invalid_expanded_catalog_readiness",
     generatedAt: new Date().toISOString(),
     inputRefs: {
@@ -497,25 +498,81 @@ function buildReadinessReport({ databaseSnapshot, importReport, options }) {
           actual.price_snapshot_date_range.max === importReport.inputRefs?.snapshot_date),
       strictImportVerificationPassed: databaseSnapshot.strictVerification.passed,
     },
+    promotionContract,
     capabilityFlags: {
       evaluatorExecuted: true,
       expandedCatalogSearchRowsAvailable: blockedValid && actual.source_products > 0,
-      mayUseForRuntimeExactCodeLookup: false,
+      mayUseForRuntimeExactCodeLookup:
+        promotionContract.states.localRuntimeExactCodeEligible.eligible,
       mayUseForLocalRuntimeExactCodeDiagnostic: blockedValid && actual.source_products > 0,
+      mayUseForLocalRuntimeExactCodeLookup:
+        promotionContract.states.localRuntimeExactCodeEligible.eligible,
+      mayUseForLiveRuntimeExactCodeLookup:
+        promotionContract.states.liveRuntimeExactCodeEligible.eligible,
+      mayUseForCustomerFacingCheaperEvidence:
+        promotionContract.states.customerFacingCheaperEligible.eligible,
       mayRunLocalSmokeAsDiagnostic: blockedValid && actual.source_products > 0,
       mayActivateAliases: false,
       mayEnableFuzzyMatching: false,
       mayPromoteLiveProof: false,
       mayClaimArbitraryHebrewReceiptSupport: false,
       releaseGateCleared: false,
-      runtimeUseScope: blockedValid ? "local_diagnostic_only" : "blocked",
+      runtimeUseScope: blockedValid ? promotionContract.currentState : "blocked",
     },
     blockers,
     invalidReasons,
     exitPolicy: {
-      expectedCurrentState: "blocked_valid_expanded_catalog_readiness",
+      expectedCurrentState: "local_runtime_exact_code_eligible",
       exitCode: blockedValid ? 0 : 1,
       failureReasons: invalidReasons,
+    },
+  };
+}
+
+function buildPromotionContract(blockedValid, actual) {
+  const localRuntimeEligible =
+    blockedValid &&
+    actual.source_products > 0 &&
+    actual.content_bound_source_products === actual.source_products &&
+    actual.content_bound_store_prices === actual.store_prices &&
+    actual.active_aliases_for_imported_barcodes === 0;
+
+  return {
+    currentState: localRuntimeEligible
+      ? "local_runtime_exact_code_eligible"
+      : "blocked",
+    states: {
+      blocked: {
+        eligible: !localRuntimeEligible,
+        means:
+          "Expanded catalog rows are not safe for runtime lookup until count, freshness, alias, and strict-verification checks pass.",
+      },
+      diagnosticOnly: {
+        eligible: blockedValid && actual.source_products > 0,
+        means:
+          "Rows may be inspected by reports and local diagnostics without customer-facing claim expansion.",
+      },
+      localRuntimeExactCodeEligible: {
+        eligible: localRuntimeEligible,
+        means:
+          "Rows may be used locally for exact source/global-code lookup only; aliases, fuzzy matching, and live proof remain blocked.",
+      },
+      liveRuntimeExactCodeEligible: {
+        eligible: false,
+        means:
+          "Requires deployed-version readback and live health/API/browser smoke after local gates pass.",
+      },
+      customerFacingCheaperEligible: {
+        eligible: false,
+        means:
+          "Requires strict cheaper unit-price evidence in the approved evidence-store set and accepted smoke evidence.",
+      },
+    },
+    hardSeparations: {
+      activeAliases: "blocked_until_separate_manifest_evaluator_gate",
+      fuzzyMatching: "disabled_until_false_positive_guardrail_acceptance",
+      liveProof: "blocked_until_local_and_live_smoke",
+      arbitraryHebrewReceipts: "not_claimed",
     },
   };
 }

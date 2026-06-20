@@ -86,6 +86,26 @@ export interface MatchedProduct {
   };
 }
 
+export type MatchDiagnosticStatus =
+  | "found_cheaper"
+  | "found_not_cheaper"
+  | "found_stale_or_no_comparable_price"
+  | "ambiguous_conflict"
+  | "no_safe_match";
+
+export interface MatchDiagnostic {
+  lineId: string;
+  name: string;
+  barcode: string | null;
+  status: MatchDiagnosticStatus;
+  reason: string;
+  matchKind?: "source_code" | "active_alias" | "runtime_candidate" | null;
+  canonicalProductId?: string | null;
+  selectedPrice?: number | null;
+  receiptComparableUnitPrice?: number | null;
+  receiptQuantity?: number | null;
+}
+
 export interface ScanSummary {
   /** Compatibility alias for matchedPaidTotal. */
   paidTotal: number;
@@ -136,6 +156,7 @@ export interface ScanResponse {
   store: Store;
   summary: ScanSummary;
   products: MatchedProduct[];
+  matchDiagnostics?: MatchDiagnostic[];
   unmatchedProducts?: Array<{
     id: string;
     name: string;

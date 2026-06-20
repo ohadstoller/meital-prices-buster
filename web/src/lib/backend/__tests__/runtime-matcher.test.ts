@@ -300,7 +300,56 @@ describe("buildRuntimeScanResponse", () => {
         reason: "no_seed_source_match",
       }),
     ]);
+    expect(report.scanResponse.matchDiagnostics).toEqual([
+      expect.objectContaining({
+        lineId: "line_runtime_candidate",
+        status: "no_safe_match",
+        reason: "no_seed_source_match",
+      }),
+    ]);
     expect(report.capabilityFlags.runtimeCandidateMatchingEnabled).toBe(true);
+  });
+
+  it("does not fall back to runtime name matching for invalid barcode-shaped receipt codes", () => {
+    const report = buildRuntimeScanResponse({
+      receiptLines: [
+        {
+          id: "line_invalid_global_candidate",
+          rawName: "חלב תנובה 3% 1 ליטר",
+          itemCode: "7290002868995",
+          lineTotal: 7.5,
+        },
+      ],
+      catalogRows: [
+        {
+          ...baseRow,
+          sourceItemName: "חלב תנובה 3% 1 ליטר",
+          normalizedSourceName: "חלב תנובה 3% 1 ליטר",
+          price: 5.9,
+        },
+      ],
+      enableLivePriceComparison: true,
+      enableRuntimeCandidateMatching: true,
+      runtimeCandidateGuardrailAccepted: true,
+      receiptStore: { name: "demo", chain: "manual", city: "Ramat Gan" },
+      snapshotDate: "2026-06-10",
+    });
+
+    expect(report.scanResponse.products).toEqual([]);
+    expect(report.unmatchedLines).toEqual([
+      expect.objectContaining({
+        lineId: "line_invalid_global_candidate",
+        itemCode: "7290002868995",
+        reason: "invalid_source_code",
+      }),
+    ]);
+    expect(report.scanResponse.matchDiagnostics).toEqual([
+      expect.objectContaining({
+        lineId: "line_invalid_global_candidate",
+        status: "no_safe_match",
+        reason: "invalid_source_code",
+      }),
+    ]);
   });
 
   it("falls back to guarded runtime candidate matching for private receipt codes after exact lookup misses", () => {
@@ -883,6 +932,15 @@ describe("buildRuntimeScanResponse", () => {
         reason: "matched_source_not_cheaper",
       },
     ]);
+    expect(report.scanResponse.matchDiagnostics).toEqual([
+      expect.objectContaining({
+        lineId: "line_upca",
+        status: "found_not_cheaper",
+        reason: "matched_source_not_cheaper",
+        selectedPrice: 21.9,
+        receiptComparableUnitPrice: 21.6,
+      }),
+    ]);
     expect(report.scanResponse.summary).toMatchObject({
       paidTotal: 0,
       receiptPaidTotal: 21.6,
@@ -894,6 +952,86 @@ describe("buildRuntimeScanResponse", () => {
       unmatchedCount: 1,
       outlierCount: 0,
     });
+    expect(report.capabilityFlags.livePriceComparisonReady).toBe(false);
+  });
+
+  it("does not return live comparison evidence when the exact source price equals the receipt price", () => {
+    const report = buildRuntimeScanResponse({
+      receiptLines: [
+        {
+          id: "line_equal",
+          rawName: "חלב",
+          itemCode: "7290004131074",
+          lineTotal: 6.2,
+        },
+      ],
+      catalogRows: [
+        {
+          ...baseRow,
+          price: 6.2,
+          storeName: "שופרסל",
+        },
+      ],
+      enableLivePriceComparison: true,
+      receiptStore: { name: "demo", chain: "manual", city: "Ramat Gan" },
+      snapshotDate: "2026-06-10",
+    });
+
+    expect(report.scanResponse.products).toEqual([]);
+    expect(report.unmatchedLines).toEqual([
+      expect.objectContaining({
+        lineId: "line_equal",
+        reason: "matched_source_not_cheaper",
+      }),
+    ]);
+    expect(report.scanResponse.matchDiagnostics).toEqual([
+      expect.objectContaining({
+        lineId: "line_equal",
+        status: "found_not_cheaper",
+        reason: "matched_source_not_cheaper",
+        selectedPrice: 6.2,
+        receiptComparableUnitPrice: 6.2,
+      }),
+    ]);
+  });
+
+  it("does not compare exact source rows whose price snapshot is stale", () => {
+    const report = buildRuntimeScanResponse({
+      receiptLines: [
+        {
+          id: "line_stale",
+          rawName: "חלב",
+          itemCode: "7290004131074",
+          lineTotal: 7.5,
+        },
+      ],
+      catalogRows: [
+        {
+          ...baseRow,
+          price: 5.9,
+          snapshotDate: "2026-06-09",
+          storeName: "שופרסל",
+        },
+      ],
+      enableLivePriceComparison: true,
+      receiptStore: { name: "demo", chain: "manual", city: "Ramat Gan" },
+      snapshotDate: "2026-06-10",
+    });
+
+    expect(report.scanResponse.products).toEqual([]);
+    expect(report.unmatchedLines).toEqual([
+      expect.objectContaining({
+        lineId: "line_stale",
+        reason: "matched_source_stale_or_no_comparable_price",
+      }),
+    ]);
+    expect(report.scanResponse.matchDiagnostics).toEqual([
+      expect.objectContaining({
+        lineId: "line_stale",
+        status: "found_stale_or_no_comparable_price",
+        reason: "matched_source_stale_or_no_comparable_price",
+      }),
+    ]);
     expect(report.capabilityFlags.livePriceComparisonReady).toBe(false);
   });
 

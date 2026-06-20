@@ -134,7 +134,7 @@ describe(
       expect(result.stderr).toBe("");
       expect(report).toMatchObject({
         artifact: "full_catalog_runtime_readiness_report",
-        status: "blocked_runtime_candidate_matching_disabled_by_default",
+        status: "local_runtime_exact_code_eligible_runtime_candidates_blocked",
         counts: {
           importedCanonicalProducts: 5,
           importedSourceProducts: 10,
@@ -148,8 +148,19 @@ describe(
           offlineRowsWithReviewCandidates: 1,
           offlineAmbiguousPairCount: 2,
         },
+        promotionContract: {
+          currentState: "local_runtime_exact_code_eligible",
+          states: {
+            localRuntimeExactCodeEligible: true,
+            liveRuntimeExactCodeEligible: false,
+            customerFacingCheaperEligible: false,
+          },
+        },
         capabilityFlags: {
           catalogSearchableByExactCode: true,
+          mayUseForLocalRuntimeExactCodeLookup: true,
+          mayUseForLiveRuntimeExactCodeLookup: false,
+          mayUseForCustomerFacingCheaperEvidence: false,
           runtimeCandidateScorerImplemented: true,
           apiRuntimeCandidateMatchingEnabled: false,
           apiRuntimeCandidateMatchingWired: true,
@@ -159,9 +170,9 @@ describe(
       });
       expect(report.blockers).toEqual(
         expect.arrayContaining([
+          "live_exact_code_deploy_smoke_pending",
           "runtime_candidate_matching_disabled_by_default",
           "runtime_candidate_guardrail_env_flag_required",
-          "local_browser_release_gate_not_rerun_for_runtime_candidates",
         ]),
       );
     });

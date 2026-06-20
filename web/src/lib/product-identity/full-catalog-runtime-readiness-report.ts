@@ -6,8 +6,10 @@ export interface FullCatalogRuntimeReadinessInputs {
 
 export interface FullCatalogRuntimeReadinessReport {
   artifact: "full_catalog_runtime_readiness_report";
-  artifactVersion: "1.0";
-  status: "blocked_runtime_candidate_matching_disabled_by_default";
+  artifactVersion: "1.1";
+  status:
+    | "local_runtime_exact_code_eligible_runtime_candidates_blocked"
+    | "blocked_catalog_exact_code_not_ready";
   counts: {
     importedCanonicalProducts: number;
     importedSourceProducts: number;
@@ -33,10 +35,21 @@ export interface FullCatalogRuntimeReadinessReport {
     offlineStrongReviewCandidateRows: number;
     offlineAmbiguousPairCount: number;
   };
+  promotionContract: {
+    currentState: "blocked" | "local_runtime_exact_code_eligible";
+    states: {
+      localRuntimeExactCodeEligible: boolean;
+      liveRuntimeExactCodeEligible: false;
+      customerFacingCheaperEligible: false;
+    };
+  };
   capabilityFlags: {
     apiRuntimeCandidateMatchingEnabled: false;
     apiRuntimeCandidateMatchingWired: true;
     catalogSearchableByExactCode: boolean;
+    mayUseForLocalRuntimeExactCodeLookup: boolean;
+    mayUseForLiveRuntimeExactCodeLookup: false;
+    mayUseForCustomerFacingCheaperEvidence: false;
     mayPersistRuntimeCandidateMatches: false;
     mayPromoteBroadLiveProof: false;
     runtimeCandidateScorerImplemented: true;
@@ -85,19 +98,22 @@ export function buildFullCatalogRuntimeReadinessReport(
   const sourceProducts = count(
     inputs.catalogVerifyReport.databaseCounts?.source_products,
   );
+  const storePrices = count(inputs.catalogVerifyReport.databaseCounts?.store_prices);
+  const catalogSearchableByExactCode = sourceProducts > 0;
+  const localRuntimeExactCodeEligible = catalogSearchableByExactCode && storePrices > 0;
 
   return {
     artifact: "full_catalog_runtime_readiness_report",
-    artifactVersion: "1.0",
-    status: "blocked_runtime_candidate_matching_disabled_by_default",
+    artifactVersion: "1.1",
+    status: localRuntimeExactCodeEligible
+      ? "local_runtime_exact_code_eligible_runtime_candidates_blocked"
+      : "blocked_catalog_exact_code_not_ready",
     counts: {
       importedCanonicalProducts: count(
         inputs.catalogVerifyReport.databaseCounts?.canonical_products,
       ),
       importedSourceProducts: sourceProducts,
-      importedStorePrices: count(
-        inputs.catalogVerifyReport.databaseCounts?.store_prices,
-      ),
+      importedStorePrices: storePrices,
       searchableSourceCodeRows: sourceProducts,
       stagedGlobalCodeRows,
       stagedRows: count(inputs.stagingReport.counts?.staging_rows),
@@ -123,18 +139,31 @@ export function buildFullCatalogRuntimeReadinessReport(
       ),
       offlineAmbiguousPairCount: count(inputs.offlineFuzzyReport.ambiguous_pair_count),
     },
+    promotionContract: {
+      currentState: localRuntimeExactCodeEligible
+        ? "local_runtime_exact_code_eligible"
+        : "blocked",
+      states: {
+        localRuntimeExactCodeEligible,
+        liveRuntimeExactCodeEligible: false,
+        customerFacingCheaperEligible: false,
+      },
+    },
     capabilityFlags: {
       apiRuntimeCandidateMatchingEnabled: false,
       apiRuntimeCandidateMatchingWired: true,
-      catalogSearchableByExactCode: sourceProducts > 0,
+      catalogSearchableByExactCode,
+      mayUseForLocalRuntimeExactCodeLookup: localRuntimeExactCodeEligible,
+      mayUseForLiveRuntimeExactCodeLookup: false,
+      mayUseForCustomerFacingCheaperEvidence: false,
       mayPersistRuntimeCandidateMatches: false,
       mayPromoteBroadLiveProof: false,
       runtimeCandidateScorerImplemented: true,
     },
     blockers: [
+      "live_exact_code_deploy_smoke_pending",
       "runtime_candidate_matching_disabled_by_default",
       "runtime_candidate_guardrail_env_flag_required",
-      "local_browser_release_gate_not_rerun_for_runtime_candidates",
       "runtime_candidate_matches_not_persisted_as_aliases",
       "broad_arbitrary_receipt_support_not_claimed",
     ],

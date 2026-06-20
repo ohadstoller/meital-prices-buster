@@ -204,6 +204,16 @@ describe("POST /api/scan OCR intake", () => {
       priceFair: 6.2,
       diff: 1.15,
     });
+    expect(body.matchDiagnostics).toEqual([
+      expect.objectContaining({
+        lineId: expect.any(String),
+        barcode: "7290004131074",
+        status: "found_cheaper",
+        reason: "found_strictly_cheaper",
+        selectedPrice: 6.2,
+        receiptComparableUnitPrice: 7.35,
+      }),
+    ]);
     expect(body.intake).toMatchObject({
       mode: "google_vision_ocr_code_price_lines",
       ocrAttempted: true,
@@ -235,6 +245,96 @@ describe("POST /api/scan OCR intake", () => {
         releaseStatus: "diagnostic_until_live_smoke",
       },
     });
+  });
+
+  it("reports exact-code hits that are found but not cheaper without returning product cards", async () => {
+    vi.mocked(isGoogleVisionConfigured).mockReturnValue(true);
+    vi.mocked(isGoogleVisionOcrExecutionAllowed).mockReturnValue(true);
+    vi.mocked(loadManualSeedDemoCatalog).mockResolvedValue([
+      {
+        ...catalogRows[0],
+        price: 7.35,
+        storeName: "שופרסל אבן גבירול",
+      },
+    ]);
+    vi.mocked(extractTextWithGoogleVision).mockResolvedValue({
+      provider: "google_vision",
+      text: "חלב תנובה 3% 1 ליטר 7290004131074 7.35\nלתשלום: 7.35",
+    });
+
+    const response = await POST(buildImageRequest());
+    const body = (await response.json()) as ScanResponse;
+
+    expect(response.status).toBe(200);
+    expect(body.products).toEqual([]);
+    expect(body.unmatchedProducts).toEqual([
+      expect.objectContaining({
+        barcode: "7290004131074",
+        reason: "matched_source_not_cheaper",
+      }),
+    ]);
+    expect(body.matchDiagnostics).toEqual([
+      expect.objectContaining({
+        barcode: "7290004131074",
+        status: "found_not_cheaper",
+        reason: "matched_source_not_cheaper",
+        selectedPrice: 7.35,
+        receiptComparableUnitPrice: 7.35,
+      }),
+    ]);
+    expect(body.summary).toMatchObject({
+      matchedCount: 0,
+      unmatchedCount: 1,
+      frayerTax: 0,
+    });
+  });
+
+  it("reports exact-code hits with stale prices as non-comparable API evidence", async () => {
+    vi.mocked(isGoogleVisionConfigured).mockReturnValue(true);
+    vi.mocked(isGoogleVisionOcrExecutionAllowed).mockReturnValue(true);
+    vi.mocked(loadManualSeedDemoCatalog).mockResolvedValue([
+      {
+        ...catalogRows[0],
+        sourceProductId: "sp_tnuva_milk_stale",
+        price: 5.9,
+        snapshotDate: "2026-06-15",
+        storeName: "שופרסל אבן גבירול",
+      },
+      {
+        ...catalogRows[0],
+        sourceProductId: "sp_other_fresh",
+        sourceItemCode: "7290000000006",
+        sourceItemName: "מוצר אחר",
+        canonicalProductId: "cp_other",
+        canonicalName: "מוצר אחר",
+        normalizedCanonicalName: "מוצר אחר",
+        price: 4.9,
+        snapshotDate: "2026-06-16",
+      },
+    ]);
+    vi.mocked(extractTextWithGoogleVision).mockResolvedValue({
+      provider: "google_vision",
+      text: "חלב תנובה 3% 1 ליטר 7290004131074 7.35\nלתשלום: 7.35",
+    });
+
+    const response = await POST(buildImageRequest());
+    const body = (await response.json()) as ScanResponse;
+
+    expect(response.status).toBe(200);
+    expect(body.products).toEqual([]);
+    expect(body.unmatchedProducts).toEqual([
+      expect.objectContaining({
+        barcode: "7290004131074",
+        reason: "matched_source_stale_or_no_comparable_price",
+      }),
+    ]);
+    expect(body.matchDiagnostics).toEqual([
+      expect.objectContaining({
+        barcode: "7290004131074",
+        status: "found_stale_or_no_comparable_price",
+        reason: "matched_source_stale_or_no_comparable_price",
+      }),
+    ]);
   });
 
   it("matches OCR-extracted UPC-A codes against priced catalog rows without promoting OCR proof", async () => {
@@ -518,7 +618,7 @@ describe("POST /api/scan OCR intake", () => {
     vi.mocked(loadActiveAliasCatalog).mockResolvedValue(activeAliasRows);
     vi.mocked(extractTextWithGoogleVision).mockResolvedValue({
       provider: "google_vision",
-      text: "קולגייט טוטאל לבן 9999999999999 10.70\nלתשלום: 10.70",
+      text: "קולגייט טוטאל לבן 7290119373048 10.70\nלתשלום: 10.70",
     });
 
     const response = await POST(buildImageRequest());

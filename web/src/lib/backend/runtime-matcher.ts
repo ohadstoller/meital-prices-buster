@@ -6,6 +6,7 @@ import {
 } from "@/lib/product-identity/runtime-candidate-scorer";
 import type {
   ComparisonScope,
+  MatchDiagnostic,
   MatchedProduct,
   ScanResponse,
   Store,
@@ -105,11 +106,14 @@ export interface RuntimeUnmatchedLine {
     | "ambiguous_active_alias"
     | "no_seed_source_match"
     | "matched_source_price_missing"
+    | "matched_source_stale_or_no_comparable_price"
     | "matched_source_not_cheaper"
     | "matched_alias_price_missing"
+    | "matched_alias_stale_or_no_comparable_price"
     | "matched_alias_not_cheaper"
     | "ambiguous_runtime_candidate"
     | "matched_runtime_candidate_price_missing"
+    | "matched_runtime_candidate_stale_or_no_comparable_price"
     | "matched_runtime_candidate_not_cheaper"
     | "ambiguous_receipt_unit_price";
   unit?: string | null;
@@ -157,8 +161,12 @@ export function buildRuntimeScanResponse(
     input.runtimeCandidateGuardrailAccepted === true;
   const products: MatchedProduct[] = [];
   const unmatchedLines: RuntimeUnmatchedLine[] = [];
+  const matchDiagnostics: MatchDiagnostic[] = [];
   const storePricesAvailable = [...input.catalogRows, ...activeAliasRows].some(
     (row) => row.price !== null,
+  );
+  const currentStorePricesAvailable = [...input.catalogRows, ...activeAliasRows].some(
+    (row) => isComparablePricedCatalogRow(row, input.snapshotDate),
   );
   const comparisonScope = buildComparisonScope([
     ...input.catalogRows,
@@ -172,16 +180,24 @@ export function buildRuntimeScanResponse(
       activeAliasMatchingEnabled ||
       runtimeCandidateMatchingEnabled
     ) &&
-    storePricesAvailable;
+    currentStorePricesAvailable;
 
   for (const line of input.receiptLines) {
     const sourceCode = normalizeSourceCode(line.itemCode);
+    if (hasBlockingInvalidBarcodeCode(line.itemCode)) {
+      pushUnmatchedLine(unmatchedLines, line, "invalid_source_code");
+      pushMatchDiagnostic(matchDiagnostics, line, "no_safe_match", "invalid_source_code");
+      continue;
+    }
 
     if (sourceCode) {
       const group = exactSourceIndex.get(sourceCode);
 
       if (group === "ambiguous") {
         pushUnmatchedLine(unmatchedLines, line, "ambiguous_source_code");
+        pushMatchDiagnostic(matchDiagnostics, line, "ambiguous_conflict", "ambiguous_source_code", {
+          matchKind: "source_code",
+        });
         continue;
       }
 
@@ -191,8 +207,10 @@ export function buildRuntimeScanResponse(
           group,
           products,
           unmatchedLines,
+          matchDiagnostics,
           priceComparisonRequested,
           canUseLivePriceComparison,
+          input.snapshotDate,
         );
         continue;
       }
@@ -206,6 +224,9 @@ export function buildRuntimeScanResponse(
 
     if (aliasGroup === "ambiguous") {
       pushUnmatchedLine(unmatchedLines, line, "ambiguous_active_alias");
+      pushMatchDiagnostic(matchDiagnostics, line, "ambiguous_conflict", "ambiguous_active_alias", {
+        matchKind: "active_alias",
+      });
       continue;
     }
 
@@ -215,8 +236,10 @@ export function buildRuntimeScanResponse(
         aliasGroup,
         products,
         unmatchedLines,
+        matchDiagnostics,
         priceComparisonRequested,
         canUseLivePriceComparison,
+        input.snapshotDate,
       );
       continue;
     }
@@ -229,6 +252,9 @@ export function buildRuntimeScanResponse(
 
     if (runtimeCandidateGroup === "ambiguous") {
       pushUnmatchedLine(unmatchedLines, line, "ambiguous_runtime_candidate");
+      pushMatchDiagnostic(matchDiagnostics, line, "ambiguous_conflict", "ambiguous_runtime_candidate", {
+        matchKind: "runtime_candidate",
+      });
       continue;
     }
 
@@ -238,13 +264,17 @@ export function buildRuntimeScanResponse(
         runtimeCandidateGroup,
         products,
         unmatchedLines,
+        matchDiagnostics,
         priceComparisonRequested,
         canUseLivePriceComparison,
+        input.snapshotDate,
       );
       continue;
     }
 
-    pushUnmatchedLine(unmatchedLines, line, fallbackUnmatchedReason(line, sourceCode));
+    const reason = fallbackUnmatchedReason(line, sourceCode);
+    pushUnmatchedLine(unmatchedLines, line, reason);
+    pushMatchDiagnostic(matchDiagnostics, line, "no_safe_match", reason);
   }
 
   const livePriceComparisonReady = canUseLivePriceComparison && products.length > 0;
@@ -257,6 +287,7 @@ export function buildRuntimeScanResponse(
       store: input.receiptStore,
       summary,
       products,
+      matchDiagnostics,
       unmatchedProducts: unmatchedLines.map((line) => ({
         id: line.lineId,
         name: line.rawName,
@@ -361,8 +392,10 @@ function matchGroupOrPushUnmatched(
   group: CatalogGroup,
   products: MatchedProduct[],
   unmatchedLines: RuntimeUnmatchedLine[],
+  matchDiagnostics: MatchDiagnostic[],
   priceComparisonRequested: boolean,
   canUseLivePriceComparison: boolean,
+  snapshotDate: string,
 ): void {
   const priceMissingReason =
     group.matchKind === "active_alias"
@@ -370,6 +403,12 @@ function matchGroupOrPushUnmatched(
       : group.matchKind === "runtime_candidate"
         ? "matched_runtime_candidate_price_missing"
         : "matched_source_price_missing";
+  const staleOrNoComparableReason =
+    group.matchKind === "active_alias"
+      ? "matched_alias_stale_or_no_comparable_price"
+      : group.matchKind === "runtime_candidate"
+        ? "matched_runtime_candidate_stale_or_no_comparable_price"
+        : "matched_source_stale_or_no_comparable_price";
   const notCheaperReason =
     group.matchKind === "active_alias"
       ? "matched_alias_not_cheaper"
@@ -379,16 +418,45 @@ function matchGroupOrPushUnmatched(
 
   if (priceComparisonRequested && !hasPricedCatalogRow(group.rows)) {
     pushUnmatchedLine(unmatchedLines, line, priceMissingReason);
+    pushMatchDiagnostic(
+      matchDiagnostics,
+      line,
+      "found_stale_or_no_comparable_price",
+      priceMissingReason,
+      {
+        canonicalProductId: group.canonicalProductId,
+        matchKind: group.matchKind,
+      },
+    );
+    return;
+  }
+
+  if (priceComparisonRequested && !hasComparablePricedCatalogRow(group.rows, snapshotDate)) {
+    pushUnmatchedLine(unmatchedLines, line, staleOrNoComparableReason);
+    pushMatchDiagnostic(
+      matchDiagnostics,
+      line,
+      "found_stale_or_no_comparable_price",
+      staleOrNoComparableReason,
+      {
+        canonicalProductId: group.canonicalProductId,
+        matchKind: group.matchKind,
+      },
+    );
     return;
   }
 
   const receiptPrice = normalizeReceiptPriceEvidence(line);
   if (priceComparisonRequested && receiptPrice.status === "blocked") {
     pushUnmatchedLine(unmatchedLines, line, "ambiguous_receipt_unit_price");
+    pushMatchDiagnostic(matchDiagnostics, line, "no_safe_match", "ambiguous_receipt_unit_price", {
+      canonicalProductId: group.canonicalProductId,
+      matchKind: group.matchKind,
+    });
     return;
   }
 
-  const selectedRow = chooseBestCatalogRow(group.rows, canUseLivePriceComparison);
+  const selectedRow = chooseBestCatalogRow(group.rows, canUseLivePriceComparison, snapshotDate);
 
   if (
     canUseLivePriceComparison &&
@@ -396,6 +464,13 @@ function matchGroupOrPushUnmatched(
     !isStrictlyCheaper(selectedRow.price, receiptPrice.comparableUnitPrice)
   ) {
     pushUnmatchedLine(unmatchedLines, line, notCheaperReason);
+    pushMatchDiagnostic(matchDiagnostics, line, "found_not_cheaper", notCheaperReason, {
+      canonicalProductId: group.canonicalProductId,
+      matchKind: group.matchKind,
+      receiptComparableUnitPrice: receiptPrice.comparableUnitPrice,
+      receiptQuantity: receiptPrice.quantity,
+      selectedPrice: selectedRow.price,
+    });
     return;
   }
 
@@ -407,6 +482,23 @@ function matchGroupOrPushUnmatched(
       canUseLivePriceComparison,
       selectedRow,
     ),
+  );
+  pushMatchDiagnostic(
+    matchDiagnostics,
+    line,
+    canUseLivePriceComparison
+      ? "found_cheaper"
+      : "found_stale_or_no_comparable_price",
+    canUseLivePriceComparison
+      ? "found_strictly_cheaper"
+      : "matched_without_live_price_comparison",
+    {
+      canonicalProductId: group.canonicalProductId,
+      matchKind: group.matchKind,
+      receiptComparableUnitPrice: receiptPrice.comparableUnitPrice,
+      receiptQuantity: receiptPrice.quantity,
+      selectedPrice: selectedRow.price,
+    },
   );
 }
 
@@ -610,6 +702,14 @@ function hasPricedCatalogRow(rows: RuntimeCatalogRow[]) {
   return rows.some((row) => row.price !== null);
 }
 
+function hasComparablePricedCatalogRow(rows: RuntimeCatalogRow[], snapshotDate: string) {
+  return rows.some((row) => isComparablePricedCatalogRow(row, snapshotDate));
+}
+
+function isComparablePricedCatalogRow(row: RuntimeCatalogRow, snapshotDate: string) {
+  return row.price !== null && row.snapshotDate === snapshotDate;
+}
+
 function toMatchedProduct(
   line: ReceiptLineInput,
   group: CatalogGroup,
@@ -716,8 +816,15 @@ function extractAliasName(row: RuntimeCatalogRow): string | null {
 function chooseBestCatalogRow(
   rows: RuntimeCatalogRow[],
   livePriceComparisonReady: boolean,
+  snapshotDate?: string,
 ): RuntimeCatalogRow {
-  return [...rows].sort((left, right) => {
+  const comparableRows =
+    livePriceComparisonReady && snapshotDate
+      ? rows.filter((row) => isComparablePricedCatalogRow(row, snapshotDate))
+      : rows;
+  const sortableRows = comparableRows.length > 0 ? comparableRows : rows;
+
+  return [...sortableRows].sort((left, right) => {
     if (livePriceComparisonReady) {
       if (left.price !== null && right.price !== null) return left.price - right.price;
       if (left.price !== null) return -1;
@@ -838,6 +945,11 @@ function normalizeSourceCode(value: string | null | undefined): string | null {
   return normalized;
 }
 
+function hasBlockingInvalidBarcodeCode(value: string | null | undefined): boolean {
+  const classified = classifySourceCode(value);
+  return Boolean(classified.normalizedCode && classified.barcodeKind === "invalid");
+}
+
 function hasProvidedSourceCode(value: string | null | undefined): boolean {
   return Boolean(value?.trim());
 }
@@ -883,4 +995,21 @@ export function normalizeReceiptLineName(value: string): string {
 
 function roundMoney(value: number) {
   return Math.round(value * 100) / 100;
+}
+
+function pushMatchDiagnostic(
+  diagnostics: MatchDiagnostic[],
+  line: ReceiptLineInput,
+  status: MatchDiagnostic["status"],
+  reason: string,
+  options: Partial<Omit<MatchDiagnostic, "barcode" | "lineId" | "name" | "reason" | "status">> = {},
+): void {
+  diagnostics.push({
+    lineId: line.id,
+    name: line.rawName,
+    barcode: line.itemCode,
+    status,
+    reason,
+    ...options,
+  });
 }
