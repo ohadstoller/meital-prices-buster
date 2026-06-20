@@ -57,6 +57,7 @@
     "identity:receipt-source-context-overlay": "tsx scripts/product-identity/receipt-source-context-overlay-report.ts",
     "identity:private-code-runtime-candidates": "tsx scripts/product-identity/private-code-runtime-candidate-coverage-report.ts",
     "identity:private-code-chain-only-evaluator": "tsx scripts/product-identity/private-code-chain-only-evaluator-report.ts",
+    "identity:private-code-store-context-decision": "tsx scripts/product-identity/private-code-store-context-decision-report.ts",
     "identity:private-code-exact-source-evidence": "tsx scripts/product-identity/private-code-exact-source-evidence-report.ts",
     "identity:full-catalog-runtime-readiness": "tsx scripts/product-identity/full-catalog-runtime-readiness-report.ts",
     "identity:runtime-candidate-evaluator": "tsx scripts/product-identity/runtime-candidate-evaluator-report.ts",

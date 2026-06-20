@@ -1,0 +1,61 @@
+{
+  "artifact": "private_code_store_context_decision_report",
+  "artifact_version": "1.0",
+  "blockers": [
+    "private_code_store_context_decision_is_read_only",
+    "runtime_candidate_matching_not_enabled_by_this_report",
+    "fuzzy_matching_not_enabled_by_this_report",
+    "alias_activation_not_allowed_by_this_report",
+    "db_writes_not_allowed_by_this_report",
+    "live_proof_not_promoted_by_this_report",
+    "current_receipt_corpus_has_no_selected_store_context",
+    "private_code_chain_only_context_not_runtime_eligible",
+    "collect_selected_store_receipt_or_widen_proof_store_scope",
+    "no_evaluator_ready_private_code_rows"
+  ],
+  "capability_flags": {
+    "mayActivateAliases": false,
+    "mayClaimArbitraryHebrewReceiptSupport": false,
+    "mayEnableFuzzyMatching": false,
+    "mayEnableRuntimeCandidateMatching": false,
+    "mayPromoteLiveProof": false,
+    "mayUseChainOnlyPrivateCodesForRuntime": false,
+    "mayWriteDb": false
+  },
+  "counts": {
+    "chain_contexts": 17,
+    "contexts_matching_selected_store": 0,
+    "contexts_with_store_ref": 0,
+    "evaluator_ready_private_code_rows": 0,
+    "private_or_non_global_rows": 22,
+    "private_or_non_global_rows_with_store_context": 0,
+    "review_only_private_code_rows": 1,
+    "selected_store_contexts": 0,
+    "unsupported_chain_receipts": 2
+  },
+  "decisions": {
+    "current_corpus_selected_store_context_ready": false,
+    "private_code_runtime_path_ready": false,
+    "recommended_next_policy": "collect_selected_store_receipt_or_widen_proof_store_scope"
+  },
+  "generated_at": "2026-06-20T14:45:13.744Z",
+  "input_refs": {
+    "private_code_chain_only_evaluator_ref": "docs/data/private-code-chain-only-evaluator-2026-06-20.json",
+    "source_context_overlay_ref": "docs/data/receipt-source-context-overlay-sanitized-fixture-manifest-2026-06-20.json"
+  },
+  "selected_proof_stores": [
+    {
+      "chain_code": "7290027600007",
+      "chain_key": "shufersal",
+      "external_store_id": "179",
+      "store_ref": "store_shufersal_express_ramat_gan_haraa_152"
+    },
+    {
+      "chain_code": "7290058140886",
+      "chain_key": "rami_levy",
+      "external_store_id": "055",
+      "store_ref": "store_rami_levy_ramat_hahayal_dvora_127"
+    }
+  ],
+  "status": "blocked_current_corpus_has_no_selected_store_context"
+}
