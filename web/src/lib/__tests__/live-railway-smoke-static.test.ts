@@ -70,9 +70,89 @@ describe("live Railway smoke harness", () => {
       },
     });
   });
+
+  it("can assert unmatched reason counts for filtered-only API smokes", async () => {
+    const api = await startFakeApi({
+      scanResponse: {
+        sessionId: "scan_filtered_only",
+        products: [],
+        unmatchedProducts: [
+          {
+            id: "unmatched_1",
+            name: "גל כביסה פרסיל 2.5 ליטר",
+            barcode: "3834413",
+            pricePaid: 29.9,
+            reason: "matched_runtime_candidate_not_cheaper",
+          },
+          {
+            id: "unmatched_2",
+            name: "שניצל דק טרי פרימיום קג ימ",
+            barcode: null,
+            pricePaid: 4,
+            reason: "missing_code",
+          },
+        ],
+        intake: {
+          mode: "google_vision_ocr_code_name_price_lines",
+          ocrAttempted: true,
+          evidenceStatus: "ocr_benchmark_accepted_exact_code_and_name_price_lines",
+        },
+        capabilityFlags: {
+          dbSeedRead: true,
+          broadFuzzyMatchingEnabled: false,
+          fuzzyMatchingEnabled: false,
+          guardedRuntimeCandidateMatchingEnabled: true,
+          matchingMode: "guarded_runtime_candidates",
+          runtimeCandidateMatchingEnabled: true,
+          livePriceComparisonReady: false,
+          ocrProviderConfigured: true,
+          ocrProviderExecutionAllowed: true,
+        },
+      },
+    });
+
+    const { stdout } = await execFileAsync(
+      "node",
+      [
+        scriptPath,
+        "--base-url",
+        api.baseUrl,
+        "--receipt",
+        path.join(repoRoot, "receipts/receipt-online-grocery-20260614-03-shufersal-85900812314-page1-redacted.jpg"),
+        "--expect-ocr",
+        "--expect-products",
+        "0",
+        "--expect-unmatched",
+        "2",
+        "--expect-unmatched-reason",
+        "matched_runtime_candidate_not_cheaper=1",
+        "--expect-unmatched-reason",
+        "missing_code=1",
+      ],
+      {
+        cwd: repoRoot,
+        encoding: "utf8",
+        timeout: 10_000,
+      },
+    );
+    const report = JSON.parse(stdout);
+
+    expect(report.scan).toMatchObject({
+      products: 0,
+      unmatched: 2,
+      unmatchedReasonCounts: {
+        matched_runtime_candidate_not_cheaper: 1,
+        missing_code: 1,
+      },
+    });
+  });
 });
 
-async function startFakeApi() {
+interface FakeApiOptions {
+  scanResponse?: Record<string, unknown>;
+}
+
+async function startFakeApi(options: FakeApiOptions = {}) {
   const server = createServer(async (request, response) => {
     if (request.method === "GET" && request.url === "/api/version") {
       return writeJson(response, {
@@ -107,7 +187,7 @@ async function startFakeApi() {
 
     if (request.method === "POST" && request.url === "/api/scan") {
       await readRequestBody(request);
-      return writeJson(response, {
+      return writeJson(response, options.scanResponse ?? {
         sessionId: "scan_1",
         products: [{ id: "product_1" }],
         unmatchedProducts: [],
@@ -126,8 +206,11 @@ async function startFakeApi() {
 
     if (request.method === "POST" && request.url === "/api/chat-step") {
       await readRequestBody(request);
+      const products = Array.isArray(options.scanResponse?.products)
+        ? options.scanResponse.products
+        : [{ id: "product_1" }];
       return writeJson(response, {
-        products: [{ id: "product_1" }],
+        products,
         totalPages: 1,
       });
     }

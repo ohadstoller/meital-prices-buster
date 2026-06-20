@@ -121,10 +121,13 @@ coverage:
 - guardrail counts are `0` false positives, `0` wrong-canonical matches, and
   `0` false negatives.
 
-This does not enable runtime candidate matching. The status remains
-`blocked_guardrails_ready_runtime_smoke_required`, so the next implementation
-lane is a local OCR/API/browser smoke for this candidate class before any
-runtime flag or release gate can move.
+This does not enable runtime candidate matching by itself. The follow-up local
+filtered-only API smoke in
+`docs/data/local-filtered-only-unsupported-code-name-smoke-2026-06-20.json`
+proves the Persil candidate can be recognized and still withheld as
+`matched_runtime_candidate_not_cheaper` when it is not strictly cheaper. That
+smoke does not write DB rows, activate aliases, make runtime candidates
+default-on, prove a browser zero-cheaper UI, or promote Railway/live proof.
 
 ## Follow-up Sanitized OCR Header Hints - 2026-06-20
 

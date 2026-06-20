@@ -75,4 +75,51 @@ describe("local E2E OCR/browser smoke wrapper", () => {
     expect(report.recommended_env.DATABASE_URL).toBe(report.database_ref);
     expect(output).not.toContain("secret_password");
   });
+
+  it("prints a filtered-only API smoke command for safe non-customer-facing matches", () => {
+    const output = execFileSync(
+      process.execPath,
+      [
+        SCRIPT_PATH,
+        "--print-command",
+        "--port",
+        "4012",
+        "--receipt",
+        "receipts/receipt-online-grocery-20260614-03-shufersal-85900812314-page1-redacted.jpg",
+        "--expect-products",
+        "0",
+        "--expect-unmatched",
+        "2",
+        "--expect-unmatched-reason",
+        "matched_runtime_candidate_not_cheaper=1",
+        "--expect-filtered-only",
+      ],
+      {
+        cwd: REPO_ROOT,
+        encoding: "utf8",
+      },
+    );
+    const report = JSON.parse(output);
+
+    expect(report.expect_filtered_only).toBe(true);
+    expect(report.smoke_command).toEqual([
+      "node",
+      "web/scripts/smoke/live-railway-smoke.mjs",
+      "--base-url",
+      "http://127.0.0.1:4012",
+      "--receipt",
+      expect.stringContaining(
+        "receipt-online-grocery-20260614-03-shufersal-85900812314-page1-redacted.jpg",
+      ),
+      "--expect-ocr",
+      "--expect-products",
+      "0",
+      "--expect-unmatched",
+      "2",
+      "--expect-unmatched-reason",
+      "matched_runtime_candidate_not_cheaper=1",
+    ]);
+    expect(report.smoke_command).not.toContain("--expect-live-price-comparison");
+    expect(report.smoke_command).not.toContain("--browser");
+  });
 });

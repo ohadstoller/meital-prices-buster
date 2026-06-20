@@ -77,6 +77,14 @@ async function main() {
       `Expected ${options.expectUnmatched} unmatched rows, got ${scanUnmatchedCount}.`,
     );
   }
+  const unmatchedReasonCounts = countUnmatchedReasons(scan.body.unmatchedProducts);
+  for (const [reason, expectedCount] of options.expectUnmatchedReasonCounts) {
+    const actualCount = unmatchedReasonCounts[reason] ?? 0;
+    assert(
+      actualCount === expectedCount,
+      `Expected unmatched reason ${reason}=${expectedCount}, got ${actualCount}.`,
+    );
+  }
 
   const chat = await postJson(`${baseUrl}/api/chat-step`, {
     sessionId: scan.body.sessionId,
@@ -123,6 +131,7 @@ async function main() {
       sessionIdPresent: true,
       products: scanProductCount,
       unmatched: scanUnmatchedCount,
+      unmatchedReasonCounts,
       intake: scan.body.intake ?? null,
       capabilityFlags: scan.body.capabilityFlags ?? null,
     },
@@ -150,6 +159,7 @@ function parseArgs(args) {
     expectLivePriceComparison: false,
     expectProducts: null,
     expectUnmatched: null,
+    expectUnmatchedReasonCounts: new Map(),
     browser: false,
   };
 
@@ -172,6 +182,10 @@ function parseArgs(args) {
       index += 1;
     } else if (arg === "--expect-unmatched") {
       options.expectUnmatched = requireNonNegativeInteger(args, index, arg);
+      index += 1;
+    } else if (arg === "--expect-unmatched-reason") {
+      const [reason, count] = parseReasonCount(requireValue(args, index, arg), arg);
+      options.expectUnmatchedReasonCounts.set(reason, count);
       index += 1;
     } else if (arg === "--browser") {
       options.browser = true;
@@ -203,8 +217,22 @@ function requireNonNegativeInteger(args, index, flag) {
   return parsed;
 }
 
+function parseReasonCount(value, flag) {
+  const separatorIndex = value.lastIndexOf("=");
+  if (separatorIndex <= 0 || separatorIndex === value.length - 1) {
+    throw new Error(`${flag} requires REASON=COUNT.`);
+  }
+  const reason = value.slice(0, separatorIndex);
+  const countValue = value.slice(separatorIndex + 1);
+  const parsed = Number.parseInt(countValue, 10);
+  if (!reason || !/^[0-9]+$/u.test(countValue) || !Number.isSafeInteger(parsed)) {
+    throw new Error(`${flag} requires REASON=COUNT with a non-negative integer count.`);
+  }
+  return [reason, parsed];
+}
+
 function printHelp() {
-  console.log(`Usage: pnpm smoke:live [--base-url URL] [--receipt PATH] [--expect-ocr] [--expect-live-price-comparison] [--expect-products N] [--expect-unmatched N] [--browser]
+  console.log(`Usage: pnpm smoke:live [--base-url URL] [--receipt PATH] [--expect-ocr] [--expect-live-price-comparison] [--expect-products N] [--expect-unmatched N] [--expect-unmatched-reason REASON=COUNT] [--browser]
 
 Runs a live Railway smoke:
   GET /api/health
@@ -217,9 +245,19 @@ By default the smoke uses the manual seed-demo scan path. Pass --receipt with
 --expect-ocr to verify the guarded Google Vision test-only image path. Pass
 --expect-live-price-comparison to require the exact-source first live subset
 price-comparison flag. Pass --expect-products/--expect-unmatched to pin
-controlled proof counts. Pass
---browser to launch a headless browser. With --receipt, the browser smoke uploads
-the receipt through the deployed UI and verifies upload -> chat -> reveal -> share.`);
+controlled proof counts. Pass --expect-unmatched-reason to pin filtered-row
+reason counts for API-level proof smokes. Pass --browser to launch a headless
+browser. With --receipt, the browser smoke uploads the receipt through the
+deployed UI and verifies upload -> chat -> reveal -> share.`);
+}
+
+function countUnmatchedReasons(unmatchedProducts) {
+  if (!Array.isArray(unmatchedProducts)) return {};
+  return unmatchedProducts.reduce((counts, product) => {
+    const reason = typeof product?.reason === "string" ? product.reason : "unknown";
+    counts[reason] = (counts[reason] ?? 0) + 1;
+    return counts;
+  }, {});
 }
 
 async function getJson(url) {

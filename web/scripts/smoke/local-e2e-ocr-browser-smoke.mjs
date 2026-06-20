@@ -82,8 +82,10 @@ function parseArgs(args) {
       process.env.MEITAL_LOCAL_E2E_DATABASE_URL ||
       process.env.DATABASE_URL ||
       DEFAULT_DATABASE_URL,
+    expectFilteredOnly: false,
     expectProducts: null,
     expectUnmatched: null,
+    expectUnmatchedReasonCounts: [],
     port: DEFAULT_PORT,
     printCommand: false,
     receiptPath: DEFAULT_RECEIPT_PATH,
@@ -106,8 +108,19 @@ function parseArgs(args) {
       continue;
     }
 
+    if (arg === "--expect-filtered-only") {
+      options.expectFilteredOnly = true;
+      continue;
+    }
+
     if (arg === "--expect-unmatched") {
       options.expectUnmatched = parseNonNegativeInteger(requireValue(args, index, arg), arg);
+      index += 1;
+      continue;
+    }
+
+    if (arg === "--expect-unmatched-reason") {
+      options.expectUnmatchedReasonCounts.push(requireReasonCount(requireValue(args, index, arg), arg));
       index += 1;
       continue;
     }
@@ -166,21 +179,29 @@ function buildCommandReport({ baseUrl, env, options }) {
     "--receipt",
     options.receiptPath,
     "--expect-ocr",
-    "--expect-live-price-comparison",
   ];
+  if (!options.expectFilteredOnly) {
+    smokeCommand.push("--expect-live-price-comparison");
+  }
   if (options.expectProducts !== null) {
     smokeCommand.push("--expect-products", String(options.expectProducts));
   }
   if (options.expectUnmatched !== null) {
     smokeCommand.push("--expect-unmatched", String(options.expectUnmatched));
   }
-  smokeCommand.push("--browser");
+  for (const reasonCount of options.expectUnmatchedReasonCounts) {
+    smokeCommand.push("--expect-unmatched-reason", reasonCount);
+  }
+  if (!options.expectFilteredOnly) {
+    smokeCommand.push("--browser");
+  }
 
   return {
     artifact: "local_e2e_ocr_browser_smoke_command",
     status: "command_ready",
     base_url: baseUrl,
     database_ref: sanitizeDatabaseUrl(env.DATABASE_URL),
+    expect_filtered_only: options.expectFilteredOnly,
     output_sanitized: true,
     recommended_env: {
       DATABASE_URL: sanitizeDatabaseUrl(env.DATABASE_URL),
@@ -290,6 +311,16 @@ function parseNonNegativeInteger(value, flag) {
   return parsed;
 }
 
+function requireReasonCount(value, flag) {
+  const separatorIndex = value.lastIndexOf("=");
+  if (separatorIndex <= 0 || separatorIndex === value.length - 1) {
+    throw new Error(`${flag} requires REASON=COUNT.`);
+  }
+  const countValue = value.slice(separatorIndex + 1);
+  parseNonNegativeInteger(countValue, flag);
+  return value;
+}
+
 function parsePort(value) {
   const parsed = parseNonNegativeInteger(value, "--port");
   if (parsed < 1 || parsed > 65535) {
@@ -312,7 +343,7 @@ function printJson(value) {
 
 function printHelp() {
   process.stdout.write(
-    `Usage: pnpm smoke:local:e2e [--receipt PATH] [--port PORT] [--database-url URL] [--print-command] [--use-existing-server] [--expect-products N] [--expect-unmatched N]\n`,
+    `Usage: pnpm smoke:local:e2e [--receipt PATH] [--port PORT] [--database-url URL] [--print-command] [--use-existing-server] [--expect-products N] [--expect-unmatched N] [--expect-unmatched-reason REASON=COUNT] [--expect-filtered-only]\n`,
   );
 }
 

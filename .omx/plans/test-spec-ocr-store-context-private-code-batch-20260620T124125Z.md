@@ -121,6 +121,27 @@ pnpm --dir web exec vitest run src/lib/product-identity/__tests__/unsupported-co
 pnpm --silent --dir web identity:unsupported-code-name-candidate-evaluator -- --offline-fuzzy-report ../docs/data/offline-fuzzy-imported-catalog-sanitized-header-hints-2026-06-20.json --format=json
 ```
 
+## Follow-up Filtered-Only Smoke Verification - 2026-06-20
+
+- `pnpm --dir web smoke:live` accepts `--expect-unmatched-reason REASON=COUNT`
+  and reports `scan.unmatchedReasonCounts`.
+- `pnpm --dir web smoke:local:e2e` accepts `--expect-filtered-only`, omits the
+  live-price-comparison assertion, and skips browser mode so filtered-only
+  evidence can be proven without requiring a customer-facing cheaper card.
+- The Persil unsupported-code fixture smoke must pass with `0` products,
+  `2` unmatched rows, `matched_runtime_candidate_not_cheaper=1`, and
+  `missing_code=1`.
+- The smoke remains API-level evidence only; it must not be treated as alias
+  activation, DB truth, broad fuzzy matching, arbitrary-receipt support, or
+  Railway/live proof.
+
+Verification command:
+
+```bash
+pnpm --dir web exec vitest run src/lib/__tests__/local-e2e-ocr-browser-smoke-static.test.ts src/lib/__tests__/live-railway-smoke-static.test.ts --pool=forks --maxWorkers=1
+pnpm --dir web smoke:local:e2e -- --port 3015 --receipt /Users/ohadstoller/Development/meital-prices-buster/receipts/receipt-online-grocery-20260614-03-shufersal-85900812314-page1-redacted.jpg --expect-filtered-only --expect-products 0 --expect-unmatched 2 --expect-unmatched-reason matched_runtime_candidate_not_cheaper=1 --expect-unmatched-reason missing_code=1
+```
+
 ## Follow-up Sanitized OCR Header Verification - 2026-06-20
 
 - OCR parser tests prove supported headers produce fixed sanitized hints and
