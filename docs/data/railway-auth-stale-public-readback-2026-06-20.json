@@ -1,0 +1,59 @@
+{
+  "artifact": "railway_auth_stale_public_readback",
+  "artifact_version": "1.0",
+  "generated_at": "2026-06-20T16:58:00.000Z",
+  "status": "cli_auth_stale_public_readback_ok",
+  "railway_cli": {
+    "available": true,
+    "path": "/opt/homebrew/bin/railway",
+    "whoami_status": "unauthorized_invalid_grant",
+    "status_status": "unauthorized_invalid_grant",
+    "error": "Token refresh failed: invalid_grant; railway login required"
+  },
+  "public_readback": {
+    "version_status": 200,
+    "health_status": 200,
+    "live_url": "https://web-production-f564a.up.railway.app",
+    "git": {
+      "commitSha": "84857ff10fede0966ba045930f0e0b20f45dd881",
+      "branch": "main"
+    },
+    "railway": {
+      "deploymentId": "f6f37637-a5a6-4598-9fb2-bc6ee599b8d7",
+      "environmentName": "production",
+      "projectId": "428884af-5dee-475e-ad1b-a258aa3add80",
+      "serviceId": "ba0564ce-d5dd-4055-9fa6-b746003fabe5",
+      "serviceName": "web"
+    },
+    "database": {
+      "configured": true,
+      "reachable": true,
+      "schemaReady": true,
+      "requiredTablesReady": true,
+      "seedReady": true,
+      "seedCounts": {
+        "chains": 2,
+        "stores": 4,
+        "canonicalProducts": 1599,
+        "sourceProducts": 3195,
+        "inactiveProductAliases": 1599,
+        "storePrices": 3216
+      }
+    }
+  },
+  "capability_decision": {
+    "may_claim_current_feature_branch_deployed": false,
+    "may_mutate_railway_config": false,
+    "may_continue_local_development": true,
+    "requires_railway_login_for_authenticated_readback": true
+  },
+  "verification": {
+    "commands": [
+      "railway whoami --json",
+      "railway status --json",
+      "curl -fsS https://web-production-f564a.up.railway.app/api/version",
+      "curl -fsS https://web-production-f564a.up.railway.app/api/health"
+    ],
+    "result": "public_readback_ok_cli_auth_stale"
+  }
+}
