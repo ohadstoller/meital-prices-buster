@@ -1,0 +1,79 @@
+{
+  "artifact": "local_e2e_after_private_code_guard_smoke",
+  "status": "passed",
+  "created_at": "2026-06-20",
+  "base_url": "http://127.0.0.1:3012",
+  "database_ref": "postgresql:///meital_runtime_candidate_e2e_20260619_2008",
+  "receipt_input": "local_test_receipt_uploaded",
+  "receipt_fixture": "receipts/receipt-sample-20260610-05-rami-levy-long-327.jpg",
+  "command": [
+    "DATABASE_URL=postgresql:///meital_runtime_candidate_e2e_20260619_2008",
+    "NEXT_PUBLIC_ENABLE_MOCKS=false",
+    "OCR_GOOGLE_VISION_TEST_ONLY_ENABLE_EXECUTION=true",
+    "OCR_NAME_ONLY_RUNTIME_FEED_ENABLED=true",
+    "RUNTIME_CANDIDATE_GUARDRAIL_ACCEPTED=true",
+    "RUNTIME_CANDIDATE_MATCHING_ENABLED=true",
+    "pnpm --dir web smoke:local:e2e -- --receipt /Users/ohadstoller/Development/meital-prices-buster/receipts/receipt-sample-20260610-05-rami-levy-long-327.jpg --port 3012 --database-url postgresql:///meital_runtime_candidate_e2e_20260619_2008 --expect-products 3 --expect-unmatched 4"
+  ],
+  "local_db": {
+    "status": "ready",
+    "counts": {
+      "chains": 2,
+      "stores": 4,
+      "canonicalProducts": 10908,
+      "sourceProducts": 12511,
+      "storePrices": 12510
+    },
+    "blockers": []
+  },
+  "scan": {
+    "status": 200,
+    "products": 3,
+    "unmatched": 4,
+    "ocrAttempted": true,
+    "detectedReceiptTotal": 327,
+    "blockers": [
+      "ocr_output_name_only_rows_runtime_candidate_gated",
+      "broad_ocr_live_proof_blocked_until_source_alias_expansion",
+      "live_price_comparison_first_subset_only_no_live_proof"
+    ],
+    "capabilityFlags": {
+      "dbSeedRead": true,
+      "sourceCodeExactMatchingEnabled": true,
+      "activeAliasMatchingEnabled": true,
+      "broadFuzzyMatchingEnabled": false,
+      "fuzzyMatchingEnabled": false,
+      "guardedRuntimeCandidateMatchingEnabled": true,
+      "matchingMode": "guarded_runtime_candidates",
+      "runtimeCandidateMatchingEnabled": true,
+      "ocrProviderConfigured": true,
+      "ocrProviderExecutionAllowed": true,
+      "storePricesAvailable": true,
+      "livePriceComparisonReady": true
+    }
+  },
+  "chatStep": {
+    "status": 200,
+    "products": 2,
+    "totalPages": 2
+  },
+  "share": {
+    "status": 200,
+    "contentType": "image/png",
+    "bytes": 26526
+  },
+  "browser": {
+    "mode": "receipt_upload_to_share",
+    "homeStatus": 200,
+    "uploadEntryVisible": true,
+    "scanStatus": 200,
+    "products": 3,
+    "unmatched": 4,
+    "finalPath": "/share"
+  },
+  "notes": [
+    "First attempt failed before app logic because the receipt path was relative to the wrong directory; rerun used an absolute local ignored receipt path.",
+    "This smoke verifies the runtime private-code guard did not regress the current full-catalog local E2E baseline.",
+    "It does not clear arbitrary Hebrew receipt support, broad fuzzy matching, DB writes, alias activation, or live-proof promotion."
+  ]
+}
