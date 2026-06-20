@@ -176,3 +176,26 @@ The safe unlock remains sanitized receipt source context only: matching
 selected-store ID or selected-store address phrase. The report does not write
 the manifest, write DB rows, use private receipt codes as product truth,
 activate aliases, enable runtime/fuzzy matching, or promote live proof.
+
+## Follow-up Selected-Store Context Intake Validator - 2026-06-20
+
+The next safe branch adds a read-only intake validator for future selected-store
+context candidate inputs. It consumes the selected-store context collection
+report and an optional candidate-input file, then validates whether each
+candidate entry proves only receipt source context.
+
+Accepted candidate evidence is intentionally narrow:
+
+- Matching `external_store_id` plus `store_ref` for the selected proof store.
+- `sanitized_header_text` containing selected-store ID/address evidence; raw
+  text is validated but not echoed in the output.
+
+The validator rejects unsupported fields that could smuggle product truth, such
+as filenames, source URLs, source codes, product names, or manual identity notes.
+If a candidate provides both explicit manifest store fields and sanitized header
+text, both evidence forms must independently point to the same selected proof
+store. Candidate-input paths and unrequested candidate refs are redacted in
+output.
+It does not write the receipt manifest, write DB rows, activate aliases, enable
+runtime/fuzzy matching, use private receipt codes as product truth, or promote
+live proof.

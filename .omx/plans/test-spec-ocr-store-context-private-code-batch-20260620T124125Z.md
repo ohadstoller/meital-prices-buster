@@ -200,3 +200,27 @@ Verification command:
 pnpm --dir web exec vitest run src/lib/product-identity/__tests__/selected-store-receipt-context-collection-report-cli.test.ts --pool=forks --maxWorkers=1
 jq empty docs/data/selected-store-receipt-context-collection-2026-06-20.json
 ```
+
+## Follow-up Selected-Store Context Intake Verification - 2026-06-20
+
+- With no candidate-input file, the intake report emits a redacted template and
+  remains blocked.
+- Paired `external_store_id` + `store_ref` candidate inputs are accepted only
+  when both point to the same selected proof store.
+- Partial or wrong manifest store fields fail closed.
+- Sanitized header text can prove selected-store context, but raw header text is
+  not echoed in the report.
+- Mixed explicit store fields plus sanitized header text must independently
+  agree on the selected proof store.
+- Candidate-input paths and unrequested candidate refs are redacted.
+- Unsupported fields that could smuggle product truth fail closed.
+- Capability flags keep manifest writes, DB writes, alias activation, runtime
+  matching, fuzzy matching, product-truth use, broad OCR support, and live proof
+  false.
+
+Verification command:
+
+```bash
+pnpm --dir web exec vitest run src/lib/product-identity/__tests__/selected-store-receipt-context-intake-report-cli.test.ts --pool=forks --maxWorkers=1
+jq empty docs/data/selected-store-receipt-context-intake-2026-06-20.json
+```
