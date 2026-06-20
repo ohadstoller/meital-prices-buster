@@ -54,3 +54,15 @@ If and only if strict candidates appear, run the controlled import/evaluator/loc
 - No alias activation occurs.
 - No arbitrary Hebrew receipt support is claimed.
 - Docs distinguish source-context evidence from product/source truth.
+
+## Follow-up Verification - 2026-06-20
+
+For the proof-store widening decision artifact:
+
+- JSON parses with `jq`.
+- Capability flags remain false for DB writes, alias activation, fuzzy matching,
+  runtime candidate matching, proof-store changes, and live-proof promotion.
+- The decision explicitly keeps unsupported-chain private codes out of
+  Shufersal/Rami Levy runtime matching.
+- The decision preserves exact global-code lookup and existing approved broader
+  exact-code proof stores as separate from private-code widening.

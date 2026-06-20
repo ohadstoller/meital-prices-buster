@@ -60,3 +60,20 @@ Improve the fail-closed evidence path for receipt rows that have no global barco
 ## Handoff to Ralph
 
 Implement the scoped read-only reporting changes first. Then rerun the overlay -> offline fuzzy -> private-code reports. Continue to import/evaluator/browser smoke only if strict candidates appear; otherwise document that the gate remains blocked.
+
+## Follow-up Decision - 2026-06-20
+
+The private-code store-context decision produced `0` selected-store contexts and
+`0` evaluator-ready private-code rows. The follow-up proof-store widening
+decision keeps private-code runtime matching blocked for the current corpus
+because the active demo receipt fixture is marked as `Hazi Hinam`, so its
+private/non-global receipt codes are not Shufersal or Rami Levy source codes.
+
+Next implementation should choose one safe path:
+
+- supported Shufersal/Rami Levy selected-store receipt context;
+- explicit supported-chain proof-store widening with official source rows,
+  import/evaluator proof, and smoke evidence;
+- separate chain onboarding for the real receipt source chain; or
+- guarded name/package matching for unsupported-chain receipts with private
+  codes ignored.

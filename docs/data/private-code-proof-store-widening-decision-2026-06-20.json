@@ -1,0 +1,104 @@
+{
+  "artifact": "private_code_proof_store_widening_decision",
+  "artifact_version": "1.0",
+  "generated_at": "2026-06-20T15:01:11.000Z",
+  "input_refs": {
+    "broader_proof_store_policy_ref": "docs/data/broader-proof-store-policy-2026-06-19.md",
+    "private_code_store_context_decision_ref": "docs/data/private-code-store-context-decision-2026-06-20.json",
+    "receipt_fixture_manifest_ref": "docs/data/receipt-fixture-sanitized-source-context-manifest-2026-06-20.json",
+    "store_context_prd_ref": ".omx/plans/prd-ocr-store-context-private-code-batch-20260620T124125Z.md",
+    "store_context_test_spec_ref": ".omx/plans/test-spec-ocr-store-context-private-code-batch-20260620T124125Z.md"
+  },
+  "current_evidence": {
+    "chain_contexts": 17,
+    "contexts_with_store_ref": 0,
+    "contexts_matching_selected_store": 0,
+    "selected_store_contexts": 0,
+    "private_or_non_global_rows": 22,
+    "review_only_private_code_rows": 1,
+    "evaluator_ready_private_code_rows": 0,
+    "unsupported_chain_receipts": 2,
+    "current_demo_receipt_manifest_retailer": "Hazi Hinam",
+    "current_demo_receipt_supported_comparison_chain_context": false
+  },
+  "decision": {
+    "status": "blocked_do_not_widen_private_code_runtime_scope_from_current_corpus",
+    "keep_locked_selected_stores_for_private_code_runtime": true,
+    "allow_existing_approved_broader_stores_for_exact_global_code_cheaper_evidence": true,
+    "allow_future_supported_chain_store_widening": true,
+    "allow_unsupported_receipt_chain_private_codes_for_shufersal_rami_matching": false,
+    "recommended_next_policy": "require_supported_chain_selected_store_receipt_context_or_separate_chain_onboarding"
+  },
+  "capability_flags": {
+    "mayActivateAliases": false,
+    "mayChangeSelectedProofStores": false,
+    "mayClaimArbitraryHebrewReceiptSupport": false,
+    "mayEnableFuzzyMatching": false,
+    "mayEnableRuntimeCandidateMatching": false,
+    "mayImportControlledCandidates": false,
+    "mayPromoteLiveProof": false,
+    "mayUseUnsupportedChainPrivateCodesForRuntime": false,
+    "mayWriteDb": false
+  },
+  "policy_reasons": [
+    "Private and non-global receipt codes are chain/store scoped and cannot be interpreted against Shufersal or Rami Levy catalogs without supported chain/store context.",
+    "The current corpus has chain-level context but no locked selected-store context for private/non-global rows.",
+    "The current demo receipt fixture is marked as Hazi Hinam in the sanitized manifest, so its private codes are not Shufersal or Rami Levy source codes.",
+    "Existing approved broader proof stores remain valid only for exact global-code cheaper evidence with imported official source rows and smoke evidence.",
+    "Widening private-code proof scope requires either supported Shufersal/Rami Levy store context or a separate chain onboarding policy."
+  ],
+  "allowed_next_paths": [
+    {
+      "path": "selected_store_receipt_context",
+      "description": "Collect or derive sanitized selected-store context for locked Shufersal 179 or Rami Levy 055 receipts, then rerun private-code coverage and evaluator gates.",
+      "required_before_runtime": [
+        "selected_store_contexts > 0",
+        "positive_and_negative_guardrail_cases",
+        "evaluator_ready_private_code_rows > 0",
+        "0 false positives",
+        "local OCR/API/browser smoke"
+      ]
+    },
+    {
+      "path": "supported_chain_proof_store_widening",
+      "description": "Explicitly add supported Shufersal/Rami Levy proof stores for private-code evidence when official source rows, store prices, and receipt store context agree.",
+      "required_before_runtime": [
+        "store_selection_policy",
+        "official PriceFull source evidence",
+        "controlled import plan",
+        "evaluator pass",
+        "local and live smoke before customer-facing claims"
+      ]
+    },
+    {
+      "path": "additional_chain_onboarding",
+      "description": "Onboard a receipt source chain such as Hazi Hinam as its own source-context/catalog lane before using that chain's private receipt codes.",
+      "required_before_runtime": [
+        "official source availability decision",
+        "chain/store identity model",
+        "catalog staging",
+        "candidate/evaluator gates",
+        "privacy-safe OCR fixtures"
+      ]
+    },
+    {
+      "path": "guarded_name_candidate_matching",
+      "description": "Use OCR product names and imported Shufersal/Rami Levy catalogs for high-confidence name/package candidates when receipt codes are missing or unsupported, still behind evaluator gates.",
+      "required_before_runtime": [
+        "no global-code conflict",
+        "package/quantity/unit agreement",
+        "near-miss negative coverage",
+        "0 false positives",
+        "runtime flags remain explicit"
+      ]
+    }
+  ],
+  "blocked_actions": [
+    "No controlled import from current private-code rows.",
+    "No OCR/browser release-gate rerun from this decision alone.",
+    "No alias activation.",
+    "No broad fuzzy matching.",
+    "No arbitrary Hebrew receipt support claim.",
+    "No proof-store widening without a separate strict import/evaluator slice."
+  ]
+}
