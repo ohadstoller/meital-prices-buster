@@ -31,6 +31,9 @@ match-rate corpus: both use `42` parsed rows. The scorer considered `259,725`
 candidate pairs, prefiltered `249,630` pairs before expensive scoring, and
 scored `10,095` pairs after requiring same-chain catalog context for both
 private-code and missing-code rows with OCR/header chain context.
+It now normalizes package quantities to base units before comparing candidates,
+so `1 קג` and `1000 גרם` no longer create a false quantity-unit blocker. This
+improves diagnostic quality but did not change the current candidate counts.
 
 The single unsupported/private name-package candidate now has a read-only
 guardrail evaluator artifact with `6` cases, `0` false positives, and `0`

@@ -188,6 +188,44 @@ describe("scoreOfflineProductCandidatePair", () => {
     expect(result.scoreBand).toBe("blocked");
   });
 
+  it("normalizes kilogram and gram quantities before comparing packages", () => {
+    const result = score({
+      left: source({
+        displayName: "שעועית לבנה 1 קג",
+        quantityValue: null,
+        quantityUnit: null,
+      }),
+      right: canonical({
+        displayName: "שעועית לבנה 1000 גרם סוגת",
+        quantityValue: 1000,
+        quantityUnit: "גרם",
+      }),
+    });
+
+    expect(gateKeys(result)).not.toContain("quantity_unit_conflict");
+    expect(gateKeys(result)).not.toContain("quantity_value_conflict");
+    expect(componentScore(result, "quantity_unit_pack_agreement")).toBe(1);
+  });
+
+  it("normalizes liter and milliliter quantities before comparing packages", () => {
+    const result = score({
+      left: source({
+        displayName: "משקה סויה 1 ליטר",
+        quantityValue: 1,
+        quantityUnit: "ליטר",
+      }),
+      right: canonical({
+        displayName: "משקה סויה 1000 מל",
+        quantityValue: 1000,
+        quantityUnit: "מל",
+      }),
+    });
+
+    expect(gateKeys(result)).not.toContain("quantity_unit_conflict");
+    expect(gateKeys(result)).not.toContain("quantity_value_conflict");
+    expect(componentScore(result, "quantity_unit_pack_agreement")).toBe(1);
+  });
+
   it("blocks pack-count conflicts", () => {
     const result = score({
       left: source({

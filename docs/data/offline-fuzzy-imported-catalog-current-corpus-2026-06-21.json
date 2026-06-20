@@ -2,7 +2,7 @@
   "artifact": "offline_fuzzy_imported_catalog_report",
   "artifact_version": "1.0",
   "status": "blocked_review_only_offline_fuzzy_imported_catalog",
-  "generated_at": "2026-06-20T22:45:41.428Z",
+  "generated_at": "2026-06-20T23:22:34.738Z",
   "input_refs": {
     "coverage_ref": "docs/data/receipt-overlap-coverage-sanitized-header-hints-2026-06-20.json",
     "catalog_ref": "tmp/offline-fuzzy-imported-catalog-fixture-2026-06-20.json",
@@ -26,14 +26,14 @@
     "blocked": 10090
   },
   "hard_gate_counts": {
-    "ambiguous_score_tie": 185,
+    "ambiguous_score_tie": 183,
     "token_overlap_too_low": 10063,
-    "quantity_unit_conflict": 665,
-    "quantity_value_conflict": 7183
+    "quantity_unit_conflict": 564,
+    "quantity_value_conflict": 7295
   },
   "rows_with_review_candidates": 1,
   "rows_with_strong_review_candidates": 0,
-  "ambiguous_pair_count": 185,
+  "ambiguous_pair_count": 183,
   "ambiguous_pair_ids_truncated": true,
   "ambiguous_pair_ids": [
     "ignored_local_receipt_006:parsed_row_08:3579610->cp:cp_catalog_search_global_7290107871990",
@@ -56,11 +56,11 @@
     "ignored_local_receipt_006:parsed_row_10:3631824->cp:cp_catalog_search_single_shufersal_179_4823077630057",
     "ignored_local_receipt_006:parsed_row_10:3631824->cp:cp_catalog_search_single_shufersal_179_7296073530091",
     "ignored_local_receipt_001:parsed_row_02:3834365->cp:cp_catalog_search_global_7290017812571",
+    "ignored_local_receipt_006:parsed_row_03:3636350->cp:cp_catalog_search_single_shufersal_179_7290003107513",
     "ignored_local_receipt_001:parsed_row_02:3834365->cp:cp_catalog_search_single_shufersal_179_8002230000012",
+    "ignored_local_receipt_006:parsed_row_03:3636350->cp:cp_catalog_search_single_shufersal_179_7296073552598",
     "ignored_local_receipt_005:parsed_row_02:2120839->cp:cp_catalog_search_global_7290109358765",
-    "ignored_local_receipt_005:parsed_row_02:2120839->cp:cp_catalog_search_single_shufersal_179_7296073515135",
-    "ignored_local_receipt_001:parsed_row_02:3834365->cp:cp_catalog_search_global_7290012588501",
-    "ignored_local_receipt_001:parsed_row_02:3834365->cp:cp_catalog_search_global_7290115207941"
+    "ignored_local_receipt_005:parsed_row_02:2120839->cp:cp_catalog_search_single_shufersal_179_7296073515135"
   ],
   "row_candidates": [
     {
@@ -77,6 +77,93 @@
       "store_ref": null,
       "line_total": 18.9,
       "top_candidates": [
+        {
+          "pair_id": "ignored_local_receipt_001:parsed_row_01:no_code->cp:cp_catalog_search_single_shufersal_179_7296073552598",
+          "canonical_product_id": "cp_catalog_search_single_shufersal_179_7296073552598",
+          "canonical_key": "cp_catalog_search_single_shufersal_179_7296073552598",
+          "canonical_name": "קינואה 1 ק\"ג",
+          "barcode_aliases": [
+            "7296073552598"
+          ],
+          "current_price_count": 1,
+          "source_row_count": 1,
+          "score": 0.4262,
+          "score_band": "blocked",
+          "hard_gates": [
+            "token_overlap_too_low"
+          ],
+          "blockers": [
+            "offline_scoring_only_not_runtime_match",
+            "not_auto_accept_allowed",
+            "alias_activation_not_allowed",
+            "gold_set_promotion_not_allowed",
+            "missing_brand_evidence",
+            "missing_category_evidence",
+            "token_overlap_too_low"
+          ],
+          "may_auto_accept": false,
+          "may_activate_alias": false,
+          "may_match_runtime": false,
+          "may_enable_fuzzy_matching": false
+        },
+        {
+          "pair_id": "ignored_local_receipt_001:parsed_row_01:no_code->cp:cp_catalog_search_single_shufersal_179_7290019603221",
+          "canonical_product_id": "cp_catalog_search_single_shufersal_179_7290019603221",
+          "canonical_key": "cp_catalog_search_single_shufersal_179_7290019603221",
+          "canonical_name": "סוכר חום 1 קג",
+          "barcode_aliases": [
+            "7290019603221"
+          ],
+          "current_price_count": 1,
+          "source_row_count": 1,
+          "score": 0.3962,
+          "score_band": "blocked",
+          "hard_gates": [
+            "token_overlap_too_low"
+          ],
+          "blockers": [
+            "offline_scoring_only_not_runtime_match",
+            "not_auto_accept_allowed",
+            "alias_activation_not_allowed",
+            "gold_set_promotion_not_allowed",
+            "missing_brand_evidence",
+            "missing_category_evidence",
+            "token_overlap_too_low"
+          ],
+          "may_auto_accept": false,
+          "may_activate_alias": false,
+          "may_match_runtime": false,
+          "may_enable_fuzzy_matching": false
+        },
+        {
+          "pair_id": "ignored_local_receipt_001:parsed_row_01:no_code->cp:cp_catalog_search_single_shufersal_179_7290003107513",
+          "canonical_product_id": "cp_catalog_search_single_shufersal_179_7290003107513",
+          "canonical_key": "cp_catalog_search_single_shufersal_179_7290003107513",
+          "canonical_name": "קמח עוגה תופח 1 ק\"ג",
+          "barcode_aliases": [
+            "7290003107513"
+          ],
+          "current_price_count": 1,
+          "source_row_count": 1,
+          "score": 0.3866,
+          "score_band": "blocked",
+          "hard_gates": [
+            "token_overlap_too_low"
+          ],
+          "blockers": [
+            "offline_scoring_only_not_runtime_match",
+            "not_auto_accept_allowed",
+            "alias_activation_not_allowed",
+            "gold_set_promotion_not_allowed",
+            "missing_brand_evidence",
+            "missing_category_evidence",
+            "token_overlap_too_low"
+          ],
+          "may_auto_accept": false,
+          "may_activate_alias": false,
+          "may_match_runtime": false,
+          "may_enable_fuzzy_matching": false
+        },
         {
           "pair_id": "ignored_local_receipt_001:parsed_row_01:no_code->cp:cp_catalog_search_single_shufersal_179_7290001990278",
           "canonical_product_id": "cp_catalog_search_single_shufersal_179_7290001990278",
@@ -107,19 +194,20 @@
           "may_enable_fuzzy_matching": false
         },
         {
-          "pair_id": "ignored_local_receipt_001:parsed_row_01:no_code->cp:cp_catalog_search_global_7290110558420",
-          "canonical_product_id": "cp_catalog_search_global_7290110558420",
-          "canonical_key": "cp_catalog_search_global_7290110558420",
-          "canonical_name": "משקה בריסטה שבולת1 אלפרו",
+          "pair_id": "ignored_local_receipt_001:parsed_row_01:no_code->cp:cp_catalog_search_single_shufersal_179_7290003107223",
+          "canonical_product_id": "cp_catalog_search_single_shufersal_179_7290003107223",
+          "canonical_key": "cp_catalog_search_single_shufersal_179_7290003107223",
+          "canonical_name": "סולת 1 ק\"ג",
           "barcode_aliases": [
-            "7290110558420"
+            "7290003107223"
           ],
-          "current_price_count": 2,
-          "source_row_count": 2,
-          "score": 0.3295,
+          "current_price_count": 1,
+          "source_row_count": 1,
+          "score": 0.2662,
           "score_band": "blocked",
           "hard_gates": [
-            "token_overlap_too_low"
+            "token_overlap_too_low",
+            "quantity_unit_conflict"
           ],
           "blockers": [
             "offline_scoring_only_not_runtime_match",
@@ -128,94 +216,8 @@
             "gold_set_promotion_not_allowed",
             "missing_brand_evidence",
             "missing_category_evidence",
-            "token_overlap_too_low"
-          ],
-          "may_auto_accept": false,
-          "may_activate_alias": false,
-          "may_match_runtime": false,
-          "may_enable_fuzzy_matching": false
-        },
-        {
-          "pair_id": "ignored_local_receipt_001:parsed_row_01:no_code->cp:cp_catalog_search_global_7290004125585",
-          "canonical_product_id": "cp_catalog_search_global_7290004125585",
-          "canonical_key": "cp_catalog_search_global_7290004125585",
-          "canonical_name": "משקה סויה בטעם וניל 1 לי",
-          "barcode_aliases": [
-            "7290004125585"
-          ],
-          "current_price_count": 2,
-          "source_row_count": 2,
-          "score": 0.3267,
-          "score_band": "blocked",
-          "hard_gates": [
-            "token_overlap_too_low"
-          ],
-          "blockers": [
-            "offline_scoring_only_not_runtime_match",
-            "not_auto_accept_allowed",
-            "alias_activation_not_allowed",
-            "gold_set_promotion_not_allowed",
-            "missing_brand_evidence",
-            "missing_category_evidence",
-            "token_overlap_too_low"
-          ],
-          "may_auto_accept": false,
-          "may_activate_alias": false,
-          "may_match_runtime": false,
-          "may_enable_fuzzy_matching": false
-        },
-        {
-          "pair_id": "ignored_local_receipt_001:parsed_row_01:no_code->cp:cp_catalog_search_global_7290013608864",
-          "canonical_product_id": "cp_catalog_search_global_7290013608864",
-          "canonical_key": "cp_catalog_search_global_7290013608864",
-          "canonical_name": "משקה פירות הדר סחוט 1 לי",
-          "barcode_aliases": [
-            "7290013608864"
-          ],
-          "current_price_count": 2,
-          "source_row_count": 2,
-          "score": 0.3267,
-          "score_band": "blocked",
-          "hard_gates": [
-            "token_overlap_too_low"
-          ],
-          "blockers": [
-            "offline_scoring_only_not_runtime_match",
-            "not_auto_accept_allowed",
-            "alias_activation_not_allowed",
-            "gold_set_promotion_not_allowed",
-            "missing_brand_evidence",
-            "missing_category_evidence",
-            "token_overlap_too_low"
-          ],
-          "may_auto_accept": false,
-          "may_activate_alias": false,
-          "may_match_runtime": false,
-          "may_enable_fuzzy_matching": false
-        },
-        {
-          "pair_id": "ignored_local_receipt_001:parsed_row_01:no_code->cp:cp_catalog_search_global_7290119386062",
-          "canonical_product_id": "cp_catalog_search_global_7290119386062",
-          "canonical_key": "cp_catalog_search_global_7290119386062",
-          "canonical_name": "משקה שיבולת ט.לוז1 אלפרו",
-          "barcode_aliases": [
-            "7290119386062"
-          ],
-          "current_price_count": 2,
-          "source_row_count": 2,
-          "score": 0.3267,
-          "score_band": "blocked",
-          "hard_gates": [
-            "token_overlap_too_low"
-          ],
-          "blockers": [
-            "offline_scoring_only_not_runtime_match",
-            "not_auto_accept_allowed",
-            "alias_activation_not_allowed",
-            "gold_set_promotion_not_allowed",
-            "missing_brand_evidence",
-            "missing_category_evidence",
-            "token_overlap_too_low"
+            "token_overlap_too_low",
+            "quantity_unit_conflict"
           ],
           "may_auto_accept": false,
           "may_activate_alias": false,
@@ -2322,16 +2324,16 @@
       "line_total": 6.9,
       "top_candidates": [
         {
-          "pair_id": "ignored_local_receipt_006:parsed_row_03:3636350->cp:cp_catalog_search_global_7290000000138",
-          "canonical_product_id": "cp_catalog_search_global_7290000000138",
-          "canonical_key": "cp_catalog_search_global_7290000000138",
-          "canonical_name": "כרוב לבן",
+          "pair_id": "ignored_local_receipt_006:parsed_row_03:3636350->cp:cp_catalog_search_single_shufersal_179_7290003107513",
+          "canonical_product_id": "cp_catalog_search_single_shufersal_179_7290003107513",
+          "canonical_key": "cp_catalog_search_single_shufersal_179_7290003107513",
+          "canonical_name": "קמח עוגה תופח 1 ק\"ג",
           "barcode_aliases": [
-            "7290000000138"
+            "7290003107513"
           ],
-          "current_price_count": 2,
-          "source_row_count": 2,
-          "score": 0.3581,
+          "current_price_count": 1,
+          "source_row_count": 1,
+          "score": 0.4145,
           "score_band": "blocked",
           "hard_gates": [
             "token_overlap_too_low",
@@ -2347,6 +2349,68 @@
             "missing_category_evidence",
             "token_overlap_too_low",
             "ambiguous_score_tie"
+          ],
+          "may_auto_accept": false,
+          "may_activate_alias": false,
+          "may_match_runtime": false,
+          "may_enable_fuzzy_matching": false
+        },
+        {
+          "pair_id": "ignored_local_receipt_006:parsed_row_03:3636350->cp:cp_catalog_search_single_shufersal_179_7296073552598",
+          "canonical_product_id": "cp_catalog_search_single_shufersal_179_7296073552598",
+          "canonical_key": "cp_catalog_search_single_shufersal_179_7296073552598",
+          "canonical_name": "קינואה 1 ק\"ג",
+          "barcode_aliases": [
+            "7296073552598"
+          ],
+          "current_price_count": 1,
+          "source_row_count": 1,
+          "score": 0.4033,
+          "score_band": "blocked",
+          "hard_gates": [
+            "token_overlap_too_low",
+            "ambiguous_score_tie"
+          ],
+          "blockers": [
+            "offline_scoring_only_not_runtime_match",
+            "not_auto_accept_allowed",
+            "alias_activation_not_allowed",
+            "gold_set_promotion_not_allowed",
+            "missing_brand_evidence",
+            "private_code_chain_only_review_only",
+            "missing_category_evidence",
+            "token_overlap_too_low",
+            "ambiguous_score_tie"
+          ],
+          "may_auto_accept": false,
+          "may_activate_alias": false,
+          "may_match_runtime": false,
+          "may_enable_fuzzy_matching": false
+        },
+        {
+          "pair_id": "ignored_local_receipt_006:parsed_row_03:3636350->cp:cp_catalog_search_single_shufersal_179_7290019603221",
+          "canonical_product_id": "cp_catalog_search_single_shufersal_179_7290019603221",
+          "canonical_key": "cp_catalog_search_single_shufersal_179_7290019603221",
+          "canonical_name": "סוכר חום 1 קג",
+          "barcode_aliases": [
+            "7290019603221"
+          ],
+          "current_price_count": 1,
+          "source_row_count": 1,
+          "score": 0.3795,
+          "score_band": "blocked",
+          "hard_gates": [
+            "token_overlap_too_low"
+          ],
+          "blockers": [
+            "offline_scoring_only_not_runtime_match",
+            "not_auto_accept_allowed",
+            "alias_activation_not_allowed",
+            "gold_set_promotion_not_allowed",
+            "missing_brand_evidence",
+            "private_code_chain_only_review_only",
+            "missing_category_evidence",
+            "token_overlap_too_low"
           ],
           "may_auto_accept": false,
           "may_activate_alias": false,
@@ -2366,8 +2430,7 @@
           "score": 0.3528,
           "score_band": "blocked",
           "hard_gates": [
-            "quantity_unit_conflict",
-            "ambiguous_score_tie"
+            "quantity_unit_conflict"
           ],
           "blockers": [
             "offline_scoring_only_not_runtime_match",
@@ -2377,8 +2440,7 @@
             "missing_brand_evidence",
             "private_code_chain_only_review_only",
             "missing_category_evidence",
-            "quantity_unit_conflict",
-            "ambiguous_score_tie"
+            "quantity_unit_conflict"
           ],
           "may_auto_accept": false,
           "may_activate_alias": false,
@@ -2398,8 +2460,7 @@
           "score": 0.3457,
           "score_band": "blocked",
           "hard_gates": [
-            "quantity_unit_conflict",
-            "ambiguous_score_tie"
+            "quantity_unit_conflict"
           ],
           "blockers": [
             "offline_scoring_only_not_runtime_match",
@@ -2409,70 +2470,7 @@
             "missing_brand_evidence",
             "private_code_chain_only_review_only",
             "missing_category_evidence",
-            "quantity_unit_conflict",
-            "ambiguous_score_tie"
-          ],
-          "may_auto_accept": false,
-          "may_activate_alias": false,
-          "may_match_runtime": false,
-          "may_enable_fuzzy_matching": false
-        },
-        {
-          "pair_id": "ignored_local_receipt_006:parsed_row_03:3636350->cp:cp_catalog_search_single_shufersal_179_7296073472797",
-          "canonical_product_id": "cp_catalog_search_single_shufersal_179_7296073472797",
-          "canonical_key": "cp_catalog_search_single_shufersal_179_7296073472797",
-          "canonical_name": "קמח חיטה לבן מנופה 1 ק\"ג",
-          "barcode_aliases": [
-            "7296073472797"
-          ],
-          "current_price_count": 1,
-          "source_row_count": 1,
-          "score": 0.3457,
-          "score_band": "blocked",
-          "hard_gates": [
-            "quantity_unit_conflict",
-            "ambiguous_score_tie"
-          ],
-          "blockers": [
-            "offline_scoring_only_not_runtime_match",
-            "not_auto_accept_allowed",
-            "alias_activation_not_allowed",
-            "gold_set_promotion_not_allowed",
-            "missing_brand_evidence",
-            "private_code_chain_only_review_only",
-            "missing_category_evidence",
-            "quantity_unit_conflict",
-            "ambiguous_score_tie"
-          ],
-          "may_auto_accept": false,
-          "may_activate_alias": false,
-          "may_match_runtime": false,
-          "may_enable_fuzzy_matching": false
-        },
-        {
-          "pair_id": "ignored_local_receipt_006:parsed_row_03:3636350->cp:cp_catalog_search_global_7290110558420",
-          "canonical_product_id": "cp_catalog_search_global_7290110558420",
-          "canonical_key": "cp_catalog_search_global_7290110558420",
-          "canonical_name": "משקה בריסטה שבולת1 אלפרו",
-          "barcode_aliases": [
-            "7290110558420"
-          ],
-          "current_price_count": 2,
-          "source_row_count": 2,
-          "score": 0.3195,
-          "score_band": "blocked",
-          "hard_gates": [
-            "token_overlap_too_low"
-          ],
-          "blockers": [
-            "offline_scoring_only_not_runtime_match",
-            "not_auto_accept_allowed",
-            "alias_activation_not_allowed",
-            "gold_set_promotion_not_allowed",
-            "missing_brand_evidence",
-            "private_code_chain_only_review_only",
-            "missing_category_evidence",
-            "token_overlap_too_low"
+            "quantity_unit_conflict"
           ],
           "may_auto_accept": false,
           "may_activate_alias": false,

@@ -32,3 +32,6 @@ The evaluator passes its guardrail cases, but this artifact still does not
 enable runtime candidate matching, broad fuzzy matching, alias activation, DB
 writes, arbitrary Hebrew receipt support, or live-proof promotion. The next gate
 is local OCR/API/browser smoke with the explicit runtime candidate flags enabled.
+Machine consumers must treat top-level `capability_flags` as authoritative;
+nested guardrail capability flags are readiness-only and cannot enable runtime
+matching without the local smoke gate.

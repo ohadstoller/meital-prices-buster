@@ -25,6 +25,11 @@ DB aggregation query and keeps the output read-only.
 - Weak candidate pairs: `4`
 - Blocked pairs: `10,090`
 
+Follow-up scorer normalization now compares package quantities in base units
+(`1 קג` = `1000 גרם`, `1 ליטר` = `1000 מל`) before applying quantity
+hard gates. This reduced stale quantity-unit conflicts in the diagnostic report
+but did not create new review or strong-review rows.
+
 The current unsupported-code/name evaluator builds `6` guardrail cases for the
 single Persil review-only row. It passes with `0` false positives, `0`
 wrong-canonical matches, `2` true-positive matches, and `4` true-negative

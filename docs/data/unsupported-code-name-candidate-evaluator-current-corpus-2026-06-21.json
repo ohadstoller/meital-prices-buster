@@ -57,7 +57,7 @@
       }
     }
   ],
-  "generated_at": "2026-06-20T22:45:42.564Z",
+  "generated_at": "2026-06-20T23:31:10.291Z",
   "guardrail": {
     "status": "guardrail_passed",
     "counts": {
@@ -126,6 +126,11 @@
         ]
       }
     ]
+  },
+  "guardrail_contract": {
+    "guardrail_capability_flags_are_readiness_only": true,
+    "local_ocr_browser_smoke_required_before_runtime_use": true,
+    "top_level_capability_flags_are_authoritative": true
   },
   "input_refs": {
     "offline_fuzzy_report_ref": "docs/data/offline-fuzzy-imported-catalog-current-corpus-2026-06-21.json"

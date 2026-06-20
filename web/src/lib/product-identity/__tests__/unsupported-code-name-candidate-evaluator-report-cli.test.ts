@@ -98,6 +98,11 @@ describe(
             wrongCanonicalMatches: 0,
           },
         },
+        guardrail_contract: {
+          guardrail_capability_flags_are_readiness_only: true,
+          local_ocr_browser_smoke_required_before_runtime_use: true,
+          top_level_capability_flags_are_authoritative: true,
+        },
       });
       expect(report.blockers).toEqual(
         expect.arrayContaining([

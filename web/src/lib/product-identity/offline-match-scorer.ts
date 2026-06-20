@@ -335,19 +335,20 @@ function normalizeEntity(input: OfflineMatchProductIdentity): NormalizedEntity {
   );
   const code = normalizeCodeFact(input);
   const parsedQuantity = parseQuantity(normalizedName);
+  const quantity = normalizeQuantityFact({
+    value: input.quantityValue ?? parsedQuantity.value,
+    unit: normalizeQuantityUnit(
+      input.quantityUnit ?? input.unitOfMeasure ?? parsedQuantity.unit,
+    ),
+    packCount: input.packCount ?? null,
+  });
 
   return {
     input,
     normalizedName,
     tokens: tokenSet(normalizedName),
     percents: extractPercents(normalizedName),
-    quantity: {
-      value: input.quantityValue ?? parsedQuantity.value,
-      unit: normalizeQuantityUnit(
-        input.quantityUnit ?? input.unitOfMeasure ?? parsedQuantity.unit,
-      ),
-      packCount: input.packCount ?? null,
-    },
+    quantity,
     brandManufacturer: {
       brand: normalizeKnownValue(input.brand ?? null),
       manufacturer: normalizeKnownValue(input.manufacturerName ?? null),
@@ -423,6 +424,30 @@ function normalizeQuantityUnit(value: string | null | undefined): string | null 
   }
 
   return normalized;
+}
+
+function normalizeQuantityFact(quantity: QuantityFact): QuantityFact {
+  if (quantity.value === null || !quantity.unit) {
+    return quantity;
+  }
+
+  if (quantity.unit === "קג") {
+    return {
+      ...quantity,
+      value: quantity.value * 1000,
+      unit: "גרם",
+    };
+  }
+
+  if (quantity.unit === "ליטר") {
+    return {
+      ...quantity,
+      value: quantity.value * 1000,
+      unit: "מל",
+    };
+  }
+
+  return quantity;
 }
 
 function normalizeKnownValue(value: string | null): string | null {

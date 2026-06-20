@@ -83,6 +83,11 @@ interface UnsupportedCodeNameCandidateEvaluatorReport {
   evaluated_rows: EvaluatedUnsupportedCodeNameRow[];
   generated_at: string;
   guardrail: RuntimeCandidateGuardrailReport;
+  guardrail_contract: {
+    guardrail_capability_flags_are_readiness_only: true;
+    local_ocr_browser_smoke_required_before_runtime_use: true;
+    top_level_capability_flags_are_authoritative: true;
+  };
   input_refs: {
     offline_fuzzy_report_ref: string;
   };
@@ -213,6 +218,11 @@ function run(options: CliOptions): UnsupportedCodeNameCandidateEvaluatorReport {
     ),
     generated_at: new Date().toISOString(),
     guardrail,
+    guardrail_contract: {
+      guardrail_capability_flags_are_readiness_only: true,
+      local_ocr_browser_smoke_required_before_runtime_use: true,
+      top_level_capability_flags_are_authoritative: true,
+    },
     input_refs: {
       offline_fuzzy_report_ref: repoRelativeOrSanitized(options.offlineFuzzyReportPath),
     },
