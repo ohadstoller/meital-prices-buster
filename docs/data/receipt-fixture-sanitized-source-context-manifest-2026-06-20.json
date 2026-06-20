@@ -1,0 +1,123 @@
+{
+  "artifact": "receipt_fixture_sanitized_source_context_manifest",
+  "artifact_version": "1.0",
+  "created_at": "2026-06-20",
+  "scope": "sanitized receipt-level source context for ignored local OCR fixtures",
+  "policy": {
+    "db_write_input": false,
+    "product_identity_input": false,
+    "runtime_matching_input": false,
+    "source_truth_input": false,
+    "notes": [
+      "This manifest contains receipt-level chain/header hints only.",
+      "It intentionally omits raw receipt text, product rows, customer data, card data, receipt totals, and transaction identifiers.",
+      "Unsupported retailers are included so filename-only fallback cannot misclassify a receipt as Shufersal or Rami Levy.",
+      "No entry provides selected-store context unless a future sanitized header or explicit store field proves a locked proof store."
+    ]
+  },
+  "entries": [
+    {
+      "filename": "receipt-online-grocery-20260614-01-shufersal-85900793069-page1-redacted.jpg",
+      "retailer": "Shufersal Online"
+    },
+    {
+      "filename": "receipt-online-grocery-20260614-02-shufersal-85900705011-page1-redacted.jpg",
+      "retailer": "Shufersal Online"
+    },
+    {
+      "filename": "receipt-online-grocery-20260614-03-shufersal-85900812314-page1-redacted.jpg",
+      "retailer": "Shufersal Online"
+    },
+    {
+      "filename": "receipt-online-grocery-20260614-04-shufersal-26900624707-page1-redacted.jpg",
+      "retailer": "Shufersal Online"
+    },
+    {
+      "filename": "receipt-online-grocery-20260614-05-shufersal-29200535001-page1-redacted.jpg",
+      "retailer": "Shufersal Online"
+    },
+    {
+      "filename": "receipt-online-grocery-20260614-06-shufersal-85801031687-page1-redacted.jpg",
+      "retailer": "Shufersal Online"
+    },
+    {
+      "filename": "receipt-online-grocery-20260614-07-yochananof-kiryat-ekron-page2-redacted.jpg",
+      "retailer": "Yochananof",
+      "sanitized_header_text": "יוחננוף"
+    },
+    {
+      "filename": "receipt-online-grocery-20260614-08-yochananof-kiryat-ekron-page3-redacted.jpg",
+      "retailer": "Yochananof",
+      "sanitized_header_text": "יוחננוף"
+    },
+    {
+      "filename": "receipt-online-grocery-20260614-09-rami-levy-davar-451795-redacted.jpg",
+      "retailer": "Rami Levy",
+      "sanitized_header_text": "רמי לוי"
+    },
+    {
+      "filename": "receipt-online-grocery-20260614-10-shufersal-paper-20240128-page1-redacted.jpg",
+      "retailer": "Shufersal",
+      "sanitized_header_text": "שופרסל"
+    },
+    {
+      "filename": "receipt-online-grocery-20260614-11-shufersal-19500617706-page1-redacted.jpg",
+      "retailer": "Shufersal Online"
+    },
+    {
+      "filename": "receipt-online-grocery-20260614-12-shufersal-19500617706-page2-redacted.jpg",
+      "retailer": "Shufersal Online"
+    },
+    {
+      "filename": "receipt-online-grocery-20260614-13-shufersal-19500617706-page3-redacted.jpg",
+      "retailer": "Shufersal Online"
+    },
+    {
+      "filename": "receipt-online-grocery-20260614-14-victory-20240717-page1-redacted.jpg",
+      "retailer": "Victory",
+      "sanitized_header_text": "ויקטורי"
+    },
+    {
+      "filename": "receipt-online-grocery-20260614-15-osher-ad-20240112-page1-redacted.jpg",
+      "retailer": "Osher Ad",
+      "sanitized_header_text": "אושר עד"
+    },
+    {
+      "filename": "receipt-online-grocery-20260614-16-shufersal-85900793069-page2-redacted.jpg",
+      "retailer": "Shufersal Online"
+    },
+    {
+      "filename": "receipt-online-grocery-20260614-17-shufersal-85900793069-page3-redacted.jpg",
+      "retailer": "Shufersal Online"
+    },
+    {
+      "filename": "receipt-online-grocery-20260614-18-shufersal-85900705011-page2-redacted.jpg",
+      "retailer": "Shufersal Online"
+    },
+    {
+      "filename": "receipt-sample-20260610-01-shufersal-highlighted.jpg",
+      "retailer": "Shufersal",
+      "sanitized_header_text": "שופרסל שלי"
+    },
+    {
+      "filename": "receipt-sample-20260610-02-shufersal-long.jpg",
+      "retailer": "Shufersal",
+      "sanitized_header_text": "שופרסל דיל"
+    },
+    {
+      "filename": "receipt-sample-20260610-03-unknown-market-long-502.jpg",
+      "retailer": "Unsupported grocery retailer",
+      "sanitized_header_text": "מגה בעיר"
+    },
+    {
+      "filename": "receipt-sample-20260610-04-rami-levy-short-47.jpg",
+      "retailer": "Rami Levy",
+      "sanitized_header_text": "רמי לוי"
+    },
+    {
+      "filename": "receipt-sample-20260610-05-rami-levy-long-327.jpg",
+      "retailer": "Hazi Hinam",
+      "sanitized_header_text": "חצי חינם"
+    }
+  ]
+}

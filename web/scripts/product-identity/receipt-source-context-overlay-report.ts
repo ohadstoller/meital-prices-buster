@@ -363,10 +363,13 @@ function buildContextForScan({
 }): ReceiptSourceContext | null {
   const filename = scan.ordinal === null ? null : imageFilenames[scan.ordinal - 1] ?? null;
   const manifestEntry = filename ? manifestByFilename.get(filename) : undefined;
+  const manifestSource = manifestEntry ? sourceFromManifestEntry(manifestEntry) : null;
   const source = mergeContextSources(
     sourceFromScan(scan),
-    manifestEntry ? sourceFromManifestEntry(manifestEntry) : null,
-    filename ? inferChainFromFilename(filename) : null,
+    manifestSource,
+    filename && canUseFilenameFallback(manifestEntry, manifestSource)
+      ? inferChainFromFilename(filename)
+      : null,
   );
   if (!source || source === CONTEXT_CONFLICT) return null;
 
@@ -380,6 +383,15 @@ function buildContextForScan({
     store_ref: source.store_ref,
     store_context_match_method: source.store_context_match_method,
   };
+}
+
+function canUseFilenameFallback(
+  manifestEntry: SourceManifestEntry | undefined,
+  manifestSource: ContextEvidenceResult,
+): boolean {
+  if (!manifestEntry) return true;
+  if (manifestSource === CONTEXT_CONFLICT) return true;
+  return manifestSource !== null;
 }
 
 function sourceFromManifestEntry(

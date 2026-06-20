@@ -417,6 +417,62 @@ describe(
       expect(JSON.stringify(report)).not.toContain("StoreID 55");
     });
 
+    it("does not infer a supported chain from filename when manifest identifies an unsupported retailer", () => {
+      const tempRoot = createTempRoot();
+      const corpusPath = writeJson(tempRoot, "corpus.json", {
+        artifact: "live_ocr_corpus_smoke",
+        parsed_rows_included: true,
+        scans: [
+          {
+            receipt_id: "ignored_local_receipt_001",
+            ordinal: 1,
+            parsedRows: [
+              {
+                row_id: "parsed_row_01",
+                code: "1234567",
+                code_shape: "other_numeric_shape",
+                name: "בדיקת רשת אחרת",
+                line_total: 12.3,
+              },
+            ],
+          },
+        ],
+      });
+      const sourceManifestPath = writeJson(tempRoot, "sources.json", {
+        entries: [
+          {
+            filename: "receipt-001-rami-levy-redacted.jpg",
+            retailer: "Hazi Hinam",
+            sanitized_header_text: "חצי חינם",
+          },
+        ],
+      });
+      writeText(tempRoot, "receipt-001-rami-levy-redacted.jpg", "fake-image-1");
+
+      const result = runCli([
+        "--corpus",
+        corpusPath,
+        "--receipts-dir",
+        tempRoot,
+        "--source-manifest",
+        sourceManifestPath,
+      ]);
+      const report = JSON.parse(result.stdout);
+
+      expect(result.status).toBe(0);
+      expect(report).toMatchObject({
+        contexts: [],
+        counts: {
+          contexts_emitted: 0,
+          private_or_non_global_rows: 1,
+          private_or_non_global_rows_with_context: 0,
+          unsupported_chain_receipts: 1,
+        },
+      });
+      expect(JSON.stringify(report)).not.toContain("receipt-001-rami-levy-redacted.jpg");
+      expect(JSON.stringify(report)).not.toContain("חצי חינם");
+    });
+
     it("fails closed when sanitized header and manifest sources disagree on chain", () => {
       const tempRoot = createTempRoot();
       const corpusPath = writeJson(tempRoot, "corpus.json", {
