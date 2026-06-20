@@ -7,7 +7,7 @@
 - **Live URL:** https://web-production-f564a.up.railway.app
 - **Branch model:** feature/infra branches -> PR -> merge to `main`; client-owned Railway target source is `main`, set by dashboard action, with public smoke verified and authenticated Railway CLI source readback still blocked
 - **Deploy mechanism:** client-owned Railway GitHub source deploy is verified publicly with the web app live; authenticated source metadata readback remains pending until Railway CLI/API auth is restored
-- **Last updated:** 2026-06-19
+- **Last updated:** 2026-06-20
 
 ---
 
@@ -45,7 +45,9 @@ The active backend implementation target is now a constrained proof-of-concept M
 
 2026-06-19 private-code runtime candidate coverage is documented in [`data/private-code-runtime-candidate-coverage-2026-06-19.md`](./data/private-code-runtime-candidate-coverage-2026-06-19.md) and [`data/private-code-runtime-candidate-coverage-2026-06-19.json`](./data/private-code-runtime-candidate-coverage-2026-06-19.json): the read-only report joins the broader source inspection's `19` private/non-global codes / `22` receipt rows to the offline fuzzy imported-catalog report. All `22` rows have offline fuzzy coverage, but all `110` listed candidate pairs remain blocked, with `0` review candidates and `0` strong review candidates. The main hard gates are `private_code_without_chain_context` (`110` pairs), `token_overlap_too_low` (`108` pairs), and `ambiguous_score_tie` (`67` pairs). No DB write/import, alias activation, runtime candidate enablement, fuzzy matching, evaluator promotion, or live-proof gate moved.
 
-2026-06-19 next active backend lane is private-code/name candidate quality improvement: the immediate work is to improve offline chain-context, package/quantity, and noisy-prefix handling, then rerun the private-code coverage report. Controlled import/evaluator/live smoke should run only if that later report produces evaluator-ready or source-backed strictly cheaper candidates.
+2026-06-20 private-code/name candidate quality improvement is documented in [`data/private-code-name-candidate-quality-improvement-2026-06-20.md`](./data/private-code-name-candidate-quality-improvement-2026-06-20.md), [`../.omx/plans/prd-private-code-name-candidate-quality-20260620T011600Z.md`](../.omx/plans/prd-private-code-name-candidate-quality-20260620T011600Z.md), and [`../.omx/plans/test-spec-private-code-name-candidate-quality-20260620T011600Z.md`](../.omx/plans/test-spec-private-code-name-candidate-quality-20260620T011600Z.md): the normalizer now strips leading deal/personal-coupon receipt noise, expands the narrow `כב.` laundry abbreviation, and treats `גר` as grams, while scorer tests prove better-normalized private-code candidates still fail closed on `private_code_without_chain_context`. No DB write/import, alias activation, runtime candidate enablement, fuzzy matching, evaluator promotion, OCR/browser release-gate claim, or live-proof gate moved.
+
+2026-06-20 next active backend lane is rerunning private-code coverage after the parser/scorer quality change. Controlled import/evaluator/live smoke should run only if the rerun produces evaluator-ready or source-backed strictly cheaper candidates.
 
 2026-06-19 selected-store catalog-search import planner is implemented and documented in [`data/selected-store-catalog-search-import-plan-2026-06-19.md`](./data/selected-store-catalog-search-import-plan-2026-06-19.md) and [`data/selected-store-catalog-search-import-plan-2026-06-19.json`](./data/selected-store-catalog-search-import-plan-2026-06-19.json): read-only local dry-run over staging snapshot `11` classified `12,959` selected-store staging rows into `11,632` searchable source rows, `1,008` grouped global-code candidates, `9,616` single-source searchable rows, `594` ambiguous global-code groups, and `139` unsupported rows. All planner write/promotion flags remain false.
 

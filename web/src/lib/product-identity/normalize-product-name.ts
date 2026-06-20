@@ -9,7 +9,7 @@ const ML_UNIT = new RegExp(
   "giu",
 );
 const GRAM_UNIT = new RegExp(
-  `${NUMBER}\\s*(?:גרם|גרמים|ג\\s*'?|gr|g)${TOKEN_END}`,
+  `${NUMBER}\\s*(?:גרם|גרמים|גר|ג\\s*'?|gr|g)${TOKEN_END}`,
   "giu",
 );
 const KG_UNIT = new RegExp(
@@ -20,6 +20,10 @@ const LITER_UNIT = new RegExp(
   `${NUMBER}\\s*(?:ליטרים?|ל|l)${TOKEN_END}`,
   "giu",
 );
+const LEADING_DEAL_LABEL = /^\s*מבצע(?:ים)?\s*[:.-]?\s*/u;
+const LEADING_PERSONAL_COUPON_LABEL =
+  /^\s*קופ\s*\.?\s*אישי(?:ת)?(?:\s+הנחה)?\s*/u;
+const LAUNDRY_ABBREVIATION = /(^|\s)כב\.\s*/gu;
 const HEBREW_LETTER_NUMBER_BOUNDARY = /([\u0590-\u05FF])(?=\d)/g;
 const NUMBER_HEBREW_LETTER_BOUNDARY = /(\d)(?=[\u0590-\u05FF])/g;
 
@@ -42,8 +46,11 @@ function normalizeLoosePeriods(value: string): string {
 export function normalizeProductName(input: string): string {
   const normalized = normalizeUnits(
     normalizeDecimalComma(input.normalize("NFKC").toLowerCase())
+      .replace(LEADING_DEAL_LABEL, "")
+      .replace(LEADING_PERSONAL_COUPON_LABEL, "")
       .replace(HEBREW_SINGLE_QUOTES, "'")
       .replace(HEBREW_DOUBLE_QUOTES, '"')
+      .replace(LAUNDRY_ABBREVIATION, "$1כביסה ")
       .replace(/(\d+(?:\.\d+)?)\s*(?:אחוזים|אחוז|%)/g, "$1%")
       .replace(/([\u0590-\u05FF])['"]/g, "$1")
       .replace(HEBREW_LETTER_NUMBER_BOUNDARY, "$1 ")

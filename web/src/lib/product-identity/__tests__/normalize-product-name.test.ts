@@ -33,9 +33,27 @@ describe("normalizeProductName", () => {
   it("normalizes adjacent unit variants without changing decimals", () => {
     expect(normalizeProductName("חלב 1.5 ליטר")).toBe("חלב 1.5 ליטר");
     expect(normalizeProductName("קוטג 250גרם")).toBe("קוטג 250 גרם");
+    expect(normalizeProductName("חמאה שופרסל 200 גר")).toBe(
+      "חמאה שופרסל 200 גרם",
+    );
     expect(normalizeProductName("קוטג 250g")).toBe("קוטג 250 גרם");
     expect(normalizeProductName("קוטג 250 g")).toBe("קוטג 250 גרם");
     expect(normalizeProductName("קוטג 250 ג'")).toBe("קוטג 250 גרם");
+  });
+
+  it("drops leading receipt deal and personal-coupon noise", () => {
+    expect(
+      normalizeProductName("מבצע: קופ. אישי הנחה קמח חיטה לבן +ם"),
+    ).toBe("קמח חיטה לבן ם");
+    expect(normalizeProductName("קופ אישי קפה שחור 200 גר")).toBe(
+      "קפה שחור 200 גרם",
+    );
+  });
+
+  it("normalizes narrow catalog abbreviations without dropping package facts", () => {
+    expect(normalizeProductName("גל כב.פרסיל קולור 2.5 ל")).toBe(
+      "גל כביסה פרסיל קולור 2.5 ליטר",
+    );
   });
 
   it("separates OCR-compressed Hebrew and numeric tokens before unit normalization", () => {

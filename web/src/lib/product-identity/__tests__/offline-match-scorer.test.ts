@@ -376,6 +376,35 @@ describe("scoreOfflineProductCandidatePair", () => {
     expect(result.mayAutoAccept).toBe(false);
   });
 
+  it("keeps better-normalized private-code name candidates blocked without source context", () => {
+    const result = score({
+      pairId: "receipt-private-code->laundry-gel",
+      left: source({
+        displayName: "גל כביסה פרסיל 2.5 ליטר",
+        sourceItemCode: "3834413",
+        brand: "פרסיל",
+        manufacturerName: "פרסיל",
+        category: "cleaning",
+        quantityValue: 2.5,
+        quantityUnit: "ליטר",
+      }),
+      right: canonical({
+        displayName: "גל כב.פרסיל קולור 2.5 ל",
+        brand: "פרסיל",
+        manufacturerName: "פרסיל",
+        category: "cleaning",
+        quantityValue: 2.5,
+        quantityUnit: "ליטר",
+      }),
+    });
+
+    expect(componentScore(result, "token_jaccard")).toBeGreaterThanOrEqual(0.6);
+    expect(gateKeys(result)).toContain("private_code_without_chain_context");
+    expect(result.scoreBand).toBe("blocked");
+    expect(result.mayActivateAlias).toBe(false);
+    expect(result.mayMatchRuntime).toBe(false);
+  });
+
   it("blocks different chain-private codes in matching chain and store context", () => {
     const result = score({
       pairKind: "source_to_source",
