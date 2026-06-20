@@ -17,9 +17,9 @@ describe("runtime candidate evaluator report", () => {
       artifact: "runtime_candidate_evaluator_report",
       status: "runtime_candidate_guardrail_passed",
       counts: {
-        guardrailCases: 6,
+        guardrailCases: 8,
         importedCatalogCandidates: 2,
-        positiveMatchCases: 2,
+        positiveMatchCases: 4,
         negativeNoMatchCases: 4,
       },
       guardrail: {
@@ -27,7 +27,7 @@ describe("runtime candidate evaluator report", () => {
         counts: {
           falsePositives: 0,
           wrongCanonicalMatches: 0,
-          truePositiveMatches: 2,
+          truePositiveMatches: 4,
           trueNegativeBlocks: 4,
         },
       },
@@ -44,6 +44,21 @@ describe("runtime candidate evaluator report", () => {
         "broad_arbitrary_receipt_support_not_claimed",
       ]),
     );
+    expect(report.guardrail.caseResults.map((result) => result.caseId)).toEqual(
+      expect.arrayContaining([
+        expect.stringContaining("imported-positive-no-code"),
+        expect.stringContaining("imported-positive-private-code"),
+        expect.stringContaining("imported-negative-global-code"),
+      ]),
+    );
+    expect(
+      report.guardrail.caseResults.find((result) =>
+        result.caseId.includes("imported-negative-global-code"),
+      ),
+    ).toMatchObject({
+      status: "true_negative",
+      blockers: expect.arrayContaining(["receipt_source_code_requires_exact_match"]),
+    });
   });
 
   it("blocks runtime candidate enablement when no imported catalog cases exist", () => {
@@ -92,12 +107,12 @@ describe("runtime candidate evaluator report", () => {
     });
 
     expect(report.counts).toMatchObject({
-      guardrailCases: 2,
-      positiveMatchCases: 1,
+      guardrailCases: 3,
+      positiveMatchCases: 2,
       negativeNoMatchCases: 1,
     });
     expect(report.guardrail.counts).toMatchObject({
-      falseNegatives: 1,
+      falseNegatives: 2,
       falsePositives: 0,
       truePositiveMatches: 0,
       trueNegativeBlocks: 1,

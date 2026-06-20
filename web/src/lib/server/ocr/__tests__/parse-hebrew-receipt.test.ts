@@ -74,6 +74,35 @@ describe("parseHebrewReceiptTextToLines", () => {
     ]);
   });
 
+  it("extracts opt-in name-only quantity rows and strips short private-code tails", () => {
+    const lines = parseHebrewReceiptTextToLines(
+      `
+        12.40 X 3 37.20 עוגיות שוקולד ציפ
+        10.70 פסק זמן מילוי וופ 3048
+      `,
+      { includeNameOnlyPriceLines: true },
+    );
+
+    expect(lines).toEqual([
+      expect.objectContaining({
+        itemCode: null,
+        lineTotal: 37.2,
+        quantity: 3,
+        unitPrice: 12.4,
+        rawName: "עוגיות שוקולד ציפ",
+        rawNameSource: "inline",
+      }),
+      expect.objectContaining({
+        itemCode: null,
+        lineTotal: 10.7,
+        quantity: null,
+        unitPrice: null,
+        rawName: "פסק זמן מילוי וופ",
+        rawNameSource: "inline",
+      }),
+    ]);
+  });
+
   it("keeps non-product name-only rows out of the opt-in OCR feed", () => {
     const lines = parseHebrewReceiptTextToLines(
       `

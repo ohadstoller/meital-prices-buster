@@ -76,16 +76,31 @@ describe("runtime catalog candidate scorer", () => {
     });
   });
 
-  it("blocks explicit name fallback when global barcodes conflict", () => {
+  it("allows runtime candidate matching for no-code receipt rows", () => {
+    const result = selectRuntimeCatalogCandidate(
+      receipt({ itemCode: null }),
+      [catalog()],
+      { allowNameFallbackWhenReceiptCodePresent: true },
+    );
+
+    expect(result.status).toBe("matched");
+    expect(result.selected).toMatchObject({
+      canonicalProductId: "cp_milk_tnuva_3pct_1l",
+      mayMatchRuntime: true,
+    });
+  });
+
+  it("blocks explicit name fallback before scoring when the receipt has a valid global barcode miss", () => {
     const result = selectRuntimeCatalogCandidate(
       receipt({ itemCode: "4006381333931" }),
       [catalog()],
       { allowNameFallbackWhenReceiptCodePresent: true },
     );
 
-    expect(result.status).toBe("no_match");
+    expect(result.status).toBe("blocked");
     expect(result.selected).toBeNull();
-    expect(result.blockers).toContain("global_barcode_mismatch");
+    expect(result.candidates).toEqual([]);
+    expect(result.blockers).toContain("receipt_source_code_requires_exact_match");
   });
 
   it("blocks explicit name fallback for invalid barcode-shaped receipt codes", () => {

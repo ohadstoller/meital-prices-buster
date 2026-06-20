@@ -1,0 +1,167 @@
+import { execFile } from "node:child_process";
+import { createServer, type IncomingMessage, type ServerResponse } from "node:http";
+import path from "node:path";
+import { promisify } from "node:util";
+import { afterEach, describe, expect, it } from "vitest";
+
+const execFileAsync = promisify(execFile);
+const repoRoot = path.join(process.cwd(), "..");
+const scriptPath = path.join(repoRoot, "web/scripts/smoke/live-railway-smoke.mjs");
+const PNG_SIGNATURE = [137, 80, 78, 71, 13, 10, 26, 10];
+
+const closeFns: Array<() => Promise<void>> = [];
+
+afterEach(async () => {
+  await Promise.all(closeFns.splice(0).map((close) => close()));
+});
+
+describe("live Railway smoke harness", () => {
+  it("includes /api/version readback in the JSON artifact", async () => {
+    const api = await startFakeApi();
+
+    const { stdout } = await execFileAsync(
+      "node",
+      [scriptPath, "--base-url", api.baseUrl],
+      {
+        cwd: repoRoot,
+        encoding: "utf8",
+        timeout: 10_000,
+      },
+    );
+    const report = JSON.parse(stdout);
+
+    expect(report).toMatchObject({
+      artifact: "live_railway_smoke",
+      baseUrl: api.baseUrl,
+      version: {
+        status: 200,
+        git: {
+          commitSha: "abc123",
+          branch: "main",
+        },
+        railway: {
+          deploymentId: "deployment_1",
+          environmentName: "production",
+          projectId: "project_1",
+          serviceId: "service_1",
+          serviceName: "web",
+        },
+      },
+      proofContext: {
+        environment: "local",
+        acceptedAsLatestProof: true,
+        freshness: "current_local_branch",
+        deployedCommitSha: "abc123",
+      },
+      health: {
+        status: 200,
+      },
+      scan: {
+        status: 200,
+        products: 1,
+        unmatched: 0,
+      },
+      chatStep: {
+        status: 200,
+      },
+      share: {
+        status: 200,
+        contentType: "image/png",
+      },
+    });
+  });
+});
+
+async function startFakeApi() {
+  const server = createServer(async (request, response) => {
+    if (request.method === "GET" && request.url === "/api/version") {
+      return writeJson(response, {
+        status: "ok",
+        timestamp: "2026-06-20T00:00:00.000Z",
+        git: {
+          commitSha: "abc123",
+          branch: "main",
+        },
+        railway: {
+          deploymentId: "deployment_1",
+          environmentName: "production",
+          projectId: "project_1",
+          serviceId: "service_1",
+          serviceName: "web",
+        },
+      });
+    }
+
+    if (request.method === "GET" && request.url === "/api/health") {
+      return writeJson(response, {
+        database: {
+          configured: true,
+          reachable: true,
+          schemaReady: true,
+          seedCounts: {
+            storePrices: 3216,
+          },
+        },
+      });
+    }
+
+    if (request.method === "POST" && request.url === "/api/scan") {
+      await readRequestBody(request);
+      return writeJson(response, {
+        sessionId: "scan_1",
+        products: [{ id: "product_1" }],
+        unmatchedProducts: [],
+        intake: null,
+        capabilityFlags: {
+          dbSeedRead: true,
+          livePriceComparisonReady: false,
+        },
+      });
+    }
+
+    if (request.method === "POST" && request.url === "/api/chat-step") {
+      await readRequestBody(request);
+      return writeJson(response, {
+        products: [{ id: "product_1" }],
+        totalPages: 1,
+      });
+    }
+
+    if (request.method === "POST" && request.url === "/api/share") {
+      await readRequestBody(request);
+      response.setHeader("content-type", "image/png");
+      response.end(Buffer.from([...PNG_SIGNATURE, 0, 0, 0, 0]));
+      return;
+    }
+
+    response.statusCode = 404;
+    response.end();
+  });
+
+  await new Promise<void>((resolve) => server.listen(0, "127.0.0.1", resolve));
+  const address = server.address();
+  if (!address || typeof address === "string") {
+    throw new Error("Fake API did not bind to a TCP port.");
+  }
+
+  const close = () => new Promise<void>((resolve) => server.close(() => resolve()));
+  closeFns.push(close);
+
+  return {
+    baseUrl: `http://127.0.0.1:${address.port}`,
+  };
+}
+
+function writeJson(response: ServerResponse, body: Record<string, unknown>) {
+  response.setHeader("content-type", "application/json");
+  response.end(JSON.stringify(body));
+}
+
+function readRequestBody(request: IncomingMessage) {
+  return new Promise<string>((resolve, reject) => {
+    const chunks: Buffer[] = [];
+    request.on("data", (chunk) => chunks.push(Buffer.from(chunk)));
+    request.on("error", reject);
+    request.on("end", () => resolve(Buffer.concat(chunks).toString("utf8")));
+  });
+}

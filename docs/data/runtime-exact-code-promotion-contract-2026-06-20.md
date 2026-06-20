@@ -130,8 +130,9 @@ same commit SHA on branch `main`, and the public smoke passed at
   rows
 - browser flow: upload -> OCR -> chat -> share, final path `/share`
 
-The smoke artifact still records remote freshness as out-of-band because the
-generic smoke script does not call `/api/version`; the separate version readback
-above verifies the deployed SHA. This proves the deployed exact-code path for
-the controlled receipt fixture only. It does not clear arbitrary Hebrew receipt,
-fuzzy/name matching, runtime-candidate, or alias-promotion gates.
+At the time of this evidence run, the smoke artifact recorded remote freshness
+out-of-band and the separate `/api/version` readback verified the deployed SHA.
+The current reusable smoke script now calls `/api/version` directly and includes
+that readback in its JSON artifact. This exact-code evidence still proves the
+deployed controlled receipt fixture only. It does not clear arbitrary Hebrew
+receipt, fuzzy/name matching, runtime-candidate, or alias-promotion gates.

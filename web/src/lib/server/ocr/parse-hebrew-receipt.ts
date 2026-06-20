@@ -27,6 +27,7 @@ const PROMOTION_PREFIX_PATTERN =
   /^(?:מבצע\s+ש\s+|מבצע\s*[:：]?\s*|קופ[.]?\s*אישי\s*הנחה\s*)+/u;
 const LEADING_PROMOTION_CODE_PATTERN =
   /^\s*\d{1,4}(?:[.,]\d{1,4})?\s+(?=[\p{L}])/u;
+const TRAILING_NAME_ONLY_PRIVATE_CODE_FRAGMENT_PATTERN = /\s+\d{4,6}$/u;
 
 export interface ParsedOcrReceiptLine {
   id: string;
@@ -309,7 +310,9 @@ function cleanStandaloneNameCandidate(row: string) {
     .replace(UNIT_PRICE_MULTIPLIER_CLEANUP_PATTERN, " ")
     .replace(/\s+/gu, " ")
     .trim();
-  const cleaned = cleanProductNameNoise(withoutPrices);
+  const cleaned = stripTrailingNameOnlyPrivateCodeFragment(
+    cleanProductNameNoise(withoutPrices),
+  );
   if (!/[\p{L}]/u.test(cleaned)) return null;
   if (FALLBACK_OCR_LINE_NAME.test(cleaned)) return null;
   return cleaned;
@@ -325,6 +328,16 @@ function cleanProductNameNoise(value: string) {
   return withoutLeadingPromotionCode
     .replace(/\s+/gu, " ")
     .trim();
+}
+
+function stripTrailingNameOnlyPrivateCodeFragment(value: string) {
+  const candidate = value
+    .replace(TRAILING_NAME_ONLY_PRIVATE_CODE_FRAGMENT_PATTERN, "")
+    .trim();
+  if (candidate === value) return value;
+
+  const hebrewTokens = candidate.match(NAME_ONLY_HEBREW_TOKEN_PATTERN) ?? [];
+  return hebrewTokens.length >= 2 ? candidate : value;
 }
 
 function parsePrice(value: string) {

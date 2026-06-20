@@ -291,7 +291,7 @@ function canUseReceiptCodeNameFallback(
   receiptCode: ReturnType<typeof classifySourceCode>,
 ): boolean {
   if (!context.allowNameFallbackWhenReceiptCodePresent) return false;
-  return receiptCode.barcodeKind === "chain_private" || receiptCode.isGlobalBarcode;
+  return receiptCode.barcodeKind === "chain_private";
 }
 
 export function evaluateRuntimeCandidateGuardrails(

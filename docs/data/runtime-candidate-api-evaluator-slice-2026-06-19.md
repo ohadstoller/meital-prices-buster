@@ -17,7 +17,8 @@ The matching ladder remains fail closed:
 
 Runtime candidates can evaluate a name fallback for chain-private receipt codes
 after exact lookup misses. Invalid barcode-shaped codes and conflicting global
-barcodes still fail closed; global conflicts report `global_barcode_mismatch`.
+barcodes still fail closed; valid global-code misses now block before scorer
+evaluation with `receipt_source_code_requires_exact_match`.
 
 Runtime candidate matches are API/runtime-only. They do not persist aliases,
 canonical products, source products, or store prices, and fuzzy matching remains

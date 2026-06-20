@@ -21,6 +21,9 @@ async function main() {
     options.baseUrl ?? process.env.MEITAL_LIVE_BASE_URL ?? DEFAULT_BASE_URL,
   );
 
+  const version = await getJson(`${baseUrl}/api/version`);
+  assert(version.response.ok, `GET /api/version failed with HTTP ${version.response.status}`);
+
   const health = await getJson(`${baseUrl}/api/health`);
   assert(health.response.ok, `GET /api/health failed with HTTP ${health.response.status}`);
   assert(health.body.database?.configured === true, "Database must be configured.");
@@ -105,7 +108,12 @@ async function main() {
     artifact: "live_railway_smoke",
     baseUrl,
     receiptInput: options.receiptPath ? "local_test_receipt_uploaded" : "manual_seed_demo_without_receipt",
-    proofContext: buildProofContext(baseUrl),
+    proofContext: buildProofContext(baseUrl, version.body),
+    version: {
+      status: version.response.status,
+      git: version.body.git ?? null,
+      railway: version.body.railway ?? null,
+    },
     health: {
       status: health.response.status,
       seedCounts: health.body.database?.seedCounts ?? null,
@@ -467,14 +475,40 @@ function isPath(value, expectedPath) {
   }
 }
 
-function buildProofContext(baseUrl) {
+function buildProofContext(baseUrl, versionBody) {
   const environment = isLocalBaseUrl(baseUrl) ? "local" : "remote";
+  const deployedCommitSha = versionBody?.git?.commitSha ?? null;
+  const deployedBranch = versionBody?.git?.branch ?? null;
+  const expectedCommitSha = process.env.MEITAL_EXPECTED_DEPLOY_COMMIT_SHA?.trim() || null;
+  const expectedCommitMatches =
+    Boolean(expectedCommitSha) && deployedCommitSha === expectedCommitSha;
+
   return {
     environment,
-    acceptedAsLatestProof: environment === "local",
-    freshness:
-      environment === "local" ? "current_local_branch" : "remote_deploy_freshness_unverified",
+    acceptedAsLatestProof: environment === "local" || expectedCommitMatches,
+    freshness: resolveProofFreshness({
+      environment,
+      deployedCommitSha,
+      expectedCommitSha,
+      expectedCommitMatches,
+    }),
+    deployedCommitSha,
+    deployedBranch,
+    expectedCommitSha,
   };
+}
+
+function resolveProofFreshness({
+  environment,
+  deployedCommitSha,
+  expectedCommitSha,
+  expectedCommitMatches,
+}) {
+  if (environment === "local") return "current_local_branch";
+  if (expectedCommitMatches) return "remote_deploy_commit_matches_expected";
+  if (expectedCommitSha) return "remote_deploy_commit_mismatch";
+  if (deployedCommitSha) return "remote_deploy_version_readback_latest_unasserted";
+  return "remote_deploy_freshness_unverified";
 }
 
 function isLocalBaseUrl(baseUrl) {

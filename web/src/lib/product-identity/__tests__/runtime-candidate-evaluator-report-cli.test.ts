@@ -93,8 +93,8 @@ describe(
         artifact: "runtime_candidate_evaluator_report",
         status: "runtime_candidate_guardrail_passed",
         counts: {
-          guardrailCases: 3,
-          positiveMatchCases: 1,
+          guardrailCases: 4,
+          positiveMatchCases: 2,
           negativeNoMatchCases: 2,
         },
         capabilityFlags: {
@@ -103,6 +103,13 @@ describe(
           mayWriteDb: false,
         },
       });
+      expect(report.guardrail.caseResults.map((result: { caseId: string }) => result.caseId)).toEqual(
+        expect.arrayContaining([
+          expect.stringContaining("imported-positive-no-code"),
+          expect.stringContaining("imported-positive-private-code"),
+          expect.stringContaining("imported-negative-global-code"),
+        ]),
+      );
     });
   },
 );

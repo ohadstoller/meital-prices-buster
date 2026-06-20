@@ -145,19 +145,26 @@ function buildImportedCatalogGuardrailCases(
         ),
       ];
 
-      cases.push({
-        caseId: `imported-positive-${index + 1}-${rowIndex + 1}-${candidate.canonical_key}`,
-        expected: "match",
-        expectedCanonicalProductId: candidate.canonical_key,
-        receiptLine: {
-          id: `imported_receipt_positive_${index + 1}_${rowIndex + 1}`,
-          rawName: receiptSourceRow.source_item_name ?? candidate.canonical_name,
+      cases.push(
+        buildPositiveImportedCase({
+          candidate,
+          candidates: positiveCandidatesRows,
+          caseKind: "no-code",
+          candidateIndex: index,
+          rowIndex,
+          receiptSourceRow,
+          itemCode: null,
+        }),
+        buildPositiveImportedCase({
+          candidate,
+          candidates: positiveCandidatesRows,
+          caseKind: "private-code",
+          candidateIndex: index,
+          rowIndex,
+          receiptSourceRow,
           itemCode: `LOCAL-${index + 1}-${rowIndex + 1}`,
-          lineTotal: receiptSourceRow.item_price ?? null,
-          manufacturerName: receiptSourceRow.manufacturer_name ?? null,
-        },
-        candidates: positiveCandidatesRows,
-      });
+        }),
+      );
 
       const negativeCandidateRows = buildNegativeCandidateRows(
         hardNegative,
@@ -202,6 +209,38 @@ function buildImportedCatalogGuardrailCases(
   }
 
   return cases;
+}
+
+function buildPositiveImportedCase({
+  candidate,
+  candidates,
+  caseKind,
+  candidateIndex,
+  rowIndex,
+  receiptSourceRow,
+  itemCode,
+}: {
+  candidate: ImportedCatalogAcceptedCandidate;
+  candidates: RuntimeCandidateCatalogRow[];
+  caseKind: "no-code" | "private-code";
+  candidateIndex: number;
+  rowIndex: number;
+  receiptSourceRow: ImportedCatalogSourceRow;
+  itemCode: string | null;
+}): RuntimeCandidateGuardrailCase {
+  return {
+    caseId: `imported-positive-${caseKind}-${candidateIndex + 1}-${rowIndex + 1}-${candidate.canonical_key}`,
+    expected: "match",
+    expectedCanonicalProductId: candidate.canonical_key,
+    receiptLine: {
+      id: `imported_receipt_positive_${caseKind}_${candidateIndex + 1}_${rowIndex + 1}`,
+      rawName: receiptSourceRow.source_item_name ?? candidate.canonical_name,
+      itemCode,
+      lineTotal: receiptSourceRow.item_price ?? null,
+      manufacturerName: receiptSourceRow.manufacturer_name ?? null,
+    },
+    candidates,
+  };
 }
 
 function firstConflictingGlobalSourceCode(
