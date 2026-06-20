@@ -1,0 +1,78 @@
+import { execFileSync } from "node:child_process";
+import path from "node:path";
+import { describe, expect, it } from "vitest";
+
+const REPO_ROOT = path.join(process.cwd(), "..");
+const SCRIPT_PATH = path.join(
+  REPO_ROOT,
+  "web/scripts/smoke/local-e2e-ocr-browser-smoke.mjs",
+);
+
+describe("local E2E OCR/browser smoke wrapper", () => {
+  it("prints a sanitized local server and smoke command without connecting", () => {
+    const output = execFileSync(
+      process.execPath,
+      [
+        SCRIPT_PATH,
+        "--print-command",
+        "--port",
+        "4011",
+        "--database-url",
+        "postgresql://local_user:secret_password@localhost:5432/meital_local",
+        "--receipt",
+        "../receipts/receipt-sample-20260610-05-rami-levy-long-327.jpg",
+        "--expect-products",
+        "3",
+        "--expect-unmatched",
+        "4",
+      ],
+      {
+        cwd: REPO_ROOT,
+        encoding: "utf8",
+      },
+    );
+    const report = JSON.parse(output);
+
+    expect(report).toMatchObject({
+      artifact: "local_e2e_ocr_browser_smoke_command",
+      status: "command_ready",
+      base_url: "http://127.0.0.1:4011",
+      database_ref: "postgresql://local_user:***@localhost:5432/meital_local",
+      output_sanitized: true,
+      recommended_env: {
+        NEXT_PUBLIC_ENABLE_MOCKS: "false",
+        OCR_GOOGLE_VISION_TEST_ONLY_ENABLE_EXECUTION: "true",
+        RUNTIME_CANDIDATE_GUARDRAIL_ACCEPTED: "true",
+        RUNTIME_CANDIDATE_MATCHING_ENABLED: "true",
+        OCR_NAME_ONLY_RUNTIME_FEED_ENABLED: "true",
+      },
+      server_command: [
+        "pnpm",
+        "--dir",
+        "web",
+        "dev",
+        "-H",
+        "127.0.0.1",
+        "-p",
+        "4011",
+      ],
+      smoke_command: [
+        "node",
+        "web/scripts/smoke/live-railway-smoke.mjs",
+        "--base-url",
+        "http://127.0.0.1:4011",
+        "--receipt",
+        expect.stringContaining("receipt-sample-20260610-05-rami-levy-long-327.jpg"),
+        "--expect-ocr",
+        "--expect-live-price-comparison",
+        "--expect-products",
+        "3",
+        "--expect-unmatched",
+        "4",
+        "--browser",
+      ],
+    });
+    expect(report.recommended_env.DATABASE_URL).toBe(report.database_ref);
+    expect(output).not.toContain("secret_password");
+  });
+});

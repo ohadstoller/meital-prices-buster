@@ -13,9 +13,13 @@ interface ReceiptRow {
   line_total: number | null;
   matched_seed_source: boolean;
   name: string | null;
+  receipt_chain_code: string | null;
+  receipt_chain_context_source: string | null;
+  receipt_chain_key: string | null;
   receipt_id: string;
   receipt_line_total: number | null;
   receipt_quantity: number | null;
+  receipt_store_ref: string | null;
   receipt_unit_price: number | null;
   row_id: string;
   unmatched_reason: string | null;
@@ -40,6 +44,8 @@ interface OfflineCandidate {
 }
 
 interface OfflineRow {
+  chain_code: string | null;
+  chain_key: string | null;
   code: string | null;
   code_shape: string | null;
   normalized_name: string;
@@ -47,6 +53,8 @@ interface OfflineRow {
   receipt_id: string;
   row_id: string;
   row_key: string;
+  source_context_status: string | null;
+  store_ref: string | null;
   top_candidates: OfflineCandidate[];
 }
 
@@ -73,7 +81,11 @@ interface PrivateCodeCoverageRow {
   receipt_code_shape: string | null;
   source_context: {
     chain_context_available: boolean;
+    receipt_chain_code: string | null;
+    receipt_chain_context_source: string | null;
+    receipt_chain_key: string | null;
     receipt_code_scope: "private_or_non_global_code";
+    receipt_store_ref: string | null;
     runtime_candidate_allowed_by_report: false;
     source_context_required: true;
   };
@@ -108,6 +120,7 @@ interface PrivateCodeCoverageReport {
     private_or_non_global_candidate_codes: number;
     private_or_non_global_receipt_rows: number;
     rows_missing_chain_context: number;
+    rows_with_chain_context: number;
     rows_with_all_candidates_blocked: number;
     rows_with_review_candidates: number;
     rows_with_strong_review_candidates: number;
@@ -274,6 +287,7 @@ function buildPrivateCodeCoverageRow({
 }): PrivateCodeCoverageRow {
   const rowKey = rowKeyForReceiptRow(receiptRow);
   const topCandidates = (offlineRow?.top_candidates ?? []).slice(0, maxCandidatesPerRow);
+  const sourceContext = sourceContextForRow({ offlineRow, receiptRow });
   return {
     broader_source_decision_status: broaderDecisionStatus,
     decision: decisionForRow({ offlineRow, topCandidates }),
@@ -283,8 +297,12 @@ function buildPrivateCodeCoverageRow({
     receipt_code: receiptRow.code,
     receipt_code_shape: receiptRow.code_shape,
     source_context: {
-      chain_context_available: false,
+      chain_context_available: sourceContext.chainContextAvailable,
+      receipt_chain_code: sourceContext.receiptChainCode,
+      receipt_chain_context_source: sourceContext.receiptChainContextSource,
+      receipt_chain_key: sourceContext.receiptChainKey,
       receipt_code_scope: "private_or_non_global_code",
+      receipt_store_ref: sourceContext.receiptStoreRef,
       runtime_candidate_allowed_by_report: false,
       source_context_required: true,
     },
@@ -344,6 +362,31 @@ function decisionForRow({
   };
 }
 
+function sourceContextForRow({
+  offlineRow,
+  receiptRow,
+}: {
+  offlineRow: OfflineRow | undefined;
+  receiptRow: ReceiptRow;
+}): {
+  chainContextAvailable: boolean;
+  receiptChainCode: string | null;
+  receiptChainContextSource: string | null;
+  receiptChainKey: string | null;
+  receiptStoreRef: string | null;
+} {
+  const receiptChainCode = receiptRow.receipt_chain_code ?? offlineRow?.chain_code ?? null;
+  const receiptChainKey = receiptRow.receipt_chain_key ?? offlineRow?.chain_key ?? null;
+  return {
+    chainContextAvailable: Boolean(receiptChainCode || receiptChainKey),
+    receiptChainCode,
+    receiptChainContextSource:
+      receiptRow.receipt_chain_context_source ?? offlineRow?.source_context_status ?? null,
+    receiptChainKey,
+    receiptStoreRef: receiptRow.receipt_store_ref ?? offlineRow?.store_ref ?? null,
+  };
+}
+
 function buildCounts(
   rows: PrivateCodeCoverageRow[],
   privateRows: Array<{ receiptRow: ReceiptRow }>,
@@ -367,6 +410,9 @@ function buildCounts(
     private_or_non_global_receipt_rows: rows.length,
     rows_missing_chain_context: rows.filter(
       (row) => row.source_context.chain_context_available === false,
+    ).length,
+    rows_with_chain_context: rows.filter(
+      (row) => row.source_context.chain_context_available === true,
     ).length,
     rows_with_all_candidates_blocked: rows.filter(
       (row) =>
@@ -424,9 +470,15 @@ function normalizeReceiptRow(row: Record<string, unknown>): ReceiptRow {
     line_total: nullableNumber(row.line_total),
     matched_seed_source: row.matched_seed_source === true,
     name: nullableString(row.name),
+    receipt_chain_code: nullableString(row.receipt_chain_code ?? row.chain_code),
+    receipt_chain_context_source: nullableString(
+      row.receipt_chain_context_source ?? row.source_context_status,
+    ),
+    receipt_chain_key: nullableString(row.receipt_chain_key ?? row.chain_key),
     receipt_id: stringField(row.receipt_id, "receipt_id"),
     receipt_line_total: nullableNumber(row.receipt_line_total),
     receipt_quantity: nullableNumber(row.receipt_quantity),
+    receipt_store_ref: nullableString(row.receipt_store_ref ?? row.store_ref),
     receipt_unit_price: nullableNumber(row.receipt_unit_price),
     row_id: stringField(row.row_id, "row_id"),
     unmatched_reason: nullableString(row.unmatched_reason),
@@ -435,6 +487,8 @@ function normalizeReceiptRow(row: Record<string, unknown>): ReceiptRow {
 
 function normalizeOfflineRow(row: Record<string, unknown>): OfflineRow {
   return {
+    chain_code: nullableString(row.chain_code),
+    chain_key: nullableString(row.chain_key),
     code: nullableString(row.code),
     code_shape: nullableString(row.code_shape),
     normalized_name: stringField(row.normalized_name, "normalized_name"),
@@ -442,6 +496,8 @@ function normalizeOfflineRow(row: Record<string, unknown>): OfflineRow {
     receipt_id: stringField(row.receipt_id, "receipt_id"),
     row_id: stringField(row.row_id, "row_id"),
     row_key: stringField(row.row_key, "row_key"),
+    source_context_status: nullableString(row.source_context_status),
+    store_ref: nullableString(row.store_ref),
     top_candidates: arrayOfRecords(row.top_candidates).map(normalizeOfflineCandidate),
   };
 }

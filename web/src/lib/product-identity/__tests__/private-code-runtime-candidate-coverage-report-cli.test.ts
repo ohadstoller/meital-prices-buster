@@ -197,6 +197,85 @@ describe(
       });
     });
 
+    it("propagates receipt chain context for private-code rows without enabling runtime matching", () => {
+      const tempRoot = createTempRoot();
+      const broaderSourcePath = writeJson(tempRoot, "broader-source.json", {
+        artifact: "broader_source_evidence_inspection_report",
+        capability_flags: failClosedBroaderFlags(),
+        candidates: [
+          {
+            decision: { status: "blocked_private_or_non_global_code" },
+            receipt_rows: [
+              {
+                receipt_id: "ignored_local_receipt_005",
+                row_id: "parsed_row_01",
+                code: "2118195",
+                code_shape: "other_numeric_shape",
+                name: "ליפטון ילו לייבל100ש1.5*",
+                receipt_chain_key: "rami_levy",
+                receipt_chain_context_source: "receipt_header",
+              },
+            ],
+          },
+        ],
+      });
+      const offlineFuzzyPath = writeJson(tempRoot, "offline-fuzzy.json", {
+        artifact: "offline_fuzzy_imported_catalog_report",
+        capability_flags: failClosedOfflineFlags(),
+        row_candidates: [
+          {
+            row_key: "ignored_local_receipt_005:parsed_row_01:2118195",
+            receipt_id: "ignored_local_receipt_005",
+            row_id: "parsed_row_01",
+            code: "2118195",
+            code_shape: "other_numeric_shape",
+            parsed_name: "ליפטון ילו לייבל100ש1.5*",
+            normalized_name: "ליפטון ילו לייבל 100 15",
+            top_candidates: [
+              blockedCandidate({
+                canonicalKey: "cp_catalog_7290000000001",
+                canonicalName: "ליפטון ילו לייבל 100 שקיקים",
+                hardGates: ["private_code_without_chain_context"],
+              }),
+            ],
+          },
+        ],
+      });
+
+      const result = runCli([
+        "--broader-source-evidence",
+        broaderSourcePath,
+        "--offline-fuzzy-report",
+        offlineFuzzyPath,
+      ]);
+      const report = JSON.parse(result.stdout);
+
+      expect(result.status).toBe(0);
+      expect(report).toMatchObject({
+        status: "blocked_no_evaluator_ready_private_code_candidates",
+        counts: {
+          rows_missing_chain_context: 0,
+          rows_with_chain_context: 1,
+        },
+        capability_flags: {
+          mayEnableFuzzyMatching: false,
+          mayEnableRuntimeCandidateMatching: false,
+          mayWriteDb: false,
+        },
+      });
+      expect(report.blockers).not.toContain("private_code_rows_require_chain_or_source_context");
+      expect(report.rows[0]).toMatchObject({
+        source_context: {
+          chain_context_available: true,
+          receipt_chain_context_source: "receipt_header",
+          receipt_chain_key: "rami_levy",
+          receipt_code_scope: "private_or_non_global_code",
+          runtime_candidate_allowed_by_report: false,
+          source_context_required: true,
+        },
+      });
+    });
+
     it("fails closed if an input report advertises writable or runtime capabilities", () => {
       const tempRoot = createTempRoot();
       const broaderSourcePath = writeJson(tempRoot, "broader-source.json", {
