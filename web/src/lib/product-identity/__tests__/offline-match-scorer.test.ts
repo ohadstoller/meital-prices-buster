@@ -365,6 +365,16 @@ describe("scoreOfflineProductCandidatePair", () => {
     expect(result.scoreBand).toBe("blocked");
   });
 
+  it("blocks chain-private codes with chain-only context until store context matches", () => {
+    const result = score({
+      left: source({ sourceItemCode: "12345", chainKey: "shufersal", storeRef: null }),
+      right: canonical({ chainKey: "shufersal", storeRef: "s-1" }),
+    });
+
+    expect(gateKeys(result)).toContain("private_code_without_store_context");
+    expect(result.scoreBand).toBe("blocked");
+  });
+
   it("allows chain-private code context only as non-global scoring evidence", () => {
     const result = score({
       left: source({ sourceItemCode: "12345", chainKey: "shufersal", storeRef: "s-1" }),

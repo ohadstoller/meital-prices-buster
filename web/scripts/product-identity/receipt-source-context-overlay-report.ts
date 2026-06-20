@@ -10,12 +10,13 @@ interface CliOptions {
 interface ReceiptSourceContext {
   chain_code: string | null;
   chain_key: "rami_levy" | "shufersal";
-  external_store_id: null;
+  external_store_id: string | null;
   receipt_id: string;
   source_context_status:
     | "fixture_filename_chain_only_not_store_evidence"
-    | "receipt_source_manifest_chain_only_not_store_evidence";
-  store_ref: null;
+    | "receipt_source_manifest_chain_only_not_store_evidence"
+    | "receipt_source_manifest_store_context_not_product_evidence";
+  store_ref: string | null;
 }
 
 interface ReceiptSourceContextOverlayReport {
@@ -33,10 +34,13 @@ interface ReceiptSourceContextOverlayReport {
     contexts_emitted: number;
     contexts_from_fixture_filename: number;
     contexts_from_source_manifest: number;
+    contexts_with_store_ref: number;
     no_code_rows: number;
     no_code_rows_with_context: number;
+    no_code_rows_with_store_context: number;
     private_or_non_global_rows: number;
     private_or_non_global_rows_with_context: number;
+    private_or_non_global_rows_with_store_context: number;
     rami_levy_contexts: number;
     receipts_in_corpus: number;
     shufersal_contexts: number;
@@ -72,8 +76,12 @@ interface Scan {
 }
 
 interface SourceManifestEntry {
+  chain_code: string | null;
+  chain_key: "rami_levy" | "shufersal" | null;
+  external_store_id: string | null;
   filename: string;
   retailer: string;
+  store_ref: string | null;
 }
 
 const REPO_ROOT = path.resolve(process.cwd(), "..");
@@ -157,12 +165,14 @@ function run(options: CliOptions): ReceiptSourceContextOverlayReport {
       }),
     )
     .filter((context): context is ReceiptSourceContext => context !== null);
-  const contextReceiptIds = new Set(contexts.map((context) => context.receipt_id));
+  const contextByReceiptId = new Map(
+    contexts.map((context) => [context.receipt_id, context] as const),
+  );
   const unsupportedReceiptIds = scans
-    .filter((scan) => !contextReceiptIds.has(scan.receipt_id))
+    .filter((scan) => !contextByReceiptId.has(scan.receipt_id))
     .filter((scan) => scan.parsedRows.length > 0)
     .map((scan) => scan.receipt_id);
-  const rowStats = summarizeRowContextCoverage(scans, contextReceiptIds);
+  const rowStats = summarizeRowContextCoverage(scans, contextByReceiptId);
 
   return {
     artifact: "receipt_source_context_overlay",
@@ -192,12 +202,19 @@ function run(options: CliOptions): ReceiptSourceContextOverlayReport {
       contexts_from_source_manifest: contexts.filter(
         (context) =>
           context.source_context_status ===
-          "receipt_source_manifest_chain_only_not_store_evidence",
+            "receipt_source_manifest_chain_only_not_store_evidence" ||
+          context.source_context_status ===
+            "receipt_source_manifest_store_context_not_product_evidence",
       ).length,
+      contexts_with_store_ref: contexts.filter((context) => context.store_ref !== null)
+        .length,
       no_code_rows: rowStats.noCodeRows,
       no_code_rows_with_context: rowStats.noCodeRowsWithContext,
+      no_code_rows_with_store_context: rowStats.noCodeRowsWithStoreContext,
       private_or_non_global_rows: rowStats.privateOrNonGlobalRows,
       private_or_non_global_rows_with_context: rowStats.privateOrNonGlobalRowsWithContext,
+      private_or_non_global_rows_with_store_context:
+        rowStats.privateOrNonGlobalRowsWithStoreContext,
       rami_levy_contexts: contexts.filter((context) => context.chain_key === "rami_levy")
         .length,
       receipts_in_corpus: scans.length,
@@ -255,7 +272,14 @@ function collectSourceManifestEntries(input: unknown): Map<string, SourceManifes
     const filename = nullableString(value.filename);
     const retailer = nullableString(value.retailer);
     if (!filename || !retailer) continue;
-    entries.set(filename, { filename, retailer });
+    entries.set(filename, {
+      chain_code: nullableString(value.chain_code),
+      chain_key: manifestChainKey(value.chain_key),
+      external_store_id: nullableString(value.external_store_id),
+      filename,
+      retailer,
+      store_ref: nullableString(value.store_ref),
+    });
   }
   return entries;
 }
@@ -287,34 +311,65 @@ function buildContextForScan({
 
   const manifestEntry = manifestByFilename.get(filename);
   const source = manifestEntry
-    ? inferChainFromRetailer(manifestEntry.retailer)
+    ? sourceFromManifestEntry(manifestEntry)
     : inferChainFromFilename(filename);
   if (!source) return null;
 
   return {
-    chain_code: CHAIN_CODES[source.chain_key],
+    chain_code: source.chain_code ?? CHAIN_CODES[source.chain_key],
     chain_key: source.chain_key,
-    external_store_id: null,
+    external_store_id: source.external_store_id,
     receipt_id: scan.receipt_id,
     source_context_status: source.source_context_status,
-    store_ref: null,
+    store_ref: source.store_ref,
+  };
+}
+
+function sourceFromManifestEntry(
+  entry: SourceManifestEntry,
+): Pick<
+  ReceiptSourceContext,
+  "chain_code" | "chain_key" | "external_store_id" | "source_context_status" | "store_ref"
+> | null {
+  const inferred = inferChainFromRetailer(entry.retailer);
+  const chainKey = entry.chain_key ?? inferred?.chain_key ?? chainKeyFromCode(entry.chain_code);
+  if (!chainKey) return null;
+
+  const hasStoreContext = Boolean(entry.store_ref || entry.external_store_id);
+  return {
+    chain_code: entry.chain_code ?? CHAIN_CODES[chainKey],
+    chain_key: chainKey,
+    external_store_id: entry.external_store_id,
+    source_context_status: hasStoreContext
+      ? "receipt_source_manifest_store_context_not_product_evidence"
+      : "receipt_source_manifest_chain_only_not_store_evidence",
+    store_ref: entry.store_ref,
   };
 }
 
 function inferChainFromRetailer(
   retailer: string,
-): Pick<ReceiptSourceContext, "chain_key" | "source_context_status"> | null {
+): Pick<
+  ReceiptSourceContext,
+  "chain_code" | "chain_key" | "external_store_id" | "source_context_status" | "store_ref"
+> | null {
   const normalized = retailer.toLowerCase();
   if (normalized.includes("shufersal")) {
     return {
+      chain_code: CHAIN_CODES.shufersal,
       chain_key: "shufersal",
+      external_store_id: null,
       source_context_status: "receipt_source_manifest_chain_only_not_store_evidence",
+      store_ref: null,
     };
   }
   if (normalized.includes("rami levy")) {
     return {
+      chain_code: CHAIN_CODES.rami_levy,
       chain_key: "rami_levy",
+      external_store_id: null,
       source_context_status: "receipt_source_manifest_chain_only_not_store_evidence",
+      store_ref: null,
     };
   }
   return null;
@@ -322,18 +377,27 @@ function inferChainFromRetailer(
 
 function inferChainFromFilename(
   filename: string,
-): Pick<ReceiptSourceContext, "chain_key" | "source_context_status"> | null {
+): Pick<
+  ReceiptSourceContext,
+  "chain_code" | "chain_key" | "external_store_id" | "source_context_status" | "store_ref"
+> | null {
   const normalized = filename.toLowerCase();
   if (normalized.includes("shufersal")) {
     return {
+      chain_code: CHAIN_CODES.shufersal,
       chain_key: "shufersal",
+      external_store_id: null,
       source_context_status: "fixture_filename_chain_only_not_store_evidence",
+      store_ref: null,
     };
   }
   if (normalized.includes("rami-levy") || normalized.includes("rami_levy")) {
     return {
+      chain_code: CHAIN_CODES.rami_levy,
       chain_key: "rami_levy",
+      external_store_id: null,
       source_context_status: "fixture_filename_chain_only_not_store_evidence",
+      store_ref: null,
     };
   }
   return null;
@@ -341,30 +405,38 @@ function inferChainFromFilename(
 
 function summarizeRowContextCoverage(
   scans: Scan[],
-  contextReceiptIds: Set<string>,
+  contextByReceiptId: Map<string, ReceiptSourceContext>,
 ): {
   noCodeRows: number;
   noCodeRowsWithContext: number;
+  noCodeRowsWithStoreContext: number;
   privateOrNonGlobalRows: number;
   privateOrNonGlobalRowsWithContext: number;
+  privateOrNonGlobalRowsWithStoreContext: number;
 } {
   let noCodeRows = 0;
   let noCodeRowsWithContext = 0;
+  let noCodeRowsWithStoreContext = 0;
   let privateOrNonGlobalRows = 0;
   let privateOrNonGlobalRowsWithContext = 0;
+  let privateOrNonGlobalRowsWithStoreContext = 0;
 
   for (const scan of scans) {
-    const hasContext = contextReceiptIds.has(scan.receipt_id);
+    const context = contextByReceiptId.get(scan.receipt_id);
+    const hasContext = context !== undefined;
+    const hasStoreContext = Boolean(context?.store_ref);
     for (const row of scan.parsedRows) {
       if (!row.code) {
         noCodeRows += 1;
         if (hasContext) noCodeRowsWithContext += 1;
+        if (hasStoreContext) noCodeRowsWithStoreContext += 1;
         continue;
       }
 
       if (isPrivateOrNonGlobalCode(row)) {
         privateOrNonGlobalRows += 1;
         if (hasContext) privateOrNonGlobalRowsWithContext += 1;
+        if (hasStoreContext) privateOrNonGlobalRowsWithStoreContext += 1;
       }
     }
   }
@@ -372,8 +444,10 @@ function summarizeRowContextCoverage(
   return {
     noCodeRows,
     noCodeRowsWithContext,
+    noCodeRowsWithStoreContext,
     privateOrNonGlobalRows,
     privateOrNonGlobalRowsWithContext,
+    privateOrNonGlobalRowsWithStoreContext,
   };
 }
 
@@ -402,6 +476,16 @@ function isRecord(value: unknown): value is Record<string, unknown> {
 
 function nullableString(value: unknown): string | null {
   return typeof value === "string" && value.length > 0 ? value : null;
+}
+
+function manifestChainKey(value: unknown): "rami_levy" | "shufersal" | null {
+  return value === "rami_levy" || value === "shufersal" ? value : null;
+}
+
+function chainKeyFromCode(value: string | null): "rami_levy" | "shufersal" | null {
+  if (value === CHAIN_CODES.rami_levy) return "rami_levy";
+  if (value === CHAIN_CODES.shufersal) return "shufersal";
+  return null;
 }
 
 function stringField(value: unknown, fieldName: string): string {

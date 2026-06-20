@@ -708,15 +708,22 @@ function selectCatalogSourceRowForReceipt(
   receiptRow: ParsedReceiptRow,
 ): ImportedCatalogSourceRow | undefined {
   const receiptChain = receiptRow.chain_code ?? receiptRow.chain_key;
+  const sameChainSourceRows = receiptChain
+    ? product.source_rows.filter((sourceRow) => {
+        const sourceChain = sourceRow.chain_code ?? sourceRow.chain_key;
+        return sourceChain === receiptChain;
+      })
+    : product.source_rows;
+
   if (receiptChain && receiptRow.store_ref) {
-    const matchingSourceRow = product.source_rows.find((sourceRow) => {
+    const matchingSourceRow = sameChainSourceRows.find((sourceRow) => {
       const sourceChain = sourceRow.chain_code ?? sourceRow.chain_key;
       return sourceChain === receiptChain && sourceRow.store_ref === receiptRow.store_ref;
     });
     if (matchingSourceRow) return matchingSourceRow;
   }
 
-  return product.source_rows[0];
+  return sameChainSourceRows[0] ?? product.source_rows[0];
 }
 
 function receiptRowIdentity(row: ParsedReceiptRow): OfflineMatchProductIdentity {

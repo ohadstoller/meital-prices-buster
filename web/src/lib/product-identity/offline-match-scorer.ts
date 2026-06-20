@@ -32,6 +32,7 @@ export type OfflineMatchHardGateKey =
   | "invalid_barcode"
   | "weighted_or_internal_barcode"
   | "private_code_without_chain_context"
+  | "private_code_without_store_context"
   | "private_code_conflict"
   | "quantity_unit_conflict"
   | "quantity_value_conflict"
@@ -622,12 +623,22 @@ function scoreBarcodeSupport(
   }
 
   if (isChainPrivate(left.code) || isChainPrivate(right.code)) {
-    if (!hasMatchingPrivateCodeContext(left.input, right.input)) {
+    const privateContext = privateCodeContext(left.input, right.input);
+    if (!privateContext.chainMatches) {
       hardGates.push(hardGate("private_code_without_chain_context", [
-        "chain-private source code lacks matching chain/store context",
+        "chain-private source code lacks matching chain context",
       ]));
       return component("barcode_support", 0, [
-        "private source code without matching context",
+        "private source code without matching chain context",
+      ]);
+    }
+
+    if (!privateContext.storeMatches) {
+      hardGates.push(hardGate("private_code_without_store_context", [
+        "chain-private source code lacks matching store context",
+      ]));
+      return component("barcode_support", 0, [
+        "private source code without matching store context",
       ]);
     }
 
@@ -739,21 +750,18 @@ function isChainPrivate(code: CodeFact): boolean {
   );
 }
 
-function hasMatchingPrivateCodeContext(
+function privateCodeContext(
   left: OfflineMatchProductIdentity,
   right: OfflineMatchProductIdentity,
-): boolean {
+): { chainMatches: boolean; storeMatches: boolean } {
   const leftChain = left.chainCode ?? left.chainKey ?? null;
   const rightChain = right.chainCode ?? right.chainKey ?? null;
+  const chainMatches = Boolean(leftChain && rightChain && leftChain === rightChain);
 
-  return Boolean(
-    leftChain &&
-      rightChain &&
-      leftChain === rightChain &&
-      left.storeRef &&
-      right.storeRef &&
-      left.storeRef === right.storeRef,
-  );
+  return {
+    chainMatches,
+    storeMatches: Boolean(chainMatches && left.storeRef && right.storeRef && left.storeRef === right.storeRef),
+  };
 }
 
 function findAmbiguousInputIndexes(

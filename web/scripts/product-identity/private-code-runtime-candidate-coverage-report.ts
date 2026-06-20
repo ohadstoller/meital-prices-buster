@@ -88,6 +88,7 @@ interface PrivateCodeCoverageRow {
     receipt_store_ref: string | null;
     runtime_candidate_allowed_by_report: false;
     source_context_required: true;
+    store_context_available: boolean;
   };
   receipt_id: string;
   receipt_line_total: number | null;
@@ -117,10 +118,13 @@ interface PrivateCodeCoverageReport {
     offline_rows_found: number;
     offline_rows_missing: number;
     private_code_hard_gate_candidate_pairs: number;
+    private_code_missing_store_context_candidate_pairs: number;
     private_or_non_global_candidate_codes: number;
     private_or_non_global_receipt_rows: number;
     rows_missing_chain_context: number;
+    rows_missing_store_context: number;
     rows_with_chain_context: number;
+    rows_with_store_context: number;
     rows_with_all_candidates_blocked: number;
     rows_with_review_candidates: number;
     rows_with_strong_review_candidates: number;
@@ -305,6 +309,7 @@ function buildPrivateCodeCoverageRow({
       receipt_store_ref: sourceContext.receiptStoreRef,
       runtime_candidate_allowed_by_report: false,
       source_context_required: true,
+      store_context_available: sourceContext.storeContextAvailable,
     },
     receipt_id: receiptRow.receipt_id,
     receipt_line_total: receiptRow.receipt_line_total,
@@ -374,16 +379,19 @@ function sourceContextForRow({
   receiptChainContextSource: string | null;
   receiptChainKey: string | null;
   receiptStoreRef: string | null;
+  storeContextAvailable: boolean;
 } {
   const receiptChainCode = receiptRow.receipt_chain_code ?? offlineRow?.chain_code ?? null;
   const receiptChainKey = receiptRow.receipt_chain_key ?? offlineRow?.chain_key ?? null;
+  const receiptStoreRef = receiptRow.receipt_store_ref ?? offlineRow?.store_ref ?? null;
   return {
     chainContextAvailable: Boolean(receiptChainCode || receiptChainKey),
     receiptChainCode,
     receiptChainContextSource:
       receiptRow.receipt_chain_context_source ?? offlineRow?.source_context_status ?? null,
     receiptChainKey,
-    receiptStoreRef: receiptRow.receipt_store_ref ?? offlineRow?.store_ref ?? null,
+    receiptStoreRef,
+    storeContextAvailable: receiptStoreRef !== null,
   };
 }
 
@@ -404,6 +412,9 @@ function buildCounts(
     private_code_hard_gate_candidate_pairs: listedCandidates.filter((candidate) =>
       candidate.hard_gates.includes("private_code_without_chain_context"),
     ).length,
+    private_code_missing_store_context_candidate_pairs: listedCandidates.filter((candidate) =>
+      candidate.hard_gates.includes("private_code_without_store_context"),
+    ).length,
     private_or_non_global_candidate_codes: new Set(
       privateRows.map((row) => row.receiptRow.code).filter(Boolean),
     ).size,
@@ -411,8 +422,14 @@ function buildCounts(
     rows_missing_chain_context: rows.filter(
       (row) => row.source_context.chain_context_available === false,
     ).length,
+    rows_missing_store_context: rows.filter(
+      (row) => row.source_context.store_context_available === false,
+    ).length,
     rows_with_chain_context: rows.filter(
       (row) => row.source_context.chain_context_available === true,
+    ).length,
+    rows_with_store_context: rows.filter(
+      (row) => row.source_context.store_context_available === true,
     ).length,
     rows_with_all_candidates_blocked: rows.filter(
       (row) =>
@@ -459,6 +476,9 @@ function blockersForCounts(counts: PrivateCodeCoverageReport["counts"]): string[
   }
   if (counts.rows_missing_chain_context > 0) {
     blockers.push("private_code_rows_require_chain_or_source_context");
+  }
+  if (counts.rows_missing_store_context > 0) {
+    blockers.push("private_code_rows_require_store_context");
   }
   return blockers;
 }

@@ -148,6 +148,78 @@ describe(
       expect(JSON.stringify(report)).not.toContain("receipt-001-shufersal-redacted.jpg");
     });
 
+    it("emits store-level context only when the manifest explicitly provides it", () => {
+      const tempRoot = createTempRoot();
+      const corpusPath = writeJson(tempRoot, "corpus.json", {
+        artifact: "live_ocr_corpus_smoke",
+        parsed_rows_included: true,
+        scans: [
+          {
+            receipt_id: "ignored_local_receipt_001",
+            ordinal: 1,
+            parsedRows: [
+              {
+                row_id: "parsed_row_01",
+                code: "3834413",
+                code_shape: "other_numeric_shape",
+                name: "גל כביסה פרסיל 2.5 ליטר",
+                line_total: 29.9,
+              },
+              {
+                row_id: "parsed_row_02",
+                code: null,
+                code_shape: null,
+                name: "שניצל דק טרי פרימיום קג",
+                line_total: 3,
+              },
+            ],
+          },
+        ],
+      });
+      const sourceManifestPath = writeJson(tempRoot, "sources.json", {
+        entries: [
+          {
+            filename: "receipt-001-shufersal-redacted.jpg",
+            retailer: "Shufersal Online",
+            external_store_id: "179",
+            store_ref: "store_shufersal_express_ramat_gan_haraa_152",
+          },
+        ],
+      });
+      writeText(tempRoot, "receipt-001-shufersal-redacted.jpg", "fake-image-1");
+
+      const result = runCli([
+        "--corpus",
+        corpusPath,
+        "--receipts-dir",
+        tempRoot,
+        "--source-manifest",
+        sourceManifestPath,
+      ]);
+      const report = JSON.parse(result.stdout);
+
+      expect(result.status).toBe(0);
+      expect(report).toMatchObject({
+        counts: {
+          contexts_emitted: 1,
+          contexts_with_store_ref: 1,
+          no_code_rows_with_store_context: 1,
+          private_or_non_global_rows_with_store_context: 1,
+        },
+      });
+      expect(report.contexts).toEqual([
+        expect.objectContaining({
+          chain_code: "7290027600007",
+          chain_key: "shufersal",
+          external_store_id: "179",
+          receipt_id: "ignored_local_receipt_001",
+          source_context_status: "receipt_source_manifest_store_context_not_product_evidence",
+          store_ref: "store_shufersal_express_ramat_gan_haraa_152",
+        }),
+      ]);
+      expect(JSON.stringify(report)).not.toContain("receipt-001-shufersal-redacted.jpg");
+    });
+
     it("fails closed when the corpus does not include parsed rows", () => {
       const tempRoot = createTempRoot();
       const corpusPath = writeJson(tempRoot, "corpus.json", {
