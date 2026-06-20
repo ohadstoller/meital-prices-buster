@@ -1,0 +1,419 @@
+import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import path from "node:path";
+import { afterEach, describe, expect, it } from "vitest";
+
+import {
+  createReportCliRunner,
+  REPORT_CLI_TEST_TIMEOUT_MS,
+} from "../../../../test-utils/report-cli";
+
+const runCli = createReportCliRunner(
+  "scripts/product-identity/receipt-corpus-mvp-coverage-action-report.ts",
+);
+const tempRoots: string[] = [];
+
+afterEach(() => {
+  for (const tempRoot of tempRoots.splice(0)) {
+    rmSync(tempRoot, { force: true, recursive: true });
+  }
+});
+
+describe(
+  "receipt corpus MVP coverage action report CLI",
+  { timeout: REPORT_CLI_TEST_TIMEOUT_MS },
+  () => {
+    it("prioritizes current-corpus scorer refresh when the corpus is below majority and fuzzy evidence drifted", () => {
+      const tempRoot = createTempRoot();
+      const paths = writeInputReports(tempRoot, {
+        matchRateReport: matchRateReport(),
+        offlineFuzzyReport: offlineFuzzyReport({
+          inputCounts: {
+            candidate_pairs_scored: 239_976,
+            parsed_rows: 40,
+          },
+          scoreBandCounts: {
+            blocked: 239_971,
+            review_candidate: 1,
+            weak_candidate: 4,
+          },
+        }),
+        sourceCoverageReport: sourceCoverageReport(),
+        unsupportedNameCandidateReport: unsupportedNameCandidateReport(),
+      });
+
+      const result = runCli(argsFor(paths));
+      const report = JSON.parse(result.stdout);
+
+      expect(result.status).toBe(0);
+      expect(result.stderr).toBe("");
+      expect(report).toMatchObject({
+        artifact: "receipt_corpus_mvp_coverage_action_report",
+        artifact_version: "1.0",
+        status: "blocked_below_majority_match_rate",
+        counts: {
+          accepted_parsed_rows: 42,
+          current_rows_counted_as_matched: 9,
+          current_true_unmatched_rows: 33,
+          majority_target_percent: 60,
+          majority_target_rows: 26,
+          rows_needed_for_majority: 17,
+        },
+        input_consistency: {
+          offline_fuzzy_count_delta_vs_match_rate: -2,
+          offline_fuzzy_parsed_rows: 40,
+          status: "warning_offline_fuzzy_input_drift",
+        },
+        potential_unlocks: {
+          blocked_name_candidate_pairs: 239_971,
+          exact_code_import_candidates: 0,
+          source_backed_not_cheaper_rows: 5,
+          strong_name_candidate_rows: 0,
+          unsupported_name_candidate_rows: 1,
+          weak_name_candidate_pairs: 4,
+        },
+        capability_flags: {
+          mayActivateAliases: false,
+          mayClaimArbitraryHebrewReceiptSupport: false,
+          mayEnableBroadFuzzyMatching: false,
+          mayEnableRuntimeCandidateMatching: false,
+          mayPromoteLiveProof: false,
+          mayWriteDb: false,
+        },
+      });
+      expect(report.blockers).toEqual(
+        expect.arrayContaining([
+          "receipt_corpus_majority_match_rate_not_met",
+          "offline_fuzzy_report_input_drift",
+          "no_strict_exact_code_import_candidates",
+        ]),
+      );
+      expect(report.next_actions[0]).toMatchObject({
+        action: "optimize_or_refresh_current_corpus_name_candidate_scoring",
+        priority: 1,
+        row_count: 2,
+      });
+      expect(report.next_actions[3]).toMatchObject({
+        action: "rerun_match_rate_gate_and_local_browser_smoke",
+        row_count: 17,
+      });
+    });
+
+    it("can report a diagnostic majority target pass without moving runtime or live-proof gates", () => {
+      const tempRoot = createTempRoot();
+      const paths = writeInputReports(tempRoot, {
+        matchRateReport: matchRateReport({
+          rowsCountedAsMatched: 26,
+          rowsCountedAsTrulyUnmatched: 16,
+          matchRatePercent: 61.9,
+        }),
+        offlineFuzzyReport: offlineFuzzyReport({
+          inputCounts: {
+            candidate_pairs_scored: 100,
+            parsed_rows: 42,
+          },
+        }),
+        sourceCoverageReport: sourceCoverageReport({
+          reviewOnlyStrictSourceCandidates: 2,
+        }),
+        unsupportedNameCandidateReport: unsupportedNameCandidateReport({
+          namePackageCandidateRows: 0,
+        }),
+      });
+
+      const result = runCli(argsFor(paths));
+      const report = JSON.parse(result.stdout);
+
+      expect(result.status).toBe(0);
+      expect(report).toMatchObject({
+        status: "diagnostic_majority_target_met",
+        counts: {
+          majority_target_rows: 26,
+          rows_needed_for_majority: 0,
+        },
+        input_consistency: {
+          status: "aligned",
+        },
+        capability_flags: {
+          mayEnableRuntimeCandidateMatching: false,
+          mayPromoteLiveProof: false,
+          mayWriteDb: false,
+        },
+      });
+      expect(report.blockers).not.toContain("receipt_corpus_majority_match_rate_not_met");
+      expect(report.blockers).not.toContain("offline_fuzzy_report_input_drift");
+      expect(report.blockers).not.toContain("no_strict_exact_code_import_candidates");
+    });
+
+    it("fails closed when any upstream may* capability flag is true", () => {
+      const tempRoot = createTempRoot();
+      const paths = writeInputReports(tempRoot, {
+        matchRateReport: matchRateReport({
+          capabilityFlags: {
+            ...matchRateCapabilityFlags(),
+            mayWriteDb: true,
+          },
+        }),
+        offlineFuzzyReport: offlineFuzzyReport(),
+        sourceCoverageReport: sourceCoverageReport(),
+        unsupportedNameCandidateReport: unsupportedNameCandidateReport(),
+      });
+
+      const result = runCli(argsFor(paths));
+
+      expect(result.status).toBe(1);
+      expect(result.stdout).toBe("");
+      expect(result.stderr).toContain(
+        "mayWriteDb must be false for MVP coverage action aggregation.",
+      );
+    });
+
+    it("fails closed when upstream capability flags do not expose explicit may* gates", () => {
+      const tempRoot = createTempRoot();
+      const paths = writeInputReports(tempRoot, {
+        matchRateReport: matchRateReport({
+          capabilityFlags: {},
+        }),
+        offlineFuzzyReport: offlineFuzzyReport(),
+        sourceCoverageReport: sourceCoverageReport(),
+        unsupportedNameCandidateReport: unsupportedNameCandidateReport(),
+      });
+
+      const result = runCli(argsFor(paths));
+
+      expect(result.status).toBe(1);
+      expect(result.stdout).toBe("");
+      expect(result.stderr).toContain(
+        "Input capability_flags must include explicit may* fail-closed flags.",
+      );
+    });
+
+    it("fails closed when upstream match-rate row counts are inconsistent", () => {
+      const tempRoot = createTempRoot();
+      const paths = writeInputReports(tempRoot, {
+        matchRateReport: matchRateReport({
+          rowsCountedAsMatched: 9,
+          rowsCountedAsTrulyUnmatched: 30,
+        }),
+        offlineFuzzyReport: offlineFuzzyReport(),
+        sourceCoverageReport: sourceCoverageReport(),
+        unsupportedNameCandidateReport: unsupportedNameCandidateReport(),
+      });
+
+      const result = runCli(argsFor(paths));
+
+      expect(result.status).toBe(1);
+      expect(result.stdout).toBe("");
+      expect(result.stderr).toContain(
+        "rows_counted_as_matched plus rows_counted_as_truly_unmatched must equal accepted_parsed_rows.",
+      );
+    });
+
+    it("rejects malformed upstream artifacts", () => {
+      const tempRoot = createTempRoot();
+      const paths = writeInputReports(tempRoot, {
+        matchRateReport: { artifact: "wrong" },
+        offlineFuzzyReport: offlineFuzzyReport(),
+        sourceCoverageReport: sourceCoverageReport(),
+        unsupportedNameCandidateReport: unsupportedNameCandidateReport(),
+      });
+
+      const result = runCli(argsFor(paths));
+
+      expect(result.status).toBe(1);
+      expect(result.stdout).toBe("");
+      expect(result.stderr).toContain(
+        "Input must be receipt_corpus_match_rate_gate_report.",
+      );
+    });
+  },
+);
+
+interface InputReportPaths {
+  matchRateReportPath: string;
+  offlineFuzzyReportPath: string;
+  sourceCoverageReportPath: string;
+  unsupportedNameCandidateReportPath: string;
+}
+
+function createTempRoot() {
+  const tempRoot = mkdtempSync(path.join(tmpdir(), "meital-mvp-coverage-actions-"));
+  tempRoots.push(tempRoot);
+  return tempRoot;
+}
+
+function writeInputReports(
+  tempRoot: string,
+  reports: {
+    matchRateReport: unknown;
+    offlineFuzzyReport: unknown;
+    sourceCoverageReport: unknown;
+    unsupportedNameCandidateReport: unknown;
+  },
+): InputReportPaths {
+  return {
+    matchRateReportPath: writeJson(tempRoot, "match-rate.json", reports.matchRateReport),
+    offlineFuzzyReportPath: writeJson(
+      tempRoot,
+      "offline-fuzzy.json",
+      reports.offlineFuzzyReport,
+    ),
+    sourceCoverageReportPath: writeJson(
+      tempRoot,
+      "source-coverage.json",
+      reports.sourceCoverageReport,
+    ),
+    unsupportedNameCandidateReportPath: writeJson(
+      tempRoot,
+      "unsupported-name-candidates.json",
+      reports.unsupportedNameCandidateReport,
+    ),
+  };
+}
+
+function argsFor(paths: InputReportPaths) {
+  return [
+    "--match-rate-report",
+    paths.matchRateReportPath,
+    "--offline-fuzzy-report",
+    paths.offlineFuzzyReportPath,
+    "--source-coverage-report",
+    paths.sourceCoverageReportPath,
+    "--unsupported-name-candidate-report",
+    paths.unsupportedNameCandidateReportPath,
+    "--format=json",
+  ];
+}
+
+function writeJson(tempRoot: string, filename: string, value: unknown) {
+  const filePath = path.join(tempRoot, filename);
+  writeFileSync(filePath, JSON.stringify(value), "utf8");
+  return filePath;
+}
+
+function matchRateReport({
+  capabilityFlags = matchRateCapabilityFlags(),
+  matchRatePercent = 21.43,
+  rowsCountedAsMatched = 9,
+  rowsCountedAsTrulyUnmatched = 33,
+}: {
+  capabilityFlags?: Record<string, unknown>;
+  matchRatePercent?: number;
+  rowsCountedAsMatched?: number;
+  rowsCountedAsTrulyUnmatched?: number;
+} = {}) {
+  return {
+    artifact: "receipt_corpus_match_rate_gate_report",
+    capability_flags: capabilityFlags,
+    counts: {
+      accepted_parsed_rows: 42,
+      customer_facing_cheaper_rows: 4,
+      matched_but_not_cheaper_rows: 5,
+      minimum_match_rate_percent: 60,
+      rows_counted_as_matched: rowsCountedAsMatched,
+      rows_counted_as_truly_unmatched: rowsCountedAsTrulyUnmatched,
+    },
+    metrics: {
+      match_rate_percent: matchRatePercent,
+    },
+  };
+}
+
+function sourceCoverageReport({
+  reviewOnlyStrictSourceCandidates = 0,
+}: {
+  reviewOnlyStrictSourceCandidates?: number;
+} = {}) {
+  return {
+    artifact: "receipt_corpus_source_coverage_report",
+    capability_flags: {
+      mayActivateAliases: false,
+      mayEnableFuzzyMatching: false,
+      mayEnableRuntimeCandidateMatching: false,
+      mayPromoteLiveProof: false,
+      mayWriteCanonicalProducts: false,
+      mayWriteProductAliases: false,
+      mayWriteSourceProducts: false,
+      mayWriteStorePrices: false,
+    },
+    counts: {
+      no_official_source_rows: 33,
+      review_only_strict_source_candidates: reviewOnlyStrictSourceCandidates,
+      source_backed_rows: 8,
+      source_price_not_cheaper_rows: 5,
+      unit_price_evidence_blocked_rows: 0,
+    },
+  };
+}
+
+function offlineFuzzyReport({
+  inputCounts = {
+    candidate_pairs_scored: 10,
+    parsed_rows: 42,
+  },
+  scoreBandCounts = {
+    blocked: 8,
+    review_candidate: 1,
+    weak_candidate: 1,
+  },
+}: {
+  inputCounts?: {
+    candidate_pairs_scored: number;
+    parsed_rows: number;
+  };
+  scoreBandCounts?: Record<string, number>;
+} = {}) {
+  return {
+    artifact: "offline_fuzzy_imported_catalog_report",
+    capability_flags: {
+      mayActivateAliases: false,
+      mayAutoAcceptAliases: false,
+      mayEnableFuzzyMatching: false,
+      mayMatchRuntime: false,
+      mayPromoteLiveProof: false,
+      mayWriteDb: false,
+    },
+    hard_gate_counts: {
+      token_overlap_too_low: 8,
+    },
+    input_counts: inputCounts,
+    rows_with_review_candidates: 1,
+    rows_with_strong_review_candidates: 0,
+    score_band_counts: scoreBandCounts,
+  };
+}
+
+function unsupportedNameCandidateReport({
+  namePackageCandidateRows = 1,
+}: {
+  namePackageCandidateRows?: number;
+} = {}) {
+  return {
+    artifact: "unsupported_code_name_candidate_report",
+    capability_flags: {
+      mayActivateAliases: false,
+      mayClaimArbitraryHebrewReceiptSupport: false,
+      mayEnableFuzzyMatching: false,
+      mayEnableRuntimeCandidateMatching: false,
+      mayPromoteLiveProof: false,
+      mayWriteDb: false,
+    },
+    counts: {
+      evaluator_ready_rows: 0,
+      name_package_candidate_rows: namePackageCandidateRows,
+      unsupported_or_missing_code_rows: 22,
+    },
+  };
+}
+
+function matchRateCapabilityFlags() {
+  return {
+    mayActivateAliases: false,
+    mayClaimArbitraryHebrewReceiptSupport: false,
+    mayEnableBroadFuzzyMatching: false,
+    mayEnableRuntimeCandidateMatching: false,
+    mayPromoteLiveProof: false,
+    mayUseAsProductTruth: false,
+    mayWriteDb: false,
+  };
+}

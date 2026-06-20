@@ -248,3 +248,24 @@ Current baseline: `42` accepted parsed product rows, `9` rows counted as
 located/matched, `4` customer-facing cheaper rows, `5` matched-but-not-cheaper
 rows, and `33` truly unmatched rows. The current `21.43%` match rate is below
 the diagnostic `60%` MVP majority target.
+
+## Follow-up MVP Coverage Action Aggregation - 2026-06-21
+
+The match-rate gate now feeds a read-only action aggregation so the next work is
+ranked by rows it can safely unlock. The aggregation combines:
+
+- the receipt-corpus match-rate gate;
+- the source-coverage report;
+- the offline fuzzy/name candidate report;
+- the unsupported/private-name candidate report.
+
+Current result: the corpus still needs `17` additional located rows to reach the
+diagnostic `60%` majority target. Strict exact-code source coverage currently
+has `0` import candidates, and the offline fuzzy/name report was generated from
+`40` parsed rows while the match-rate corpus has `42`, so current-corpus
+name-candidate scoring must be optimized or refreshed before its evidence can
+drive release decisions.
+
+This aggregation remains diagnostic only. It does not write DB rows, activate
+aliases, enable runtime candidate matching, enable broad fuzzy matching, promote
+live proof, or claim arbitrary Hebrew receipt support.

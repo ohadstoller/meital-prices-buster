@@ -285,3 +285,26 @@ pnpm --dir web exec vitest run src/lib/product-identity/__tests__/receipt-corpus
 pnpm --silent --dir web identity:receipt-corpus-match-rate-gate -- --format=json > docs/data/receipt-corpus-match-rate-gate-2026-06-20.json
 jq empty docs/data/receipt-corpus-match-rate-gate-2026-06-20.json
 ```
+
+## Follow-up MVP Coverage Action Aggregation Verification - 2026-06-21
+
+- The action report combines match-rate, source-coverage, offline fuzzy/name,
+  and unsupported/private-name candidate evidence.
+- It reports rows needed to reach the diagnostic majority target and keeps all
+  capability flags false.
+- It fails closed when upstream artifacts advertise any `may*` runtime/write
+  capability.
+- It surfaces offline fuzzy input drift when the name-candidate evidence was
+  generated from a different parsed-row count than the current match-rate gate.
+- Current generated evidence remains blocked below the diagnostic `60%` target:
+  `42` accepted parsed product rows, `9` located/matched rows, `17` additional
+  rows needed, `0` strict exact-code import candidates, and offline fuzzy/name
+  evidence drifted by `2` rows.
+
+Verification command:
+
+```bash
+pnpm --dir web exec vitest run src/lib/product-identity/__tests__/receipt-corpus-mvp-coverage-action-report-cli.test.ts --pool=forks --maxWorkers=1
+pnpm --silent --dir web identity:receipt-corpus-mvp-coverage-actions -- --format=json > docs/data/receipt-corpus-mvp-coverage-actions-2026-06-21.json
+jq empty docs/data/receipt-corpus-mvp-coverage-actions-2026-06-21.json
+```
