@@ -1,0 +1,49 @@
+{
+  "artifact": "receipt_corpus_match_rate_gate_report",
+  "artifact_version": "1.0",
+  "blockers": [
+    "match_rate_gate_is_diagnostic_only",
+    "db_writes_not_allowed_by_this_report",
+    "runtime_matching_not_enabled_by_this_report",
+    "broad_fuzzy_matching_not_enabled_by_this_report",
+    "alias_activation_not_allowed_by_this_report",
+    "live_proof_not_promoted_by_this_report",
+    "arbitrary_hebrew_receipt_support_not_claimed",
+    "receipt_corpus_majority_match_rate_not_met"
+  ],
+  "capability_flags": {
+    "mayActivateAliases": false,
+    "mayClaimArbitraryHebrewReceiptSupport": false,
+    "mayEnableBroadFuzzyMatching": false,
+    "mayEnableRuntimeCandidateMatching": false,
+    "mayPromoteLiveProof": false,
+    "mayUseAsProductTruth": false,
+    "mayWriteDb": false
+  },
+  "counts": {
+    "accepted_parsed_rows": 42,
+    "customer_facing_cheaper_rows": 4,
+    "images_uploaded": 23,
+    "matched_but_not_cheaper_rows": 5,
+    "minimum_match_rate_percent": 60,
+    "rows_counted_as_matched": 9,
+    "rows_counted_as_truly_unmatched": 33,
+    "total_images_discovered": 23
+  },
+  "generated_at": "2026-06-20T22:01:28.811Z",
+  "input_refs": {
+    "corpus_ref": "docs/data/receipt-overlap-coverage-sanitized-header-hints-2026-06-20.json"
+  },
+  "metrics": {
+    "customer_facing_cheaper_rate_percent": 9.52,
+    "match_rate_percent": 21.43,
+    "true_unmatched_rate_percent": 78.57
+  },
+  "status": "blocked_below_majority_match_rate",
+  "unmatched_reason_counts": {
+    "no_seed_source_match": 30,
+    "missing_code": 3,
+    "matched_runtime_candidate_not_cheaper": 1,
+    "matched_source_not_cheaper": 4
+  }
+}

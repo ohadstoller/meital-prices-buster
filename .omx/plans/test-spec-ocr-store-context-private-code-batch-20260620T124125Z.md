@@ -265,3 +265,23 @@ Verification command:
 pnpm --dir web exec vitest run src/lib/product-identity/__tests__/selected-store-receipt-context-candidate-template-report-cli.test.ts --pool=forks --maxWorkers=1
 jq empty docs/data/selected-store-receipt-context-candidate-template-2026-06-20.json
 ```
+
+## Follow-up Receipt Corpus Match-Rate Gate Verification - 2026-06-20
+
+- The match-rate gate counts customer-facing cheaper rows plus
+  matched-but-not-cheaper rows as located products.
+- It fails closed when there are no accepted parsed product rows.
+- It remains diagnostic only even if the configured majority threshold passes.
+- Capability flags keep DB writes, alias activation, runtime matching, broad
+  fuzzy matching, product-truth use, broad OCR support, and live proof false.
+- Current generated evidence remains blocked below the diagnostic `60%` target:
+  `42` accepted parsed product rows, `9` located/matched rows, and `21.43%`
+  current match rate.
+
+Verification command:
+
+```bash
+pnpm --dir web exec vitest run src/lib/product-identity/__tests__/receipt-corpus-match-rate-gate-report-cli.test.ts --pool=forks --maxWorkers=1
+pnpm --silent --dir web identity:receipt-corpus-match-rate-gate -- --format=json > docs/data/receipt-corpus-match-rate-gate-2026-06-20.json
+jq empty docs/data/receipt-corpus-match-rate-gate-2026-06-20.json
+```

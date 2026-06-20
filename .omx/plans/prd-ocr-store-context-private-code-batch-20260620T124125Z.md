@@ -231,3 +231,20 @@ copy-safe candidate shapes:
 The template does not create actual candidate inputs, edit the receipt manifest,
 write DB rows, activate aliases, enable runtime/fuzzy matching, use receipt
 codes as product truth, or promote live proof.
+
+## Follow-up Receipt Corpus Match-Rate Gate - 2026-06-20
+
+The receipt corpus now has a diagnostic match-rate gate so the MVP can answer
+whether the local example receipts match the majority of parsed products, not
+only whether they produce cheaper findings.
+
+The gate consumes the sanitized OCR corpus report and counts both
+customer-facing cheaper rows and matched-but-not-cheaper rows as located
+products. It keeps all capability flags false and does not enable runtime
+candidate matching, broad fuzzy matching, alias activation, DB writes, receipt
+rows as product truth, arbitrary Hebrew receipt support, or live proof.
+
+Current baseline: `42` accepted parsed product rows, `9` rows counted as
+located/matched, `4` customer-facing cheaper rows, `5` matched-but-not-cheaper
+rows, and `33` truly unmatched rows. The current `21.43%` match rate is below
+the diagnostic `60%` MVP majority target.
