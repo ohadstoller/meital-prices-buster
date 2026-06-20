@@ -23,7 +23,7 @@ describe(
   "offline fuzzy imported catalog report CLI",
   { timeout: REPORT_CLI_TEST_TIMEOUT_MS },
   () => {
-    it("scores parsed receipt rows against imported-catalog-shaped products as review-only evidence", () => {
+    it("keeps global receipt-code rows out of offline fuzzy candidate scoring", () => {
       const tempRoot = createTempRoot();
       const coveragePath = writeJson(tempRoot, "coverage.json", {
         parsed_rows_included: true,
@@ -110,7 +110,7 @@ describe(
           catalog_canonical_products: 2,
           catalog_source_rows: 1,
           catalog_current_price_rows: 1,
-          candidate_pairs_scored: 2,
+          candidate_pairs_scored: 0,
         },
         capability_flags: {
           mayAutoAcceptAliases: false,
@@ -121,14 +121,11 @@ describe(
           mayPromoteLiveProof: false,
         },
       });
-      expect(report.row_candidates[0].top_candidates[0]).toMatchObject({
-        canonical_key: "cp_one_store_exact_code_8410376037883",
-        barcode_aliases: ["8410376037883"],
-        current_price_count: 1,
-        may_auto_accept: false,
-        may_activate_alias: false,
-        may_match_runtime: false,
-        may_enable_fuzzy_matching: false,
+      expect(report.rows_with_review_candidates).toBe(0);
+      expect(report.row_candidates[0]).toMatchObject({
+        code: "8410376037883",
+        code_shape: "global_ean13_shape",
+        top_candidates: [],
       });
     });
 

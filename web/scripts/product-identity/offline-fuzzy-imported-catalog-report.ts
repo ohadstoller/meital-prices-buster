@@ -3,6 +3,7 @@ import { createRequire } from "node:module";
 import path from "node:path";
 
 import {
+  classifySourceCode,
   normalizeProductName,
   scoreOfflineProductCandidatePairs,
   type OfflineMatchHardGateKey,
@@ -688,6 +689,8 @@ function buildCandidatePairs(
   const pairs: OfflineProductCandidatePair[] = [];
 
   for (const row of receiptRows) {
+    if (requiresExactCodePath(row)) continue;
+
     for (const catalogProduct of catalogProducts) {
       const pairId = `${row.row_key}->cp:${catalogProduct.canonical_product_id}`;
       metadataByPairId.set(pairId, { catalogProduct, receiptRow: row });
@@ -701,6 +704,19 @@ function buildCandidatePairs(
   }
 
   return { metadataByPairId, pairs };
+}
+
+function requiresExactCodePath(row: ParsedReceiptRow): boolean {
+  if (!row.code) return false;
+  if (
+    row.code_shape === "global_ean13_shape" ||
+    row.code_shape === "global_upca_shape" ||
+    row.code_shape === "global_ean8_shape"
+  ) {
+    return true;
+  }
+
+  return classifySourceCode(row.code).isGlobalBarcode;
 }
 
 function selectCatalogSourceRowForReceipt(
