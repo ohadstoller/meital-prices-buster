@@ -119,6 +119,24 @@ describe(
           mayPromoteLiveProof: false,
         },
       });
+      const privateCodeExactSourceReport = writeJson(
+        tempRoot,
+        "private-code-exact-source.json",
+        {
+          artifact: "private_code_exact_source_evidence_report",
+          status: "blocked_no_exact_chain_private_source_candidates",
+          counts: {
+            exact_same_chain_source_rows: 0,
+            private_code_rows: 22,
+            review_only_exact_chain_private_source_candidates: 0,
+            rows_with_chain_context: 22,
+            rows_with_exact_same_chain_source_code: 0,
+          },
+          capability_flags: {
+            mayEnableExactPrivateSourceCodeRuntimeMatching: false,
+          },
+        },
+      );
 
       const result = runCli([
         "--staging-report",
@@ -127,6 +145,8 @@ describe(
         verifyReport,
         "--offline-fuzzy-report",
         fuzzyReport,
+        "--private-code-exact-source-evidence",
+        privateCodeExactSourceReport,
       ]);
       const report = JSON.parse(result.stdout);
 
@@ -134,6 +154,7 @@ describe(
       expect(result.stderr).toBe("");
       expect(report).toMatchObject({
         artifact: "full_catalog_runtime_readiness_report",
+        artifactVersion: "1.2",
         status: "local_runtime_exact_code_eligible_runtime_candidates_blocked",
         counts: {
           importedCanonicalProducts: 5,
@@ -147,6 +168,15 @@ describe(
           implementationStatus: "implemented_db_independent",
           offlineRowsWithReviewCandidates: 1,
           offlineAmbiguousPairCount: 2,
+        },
+        privateCodeExactSource: {
+          status: "blocked_no_exact_chain_private_source_candidates",
+          exactSameChainSourceRows: 0,
+          privateCodeRows: 22,
+          reviewOnlyExactChainPrivateSourceCandidates: 0,
+          rowsWithChainContext: 22,
+          rowsWithExactSameChainSourceCode: 0,
+          mayEnableExactPrivateSourceCodeRuntimeMatching: false,
         },
         promotionContract: {
           currentState: "local_runtime_exact_code_eligible",
@@ -171,9 +201,60 @@ describe(
       expect(report.blockers).toEqual(
         expect.arrayContaining([
           "live_exact_code_deploy_smoke_pending",
+          "private_code_exact_source_overlap_missing",
           "runtime_candidate_matching_disabled_by_default",
           "runtime_candidate_guardrail_env_flag_required",
         ]),
+      );
+    });
+
+    it("fails closed if exact private-code evidence advertises runtime enablement", () => {
+      const tempRoot = createTempRoot();
+      const stagingReport = writeJson(tempRoot, "staging.json", {
+        counts: { code_kind_counts: {}, staging_rows: 0 },
+      });
+      const verifyReport = writeJson(tempRoot, "verify.json", {
+        databaseCounts: { canonical_products: 0, source_products: 0, store_prices: 0 },
+      });
+      const fuzzyReport = writeJson(tempRoot, "fuzzy.json", {
+        rows_with_review_candidates: 0,
+        rows_with_strong_review_candidates: 0,
+        ambiguous_pair_count: 0,
+      });
+      const privateCodeExactSourceReport = writeJson(
+        tempRoot,
+        "private-code-exact-source.json",
+        {
+          artifact: "private_code_exact_source_evidence_report",
+          status: "review_only_exact_chain_private_source_candidates_present",
+          counts: {
+            exact_same_chain_source_rows: 1,
+            private_code_rows: 1,
+            review_only_exact_chain_private_source_candidates: 1,
+            rows_with_chain_context: 1,
+            rows_with_exact_same_chain_source_code: 1,
+          },
+          capability_flags: {
+            mayEnableExactPrivateSourceCodeRuntimeMatching: true,
+          },
+        },
+      );
+
+      const result = runCli([
+        "--staging-report",
+        stagingReport,
+        "--catalog-verify",
+        verifyReport,
+        "--offline-fuzzy-report",
+        fuzzyReport,
+        "--private-code-exact-source-evidence",
+        privateCodeExactSourceReport,
+      ]);
+
+      expect(result.status).not.toBe(0);
+      expect(result.stdout).toBe("");
+      expect(result.stderr).toContain(
+        "Private-code exact source evidence must not enable runtime matching",
       );
     });
   },

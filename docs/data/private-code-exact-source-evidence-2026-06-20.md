@@ -16,6 +16,8 @@ matching, or promote live proof.
 
 - Exact private/source-code report:
   [`private-code-exact-source-evidence-sanitized-fixture-manifest-2026-06-20.json`](./private-code-exact-source-evidence-sanitized-fixture-manifest-2026-06-20.json)
+- Full-catalog readiness aggregation:
+  [`full-catalog-runtime-readiness-private-code-exact-source-2026-06-20.json`](./full-catalog-runtime-readiness-private-code-exact-source-2026-06-20.json)
 - Input private-code coverage:
   [`private-code-runtime-candidate-coverage-sanitized-fixture-manifest-2026-06-20.json`](./private-code-runtime-candidate-coverage-sanitized-fixture-manifest-2026-06-20.json)
 - Input catalog fixture:
@@ -32,6 +34,8 @@ matching, or promote live proof.
 - Rows with exact other-chain-only source-code evidence: `0`.
 - Ambiguous exact same-chain rows: `0`.
 - Review-only exact private/source-code candidates: `0`.
+- Full-catalog readiness now exposes `private_code_exact_source_overlap_missing`
+  as an explicit blocker.
 
 ## Gate Decisions
 
@@ -49,3 +53,4 @@ matching, or promote live proof.
 - `pnpm --dir web exec vitest run src/lib/product-identity/__tests__/private-code-exact-source-evidence-report-cli.test.ts --pool=forks --maxWorkers=1`
 - `pnpm --dir web exec tsc --noEmit --pretty false`
 - `pnpm --silent --dir web identity:private-code-exact-source-evidence -- --private-code-coverage ../docs/data/private-code-runtime-candidate-coverage-sanitized-fixture-manifest-2026-06-20.json --catalog-fixture ../tmp/offline-fuzzy-imported-catalog-fixture-2026-06-20.json --format=json`
+- `pnpm --silent --dir web identity:full-catalog-runtime-readiness -- --private-code-exact-source-evidence ../docs/data/private-code-exact-source-evidence-sanitized-fixture-manifest-2026-06-20.json --format=json`

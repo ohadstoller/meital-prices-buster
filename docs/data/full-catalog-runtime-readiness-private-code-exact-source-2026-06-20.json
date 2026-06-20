@@ -1,0 +1,76 @@
+{
+  "artifact": "full_catalog_runtime_readiness_report",
+  "artifactVersion": "1.2",
+  "status": "local_runtime_exact_code_eligible_runtime_candidates_blocked",
+  "counts": {
+    "importedCanonicalProducts": 1581,
+    "importedSourceProducts": 3162,
+    "importedStorePrices": 3162,
+    "searchableSourceCodeRows": 3162,
+    "stagedGlobalCodeRows": 12582,
+    "stagedRows": 13041
+  },
+  "freshness": {
+    "latestSnapshotDate": "2026-06-18",
+    "selectedSourceFiles": [
+      {
+        "chainKey": "shufersal",
+        "externalStoreId": "179",
+        "snapshotDate": "2026-06-18",
+        "sourceFile": "PriceFull7290027600007-007-179-20260618-030825.gz",
+        "stagingRowCount": 3495,
+        "warningCount": 0
+      },
+      {
+        "chainKey": "rami_levy",
+        "externalStoreId": "055",
+        "snapshotDate": "2026-06-18",
+        "sourceFile": "PriceFull7290058140886-055-202606181800.gz",
+        "stagingRowCount": 9546,
+        "warningCount": 10
+      }
+    ]
+  },
+  "candidateScorer": {
+    "implementationStatus": "implemented_db_independent",
+    "offlineRowsWithReviewCandidates": 2,
+    "offlineStrongReviewCandidateRows": 0,
+    "offlineAmbiguousPairCount": 3508
+  },
+  "privateCodeExactSource": {
+    "status": "blocked_no_exact_chain_private_source_candidates",
+    "exactSameChainSourceRows": 0,
+    "privateCodeRows": 22,
+    "reviewOnlyExactChainPrivateSourceCandidates": 0,
+    "rowsWithChainContext": 22,
+    "rowsWithExactSameChainSourceCode": 0,
+    "mayEnableExactPrivateSourceCodeRuntimeMatching": false
+  },
+  "promotionContract": {
+    "currentState": "local_runtime_exact_code_eligible",
+    "states": {
+      "localRuntimeExactCodeEligible": true,
+      "liveRuntimeExactCodeEligible": false,
+      "customerFacingCheaperEligible": false
+    }
+  },
+  "capabilityFlags": {
+    "apiRuntimeCandidateMatchingEnabled": false,
+    "apiRuntimeCandidateMatchingWired": true,
+    "catalogSearchableByExactCode": true,
+    "mayUseForLocalRuntimeExactCodeLookup": true,
+    "mayUseForLiveRuntimeExactCodeLookup": false,
+    "mayUseForCustomerFacingCheaperEvidence": false,
+    "mayPersistRuntimeCandidateMatches": false,
+    "mayPromoteBroadLiveProof": false,
+    "runtimeCandidateScorerImplemented": true
+  },
+  "blockers": [
+    "live_exact_code_deploy_smoke_pending",
+    "runtime_candidate_matching_disabled_by_default",
+    "runtime_candidate_guardrail_env_flag_required",
+    "runtime_candidate_matches_not_persisted_as_aliases",
+    "broad_arbitrary_receipt_support_not_claimed",
+    "private_code_exact_source_overlap_missing"
+  ]
+}

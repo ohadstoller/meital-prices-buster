@@ -5,12 +5,14 @@ import {
   buildFullCatalogRuntimeReadinessReport,
   type OfficialCatalogStagingReport,
   type OfflineFuzzyImportedCatalogReport,
+  type PrivateCodeExactSourceEvidenceReport,
   type SelectedStoreCatalogVerifyReport,
 } from "../../src/lib/product-identity";
 
 interface CliOptions {
   catalogVerifyPath: string;
   offlineFuzzyReportPath: string;
+  privateCodeExactSourceEvidencePath: string | null;
   stagingReportPath: string;
 }
 
@@ -32,6 +34,7 @@ function parseArgs(argv: string[]): CliOptions {
   const options: CliOptions = {
     catalogVerifyPath: DEFAULT_CATALOG_VERIFY,
     offlineFuzzyReportPath: DEFAULT_OFFLINE_FUZZY,
+    privateCodeExactSourceEvidencePath: null,
     stagingReportPath: DEFAULT_STAGING_REPORT,
   };
 
@@ -47,6 +50,14 @@ function parseArgs(argv: string[]): CliOptions {
 
     if (arg === "--offline-fuzzy-report") {
       options.offlineFuzzyReportPath = path.resolve(requireNextArg(argv, index, arg));
+      index += 1;
+      continue;
+    }
+
+    if (arg === "--private-code-exact-source-evidence") {
+      options.privateCodeExactSourceEvidencePath = path.resolve(
+        requireNextArg(argv, index, arg),
+      );
       index += 1;
       continue;
     }
@@ -82,6 +93,11 @@ function main() {
     offlineFuzzyReport: readJson<OfflineFuzzyImportedCatalogReport>(
       options.offlineFuzzyReportPath,
     ),
+    privateCodeExactSourceEvidenceReport: options.privateCodeExactSourceEvidencePath
+      ? readJson<PrivateCodeExactSourceEvidenceReport>(
+          options.privateCodeExactSourceEvidencePath,
+        )
+      : null,
   });
 
   process.stdout.write(`${JSON.stringify(report, null, 2)}\n`);

@@ -2,11 +2,12 @@ export interface FullCatalogRuntimeReadinessInputs {
   stagingReport: OfficialCatalogStagingReport;
   catalogVerifyReport: SelectedStoreCatalogVerifyReport;
   offlineFuzzyReport: OfflineFuzzyImportedCatalogReport;
+  privateCodeExactSourceEvidenceReport?: PrivateCodeExactSourceEvidenceReport | null;
 }
 
 export interface FullCatalogRuntimeReadinessReport {
   artifact: "full_catalog_runtime_readiness_report";
-  artifactVersion: "1.1";
+  artifactVersion: "1.2";
   status:
     | "local_runtime_exact_code_eligible_runtime_candidates_blocked"
     | "blocked_catalog_exact_code_not_ready";
@@ -34,6 +35,18 @@ export interface FullCatalogRuntimeReadinessReport {
     offlineRowsWithReviewCandidates: number;
     offlineStrongReviewCandidateRows: number;
     offlineAmbiguousPairCount: number;
+  };
+  privateCodeExactSource: {
+    status:
+      | "not_provided"
+      | "blocked_no_exact_chain_private_source_candidates"
+      | "review_only_exact_chain_private_source_candidates_present";
+    exactSameChainSourceRows: number;
+    privateCodeRows: number;
+    reviewOnlyExactChainPrivateSourceCandidates: number;
+    rowsWithChainContext: number;
+    rowsWithExactSameChainSourceCode: number;
+    mayEnableExactPrivateSourceCodeRuntimeMatching: false;
   };
   promotionContract: {
     currentState: "blocked" | "local_runtime_exact_code_eligible";
@@ -89,6 +102,23 @@ export interface OfflineFuzzyImportedCatalogReport {
   rows_with_strong_review_candidates?: number;
 }
 
+export interface PrivateCodeExactSourceEvidenceReport {
+  artifact?: string;
+  status?:
+    | "blocked_no_exact_chain_private_source_candidates"
+    | "review_only_exact_chain_private_source_candidates_present";
+  counts?: {
+    exact_same_chain_source_rows?: number;
+    private_code_rows?: number;
+    review_only_exact_chain_private_source_candidates?: number;
+    rows_with_chain_context?: number;
+    rows_with_exact_same_chain_source_code?: number;
+  };
+  capability_flags?: {
+    mayEnableExactPrivateSourceCodeRuntimeMatching?: boolean;
+  };
+}
+
 export function buildFullCatalogRuntimeReadinessReport(
   inputs: FullCatalogRuntimeReadinessInputs,
 ): FullCatalogRuntimeReadinessReport {
@@ -101,10 +131,13 @@ export function buildFullCatalogRuntimeReadinessReport(
   const storePrices = count(inputs.catalogVerifyReport.databaseCounts?.store_prices);
   const catalogSearchableByExactCode = sourceProducts > 0;
   const localRuntimeExactCodeEligible = catalogSearchableByExactCode && storePrices > 0;
+  const privateCodeExactSource = buildPrivateCodeExactSourceSummary(
+    inputs.privateCodeExactSourceEvidenceReport,
+  );
 
   return {
     artifact: "full_catalog_runtime_readiness_report",
-    artifactVersion: "1.1",
+    artifactVersion: "1.2",
     status: localRuntimeExactCodeEligible
       ? "local_runtime_exact_code_eligible_runtime_candidates_blocked"
       : "blocked_catalog_exact_code_not_ready",
@@ -139,6 +172,7 @@ export function buildFullCatalogRuntimeReadinessReport(
       ),
       offlineAmbiguousPairCount: count(inputs.offlineFuzzyReport.ambiguous_pair_count),
     },
+    privateCodeExactSource,
     promotionContract: {
       currentState: localRuntimeExactCodeEligible
         ? "local_runtime_exact_code_eligible"
@@ -166,8 +200,59 @@ export function buildFullCatalogRuntimeReadinessReport(
       "runtime_candidate_guardrail_env_flag_required",
       "runtime_candidate_matches_not_persisted_as_aliases",
       "broad_arbitrary_receipt_support_not_claimed",
+      ...privateCodeExactSourceBlockers(privateCodeExactSource),
     ],
   };
+}
+
+function buildPrivateCodeExactSourceSummary(
+  report: PrivateCodeExactSourceEvidenceReport | null | undefined,
+): FullCatalogRuntimeReadinessReport["privateCodeExactSource"] {
+  if (!report) {
+    return {
+      status: "not_provided",
+      exactSameChainSourceRows: 0,
+      privateCodeRows: 0,
+      reviewOnlyExactChainPrivateSourceCandidates: 0,
+      rowsWithChainContext: 0,
+      rowsWithExactSameChainSourceCode: 0,
+      mayEnableExactPrivateSourceCodeRuntimeMatching: false,
+    };
+  }
+
+  if (report.capability_flags?.mayEnableExactPrivateSourceCodeRuntimeMatching === true) {
+    throw new Error(
+      "Private-code exact source evidence must not enable runtime matching in readiness aggregation.",
+    );
+  }
+
+  return {
+    status: report.status ?? "blocked_no_exact_chain_private_source_candidates",
+    exactSameChainSourceRows: count(report.counts?.exact_same_chain_source_rows),
+    privateCodeRows: count(report.counts?.private_code_rows),
+    reviewOnlyExactChainPrivateSourceCandidates: count(
+      report.counts?.review_only_exact_chain_private_source_candidates,
+    ),
+    rowsWithChainContext: count(report.counts?.rows_with_chain_context),
+    rowsWithExactSameChainSourceCode: count(
+      report.counts?.rows_with_exact_same_chain_source_code,
+    ),
+    mayEnableExactPrivateSourceCodeRuntimeMatching: false,
+  };
+}
+
+function privateCodeExactSourceBlockers(
+  summary: FullCatalogRuntimeReadinessReport["privateCodeExactSource"],
+): string[] {
+  if (summary.status === "not_provided") {
+    return ["private_code_exact_source_evidence_not_loaded"];
+  }
+
+  if (summary.reviewOnlyExactChainPrivateSourceCandidates > 0) {
+    return ["private_code_exact_source_candidates_need_separate_runtime_gate"];
+  }
+
+  return ["private_code_exact_source_overlap_missing"];
 }
 
 function latestSnapshotDate(

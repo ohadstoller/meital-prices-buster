@@ -138,6 +138,7 @@ export type {
   FullCatalogRuntimeReadinessReport,
   OfficialCatalogStagingReport,
   OfflineFuzzyImportedCatalogReport,
+  PrivateCodeExactSourceEvidenceReport,
   SelectedStoreCatalogVerifyReport,
 } from "./full-catalog-runtime-readiness-report";
 export type {
