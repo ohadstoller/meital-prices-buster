@@ -25,6 +25,10 @@
 - Post-push public version endpoint check:
   - After pushing commit `48b2c0a` to `main`, `https://web-production-f564a.up.railway.app/api/version` still returned `404` across 5 public polls.
   - Public `/api/health` still returned `status=ok` with DB reachable/schema ready/seed ready.
+- Final public version endpoint check:
+  - A later check returned `200` for `/api/version`.
+  - The live response reported `git.commitSha=48b2c0aeacb8408e0c4b69a34c817e90e56a312a`, `git.branch=main`, and Railway production metadata.
+  - At that moment, the newest pushed docs/status commit was `becad4b`, so the public app was reachable and version-readback capable but had not yet shown the latest docs-only commit.
 - Local verification:
   - `pnpm --dir web exec vitest run src/app/api/version/__tests__/route.test.ts --pool=forks --maxWorkers=1`
   - `pnpm --dir web exec tsc --noEmit --pretty false`
@@ -32,4 +36,4 @@
 
 ## Status
 
-Authenticated Railway CLI/API readback remains blocked. The pushed `/api/version` route has not appeared on the public service yet, so public `/api/health` still proves liveness/DB reachability but not exact deployed commit SHA.
+Authenticated Railway CLI/API readback remains blocked. Public `/api/version` now proves exact deployed commit SHA for the serving app; use it to confirm whether the latest pushed commit has deployed. The latest observed live commit was `48b2c0a`, while the repo had already advanced to `becad4b`.
