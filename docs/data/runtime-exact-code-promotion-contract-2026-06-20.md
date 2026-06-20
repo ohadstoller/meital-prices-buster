@@ -9,6 +9,7 @@ Machine-readable evidence:
 
 - [`full-catalog-runtime-readiness-2026-06-20.json`](./full-catalog-runtime-readiness-2026-06-20.json)
 - [`local-runtime-exact-code-promotion-browser-smoke-2026-06-20.json`](./local-runtime-exact-code-promotion-browser-smoke-2026-06-20.json)
+- [`live-runtime-exact-code-promotion-browser-smoke-2026-06-20.json`](./live-runtime-exact-code-promotion-browser-smoke-2026-06-20.json)
 
 Current static readiness:
 
@@ -115,6 +116,22 @@ The local expanded-catalog API/browser release gate passed against
   `runtimeCandidateMatchingEnabled=false`
 - browser flow: upload -> OCR -> chat -> share, final path `/share`
 
-This moves the local exact-code runtime state forward. Live Railway promotion
-for this specific contract remains blocked until a deployed build with the same
-changes passes health, OCR/API, browser, and share smoke.
+## Live Railway Smoke Evidence
+
+After pushing commit `227beefbf0fb3ecda579cad8f02a99180d02754e` to `main`,
+Railway deployed the `web` service successfully. `/api/version` returned that
+same commit SHA on branch `main`, and the public smoke passed at
+`https://web-production-f564a.up.railway.app`:
+
+- `GET /api/health`: `200`, schema/seed ready, `3,216` store prices
+- `POST /api/scan`: Google Vision OCR attempted and accepted as
+  exact-code/price-line intake
+- scan result: `3` strictly cheaper matched products, `4` unmatched or filtered
+  rows
+- browser flow: upload -> OCR -> chat -> share, final path `/share`
+
+The smoke artifact still records remote freshness as out-of-band because the
+generic smoke script does not call `/api/version`; the separate version readback
+above verifies the deployed SHA. This proves the deployed exact-code path for
+the controlled receipt fixture only. It does not clear arbitrary Hebrew receipt,
+fuzzy/name matching, runtime-candidate, or alias-promotion gates.
