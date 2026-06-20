@@ -108,6 +108,24 @@ candidate barcode `7290016509786`. It remains blocked with `0` evaluator-ready
 rows. The next implementation lane is positive/near-miss/ambiguity guardrail
 coverage for this candidate class before any runtime candidate path can move.
 
+## Follow-up Unsupported-Code Name Candidate Evaluator - 2026-06-20
+
+The unsupported/private-code name-candidate path now has read-only guardrail
+coverage:
+
+- `docs/data/unsupported-code-name-candidate-evaluator-sanitized-header-hints-2026-06-20.json`
+  evaluates the single Persil candidate with `6` cases;
+- no-code and chain-private-code positives select the intended candidate;
+- three adjacent near-miss variants and one valid-global-code fallback case
+  block correctly;
+- guardrail counts are `0` false positives, `0` wrong-canonical matches, and
+  `0` false negatives.
+
+This does not enable runtime candidate matching. The status remains
+`blocked_guardrails_ready_runtime_smoke_required`, so the next implementation
+lane is a local OCR/API/browser smoke for this candidate class before any
+runtime flag or release gate can move.
+
 ## Follow-up Sanitized OCR Header Hints - 2026-06-20
 
 The API/corpus path now emits only fixed sanitized OCR header hints for

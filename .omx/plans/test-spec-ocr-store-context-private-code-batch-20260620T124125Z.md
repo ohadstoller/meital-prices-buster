@@ -100,6 +100,27 @@ Verification command:
 pnpm --dir web exec vitest run src/lib/product-identity/__tests__/unsupported-code-name-candidate-report-cli.test.ts --pool=forks --maxWorkers=1
 ```
 
+## Follow-up Unsupported-Code Name Candidate Evaluator Verification - 2026-06-20
+
+- The evaluator report turns review-only unsupported/private-code name
+  candidates into explicit guardrail cases.
+- No-code and chain-private-code positives can match only the intended
+  canonical candidate.
+- Near-miss candidates and valid-global-code fallback cases must remain
+  blocked with `0` false positives and `0` wrong-canonical matches.
+- The report keeps runtime matching, fuzzy matching, alias activation, DB
+  writes, arbitrary-receipt support, and live-proof capability flags false.
+- A passing report status may be
+  `blocked_guardrails_ready_runtime_smoke_required`, but no status may be
+  treated as runtime-ready.
+
+Verification command:
+
+```bash
+pnpm --dir web exec vitest run src/lib/product-identity/__tests__/unsupported-code-name-candidate-evaluator-report-cli.test.ts --pool=forks --maxWorkers=1
+pnpm --silent --dir web identity:unsupported-code-name-candidate-evaluator -- --offline-fuzzy-report ../docs/data/offline-fuzzy-imported-catalog-sanitized-header-hints-2026-06-20.json --format=json
+```
+
 ## Follow-up Sanitized OCR Header Verification - 2026-06-20
 
 - OCR parser tests prove supported headers produce fixed sanitized hints and
