@@ -1,23 +1,30 @@
 {
   "artifact": "private_code_proof_store_widening_decision",
   "artifact_version": "1.0",
-  "generated_at": "2026-06-20T15:01:11.000Z",
+  "generated_at": "2026-06-20T16:45:00.000Z",
   "input_refs": {
     "broader_proof_store_policy_ref": "docs/data/broader-proof-store-policy-2026-06-19.md",
-    "private_code_store_context_decision_ref": "docs/data/private-code-store-context-decision-2026-06-20.json",
+    "private_code_chain_only_evaluator_ref": "docs/data/private-code-chain-only-evaluator-sanitized-header-hints-2026-06-20.json",
+    "private_code_store_context_decision_ref": "docs/data/private-code-store-context-decision-sanitized-header-hints-2026-06-20.json",
     "receipt_fixture_manifest_ref": "docs/data/receipt-fixture-sanitized-source-context-manifest-2026-06-20.json",
+    "sanitized_header_source_context_ref": "docs/data/receipt-source-context-overlay-sanitized-header-hints-2026-06-20.json",
     "store_context_prd_ref": ".omx/plans/prd-ocr-store-context-private-code-batch-20260620T124125Z.md",
     "store_context_test_spec_ref": ".omx/plans/test-spec-ocr-store-context-private-code-batch-20260620T124125Z.md"
   },
   "current_evidence": {
-    "chain_contexts": 17,
+    "chain_contexts": 18,
     "contexts_with_store_ref": 0,
     "contexts_matching_selected_store": 0,
     "selected_store_contexts": 0,
     "private_or_non_global_rows": 22,
     "review_only_private_code_rows": 1,
     "evaluator_ready_private_code_rows": 0,
-    "unsupported_chain_receipts": 2,
+    "rows_with_chain_context": 22,
+    "rows_with_store_context": 0,
+    "positive_guardrail_cases": 0,
+    "negative_guardrail_cases": 0,
+    "unsupported_chain_receipts": 1,
+    "sanitized_ocr_header_chain_only_contexts": 10,
     "current_demo_receipt_manifest_retailer": "Hazi Hinam",
     "current_demo_receipt_supported_comparison_chain_context": false
   },
@@ -42,7 +49,7 @@
   },
   "policy_reasons": [
     "Private and non-global receipt codes are chain/store scoped and cannot be interpreted against Shufersal or Rami Levy catalogs without supported chain/store context.",
-    "The current corpus has chain-level context but no locked selected-store context for private/non-global rows.",
+    "The current corpus has chain-level context, including sanitized OCR header chain-only hints, but no locked selected-store context for private/non-global rows.",
     "The current demo receipt fixture is marked as Hazi Hinam in the sanitized manifest, so its private codes are not Shufersal or Rami Levy source codes.",
     "Existing approved broader proof stores remain valid only for exact global-code cheaper evidence with imported official source rows and smoke evidence.",
     "Widening private-code proof scope requires either supported Shufersal/Rami Levy store context or a separate chain onboarding policy."

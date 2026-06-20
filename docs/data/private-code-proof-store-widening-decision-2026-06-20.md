@@ -23,12 +23,15 @@ have one of these:
 
 ## Why
 
-The current store-context decision reports:
+The latest sanitized-header store-context decision reports:
 
-- `17` chain-level contexts;
+- `18` chain-level contexts;
 - `0` contexts with store refs;
 - `0` contexts matching the locked selected proof stores;
+- `10` OCR-header-derived chain-only contexts;
 - `22` private/non-global receipt rows;
+- `22` private/non-global rows with chain context;
+- `0` private/non-global rows with store context;
 - `1` review-only private-code row;
 - `0` evaluator-ready private-code rows.
 
@@ -70,3 +73,14 @@ implementation path is one of:
 
 Until then, local OCR/browser release-gate reruns should not be used to claim
 new private-code coverage.
+
+## Latest Evidence Refresh
+
+This decision now points at the sanitized-header follow-up reports:
+
+- [`private-code-chain-only-evaluator-sanitized-header-hints-2026-06-20.json`](./private-code-chain-only-evaluator-sanitized-header-hints-2026-06-20.json)
+- [`private-code-store-context-decision-sanitized-header-hints-2026-06-20.json`](./private-code-store-context-decision-sanitized-header-hints-2026-06-20.json)
+- [`receipt-source-context-overlay-sanitized-header-hints-2026-06-20.json`](./receipt-source-context-overlay-sanitized-header-hints-2026-06-20.json)
+
+The refresh does not change the decision: chain-only hints improve diagnostics,
+but they do not make private receipt codes safe for runtime matching.
