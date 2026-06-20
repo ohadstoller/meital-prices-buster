@@ -51,6 +51,7 @@
     "backend:mvp-e2e-evidence-packet": "node scripts/backend-readiness/mvp-e2e-evidence-packet-report.mjs",
     "identity:gold-set:coverage-report": "tsx scripts/product-identity/gold-set-coverage-report.ts",
     "identity:offline-alias-candidates": "tsx scripts/product-identity/offline-alias-candidate-report.ts",
+    "identity:offline-fuzzy-catalog-fixture": "node scripts/product-identity/export-offline-fuzzy-catalog-fixture.mjs",
     "identity:offline-fuzzy-imported-catalog": "tsx scripts/product-identity/offline-fuzzy-imported-catalog-report.ts",
     "identity:private-code-runtime-candidates": "tsx scripts/product-identity/private-code-runtime-candidate-coverage-report.ts",
     "identity:full-catalog-runtime-readiness": "tsx scripts/product-identity/full-catalog-runtime-readiness-report.ts",
