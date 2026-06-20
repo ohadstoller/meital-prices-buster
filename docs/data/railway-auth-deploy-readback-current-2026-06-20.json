@@ -1,0 +1,80 @@
+{
+  "artifact": "railway_auth_deploy_readback_current",
+  "artifact_version": "1.0",
+  "generated_at": "2026-06-20T21:50:24.134Z",
+  "status": "authenticated_readback_repaired",
+  "scope": "infra_readback_only",
+  "auth": {
+    "railway_cli_authenticated": true,
+    "user_email": "ohadstoller@gmail.com"
+  },
+  "project": {
+    "id": "428884af-5dee-475e-ad1b-a258aa3add80",
+    "name": "Meital",
+    "workspace": "My Projects"
+  },
+  "environment": {
+    "id": "fafab17d-556b-4e30-9fae-2afccc140c1a",
+    "name": "production"
+  },
+  "web_service": {
+    "service_id": "ba0564ce-d5dd-4055-9fa6-b746003fabe5",
+    "service_name": "web",
+    "deployment_id": "f6f37637-a5a6-4598-9fb2-bc6ee599b8d7",
+    "deployment_status": "SUCCESS",
+    "instance_status": "RUNNING",
+    "repo": "ohadstoller/meital-prices-buster",
+    "branch": "main",
+    "root_directory": "/web",
+    "commit_sha": "84857ff10fede0966ba045930f0e0b20f45dd881",
+    "public_url": "https://web-production-f564a.up.railway.app"
+  },
+  "postgres_service": {
+    "service_id": "dc03b052-9a18-4865-ae96-71a15e528029",
+    "service_name": "Postgres",
+    "deployment_status": "SUCCESS",
+    "instance_status": "RUNNING"
+  },
+  "public_readback": {
+    "api_version_status": "ok",
+    "api_version_commit_sha": "84857ff10fede0966ba045930f0e0b20f45dd881",
+    "api_version_branch": "main",
+    "api_health_status": "ok",
+    "database": {
+      "configured": true,
+      "reachable": true,
+      "schema_ready": true,
+      "required_tables_ready": true,
+      "seed_ready": true,
+      "seed_counts": {
+        "chains": 2,
+        "stores": 4,
+        "canonical_products": 1599,
+        "source_products": 3195,
+        "inactive_product_aliases": 1599,
+        "store_prices": 3216
+      }
+    }
+  },
+  "capability_flags": {
+    "deployedFeatureBranchCommit": false,
+    "mayClaimLatestFeatureBranchLive": false,
+    "mayWriteDb": false,
+    "mayChangeRailwayConfig": false,
+    "mayActivateAliases": false,
+    "mayEnableFuzzyMatching": false,
+    "mayPromoteLiveProof": false
+  },
+  "commands": [
+    "railway login",
+    "railway whoami --json",
+    "railway status --json",
+    "curl -fsS https://web-production-f564a.up.railway.app/api/version",
+    "curl -fsS https://web-production-f564a.up.railway.app/api/health"
+  ],
+  "notes": [
+    "This repairs local Railway CLI OAuth readback after the stale invalid_grant state.",
+    "This is an infra/readback update only and does not deploy the current feature branch.",
+    "The active deployed branch remains main."
+  ]
+}
