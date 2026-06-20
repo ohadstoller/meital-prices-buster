@@ -55,6 +55,7 @@
     "identity:offline-fuzzy-catalog-fixture": "node scripts/product-identity/export-offline-fuzzy-catalog-fixture.mjs",
     "identity:offline-fuzzy-imported-catalog": "tsx scripts/product-identity/offline-fuzzy-imported-catalog-report.ts",
     "identity:receipt-source-context-overlay": "tsx scripts/product-identity/receipt-source-context-overlay-report.ts",
+    "identity:selected-store-receipt-context-collection": "tsx scripts/product-identity/selected-store-receipt-context-collection-report.ts",
     "identity:private-code-runtime-candidates": "tsx scripts/product-identity/private-code-runtime-candidate-coverage-report.ts",
     "identity:private-code-chain-only-evaluator": "tsx scripts/product-identity/private-code-chain-only-evaluator-report.ts",
     "identity:unsupported-code-name-candidates": "tsx scripts/product-identity/unsupported-code-name-candidate-report.ts",

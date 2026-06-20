@@ -163,3 +163,16 @@ Selected-store context outranks evaluator-packet prep for private codes. If an
 upstream private-code candidate looks reviewable but lacks selected-store
 context, the next required input remains selected-store receipt context, not
 alias/evaluator promotion work.
+
+## Follow-up Selected-Store Context Collection - 2026-06-20
+
+The receipt manifest now has a read-only selected-store context collection
+report. Current evidence has `18` manifest entries, `14` supported Shufersal or
+Rami Levy entries, `0` selected-store-ready entries, and `14` supported entries
+missing selected-store context.
+
+The safe unlock remains sanitized receipt source context only: matching
+`external_store_id` plus `store_ref`, or sanitized header text containing a
+selected-store ID or selected-store address phrase. The report does not write
+the manifest, write DB rows, use private receipt codes as product truth,
+activate aliases, enable runtime/fuzzy matching, or promote live proof.

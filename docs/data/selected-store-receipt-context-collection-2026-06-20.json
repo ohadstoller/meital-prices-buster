@@ -1,0 +1,307 @@
+{
+  "artifact": "selected_store_receipt_context_collection_report",
+  "artifact_version": "1.0",
+  "blockers": [
+    "selected_store_receipt_context_collection_is_read_only",
+    "receipt_context_is_not_product_identity_evidence",
+    "db_writes_not_allowed_by_this_report",
+    "manifest_writes_not_allowed_by_this_report",
+    "runtime_matching_not_enabled_by_this_report",
+    "fuzzy_matching_not_enabled_by_this_report",
+    "alias_activation_not_allowed_by_this_report",
+    "live_proof_not_promoted_by_this_report",
+    "supported_chain_entries_require_selected_store_context"
+  ],
+  "capability_flags": {
+    "mayActivateAliases": false,
+    "mayClaimArbitraryHebrewReceiptSupport": false,
+    "mayEnableFuzzyMatching": false,
+    "mayEnableRuntimeCandidateMatching": false,
+    "mayPromoteLiveProof": false,
+    "mayUseAsProductTruth": false,
+    "mayWriteDb": false,
+    "mayWriteManifest": false
+  },
+  "collection_rows": [
+    {
+      "accepted_evidence_inputs": [
+        "external_store_id plus matching store_ref in the sanitized receipt manifest",
+        "sanitized_header_text containing selected_store_id or a selected-store address phrase"
+      ],
+      "chain_key": "shufersal",
+      "current_context_status": "chain_only_missing_selected_store",
+      "entry_ref": "manifest_entry_001",
+      "evidence_role": "receipt_source_context_only_not_product_truth",
+      "retailer": "Shufersal Online",
+      "safe_next_action": "collect_sanitized_selected_store_context",
+      "selected_store_target": {
+        "chain_code": "7290027600007",
+        "chain_key": "shufersal",
+        "external_store_id": "179",
+        "store_ref": "store_shufersal_express_ramat_gan_haraa_152"
+      }
+    },
+    {
+      "accepted_evidence_inputs": [
+        "external_store_id plus matching store_ref in the sanitized receipt manifest",
+        "sanitized_header_text containing selected_store_id or a selected-store address phrase"
+      ],
+      "chain_key": "shufersal",
+      "current_context_status": "chain_only_missing_selected_store",
+      "entry_ref": "manifest_entry_002",
+      "evidence_role": "receipt_source_context_only_not_product_truth",
+      "retailer": "Shufersal Online",
+      "safe_next_action": "collect_sanitized_selected_store_context",
+      "selected_store_target": {
+        "chain_code": "7290027600007",
+        "chain_key": "shufersal",
+        "external_store_id": "179",
+        "store_ref": "store_shufersal_express_ramat_gan_haraa_152"
+      }
+    },
+    {
+      "accepted_evidence_inputs": [
+        "external_store_id plus matching store_ref in the sanitized receipt manifest",
+        "sanitized_header_text containing selected_store_id or a selected-store address phrase"
+      ],
+      "chain_key": "shufersal",
+      "current_context_status": "chain_only_missing_selected_store",
+      "entry_ref": "manifest_entry_003",
+      "evidence_role": "receipt_source_context_only_not_product_truth",
+      "retailer": "Shufersal Online",
+      "safe_next_action": "collect_sanitized_selected_store_context",
+      "selected_store_target": {
+        "chain_code": "7290027600007",
+        "chain_key": "shufersal",
+        "external_store_id": "179",
+        "store_ref": "store_shufersal_express_ramat_gan_haraa_152"
+      }
+    },
+    {
+      "accepted_evidence_inputs": [
+        "external_store_id plus matching store_ref in the sanitized receipt manifest",
+        "sanitized_header_text containing selected_store_id or a selected-store address phrase"
+      ],
+      "chain_key": "shufersal",
+      "current_context_status": "chain_only_missing_selected_store",
+      "entry_ref": "manifest_entry_004",
+      "evidence_role": "receipt_source_context_only_not_product_truth",
+      "retailer": "Shufersal Online",
+      "safe_next_action": "collect_sanitized_selected_store_context",
+      "selected_store_target": {
+        "chain_code": "7290027600007",
+        "chain_key": "shufersal",
+        "external_store_id": "179",
+        "store_ref": "store_shufersal_express_ramat_gan_haraa_152"
+      }
+    },
+    {
+      "accepted_evidence_inputs": [
+        "external_store_id plus matching store_ref in the sanitized receipt manifest",
+        "sanitized_header_text containing selected_store_id or a selected-store address phrase"
+      ],
+      "chain_key": "shufersal",
+      "current_context_status": "chain_only_missing_selected_store",
+      "entry_ref": "manifest_entry_005",
+      "evidence_role": "receipt_source_context_only_not_product_truth",
+      "retailer": "Shufersal Online",
+      "safe_next_action": "collect_sanitized_selected_store_context",
+      "selected_store_target": {
+        "chain_code": "7290027600007",
+        "chain_key": "shufersal",
+        "external_store_id": "179",
+        "store_ref": "store_shufersal_express_ramat_gan_haraa_152"
+      }
+    },
+    {
+      "accepted_evidence_inputs": [
+        "external_store_id plus matching store_ref in the sanitized receipt manifest",
+        "sanitized_header_text containing selected_store_id or a selected-store address phrase"
+      ],
+      "chain_key": "shufersal",
+      "current_context_status": "chain_only_missing_selected_store",
+      "entry_ref": "manifest_entry_006",
+      "evidence_role": "receipt_source_context_only_not_product_truth",
+      "retailer": "Shufersal Online",
+      "safe_next_action": "collect_sanitized_selected_store_context",
+      "selected_store_target": {
+        "chain_code": "7290027600007",
+        "chain_key": "shufersal",
+        "external_store_id": "179",
+        "store_ref": "store_shufersal_express_ramat_gan_haraa_152"
+      }
+    },
+    {
+      "accepted_evidence_inputs": [
+        "external_store_id plus matching store_ref in the sanitized receipt manifest",
+        "sanitized_header_text containing selected_store_id or a selected-store address phrase"
+      ],
+      "chain_key": "rami_levy",
+      "current_context_status": "chain_only_missing_selected_store",
+      "entry_ref": "manifest_entry_009",
+      "evidence_role": "receipt_source_context_only_not_product_truth",
+      "retailer": "Rami Levy",
+      "safe_next_action": "collect_sanitized_selected_store_context",
+      "selected_store_target": {
+        "chain_code": "7290058140886",
+        "chain_key": "rami_levy",
+        "external_store_id": "055",
+        "store_ref": "store_rami_levy_ramat_hahayal_dvora_127"
+      }
+    },
+    {
+      "accepted_evidence_inputs": [
+        "external_store_id plus matching store_ref in the sanitized receipt manifest",
+        "sanitized_header_text containing selected_store_id or a selected-store address phrase"
+      ],
+      "chain_key": "shufersal",
+      "current_context_status": "chain_only_missing_selected_store",
+      "entry_ref": "manifest_entry_010",
+      "evidence_role": "receipt_source_context_only_not_product_truth",
+      "retailer": "Shufersal",
+      "safe_next_action": "collect_sanitized_selected_store_context",
+      "selected_store_target": {
+        "chain_code": "7290027600007",
+        "chain_key": "shufersal",
+        "external_store_id": "179",
+        "store_ref": "store_shufersal_express_ramat_gan_haraa_152"
+      }
+    },
+    {
+      "accepted_evidence_inputs": [
+        "external_store_id plus matching store_ref in the sanitized receipt manifest",
+        "sanitized_header_text containing selected_store_id or a selected-store address phrase"
+      ],
+      "chain_key": "shufersal",
+      "current_context_status": "chain_only_missing_selected_store",
+      "entry_ref": "manifest_entry_011",
+      "evidence_role": "receipt_source_context_only_not_product_truth",
+      "retailer": "Shufersal Online",
+      "safe_next_action": "collect_sanitized_selected_store_context",
+      "selected_store_target": {
+        "chain_code": "7290027600007",
+        "chain_key": "shufersal",
+        "external_store_id": "179",
+        "store_ref": "store_shufersal_express_ramat_gan_haraa_152"
+      }
+    },
+    {
+      "accepted_evidence_inputs": [
+        "external_store_id plus matching store_ref in the sanitized receipt manifest",
+        "sanitized_header_text containing selected_store_id or a selected-store address phrase"
+      ],
+      "chain_key": "shufersal",
+      "current_context_status": "chain_only_missing_selected_store",
+      "entry_ref": "manifest_entry_012",
+      "evidence_role": "receipt_source_context_only_not_product_truth",
+      "retailer": "Shufersal Online",
+      "safe_next_action": "collect_sanitized_selected_store_context",
+      "selected_store_target": {
+        "chain_code": "7290027600007",
+        "chain_key": "shufersal",
+        "external_store_id": "179",
+        "store_ref": "store_shufersal_express_ramat_gan_haraa_152"
+      }
+    },
+    {
+      "accepted_evidence_inputs": [
+        "external_store_id plus matching store_ref in the sanitized receipt manifest",
+        "sanitized_header_text containing selected_store_id or a selected-store address phrase"
+      ],
+      "chain_key": "shufersal",
+      "current_context_status": "chain_only_missing_selected_store",
+      "entry_ref": "manifest_entry_013",
+      "evidence_role": "receipt_source_context_only_not_product_truth",
+      "retailer": "Shufersal Online",
+      "safe_next_action": "collect_sanitized_selected_store_context",
+      "selected_store_target": {
+        "chain_code": "7290027600007",
+        "chain_key": "shufersal",
+        "external_store_id": "179",
+        "store_ref": "store_shufersal_express_ramat_gan_haraa_152"
+      }
+    },
+    {
+      "accepted_evidence_inputs": [
+        "external_store_id plus matching store_ref in the sanitized receipt manifest",
+        "sanitized_header_text containing selected_store_id or a selected-store address phrase"
+      ],
+      "chain_key": "shufersal",
+      "current_context_status": "chain_only_missing_selected_store",
+      "entry_ref": "manifest_entry_016",
+      "evidence_role": "receipt_source_context_only_not_product_truth",
+      "retailer": "Shufersal Online",
+      "safe_next_action": "collect_sanitized_selected_store_context",
+      "selected_store_target": {
+        "chain_code": "7290027600007",
+        "chain_key": "shufersal",
+        "external_store_id": "179",
+        "store_ref": "store_shufersal_express_ramat_gan_haraa_152"
+      }
+    },
+    {
+      "accepted_evidence_inputs": [
+        "external_store_id plus matching store_ref in the sanitized receipt manifest",
+        "sanitized_header_text containing selected_store_id or a selected-store address phrase"
+      ],
+      "chain_key": "shufersal",
+      "current_context_status": "chain_only_missing_selected_store",
+      "entry_ref": "manifest_entry_017",
+      "evidence_role": "receipt_source_context_only_not_product_truth",
+      "retailer": "Shufersal Online",
+      "safe_next_action": "collect_sanitized_selected_store_context",
+      "selected_store_target": {
+        "chain_code": "7290027600007",
+        "chain_key": "shufersal",
+        "external_store_id": "179",
+        "store_ref": "store_shufersal_express_ramat_gan_haraa_152"
+      }
+    },
+    {
+      "accepted_evidence_inputs": [
+        "external_store_id plus matching store_ref in the sanitized receipt manifest",
+        "sanitized_header_text containing selected_store_id or a selected-store address phrase"
+      ],
+      "chain_key": "shufersal",
+      "current_context_status": "chain_only_missing_selected_store",
+      "entry_ref": "manifest_entry_018",
+      "evidence_role": "receipt_source_context_only_not_product_truth",
+      "retailer": "Shufersal Online",
+      "safe_next_action": "collect_sanitized_selected_store_context",
+      "selected_store_target": {
+        "chain_code": "7290027600007",
+        "chain_key": "shufersal",
+        "external_store_id": "179",
+        "store_ref": "store_shufersal_express_ramat_gan_haraa_152"
+      }
+    }
+  ],
+  "counts": {
+    "entries_total": 18,
+    "invalid_or_non_selected_store_context_entries": 0,
+    "selected_store_context_ready_entries": 0,
+    "supported_chain_entries": 14,
+    "supported_chain_entries_missing_selected_store_context": 14,
+    "unsupported_chain_entries": 4
+  },
+  "generated_at": "2026-06-20T20:47:08.558Z",
+  "input_refs": {
+    "source_manifest_ref": "receipts/receipt-online-grocery-20260614-sources.json"
+  },
+  "ready_rows": [],
+  "selected_proof_stores": [
+    {
+      "chain_code": "7290027600007",
+      "chain_key": "shufersal",
+      "external_store_id": "179",
+      "store_ref": "store_shufersal_express_ramat_gan_haraa_152"
+    },
+    {
+      "chain_code": "7290058140886",
+      "chain_key": "rami_levy",
+      "external_store_id": "055",
+      "store_ref": "store_rami_levy_ramat_hahayal_dvora_127"
+    }
+  ],
+  "status": "blocked_selected_store_context_missing"
+}

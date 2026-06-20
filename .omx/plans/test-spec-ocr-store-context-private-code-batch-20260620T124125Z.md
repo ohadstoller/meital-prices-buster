@@ -181,3 +181,22 @@ Verification command:
 pnpm --dir web exec vitest run src/lib/product-identity/__tests__/private-code-runtime-candidate-coverage-report-cli.test.ts --pool=forks --maxWorkers=1
 jq empty docs/data/private-code-next-required-data-2026-06-20.json
 ```
+
+## Follow-up Selected-Store Context Collection Verification - 2026-06-20
+
+- The collection report reads only the sanitized receipt source manifest.
+- It emits stable `manifest_entry_NNN` refs rather than image filenames,
+  source URLs, or raw header text.
+- It recognizes selected-store readiness only from accepted sanitized manifest
+  store fields or sanitized header text.
+- Invalid/non-selected store fields stay blocked.
+- Capability flags keep manifest writes, DB writes, alias activation, runtime
+  matching, fuzzy matching, product-truth use, broad OCR support, and live
+  proof false.
+
+Verification command:
+
+```bash
+pnpm --dir web exec vitest run src/lib/product-identity/__tests__/selected-store-receipt-context-collection-report-cli.test.ts --pool=forks --maxWorkers=1
+jq empty docs/data/selected-store-receipt-context-collection-2026-06-20.json
+```
