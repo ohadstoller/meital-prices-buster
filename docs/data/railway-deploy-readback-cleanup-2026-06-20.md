@@ -22,10 +22,14 @@
   - `https://web-production-f564a.up.railway.app/api/health` returned `status=ok`, DB reachable/schema ready/seed ready, with `chains=2`, `stores=4`, `canonicalProducts=1599`, `sourceProducts=3195`, `inactiveProductAliases=1599`, `storePrices=3216`.
 - Pre-deploy public version endpoint check:
   - `https://web-production-f564a.up.railway.app/api/version` returned `404` before this endpoint was pushed.
+- Post-push public version endpoint check:
+  - After pushing commit `48b2c0a` to `main`, `https://web-production-f564a.up.railway.app/api/version` still returned `404` across 5 public polls.
+  - Public `/api/health` still returned `status=ok` with DB reachable/schema ready/seed ready.
 - Local verification:
   - `pnpm --dir web exec vitest run src/app/api/version/__tests__/route.test.ts --pool=forks --maxWorkers=1`
   - `pnpm --dir web exec tsc --noEmit --pretty false`
+  - `pnpm --dir web lint`
 
 ## Status
 
-Authenticated Railway CLI/API readback remains blocked. Public deploy readback will be stronger after the pushed app serves `/api/version`; until then, public `/api/health` proves liveness/DB reachability but not exact deployed commit SHA.
+Authenticated Railway CLI/API readback remains blocked. The pushed `/api/version` route has not appeared on the public service yet, so public `/api/health` still proves liveness/DB reachability but not exact deployed commit SHA.
