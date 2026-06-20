@@ -70,4 +70,25 @@ describe("SummaryCard", () => {
       screen.getByText("3 שורות שלא נמצאה להן ראיה זולה בטוחה לא נכנסו לחישוב.")
     ).toBeInTheDocument();
   });
+
+  it("renders a zero-cheaper-evidence state without savings claims", () => {
+    render(
+      <SummaryCard
+        paidTotal={0}
+        fairTotal={0}
+        frayerTax={0}
+        frayerTaxPct={0}
+        itemCount={0}
+        receiptLineCount={2}
+        unmatchedCount={2}
+        outlierCount={0}
+      />
+    );
+
+    expect(screen.getByText("סיכום הקבלה · אין ראיה זולה בטוחה")).toBeInTheDocument();
+    expect(screen.getByText("לא מצאתי חיסכון בטוח")).toBeInTheDocument();
+    expect(screen.getByText("2 שורות נקראו, אבל אף שורה לא הוכיחה מחיר זול יותר.")).toBeInTheDocument();
+    expect(screen.queryByText("מצאתי חיסכון")).not.toBeInTheDocument();
+    expect(screen.queryByText("מחיר זול שמצאתי")).not.toBeInTheDocument();
+  });
 });

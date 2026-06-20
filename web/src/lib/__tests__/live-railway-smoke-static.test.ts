@@ -1,6 +1,7 @@
 import { execFile } from "node:child_process";
 import { createServer, type IncomingMessage, type ServerResponse } from "node:http";
 import path from "node:path";
+import { pathToFileURL } from "node:url";
 import { promisify } from "node:util";
 import { afterEach, describe, expect, it } from "vitest";
 
@@ -16,6 +17,27 @@ afterEach(async () => {
 });
 
 describe("live Railway smoke harness", () => {
+  it("gates the zero-product browser path behind explicit zero-cheaper expectations", async () => {
+    const liveSmoke = await importLiveSmokeModule();
+
+    expect(liveSmoke.allowsZeroCheaperBrowserPath({
+      expectFilteredOnly: false,
+      products: null,
+    })).toBe(false);
+    expect(liveSmoke.allowsZeroCheaperBrowserPath({
+      expectFilteredOnly: false,
+      products: 3,
+    })).toBe(false);
+    expect(liveSmoke.allowsZeroCheaperBrowserPath({
+      expectFilteredOnly: true,
+      products: null,
+    })).toBe(true);
+    expect(liveSmoke.allowsZeroCheaperBrowserPath({
+      expectFilteredOnly: false,
+      products: 0,
+    })).toBe(true);
+  });
+
   it("includes /api/version readback in the JSON artifact", async () => {
     const api = await startFakeApi();
 
@@ -120,6 +142,7 @@ describe("live Railway smoke harness", () => {
         "--receipt",
         path.join(repoRoot, "receipts/receipt-online-grocery-20260614-03-shufersal-85900812314-page1-redacted.jpg"),
         "--expect-ocr",
+        "--expect-filtered-only",
         "--expect-products",
         "0",
         "--expect-unmatched",
@@ -146,7 +169,39 @@ describe("live Railway smoke harness", () => {
       },
     });
   });
+
+  it("rejects filtered-only smokes if the API returns customer-facing products", async () => {
+    const api = await startFakeApi();
+
+    await expect(
+      execFileAsync(
+        "node",
+        [
+          scriptPath,
+          "--base-url",
+          api.baseUrl,
+          "--expect-filtered-only",
+        ],
+        {
+          cwd: repoRoot,
+          encoding: "utf8",
+          timeout: 10_000,
+        },
+      ),
+    ).rejects.toThrow(/Filtered-only smoke expected 0 matched products/u);
+  });
 });
+
+interface LiveSmokeModule {
+  allowsZeroCheaperBrowserPath(expectedCounts: {
+    expectFilteredOnly?: boolean;
+    products?: number | null;
+  }): boolean;
+}
+
+async function importLiveSmokeModule(): Promise<LiveSmokeModule> {
+  return import(pathToFileURL(scriptPath).href) as Promise<LiveSmokeModule>;
+}
 
 interface FakeApiOptions {
   scanResponse?: Record<string, unknown>;

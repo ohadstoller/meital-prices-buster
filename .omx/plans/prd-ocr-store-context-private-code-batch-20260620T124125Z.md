@@ -129,6 +129,13 @@ proves the Persil candidate can be recognized and still withheld as
 smoke does not write DB rows, activate aliases, make runtime candidates
 default-on, prove a browser zero-cheaper UI, or promote Railway/live proof.
 
+The follow-up browser smoke in
+`docs/data/local-browser-filtered-only-unsupported-code-name-smoke-2026-06-20.json`
+now proves the local upload UI can stop safely at `/chat` with a zero-cheaper
+state for the same fixture. It still does not promote runtime candidates to
+default-on behavior, activate aliases, enable broad fuzzy matching, or claim
+Railway/live proof.
+
 ## Follow-up Sanitized OCR Header Hints - 2026-06-20
 
 The API/corpus path now emits only fixed sanitized OCR header hints for

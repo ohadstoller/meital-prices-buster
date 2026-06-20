@@ -2,6 +2,7 @@
 
 import { readFile } from "node:fs/promises";
 import path from "node:path";
+import { pathToFileURL } from "node:url";
 
 const DEFAULT_BASE_URL = "https://web-production-f564a.up.railway.app";
 const PNG_SIGNATURE = [137, 80, 78, 71, 13, 10, 26, 10];
@@ -65,6 +66,16 @@ async function main() {
   const scanUnmatchedCount = Array.isArray(scan.body.unmatchedProducts)
     ? scan.body.unmatchedProducts.length
     : 0;
+  if (options.expectFilteredOnly) {
+    assert(
+      scanProductCount === 0,
+      `Filtered-only smoke expected 0 matched products, got ${scanProductCount}.`,
+    );
+    assert(
+      scanUnmatchedCount > 0,
+      "Filtered-only smoke must produce at least one unmatched or filtered row.",
+    );
+  }
   if (options.expectProducts !== null) {
     assert(
       scanProductCount === options.expectProducts,
@@ -107,6 +118,7 @@ async function main() {
 
   const browser = options.browser
     ? await runBrowserSmoke(baseUrl, options.receiptPath, {
+        expectFilteredOnly: options.expectFilteredOnly,
         products: options.expectProducts,
         unmatched: options.expectUnmatched,
       })
@@ -157,6 +169,7 @@ function parseArgs(args) {
     receiptPath: null,
     expectOcr: false,
     expectLivePriceComparison: false,
+    expectFilteredOnly: false,
     expectProducts: null,
     expectUnmatched: null,
     expectUnmatchedReasonCounts: new Map(),
@@ -177,6 +190,8 @@ function parseArgs(args) {
       options.expectOcr = true;
     } else if (arg === "--expect-live-price-comparison") {
       options.expectLivePriceComparison = true;
+    } else if (arg === "--expect-filtered-only") {
+      options.expectFilteredOnly = true;
     } else if (arg === "--expect-products") {
       options.expectProducts = requireNonNegativeInteger(args, index, arg);
       index += 1;
@@ -232,7 +247,7 @@ function parseReasonCount(value, flag) {
 }
 
 function printHelp() {
-  console.log(`Usage: pnpm smoke:live [--base-url URL] [--receipt PATH] [--expect-ocr] [--expect-live-price-comparison] [--expect-products N] [--expect-unmatched N] [--expect-unmatched-reason REASON=COUNT] [--browser]
+  console.log(`Usage: pnpm smoke:live [--base-url URL] [--receipt PATH] [--expect-ocr] [--expect-live-price-comparison] [--expect-filtered-only] [--expect-products N] [--expect-unmatched N] [--expect-unmatched-reason REASON=COUNT] [--browser]
 
 Runs a live Railway smoke:
   GET /api/health
@@ -245,10 +260,13 @@ By default the smoke uses the manual seed-demo scan path. Pass --receipt with
 --expect-ocr to verify the guarded Google Vision test-only image path. Pass
 --expect-live-price-comparison to require the exact-source first live subset
 price-comparison flag. Pass --expect-products/--expect-unmatched to pin
-controlled proof counts. Pass --expect-unmatched-reason to pin filtered-row
-reason counts for API-level proof smokes. Pass --browser to launch a headless
-browser. With --receipt, the browser smoke uploads the receipt through the
-deployed UI and verifies upload -> chat -> reveal -> share.`);
+controlled proof counts. Pass --expect-filtered-only when the expected result
+is zero customer-facing cheaper products and at least one filtered/unmatched
+row. Pass --expect-unmatched-reason to pin filtered-row reason counts for
+API-level proof smokes. Pass --browser to launch a headless browser. With
+--receipt, the browser smoke uploads the receipt through the deployed UI and
+verifies upload -> chat -> reveal -> share, except explicit zero-cheaper
+filtered-only smokes, which stop safely at /chat.`);
 }
 
 function countUnmatchedReasons(unmatchedProducts) {
@@ -386,13 +404,54 @@ async function runBrowserUploadFlow(page, homeStatus, receiptPath, expectedCount
       `Browser expected ${expectedCounts.unmatched} unmatched rows, got ${unmatchedCount}.`,
     );
   }
-  assert(matchedCount > 0, "Browser upload flow must produce at least one matched product.");
   assert(receiptLineCount >= matchedCount, "Browser upload flow must report coherent row counts.");
 
   await page.waitForURL(/\/chat$/u, {
     timeout: 60_000,
     waitUntil: "domcontentloaded",
   });
+  if (matchedCount === 0) {
+    assert(
+      allowsZeroCheaperBrowserPath(expectedCounts),
+      "Browser upload flow produced zero matched products without an explicit zero-cheaper expectation. Pass --expect-filtered-only or --expect-products 0.",
+    );
+    await page.getByText(/לא מצאתי ראיה בטוחה למחיר זול יותר/u).waitFor({
+      state: "visible",
+      timeout: 45_000,
+    });
+    await page.getByText(/לא מצאתי חיסכון בטוח/u).waitFor({
+      state: "visible",
+      timeout: 45_000,
+    });
+    if (unmatchedCount > 0) {
+      await page.getByText(new RegExp(`${unmatchedCount} שורות נקראו`, "u")).waitFor({
+        state: "visible",
+        timeout: 45_000,
+      });
+    }
+    await page.getByRole("button", { name: "לסיכום" }).waitFor({
+      state: "visible",
+      timeout: 45_000,
+    });
+    const revealButtonVisible = await page
+      .getByRole("button", { name: "ספרי לי עוד" })
+      .isVisible()
+      .catch(() => false);
+    assert(
+      !revealButtonVisible,
+      "Zero-cheaper browser smoke must not expose the matched-product reveal CTA.",
+    );
+    return {
+      mode: "receipt_upload_filtered_only_zero_cheaper",
+      homeStatus,
+      uploadEntryVisible: true,
+      scanStatus: scanResponse.status(),
+      products: matchedCount,
+      unmatched: unmatchedCount,
+      finalPath: new URL(page.url()).pathname,
+    };
+  }
+
   await page.getByText(/אני מציגה רק שורות שבהן מצאתי ראיה בטוחה למחיר זול יותר/u).waitFor({
     state: "visible",
     timeout: 45_000,
@@ -443,6 +502,10 @@ async function runBrowserUploadFlow(page, homeStatus, receiptPath, expectedCount
     unmatched: unmatchedCount,
     finalPath: new URL(page.url()).pathname,
   };
+}
+
+export function allowsZeroCheaperBrowserPath(expectedCounts) {
+  return expectedCounts?.expectFilteredOnly === true || expectedCounts?.products === 0;
 }
 
 function getReceiptUploadLink(page) {
@@ -564,7 +627,9 @@ function assert(condition, message) {
   }
 }
 
-main().catch((error) => {
-  console.error(error instanceof Error ? error.message : String(error));
-  process.exit(1);
-});
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  main().catch((error) => {
+    console.error(error instanceof Error ? error.message : String(error));
+    process.exit(1);
+  });
+}

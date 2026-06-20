@@ -112,6 +112,7 @@ describe("local E2E OCR/browser smoke wrapper", () => {
         "receipt-online-grocery-20260614-03-shufersal-85900812314-page1-redacted.jpg",
       ),
       "--expect-ocr",
+      "--expect-filtered-only",
       "--expect-products",
       "0",
       "--expect-unmatched",
@@ -120,6 +121,38 @@ describe("local E2E OCR/browser smoke wrapper", () => {
       "matched_runtime_candidate_not_cheaper=1",
     ]);
     expect(report.smoke_command).not.toContain("--expect-live-price-comparison");
+    expect(report.smoke_command).toContain("--expect-filtered-only");
     expect(report.smoke_command).not.toContain("--browser");
+  });
+
+  it("can opt filtered-only smokes into the browser zero-cheaper UI proof", () => {
+    const output = execFileSync(
+      process.execPath,
+      [
+        SCRIPT_PATH,
+        "--print-command",
+        "--port",
+        "4013",
+        "--receipt",
+        "receipts/receipt-online-grocery-20260614-03-shufersal-85900812314-page1-redacted.jpg",
+        "--expect-products",
+        "0",
+        "--expect-unmatched",
+        "2",
+        "--expect-unmatched-reason",
+        "matched_runtime_candidate_not_cheaper=1",
+        "--expect-filtered-only",
+        "--browser",
+      ],
+      {
+        cwd: REPO_ROOT,
+        encoding: "utf8",
+      },
+    );
+    const report = JSON.parse(output);
+
+    expect(report.smoke_command).not.toContain("--expect-live-price-comparison");
+    expect(report.smoke_command).toContain("--expect-filtered-only");
+    expect(report.smoke_command).toContain("--browser");
   });
 });

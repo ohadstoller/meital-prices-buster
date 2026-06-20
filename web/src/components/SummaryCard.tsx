@@ -36,6 +36,34 @@ export function SummaryCard({
   const inferredUnmatchedCount = Math.max((receiptLineCount ?? itemCount) - itemCount, 0);
   const displayedUnmatchedCount = Math.max(unmatchedCount, inferredUnmatchedCount);
   const hasUnmatchedRows = displayedUnmatchedCount > 0;
+  const hasCheaperEvidence = itemCount > 0 && frayerTax > 0;
+
+  if (!hasCheaperEvidence) {
+    return (
+      <EvidenceBubble className="mt-0.5 px-4 py-3.5">
+        <Kicker className="mb-2">סיכום הקבלה · אין ראיה זולה בטוחה</Kicker>
+
+        <div
+          className="mt-3 flex items-baseline justify-between pt-2.5"
+          style={{ borderTop: "1.5px solid var(--color-ink)" }}
+        >
+          <span className="font-display text-[13px] font-bold text-ink">
+            לא מצאתי חיסכון בטוח
+          </span>
+          <MustardHighlight>
+            <Display size={28}>₪0.00</Display>
+          </MustardHighlight>
+        </div>
+
+        <p className="mt-2 text-[11px] font-medium leading-relaxed text-ink-70">
+          {displayedUnmatchedCount} שורות נקראו, אבל אף שורה לא הוכיחה מחיר זול יותר.
+        </p>
+        <p className="mt-1 text-[11px] font-medium leading-relaxed text-ink-70">
+          כשאין ראיה בטוחה, אני לא מציגה חיסכון.
+        </p>
+      </EvidenceBubble>
+    );
+  }
 
   return (
     <EvidenceBubble className="mt-0.5 px-4 py-3.5">

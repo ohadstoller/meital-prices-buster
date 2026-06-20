@@ -42,8 +42,10 @@ export default function ChatPage() {
 
   const introItems = useMemo<SequenceItem[]>(() => {
     if (!session.sessionId) return [];
-    const intro =
-      "טוב, עברתי על הקבלה שהעלאת. אני מציגה רק שורות שבהן מצאתי ראיה בטוחה למחיר זול יותר.";
+    const hasCheaperEvidence = session.products.length > 0;
+    const intro = hasCheaperEvidence
+      ? "טוב, עברתי על הקבלה שהעלאת. אני מציגה רק שורות שבהן מצאתי ראיה בטוחה למחיר זול יותר."
+      : "טוב, עברתי על הקבלה שהעלאת. לא מצאתי ראיה בטוחה למחיר זול יותר, אז אני לא מציגה חיסכון.";
     return [
       {
         key: "intro-message",
@@ -71,11 +73,53 @@ export default function ChatPage() {
         ),
       },
     ];
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [session.sessionId]);
+  }, [
+    session.fairTotal,
+    session.frayerTax,
+    session.frayerTaxPct,
+    session.itemCount,
+    session.outlierCount,
+    session.paidTotal,
+    session.products.length,
+    session.receiptLineCount,
+    session.sessionId,
+    session.unmatchedCount,
+  ]);
 
   const summaryItems = useMemo<SequenceItem[]>(() => {
     if (phase !== "summary" || !session.sessionId) return [];
+    const hasCheaperEvidence = session.products.length > 0;
+    if (!hasCheaperEvidence) {
+      const done = "סיימתי לעבור על הקבלה.";
+      const noSavings = "לא מצאתי ראיה בטוחה למחיר זול יותר.";
+      const safety = "אני מעדיפה לפספס חיסכון מאשר להציג השוואה לא בטוחה.";
+      const share = "אפשר לשתף את הבדיקה או לבדוק קבלה אחרת.";
+      return [
+        {
+          key: "summary-zero-done",
+          typingMs: typingFor(done),
+          node: <MessageRow animate={false}>{done}</MessageRow>,
+        },
+        {
+          key: "summary-zero-no-savings",
+          typingMs: typingFor(noSavings),
+          holdMs: 700,
+          node: <MessageRow animate={false}>{noSavings}</MessageRow>,
+        },
+        {
+          key: "summary-zero-safety",
+          typingMs: typingFor(safety),
+          holdMs: 700,
+          node: <MessageRow animate={false}>{safety}</MessageRow>,
+        },
+        {
+          key: "summary-zero-share",
+          typingMs: typingFor(share),
+          node: <MessageRow animate={false}>{share}</MessageRow>,
+        },
+      ];
+    }
+
     const done = "סיימתי לעבור על הכל.";
     const sit = "כדאי לשבת רגע.";
     const tail = "זה חופשה ביוון. או ביטוח רכב. או חודשיים של ארנונה 😮‍💨";
@@ -119,8 +163,14 @@ export default function ChatPage() {
         node: <MessageRow animate={false}>{share}</MessageRow>,
       },
     ];
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [phase, session.sessionId]);
+  }, [
+    phase,
+    session.annualProjection,
+    session.frayerTax,
+    session.products.length,
+    session.sessionId,
+    session.topOutliers,
+  ]);
 
   if (!session.sessionId) return null;
 
@@ -165,6 +215,7 @@ export default function ChatPage() {
 
   const remaining =
     session.products.length - session.revealedProducts.length;
+  const hasCheaperEvidence = session.products.length > 0;
 
   return (
     <div className="flex min-h-0 flex-1 flex-col overflow-hidden bg-cream">
@@ -210,8 +261,8 @@ export default function ChatPage() {
 
       {phase === "intro" && (
         <ChatInputBar
-          ctaText="ספרי לי עוד"
-          onCta={fetchNextPage}
+          ctaText={hasCheaperEvidence ? "ספרי לי עוד" : "לסיכום"}
+          onCta={hasCheaperEvidence ? fetchNextPage : () => setPhase("summary")}
           disabled={pending || sequenceBusy}
         />
       )}

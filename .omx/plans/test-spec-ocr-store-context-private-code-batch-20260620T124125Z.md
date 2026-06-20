@@ -134,12 +134,15 @@ pnpm --silent --dir web identity:unsupported-code-name-candidate-evaluator -- --
 - The smoke remains API-level evidence only; it must not be treated as alias
   activation, DB truth, broad fuzzy matching, arbitrary-receipt support, or
   Railway/live proof.
+- A follow-up browser proof may pass only if the UI stops in a zero-cheaper
+  `/chat` state and does not reveal product cards for filtered-only evidence.
 
 Verification command:
 
 ```bash
 pnpm --dir web exec vitest run src/lib/__tests__/local-e2e-ocr-browser-smoke-static.test.ts src/lib/__tests__/live-railway-smoke-static.test.ts --pool=forks --maxWorkers=1
 pnpm --dir web smoke:local:e2e -- --port 3015 --receipt /Users/ohadstoller/Development/meital-prices-buster/receipts/receipt-online-grocery-20260614-03-shufersal-85900812314-page1-redacted.jpg --expect-filtered-only --expect-products 0 --expect-unmatched 2 --expect-unmatched-reason matched_runtime_candidate_not_cheaper=1 --expect-unmatched-reason missing_code=1
+node web/scripts/smoke/local-e2e-ocr-browser-smoke.mjs --port 3016 --receipt /Users/ohadstoller/Development/meital-prices-buster/receipts/receipt-online-grocery-20260614-03-shufersal-85900812314-page1-redacted.jpg --expect-filtered-only --expect-products 0 --expect-unmatched 2 --expect-unmatched-reason matched_runtime_candidate_not_cheaper=1 --expect-unmatched-reason missing_code=1 --browser
 ```
 
 ## Follow-up Sanitized OCR Header Verification - 2026-06-20

@@ -86,6 +86,7 @@ function parseArgs(args) {
     expectProducts: null,
     expectUnmatched: null,
     expectUnmatchedReasonCounts: [],
+    forceBrowser: false,
     port: DEFAULT_PORT,
     printCommand: false,
     receiptPath: DEFAULT_RECEIPT_PATH,
@@ -122,6 +123,11 @@ function parseArgs(args) {
     if (arg === "--expect-unmatched-reason") {
       options.expectUnmatchedReasonCounts.push(requireReasonCount(requireValue(args, index, arg), arg));
       index += 1;
+      continue;
+    }
+
+    if (arg === "--browser") {
+      options.forceBrowser = true;
       continue;
     }
 
@@ -182,6 +188,8 @@ function buildCommandReport({ baseUrl, env, options }) {
   ];
   if (!options.expectFilteredOnly) {
     smokeCommand.push("--expect-live-price-comparison");
+  } else {
+    smokeCommand.push("--expect-filtered-only");
   }
   if (options.expectProducts !== null) {
     smokeCommand.push("--expect-products", String(options.expectProducts));
@@ -192,7 +200,7 @@ function buildCommandReport({ baseUrl, env, options }) {
   for (const reasonCount of options.expectUnmatchedReasonCounts) {
     smokeCommand.push("--expect-unmatched-reason", reasonCount);
   }
-  if (!options.expectFilteredOnly) {
+  if (!options.expectFilteredOnly || options.forceBrowser) {
     smokeCommand.push("--browser");
   }
 
@@ -343,7 +351,7 @@ function printJson(value) {
 
 function printHelp() {
   process.stdout.write(
-    `Usage: pnpm smoke:local:e2e [--receipt PATH] [--port PORT] [--database-url URL] [--print-command] [--use-existing-server] [--expect-products N] [--expect-unmatched N] [--expect-unmatched-reason REASON=COUNT] [--expect-filtered-only]\n`,
+    `Usage: pnpm smoke:local:e2e [--receipt PATH] [--port PORT] [--database-url URL] [--print-command] [--use-existing-server] [--expect-products N] [--expect-unmatched N] [--expect-unmatched-reason REASON=COUNT] [--expect-filtered-only] [--browser]\n`,
   );
 }
 
