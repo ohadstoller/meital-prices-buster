@@ -49,6 +49,7 @@ export type OfflineMatchBlockerKey =
   | "not_auto_accept_allowed"
   | "alias_activation_not_allowed"
   | "gold_set_promotion_not_allowed"
+  | "private_code_chain_only_review_only"
   | "missing_quantity_evidence"
   | "missing_brand_evidence"
   | "missing_category_evidence";
@@ -249,7 +250,7 @@ export function scoreOfflineProductCandidatePair(
       softBlockers,
     ),
   );
-  components.push(scoreBarcodeSupport(left, right, hardGates));
+  components.push(scoreBarcodeSupport(left, right, hardGates, softBlockers));
   components.push(
     scoreCategoryAgreement(left.category, right.category, hardGates, softBlockers),
   );
@@ -593,6 +594,7 @@ function scoreBarcodeSupport(
   left: NormalizedEntity,
   right: NormalizedEntity,
   hardGates: OfflineMatchHardGate[],
+  softBlockers: OfflineMatchBlockerKey[],
 ): OfflineMatchComponentScore {
   if (
     left.code.reason === "invalid_ean13_checksum" ||
@@ -633,15 +635,6 @@ function scoreBarcodeSupport(
       ]);
     }
 
-    if (!privateContext.storeMatches) {
-      hardGates.push(hardGate("private_code_without_store_context", [
-        "chain-private source code lacks matching store context",
-      ]));
-      return component("barcode_support", 0, [
-        "private source code without matching store context",
-      ]);
-    }
-
     if (
       isChainPrivate(left.code) &&
       isChainPrivate(right.code) &&
@@ -654,6 +647,13 @@ function scoreBarcodeSupport(
       ]));
       return component("barcode_support", 0, [
         "chain-private source code conflict",
+      ]);
+    }
+
+    if (!privateContext.storeMatches) {
+      softBlockers.push("private_code_chain_only_review_only");
+      return component("barcode_support", 0, [
+        "private source code has matching chain context but no store context",
       ]);
     }
   }

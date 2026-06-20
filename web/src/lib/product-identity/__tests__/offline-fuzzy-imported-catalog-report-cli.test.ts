@@ -454,9 +454,15 @@ describe(
       const report = JSON.parse(result.stdout);
 
       expect(result.status).toBe(0);
-      expect(report.row_candidates[0].top_candidates[0].hard_gates).toContain(
-        "private_code_without_store_context",
+      expect(report.row_candidates[0].top_candidates[0]).toMatchObject({
+        score_band: "review_candidate",
+        may_match_runtime: false,
+        may_enable_fuzzy_matching: false,
+      });
+      expect(report.row_candidates[0].top_candidates[0].blockers).toContain(
+        "private_code_chain_only_review_only",
       );
+      expect(report.row_candidates[0].top_candidates[0].hard_gates).toEqual([]);
       expect(report.row_candidates[0].top_candidates[0].hard_gates).not.toContain(
         "private_code_without_chain_context",
       );

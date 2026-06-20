@@ -365,14 +365,37 @@ describe("scoreOfflineProductCandidatePair", () => {
     expect(result.scoreBand).toBe("blocked");
   });
 
-  it("blocks chain-private codes with chain-only context until store context matches", () => {
+  it("keeps chain-private codes with chain-only context as review-only name evidence", () => {
     const result = score({
-      left: source({ sourceItemCode: "12345", chainKey: "shufersal", storeRef: null }),
-      right: canonical({ chainKey: "shufersal", storeRef: "s-1" }),
+      left: source({
+        displayName: "גל כביסה פרסיל 2.5 ליטר",
+        sourceItemCode: "12345",
+        chainKey: "shufersal",
+        storeRef: null,
+        brand: "פרסיל",
+        manufacturerName: "פרסיל",
+        category: "cleaning",
+        quantityValue: 2.5,
+        quantityUnit: "ליטר",
+      }),
+      right: canonical({
+        displayName: "גל כביסה פרסיל 2.5 ליטר",
+        chainKey: "shufersal",
+        storeRef: "s-1",
+        brand: "פרסיל",
+        manufacturerName: "פרסיל",
+        category: "cleaning",
+        quantityValue: 2.5,
+        quantityUnit: "ליטר",
+      }),
     });
 
-    expect(gateKeys(result)).toContain("private_code_without_store_context");
-    expect(result.scoreBand).toBe("blocked");
+    expect(gateKeys(result)).toEqual([]);
+    expect(result.blockers).toContain("private_code_chain_only_review_only");
+    expect(componentScore(result, "barcode_support")).toBe(0);
+    expect(result.scoreBand).toBe("review_candidate");
+    expect(result.mayAutoAccept).toBe(false);
+    expect(result.mayMatchRuntime).toBe(false);
   });
 
   it("allows chain-private code context only as non-global scoring evidence", () => {
@@ -455,6 +478,25 @@ describe("scoreOfflineProductCandidatePair", () => {
         sourceItemCode: "12345",
         chainKey: "shufersal",
         storeRef: "s-1",
+      }),
+      right: source({
+        sourceItemCode: "67890",
+        chainKey: "shufersal",
+        storeRef: "s-1",
+      }),
+    });
+
+    expect(gateKeys(result)).toContain("private_code_conflict");
+    expect(result.scoreBand).toBe("blocked");
+  });
+
+  it("blocks different chain-private codes even when only chain context matches", () => {
+    const result = score({
+      pairKind: "source_to_source",
+      left: source({
+        sourceItemCode: "12345",
+        chainKey: "shufersal",
+        storeRef: null,
       }),
       right: source({
         sourceItemCode: "67890",
