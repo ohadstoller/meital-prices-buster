@@ -274,3 +274,22 @@ matching remains disabled.
 This aggregation remains diagnostic only. It does not write DB rows, activate
 aliases, enable runtime candidate matching, enable broad fuzzy matching, promote
 live proof, or claim arbitrary Hebrew receipt support.
+
+## Follow-up Local Current-Corpus Browser Smokes - 2026-06-21
+
+The current-corpus local browser release checks now produce sanitized row-level
+scan evidence:
+
+- the main demo receipt passes with `3` customer-facing cheaper findings and
+  `4` matched-but-not-cheaper rows, so that receipt has `7` safely located rows
+  while only cheaper rows become product cards;
+- the targeted Persil private-code/name candidate passes the zero-cheaper
+  browser path with `matched_runtime_candidate_not_cheaper=1` and
+  `missing_code=1`, proving the guarded runtime-candidate path can recognize
+  that row and still withhold it from customer-facing findings when it is not
+  cheaper.
+
+This does not move the full corpus majority gate. Runtime candidates remain
+explicit-flag only, broad fuzzy matching remains disabled, and the next product
+work is still improving guarded private-code/no-code scorer coverage or exact
+source coverage until additional corpus rows can be safely located.

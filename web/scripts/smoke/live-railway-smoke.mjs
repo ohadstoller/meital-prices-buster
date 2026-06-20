@@ -146,6 +146,17 @@ async function main() {
       unmatchedReasonCounts,
       intake: scan.body.intake ?? null,
       capabilityFlags: scan.body.capabilityFlags ?? null,
+      ...(options.includeScanDetails
+        ? {
+            details: {
+              included: true,
+              schemaVersion: 1,
+              redactionPolicy: "allowlisted_product_row_fields",
+            },
+            matchedProducts: sanitizeMatchedProducts(scan.body.products),
+            unmatchedProducts: sanitizeUnmatchedProducts(scan.body.unmatchedProducts),
+          }
+        : {}),
     },
     chatStep: {
       status: chat.response.status,
@@ -174,6 +185,7 @@ function parseArgs(args) {
     expectUnmatched: null,
     expectUnmatchedReasonCounts: new Map(),
     browser: false,
+    includeScanDetails: false,
   };
 
   for (let index = 0; index < args.length; index += 1) {
@@ -204,6 +216,8 @@ function parseArgs(args) {
       index += 1;
     } else if (arg === "--browser") {
       options.browser = true;
+    } else if (arg === "--include-scan-details") {
+      options.includeScanDetails = true;
     } else if (arg === "--help" || arg === "-h") {
       printHelp();
       process.exit(0);
@@ -247,7 +261,7 @@ function parseReasonCount(value, flag) {
 }
 
 function printHelp() {
-  console.log(`Usage: pnpm smoke:live [--base-url URL] [--receipt PATH] [--expect-ocr] [--expect-live-price-comparison] [--expect-filtered-only] [--expect-products N] [--expect-unmatched N] [--expect-unmatched-reason REASON=COUNT] [--browser]
+  console.log(`Usage: pnpm smoke:live [--base-url URL] [--receipt PATH] [--expect-ocr] [--expect-live-price-comparison] [--expect-filtered-only] [--expect-products N] [--expect-unmatched N] [--expect-unmatched-reason REASON=COUNT] [--include-scan-details] [--browser]
 
 Runs a live Railway smoke:
   GET /api/health
@@ -263,7 +277,8 @@ price-comparison flag. Pass --expect-products/--expect-unmatched to pin
 controlled proof counts. Pass --expect-filtered-only when the expected result
 is zero customer-facing cheaper products and at least one filtered/unmatched
 row. Pass --expect-unmatched-reason to pin filtered-row reason counts for
-API-level proof smokes. Pass --browser to launch a headless browser. With
+API-level proof smokes. Pass --include-scan-details to include sanitized
+matched/unmatched row evidence in the JSON report. Pass --browser to launch a headless browser. With
 --receipt, the browser smoke uploads the receipt through the deployed UI and
 verifies upload -> chat -> reveal -> share, except explicit zero-cheaper
 filtered-only smokes, which stop safely at /chat.`);
@@ -276,6 +291,64 @@ function countUnmatchedReasons(unmatchedProducts) {
     counts[reason] = (counts[reason] ?? 0) + 1;
     return counts;
   }, {});
+}
+
+function sanitizeMatchedProducts(products) {
+  if (!Array.isArray(products)) return [];
+  return products.map((product) => ({
+    id: stringOrNull(product?.id),
+    name: stringOrNull(product?.name),
+    barcode: stringOrNull(product?.barcode),
+    pricePaid: numberOrNull(product?.pricePaid),
+    priceFair: numberOrNull(product?.priceFair),
+    receiptUnitPrice: numberOrNull(product?.receiptUnitPrice),
+    receiptQuantity: numberOrNull(product?.receiptQuantity),
+    receiptLineTotal: numberOrNull(product?.receiptLineTotal),
+    fairUnitPrice: numberOrNull(product?.fairUnitPrice),
+    diff: numberOrNull(product?.diff),
+    cheapestChain: stringOrNull(product?.cheapestChain),
+    cheapestStore: stringOrNull(product?.cheapestStore),
+    cheapestCity: stringOrNull(product?.cheapestCity),
+    matchType: stringOrNull(product?.matchType),
+    matchEvidence: sanitizeMatchEvidence(product?.matchEvidence),
+  }));
+}
+
+function sanitizeUnmatchedProducts(products) {
+  if (!Array.isArray(products)) return [];
+  return products.map((product) => ({
+    id: stringOrNull(product?.id),
+    name: stringOrNull(product?.name),
+    nameSource: stringOrNull(product?.nameSource),
+    barcode: stringOrNull(product?.barcode),
+    pricePaid: numberOrNull(product?.pricePaid),
+    receiptUnitPrice: numberOrNull(product?.receiptUnitPrice),
+    receiptQuantity: numberOrNull(product?.receiptQuantity),
+    receiptLineTotal: numberOrNull(product?.receiptLineTotal),
+    reason: stringOrNull(product?.reason),
+  }));
+}
+
+function sanitizeMatchEvidence(evidence) {
+  if (!evidence || typeof evidence !== "object") return null;
+  return {
+    kind: stringOrNull(evidence.kind),
+    matchedValue: stringOrNull(evidence.matchedValue),
+    sourceName: stringOrNull(evidence.sourceName),
+    sourceBacked: evidence.sourceBacked === true,
+    runtimeOnly: evidence.runtimeOnly === true,
+    evaluatorGuarded: evidence.evaluatorGuarded === true,
+  };
+}
+
+function stringOrNull(value) {
+  return typeof value === "string" && value.length > 0 ? value : null;
+}
+
+function numberOrNull(value) {
+  return typeof value === "number" && Number.isFinite(value)
+    ? Math.round(value * 1000) / 1000
+    : null;
 }
 
 async function getJson(url) {
@@ -586,7 +659,12 @@ function buildProofContext(baseUrl, versionBody) {
 
   return {
     environment,
-    acceptedAsLatestProof: environment === "local" || expectedCommitMatches,
+    proofScope: resolveProofScope({
+      environment,
+      expectedCommitMatches,
+    }),
+    acceptedAsCurrentLocalProof: environment === "local",
+    acceptedAsLatestProof: expectedCommitMatches,
     freshness: resolveProofFreshness({
       environment,
       deployedCommitSha,
@@ -597,6 +675,12 @@ function buildProofContext(baseUrl, versionBody) {
     deployedBranch,
     expectedCommitSha,
   };
+}
+
+function resolveProofScope({ environment, expectedCommitMatches }) {
+  if (environment === "local") return "local_current_branch_diagnostic";
+  if (expectedCommitMatches) return "remote_expected_commit_release_smoke";
+  return "remote_unasserted_deploy_smoke";
 }
 
 function resolveProofFreshness({

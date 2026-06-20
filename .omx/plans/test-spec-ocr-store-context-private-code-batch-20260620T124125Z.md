@@ -319,3 +319,44 @@ jq empty docs/data/unsupported-code-name-candidates-current-corpus-2026-06-21.js
 jq empty docs/data/unsupported-code-name-candidate-evaluator-current-corpus-2026-06-21.json
 jq empty docs/data/receipt-corpus-mvp-coverage-actions-2026-06-21.json
 ```
+
+## Follow-up Local Current-Corpus Browser Smoke Verification - 2026-06-21
+
+- The live smoke harness supports `--include-scan-details` and emits only a
+  sanitized subset of matched/unmatched row fields.
+- The local wrapper forwards `--include-scan-details` to the live smoke harness.
+- Main demo receipt smoke passes with `3` customer-facing cheaper findings,
+  `4` `matched_source_not_cheaper` rows, and browser final path `/share`.
+- Persil private-code/name candidate smoke passes the zero-cheaper browser path
+  with `0` products, `2` unmatched rows,
+  `matched_runtime_candidate_not_cheaper=1`, `missing_code=1`, and final path
+  `/chat`.
+- Broad fuzzy matching remains disabled and no DB writes, alias activation, or
+  arbitrary-receipt claim is made.
+
+Verification command:
+
+```bash
+pnpm --dir web exec vitest run \
+  src/lib/__tests__/local-e2e-ocr-browser-smoke-static.test.ts \
+  src/lib/__tests__/live-railway-smoke-static.test.ts \
+  --pool=forks --maxWorkers=1
+pnpm --silent --dir web smoke:local:e2e -- \
+  --expect-products 3 \
+  --expect-unmatched 4 \
+  --expect-unmatched-reason matched_source_not_cheaper=4 \
+  --include-scan-details \
+  > docs/data/local-current-corpus-runtime-candidate-browser-smoke-2026-06-21.json
+pnpm --silent --dir web smoke:local:e2e -- \
+  --receipt receipts/receipt-online-grocery-20260614-03-shufersal-85900812314-page1-redacted.jpg \
+  --expect-filtered-only \
+  --expect-products 0 \
+  --expect-unmatched 2 \
+  --expect-unmatched-reason matched_runtime_candidate_not_cheaper=1 \
+  --expect-unmatched-reason missing_code=1 \
+  --browser \
+  --include-scan-details \
+  > docs/data/local-current-corpus-unsupported-code-name-browser-smoke-2026-06-21.json
+jq empty docs/data/local-current-corpus-runtime-candidate-browser-smoke-2026-06-21.json
+jq empty docs/data/local-current-corpus-unsupported-code-name-browser-smoke-2026-06-21.json
+```

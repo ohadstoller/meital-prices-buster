@@ -37,6 +37,15 @@ guardrail evaluator artifact with `6` cases, `0` false positives, and `0`
 wrong-canonical matches. Runtime candidate matching still remains disabled until
 a local OCR/API/browser smoke proves the candidate works in the real flow.
 
+Follow-up local browser smoke evidence is now recorded in
+[`local-current-corpus-browser-smokes-2026-06-21.md`](./local-current-corpus-browser-smokes-2026-06-21.md).
+The main demo receipt smoke safely locates `7` rows (`3` cheaper findings and
+`4` matched-but-not-cheaper rows). The targeted Persil candidate smoke proves
+the guarded runtime-candidate path can recognize the private-code/name row and
+still keep it filtered as `matched_runtime_candidate_not_cheaper` when it is not
+cheaper. This improves local proof detail but does not move the full corpus
+majority gate by itself.
+
 Current potential unlocks:
 
 - Strict exact-code import candidates: `0`
@@ -47,13 +56,11 @@ Current potential unlocks:
 
 ## Next Safe Work
 
-1. Run a local OCR/API/browser smoke with runtime candidate flags for the single
-   evaluator-passed Persil candidate, without enabling broad fuzzy matching.
-2. Improve guarded name/package scorer quality for remaining private-code and
+1. Improve guarded name/package scorer quality for remaining private-code and
    no-code rows without enabling runtime fuzzy matching.
-3. Expand official source coverage for exact-code misses only if new source
+2. Expand official source coverage for exact-code misses only if new source
    evidence appears.
-4. Rerun the match-rate gate and local browser smoke only after a safe scorer or
+3. Rerun the match-rate gate and local browser smoke only after a safe scorer or
    source-coverage gate moves.
 
 ## Boundaries

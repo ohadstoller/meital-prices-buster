@@ -62,7 +62,7 @@ describe("local E2E OCR/browser smoke wrapper", () => {
         "--base-url",
         "http://127.0.0.1:4011",
         "--receipt",
-        expect.stringContaining("receipt-sample-20260610-05-rami-levy-long-327.jpg"),
+        "local_test_receipt_uploaded",
         "--expect-ocr",
         "--expect-live-price-comparison",
         "--expect-products",
@@ -74,6 +74,9 @@ describe("local E2E OCR/browser smoke wrapper", () => {
     });
     expect(report.recommended_env.DATABASE_URL).toBe(report.database_ref);
     expect(output).not.toContain("secret_password");
+    expect(output).not.toContain(REPO_ROOT);
+    expect(output).not.toContain("/Users/");
+    expect(output).not.toContain("receipt-sample-20260610-05-rami-levy-long-327.jpg");
   });
 
   it("prints a filtered-only API smoke command for safe non-customer-facing matches", () => {
@@ -108,9 +111,7 @@ describe("local E2E OCR/browser smoke wrapper", () => {
       "--base-url",
       "http://127.0.0.1:4012",
       "--receipt",
-      expect.stringContaining(
-        "receipt-online-grocery-20260614-03-shufersal-85900812314-page1-redacted.jpg",
-      ),
+      "local_test_receipt_uploaded",
       "--expect-ocr",
       "--expect-filtered-only",
       "--expect-products",
@@ -123,6 +124,7 @@ describe("local E2E OCR/browser smoke wrapper", () => {
     expect(report.smoke_command).not.toContain("--expect-live-price-comparison");
     expect(report.smoke_command).toContain("--expect-filtered-only");
     expect(report.smoke_command).not.toContain("--browser");
+    expect(output).not.toContain("receipt-online-grocery-20260614-03-shufersal-85900812314-page1-redacted.jpg");
   });
 
   it("can opt filtered-only smokes into the browser zero-cheaper UI proof", () => {
@@ -154,5 +156,33 @@ describe("local E2E OCR/browser smoke wrapper", () => {
     expect(report.smoke_command).not.toContain("--expect-live-price-comparison");
     expect(report.smoke_command).toContain("--expect-filtered-only");
     expect(report.smoke_command).toContain("--browser");
+  });
+
+  it("can pass through sanitized scan detail evidence mode", () => {
+    const output = execFileSync(
+      process.execPath,
+      [
+        SCRIPT_PATH,
+        "--print-command",
+        "--port",
+        "4014",
+        "--receipt",
+        "receipts/receipt-sample-20260610-05-rami-levy-long-327.jpg",
+        "--expect-products",
+        "3",
+        "--expect-unmatched",
+        "4",
+        "--include-scan-details",
+      ],
+      {
+        cwd: REPO_ROOT,
+        encoding: "utf8",
+      },
+    );
+    const report = JSON.parse(output);
+
+    expect(report.smoke_command).toContain("--include-scan-details");
+    expect(report.smoke_command).toContain("local_test_receipt_uploaded");
+    expect(output).not.toContain("receipt-sample-20260610-05-rami-levy-long-327.jpg");
   });
 });

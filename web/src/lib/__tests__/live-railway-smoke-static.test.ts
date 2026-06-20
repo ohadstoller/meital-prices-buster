@@ -71,7 +71,9 @@ describe("live Railway smoke harness", () => {
       },
       proofContext: {
         environment: "local",
-        acceptedAsLatestProof: true,
+        proofScope: "local_current_branch_diagnostic",
+        acceptedAsCurrentLocalProof: true,
+        acceptedAsLatestProof: false,
         freshness: "current_local_branch",
         deployedCommitSha: "abc123",
       },
@@ -168,6 +170,168 @@ describe("live Railway smoke harness", () => {
         missing_code: 1,
       },
     });
+  });
+
+  it("can include sanitized matched and unmatched scan row details", async () => {
+    const api = await startFakeApi({
+      scanResponse: {
+        sessionId: "scan_detailed",
+        products: [
+          {
+            id: "product_1",
+            name: "עוגיות שוקולד ציפס ל",
+            barcode: "8410376037883",
+            pricePaid: 37.2,
+            priceFair: 35.7,
+            receiptLineTotal: 37.2,
+            receiptQuantity: 3,
+            receiptUnitPrice: 12.4,
+            fairUnitPrice: 11.9,
+            diff: 1.5,
+            cheapestChain: "rami_levy",
+            cheapestStore: "רמי לוי",
+            cheapestCity: "נשר",
+            matchType: "source_code",
+            matchEvidence: {
+              kind: "global_barcode",
+              label: "ברקוד רשמי",
+              matchedValue: "8410376037883",
+              sourceName: "עוגיות שוקולד ציפס ל",
+              sourceBacked: true,
+              runtimeOnly: false,
+              evaluatorGuarded: false,
+            },
+            hasInsight: false,
+            internalRawOcrText: "must not leak",
+          },
+        ],
+        unmatchedProducts: [
+          {
+            id: "unmatched_1",
+            name: "גל כביסה פרסיל 2.5 ליטר",
+            nameSource: "inline",
+            barcode: "3834413",
+            pricePaid: 29.9,
+            reason: "matched_source_not_cheaper",
+            internalRawOcrText: "must not leak",
+          },
+        ],
+        intake: {
+          mode: "google_vision_ocr_code_name_price_lines",
+          ocrAttempted: true,
+          evidenceStatus: "ocr_benchmark_accepted_exact_code_and_name_price_lines",
+        },
+        capabilityFlags: {
+          dbSeedRead: true,
+          broadFuzzyMatchingEnabled: false,
+          fuzzyMatchingEnabled: false,
+          guardedRuntimeCandidateMatchingEnabled: true,
+          matchingMode: "guarded_runtime_candidates",
+          runtimeCandidateMatchingEnabled: true,
+          livePriceComparisonReady: true,
+          ocrProviderConfigured: true,
+          ocrProviderExecutionAllowed: true,
+        },
+      },
+    });
+
+    const { stdout } = await execFileAsync(
+      "node",
+      [
+        scriptPath,
+        "--base-url",
+        api.baseUrl,
+        "--receipt",
+        path.join(repoRoot, "receipts/receipt-online-grocery-20260614-03-shufersal-85900812314-page1-redacted.jpg"),
+        "--expect-ocr",
+        "--expect-live-price-comparison",
+        "--expect-products",
+        "1",
+        "--expect-unmatched",
+        "1",
+        "--include-scan-details",
+      ],
+      {
+        cwd: repoRoot,
+        encoding: "utf8",
+        timeout: 10_000,
+      },
+    );
+    const report = JSON.parse(stdout);
+
+    expect(report.scan).toMatchObject({
+      details: {
+        included: true,
+        schemaVersion: 1,
+        redactionPolicy: "allowlisted_product_row_fields",
+      },
+      matchedProducts: [
+        {
+          id: "product_1",
+          name: "עוגיות שוקולד ציפס ל",
+          barcode: "8410376037883",
+          pricePaid: 37.2,
+          priceFair: 35.7,
+          receiptLineTotal: 37.2,
+          receiptQuantity: 3,
+          receiptUnitPrice: 12.4,
+          fairUnitPrice: 11.9,
+          diff: 1.5,
+          cheapestChain: "rami_levy",
+          cheapestStore: "רמי לוי",
+          cheapestCity: "נשר",
+          matchType: "source_code",
+          matchEvidence: {
+            kind: "global_barcode",
+            matchedValue: "8410376037883",
+            sourceName: "עוגיות שוקולד ציפס ל",
+            sourceBacked: true,
+            runtimeOnly: false,
+            evaluatorGuarded: false,
+          },
+        },
+      ],
+      unmatchedProducts: [
+        {
+          id: "unmatched_1",
+          name: "גל כביסה פרסיל 2.5 ליטר",
+          nameSource: "inline",
+          barcode: "3834413",
+          pricePaid: 29.9,
+          reason: "matched_source_not_cheaper",
+        },
+      ],
+    });
+    expect(Object.keys(report.scan.matchedProducts[0])).toEqual([
+      "id",
+      "name",
+      "barcode",
+      "pricePaid",
+      "priceFair",
+      "receiptUnitPrice",
+      "receiptQuantity",
+      "receiptLineTotal",
+      "fairUnitPrice",
+      "diff",
+      "cheapestChain",
+      "cheapestStore",
+      "cheapestCity",
+      "matchType",
+      "matchEvidence",
+    ]);
+    expect(Object.keys(report.scan.unmatchedProducts[0])).toEqual([
+      "id",
+      "name",
+      "nameSource",
+      "barcode",
+      "pricePaid",
+      "receiptUnitPrice",
+      "receiptQuantity",
+      "receiptLineTotal",
+      "reason",
+    ]);
+    expect(stdout).not.toContain("internalRawOcrText");
+    expect(stdout).not.toContain("must not leak");
   });
 
   it("rejects filtered-only smokes if the API returns customer-facing products", async () => {

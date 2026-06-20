@@ -15,6 +15,7 @@ const DEFAULT_RECEIPT_PATH = path.join(
 );
 const DEFAULT_PORT = 3011;
 const LOCAL_HOST = "127.0.0.1";
+const LOCAL_RECEIPT_REF = "local_test_receipt_uploaded";
 const SERVER_READY_TIMEOUT_MS = 60_000;
 
 async function main() {
@@ -24,7 +25,7 @@ async function main() {
   const report = buildCommandReport({ baseUrl, env, options });
 
   if (options.printCommand) {
-    printJson(report);
+    printJson(sanitizeCommandReport(report));
     return;
   }
 
@@ -61,7 +62,7 @@ async function main() {
       artifact: "local_e2e_ocr_browser_smoke",
       status: "passed",
       base_url: baseUrl,
-      command_report: report,
+      command_report: sanitizeCommandReport(report),
       local_db: dbAccess,
       smoke,
     });
@@ -87,6 +88,7 @@ function parseArgs(args) {
     expectUnmatched: null,
     expectUnmatchedReasonCounts: [],
     forceBrowser: false,
+    includeScanDetails: false,
     port: DEFAULT_PORT,
     printCommand: false,
     receiptPath: DEFAULT_RECEIPT_PATH,
@@ -128,6 +130,11 @@ function parseArgs(args) {
 
     if (arg === "--browser") {
       options.forceBrowser = true;
+      continue;
+    }
+
+    if (arg === "--include-scan-details") {
+      options.includeScanDetails = true;
       continue;
     }
 
@@ -200,6 +207,9 @@ function buildCommandReport({ baseUrl, env, options }) {
   for (const reasonCount of options.expectUnmatchedReasonCounts) {
     smokeCommand.push("--expect-unmatched-reason", reasonCount);
   }
+  if (options.includeScanDetails) {
+    smokeCommand.push("--include-scan-details");
+  }
   if (!options.expectFilteredOnly || options.forceBrowser) {
     smokeCommand.push("--browser");
   }
@@ -233,6 +243,27 @@ function buildCommandReport({ baseUrl, env, options }) {
     ],
     smoke_command: smokeCommand,
   };
+}
+
+function sanitizeCommandReport(report) {
+  return {
+    ...report,
+    server_command: [...report.server_command],
+    smoke_command: sanitizeReceiptCommandArg(report.smoke_command),
+    command_redactions: {
+      receipt_path: LOCAL_RECEIPT_REF,
+    },
+  };
+}
+
+function sanitizeReceiptCommandArg(command) {
+  const sanitized = [...command];
+  for (let index = 0; index < sanitized.length - 1; index += 1) {
+    if (sanitized[index] === "--receipt") {
+      sanitized[index + 1] = LOCAL_RECEIPT_REF;
+    }
+  }
+  return sanitized;
 }
 
 async function runJsonCommand({ args, command, env }) {
@@ -351,7 +382,7 @@ function printJson(value) {
 
 function printHelp() {
   process.stdout.write(
-    `Usage: pnpm smoke:local:e2e [--receipt PATH] [--port PORT] [--database-url URL] [--print-command] [--use-existing-server] [--expect-products N] [--expect-unmatched N] [--expect-unmatched-reason REASON=COUNT] [--expect-filtered-only] [--browser]\n`,
+    `Usage: pnpm smoke:local:e2e [--receipt PATH] [--port PORT] [--database-url URL] [--print-command] [--use-existing-server] [--expect-products N] [--expect-unmatched N] [--expect-unmatched-reason REASON=COUNT] [--expect-filtered-only] [--include-scan-details] [--browser]\n\nPass --include-scan-details to include sanitized matched/unmatched scan row evidence in the JSON report.\n`,
   );
 }
 
