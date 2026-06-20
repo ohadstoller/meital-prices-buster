@@ -632,6 +632,8 @@ function scoreBarcodeSupport(
     }
 
     if (
+      isChainPrivate(left.code) &&
+      isChainPrivate(right.code) &&
       left.code.normalizedCode &&
       right.code.normalizedCode &&
       left.code.normalizedCode !== right.code.normalizedCode

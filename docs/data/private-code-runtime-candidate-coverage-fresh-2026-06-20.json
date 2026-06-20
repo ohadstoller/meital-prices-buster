@@ -36,7 +36,7 @@
   "decision_counts": {
     "blocked_no_evaluator_ready_candidate": 22
   },
-  "generated_at": "2026-06-20T01:38:40.295Z",
+  "generated_at": "2026-06-20T02:09:08.326Z",
   "input_refs": {
     "broader_source_evidence_ref": "docs/data/receipt-corpus-broader-source-evidence-2026-06-19.json",
     "offline_fuzzy_report_ref": "docs/data/offline-fuzzy-imported-catalog-candidates-2026-06-20.json"

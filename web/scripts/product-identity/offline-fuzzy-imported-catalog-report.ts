@@ -43,9 +43,12 @@ interface CliOptions {
   catalogFixturePath: string | null;
   coveragePath: string;
   maxCandidatesPerRow: number;
+  receiptSourceContextPath: string | null;
 }
 
 interface ParsedReceiptRow {
+  chain_code: string | null;
+  chain_key: string | null;
   row_key: string;
   receipt_id: string;
   row_id: string;
@@ -53,6 +56,8 @@ interface ParsedReceiptRow {
   code_shape: string;
   name: string;
   normalized_name: string;
+  source_context_status: string | null;
+  store_ref: string | null;
   line_total: number | null;
 }
 
@@ -62,6 +67,7 @@ interface ImportedCatalogSourceRow {
   chain_code: string | null;
   chain_key: string | null;
   canonical_key: string | null;
+  external_store_id: string | null;
   manufacturer_name: string | null;
   normalized_name: string;
   quantity_unit: string | null;
@@ -105,6 +111,15 @@ interface CandidateMetadata {
   receiptRow: ParsedReceiptRow;
 }
 
+interface ReceiptSourceContext {
+  chain_code: string | null;
+  chain_key: string | null;
+  external_store_id: string | null;
+  receipt_id: string;
+  source_context_status: string | null;
+  store_ref: string | null;
+}
+
 interface ImportedCatalogCandidateOutput {
   pair_id: string;
   canonical_product_id: string;
@@ -124,6 +139,8 @@ interface ImportedCatalogCandidateOutput {
 }
 
 interface ImportedCatalogRowCandidates {
+  chain_code: string | null;
+  chain_key: string | null;
   row_key: string;
   receipt_id: string;
   row_id: string;
@@ -131,6 +148,8 @@ interface ImportedCatalogRowCandidates {
   code_shape: string;
   parsed_name: string;
   normalized_name: string;
+  source_context_status: string | null;
+  store_ref: string | null;
   line_total: number | null;
   top_candidates: ImportedCatalogCandidateOutput[];
 }
@@ -143,10 +162,13 @@ interface OfflineFuzzyImportedCatalogReport {
   input_refs: {
     coverage_ref: string;
     catalog_ref: "postgres_imported_catalog" | string;
+    receipt_source_context_ref: string | null;
   };
   input_counts: {
     parsed_rows: number;
     parsed_rows_with_names: number;
+    receipt_source_contexts_loaded: number;
+    receipt_source_contexts_applied: number;
     catalog_canonical_products: number;
     catalog_source_rows: number;
     catalog_current_price_rows: number;
@@ -192,6 +214,7 @@ function parseArgs(argv: string[]): CliOptions {
     catalogFixturePath: null,
     coveragePath: DEFAULT_COVERAGE_PATH,
     maxCandidatesPerRow: 5,
+    receiptSourceContextPath: null,
   };
 
   for (let index = 0; index < argv.length; index += 1) {
@@ -215,6 +238,12 @@ function parseArgs(argv: string[]): CliOptions {
         requireNextArg(argv, index, arg),
         arg,
       );
+      index += 1;
+      continue;
+    }
+
+    if (arg === "--receipt-source-context") {
+      options.receiptSourceContextPath = path.resolve(requireNextArg(argv, index, arg));
       index += 1;
       continue;
     }
@@ -257,7 +286,10 @@ function parsePositiveInteger(value: string, flag: string): number {
 
 async function run(options: CliOptions): Promise<OfflineFuzzyImportedCatalogReport> {
   const coverage = loadJson(options.coveragePath);
-  const receiptRows = collectParsedReceiptRows(coverage);
+  const receiptSourceContexts = options.receiptSourceContextPath
+    ? loadReceiptSourceContexts(options.receiptSourceContextPath)
+    : new Map<string, ReceiptSourceContext>();
+  const receiptRows = collectParsedReceiptRows(coverage, receiptSourceContexts);
   const catalogProducts = options.catalogFixturePath
     ? loadCatalogFixture(options.catalogFixturePath)
     : await loadImportedCatalogFromDatabase();
@@ -280,10 +312,16 @@ async function run(options: CliOptions): Promise<OfflineFuzzyImportedCatalogRepo
       catalog_ref: options.catalogFixturePath
         ? repoRelativeOrSanitized(options.catalogFixturePath)
         : "postgres_imported_catalog",
+      receipt_source_context_ref: options.receiptSourceContextPath
+        ? repoRelativeOrSanitized(options.receiptSourceContextPath)
+        : null,
     },
     input_counts: {
       parsed_rows: receiptRows.length,
       parsed_rows_with_names: receiptRows.filter((row) => row.name.length > 0).length,
+      receipt_source_contexts_loaded: receiptSourceContexts.size,
+      receipt_source_contexts_applied: receiptRows.filter(hasReceiptSourceContext)
+        .length,
       catalog_canonical_products: catalogProducts.length,
       catalog_source_rows: catalogProducts.reduce(
         (total, product) => total + product.source_rows.length,
@@ -338,7 +376,39 @@ function loadCatalogFixture(filePath: string): ImportedCatalogProduct[] {
   return fixture.canonical_products.map(normalizeCatalogProduct);
 }
 
-function collectParsedReceiptRows(coverage: unknown): ParsedReceiptRow[] {
+function loadReceiptSourceContexts(filePath: string): Map<string, ReceiptSourceContext> {
+  const input = loadJson(filePath);
+  if (!isRecord(input) || !Array.isArray(input.contexts)) {
+    throw new Error("Receipt source context input must include contexts[].");
+  }
+
+  assertOptionalCapabilityFlagsFalse(input, [
+    "mayWriteDb",
+    "mayEnableRuntimeMatching",
+    "mayEnableFuzzyMatching",
+    "mayPromoteLiveProof",
+  ]);
+
+  const contexts = new Map<string, ReceiptSourceContext>();
+  for (const value of input.contexts) {
+    if (!isRecord(value)) continue;
+    const receiptId = stringField(value.receipt_id, "receipt_id");
+    contexts.set(receiptId, {
+      chain_code: nullableString(value.chain_code),
+      chain_key: nullableString(value.chain_key),
+      external_store_id: nullableString(value.external_store_id),
+      receipt_id: receiptId,
+      source_context_status: nullableString(value.source_context_status),
+      store_ref: nullableString(value.store_ref),
+    });
+  }
+  return contexts;
+}
+
+function collectParsedReceiptRows(
+  coverage: unknown,
+  receiptSourceContexts: Map<string, ReceiptSourceContext>,
+): ParsedReceiptRow[] {
   if (!isRecord(coverage) || coverage.parsed_rows_included !== true) {
     throw new Error("Coverage report must be generated with --include-parsed-rows.");
   }
@@ -350,6 +420,8 @@ function collectParsedReceiptRows(coverage: unknown): ParsedReceiptRow[] {
     if (!isRecord(scan)) continue;
     const receiptId =
       typeof scan.receipt_id === "string" ? scan.receipt_id : `receipt_${rows.length + 1}`;
+    const scanContext = receiptSourceContextForRecord(scan);
+    const overlayContext = receiptSourceContexts.get(receiptId);
     const parsedRows = Array.isArray(scan.parsedRows) ? scan.parsedRows : [];
 
     for (const row of parsedRows) {
@@ -358,7 +430,11 @@ function collectParsedReceiptRows(coverage: unknown): ParsedReceiptRow[] {
       if (!parsedName) continue;
       const code = typeof row.code === "string" && row.code.length > 0 ? row.code : null;
       const rowId = typeof row.row_id === "string" ? row.row_id : `row_${rows.length + 1}`;
+      const rowContext = receiptSourceContextForRecord(row);
+      const sourceContext = mergeReceiptSourceContexts(rowContext, scanContext, overlayContext);
       rows.push({
+        chain_code: sourceContext.chain_code,
+        chain_key: sourceContext.chain_key,
         row_key: `${receiptId}:${rowId}:${code ?? "no_code"}`,
         receipt_id: receiptId,
         row_id: rowId,
@@ -367,6 +443,8 @@ function collectParsedReceiptRows(coverage: unknown): ParsedReceiptRow[] {
           typeof row.code_shape === "string" ? row.code_shape : code ? codeShape(code) : "missing_code",
         name: parsedName,
         normalized_name: normalizeProductName(parsedName),
+        source_context_status: sourceContext.source_context_status,
+        store_ref: sourceContext.store_ref,
         line_total:
           typeof row.line_total === "number" && Number.isFinite(row.line_total)
             ? Math.round(row.line_total * 100) / 100
@@ -539,6 +617,7 @@ function normalizeSourceRow(input: unknown): ImportedCatalogSourceRow {
     chain_code: nullableString(input.chain_code),
     chain_key: nullableString(input.chain_key),
     canonical_key: nullableString(input.canonical_key),
+    external_store_id: nullableString(input.external_store_id),
     manufacturer_name: nullableString(input.manufacturer_name),
     normalized_name: normalizeProductName(stringField(input.source_item_name, "source_item_name")),
     quantity_unit: nullableString(input.quantity_unit),
@@ -567,6 +646,37 @@ function normalizePriceRow(input: unknown): ImportedCatalogPriceRow {
   };
 }
 
+function receiptSourceContextForRecord(value: Record<string, unknown>): ReceiptSourceContext {
+  return {
+    chain_code: nullableString(value.chain_code),
+    chain_key: nullableString(value.chain_key),
+    external_store_id: nullableString(value.external_store_id),
+    receipt_id: "",
+    source_context_status: nullableString(value.source_context_status),
+    store_ref: nullableString(value.store_ref),
+  };
+}
+
+function mergeReceiptSourceContexts(
+  rowContext: ReceiptSourceContext,
+  scanContext: ReceiptSourceContext,
+  overlayContext: ReceiptSourceContext | undefined,
+): ReceiptSourceContext {
+  return {
+    chain_code: rowContext.chain_code ?? scanContext.chain_code ?? overlayContext?.chain_code ?? null,
+    chain_key: rowContext.chain_key ?? scanContext.chain_key ?? overlayContext?.chain_key ?? null,
+    external_store_id:
+      rowContext.external_store_id ?? scanContext.external_store_id ?? overlayContext?.external_store_id ?? null,
+    receipt_id: "",
+    source_context_status:
+      rowContext.source_context_status ??
+      scanContext.source_context_status ??
+      overlayContext?.source_context_status ??
+      null,
+    store_ref: rowContext.store_ref ?? scanContext.store_ref ?? overlayContext?.store_ref ?? null,
+  };
+}
+
 function buildCandidatePairs(
   receiptRows: ParsedReceiptRow[],
   catalogProducts: ImportedCatalogProduct[],
@@ -585,12 +695,28 @@ function buildCandidatePairs(
         pairId,
         pairKind: "source_to_canonical",
         left: receiptRowIdentity(row),
-        right: catalogProductIdentity(catalogProduct),
+        right: catalogProductIdentity(catalogProduct, row),
       });
     }
   }
 
   return { metadataByPairId, pairs };
+}
+
+function selectCatalogSourceRowForReceipt(
+  product: ImportedCatalogProduct,
+  receiptRow: ParsedReceiptRow,
+): ImportedCatalogSourceRow | undefined {
+  const receiptChain = receiptRow.chain_code ?? receiptRow.chain_key;
+  if (receiptChain && receiptRow.store_ref) {
+    const matchingSourceRow = product.source_rows.find((sourceRow) => {
+      const sourceChain = sourceRow.chain_code ?? sourceRow.chain_key;
+      return sourceChain === receiptChain && sourceRow.store_ref === receiptRow.store_ref;
+    });
+    if (matchingSourceRow) return matchingSourceRow;
+  }
+
+  return product.source_rows[0];
 }
 
 function receiptRowIdentity(row: ParsedReceiptRow): OfflineMatchProductIdentity {
@@ -600,17 +726,30 @@ function receiptRowIdentity(row: ParsedReceiptRow): OfflineMatchProductIdentity 
     displayName: row.name,
     normalizedName: row.normalized_name,
     sourceItemCode: row.code,
+    chainCode: row.chain_code,
+    chainKey: row.chain_key,
+    storeRef: row.store_ref,
   };
 }
 
-function catalogProductIdentity(product: ImportedCatalogProduct): OfflineMatchProductIdentity {
-  const firstSourceRow = product.source_rows[0];
+function hasReceiptSourceContext(row: ParsedReceiptRow): boolean {
+  return Boolean((row.chain_code ?? row.chain_key) && row.store_ref);
+}
+
+function catalogProductIdentity(
+  product: ImportedCatalogProduct,
+  receiptRow: ParsedReceiptRow,
+): OfflineMatchProductIdentity {
+  const firstSourceRow = selectCatalogSourceRowForReceipt(product, receiptRow);
   return {
     ref: product.canonical_product_id,
     entityKind: "canonical_product",
     displayName: product.canonical_name,
     normalizedName: product.normalized_name,
-    sourceItemCode: product.barcode_aliases[0] ?? null,
+    sourceItemCode: product.barcode_aliases[0] ?? firstSourceRow?.source_item_code ?? null,
+    chainCode: firstSourceRow?.chain_code ?? null,
+    chainKey: firstSourceRow?.chain_key ?? null,
+    storeRef: firstSourceRow?.store_ref ?? null,
     barcodeKind: firstSourceRow?.barcode_kind ?? null,
     brand: product.brand ?? firstSourceRow?.brand ?? null,
     manufacturerName: product.manufacturer_name ?? firstSourceRow?.manufacturer_name ?? null,
@@ -655,8 +794,12 @@ function buildRowCandidates({
       row_id: row.row_id,
       code: row.code,
       code_shape: row.code_shape,
+      chain_code: row.chain_code,
+      chain_key: row.chain_key,
       parsed_name: row.name,
       normalized_name: row.normalized_name,
+      source_context_status: row.source_context_status,
+      store_ref: row.store_ref,
       line_total: row.line_total,
       top_candidates: topCandidates,
     };
@@ -750,6 +893,18 @@ function isRecord(value: unknown): value is Record<string, unknown> {
   return Boolean(value) && typeof value === "object" && !Array.isArray(value);
 }
 
+function assertOptionalCapabilityFlagsFalse(
+  input: Record<string, unknown>,
+  keys: string[],
+): void {
+  const flags = isRecord(input.capability_flags) ? input.capability_flags : {};
+  for (const key of keys) {
+    if (flags[key] === true) {
+      throw new Error(`${key} must be false for receipt source-context scoring.`);
+    }
+  }
+}
+
 function codeShape(code: string): string {
   if (/^\d{13}$/u.test(code)) return "global_ean13_shape";
   if (/^\d{12}$/u.test(code)) return "global_upca_shape";
@@ -767,12 +922,14 @@ function repoRelativeOrSanitized(filePath: string): string {
 }
 
 function printHelp(): void {
-  process.stdout.write(`Usage: pnpm --dir web identity:offline-fuzzy-imported-catalog [--coverage FILE] [--catalog-fixture FILE] [--max-candidates-per-row N]
+  process.stdout.write(`Usage: pnpm --dir web identity:offline-fuzzy-imported-catalog [--coverage FILE] [--catalog-fixture FILE] [--receipt-source-context FILE] [--max-candidates-per-row N]
 
 Scores OCR parsed receipt row names against the imported Postgres catalog as
 offline review-only fuzzy candidate evidence. This never auto-accepts matches,
 activates aliases, writes the database, enables runtime fuzzy matching, or
 promotes live proof. Use --catalog-fixture only for tests/static fixtures.
+Use --receipt-source-context only with sanitized receipt-id to chain/store
+context overlays; it is evidence context, not source-truth approval.
 `);
 }
 

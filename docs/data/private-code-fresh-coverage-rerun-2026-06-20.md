@@ -9,6 +9,8 @@
 ## Offline Fuzzy Result
 
 - `parsed_rows=39`
+- `receipt_source_contexts_loaded=0`
+- `receipt_source_contexts_applied=0`
 - `catalog_canonical_products=10389`
 - `catalog_source_rows=11402`
 - `catalog_current_price_rows=11402`
@@ -39,4 +41,4 @@ Compared with the stale-input report, token-overlap hard gates improved from `10
 
 No controlled import, evaluator/import cycle, alias activation, runtime enablement, OCR/API/browser release gate, or live-proof movement is allowed from this evidence.
 
-Next useful work is scorer/parser quality for private-code rows or source-context modeling that can remove `private_code_without_chain_context` without weakening false-positive safety.
+The source-context scorer path has since been implemented in [`private-code-source-context-scorer-2026-06-20.md`](./private-code-source-context-scorer-2026-06-20.md), but the current sanitized receipt corpus still applies `0` chain/store source contexts to private-code rows. Next useful work is to collect sanitized receipt source context in the OCR corpus pipeline or to focus on broader exact/global-code coverage without weakening false-positive safety.

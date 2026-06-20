@@ -132,6 +132,132 @@ describe(
       });
     });
 
+    it("uses explicit receipt source context for private-code review candidates without enabling runtime matching", () => {
+      const tempRoot = createTempRoot();
+      const coveragePath = writeJson(tempRoot, "coverage.json", {
+        parsed_rows_included: true,
+        scans: [
+          {
+            receipt_id: "ignored_local_receipt_003",
+            parsedRows: [
+              {
+                row_id: "parsed_row_01",
+                code: "3834413",
+                code_shape: "other_numeric_shape",
+                name: "גל כביסה פרסיל 2.5 ליטר",
+                line_total: 44.9,
+              },
+            ],
+          },
+        ],
+      });
+      const contextPath = writeJson(tempRoot, "receipt-source-context.json", {
+        artifact: "receipt_source_context_overlay",
+        capability_flags: {
+          mayWriteDb: false,
+          mayEnableRuntimeMatching: false,
+          mayEnableFuzzyMatching: false,
+          mayPromoteLiveProof: false,
+        },
+        contexts: [
+          {
+            receipt_id: "ignored_local_receipt_003",
+            chain_key: "shufersal",
+            chain_code: "7290027600007",
+            store_ref: "shufersal:179",
+            source_context_status: "test_only_not_store_evidence",
+          },
+        ],
+      });
+      const catalogPath = writeJson(tempRoot, "catalog.json", {
+        canonical_products: [
+          {
+            canonical_product_id: "201",
+            canonical_key: "cp_catalog_laundry_gel",
+            canonical_name: "גל כביסה פרסיל 2.5 ליטר",
+            normalized_name: "גל כביסה פרסיל 2.5 ליטר",
+            brand: "פרסיל",
+            manufacturer_name: "פרסיל",
+            category: "cleaning",
+            quantity_value: 2.5,
+            quantity_unit: "ליטר",
+            pack_count: null,
+            barcode_aliases: ["7290016509786"],
+            source_rows: [
+              {
+                source_product_id: "301",
+                canonical_key: "cp_catalog_laundry_gel",
+                source_item_code: "7290016509786",
+                source_item_name: "גל כביסה פרסיל 2.5 ליטר",
+                normalized_name: "גל כביסה פרסיל 2.5 ליטר",
+                barcode_kind: "global_ean13",
+                chain_key: "shufersal",
+                chain_code: "7290027600007",
+                store_ref: "shufersal:179",
+                brand: "פרסיל",
+                manufacturer_name: "פרסיל",
+                quantity_value: 2.5,
+                quantity_unit: "ליטר",
+              },
+            ],
+            current_prices: [
+              {
+                source_product_id: "301",
+                source_item_code: "7290016509786",
+                chain_code: "7290027600007",
+                external_store_id: "179",
+                price: 29.9,
+                snapshot_date: "2026-06-20",
+              },
+            ],
+          },
+        ],
+      });
+
+      const result = runCli([
+        "--coverage",
+        coveragePath,
+        "--catalog-fixture",
+        catalogPath,
+        "--receipt-source-context",
+        contextPath,
+        "--max-candidates-per-row",
+        "1",
+      ]);
+      const report = JSON.parse(result.stdout);
+
+      expect(result.status).toBe(0);
+      expect(result.stderr).toBe("");
+      expect(report).toMatchObject({
+        input_counts: {
+          receipt_source_contexts_loaded: 1,
+          receipt_source_contexts_applied: 1,
+        },
+        capability_flags: {
+          mayAutoAcceptAliases: false,
+          mayActivateAliases: false,
+          mayMatchRuntime: false,
+          mayEnableFuzzyMatching: false,
+          mayWriteDb: false,
+          mayPromoteLiveProof: false,
+        },
+      });
+      expect(report.row_candidates[0]).toMatchObject({
+        chain_key: "shufersal",
+        store_ref: "shufersal:179",
+        source_context_status: "test_only_not_store_evidence",
+      });
+      expect(report.row_candidates[0].top_candidates[0]).toMatchObject({
+        canonical_key: "cp_catalog_laundry_gel",
+        score_band: "review_candidate",
+        hard_gates: [],
+        may_auto_accept: false,
+        may_activate_alias: false,
+        may_match_runtime: false,
+        may_enable_fuzzy_matching: false,
+      });
+    });
+
     it("fails closed in imported DB mode without a database URL", () => {
       const tempRoot = createTempRoot();
       const coveragePath = writeJson(tempRoot, "coverage.json", {
