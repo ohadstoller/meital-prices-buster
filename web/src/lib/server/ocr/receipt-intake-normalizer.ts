@@ -19,6 +19,7 @@ export type ReceiptExtractionStrategy =
   | "inline"
   | "split"
   | "columnar_code_name_block"
+  | "layout_columnar_code_name_row"
   | "name_only"
   | "weighted_quantity";
 
@@ -65,7 +66,7 @@ export interface ReceiptIntakeNormalizerOptions {
   layout?: {
     pages?: readonly unknown[];
     blocks?: readonly unknown[];
-    tokens?: readonly unknown[];
+    tokens?: readonly ReceiptIntakeLayoutToken[];
   };
 }
 
@@ -74,6 +75,41 @@ interface ProductCandidate {
   rawName: string;
   sourceRowIndexes: number[];
 }
+
+export interface ReceiptIntakeLayoutToken {
+  text?: string;
+  confidence?: number | null;
+  pageIndex?: number | null;
+  boundingBox?: {
+    pageRelative?: {
+      left?: number | null;
+      top?: number | null;
+      right?: number | null;
+      bottom?: number | null;
+    };
+  } | null;
+}
+
+interface LayoutTokenModel {
+  text: string;
+  confidence: number | null;
+  pageIndex: number;
+  left: number;
+  top: number;
+  right: number;
+  bottom: number;
+  centerX: number;
+  centerY: number;
+}
+
+interface LayoutVisualRow {
+  pageIndex: number;
+  centerY: number;
+  tokens: LayoutTokenModel[];
+}
+
+const MIN_LAYOUT_PRODUCT_CANDIDATES = 2;
+const LAYOUT_ROW_Y_TOLERANCE = 0.012;
 
 export function normalizeHebrewReceiptIntakeText(
   text: string,
@@ -93,10 +129,81 @@ export function normalizeHebrewReceiptIntakeRows(
   options: ReceiptIntakeNormalizerOptions = {},
 ): ReceiptIntakeNormalizationResult {
   const columnarBlock = parseGenericColumnarCodeNameBlock(rows);
+  const layoutBlock = parseLayoutColumnarCodeNameRows(rows, options.layout);
+  const candidates = dedupeNormalizedCandidates([
+    ...layoutBlock.candidates,
+    ...columnarBlock.candidates,
+  ]);
+  const consumedRowIndexes = new Set([
+    ...layoutBlock.consumedRowIndexes,
+    ...columnarBlock.consumedRowIndexes,
+  ]);
   return {
-    ...columnarBlock,
-    strategyCounts: countStrategies(columnarBlock.candidates),
+    candidates,
+    consumedRowIndexes,
+    rejectedRows: [...layoutBlock.rejectedRows, ...columnarBlock.rejectedRows],
+    strategyCounts: countStrategies(candidates),
     layoutCounters: countLayout(options.layout),
+  };
+}
+
+function parseLayoutColumnarCodeNameRows(
+  rows: string[],
+  layout: ReceiptIntakeNormalizerOptions["layout"] | undefined,
+): Omit<ReceiptIntakeNormalizationResult, "strategyCounts" | "layoutCounters"> {
+  const visualRows = groupLayoutTokensIntoRows(layout?.tokens ?? []);
+  if (visualRows.length === 0) {
+    return {
+      candidates: [],
+      consumedRowIndexes: new Set<number>(),
+      rejectedRows: [],
+    };
+  }
+
+  const candidates: NormalizedReceiptRowCandidate[] = [];
+  for (const visualRow of visualRows) {
+    const productTokens = visualRow.tokens.filter(isLayoutProductEvidenceToken);
+    if (productTokens.length < 2) continue;
+    const productText = sortTokensRightToLeft(productTokens)
+      .map((token) => token.text)
+      .join(" ");
+    if (classifyRejectedProductSectionRow(productText)) continue;
+
+    const receiptCode = chooseSourceCode(productText);
+    if (!receiptCode) continue;
+    if (hasInlinePriceEvidence(rows, receiptCode)) continue;
+    const rawName = cleanProductName(productText.replace(receiptCode, " "));
+    if (!rawName) continue;
+
+    candidates.push({
+      receiptRowId: `receipt_layout_row_${candidates.length + 1}`,
+      rawName,
+      receiptCode,
+      quantity: null,
+      unitPrice: null,
+      lineTotal: null,
+      discount: null,
+      extractionStrategy: "layout_columnar_code_name_row",
+      confidence: averageLayoutConfidence(productTokens),
+      warnings: ["layout_price_pairing_unverified"],
+      sourceRowIndexes: findSourceRowIndexes(rows, receiptCode, rawName),
+    });
+  }
+
+  if (candidates.length < MIN_LAYOUT_PRODUCT_CANDIDATES) {
+    return {
+      candidates: [],
+      consumedRowIndexes: new Set<number>(),
+      rejectedRows: [],
+    };
+  }
+
+  return {
+    candidates,
+    consumedRowIndexes: new Set(
+      candidates.flatMap((candidate) => candidate.sourceRowIndexes),
+    ),
+    rejectedRows: [],
   };
 }
 
@@ -329,6 +436,141 @@ function dedupeProductCandidates(candidates: ProductCandidate[]) {
     deduped.push(candidate);
   }
   return deduped;
+}
+
+function dedupeNormalizedCandidates(candidates: NormalizedReceiptRowCandidate[]) {
+  const seen = new Set<string>();
+  const deduped: NormalizedReceiptRowCandidate[] = [];
+  for (const candidate of candidates) {
+    const key = `${candidate.receiptCode ?? ""}\u0000${candidate.rawName}`;
+    if (seen.has(key)) continue;
+    seen.add(key);
+    deduped.push({
+      ...candidate,
+      receiptRowId: `receipt_row_${deduped.length + 1}`,
+    });
+  }
+  return deduped;
+}
+
+function groupLayoutTokensIntoRows(
+  tokens: readonly ReceiptIntakeLayoutToken[],
+): LayoutVisualRow[] {
+  const modeledTokens = tokens
+    .map(toLayoutTokenModel)
+    .filter((token): token is LayoutTokenModel => token !== null)
+    .sort(
+      (left, right) =>
+        left.pageIndex - right.pageIndex ||
+        left.centerY - right.centerY ||
+        right.centerX - left.centerX,
+    );
+  const rows: LayoutVisualRow[] = [];
+
+  for (const token of modeledTokens) {
+    const row = rows.find(
+      (candidate) =>
+        candidate.pageIndex === token.pageIndex &&
+        Math.abs(candidate.centerY - token.centerY) <= LAYOUT_ROW_Y_TOLERANCE,
+    );
+    if (row) {
+      row.tokens.push(token);
+      row.centerY =
+        row.tokens.reduce((sum, rowToken) => sum + rowToken.centerY, 0) /
+        row.tokens.length;
+    } else {
+      rows.push({
+        pageIndex: token.pageIndex,
+        centerY: token.centerY,
+        tokens: [token],
+      });
+    }
+  }
+
+  return rows.map((row) => ({
+    ...row,
+    tokens: sortTokensRightToLeft(row.tokens),
+  }));
+}
+
+function toLayoutTokenModel(
+  token: ReceiptIntakeLayoutToken,
+): LayoutTokenModel | null {
+  const text = normalizeOcrLine(token.text ?? "");
+  const bounds = token.boundingBox?.pageRelative;
+  const left = parseLayoutBound(bounds?.left);
+  const top = parseLayoutBound(bounds?.top);
+  const right = parseLayoutBound(bounds?.right);
+  const bottom = parseLayoutBound(bounds?.bottom);
+  if (!text || left === null || top === null || right === null || bottom === null) {
+    return null;
+  }
+
+  return {
+    text,
+    confidence:
+      typeof token.confidence === "number" && Number.isFinite(token.confidence)
+        ? token.confidence
+        : null,
+    pageIndex:
+      typeof token.pageIndex === "number" && Number.isFinite(token.pageIndex)
+        ? token.pageIndex
+        : 0,
+    left,
+    top,
+    right,
+    bottom,
+    centerX: (left + right) / 2,
+    centerY: (top + bottom) / 2,
+  };
+}
+
+function parseLayoutBound(value: number | null | undefined) {
+  if (typeof value !== "number" || !Number.isFinite(value)) return null;
+  return Math.max(0, Math.min(1, value));
+}
+
+function sortTokensRightToLeft<T extends { centerX: number }>(tokens: readonly T[]) {
+  return [...tokens].sort((left, right) => right.centerX - left.centerX);
+}
+
+function isLayoutProductEvidenceToken(token: LayoutTokenModel) {
+  return (
+    /[\u0590-\u05ff]/u.test(token.text) ||
+    chooseSourceCode(token.text) !== null ||
+    isLayoutPackageNumberToken(token.text)
+  );
+}
+
+function isLayoutPackageNumberToken(text: string) {
+  return /^\d{2,4}$/u.test(text);
+}
+
+function averageLayoutConfidence(tokens: LayoutTokenModel[]) {
+  const confidences = tokens
+    .map((token) => token.confidence)
+    .filter((confidence): confidence is number => confidence !== null);
+  if (confidences.length === 0) return 0.72;
+  return (
+    confidences.reduce((sum, confidence) => sum + confidence, 0) /
+    confidences.length
+  );
+}
+
+function findSourceRowIndexes(rows: string[], receiptCode: string, rawName: string) {
+  const firstNameToken = rawName.split(/\s+/u).find(Boolean);
+  return rows.reduce<number[]>((indexes, row, rowIndex) => {
+    if (row.includes(receiptCode) || (firstNameToken && row.includes(firstNameToken))) {
+      indexes.push(rowIndex);
+    }
+    return indexes;
+  }, []);
+}
+
+function hasInlinePriceEvidence(rows: string[], receiptCode: string) {
+  return rows.some(
+    (row) => row.includes(receiptCode) && [...row.matchAll(PRICE_PATTERN)].length > 0,
+  );
 }
 
 function countStrategies(candidates: NormalizedReceiptRowCandidate[]) {

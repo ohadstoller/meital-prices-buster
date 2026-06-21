@@ -4,7 +4,10 @@ import {
   parseHebrewReceiptTextToLines,
   parseHebrewReceiptTotal,
 } from "../parse-hebrew-receipt";
-import { normalizeHebrewReceiptIntakeText } from "../receipt-intake-normalizer";
+import {
+  normalizeHebrewReceiptIntakeRows,
+  normalizeHebrewReceiptIntakeText,
+} from "../receipt-intake-normalizer";
 
 describe("parseHebrewReceiptTextToLines", () => {
   it("extracts only conservative item-code and price rows", () => {
@@ -551,6 +554,115 @@ describe("parseHebrewReceiptTextToLines", () => {
     ).toBe(true);
   });
 
+  it("reconstructs product candidates from geometry rows when OCR text columns are separated", () => {
+    const rows = [
+      "מחיר כמות הנחה",
+      "15.90 1",
+      "21.60 1",
+      "29.90 1",
+      "שם פריט קוד",
+      "7290000189192 סופר מטלית מטליות",
+      "884912129512 דגני בוקר קוקו פבלס 311 גרם",
+      "8410376037883 עוגיות שוקולד ציפס",
+      "לתשלום",
+      "327.00",
+    ];
+    const layout = {
+      pages: [{ pageIndex: 0, width: 1000, height: 1800 }],
+      blocks: [],
+      tokens: [
+        layoutToken("15.90", 0.08, 0.2, 0.14, 0.22),
+        layoutToken("1", 0.2, 0.2, 0.22, 0.22),
+        layoutToken("7290000189192", 0.64, 0.2, 0.86, 0.22),
+        layoutToken("סופר", 0.5, 0.2, 0.58, 0.22),
+        layoutToken("מטלית", 0.4, 0.2, 0.48, 0.22),
+        layoutToken("מטליות", 0.3, 0.2, 0.38, 0.22),
+        layoutToken("21.60", 0.08, 0.25, 0.14, 0.27),
+        layoutToken("1", 0.2, 0.25, 0.22, 0.27),
+        layoutToken("884912129512", 0.64, 0.25, 0.86, 0.27),
+        layoutToken("דגני", 0.54, 0.25, 0.62, 0.27),
+        layoutToken("בוקר", 0.45, 0.25, 0.53, 0.27),
+        layoutToken("קוקו", 0.36, 0.25, 0.44, 0.27),
+        layoutToken("פבלס", 0.27, 0.25, 0.35, 0.27),
+        layoutToken("311", 0.22, 0.25, 0.26, 0.27),
+        layoutToken("גרם", 0.16, 0.25, 0.21, 0.27),
+        layoutToken("29.90", 0.08, 0.3, 0.14, 0.32),
+        layoutToken("1", 0.2, 0.3, 0.22, 0.32),
+        layoutToken("8410376037883", 0.64, 0.3, 0.86, 0.32),
+        layoutToken("עוגיות", 0.52, 0.3, 0.61, 0.32),
+        layoutToken("שוקולד", 0.42, 0.3, 0.51, 0.32),
+        layoutToken("ציפס", 0.34, 0.3, 0.41, 0.32),
+      ],
+    };
+
+    const intake = normalizeHebrewReceiptIntakeRows(rows, { layout });
+    const lines = parseHebrewReceiptTextToLines(rows.join("\n"), {
+      ocrLayout: layout,
+    });
+
+    expect(intake.strategyCounts).toMatchObject({
+      layout_columnar_code_name_row: 3,
+    });
+    expect(intake.candidates).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({
+          receiptCode: "7290000189192",
+          rawName: "סופר מטלית מטליות",
+          extractionStrategy: "layout_columnar_code_name_row",
+          warnings: expect.arrayContaining(["layout_price_pairing_unverified"]),
+        }),
+        expect.objectContaining({
+          receiptCode: "884912129512",
+          rawName: "דגני בוקר קוקו פבלס 311 גרם",
+          extractionStrategy: "layout_columnar_code_name_row",
+          warnings: expect.arrayContaining(["layout_price_pairing_unverified"]),
+        }),
+      ]),
+    );
+    expect(lines).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({
+          itemCode: "884912129512",
+          rawName: "דגני בוקר קוקו פבלס 311 גרם",
+          rawNameSource: "columnar",
+          priceComparisonBasis: "blocked_columnar_price",
+        }),
+        expect.objectContaining({
+          itemCode: "8410376037883",
+          rawName: "עוגיות שוקולד ציפס",
+          rawNameSource: "columnar",
+          priceComparisonBasis: "blocked_columnar_price",
+        }),
+      ]),
+    );
+  });
+
+  it("does not downgrade healthy inline code-price rows when layout tokens are available", () => {
+    const text = "8410376037883 עוגיות שוקולד ציפס 37.20";
+    const lines = parseHebrewReceiptTextToLines(text, {
+      ocrLayout: {
+        pages: [{ pageIndex: 0, width: 1000, height: 1800 }],
+        blocks: [],
+        tokens: [
+          layoutToken("8410376037883", 0.64, 0.3, 0.86, 0.32),
+          layoutToken("עוגיות", 0.52, 0.3, 0.61, 0.32),
+          layoutToken("שוקולד", 0.42, 0.3, 0.51, 0.32),
+          layoutToken("ציפס", 0.34, 0.3, 0.41, 0.32),
+          layoutToken("37.20", 0.08, 0.3, 0.14, 0.32),
+        ],
+      },
+    });
+
+    expect(lines).toEqual([
+      expect.objectContaining({
+        itemCode: "8410376037883",
+        rawName: "עוגיות שוקולד ציפס",
+        lineTotal: 37.2,
+      }),
+    ]);
+    expect(lines[0]).not.toHaveProperty("priceComparisonBasis");
+  });
+
   it("blocks unit-price comparison when a following multiplier row does not reconcile", () => {
     const lines = parseHebrewReceiptTextToLines(`
       37.20 עוגיות שוקולד ציפ 8410376037883
@@ -750,3 +862,20 @@ describe("extractSanitizedReceiptHeaderText", () => {
     ).toBe("rami_levy chain_only");
   });
 });
+
+function layoutToken(
+  text: string,
+  left: number,
+  top: number,
+  right: number,
+  bottom: number,
+) {
+  return {
+    text,
+    pageIndex: 0,
+    confidence: 0.92,
+    boundingBox: {
+      pageRelative: { left, top, right, bottom },
+    },
+  };
+}

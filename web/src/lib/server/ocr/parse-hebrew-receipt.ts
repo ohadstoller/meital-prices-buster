@@ -135,7 +135,8 @@ function toReceiptLines(
       id: candidate.receiptRowId,
       rawName: candidate.rawName,
       rawNameSource:
-        candidate.extractionStrategy === "columnar_code_name_block"
+        candidate.extractionStrategy === "columnar_code_name_block" ||
+        candidate.extractionStrategy === "layout_columnar_code_name_row"
           ? "columnar"
           : "inline",
       itemCode: candidate.receiptCode ?? null,
@@ -143,12 +144,17 @@ function toReceiptLines(
       quantity: candidate.quantity ?? null,
       unit: null,
       unitPrice: candidate.unitPrice ?? null,
-      priceComparisonBasis: candidate.warnings.includes(
-        "columnar_price_pairing_unverified",
-      )
+      priceComparisonBasis: hasBlockedColumnarPriceWarning(candidate.warnings)
         ? "blocked_columnar_price"
         : undefined,
     }));
+}
+
+function hasBlockedColumnarPriceWarning(warnings: string[]) {
+  return (
+    warnings.includes("columnar_price_pairing_unverified") ||
+    warnings.includes("layout_price_pairing_unverified")
+  );
 }
 
 export function parseHebrewReceiptTotal(text: string): number | null {

@@ -1,0 +1,52 @@
+{
+  "artifact": "geometry_aware_receipt_intake_reconstruction",
+  "artifact_version": "1.0",
+  "created_at": "2026-06-21",
+  "scope": "local_code_and_unit_verification",
+  "output_sanitized": true,
+  "raw_ocr_text_committed": false,
+  "raw_receipt_path_committed": false,
+  "input_contract": {
+    "requires_google_vision_layout_tokens": true,
+    "uses_page_relative_bounds": true,
+    "matching_consumes_normalized_rows_only": true
+  },
+  "implemented_strategy": {
+    "name": "layout_columnar_code_name_row",
+    "description": "Groups OCR layout tokens into visual rows and extracts product code/name candidates when receipt text columns are separated.",
+    "generic_store_specific_logic": false,
+    "price_pairing_customer_facing_enabled": false,
+    "blocked_warning": "layout_price_pairing_unverified"
+  },
+  "regression_case": {
+    "layout_shape": "separated price/quantity columns plus product code/name column",
+    "normalized_candidates": 3,
+    "strategy_counts": {
+      "layout_columnar_code_name_row": 3
+    },
+    "parser_bridge": {
+      "raw_name_source": "columnar",
+      "price_comparison_basis": "blocked_columnar_price"
+    }
+  },
+  "verification": {
+    "targeted_tests": [
+      "pnpm --dir web exec vitest run src/app/api/scan/__tests__/route.test.ts src/lib/server/ocr/__tests__/google-vision.test.ts src/lib/server/ocr/__tests__/parse-hebrew-receipt.test.ts src/lib/backend/__tests__/runtime-matcher.test.ts --pool=forks --maxWorkers=1"
+    ],
+    "result": "targeted_tests_passed"
+  },
+  "gates_not_moved": [
+    "db_truth_import",
+    "alias_activation",
+    "broad_fuzzy_matching",
+    "customer_facing_cheaper_evidence",
+    "arbitrary_hebrew_receipt_support",
+    "live_proof_promotion",
+    "railway_deploy"
+  ],
+  "next_required_evidence": [
+    "Run geometry reconstruction against real Google Vision layout output from sanitized receipt fixtures.",
+    "Add multi-layout intake recall counters before treating row extraction as an MVP gate.",
+    "Keep uncertain columnar price pairing blocked until a price/quantity reconstruction gate exists."
+  ]
+}
