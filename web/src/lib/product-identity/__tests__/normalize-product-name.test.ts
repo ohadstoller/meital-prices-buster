@@ -44,7 +44,7 @@ describe("normalizeProductName", () => {
   it("drops leading receipt deal and personal-coupon noise", () => {
     expect(
       normalizeProductName("מבצע: קופ. אישי הנחה קמח חיטה לבן +ם"),
-    ).toBe("קמח חיטה לבן ם");
+    ).toBe("קמח חיטה לבן");
     expect(normalizeProductName("קופ אישי קפה שחור 200 גר")).toBe(
       "קפה שחור 200 גרם",
     );
@@ -71,6 +71,12 @@ describe("normalizeProductName", () => {
   it("separates OCR-compressed Hebrew and numeric tokens before unit normalization", () => {
     expect(normalizeProductName("פסק זמן108ג")).toBe("פסק זמן 108 גרם");
     expect(normalizeProductName("פ.זמן108ג")).toBe("פ זמן 108 גרם");
+  });
+
+  it("removes trailing receipt multipliers while preserving product package evidence", () => {
+    expect(normalizeProductName("ליפטון ילו לייבל100ש1.5*")).toBe(
+      "ליפטון ילו לייבל 100 שקיות",
+    );
   });
 
   it("lowercases Latin text without dropping numeric or unit facts", () => {

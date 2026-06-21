@@ -27,6 +27,9 @@ const LEADING_PERSONAL_COUPON_LABEL =
 const LAUNDRY_ABBREVIATION = /(^|\s)כב\.\s*/gu;
 const HEBREW_LETTER_NUMBER_BOUNDARY = /([\u0590-\u05FF])(?=\d)/g;
 const NUMBER_HEBREW_LETTER_BOUNDARY = /(\d)(?=[\u0590-\u05FF])/g;
+const TRAILING_RECEIPT_MULTIPLIER = /\s+\d+(?:\.\d+)?\s*\*$/u;
+const COMPRESSED_BAG_COUNT = /(\d+)\s*ש(?=$|\s)/gu;
+const TRAILING_ORPHAN_FINAL_LETTER = /\s+[םןץףך](?=$)/u;
 
 function normalizeDecimalComma(value: string): string {
   return value.replace(/(\d),(?=\d)/g, "$1.");
@@ -49,6 +52,7 @@ export function normalizeProductName(input: string): string {
     normalizeDecimalComma(input.normalize("NFKC").toLowerCase())
       .replace(LEADING_DEAL_LABEL, "")
       .replace(LEADING_PERSONAL_COUPON_LABEL, "")
+      .replace(TRAILING_RECEIPT_MULTIPLIER, "")
       .replace(HEBREW_SINGLE_QUOTES, "'")
       .replace(HEBREW_DOUBLE_QUOTES, '"')
       .replace(LAUNDRY_ABBREVIATION, "$1כביסה ")
@@ -56,6 +60,8 @@ export function normalizeProductName(input: string): string {
       .replace(/([\u0590-\u05FF])['"]/g, "$1")
       .replace(HEBREW_LETTER_NUMBER_BOUNDARY, "$1 ")
       .replace(NUMBER_HEBREW_LETTER_BOUNDARY, "$1 ")
+      .replace(COMPRESSED_BAG_COUNT, "$1 שקיות")
+      .replace(TRAILING_RECEIPT_MULTIPLIER, "")
       .replace(DASHES_AND_UNDERSCORES, " ")
       .replace(SEPARATOR_PUNCTUATION, " "),
   )
@@ -63,6 +69,7 @@ export function normalizeProductName(input: string): string {
     .replace(/%+/g, "%")
     .replace(/(\d+)\s+%/g, "$1%")
     .replace(/\s+/g, " ")
+    .replace(TRAILING_ORPHAN_FINAL_LETTER, "")
     .trim();
 
   return normalizeLoosePeriods(normalized)
