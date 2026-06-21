@@ -214,6 +214,7 @@ async function scanReceiptImage(baseUrl, imagePath, ordinal, { requestTimeoutMs 
         matched: true,
         name: product?.name,
         pricePaid: product?.pricePaid,
+        priceComparisonBasis: product?.priceComparisonBasis,
         reason: null,
         receiptLineTotal: product?.receiptLineTotal,
         receiptQuantity: product?.receiptQuantity,
@@ -228,6 +229,7 @@ async function scanReceiptImage(baseUrl, imagePath, ordinal, { requestTimeoutMs 
         name: product?.name,
         nameSource: product?.nameSource,
         pricePaid: product?.pricePaid,
+        priceComparisonBasis: product?.priceComparisonBasis,
         reason: product?.reason ?? "unknown",
         receiptLineTotal: product?.receiptLineTotal,
         receiptQuantity: product?.receiptQuantity,
@@ -333,6 +335,7 @@ function sanitizeParsedRow(row) {
   const receiptLineTotal = finiteNumber(row.receiptLineTotal);
   const receiptQuantity = finiteQuantity(row.receiptQuantity);
   const receiptUnitPrice = finiteNumber(row.receiptUnitPrice);
+  const priceComparisonBasis = sanitizePriceComparisonBasis(row.priceComparisonBasis);
   if (!code && !name && lineTotal === null) return null;
   if (row.matched !== true && isLowConfidenceCorpusRow({ name, nameSource: row.nameSource })) {
     return null;
@@ -348,6 +351,7 @@ function sanitizeParsedRow(row) {
         ? row.nameSource
         : null,
     line_total: lineTotal,
+    price_comparison_basis: priceComparisonBasis,
     receipt_line_total: receiptLineTotal,
     receipt_quantity: receiptQuantity,
     receipt_unit_price: receiptUnitPrice,
@@ -375,6 +379,18 @@ function finiteQuantity(value) {
   return typeof value === "number" && Number.isFinite(value)
     ? Math.round(value * 1000) / 1000
     : null;
+}
+
+function sanitizePriceComparisonBasis(value) {
+  if (
+    value === "line_total" ||
+    value === "unit_price" ||
+    value === "blocked_multiplier" ||
+    value === "blocked_columnar_price"
+  ) {
+    return value;
+  }
+  return null;
 }
 
 async function readJsonResponse(response) {
@@ -579,6 +595,7 @@ function summarizeAggregateCodeShape(scans) {
 function summarizeParsedRowShape(parsedRows) {
   const rowsWithComparableReceiptPrice = parsedRows.filter(hasComparableReceiptPrice).length;
   const rowsBlockedByQuantityPrice = parsedRows.filter(hasBlockedQuantityPrice).length;
+  const rowsWithBlockedReceiptPrice = parsedRows.filter(hasBlockedReceiptPrice).length;
 
   return {
     total_rows: parsedRows.length,
@@ -590,6 +607,7 @@ function summarizeParsedRowShape(parsedRows) {
     rows_with_receipt_unit_price: parsedRows.filter((row) => row.receipt_unit_price !== null)
       .length,
     rows_with_comparable_receipt_price: rowsWithComparableReceiptPrice,
+    rows_with_blocked_receipt_price: rowsWithBlockedReceiptPrice,
     rows_blocked_by_quantity_price: rowsBlockedByQuantityPrice,
     matched_rows_without_code: parsedRows.filter(
       (row) => row.code === null && row.matched_seed_source === true,
@@ -615,6 +633,9 @@ function summarizeAggregateParsedRowShape(scans) {
       rows_with_comparable_receipt_price:
         summary.rows_with_comparable_receipt_price +
         scan.parsedRowShape.rows_with_comparable_receipt_price,
+      rows_with_blocked_receipt_price:
+        summary.rows_with_blocked_receipt_price +
+        scan.parsedRowShape.rows_with_blocked_receipt_price,
       rows_blocked_by_quantity_price:
         summary.rows_blocked_by_quantity_price + scan.parsedRowShape.rows_blocked_by_quantity_price,
       matched_rows_without_code:
@@ -630,6 +651,7 @@ function summarizeAggregateParsedRowShape(scans) {
       rows_with_receipt_quantity: 0,
       rows_with_receipt_unit_price: 0,
       rows_with_comparable_receipt_price: 0,
+      rows_with_blocked_receipt_price: 0,
       rows_blocked_by_quantity_price: 0,
       matched_rows_without_code: 0,
       unmatched_rows_without_code: 0,
@@ -638,17 +660,29 @@ function summarizeAggregateParsedRowShape(scans) {
 }
 
 function hasComparableReceiptPrice(row) {
+  if (row.price_comparison_basis === "blocked_multiplier") return false;
+  if (row.price_comparison_basis === "blocked_columnar_price") return false;
+  if (row.price_comparison_basis === "unit_price") return row.receipt_unit_price !== null;
+  if (row.price_comparison_basis === "line_total") return row.line_total !== null;
   if (row.receipt_unit_price !== null) return true;
   if (row.receipt_line_total === null) return false;
   return row.receipt_quantity === null || isSingleQuantity(row.receipt_quantity);
 }
 
 function hasBlockedQuantityPrice(row) {
+  if (row.price_comparison_basis === "blocked_multiplier") return true;
   return (
     row.receipt_line_total !== null &&
     row.receipt_unit_price === null &&
     typeof row.receipt_quantity === "number" &&
     !isSingleQuantity(row.receipt_quantity)
+  );
+}
+
+function hasBlockedReceiptPrice(row) {
+  return (
+    row.price_comparison_basis === "blocked_multiplier" ||
+    row.price_comparison_basis === "blocked_columnar_price"
   );
 }
 

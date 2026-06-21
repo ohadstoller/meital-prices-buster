@@ -1630,8 +1630,18 @@ describe("buildRuntimeScanResponse", () => {
         rawName: "עוגיות שוקולד ציפ",
         itemCode: "8410376037883",
         lineTotal: 37.2,
+        priceComparisonBasis: "blocked_multiplier",
         reason: "ambiguous_receipt_unit_price",
       },
+    ]);
+    expect(report.scanResponse.unmatchedProducts).toEqual([
+      expect.objectContaining({
+        barcode: "8410376037883",
+        priceComparisonBasis: "blocked_multiplier",
+        pricePaid: 37.2,
+        receiptLineTotal: 37.2,
+        reason: "ambiguous_receipt_unit_price",
+      }),
     ]);
     expect(report.scanResponse.summary).toMatchObject({
       paidTotal: 0,

@@ -50,6 +50,13 @@ export interface MatchedProduct {
   receiptQuantity?: number | null;
   /** Full receipt line total when distinct from the displayed unit price. */
   receiptLineTotal?: number | null;
+  /** Receipt price evidence basis used for safe comparison diagnostics. */
+  priceComparisonBasis?:
+    | "line_total"
+    | "unit_price"
+    | "blocked_multiplier"
+    | "blocked_columnar_price"
+    | null;
   /** Cheapest comparable store unit price when quantity evidence exists. */
   fairUnitPrice?: number | null;
   /** ILS overpaid on this line item. May be 0. */
@@ -176,6 +183,13 @@ export interface ScanResponse {
     receiptQuantity?: number | null;
     /** Full receipt line total when quantity evidence is present. */
     receiptLineTotal?: number | null;
+    /** Receipt price evidence basis used for safe comparison diagnostics. */
+    priceComparisonBasis?:
+      | "line_total"
+      | "unit_price"
+      | "blocked_multiplier"
+      | "blocked_columnar_price"
+      | null;
     reason: string;
   }>;
   intake?: {

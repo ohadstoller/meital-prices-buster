@@ -25,6 +25,7 @@ interface IntakeSurvivalReport {
     ocr_line_count_total: number;
     parsed_line_count_total: number;
     parsed_rows_blocked_by_quantity_price: number;
+    parsed_rows_with_blocked_receipt_price: number;
     parsed_rows_with_code: number;
     parsed_rows_with_comparable_receipt_price: number;
     parsed_rows_with_receipt_line_total: number;
@@ -156,6 +157,7 @@ function run(options: CliOptions): IntakeSurvivalReport {
       ocr_line_count_total: diagnostics.ocr_line_count_total,
       parsed_line_count_total: diagnostics.parsed_line_count_total,
       parsed_rows_blocked_by_quantity_price: parsedRowShape.rows_blocked_by_quantity_price,
+      parsed_rows_with_blocked_receipt_price: parsedRowShape.rows_with_blocked_receipt_price,
       parsed_rows_with_code: parsedRowShape.rows_with_code,
       parsed_rows_with_comparable_receipt_price:
         parsedRowShape.rows_with_comparable_receipt_price,
@@ -295,6 +297,7 @@ function normalizeIntakeDiagnostics(value: unknown): IntakeDiagnosticsAggregate 
 interface ParsedRowShapeAggregate {
   total_rows: number;
   rows_blocked_by_quantity_price: number;
+  rows_with_blocked_receipt_price: number;
   rows_with_code: number;
   rows_with_comparable_receipt_price: number;
   rows_with_receipt_line_total: number;
@@ -326,6 +329,10 @@ function normalizeParsedRowShape(value: unknown): ParsedRowShapeAggregate {
     rows_blocked_by_quantity_price: optionalNonNegativeInteger(
       value.rows_blocked_by_quantity_price,
       "aggregate.parsed_row_shape.rows_blocked_by_quantity_price",
+    ),
+    rows_with_blocked_receipt_price: optionalNonNegativeInteger(
+      value.rows_with_blocked_receipt_price,
+      "aggregate.parsed_row_shape.rows_with_blocked_receipt_price",
     ),
     rows_with_code: optionalNonNegativeInteger(
       value.rows_with_code,

@@ -41,6 +41,7 @@ describe(
           ocr_line_count_total: 210,
           parsed_line_count_total: 42,
           parsed_rows_blocked_by_quantity_price: 3,
+          parsed_rows_with_blocked_receipt_price: 4,
           parsed_rows_with_code: 32,
           parsed_rows_with_comparable_receipt_price: 31,
           parsed_rows_with_receipt_line_total: 34,
@@ -245,6 +246,7 @@ function defaultParsedRowShape(parsedRows: number): Record<string, unknown> {
       rows_with_receipt_quantity: 0,
       rows_with_receipt_unit_price: 0,
       rows_with_comparable_receipt_price: 0,
+      rows_with_blocked_receipt_price: 0,
       rows_blocked_by_quantity_price: 0,
     };
   }
@@ -256,6 +258,7 @@ function defaultParsedRowShape(parsedRows: number): Record<string, unknown> {
     rows_with_receipt_quantity: 8,
     rows_with_receipt_unit_price: 5,
     rows_with_comparable_receipt_price: 31,
+    rows_with_blocked_receipt_price: 4,
     rows_blocked_by_quantity_price: 3,
   };
 }

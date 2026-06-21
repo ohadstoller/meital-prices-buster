@@ -110,6 +110,7 @@ export interface RuntimeUnmatchedLine {
   rawNameSource?: ReceiptLineInput["rawNameSource"];
   itemCode: string | null;
   lineTotal: number;
+  priceComparisonBasis?: ReceiptLineInput["priceComparisonBasis"];
   quantity?: number | null;
   reason:
     | "missing_code"
@@ -363,12 +364,13 @@ export function buildRuntimeScanResponse(
         nameSource: line.rawNameSource,
         barcode: line.itemCode,
         pricePaid: line.lineTotal,
-        ...(hasReceiptUnitPriceEvidence(line)
-          ? {
-              receiptLineTotal: line.lineTotal,
-              receiptQuantity: line.quantity,
-              receiptUnitPrice: line.unitPrice,
-            }
+        priceComparisonBasis: receiptPriceComparisonBasisForLine(line),
+        ...(hasReceiptLineTotalEvidence(line) ? { receiptLineTotal: line.lineTotal } : {}),
+        ...(line.quantity !== null && line.quantity !== undefined
+          ? { receiptQuantity: line.quantity }
+          : {}),
+        ...(line.unitPrice !== null && line.unitPrice !== undefined
+          ? { receiptUnitPrice: line.unitPrice }
           : {}),
         reason: line.reason,
       })),
@@ -619,9 +621,12 @@ function pushUnmatchedLine(
   unmatchedLines.push({
     lineId: line.id,
     rawName: line.rawName,
-    rawNameSource: line.rawNameSource,
     itemCode: line.itemCode,
     lineTotal: line.lineTotal,
+    ...(line.rawNameSource !== undefined ? { rawNameSource: line.rawNameSource } : {}),
+    ...(line.priceComparisonBasis !== undefined
+      ? { priceComparisonBasis: line.priceComparisonBasis }
+      : {}),
     ...(line.quantity !== null && line.quantity !== undefined
       ? { quantity: line.quantity }
       : {}),
@@ -633,18 +638,14 @@ function pushUnmatchedLine(
   });
 }
 
-function hasReceiptUnitPriceEvidence(
+function hasReceiptLineTotalEvidence(line: RuntimeUnmatchedLine): boolean {
+  return Number.isFinite(line.lineTotal) && line.lineTotal > 0;
+}
+
+function receiptPriceComparisonBasisForLine(
   line: RuntimeUnmatchedLine,
-): line is RuntimeUnmatchedLine & {
-  quantity: number;
-  unitPrice: number;
-} {
-  return (
-    typeof line.quantity === "number" &&
-    Number.isFinite(line.quantity) &&
-    typeof line.unitPrice === "number" &&
-    Number.isFinite(line.unitPrice)
-  );
+): NonNullable<ScanResponse["unmatchedProducts"]>[number]["priceComparisonBasis"] {
+  return line.priceComparisonBasis ?? "line_total";
 }
 
 function buildExactSourceCodeIndex(catalogRows: RuntimeCatalogRow[]) {
@@ -937,9 +938,10 @@ function toMatchedProduct(
     barcode: group.barcode,
     pricePaid: roundMoney(line.lineTotal),
     priceFair: roundMoney(fairPrice),
+    priceComparisonBasis: receiptPrice.basis,
     receiptUnitPrice: usesUnitPrice ? receiptPrice.comparableUnitPrice : null,
     receiptQuantity: usesUnitPrice ? receiptPrice.quantity : null,
-    receiptLineTotal: usesUnitPrice ? roundMoney(line.lineTotal) : null,
+    receiptLineTotal: roundMoney(line.lineTotal),
     fairUnitPrice:
       usesUnitPrice && livePriceComparisonReady && best.price !== null
         ? roundMoney(best.price)

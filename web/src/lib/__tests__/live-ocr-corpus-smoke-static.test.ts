@@ -82,6 +82,7 @@ interface SmokeReport {
       rows_with_receipt_quantity: number;
       rows_with_receipt_unit_price: number;
       rows_with_comparable_receipt_price: number;
+      rows_with_blocked_receipt_price: number;
       rows_blocked_by_quantity_price: number;
       matched_rows_without_code: number;
       unmatched_rows_without_code: number;
@@ -131,6 +132,7 @@ interface SmokeReport {
       rows_with_receipt_quantity: number;
       rows_with_receipt_unit_price: number;
       rows_with_comparable_receipt_price: number;
+      rows_with_blocked_receipt_price: number;
       rows_blocked_by_quantity_price: number;
       matched_rows_without_code: number;
       unmatched_rows_without_code: number;
@@ -155,6 +157,7 @@ interface SmokeReport {
       name_source: string | null;
       line_total: number | null;
       receipt_line_total: number | null;
+      price_comparison_basis: string | null;
       receipt_quantity: number | null;
       receipt_unit_price: number | null;
       matched_seed_source: boolean;
@@ -440,6 +443,7 @@ describe("live OCR corpus smoke harness", () => {
             receiptLineTotal: 37.2,
             receiptQuantity: 3,
             receiptUnitPrice: 12.4,
+            priceComparisonBasis: "unit_price",
           },
         ],
         unmatchedProducts: [
@@ -452,6 +456,7 @@ describe("live OCR corpus smoke harness", () => {
             receiptLineTotal: 29.9,
             receiptQuantity: null,
             receiptUnitPrice: null,
+            priceComparisonBasis: "line_total",
           },
         ],
         intake: {
@@ -500,6 +505,7 @@ describe("live OCR corpus smoke harness", () => {
         rows_with_receipt_quantity: 1,
         rows_with_receipt_unit_price: 1,
         rows_with_comparable_receipt_price: 2,
+        rows_with_blocked_receipt_price: 0,
         rows_blocked_by_quantity_price: 0,
         matched_rows_without_code: 1,
         unmatched_rows_without_code: 1,
@@ -512,6 +518,7 @@ describe("live OCR corpus smoke harness", () => {
         rows_with_receipt_quantity: 1,
         rows_with_receipt_unit_price: 1,
         rows_with_comparable_receipt_price: 2,
+        rows_with_blocked_receipt_price: 0,
         rows_blocked_by_quantity_price: 0,
         matched_rows_without_code: 1,
         unmatched_rows_without_code: 1,
@@ -524,6 +531,7 @@ describe("live OCR corpus smoke harness", () => {
           name: "עוגיות שוקולד ציפס",
           name_source: null,
           line_total: 37.2,
+          price_comparison_basis: "unit_price",
           receipt_line_total: 37.2,
           receipt_quantity: 3,
           receipt_unit_price: 12.4,
@@ -537,6 +545,7 @@ describe("live OCR corpus smoke harness", () => {
           name: "נייר טואלט",
           name_source: null,
           line_total: 29.9,
+          price_comparison_basis: "line_total",
           receipt_line_total: 29.9,
           receipt_quantity: null,
           receipt_unit_price: null,
@@ -668,6 +677,7 @@ describe("live OCR corpus smoke harness", () => {
             receiptLineTotal: 37.2,
             receiptQuantity: 3,
             receiptUnitPrice: null,
+            priceComparisonBasis: "blocked_columnar_price",
           },
         ],
         intake: {
@@ -709,6 +719,7 @@ describe("live OCR corpus smoke harness", () => {
         rows_with_receipt_quantity: 1,
         rows_with_receipt_unit_price: 0,
         rows_with_comparable_receipt_price: 0,
+        rows_with_blocked_receipt_price: 1,
         rows_blocked_by_quantity_price: 1,
       });
       expect(report.scans[0].parsedRows?.[0]).toMatchObject({
@@ -737,6 +748,7 @@ describe("live OCR corpus smoke harness", () => {
             receiptLineTotal: 4.88,
             receiptQuantity: 0.41,
             receiptUnitPrice: null,
+            priceComparisonBasis: "blocked_columnar_price",
           },
         ],
         intake: {
@@ -778,6 +790,7 @@ describe("live OCR corpus smoke harness", () => {
         rows_with_receipt_quantity: 1,
         rows_with_receipt_unit_price: 0,
         rows_with_comparable_receipt_price: 0,
+        rows_with_blocked_receipt_price: 1,
         rows_blocked_by_quantity_price: 1,
       });
     } finally {
