@@ -116,6 +116,14 @@ The Shufersal Online accepted VLM rows were tested against the baseline DB ident
 
 Current readiness decision: `not_ready_blocked_by_identity_alias`, recorded in `docs/data/mvp-readiness-decision-2026-06-21.json`.
 
+## Runtime Diagnostic Lookup Checkpoint
+
+The flagged runtime diagnostic lookup slice is implemented in `web/src/lib/backend/runtime-matcher.ts` and `/api/scan` env wiring. Evidence is captured in `docs/data/canonical-identity-runtime-diagnostic-lookup-2026-06-21.md` and `.json`.
+
+Evaluator-passed identity-index rows can now be surfaced only when both `CANONICAL_IDENTITY_DIAGNOSTIC_LOOKUP_ENABLED=true` and `CANONICAL_IDENTITY_DIAGNOSTIC_LOOKUP_ACCEPTED=true` are set. The API emits `found_identity_diagnostic_only` diagnostics and `matched_identity_index_diagnostic_only` unmatched rows, while `products` stays empty for diagnostic-only hits.
+
+Next concrete release-gate slice: run local OCR/API/browser smoke with the diagnostic identity lookup flag enabled, verify the diagnostic rows are visible but not customer-facing cheaper cards, and keep the readiness decision as `not_ready_blocked_by_identity_alias` unless live/local evidence proves a customer-facing gate can move.
+
 ## MVP Readiness Checkpoint / Stop Rule
 
 This thread's current target is a bounded MVP readiness checkpoint, not an unbounded "finish every blocker" loop.

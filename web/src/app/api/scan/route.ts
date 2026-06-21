@@ -52,6 +52,10 @@ export async function POST(request: Request) {
       enableLivePriceComparison: true,
       enableRuntimeCandidateMatching: isRuntimeCandidateMatchingEnabled(),
       runtimeCandidateGuardrailAccepted: isRuntimeCandidateGuardrailAccepted(),
+      enableCanonicalIdentityDiagnosticLookup:
+        isCanonicalIdentityDiagnosticLookupEnabled(),
+      canonicalIdentityDiagnosticAccepted:
+        isCanonicalIdentityDiagnosticLookupAccepted(),
       ocrExactCodeRuntimeFeedAccepted: intake.ocrExactCodeRuntimeFeedAccepted,
       receiptStore: parsedRequest.receiptStore,
       snapshotDate,
@@ -247,4 +251,12 @@ function isOcrNameOnlyRuntimeFeedEnabled() {
     isRuntimeCandidateMatchingEnabled() &&
     isRuntimeCandidateGuardrailAccepted()
   );
+}
+
+function isCanonicalIdentityDiagnosticLookupEnabled() {
+  return process.env.CANONICAL_IDENTITY_DIAGNOSTIC_LOOKUP_ENABLED === "true";
+}
+
+function isCanonicalIdentityDiagnosticLookupAccepted() {
+  return process.env.CANONICAL_IDENTITY_DIAGNOSTIC_LOOKUP_ACCEPTED === "true";
 }

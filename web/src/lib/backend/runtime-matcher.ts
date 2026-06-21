@@ -2,6 +2,11 @@ import {
   classifySourceCode,
   equivalentGlobalSourceCodeVariants,
 } from "@/lib/product-identity/classify-source-code";
+import {
+  buildCanonicalIdentityIndex,
+  matchCanonicalIdentity,
+  type CanonicalIdentityCatalogRow,
+} from "@/lib/product-identity/canonical-identity-index";
 import { normalizeProductName } from "@/lib/product-identity/normalize-product-name";
 import { isCompositeOrOptionReceiptName } from "@/lib/product-identity/receipt-line-quality";
 import {
@@ -78,6 +83,8 @@ export interface RuntimeMatcherInput {
   enableLivePriceComparison?: boolean;
   enableRuntimeCandidateMatching?: boolean;
   runtimeCandidateGuardrailAccepted?: boolean;
+  enableCanonicalIdentityDiagnosticLookup?: boolean;
+  canonicalIdentityDiagnosticAccepted?: boolean;
   ocrExactCodeRuntimeFeedAccepted?: boolean;
 }
 
@@ -93,6 +100,7 @@ export interface RuntimeCapabilityFlags {
   sourceCodeExactMatchingEnabled: boolean;
   activeAliasMatchingEnabled: boolean;
   broadFuzzyMatchingEnabled: boolean;
+  canonicalIdentityDiagnosticLookupEnabled: boolean;
   fuzzyMatchingEnabled: boolean;
   guardedRuntimeCandidateMatchingEnabled: boolean;
   matchingMode: "exact_and_alias_only" | "guarded_runtime_candidates";
@@ -129,6 +137,7 @@ export interface RuntimeUnmatchedLine {
     | "matched_runtime_candidate_price_missing"
     | "matched_runtime_candidate_stale_or_no_comparable_price"
     | "matched_runtime_candidate_not_cheaper"
+    | "matched_identity_index_diagnostic_only"
     | "ambiguous_receipt_unit_price";
   unit?: string | null;
   unitPrice?: number | null;
@@ -147,6 +156,7 @@ const ZERO_FLAGS: RuntimeCapabilityFlags = {
   sourceCodeExactMatchingEnabled: false,
   activeAliasMatchingEnabled: false,
   broadFuzzyMatchingEnabled: false,
+  canonicalIdentityDiagnosticLookupEnabled: false,
   fuzzyMatchingEnabled: false,
   guardedRuntimeCandidateMatchingEnabled: false,
   matchingMode: "exact_and_alias_only",
@@ -176,6 +186,12 @@ export function buildRuntimeScanResponse(
   const runtimeCandidateMatchingEnabled =
     input.enableRuntimeCandidateMatching === true &&
     input.runtimeCandidateGuardrailAccepted === true;
+  const canonicalIdentityDiagnosticLookupEnabled =
+    input.enableCanonicalIdentityDiagnosticLookup === true &&
+    input.canonicalIdentityDiagnosticAccepted === true;
+  const canonicalIdentityIndex = canonicalIdentityDiagnosticLookupEnabled
+    ? buildCanonicalIdentityIndex(input.catalogRows.map(toCanonicalIdentityCatalogRow))
+    : null;
   const matchingMode = runtimeCandidateMatchingEnabled
     ? "guarded_runtime_candidates"
     : "exact_and_alias_only";
@@ -342,6 +358,23 @@ export function buildRuntimeScanResponse(
       continue;
     }
 
+    const identityDiagnosticGroup = chooseCanonicalIdentityDiagnosticGroup(
+      input.catalogRows,
+      line,
+      canonicalIdentityIndex,
+    );
+
+    if (identityDiagnosticGroup) {
+      pushIdentityDiagnosticOnly(
+        line,
+        identityDiagnosticGroup,
+        unmatchedLines,
+        matchDiagnostics,
+        input.snapshotDate,
+      );
+      continue;
+    }
+
     const reason = fallbackUnmatchedReason(line, sourceCode);
     pushUnmatchedLine(unmatchedLines, line, reason);
     pushMatchDiagnostic(matchDiagnostics, line, "no_safe_match", reason);
@@ -379,6 +412,7 @@ export function buildRuntimeScanResponse(
         sourceCodeExactMatchingEnabled,
         activeAliasMatchingEnabled,
         broadFuzzyMatchingEnabled: false,
+        canonicalIdentityDiagnosticLookupEnabled,
         fuzzyMatchingEnabled: false,
         guardedRuntimeCandidateMatchingEnabled: runtimeCandidateMatchingEnabled,
         matchingMode,
@@ -397,6 +431,7 @@ export function buildRuntimeScanResponse(
       sourceCodeExactMatchingEnabled,
       activeAliasMatchingEnabled,
       broadFuzzyMatchingEnabled: false,
+      canonicalIdentityDiagnosticLookupEnabled,
       fuzzyMatchingEnabled: false,
       guardedRuntimeCandidateMatchingEnabled: runtimeCandidateMatchingEnabled,
       matchingMode,
@@ -415,6 +450,9 @@ export function buildRuntimeScanResponse(
             "runtime_candidate_matching_blocked_until_guardrail",
             "fuzzy_matching_blocked_until_false_positive_evaluator",
           ]),
+      ...(canonicalIdentityDiagnosticLookupEnabled
+        ? ["canonical_identity_diagnostic_lookup_not_customer_facing"]
+        : ["canonical_identity_diagnostic_lookup_blocked_until_evaluator"]),
       ...(input.ocrExactCodeRuntimeFeedAccepted
         ? []
         : ["ocr_provider_blocked_until_benchmark"]),
@@ -868,6 +906,87 @@ function chooseRuntimeCandidateGroup(
     barcode: null,
     matchKind: "runtime_candidate",
     rows,
+  };
+}
+
+function chooseCanonicalIdentityDiagnosticGroup(
+  catalogRows: RuntimeCatalogRow[],
+  line: ReceiptLineInput,
+  index: ReturnType<typeof buildCanonicalIdentityIndex> | null,
+): CatalogGroup | undefined {
+  if (!index) return undefined;
+
+  const identityMatch = matchCanonicalIdentity(
+    {
+      id: line.id,
+      rawName: line.rawName,
+      itemCode: line.itemCode,
+    },
+    index,
+  );
+  if (identityMatch.status !== "active_runtime" || !identityMatch.selected) {
+    return undefined;
+  }
+
+  const canonicalProductId = identityMatch.selected.canonicalProductId;
+  const rows = catalogRows.filter(
+    (row) => row.canonicalProductId === canonicalProductId,
+  );
+  if (rows.length === 0) return undefined;
+
+  return {
+    canonicalProductId,
+    canonicalName: rows[0].canonicalName,
+    barcode: null,
+    matchKind: "runtime_candidate",
+    rows,
+  };
+}
+
+function pushIdentityDiagnosticOnly(
+  line: ReceiptLineInput,
+  group: CatalogGroup,
+  unmatchedLines: RuntimeUnmatchedLine[],
+  matchDiagnostics: MatchDiagnostic[],
+  snapshotDate: string,
+) {
+  const selectedRow = chooseBestCatalogRow(
+    group.rows,
+    true,
+    snapshotDate,
+  );
+  const receiptPrice = normalizeReceiptPriceEvidence(line);
+  pushUnmatchedLine(unmatchedLines, line, "matched_identity_index_diagnostic_only");
+  pushMatchDiagnostic(
+    matchDiagnostics,
+    line,
+    "found_identity_diagnostic_only",
+    "matched_identity_index_diagnostic_only",
+    {
+      canonicalProductId: group.canonicalProductId,
+      matchKind: "identity_index",
+      receiptComparableUnitPrice: receiptPrice.comparableUnitPrice,
+      receiptQuantity: receiptPrice.quantity,
+      selectedPrice: selectedRow.price,
+    },
+  );
+}
+
+function toCanonicalIdentityCatalogRow(
+  row: RuntimeCatalogRow,
+): CanonicalIdentityCatalogRow {
+  return {
+    sourceProductId: row.sourceProductId,
+    sourceItemCode: row.sourceItemCode,
+    sourceItemName: row.sourceItemName,
+    barcodeKind: row.barcodeKind,
+    canonicalProductId: row.canonicalProductId,
+    canonicalName: row.canonicalName,
+    brand: row.brand ?? null,
+    manufacturerName: row.manufacturerName ?? null,
+    quantityValue: row.quantityValue ?? null,
+    quantityUnit: row.quantityUnit ?? null,
+    packCount: row.packCount ?? null,
   };
 }
 

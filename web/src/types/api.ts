@@ -103,6 +103,7 @@ export type MatchDiagnosticStatus =
   | "found_cheaper"
   | "found_not_cheaper"
   | "found_stale_or_no_comparable_price"
+  | "found_identity_diagnostic_only"
   | "ambiguous_conflict"
   | "no_safe_match";
 
@@ -112,7 +113,12 @@ export interface MatchDiagnostic {
   barcode: string | null;
   status: MatchDiagnosticStatus;
   reason: string;
-  matchKind?: "source_code" | "active_alias" | "runtime_candidate" | null;
+  matchKind?:
+    | "source_code"
+    | "active_alias"
+    | "runtime_candidate"
+    | "identity_index"
+    | null;
   canonicalProductId?: string | null;
   selectedPrice?: number | null;
   receiptComparableUnitPrice?: number | null;
@@ -230,6 +236,7 @@ export interface ScanResponse {
     /** @deprecated Broad fuzzy matching is not enabled for the MVP runtime. Use guardedRuntimeCandidateMatchingEnabled for guarded runtime-only candidate matching. */
     fuzzyMatchingEnabled: boolean;
     broadFuzzyMatchingEnabled?: boolean;
+    canonicalIdentityDiagnosticLookupEnabled?: boolean;
     guardedRuntimeCandidateMatchingEnabled?: boolean;
     matchingMode?: "exact_and_alias_only" | "guarded_runtime_candidates";
     runtimeCandidateMatchingEnabled?: boolean;

@@ -57,6 +57,8 @@ describe("POST /api/scan OCR intake", () => {
     delete process.env.RUNTIME_CANDIDATE_MATCHING_ENABLED;
     delete process.env.RUNTIME_CANDIDATE_GUARDRAIL_ACCEPTED;
     delete process.env.OCR_NAME_ONLY_RUNTIME_FEED_ENABLED;
+    delete process.env.CANONICAL_IDENTITY_DIAGNOSTIC_LOOKUP_ENABLED;
+    delete process.env.CANONICAL_IDENTITY_DIAGNOSTIC_LOOKUP_ACCEPTED;
     vi.mocked(loadActiveAliasCatalog).mockResolvedValue([]);
     vi.mocked(loadManualSeedDemoCatalog).mockResolvedValue(catalogRows);
     vi.mocked(saveScanSession).mockResolvedValue("scan_session_1");
@@ -260,6 +262,73 @@ describe("POST /api/scan OCR intake", () => {
         releaseStatus: "diagnostic_until_live_smoke",
       },
     });
+  });
+
+  it("wires canonical identity lookup as diagnostic-only behind explicit server flags", async () => {
+    process.env.CANONICAL_IDENTITY_DIAGNOSTIC_LOOKUP_ENABLED = "true";
+    process.env.CANONICAL_IDENTITY_DIAGNOSTIC_LOOKUP_ACCEPTED = "true";
+    vi.mocked(isGoogleVisionConfigured).mockReturnValue(false);
+    vi.mocked(isGoogleVisionOcrExecutionAllowed).mockReturnValue(false);
+    vi.mocked(loadManualSeedDemoCatalog).mockResolvedValue([
+      {
+        ...catalogRows[0],
+        sourceProductId: "sp_badin_blue",
+        sourceItemCode: "7290000342856",
+        sourceItemName: "בדין מרכך כביסה כחול",
+        normalizedSourceName: "בדין מרכך כביסה כחול",
+        barcodeKind: "global_ean13",
+        canonicalProductId: "cp_badin_blue",
+        canonicalName: "בדין מרכך כביסה כחול",
+        normalizedCanonicalName: "בדין מרכך כביסה כחול",
+        brand: "בדין",
+        manufacturerName: "בדין",
+        price: 24.9,
+      },
+    ]);
+
+    const response = await POST(
+      buildJsonRequest({
+        lines: [
+          {
+            id: "manual_identity_index_1",
+            rawName: "כביסה בדין כחול 4 קג",
+            itemCode: "342856",
+            lineTotal: 29.9,
+          },
+        ],
+      }),
+    );
+    const body = (await response.json()) as ScanResponse;
+
+    expect(response.status).toBe(200);
+    expect(body.products).toEqual([]);
+    expect(body.unmatchedProducts).toEqual([
+      expect.objectContaining({
+        id: "manual_identity_index_1",
+        barcode: "342856",
+        reason: "matched_identity_index_diagnostic_only",
+      }),
+    ]);
+    expect(body.matchDiagnostics).toEqual([
+      expect.objectContaining({
+        lineId: "manual_identity_index_1",
+        status: "found_identity_diagnostic_only",
+        reason: "matched_identity_index_diagnostic_only",
+        matchKind: "identity_index",
+        canonicalProductId: "cp_badin_blue",
+        selectedPrice: 24.9,
+        receiptComparableUnitPrice: 29.9,
+      }),
+    ]);
+    expect(body.capabilityFlags).toMatchObject({
+      canonicalIdentityDiagnosticLookupEnabled: true,
+      broadFuzzyMatchingEnabled: false,
+      fuzzyMatchingEnabled: false,
+      livePriceComparisonReady: false,
+    });
+    expect(body.intake?.blockers).toContain(
+      "canonical_identity_diagnostic_lookup_not_customer_facing",
+    );
   });
 
   it("returns only sanitized OCR header source-context hints", async () => {

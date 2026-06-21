@@ -1,0 +1,45 @@
+{
+  "artifact": "canonical_identity_runtime_diagnostic_lookup",
+  "artifact_version": "0.1",
+  "generated_at": "2026-06-21T20:51:51Z",
+  "status": "diagnostic_only_no_customer_facing_promotion",
+  "source_evidence_refs": {
+    "identity_index": "docs/data/canonical-identity-index-vlm-shufersal-online-2026-06-21.json",
+    "identity_index_evaluator": "docs/data/canonical-identity-index-evaluator-vlm-shufersal-online-2026-06-21.json",
+    "readiness_decision": "docs/data/mvp-readiness-decision-2026-06-21.json"
+  },
+  "runtime_flags": {
+    "required": [
+      "CANONICAL_IDENTITY_DIAGNOSTIC_LOOKUP_ENABLED=true",
+      "CANONICAL_IDENTITY_DIAGNOSTIC_LOOKUP_ACCEPTED=true"
+    ],
+    "broad_fuzzy_matching_enabled": false,
+    "runtime_candidate_matching_required": false,
+    "customer_facing_products_promoted": false
+  },
+  "expected_runtime_behavior": {
+    "active_identity_index_rows_can_emit_match_diagnostics": true,
+    "diagnostic_status": "found_identity_diagnostic_only",
+    "unmatched_reason": "matched_identity_index_diagnostic_only",
+    "products_array_stays_empty_for_diagnostic_only_hits": true,
+    "live_price_comparison_ready_stays_false_without_customer_facing_products": true
+  },
+  "verification": {
+    "commands": [
+      "pnpm --dir web exec vitest run src/lib/backend/__tests__/runtime-matcher.test.ts --pool=forks --maxWorkers=1",
+      "pnpm --dir web exec vitest run src/app/api/scan/__tests__/route.test.ts --pool=forks --maxWorkers=1"
+    ],
+    "results": {
+      "runtime_matcher_tests": "passed: 42",
+      "scan_route_tests": "passed: 13"
+    }
+  },
+  "capability_flags": {
+    "may_activate_aliases": false,
+    "may_enable_broad_fuzzy_matching": false,
+    "may_promote_customer_facing_matches": false,
+    "may_write_db": false,
+    "may_claim_arbitrary_receipt_support": false
+  },
+  "readiness_decision_after_slice": "not_ready_blocked_by_identity_alias"
+}

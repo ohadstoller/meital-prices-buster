@@ -86,7 +86,7 @@ receipt image -> VLM structured row extraction -> validation/gates -> canonical 
 3. Canonical identity-index evaluator over diagnostic statuses.
 4. Diagnostic identity-only source expansion experiment.
 5. Runtime diagnostic counters that expose each stage.
-6. Only after evaluator proof: activate safe identity-index rows for runtime lookup.
+6. Runtime diagnostic lookup for evaluator-passed identity-index rows.
 7. Only after local/live smoke: consider customer-facing promotion.
 
 ## Next Planned Slice: Identity-Only Source Expansion Experiment
@@ -129,6 +129,14 @@ The experiment ran against the Shufersal Online accepted VLM rows and the availa
 Result: the available expanded identity-only evidence added 11 synthetic identity-only rows, but produced 0 improved rows, 0 worsened rows, and 0 newly ambiguous rows. Active-runtime remained 5, needs-review remained 1, blocked remained 16, and no-candidate remained 5 after valid global barcode misses, risky exact-code/name-pairing conflicts, quantity/unit-only name overlaps, top-ranked exact-code requirements, beverage variant blockers, and source-code-suffix plus name-token clear-gap checks were hardened to fail closed. A fuller selected-store staging stress check added 13,026 synthetic identity-only rows, improved 0 rows, worsened 6 rows, and created 6 newly ambiguous rows. The safe-lift threshold was not met.
 
 Do not productionize the identity-only source expansion layer from this result. The current bounded readiness decision is `not_ready_blocked_by_identity_alias`, recorded in `docs/data/mvp-readiness-decision-2026-06-21.json`.
+
+## Runtime Diagnostic Lookup Result
+
+The runtime diagnostic lookup slice is implemented in `web/src/lib/backend/runtime-matcher.ts` and `/api/scan` flag wiring. Evidence is recorded in `docs/data/canonical-identity-runtime-diagnostic-lookup-2026-06-21.md` and `.json`.
+
+Result: evaluator-passed identity-index rows can be exposed behind `CANONICAL_IDENTITY_DIAGNOSTIC_LOOKUP_ENABLED=true` and `CANONICAL_IDENTITY_DIAGNOSTIC_LOOKUP_ACCEPTED=true` as `found_identity_diagnostic_only` / `matched_identity_index_diagnostic_only`. These rows remain in `unmatchedProducts`, `products` stays empty for diagnostic-only hits, and customer-facing savings remain fail-closed.
+
+This does not write DB truth, activate aliases, enable broad/default fuzzy matching, expand comparison prices, claim arbitrary receipt support, or move live-proof gates. The next release-gate slice is local OCR/API/browser smoke with the diagnostic identity flag enabled to verify end-to-end visibility before any customer-facing promotion is considered.
 
 ## Bounded MVP Readiness Checkpoint
 

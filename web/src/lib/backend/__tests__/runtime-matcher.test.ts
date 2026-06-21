@@ -549,6 +549,135 @@ describe("buildRuntimeScanResponse", () => {
     expect(report.unmatchedLines).toEqual([]);
   });
 
+  it("can surface evaluator-passed identity-index rows as diagnostic-only located evidence", () => {
+    const report = buildRuntimeScanResponse({
+      receiptLines: [
+        {
+          id: "line_identity_index_diagnostic",
+          rawName: "כביסה בדין כחול 4 קג",
+          itemCode: "342856",
+          lineTotal: 29.9,
+        },
+      ],
+      catalogRows: [
+        {
+          ...baseRow,
+          sourceProductId: "sp_badin_blue",
+          sourceItemCode: "7290000342856",
+          sourceItemName: "בדין מרכך כביסה כחול",
+          normalizedSourceName: "בדין מרכך כביסה כחול",
+          barcodeKind: "global_ean13",
+          canonicalProductId: "cp_badin_blue",
+          canonicalName: "בדין מרכך כביסה כחול",
+          normalizedCanonicalName: "בדין מרכך כביסה כחול",
+          brand: "בדין",
+          manufacturerName: "בדין",
+          price: 24.9,
+          unitPrice: 24.9,
+        },
+        {
+          ...baseRow,
+          sourceProductId: "sp_badin_blue_rami",
+          sourceItemCode: "7290000342856",
+          sourceItemName: "בדין מרכך כביסה כחול",
+          normalizedSourceName: "בדין מרכך כביסה כחול",
+          barcodeKind: "global_ean13",
+          canonicalProductId: "cp_badin_blue",
+          canonicalName: "בדין מרכך כביסה כחול",
+          normalizedCanonicalName: "בדין מרכך כביסה כחול",
+          brand: "בדין",
+          manufacturerName: "בדין",
+          chainName: "rami_levy",
+          chainHebrewName: "רמי לוי",
+          price: 22.9,
+          unitPrice: 22.9,
+        },
+      ],
+      enableLivePriceComparison: true,
+      enableCanonicalIdentityDiagnosticLookup: true,
+      canonicalIdentityDiagnosticAccepted: true,
+      receiptStore: { name: "demo", chain: "manual", city: "Ramat Gan" },
+      snapshotDate: "2026-06-10",
+    });
+
+    expect(report.scanResponse.products).toEqual([]);
+    expect(report.unmatchedLines).toEqual([
+      expect.objectContaining({
+        lineId: "line_identity_index_diagnostic",
+        itemCode: "342856",
+        reason: "matched_identity_index_diagnostic_only",
+      }),
+    ]);
+    expect(report.scanResponse.matchDiagnostics).toEqual([
+      expect.objectContaining({
+        lineId: "line_identity_index_diagnostic",
+        status: "found_identity_diagnostic_only",
+        reason: "matched_identity_index_diagnostic_only",
+        matchKind: "identity_index",
+        canonicalProductId: "cp_badin_blue",
+        selectedPrice: 22.9,
+        receiptComparableUnitPrice: 29.9,
+      }),
+    ]);
+    expect(report.capabilityFlags).toMatchObject({
+      canonicalIdentityDiagnosticLookupEnabled: true,
+      broadFuzzyMatchingEnabled: false,
+      fuzzyMatchingEnabled: false,
+      livePriceComparisonReady: false,
+    });
+    expect(report.blockerCodes).toContain(
+      "canonical_identity_diagnostic_lookup_not_customer_facing",
+    );
+  });
+
+  it("keeps identity-index diagnostic lookup blocked unless both explicit flags are enabled", () => {
+    const report = buildRuntimeScanResponse({
+      receiptLines: [
+        {
+          id: "line_identity_index_blocked",
+          rawName: "כביסה בדין כחול 4 קג",
+          itemCode: "342856",
+          lineTotal: 29.9,
+        },
+      ],
+      catalogRows: [
+        {
+          ...baseRow,
+          sourceProductId: "sp_badin_blue",
+          sourceItemCode: "7290000342856",
+          sourceItemName: "בדין מרכך כביסה כחול",
+          normalizedSourceName: "בדין מרכך כביסה כחול",
+          barcodeKind: "global_ean13",
+          canonicalProductId: "cp_badin_blue",
+          canonicalName: "בדין מרכך כביסה כחול",
+          normalizedCanonicalName: "בדין מרכך כביסה כחול",
+          brand: "בדין",
+          manufacturerName: "בדין",
+          price: 24.9,
+        },
+      ],
+      enableLivePriceComparison: true,
+      enableCanonicalIdentityDiagnosticLookup: true,
+      canonicalIdentityDiagnosticAccepted: false,
+      receiptStore: { name: "demo", chain: "manual", city: "Ramat Gan" },
+      snapshotDate: "2026-06-10",
+    });
+
+    expect(report.scanResponse.products).toEqual([]);
+    expect(report.unmatchedLines).toEqual([
+      expect.objectContaining({
+        lineId: "line_identity_index_blocked",
+        reason: "no_seed_source_match",
+      }),
+    ]);
+    expect(report.capabilityFlags.canonicalIdentityDiagnosticLookupEnabled).toBe(
+      false,
+    );
+    expect(report.blockerCodes).toContain(
+      "canonical_identity_diagnostic_lookup_blocked_until_evaluator",
+    );
+  });
+
   it("fails closed when runtime catalog candidates are ambiguous", () => {
     const report = buildRuntimeScanResponse({
       receiptLines: [
