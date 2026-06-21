@@ -8,18 +8,18 @@
     "acceptedAsCurrentLocalProof": false,
     "acceptedAsLatestProof": false,
     "freshness": "remote_deploy_version_readback_latest_unasserted",
-    "deployedCommitSha": "5b9e5c6ddc0c953a844aece94629fff3dfbd399b",
+    "deployedCommitSha": "5c7995f0d09e166b19d088e628ffea30691d80d6",
     "deployedBranch": "main",
     "expectedCommitSha": null
   },
   "version": {
     "status": 200,
     "git": {
-      "commitSha": "5b9e5c6ddc0c953a844aece94629fff3dfbd399b",
+      "commitSha": "5c7995f0d09e166b19d088e628ffea30691d80d6",
       "branch": "main"
     },
     "railway": {
-      "deploymentId": "758ca3cf-4820-491b-a198-f15e953268e2",
+      "deploymentId": "ecfeaf25-642c-4bf9-909f-953a704fcd09",
       "environmentName": "production",
       "projectId": "428884af-5dee-475e-ad1b-a258aa3add80",
       "serviceId": "ba0564ce-d5dd-4055-9fa6-b746003fabe5",
