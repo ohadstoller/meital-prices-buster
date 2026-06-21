@@ -91,10 +91,29 @@ describe("selected-store catalog search import CLI", () => {
     const scriptSource = readFileSync(scriptPath, "utf8");
 
     expect(scriptSource).toContain(
-      "COALESCE(raw->>'import_policy', raw->>'catalog_expansion_policy')",
+      "COALESCE(source_products.raw->>'import_policy', source_products.raw->>'catalog_expansion_policy')",
     );
     expect(scriptSource).toContain("COMPATIBLE_EXISTING_SOURCE_POLICIES.has(policy)");
     expect(scriptSource).toContain("existing_source_canonical_key_mismatch");
+  });
+
+  it("uses one bulk server-side write path for catalog search materialization", () => {
+    const scriptSource = readFileSync(scriptPath, "utf8");
+
+    expect(scriptSource).toContain("runBulkCatalogSearchImport");
+    expect(scriptSource).toContain("CREATE OR REPLACE FUNCTION pg_temp.import_selected_store_catalog_search");
+    expect(scriptSource).toContain("IF alias_count = 0 THEN");
+    expect(scriptSource).toContain('write_strategy: "bulk_server_side_upsert"');
+    expect(scriptSource).toContain('writeStrategy === "bulk_server_side_upsert"');
+  });
+
+  it("bulk-loads existing source rows before conflict filtering", () => {
+    const scriptSource = readFileSync(scriptPath, "utf8");
+
+    expect(scriptSource).toContain("loadExistingSourceRowsByKey");
+    expect(scriptSource).toContain("jsonb_to_recordset($1::jsonb)");
+    expect(scriptSource).toContain("SELECT DISTINCT chain_id, source_item_code");
+    expect(scriptSource).toContain("existingSourceRowsByKey.get");
   });
 
   it("rejects compatible-policy existing source rows when identity fields drift", async () => {

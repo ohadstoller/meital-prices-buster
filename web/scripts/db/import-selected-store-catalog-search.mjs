@@ -449,44 +449,290 @@ async function runImport(client, plan, input) {
   }
 
   const snapshotId = await upsertImportSnapshot(client, targets, input);
-  const chainIdsByKey = await resolveChains(client, plan.selectedStores);
-  const storesByRef = await resolveStores(client, plan.selectedStores, chainIdsByKey);
-
-  for (const candidate of targets.importCandidates) {
-    const canonicalId = await upsertCanonicalProduct(client, candidate);
-    await upsertInactiveBarcodeAlias(client, candidate, canonicalId);
-
-    for (const sourceRow of candidate.source_rows) {
-      const sourceProductId = await upsertSourceProduct(
-        client,
-        candidate,
-        sourceRow,
-        chainIdsByKey[sourceRow.chain_key],
-      );
-      await upsertStorePrice(
-        client,
-        sourceRow,
-        canonicalId,
-        sourceProductId,
-        storesByRef[sourceRow.store_ref],
-        snapshotId,
-      );
-    }
-  }
+  await runBulkCatalogSearchImport(client, targets.importCandidates, snapshotId);
 
   return {
     ...withSkippedConflictEvidence(await verifyImport(client, targets), targets),
-    write_strategy: "row_by_row_upsert",
+    write_strategy: "bulk_server_side_upsert",
   };
+}
+
+async function runBulkCatalogSearchImport(client, candidates, importSnapshotId) {
+  if (candidates.length === 0) return;
+
+  await client.query(`
+    CREATE OR REPLACE FUNCTION pg_temp.import_selected_store_catalog_search(
+      candidates jsonb,
+      import_snapshot_id bigint,
+      import_policy text,
+      seed_alias_policy text
+    ) RETURNS void
+    LANGUAGE plpgsql
+    AS $$
+    DECLARE
+      candidate record;
+      source_row record;
+      canonical_id bigint;
+      imported_source_product_id bigint;
+      imported_chain_id integer;
+      imported_store_id integer;
+      alias_count integer;
+      alias_active boolean;
+    BEGIN
+      FOR candidate IN
+        SELECT *
+        FROM jsonb_to_recordset(candidates) AS candidate(
+          barcode_kind text,
+          canonical_key text,
+          canonical_name text,
+          identity_rule text,
+          manufacturer_name text,
+          normalized_alias text,
+          normalized_name text,
+          quantity_unit text,
+          quantity_value numeric,
+          source_rows jsonb,
+          unit_of_measure text
+        )
+      LOOP
+        SELECT count(*)::integer
+        INTO alias_count
+        FROM product_aliases
+        WHERE normalized_alias = candidate.normalized_alias
+          AND alias_type = 'barcode'
+          AND alias_creation_method = 'barcode_global';
+
+        IF alias_count > 1 THEN
+          RAISE EXCEPTION 'Duplicate barcode alias identity exists for %.', candidate.normalized_alias;
+        END IF;
+
+        SELECT canonical_product_id, active
+        INTO canonical_id, alias_active
+        FROM product_aliases
+        WHERE normalized_alias = candidate.normalized_alias
+          AND alias_type = 'barcode'
+          AND alias_creation_method = 'barcode_global'
+        ORDER BY id ASC
+        LIMIT 1;
+
+        IF canonical_id IS NOT NULL THEN
+          IF alias_active IS DISTINCT FROM false THEN
+            RAISE EXCEPTION 'Existing active barcode alias found for %.', candidate.normalized_alias;
+          END IF;
+        ELSE
+          INSERT INTO canonical_products
+            (canonical_name, normalized_name, brand, manufacturer_name, category, quantity_value, quantity_unit, pack_count, review_status)
+          VALUES
+            (candidate.canonical_name, candidate.normalized_name, NULL, candidate.manufacturer_name, NULL, candidate.quantity_value, candidate.quantity_unit, NULL, 'needs_review')
+          RETURNING id INTO canonical_id;
+        END IF;
+
+        IF alias_count = 0 THEN
+          INSERT INTO product_aliases
+            (canonical_product_id, source_product_id, alias_name, normalized_alias, alias_type, alias_creation_method, confidence, active, reasons, reviewed_at)
+          VALUES (
+            canonical_id,
+            NULL,
+            candidate.normalized_alias,
+            candidate.normalized_alias,
+            'barcode',
+            'barcode_global',
+            0,
+            false,
+            jsonb_build_object(
+              'activation_blockers', jsonb_build_array(
+                'active_aliases_require_manifest_evaluator_gate',
+                'fuzzy_matching_disabled'
+              ),
+              'barcode_kind', candidate.barcode_kind,
+              'import_policy', import_policy,
+              'identity_rule', candidate.identity_rule,
+              'seed_policy', seed_alias_policy,
+              'source_evidence_refs', (
+                SELECT jsonb_agg(row_ref)
+                FROM jsonb_array_elements(candidate.source_rows) AS source_item(source_json)
+                CROSS JOIN LATERAL (SELECT source_item.source_json->>'source_row_ref' AS row_ref) AS refs
+              ),
+              'supporting_store_refs', (
+                SELECT jsonb_agg(store_ref)
+                FROM jsonb_array_elements(candidate.source_rows) AS source_item(source_json)
+                CROSS JOIN LATERAL (SELECT source_item.source_json->>'store_ref' AS store_ref) AS refs
+              )
+            ),
+            NULL
+          );
+        END IF;
+
+        UPDATE product_aliases
+        SET
+          reasons = jsonb_build_object(
+            'activation_blockers', jsonb_build_array(
+              'active_aliases_require_manifest_evaluator_gate',
+              'fuzzy_matching_disabled'
+            ),
+            'barcode_kind', candidate.barcode_kind,
+            'import_policy', import_policy,
+            'identity_rule', candidate.identity_rule,
+            'seed_policy', seed_alias_policy,
+            'source_evidence_refs', (
+              SELECT jsonb_agg(row_ref)
+              FROM jsonb_array_elements(candidate.source_rows) AS source_item(source_json)
+              CROSS JOIN LATERAL (SELECT source_item.source_json->>'source_row_ref' AS row_ref) AS refs
+            ),
+            'supporting_store_refs', (
+              SELECT jsonb_agg(store_ref)
+              FROM jsonb_array_elements(candidate.source_rows) AS source_item(source_json)
+              CROSS JOIN LATERAL (SELECT source_item.source_json->>'store_ref' AS store_ref) AS refs
+            )
+          ),
+          confidence = 0
+        WHERE canonical_product_id = canonical_id
+          AND source_product_id IS NULL
+          AND normalized_alias = candidate.normalized_alias
+          AND alias_type = 'barcode'
+          AND alias_creation_method = 'barcode_global'
+          AND active = false;
+
+        FOR source_row IN
+          SELECT *
+          FROM jsonb_to_recordset(candidate.source_rows) AS source_row(
+            barcode_kind text,
+            chain_code text,
+            chain_key text,
+            item_price numeric,
+            manufacturer_name text,
+            normalized_source_item_name text,
+            price_update_date date,
+            quantity_unit text,
+            quantity_value numeric,
+            source_file text,
+            source_item_code text,
+            source_item_name text,
+            source_row_ref text,
+            snapshot_date date,
+            store_code text,
+            store_ref text,
+            unit_of_measure text,
+            unit_price numeric
+          )
+        LOOP
+          SELECT id INTO imported_chain_id FROM chains WHERE chain_code = source_row.chain_code;
+          IF imported_chain_id IS NULL THEN
+            RAISE EXCEPTION 'Expected seeded chain row for %.', source_row.chain_key;
+          END IF;
+
+          SELECT id INTO imported_store_id
+          FROM stores
+          WHERE stores.chain_id = imported_chain_id
+            AND stores.external_store_id = source_row.store_code;
+          IF imported_store_id IS NULL THEN
+            RAISE EXCEPTION 'Expected seeded store row for %.', source_row.store_ref;
+          END IF;
+
+          INSERT INTO source_products
+            (
+              chain_id,
+              source_item_code,
+              source_item_name,
+              normalized_name,
+              manufacturer_name,
+              brand,
+              category,
+              quantity_value,
+              quantity_unit,
+              unit_of_measure,
+              pack_count,
+              barcode_kind,
+              is_weighted,
+              first_snapshot_date,
+              last_snapshot_date,
+              raw
+            )
+          VALUES
+            (
+              imported_chain_id,
+              source_row.source_item_code,
+              source_row.source_item_name,
+              source_row.normalized_source_item_name,
+              source_row.manufacturer_name,
+              NULL,
+              NULL,
+              source_row.quantity_value,
+              source_row.quantity_unit,
+              source_row.unit_of_measure,
+              NULL,
+              source_row.barcode_kind,
+              false,
+              source_row.snapshot_date,
+              source_row.snapshot_date,
+              jsonb_build_object(
+                'canonical_key', candidate.canonical_key,
+                'import_policy', import_policy,
+                'identity_rule', candidate.identity_rule,
+                'price_update_date', source_row.price_update_date,
+                'source_file', source_row.source_file,
+                'source_row_ref', source_row.source_row_ref,
+                'store_ref', source_row.store_ref
+              )
+            )
+          ON CONFLICT (chain_id, source_item_code) DO UPDATE SET
+            source_item_name = EXCLUDED.source_item_name,
+            normalized_name = EXCLUDED.normalized_name,
+            manufacturer_name = EXCLUDED.manufacturer_name,
+            quantity_value = EXCLUDED.quantity_value,
+            quantity_unit = EXCLUDED.quantity_unit,
+            unit_of_measure = EXCLUDED.unit_of_measure,
+            barcode_kind = EXCLUDED.barcode_kind,
+            is_weighted = false,
+            first_snapshot_date = EXCLUDED.first_snapshot_date,
+            last_snapshot_date = EXCLUDED.last_snapshot_date,
+            raw = EXCLUDED.raw,
+            updated_at = now()
+          RETURNING id INTO imported_source_product_id;
+
+          INSERT INTO store_prices
+            (store_id, source_product_id, canonical_product_id, import_snapshot_id, price, unit_price, price_update_date, snapshot_date, source)
+          VALUES
+            (imported_store_id, imported_source_product_id, canonical_id, import_snapshot_id, source_row.item_price, source_row.unit_price, source_row.price_update_date, source_row.snapshot_date, 'portal')
+          ON CONFLICT (store_id, source_product_id, snapshot_date) DO UPDATE SET
+            canonical_product_id = EXCLUDED.canonical_product_id,
+            import_snapshot_id = EXCLUDED.import_snapshot_id,
+            price = EXCLUDED.price,
+            unit_price = EXCLUDED.unit_price,
+            price_update_date = EXCLUDED.price_update_date,
+            source = 'portal',
+            imported_at = now();
+        END LOOP;
+      END LOOP;
+    END;
+    $$;
+  `);
+
+  await client.query(
+    "SELECT pg_temp.import_selected_store_catalog_search($1::jsonb, $2, $3, $4)",
+    [JSON.stringify(candidatesForBulkImport(candidates)), importSnapshotId, IMPORT_POLICY, SEED_ALIAS_POLICY],
+  );
+}
+
+function candidatesForBulkImport(candidates) {
+  return candidates.map((candidate) => ({
+    ...candidate,
+    normalized_alias: candidate.source_rows[0].source_item_code,
+  }));
 }
 
 async function resolveDatabaseTargets(client, plan) {
   const importCandidates = [];
   const skippedConflictingCandidates = [];
   const chainIdsByKey = await resolveChains(client, plan.selectedStores);
+  const existingSourceRowsByKey = await loadExistingSourceRowsByKey(
+    client,
+    plan.acceptedCandidates,
+    chainIdsByKey,
+  );
 
   for (const candidate of plan.acceptedCandidates) {
-    const conflict = await findIncompatibleExistingSource(client, candidate, chainIdsByKey);
+    const conflict = findIncompatibleExistingSource(candidate, chainIdsByKey, existingSourceRowsByKey);
     if (conflict) {
       skippedConflictingCandidates.push({
         canonical_key: candidate.canonical_key,
@@ -505,25 +751,78 @@ async function resolveDatabaseTargets(client, plan) {
   };
 }
 
-async function findIncompatibleExistingSource(client, candidate, chainIdsByKey) {
+async function loadExistingSourceRowsByKey(client, candidates, chainIdsByKey) {
+  const targetPairs = uniqueSourceTargets(candidates, chainIdsByKey);
+  const rowsByKey = new Map();
+  if (targetPairs.length === 0) return rowsByKey;
+
+  const result = await client.query(
+    `
+      WITH targets AS (
+        SELECT DISTINCT chain_id, source_item_code
+        FROM jsonb_to_recordset($1::jsonb) AS target(
+          chain_id integer,
+          source_item_code text
+        )
+      )
+      SELECT
+        targets.chain_id,
+        targets.source_item_code,
+        source_products.barcode_kind,
+        COALESCE(source_products.raw->>'import_policy', source_products.raw->>'catalog_expansion_policy') AS source_policy,
+        source_products.raw->>'canonical_key' AS canonical_key,
+        source_products.raw->>'identity_rule' AS identity_rule,
+        source_products.raw->>'store_ref' AS store_ref
+      FROM targets
+      JOIN source_products
+        ON source_products.chain_id = targets.chain_id
+       AND source_products.source_item_code = targets.source_item_code
+      ORDER BY targets.chain_id ASC, targets.source_item_code ASC, source_products.id ASC
+    `,
+    [JSON.stringify(targetPairs)],
+  );
+
+  for (const row of result.rows) {
+    const key = sourceLookupKey(row.chain_id, row.source_item_code);
+    const rows = rowsByKey.get(key) ?? [];
+    rows.push(row);
+    rowsByKey.set(key, rows);
+  }
+
+  return rowsByKey;
+}
+
+function uniqueSourceTargets(candidates, chainIdsByKey) {
+  const seen = new Set();
+  const targets = [];
+  for (const candidate of candidates) {
+    for (const sourceRow of candidate.source_rows) {
+      const chainId = chainIdsByKey[sourceRow.chain_key];
+      const key = sourceLookupKey(chainId, sourceRow.source_item_code);
+      if (seen.has(key)) continue;
+      seen.add(key);
+      targets.push({
+        chain_id: chainId,
+        source_item_code: sourceRow.source_item_code,
+      });
+    }
+  }
+  return targets;
+}
+
+function sourceLookupKey(chainId, sourceItemCode) {
+  return `${chainId}:${sourceItemCode}`;
+}
+
+function findIncompatibleExistingSource(candidate, chainIdsByKey, existingSourceRowsByKey) {
   for (const sourceRow of candidate.source_rows) {
-    const result = await client.query(
-      `
-        SELECT
-          barcode_kind,
-          COALESCE(raw->>'import_policy', raw->>'catalog_expansion_policy') AS source_policy,
-          raw->>'canonical_key' AS canonical_key,
-          raw->>'identity_rule' AS identity_rule,
-          raw->>'store_ref' AS store_ref
-        FROM source_products
-        WHERE chain_id = $1
-          AND source_item_code = $2
-      `,
-      [chainIdsByKey[sourceRow.chain_key], sourceRow.source_item_code],
-    );
-    if (result.rowCount > 1) return `duplicate_existing_source:${sourceRow.source_item_code}`;
-    if (result.rowCount === 1) {
-      const conflict = existingSourceConflict(result.rows[0], candidate, sourceRow);
+    const existingRows =
+      existingSourceRowsByKey.get(
+        sourceLookupKey(chainIdsByKey[sourceRow.chain_key], sourceRow.source_item_code),
+      ) ?? [];
+    if (existingRows.length > 1) return `duplicate_existing_source:${sourceRow.source_item_code}`;
+    if (existingRows.length === 1) {
+      const conflict = existingSourceConflict(existingRows[0], candidate, sourceRow);
       if (conflict) return conflict;
     }
   }
@@ -626,244 +925,6 @@ async function upsertImportSnapshot(client, targets, input) {
     ],
   );
   return id;
-}
-
-async function upsertCanonicalProduct(client, candidate) {
-  const existingAlias = await client.query(
-    `
-      SELECT canonical_product_id, active
-      FROM product_aliases
-      WHERE normalized_alias = $1
-        AND alias_type = 'barcode'
-        AND alias_creation_method = 'barcode_global'
-      ORDER BY id ASC
-    `,
-    [candidate.source_rows[0].source_item_code],
-  );
-  assert(
-    existingAlias.rowCount <= 1,
-    `Duplicate barcode alias identity exists for ${candidate.source_rows[0].source_item_code}.`,
-  );
-  if (existingAlias.rowCount === 1) {
-    assert(
-      existingAlias.rows[0].active === false,
-      `Existing active barcode alias found for ${candidate.source_rows[0].source_item_code}.`,
-    );
-    return existingAlias.rows[0].canonical_product_id;
-  }
-
-  const inserted = await client.query(
-    `
-      INSERT INTO canonical_products
-        (canonical_name, normalized_name, brand, manufacturer_name, category, quantity_value, quantity_unit, pack_count, review_status)
-      VALUES ($1, $2, NULL, $3, NULL, $4, $5, NULL, 'needs_review')
-      RETURNING id
-    `,
-    [
-      candidate.canonical_name,
-      candidate.normalized_name,
-      candidate.manufacturer_name,
-      candidate.quantity_value,
-      candidate.quantity_unit,
-    ],
-  );
-  return inserted.rows[0].id;
-}
-
-async function upsertInactiveBarcodeAlias(client, candidate, canonicalProductId) {
-  const normalizedAlias = candidate.source_rows[0].source_item_code;
-  const reasons = {
-    activation_blockers: [
-      "active_aliases_require_manifest_evaluator_gate",
-      "fuzzy_matching_disabled",
-    ],
-    barcode_kind: candidate.barcode_kind,
-    import_policy: IMPORT_POLICY,
-    identity_rule: candidate.identity_rule,
-    seed_policy: SEED_ALIAS_POLICY,
-    source_evidence_refs: candidate.source_rows.map((row) => row.source_row_ref),
-    supporting_store_refs: candidate.source_rows.map((row) => row.store_ref),
-  };
-  const existing = await client.query(
-    `
-      SELECT id, active
-      FROM product_aliases
-      WHERE canonical_product_id = $1
-        AND source_product_id IS NULL
-        AND normalized_alias = $2
-        AND alias_type = 'barcode'
-        AND alias_creation_method = 'barcode_global'
-      ORDER BY id ASC
-    `,
-    [canonicalProductId, normalizedAlias],
-  );
-  assert(existing.rowCount <= 1, `Duplicate inactive barcode alias found for ${normalizedAlias}.`);
-
-  if (existing.rowCount === 0) {
-    await client.query(
-      `
-        INSERT INTO product_aliases
-          (canonical_product_id, source_product_id, alias_name, normalized_alias, alias_type, alias_creation_method, confidence, active, reasons, reviewed_at)
-        VALUES ($1, NULL, $2, $3, 'barcode', 'barcode_global', 0, false, $4::jsonb, NULL)
-      `,
-      [canonicalProductId, normalizedAlias, normalizedAlias, JSON.stringify(reasons)],
-    );
-    return;
-  }
-
-  assert(existing.rows[0].active === false, `Existing active barcode alias found for ${normalizedAlias}.`);
-  await client.query(
-    `
-      UPDATE product_aliases
-      SET reasons = $1::jsonb, confidence = 0
-      WHERE id = $2
-    `,
-    [JSON.stringify(reasons), existing.rows[0].id],
-  );
-}
-
-async function upsertSourceProduct(client, candidate, sourceRow, chainId) {
-  const raw = {
-    canonical_key: candidate.canonical_key,
-    import_policy: IMPORT_POLICY,
-    identity_rule: candidate.identity_rule,
-    price_update_date: sourceRow.price_update_date,
-    source_file: sourceRow.source_file,
-    source_row_ref: sourceRow.source_row_ref,
-    store_ref: sourceRow.store_ref,
-  };
-  const existing = await client.query(
-    `
-      SELECT
-        id,
-        barcode_kind,
-        COALESCE(raw->>'import_policy', raw->>'catalog_expansion_policy') AS source_policy,
-        raw->>'canonical_key' AS canonical_key,
-        raw->>'identity_rule' AS identity_rule,
-        raw->>'store_ref' AS store_ref
-      FROM source_products
-      WHERE chain_id = $1
-        AND source_item_code = $2
-    `,
-    [chainId, sourceRow.source_item_code],
-  );
-  assert(existing.rowCount <= 1, `Duplicate source_product rows found for ${sourceRow.source_item_code}.`);
-
-  if (existing.rowCount === 1) {
-    const existingRow = existing.rows[0];
-    const conflict = existingSourceConflict(existingRow, candidate, sourceRow);
-    assert(!conflict, `Existing source_product ${sourceRow.source_item_code} conflict: ${conflict}.`);
-    await client.query(
-      `
-        UPDATE source_products
-        SET
-          source_item_name = $1,
-          normalized_name = $2,
-          manufacturer_name = $3,
-          quantity_value = $4,
-          quantity_unit = $5,
-          unit_of_measure = $6,
-          barcode_kind = $7,
-          is_weighted = false,
-          first_snapshot_date = $8,
-          last_snapshot_date = $9,
-          raw = $10::jsonb,
-          updated_at = now()
-        WHERE id = $11
-      `,
-      [
-        sourceRow.source_item_name,
-        sourceRow.normalized_source_item_name,
-        sourceRow.manufacturer_name,
-        sourceRow.quantity_value,
-        sourceRow.quantity_unit,
-        sourceRow.unit_of_measure,
-        sourceRow.barcode_kind,
-        sourceRow.snapshot_date,
-        sourceRow.snapshot_date,
-        JSON.stringify(raw),
-        existingRow.id,
-      ],
-    );
-    return existingRow.id;
-  }
-
-  const result = await client.query(
-    `
-      INSERT INTO source_products
-        (
-          chain_id,
-          source_item_code,
-          source_item_name,
-          normalized_name,
-          manufacturer_name,
-          brand,
-          category,
-          quantity_value,
-          quantity_unit,
-          unit_of_measure,
-          pack_count,
-          barcode_kind,
-          is_weighted,
-          first_snapshot_date,
-          last_snapshot_date,
-          raw
-        )
-      VALUES
-        ($1, $2, $3, $4, $5, NULL, NULL, $6, $7, $8, NULL, $9, false, $10, $11, $12::jsonb)
-      RETURNING id
-    `,
-    [
-      chainId,
-      sourceRow.source_item_code,
-      sourceRow.source_item_name,
-      sourceRow.normalized_source_item_name,
-      sourceRow.manufacturer_name,
-      sourceRow.quantity_value,
-      sourceRow.quantity_unit,
-      sourceRow.unit_of_measure,
-      sourceRow.barcode_kind,
-      sourceRow.snapshot_date,
-      sourceRow.snapshot_date,
-      JSON.stringify(raw),
-    ],
-  );
-  return result.rows[0].id;
-}
-
-async function upsertStorePrice(
-  client,
-  sourceRow,
-  canonicalProductId,
-  sourceProductId,
-  storeId,
-  importSnapshotId,
-) {
-  await client.query(
-    `
-      INSERT INTO store_prices
-        (store_id, source_product_id, canonical_product_id, import_snapshot_id, price, unit_price, price_update_date, snapshot_date, source)
-      VALUES ($1, $2, $3, $4, $5, $6, $7, $8, 'portal')
-      ON CONFLICT (store_id, source_product_id, snapshot_date) DO UPDATE SET
-        canonical_product_id = EXCLUDED.canonical_product_id,
-        import_snapshot_id = EXCLUDED.import_snapshot_id,
-        price = EXCLUDED.price,
-        unit_price = EXCLUDED.unit_price,
-        price_update_date = EXCLUDED.price_update_date,
-        source = 'portal',
-        imported_at = now()
-    `,
-    [
-      storeId,
-      sourceProductId,
-      canonicalProductId,
-      importSnapshotId,
-      sourceRow.item_price,
-      sourceRow.unit_price,
-      sourceRow.price_update_date,
-      sourceRow.snapshot_date,
-    ],
-  );
 }
 
 async function verifyImport(client, targets) {
@@ -1129,7 +1190,9 @@ function buildResult({ databaseCounts, input, mode, options, plan }) {
     databaseCounts && typeof databaseCounts.write_strategy === "string"
       ? databaseCounts.write_strategy
       : null;
-  const wroteTruthRows = mode === "write" && writeStrategy === "row_by_row_upsert";
+  const wroteTruthRows =
+    mode === "write" &&
+    (writeStrategy === "row_by_row_upsert" || writeStrategy === "bulk_server_side_upsert");
   const counts = {
     accepted_new_candidates: plan.acceptedCandidates.length,
     accepted_new_source_rows: sourceRowCount(plan.acceptedCandidates),
@@ -1239,24 +1302,6 @@ async function resolveChains(client, selectedStores) {
     ]);
     assert(result.rowCount === 1, `Expected seeded chain row for ${store.chainKey}.`);
     ids[store.chainKey] = result.rows[0].id;
-  }
-  return ids;
-}
-
-async function resolveStores(client, selectedStores, chainIdsByKey) {
-  const ids = {};
-  for (const store of selectedStores) {
-    const result = await client.query(
-      `
-        SELECT id
-        FROM stores
-        WHERE chain_id = $1
-          AND external_store_id = $2
-      `,
-      [chainIdsByKey[store.chainKey], store.externalStoreId],
-    );
-    assert(result.rowCount === 1, `Expected seeded store row for ${store.storeRef}.`);
-    ids[store.storeRef] = result.rows[0].id;
   }
   return ids;
 }

@@ -1,0 +1,221 @@
+{
+  "artifact": "live_railway_smoke",
+  "baseUrl": "https://web-production-f564a.up.railway.app",
+  "receiptInput": "local_test_receipt_uploaded",
+  "proofContext": {
+    "environment": "remote",
+    "proofScope": "remote_unasserted_deploy_smoke",
+    "acceptedAsCurrentLocalProof": false,
+    "acceptedAsLatestProof": false,
+    "freshness": "remote_deploy_version_readback_latest_unasserted",
+    "deployedCommitSha": "9ba27e121f5aef384e020490bcc146c99dc64761",
+    "deployedBranch": "main",
+    "expectedCommitSha": null
+  },
+  "version": {
+    "status": 200,
+    "git": {
+      "commitSha": "9ba27e121f5aef384e020490bcc146c99dc64761",
+      "branch": "main"
+    },
+    "railway": {
+      "deploymentId": "8c6bef9f-aa10-44a8-920a-15c3a06a95f7",
+      "environmentName": "production",
+      "projectId": "428884af-5dee-475e-ad1b-a258aa3add80",
+      "serviceId": "ba0564ce-d5dd-4055-9fa6-b746003fabe5",
+      "serviceName": "web"
+    }
+  },
+  "health": {
+    "status": 200,
+    "seedCounts": {
+      "chains": 2,
+      "stores": 4,
+      "canonicalProducts": 10975,
+      "sourceProducts": 12577,
+      "inactiveProductAliases": 10975,
+      "storePrices": 12598
+    }
+  },
+  "scan": {
+    "status": 200,
+    "sessionIdPresent": true,
+    "products": 3,
+    "unmatched": 4,
+    "locatedRows": 7,
+    "locatedButNotCheaper": 4,
+    "trueUnmatched": 0,
+    "unmatchedReasonCounts": {
+      "matched_source_not_cheaper": 4
+    },
+    "intake": {
+      "mode": "google_vision_ocr_code_name_price_lines",
+      "ocrAttempted": true,
+      "evidenceStatus": "ocr_benchmark_accepted_exact_code_and_name_price_lines",
+      "detectedReceiptTotal": 327,
+      "sanitizedHeaderText": null,
+      "blockers": [
+        "ocr_output_name_only_rows_runtime_candidate_gated",
+        "broad_ocr_live_proof_blocked_until_source_alias_expansion",
+        "live_price_comparison_first_subset_only_no_live_proof"
+      ]
+    },
+    "capabilityFlags": {
+      "dbSeedRead": true,
+      "sourceCodeExactMatchingEnabled": true,
+      "activeAliasMatchingEnabled": true,
+      "broadFuzzyMatchingEnabled": false,
+      "fuzzyMatchingEnabled": false,
+      "guardedRuntimeCandidateMatchingEnabled": true,
+      "matchingMode": "guarded_runtime_candidates",
+      "runtimeCandidateMatchingEnabled": true,
+      "ocrProviderConfigured": true,
+      "ocrProviderExecutionAllowed": true,
+      "storePricesAvailable": true,
+      "livePriceComparisonReady": true,
+      "comparisonScope": {
+        "mode": "approved_evidence_store_set",
+        "chainCount": 2,
+        "storeCount": 4,
+        "includesBroaderProofStores": true,
+        "releaseStatus": "diagnostic_until_live_smoke"
+      }
+    },
+    "details": {
+      "included": true,
+      "schemaVersion": 1,
+      "redactionPolicy": "allowlisted_product_row_fields"
+    },
+    "matchedProducts": [
+      {
+        "id": "mvp_1_1895",
+        "name": "עוגיות שוקולד ציפס ל",
+        "barcode": "8410376037883",
+        "pricePaid": 37.2,
+        "priceFair": 35.7,
+        "receiptUnitPrice": 12.4,
+        "receiptQuantity": 3,
+        "receiptLineTotal": 37.2,
+        "fairUnitPrice": 11.9,
+        "diff": 1.5,
+        "cheapestChain": "rami_levy",
+        "cheapestStore": "rami_levy",
+        "cheapestCity": null,
+        "matchType": "barcode",
+        "matchEvidence": {
+          "kind": "global_barcode",
+          "matchedValue": "8410376037883",
+          "sourceName": "עוגיות שוקולד ציפס ל",
+          "sourceBacked": true,
+          "runtimeOnly": false,
+          "evaluatorGuarded": false
+        }
+      },
+      {
+        "id": "mvp_2_1900",
+        "name": "גולון-ביסקויט ל.גלוט",
+        "barcode": "8410376061772",
+        "pricePaid": 41.8,
+        "priceFair": 35.8,
+        "receiptUnitPrice": 20.9,
+        "receiptQuantity": 2,
+        "receiptLineTotal": 41.8,
+        "fairUnitPrice": 17.9,
+        "diff": 6,
+        "cheapestChain": "rami_levy",
+        "cheapestStore": "Rami Levy broader proof store 005",
+        "cheapestCity": null,
+        "matchType": "barcode",
+        "matchEvidence": {
+          "kind": "global_barcode",
+          "matchedValue": "8410376061772",
+          "sourceName": "גולון-ביסקויט ל.גלוט",
+          "sourceBacked": true,
+          "runtimeOnly": false,
+          "evaluatorGuarded": false
+        }
+      },
+      {
+        "id": "mvp_3_1901",
+        "name": "ביסקוויט עם מילוי קר",
+        "barcode": "8410376064353",
+        "pricePaid": 120,
+        "priceFair": 113.4,
+        "receiptUnitPrice": 20,
+        "receiptQuantity": 6,
+        "receiptLineTotal": 120,
+        "fairUnitPrice": 18.9,
+        "diff": 6.6,
+        "cheapestChain": "rami_levy",
+        "cheapestStore": "Rami Levy broader proof store 001",
+        "cheapestCity": null,
+        "matchType": "barcode",
+        "matchEvidence": {
+          "kind": "global_barcode",
+          "matchedValue": "8410376064353",
+          "sourceName": "ביסקוויט עם מילוי קר",
+          "sourceBacked": true,
+          "runtimeOnly": false,
+          "evaluatorGuarded": false
+        }
+      }
+    ],
+    "unmatchedProducts": [
+      {
+        "id": "ocr_line_2",
+        "name": "סופר מטלית מטליות",
+        "nameSource": "inline",
+        "barcode": "7290000189192",
+        "pricePaid": 15.9,
+        "receiptUnitPrice": null,
+        "receiptQuantity": null,
+        "receiptLineTotal": null,
+        "reason": "matched_source_not_cheaper"
+      },
+      {
+        "id": "ocr_line_3",
+        "name": "קוקו פבלס דגני בו",
+        "nameSource": "inline",
+        "barcode": "884912129512",
+        "pricePaid": 21.6,
+        "receiptUnitPrice": null,
+        "receiptQuantity": null,
+        "receiptLineTotal": null,
+        "reason": "matched_source_not_cheaper"
+      },
+      {
+        "id": "ocr_line_6",
+        "name": "פסק זמן מילוי וופ",
+        "nameSource": "inline",
+        "barcode": "7290119373048",
+        "pricePaid": 10.7,
+        "receiptUnitPrice": 5.35,
+        "receiptQuantity": 2,
+        "receiptLineTotal": 10.7,
+        "reason": "matched_source_not_cheaper"
+      },
+      {
+        "id": "ocr_line_8",
+        "name": "נייר טואלט רמי לו",
+        "nameSource": "inline",
+        "barcode": "7290016272796",
+        "pricePaid": 29.9,
+        "receiptUnitPrice": null,
+        "receiptQuantity": null,
+        "receiptLineTotal": null,
+        "reason": "matched_source_not_cheaper"
+      }
+    ]
+  },
+  "chatStep": {
+    "status": 200,
+    "products": 2,
+    "totalPages": 2
+  },
+  "share": {
+    "status": 200,
+    "contentType": "image/png",
+    "bytes": 26509
+  },
+  "browser": null
+}
