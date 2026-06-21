@@ -1,7 +1,7 @@
 {
   "artifact": "canonical_identity_index_evaluator_cli",
   "artifact_version": "0.1",
-  "generated_at": "2026-06-21T20:18:45.219Z",
+  "generated_at": "2026-06-21T20:36:19.543Z",
   "input_refs": {
     "diagnostic_report_ref": "docs/data/canonical-identity-index-vlm-shufersal-online-2026-06-21.json"
   },
@@ -12,8 +12,8 @@
     "status": "evaluator_passed",
     "counts": {
       "totalCases": 27,
-      "activeRuntimeCandidates": 4,
-      "blockedNonPromotableRows": 23,
+      "activeRuntimeCandidates": 5,
+      "blockedNonPromotableRows": 22,
       "falsePositives": 0,
       "activeRowsWithBlockers": 0,
       "missingSelectedActiveRows": 0
@@ -60,6 +60,17 @@
         "blockers": []
       },
       {
+        "lineId": "vlm_row_021",
+        "rawName": "כביסה בדין כחול 4 ק'ג",
+        "itemCode": "342856",
+        "expected": "promote",
+        "result": "true_positive",
+        "status": "active_runtime",
+        "selectedCanonicalProductId": "2556",
+        "selectedCanonicalName": "בדין מרכך כביסה כחול",
+        "blockers": []
+      },
+      {
         "lineId": "vlm_row_032",
         "rawName": "אדונה קפואה שופרסל",
         "itemCode": "7296073224891",
@@ -79,19 +90,6 @@
         "status": "needs_review",
         "selectedCanonicalProductId": "670",
         "selectedCanonicalName": "מיקס מיני חטיפי עלית390ג",
-        "blockers": [
-          "below_runtime_threshold"
-        ]
-      },
-      {
-        "lineId": "vlm_row_021",
-        "rawName": "כביסה בדין כחול 4 ק'ג",
-        "itemCode": "342856",
-        "expected": "do_not_promote",
-        "result": "true_negative",
-        "status": "needs_review",
-        "selectedCanonicalProductId": "2556",
-        "selectedCanonicalName": "בדין מרכך כביסה כחול",
         "blockers": [
           "below_runtime_threshold"
         ]

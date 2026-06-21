@@ -1,7 +1,7 @@
 {
   "artifact": "identity_only_source_expansion_experiment_cli",
   "artifact_version": "0.1",
-  "generated_at": "2026-06-21T20:18:45.372Z",
+  "generated_at": "2026-06-21T20:36:19.687Z",
   "input_refs": {
     "source_report_ref": "web/experiments/vlm-receipt-intake/output/shufersal-online-85900705011-page1.json",
     "expanded_staging_ref": "docs/data/official-catalog-staging-row-bearing-2026-06-18.json"
@@ -34,20 +34,20 @@
     "baseline": {
       "receiptRows": 27,
       "candidateFoundRows": 22,
-      "activeRuntimeRows": 4,
-      "needsReviewRows": 2,
+      "activeRuntimeRows": 5,
+      "needsReviewRows": 1,
       "blockedRows": 16,
       "noCandidateRows": 5,
       "statusCounts": {
-        "active_runtime": 4,
+        "active_runtime": 5,
         "blocked_ambiguous": 16,
-        "needs_review": 2,
+        "needs_review": 1,
         "no_candidate": 5
       },
       "blockerCounts": {
         "ambiguous_top_candidate": 11,
         "quantity_value_conflict": 4,
-        "below_runtime_threshold": 2,
+        "below_runtime_threshold": 1,
         "exact_global_code_missing": 4,
         "variant_token_conflict": 1,
         "percent_conflict": 1,
@@ -57,20 +57,20 @@
     "expanded": {
       "receiptRows": 27,
       "candidateFoundRows": 22,
-      "activeRuntimeRows": 4,
-      "needsReviewRows": 2,
+      "activeRuntimeRows": 5,
+      "needsReviewRows": 1,
       "blockedRows": 16,
       "noCandidateRows": 5,
       "statusCounts": {
-        "active_runtime": 4,
+        "active_runtime": 5,
         "blocked_ambiguous": 16,
-        "needs_review": 2,
+        "needs_review": 1,
         "no_candidate": 5
       },
       "blockerCounts": {
         "ambiguous_top_candidate": 11,
         "quantity_value_conflict": 4,
-        "below_runtime_threshold": 2,
+        "below_runtime_threshold": 1,
         "exact_global_code_missing": 4,
         "variant_token_conflict": 1,
         "percent_conflict": 1,
@@ -90,7 +90,7 @@
       "blockerCounts": {
         "ambiguous_top_candidate": 11,
         "quantity_value_conflict": 4,
-        "below_runtime_threshold": 2,
+        "below_runtime_threshold": 1,
         "exact_global_code_missing": 4,
         "variant_token_conflict": 1,
         "percent_conflict": 1,
@@ -99,7 +99,7 @@
     },
     "identityResolutionBuckets": {
       "officialIdentityRowResolved": 22,
-      "appCanonicalProductResolved": 4,
+      "appCanonicalProductResolved": 5,
       "priceComparable": 0,
       "syntheticIdentityOnlyActiveRows": 0
     },

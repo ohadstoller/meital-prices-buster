@@ -1,7 +1,7 @@
 {
   "artifact": "identity_only_source_expansion_experiment_cli",
   "artifact_version": "0.1",
-  "generated_at": "2026-06-21T20:18:45.660Z",
+  "generated_at": "2026-06-21T20:36:20.354Z",
   "input_refs": {
     "source_report_ref": "web/experiments/vlm-receipt-intake/output/shufersal-online-85900705011-page1.json",
     "expanded_staging_ref": ".omx/tmp/selected-store-official-catalog-staging-full-2026-06-18.json"
@@ -34,20 +34,20 @@
     "baseline": {
       "receiptRows": 27,
       "candidateFoundRows": 22,
-      "activeRuntimeRows": 4,
-      "needsReviewRows": 2,
+      "activeRuntimeRows": 5,
+      "needsReviewRows": 1,
       "blockedRows": 16,
       "noCandidateRows": 5,
       "statusCounts": {
-        "active_runtime": 4,
+        "active_runtime": 5,
         "blocked_ambiguous": 16,
-        "needs_review": 2,
+        "needs_review": 1,
         "no_candidate": 5
       },
       "blockerCounts": {
         "ambiguous_top_candidate": 11,
         "quantity_value_conflict": 4,
-        "below_runtime_threshold": 2,
+        "below_runtime_threshold": 1,
         "exact_global_code_missing": 4,
         "variant_token_conflict": 1,
         "percent_conflict": 1,
@@ -77,8 +77,8 @@
     "delta": {
       "rowsTested": 27,
       "candidateFoundDelta": 0,
-      "activeRuntimeDelta": -4,
-      "needsReviewDelta": -2,
+      "activeRuntimeDelta": -5,
+      "needsReviewDelta": -1,
       "blockedDelta": 6,
       "noCandidateDelta": 0,
       "improvedRowsCount": 0,
@@ -146,7 +146,7 @@
           "lineId": "vlm_row_021",
           "rawName": "כביסה בדין כחול 4 ק'ג",
           "itemCode": "342856",
-          "baselineStatus": "needs_review",
+          "baselineStatus": "active_runtime",
           "expandedStatus": "blocked_ambiguous",
           "selectedSourceProductId": "4169",
           "selectedCanonicalProductId": "2556",
@@ -208,7 +208,7 @@
           "lineId": "vlm_row_021",
           "rawName": "כביסה בדין כחול 4 ק'ג",
           "itemCode": "342856",
-          "baselineStatus": "needs_review",
+          "baselineStatus": "active_runtime",
           "expandedStatus": "blocked_ambiguous",
           "selectedSourceProductId": "4169",
           "selectedCanonicalProductId": "2556",

@@ -1,7 +1,7 @@
 {
   "artifact": "canonical_identity_index_diagnostic_cli",
   "artifact_version": "0.1",
-  "generated_at": "2026-06-21T20:18:28.601Z",
+  "generated_at": "2026-06-21T20:36:03.653Z",
   "input_refs": {
     "source_report_ref": "web/experiments/vlm-receipt-intake/output/shufersal-online-85900705011-page1.json"
   },
@@ -31,20 +31,20 @@
     "summary": {
       "receiptRows": 27,
       "candidateFoundRows": 22,
-      "activeRuntimeRows": 4,
-      "needsReviewRows": 2,
+      "activeRuntimeRows": 5,
+      "needsReviewRows": 1,
       "blockedRows": 16,
       "noCandidateRows": 5,
       "statusCounts": {
-        "active_runtime": 4,
+        "active_runtime": 5,
         "blocked_ambiguous": 16,
-        "needs_review": 2,
+        "needs_review": 1,
         "no_candidate": 5
       },
       "blockerCounts": {
         "ambiguous_top_candidate": 11,
         "quantity_value_conflict": 4,
-        "below_runtime_threshold": 2,
+        "below_runtime_threshold": 1,
         "exact_global_code_missing": 4,
         "variant_token_conflict": 1,
         "percent_conflict": 1,
@@ -368,6 +368,110 @@
           "blockers": []
         },
         {
+          "lineId": "vlm_row_021",
+          "rawName": "כביסה בדין כחול 4 ק'ג",
+          "itemCode": "342856",
+          "status": "active_runtime",
+          "selected": {
+            "canonicalProductId": "2556",
+            "canonicalName": "בדין מרכך כביסה כחול",
+            "sourceProductId": "4169",
+            "sourceItemCode": "7290000342856",
+            "sourceItemName": "בדין מרכך כביסה כחול",
+            "alias": "בדין מרכך כביסה כחול",
+            "score": 0.68,
+            "tokenContainment": 0.6,
+            "tokenJaccard": 0.5,
+            "evidenceKinds": [
+              "code_suffix",
+              "name_tokens"
+            ],
+            "blockers": []
+          },
+          "candidates": [
+            {
+              "canonicalProductId": "2556",
+              "canonicalName": "בדין מרכך כביסה כחול",
+              "sourceProductId": "4169",
+              "sourceItemCode": "7290000342856",
+              "sourceItemName": "בדין מרכך כביסה כחול",
+              "alias": "בדין מרכך כביסה כחול",
+              "score": 0.68,
+              "tokenContainment": 0.6,
+              "tokenJaccard": 0.5,
+              "evidenceKinds": [
+                "code_suffix",
+                "name_tokens"
+              ],
+              "blockers": []
+            },
+            {
+              "canonicalProductId": "10077",
+              "canonicalName": "גל כביסה בדין כחול 2.5ל",
+              "sourceProductId": "11690",
+              "sourceItemCode": "7290112494795",
+              "sourceItemName": "גל כביסה בדין כחול 2.5ל",
+              "alias": "גל כביסה בדין כחול 2.5ל",
+              "score": 0.46,
+              "tokenContainment": 0.6,
+              "tokenJaccard": 0.375,
+              "evidenceKinds": [
+                "name_tokens"
+              ],
+              "blockers": [
+                "quantity_unit_conflict",
+                "quantity_value_conflict"
+              ]
+            },
+            {
+              "canonicalProductId": "4803",
+              "canonicalName": "מבשם כביסה כחול רמי",
+              "sourceProductId": "6416",
+              "sourceItemCode": "7290015899352",
+              "sourceItemName": "מבשם כביסה כחול רמי",
+              "alias": "מבשם כביסה כחול",
+              "score": 0.3467,
+              "tokenContainment": 0.4,
+              "tokenJaccard": 0.3333,
+              "evidenceKinds": [
+                "name_tokens"
+              ],
+              "blockers": []
+            },
+            {
+              "canonicalProductId": "4796",
+              "canonicalName": "מרכך כביסה כחול רמי",
+              "sourceProductId": "6409",
+              "sourceItemCode": "7290015899277",
+              "sourceItemName": "מרכך כביסה כחול רמי",
+              "alias": "מרכך כביסה כחול",
+              "score": 0.3467,
+              "tokenContainment": 0.4,
+              "tokenJaccard": 0.3333,
+              "evidenceKinds": [
+                "name_tokens"
+              ],
+              "blockers": []
+            },
+            {
+              "canonicalProductId": "2553",
+              "canonicalName": "בדין מרכך כביסה ורוד",
+              "sourceProductId": "4166",
+              "sourceItemCode": "7290000339566",
+              "sourceItemName": "בדין מרכך כביסה ורוד",
+              "alias": "בדין מרכך כביסה ורוד",
+              "score": 0.3314,
+              "tokenContainment": 0.4,
+              "tokenJaccard": 0.2857,
+              "evidenceKinds": [
+                "name_tokens"
+              ],
+              "blockers": []
+            }
+          ],
+          "blockers": []
+        },
+        {
           "lineId": "vlm_row_032",
           "rawName": "אדונה קפואה שופרסל",
           "itemCode": "7296073224891",
@@ -567,112 +671,6 @@
               "blockers": [
                 "quantity_value_conflict"
               ]
-            }
-          ],
-          "blockers": [
-            "below_runtime_threshold"
-          ]
-        },
-        {
-          "lineId": "vlm_row_021",
-          "rawName": "כביסה בדין כחול 4 ק'ג",
-          "itemCode": "342856",
-          "status": "needs_review",
-          "selected": {
-            "canonicalProductId": "2556",
-            "canonicalName": "בדין מרכך כביסה כחול",
-            "sourceProductId": "4169",
-            "sourceItemCode": "7290000342856",
-            "sourceItemName": "בדין מרכך כביסה כחול",
-            "alias": "בדין מרכך כביסה כחול",
-            "score": 0.68,
-            "tokenContainment": 0.6,
-            "tokenJaccard": 0.5,
-            "evidenceKinds": [
-              "code_suffix",
-              "name_tokens"
-            ],
-            "blockers": []
-          },
-          "candidates": [
-            {
-              "canonicalProductId": "2556",
-              "canonicalName": "בדין מרכך כביסה כחול",
-              "sourceProductId": "4169",
-              "sourceItemCode": "7290000342856",
-              "sourceItemName": "בדין מרכך כביסה כחול",
-              "alias": "בדין מרכך כביסה כחול",
-              "score": 0.68,
-              "tokenContainment": 0.6,
-              "tokenJaccard": 0.5,
-              "evidenceKinds": [
-                "code_suffix",
-                "name_tokens"
-              ],
-              "blockers": []
-            },
-            {
-              "canonicalProductId": "10077",
-              "canonicalName": "גל כביסה בדין כחול 2.5ל",
-              "sourceProductId": "11690",
-              "sourceItemCode": "7290112494795",
-              "sourceItemName": "גל כביסה בדין כחול 2.5ל",
-              "alias": "גל כביסה בדין כחול 2.5ל",
-              "score": 0.46,
-              "tokenContainment": 0.6,
-              "tokenJaccard": 0.375,
-              "evidenceKinds": [
-                "name_tokens"
-              ],
-              "blockers": [
-                "quantity_unit_conflict",
-                "quantity_value_conflict"
-              ]
-            },
-            {
-              "canonicalProductId": "4803",
-              "canonicalName": "מבשם כביסה כחול רמי",
-              "sourceProductId": "6416",
-              "sourceItemCode": "7290015899352",
-              "sourceItemName": "מבשם כביסה כחול רמי",
-              "alias": "מבשם כביסה כחול",
-              "score": 0.3467,
-              "tokenContainment": 0.4,
-              "tokenJaccard": 0.3333,
-              "evidenceKinds": [
-                "name_tokens"
-              ],
-              "blockers": []
-            },
-            {
-              "canonicalProductId": "4796",
-              "canonicalName": "מרכך כביסה כחול רמי",
-              "sourceProductId": "6409",
-              "sourceItemCode": "7290015899277",
-              "sourceItemName": "מרכך כביסה כחול רמי",
-              "alias": "מרכך כביסה כחול",
-              "score": 0.3467,
-              "tokenContainment": 0.4,
-              "tokenJaccard": 0.3333,
-              "evidenceKinds": [
-                "name_tokens"
-              ],
-              "blockers": []
-            },
-            {
-              "canonicalProductId": "2553",
-              "canonicalName": "בדין מרכך כביסה ורוד",
-              "sourceProductId": "4166",
-              "sourceItemCode": "7290000339566",
-              "sourceItemName": "בדין מרכך כביסה ורוד",
-              "alias": "בדין מרכך כביסה ורוד",
-              "score": 0.3314,
-              "tokenContainment": 0.4,
-              "tokenJaccard": 0.2857,
-              "evidenceKinds": [
-                "name_tokens"
-              ],
-              "blockers": []
             }
           ],
           "blockers": [

@@ -131,7 +131,8 @@ interface CandidateEvidence {
 }
 
 const MIN_ACTIVE_SCORE = 0.82;
-const MIN_ACTIVE_SUFFIX_NAME_SCORE = 0.74;
+const MIN_CLEAR_SUFFIX_NAME_SCORE = 0.66;
+const CLEAR_SUFFIX_NAME_MARGIN = 0.12;
 const MIN_REVIEW_SCORE = 0.58;
 const AMBIGUITY_MARGIN = 0.08;
 const MIN_SUFFIX_LENGTH = 5;
@@ -278,15 +279,23 @@ export function matchCanonicalIdentity(
     ]);
   }
 
-  if (selected.score >= MIN_ACTIVE_SCORE) {
-    return result(line, "active_runtime", selected, candidates, []);
+  if (
+    selected.score >= MIN_CLEAR_SUFFIX_NAME_SCORE &&
+    hasSuffixAndNameEvidence(selected)
+  ) {
+    if (
+      !secondDifferentCanonical ||
+      selected.score - secondDifferentCanonical.score >= CLEAR_SUFFIX_NAME_MARGIN
+    ) {
+      return result(line, "active_runtime", selected, candidates, []);
+    }
+
+    return result(line, "blocked_ambiguous", selected, candidates, [
+      "ambiguous_top_candidate",
+    ]);
   }
 
-  if (
-    selected.score >= MIN_ACTIVE_SUFFIX_NAME_SCORE &&
-    selected.evidenceKinds.includes("code_suffix") &&
-    selected.evidenceKinds.includes("name_tokens")
-  ) {
+  if (selected.score >= MIN_ACTIVE_SCORE) {
     return result(line, "active_runtime", selected, candidates, []);
   }
 
@@ -484,6 +493,13 @@ function compareCandidates(
       Number(left.evidenceKinds.includes("code_suffix")) ||
     right.tokenContainment - left.tokenContainment ||
     left.canonicalName.localeCompare(right.canonicalName, "he")
+  );
+}
+
+function hasSuffixAndNameEvidence(candidate: CanonicalIdentityCandidate): boolean {
+  return (
+    candidate.evidenceKinds.includes("code_suffix") &&
+    candidate.evidenceKinds.includes("name_tokens")
   );
 }
 

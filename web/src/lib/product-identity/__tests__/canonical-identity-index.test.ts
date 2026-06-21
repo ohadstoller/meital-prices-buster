@@ -302,6 +302,72 @@ describe("canonical identity index diagnostics", () => {
     expect(result.blockers).toEqual([]);
   });
 
+  it("accepts a lower-score suffix/name candidate only when it clearly separates from other canonicals", () => {
+    const index = buildCanonicalIdentityIndex(catalogRows);
+
+    const result = matchCanonicalIdentity(
+      {
+        id: "receipt-badin-with-size-noise",
+        rawName: "כביסה בדין כחול 4 קג",
+        itemCode: "342856",
+      },
+      index,
+    );
+
+    expect(result.status).toBe("active_runtime");
+    expect(result.selected).toMatchObject({
+      canonicalProductId: "cp-badin-blue",
+      sourceProductId: "sp-badin",
+      evidenceKinds: ["code_suffix", "name_tokens"],
+    });
+    expect(result.selected?.score).toBeLessThan(0.74);
+    expect(result.blockers).toEqual([]);
+  });
+
+  it("blocks lower-score suffix/name candidates when a different canonical is too close", () => {
+    const closeCatalogRows: CanonicalIdentityCatalogRow[] = [
+      {
+        sourceProductId: "sp-badin-softener-blue",
+        sourceItemCode: "7290000342856",
+        sourceItemName: "בדין מרכך כביסה כחול",
+        barcodeKind: "global_ean13",
+        canonicalProductId: "cp-badin-softener-blue",
+        canonicalName: "בדין מרכך כביסה כחול",
+        brand: "בדין",
+        manufacturerName: "בדין",
+        quantityValue: null,
+        quantityUnit: null,
+        packCount: null,
+      },
+      {
+        sourceProductId: "sp-badin-gel-blue",
+        sourceItemCode: "7290000342856",
+        sourceItemName: "בדין מרכך כביסה כחול",
+        barcodeKind: "global_ean13",
+        canonicalProductId: "cp-badin-gel-blue",
+        canonicalName: "בדין מרכך כביסה כחול",
+        brand: "בדין",
+        manufacturerName: "בדין",
+        quantityValue: null,
+        quantityUnit: null,
+        packCount: null,
+      },
+    ];
+    const index = buildCanonicalIdentityIndex(closeCatalogRows);
+
+    const result = matchCanonicalIdentity(
+      {
+        id: "receipt-badin-close-canonicals",
+        rawName: "כביסה בדין כחול 4 קג",
+        itemCode: "342856",
+      },
+      index,
+    );
+
+    expect(result.status).toBe("blocked_ambiguous");
+    expect(result.blockers).toContain("ambiguous_top_candidate");
+  });
+
   it("summarizes identity stages separately from runtime promotion authority", () => {
     const index = buildCanonicalIdentityIndex(catalogRows);
     const receiptLines: CanonicalIdentityReceiptLine[] = [

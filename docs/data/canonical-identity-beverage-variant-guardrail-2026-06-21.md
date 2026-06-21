@@ -26,18 +26,19 @@ customer-facing cheaper evidence.
 
 - Accepted VLM rows: `27`
 - Candidate-found rows: `22`
-- Diagnostic active-runtime rows: `4`
-- Needs-review rows: `2`
+- Diagnostic active-runtime rows: `5`
+- Needs-review rows: `1`
 - Blocked rows: `16`
 - No-candidate rows: `5`
 
-The counts did not move. That is expected: this slice tightens a risky near-match
-rather than promoting new matches.
+The beverage-variant slice itself did not move counts. A later suffix/name
+clear-gap guardrail promoted one additional diagnostic-active row while keeping
+the beverage variant blocker intact.
 
 ## Live Deploy Context
 
-Fresh production smoke after deployment `7a7a8ff5-ee47-40fa-9244-dff10aafef45`
-and commit `d3833ff6700335ce087f647eee1c50eb2b010087` showed:
+Fresh production smoke after deployment `cad3dcaf-0723-485f-b3da-8644a39d9e83`
+and commit `e52c3fff545f6b44d6472a754bbfb381c128b77b` showed:
 
 - Rami Levy fixture: `3` customer-facing cheaper rows, `4`
   located-but-not-cheaper rows, `2` true unmatched rows.
