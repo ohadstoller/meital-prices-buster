@@ -89,6 +89,32 @@ const catalogRows: CanonicalIdentityCatalogRow[] = [
     packCount: 1,
   },
   {
+    sourceProductId: "sp-fine-salt-1kg",
+    sourceItemCode: "7290000523804",
+    sourceItemName: "מלח עדין מלח הארץ 1",
+    barcodeKind: "global_ean13",
+    canonicalProductId: "cp-fine-salt-1kg",
+    canonicalName: "מלח עדין מלח הארץ 1",
+    brand: "מלח הארץ",
+    manufacturerName: "מלח הארץ",
+    quantityValue: 1,
+    quantityUnit: "קג",
+    packCount: 1,
+  },
+  {
+    sourceProductId: "sp-coarse-salt-1kg",
+    sourceItemCode: "7290000523903",
+    sourceItemName: "מלח גס מלח הארץ 1 קג",
+    barcodeKind: "global_ean13",
+    canonicalProductId: "cp-coarse-salt-1kg",
+    canonicalName: "מלח גס מלח הארץ 1 קג",
+    brand: "מלח הארץ",
+    manufacturerName: "מלח הארץ",
+    quantityValue: 1,
+    quantityUnit: "קג",
+    packCount: 1,
+  },
+  {
     sourceProductId: "sp-elite-snack-mix",
     sourceItemCode: "7290010116348",
     sourceItemName: "מיקס חטיפי שוקולד מג",
@@ -253,6 +279,27 @@ describe("canonical identity index diagnostics", () => {
     expect(result.status).toBe("blocked_ambiguous");
     expect(result.selected?.canonicalProductId).toBe("cp-pomegranate-juice");
     expect(result.blockers).toContain("quantity_value_conflict");
+  });
+
+  it("accepts a high-confidence code-suffix and name-token candidate", () => {
+    const index = buildCanonicalIdentityIndex(catalogRows);
+
+    const result = matchCanonicalIdentity(
+      {
+        id: "receipt-fine-salt",
+        rawName: "מלח הארץ עדין צנצנת 1 קג",
+        itemCode: "523804",
+      },
+      index,
+    );
+
+    expect(result.status).toBe("active_runtime");
+    expect(result.selected).toMatchObject({
+      canonicalProductId: "cp-fine-salt-1kg",
+      sourceProductId: "sp-fine-salt-1kg",
+      evidenceKinds: ["code_suffix", "name_tokens"],
+    });
+    expect(result.blockers).toEqual([]);
   });
 
   it("summarizes identity stages separately from runtime promotion authority", () => {

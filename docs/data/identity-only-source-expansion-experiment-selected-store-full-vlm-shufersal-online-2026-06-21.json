@@ -1,7 +1,7 @@
 {
   "artifact": "identity_only_source_expansion_experiment_cli",
   "artifact_version": "0.1",
-  "generated_at": "2026-06-21T19:57:20.367Z",
+  "generated_at": "2026-06-21T20:06:22.508Z",
   "input_refs": {
     "source_report_ref": "web/experiments/vlm-receipt-intake/output/shufersal-online-85900705011-page1.json",
     "expanded_staging_ref": ".omx/tmp/selected-store-official-catalog-staging-full-2026-06-18.json"
@@ -34,20 +34,20 @@
     "baseline": {
       "receiptRows": 27,
       "candidateFoundRows": 22,
-      "activeRuntimeRows": 3,
-      "needsReviewRows": 3,
+      "activeRuntimeRows": 4,
+      "needsReviewRows": 2,
       "blockedRows": 16,
       "noCandidateRows": 5,
       "statusCounts": {
-        "active_runtime": 3,
-        "needs_review": 3,
+        "active_runtime": 4,
         "blocked_ambiguous": 16,
+        "needs_review": 2,
         "no_candidate": 5
       },
       "blockerCounts": {
-        "below_runtime_threshold": 3,
         "ambiguous_top_candidate": 11,
         "quantity_value_conflict": 4,
+        "below_runtime_threshold": 2,
         "exact_global_code_missing": 4,
         "variant_token_conflict": 1,
         "percent_conflict": 1,
@@ -77,8 +77,8 @@
     "delta": {
       "rowsTested": 27,
       "candidateFoundDelta": 0,
-      "activeRuntimeDelta": -3,
-      "needsReviewDelta": -3,
+      "activeRuntimeDelta": -4,
+      "needsReviewDelta": -2,
       "blockedDelta": 6,
       "noCandidateDelta": 0,
       "improvedRowsCount": 0,
@@ -116,7 +116,7 @@
           "lineId": "vlm_row_011",
           "rawName": "מלח הארץ עדין צנצנת 1 ק\"ג",
           "itemCode": "523804",
-          "baselineStatus": "needs_review",
+          "baselineStatus": "active_runtime",
           "expandedStatus": "blocked_ambiguous",
           "selectedSourceProductId": "4237",
           "selectedCanonicalProductId": "2624",
@@ -178,7 +178,7 @@
           "lineId": "vlm_row_011",
           "rawName": "מלח הארץ עדין צנצנת 1 ק\"ג",
           "itemCode": "523804",
-          "baselineStatus": "needs_review",
+          "baselineStatus": "active_runtime",
           "expandedStatus": "blocked_ambiguous",
           "selectedSourceProductId": "4237",
           "selectedCanonicalProductId": "2624",

@@ -72,8 +72,8 @@ The checked-in experiment report passed the report-shape and safety checks, but 
 - Improved rows: `0`
 - Worsened rows: `0`
 - Newly ambiguous rows: `0`
-- Active-runtime rows stayed `3`
-- Needs-review rows stayed `3`
+- Active-runtime rows stayed `4`
+- Needs-review rows stayed `2`
 - Blocked rows stayed `16`
 - No-candidate rows stayed `5`
 

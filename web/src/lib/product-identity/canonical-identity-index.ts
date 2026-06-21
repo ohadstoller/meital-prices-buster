@@ -131,6 +131,7 @@ interface CandidateEvidence {
 }
 
 const MIN_ACTIVE_SCORE = 0.82;
+const MIN_ACTIVE_SUFFIX_NAME_SCORE = 0.74;
 const MIN_REVIEW_SCORE = 0.58;
 const AMBIGUITY_MARGIN = 0.08;
 const MIN_SUFFIX_LENGTH = 5;
@@ -278,6 +279,14 @@ export function matchCanonicalIdentity(
   }
 
   if (selected.score >= MIN_ACTIVE_SCORE) {
+    return result(line, "active_runtime", selected, candidates, []);
+  }
+
+  if (
+    selected.score >= MIN_ACTIVE_SUFFIX_NAME_SCORE &&
+    selected.evidenceKinds.includes("code_suffix") &&
+    selected.evidenceKinds.includes("name_tokens")
+  ) {
     return result(line, "active_runtime", selected, candidates, []);
   }
 

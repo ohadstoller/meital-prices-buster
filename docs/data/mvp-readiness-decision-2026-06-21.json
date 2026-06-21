@@ -17,8 +17,8 @@
   "checkpoint_counts": {
     "accepted_vlm_rows": 27,
     "identity_candidates_found": 22,
-    "active_runtime_candidates": 3,
-    "needs_review_candidates": 3,
+    "active_runtime_candidates": 4,
+    "needs_review_candidates": 2,
     "blocked_candidates": 16,
     "no_candidate_rows": 5,
     "identity_only_experiment_improved_rows": 0,
@@ -37,5 +37,5 @@
     "may_claim_arbitrary_hebrew_receipt_support": false,
     "may_expand_comparison_price_scope": false
   },
-  "next_recommended_decision": "Either accept a constrained demo that explicitly shows diagnostic extraction plus many blocked/unmatched rows, or run one evaluator-backed identity ambiguity-resolution slice that targets ambiguous_top_candidate/package/quantity conflicts. Treat exact_global_code_missing rows as a source-coverage sub-blocker, do not rescue them with name matching, keep risky code/name pairings blocked unless the exact-code candidate is already top-ranked and blocker-free, and do not let quantity/unit-only overlap seed name candidates. Do not run additional speculative source expansion from the current identity-only experiments."
+  "next_recommended_decision": "Either accept a constrained demo that explicitly shows diagnostic extraction plus many blocked/unmatched rows, or run one evaluator-backed identity ambiguity-resolution slice that targets ambiguous_top_candidate/package/quantity conflicts. Treat exact_global_code_missing rows as a source-coverage sub-blocker, do not rescue them with name matching, keep risky code/name pairings blocked unless the exact-code candidate is already top-ranked and blocker-free, allow source-code-suffix plus name-token diagnostic promotion only after blocker and ambiguity checks, and do not let quantity/unit-only overlap seed name candidates. Do not run additional speculative source expansion from the current identity-only experiments."
 }

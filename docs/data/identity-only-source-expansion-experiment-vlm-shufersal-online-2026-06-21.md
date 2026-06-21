@@ -20,10 +20,10 @@ This is not a comparison-price expansion. Broader official rows are identity evi
 - Rows tested: `27`
 - Baseline candidate-found rows: `22`
 - Expanded candidate-found rows: `22`
-- Baseline active-runtime rows: `3`
-- Expanded active-runtime rows: `3`
-- Baseline needs-review rows: `3`
-- Expanded needs-review rows: `3`
+- Baseline active-runtime rows: `4`
+- Expanded active-runtime rows: `4`
+- Baseline needs-review rows: `2`
+- Expanded needs-review rows: `2`
 - Baseline blocked rows: `16`
 - Expanded blocked rows: `16`
 - Baseline no-candidate rows: `5`
@@ -41,7 +41,7 @@ An additional stress check against the fuller selected-store staging artifact is
 
 Current readiness decision: `not_ready_blocked_by_identity_alias`.
 
-Reason: intake for this canary is materially improved, but the identity index still cannot safely promote most candidates. The dominant blocker remains identity ambiguity and package/name/quantity conflict handling, with `4` explicit exact-global-code source misses now failing closed instead of falling back to name matching, quantity/unit-only overlap no longer seeding name candidates, and only top-ranked exact global-code candidates allowed through the diagnostic active-runtime path.
+Reason: intake for this canary is materially improved, but the identity index still cannot safely promote most candidates. The dominant blocker remains identity ambiguity and package/name/quantity conflict handling, with `4` explicit exact-global-code source misses now failing closed instead of falling back to name matching, quantity/unit-only overlap no longer seeding name candidates, only top-ranked exact global-code candidates allowed through the diagnostic active-runtime path, and source-code-suffix plus name-token promotion limited to blocker-free, non-ambiguous candidates.
 
 ## Capability Flags
 

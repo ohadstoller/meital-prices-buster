@@ -1,7 +1,7 @@
 {
   "artifact": "canonical_identity_index_evaluator_cli",
   "artifact_version": "0.1",
-  "generated_at": "2026-06-21T19:55:41.663Z",
+  "generated_at": "2026-06-21T20:06:22.242Z",
   "input_refs": {
     "diagnostic_report_ref": "docs/data/canonical-identity-index-vlm-shufersal-online-2026-06-21.json"
   },
@@ -12,8 +12,8 @@
     "status": "evaluator_passed",
     "counts": {
       "totalCases": 27,
-      "activeRuntimeCandidates": 3,
-      "blockedNonPromotableRows": 24,
+      "activeRuntimeCandidates": 4,
+      "blockedNonPromotableRows": 23,
       "falsePositives": 0,
       "activeRowsWithBlockers": 0,
       "missingSelectedActiveRows": 0
@@ -38,6 +38,17 @@
         "blockers": []
       },
       {
+        "lineId": "vlm_row_011",
+        "rawName": "מלח הארץ עדין צנצנת 1 ק\"ג",
+        "itemCode": "523804",
+        "expected": "promote",
+        "result": "true_positive",
+        "status": "active_runtime",
+        "selectedCanonicalProductId": "2624",
+        "selectedCanonicalName": "מלח עדין מלח הארץ 1",
+        "blockers": []
+      },
+      {
         "lineId": "vlm_row_015",
         "rawName": "לחם אחיד 750 ג' שופרסל",
         "itemCode": "7296073219347",
@@ -58,19 +69,6 @@
         "selectedCanonicalProductId": "10361",
         "selectedCanonicalName": "אפונה ירוקה מוקפאת 800ג",
         "blockers": []
-      },
-      {
-        "lineId": "vlm_row_011",
-        "rawName": "מלח הארץ עדין צנצנת 1 ק\"ג",
-        "itemCode": "523804",
-        "expected": "do_not_promote",
-        "result": "true_negative",
-        "status": "needs_review",
-        "selectedCanonicalProductId": "2624",
-        "selectedCanonicalName": "מלח עדין מלח הארץ 1",
-        "blockers": [
-          "below_runtime_threshold"
-        ]
       },
       {
         "lineId": "vlm_row_014",

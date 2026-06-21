@@ -1,7 +1,7 @@
 {
   "artifact": "canonical_identity_index_diagnostic_cli",
   "artifact_version": "0.1",
-  "generated_at": "2026-06-21T19:55:40.529Z",
+  "generated_at": "2026-06-21T20:06:06.030Z",
   "input_refs": {
     "source_report_ref": "web/experiments/vlm-receipt-intake/output/shufersal-online-85900705011-page1.json"
   },
@@ -31,20 +31,20 @@
     "summary": {
       "receiptRows": 27,
       "candidateFoundRows": 22,
-      "activeRuntimeRows": 3,
-      "needsReviewRows": 3,
+      "activeRuntimeRows": 4,
+      "needsReviewRows": 2,
       "blockedRows": 16,
       "noCandidateRows": 5,
       "statusCounts": {
-        "active_runtime": 3,
-        "needs_review": 3,
+        "active_runtime": 4,
         "blocked_ambiguous": 16,
+        "needs_review": 2,
         "no_candidate": 5
       },
       "blockerCounts": {
-        "below_runtime_threshold": 3,
         "ambiguous_top_candidate": 11,
         "quantity_value_conflict": 4,
+        "below_runtime_threshold": 2,
         "exact_global_code_missing": 4,
         "variant_token_conflict": 1,
         "percent_conflict": 1,
@@ -152,6 +152,115 @@
                 "name_tokens"
               ],
               "blockers": []
+            }
+          ],
+          "blockers": []
+        },
+        {
+          "lineId": "vlm_row_011",
+          "rawName": "מלח הארץ עדין צנצנת 1 ק\"ג",
+          "itemCode": "523804",
+          "status": "active_runtime",
+          "selected": {
+            "canonicalProductId": "2624",
+            "canonicalName": "מלח עדין מלח הארץ 1",
+            "sourceProductId": "4237",
+            "sourceItemCode": "7290000523804",
+            "sourceItemName": "מלח עדין מלח הארץ 1",
+            "alias": "מלח עדין מלח הארץ 1",
+            "score": 0.7667,
+            "tokenContainment": 0.6667,
+            "tokenJaccard": 0.6667,
+            "evidenceKinds": [
+              "code_suffix",
+              "name_tokens"
+            ],
+            "blockers": []
+          },
+          "candidates": [
+            {
+              "canonicalProductId": "2624",
+              "canonicalName": "מלח עדין מלח הארץ 1",
+              "sourceProductId": "4237",
+              "sourceItemCode": "7290000523804",
+              "sourceItemName": "מלח עדין מלח הארץ 1",
+              "alias": "מלח עדין מלח הארץ 1",
+              "score": 0.7667,
+              "tokenContainment": 0.6667,
+              "tokenJaccard": 0.6667,
+              "evidenceKinds": [
+                "code_suffix",
+                "name_tokens"
+              ],
+              "blockers": []
+            },
+            {
+              "canonicalProductId": "10326",
+              "canonicalName": "מלח בישול גס שופרסל 1 קג",
+              "sourceProductId": "11939",
+              "sourceItemCode": "7296073151548",
+              "sourceItemName": "מלח בישול גס שופרסל 1 קג",
+              "alias": "מלח בישול גס 1 קג",
+              "score": 0.41,
+              "tokenContainment": 0.5,
+              "tokenJaccard": 0.375,
+              "evidenceKinds": [
+                "name_tokens"
+              ],
+              "blockers": [
+                "variant_token_conflict"
+              ]
+            },
+            {
+              "canonicalProductId": "2625",
+              "canonicalName": "מלח גס מלח הארץ 1 ק\"",
+              "sourceProductId": "4238",
+              "sourceItemCode": "7290000523811",
+              "sourceItemName": "מלח גס מלח הארץ 1 ק\"",
+              "alias": "מלח גס מלח הארץ 1 ק\"",
+              "score": 0.41,
+              "tokenContainment": 0.5,
+              "tokenJaccard": 0.375,
+              "evidenceKinds": [
+                "name_tokens"
+              ],
+              "blockers": [
+                "variant_token_conflict"
+              ]
+            },
+            {
+              "canonicalProductId": "7845",
+              "canonicalName": "מלח הימלאיה גס 1 קג",
+              "sourceProductId": "9458",
+              "sourceItemCode": "7290119672301",
+              "sourceItemName": "מלח הימלאיה גס 1 קג",
+              "alias": "מלח הימלאיה גס 1 קג",
+              "score": 0.41,
+              "tokenContainment": 0.5,
+              "tokenJaccard": 0.375,
+              "evidenceKinds": [
+                "name_tokens"
+              ],
+              "blockers": [
+                "variant_token_conflict"
+              ]
+            },
+            {
+              "canonicalProductId": "7849",
+              "canonicalName": "מלח הימלאיה דק 1 קג",
+              "sourceProductId": "9462",
+              "sourceItemCode": "7290119672394",
+              "sourceItemName": "מלח הימלאיה דק 1 קג",
+              "alias": "מלח הימלאיה דק 1 קג",
+              "score": 0.41,
+              "tokenContainment": 0.5,
+              "tokenJaccard": 0.375,
+              "evidenceKinds": [
+                "name_tokens"
+              ],
+              "blockers": [
+                "variant_token_conflict"
+              ]
             }
           ],
           "blockers": []
@@ -359,117 +468,6 @@
         }
       ],
       "needsReview": [
-        {
-          "lineId": "vlm_row_011",
-          "rawName": "מלח הארץ עדין צנצנת 1 ק\"ג",
-          "itemCode": "523804",
-          "status": "needs_review",
-          "selected": {
-            "canonicalProductId": "2624",
-            "canonicalName": "מלח עדין מלח הארץ 1",
-            "sourceProductId": "4237",
-            "sourceItemCode": "7290000523804",
-            "sourceItemName": "מלח עדין מלח הארץ 1",
-            "alias": "מלח עדין מלח הארץ 1",
-            "score": 0.7667,
-            "tokenContainment": 0.6667,
-            "tokenJaccard": 0.6667,
-            "evidenceKinds": [
-              "code_suffix",
-              "name_tokens"
-            ],
-            "blockers": []
-          },
-          "candidates": [
-            {
-              "canonicalProductId": "2624",
-              "canonicalName": "מלח עדין מלח הארץ 1",
-              "sourceProductId": "4237",
-              "sourceItemCode": "7290000523804",
-              "sourceItemName": "מלח עדין מלח הארץ 1",
-              "alias": "מלח עדין מלח הארץ 1",
-              "score": 0.7667,
-              "tokenContainment": 0.6667,
-              "tokenJaccard": 0.6667,
-              "evidenceKinds": [
-                "code_suffix",
-                "name_tokens"
-              ],
-              "blockers": []
-            },
-            {
-              "canonicalProductId": "10326",
-              "canonicalName": "מלח בישול גס שופרסל 1 קג",
-              "sourceProductId": "11939",
-              "sourceItemCode": "7296073151548",
-              "sourceItemName": "מלח בישול גס שופרסל 1 קג",
-              "alias": "מלח בישול גס 1 קג",
-              "score": 0.41,
-              "tokenContainment": 0.5,
-              "tokenJaccard": 0.375,
-              "evidenceKinds": [
-                "name_tokens"
-              ],
-              "blockers": [
-                "variant_token_conflict"
-              ]
-            },
-            {
-              "canonicalProductId": "2625",
-              "canonicalName": "מלח גס מלח הארץ 1 ק\"",
-              "sourceProductId": "4238",
-              "sourceItemCode": "7290000523811",
-              "sourceItemName": "מלח גס מלח הארץ 1 ק\"",
-              "alias": "מלח גס מלח הארץ 1 ק\"",
-              "score": 0.41,
-              "tokenContainment": 0.5,
-              "tokenJaccard": 0.375,
-              "evidenceKinds": [
-                "name_tokens"
-              ],
-              "blockers": [
-                "variant_token_conflict"
-              ]
-            },
-            {
-              "canonicalProductId": "7845",
-              "canonicalName": "מלח הימלאיה גס 1 קג",
-              "sourceProductId": "9458",
-              "sourceItemCode": "7290119672301",
-              "sourceItemName": "מלח הימלאיה גס 1 קג",
-              "alias": "מלח הימלאיה גס 1 קג",
-              "score": 0.41,
-              "tokenContainment": 0.5,
-              "tokenJaccard": 0.375,
-              "evidenceKinds": [
-                "name_tokens"
-              ],
-              "blockers": [
-                "variant_token_conflict"
-              ]
-            },
-            {
-              "canonicalProductId": "7849",
-              "canonicalName": "מלח הימלאיה דק 1 קג",
-              "sourceProductId": "9462",
-              "sourceItemCode": "7290119672394",
-              "sourceItemName": "מלח הימלאיה דק 1 קג",
-              "alias": "מלח הימלאיה דק 1 קג",
-              "score": 0.41,
-              "tokenContainment": 0.5,
-              "tokenJaccard": 0.375,
-              "evidenceKinds": [
-                "name_tokens"
-              ],
-              "blockers": [
-                "variant_token_conflict"
-              ]
-            }
-          ],
-          "blockers": [
-            "below_runtime_threshold"
-          ]
-        },
         {
           "lineId": "vlm_row_014",
           "rawName": "חטיפים מתוקים עלית 390 גרם",
