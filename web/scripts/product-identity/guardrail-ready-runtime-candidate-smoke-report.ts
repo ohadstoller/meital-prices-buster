@@ -75,6 +75,7 @@ interface UnsupportedCodeNameCandidateEvaluatorReport {
     status: "guardrail_failed" | "guardrail_passed";
   };
   status:
+    | "blocked_guardrail_false_negatives_present"
     | "blocked_guardrail_failures_present"
     | "blocked_guardrails_ready_runtime_smoke_required"
     | "blocked_no_unsupported_code_name_candidates";
@@ -371,6 +372,7 @@ function normalizeEvaluatorReport(
       ]),
     },
     status: stringEnum(value.status, "status", [
+      "blocked_guardrail_false_negatives_present",
       "blocked_guardrail_failures_present",
       "blocked_guardrails_ready_runtime_smoke_required",
       "blocked_no_unsupported_code_name_candidates",

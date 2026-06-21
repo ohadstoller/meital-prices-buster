@@ -29,7 +29,7 @@
     "private_or_non_global_code_rows": 27,
     "unsupported_or_missing_code_rows": 31
   },
-  "generated_at": "2026-06-21T10:36:26.308Z",
+  "generated_at": "2026-06-21T10:44:18.606Z",
   "input_refs": {
     "offline_fuzzy_report_ref": "docs/data/offline-fuzzy-imported-catalog-private-suffix-2026-06-21.json"
   },

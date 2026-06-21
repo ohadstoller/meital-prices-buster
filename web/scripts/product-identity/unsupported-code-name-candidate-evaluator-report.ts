@@ -265,8 +265,13 @@ function buildGuardrailCases(
     toRuntimeCandidateCatalogRow(evaluatable.topCandidate),
     ...evaluatable.nearMissCandidates.map(toRuntimeCandidateCatalogRow),
   ];
-  const cases: RuntimeCandidateGuardrailCase[] = [
-    {
+  const cases: RuntimeCandidateGuardrailCase[] = [];
+  const suffixCandidate = isPrivateCodeGlobalSuffixReviewCandidate(
+    evaluatable.topCandidate,
+  );
+
+  if (!suffixCandidate) {
+    cases.push({
       caseId: `unsupported-positive-no-code-${caseIndex}-${expectedCanonicalProductId}`,
       expected: "match",
       expectedCanonicalProductId,
@@ -277,8 +282,8 @@ function buildGuardrailCases(
         rawName: evaluatable.row.normalized_name || evaluatable.row.parsed_name,
       },
       candidates: candidateRows,
-    },
-  ];
+    });
+  }
 
   if (evaluatable.row.code) {
     cases.push({
