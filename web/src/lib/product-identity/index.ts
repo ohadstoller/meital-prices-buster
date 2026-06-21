@@ -31,6 +31,12 @@ export {
   scoreRuntimeCatalogCandidate,
   selectRuntimeCatalogCandidate,
 } from "./runtime-candidate-scorer";
+export {
+  buildCanonicalIdentityDiagnosticReport,
+  buildCanonicalIdentityIndex,
+  matchCanonicalIdentity,
+  summarizeCanonicalIdentityMatches,
+} from "./canonical-identity-index";
 export { buildRuntimeCandidateEvaluatorReport } from "./runtime-candidate-evaluator-report";
 export { buildFullCatalogRuntimeReadinessReport } from "./full-catalog-runtime-readiness-report";
 export {
@@ -153,6 +159,18 @@ export type {
   ProductQuantityBaseUnit,
   ProductQuantitySignal,
 } from "./product-name-signals";
+export type {
+  CanonicalIdentityBlocker,
+  CanonicalIdentityCandidate,
+  CanonicalIdentityCatalogRow,
+  CanonicalIdentityDiagnosticReport,
+  CanonicalIdentityEvidenceKind,
+  CanonicalIdentityIndex,
+  CanonicalIdentityMatchResult,
+  CanonicalIdentityReceiptLine,
+  CanonicalIdentityStatus,
+  CanonicalIdentitySummary,
+} from "./canonical-identity-index";
 export type {
   RuntimeCandidateBlocker,
   RuntimeCandidateCatalogRow,

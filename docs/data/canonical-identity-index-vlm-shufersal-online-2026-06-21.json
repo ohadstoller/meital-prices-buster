@@ -1,0 +1,2870 @@
+{
+  "artifact": "canonical_identity_index_diagnostic_cli",
+  "artifact_version": "0.1",
+  "generated_at": "2026-06-21T18:29:05.276Z",
+  "input_refs": {
+    "source_report_ref": "web/experiments/vlm-receipt-intake/output/shufersal-online-85900705011-page1.json"
+  },
+  "report": {
+    "artifact": "canonical_identity_index_diagnostic",
+    "artifactVersion": "0.1",
+    "artifactRef": "web/experiments/vlm-receipt-intake/output/shufersal-online-85900705011-page1.json",
+    "status": "diagnostic_only_no_runtime_promotion",
+    "blockers": [
+      "identity_index_diagnostic_only",
+      "runtime_identity_index_promotion_not_accepted",
+      "broad_fuzzy_matching_disabled_until_evaluator_proof"
+    ],
+    "capabilityFlags": {
+      "mayActivateAliases": false,
+      "mayEnableBroadFuzzyMatching": false,
+      "mayPromoteCustomerFacingMatches": false,
+      "mayWriteDb": false
+    },
+    "catalog": {
+      "sourceRows": 12512,
+      "aliasesIndexed": 20080,
+      "tokenKeys": 6402,
+      "exactCodeKeys": 10909,
+      "codeSuffixKeys": 42943
+    },
+    "summary": {
+      "receiptRows": 27,
+      "candidateFoundRows": 27,
+      "activeRuntimeRows": 2,
+      "needsReviewRows": 3,
+      "blockedRows": 22,
+      "noCandidateRows": 0,
+      "statusCounts": {
+        "active_runtime": 2,
+        "needs_review": 3,
+        "blocked_ambiguous": 22
+      },
+      "blockerCounts": {
+        "below_runtime_threshold": 3,
+        "ambiguous_top_candidate": 18,
+        "quantity_value_conflict": 3,
+        "variant_token_conflict": 1,
+        "percent_conflict": 1
+      }
+    },
+    "rows": {
+      "activeRuntime": [
+        {
+          "lineId": "vlm_row_010",
+          "rawName": "מלח ים דק 500 גרם",
+          "itemCode": "523224",
+          "status": "active_runtime",
+          "selected": {
+            "canonicalProductId": "411",
+            "canonicalName": "מלח ים דק 500ג מלח הארץ",
+            "sourceProductId": "824",
+            "sourceItemCode": "7290000523224",
+            "sourceItemName": "מלח ים דק 500ג מלח הארץ",
+            "alias": "מלח ים דק 500ג מלח הארץ",
+            "score": 0.9867,
+            "tokenContainment": 1,
+            "tokenJaccard": 0.8333,
+            "evidenceKinds": [
+              "code_suffix",
+              "name_tokens"
+            ],
+            "blockers": []
+          },
+          "candidates": [
+            {
+              "canonicalProductId": "411",
+              "canonicalName": "מלח ים דק 500ג מלח הארץ",
+              "sourceProductId": "824",
+              "sourceItemCode": "7290000523224",
+              "sourceItemName": "מלח ים דק 500ג מלח הארץ",
+              "alias": "מלח ים דק 500ג מלח הארץ",
+              "score": 0.9867,
+              "tokenContainment": 1,
+              "tokenJaccard": 0.8333,
+              "evidenceKinds": [
+                "code_suffix",
+                "name_tokens"
+              ],
+              "blockers": []
+            },
+            {
+              "canonicalProductId": "411",
+              "canonicalName": "מלח ים דק 500ג מלח הארץ",
+              "sourceProductId": "825",
+              "sourceItemCode": "7290000523224",
+              "sourceItemName": "מלח ים יבש מלח הארץ",
+              "alias": "מלח ים דק 500ג מלח הארץ",
+              "score": 0.9867,
+              "tokenContainment": 1,
+              "tokenJaccard": 0.8333,
+              "evidenceKinds": [
+                "code_suffix",
+                "name_tokens"
+              ],
+              "blockers": []
+            },
+            {
+              "canonicalProductId": "411",
+              "canonicalName": "מלח ים דק 500ג מלח הארץ",
+              "sourceProductId": "825",
+              "sourceItemCode": "7290000523224",
+              "sourceItemName": "מלח ים יבש מלח הארץ",
+              "alias": "מלח ים יבש מלח הארץ",
+              "score": 0.5114,
+              "tokenContainment": 0.4,
+              "tokenJaccard": 0.2857,
+              "evidenceKinds": [
+                "code_suffix",
+                "name_tokens"
+              ],
+              "blockers": []
+            },
+            {
+              "canonicalProductId": "4119",
+              "canonicalName": "קוואקר דק 500ג",
+              "sourceProductId": "5732",
+              "sourceItemCode": "7290011474386",
+              "sourceItemName": "קוואקר דק 500ג",
+              "alias": "קוואקר דק 500ג",
+              "score": 0.5,
+              "tokenContainment": 0.6,
+              "tokenJaccard": 0.5,
+              "evidenceKinds": [
+                "name_tokens"
+              ],
+              "blockers": []
+            },
+            {
+              "canonicalProductId": "10357",
+              "canonicalName": "קוואקר אורגני דק 500 גר",
+              "sourceProductId": "11970",
+              "sourceItemCode": "7296073224525",
+              "sourceItemName": "קוואקר אורגני דק 500 גר",
+              "alias": "קוואקר אורגני דק 500 גר",
+              "score": 0.4771,
+              "tokenContainment": 0.6,
+              "tokenJaccard": 0.4286,
+              "evidenceKinds": [
+                "name_tokens"
+              ],
+              "blockers": []
+            }
+          ],
+          "blockers": []
+        },
+        {
+          "lineId": "vlm_row_015",
+          "rawName": "לחם אחיד 750 ג' שופרסל",
+          "itemCode": "7296073219347",
+          "status": "active_runtime",
+          "selected": {
+            "canonicalProductId": "10349",
+            "canonicalName": "לחם אחיד פרוס750ג שופרסל",
+            "sourceProductId": "11962",
+            "sourceItemCode": "7296073219347",
+            "sourceItemName": "לחם אחיד פרוס750ג שופרסל",
+            "alias": "לחם אחיד פרוס750ג שופרסל",
+            "score": 1,
+            "tokenContainment": 1,
+            "tokenJaccard": 0.8333,
+            "evidenceKinds": [
+              "exact_code",
+              "name_tokens"
+            ],
+            "blockers": []
+          },
+          "candidates": [
+            {
+              "canonicalProductId": "10349",
+              "canonicalName": "לחם אחיד פרוס750ג שופרסל",
+              "sourceProductId": "11962",
+              "sourceItemCode": "7296073219347",
+              "sourceItemName": "לחם אחיד פרוס750ג שופרסל",
+              "alias": "לחם אחיד פרוס750ג שופרסל",
+              "score": 1,
+              "tokenContainment": 1,
+              "tokenJaccard": 0.8333,
+              "evidenceKinds": [
+                "exact_code",
+                "name_tokens"
+              ],
+              "blockers": []
+            },
+            {
+              "canonicalProductId": "10349",
+              "canonicalName": "לחם אחיד פרוס750ג שופרסל",
+              "sourceProductId": "11962",
+              "sourceItemCode": "7296073219347",
+              "sourceItemName": "לחם אחיד פרוס750ג שופרסל",
+              "alias": "לחם אחיד פרוס 750 גרם",
+              "score": 0.9333,
+              "tokenContainment": 0.8,
+              "tokenJaccard": 0.6667,
+              "evidenceKinds": [
+                "exact_code",
+                "name_tokens"
+              ],
+              "blockers": []
+            },
+            {
+              "canonicalProductId": "9325",
+              "canonicalName": "לחם אחיד 750 גרם",
+              "sourceProductId": "10938",
+              "sourceItemCode": "7290000002026",
+              "sourceItemName": "לחם אחיד 750 גרם",
+              "alias": "לחם אחיד 750 גרם",
+              "score": 0.696,
+              "tokenContainment": 0.8,
+              "tokenJaccard": 0.8,
+              "evidenceKinds": [
+                "name_tokens"
+              ],
+              "blockers": []
+            },
+            {
+              "canonicalProductId": "9406",
+              "canonicalName": "לחם פרוס אחיד 750גר 207",
+              "sourceProductId": "11019",
+              "sourceItemCode": "7290000497112",
+              "sourceItemName": "לחם פרוס אחיד 750גר 207",
+              "alias": "לחם פרוס אחיד 750גר 207",
+              "score": 0.6229,
+              "tokenContainment": 0.8,
+              "tokenJaccard": 0.5714,
+              "evidenceKinds": [
+                "name_tokens"
+              ],
+              "blockers": []
+            },
+            {
+              "canonicalProductId": "568",
+              "canonicalName": "לחם פומפרניקל 750 גרם",
+              "sourceProductId": "1139",
+              "sourceItemCode": "7290004685225",
+              "sourceItemName": "לחם הארץ שיפון פומפר",
+              "alias": "לחם פומפרניקל 750 גרם",
+              "score": 0.5,
+              "tokenContainment": 0.6,
+              "tokenJaccard": 0.5,
+              "evidenceKinds": [
+                "name_tokens"
+              ],
+              "blockers": []
+            }
+          ],
+          "blockers": []
+        }
+      ],
+      "needsReview": [
+        {
+          "lineId": "vlm_row_011",
+          "rawName": "מלח הארץ עדין צנצנת 1 ק\"ג",
+          "itemCode": "523804",
+          "status": "needs_review",
+          "selected": {
+            "canonicalProductId": "2624",
+            "canonicalName": "מלח עדין מלח הארץ 1",
+            "sourceProductId": "4237",
+            "sourceItemCode": "7290000523804",
+            "sourceItemName": "מלח עדין מלח הארץ 1",
+            "alias": "מלח עדין מלח הארץ 1",
+            "score": 0.7667,
+            "tokenContainment": 0.6667,
+            "tokenJaccard": 0.6667,
+            "evidenceKinds": [
+              "code_suffix",
+              "name_tokens"
+            ],
+            "blockers": []
+          },
+          "candidates": [
+            {
+              "canonicalProductId": "2624",
+              "canonicalName": "מלח עדין מלח הארץ 1",
+              "sourceProductId": "4237",
+              "sourceItemCode": "7290000523804",
+              "sourceItemName": "מלח עדין מלח הארץ 1",
+              "alias": "מלח עדין מלח הארץ 1",
+              "score": 0.7667,
+              "tokenContainment": 0.6667,
+              "tokenJaccard": 0.6667,
+              "evidenceKinds": [
+                "code_suffix",
+                "name_tokens"
+              ],
+              "blockers": []
+            },
+            {
+              "canonicalProductId": "10326",
+              "canonicalName": "מלח בישול גס שופרסל 1 קג",
+              "sourceProductId": "11939",
+              "sourceItemCode": "7296073151548",
+              "sourceItemName": "מלח בישול גס שופרסל 1 קג",
+              "alias": "מלח בישול גס 1 קג",
+              "score": 0.41,
+              "tokenContainment": 0.5,
+              "tokenJaccard": 0.375,
+              "evidenceKinds": [
+                "name_tokens"
+              ],
+              "blockers": [
+                "variant_token_conflict"
+              ]
+            },
+            {
+              "canonicalProductId": "2625",
+              "canonicalName": "מלח גס מלח הארץ 1 ק\"",
+              "sourceProductId": "4238",
+              "sourceItemCode": "7290000523811",
+              "sourceItemName": "מלח גס מלח הארץ 1 ק\"",
+              "alias": "מלח גס מלח הארץ 1 ק\"",
+              "score": 0.41,
+              "tokenContainment": 0.5,
+              "tokenJaccard": 0.375,
+              "evidenceKinds": [
+                "name_tokens"
+              ],
+              "blockers": [
+                "variant_token_conflict"
+              ]
+            },
+            {
+              "canonicalProductId": "7845",
+              "canonicalName": "מלח הימלאיה גס 1 קג",
+              "sourceProductId": "9458",
+              "sourceItemCode": "7290119672301",
+              "sourceItemName": "מלח הימלאיה גס 1 קג",
+              "alias": "מלח הימלאיה גס 1 קג",
+              "score": 0.41,
+              "tokenContainment": 0.5,
+              "tokenJaccard": 0.375,
+              "evidenceKinds": [
+                "name_tokens"
+              ],
+              "blockers": [
+                "variant_token_conflict"
+              ]
+            },
+            {
+              "canonicalProductId": "7849",
+              "canonicalName": "מלח הימלאיה דק 1 קג",
+              "sourceProductId": "9462",
+              "sourceItemCode": "7290119672394",
+              "sourceItemName": "מלח הימלאיה דק 1 קג",
+              "alias": "מלח הימלאיה דק 1 קג",
+              "score": 0.41,
+              "tokenContainment": 0.5,
+              "tokenJaccard": 0.375,
+              "evidenceKinds": [
+                "name_tokens"
+              ],
+              "blockers": [
+                "variant_token_conflict"
+              ]
+            }
+          ],
+          "blockers": [
+            "below_runtime_threshold"
+          ]
+        },
+        {
+          "lineId": "vlm_row_014",
+          "rawName": "חטיפים מתוקים עלית 390 גרם",
+          "itemCode": "3806851",
+          "status": "needs_review",
+          "selected": {
+            "canonicalProductId": "670",
+            "canonicalName": "מיקס מיני חטיפי עלית390ג",
+            "sourceProductId": "1343",
+            "sourceItemCode": "7290010116348",
+            "sourceItemName": "מיקס חטיפי שוקולד מג",
+            "alias": "מיקס מיני חטיפי עלית390ג",
+            "score": 0.6567,
+            "tokenContainment": 0.8333,
+            "tokenJaccard": 0.625,
+            "evidenceKinds": [
+              "name_tokens"
+            ],
+            "blockers": []
+          },
+          "candidates": [
+            {
+              "canonicalProductId": "670",
+              "canonicalName": "מיקס מיני חטיפי עלית390ג",
+              "sourceProductId": "1343",
+              "sourceItemCode": "7290010116348",
+              "sourceItemName": "מיקס חטיפי שוקולד מג",
+              "alias": "מיקס מיני חטיפי עלית390ג",
+              "score": 0.6567,
+              "tokenContainment": 0.8333,
+              "tokenJaccard": 0.625,
+              "evidenceKinds": [
+                "name_tokens"
+              ],
+              "blockers": []
+            },
+            {
+              "canonicalProductId": "670",
+              "canonicalName": "מיקס מיני חטיפי עלית390ג",
+              "sourceProductId": "1342",
+              "sourceItemCode": "7290010116348",
+              "sourceItemName": "מיקס מיני חטיפי עלית390ג",
+              "alias": "מיקס מיני חטיפי עלית390ג",
+              "score": 0.6567,
+              "tokenContainment": 0.8333,
+              "tokenJaccard": 0.625,
+              "evidenceKinds": [
+                "name_tokens"
+              ],
+              "blockers": []
+            },
+            {
+              "canonicalProductId": "4085",
+              "canonicalName": "חטיפים מתוקים -מחרום",
+              "sourceProductId": "5698",
+              "sourceItemCode": "7290011239213",
+              "sourceItemName": "חטיפים מתוקים -מחרום",
+              "alias": "חטיפים מתוקים -מחרום",
+              "score": 0.4271,
+              "tokenContainment": 0.5,
+              "tokenJaccard": 0.4286,
+              "evidenceKinds": [
+                "name_tokens"
+              ],
+              "blockers": []
+            },
+            {
+              "canonicalProductId": "479",
+              "canonicalName": "חטיפי כרובית",
+              "sourceProductId": "961",
+              "sourceItemCode": "7290002587200",
+              "sourceItemName": "חטיפי כרובית 450 גר",
+              "alias": "חטיפי כרובית 450 גר",
+              "score": 0.41,
+              "tokenContainment": 0.5,
+              "tokenJaccard": 0.375,
+              "evidenceKinds": [
+                "name_tokens"
+              ],
+              "blockers": [
+                "quantity_value_conflict"
+              ]
+            },
+            {
+              "canonicalProductId": "7551",
+              "canonicalName": "חטיפי כרובית 400 גרם",
+              "sourceProductId": "9164",
+              "sourceItemCode": "7290118428855",
+              "sourceItemName": "חטיפי כרובית 400 גרם",
+              "alias": "חטיפי כרובית 400 גרם",
+              "score": 0.41,
+              "tokenContainment": 0.5,
+              "tokenJaccard": 0.375,
+              "evidenceKinds": [
+                "name_tokens"
+              ],
+              "blockers": [
+                "quantity_value_conflict"
+              ]
+            }
+          ],
+          "blockers": [
+            "below_runtime_threshold"
+          ]
+        },
+        {
+          "lineId": "vlm_row_021",
+          "rawName": "כביסה בדין כחול 4 ק'ג",
+          "itemCode": "342856",
+          "status": "needs_review",
+          "selected": {
+            "canonicalProductId": "2556",
+            "canonicalName": "בדין מרכך כביסה כחול",
+            "sourceProductId": "4169",
+            "sourceItemCode": "7290000342856",
+            "sourceItemName": "בדין מרכך כביסה כחול",
+            "alias": "בדין מרכך כביסה כחול",
+            "score": 0.68,
+            "tokenContainment": 0.6,
+            "tokenJaccard": 0.5,
+            "evidenceKinds": [
+              "code_suffix",
+              "name_tokens"
+            ],
+            "blockers": []
+          },
+          "candidates": [
+            {
+              "canonicalProductId": "2556",
+              "canonicalName": "בדין מרכך כביסה כחול",
+              "sourceProductId": "4169",
+              "sourceItemCode": "7290000342856",
+              "sourceItemName": "בדין מרכך כביסה כחול",
+              "alias": "בדין מרכך כביסה כחול",
+              "score": 0.68,
+              "tokenContainment": 0.6,
+              "tokenJaccard": 0.5,
+              "evidenceKinds": [
+                "code_suffix",
+                "name_tokens"
+              ],
+              "blockers": []
+            },
+            {
+              "canonicalProductId": "10077",
+              "canonicalName": "גל כביסה בדין כחול 2.5ל",
+              "sourceProductId": "11690",
+              "sourceItemCode": "7290112494795",
+              "sourceItemName": "גל כביסה בדין כחול 2.5ל",
+              "alias": "גל כביסה בדין כחול 2.5ל",
+              "score": 0.46,
+              "tokenContainment": 0.6,
+              "tokenJaccard": 0.375,
+              "evidenceKinds": [
+                "name_tokens"
+              ],
+              "blockers": [
+                "quantity_unit_conflict",
+                "quantity_value_conflict"
+              ]
+            },
+            {
+              "canonicalProductId": "4803",
+              "canonicalName": "מבשם כביסה כחול רמי",
+              "sourceProductId": "6416",
+              "sourceItemCode": "7290015899352",
+              "sourceItemName": "מבשם כביסה כחול רמי",
+              "alias": "מבשם כביסה כחול",
+              "score": 0.3467,
+              "tokenContainment": 0.4,
+              "tokenJaccard": 0.3333,
+              "evidenceKinds": [
+                "name_tokens"
+              ],
+              "blockers": []
+            },
+            {
+              "canonicalProductId": "4796",
+              "canonicalName": "מרכך כביסה כחול רמי",
+              "sourceProductId": "6409",
+              "sourceItemCode": "7290015899277",
+              "sourceItemName": "מרכך כביסה כחול רמי",
+              "alias": "מרכך כביסה כחול",
+              "score": 0.3467,
+              "tokenContainment": 0.4,
+              "tokenJaccard": 0.3333,
+              "evidenceKinds": [
+                "name_tokens"
+              ],
+              "blockers": []
+            },
+            {
+              "canonicalProductId": "2553",
+              "canonicalName": "בדין מרכך כביסה ורוד",
+              "sourceProductId": "4166",
+              "sourceItemCode": "7290000339566",
+              "sourceItemName": "בדין מרכך כביסה ורוד",
+              "alias": "בדין מרכך כביסה ורוד",
+              "score": 0.3314,
+              "tokenContainment": 0.4,
+              "tokenJaccard": 0.2857,
+              "evidenceKinds": [
+                "name_tokens"
+              ],
+              "blockers": []
+            }
+          ],
+          "blockers": [
+            "below_runtime_threshold"
+          ]
+        }
+      ],
+      "blockedAmbiguous": [
+        {
+          "lineId": "vlm_row_012",
+          "rawName": "מחבת נונסטיק 350 גרם",
+          "itemCode": "80177173",
+          "status": "blocked_ambiguous",
+          "selected": {
+            "canonicalProductId": "3742",
+            "canonicalName": "הולנדי פרוס 350גר",
+            "sourceProductId": "5355",
+            "sourceItemCode": "7290006920911",
+            "sourceItemName": "הולנדי פרוס 350גר",
+            "alias": "הולנדי פרוס 350גר",
+            "score": 0.3967,
+            "tokenContainment": 0.5,
+            "tokenJaccard": 0.3333,
+            "evidenceKinds": [
+              "name_tokens"
+            ],
+            "blockers": []
+          },
+          "candidates": [
+            {
+              "canonicalProductId": "3742",
+              "canonicalName": "הולנדי פרוס 350גר",
+              "sourceProductId": "5355",
+              "sourceItemCode": "7290006920911",
+              "sourceItemName": "הולנדי פרוס 350גר",
+              "alias": "הולנדי פרוס 350גר",
+              "score": 0.3967,
+              "tokenContainment": 0.5,
+              "tokenJaccard": 0.3333,
+              "evidenceKinds": [
+                "name_tokens"
+              ],
+              "blockers": []
+            },
+            {
+              "canonicalProductId": "4927",
+              "canonicalName": "חטיפוני גזר (350 גר)",
+              "sourceProductId": "6540",
+              "sourceItemCode": "7290016584011",
+              "sourceItemName": "חטיפוני גזר (350 גר)",
+              "alias": "חטיפוני גזר (350 גר)",
+              "score": 0.3967,
+              "tokenContainment": 0.5,
+              "tokenJaccard": 0.3333,
+              "evidenceKinds": [
+                "name_tokens"
+              ],
+              "blockers": []
+            },
+            {
+              "canonicalProductId": "8629",
+              "canonicalName": "חמאת שקדים 350 גר",
+              "sourceProductId": "10242",
+              "sourceItemCode": "8010024006010",
+              "sourceItemName": "חמאת שקדים 350 גר",
+              "alias": "חמאת שקדים 350 גר",
+              "score": 0.3967,
+              "tokenContainment": 0.5,
+              "tokenJaccard": 0.3333,
+              "evidenceKinds": [
+                "name_tokens"
+              ],
+              "blockers": []
+            },
+            {
+              "canonicalProductId": "3743",
+              "canonicalName": "חריפה פרוס 350גר",
+              "sourceProductId": "5356",
+              "sourceItemCode": "7290006920935",
+              "sourceItemName": "חריפה פרוס 350גר",
+              "alias": "חריפה פרוס 350גר",
+              "score": 0.3967,
+              "tokenContainment": 0.5,
+              "tokenJaccard": 0.3333,
+              "evidenceKinds": [
+                "name_tokens"
+              ],
+              "blockers": []
+            },
+            {
+              "canonicalProductId": "6097",
+              "canonicalName": "לקט מסולסלים 350 גרם",
+              "sourceProductId": "7710",
+              "sourceItemCode": "7290104721953",
+              "sourceItemName": "לקט מסולסלים 350 גרם",
+              "alias": "לקט מסולסלים 350 גרם",
+              "score": 0.3967,
+              "tokenContainment": 0.5,
+              "tokenJaccard": 0.3333,
+              "evidenceKinds": [
+                "name_tokens"
+              ],
+              "blockers": []
+            }
+          ],
+          "blockers": [
+            "ambiguous_top_candidate"
+          ]
+        },
+        {
+          "lineId": "vlm_row_013",
+          "rawName": "מיץ רימונים סחוט 2ליטר סנסו",
+          "itemCode": "7290010116348",
+          "status": "blocked_ambiguous",
+          "selected": {
+            "canonicalProductId": "755",
+            "canonicalName": "מיץ רימונים סחוט 1 ל",
+            "sourceProductId": "1512",
+            "sourceItemCode": "7290013608260",
+            "sourceItemName": "מיץ רימונים סחוט 1 ל",
+            "alias": "מיץ רימונים סחוט 1 ל",
+            "score": 0.5562,
+            "tokenContainment": 0.6667,
+            "tokenJaccard": 0.5714,
+            "evidenceKinds": [
+              "name_tokens"
+            ],
+            "blockers": [
+              "quantity_value_conflict"
+            ]
+          },
+          "candidates": [
+            {
+              "canonicalProductId": "755",
+              "canonicalName": "מיץ רימונים סחוט 1 ל",
+              "sourceProductId": "1512",
+              "sourceItemCode": "7290013608260",
+              "sourceItemName": "מיץ רימונים סחוט 1 ל",
+              "alias": "מיץ רימונים סחוט 1 ל",
+              "score": 0.5562,
+              "tokenContainment": 0.6667,
+              "tokenJaccard": 0.5714,
+              "evidenceKinds": [
+                "name_tokens"
+              ],
+              "blockers": [
+                "quantity_value_conflict"
+              ]
+            },
+            {
+              "canonicalProductId": "755",
+              "canonicalName": "מיץ רימונים סחוט 1 ל",
+              "sourceProductId": "1513",
+              "sourceItemCode": "7290013608260",
+              "sourceItemName": "מיץ רימונים סחוט פרי",
+              "alias": "מיץ רימונים סחוט 1 ל",
+              "score": 0.5562,
+              "tokenContainment": 0.6667,
+              "tokenJaccard": 0.5714,
+              "evidenceKinds": [
+                "name_tokens"
+              ],
+              "blockers": [
+                "quantity_value_conflict"
+              ]
+            },
+            {
+              "canonicalProductId": "859",
+              "canonicalName": "מיץ תפוזים סחוט 2 ליטר",
+              "sourceProductId": "1720",
+              "sourceItemCode": "7290018925065",
+              "sourceItemName": "מיץ תפוזים סחוט 2 ליטר",
+              "alias": "מיץ תפוזים סחוט 2 ליטר",
+              "score": 0.5562,
+              "tokenContainment": 0.6667,
+              "tokenJaccard": 0.5714,
+              "evidenceKinds": [
+                "name_tokens"
+              ],
+              "blockers": []
+            },
+            {
+              "canonicalProductId": "859",
+              "canonicalName": "מיץ תפוזים סחוט 2 ליטר",
+              "sourceProductId": "1721",
+              "sourceItemCode": "7290018925065",
+              "sourceItemName": "מיץ תפוזים פרימור 2",
+              "alias": "מיץ תפוזים סחוט 2 ליטר",
+              "score": 0.5562,
+              "tokenContainment": 0.6667,
+              "tokenJaccard": 0.5714,
+              "evidenceKinds": [
+                "name_tokens"
+              ],
+              "blockers": []
+            },
+            {
+              "canonicalProductId": "10014",
+              "canonicalName": "מיץ קלמנט.סחוט טבעי2ליטר",
+              "sourceProductId": "11627",
+              "sourceItemCode": "7290110114886",
+              "sourceItemName": "מיץ קלמנט.סחוט טבעי2ליטר",
+              "alias": "מיץ קלמנט.סחוט טבעי2ליטר",
+              "score": 0.5333,
+              "tokenContainment": 0.6667,
+              "tokenJaccard": 0.5,
+              "evidenceKinds": [
+                "name_tokens"
+              ],
+              "blockers": [
+                "variant_token_conflict"
+              ]
+            }
+          ],
+          "blockers": [
+            "quantity_value_conflict"
+          ]
+        },
+        {
+          "lineId": "vlm_row_016",
+          "rawName": "שמן חמניות שופרסל 1ליטר",
+          "itemCode": "7296073484158",
+          "status": "blocked_ambiguous",
+          "selected": {
+            "canonicalProductId": "4787",
+            "canonicalName": "שמן חמניות 1ליטר 15",
+            "sourceProductId": "6400",
+            "sourceItemCode": "7290015888196",
+            "sourceItemName": "שמן חמניות 1ליטר 15",
+            "alias": "שמן חמניות 1ליטר 15",
+            "score": 0.6533,
+            "tokenContainment": 0.8,
+            "tokenJaccard": 0.6667,
+            "evidenceKinds": [
+              "name_tokens"
+            ],
+            "blockers": []
+          },
+          "candidates": [
+            {
+              "canonicalProductId": "4787",
+              "canonicalName": "שמן חמניות 1ליטר 15",
+              "sourceProductId": "6400",
+              "sourceItemCode": "7290015888196",
+              "sourceItemName": "שמן חמניות 1ליטר 15",
+              "alias": "שמן חמניות 1ליטר 15",
+              "score": 0.6533,
+              "tokenContainment": 0.8,
+              "tokenJaccard": 0.6667,
+              "evidenceKinds": [
+                "name_tokens"
+              ],
+              "blockers": []
+            },
+            {
+              "canonicalProductId": "283",
+              "canonicalName": "שמן חמניות+נוגדי חמצון1ל",
+              "sourceProductId": "569",
+              "sourceItemCode": "7290000144467",
+              "sourceItemName": "שמן בריאות חמניות עץ",
+              "alias": "שמן חמניות+נוגדי חמצון1ל",
+              "score": 0.6229,
+              "tokenContainment": 0.8,
+              "tokenJaccard": 0.5714,
+              "evidenceKinds": [
+                "name_tokens"
+              ],
+              "blockers": []
+            },
+            {
+              "canonicalProductId": "283",
+              "canonicalName": "שמן חמניות+נוגדי חמצון1ל",
+              "sourceProductId": "568",
+              "sourceItemCode": "7290000144467",
+              "sourceItemName": "שמן חמניות+נוגדי חמצון1ל",
+              "alias": "שמן חמניות+נוגדי חמצון1ל",
+              "score": 0.6229,
+              "tokenContainment": 0.8,
+              "tokenJaccard": 0.5714,
+              "evidenceKinds": [
+                "name_tokens"
+              ],
+              "blockers": []
+            },
+            {
+              "canonicalProductId": "3047",
+              "canonicalName": "שמן חמניות מילומור 1",
+              "sourceProductId": "4660",
+              "sourceItemCode": "7290002374268",
+              "sourceItemName": "שמן חמניות מילומור 1",
+              "alias": "שמן חמניות מילומור 1",
+              "score": 0.5,
+              "tokenContainment": 0.6,
+              "tokenJaccard": 0.5,
+              "evidenceKinds": [
+                "name_tokens"
+              ],
+              "blockers": []
+            },
+            {
+              "canonicalProductId": "10448",
+              "canonicalName": "שמן קנולה 1 ליטר",
+              "sourceProductId": "12061",
+              "sourceItemCode": "7296073484011",
+              "sourceItemName": "שמן קנולה 1 ליטר",
+              "alias": "שמן קנולה 1 ליטר",
+              "score": 0.5,
+              "tokenContainment": 0.6,
+              "tokenJaccard": 0.5,
+              "evidenceKinds": [
+                "name_tokens"
+              ],
+              "blockers": []
+            }
+          ],
+          "blockers": [
+            "ambiguous_top_candidate"
+          ]
+        },
+        {
+          "lineId": "vlm_row_017",
+          "rawName": "מחית פירות קיפון 135גר",
+          "itemCode": "8715700442473",
+          "status": "blocked_ambiguous",
+          "selected": {
+            "canonicalProductId": "2672",
+            "canonicalName": "מחית מיקס פירות 90 ג",
+            "sourceProductId": "4285",
+            "sourceItemCode": "7290001004111",
+            "sourceItemName": "מחית מיקס פירות 90 ג",
+            "alias": "מחית מיקס פירות 90 ג",
+            "score": 0.4771,
+            "tokenContainment": 0.6,
+            "tokenJaccard": 0.4286,
+            "evidenceKinds": [
+              "name_tokens"
+            ],
+            "blockers": [
+              "quantity_value_conflict"
+            ]
+          },
+          "candidates": [
+            {
+              "canonicalProductId": "2672",
+              "canonicalName": "מחית מיקס פירות 90 ג",
+              "sourceProductId": "4285",
+              "sourceItemCode": "7290001004111",
+              "sourceItemName": "מחית מיקס פירות 90 ג",
+              "alias": "מחית מיקס פירות 90 ג",
+              "score": 0.4771,
+              "tokenContainment": 0.6,
+              "tokenJaccard": 0.4286,
+              "evidenceKinds": [
+                "name_tokens"
+              ],
+              "blockers": [
+                "quantity_value_conflict"
+              ]
+            },
+            {
+              "canonicalProductId": "2673",
+              "canonicalName": "מחית סלט פירות 90 גר",
+              "sourceProductId": "4286",
+              "sourceItemCode": "7290001004210",
+              "sourceItemName": "מחית סלט פירות 90 גר",
+              "alias": "מחית סלט פירות 90 גר",
+              "score": 0.4771,
+              "tokenContainment": 0.6,
+              "tokenJaccard": 0.4286,
+              "evidenceKinds": [
+                "name_tokens"
+              ],
+              "blockers": [
+                "quantity_value_conflict"
+              ]
+            },
+            {
+              "canonicalProductId": "82",
+              "canonicalName": "מלטיזרס 135 גרם",
+              "sourceProductId": "167",
+              "sourceItemCode": "5000159555692",
+              "sourceItemName": "מלטיזרס 135 גר",
+              "alias": "מלטיזרס 135 גר",
+              "score": 0.3467,
+              "tokenContainment": 0.4,
+              "tokenJaccard": 0.3333,
+              "evidenceKinds": [
+                "name_tokens"
+              ],
+              "blockers": []
+            },
+            {
+              "canonicalProductId": "82",
+              "canonicalName": "מלטיזרס 135 גרם",
+              "sourceProductId": "166",
+              "sourceItemCode": "5000159555692",
+              "sourceItemName": "מלטיזרס 135 גרם",
+              "alias": "מלטיזרס 135 גרם",
+              "score": 0.3467,
+              "tokenContainment": 0.4,
+              "tokenJaccard": 0.3333,
+              "evidenceKinds": [
+                "name_tokens"
+              ],
+              "blockers": []
+            },
+            {
+              "canonicalProductId": "720",
+              "canonicalName": "קבנוס 135 גרם",
+              "sourceProductId": "1442",
+              "sourceItemCode": "7290012226120",
+              "sourceItemName": "קבנוס 135 גרם",
+              "alias": "קבנוס 135 גרם",
+              "score": 0.3467,
+              "tokenContainment": 0.4,
+              "tokenJaccard": 0.3333,
+              "evidenceKinds": [
+                "name_tokens"
+              ],
+              "blockers": []
+            }
+          ],
+          "blockers": [
+            "quantity_value_conflict"
+          ]
+        },
+        {
+          "lineId": "vlm_row_018",
+          "rawName": "יוג' בטעם תפוז 3% 120מל",
+          "itemCode": "4125417",
+          "status": "blocked_ambiguous",
+          "selected": {
+            "canonicalProductId": "542",
+            "canonicalName": "גיל 3% מהדרין 200מ\"ל",
+            "sourceProductId": "1087",
+            "sourceItemCode": "7290004125417",
+            "sourceItemName": "גיל 3% 200מל מהדרין",
+            "alias": "גיל 3% 200מל מהדרין",
+            "score": 0.4578,
+            "tokenContainment": 0.3333,
+            "tokenJaccard": 0.2222,
+            "evidenceKinds": [
+              "code_suffix",
+              "name_tokens"
+            ],
+            "blockers": [
+              "quantity_value_conflict",
+              "variant_token_conflict"
+            ]
+          },
+          "candidates": [
+            {
+              "canonicalProductId": "542",
+              "canonicalName": "גיל 3% מהדרין 200מ\"ל",
+              "sourceProductId": "1087",
+              "sourceItemCode": "7290004125417",
+              "sourceItemName": "גיל 3% 200מל מהדרין",
+              "alias": "גיל 3% 200מל מהדרין",
+              "score": 0.4578,
+              "tokenContainment": 0.3333,
+              "tokenJaccard": 0.2222,
+              "evidenceKinds": [
+                "code_suffix",
+                "name_tokens"
+              ],
+              "blockers": [
+                "quantity_value_conflict",
+                "variant_token_conflict"
+              ]
+            },
+            {
+              "canonicalProductId": "542",
+              "canonicalName": "גיל 3% מהדרין 200מ\"ל",
+              "sourceProductId": "1087",
+              "sourceItemCode": "7290004125417",
+              "sourceItemName": "גיל 3% 200מל מהדרין",
+              "alias": "גיל 3% מהדרין 200מ\"ל",
+              "score": 0.4578,
+              "tokenContainment": 0.3333,
+              "tokenJaccard": 0.2222,
+              "evidenceKinds": [
+                "code_suffix",
+                "name_tokens"
+              ],
+              "blockers": [
+                "quantity_value_conflict",
+                "variant_token_conflict"
+              ]
+            },
+            {
+              "canonicalProductId": "542",
+              "canonicalName": "גיל 3% מהדרין 200מ\"ל",
+              "sourceProductId": "1086",
+              "sourceItemCode": "7290004125417",
+              "sourceItemName": "גיל 3% מהדרין 200מ\"ל",
+              "alias": "גיל 3% מהדרין 200מ\"ל",
+              "score": 0.4578,
+              "tokenContainment": 0.3333,
+              "tokenJaccard": 0.2222,
+              "evidenceKinds": [
+                "code_suffix",
+                "name_tokens"
+              ],
+              "blockers": [
+                "quantity_value_conflict",
+                "variant_token_conflict"
+              ]
+            },
+            {
+              "canonicalProductId": "7736",
+              "canonicalName": "סוכריות בטעם תפוז לל",
+              "sourceProductId": "9349",
+              "sourceItemCode": "7290119382293",
+              "sourceItemName": "סוכריות בטעם תפוז לל",
+              "alias": "סוכריות בטעם תפוז לל",
+              "score": 0.2867,
+              "tokenContainment": 0.3333,
+              "tokenJaccard": 0.25,
+              "evidenceKinds": [
+                "name_tokens"
+              ],
+              "blockers": []
+            },
+            {
+              "canonicalProductId": "2473",
+              "canonicalName": "סירופ דיאט בטעם תפוז",
+              "sourceProductId": "4086",
+              "sourceItemCode": "7290000272443",
+              "sourceItemName": "סירופ דיאט בטעם תפוז",
+              "alias": "סירופ דיאט בטעם תפוז",
+              "score": 0.2867,
+              "tokenContainment": 0.3333,
+              "tokenJaccard": 0.25,
+              "evidenceKinds": [
+                "name_tokens"
+              ],
+              "blockers": []
+            }
+          ],
+          "blockers": [
+            "quantity_value_conflict",
+            "variant_token_conflict"
+          ]
+        },
+        {
+          "lineId": "vlm_row_019",
+          "rawName": "קוטג' 250 גרם גבינת 6%",
+          "itemCode": "4127329",
+          "status": "blocked_ambiguous",
+          "selected": {
+            "canonicalProductId": "549",
+            "canonicalName": "קוטג' 5% 250 גרם בעלז",
+            "sourceProductId": "1100",
+            "sourceItemCode": "7290004127329",
+            "sourceItemName": "קוטג' 5% 250 גרם בעלז",
+            "alias": "קוטג' 5% 250 גרם בעלז",
+            "score": 0.6571,
+            "tokenContainment": 0.6,
+            "tokenJaccard": 0.4286,
+            "evidenceKinds": [
+              "code_suffix",
+              "name_tokens"
+            ],
+            "blockers": [
+              "percent_conflict"
+            ]
+          },
+          "candidates": [
+            {
+              "canonicalProductId": "549",
+              "canonicalName": "קוטג' 5% 250 גרם בעלז",
+              "sourceProductId": "1100",
+              "sourceItemCode": "7290004127329",
+              "sourceItemName": "קוטג' 5% 250 גרם בעלז",
+              "alias": "קוטג' 5% 250 גרם בעלז",
+              "score": 0.6571,
+              "tokenContainment": 0.6,
+              "tokenJaccard": 0.4286,
+              "evidenceKinds": [
+                "code_suffix",
+                "name_tokens"
+              ],
+              "blockers": [
+                "percent_conflict"
+              ]
+            },
+            {
+              "canonicalProductId": "549",
+              "canonicalName": "קוטג' 5% 250 גרם בעלז",
+              "sourceProductId": "1101",
+              "sourceItemCode": "7290004127329",
+              "sourceItemName": "קוטג' תנובה 5% שומן",
+              "alias": "קוטג' 5% 250 גרם בעלז",
+              "score": 0.6571,
+              "tokenContainment": 0.6,
+              "tokenJaccard": 0.4286,
+              "evidenceKinds": [
+                "code_suffix",
+                "name_tokens"
+              ],
+              "blockers": [
+                "percent_conflict"
+              ]
+            },
+            {
+              "canonicalProductId": "9333",
+              "canonicalName": "גבינת קוטג5'%מהדרין250גר",
+              "sourceProductId": "10946",
+              "sourceItemCode": "7290000041445",
+              "sourceItemName": "גבינת קוטג5'%מהדרין250גר",
+              "alias": "גבינת קוטג5'%מהדרין250גר",
+              "score": 0.6533,
+              "tokenContainment": 0.8,
+              "tokenJaccard": 0.6667,
+              "evidenceKinds": [
+                "name_tokens"
+              ],
+              "blockers": [
+                "percent_conflict"
+              ]
+            },
+            {
+              "canonicalProductId": "6642",
+              "canonicalName": "גבינת חלומי 250 גר",
+              "sourceProductId": "8255",
+              "sourceItemCode": "7290108509755",
+              "sourceItemName": "גבינת חלומי 250 גר",
+              "alias": "גבינת חלומי 250 גר",
+              "score": 0.5,
+              "tokenContainment": 0.6,
+              "tokenJaccard": 0.5,
+              "evidenceKinds": [
+                "name_tokens"
+              ],
+              "blockers": []
+            },
+            {
+              "canonicalProductId": "6616",
+              "canonicalName": "גבינת מסקרפונה 250 ג",
+              "sourceProductId": "8229",
+              "sourceItemCode": "7290108503531",
+              "sourceItemName": "גבינת מסקרפונה 250 ג",
+              "alias": "גבינת מסקרפונה 250 ג",
+              "score": 0.5,
+              "tokenContainment": 0.6,
+              "tokenJaccard": 0.5,
+              "evidenceKinds": [
+                "name_tokens"
+              ],
+              "blockers": []
+            }
+          ],
+          "blockers": [
+            "percent_conflict"
+          ]
+        },
+        {
+          "lineId": "vlm_row_020",
+          "rawName": "חלב מועשר 1.5% 1 ליטר",
+          "itemCode": "7290114310239",
+          "status": "blocked_ambiguous",
+          "selected": {
+            "canonicalProductId": "1316",
+            "canonicalName": "חלב מועשר בחלבון 1 ליטר",
+            "sourceProductId": "2634",
+            "sourceItemCode": "7290114313865",
+            "sourceItemName": "חלב מועשר בחלבון 1 ליטר",
+            "alias": "חלב מועשר בחלבון 1 ליטר",
+            "score": 0.6533,
+            "tokenContainment": 0.8,
+            "tokenJaccard": 0.6667,
+            "evidenceKinds": [
+              "name_tokens"
+            ],
+            "blockers": []
+          },
+          "candidates": [
+            {
+              "canonicalProductId": "1316",
+              "canonicalName": "חלב מועשר בחלבון 1 ליטר",
+              "sourceProductId": "2634",
+              "sourceItemCode": "7290114313865",
+              "sourceItemName": "חלב מועשר בחלבון 1 ליטר",
+              "alias": "חלב מועשר בחלבון 1 ליטר",
+              "score": 0.6533,
+              "tokenContainment": 0.8,
+              "tokenJaccard": 0.6667,
+              "evidenceKinds": [
+                "name_tokens"
+              ],
+              "blockers": []
+            },
+            {
+              "canonicalProductId": "1316",
+              "canonicalName": "חלב מועשר בחלבון 1 ליטר",
+              "sourceProductId": "2635",
+              "sourceItemCode": "7290114313865",
+              "sourceItemName": "חלב נטול לקטוז מועשר",
+              "alias": "חלב מועשר בחלבון 1 ליטר",
+              "score": 0.6533,
+              "tokenContainment": 0.8,
+              "tokenJaccard": 0.6667,
+              "evidenceKinds": [
+                "name_tokens"
+              ],
+              "blockers": []
+            },
+            {
+              "canonicalProductId": "1053",
+              "canonicalName": "חלב מועשר1%בקבוק1ל יטבתה",
+              "sourceProductId": "2109",
+              "sourceItemCode": "7290107932134",
+              "sourceItemName": "חלב בבקבוק 1% מועשר",
+              "alias": "חלב מועשר1%בקבוק1ל יטבתה",
+              "score": 0.6229,
+              "tokenContainment": 0.8,
+              "tokenJaccard": 0.5714,
+              "evidenceKinds": [
+                "name_tokens"
+              ],
+              "blockers": [
+                "percent_conflict"
+              ]
+            },
+            {
+              "canonicalProductId": "1053",
+              "canonicalName": "חלב מועשר1%בקבוק1ל יטבתה",
+              "sourceProductId": "2108",
+              "sourceItemCode": "7290107932134",
+              "sourceItemName": "חלב מועשר1%בקבוק1ל יטבתה",
+              "alias": "חלב מועשר1%בקבוק1ל יטבתה",
+              "score": 0.6229,
+              "tokenContainment": 0.8,
+              "tokenJaccard": 0.5714,
+              "evidenceKinds": [
+                "name_tokens"
+              ],
+              "blockers": [
+                "percent_conflict"
+              ]
+            },
+            {
+              "canonicalProductId": "1052",
+              "canonicalName": "חלב מועשר3%בקבוק1ל יטבתה",
+              "sourceProductId": "2107",
+              "sourceItemCode": "7290107932080",
+              "sourceItemName": "חלב בבקבוק 3% מועשר",
+              "alias": "חלב מועשר3%בקבוק1ל יטבתה",
+              "score": 0.6229,
+              "tokenContainment": 0.8,
+              "tokenJaccard": 0.5714,
+              "evidenceKinds": [
+                "name_tokens"
+              ],
+              "blockers": [
+                "percent_conflict"
+              ]
+            }
+          ],
+          "blockers": [
+            "ambiguous_top_candidate"
+          ]
+        },
+        {
+          "lineId": "vlm_row_022",
+          "rawName": "נוזל כביסה לימונ+11 מאובח",
+          "itemCode": "7296073393634",
+          "status": "blocked_ambiguous",
+          "selected": {
+            "canonicalProductId": "7393",
+            "canonicalName": "אטבי כביסה 24",
+            "sourceProductId": "9006",
+            "sourceItemCode": "7290118070214",
+            "sourceItemName": "אטבי כביסה 24",
+            "alias": "אטבי כביסה 24",
+            "score": 0.1857,
+            "tokenContainment": 0.2,
+            "tokenJaccard": 0.1429,
+            "evidenceKinds": [
+              "name_tokens"
+            ],
+            "blockers": []
+          },
+          "candidates": [
+            {
+              "canonicalProductId": "7393",
+              "canonicalName": "אטבי כביסה 24",
+              "sourceProductId": "9006",
+              "sourceItemCode": "7290118070214",
+              "sourceItemName": "אטבי כביסה 24",
+              "alias": "אטבי כביסה 24",
+              "score": 0.1857,
+              "tokenContainment": 0.2,
+              "tokenJaccard": 0.1429,
+              "evidenceKinds": [
+                "name_tokens"
+              ],
+              "blockers": []
+            },
+            {
+              "canonicalProductId": "7394",
+              "canonicalName": "אטבי כביסה בשקית",
+              "sourceProductId": "9007",
+              "sourceItemCode": "7290118070221",
+              "sourceItemName": "אטבי כביסה בשקית",
+              "alias": "אטבי כביסה בשקית",
+              "score": 0.1857,
+              "tokenContainment": 0.2,
+              "tokenJaccard": 0.1429,
+              "evidenceKinds": [
+                "name_tokens"
+              ],
+              "blockers": []
+            },
+            {
+              "canonicalProductId": "7204",
+              "canonicalName": "אטבי כביסה צבעוניים",
+              "sourceProductId": "8817",
+              "sourceItemCode": "7290116053172",
+              "sourceItemName": "אטבי כביסה צבעוניים",
+              "alias": "אטבי כביסה צבעוניים",
+              "score": 0.1857,
+              "tokenContainment": 0.2,
+              "tokenJaccard": 0.1429,
+              "evidenceKinds": [
+                "name_tokens"
+              ],
+              "blockers": []
+            },
+            {
+              "canonicalProductId": "4212",
+              "canonicalName": "אינסטלטור נוזל לפתיח",
+              "sourceProductId": "5825",
+              "sourceItemCode": "7290012117916",
+              "sourceItemName": "אינסטלטור נוזל לפתיח",
+              "alias": "אינסטלטור נוזל לפתיח",
+              "score": 0.1857,
+              "tokenContainment": 0.2,
+              "tokenJaccard": 0.1429,
+              "evidenceKinds": [
+                "name_tokens"
+              ],
+              "blockers": []
+            },
+            {
+              "canonicalProductId": "8582",
+              "canonicalName": "אריאל קפסולות כביסה",
+              "sourceProductId": "10195",
+              "sourceItemCode": "8006540951859",
+              "sourceItemName": "אריאל קפסולות כביסה",
+              "alias": "אריאל קפסולות כביסה",
+              "score": 0.1857,
+              "tokenContainment": 0.2,
+              "tokenJaccard": 0.1429,
+              "evidenceKinds": [
+                "name_tokens"
+              ],
+              "blockers": []
+            }
+          ],
+          "blockers": [
+            "ambiguous_top_candidate"
+          ]
+        },
+        {
+          "lineId": "vlm_row_023",
+          "rawName": "נוזל כביסה עם מסאבאב 1 ליטר",
+          "itemCode": "3807246",
+          "status": "blocked_ambiguous",
+          "selected": {
+            "canonicalProductId": "3713",
+            "canonicalName": "נוזל חלונות 1ליטר רמ",
+            "sourceProductId": "5326",
+            "sourceItemCode": "7290006784766",
+            "sourceItemName": "נוזל חלונות 1ליטר רמ",
+            "alias": "נוזל חלונות 1ליטר רמ",
+            "score": 0.41,
+            "tokenContainment": 0.5,
+            "tokenJaccard": 0.375,
+            "evidenceKinds": [
+              "name_tokens"
+            ],
+            "blockers": []
+          },
+          "candidates": [
+            {
+              "canonicalProductId": "3713",
+              "canonicalName": "נוזל חלונות 1ליטר רמ",
+              "sourceProductId": "5326",
+              "sourceItemCode": "7290006784766",
+              "sourceItemName": "נוזל חלונות 1ליטר רמ",
+              "alias": "נוזל חלונות 1ליטר רמ",
+              "score": 0.41,
+              "tokenContainment": 0.5,
+              "tokenJaccard": 0.375,
+              "evidenceKinds": [
+                "name_tokens"
+              ],
+              "blockers": []
+            },
+            {
+              "canonicalProductId": "10902",
+              "canonicalName": "מרכך כביסה מרוכז כחול1ל",
+              "sourceProductId": "12515",
+              "sourceItemCode": "8718951551893",
+              "sourceItemName": "מרכך כביסה מרוכז כחול1ל",
+              "alias": "מרכך כביסה מרוכז כחול1ל",
+              "score": 0.3967,
+              "tokenContainment": 0.5,
+              "tokenJaccard": 0.3333,
+              "evidenceKinds": [
+                "name_tokens"
+              ],
+              "blockers": []
+            },
+            {
+              "canonicalProductId": "9914",
+              "canonicalName": "נוזל לכביסה עדינה1ל XPO",
+              "sourceProductId": "11527",
+              "sourceItemCode": "7290020269676",
+              "sourceItemName": "נוזל לכביסה עדינה1ל XPO",
+              "alias": "נוזל לכביסה עדינה1ל XPO",
+              "score": 0.3967,
+              "tokenContainment": 0.5,
+              "tokenJaccard": 0.3333,
+              "evidenceKinds": [
+                "name_tokens"
+              ],
+              "blockers": []
+            },
+            {
+              "canonicalProductId": "1078",
+              "canonicalName": "נוזל מרוכז שמן אורנים 1ל",
+              "sourceProductId": "2159",
+              "sourceItemCode": "7290108358155",
+              "sourceItemName": "נוזל לניקוי כללי אור",
+              "alias": "נוזל מרוכז שמן אורנים 1ל",
+              "score": 0.3967,
+              "tokenContainment": 0.5,
+              "tokenJaccard": 0.3333,
+              "evidenceKinds": [
+                "name_tokens"
+              ],
+              "blockers": []
+            },
+            {
+              "canonicalProductId": "1078",
+              "canonicalName": "נוזל מרוכז שמן אורנים 1ל",
+              "sourceProductId": "2158",
+              "sourceItemCode": "7290108358155",
+              "sourceItemName": "נוזל מרוכז שמן אורנים 1ל",
+              "alias": "נוזל מרוכז שמן אורנים 1ל",
+              "score": 0.3967,
+              "tokenContainment": 0.5,
+              "tokenJaccard": 0.3333,
+              "evidenceKinds": [
+                "name_tokens"
+              ],
+              "blockers": []
+            }
+          ],
+          "blockers": [
+            "ambiguous_top_candidate"
+          ]
+        },
+        {
+          "lineId": "vlm_row_024",
+          "rawName": "טופין פיקנטי 300 גרם",
+          "itemCode": "7290110322038",
+          "status": "blocked_ambiguous",
+          "selected": {
+            "canonicalProductId": "1941",
+            "canonicalName": "מלטיזרס 300 גר",
+            "sourceProductId": "3554",
+            "sourceItemCode": "5000159567350",
+            "sourceItemName": "מלטיזרס 300 גר",
+            "alias": "מלטיזרס 300 גר",
+            "score": 0.418,
+            "tokenContainment": 0.5,
+            "tokenJaccard": 0.4,
+            "evidenceKinds": [
+              "name_tokens"
+            ],
+            "blockers": []
+          },
+          "candidates": [
+            {
+              "canonicalProductId": "1941",
+              "canonicalName": "מלטיזרס 300 גר",
+              "sourceProductId": "3554",
+              "sourceItemCode": "5000159567350",
+              "sourceItemName": "מלטיזרס 300 גר",
+              "alias": "מלטיזרס 300 גר",
+              "score": 0.418,
+              "tokenContainment": 0.5,
+              "tokenJaccard": 0.4,
+              "evidenceKinds": [
+                "name_tokens"
+              ],
+              "blockers": []
+            },
+            {
+              "canonicalProductId": "4918",
+              "canonicalName": "עמבה 300 ג",
+              "sourceProductId": "6531",
+              "sourceItemCode": "7290016440584",
+              "sourceItemName": "עמבה 300 ג",
+              "alias": "עמבה 300 ג",
+              "score": 0.418,
+              "tokenContainment": 0.5,
+              "tokenJaccard": 0.4,
+              "evidenceKinds": [
+                "name_tokens"
+              ],
+              "blockers": []
+            },
+            {
+              "canonicalProductId": "515",
+              "canonicalName": "אובלטים קימל 300 גר",
+              "sourceProductId": "1033",
+              "sourceItemCode": "7290003744428",
+              "sourceItemName": "אובלטים עם קימל 300",
+              "alias": "אובלטים קימל 300 גר",
+              "score": 0.3967,
+              "tokenContainment": 0.5,
+              "tokenJaccard": 0.3333,
+              "evidenceKinds": [
+                "name_tokens"
+              ],
+              "blockers": []
+            },
+            {
+              "canonicalProductId": "515",
+              "canonicalName": "אובלטים קימל 300 גר",
+              "sourceProductId": "1032",
+              "sourceItemCode": "7290003744428",
+              "sourceItemName": "אובלטים קימל 300 גר",
+              "alias": "אובלטים קימל 300 גר",
+              "score": 0.3967,
+              "tokenContainment": 0.5,
+              "tokenJaccard": 0.3333,
+              "evidenceKinds": [
+                "name_tokens"
+              ],
+              "blockers": []
+            },
+            {
+              "canonicalProductId": "9548",
+              "canonicalName": "אובלטים שומשום 300 גרם",
+              "sourceProductId": "11161",
+              "sourceItemCode": "7290003744855",
+              "sourceItemName": "אובלטים שומשום 300 גרם",
+              "alias": "אובלטים שומשום 300 גרם",
+              "score": 0.3967,
+              "tokenContainment": 0.5,
+              "tokenJaccard": 0.3333,
+              "evidenceKinds": [
+                "name_tokens"
+              ],
+              "blockers": []
+            }
+          ],
+          "blockers": [
+            "ambiguous_top_candidate"
+          ]
+        },
+        {
+          "lineId": "vlm_row_025",
+          "rawName": "אפיקית ירקות",
+          "itemCode": "195216",
+          "status": "blocked_ambiguous",
+          "selected": {
+            "canonicalProductId": "2907",
+            "canonicalName": "חמוצים/ירקות",
+            "sourceProductId": "4520",
+            "sourceItemCode": "7290001775837",
+            "sourceItemName": "חמוצים/ירקות",
+            "alias": "חמוצים/ירקות",
+            "score": 0.3967,
+            "tokenContainment": 0.5,
+            "tokenJaccard": 0.3333,
+            "evidenceKinds": [
+              "name_tokens"
+            ],
+            "blockers": []
+          },
+          "candidates": [
+            {
+              "canonicalProductId": "2907",
+              "canonicalName": "חמוצים/ירקות",
+              "sourceProductId": "4520",
+              "sourceItemCode": "7290001775837",
+              "sourceItemName": "חמוצים/ירקות",
+              "alias": "חמוצים/ירקות",
+              "score": 0.3967,
+              "tokenContainment": 0.5,
+              "tokenJaccard": 0.3333,
+              "evidenceKinds": [
+                "name_tokens"
+              ],
+              "blockers": []
+            },
+            {
+              "canonicalProductId": "2853",
+              "canonicalName": "ירקות שורש",
+              "sourceProductId": "4466",
+              "sourceItemCode": "7290001751459",
+              "sourceItemName": "ירקות שורש",
+              "alias": "ירקות שורש",
+              "score": 0.3967,
+              "tokenContainment": 0.5,
+              "tokenJaccard": 0.3333,
+              "evidenceKinds": [
+                "name_tokens"
+              ],
+              "blockers": []
+            },
+            {
+              "canonicalProductId": "5381",
+              "canonicalName": "ירקות חמוצים בסגנון",
+              "sourceProductId": "6994",
+              "sourceItemCode": "7290018564561",
+              "sourceItemName": "ירקות חמוצים בסגנון",
+              "alias": "ירקות חמוצים בסגנון",
+              "score": 0.37,
+              "tokenContainment": 0.5,
+              "tokenJaccard": 0.25,
+              "evidenceKinds": [
+                "name_tokens"
+              ],
+              "blockers": []
+            },
+            {
+              "canonicalProductId": "4216",
+              "canonicalName": "ירקות מעורבים כבושים",
+              "sourceProductId": "5829",
+              "sourceItemCode": "7290012212260",
+              "sourceItemName": "ירקות מעורבים כבושים",
+              "alias": "ירקות מעורבים כבושים",
+              "score": 0.37,
+              "tokenContainment": 0.5,
+              "tokenJaccard": 0.25,
+              "evidenceKinds": [
+                "name_tokens"
+              ],
+              "blockers": []
+            },
+            {
+              "canonicalProductId": "6776",
+              "canonicalName": "תפוציפס גורמה ירקות",
+              "sourceProductId": "8389",
+              "sourceItemCode": "7290110557874",
+              "sourceItemName": "תפוציפס גורמה ירקות",
+              "alias": "תפוציפס גורמה ירקות",
+              "score": 0.37,
+              "tokenContainment": 0.5,
+              "tokenJaccard": 0.25,
+              "evidenceKinds": [
+                "name_tokens"
+              ],
+              "blockers": []
+            }
+          ],
+          "blockers": [
+            "ambiguous_top_candidate"
+          ]
+        },
+        {
+          "lineId": "vlm_row_026",
+          "rawName": "קוקטייל פירות ויין 1.5*6 ל'",
+          "itemCode": "7290110151418",
+          "status": "blocked_ambiguous",
+          "selected": {
+            "canonicalProductId": "571",
+            "canonicalName": "קוקטייל פירות 820 גרם",
+            "sourceProductId": "1145",
+            "sourceItemCode": "7290004737443",
+            "sourceItemName": "קוקטייל פירות 5 פירו",
+            "alias": "קוקטייל פירות 5 פירו",
+            "score": 0.3314,
+            "tokenContainment": 0.4,
+            "tokenJaccard": 0.2857,
+            "evidenceKinds": [
+              "name_tokens"
+            ],
+            "blockers": []
+          },
+          "candidates": [
+            {
+              "canonicalProductId": "571",
+              "canonicalName": "קוקטייל פירות 820 גרם",
+              "sourceProductId": "1145",
+              "sourceItemCode": "7290004737443",
+              "sourceItemName": "קוקטייל פירות 5 פירו",
+              "alias": "קוקטייל פירות 5 פירו",
+              "score": 0.3314,
+              "tokenContainment": 0.4,
+              "tokenJaccard": 0.2857,
+              "evidenceKinds": [
+                "name_tokens"
+              ],
+              "blockers": []
+            },
+            {
+              "canonicalProductId": "571",
+              "canonicalName": "קוקטייל פירות 820 גרם",
+              "sourceProductId": "1145",
+              "sourceItemCode": "7290004737443",
+              "sourceItemName": "קוקטייל פירות 5 פירו",
+              "alias": "קוקטייל פירות 820 גרם",
+              "score": 0.3314,
+              "tokenContainment": 0.4,
+              "tokenJaccard": 0.2857,
+              "evidenceKinds": [
+                "name_tokens"
+              ],
+              "blockers": [
+                "quantity_unit_conflict",
+                "quantity_value_conflict"
+              ]
+            },
+            {
+              "canonicalProductId": "571",
+              "canonicalName": "קוקטייל פירות 820 גרם",
+              "sourceProductId": "1144",
+              "sourceItemCode": "7290004737443",
+              "sourceItemName": "קוקטייל פירות 820 גרם",
+              "alias": "קוקטייל פירות 820 גרם",
+              "score": 0.3314,
+              "tokenContainment": 0.4,
+              "tokenJaccard": 0.2857,
+              "evidenceKinds": [
+                "name_tokens"
+              ],
+              "blockers": [
+                "quantity_unit_conflict",
+                "quantity_value_conflict"
+              ]
+            },
+            {
+              "canonicalProductId": "892",
+              "canonicalName": "ספרינג פירות טרופיים1.5ל",
+              "sourceProductId": "1787",
+              "sourceItemCode": "7290019056621",
+              "sourceItemName": "משקה קל בטעם פירות ט",
+              "alias": "ספרינג פירות טרופיים1.5ל",
+              "score": 0.32,
+              "tokenContainment": 0.4,
+              "tokenJaccard": 0.25,
+              "evidenceKinds": [
+                "name_tokens"
+              ],
+              "blockers": [
+                "quantity_value_conflict"
+              ]
+            },
+            {
+              "canonicalProductId": "892",
+              "canonicalName": "ספרינג פירות טרופיים1.5ל",
+              "sourceProductId": "1786",
+              "sourceItemCode": "7290019056621",
+              "sourceItemName": "ספרינג פירות טרופיים1.5ל",
+              "alias": "ספרינג פירות טרופיים1.5ל",
+              "score": 0.32,
+              "tokenContainment": 0.4,
+              "tokenJaccard": 0.25,
+              "evidenceKinds": [
+                "name_tokens"
+              ],
+              "blockers": [
+                "quantity_value_conflict"
+              ]
+            }
+          ],
+          "blockers": [
+            "ambiguous_top_candidate"
+          ]
+        },
+        {
+          "lineId": "vlm_row_027",
+          "rawName": "פולי קפה דהל 800 גרם",
+          "itemCode": "104713",
+          "status": "blocked_ambiguous",
+          "selected": {
+            "canonicalProductId": "2336",
+            "canonicalName": "פול ירוק סנפרוסט 800",
+            "sourceProductId": "3949",
+            "sourceItemCode": "7290000104713",
+            "sourceItemName": "פול ירוק סנפרוסט 800",
+            "alias": "פול ירוק סנפרוסט 800",
+            "score": 0.36,
+            "tokenContainment": 0.2,
+            "tokenJaccard": 0.125,
+            "evidenceKinds": [
+              "code_suffix",
+              "name_tokens"
+            ],
+            "blockers": []
+          },
+          "candidates": [
+            {
+              "canonicalProductId": "2336",
+              "canonicalName": "פול ירוק סנפרוסט 800",
+              "sourceProductId": "3949",
+              "sourceItemCode": "7290000104713",
+              "sourceItemName": "פול ירוק סנפרוסט 800",
+              "alias": "פול ירוק סנפרוסט 800",
+              "score": 0.36,
+              "tokenContainment": 0.2,
+              "tokenJaccard": 0.125,
+              "evidenceKinds": [
+                "code_suffix",
+                "name_tokens"
+              ],
+              "blockers": []
+            },
+            {
+              "canonicalProductId": "3690",
+              "canonicalName": "אייס פופ 800 גר",
+              "sourceProductId": "5303",
+              "sourceItemCode": "7290006730084",
+              "sourceItemName": "אייס פופ 800 גר",
+              "alias": "אייס פופ 800 גר",
+              "score": 0.3314,
+              "tokenContainment": 0.4,
+              "tokenJaccard": 0.2857,
+              "evidenceKinds": [
+                "name_tokens"
+              ],
+              "blockers": []
+            },
+            {
+              "canonicalProductId": "253",
+              "canonicalName": "אפונה וגזר 800 גרם",
+              "sourceProductId": "508",
+              "sourceItemCode": "7290000104881",
+              "sourceItemName": "אפונה וגזר 800 גרם",
+              "alias": "אפונה וגזר 800 גרם",
+              "score": 0.3314,
+              "tokenContainment": 0.4,
+              "tokenJaccard": 0.2857,
+              "evidenceKinds": [
+                "name_tokens"
+              ],
+              "blockers": []
+            },
+            {
+              "canonicalProductId": "253",
+              "canonicalName": "אפונה וגזר 800 גרם",
+              "sourceProductId": "509",
+              "sourceItemCode": "7290000104881",
+              "sourceItemName": "לקט אפונה וגזר סנפרו",
+              "alias": "אפונה וגזר 800 גרם",
+              "score": 0.3314,
+              "tokenContainment": 0.4,
+              "tokenJaccard": 0.2857,
+              "evidenceKinds": [
+                "name_tokens"
+              ],
+              "blockers": []
+            },
+            {
+              "canonicalProductId": "7330",
+              "canonicalName": "אפונה ירוקה 800 ג",
+              "sourceProductId": "8943",
+              "sourceItemCode": "7290117266588",
+              "sourceItemName": "אפונה ירוקה 800 ג",
+              "alias": "אפונה ירוקה 800 ג",
+              "score": 0.3314,
+              "tokenContainment": 0.4,
+              "tokenJaccard": 0.2857,
+              "evidenceKinds": [
+                "name_tokens"
+              ],
+              "blockers": []
+            }
+          ],
+          "blockers": [
+            "ambiguous_top_candidate"
+          ]
+        },
+        {
+          "lineId": "vlm_row_028",
+          "rawName": "קוקטייל 500 גרם",
+          "itemCode": "552194",
+          "status": "blocked_ambiguous",
+          "selected": {
+            "canonicalProductId": "10862",
+            "canonicalName": "בורגול 500 גרם",
+            "sourceProductId": "12475",
+            "sourceItemCode": "835811006985",
+            "sourceItemName": "בורגול 500 גרם",
+            "alias": "בורגול 500 גרם",
+            "score": 0.5333,
+            "tokenContainment": 0.6667,
+            "tokenJaccard": 0.5,
+            "evidenceKinds": [
+              "name_tokens"
+            ],
+            "blockers": []
+          },
+          "candidates": [
+            {
+              "canonicalProductId": "10862",
+              "canonicalName": "בורגול 500 גרם",
+              "sourceProductId": "12475",
+              "sourceItemCode": "835811006985",
+              "sourceItemName": "בורגול 500 גרם",
+              "alias": "בורגול 500 גרם",
+              "score": 0.5333,
+              "tokenContainment": 0.6667,
+              "tokenJaccard": 0.5,
+              "evidenceKinds": [
+                "name_tokens"
+              ],
+              "blockers": []
+            },
+            {
+              "canonicalProductId": "4993",
+              "canonicalName": "בורגול 500ג רמי לוי",
+              "sourceProductId": "6606",
+              "sourceItemCode": "7290016865875",
+              "sourceItemName": "בורגול 500ג רמי לוי",
+              "alias": "בורגול 500 גרם",
+              "score": 0.5333,
+              "tokenContainment": 0.6667,
+              "tokenJaccard": 0.5,
+              "evidenceKinds": [
+                "name_tokens"
+              ],
+              "blockers": []
+            },
+            {
+              "canonicalProductId": "10269",
+              "canonicalName": "בורגול שופרסל 500 גרם",
+              "sourceProductId": "11882",
+              "sourceItemCode": "7296073005858",
+              "sourceItemName": "בורגול שופרסל 500 גרם",
+              "alias": "בורגול 500 גרם",
+              "score": 0.5333,
+              "tokenContainment": 0.6667,
+              "tokenJaccard": 0.5,
+              "evidenceKinds": [
+                "name_tokens"
+              ],
+              "blockers": []
+            },
+            {
+              "canonicalProductId": "4994",
+              "canonicalName": "גרישה 500ג רמי לוי",
+              "sourceProductId": "6607",
+              "sourceItemCode": "7290016865882",
+              "sourceItemName": "גרישה 500ג רמי לוי",
+              "alias": "גרישה 500 גרם",
+              "score": 0.5333,
+              "tokenContainment": 0.6667,
+              "tokenJaccard": 0.5,
+              "evidenceKinds": [
+                "name_tokens"
+              ],
+              "blockers": []
+            },
+            {
+              "canonicalProductId": "4991",
+              "canonicalName": "חיטה 500ג רמי לוי",
+              "sourceProductId": "6604",
+              "sourceItemCode": "7290016865851",
+              "sourceItemName": "חיטה 500ג רמי לוי",
+              "alias": "חיטה 500 גרם",
+              "score": 0.5333,
+              "tokenContainment": 0.6667,
+              "tokenJaccard": 0.5,
+              "evidenceKinds": [
+                "name_tokens"
+              ],
+              "blockers": []
+            }
+          ],
+          "blockers": [
+            "ambiguous_top_candidate"
+          ]
+        },
+        {
+          "lineId": "vlm_row_031",
+          "rawName": "אמרנוני קפוא 7-9 80%",
+          "itemCode": "9392067",
+          "status": "blocked_ambiguous",
+          "selected": {
+            "canonicalProductId": "5354",
+            "canonicalName": "מלפפון במלח 7-9 רמי",
+            "sourceProductId": "6967",
+            "sourceItemCode": "7290018554005",
+            "sourceItemName": "מלפפון במלח 7-9 רמי",
+            "alias": "מלפפון במלח 7 9",
+            "score": 0.3314,
+            "tokenContainment": 0.4,
+            "tokenJaccard": 0.2857,
+            "evidenceKinds": [
+              "name_tokens"
+            ],
+            "blockers": []
+          },
+          "candidates": [
+            {
+              "canonicalProductId": "5354",
+              "canonicalName": "מלפפון במלח 7-9 רמי",
+              "sourceProductId": "6967",
+              "sourceItemCode": "7290018554005",
+              "sourceItemName": "מלפפון במלח 7-9 רמי",
+              "alias": "מלפפון במלח 7 9",
+              "score": 0.3314,
+              "tokenContainment": 0.4,
+              "tokenJaccard": 0.2857,
+              "evidenceKinds": [
+                "name_tokens"
+              ],
+              "blockers": []
+            },
+            {
+              "canonicalProductId": "3222",
+              "canonicalName": "פילה לברק 7-9",
+              "sourceProductId": "4835",
+              "sourceItemCode": "7290002830245",
+              "sourceItemName": "פילה לברק 7-9",
+              "alias": "פילה לברק 7-9",
+              "score": 0.3314,
+              "tokenContainment": 0.4,
+              "tokenJaccard": 0.2857,
+              "evidenceKinds": [
+                "name_tokens"
+              ],
+              "blockers": []
+            },
+            {
+              "canonicalProductId": "1297",
+              "canonicalName": "מלפפון בחומץ 7-9 560 גרם",
+              "sourceProductId": "2597",
+              "sourceItemCode": "7290113192546",
+              "sourceItemName": "מלפפון בחומץ 7-9 290",
+              "alias": "מלפפון בחומץ 7-9 290",
+              "score": 0.32,
+              "tokenContainment": 0.4,
+              "tokenJaccard": 0.25,
+              "evidenceKinds": [
+                "name_tokens"
+              ],
+              "blockers": []
+            },
+            {
+              "canonicalProductId": "5354",
+              "canonicalName": "מלפפון במלח 7-9 רמי",
+              "sourceProductId": "6967",
+              "sourceItemCode": "7290018554005",
+              "sourceItemName": "מלפפון במלח 7-9 רמי",
+              "alias": "מלפפון במלח 7-9 רמי",
+              "score": 0.32,
+              "tokenContainment": 0.4,
+              "tokenJaccard": 0.25,
+              "evidenceKinds": [
+                "name_tokens"
+              ],
+              "blockers": []
+            },
+            {
+              "canonicalProductId": "5355",
+              "canonicalName": "מלפפונים בחומץ 7-9 ר",
+              "sourceProductId": "6968",
+              "sourceItemCode": "7290018554012",
+              "sourceItemName": "מלפפונים בחומץ 7-9 ר",
+              "alias": "מלפפונים בחומץ 7-9 ר",
+              "score": 0.32,
+              "tokenContainment": 0.4,
+              "tokenJaccard": 0.25,
+              "evidenceKinds": [
+                "name_tokens"
+              ],
+              "blockers": []
+            }
+          ],
+          "blockers": [
+            "ambiguous_top_candidate"
+          ]
+        },
+        {
+          "lineId": "vlm_row_032",
+          "rawName": "אדונה קפואה שופרסל",
+          "itemCode": "7296073224891",
+          "status": "blocked_ambiguous",
+          "selected": {
+            "canonicalProductId": "10361",
+            "canonicalName": "אפונה ירוקה מוקפאת 800ג",
+            "sourceProductId": "11974",
+            "sourceItemCode": "7296073224891",
+            "sourceItemName": "אפונה ירוקה מוקפאת 800ג",
+            "alias": "אפונה ירוקה מוקפאת 800ג",
+            "score": 0.28,
+            "tokenContainment": 0,
+            "tokenJaccard": 0,
+            "evidenceKinds": [
+              "exact_code"
+            ],
+            "blockers": []
+          },
+          "candidates": [
+            {
+              "canonicalProductId": "10361",
+              "canonicalName": "אפונה ירוקה מוקפאת 800ג",
+              "sourceProductId": "11974",
+              "sourceItemCode": "7296073224891",
+              "sourceItemName": "אפונה ירוקה מוקפאת 800ג",
+              "alias": "אפונה ירוקה מוקפאת 800ג",
+              "score": 0.28,
+              "tokenContainment": 0,
+              "tokenJaccard": 0,
+              "evidenceKinds": [
+                "exact_code"
+              ],
+              "blockers": []
+            },
+            {
+              "canonicalProductId": "9508",
+              "canonicalName": "חלת שופרסל אפוי",
+              "sourceProductId": "11121",
+              "sourceItemCode": "7290002020455",
+              "sourceItemName": "חלת שופרסל אפוי",
+              "alias": "חלת שופרסל אפוי",
+              "score": 0.2707,
+              "tokenContainment": 0.3333,
+              "tokenJaccard": 0.2,
+              "evidenceKinds": [
+                "name_tokens"
+              ],
+              "blockers": []
+            },
+            {
+              "canonicalProductId": "10269",
+              "canonicalName": "בורגול שופרסל 500 גרם",
+              "sourceProductId": "11882",
+              "sourceItemCode": "7296073005858",
+              "sourceItemName": "בורגול שופרסל 500 גרם",
+              "alias": "בורגול שופרסל 500 גרם",
+              "score": 0.26,
+              "tokenContainment": 0.3333,
+              "tokenJaccard": 0.1667,
+              "evidenceKinds": [
+                "name_tokens"
+              ],
+              "blockers": []
+            },
+            {
+              "canonicalProductId": "10434",
+              "canonicalName": "במיה קפואה 600 גרם",
+              "sourceProductId": "12047",
+              "sourceItemCode": "7296073445166",
+              "sourceItemName": "במיה קפואה 600 גרם",
+              "alias": "במיה קפואה 600 גרם",
+              "score": 0.26,
+              "tokenContainment": 0.3333,
+              "tokenJaccard": 0.1667,
+              "evidenceKinds": [
+                "name_tokens"
+              ],
+              "blockers": []
+            },
+            {
+              "canonicalProductId": "8001",
+              "canonicalName": "פיצה מרגריטה קפואה 3",
+              "sourceProductId": "9614",
+              "sourceItemCode": "7290120871564",
+              "sourceItemName": "פיצה מרגריטה קפואה 3",
+              "alias": "פיצה מרגריטה קפואה 3",
+              "score": 0.26,
+              "tokenContainment": 0.3333,
+              "tokenJaccard": 0.1667,
+              "evidenceKinds": [
+                "name_tokens"
+              ],
+              "blockers": []
+            }
+          ],
+          "blockers": [
+            "ambiguous_top_candidate"
+          ]
+        },
+        {
+          "lineId": "vlm_row_033",
+          "rawName": "אורגנו יבש טעים",
+          "itemCode": "8349529",
+          "status": "blocked_ambiguous",
+          "selected": {
+            "canonicalProductId": "3943",
+            "canonicalName": "אורגנו",
+            "sourceProductId": "5556",
+            "sourceItemCode": "7290010051250",
+            "sourceItemName": "אורגנו",
+            "alias": "אורגנו",
+            "score": 0.3133,
+            "tokenContainment": 0.3333,
+            "tokenJaccard": 0.3333,
+            "evidenceKinds": [
+              "name_tokens"
+            ],
+            "blockers": []
+          },
+          "candidates": [
+            {
+              "canonicalProductId": "3943",
+              "canonicalName": "אורגנו",
+              "sourceProductId": "5556",
+              "sourceItemCode": "7290010051250",
+              "sourceItemName": "אורגנו",
+              "alias": "אורגנו",
+              "score": 0.3133,
+              "tokenContainment": 0.3333,
+              "tokenJaccard": 0.3333,
+              "evidenceKinds": [
+                "name_tokens"
+              ],
+              "blockers": []
+            },
+            {
+              "canonicalProductId": "8182",
+              "canonicalName": "אורגנו רמי לוי",
+              "sourceProductId": "9795",
+              "sourceItemCode": "7290122182187",
+              "sourceItemName": "אורגנו רמי לוי",
+              "alias": "אורגנו",
+              "score": 0.3133,
+              "tokenContainment": 0.3333,
+              "tokenJaccard": 0.3333,
+              "evidenceKinds": [
+                "name_tokens"
+              ],
+              "blockers": []
+            },
+            {
+              "canonicalProductId": "9309",
+              "canonicalName": "בצל יבש",
+              "sourceProductId": "10922",
+              "sourceItemCode": "7290000000480",
+              "sourceItemName": "בצל יבש",
+              "alias": "בצל יבש",
+              "score": 0.2867,
+              "tokenContainment": 0.3333,
+              "tokenJaccard": 0.25,
+              "evidenceKinds": [
+                "name_tokens"
+              ],
+              "blockers": []
+            },
+            {
+              "canonicalProductId": "8182",
+              "canonicalName": "אורגנו רמי לוי",
+              "sourceProductId": "9795",
+              "sourceItemCode": "7290122182187",
+              "sourceItemName": "אורגנו רמי לוי",
+              "alias": "אורגנו רמי לוי",
+              "score": 0.2707,
+              "tokenContainment": 0.3333,
+              "tokenJaccard": 0.2,
+              "evidenceKinds": [
+                "name_tokens"
+              ],
+              "blockers": []
+            },
+            {
+              "canonicalProductId": "5975",
+              "canonicalName": "אורגנו רמי לוי 40 גר",
+              "sourceProductId": "7588",
+              "sourceItemCode": "7290022005296",
+              "sourceItemName": "אורגנו רמי לוי 40 גר",
+              "alias": "אורגנו 40 גרם",
+              "score": 0.2707,
+              "tokenContainment": 0.3333,
+              "tokenJaccard": 0.2,
+              "evidenceKinds": [
+                "name_tokens"
+              ],
+              "blockers": []
+            }
+          ],
+          "blockers": [
+            "ambiguous_top_candidate"
+          ]
+        },
+        {
+          "lineId": "vlm_row_034",
+          "rawName": "פרגיות פרימיום שופרסל קג",
+          "itemCode": "9011418",
+          "status": "blocked_ambiguous",
+          "selected": {
+            "canonicalProductId": "3155",
+            "canonicalName": "כנפיים פרימיום",
+            "sourceProductId": "4768",
+            "sourceItemCode": "7290002683759",
+            "sourceItemName": "כנפיים פרימיום",
+            "alias": "כנפיים פרימיום",
+            "score": 0.3467,
+            "tokenContainment": 0.4,
+            "tokenJaccard": 0.3333,
+            "evidenceKinds": [
+              "name_tokens"
+            ],
+            "blockers": []
+          },
+          "candidates": [
+            {
+              "canonicalProductId": "3155",
+              "canonicalName": "כנפיים פרימיום",
+              "sourceProductId": "4768",
+              "sourceItemCode": "7290002683759",
+              "sourceItemName": "כנפיים פרימיום",
+              "alias": "כנפיים פרימיום",
+              "score": 0.3467,
+              "tokenContainment": 0.4,
+              "tokenJaccard": 0.3333,
+              "evidenceKinds": [
+                "name_tokens"
+              ],
+              "blockers": []
+            },
+            {
+              "canonicalProductId": "3153",
+              "canonicalName": "כרעיים פרימיום",
+              "sourceProductId": "4766",
+              "sourceItemCode": "7290002683735",
+              "sourceItemName": "כרעיים פרימיום",
+              "alias": "כרעיים פרימיום",
+              "score": 0.3467,
+              "tokenContainment": 0.4,
+              "tokenJaccard": 0.3333,
+              "evidenceKinds": [
+                "name_tokens"
+              ],
+              "blockers": []
+            },
+            {
+              "canonicalProductId": "3154",
+              "canonicalName": "שוקיים פרימיום",
+              "sourceProductId": "4767",
+              "sourceItemCode": "7290002683742",
+              "sourceItemName": "שוקיים פרימיום",
+              "alias": "שוקיים פרימיום",
+              "score": 0.3467,
+              "tokenContainment": 0.4,
+              "tokenJaccard": 0.3333,
+              "evidenceKinds": [
+                "name_tokens"
+              ],
+              "blockers": []
+            },
+            {
+              "canonicalProductId": "6700",
+              "canonicalName": "אסטוניש פרימיום מברי",
+              "sourceProductId": "8313",
+              "sourceItemCode": "7290109923277",
+              "sourceItemName": "אסטוניש פרימיום מברי",
+              "alias": "אסטוניש פרימיום מברי",
+              "score": 0.3314,
+              "tokenContainment": 0.4,
+              "tokenJaccard": 0.2857,
+              "evidenceKinds": [
+                "name_tokens"
+              ],
+              "blockers": []
+            },
+            {
+              "canonicalProductId": "6703",
+              "canonicalName": "אסטוניש פרימיום מרסס",
+              "sourceProductId": "8316",
+              "sourceItemCode": "7290109923314",
+              "sourceItemName": "אסטוניש פרימיום מרסס",
+              "alias": "אסטוניש פרימיום מרסס",
+              "score": 0.3314,
+              "tokenContainment": 0.4,
+              "tokenJaccard": 0.2857,
+              "evidenceKinds": [
+                "name_tokens"
+              ],
+              "blockers": []
+            }
+          ],
+          "blockers": [
+            "ambiguous_top_candidate"
+          ]
+        },
+        {
+          "lineId": "vlm_row_036",
+          "rawName": "שניצל סופר פרימיום קג",
+          "itemCode": "9012835",
+          "status": "blocked_ambiguous",
+          "selected": {
+            "canonicalProductId": "3149",
+            "canonicalName": "שניצל דק דק פרימיום",
+            "sourceProductId": "4762",
+            "sourceItemCode": "7290002681137",
+            "sourceItemName": "שניצל דק דק פרימיום",
+            "alias": "שניצל דק דק פרימיום",
+            "score": 0.5,
+            "tokenContainment": 0.6,
+            "tokenJaccard": 0.5,
+            "evidenceKinds": [
+              "name_tokens"
+            ],
+            "blockers": []
+          },
+          "candidates": [
+            {
+              "canonicalProductId": "3149",
+              "canonicalName": "שניצל דק דק פרימיום",
+              "sourceProductId": "4762",
+              "sourceItemCode": "7290002681137",
+              "sourceItemName": "שניצל דק דק פרימיום",
+              "alias": "שניצל דק דק פרימיום",
+              "score": 0.5,
+              "tokenContainment": 0.6,
+              "tokenJaccard": 0.5,
+              "evidenceKinds": [
+                "name_tokens"
+              ],
+              "blockers": []
+            },
+            {
+              "canonicalProductId": "9513",
+              "canonicalName": "שניצל פרימ טרי אר עטרה",
+              "sourceProductId": "11126",
+              "sourceItemCode": "7290002285816",
+              "sourceItemName": "שניצל פרימ טרי אר עטרה",
+              "alias": "שניצל פרימ טרי אר עטרה",
+              "score": 0.46,
+              "tokenContainment": 0.6,
+              "tokenJaccard": 0.375,
+              "evidenceKinds": [
+                "name_tokens"
+              ],
+              "blockers": []
+            },
+            {
+              "canonicalProductId": "3155",
+              "canonicalName": "כנפיים פרימיום",
+              "sourceProductId": "4768",
+              "sourceItemCode": "7290002683759",
+              "sourceItemName": "כנפיים פרימיום",
+              "alias": "כנפיים פרימיום",
+              "score": 0.3467,
+              "tokenContainment": 0.4,
+              "tokenJaccard": 0.3333,
+              "evidenceKinds": [
+                "name_tokens"
+              ],
+              "blockers": []
+            },
+            {
+              "canonicalProductId": "3153",
+              "canonicalName": "כרעיים פרימיום",
+              "sourceProductId": "4766",
+              "sourceItemCode": "7290002683735",
+              "sourceItemName": "כרעיים פרימיום",
+              "alias": "כרעיים פרימיום",
+              "score": 0.3467,
+              "tokenContainment": 0.4,
+              "tokenJaccard": 0.3333,
+              "evidenceKinds": [
+                "name_tokens"
+              ],
+              "blockers": []
+            },
+            {
+              "canonicalProductId": "3154",
+              "canonicalName": "שוקיים פרימיום",
+              "sourceProductId": "4767",
+              "sourceItemCode": "7290002683742",
+              "sourceItemName": "שוקיים פרימיום",
+              "alias": "שוקיים פרימיום",
+              "score": 0.3467,
+              "tokenContainment": 0.4,
+              "tokenJaccard": 0.3333,
+              "evidenceKinds": [
+                "name_tokens"
+              ],
+              "blockers": []
+            }
+          ],
+          "blockers": [
+            "ambiguous_top_candidate"
+          ]
+        },
+        {
+          "lineId": "vlm_row_037",
+          "rawName": "קומוייזר טרי ז'ול עצמי",
+          "itemCode": "9802481",
+          "status": "blocked_ambiguous",
+          "selected": {
+            "canonicalProductId": "9462",
+            "canonicalName": "אננס טרי יחידה",
+            "sourceProductId": "11075",
+            "sourceItemCode": "7290000966496",
+            "sourceItemName": "אננס טרי יחידה",
+            "alias": "אננס טרי יחידה",
+            "score": 0.2183,
+            "tokenContainment": 0.25,
+            "tokenJaccard": 0.1667,
+            "evidenceKinds": [
+              "name_tokens"
+            ],
+            "blockers": []
+          },
+          "candidates": [
+            {
+              "canonicalProductId": "9462",
+              "canonicalName": "אננס טרי יחידה",
+              "sourceProductId": "11075",
+              "sourceItemCode": "7290000966496",
+              "sourceItemName": "אננס טרי יחידה",
+              "alias": "אננס טרי יחידה",
+              "score": 0.2183,
+              "tokenContainment": 0.25,
+              "tokenJaccard": 0.1667,
+              "evidenceKinds": [
+                "name_tokens"
+              ],
+              "blockers": []
+            },
+            {
+              "canonicalProductId": "3142",
+              "canonicalName": "גרון הודו טרי",
+              "sourceProductId": "4755",
+              "sourceItemCode": "7290002679080",
+              "sourceItemName": "גרון הודו טרי",
+              "alias": "גרון הודו טרי",
+              "score": 0.2183,
+              "tokenContainment": 0.25,
+              "tokenJaccard": 0.1667,
+              "evidenceKinds": [
+                "name_tokens"
+              ],
+              "blockers": []
+            },
+            {
+              "canonicalProductId": "10482",
+              "canonicalName": "זעתר טרי מארז",
+              "sourceProductId": "12095",
+              "sourceItemCode": "7296073600862",
+              "sourceItemName": "זעתר טרי מארז",
+              "alias": "זעתר טרי מארז",
+              "score": 0.2183,
+              "tokenContainment": 0.25,
+              "tokenJaccard": 0.1667,
+              "evidenceKinds": [
+                "name_tokens"
+              ],
+              "blockers": []
+            },
+            {
+              "canonicalProductId": "3147",
+              "canonicalName": "כבד עוף טרי",
+              "sourceProductId": "4760",
+              "sourceItemCode": "7290002680451",
+              "sourceItemName": "כבד עוף טרי",
+              "alias": "כבד עוף טרי",
+              "score": 0.2183,
+              "tokenContainment": 0.25,
+              "tokenJaccard": 0.1667,
+              "evidenceKinds": [
+                "name_tokens"
+              ],
+              "blockers": []
+            },
+            {
+              "canonicalProductId": "3141",
+              "canonicalName": "כנף הודו טרי",
+              "sourceProductId": "4754",
+              "sourceItemCode": "7290002679073",
+              "sourceItemName": "כנף הודו טרי",
+              "alias": "כנף הודו טרי",
+              "score": 0.2183,
+              "tokenContainment": 0.25,
+              "tokenJaccard": 0.1667,
+              "evidenceKinds": [
+                "name_tokens"
+              ],
+              "blockers": []
+            }
+          ],
+          "blockers": [
+            "ambiguous_top_candidate"
+          ]
+        },
+        {
+          "lineId": "vlm_row_044",
+          "rawName": "סנפר עילי יחידה",
+          "itemCode": null,
+          "status": "blocked_ambiguous",
+          "selected": {
+            "canonicalProductId": "9462",
+            "canonicalName": "אננס טרי יחידה",
+            "sourceProductId": "11075",
+            "sourceItemCode": "7290000966496",
+            "sourceItemName": "אננס טרי יחידה",
+            "alias": "אננס טרי יחידה",
+            "score": 0.2707,
+            "tokenContainment": 0.3333,
+            "tokenJaccard": 0.2,
+            "evidenceKinds": [
+              "name_tokens"
+            ],
+            "blockers": []
+          },
+          "candidates": [
+            {
+              "canonicalProductId": "9462",
+              "canonicalName": "אננס טרי יחידה",
+              "sourceProductId": "11075",
+              "sourceItemCode": "7290000966496",
+              "sourceItemName": "אננס טרי יחידה",
+              "alias": "אננס טרי יחידה",
+              "score": 0.2707,
+              "tokenContainment": 0.3333,
+              "tokenJaccard": 0.2,
+              "evidenceKinds": [
+                "name_tokens"
+              ],
+              "blockers": []
+            },
+            {
+              "canonicalProductId": "5728",
+              "canonicalName": "בזיליקום יחידה ארוז",
+              "sourceProductId": "7341",
+              "sourceItemCode": "7290019462002",
+              "sourceItemName": "בזיליקום יחידה ארוז",
+              "alias": "בזיליקום יחידה ארוז",
+              "score": 0.2707,
+              "tokenContainment": 0.3333,
+              "tokenJaccard": 0.2,
+              "evidenceKinds": [
+                "name_tokens"
+              ],
+              "blockers": []
+            },
+            {
+              "canonicalProductId": "5134",
+              "canonicalName": "לוף בשקית יחידה -שדו",
+              "sourceProductId": "6747",
+              "sourceItemCode": "7290017487434",
+              "sourceItemName": "לוף בשקית יחידה -שדו",
+              "alias": "לוף בשקית יחידה -שדו",
+              "score": 0.26,
+              "tokenContainment": 0.3333,
+              "tokenJaccard": 0.1667,
+              "evidenceKinds": [
+                "name_tokens"
+              ],
+              "blockers": []
+            },
+            {
+              "canonicalProductId": "10524",
+              "canonicalName": "נר נשמה שבועי יחידה",
+              "sourceProductId": "12137",
+              "sourceItemCode": "7296073691778",
+              "sourceItemName": "נר נשמה שבועי יחידה",
+              "alias": "נר נשמה שבועי יחידה",
+              "score": 0.26,
+              "tokenContainment": 0.3333,
+              "tokenJaccard": 0.1667,
+              "evidenceKinds": [
+                "name_tokens"
+              ],
+              "blockers": []
+            },
+            {
+              "canonicalProductId": "9822",
+              "canonicalName": "קראנץ אגוזי לוז יחידה",
+              "sourceProductId": "11435",
+              "sourceItemCode": "7290019293804",
+              "sourceItemName": "קראנץ אגוזי לוז יחידה",
+              "alias": "קראנץ אגוזי לוז יחידה",
+              "score": 0.26,
+              "tokenContainment": 0.3333,
+              "tokenJaccard": 0.1667,
+              "evidenceKinds": [
+                "name_tokens"
+              ],
+              "blockers": []
+            }
+          ],
+          "blockers": [
+            "ambiguous_top_candidate"
+          ]
+        },
+        {
+          "lineId": "vlm_row_045",
+          "rawName": "סדרן עלים",
+          "itemCode": "7296073362777",
+          "status": "blocked_ambiguous",
+          "selected": {
+            "canonicalProductId": "2814",
+            "canonicalName": "טימין עלים",
+            "sourceProductId": "4427",
+            "sourceItemCode": "7290001680827",
+            "sourceItemName": "טימין עלים",
+            "alias": "טימין עלים",
+            "score": 0.3967,
+            "tokenContainment": 0.5,
+            "tokenJaccard": 0.3333,
+            "evidenceKinds": [
+              "name_tokens"
+            ],
+            "blockers": []
+          },
+          "candidates": [
+            {
+              "canonicalProductId": "2814",
+              "canonicalName": "טימין עלים",
+              "sourceProductId": "4427",
+              "sourceItemCode": "7290001680827",
+              "sourceItemName": "טימין עלים",
+              "alias": "טימין עלים",
+              "score": 0.3967,
+              "tokenContainment": 0.5,
+              "tokenJaccard": 0.3333,
+              "evidenceKinds": [
+                "name_tokens"
+              ],
+              "blockers": []
+            },
+            {
+              "canonicalProductId": "8171",
+              "canonicalName": "סלק עלים רמי לוי",
+              "sourceProductId": "9784",
+              "sourceItemCode": "7290122182064",
+              "sourceItemName": "סלק עלים רמי לוי",
+              "alias": "סלק עלים",
+              "score": 0.3967,
+              "tokenContainment": 0.5,
+              "tokenJaccard": 0.3333,
+              "evidenceKinds": [
+                "name_tokens"
+              ],
+              "blockers": []
+            },
+            {
+              "canonicalProductId": "2805",
+              "canonicalName": "שמיר עלים",
+              "sourceProductId": "4418",
+              "sourceItemCode": "7290001680438",
+              "sourceItemName": "שמיר עלים",
+              "alias": "שמיר עלים",
+              "score": 0.3967,
+              "tokenContainment": 0.5,
+              "tokenJaccard": 0.3333,
+              "evidenceKinds": [
+                "name_tokens"
+              ],
+              "blockers": []
+            },
+            {
+              "canonicalProductId": "8160",
+              "canonicalName": "סלק עלים מהדרין רמי",
+              "sourceProductId": "9773",
+              "sourceItemCode": "7290122180923",
+              "sourceItemName": "סלק עלים מהדרין רמי",
+              "alias": "סלק עלים מהדרין",
+              "score": 0.37,
+              "tokenContainment": 0.5,
+              "tokenJaccard": 0.25,
+              "evidenceKinds": [
+                "name_tokens"
+              ],
+              "blockers": []
+            },
+            {
+              "canonicalProductId": "10618",
+              "canonicalName": "סלרי עלים )ק(",
+              "sourceProductId": "12231",
+              "sourceItemCode": "7296073706939",
+              "sourceItemName": "סלרי עלים )ק(",
+              "alias": "סלרי עלים )ק(",
+              "score": 0.37,
+              "tokenContainment": 0.5,
+              "tokenJaccard": 0.25,
+              "evidenceKinds": [
+                "name_tokens"
+              ],
+              "blockers": []
+            }
+          ],
+          "blockers": [
+            "ambiguous_top_candidate"
+          ]
+        }
+      ],
+      "noCandidate": []
+    }
+  }
+}

@@ -1,0 +1,70 @@
+# Canonical Identity Index Diagnostic - VLM Shufersal Online Canary
+
+Date: 2026-06-21
+
+Machine-readable evidence: [`canonical-identity-index-vlm-shufersal-online-2026-06-21.json`](./canonical-identity-index-vlm-shufersal-online-2026-06-21.json)
+
+## Decision
+
+The VLM intake pivot now has a tracked diagnostic identity-index layer. It precomputes source-backed candidates from the official Shufersal/Rami Levy identity corpus and assigns fail-closed statuses before any runtime/customer-facing promotion.
+
+This report remains diagnostic-only. It does not write DB rows, activate aliases, enable broad fuzzy matching, or promote customer-facing matches.
+
+## Evidence
+
+The Shufersal Online canary accepted VLM rows were evaluated against the local official identity corpus:
+
+- Catalog source rows: `12,512`
+- Aliases indexed from source/canonical names: `20,080`
+- Exact-code keys: `10,909`
+- Code-suffix keys: `42,943`
+- Receipt rows evaluated: `27`
+- Candidate found rows: `27`
+- Active-runtime-safe rows: `2`
+- Needs-review rows: `3`
+- Blocked rows: `22`
+- No-candidate rows: `0`
+
+Active-runtime-safe rows:
+
+- `vlm_row_010` / `523224` / `מלח ים דק 500 גרם` -> `מלח ים דק 500ג מלח הארץ`
+- `vlm_row_015` / `7296073219347` / `לחם אחיד 750 ג' שופרסל` -> `לחם אחיד פרוס750ג שופרסל`
+
+Needs-review rows:
+
+- `vlm_row_011` / `523804` / `מלח הארץ עדין צנצנת 1 ק"ג`
+- `vlm_row_014` / `3806851` / `חטיפים מתוקים עלית 390 גרם`
+- `vlm_row_021` / `342856` / `כביסה בדין כחול 4 ק'ג`
+
+The dominant blockers are:
+
+- `ambiguous_top_candidate`: `18`
+- `quantity_value_conflict`: `3`
+- `below_runtime_threshold`: `3`
+- `variant_token_conflict`: `1`
+- `percent_conflict`: `1`
+
+## Interpretation
+
+This confirms the MVP bottleneck after VLM intake: row extraction and candidate retrieval are no longer the main issue for this canary, but automatic identity acceptance is still too risky for most rows.
+
+The correct next move is not broad runtime fuzzy matching. The next move is to improve the precomputed identity-index evidence and evaluator gates so more rows can become `active_runtime` safely.
+
+## What Did Not Move
+
+- No DB truth writes.
+- No alias activation.
+- No live `/api/scan` VLM integration.
+- No broad/default fuzzy matching.
+- No customer-facing promotion of these identity candidates.
+- No arbitrary Hebrew receipt support claim.
+- No Railway live-proof gate.
+
+## Next Slice
+
+Improve identity-index candidate quality and evaluator coverage around the dominant blocker classes:
+
+1. Split same-brand/near-variant candidate ties more precisely.
+2. Strengthen package/quantity normalization for source names and receipt names.
+3. Add evaluator cases for active-runtime-safe rows, needs-review rows, and ambiguous near-misses.
+4. Only after evaluator proof, allow a controlled runtime diagnostic path to query `active_runtime` identity-index rows.

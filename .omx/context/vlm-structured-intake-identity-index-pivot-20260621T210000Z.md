@@ -70,3 +70,18 @@ Build the canonical identity-index diagnostic over accepted VLM rows:
 3. Assign fail-closed statuses: `active_runtime`, `needs_review`, `blocked_ambiguous`.
 4. Emit per-row blockers for ambiguity, quantity/variant/percent conflicts, and missing source coverage.
 5. Do not write DB truth rows, activate aliases, or enable broad runtime fuzzy matching.
+
+## Identity-Index Diagnostic Checkpoint
+
+The first tracked identity-index diagnostic is implemented in `web/src/lib/product-identity/canonical-identity-index.ts` and `web/scripts/product-identity/canonical-identity-index-diagnostic-report.ts`. Evidence is captured in `docs/data/canonical-identity-index-vlm-shufersal-online-2026-06-21.md` and `.json`.
+
+The Shufersal Online accepted VLM rows now show 27/27 candidate retrieval from the official identity corpus, but only 2 rows are `active_runtime`, 3 are `needs_review`, and 22 are `blocked_ambiguous`. The dominant blocker is `ambiguous_top_candidate`.
+
+## Next Concrete Slice After Identity Diagnostic
+
+Improve identity-index candidate quality and evaluator coverage:
+
+1. Add guardrail/evaluator cases for the 2 `active_runtime` rows, the 3 `needs_review` rows, and representative ambiguous/quantity/variant/percent blockers.
+2. Improve package/quantity/name-signal normalization only when evaluator cases prove fewer false blocks without creating false positives.
+3. Keep runtime broad fuzzy disabled.
+4. Do not promote customer-facing matches until evaluator and local/live smoke pass.

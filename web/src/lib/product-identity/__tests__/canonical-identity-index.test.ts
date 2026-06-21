@@ -1,0 +1,146 @@
+import { describe, expect, it } from "vitest";
+
+import {
+  buildCanonicalIdentityDiagnosticReport,
+  buildCanonicalIdentityIndex,
+  matchCanonicalIdentity,
+  summarizeCanonicalIdentityMatches,
+  type CanonicalIdentityCatalogRow,
+  type CanonicalIdentityReceiptLine,
+} from "../canonical-identity-index";
+
+const catalogRows: CanonicalIdentityCatalogRow[] = [
+  {
+    sourceProductId: "sp-cottage",
+    sourceItemCode: "7290004127329",
+    sourceItemName: "קוטג' 5% 250 גרם בעלז",
+    barcodeKind: "global_ean13",
+    canonicalProductId: "cp-cottage",
+    canonicalName: "קוטג' 5% 250 גרם בעלז",
+    brand: "תנובה",
+    manufacturerName: "תנובה",
+    quantityValue: 250,
+    quantityUnit: "גרם",
+    packCount: 1,
+  },
+  {
+    sourceProductId: "sp-badin",
+    sourceItemCode: "7290000342856",
+    sourceItemName: "בדין מרכך כביסה כחול",
+    barcodeKind: "global_ean13",
+    canonicalProductId: "cp-badin-blue",
+    canonicalName: "בדין מרכך כביסה כחול",
+    brand: "בדין",
+    manufacturerName: "בדין",
+    quantityValue: null,
+    quantityUnit: null,
+    packCount: null,
+  },
+  {
+    sourceProductId: "sp-badin-alt",
+    sourceItemCode: "7290009342856",
+    sourceItemName: "בדין מרכך כביסה לבן",
+    barcodeKind: "global_ean13",
+    canonicalProductId: "cp-badin-white",
+    canonicalName: "בדין מרכך כביסה לבן",
+    brand: "בדין",
+    manufacturerName: "בדין",
+    quantityValue: null,
+    quantityUnit: null,
+    packCount: null,
+  },
+];
+
+describe("canonical identity index diagnostics", () => {
+  it("marks a unique source-backed suffix/name candidate as active runtime", () => {
+    const index = buildCanonicalIdentityIndex(catalogRows);
+
+    const result = matchCanonicalIdentity(
+      {
+        id: "receipt-badin",
+        rawName: "כביסה בדין כחול",
+        itemCode: "342856",
+      },
+      index,
+    );
+
+    expect(result.status).toBe("active_runtime");
+    expect(result.selected).toMatchObject({
+      canonicalProductId: "cp-badin-blue",
+      sourceProductId: "sp-badin",
+    });
+    expect(result.selected?.evidenceKinds).toContain("code_suffix");
+    expect(result.blockers).toEqual([]);
+  });
+
+  it("blocks a source-backed candidate when package or percent evidence conflicts", () => {
+    const index = buildCanonicalIdentityIndex(catalogRows);
+
+    const result = matchCanonicalIdentity(
+      {
+        id: "receipt-cottage",
+        rawName: "קוטג' 250 גרם גבינת 6%",
+        itemCode: "4127329",
+      },
+      index,
+    );
+
+    expect(result.status).toBe("blocked_ambiguous");
+    expect(result.selected?.canonicalProductId).toBe("cp-cottage");
+    expect(result.blockers).toContain("percent_conflict");
+  });
+
+  it("summarizes identity stages separately from runtime promotion authority", () => {
+    const index = buildCanonicalIdentityIndex(catalogRows);
+    const receiptLines: CanonicalIdentityReceiptLine[] = [
+      {
+        id: "receipt-badin",
+        rawName: "כביסה בדין כחול",
+        itemCode: "342856",
+      },
+      {
+        id: "receipt-cottage",
+        rawName: "קוטג' 250 גרם גבינת 6%",
+        itemCode: "4127329",
+      },
+      {
+        id: "receipt-unknown",
+        rawName: "מוצר לא קיים",
+        itemCode: null,
+      },
+    ];
+
+    const matches = receiptLines.map((line) => matchCanonicalIdentity(line, index));
+
+    expect(summarizeCanonicalIdentityMatches(matches)).toMatchObject({
+      receiptRows: 3,
+      candidateFoundRows: 2,
+      activeRuntimeRows: 1,
+      needsReviewRows: 0,
+      blockedRows: 1,
+      noCandidateRows: 1,
+    });
+    expect(
+      buildCanonicalIdentityDiagnosticReport({
+        artifactRef: "cached/vlm-intake.json",
+        catalogRowCount: catalogRows.length,
+        index,
+        receiptLines,
+      }),
+    ).toMatchObject({
+      status: "diagnostic_only_no_runtime_promotion",
+      capabilityFlags: {
+        mayActivateAliases: false,
+        mayEnableBroadFuzzyMatching: false,
+        mayPromoteCustomerFacingMatches: false,
+        mayWriteDb: false,
+      },
+      summary: {
+        receiptRows: 3,
+        activeRuntimeRows: 1,
+        blockedRows: 1,
+        noCandidateRows: 1,
+      },
+    });
+  });
+});
