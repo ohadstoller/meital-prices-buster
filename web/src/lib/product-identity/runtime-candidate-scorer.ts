@@ -1,4 +1,5 @@
 import { classifySourceCode } from "./classify-source-code";
+import { tokenizeProductNameForCandidateScoring } from "./hebrew-token-variants";
 import { normalizeProductName } from "./normalize-product-name";
 import {
   buildQuantitySignal,
@@ -182,10 +183,12 @@ export function scoreRuntimeCatalogCandidate(
     blockers.push("missing_normalized_name");
   }
 
-  const tokenJaccard = jaccard(receiptSignals.tokens, candidateSignals.signals.tokens);
+  const receiptScoringTokens = scoringTokens(receiptSignals);
+  const candidateScoringTokens = scoringTokens(candidateSignals.signals);
+  const tokenJaccard = jaccard(receiptScoringTokens, candidateScoringTokens);
   const tokenContainment = containment(
-    receiptSignals.tokens,
-    candidateSignals.signals.tokens,
+    receiptScoringTokens,
+    candidateScoringTokens,
   );
   const nameExact =
     receiptSignals.normalizedName === candidateSignals.signals.normalizedName ||
@@ -390,6 +393,10 @@ function extractCandidateSignals(
     packageQuantity,
     packCount: candidate.packCount ?? signals.package.packCount,
   };
+}
+
+function scoringTokens(signals: ProductNameSignals): string[] {
+  return Array.from(tokenizeProductNameForCandidateScoring(signals.normalizedName));
 }
 
 function overridePackageSignals(

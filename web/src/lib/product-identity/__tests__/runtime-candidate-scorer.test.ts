@@ -5,6 +5,7 @@ import {
   scoreRuntimeCatalogCandidate,
   selectRuntimeCatalogCandidate,
   type RuntimeCandidateCatalogRow,
+  type RuntimeCandidateComponentScore,
   type RuntimeCandidateReceiptLine,
 } from "..";
 
@@ -49,6 +50,64 @@ describe("runtime catalog candidate scorer", () => {
     expect(result.blockers).toEqual([]);
     expect(result.mayMatchRuntime).toBe(true);
     expect(result.mayPersistAlias).toBe(false);
+  });
+
+  it("uses Hebrew token variants for runtime scoring while staying fail-closed", () => {
+    const result = scoreRuntimeCatalogCandidate(
+      receipt({
+        id: "receipt-private-elite-snacks",
+        rawName: "חטיפים מתוקים עלית 390 גרם",
+        itemCode: "3806851",
+        lineTotal: 15.9,
+      }),
+      catalog({
+        canonicalProductId: "cp_elite_mini_snack_mix_390g",
+        canonicalName: "מיקס מיני חטיפי עלית390ג",
+        sourceProductId: "sp_rami_levy_elite_mini_snack_mix_390g",
+        sourceItemCode: "7290010116348",
+        sourceItemName: "מיקס מיני חטיפי עלית390ג",
+        normalizedSourceName: "מיקס מיני חטיפי עלית390ג",
+        barcodeKind: "global_ean13",
+        brand: null,
+        manufacturerName: "שטראוס גרופ בעמ",
+        quantityValue: 390,
+        quantityUnit: "גרם",
+        unitOfMeasure: "390 גרם",
+      }),
+    );
+
+    expect(result.blockers).not.toContain("token_overlap_too_low");
+    expect(result.blockers).toEqual(["low_score"]);
+    expect(result.status).toBe("blocked");
+    expect(result.mayMatchRuntime).toBe(false);
+    expect(result.mayPersistAlias).toBe(false);
+  });
+
+  it("does not treat Hebrew token variants as exact normalized-name matches", () => {
+    const result = scoreRuntimeCatalogCandidate(
+      receipt({
+        rawName: "חטיפים",
+        itemCode: null,
+        lineTotal: 1,
+      }),
+      catalog({
+        canonicalProductId: "cp_snack_category_variant",
+        canonicalName: "חטיפי",
+        sourceProductId: "sp_snack_category_variant",
+        sourceItemCode: null,
+        sourceItemName: "חטיפי",
+        normalizedSourceName: "חטיפי",
+        barcodeKind: null,
+        brand: null,
+        manufacturerName: null,
+        quantityValue: null,
+        quantityUnit: null,
+        unitOfMeasure: null,
+      }),
+    );
+
+    expect(componentScore(result, "token_jaccard")).toBe(1);
+    expect(componentScore(result, "normalized_name_exact")).toBe(0);
   });
 
   it("fails closed when the receipt line already has an unmatched source code", () => {
@@ -231,3 +290,12 @@ describe("runtime catalog candidate scorer", () => {
     });
   });
 });
+
+function componentScore(
+  result: ReturnType<typeof scoreRuntimeCatalogCandidate>,
+  key: RuntimeCandidateComponentScore["key"],
+): number {
+  const component = result.components.find((item) => item.key === key);
+  expect(component).toBeDefined();
+  return component?.score ?? -1;
+}
