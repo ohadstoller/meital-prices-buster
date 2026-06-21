@@ -170,6 +170,9 @@ describe("parseHebrewReceiptTextToLines", () => {
       מבצע: 13.6012 פתיתים אפויים אסם 400-500 3695518 1.00
       מבצע ש 13.6012 פתיתים אפויים אסם 400-500 4695518 1.00
       קופ. אישי הנחה קמח חיטה לבן +ם 3579979 3.00
+      מוע2ב22 שוקולד חלב אצבעות קינדר 0 3709565 12.90
+      קופ. אישי 2ב טורטיה זרעי ציה/ 3603257 9.90
+      קופ אישיהנחה קמח תופח 1234567 4.50
     `);
 
     expect(lines).toEqual([
@@ -187,6 +190,21 @@ describe("parseHebrewReceiptTextToLines", () => {
         itemCode: "3579979",
         lineTotal: 3,
         rawName: "קמח חיטה לבן +ם",
+      }),
+      expect.objectContaining({
+        itemCode: "3709565",
+        lineTotal: 12.9,
+        rawName: "שוקולד חלב אצבעות קינדר 0",
+      }),
+      expect.objectContaining({
+        itemCode: "3603257",
+        lineTotal: 9.9,
+        rawName: "טורטיה זרעי ציה/",
+      }),
+      expect.objectContaining({
+        itemCode: "1234567",
+        lineTotal: 4.5,
+        rawName: "קמח תופח",
       }),
     ]);
   });

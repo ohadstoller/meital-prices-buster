@@ -2,7 +2,7 @@
   "artifact": "offline_fuzzy_imported_catalog_report",
   "artifact_version": "1.0",
   "status": "blocked_review_only_offline_fuzzy_imported_catalog",
-  "generated_at": "2026-06-20T23:22:34.738Z",
+  "generated_at": "2026-06-21T00:44:30.096Z",
   "input_refs": {
     "coverage_ref": "docs/data/receipt-overlap-coverage-sanitized-header-hints-2026-06-20.json",
     "catalog_ref": "tmp/offline-fuzzy-imported-catalog-fixture-2026-06-20.json",
@@ -17,17 +17,17 @@
     "catalog_source_rows": 11402,
     "catalog_current_price_rows": 11402,
     "candidate_pairs_considered": 259725,
-    "candidate_pairs_prefiltered": 249630,
-    "candidate_pairs_scored": 10095
+    "candidate_pairs_prefiltered": 249706,
+    "candidate_pairs_scored": 10019
   },
   "score_band_counts": {
     "review_candidate": 1,
     "weak_candidate": 4,
-    "blocked": 10090
+    "blocked": 10014
   },
   "hard_gate_counts": {
     "ambiguous_score_tie": 183,
-    "token_overlap_too_low": 10063,
+    "token_overlap_too_low": 9987,
     "quantity_unit_conflict": 564,
     "quantity_value_conflict": 7295
   },
@@ -1442,7 +1442,7 @@
       "chain_code": "7290027600007",
       "chain_key": "shufersal",
       "parsed_name": "מוע2ב22 שוקולד חלב אצבעות קינדר 0",
-      "normalized_name": "מוע 2 ב 22 שוקולד חלב אצבעות קינדר 0",
+      "normalized_name": "שוקולד חלב אצבעות קינדר 0",
       "source_context_status": "ocr_header_chain_only_not_store_evidence",
       "store_ref": null,
       "line_total": 1,
@@ -1457,7 +1457,7 @@
           ],
           "current_price_count": 2,
           "source_row_count": 2,
-          "score": 0.2619,
+          "score": 0.2826,
           "score_band": "blocked",
           "hard_gates": [
             "token_overlap_too_low",
@@ -1490,7 +1490,7 @@
           ],
           "current_price_count": 1,
           "source_row_count": 1,
-          "score": 0.2619,
+          "score": 0.2826,
           "score_band": "blocked",
           "hard_gates": [
             "token_overlap_too_low",
@@ -1523,7 +1523,7 @@
           ],
           "current_price_count": 1,
           "source_row_count": 1,
-          "score": 0.2619,
+          "score": 0.2826,
           "score_band": "blocked",
           "hard_gates": [
             "token_overlap_too_low",
@@ -1556,7 +1556,7 @@
           ],
           "current_price_count": 1,
           "source_row_count": 1,
-          "score": 0.2619,
+          "score": 0.2826,
           "score_band": "blocked",
           "hard_gates": [
             "token_overlap_too_low",
@@ -1589,7 +1589,7 @@
           ],
           "current_price_count": 2,
           "source_row_count": 2,
-          "score": 0.2488,
+          "score": 0.2655,
           "score_band": "blocked",
           "hard_gates": [
             "token_overlap_too_low",
@@ -2850,7 +2850,7 @@
       "chain_code": "7290027600007",
       "chain_key": "shufersal",
       "parsed_name": "קופ. אישי 2ב טורטיה זרעי ציה/",
-      "normalized_name": "2 ב טורטיה זרעי ציה",
+      "normalized_name": "טורטיה זרעי ציה",
       "source_context_status": "ocr_header_chain_only_not_store_evidence",
       "store_ref": null,
       "line_total": 11.9,
@@ -2865,38 +2865,7 @@
           ],
           "current_price_count": 1,
           "source_row_count": 1,
-          "score": 0.2826,
-          "score_band": "blocked",
-          "hard_gates": [
-            "token_overlap_too_low"
-          ],
-          "blockers": [
-            "offline_scoring_only_not_runtime_match",
-            "not_auto_accept_allowed",
-            "alias_activation_not_allowed",
-            "gold_set_promotion_not_allowed",
-            "missing_quantity_evidence",
-            "missing_brand_evidence",
-            "private_code_chain_only_review_only",
-            "missing_category_evidence",
-            "token_overlap_too_low"
-          ],
-          "may_auto_accept": false,
-          "may_activate_alias": false,
-          "may_match_runtime": false,
-          "may_enable_fuzzy_matching": false
-        },
-        {
-          "pair_id": "ignored_local_receipt_006:parsed_row_06:3603257->cp:cp_catalog_search_global_7290110114909",
-          "canonical_product_id": "cp_catalog_search_global_7290110114909",
-          "canonical_key": "cp_catalog_search_global_7290110114909",
-          "canonical_name": "סחוט תפוחים 2 ליטר",
-          "barcode_aliases": [
-            "7290110114909"
-          ],
-          "current_price_count": 2,
-          "source_row_count": 2,
-          "score": 0.2255,
+          "score": 0.3222,
           "score_band": "blocked",
           "hard_gates": [
             "token_overlap_too_low"
@@ -2927,7 +2896,7 @@
           ],
           "current_price_count": 1,
           "source_row_count": 1,
-          "score": 0.2255,
+          "score": 0.2421,
           "score_band": "blocked",
           "hard_gates": [
             "token_overlap_too_low"
@@ -2949,16 +2918,16 @@
           "may_enable_fuzzy_matching": false
         },
         {
-          "pair_id": "ignored_local_receipt_006:parsed_row_06:3603257->cp:cp_catalog_search_single_shufersal_179_7296073722267",
-          "canonical_product_id": "cp_catalog_search_single_shufersal_179_7296073722267",
-          "canonical_key": "cp_catalog_search_single_shufersal_179_7296073722267",
-          "canonical_name": "ברזלית 2 יחידות VIVI",
+          "pair_id": "ignored_local_receipt_006:parsed_row_06:3603257->cp:cp_catalog_search_global_7290113192881",
+          "canonical_product_id": "cp_catalog_search_global_7290113192881",
+          "canonical_key": "cp_catalog_search_global_7290113192881",
+          "canonical_name": "טורטיה מופחת קלוריות270ג",
           "barcode_aliases": [
-            "7296073722267"
+            "7290113192881"
           ],
-          "current_price_count": 1,
-          "source_row_count": 1,
-          "score": 0.2255,
+          "current_price_count": 2,
+          "source_row_count": 2,
+          "score": 0.2374,
           "score_band": "blocked",
           "hard_gates": [
             "token_overlap_too_low"
@@ -2980,16 +2949,47 @@
           "may_enable_fuzzy_matching": false
         },
         {
-          "pair_id": "ignored_local_receipt_006:parsed_row_06:3603257->cp:cp_catalog_search_single_shufersal_179_8718951093331",
-          "canonical_product_id": "cp_catalog_search_single_shufersal_179_8718951093331",
-          "canonical_key": "cp_catalog_search_single_shufersal_179_8718951093331",
-          "canonical_name": "2 מברשות מרידול סופט",
+          "pair_id": "ignored_local_receipt_006:parsed_row_06:3603257->cp:cp_catalog_search_single_shufersal_179_7290110573713",
+          "canonical_product_id": "cp_catalog_search_single_shufersal_179_7290110573713",
+          "canonical_key": "cp_catalog_search_single_shufersal_179_7290110573713",
+          "canonical_name": "דנונה מולטי ציה 200גרם",
           "barcode_aliases": [
-            "8718951093331"
+            "7290110573713"
           ],
           "current_price_count": 1,
           "source_row_count": 1,
-          "score": 0.2255,
+          "score": 0.2374,
+          "score_band": "blocked",
+          "hard_gates": [
+            "token_overlap_too_low"
+          ],
+          "blockers": [
+            "offline_scoring_only_not_runtime_match",
+            "not_auto_accept_allowed",
+            "alias_activation_not_allowed",
+            "gold_set_promotion_not_allowed",
+            "missing_quantity_evidence",
+            "missing_brand_evidence",
+            "private_code_chain_only_review_only",
+            "missing_category_evidence",
+            "token_overlap_too_low"
+          ],
+          "may_auto_accept": false,
+          "may_activate_alias": false,
+          "may_match_runtime": false,
+          "may_enable_fuzzy_matching": false
+        },
+        {
+          "pair_id": "ignored_local_receipt_006:parsed_row_06:3603257->cp:cp_catalog_search_single_shufersal_179_7296073424581",
+          "canonical_product_id": "cp_catalog_search_single_shufersal_179_7296073424581",
+          "canonical_key": "cp_catalog_search_single_shufersal_179_7296073424581",
+          "canonical_name": "טורטיה קמח כוסמין40*8גרם",
+          "barcode_aliases": [
+            "7296073424581"
+          ],
+          "current_price_count": 1,
+          "source_row_count": 1,
+          "score": 0.2374,
           "score_band": "blocked",
           "hard_gates": [
             "token_overlap_too_low"

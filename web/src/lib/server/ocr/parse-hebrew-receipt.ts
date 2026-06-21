@@ -24,7 +24,7 @@ const DUPLICATE_UNIT_PRICE_FRAGMENT_LOOKBACK_ROWS = 4;
 const ADJACENT_NAME_LOOKAROUND_ROWS = 2;
 const FALLBACK_OCR_LINE_NAME = /^OCR line \d+$/u;
 const PROMOTION_PREFIX_PATTERN =
-  /^(?:מבצע\s+ש\s+|מבצע\s*[:：]?\s*|קופ[.]?\s*אישי\s*הנחה\s*)+/u;
+  /^(?:מבצע\s+ש\s+|מבצע\s*[:：]?\s*|מוע\s*\d+\s*ב\s*\d+\s*|קופ[.]?\s*אישי(?:ת)?(?:\s*הנחה)?(?:\s*\d+\s*ב)?\s*)+/u;
 const LEADING_PROMOTION_CODE_PATTERN =
   /^\s*\d{1,4}(?:[.,]\d{1,4})?\s+(?=[\p{L}])/u;
 const TRAILING_NAME_ONLY_PRIVATE_CODE_FRAGMENT_PATTERN = /\s+\d{4,6}$/u;

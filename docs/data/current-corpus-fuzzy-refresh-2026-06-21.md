@@ -18,17 +18,25 @@ DB aggregation query and keeps the output read-only.
 - Catalog products: `10,389`
 - Catalog source rows: `11,402`
 - Candidate pairs considered: `259,725`
-- Candidate pairs prefiltered before expensive scoring: `249,630`
-- Candidate pairs scored: `10,095`
+- Candidate pairs prefiltered before expensive scoring: `249,706`
+- Candidate pairs scored: `10,019`
 - Review-only candidate rows: `1`
 - Strong-review candidate rows: `0`
 - Weak candidate pairs: `4`
-- Blocked pairs: `10,090`
+- Blocked pairs: `10,014`
 
 Follow-up scorer normalization now compares package quantities in base units
 (`1 קג` = `1000 גרם`, `1 ליטר` = `1000 מל`) before applying quantity
 hard gates. This reduced stale quantity-unit conflicts in the diagnostic report
 but did not create new review or strong-review rows.
+
+Follow-up OCR cleanup now strips known leading promotion/personal-coupon
+fragments such as `מוע2ב22` and `קופ. אישי 2ב`. Parser behavior is covered by
+unit tests, while this refreshed report demonstrates the downstream
+normalizer/scorer effect because it reuses the existing parsed-corpus input
+artifact. The refreshed report reduces noisy scored/blocked pairs and improves
+the normalized names for the affected Kinder and tortilla rows, but still
+creates no new review or strong-review rows.
 
 The current unsupported-code/name evaluator builds `6` guardrail cases for the
 single Persil review-only row. It passes with `0` false positives, `0`

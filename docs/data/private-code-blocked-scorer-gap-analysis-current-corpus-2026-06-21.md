@@ -20,6 +20,12 @@ handoff.
   - `2` rows: `token_overlap_too_low`
   - `1` row: weak candidate with no hard gate, still below review threshold
 
+The follow-up OCR promotion/personal-coupon prefix cleanup normalized two noisy
+receipt rows (`מוע2ב22 ...` and `קופ. אישי 2ב ...`) and reduced noisy scored
+pairs in the offline fuzzy report. The blocker shape did not change: there is
+still only `1` review/evaluator candidate and `20` blocked private/non-global
+rows.
+
 ## Why These Rows Stay Blocked
 
 The remaining rows are not blocked by a missing import command. They are blocked

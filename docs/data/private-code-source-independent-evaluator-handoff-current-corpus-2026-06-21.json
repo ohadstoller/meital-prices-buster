@@ -32,7 +32,7 @@
     "guardrail_wrong_canonical_matches": 0,
     "private_review_candidate_rows": 1
   },
-  "generated_at": "2026-06-21T00:33:15.777Z",
+  "generated_at": "2026-06-21T00:44:47.063Z",
   "input_refs": {
     "private_code_coverage_ref": "docs/data/private-code-runtime-candidate-coverage-current-corpus-2026-06-21.json",
     "unsupported_code_name_evaluator_ref": "docs/data/unsupported-code-name-candidate-evaluator-current-corpus-2026-06-21.json"

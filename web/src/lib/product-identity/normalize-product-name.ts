@@ -20,9 +20,10 @@ const LITER_UNIT = new RegExp(
   `${NUMBER}\\s*(?:ליטרים?|ל|l)${TOKEN_END}`,
   "giu",
 );
-const LEADING_DEAL_LABEL = /^\s*מבצע(?:ים)?\s*[:.-]?\s*/u;
+const LEADING_DEAL_LABEL =
+  /^\s*(?:מבצע(?:ים)?\s*[:.-]?|מוע\s*\d+\s*ב\s*\d+)\s*/u;
 const LEADING_PERSONAL_COUPON_LABEL =
-  /^\s*קופ\s*\.?\s*אישי(?:ת)?(?:\s+הנחה)?\s*/u;
+  /^\s*קופ\s*\.?\s*אישי(?:ת)?(?:\s*הנחה)?(?:\s*\d+\s*ב)?\s*/u;
 const LAUNDRY_ABBREVIATION = /(^|\s)כב\.\s*/gu;
 const HEBREW_LETTER_NUMBER_BOUNDARY = /([\u0590-\u05FF])(?=\d)/g;
 const NUMBER_HEBREW_LETTER_BOUNDARY = /(\d)(?=[\u0590-\u05FF])/g;

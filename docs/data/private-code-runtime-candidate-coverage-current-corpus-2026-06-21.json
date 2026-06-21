@@ -46,7 +46,7 @@
     "blocked_no_evaluator_ready_candidate": 20,
     "review_only_private_code_candidate_present": 1
   },
-  "generated_at": "2026-06-21T00:21:37.656Z",
+  "generated_at": "2026-06-21T00:44:39.683Z",
   "input_refs": {
     "broader_source_evidence_ref": "docs/data/receipt-corpus-broader-source-evidence-2026-06-19.json",
     "offline_fuzzy_report_ref": "docs/data/offline-fuzzy-imported-catalog-current-corpus-2026-06-21.json"
@@ -955,7 +955,7 @@
           "may_enable_fuzzy_matching": false,
           "may_match_runtime": false,
           "pair_id": "ignored_local_receipt_004:parsed_row_02:3709565->cp:cp_catalog_search_global_7290110578473",
-          "score": 0.2619,
+          "score": 0.2826,
           "score_band": "blocked",
           "source_row_count": 2
         },
@@ -988,7 +988,7 @@
           "may_enable_fuzzy_matching": false,
           "may_match_runtime": false,
           "pair_id": "ignored_local_receipt_004:parsed_row_02:3709565->cp:cp_catalog_search_single_shufersal_179_7290112960856",
-          "score": 0.2619,
+          "score": 0.2826,
           "score_band": "blocked",
           "source_row_count": 1
         },
@@ -1021,7 +1021,7 @@
           "may_enable_fuzzy_matching": false,
           "may_match_runtime": false,
           "pair_id": "ignored_local_receipt_004:parsed_row_02:3709565->cp:cp_catalog_search_single_shufersal_179_8000500018828",
-          "score": 0.2619,
+          "score": 0.2826,
           "score_band": "blocked",
           "source_row_count": 1
         },
@@ -1054,7 +1054,7 @@
           "may_enable_fuzzy_matching": false,
           "may_match_runtime": false,
           "pair_id": "ignored_local_receipt_004:parsed_row_02:3709565->cp:cp_catalog_search_single_shufersal_179_8000500071083",
-          "score": 0.2619,
+          "score": 0.2826,
           "score_band": "blocked",
           "source_row_count": 1
         },
@@ -1087,7 +1087,7 @@
           "may_enable_fuzzy_matching": false,
           "may_match_runtime": false,
           "pair_id": "ignored_local_receipt_004:parsed_row_02:3709565->cp:cp_catalog_search_global_7290110557102",
-          "score": 0.2488,
+          "score": 0.2655,
           "score_band": "blocked",
           "source_row_count": 2
         }
@@ -2553,40 +2553,9 @@
           "may_enable_fuzzy_matching": false,
           "may_match_runtime": false,
           "pair_id": "ignored_local_receipt_006:parsed_row_06:3603257->cp:cp_catalog_search_single_shufersal_179_7290014325012",
-          "score": 0.2826,
+          "score": 0.3222,
           "score_band": "blocked",
           "source_row_count": 1
-        },
-        {
-          "barcode_aliases": [
-            "7290110114909"
-          ],
-          "blockers": [
-            "offline_scoring_only_not_runtime_match",
-            "not_auto_accept_allowed",
-            "alias_activation_not_allowed",
-            "gold_set_promotion_not_allowed",
-            "missing_quantity_evidence",
-            "missing_brand_evidence",
-            "private_code_chain_only_review_only",
-            "missing_category_evidence",
-            "token_overlap_too_low"
-          ],
-          "canonical_key": "cp_catalog_search_global_7290110114909",
-          "canonical_name": "סחוט תפוחים 2 ליטר",
-          "canonical_product_id": "cp_catalog_search_global_7290110114909",
-          "current_price_count": 2,
-          "hard_gates": [
-            "token_overlap_too_low"
-          ],
-          "may_activate_alias": false,
-          "may_auto_accept": false,
-          "may_enable_fuzzy_matching": false,
-          "may_match_runtime": false,
-          "pair_id": "ignored_local_receipt_006:parsed_row_06:3603257->cp:cp_catalog_search_global_7290110114909",
-          "score": 0.2255,
-          "score_band": "blocked",
-          "source_row_count": 2
         },
         {
           "barcode_aliases": [
@@ -2615,13 +2584,13 @@
           "may_enable_fuzzy_matching": false,
           "may_match_runtime": false,
           "pair_id": "ignored_local_receipt_006:parsed_row_06:3603257->cp:cp_catalog_search_single_shufersal_179_7290117382868",
-          "score": 0.2255,
+          "score": 0.2421,
           "score_band": "blocked",
           "source_row_count": 1
         },
         {
           "barcode_aliases": [
-            "7296073722267"
+            "7290113192881"
           ],
           "blockers": [
             "offline_scoring_only_not_runtime_match",
@@ -2634,10 +2603,10 @@
             "missing_category_evidence",
             "token_overlap_too_low"
           ],
-          "canonical_key": "cp_catalog_search_single_shufersal_179_7296073722267",
-          "canonical_name": "ברזלית 2 יחידות VIVI",
-          "canonical_product_id": "cp_catalog_search_single_shufersal_179_7296073722267",
-          "current_price_count": 1,
+          "canonical_key": "cp_catalog_search_global_7290113192881",
+          "canonical_name": "טורטיה מופחת קלוריות270ג",
+          "canonical_product_id": "cp_catalog_search_global_7290113192881",
+          "current_price_count": 2,
           "hard_gates": [
             "token_overlap_too_low"
           ],
@@ -2645,14 +2614,14 @@
           "may_auto_accept": false,
           "may_enable_fuzzy_matching": false,
           "may_match_runtime": false,
-          "pair_id": "ignored_local_receipt_006:parsed_row_06:3603257->cp:cp_catalog_search_single_shufersal_179_7296073722267",
-          "score": 0.2255,
+          "pair_id": "ignored_local_receipt_006:parsed_row_06:3603257->cp:cp_catalog_search_global_7290113192881",
+          "score": 0.2374,
           "score_band": "blocked",
-          "source_row_count": 1
+          "source_row_count": 2
         },
         {
           "barcode_aliases": [
-            "8718951093331"
+            "7290110573713"
           ],
           "blockers": [
             "offline_scoring_only_not_runtime_match",
@@ -2665,9 +2634,9 @@
             "missing_category_evidence",
             "token_overlap_too_low"
           ],
-          "canonical_key": "cp_catalog_search_single_shufersal_179_8718951093331",
-          "canonical_name": "2 מברשות מרידול סופט",
-          "canonical_product_id": "cp_catalog_search_single_shufersal_179_8718951093331",
+          "canonical_key": "cp_catalog_search_single_shufersal_179_7290110573713",
+          "canonical_name": "דנונה מולטי ציה 200גרם",
+          "canonical_product_id": "cp_catalog_search_single_shufersal_179_7290110573713",
           "current_price_count": 1,
           "hard_gates": [
             "token_overlap_too_low"
@@ -2676,8 +2645,39 @@
           "may_auto_accept": false,
           "may_enable_fuzzy_matching": false,
           "may_match_runtime": false,
-          "pair_id": "ignored_local_receipt_006:parsed_row_06:3603257->cp:cp_catalog_search_single_shufersal_179_8718951093331",
-          "score": 0.2255,
+          "pair_id": "ignored_local_receipt_006:parsed_row_06:3603257->cp:cp_catalog_search_single_shufersal_179_7290110573713",
+          "score": 0.2374,
+          "score_band": "blocked",
+          "source_row_count": 1
+        },
+        {
+          "barcode_aliases": [
+            "7296073424581"
+          ],
+          "blockers": [
+            "offline_scoring_only_not_runtime_match",
+            "not_auto_accept_allowed",
+            "alias_activation_not_allowed",
+            "gold_set_promotion_not_allowed",
+            "missing_quantity_evidence",
+            "missing_brand_evidence",
+            "private_code_chain_only_review_only",
+            "missing_category_evidence",
+            "token_overlap_too_low"
+          ],
+          "canonical_key": "cp_catalog_search_single_shufersal_179_7296073424581",
+          "canonical_name": "טורטיה קמח כוסמין40*8גרם",
+          "canonical_product_id": "cp_catalog_search_single_shufersal_179_7296073424581",
+          "current_price_count": 1,
+          "hard_gates": [
+            "token_overlap_too_low"
+          ],
+          "may_activate_alias": false,
+          "may_auto_accept": false,
+          "may_enable_fuzzy_matching": false,
+          "may_match_runtime": false,
+          "pair_id": "ignored_local_receipt_006:parsed_row_06:3603257->cp:cp_catalog_search_single_shufersal_179_7296073424581",
+          "score": 0.2374,
           "score_band": "blocked",
           "source_row_count": 1
         }
