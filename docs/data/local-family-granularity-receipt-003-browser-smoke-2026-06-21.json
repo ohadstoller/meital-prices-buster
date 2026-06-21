@@ -1,0 +1,207 @@
+{
+  "artifact": "local_e2e_ocr_browser_smoke",
+  "status": "passed",
+  "base_url": "http://127.0.0.1:3023",
+  "command_report": {
+    "artifact": "local_e2e_ocr_browser_smoke_command",
+    "status": "command_ready",
+    "base_url": "http://127.0.0.1:3023",
+    "database_ref": "postgresql:///meital_runtime_candidate_e2e_20260619_2008",
+    "expect_filtered_only": true,
+    "output_sanitized": true,
+    "recommended_env": {
+      "DATABASE_URL": "postgresql:///meital_runtime_candidate_e2e_20260619_2008",
+      "NEXT_PUBLIC_ENABLE_MOCKS": "false",
+      "OCR_GOOGLE_VISION_TEST_ONLY_ENABLE_EXECUTION": "true",
+      "OCR_NAME_ONLY_RUNTIME_FEED_ENABLED": "true",
+      "RUNTIME_CANDIDATE_GUARDRAIL_ACCEPTED": "true",
+      "RUNTIME_CANDIDATE_MATCHING_ENABLED": "true"
+    },
+    "server_command": [
+      "pnpm",
+      "--dir",
+      "web",
+      "dev",
+      "-H",
+      "127.0.0.1",
+      "-p",
+      "3023"
+    ],
+    "smoke_command": [
+      "node",
+      "web/scripts/smoke/live-railway-smoke.mjs",
+      "--base-url",
+      "http://127.0.0.1:3023",
+      "--receipt",
+      "local_test_receipt_uploaded",
+      "--expect-ocr",
+      "--expect-filtered-only",
+      "--include-scan-details",
+      "--browser"
+    ],
+    "command_redactions": {
+      "receipt_path": "local_test_receipt_uploaded"
+    }
+  },
+  "local_db": {
+    "artifact": "local_e2e_db_access_path",
+    "artifact_version": "1.0",
+    "status": "ready",
+    "database_ref": "postgresql:///meital_runtime_candidate_e2e_20260619_2008",
+    "output_sanitized": true,
+    "recommended_env": {
+      "DATABASE_URL": "postgresql:///meital_runtime_candidate_e2e_20260619_2008",
+      "NEXT_PUBLIC_ENABLE_MOCKS": "false",
+      "OCR_GOOGLE_VISION_TEST_ONLY_ENABLE_EXECUTION": "true",
+      "RUNTIME_CANDIDATE_GUARDRAIL_ACCEPTED": "true",
+      "RUNTIME_CANDIDATE_MATCHING_ENABLED": "true",
+      "OCR_NAME_ONLY_RUNTIME_FEED_ENABLED": "true"
+    },
+    "counts": {
+      "chains": 2,
+      "stores": 5,
+      "canonicalProducts": 10909,
+      "sourceProducts": 12512,
+      "storePrices": 12511
+    },
+    "blockers": []
+  },
+  "smoke": {
+    "artifact": "live_railway_smoke",
+    "baseUrl": "http://127.0.0.1:3023",
+    "receiptInput": "local_test_receipt_uploaded",
+    "proofContext": {
+      "environment": "local",
+      "proofScope": "local_current_branch_diagnostic",
+      "acceptedAsCurrentLocalProof": true,
+      "acceptedAsLatestProof": false,
+      "freshness": "current_local_branch",
+      "deployedCommitSha": null,
+      "deployedBranch": null,
+      "expectedCommitSha": null
+    },
+    "version": {
+      "status": 200,
+      "git": {
+        "commitSha": null,
+        "branch": null
+      },
+      "railway": {
+        "deploymentId": null,
+        "environmentName": null,
+        "projectId": null,
+        "serviceId": null,
+        "serviceName": null
+      }
+    },
+    "health": {
+      "status": 200,
+      "seedCounts": {
+        "chains": 2,
+        "stores": 5,
+        "canonicalProducts": 10909,
+        "sourceProducts": 12512,
+        "inactiveProductAliases": 10909,
+        "storePrices": 12511
+      }
+    },
+    "scan": {
+      "status": 200,
+      "sessionIdPresent": true,
+      "products": 0,
+      "unmatched": 2,
+      "locatedRows": 1,
+      "locatedButNotCheaper": 1,
+      "trueUnmatched": 1,
+      "unmatchedReasonCounts": {
+        "matched_runtime_candidate_not_cheaper": 1,
+        "missing_code": 1
+      },
+      "intake": {
+        "mode": "google_vision_ocr_code_name_price_lines",
+        "ocrAttempted": true,
+        "evidenceStatus": "ocr_benchmark_accepted_exact_code_and_name_price_lines",
+        "detectedReceiptTotal": null,
+        "sanitizedHeaderText": "shufersal chain_only",
+        "blockers": [
+          "ocr_output_name_only_rows_runtime_candidate_gated",
+          "broad_ocr_live_proof_blocked_until_source_alias_expansion",
+          "price_comparison_evaluator_gate_blocked"
+        ]
+      },
+      "capabilityFlags": {
+        "dbSeedRead": true,
+        "sourceCodeExactMatchingEnabled": true,
+        "activeAliasMatchingEnabled": true,
+        "broadFuzzyMatchingEnabled": false,
+        "fuzzyMatchingEnabled": false,
+        "guardedRuntimeCandidateMatchingEnabled": true,
+        "matchingMode": "guarded_runtime_candidates",
+        "runtimeCandidateMatchingEnabled": true,
+        "ocrProviderConfigured": true,
+        "ocrProviderExecutionAllowed": true,
+        "storePricesAvailable": true,
+        "livePriceComparisonReady": false,
+        "comparisonScope": {
+          "mode": "approved_evidence_store_set",
+          "chainCount": 2,
+          "storeCount": 5,
+          "includesBroaderProofStores": true,
+          "releaseStatus": "diagnostic_until_live_smoke"
+        }
+      },
+      "details": {
+        "included": true,
+        "schemaVersion": 1,
+        "redactionPolicy": "allowlisted_product_row_fields"
+      },
+      "matchedProducts": [],
+      "unmatchedProducts": [
+        {
+          "id": "ocr_line_1",
+          "name": "גל כביסה פרסיל 2.5 ליטר",
+          "nameSource": "inline",
+          "barcode": "3834413",
+          "pricePaid": 29.9,
+          "receiptUnitPrice": null,
+          "receiptQuantity": null,
+          "receiptLineTotal": null,
+          "reason": "matched_runtime_candidate_not_cheaper"
+        },
+        {
+          "id": "ocr_line_2",
+          "name": "שניצל דק טרי פרימיום קג ימ",
+          "nameSource": "inline",
+          "barcode": null,
+          "pricePaid": 4,
+          "receiptUnitPrice": null,
+          "receiptQuantity": null,
+          "receiptLineTotal": null,
+          "reason": "missing_code"
+        }
+      ]
+    },
+    "chatStep": {
+      "status": 200,
+      "products": 0,
+      "totalPages": 1
+    },
+    "share": {
+      "status": 200,
+      "contentType": "image/png",
+      "bytes": 23321
+    },
+    "browser": {
+      "mode": "receipt_upload_filtered_only_zero_cheaper",
+      "homeStatus": 200,
+      "uploadEntryVisible": true,
+      "scanStatus": 200,
+      "products": 0,
+      "unmatched": 2,
+      "locatedRows": 1,
+      "locatedButNotCheaper": 1,
+      "trueUnmatched": 1,
+      "finalPath": "/chat"
+    }
+  }
+}

@@ -1,0 +1,376 @@
+{
+  "artifact": "local_e2e_ocr_browser_smoke",
+  "status": "passed",
+  "base_url": "http://127.0.0.1:3027",
+  "command_report": {
+    "artifact": "local_e2e_ocr_browser_smoke_command",
+    "status": "command_ready",
+    "base_url": "http://127.0.0.1:3027",
+    "database_ref": "postgresql:///meital_runtime_candidate_e2e_20260619_2008",
+    "expect_filtered_only": true,
+    "output_sanitized": true,
+    "recommended_env": {
+      "DATABASE_URL": "postgresql:///meital_runtime_candidate_e2e_20260619_2008",
+      "NEXT_PUBLIC_ENABLE_MOCKS": "false",
+      "OCR_GOOGLE_VISION_TEST_ONLY_ENABLE_EXECUTION": "true",
+      "OCR_NAME_ONLY_RUNTIME_FEED_ENABLED": "true",
+      "RUNTIME_CANDIDATE_GUARDRAIL_ACCEPTED": "true",
+      "RUNTIME_CANDIDATE_MATCHING_ENABLED": "true"
+    },
+    "server_command": [
+      "pnpm",
+      "--dir",
+      "web",
+      "dev",
+      "-H",
+      "127.0.0.1",
+      "-p",
+      "3027"
+    ],
+    "smoke_command": [
+      "node",
+      "web/scripts/smoke/live-railway-smoke.mjs",
+      "--base-url",
+      "http://127.0.0.1:3027",
+      "--receipt",
+      "local_test_receipt_uploaded",
+      "--expect-ocr",
+      "--expect-filtered-only",
+      "--expect-unmatched-reason",
+      "matched_runtime_candidate_not_cheaper=2",
+      "--include-scan-details",
+      "--browser"
+    ],
+    "command_redactions": {
+      "receipt_path": "local_test_receipt_uploaded"
+    }
+  },
+  "local_db": {
+    "artifact": "local_e2e_db_access_path",
+    "artifact_version": "1.0",
+    "status": "ready",
+    "database_ref": "postgresql:///meital_runtime_candidate_e2e_20260619_2008",
+    "output_sanitized": true,
+    "recommended_env": {
+      "DATABASE_URL": "postgresql:///meital_runtime_candidate_e2e_20260619_2008",
+      "NEXT_PUBLIC_ENABLE_MOCKS": "false",
+      "OCR_GOOGLE_VISION_TEST_ONLY_ENABLE_EXECUTION": "true",
+      "RUNTIME_CANDIDATE_GUARDRAIL_ACCEPTED": "true",
+      "RUNTIME_CANDIDATE_MATCHING_ENABLED": "true",
+      "OCR_NAME_ONLY_RUNTIME_FEED_ENABLED": "true"
+    },
+    "counts": {
+      "chains": 2,
+      "stores": 5,
+      "canonicalProducts": 10909,
+      "sourceProducts": 12512,
+      "storePrices": 12511
+    },
+    "blockers": []
+  },
+  "smoke": {
+    "artifact": "live_railway_smoke",
+    "baseUrl": "http://127.0.0.1:3027",
+    "receiptInput": "local_test_receipt_uploaded",
+    "proofContext": {
+      "environment": "local",
+      "proofScope": "local_current_branch_diagnostic",
+      "acceptedAsCurrentLocalProof": true,
+      "acceptedAsLatestProof": false,
+      "freshness": "current_local_branch",
+      "deployedCommitSha": null,
+      "deployedBranch": null,
+      "expectedCommitSha": null
+    },
+    "version": {
+      "status": 200,
+      "git": {
+        "commitSha": null,
+        "branch": null
+      },
+      "railway": {
+        "deploymentId": null,
+        "environmentName": null,
+        "projectId": null,
+        "serviceId": null,
+        "serviceName": null
+      }
+    },
+    "health": {
+      "status": 200,
+      "seedCounts": {
+        "chains": 2,
+        "stores": 5,
+        "canonicalProducts": 10909,
+        "sourceProducts": 12512,
+        "inactiveProductAliases": 10909,
+        "storePrices": 12511
+      }
+    },
+    "scan": {
+      "status": 200,
+      "sessionIdPresent": true,
+      "products": 0,
+      "unmatched": 17,
+      "locatedRows": 2,
+      "locatedButNotCheaper": 2,
+      "trueUnmatched": 15,
+      "unmatchedReasonCounts": {
+        "no_seed_source_match": 13,
+        "invalid_source_code": 1,
+        "composite_or_option_receipt_line": 1,
+        "matched_runtime_candidate_not_cheaper": 2
+      },
+      "intake": {
+        "mode": "google_vision_ocr_code_name_price_lines",
+        "ocrAttempted": true,
+        "evidenceStatus": "ocr_benchmark_accepted_exact_code_and_name_price_lines",
+        "detectedReceiptTotal": 582.33,
+        "sanitizedHeaderText": null,
+        "blockers": [
+          "ocr_output_name_only_rows_runtime_candidate_gated",
+          "broad_ocr_live_proof_blocked_until_source_alias_expansion",
+          "price_comparison_evaluator_gate_blocked"
+        ]
+      },
+      "capabilityFlags": {
+        "dbSeedRead": true,
+        "sourceCodeExactMatchingEnabled": true,
+        "activeAliasMatchingEnabled": true,
+        "broadFuzzyMatchingEnabled": false,
+        "fuzzyMatchingEnabled": false,
+        "guardedRuntimeCandidateMatchingEnabled": true,
+        "matchingMode": "guarded_runtime_candidates",
+        "runtimeCandidateMatchingEnabled": true,
+        "ocrProviderConfigured": true,
+        "ocrProviderExecutionAllowed": true,
+        "storePricesAvailable": true,
+        "livePriceComparisonReady": false,
+        "comparisonScope": {
+          "mode": "approved_evidence_store_set",
+          "chainCount": 2,
+          "storeCount": 5,
+          "includesBroaderProofStores": true,
+          "releaseStatus": "diagnostic_until_live_smoke"
+        }
+      },
+      "details": {
+        "included": true,
+        "schemaVersion": 1,
+        "redactionPolicy": "allowlisted_product_row_fields"
+      },
+      "matchedProducts": [],
+      "unmatchedProducts": [
+        {
+          "id": "ocr_line_1",
+          "name": "חיתולי פרידום",
+          "nameSource": "columnar",
+          "barcode": "263830",
+          "pricePaid": 55,
+          "receiptUnitPrice": null,
+          "receiptQuantity": null,
+          "receiptLineTotal": null,
+          "reason": "no_seed_source_match"
+        },
+        {
+          "id": "ocr_line_2",
+          "name": "שישית ליטר 1.5",
+          "nameSource": "columnar",
+          "barcode": "B464000",
+          "pricePaid": 25.9,
+          "receiptUnitPrice": null,
+          "receiptQuantity": null,
+          "receiptLineTotal": null,
+          "reason": "invalid_source_code"
+        },
+        {
+          "id": "ocr_line_3",
+          "name": "מים מינרלי0 //",
+          "nameSource": "columnar",
+          "barcode": "2331332",
+          "pricePaid": 10,
+          "receiptUnitPrice": null,
+          "receiptQuantity": null,
+          "receiptLineTotal": null,
+          "reason": "no_seed_source_match"
+        },
+        {
+          "id": "ocr_line_4",
+          "name": "דגנים דליפקאו",
+          "nameSource": "columnar",
+          "barcode": "3801580",
+          "pricePaid": 17.9,
+          "receiptUnitPrice": null,
+          "receiptQuantity": null,
+          "receiptLineTotal": null,
+          "reason": "no_seed_source_match"
+        },
+        {
+          "id": "ocr_line_5",
+          "name": "מגבת נייר ניקו",
+          "nameSource": "columnar",
+          "barcode": "189355",
+          "pricePaid": 10,
+          "receiptUnitPrice": null,
+          "receiptQuantity": null,
+          "receiptLineTotal": null,
+          "reason": "no_seed_source_match"
+        },
+        {
+          "id": "ocr_line_6",
+          "name": "מרכר כניסה אול",
+          "nameSource": "columnar",
+          "barcode": "5423734",
+          "pricePaid": 17.9,
+          "receiptUnitPrice": null,
+          "receiptQuantity": null,
+          "receiptLineTotal": null,
+          "reason": "no_seed_source_match"
+        },
+        {
+          "id": "ocr_line_7",
+          "name": "האניס 1/4 מגנ1",
+          "nameSource": "columnar",
+          "barcode": "195537",
+          "pricePaid": 21.9,
+          "receiptUnitPrice": null,
+          "receiptQuantity": null,
+          "receiptLineTotal": null,
+          "reason": "composite_or_option_receipt_line"
+        },
+        {
+          "id": "ocr_line_8",
+          "name": "דיאט ספריים .",
+          "nameSource": "columnar",
+          "barcode": "3119196",
+          "pricePaid": 32.9,
+          "receiptUnitPrice": null,
+          "receiptQuantity": null,
+          "receiptLineTotal": null,
+          "reason": "no_seed_source_match"
+        },
+        {
+          "id": "ocr_line_9",
+          "name": "נייר טואלט ליל",
+          "nameSource": "columnar",
+          "barcode": "17187938",
+          "pricePaid": 31.9,
+          "receiptUnitPrice": null,
+          "receiptQuantity": null,
+          "receiptLineTotal": null,
+          "reason": "no_seed_source_match"
+        },
+        {
+          "id": "ocr_line_10",
+          "name": "פלמוליב לכלים",
+          "nameSource": "columnar",
+          "barcode": "692227",
+          "pricePaid": 11.79,
+          "receiptUnitPrice": null,
+          "receiptQuantity": null,
+          "receiptLineTotal": null,
+          "reason": "no_seed_source_match"
+        },
+        {
+          "id": "ocr_line_11",
+          "name": "שמן זית כתית",
+          "nameSource": "columnar",
+          "barcode": "3427154",
+          "pricePaid": 32.9,
+          "receiptUnitPrice": null,
+          "receiptQuantity": null,
+          "receiptLineTotal": null,
+          "reason": "matched_runtime_candidate_not_cheaper"
+        },
+        {
+          "id": "ocr_line_12",
+          "name": "שמן קנולה מןש",
+          "nameSource": "columnar",
+          "barcode": "2692393",
+          "pricePaid": 9,
+          "receiptUnitPrice": null,
+          "receiptQuantity": null,
+          "receiptLineTotal": null,
+          "reason": "matched_runtime_candidate_not_cheaper"
+        },
+        {
+          "id": "ocr_line_13",
+          "name": "וופל שוקולד.",
+          "nameSource": "columnar",
+          "barcode": "174044",
+          "pricePaid": 15,
+          "receiptUnitPrice": null,
+          "receiptQuantity": null,
+          "receiptLineTotal": null,
+          "reason": "no_seed_source_match"
+        },
+        {
+          "id": "ocr_line_14",
+          "name": "חלב 3% בנר",
+          "nameSource": "columnar",
+          "barcode": "42244",
+          "pricePaid": 9.9,
+          "receiptUnitPrice": null,
+          "receiptQuantity": null,
+          "receiptLineTotal": null,
+          "reason": "no_seed_source_match"
+        },
+        {
+          "id": "ocr_line_15",
+          "name": "סנליות פיניש ?",
+          "nameSource": "inline",
+          "barcode": "501141753976",
+          "pricePaid": 39.9,
+          "receiptUnitPrice": null,
+          "receiptQuantity": null,
+          "receiptLineTotal": null,
+          "reason": "no_seed_source_match"
+        },
+        {
+          "id": "ocr_line_16",
+          "name": "קטשופ היינץ רפ ?",
+          "nameSource": "inline",
+          "barcode": "290011199395",
+          "pricePaid": 11.99,
+          "receiptUnitPrice": null,
+          "receiptQuantity": null,
+          "receiptLineTotal": null,
+          "reason": "no_seed_source_match"
+        },
+        {
+          "id": "ocr_line_17",
+          "name": "גילוח גיל",
+          "nameSource": "inline",
+          "barcode": "7702018981564",
+          "pricePaid": 14.9,
+          "receiptUnitPrice": null,
+          "receiptQuantity": null,
+          "receiptLineTotal": null,
+          "reason": "no_seed_source_match"
+        }
+      ]
+    },
+    "chatStep": {
+      "status": 200,
+      "products": 0,
+      "totalPages": 1
+    },
+    "share": {
+      "status": 200,
+      "contentType": "image/png",
+      "bytes": 23339
+    },
+    "browser": {
+      "mode": "receipt_upload_filtered_only_zero_cheaper",
+      "homeStatus": 200,
+      "uploadEntryVisible": true,
+      "scanStatus": 200,
+      "products": 0,
+      "unmatched": 17,
+      "locatedRows": 2,
+      "locatedButNotCheaper": 2,
+      "trueUnmatched": 15,
+      "finalPath": "/chat"
+    }
+  }
+}

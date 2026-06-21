@@ -533,6 +533,36 @@ describe("scoreOfflineProductCandidatePair", () => {
     expect(result.mayMatchRuntime).toBe(false);
   });
 
+  it("normalizes OCR suffix noise and premium abbreviations before token-overlap gating", () => {
+    const result = score({
+      left: source({
+        displayName: "שניצל דק טרי פרימיום קג ימ",
+        sourceItemCode: null,
+        chainKey: "shufersal",
+        storeRef: null,
+        brand: null,
+        manufacturerName: null,
+        category: null,
+        quantityValue: null,
+        quantityUnit: null,
+      }),
+      right: canonical({
+        displayName: "שניצל פרימ טרי אר עטרה",
+        sourceItemCode: "7290002285816",
+        chainKey: "shufersal",
+        storeRef: "shufersal-a",
+        brand: null,
+        manufacturerName: null,
+        category: "meat",
+        quantityValue: 1,
+        quantityUnit: "קילוגרם",
+      }),
+    });
+
+    expect(gateKeys(result)).not.toContain("token_overlap_too_low");
+    expect(result.mayMatchRuntime).toBe(false);
+  });
+
   it("blocks plain flour candidates when the receipt names a fiber variant", () => {
     const result = score({
       left: source({
