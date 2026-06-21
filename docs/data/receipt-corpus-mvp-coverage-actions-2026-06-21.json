@@ -31,7 +31,7 @@
     "majority_target_rows": 26,
     "rows_needed_for_majority": 17
   },
-  "generated_at": "2026-06-20T23:31:10.821Z",
+  "generated_at": "2026-06-21T01:00:52.741Z",
   "input_consistency": {
     "offline_fuzzy_count_delta_vs_match_rate": 0,
     "offline_fuzzy_parsed_rows": 42,
@@ -64,7 +64,7 @@
     }
   ],
   "potential_unlocks": {
-    "blocked_name_candidate_pairs": 10090,
+    "blocked_name_candidate_pairs": 10014,
     "exact_code_import_candidates": 0,
     "source_backed_not_cheaper_rows": 5,
     "strong_name_candidate_rows": 0,

@@ -28,12 +28,15 @@ evidence packet.
 
 The offline fuzzy/name candidate report is now aligned with the latest
 match-rate corpus: both use `42` parsed rows. The scorer considered `259,725`
-candidate pairs, prefiltered `249,630` pairs before expensive scoring, and
-scored `10,095` pairs after requiring same-chain catalog context for both
+candidate pairs, prefiltered `249,706` pairs before expensive scoring, and
+scored `10,019` pairs after requiring same-chain catalog context for both
 private-code and missing-code rows with OCR/header chain context.
 It now normalizes package quantities to base units before comparing candidates,
 so `1 קג` and `1000 גרם` no longer create a false quantity-unit blocker. This
 improves diagnostic quality but did not change the current candidate counts.
+It also strips known leading promotion/personal-coupon fragments for scoring;
+that reduces noisy blocked pairs to `10,014` but still creates no new
+review/strong-review rows.
 
 The single unsupported/private name-package candidate now has a read-only
 guardrail evaluator artifact with `6` cases, `0` false positives, and `0`
