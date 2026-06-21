@@ -21,7 +21,7 @@ Create a consensus-style plan that makes the next implementation path explicit:
 - `docs/data/selected-store-catalog-search-import-local-2026-06-19.md` records a disposable local import with `11,304` source rows, `11,304` store-price rows, `10,303` inactive aliases, and zero active aliases.
 - Current live Railway health/version evidence is newer than the old proof-only path, but the runtime DB still behaves as a controlled subset for user-facing claims.
 - User direction: do not make manual product-by-product review the operational loop; use automated/evaluator guardrails and prefer missing matches over false cheaper claims.
-- 2026-06-22 Rami Levy coverage uplift audit over `receipts/רמי-לוי-2.jpg`
+- 2026-06-22 Rami Levy coverage uplift audit over the ignored local Rami Levy-2 fixture
   shows OCR/intake is producing rows, but runtime coverage is blocked by exact
   source rows with missing price evidence (`10`), exact code source misses
   (`9`), missing-code rows (`5`), and promo/summary cleanup (`1`). The next
@@ -56,7 +56,22 @@ Create a consensus-style plan that makes the next implementation path explicit:
 
 ## Next Concrete Slice
 
-Rami Levy coverage uplift:
+Rami Levy coverage uplift checkpoint:
+
+- implemented report/parser hardening for repeated exact-code refresh
+  candidates, exact source lookup diagnostics, and Rami Levy promo/customer
+  summary noise filtering;
+- regenerated evidence in
+  `docs/data/rami-levy-2-source-price-gap-row-bearing-2026-06-22.json` and
+  `docs/data/rami-levy-2-store-price-refresh-decisions-row-bearing-2026-06-22.json`;
+- result remains blocked for actual refresh/import because the committed
+  row-bearing staging artifact only includes `100` rows and produced `0`
+  selected staging rows for the receipt codes;
+- next unblocker is either a regenerated full row-bearing selected-store
+  official staging artifact or authenticated DB/Railway access to materialized
+  official staging rows.
+
+Remaining Rami Levy coverage work:
 
 1. Refresh or prove selected-store comparison-price evidence for exact-code rows
    currently blocked as `matched_source_price_missing`.

@@ -7,13 +7,37 @@
 - **Live URL:** https://web-production-f564a.up.railway.app
 - **Branch model:** feature/infra branches -> PR -> merge to `main`; client-owned Railway target source is `main`, set by dashboard action, with public smoke verified through `/api/version` and live browser/OCR checks
 - **Deploy mechanism:** client-owned Railway GitHub source deploy is verified publicly with the web app live; authenticated Railway CLI/OAuth readback is current again as of 2026-06-20 in [`data/railway-auth-deploy-readback-current-2026-06-20.md`](./data/railway-auth-deploy-readback-current-2026-06-20.md). The latest guarded unknown-market OCR/API smoke is verified on `main` commit `6bf1525ab89d5d9252541dbbdf424106c8b09d8e` in [`data/live-guarded-unknown-market-main-merge-smoke-2026-06-21.md`](./data/live-guarded-unknown-market-main-merge-smoke-2026-06-21.md): `17` OCR rows, `0` customer-facing cheaper cards, `2` located-but-not-cheaper rows, and `15` true unmatched rows. Production Railway Postgres has been materialized with the expanded selected-store catalog-search runtime rows in [`data/selected-store-catalog-search-production-materialization-2026-06-21.md`](./data/selected-store-catalog-search-production-materialization-2026-06-21.md).
-- **Last updated:** 2026-06-21
+- **Last updated:** 2026-06-22
 
 ---
 
 ## Where We Are
 
 The frontend prototype is shipped and live on Railway. The client-owned Railway web service is now deployed with MSW disabled against the DB-backed manual seed-demo API path and has live health/API/browser smoke evidence.
+
+2026-06-22 Rami Levy coverage uplift checkpoint: the latest Rami Levy-2 receipt
+audit/implementation is documented in
+[`data/rami-levy-coverage-uplift-audit-2026-06-22.md`](./data/rami-levy-coverage-uplift-audit-2026-06-22.md),
+with machine-readable source/price evidence in
+[`data/rami-levy-2-source-price-gap-row-bearing-2026-06-22.json`](./data/rami-levy-2-source-price-gap-row-bearing-2026-06-22.json),
+store-price refresh decisions in
+[`data/rami-levy-2-store-price-refresh-decisions-row-bearing-2026-06-22.json`](./data/rami-levy-2-store-price-refresh-decisions-row-bearing-2026-06-22.json),
+and guarded name/package candidate evidence in
+[`data/unsupported-code-name-candidates-rami-levy-coverage-uplift-2026-06-22.json`](./data/unsupported-code-name-candidates-rami-levy-coverage-uplift-2026-06-22.json).
+The code now groups repeated exact-code refresh candidates, exposes exact
+source-lookup status/lookup codes in the gap report, and filters common Rami
+Levy savings/rounding/unit-fragment receipt noise before product matching. The
+fresh diagnostic remains fail-closed: `30` scan rows, `12` matched-source
+price-missing rows, `6` no-selected-staging-source rows, `9` private/header
+context rows, `3` located-but-not-cheaper rows, and `0` accepted store-price
+refresh rows because the available committed row-bearing staging artifact only
+contains `100` rows. Real Rami Levy price refresh/import now requires either a
+regenerated full row-bearing selected-store official staging artifact or
+authenticated DB/Railway access to the materialized official staging rows.
+Guarded name/package matching remains evaluator-only with
+`evaluator_ready_rows=0`; no DB truth write, alias activation, runtime fuzzy
+enablement, arbitrary receipt support claim, customer-facing promotion, or
+live-proof gate moved.
 
 2026-06-21 MVP pivot: the approved stores are now explicitly treated as comparison/source-price stores, not as the only receipt-source stores. The next backend/OCR lane is receipt intake normalization before matching: OCR must first produce normalized row candidates for arbitrary supermarket layouts, then the existing fail-closed matcher can decide exact-code, context-safe private-code, guarded-name, located-not-cheaper, and cheaper-evidence outcomes. Planning artifacts are captured in [`../.omx/plans/prd-receipt-intake-normalization-pivot-20260621T135357Z.md`](../.omx/plans/prd-receipt-intake-normalization-pivot-20260621T135357Z.md), [`../.omx/plans/adr-receipt-intake-normalization-pivot-20260621T135357Z.md`](../.omx/plans/adr-receipt-intake-normalization-pivot-20260621T135357Z.md), and [`../.omx/plans/test-spec-receipt-intake-normalization-pivot-20260621T135357Z.md`](../.omx/plans/test-spec-receipt-intake-normalization-pivot-20260621T135357Z.md). The first local intake-only smoke in [`data/receipt-intake-normalization-pivot-smoke-2026-06-21.json`](./data/receipt-intake-normalization-pivot-smoke-2026-06-21.json) improves the Shufersal Online canary from the previous live `1` accepted row to `27` normalized product candidates, all marked with blocked columnar price evidence. This is intake progress only: no DB truth, alias activation, broad/default fuzzy matching, customer-facing cheaper evidence, arbitrary Hebrew receipt support, live proof, or Railway deploy gate moved.
 
@@ -321,7 +345,7 @@ The aggregate-only live OCR corpus smoke harness is documented in [`data/live-oc
 
 2026-06-21 local unknown-market guarded browser smoke is documented in [`data/local-family-context-unknown-market-browser-smoke-2026-06-21.md`](./data/local-family-context-unknown-market-browser-smoke-2026-06-21.md), with machine-readable evidence in [`data/local-family-context-unknown-market-browser-smoke-2026-06-21.json`](./data/local-family-context-unknown-market-browser-smoke-2026-06-21.json): the local DB-backed OCR/API/browser flow with mocks off and explicit guarded runtime-candidate flags parses 17 rows, finds 0 customer-facing cheaper cards, safely locates 2 rows as located-but-not-cheaper, leaves 15 true unmatched rows, and generates a share PNG. This confirms the unknown-market receipt behavior is not an OCR or browser failure: Meital withholds the two located rows because they are not cheaper, and the remaining 13 source misses plus 2 parser/invalid/composite rows remain coverage gaps. No DB write/import, alias activation, broad fuzzy/default runtime matching, arbitrary Hebrew receipt claim, Railway/live promotion, or majority-MVP gate moved.
 
-2026-06-22 Rami Levy coverage uplift audit is documented in [`data/rami-levy-coverage-uplift-audit-2026-06-22.md`](./data/rami-levy-coverage-uplift-audit-2026-06-22.md): live Railway OCR/API smoke over ignored local fixture `receipts/רמי-לוי-2.jpg` parses 28 rows, finds 0 customer-facing cheaper rows, safely locates 3 rows as located-but-not-cheaper, and leaves 25 true unmatched rows. The blocker split is `matched_source_price_missing=10`, `no_seed_source_match=9`, `missing_code=5`, `composite_or_option_receipt_line=1`, and `matched_source_not_cheaper=3`. The next strict lane is now a Rami Levy coverage uplift slice: refresh or prove selected-store comparison-price evidence for exact-code missing-price rows, classify source misses against official Shufersal/Rami Levy rows without manual receipt-code truth writes, normalize duplicate/promotion/discount/customer-summary receipt rows before matching, and evaluate guarded name/package candidates only for missing-code rows after exact-code lookup is exhausted. No DB write/import, alias activation, broad fuzzy/default runtime matching, arbitrary Hebrew receipt claim, or live-proof gate moved from this audit.
+2026-06-22 Rami Levy coverage uplift audit is documented in [`data/rami-levy-coverage-uplift-audit-2026-06-22.md`](./data/rami-levy-coverage-uplift-audit-2026-06-22.md): live Railway OCR/API smoke over the ignored local Rami Levy-2 fixture parses 28 rows, finds 0 customer-facing cheaper rows, safely locates 3 rows as located-but-not-cheaper, and leaves 25 true unmatched rows. The blocker split is `matched_source_price_missing=10`, `no_seed_source_match=9`, `missing_code=5`, `composite_or_option_receipt_line=1`, and `matched_source_not_cheaper=3`. The next strict lane is now a Rami Levy coverage uplift slice: refresh or prove selected-store comparison-price evidence for exact-code missing-price rows, classify source misses against official Shufersal/Rami Levy rows without manual receipt-code truth writes, normalize duplicate/promotion/discount/customer-summary receipt rows before matching, and evaluate guarded name/package candidates only for missing-code rows after exact-code lookup is exhausted. No DB write/import, alias activation, broad fuzzy/default runtime matching, arbitrary Hebrew receipt claim, or live-proof gate moved from this audit.
 
 ## Done
 

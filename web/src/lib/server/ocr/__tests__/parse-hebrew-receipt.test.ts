@@ -118,6 +118,9 @@ describe("parseHebrewReceiptTextToLines", () => {
         מע"מ 3.25
         מועדון לקוחות 12.00
         דמי משלוח - אחר א 29.90
+        לקוח/ה יקר/ה, בקניה זו חסכת שח 117.46
+        עיגול חשבון -0.04
+        מועדון -2.40
         ימ 2.00
         0.410 ק"ג × לק"ג 11.90
         P 588.04
@@ -127,6 +130,26 @@ describe("parseHebrewReceiptTextToLines", () => {
     );
 
     expect(lines).toEqual([]);
+  });
+
+  it("does not use standalone quantity/unit fragments as adjacent product names", () => {
+    const lines = parseHebrewReceiptTextToLines(`
+      שקיות ידני
+      29.90 7290000072753
+      5998
+      0.50
+      5 X יחידה
+    `);
+
+    expect(lines).toEqual([
+      expect.objectContaining({
+        itemCode: "7290000072753",
+        lineTotal: 29.9,
+        rawName: "שקיות ידני",
+        rawNameSource: "adjacent",
+      }),
+    ]);
+    expect(lines.map((line) => line.rawName)).not.toContain("5 X יחידה");
   });
 
   it("keeps deposit rows out of the product matching feed", () => {

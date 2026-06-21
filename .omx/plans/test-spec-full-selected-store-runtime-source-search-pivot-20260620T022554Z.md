@@ -67,8 +67,13 @@ Add tests if absent for:
   only when explicit runtime flags and evaluator acceptance are present;
 - broader proof-store findings expose `approved_evidence_store_set` scope and
   do not claim strict selected-store-only proof.
-- Rami Levy coverage uplift regression keeps `receipts/רמי-לוי-2.jpg`
+- Rami Levy coverage uplift regression keeps the ignored local Rami Levy-2
   fixture-driven but not manual-product-truth-driven:
+  - exact-code refresh decision rows are grouped by official source refresh
+    keys, with repeated receipt rows recorded as `receipt_line_refs` instead
+    of duplicate import/write candidates;
+  - source/price gap rows expose the lookup codes and selected-staging lookup
+    status used for `no_seed_source_match` diagnosis;
   - `matched_source_price_missing` exact-code rows are either resolved with
     official comparison-store price evidence or remain explicitly blocked;
   - `no_seed_source_match` exact codes are classified against official

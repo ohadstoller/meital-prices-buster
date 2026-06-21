@@ -1,5 +1,7 @@
 import { execFile } from "node:child_process";
+import { mkdtemp, rm, writeFile } from "node:fs/promises";
 import { createServer, type IncomingMessage, type ServerResponse } from "node:http";
+import os from "node:os";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
 import { promisify } from "node:util";
@@ -137,6 +139,7 @@ describe("live Railway smoke harness", () => {
         },
       },
     });
+    const receiptPath = await createSmokeReceiptFixture();
 
     const { stdout } = await execFileAsync(
       "node",
@@ -145,7 +148,7 @@ describe("live Railway smoke harness", () => {
         "--base-url",
         api.baseUrl,
         "--receipt",
-        path.join(repoRoot, "receipts/receipt-online-grocery-20260614-03-shufersal-85900812314-page1-redacted.jpg"),
+        receiptPath,
         "--expect-ocr",
         "--expect-filtered-only",
         "--expect-products",
@@ -240,6 +243,7 @@ describe("live Railway smoke harness", () => {
         },
       },
     });
+    const receiptPath = await createSmokeReceiptFixture();
 
     const { stdout } = await execFileAsync(
       "node",
@@ -248,7 +252,7 @@ describe("live Railway smoke harness", () => {
         "--base-url",
         api.baseUrl,
         "--receipt",
-        path.join(repoRoot, "receipts/receipt-online-grocery-20260614-03-shufersal-85900812314-page1-redacted.jpg"),
+        receiptPath,
         "--expect-ocr",
         "--expect-live-price-comparison",
         "--expect-products",
@@ -374,6 +378,16 @@ interface LiveSmokeModule {
 
 async function importLiveSmokeModule(): Promise<LiveSmokeModule> {
   return import(pathToFileURL(scriptPath).href) as Promise<LiveSmokeModule>;
+}
+
+async function createSmokeReceiptFixture() {
+  const dir = await mkdtemp(path.join(os.tmpdir(), "meital-smoke-receipt-"));
+  const receiptPath = path.join(dir, "receipt.png");
+  await writeFile(receiptPath, Buffer.from([...PNG_SIGNATURE, 0, 0, 0, 0]));
+  closeFns.push(async () => {
+    await rm(dir, { force: true, recursive: true });
+  });
+  return receiptPath;
 }
 
 interface FakeApiOptions {

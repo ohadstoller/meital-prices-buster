@@ -1,0 +1,233 @@
+{
+  "accepted_refresh_candidates": [],
+  "artifact": "scan_store_price_refresh_decision_report",
+  "artifact_version": "1.0",
+  "blocked_rows": [
+    {
+      "blocker": "official_source_row_missing_from_available_staging",
+      "line_id": "ocr_line_4",
+      "next_action": "refresh_store_prices_for_matched_source",
+      "parsed_name": "שעועית עדינה ש",
+      "receipt_code": "7290000104836"
+    },
+    {
+      "blocker": "official_source_row_missing_from_available_staging",
+      "line_id": "ocr_line_5",
+      "next_action": "refresh_store_prices_for_matched_source",
+      "parsed_name": "שעועית עדינה ש",
+      "receipt_code": "7290000104836"
+    },
+    {
+      "blocker": "official_source_row_missing_from_available_staging",
+      "line_id": "ocr_line_6",
+      "next_action": "refresh_store_prices_for_matched_source",
+      "parsed_name": "שעועית עדינה ש",
+      "receipt_code": "7290000104836"
+    },
+    {
+      "blocker": "official_source_row_missing_from_available_staging",
+      "line_id": "ocr_line_16",
+      "next_action": "refresh_store_prices_for_matched_source",
+      "parsed_name": "דבש טהור 350 ג",
+      "receipt_code": "7290002130567"
+    },
+    {
+      "blocker": "official_source_row_missing_from_available_staging",
+      "line_id": "ocr_line_20",
+      "next_action": "refresh_store_prices_for_matched_source",
+      "parsed_name": "מיונז הלמנס לי",
+      "receipt_code": "7290000120874"
+    },
+    {
+      "blocker": "official_source_row_missing_from_available_staging",
+      "line_id": "ocr_line_21",
+      "next_action": "refresh_store_prices_for_matched_source",
+      "parsed_name": "דבש טהור 350 ג",
+      "receipt_code": "7290002130567"
+    },
+    {
+      "blocker": "official_source_row_missing_from_available_staging",
+      "line_id": "ocr_line_22",
+      "next_action": "refresh_store_prices_for_matched_source",
+      "parsed_name": "מיונז הלמנס לי",
+      "receipt_code": "7290000120874"
+    },
+    {
+      "blocker": "official_source_row_missing_from_available_staging",
+      "line_id": "ocr_line_23",
+      "next_action": "refresh_store_prices_for_matched_source",
+      "parsed_name": "דבש טהור 350 ג",
+      "receipt_code": "7290002130567"
+    },
+    {
+      "blocker": "official_source_row_missing_from_available_staging",
+      "line_id": "ocr_line_25",
+      "next_action": "refresh_store_prices_for_matched_source",
+      "parsed_name": "שקיות ידני",
+      "receipt_code": "7290000072753"
+    },
+    {
+      "blocker": "official_source_row_missing_from_available_staging",
+      "line_id": "ocr_line_26",
+      "next_action": "refresh_store_prices_for_matched_source",
+      "parsed_name": "OCR line 26",
+      "receipt_code": "7290000120874"
+    },
+    {
+      "blocker": "official_source_row_missing_from_available_staging",
+      "line_id": "ocr_line_27",
+      "next_action": "refresh_store_prices_for_matched_source",
+      "parsed_name": "OCR line 27",
+      "receipt_code": "7290000072753"
+    },
+    {
+      "blocker": "official_source_row_missing_from_available_staging",
+      "line_id": "ocr_line_28",
+      "next_action": "refresh_store_prices_for_matched_source",
+      "parsed_name": "× 5 יחידה",
+      "receipt_code": "7290000072753"
+    }
+  ],
+  "blockers": [
+    "decision_report_is_read_only",
+    "store_price_writes_require_controlled_db_refresh_and_evaluator",
+    "aliases_and_broad_fuzzy_matching_remain_disabled",
+    "arbitrary_hebrew_receipt_support_not_claimed",
+    "receipt_price_evidence_repair_required_before_some_refreshes"
+  ],
+  "capability_flags": {
+    "mayActivateAliases": false,
+    "mayEnableBroadFuzzyMatching": false,
+    "mayPromoteArbitraryReceiptSupport": false,
+    "mayPromoteLiveProof": false,
+    "mayWriteCanonicalProducts": false,
+    "mayWriteProductAliases": false,
+    "mayWriteSourceProducts": false,
+    "mayWriteStorePrices": false
+  },
+  "counts": {
+    "accepted_refresh_candidate_rows": 0,
+    "blocked_refresh_candidate_rows": 12,
+    "blocked_until_price_evidence_rows": 12,
+    "ignored_rows": 18,
+    "total_rows": 30,
+    "unique_blocked_item_codes": 4,
+    "unique_item_codes": 0
+  },
+  "generated_at": "2026-06-21T21:47:58.765Z",
+  "ignored_rows": [
+    {
+      "line_id": "ocr_line_1",
+      "next_action": "review_private_code_or_header_context",
+      "parsed_name": "מנהל 11920 הסניף 03- אלירן ששון",
+      "receipt_code": "7574177"
+    },
+    {
+      "line_id": "ocr_line_2",
+      "next_action": "review_private_code_or_header_context",
+      "parsed_name": "מילקי לנדוך מעדן וני כדוריות",
+      "receipt_code": "72940754"
+    },
+    {
+      "line_id": "ocr_line_3",
+      "next_action": "review_private_code_or_header_context",
+      "parsed_name": "מילקי מילקי מעדן וני",
+      "receipt_code": "72940754"
+    },
+    {
+      "line_id": "ocr_line_7",
+      "next_action": "keep_located_not_cheaper",
+      "parsed_name": "פיראוס גבינה ב",
+      "receipt_code": "7290004120634"
+    },
+    {
+      "line_id": "ocr_line_8",
+      "next_action": "keep_located_not_cheaper",
+      "parsed_name": "פיראוס גבינה ב",
+      "receipt_code": "7290004120634"
+    },
+    {
+      "line_id": "ocr_line_9",
+      "next_action": "keep_located_not_cheaper",
+      "parsed_name": "פיראוס גבינה ב",
+      "receipt_code": "7290004120634"
+    },
+    {
+      "line_id": "ocr_line_10",
+      "next_action": "inspect_broader_official_catalog_or_name_candidate",
+      "parsed_name": "לנור כדוריות ה",
+      "receipt_code": "8001090026934"
+    },
+    {
+      "line_id": "ocr_line_11",
+      "next_action": "inspect_broader_official_catalog_or_name_candidate",
+      "parsed_name": "לנור כדוריות ה",
+      "receipt_code": "8001090026934"
+    },
+    {
+      "line_id": "ocr_line_12",
+      "next_action": "inspect_broader_official_catalog_or_name_candidate",
+      "parsed_name": "מיץ ענבים תירן",
+      "receipt_code": "7290004658625"
+    },
+    {
+      "line_id": "ocr_line_13",
+      "next_action": "inspect_broader_official_catalog_or_name_candidate",
+      "parsed_name": "מיץ ענבים תירו",
+      "receipt_code": "7290004658625"
+    },
+    {
+      "line_id": "ocr_line_14",
+      "next_action": "inspect_broader_official_catalog_or_name_candidate",
+      "parsed_name": "מיץ ענבים תירו",
+      "receipt_code": "7290004658625"
+    },
+    {
+      "line_id": "ocr_line_15",
+      "next_action": "inspect_broader_official_catalog_or_name_candidate",
+      "parsed_name": "לנור כדוריות ה",
+      "receipt_code": "8001090026934"
+    },
+    {
+      "line_id": "ocr_line_17",
+      "next_action": "review_private_code_or_header_context",
+      "parsed_name": "דבש יד מרדכי מו2",
+      "receipt_code": null
+    },
+    {
+      "line_id": "ocr_line_18",
+      "next_action": "review_private_code_or_header_context",
+      "parsed_name": "דבש יד מרדכי מון",
+      "receipt_code": null
+    },
+    {
+      "line_id": "ocr_line_19",
+      "next_action": "review_private_code_or_header_context",
+      "parsed_name": "דנש יד מרדכי 350 1 -",
+      "receipt_code": null
+    },
+    {
+      "line_id": "ocr_line_24",
+      "next_action": "review_private_code_or_header_context",
+      "parsed_name": "דבש יד מרדכי 350 ג -",
+      "receipt_code": null
+    },
+    {
+      "line_id": "ocr_line_29",
+      "next_action": "review_private_code_or_header_context",
+      "parsed_name": "דבש יד מרדכי מון",
+      "receipt_code": null
+    },
+    {
+      "line_id": "ocr_line_30",
+      "next_action": "review_private_code_or_header_context",
+      "parsed_name": "לקוח/ה יקר/ה, בקניה זו סכת שח",
+      "receipt_code": null
+    }
+  ],
+  "input_refs": {
+    "gap_report_ref": "docs/data/rami-levy-2-source-price-gap-row-bearing-2026-06-22.json",
+    "provenance_ref": "docs/data/rami-levy-coverage-uplift-audit-2026-06-22.md"
+  },
+  "status": "all_rows_blocked_or_ignored"
+}

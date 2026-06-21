@@ -259,8 +259,8 @@ Live proof must report:
 
 ### 6. Rami Levy Coverage Uplift Audit
 
-Use `receipts/רמי-לוי-2.jpg` as a regression fixture for broader Rami Levy
-coverage, not as manual product truth.
+Use the ignored local Rami Levy-2 fixture as a regression fixture for broader
+Rami Levy coverage, not as manual product truth.
 
 The 2026-06-22 live audit shows `28` parsed rows, `0` customer-facing cheaper
 rows, `3` located-but-not-cheaper rows, `10` exact/source rows blocked by
@@ -406,9 +406,11 @@ Follow-ups:
 1. Implement promotion contract and runtime/API exact-code state handling.
 2. Rerun local evaluator/API/browser gates.
 3. Run live Railway smoke only after local proof passes.
-4. Run the Rami Levy coverage uplift slice: missing-price exact-code refresh,
-   no-source exact-code classification, promo/duplicate normalization, and
-   guarded missing-code candidate evaluation.
+4. Continue the Rami Levy coverage uplift slice from the 2026-06-22
+   checkpoint: report/parser hardening is implemented, but actual
+   missing-price exact-code refresh/import remains blocked until full
+   row-bearing selected-store staging rows or authenticated DB/Railway staging
+   access are available.
 5. Revisit runtime candidate/fuzzy matching after exact-code source/search
    coverage is stable.
 

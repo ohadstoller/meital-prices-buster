@@ -38,6 +38,7 @@ interface GapRow {
 
 interface AcceptedRefreshCandidate {
   identity_authority: "official_source_row";
+  duplicate_receipt_line_count: number;
   line_id: string;
   parsed_name_role: "diagnostic_only";
   parsed_name: string;
@@ -48,6 +49,7 @@ interface AcceptedRefreshCandidate {
     store_code: string;
   }>;
   receipt_code: string;
+  receipt_line_refs: string[];
   receipt_price_evidence: NonNullable<GapRow["price_evidence"]>;
   source_rows: SourceRow[];
 }
@@ -78,9 +80,11 @@ interface Report {
   };
   counts: {
     accepted_refresh_candidate_rows: number;
+    blocked_refresh_candidate_rows: number;
     blocked_until_price_evidence_rows: number;
     ignored_rows: number;
     total_rows: number;
+    unique_blocked_item_codes: number;
     unique_item_codes: number;
   };
   generated_at: string;
@@ -140,21 +144,7 @@ function parseArgs(argv: string[]): CliOptions {
 function buildReport(gapReport: unknown, options: CliOptions): Report {
   validateGapReport(gapReport);
   const rows = collectGapRows(gapReport);
-  const accepted = rows.filter(isAcceptedRefreshCandidate).map((row) => ({
-    identity_authority: "official_source_row" as const,
-    line_id: row.line_id,
-    parsed_name_role: "diagnostic_only" as const,
-    parsed_name: row.parsed_name,
-    refresh_keys: (row.staging_evidence?.source_rows ?? []).map((sourceRow) => ({
-      chain_key: sourceRow.chain_key,
-      item_code: sourceRow.item_code,
-      source_row_ref: sourceRow.source_row_ref,
-      store_code: sourceRow.store_code as string,
-    })),
-    receipt_code: row.receipt_code as string,
-    receipt_price_evidence: row.price_evidence ?? {},
-    source_rows: row.staging_evidence?.source_rows ?? [],
-  }));
+  const accepted = groupAcceptedRefreshCandidates(rows.filter(isAcceptedRefreshCandidate));
   const blockedRows = rows
     .map((row) => buildBlockedRow(row))
     .filter((row): row is BlockedRow => Boolean(row));
@@ -171,6 +161,11 @@ function buildReport(gapReport: unknown, options: CliOptions): Report {
       receipt_code: row.receipt_code,
     }));
   const uniqueItemCodes = new Set(accepted.map((row) => row.receipt_code)).size;
+  const uniqueBlockedItemCodes = new Set(
+    blockedRows
+      .map((row) => row.receipt_code)
+      .filter((code): code is string => typeof code === "string" && code.length > 0),
+  ).size;
 
   return {
     accepted_refresh_candidates: accepted,
@@ -198,9 +193,13 @@ function buildReport(gapReport: unknown, options: CliOptions): Report {
     },
     counts: {
       accepted_refresh_candidate_rows: accepted.length,
+      blocked_refresh_candidate_rows: blockedRows.filter(
+        (row) => row.next_action === "refresh_store_prices_for_matched_source",
+      ).length,
       blocked_until_price_evidence_rows: blockedRows.length,
       ignored_rows: ignoredRows.length,
       total_rows: rows.length,
+      unique_blocked_item_codes: uniqueBlockedItemCodes,
       unique_item_codes: uniqueItemCodes,
     },
     generated_at: new Date().toISOString(),
@@ -211,6 +210,56 @@ function buildReport(gapReport: unknown, options: CliOptions): Report {
     },
     status: accepted.length > 0 ? "refresh_candidates_present" : "all_rows_blocked_or_ignored",
   };
+}
+
+function groupAcceptedRefreshCandidates(rows: GapRow[]): AcceptedRefreshCandidate[] {
+  const candidatesByKey = new Map<string, AcceptedRefreshCandidate>();
+
+  for (const row of rows) {
+    const sourceRows = row.staging_evidence?.source_rows ?? [];
+    const refreshKeys = sourceRows.map((sourceRow) => ({
+      chain_key: sourceRow.chain_key,
+      item_code: sourceRow.item_code,
+      source_row_ref: sourceRow.source_row_ref,
+      store_code: sourceRow.store_code as string,
+    }));
+    const groupKey = acceptedRefreshGroupKey(row.receipt_code as string, refreshKeys);
+    const existing = candidatesByKey.get(groupKey);
+    if (existing) {
+      existing.receipt_line_refs.push(row.line_id);
+      existing.duplicate_receipt_line_count = existing.receipt_line_refs.length;
+      continue;
+    }
+
+    candidatesByKey.set(groupKey, {
+      identity_authority: "official_source_row",
+      duplicate_receipt_line_count: 1,
+      line_id: row.line_id,
+      parsed_name_role: "diagnostic_only",
+      parsed_name: row.parsed_name,
+      refresh_keys: refreshKeys,
+      receipt_code: row.receipt_code as string,
+      receipt_line_refs: [row.line_id],
+      receipt_price_evidence: row.price_evidence ?? {},
+      source_rows: sourceRows,
+    });
+  }
+
+  return [...candidatesByKey.values()];
+}
+
+function acceptedRefreshGroupKey(
+  receiptCode: string,
+  refreshKeys: AcceptedRefreshCandidate["refresh_keys"],
+) {
+  return JSON.stringify({
+    receipt_code: receiptCode,
+    refresh_keys: [...refreshKeys].sort((left, right) =>
+      `${left.chain_key}:${left.store_code}:${left.source_row_ref}`.localeCompare(
+        `${right.chain_key}:${right.store_code}:${right.source_row_ref}`,
+      ),
+    ),
+  });
 }
 
 function isAcceptedRefreshCandidate(row: GapRow): boolean {
@@ -243,10 +292,13 @@ function buildBlockedRow(row: GapRow): BlockedRow | null {
     row.next_action === "refresh_store_prices_for_matched_source" &&
     !isAcceptedRefreshCandidate(row)
   ) {
+    const sourceRows = row.staging_evidence?.source_rows ?? [];
     return {
       blocker:
         row.unmatched_reason !== "matched_source_price_missing"
           ? "source_price_missing_reason_required"
+          : sourceRows.length === 0
+            ? "official_source_row_missing_from_available_staging"
           : "official_source_row_identity_invariant_failed",
       line_id: row.line_id,
       next_action: row.next_action,

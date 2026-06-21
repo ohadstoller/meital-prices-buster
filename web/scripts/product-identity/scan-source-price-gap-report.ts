@@ -93,6 +93,14 @@ interface ReportRow {
   };
   receipt_code: string | null;
   row_status: string;
+  source_lookup: {
+    lookup_codes: string[];
+    selected_staging_row_count: number;
+    status:
+      | "matched_selected_staging"
+      | "no_selected_staging_rows"
+      | "not_lookup_eligible_private_or_missing";
+  };
   staging_evidence: {
     chain_count: number;
     cheapest_unit_price: number | null;
@@ -290,7 +298,8 @@ function buildReportRow(
   stagingIndex: Map<string, StagingRow[]>,
 ): ReportRow {
   const classified = classifySourceCode(row.barcode);
-  const stagingRows = lookupStagingRows(row.barcode, stagingIndex);
+  const lookupCodes = sourceLookupCodes(row.barcode);
+  const stagingRows = lookupStagingRows(lookupCodes, stagingIndex);
   const sourceRows = stagingRows.map((sourceRow) => ({
     chain_key: sourceRow.chain_key,
     item_code: sourceRow.item_code,
@@ -341,6 +350,11 @@ function buildReportRow(
     price_evidence: priceEvidence,
     receipt_code: row.barcode,
     row_status: row.status,
+    source_lookup: {
+      lookup_codes: lookupCodes,
+      selected_staging_row_count: sourceRows.length,
+      status: sourceLookupStatus(classified, lookupCodes, sourceRows.length),
+    },
     staging_evidence: {
       chain_count: chainCount,
       cheapest_unit_price: cheapestUnitPrice,
@@ -400,10 +414,27 @@ function hasComparableReceiptPrice(row: ApiRow): boolean {
   return row.receiptUnitPrice !== null || row.receiptLineTotal !== null || (row.pricePaid ?? 0) > 0;
 }
 
-function lookupStagingRows(code: string | null, stagingIndex: Map<string, StagingRow[]>): StagingRow[] {
+function sourceLookupCodes(code: string | null): string[] {
   if (!code) return [];
   const lookupCodes = equivalentGlobalSourceCodeVariants(code);
   if (lookupCodes.length === 0) lookupCodes.push(code);
+  return [...new Set(lookupCodes)];
+}
+
+function sourceLookupStatus(
+  classified: ReturnType<typeof classifySourceCode>,
+  lookupCodes: string[],
+  selectedStagingRowCount: number,
+): ReportRow["source_lookup"]["status"] {
+  if (!classified.isGlobalBarcode || lookupCodes.length === 0) {
+    return "not_lookup_eligible_private_or_missing";
+  }
+  return selectedStagingRowCount > 0
+    ? "matched_selected_staging"
+    : "no_selected_staging_rows";
+}
+
+function lookupStagingRows(lookupCodes: string[], stagingIndex: Map<string, StagingRow[]>): StagingRow[] {
   const rows = lookupCodes.flatMap((lookupCode) => stagingIndex.get(lookupCode) ?? []);
   const seen = new Set<string>();
   return rows.filter((row) => {

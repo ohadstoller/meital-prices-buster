@@ -1,0 +1,1245 @@
+{
+  "artifact": "scan_source_price_gap_report",
+  "artifact_version": "1.0",
+  "blockers": [
+    "diagnostic_report_is_read_only",
+    "source_or_store_price_writes_require_separate_controlled_import",
+    "aliases_and_broad_fuzzy_matching_remain_disabled",
+    "arbitrary_hebrew_receipt_support_not_claimed",
+    "store_price_refresh_required_for_existing_source_matches",
+    "broader_official_catalog_or_guarded_name_candidate_work_required"
+  ],
+  "capability_flags": {
+    "mayActivateAliases": false,
+    "mayEnableBroadFuzzyMatching": false,
+    "mayPromoteArbitraryReceiptSupport": false,
+    "mayPromoteLiveProof": false,
+    "mayWriteCanonicalProducts": false,
+    "mayWriteProductAliases": false,
+    "mayWriteSourceProducts": false,
+    "mayWriteStorePrices": false
+  },
+  "counts": {
+    "ambiguous_or_blocked_price_rows": 0,
+    "customer_facing_cheaper_rows": 0,
+    "exact_code_selected_staging_candidates": 0,
+    "global_code_rows": 21,
+    "private_or_header_context_rows": 9,
+    "located_but_not_cheaper_rows": 3,
+    "matched_source_price_missing_rows": 12,
+    "no_selected_staging_source_rows": 6,
+    "runtime_candidate_price_missing_rows": 0,
+    "rows_with_comparable_receipt_price": 29,
+    "rows_with_provided_staging_evidence": 0,
+    "total_scan_rows": 30
+  },
+  "generated_at": "2026-06-21T21:47:58.213Z",
+  "input_refs": {
+    "provenance_ref": "docs/data/rami-levy-coverage-uplift-audit-2026-06-22.md",
+    "scan_response_ref": "local_artifact:rami-levy-2-live-scan-body-2026-06-22.json",
+    "staging_report_ref": "docs/data/official-catalog-staging-row-bearing-2026-06-18.json"
+  },
+  "next_actions": {
+    "keep_customer_facing_cheaper": 0,
+    "keep_located_not_cheaper": 3,
+    "refresh_store_prices_for_matched_source": 12,
+    "refresh_store_prices_after_price_evidence": 0,
+    "review_runtime_candidate_price_coverage": 0,
+    "repair_receipt_price_evidence": 0,
+    "consider_controlled_source_import_from_selected_staging": 0,
+    "inspect_broader_official_catalog_or_name_candidate": 6,
+    "review_private_code_or_header_context": 9,
+    "keep_unmatched": 0
+  },
+  "rows": [
+    {
+      "code_scope": {
+        "barcode_kind": "chain_private",
+        "is_global_barcode": false,
+        "reason": "numeric_private_source_code"
+      },
+      "diagnostics": {
+        "canonical_product_id": null,
+        "match_kind": null,
+        "runtime_status": "no_safe_match",
+        "selected_price": null
+      },
+      "line_id": "ocr_line_1",
+      "next_action": "review_private_code_or_header_context",
+      "parsed_name": "מנהל 11920 הסניף 03- אלירן ששון",
+      "price_evidence": {
+        "basis": "blocked_columnar_price",
+        "has_comparable_receipt_price": false,
+        "line_total": null,
+        "quantity": null,
+        "receipt_unit_price": null
+      },
+      "receipt_code": "7574177",
+      "row_status": "unmatched_or_filtered",
+      "source_lookup": {
+        "lookup_codes": [
+          "7574177"
+        ],
+        "selected_staging_row_count": 0,
+        "status": "not_lookup_eligible_private_or_missing"
+      },
+      "staging_evidence": {
+        "chain_count": 0,
+        "cheapest_unit_price": null,
+        "provided_staging_row_count": 0,
+        "source_rows": [],
+        "store_count": 0
+      },
+      "unmatched_reason": "no_seed_source_match"
+    },
+    {
+      "code_scope": {
+        "barcode_kind": "chain_private",
+        "is_global_barcode": false,
+        "reason": "numeric_private_source_code"
+      },
+      "diagnostics": {
+        "canonical_product_id": null,
+        "match_kind": null,
+        "runtime_status": "no_safe_match",
+        "selected_price": null
+      },
+      "line_id": "ocr_line_2",
+      "next_action": "review_private_code_or_header_context",
+      "parsed_name": "מילקי לנדוך מעדן וני כדוריות",
+      "price_evidence": {
+        "basis": "line_total",
+        "has_comparable_receipt_price": true,
+        "line_total": 2.8,
+        "quantity": null,
+        "receipt_unit_price": null
+      },
+      "receipt_code": "72940754",
+      "row_status": "unmatched_or_filtered",
+      "source_lookup": {
+        "lookup_codes": [
+          "72940754"
+        ],
+        "selected_staging_row_count": 0,
+        "status": "not_lookup_eligible_private_or_missing"
+      },
+      "staging_evidence": {
+        "chain_count": 0,
+        "cheapest_unit_price": null,
+        "provided_staging_row_count": 0,
+        "source_rows": [],
+        "store_count": 0
+      },
+      "unmatched_reason": "no_seed_source_match"
+    },
+    {
+      "code_scope": {
+        "barcode_kind": "chain_private",
+        "is_global_barcode": false,
+        "reason": "numeric_private_source_code"
+      },
+      "diagnostics": {
+        "canonical_product_id": null,
+        "match_kind": null,
+        "runtime_status": "no_safe_match",
+        "selected_price": null
+      },
+      "line_id": "ocr_line_3",
+      "next_action": "review_private_code_or_header_context",
+      "parsed_name": "מילקי מילקי מעדן וני",
+      "price_evidence": {
+        "basis": "line_total",
+        "has_comparable_receipt_price": true,
+        "line_total": 2.8,
+        "quantity": null,
+        "receipt_unit_price": null
+      },
+      "receipt_code": "72940754",
+      "row_status": "unmatched_or_filtered",
+      "source_lookup": {
+        "lookup_codes": [
+          "72940754"
+        ],
+        "selected_staging_row_count": 0,
+        "status": "not_lookup_eligible_private_or_missing"
+      },
+      "staging_evidence": {
+        "chain_count": 0,
+        "cheapest_unit_price": null,
+        "provided_staging_row_count": 0,
+        "source_rows": [],
+        "store_count": 0
+      },
+      "unmatched_reason": "no_seed_source_match"
+    },
+    {
+      "code_scope": {
+        "barcode_kind": "global_ean13",
+        "is_global_barcode": true,
+        "reason": "valid_ean13"
+      },
+      "diagnostics": {
+        "canonical_product_id": "537",
+        "match_kind": "source_code",
+        "runtime_status": "found_stale_or_no_comparable_price",
+        "selected_price": null
+      },
+      "line_id": "ocr_line_4",
+      "next_action": "refresh_store_prices_for_matched_source",
+      "parsed_name": "שעועית עדינה ש",
+      "price_evidence": {
+        "basis": "line_total",
+        "has_comparable_receipt_price": true,
+        "line_total": 21.9,
+        "quantity": null,
+        "receipt_unit_price": null
+      },
+      "receipt_code": "7290000104836",
+      "row_status": "unmatched_or_filtered",
+      "source_lookup": {
+        "lookup_codes": [
+          "7290000104836"
+        ],
+        "selected_staging_row_count": 0,
+        "status": "no_selected_staging_rows"
+      },
+      "staging_evidence": {
+        "chain_count": 0,
+        "cheapest_unit_price": null,
+        "provided_staging_row_count": 0,
+        "source_rows": [],
+        "store_count": 0
+      },
+      "unmatched_reason": "matched_source_price_missing"
+    },
+    {
+      "code_scope": {
+        "barcode_kind": "global_ean13",
+        "is_global_barcode": true,
+        "reason": "valid_ean13"
+      },
+      "diagnostics": {
+        "canonical_product_id": "537",
+        "match_kind": "source_code",
+        "runtime_status": "found_stale_or_no_comparable_price",
+        "selected_price": null
+      },
+      "line_id": "ocr_line_5",
+      "next_action": "refresh_store_prices_for_matched_source",
+      "parsed_name": "שעועית עדינה ש",
+      "price_evidence": {
+        "basis": "line_total",
+        "has_comparable_receipt_price": true,
+        "line_total": 21.9,
+        "quantity": null,
+        "receipt_unit_price": null
+      },
+      "receipt_code": "7290000104836",
+      "row_status": "unmatched_or_filtered",
+      "source_lookup": {
+        "lookup_codes": [
+          "7290000104836"
+        ],
+        "selected_staging_row_count": 0,
+        "status": "no_selected_staging_rows"
+      },
+      "staging_evidence": {
+        "chain_count": 0,
+        "cheapest_unit_price": null,
+        "provided_staging_row_count": 0,
+        "source_rows": [],
+        "store_count": 0
+      },
+      "unmatched_reason": "matched_source_price_missing"
+    },
+    {
+      "code_scope": {
+        "barcode_kind": "global_ean13",
+        "is_global_barcode": true,
+        "reason": "valid_ean13"
+      },
+      "diagnostics": {
+        "canonical_product_id": "537",
+        "match_kind": "source_code",
+        "runtime_status": "found_stale_or_no_comparable_price",
+        "selected_price": null
+      },
+      "line_id": "ocr_line_6",
+      "next_action": "refresh_store_prices_for_matched_source",
+      "parsed_name": "שעועית עדינה ש",
+      "price_evidence": {
+        "basis": "line_total",
+        "has_comparable_receipt_price": true,
+        "line_total": 21.9,
+        "quantity": null,
+        "receipt_unit_price": null
+      },
+      "receipt_code": "7290000104836",
+      "row_status": "unmatched_or_filtered",
+      "source_lookup": {
+        "lookup_codes": [
+          "7290000104836"
+        ],
+        "selected_staging_row_count": 0,
+        "status": "no_selected_staging_rows"
+      },
+      "staging_evidence": {
+        "chain_count": 0,
+        "cheapest_unit_price": null,
+        "provided_staging_row_count": 0,
+        "source_rows": [],
+        "store_count": 0
+      },
+      "unmatched_reason": "matched_source_price_missing"
+    },
+    {
+      "code_scope": {
+        "barcode_kind": "global_ean13",
+        "is_global_barcode": true,
+        "reason": "valid_ean13"
+      },
+      "diagnostics": {
+        "canonical_product_id": "3944",
+        "match_kind": "source_code",
+        "runtime_status": "found_not_cheaper",
+        "selected_price": 24.5
+      },
+      "line_id": "ocr_line_7",
+      "next_action": "keep_located_not_cheaper",
+      "parsed_name": "פיראוס גבינה ב",
+      "price_evidence": {
+        "basis": "line_total",
+        "has_comparable_receipt_price": true,
+        "line_total": 18.9,
+        "quantity": null,
+        "receipt_unit_price": null
+      },
+      "receipt_code": "7290004120634",
+      "row_status": "unmatched_or_filtered",
+      "source_lookup": {
+        "lookup_codes": [
+          "7290004120634"
+        ],
+        "selected_staging_row_count": 0,
+        "status": "no_selected_staging_rows"
+      },
+      "staging_evidence": {
+        "chain_count": 0,
+        "cheapest_unit_price": null,
+        "provided_staging_row_count": 0,
+        "source_rows": [],
+        "store_count": 0
+      },
+      "unmatched_reason": "matched_source_not_cheaper"
+    },
+    {
+      "code_scope": {
+        "barcode_kind": "global_ean13",
+        "is_global_barcode": true,
+        "reason": "valid_ean13"
+      },
+      "diagnostics": {
+        "canonical_product_id": "3944",
+        "match_kind": "source_code",
+        "runtime_status": "found_not_cheaper",
+        "selected_price": 24.5
+      },
+      "line_id": "ocr_line_8",
+      "next_action": "keep_located_not_cheaper",
+      "parsed_name": "פיראוס גבינה ב",
+      "price_evidence": {
+        "basis": "line_total",
+        "has_comparable_receipt_price": true,
+        "line_total": 18.9,
+        "quantity": null,
+        "receipt_unit_price": null
+      },
+      "receipt_code": "7290004120634",
+      "row_status": "unmatched_or_filtered",
+      "source_lookup": {
+        "lookup_codes": [
+          "7290004120634"
+        ],
+        "selected_staging_row_count": 0,
+        "status": "no_selected_staging_rows"
+      },
+      "staging_evidence": {
+        "chain_count": 0,
+        "cheapest_unit_price": null,
+        "provided_staging_row_count": 0,
+        "source_rows": [],
+        "store_count": 0
+      },
+      "unmatched_reason": "matched_source_not_cheaper"
+    },
+    {
+      "code_scope": {
+        "barcode_kind": "global_ean13",
+        "is_global_barcode": true,
+        "reason": "valid_ean13"
+      },
+      "diagnostics": {
+        "canonical_product_id": "3944",
+        "match_kind": "source_code",
+        "runtime_status": "found_not_cheaper",
+        "selected_price": 24.5
+      },
+      "line_id": "ocr_line_9",
+      "next_action": "keep_located_not_cheaper",
+      "parsed_name": "פיראוס גבינה ב",
+      "price_evidence": {
+        "basis": "line_total",
+        "has_comparable_receipt_price": true,
+        "line_total": 18.9,
+        "quantity": null,
+        "receipt_unit_price": null
+      },
+      "receipt_code": "7290004120634",
+      "row_status": "unmatched_or_filtered",
+      "source_lookup": {
+        "lookup_codes": [
+          "7290004120634"
+        ],
+        "selected_staging_row_count": 0,
+        "status": "no_selected_staging_rows"
+      },
+      "staging_evidence": {
+        "chain_count": 0,
+        "cheapest_unit_price": null,
+        "provided_staging_row_count": 0,
+        "source_rows": [],
+        "store_count": 0
+      },
+      "unmatched_reason": "matched_source_not_cheaper"
+    },
+    {
+      "code_scope": {
+        "barcode_kind": "global_ean13",
+        "is_global_barcode": true,
+        "reason": "valid_ean13"
+      },
+      "diagnostics": {
+        "canonical_product_id": null,
+        "match_kind": null,
+        "runtime_status": "no_safe_match",
+        "selected_price": null
+      },
+      "line_id": "ocr_line_10",
+      "next_action": "inspect_broader_official_catalog_or_name_candidate",
+      "parsed_name": "לנור כדוריות ה",
+      "price_evidence": {
+        "basis": "line_total",
+        "has_comparable_receipt_price": true,
+        "line_total": 18.9,
+        "quantity": null,
+        "receipt_unit_price": null
+      },
+      "receipt_code": "8001090026934",
+      "row_status": "unmatched_or_filtered",
+      "source_lookup": {
+        "lookup_codes": [
+          "8001090026934"
+        ],
+        "selected_staging_row_count": 0,
+        "status": "no_selected_staging_rows"
+      },
+      "staging_evidence": {
+        "chain_count": 0,
+        "cheapest_unit_price": null,
+        "provided_staging_row_count": 0,
+        "source_rows": [],
+        "store_count": 0
+      },
+      "unmatched_reason": "no_seed_source_match"
+    },
+    {
+      "code_scope": {
+        "barcode_kind": "global_ean13",
+        "is_global_barcode": true,
+        "reason": "valid_ean13"
+      },
+      "diagnostics": {
+        "canonical_product_id": null,
+        "match_kind": null,
+        "runtime_status": "no_safe_match",
+        "selected_price": null
+      },
+      "line_id": "ocr_line_11",
+      "next_action": "inspect_broader_official_catalog_or_name_candidate",
+      "parsed_name": "לנור כדוריות ה",
+      "price_evidence": {
+        "basis": "line_total",
+        "has_comparable_receipt_price": true,
+        "line_total": 18.9,
+        "quantity": null,
+        "receipt_unit_price": null
+      },
+      "receipt_code": "8001090026934",
+      "row_status": "unmatched_or_filtered",
+      "source_lookup": {
+        "lookup_codes": [
+          "8001090026934"
+        ],
+        "selected_staging_row_count": 0,
+        "status": "no_selected_staging_rows"
+      },
+      "staging_evidence": {
+        "chain_count": 0,
+        "cheapest_unit_price": null,
+        "provided_staging_row_count": 0,
+        "source_rows": [],
+        "store_count": 0
+      },
+      "unmatched_reason": "no_seed_source_match"
+    },
+    {
+      "code_scope": {
+        "barcode_kind": "global_ean13",
+        "is_global_barcode": true,
+        "reason": "valid_ean13"
+      },
+      "diagnostics": {
+        "canonical_product_id": null,
+        "match_kind": null,
+        "runtime_status": "no_safe_match",
+        "selected_price": null
+      },
+      "line_id": "ocr_line_12",
+      "next_action": "inspect_broader_official_catalog_or_name_candidate",
+      "parsed_name": "מיץ ענבים תירן",
+      "price_evidence": {
+        "basis": "line_total",
+        "has_comparable_receipt_price": true,
+        "line_total": 16.6,
+        "quantity": null,
+        "receipt_unit_price": null
+      },
+      "receipt_code": "7290004658625",
+      "row_status": "unmatched_or_filtered",
+      "source_lookup": {
+        "lookup_codes": [
+          "7290004658625"
+        ],
+        "selected_staging_row_count": 0,
+        "status": "no_selected_staging_rows"
+      },
+      "staging_evidence": {
+        "chain_count": 0,
+        "cheapest_unit_price": null,
+        "provided_staging_row_count": 0,
+        "source_rows": [],
+        "store_count": 0
+      },
+      "unmatched_reason": "no_seed_source_match"
+    },
+    {
+      "code_scope": {
+        "barcode_kind": "global_ean13",
+        "is_global_barcode": true,
+        "reason": "valid_ean13"
+      },
+      "diagnostics": {
+        "canonical_product_id": null,
+        "match_kind": null,
+        "runtime_status": "no_safe_match",
+        "selected_price": null
+      },
+      "line_id": "ocr_line_13",
+      "next_action": "inspect_broader_official_catalog_or_name_candidate",
+      "parsed_name": "מיץ ענבים תירו",
+      "price_evidence": {
+        "basis": "line_total",
+        "has_comparable_receipt_price": true,
+        "line_total": 16.6,
+        "quantity": null,
+        "receipt_unit_price": null
+      },
+      "receipt_code": "7290004658625",
+      "row_status": "unmatched_or_filtered",
+      "source_lookup": {
+        "lookup_codes": [
+          "7290004658625"
+        ],
+        "selected_staging_row_count": 0,
+        "status": "no_selected_staging_rows"
+      },
+      "staging_evidence": {
+        "chain_count": 0,
+        "cheapest_unit_price": null,
+        "provided_staging_row_count": 0,
+        "source_rows": [],
+        "store_count": 0
+      },
+      "unmatched_reason": "no_seed_source_match"
+    },
+    {
+      "code_scope": {
+        "barcode_kind": "global_ean13",
+        "is_global_barcode": true,
+        "reason": "valid_ean13"
+      },
+      "diagnostics": {
+        "canonical_product_id": null,
+        "match_kind": null,
+        "runtime_status": "no_safe_match",
+        "selected_price": null
+      },
+      "line_id": "ocr_line_14",
+      "next_action": "inspect_broader_official_catalog_or_name_candidate",
+      "parsed_name": "מיץ ענבים תירו",
+      "price_evidence": {
+        "basis": "line_total",
+        "has_comparable_receipt_price": true,
+        "line_total": 16.6,
+        "quantity": null,
+        "receipt_unit_price": null
+      },
+      "receipt_code": "7290004658625",
+      "row_status": "unmatched_or_filtered",
+      "source_lookup": {
+        "lookup_codes": [
+          "7290004658625"
+        ],
+        "selected_staging_row_count": 0,
+        "status": "no_selected_staging_rows"
+      },
+      "staging_evidence": {
+        "chain_count": 0,
+        "cheapest_unit_price": null,
+        "provided_staging_row_count": 0,
+        "source_rows": [],
+        "store_count": 0
+      },
+      "unmatched_reason": "no_seed_source_match"
+    },
+    {
+      "code_scope": {
+        "barcode_kind": "global_ean13",
+        "is_global_barcode": true,
+        "reason": "valid_ean13"
+      },
+      "diagnostics": {
+        "canonical_product_id": null,
+        "match_kind": null,
+        "runtime_status": "no_safe_match",
+        "selected_price": null
+      },
+      "line_id": "ocr_line_15",
+      "next_action": "inspect_broader_official_catalog_or_name_candidate",
+      "parsed_name": "לנור כדוריות ה",
+      "price_evidence": {
+        "basis": "line_total",
+        "has_comparable_receipt_price": true,
+        "line_total": 18.9,
+        "quantity": null,
+        "receipt_unit_price": null
+      },
+      "receipt_code": "8001090026934",
+      "row_status": "unmatched_or_filtered",
+      "source_lookup": {
+        "lookup_codes": [
+          "8001090026934"
+        ],
+        "selected_staging_row_count": 0,
+        "status": "no_selected_staging_rows"
+      },
+      "staging_evidence": {
+        "chain_count": 0,
+        "cheapest_unit_price": null,
+        "provided_staging_row_count": 0,
+        "source_rows": [],
+        "store_count": 0
+      },
+      "unmatched_reason": "no_seed_source_match"
+    },
+    {
+      "code_scope": {
+        "barcode_kind": "global_ean13",
+        "is_global_barcode": true,
+        "reason": "valid_ean13"
+      },
+      "diagnostics": {
+        "canonical_product_id": "753",
+        "match_kind": "source_code",
+        "runtime_status": "found_stale_or_no_comparable_price",
+        "selected_price": null
+      },
+      "line_id": "ocr_line_16",
+      "next_action": "refresh_store_prices_for_matched_source",
+      "parsed_name": "דבש טהור 350 ג",
+      "price_evidence": {
+        "basis": "line_total",
+        "has_comparable_receipt_price": true,
+        "line_total": 19.8,
+        "quantity": null,
+        "receipt_unit_price": null
+      },
+      "receipt_code": "7290002130567",
+      "row_status": "unmatched_or_filtered",
+      "source_lookup": {
+        "lookup_codes": [
+          "7290002130567"
+        ],
+        "selected_staging_row_count": 0,
+        "status": "no_selected_staging_rows"
+      },
+      "staging_evidence": {
+        "chain_count": 0,
+        "cheapest_unit_price": null,
+        "provided_staging_row_count": 0,
+        "source_rows": [],
+        "store_count": 0
+      },
+      "unmatched_reason": "matched_source_price_missing"
+    },
+    {
+      "code_scope": {
+        "barcode_kind": "unknown",
+        "is_global_barcode": false,
+        "reason": "empty"
+      },
+      "diagnostics": {
+        "canonical_product_id": null,
+        "match_kind": null,
+        "runtime_status": "no_safe_match",
+        "selected_price": null
+      },
+      "line_id": "ocr_line_17",
+      "next_action": "review_private_code_or_header_context",
+      "parsed_name": "דבש יד מרדכי מו2",
+      "price_evidence": {
+        "basis": "line_total",
+        "has_comparable_receipt_price": true,
+        "line_total": 12.9,
+        "quantity": null,
+        "receipt_unit_price": null
+      },
+      "receipt_code": null,
+      "row_status": "unmatched_or_filtered",
+      "source_lookup": {
+        "lookup_codes": [],
+        "selected_staging_row_count": 0,
+        "status": "not_lookup_eligible_private_or_missing"
+      },
+      "staging_evidence": {
+        "chain_count": 0,
+        "cheapest_unit_price": null,
+        "provided_staging_row_count": 0,
+        "source_rows": [],
+        "store_count": 0
+      },
+      "unmatched_reason": "missing_code"
+    },
+    {
+      "code_scope": {
+        "barcode_kind": "unknown",
+        "is_global_barcode": false,
+        "reason": "empty"
+      },
+      "diagnostics": {
+        "canonical_product_id": null,
+        "match_kind": null,
+        "runtime_status": "no_safe_match",
+        "selected_price": null
+      },
+      "line_id": "ocr_line_18",
+      "next_action": "review_private_code_or_header_context",
+      "parsed_name": "דבש יד מרדכי מון",
+      "price_evidence": {
+        "basis": "line_total",
+        "has_comparable_receipt_price": true,
+        "line_total": 10.9,
+        "quantity": null,
+        "receipt_unit_price": null
+      },
+      "receipt_code": null,
+      "row_status": "unmatched_or_filtered",
+      "source_lookup": {
+        "lookup_codes": [],
+        "selected_staging_row_count": 0,
+        "status": "not_lookup_eligible_private_or_missing"
+      },
+      "staging_evidence": {
+        "chain_count": 0,
+        "cheapest_unit_price": null,
+        "provided_staging_row_count": 0,
+        "source_rows": [],
+        "store_count": 0
+      },
+      "unmatched_reason": "missing_code"
+    },
+    {
+      "code_scope": {
+        "barcode_kind": "unknown",
+        "is_global_barcode": false,
+        "reason": "empty"
+      },
+      "diagnostics": {
+        "canonical_product_id": null,
+        "match_kind": null,
+        "runtime_status": "no_safe_match",
+        "selected_price": null
+      },
+      "line_id": "ocr_line_19",
+      "next_action": "review_private_code_or_header_context",
+      "parsed_name": "דנש יד מרדכי 350 1 -",
+      "price_evidence": {
+        "basis": "line_total",
+        "has_comparable_receipt_price": true,
+        "line_total": 1105.8,
+        "quantity": null,
+        "receipt_unit_price": null
+      },
+      "receipt_code": null,
+      "row_status": "unmatched_or_filtered",
+      "source_lookup": {
+        "lookup_codes": [],
+        "selected_staging_row_count": 0,
+        "status": "not_lookup_eligible_private_or_missing"
+      },
+      "staging_evidence": {
+        "chain_count": 0,
+        "cheapest_unit_price": null,
+        "provided_staging_row_count": 0,
+        "source_rows": [],
+        "store_count": 0
+      },
+      "unmatched_reason": "missing_code"
+    },
+    {
+      "code_scope": {
+        "barcode_kind": "global_ean13",
+        "is_global_barcode": true,
+        "reason": "valid_ean13"
+      },
+      "diagnostics": {
+        "canonical_product_id": "552",
+        "match_kind": "source_code",
+        "runtime_status": "found_stale_or_no_comparable_price",
+        "selected_price": null
+      },
+      "line_id": "ocr_line_20",
+      "next_action": "refresh_store_prices_for_matched_source",
+      "parsed_name": "מיונז הלמנס לי",
+      "price_evidence": {
+        "basis": "line_total",
+        "has_comparable_receipt_price": true,
+        "line_total": 9.9,
+        "quantity": null,
+        "receipt_unit_price": null
+      },
+      "receipt_code": "7290000120874",
+      "row_status": "unmatched_or_filtered",
+      "source_lookup": {
+        "lookup_codes": [
+          "7290000120874"
+        ],
+        "selected_staging_row_count": 0,
+        "status": "no_selected_staging_rows"
+      },
+      "staging_evidence": {
+        "chain_count": 0,
+        "cheapest_unit_price": null,
+        "provided_staging_row_count": 0,
+        "source_rows": [],
+        "store_count": 0
+      },
+      "unmatched_reason": "matched_source_price_missing"
+    },
+    {
+      "code_scope": {
+        "barcode_kind": "global_ean13",
+        "is_global_barcode": true,
+        "reason": "valid_ean13"
+      },
+      "diagnostics": {
+        "canonical_product_id": "753",
+        "match_kind": "source_code",
+        "runtime_status": "found_stale_or_no_comparable_price",
+        "selected_price": null
+      },
+      "line_id": "ocr_line_21",
+      "next_action": "refresh_store_prices_for_matched_source",
+      "parsed_name": "דבש טהור 350 ג",
+      "price_evidence": {
+        "basis": "line_total",
+        "has_comparable_receipt_price": true,
+        "line_total": 19.8,
+        "quantity": null,
+        "receipt_unit_price": null
+      },
+      "receipt_code": "7290002130567",
+      "row_status": "unmatched_or_filtered",
+      "source_lookup": {
+        "lookup_codes": [
+          "7290002130567"
+        ],
+        "selected_staging_row_count": 0,
+        "status": "no_selected_staging_rows"
+      },
+      "staging_evidence": {
+        "chain_count": 0,
+        "cheapest_unit_price": null,
+        "provided_staging_row_count": 0,
+        "source_rows": [],
+        "store_count": 0
+      },
+      "unmatched_reason": "matched_source_price_missing"
+    },
+    {
+      "code_scope": {
+        "barcode_kind": "global_ean13",
+        "is_global_barcode": true,
+        "reason": "valid_ean13"
+      },
+      "diagnostics": {
+        "canonical_product_id": "552",
+        "match_kind": "source_code",
+        "runtime_status": "found_stale_or_no_comparable_price",
+        "selected_price": null
+      },
+      "line_id": "ocr_line_22",
+      "next_action": "refresh_store_prices_for_matched_source",
+      "parsed_name": "מיונז הלמנס לי",
+      "price_evidence": {
+        "basis": "line_total",
+        "has_comparable_receipt_price": true,
+        "line_total": 9.9,
+        "quantity": null,
+        "receipt_unit_price": null
+      },
+      "receipt_code": "7290000120874",
+      "row_status": "unmatched_or_filtered",
+      "source_lookup": {
+        "lookup_codes": [
+          "7290000120874"
+        ],
+        "selected_staging_row_count": 0,
+        "status": "no_selected_staging_rows"
+      },
+      "staging_evidence": {
+        "chain_count": 0,
+        "cheapest_unit_price": null,
+        "provided_staging_row_count": 0,
+        "source_rows": [],
+        "store_count": 0
+      },
+      "unmatched_reason": "matched_source_price_missing"
+    },
+    {
+      "code_scope": {
+        "barcode_kind": "global_ean13",
+        "is_global_barcode": true,
+        "reason": "valid_ean13"
+      },
+      "diagnostics": {
+        "canonical_product_id": "753",
+        "match_kind": "source_code",
+        "runtime_status": "found_stale_or_no_comparable_price",
+        "selected_price": null
+      },
+      "line_id": "ocr_line_23",
+      "next_action": "refresh_store_prices_for_matched_source",
+      "parsed_name": "דבש טהור 350 ג",
+      "price_evidence": {
+        "basis": "line_total",
+        "has_comparable_receipt_price": true,
+        "line_total": 19.8,
+        "quantity": null,
+        "receipt_unit_price": null
+      },
+      "receipt_code": "7290002130567",
+      "row_status": "unmatched_or_filtered",
+      "source_lookup": {
+        "lookup_codes": [
+          "7290002130567"
+        ],
+        "selected_staging_row_count": 0,
+        "status": "no_selected_staging_rows"
+      },
+      "staging_evidence": {
+        "chain_count": 0,
+        "cheapest_unit_price": null,
+        "provided_staging_row_count": 0,
+        "source_rows": [],
+        "store_count": 0
+      },
+      "unmatched_reason": "matched_source_price_missing"
+    },
+    {
+      "code_scope": {
+        "barcode_kind": "unknown",
+        "is_global_barcode": false,
+        "reason": "empty"
+      },
+      "diagnostics": {
+        "canonical_product_id": null,
+        "match_kind": null,
+        "runtime_status": "no_safe_match",
+        "selected_price": null
+      },
+      "line_id": "ocr_line_24",
+      "next_action": "review_private_code_or_header_context",
+      "parsed_name": "דבש יד מרדכי 350 ג -",
+      "price_evidence": {
+        "basis": "line_total",
+        "has_comparable_receipt_price": true,
+        "line_total": 1105.8,
+        "quantity": null,
+        "receipt_unit_price": null
+      },
+      "receipt_code": null,
+      "row_status": "unmatched_or_filtered",
+      "source_lookup": {
+        "lookup_codes": [],
+        "selected_staging_row_count": 0,
+        "status": "not_lookup_eligible_private_or_missing"
+      },
+      "staging_evidence": {
+        "chain_count": 0,
+        "cheapest_unit_price": null,
+        "provided_staging_row_count": 0,
+        "source_rows": [],
+        "store_count": 0
+      },
+      "unmatched_reason": "missing_code"
+    },
+    {
+      "code_scope": {
+        "barcode_kind": "global_ean13",
+        "is_global_barcode": true,
+        "reason": "valid_ean13"
+      },
+      "diagnostics": {
+        "canonical_product_id": "508",
+        "match_kind": "source_code",
+        "runtime_status": "found_stale_or_no_comparable_price",
+        "selected_price": null
+      },
+      "line_id": "ocr_line_25",
+      "next_action": "refresh_store_prices_for_matched_source",
+      "parsed_name": "שקיות ידני",
+      "price_evidence": {
+        "basis": "line_total",
+        "has_comparable_receipt_price": true,
+        "line_total": 29.9,
+        "quantity": null,
+        "receipt_unit_price": null
+      },
+      "receipt_code": "7290000072753",
+      "row_status": "unmatched_or_filtered",
+      "source_lookup": {
+        "lookup_codes": [
+          "7290000072753"
+        ],
+        "selected_staging_row_count": 0,
+        "status": "no_selected_staging_rows"
+      },
+      "staging_evidence": {
+        "chain_count": 0,
+        "cheapest_unit_price": null,
+        "provided_staging_row_count": 0,
+        "source_rows": [],
+        "store_count": 0
+      },
+      "unmatched_reason": "matched_source_price_missing"
+    },
+    {
+      "code_scope": {
+        "barcode_kind": "global_ean13",
+        "is_global_barcode": true,
+        "reason": "valid_ean13"
+      },
+      "diagnostics": {
+        "canonical_product_id": "552",
+        "match_kind": "source_code",
+        "runtime_status": "found_stale_or_no_comparable_price",
+        "selected_price": null
+      },
+      "line_id": "ocr_line_26",
+      "next_action": "refresh_store_prices_for_matched_source",
+      "parsed_name": "OCR line 26",
+      "price_evidence": {
+        "basis": "line_total",
+        "has_comparable_receipt_price": true,
+        "line_total": 9.9,
+        "quantity": null,
+        "receipt_unit_price": null
+      },
+      "receipt_code": "7290000120874",
+      "row_status": "unmatched_or_filtered",
+      "source_lookup": {
+        "lookup_codes": [
+          "7290000120874"
+        ],
+        "selected_staging_row_count": 0,
+        "status": "no_selected_staging_rows"
+      },
+      "staging_evidence": {
+        "chain_count": 0,
+        "cheapest_unit_price": null,
+        "provided_staging_row_count": 0,
+        "source_rows": [],
+        "store_count": 0
+      },
+      "unmatched_reason": "matched_source_price_missing"
+    },
+    {
+      "code_scope": {
+        "barcode_kind": "global_ean13",
+        "is_global_barcode": true,
+        "reason": "valid_ean13"
+      },
+      "diagnostics": {
+        "canonical_product_id": "508",
+        "match_kind": "source_code",
+        "runtime_status": "found_stale_or_no_comparable_price",
+        "selected_price": null
+      },
+      "line_id": "ocr_line_27",
+      "next_action": "refresh_store_prices_for_matched_source",
+      "parsed_name": "OCR line 27",
+      "price_evidence": {
+        "basis": "line_total",
+        "has_comparable_receipt_price": true,
+        "line_total": 29.9,
+        "quantity": null,
+        "receipt_unit_price": null
+      },
+      "receipt_code": "7290000072753",
+      "row_status": "unmatched_or_filtered",
+      "source_lookup": {
+        "lookup_codes": [
+          "7290000072753"
+        ],
+        "selected_staging_row_count": 0,
+        "status": "no_selected_staging_rows"
+      },
+      "staging_evidence": {
+        "chain_count": 0,
+        "cheapest_unit_price": null,
+        "provided_staging_row_count": 0,
+        "source_rows": [],
+        "store_count": 0
+      },
+      "unmatched_reason": "matched_source_price_missing"
+    },
+    {
+      "code_scope": {
+        "barcode_kind": "global_ean13",
+        "is_global_barcode": true,
+        "reason": "valid_ean13"
+      },
+      "diagnostics": {
+        "canonical_product_id": "508",
+        "match_kind": "source_code",
+        "runtime_status": "found_stale_or_no_comparable_price",
+        "selected_price": null
+      },
+      "line_id": "ocr_line_28",
+      "next_action": "refresh_store_prices_for_matched_source",
+      "parsed_name": "× 5 יחידה",
+      "price_evidence": {
+        "basis": "line_total",
+        "has_comparable_receipt_price": true,
+        "line_total": 29.9,
+        "quantity": null,
+        "receipt_unit_price": null
+      },
+      "receipt_code": "7290000072753",
+      "row_status": "unmatched_or_filtered",
+      "source_lookup": {
+        "lookup_codes": [
+          "7290000072753"
+        ],
+        "selected_staging_row_count": 0,
+        "status": "no_selected_staging_rows"
+      },
+      "staging_evidence": {
+        "chain_count": 0,
+        "cheapest_unit_price": null,
+        "provided_staging_row_count": 0,
+        "source_rows": [],
+        "store_count": 0
+      },
+      "unmatched_reason": "matched_source_price_missing"
+    },
+    {
+      "code_scope": {
+        "barcode_kind": "unknown",
+        "is_global_barcode": false,
+        "reason": "empty"
+      },
+      "diagnostics": {
+        "canonical_product_id": null,
+        "match_kind": null,
+        "runtime_status": "no_safe_match",
+        "selected_price": null
+      },
+      "line_id": "ocr_line_29",
+      "next_action": "review_private_code_or_header_context",
+      "parsed_name": "דבש יד מרדכי מון",
+      "price_evidence": {
+        "basis": "line_total",
+        "has_comparable_receipt_price": true,
+        "line_total": 10.9,
+        "quantity": null,
+        "receipt_unit_price": null
+      },
+      "receipt_code": null,
+      "row_status": "unmatched_or_filtered",
+      "source_lookup": {
+        "lookup_codes": [],
+        "selected_staging_row_count": 0,
+        "status": "not_lookup_eligible_private_or_missing"
+      },
+      "staging_evidence": {
+        "chain_count": 0,
+        "cheapest_unit_price": null,
+        "provided_staging_row_count": 0,
+        "source_rows": [],
+        "store_count": 0
+      },
+      "unmatched_reason": "missing_code"
+    },
+    {
+      "code_scope": {
+        "barcode_kind": "unknown",
+        "is_global_barcode": false,
+        "reason": "empty"
+      },
+      "diagnostics": {
+        "canonical_product_id": null,
+        "match_kind": null,
+        "runtime_status": "no_safe_match",
+        "selected_price": null
+      },
+      "line_id": "ocr_line_30",
+      "next_action": "review_private_code_or_header_context",
+      "parsed_name": "לקוח/ה יקר/ה, בקניה זו סכת שח",
+      "price_evidence": {
+        "basis": "line_total",
+        "has_comparable_receipt_price": true,
+        "line_total": 117.46,
+        "quantity": null,
+        "receipt_unit_price": null
+      },
+      "receipt_code": null,
+      "row_status": "unmatched_or_filtered",
+      "source_lookup": {
+        "lookup_codes": [],
+        "selected_staging_row_count": 0,
+        "status": "not_lookup_eligible_private_or_missing"
+      },
+      "staging_evidence": {
+        "chain_count": 0,
+        "cheapest_unit_price": null,
+        "provided_staging_row_count": 0,
+        "source_rows": [],
+        "store_count": 0
+      },
+      "unmatched_reason": "composite_or_option_receipt_line"
+    }
+  ],
+  "status": "diagnostic_only_store_price_refresh_candidates_present"
+}

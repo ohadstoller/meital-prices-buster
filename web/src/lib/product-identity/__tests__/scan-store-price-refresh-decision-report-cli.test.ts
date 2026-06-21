@@ -177,6 +177,52 @@ describe(
       ]);
     });
 
+    it("groups repeated exact-code receipt rows into one refresh candidate", () => {
+      const tempRoot = createTempRoot();
+      const gapReportPath = writeJson(tempRoot, "gap-report.json", {
+        artifact: "scan_source_price_gap_report",
+        artifact_version: "1.0",
+        capability_flags: disabledCapabilityFlags(),
+        input_refs: {},
+        rows: [
+          reportRow({
+            lineId: "rami_duplicate_1",
+            nextAction: "refresh_store_prices_for_matched_source",
+            code: "7290000104836",
+            name: "שעועית עדינה ש",
+            hasComparableReceiptPrice: true,
+            receiptLineTotal: 21.9,
+          }),
+          reportRow({
+            lineId: "rami_duplicate_2",
+            nextAction: "refresh_store_prices_for_matched_source",
+            code: "7290000104836",
+            name: "שעועית עדינה ש",
+            hasComparableReceiptPrice: true,
+            receiptLineTotal: 21.9,
+          }),
+        ],
+      });
+
+      const result = runCli(["--gap-report", gapReportPath]);
+      const report = JSON.parse(result.stdout);
+
+      expect(result.status).toBe(0);
+      expect(report.counts).toMatchObject({
+        accepted_refresh_candidate_rows: 1,
+        total_rows: 2,
+        unique_item_codes: 1,
+      });
+      expect(report.accepted_refresh_candidates).toEqual([
+        expect.objectContaining({
+          line_id: "rami_duplicate_1",
+          receipt_code: "7290000104836",
+          receipt_line_refs: ["rami_duplicate_1", "rami_duplicate_2"],
+          duplicate_receipt_line_count: 2,
+        }),
+      ]);
+    });
+
     it("blocks refresh candidates whose source-price-missing reason is absent", () => {
       const tempRoot = createTempRoot();
       const gapReportPath = writeJson(tempRoot, "gap-report.json", {

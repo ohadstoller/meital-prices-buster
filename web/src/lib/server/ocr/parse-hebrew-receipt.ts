@@ -9,14 +9,14 @@ import {
 
 const MAX_OCR_LINES = 80;
 const SUMMARY_OR_PAYMENT_HINTS =
-  /(?:סה["'״׳]?כ|לתשלום|מע["'״׳]?מ|אשראי|מזומן|עודף|כרטיס|חשבונית|קבלה|טלפון|ת\.פ|ח\.פ)/u;
+  /(?:סה["'״׳]?כ|לתשלום|מע["'״׳]?מ|אשראי|מזומן|עודף|כרטיס|חשבונית|קבלה|טלפון|ת\.פ|ח\.פ|לקוח\/?ה\s*יקר\/?ה|בקניה\s+זו|חסכת\s+ש["'״׳]?ח|עיגול\s+חשבון)/u;
 const NON_PRODUCT_SERVICE_LINE_HINTS =
   /(?:דמי\s*משלוח|משלוח\s*[-–—]|משלוח\s*$|פי?קדון)/u;
 const RECEIPT_TOTAL_HINT = /(?:לתשלום|ל\s*ת\s*ש\s*ל\s*ו\s*ם)/u;
 const COLUMN_OR_HEADER_HINTS = /(?:שם\s*פריט|פריט|מחיר|סכום|כמות|קוד|ברקוד)/u;
 const ADJACENT_NON_PRODUCT_NAME_HINTS = /(?:מועדון|לקוחות|מצטרפים|קופון|תודה|סניף)/u;
 const NAME_ONLY_NON_PRODUCT_HINTS =
-  /(?:ישראכרט|ישרכארט|שלום|ליחידה|ליחידת|לק["'״׳]?ג|ק["'״׳]?ג\s*[×xX]|[×xX]\s*ק["'״׳]?ג)/u;
+  /(?:ישראכרט|ישרכארט|שלום|ליחידה|ליחידת|לק["'״׳]?ג|ק["'״׳]?ג\s*[×xX]|[×xX]\s*ק["'״׳]?ג|^\s*\d+(?:[.,]\d+)?\s*(?:x|X|×)\s*יחידות?\s*$|^\s*(?:x|X|×)\s*\d+(?:[.,]\d+)?\s*יחידות?\s*$)/u;
 const NAME_ONLY_HEBREW_TOKEN_PATTERN = /[\u0590-\u05ff]{2,}/gu;
 const MIN_NAME_ONLY_LINE_TOTAL = 3;
 const TOTAL_NEARBY_ROWS = 6;
@@ -606,6 +606,7 @@ function cleanStandaloneNameCandidate(row: string) {
   if (
     SUMMARY_OR_PAYMENT_HINTS.test(row) ||
     NON_PRODUCT_SERVICE_LINE_HINTS.test(row) ||
+    NAME_ONLY_NON_PRODUCT_HINTS.test(row) ||
     COLUMN_OR_HEADER_HINTS.test(row) ||
     ADJACENT_NON_PRODUCT_NAME_HINTS.test(row) ||
     ITEM_CODE_PATTERN.test(row) ||
