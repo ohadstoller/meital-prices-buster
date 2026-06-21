@@ -10,6 +10,11 @@ const OCR_ATTEMPT_ERROR_CODES = new Set(["NO_PRODUCTS", "OCR_FAILED"]);
 const SOURCE_CATALOG_REF = "docs/data/mvp-canonical-seed-fixture.json";
 const FALLBACK_OCR_ROW_NAME_PATTERN = /^OCR line \d+$/u;
 const PAYMENT_ROW_NAME_PATTERN = /^(?:לתשלום|לת שלום|ל ת שלום|שלום)$/u;
+const LOCATED_NOT_CHEAPER_REASONS = new Set([
+  "matched_alias_not_cheaper",
+  "matched_runtime_candidate_not_cheaper",
+  "matched_source_not_cheaper",
+]);
 
 async function main() {
   const options = parseArgs(process.argv.slice(2));
@@ -218,6 +223,12 @@ async function scanReceiptImage(baseUrl, imagePath, ordinal) {
     parsedRows.filter((row) => row.matched_seed_source !== true),
     (row) => row.unmatched_reason ?? "unknown",
   );
+  const locatedButNotCheaperRows = countLocatedButNotCheaperRows(
+    acceptedUnmatchedReasonCounts,
+  );
+  const runtimeCandidateLocatedRows =
+    products.filter((product) => product?.matchType === "runtime_candidate").length +
+    (acceptedUnmatchedReasonCounts.matched_runtime_candidate_not_cheaper ?? 0);
 
   return {
     receipt_id: `ignored_local_receipt_${String(ordinal).padStart(3, "0")}`,
@@ -236,7 +247,12 @@ async function scanReceiptImage(baseUrl, imagePath, ordinal) {
         : null,
     sanitized_header_text: sanitizeHeaderHint(body?.intake?.sanitizedHeaderText),
     ocrAttempted: body?.intake?.ocrAttempted === true || ocrAttemptedFromError,
+    customerFacingCheaperRows: acceptedMatchedRows,
+    locatedButNotCheaperRows,
+    locatedRows: acceptedMatchedRows + locatedButNotCheaperRows,
     products: acceptedMatchedRows,
+    runtimeCandidateLocatedRows,
+    trueUnmatchedRows: Math.max(0, acceptedUnmatchedRows - locatedButNotCheaperRows),
     unmatched: acceptedUnmatchedRows,
     parsedCodes,
     parsedRows,
@@ -334,6 +350,8 @@ function buildReport({
   const parsedCodeShape = summarizeAggregateCodeShape(scans);
   const parsedRowShape = summarizeAggregateParsedRowShape(scans);
   const sourceOverlap = summarizeSourceOverlap(parsedCodes, sourceCatalog.sourceCodeSet);
+  const locatedButNotCheaperRows = sum(scans, (scan) => scan.locatedButNotCheaperRows);
+  const matchedProductCount = sum(scans, (scan) => scan.products);
 
   return {
     artifact: "live_ocr_corpus_smoke",
@@ -366,7 +384,12 @@ function buildReport({
         scans,
         (scan) => typeof scan.detectedReceiptTotal === "number",
       ),
-      matched_product_count: sum(scans, (scan) => scan.products),
+      customer_facing_cheaper_rows: matchedProductCount,
+      located_but_not_cheaper_rows: locatedButNotCheaperRows,
+      located_rows: matchedProductCount + locatedButNotCheaperRows,
+      matched_product_count: matchedProductCount,
+      runtime_candidate_located_rows: sum(scans, (scan) => scan.runtimeCandidateLocatedRows),
+      true_unmatched_rows: sum(scans, (scan) => scan.trueUnmatchedRows),
       unmatched_product_count: sum(scans, (scan) => scan.unmatched),
       scans_with_matched_products: countWhere(scans, (scan) => scan.products > 0),
       scans_with_live_price_comparison: countWhere(scans, (scan) => scan.livePriceComparisonReady),
@@ -555,6 +578,14 @@ function mergeCountRecords(records) {
     }
     return merged;
   }, {});
+}
+
+function countLocatedButNotCheaperRows(reasonCounts) {
+  let count = 0;
+  for (const reason of LOCATED_NOT_CHEAPER_REASONS) {
+    count += reasonCounts[reason] ?? 0;
+  }
+  return count;
 }
 
 function sum(values, getValue) {
