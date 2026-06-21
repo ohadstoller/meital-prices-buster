@@ -44,6 +44,7 @@
     "ocr:source-cross-reference": "node scripts/ocr/receipt-source-cross-reference.mjs",
     "ocr:parser-benchmark-report": "node scripts/ocr/ocr-parser-benchmark-report.mjs",
     "ocr:intake-survival-report": "tsx scripts/ocr/receipt-intake-survival-report.ts",
+    "ocr:vlm-structured-intake-replay": "tsx scripts/ocr/vlm-structured-intake-replay.ts",
     "ocr:benchmark-ground-truth-report": "node scripts/ocr/ocr-benchmark-ground-truth-report.mjs",
     "ocr:benchmark-metrics-report": "node scripts/ocr/ocr-benchmark-metrics-report.mjs",
     "ocr:source-import-readiness": "node scripts/ocr/receipt-source-import-readiness-report.mjs",

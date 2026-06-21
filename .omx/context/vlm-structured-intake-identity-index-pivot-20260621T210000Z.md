@@ -54,3 +54,19 @@ Implement diagnostic VLM structured-intake replay:
 3. Validate rows into the normalized receipt-row contract.
 4. Emit counters for extracted, validated, candidate-found, canonical-accepted, price-comparable, cheaper/not-cheaper, and unmatched stages.
 5. Keep customer output fail-closed and existing Google Vision/parser fallback intact.
+
+## Implementation Checkpoint
+
+The diagnostic replay slice is implemented in `web/src/lib/server/ocr/vlm-structured-intake.ts` and `web/scripts/ocr/vlm-structured-intake-replay.ts`. Evidence is captured in `docs/data/vlm-structured-intake-replay-shufersal-online-2026-06-21.md` and `.json`.
+
+The cached Shufersal Online replay now reports 27 validated rows, 7 located-but-not-cheaper rows, 20 true unmatched rows, and 0 customer-facing cheaper rows. The replay remains disabled by default and diagnostic-only.
+
+## Next Concrete Slice After Replay
+
+Build the canonical identity-index diagnostic over accepted VLM rows:
+
+1. Read accepted VLM rows from cached replay artifacts.
+2. Query/precompute official source-backed identity candidates.
+3. Assign fail-closed statuses: `active_runtime`, `needs_review`, `blocked_ambiguous`.
+4. Emit per-row blockers for ambiguity, quantity/variant/percent conflicts, and missing source coverage.
+5. Do not write DB truth rows, activate aliases, or enable broad runtime fuzzy matching.

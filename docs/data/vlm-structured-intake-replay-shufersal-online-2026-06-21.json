@@ -1,0 +1,50 @@
+{
+  "artifact": "vlm_structured_intake_replay_cli",
+  "artifact_version": "0.1",
+  "generated_at": "2026-06-21T18:13:57.335Z",
+  "input_refs": {
+    "rows_json_ref": "web/experiments/vlm-receipt-intake/output/shufersal-online-85900705011-page1.json"
+  },
+  "replay": {
+    "artifact": "vlm_structured_intake_replay",
+    "artifactVersion": "0.1",
+    "artifactRef": "web/experiments/vlm-receipt-intake/output/shufersal-online-85900705011-page1.json",
+    "status": "diagnostic_only_no_db_writes",
+    "blockers": [
+      "vlm_structured_intake_replay_diagnostic_only",
+      "canonical_identity_index_not_runtime_accepted",
+      "customer_facing_vlm_scan_path_disabled",
+      "broad_fuzzy_matching_disabled_until_evaluator_proof"
+    ],
+    "capabilityFlags": {
+      "mayActivateAliases": false,
+      "mayClaimArbitraryHebrewReceiptSupport": false,
+      "mayEnableBroadFuzzyMatching": false,
+      "mayPromoteLiveProof": false,
+      "mayUseAsCustomerFacingEvidence": false,
+      "mayWriteDb": false
+    },
+    "validation": {
+      "extractedRows": 27,
+      "acceptedRows": 27,
+      "rejectedRows": 0,
+      "rowsWithComparablePriceEvidence": 27,
+      "rowsWithUnitPriceEvidence": 27,
+      "rowsWithLineTotalOnlyEvidence": 0,
+      "rowsWithCodes": 26
+    },
+    "stageCounts": {
+      "extractedRows": 27,
+      "validatedRows": 27,
+      "rejectedRows": 0,
+      "candidateFoundRows": 7,
+      "canonicalAcceptedRows": 7,
+      "priceComparableRows": 7,
+      "cheaperRows": 0,
+      "locatedButNotCheaperRows": 7,
+      "staleOrNoComparablePriceRows": 0,
+      "ambiguousConflictRows": 0,
+      "trueUnmatchedRows": 20
+    }
+  }
+}
