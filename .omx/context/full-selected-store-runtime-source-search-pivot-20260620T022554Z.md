@@ -21,6 +21,12 @@ Create a consensus-style plan that makes the next implementation path explicit:
 - `docs/data/selected-store-catalog-search-import-local-2026-06-19.md` records a disposable local import with `11,304` source rows, `11,304` store-price rows, `10,303` inactive aliases, and zero active aliases.
 - Current live Railway health/version evidence is newer than the old proof-only path, but the runtime DB still behaves as a controlled subset for user-facing claims.
 - User direction: do not make manual product-by-product review the operational loop; use automated/evaluator guardrails and prefer missing matches over false cheaper claims.
+- 2026-06-22 Rami Levy coverage uplift audit over `receipts/רמי-לוי-2.jpg`
+  shows OCR/intake is producing rows, but runtime coverage is blocked by exact
+  source rows with missing price evidence (`10`), exact code source misses
+  (`9`), missing-code rows (`5`), and promo/summary cleanup (`1`). The next
+  strict slice should improve the general Rami Levy source/price/intake path,
+  not manually add receipt products as truth.
 
 ## Constraints
 
@@ -47,3 +53,16 @@ Create a consensus-style plan that makes the next implementation path explicit:
 - `web/scripts/product-identity/full-catalog-runtime-readiness-report.ts`
 - `web/src/lib/backend/runtime-matcher.ts`
 - `web/src/app/api/scan/route.ts`
+
+## Next Concrete Slice
+
+Rami Levy coverage uplift:
+
+1. Refresh or prove selected-store comparison-price evidence for exact-code rows
+   currently blocked as `matched_source_price_missing`.
+2. Classify `no_seed_source_match` exact codes against official Shufersal/Rami
+   Levy source rows, without manual production-truth writes from receipt text.
+3. Normalize repeated product rows, promotion/discount rows, customer-summary
+   text, and nonsensical line totals before matching.
+4. Evaluate guarded name/package candidates only for missing-code rows after
+   exact-code lookup is exhausted and evaluator checks remain clean.

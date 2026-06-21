@@ -80,3 +80,21 @@ Planning complete for the pivot. Implementation is still open.
 Next recommended lane: Strict Ralph execution for promotion contract, runtime
 exact-code/API behavior, evaluator/readiness updates, local smoke, docs/status,
 and verification.
+
+## 2026-06-22 Rami Levy Coverage Uplift Addendum
+
+The live audit for `receipts/רמי-לוי-2.jpg` is now documented in
+[`rami-levy-coverage-uplift-audit-2026-06-22.md`](./rami-levy-coverage-uplift-audit-2026-06-22.md).
+
+The audit keeps the same pivot direction but makes the next strict slice more
+specific:
+
+- fix or prove exact-code comparison-price gaps first;
+- classify exact-code source misses against official Shufersal/Rami Levy rows;
+- normalize duplicate, promotion, discount, and customer-summary receipt rows;
+- evaluate guarded name/package candidates only for missing-code rows after
+  exact-code lookup is exhausted.
+
+This is a broad Rami Levy coverage improvement path, not a receipt-specific
+manual product-entry task. Customer-facing cheaper evidence remains limited to
+safe identity plus strictly cheaper official comparison-store prices.

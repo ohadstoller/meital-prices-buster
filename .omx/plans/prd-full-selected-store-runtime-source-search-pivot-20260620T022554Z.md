@@ -51,6 +51,7 @@ This distinction is intentional:
 - `docs/data/broader-proof-store-policy-2026-06-19.md`
 - `docs/data/full-catalog-runtime-matching-foundation-2026-06-19.md`
 - `docs/data/imported-catalog-evidence-source-2026-06-20.md`
+- `docs/data/rami-levy-coverage-uplift-audit-2026-06-22.md`
 
 Operative facts:
 
@@ -256,6 +257,31 @@ Live proof must report:
 - fuzzy/runtime-candidate flags;
 - exact evidence store refs for each customer-facing card.
 
+### 6. Rami Levy Coverage Uplift Audit
+
+Use `receipts/רמי-לוי-2.jpg` as a regression fixture for broader Rami Levy
+coverage, not as manual product truth.
+
+The 2026-06-22 live audit shows `28` parsed rows, `0` customer-facing cheaper
+rows, `3` located-but-not-cheaper rows, `10` exact/source rows blocked by
+`matched_source_price_missing`, `9` rows blocked by `no_seed_source_match`, `5`
+missing-code rows, and `1` composite/customer-text row.
+
+The next strict implementation should:
+
+- refresh or prove selected-store comparison-price evidence for
+  `matched_source_price_missing` exact-code rows;
+- classify `no_seed_source_match` exact codes against official Shufersal/Rami
+  Levy source rows without manually entering receipt codes as production truth;
+- normalize duplicate, promotion, discount, and customer-summary rows before
+  matching;
+- evaluate guarded name/package candidates only for missing-code rows after
+  exact-code lookup is exhausted.
+
+Customer-facing cheaper cards remain limited to safe identity plus strictly
+cheaper official comparison-store price evidence. Fuzzy/name matching remains
+guarded and evaluator-backed, not broad/default runtime guessing.
+
 ## Exclusions
 
 - No manual product-by-product review loop.
@@ -335,6 +361,7 @@ This planning slice should create/update:
 - `.omx/plans/prd-full-selected-store-runtime-source-search-pivot-20260620T022554Z.md`
 - `.omx/plans/test-spec-full-selected-store-runtime-source-search-pivot-20260620T022554Z.md`
 - `docs/data/full-selected-store-runtime-source-search-pivot-2026-06-20.md`
+- `docs/data/rami-levy-coverage-uplift-audit-2026-06-22.md`
 - `docs/STATUS.md`
 
 ## ADR
@@ -379,7 +406,10 @@ Follow-ups:
 1. Implement promotion contract and runtime/API exact-code state handling.
 2. Rerun local evaluator/API/browser gates.
 3. Run live Railway smoke only after local proof passes.
-4. Revisit runtime candidate/fuzzy matching after exact-code source/search
+4. Run the Rami Levy coverage uplift slice: missing-price exact-code refresh,
+   no-source exact-code classification, promo/duplicate normalization, and
+   guarded missing-code candidate evaluation.
+5. Revisit runtime candidate/fuzzy matching after exact-code source/search
    coverage is stable.
 
 ## Consensus Review Notes

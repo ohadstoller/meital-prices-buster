@@ -67,6 +67,16 @@ Add tests if absent for:
   only when explicit runtime flags and evaluator acceptance are present;
 - broader proof-store findings expose `approved_evidence_store_set` scope and
   do not claim strict selected-store-only proof.
+- Rami Levy coverage uplift regression keeps `receipts/רמי-לוי-2.jpg`
+  fixture-driven but not manual-product-truth-driven:
+  - `matched_source_price_missing` exact-code rows are either resolved with
+    official comparison-store price evidence or remain explicitly blocked;
+  - `no_seed_source_match` exact codes are classified against official
+    Shufersal/Rami Levy rows without production truth writes from receipt text;
+  - duplicate, promotion, discount, and customer-summary rows are normalized
+    before matching;
+  - missing-code rows can reach guarded name/package candidate evaluation only
+    after exact-code lookup is exhausted and evaluator evidence remains clean.
 
 ## Integration Gate
 
@@ -96,6 +106,7 @@ This spec does not test or approve:
 - a separate runtime search table;
 - customer-facing equal-price or more-expensive cards;
 - broad market/full-chain search beyond documented evidence stores.
+- manually entering Rami Levy receipt codes as production truth.
 
 ## Acceptance
 
