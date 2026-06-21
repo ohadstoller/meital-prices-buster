@@ -1,5 +1,6 @@
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
+import { isCompositeOrOptionReceiptName } from "../../src/lib/product-identity/receipt-line-quality";
 
 interface CliOptions {
   broaderSourceEvidencePath: string;
@@ -682,15 +683,7 @@ function isCompositeOrOptionReceiptLine(
 ): boolean {
   const labels = [receiptRow.name, offlineRow?.parsed_name, offlineRow?.normalized_name]
     .filter((value): value is string => Boolean(value && value.trim()));
-  return labels.some(hasSlashSeparatedHebrewOption);
-}
-
-function hasSlashSeparatedHebrewOption(value: string): boolean {
-  const normalized = value.trim();
-  if (!normalized.includes("/")) return false;
-  return /[\p{Script=Hebrew}][^/\n]*\/(?:[^/\n]*[\p{Script=Hebrew}]|$)/u.test(
-    normalized,
-  );
+  return labels.some(isCompositeOrOptionReceiptName);
 }
 
 function uniqueValues<T extends string>(values: T[]): T[] {

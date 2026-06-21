@@ -802,6 +802,101 @@ describe("buildRuntimeScanResponse", () => {
     expect(report.unmatchedLines).toEqual([]);
   });
 
+  it("does not use composite slash-delimited receipt names as runtime candidate evidence after private-code exact lookup misses", () => {
+    const report = buildRuntimeScanResponse({
+      receiptLines: [
+        {
+          id: "line_private_composite_candidate",
+          rawName: "טורטיה חיטה/פשתן וציה/כוסמת/",
+          itemCode: "3623169",
+          lineTotal: 9.9,
+        },
+      ],
+      catalogRows: [
+        {
+          ...baseRow,
+          sourceProductId: "sp_composite_option",
+          sourceItemCode: "3623169",
+          sourceItemName: "טורטיה חיטה פשתן וציה כוסמת",
+          normalizedSourceName: "טורטיה חיטה פשתן וציה כוסמת",
+          barcodeKind: "chain_private",
+          canonicalProductId: "cp_composite_option",
+          canonicalName: "טורטיה חיטה פשתן וציה כוסמת",
+          normalizedCanonicalName: "טורטיה חיטה פשתן וציה כוסמת",
+          chainCode: "7290058140886",
+          chainName: "rami_levy",
+          chainHebrewName: "רמי לוי",
+          price: 7.9,
+        },
+      ],
+      enableLivePriceComparison: true,
+      enableRuntimeCandidateMatching: true,
+      runtimeCandidateGuardrailAccepted: true,
+      receiptStore: { name: "חצי חינם", chain: "חצי חינם", city: "Holon" },
+      snapshotDate: "2026-06-10",
+    });
+
+    expect(report.scanResponse.products).toEqual([]);
+    expect(report.unmatchedLines).toMatchObject([
+      {
+        lineId: "line_private_composite_candidate",
+        reason: "composite_or_option_receipt_line",
+      },
+    ]);
+    expect(report.scanResponse.matchDiagnostics).toContainEqual(
+      expect.objectContaining({
+        lineId: "line_private_composite_candidate",
+        status: "no_safe_match",
+        reason: "composite_or_option_receipt_line",
+      }),
+    );
+  });
+
+  it("keeps exact private source-code matches even when the receipt label is composite", () => {
+    const report = buildRuntimeScanResponse({
+      receiptLines: [
+        {
+          id: "line_private_composite_exact",
+          rawName: "טורטיה חיטה/פשתן וציה/כוסמת/",
+          itemCode: "3623169",
+          lineTotal: 9.9,
+        },
+      ],
+      catalogRows: [
+        {
+          ...baseRow,
+          sourceProductId: "sp_composite_exact",
+          sourceItemCode: "3623169",
+          sourceItemName: "טורטיה חיטה פשתן וציה כוסמת",
+          normalizedSourceName: "טורטיה חיטה פשתן וציה כוסמת",
+          barcodeKind: "chain_private",
+          canonicalProductId: "cp_composite_exact",
+          canonicalName: "טורטיה חיטה פשתן וציה כוסמת",
+          normalizedCanonicalName: "טורטיה חיטה פשתן וציה כוסמת",
+          chainCode: "7290058140886",
+          chainName: "rami_levy",
+          chainHebrewName: "רמי לוי",
+          price: 7.9,
+        },
+      ],
+      enableLivePriceComparison: true,
+      enableRuntimeCandidateMatching: true,
+      runtimeCandidateGuardrailAccepted: true,
+      receiptStore: { name: "רמי לוי", chain: "רמי לוי", city: "נשר" },
+      snapshotDate: "2026-06-10",
+    });
+
+    expect(report.scanResponse.products).toHaveLength(1);
+    expect(report.scanResponse.products[0]).toMatchObject({
+      barcode: null,
+      matchType: "source_code",
+      matchEvidence: {
+        kind: "private_source_code",
+      },
+    });
+    expect(report.unmatchedLines).toEqual([]);
+  });
+
   it("treats accepted UPC-A catalog rows as global barcode matches", () => {
     const report = buildRuntimeScanResponse({
       receiptLines: [

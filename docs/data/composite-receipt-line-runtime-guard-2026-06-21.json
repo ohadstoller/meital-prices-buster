@@ -1,0 +1,45 @@
+{
+  "artifact": "composite_receipt_line_runtime_guard",
+  "artifact_version": "1.0",
+  "generated_at": "2026-06-21T01:31:52Z",
+  "input_refs": {
+    "private_code_coverage_report": "docs/data/private-code-runtime-candidate-coverage-current-corpus-2026-06-21.json",
+    "blocked_scorer_gap_analysis": "docs/data/private-code-blocked-scorer-gap-analysis-current-corpus-2026-06-21.md"
+  },
+  "current_corpus_counts": {
+    "private_or_non_global_receipt_rows": 22,
+    "composite_or_option_style_rows": 7,
+    "match_rate_moved": false
+  },
+  "runtime_contract": {
+    "exact_source_code_match_allowed_before_guard": true,
+    "active_alias_fallback_allowed_after_exact_miss_for_composite_label": false,
+    "runtime_candidate_fallback_allowed_after_exact_miss_for_composite_label": false,
+    "unmatched_reason": "composite_or_option_receipt_line"
+  },
+  "capability_flags": {
+    "mayWriteDb": false,
+    "mayActivateAliases": false,
+    "mayEnableBroadFuzzyMatching": false,
+    "mayEnableDefaultRuntimeCandidateMatching": false,
+    "mayPromoteLiveProof": false,
+    "mayClaimArbitraryHebrewReceiptSupport": false
+  },
+  "verification": [
+    {
+      "command": "pnpm --dir web exec vitest run src/lib/backend/__tests__/runtime-matcher.test.ts --pool=forks --maxWorkers=1",
+      "status": "passed",
+      "evidence": "36 tests passed; regression covers composite private-code exact miss staying unmatched and exact private source-code match still winning."
+    },
+    {
+      "command": "pnpm --dir web exec vitest run src/lib/product-identity/__tests__/private-code-runtime-candidate-coverage-report-cli.test.ts --pool=forks --maxWorkers=1",
+      "status": "passed",
+      "evidence": "10 tests passed; static private-code coverage report still routes slash-delimited labels to composite_receipt_line_resolution."
+    }
+  ],
+  "next_safe_work": [
+    "Improve parser/source cleanup for composite or option-style rows without splitting a single priced line into invented product truth.",
+    "Rerun coverage only if parser/scorer evidence changes.",
+    "Run local OCR/API/browser smoke only after a safe coverage gate moves."
+  ]
+}

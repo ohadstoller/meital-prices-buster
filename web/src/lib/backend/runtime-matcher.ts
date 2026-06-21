@@ -1,5 +1,6 @@
 import { classifySourceCode } from "@/lib/product-identity/classify-source-code";
 import { normalizeProductName } from "@/lib/product-identity/normalize-product-name";
+import { isCompositeOrOptionReceiptName } from "@/lib/product-identity/receipt-line-quality";
 import {
   selectRuntimeCatalogCandidate,
   type RuntimeCandidateCatalogRow,
@@ -108,6 +109,7 @@ export interface RuntimeUnmatchedLine {
     | "ambiguous_source_code"
     | "ambiguous_active_alias"
     | "no_seed_source_match"
+    | "composite_or_option_receipt_line"
     | "matched_source_price_missing"
     | "matched_source_stale_or_no_comparable_price"
     | "matched_source_not_cheaper"
@@ -259,6 +261,17 @@ export function buildRuntimeScanResponse(
         );
         continue;
       }
+    }
+
+    if (isCompositeOrOptionReceiptName(line.rawName)) {
+      pushUnmatchedLine(unmatchedLines, line, "composite_or_option_receipt_line");
+      pushMatchDiagnostic(
+        matchDiagnostics,
+        line,
+        "no_safe_match",
+        "composite_or_option_receipt_line",
+      );
+      continue;
     }
 
     const aliasGroup = chooseActiveAliasGroup(
