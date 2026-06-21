@@ -194,6 +194,19 @@ export interface ScanResponse {
     detectedReceiptTotal?: number | null;
     /** Sanitized source-context hint for diagnostics only; never raw OCR/header text. */
     sanitizedHeaderText?: string | null;
+    /** Receipt-intake diagnostics for separating OCR row survival from matching results. */
+    diagnostics?: {
+      ocrLineCount: number;
+      normalizedCandidateCount: number;
+      rejectedRowCount: number;
+      strategyCounts: Record<string, number>;
+      layoutCounters: {
+        pages: number;
+        blocks: number;
+        tokens: number;
+      };
+      parsedLineCount: number;
+    };
     blockers: string[];
   };
   capabilityFlags?: {

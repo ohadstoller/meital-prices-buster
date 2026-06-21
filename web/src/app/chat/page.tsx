@@ -50,6 +50,8 @@ export default function ChatPage() {
     if (!session.sessionId) return [];
     const hasCheaperEvidence = session.products.length > 0;
     const locatedNotCheaperCount = countLocatedNotCheaperRows(session.unmatchedProducts);
+    const parsedLineCount =
+      session.intakeDiagnostics?.parsedLineCount ?? session.receiptLineCount;
     const intro = hasCheaperEvidence
       ? "טוב, עברתי על הקבלה שהעלאת. אני מציגה רק שורות שבהן מצאתי ראיה בטוחה למחיר זול יותר."
       : locatedNotCheaperCount > 0
@@ -75,7 +77,7 @@ export default function ChatPage() {
             frayerTax={session.frayerTax!}
             frayerTaxPct={session.frayerTaxPct!}
             itemCount={session.itemCount!}
-            receiptLineCount={session.receiptLineCount ?? undefined}
+            receiptLineCount={parsedLineCount ?? undefined}
             unmatchedCount={session.unmatchedCount ?? undefined}
             locatedNotCheaperCount={locatedNotCheaperCount}
             outlierCount={session.outlierCount!}
@@ -88,6 +90,7 @@ export default function ChatPage() {
     session.frayerTax,
     session.frayerTaxPct,
     session.itemCount,
+    session.intakeDiagnostics?.parsedLineCount,
     session.outlierCount,
     session.paidTotal,
     session.products.length,

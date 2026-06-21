@@ -117,7 +117,8 @@ export function SummaryCard({
 
       <p className="mt-2 text-[11px] font-medium leading-relaxed text-ink-70">
         <span className="num">{frayerTaxPct.toFixed(1)}%</span> מעל הראיה הזולה שמצאתי ·{" "}
-        {itemCount} ראיות זולות · {outlierCount} חיסכונות בולטים
+        {itemCount} ראיות זולות מתוך {receiptLineCount ?? itemCount} שורות שנקראו ·{" "}
+        {outlierCount} חיסכונות בולטים
       </p>
       {hasUnmatchedRows && (
         <p className="mt-1 text-[11px] font-medium leading-relaxed text-ink-70">

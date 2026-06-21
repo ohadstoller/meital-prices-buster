@@ -25,7 +25,9 @@ describe("SummaryCard", () => {
     expect(screen.getByText(/₪53\.60/)).toBeInTheDocument();
 
     expect(
-      screen.getByText(/14\s*ראיות זולות\s*·\s*5\s*חיסכונות בולטים/)
+      screen.getByText(
+        /14\s*ראיות זולות מתוך 14 שורות שנקראו\s*·\s*5\s*חיסכונות בולטים/,
+      )
     ).toBeInTheDocument();
     expect(screen.getByText("סיכום הקבלה · קבלה זו")).toBeInTheDocument();
     expect(screen.queryByText(/מס הפראייר/)).not.toBeInTheDocument();

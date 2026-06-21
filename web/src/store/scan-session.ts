@@ -4,6 +4,7 @@ import { create } from "zustand";
 import type { MatchedProduct, ScanResponse, Store } from "@/types/api";
 
 type UnmatchedProduct = NonNullable<ScanResponse["unmatchedProducts"]>[number];
+type IntakeDiagnostics = NonNullable<NonNullable<ScanResponse["intake"]>["diagnostics"]>;
 
 interface ScanSessionState {
   // Set after OCR
@@ -23,6 +24,7 @@ interface ScanSessionState {
   annualProjection: number | null;
   products: MatchedProduct[];
   unmatchedProducts: UnmatchedProduct[];
+  intakeDiagnostics: IntakeDiagnostics | null;
 
   // Chat pagination
   currentPage: number;
@@ -58,6 +60,7 @@ const initialState = {
   annualProjection: null,
   products: [],
   unmatchedProducts: [],
+  intakeDiagnostics: null,
   currentPage: 0,
   totalPages: 0,
   revealedProducts: [],
@@ -105,6 +108,7 @@ export const useScanSession = create<ScanSessionState>((set, get) => ({
       annualProjection: result.summary.annualProjection,
       products: result.products,
       unmatchedProducts: result.unmatchedProducts ?? [],
+      intakeDiagnostics: result.intake?.diagnostics ?? null,
       currentPage: 0,
       totalPages: 0,
       revealedProducts: [],

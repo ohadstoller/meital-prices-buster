@@ -222,6 +222,18 @@ describe("POST /api/scan OCR intake", () => {
       ocrAttempted: true,
       evidenceStatus: "ocr_benchmark_accepted_exact_code_price_lines_only",
       detectedReceiptTotal: 7.35,
+      diagnostics: {
+        ocrLineCount: 2,
+        normalizedCandidateCount: 0,
+        rejectedRowCount: 0,
+        strategyCounts: {},
+        layoutCounters: {
+          pages: 0,
+          blocks: 0,
+          tokens: 0,
+        },
+        parsedLineCount: 1,
+      },
     });
     expect(body.intake?.blockers).toEqual(
       expect.arrayContaining([

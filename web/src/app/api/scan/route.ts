@@ -15,7 +15,7 @@ import {
 } from "@/lib/server/ocr/google-vision";
 import {
   extractSanitizedReceiptHeaderText,
-  parseHebrewReceiptTextToLines,
+  parseHebrewReceiptTextWithDiagnostics,
   parseHebrewReceiptTotal,
 } from "@/lib/server/ocr/parse-hebrew-receipt";
 import {
@@ -65,6 +65,7 @@ export async function POST(request: Request) {
         evidenceStatus: intake.evidenceStatus,
         detectedReceiptTotal: intake.detectedReceiptTotal,
         sanitizedHeaderText: intake.sanitizedHeaderText,
+        diagnostics: intake.diagnostics,
         blockers: [
           ...intake.blockers,
           ...result.blockerCodes,
@@ -123,6 +124,7 @@ async function resolveReceiptIntake(parsedRequest: ParsedScanRequest) {
       ocrExactCodeRuntimeFeedAccepted: false,
       detectedReceiptTotal: null,
       sanitizedHeaderText: null,
+      diagnostics: buildManualIntakeDiagnostics(parsedRequest.receiptLines.length),
       receiptLines: parsedRequest.receiptLines,
     };
   }
@@ -131,6 +133,7 @@ async function resolveReceiptIntake(parsedRequest: ParsedScanRequest) {
   const ocrProviderExecutionAllowed = isGoogleVisionOcrExecutionAllowed();
 
   if (!parsedRequest.uploadedImage || !ocrProviderExecutionAllowed) {
+    const receiptLines = buildManualSeedDemoReceiptLines();
     return {
       blockers: [
         ocrProviderConfigured
@@ -146,7 +149,8 @@ async function resolveReceiptIntake(parsedRequest: ParsedScanRequest) {
       ocrExactCodeRuntimeFeedAccepted: false,
       detectedReceiptTotal: null,
       sanitizedHeaderText: null,
-      receiptLines: buildManualSeedDemoReceiptLines(),
+      diagnostics: buildManualIntakeDiagnostics(receiptLines.length),
+      receiptLines,
     };
   }
 
@@ -156,10 +160,11 @@ async function resolveReceiptIntake(parsedRequest: ParsedScanRequest) {
       mimeType: parsedRequest.uploadedImage.mimeType,
     });
     const includeNameOnlyPriceLines = isOcrNameOnlyRuntimeFeedEnabled();
-    const receiptLines = parseHebrewReceiptTextToLines(ocrResult.text, {
+    const parsedReceipt = parseHebrewReceiptTextWithDiagnostics(ocrResult.text, {
       includeNameOnlyPriceLines,
       ocrLayout: ocrResult.layout,
     });
+    const receiptLines = parsedReceipt.lines;
     const detectedReceiptTotal = parseHebrewReceiptTotal(ocrResult.text);
     const sanitizedHeaderText = extractSanitizedReceiptHeaderText(ocrResult.text);
 
@@ -189,6 +194,7 @@ async function resolveReceiptIntake(parsedRequest: ParsedScanRequest) {
       ocrExactCodeRuntimeFeedAccepted: true,
       detectedReceiptTotal,
       sanitizedHeaderText,
+      diagnostics: parsedReceipt.diagnostics,
       receiptLines,
     };
   } catch (error) {
@@ -198,6 +204,21 @@ async function resolveReceiptIntake(parsedRequest: ParsedScanRequest) {
     }
     throw error;
   }
+}
+
+function buildManualIntakeDiagnostics(lineCount: number) {
+  return {
+    ocrLineCount: 0,
+    normalizedCandidateCount: lineCount,
+    rejectedRowCount: 0,
+    strategyCounts: {},
+    layoutCounters: {
+      pages: 0,
+      blocks: 0,
+      tokens: 0,
+    },
+    parsedLineCount: lineCount,
+  };
 }
 
 function latestSnapshotDate(rows: Array<{ snapshotDate: string | null }>) {

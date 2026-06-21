@@ -3,6 +3,7 @@ import { classifySourceCode } from "@/lib/product-identity/classify-source-code"
 import { isCompositeOrOptionReceiptName } from "@/lib/product-identity/receipt-line-quality";
 import {
   normalizeHebrewReceiptIntakeRows,
+  type ReceiptIntakeLayoutCounters,
   type ReceiptIntakeNormalizerOptions,
 } from "./receipt-intake-normalizer";
 
@@ -60,10 +61,31 @@ export interface HebrewReceiptParserOptions {
   ocrLayout?: ReceiptIntakeNormalizerOptions["layout"];
 }
 
+export interface HebrewReceiptParseDiagnostics {
+  ocrLineCount: number;
+  normalizedCandidateCount: number;
+  rejectedRowCount: number;
+  strategyCounts: Record<string, number>;
+  layoutCounters: ReceiptIntakeLayoutCounters;
+  parsedLineCount: number;
+}
+
+export interface HebrewReceiptParseResult {
+  lines: ReceiptLineInput[];
+  diagnostics: HebrewReceiptParseDiagnostics;
+}
+
 export function parseHebrewReceiptTextToLines(
   text: string,
   options: HebrewReceiptParserOptions = {},
 ): ReceiptLineInput[] {
+  return parseHebrewReceiptTextWithDiagnostics(text, options).lines;
+}
+
+export function parseHebrewReceiptTextWithDiagnostics(
+  text: string,
+  options: HebrewReceiptParserOptions = {},
+): HebrewReceiptParseResult {
   const parsedLines: ReceiptLineInput[] = [];
   const pendingStandaloneMultipliers: UnitPriceMultiplier[] = [];
   const rows = text
@@ -123,7 +145,18 @@ export function parseHebrewReceiptTextToLines(
     parsedLines.push(attachPendingMultiplierIfPresent(parsed, pendingStandaloneMultipliers));
   }
 
-  return dropDuplicateUnitPriceFragments(parsedLines);
+  const lines = dropDuplicateUnitPriceFragments(parsedLines);
+  return {
+    lines,
+    diagnostics: {
+      ocrLineCount: rows.length,
+      normalizedCandidateCount: normalizedIntake.candidates.length,
+      rejectedRowCount: normalizedIntake.rejectedRows.length,
+      strategyCounts: normalizedIntake.strategyCounts,
+      layoutCounters: normalizedIntake.layoutCounters,
+      parsedLineCount: lines.length,
+    },
+  };
 }
 
 function toReceiptLines(

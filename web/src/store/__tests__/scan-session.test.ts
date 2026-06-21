@@ -50,6 +50,28 @@ const fixture: ScanResponse = {
       reason: "missing_source_code",
     },
   ],
+  intake: {
+    mode: "google_vision_ocr_code_price_lines",
+    ocrAttempted: true,
+    evidenceStatus: "ocr_benchmark_accepted_exact_code_price_lines_only",
+    detectedReceiptTotal: 30,
+    sanitizedHeaderText: null,
+    diagnostics: {
+      ocrLineCount: 12,
+      normalizedCandidateCount: 3,
+      rejectedRowCount: 2,
+      strategyCounts: {
+        layout_columnar_code_name_row: 3,
+      },
+      layoutCounters: {
+        pages: 1,
+        blocks: 4,
+        tokens: 38,
+      },
+      parsedLineCount: 3,
+    },
+    blockers: [],
+  },
 };
 
 describe("useScanSession", () => {
@@ -85,6 +107,7 @@ describe("useScanSession", () => {
     expect(s.unmatchedCount).toBe(2);
     expect(s.products).toHaveLength(1);
     expect(s.unmatchedProducts).toHaveLength(2);
+    expect(s.intakeDiagnostics).toEqual(fixture.intake?.diagnostics);
     expect(s.revealedProducts).toEqual([]); // not revealed yet
   });
 
@@ -105,6 +128,7 @@ describe("useScanSession", () => {
     expect(s.sessionId).toBeNull();
     expect(s.products).toEqual([]);
     expect(s.unmatchedProducts).toEqual([]);
+    expect(s.intakeDiagnostics).toBeNull();
     expect(s.uploadFile).toBeNull();
   });
 });

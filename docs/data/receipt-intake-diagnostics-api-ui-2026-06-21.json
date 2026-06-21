@@ -1,0 +1,41 @@
+{
+  "artifact": "receipt_intake_diagnostics_api_ui",
+  "artifact_version": "1.0",
+  "created_at": "2026-06-21",
+  "scope": "local_code_and_ui_unit_verification",
+  "output_sanitized": true,
+  "raw_ocr_text_committed": false,
+  "raw_receipt_path_committed": false,
+  "diagnostics_contract": {
+    "api_path": "POST /api/scan",
+    "response_field": "intake.diagnostics",
+    "fields": [
+      "ocrLineCount",
+      "normalizedCandidateCount",
+      "rejectedRowCount",
+      "strategyCounts",
+      "layoutCounters",
+      "parsedLineCount"
+    ]
+  },
+  "ui_behavior": {
+    "scan_session_persists_intake_diagnostics": true,
+    "summary_uses_parsed_line_count_when_available": true,
+    "customer_facing_cheaper_cards_changed": false
+  },
+  "verification": {
+    "targeted_tests": [
+      "pnpm --dir web exec vitest run src/app/api/scan/__tests__/route.test.ts src/store/__tests__/scan-session.test.ts src/app/__tests__/chat-copy.test.tsx src/lib/server/ocr/__tests__/parse-hebrew-receipt.test.ts --pool=forks --maxWorkers=1"
+    ],
+    "result": "targeted_tests_passed"
+  },
+  "gates_not_moved": [
+    "db_truth_import",
+    "alias_activation",
+    "broad_fuzzy_matching",
+    "customer_facing_cheaper_evidence",
+    "arbitrary_hebrew_receipt_support",
+    "live_proof_promotion",
+    "railway_deploy"
+  ]
+}
