@@ -1,7 +1,7 @@
 {
   "artifact": "canonical_identity_index_evaluator_cli",
   "artifact_version": "0.1",
-  "generated_at": "2026-06-21T18:56:18.521Z",
+  "generated_at": "2026-06-21T19:21:02.400Z",
   "input_refs": {
     "diagnostic_report_ref": "docs/data/canonical-identity-index-vlm-shufersal-online-2026-06-21.json"
   },
@@ -114,19 +114,6 @@
         ]
       },
       {
-        "lineId": "vlm_row_016",
-        "rawName": "שמן חמניות שופרסל 1ליטר",
-        "itemCode": "7296073484158",
-        "expected": "do_not_promote",
-        "result": "true_negative",
-        "status": "blocked_ambiguous",
-        "selectedCanonicalProductId": "4787",
-        "selectedCanonicalName": "שמן חמניות 1ליטר 15",
-        "blockers": [
-          "ambiguous_top_candidate"
-        ]
-      },
-      {
         "lineId": "vlm_row_017",
         "rawName": "מחית פירות קיפון 135גר",
         "itemCode": "8715700442473",
@@ -180,19 +167,6 @@
         ]
       },
       {
-        "lineId": "vlm_row_022",
-        "rawName": "נוזל כביסה לימונ+11 מאובח",
-        "itemCode": "7296073393634",
-        "expected": "do_not_promote",
-        "result": "true_negative",
-        "status": "blocked_ambiguous",
-        "selectedCanonicalProductId": "7393",
-        "selectedCanonicalName": "אטבי כביסה 24",
-        "blockers": [
-          "ambiguous_top_candidate"
-        ]
-      },
-      {
         "lineId": "vlm_row_023",
         "rawName": "נוזל כביסה עם מסאבאב 1 ליטר",
         "itemCode": "3807246",
@@ -201,19 +175,6 @@
         "status": "blocked_ambiguous",
         "selectedCanonicalProductId": "3713",
         "selectedCanonicalName": "נוזל חלונות 1ליטר רמ",
-        "blockers": [
-          "ambiguous_top_candidate"
-        ]
-      },
-      {
-        "lineId": "vlm_row_024",
-        "rawName": "טופין פיקנטי 300 גרם",
-        "itemCode": "7290110322038",
-        "expected": "do_not_promote",
-        "result": "true_negative",
-        "status": "blocked_ambiguous",
-        "selectedCanonicalProductId": "1941",
-        "selectedCanonicalName": "מלטיזרס 300 גר",
         "blockers": [
           "ambiguous_top_candidate"
         ]
@@ -362,16 +323,55 @@
         ]
       },
       {
+        "lineId": "vlm_row_016",
+        "rawName": "שמן חמניות שופרסל 1ליטר",
+        "itemCode": "7296073484158",
+        "expected": "do_not_promote",
+        "result": "true_negative",
+        "status": "no_candidate",
+        "selectedCanonicalProductId": null,
+        "selectedCanonicalName": null,
+        "blockers": [
+          "exact_global_code_missing"
+        ]
+      },
+      {
+        "lineId": "vlm_row_022",
+        "rawName": "נוזל כביסה לימונ+11 מאובח",
+        "itemCode": "7296073393634",
+        "expected": "do_not_promote",
+        "result": "true_negative",
+        "status": "no_candidate",
+        "selectedCanonicalProductId": null,
+        "selectedCanonicalName": null,
+        "blockers": [
+          "exact_global_code_missing"
+        ]
+      },
+      {
+        "lineId": "vlm_row_024",
+        "rawName": "טופין פיקנטי 300 גרם",
+        "itemCode": "7290110322038",
+        "expected": "do_not_promote",
+        "result": "true_negative",
+        "status": "no_candidate",
+        "selectedCanonicalProductId": null,
+        "selectedCanonicalName": null,
+        "blockers": [
+          "exact_global_code_missing"
+        ]
+      },
+      {
         "lineId": "vlm_row_045",
         "rawName": "סדרן עלים",
         "itemCode": "7296073362777",
         "expected": "do_not_promote",
         "result": "true_negative",
-        "status": "blocked_ambiguous",
-        "selectedCanonicalProductId": "2814",
-        "selectedCanonicalName": "טימין עלים",
+        "status": "no_candidate",
+        "selectedCanonicalProductId": null,
+        "selectedCanonicalName": null,
         "blockers": [
-          "ambiguous_top_candidate"
+          "exact_global_code_missing"
         ]
       }
     ]

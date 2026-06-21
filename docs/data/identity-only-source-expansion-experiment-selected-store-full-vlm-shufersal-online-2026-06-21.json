@@ -1,0 +1,216 @@
+{
+  "artifact": "identity_only_source_expansion_experiment_cli",
+  "artifact_version": "0.1",
+  "generated_at": "2026-06-21T19:20:35.383Z",
+  "input_refs": {
+    "source_report_ref": "web/experiments/vlm-receipt-intake/output/shufersal-online-85900705011-page1.json",
+    "expanded_staging_ref": ".omx/tmp/selected-store-official-catalog-staging-full-2026-06-18.json"
+  },
+  "report": {
+    "artifact": "identity_only_source_expansion_experiment",
+    "artifactVersion": "0.1",
+    "status": "diagnostic_only_no_runtime_promotion",
+    "sourceArtifactRef": "web/experiments/vlm-receipt-intake/output/shufersal-online-85900705011-page1.json",
+    "stagingArtifactRef": ".omx/tmp/selected-store-official-catalog-staging-full-2026-06-18.json",
+    "blockers": [
+      "identity_only_source_expansion_diagnostic_only",
+      "comparison_price_scope_unchanged",
+      "customer_facing_promotion_blocked"
+    ],
+    "capabilityFlags": {
+      "mayWriteDb": false,
+      "mayActivateAliases": false,
+      "mayEnableBroadFuzzyMatching": false,
+      "mayPromoteCustomerFacingMatches": false,
+      "mayExpandComparisonPriceScope": false,
+      "mayPromoteProductionVlm": false
+    },
+    "inputs": {
+      "baselineCatalogRows": 12512,
+      "expandedCatalogRows": 25538,
+      "identityOnlyRowsAdded": 13026,
+      "receiptRows": 27
+    },
+    "baseline": {
+      "receiptRows": 27,
+      "candidateFoundRows": 23,
+      "activeRuntimeRows": 2,
+      "needsReviewRows": 3,
+      "blockedRows": 18,
+      "noCandidateRows": 4,
+      "statusCounts": {
+        "active_runtime": 2,
+        "needs_review": 3,
+        "blocked_ambiguous": 18,
+        "no_candidate": 4
+      },
+      "blockerCounts": {
+        "below_runtime_threshold": 3,
+        "ambiguous_top_candidate": 14,
+        "quantity_value_conflict": 3,
+        "exact_global_code_missing": 4,
+        "variant_token_conflict": 1,
+        "percent_conflict": 1
+      }
+    },
+    "expanded": {
+      "receiptRows": 27,
+      "candidateFoundRows": 23,
+      "activeRuntimeRows": 0,
+      "needsReviewRows": 0,
+      "blockedRows": 23,
+      "noCandidateRows": 4,
+      "statusCounts": {
+        "blocked_ambiguous": 23,
+        "no_candidate": 4
+      },
+      "blockerCounts": {
+        "ambiguous_top_candidate": 18,
+        "quantity_value_conflict": 4,
+        "exact_global_code_missing": 4,
+        "variant_token_conflict": 1,
+        "percent_conflict": 1
+      }
+    },
+    "delta": {
+      "rowsTested": 27,
+      "candidateFoundDelta": 0,
+      "activeRuntimeDelta": -2,
+      "needsReviewDelta": -3,
+      "blockedDelta": 5,
+      "noCandidateDelta": 0,
+      "improvedRowsCount": 0,
+      "worsenedRowsCount": 5,
+      "newlyAmbiguousRowsCount": 5,
+      "blockerCounts": {
+        "ambiguous_top_candidate": 18,
+        "quantity_value_conflict": 4,
+        "exact_global_code_missing": 4,
+        "variant_token_conflict": 1,
+        "percent_conflict": 1
+      }
+    },
+    "identityResolutionBuckets": {
+      "officialIdentityRowResolved": 23,
+      "appCanonicalProductResolved": 0,
+      "priceComparable": 0,
+      "syntheticIdentityOnlyActiveRows": 0
+    },
+    "rows": {
+      "improved": [],
+      "worsened": [
+        {
+          "lineId": "vlm_row_010",
+          "rawName": "מלח ים דק 500 גרם",
+          "itemCode": "523224",
+          "baselineStatus": "active_runtime",
+          "expandedStatus": "blocked_ambiguous",
+          "selectedSourceProductId": "824",
+          "selectedCanonicalProductId": "411",
+          "syntheticIdentityOnly": false
+        },
+        {
+          "lineId": "vlm_row_011",
+          "rawName": "מלח הארץ עדין צנצנת 1 ק\"ג",
+          "itemCode": "523804",
+          "baselineStatus": "needs_review",
+          "expandedStatus": "blocked_ambiguous",
+          "selectedSourceProductId": "4237",
+          "selectedCanonicalProductId": "2624",
+          "syntheticIdentityOnly": false
+        },
+        {
+          "lineId": "vlm_row_014",
+          "rawName": "חטיפים מתוקים עלית 390 גרם",
+          "itemCode": "3806851",
+          "baselineStatus": "needs_review",
+          "expandedStatus": "blocked_ambiguous",
+          "selectedSourceProductId": "1343",
+          "selectedCanonicalProductId": "670",
+          "syntheticIdentityOnly": false
+        },
+        {
+          "lineId": "vlm_row_015",
+          "rawName": "לחם אחיד 750 ג' שופרסל",
+          "itemCode": "7296073219347",
+          "baselineStatus": "active_runtime",
+          "expandedStatus": "blocked_ambiguous",
+          "selectedSourceProductId": "11962",
+          "selectedCanonicalProductId": "10349",
+          "syntheticIdentityOnly": false
+        },
+        {
+          "lineId": "vlm_row_021",
+          "rawName": "כביסה בדין כחול 4 ק'ג",
+          "itemCode": "342856",
+          "baselineStatus": "needs_review",
+          "expandedStatus": "blocked_ambiguous",
+          "selectedSourceProductId": "4169",
+          "selectedCanonicalProductId": "2556",
+          "syntheticIdentityOnly": false
+        }
+      ],
+      "newlyAmbiguous": [
+        {
+          "lineId": "vlm_row_010",
+          "rawName": "מלח ים דק 500 גרם",
+          "itemCode": "523224",
+          "baselineStatus": "active_runtime",
+          "expandedStatus": "blocked_ambiguous",
+          "selectedSourceProductId": "824",
+          "selectedCanonicalProductId": "411",
+          "syntheticIdentityOnly": false
+        },
+        {
+          "lineId": "vlm_row_011",
+          "rawName": "מלח הארץ עדין צנצנת 1 ק\"ג",
+          "itemCode": "523804",
+          "baselineStatus": "needs_review",
+          "expandedStatus": "blocked_ambiguous",
+          "selectedSourceProductId": "4237",
+          "selectedCanonicalProductId": "2624",
+          "syntheticIdentityOnly": false
+        },
+        {
+          "lineId": "vlm_row_014",
+          "rawName": "חטיפים מתוקים עלית 390 גרם",
+          "itemCode": "3806851",
+          "baselineStatus": "needs_review",
+          "expandedStatus": "blocked_ambiguous",
+          "selectedSourceProductId": "1343",
+          "selectedCanonicalProductId": "670",
+          "syntheticIdentityOnly": false
+        },
+        {
+          "lineId": "vlm_row_015",
+          "rawName": "לחם אחיד 750 ג' שופרסל",
+          "itemCode": "7296073219347",
+          "baselineStatus": "active_runtime",
+          "expandedStatus": "blocked_ambiguous",
+          "selectedSourceProductId": "11962",
+          "selectedCanonicalProductId": "10349",
+          "syntheticIdentityOnly": false
+        },
+        {
+          "lineId": "vlm_row_021",
+          "rawName": "כביסה בדין כחול 4 ק'ג",
+          "itemCode": "342856",
+          "baselineStatus": "needs_review",
+          "expandedStatus": "blocked_ambiguous",
+          "selectedSourceProductId": "4169",
+          "selectedCanonicalProductId": "2556",
+          "syntheticIdentityOnly": false
+        }
+      ]
+    },
+    "decision": {
+      "status": "experiment_did_not_meet_safe_lift",
+      "shouldProductionizeIdentityOnlyLayer": false,
+      "readinessDecision": "not_ready_blocked_by_identity_alias",
+      "rationale": [
+        "Expanded official identity evidence did not meet the safe-lift threshold.",
+        "Do not productionize source expansion from this experiment alone."
+      ]
+    }
+  }
+}

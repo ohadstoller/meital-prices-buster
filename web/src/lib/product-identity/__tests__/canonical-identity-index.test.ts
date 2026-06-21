@@ -90,6 +90,26 @@ describe("canonical identity index diagnostics", () => {
     expect(result.blockers).toContain("percent_conflict");
   });
 
+  it("does not fall back to name-token candidates when a valid global barcode is missing", () => {
+    const index = buildCanonicalIdentityIndex(catalogRows);
+
+    const result = matchCanonicalIdentity(
+      {
+        id: "receipt-badin-missing-code",
+        rawName: "בדין מרכך כביסה כחול",
+        itemCode: "7290000000008",
+      },
+      index,
+    );
+
+    expect(result).toMatchObject({
+      status: "no_candidate",
+      selected: null,
+      candidates: [],
+      blockers: ["exact_global_code_missing"],
+    });
+  });
+
   it("summarizes identity stages separately from runtime promotion authority", () => {
     const index = buildCanonicalIdentityIndex(catalogRows);
     const receiptLines: CanonicalIdentityReceiptLine[] = [

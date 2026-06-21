@@ -1,7 +1,7 @@
 {
   "artifact": "identity_only_source_expansion_experiment_cli",
   "artifact_version": "0.1",
-  "generated_at": "2026-06-21T19:09:56.427Z",
+  "generated_at": "2026-06-21T19:20:34.968Z",
   "input_refs": {
     "source_report_ref": "web/experiments/vlm-receipt-intake/output/shufersal-online-85900705011-page1.json",
     "expanded_staging_ref": "docs/data/official-catalog-staging-row-bearing-2026-06-18.json"
@@ -33,40 +33,44 @@
     },
     "baseline": {
       "receiptRows": 27,
-      "candidateFoundRows": 27,
+      "candidateFoundRows": 23,
       "activeRuntimeRows": 2,
       "needsReviewRows": 3,
-      "blockedRows": 22,
-      "noCandidateRows": 0,
+      "blockedRows": 18,
+      "noCandidateRows": 4,
       "statusCounts": {
         "active_runtime": 2,
         "needs_review": 3,
-        "blocked_ambiguous": 22
+        "blocked_ambiguous": 18,
+        "no_candidate": 4
       },
       "blockerCounts": {
         "below_runtime_threshold": 3,
-        "ambiguous_top_candidate": 18,
+        "ambiguous_top_candidate": 14,
         "quantity_value_conflict": 3,
+        "exact_global_code_missing": 4,
         "variant_token_conflict": 1,
         "percent_conflict": 1
       }
     },
     "expanded": {
       "receiptRows": 27,
-      "candidateFoundRows": 27,
+      "candidateFoundRows": 23,
       "activeRuntimeRows": 2,
       "needsReviewRows": 3,
-      "blockedRows": 22,
-      "noCandidateRows": 0,
+      "blockedRows": 18,
+      "noCandidateRows": 4,
       "statusCounts": {
         "active_runtime": 2,
         "needs_review": 3,
-        "blocked_ambiguous": 22
+        "blocked_ambiguous": 18,
+        "no_candidate": 4
       },
       "blockerCounts": {
         "below_runtime_threshold": 3,
-        "ambiguous_top_candidate": 18,
+        "ambiguous_top_candidate": 14,
         "quantity_value_conflict": 3,
+        "exact_global_code_missing": 4,
         "variant_token_conflict": 1,
         "percent_conflict": 1
       }
@@ -83,14 +87,15 @@
       "newlyAmbiguousRowsCount": 0,
       "blockerCounts": {
         "below_runtime_threshold": 3,
-        "ambiguous_top_candidate": 18,
+        "ambiguous_top_candidate": 14,
         "quantity_value_conflict": 3,
+        "exact_global_code_missing": 4,
         "variant_token_conflict": 1,
         "percent_conflict": 1
       }
     },
     "identityResolutionBuckets": {
-      "officialIdentityRowResolved": 27,
+      "officialIdentityRowResolved": 23,
       "appCanonicalProductResolved": 2,
       "priceComparable": 0,
       "syntheticIdentityOnlyActiveRows": 0

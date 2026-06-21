@@ -1,7 +1,7 @@
 {
   "artifact": "canonical_identity_index_diagnostic_cli",
   "artifact_version": "0.1",
-  "generated_at": "2026-06-21T18:29:05.276Z",
+  "generated_at": "2026-06-21T19:20:36.152Z",
   "input_refs": {
     "source_report_ref": "web/experiments/vlm-receipt-intake/output/shufersal-online-85900705011-page1.json"
   },
@@ -30,20 +30,22 @@
     },
     "summary": {
       "receiptRows": 27,
-      "candidateFoundRows": 27,
+      "candidateFoundRows": 23,
       "activeRuntimeRows": 2,
       "needsReviewRows": 3,
-      "blockedRows": 22,
-      "noCandidateRows": 0,
+      "blockedRows": 18,
+      "noCandidateRows": 4,
       "statusCounts": {
         "active_runtime": 2,
         "needs_review": 3,
-        "blocked_ambiguous": 22
+        "blocked_ambiguous": 18,
+        "no_candidate": 4
       },
       "blockerCounts": {
         "below_runtime_threshold": 3,
-        "ambiguous_top_candidate": 18,
+        "ambiguous_top_candidate": 14,
         "quantity_value_conflict": 3,
+        "exact_global_code_missing": 4,
         "variant_token_conflict": 1,
         "percent_conflict": 1
       }
@@ -792,107 +794,6 @@
           ]
         },
         {
-          "lineId": "vlm_row_016",
-          "rawName": "שמן חמניות שופרסל 1ליטר",
-          "itemCode": "7296073484158",
-          "status": "blocked_ambiguous",
-          "selected": {
-            "canonicalProductId": "4787",
-            "canonicalName": "שמן חמניות 1ליטר 15",
-            "sourceProductId": "6400",
-            "sourceItemCode": "7290015888196",
-            "sourceItemName": "שמן חמניות 1ליטר 15",
-            "alias": "שמן חמניות 1ליטר 15",
-            "score": 0.6533,
-            "tokenContainment": 0.8,
-            "tokenJaccard": 0.6667,
-            "evidenceKinds": [
-              "name_tokens"
-            ],
-            "blockers": []
-          },
-          "candidates": [
-            {
-              "canonicalProductId": "4787",
-              "canonicalName": "שמן חמניות 1ליטר 15",
-              "sourceProductId": "6400",
-              "sourceItemCode": "7290015888196",
-              "sourceItemName": "שמן חמניות 1ליטר 15",
-              "alias": "שמן חמניות 1ליטר 15",
-              "score": 0.6533,
-              "tokenContainment": 0.8,
-              "tokenJaccard": 0.6667,
-              "evidenceKinds": [
-                "name_tokens"
-              ],
-              "blockers": []
-            },
-            {
-              "canonicalProductId": "283",
-              "canonicalName": "שמן חמניות+נוגדי חמצון1ל",
-              "sourceProductId": "569",
-              "sourceItemCode": "7290000144467",
-              "sourceItemName": "שמן בריאות חמניות עץ",
-              "alias": "שמן חמניות+נוגדי חמצון1ל",
-              "score": 0.6229,
-              "tokenContainment": 0.8,
-              "tokenJaccard": 0.5714,
-              "evidenceKinds": [
-                "name_tokens"
-              ],
-              "blockers": []
-            },
-            {
-              "canonicalProductId": "283",
-              "canonicalName": "שמן חמניות+נוגדי חמצון1ל",
-              "sourceProductId": "568",
-              "sourceItemCode": "7290000144467",
-              "sourceItemName": "שמן חמניות+נוגדי חמצון1ל",
-              "alias": "שמן חמניות+נוגדי חמצון1ל",
-              "score": 0.6229,
-              "tokenContainment": 0.8,
-              "tokenJaccard": 0.5714,
-              "evidenceKinds": [
-                "name_tokens"
-              ],
-              "blockers": []
-            },
-            {
-              "canonicalProductId": "3047",
-              "canonicalName": "שמן חמניות מילומור 1",
-              "sourceProductId": "4660",
-              "sourceItemCode": "7290002374268",
-              "sourceItemName": "שמן חמניות מילומור 1",
-              "alias": "שמן חמניות מילומור 1",
-              "score": 0.5,
-              "tokenContainment": 0.6,
-              "tokenJaccard": 0.5,
-              "evidenceKinds": [
-                "name_tokens"
-              ],
-              "blockers": []
-            },
-            {
-              "canonicalProductId": "10448",
-              "canonicalName": "שמן קנולה 1 ליטר",
-              "sourceProductId": "12061",
-              "sourceItemCode": "7296073484011",
-              "sourceItemName": "שמן קנולה 1 ליטר",
-              "alias": "שמן קנולה 1 ליטר",
-              "score": 0.5,
-              "tokenContainment": 0.6,
-              "tokenJaccard": 0.5,
-              "evidenceKinds": [
-                "name_tokens"
-              ],
-              "blockers": []
-            }
-          ],
-          "blockers": [
-            "ambiguous_top_candidate"
-          ]
-        },
-        {
           "lineId": "vlm_row_017",
           "rawName": "מחית פירות קיפון 135גר",
           "itemCode": "8715700442473",
@@ -1337,107 +1238,6 @@
           ]
         },
         {
-          "lineId": "vlm_row_022",
-          "rawName": "נוזל כביסה לימונ+11 מאובח",
-          "itemCode": "7296073393634",
-          "status": "blocked_ambiguous",
-          "selected": {
-            "canonicalProductId": "7393",
-            "canonicalName": "אטבי כביסה 24",
-            "sourceProductId": "9006",
-            "sourceItemCode": "7290118070214",
-            "sourceItemName": "אטבי כביסה 24",
-            "alias": "אטבי כביסה 24",
-            "score": 0.1857,
-            "tokenContainment": 0.2,
-            "tokenJaccard": 0.1429,
-            "evidenceKinds": [
-              "name_tokens"
-            ],
-            "blockers": []
-          },
-          "candidates": [
-            {
-              "canonicalProductId": "7393",
-              "canonicalName": "אטבי כביסה 24",
-              "sourceProductId": "9006",
-              "sourceItemCode": "7290118070214",
-              "sourceItemName": "אטבי כביסה 24",
-              "alias": "אטבי כביסה 24",
-              "score": 0.1857,
-              "tokenContainment": 0.2,
-              "tokenJaccard": 0.1429,
-              "evidenceKinds": [
-                "name_tokens"
-              ],
-              "blockers": []
-            },
-            {
-              "canonicalProductId": "7394",
-              "canonicalName": "אטבי כביסה בשקית",
-              "sourceProductId": "9007",
-              "sourceItemCode": "7290118070221",
-              "sourceItemName": "אטבי כביסה בשקית",
-              "alias": "אטבי כביסה בשקית",
-              "score": 0.1857,
-              "tokenContainment": 0.2,
-              "tokenJaccard": 0.1429,
-              "evidenceKinds": [
-                "name_tokens"
-              ],
-              "blockers": []
-            },
-            {
-              "canonicalProductId": "7204",
-              "canonicalName": "אטבי כביסה צבעוניים",
-              "sourceProductId": "8817",
-              "sourceItemCode": "7290116053172",
-              "sourceItemName": "אטבי כביסה צבעוניים",
-              "alias": "אטבי כביסה צבעוניים",
-              "score": 0.1857,
-              "tokenContainment": 0.2,
-              "tokenJaccard": 0.1429,
-              "evidenceKinds": [
-                "name_tokens"
-              ],
-              "blockers": []
-            },
-            {
-              "canonicalProductId": "4212",
-              "canonicalName": "אינסטלטור נוזל לפתיח",
-              "sourceProductId": "5825",
-              "sourceItemCode": "7290012117916",
-              "sourceItemName": "אינסטלטור נוזל לפתיח",
-              "alias": "אינסטלטור נוזל לפתיח",
-              "score": 0.1857,
-              "tokenContainment": 0.2,
-              "tokenJaccard": 0.1429,
-              "evidenceKinds": [
-                "name_tokens"
-              ],
-              "blockers": []
-            },
-            {
-              "canonicalProductId": "8582",
-              "canonicalName": "אריאל קפסולות כביסה",
-              "sourceProductId": "10195",
-              "sourceItemCode": "8006540951859",
-              "sourceItemName": "אריאל קפסולות כביסה",
-              "alias": "אריאל קפסולות כביסה",
-              "score": 0.1857,
-              "tokenContainment": 0.2,
-              "tokenJaccard": 0.1429,
-              "evidenceKinds": [
-                "name_tokens"
-              ],
-              "blockers": []
-            }
-          ],
-          "blockers": [
-            "ambiguous_top_candidate"
-          ]
-        },
-        {
           "lineId": "vlm_row_023",
           "rawName": "נוזל כביסה עם מסאבאב 1 ליטר",
           "itemCode": "3807246",
@@ -1525,107 +1325,6 @@
               "sourceItemCode": "7290108358155",
               "sourceItemName": "נוזל מרוכז שמן אורנים 1ל",
               "alias": "נוזל מרוכז שמן אורנים 1ל",
-              "score": 0.3967,
-              "tokenContainment": 0.5,
-              "tokenJaccard": 0.3333,
-              "evidenceKinds": [
-                "name_tokens"
-              ],
-              "blockers": []
-            }
-          ],
-          "blockers": [
-            "ambiguous_top_candidate"
-          ]
-        },
-        {
-          "lineId": "vlm_row_024",
-          "rawName": "טופין פיקנטי 300 גרם",
-          "itemCode": "7290110322038",
-          "status": "blocked_ambiguous",
-          "selected": {
-            "canonicalProductId": "1941",
-            "canonicalName": "מלטיזרס 300 גר",
-            "sourceProductId": "3554",
-            "sourceItemCode": "5000159567350",
-            "sourceItemName": "מלטיזרס 300 גר",
-            "alias": "מלטיזרס 300 גר",
-            "score": 0.418,
-            "tokenContainment": 0.5,
-            "tokenJaccard": 0.4,
-            "evidenceKinds": [
-              "name_tokens"
-            ],
-            "blockers": []
-          },
-          "candidates": [
-            {
-              "canonicalProductId": "1941",
-              "canonicalName": "מלטיזרס 300 גר",
-              "sourceProductId": "3554",
-              "sourceItemCode": "5000159567350",
-              "sourceItemName": "מלטיזרס 300 גר",
-              "alias": "מלטיזרס 300 גר",
-              "score": 0.418,
-              "tokenContainment": 0.5,
-              "tokenJaccard": 0.4,
-              "evidenceKinds": [
-                "name_tokens"
-              ],
-              "blockers": []
-            },
-            {
-              "canonicalProductId": "4918",
-              "canonicalName": "עמבה 300 ג",
-              "sourceProductId": "6531",
-              "sourceItemCode": "7290016440584",
-              "sourceItemName": "עמבה 300 ג",
-              "alias": "עמבה 300 ג",
-              "score": 0.418,
-              "tokenContainment": 0.5,
-              "tokenJaccard": 0.4,
-              "evidenceKinds": [
-                "name_tokens"
-              ],
-              "blockers": []
-            },
-            {
-              "canonicalProductId": "515",
-              "canonicalName": "אובלטים קימל 300 גר",
-              "sourceProductId": "1033",
-              "sourceItemCode": "7290003744428",
-              "sourceItemName": "אובלטים עם קימל 300",
-              "alias": "אובלטים קימל 300 גר",
-              "score": 0.3967,
-              "tokenContainment": 0.5,
-              "tokenJaccard": 0.3333,
-              "evidenceKinds": [
-                "name_tokens"
-              ],
-              "blockers": []
-            },
-            {
-              "canonicalProductId": "515",
-              "canonicalName": "אובלטים קימל 300 גר",
-              "sourceProductId": "1032",
-              "sourceItemCode": "7290003744428",
-              "sourceItemName": "אובלטים קימל 300 גר",
-              "alias": "אובלטים קימל 300 גר",
-              "score": 0.3967,
-              "tokenContainment": 0.5,
-              "tokenJaccard": 0.3333,
-              "evidenceKinds": [
-                "name_tokens"
-              ],
-              "blockers": []
-            },
-            {
-              "canonicalProductId": "9548",
-              "canonicalName": "אובלטים שומשום 300 גרם",
-              "sourceProductId": "11161",
-              "sourceItemCode": "7290003744855",
-              "sourceItemName": "אובלטים שומשום 300 גרם",
-              "alias": "אובלטים שומשום 300 גרם",
               "score": 0.3967,
               "tokenContainment": 0.5,
               "tokenJaccard": 0.3333,
@@ -2761,110 +2460,54 @@
           "blockers": [
             "ambiguous_top_candidate"
           ]
+        }
+      ],
+      "noCandidate": [
+        {
+          "lineId": "vlm_row_016",
+          "rawName": "שמן חמניות שופרסל 1ליטר",
+          "itemCode": "7296073484158",
+          "status": "no_candidate",
+          "selected": null,
+          "candidates": [],
+          "blockers": [
+            "exact_global_code_missing"
+          ]
+        },
+        {
+          "lineId": "vlm_row_022",
+          "rawName": "נוזל כביסה לימונ+11 מאובח",
+          "itemCode": "7296073393634",
+          "status": "no_candidate",
+          "selected": null,
+          "candidates": [],
+          "blockers": [
+            "exact_global_code_missing"
+          ]
+        },
+        {
+          "lineId": "vlm_row_024",
+          "rawName": "טופין פיקנטי 300 גרם",
+          "itemCode": "7290110322038",
+          "status": "no_candidate",
+          "selected": null,
+          "candidates": [],
+          "blockers": [
+            "exact_global_code_missing"
+          ]
         },
         {
           "lineId": "vlm_row_045",
           "rawName": "סדרן עלים",
           "itemCode": "7296073362777",
-          "status": "blocked_ambiguous",
-          "selected": {
-            "canonicalProductId": "2814",
-            "canonicalName": "טימין עלים",
-            "sourceProductId": "4427",
-            "sourceItemCode": "7290001680827",
-            "sourceItemName": "טימין עלים",
-            "alias": "טימין עלים",
-            "score": 0.3967,
-            "tokenContainment": 0.5,
-            "tokenJaccard": 0.3333,
-            "evidenceKinds": [
-              "name_tokens"
-            ],
-            "blockers": []
-          },
-          "candidates": [
-            {
-              "canonicalProductId": "2814",
-              "canonicalName": "טימין עלים",
-              "sourceProductId": "4427",
-              "sourceItemCode": "7290001680827",
-              "sourceItemName": "טימין עלים",
-              "alias": "טימין עלים",
-              "score": 0.3967,
-              "tokenContainment": 0.5,
-              "tokenJaccard": 0.3333,
-              "evidenceKinds": [
-                "name_tokens"
-              ],
-              "blockers": []
-            },
-            {
-              "canonicalProductId": "8171",
-              "canonicalName": "סלק עלים רמי לוי",
-              "sourceProductId": "9784",
-              "sourceItemCode": "7290122182064",
-              "sourceItemName": "סלק עלים רמי לוי",
-              "alias": "סלק עלים",
-              "score": 0.3967,
-              "tokenContainment": 0.5,
-              "tokenJaccard": 0.3333,
-              "evidenceKinds": [
-                "name_tokens"
-              ],
-              "blockers": []
-            },
-            {
-              "canonicalProductId": "2805",
-              "canonicalName": "שמיר עלים",
-              "sourceProductId": "4418",
-              "sourceItemCode": "7290001680438",
-              "sourceItemName": "שמיר עלים",
-              "alias": "שמיר עלים",
-              "score": 0.3967,
-              "tokenContainment": 0.5,
-              "tokenJaccard": 0.3333,
-              "evidenceKinds": [
-                "name_tokens"
-              ],
-              "blockers": []
-            },
-            {
-              "canonicalProductId": "8160",
-              "canonicalName": "סלק עלים מהדרין רמי",
-              "sourceProductId": "9773",
-              "sourceItemCode": "7290122180923",
-              "sourceItemName": "סלק עלים מהדרין רמי",
-              "alias": "סלק עלים מהדרין",
-              "score": 0.37,
-              "tokenContainment": 0.5,
-              "tokenJaccard": 0.25,
-              "evidenceKinds": [
-                "name_tokens"
-              ],
-              "blockers": []
-            },
-            {
-              "canonicalProductId": "10618",
-              "canonicalName": "סלרי עלים )ק(",
-              "sourceProductId": "12231",
-              "sourceItemCode": "7296073706939",
-              "sourceItemName": "סלרי עלים )ק(",
-              "alias": "סלרי עלים )ק(",
-              "score": 0.37,
-              "tokenContainment": 0.5,
-              "tokenJaccard": 0.25,
-              "evidenceKinds": [
-                "name_tokens"
-              ],
-              "blockers": []
-            }
-          ],
+          "status": "no_candidate",
+          "selected": null,
+          "candidates": [],
           "blockers": [
-            "ambiguous_top_candidate"
+            "exact_global_code_missing"
           ]
         }
-      ],
-      "noCandidate": []
+      ]
     }
   }
 }

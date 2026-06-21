@@ -42,6 +42,7 @@ export type CanonicalIdentityBlocker =
   | ProductNameSignalBlocker
   | "ambiguous_top_candidate"
   | "below_runtime_threshold"
+  | "exact_global_code_missing"
   | "no_identity_candidate"
   | "weak_identity_evidence";
 
@@ -184,7 +185,12 @@ export function matchCanonicalIdentity(
   const candidateEvidence = new Map<string, CandidateEvidence>();
 
   if (receiptCode.normalizedCode) {
-    for (const alias of index.aliasesByExactCode.get(receiptCode.normalizedCode) ?? []) {
+    const exactCodeAliases = index.aliasesByExactCode.get(receiptCode.normalizedCode) ?? [];
+    if (receiptCode.isGlobalBarcode && exactCodeAliases.length === 0) {
+      return result(line, "no_candidate", null, [], ["exact_global_code_missing"]);
+    }
+
+    for (const alias of exactCodeAliases) {
       addCandidateEvidence(candidateEvidence, alias, "exact_code");
     }
 

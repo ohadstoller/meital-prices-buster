@@ -18,14 +18,16 @@ This is not a comparison-price expansion. Broader official rows are identity evi
 ## Result
 
 - Rows tested: `27`
-- Baseline candidate-found rows: `27`
-- Expanded candidate-found rows: `27`
+- Baseline candidate-found rows: `23`
+- Expanded candidate-found rows: `23`
 - Baseline active-runtime rows: `2`
 - Expanded active-runtime rows: `2`
 - Baseline needs-review rows: `3`
 - Expanded needs-review rows: `3`
-- Baseline blocked rows: `22`
-- Expanded blocked rows: `22`
+- Baseline blocked rows: `18`
+- Expanded blocked rows: `18`
+- Baseline no-candidate rows: `4`
+- Expanded no-candidate rows: `4`
 - Improved rows: `0`
 - Worsened rows: `0`
 - Newly ambiguous rows: `0`
@@ -33,11 +35,13 @@ This is not a comparison-price expansion. Broader official rows are identity evi
 
 The experiment did not meet the safe-lift threshold. It should not be productionized.
 
+An additional stress check against the fuller selected-store staging artifact is recorded in [`identity-only-source-expansion-experiment-selected-store-full-vlm-shufersal-online-2026-06-21.json`](./identity-only-source-expansion-experiment-selected-store-full-vlm-shufersal-online-2026-06-21.json). It added `13,026` synthetic identity-only rows, improved `0` rows, worsened `5` rows, and created `5` newly ambiguous rows. That reinforces the decision not to productionize blind source expansion from this evidence.
+
 ## Readiness Impact
 
 Current readiness decision: `not_ready_blocked_by_identity_alias`.
 
-Reason: intake for this canary is materially improved and identity candidates are found for every accepted row, but the identity index still cannot safely promote most candidates. The dominant blocker remains ambiguity and package/name/quantity conflict handling, not live deploy or blank OCR.
+Reason: intake for this canary is materially improved, but the identity index still cannot safely promote most candidates. The dominant blocker remains identity ambiguity and package/name/quantity conflict handling, with `4` explicit exact-global-code source misses now failing closed instead of falling back to name matching.
 
 ## Capability Flags
 

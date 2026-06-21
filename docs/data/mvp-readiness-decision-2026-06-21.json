@@ -5,7 +5,7 @@
   "decision": "not_ready_blocked_by_identity_alias",
   "primary_blocker": "identity/alias",
   "secondary_blockers": [
-    "source coverage for broader identity evidence may still matter, but the current Shufersal Online canary already finds identity candidates for 27/27 accepted rows",
+    "source coverage remains a secondary blocker for 4 valid global-code rows now classified as exact_global_code_missing",
     "price evidence and live/deploy proof are not the dominant blocker for this checkpoint"
   ],
   "evidence_refs": {
@@ -16,13 +16,17 @@
   },
   "checkpoint_counts": {
     "accepted_vlm_rows": 27,
-    "identity_candidates_found": 27,
+    "identity_candidates_found": 23,
     "active_runtime_candidates": 2,
     "needs_review_candidates": 3,
-    "blocked_candidates": 22,
+    "blocked_candidates": 18,
+    "no_candidate_rows": 4,
     "identity_only_experiment_improved_rows": 0,
     "identity_only_experiment_worsened_rows": 0,
-    "identity_only_experiment_newly_ambiguous_rows": 0
+    "identity_only_experiment_newly_ambiguous_rows": 0,
+    "selected_store_full_identity_experiment_improved_rows": 0,
+    "selected_store_full_identity_experiment_worsened_rows": 5,
+    "selected_store_full_identity_experiment_newly_ambiguous_rows": 5
   },
   "capability_flags": {
     "ready_for_constrained_mvp_demo": false,
@@ -33,5 +37,5 @@
     "may_claim_arbitrary_hebrew_receipt_support": false,
     "may_expand_comparison_price_scope": false
   },
-  "next_recommended_decision": "Either accept a constrained demo that explicitly shows diagnostic extraction plus many blocked/unmatched rows, or run one evaluator-backed identity ambiguity-resolution slice that targets ambiguous_top_candidate/package/quantity conflicts. Do not run additional speculative source expansion from the current identity-only experiment."
+  "next_recommended_decision": "Either accept a constrained demo that explicitly shows diagnostic extraction plus many blocked/unmatched rows, or run one evaluator-backed identity ambiguity-resolution slice that targets ambiguous_top_candidate/package/quantity conflicts. Treat exact_global_code_missing rows as a source-coverage sub-blocker and do not rescue them with name matching. Do not run additional speculative source expansion from the current identity-only experiments."
 }
