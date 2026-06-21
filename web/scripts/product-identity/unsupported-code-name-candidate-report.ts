@@ -69,6 +69,7 @@ interface UnsupportedCodeNameCandidateReport {
     input_rows: number;
     missing_code_rows: number;
     name_package_candidate_rows: number;
+    private_code_global_suffix_candidate_rows: number;
     private_or_non_global_code_rows: number;
     unsupported_or_missing_code_rows: number;
   };
@@ -98,7 +99,9 @@ interface UnsupportedCodeNameCandidateRow {
   decision: {
     blockers: string[];
     next_action: "add_evaluator_positive_and_near_miss_cases_before_runtime_use";
-    status: "review_only_name_package_candidate";
+    status:
+      | "review_only_name_package_candidate"
+      | "review_only_private_code_global_suffix_candidate";
   };
   line_total: number | null;
   normalized_name: string;
@@ -129,6 +132,8 @@ const DEFAULT_OFFLINE_FUZZY_REPORT_PATH = path.join(
   REPO_ROOT,
   "docs/data/offline-fuzzy-imported-catalog-current-corpus-2026-06-21.json",
 );
+const PRIVATE_CODE_GLOBAL_SUFFIX_REVIEW_BLOCKER =
+  "private_code_global_suffix_review_only";
 
 function parseArgs(argv: string[]): CliOptions {
   const options: CliOptions = {
@@ -179,12 +184,16 @@ function run(options: CliOptions): UnsupportedCodeNameCandidateReport {
     .map(toNameCandidateRow)
     .filter((row): row is UnsupportedCodeNameCandidateRow => row !== null);
   const rows = candidateRows.slice(0, options.maxRows);
+  const privateCodeGlobalSuffixCandidateRows = candidateRows.filter((row) =>
+    row.top_name_candidate.blockers.includes(PRIVATE_CODE_GLOBAL_SUFFIX_REVIEW_BLOCKER),
+  ).length;
   const counts = {
     evaluator_ready_rows: 0 as const,
     global_code_rows_excluded: offlineFuzzyReport.row_candidates.filter(isGlobalCodeRow).length,
     input_rows: offlineFuzzyReport.row_candidates.length,
     missing_code_rows: unsupportedRows.filter((row) => !row.code || row.code_shape === "missing_code").length,
     name_package_candidate_rows: candidateRows.length,
+    private_code_global_suffix_candidate_rows: privateCodeGlobalSuffixCandidateRows,
     private_or_non_global_code_rows: unsupportedRows.filter(
       (row) => row.code && row.code_shape !== "missing_code",
     ).length,
@@ -218,6 +227,7 @@ function toNameCandidateRow(
   const nextCandidate = row.top_candidates.find(
     (candidate) => candidate.pair_id !== topCandidate.pair_id,
   );
+  const suffixCandidate = isPrivateCodeGlobalSuffixReviewCandidate(topCandidate);
 
   return {
     chain_code: row.chain_code,
@@ -226,7 +236,9 @@ function toNameCandidateRow(
     decision: {
       blockers: [
         "unsupported_receipt_code_ignored_as_source_truth",
-        "name_package_candidate_is_review_only",
+        suffixCandidate
+          ? "private_code_global_suffix_candidate_is_review_only"
+          : "name_package_candidate_is_review_only",
         "evaluator_guardrails_required_before_runtime_use",
         "runtime_candidate_matching_not_enabled_by_this_report",
         "fuzzy_matching_not_enabled_by_this_report",
@@ -234,7 +246,9 @@ function toNameCandidateRow(
         "live_proof_not_promoted_by_this_report",
       ],
       next_action: "add_evaluator_positive_and_near_miss_cases_before_runtime_use",
-      status: "review_only_name_package_candidate",
+      status: suffixCandidate
+        ? "review_only_private_code_global_suffix_candidate"
+        : "review_only_name_package_candidate",
     },
     line_total: row.line_total,
     normalized_name: row.normalized_name,
@@ -355,10 +369,22 @@ function isGlobalCodeValue(code: string | null): boolean {
 }
 
 function isReviewCandidate(candidate: OfflineFuzzyCandidate): boolean {
-  return (
+  const noHardGateReviewCandidate =
     (candidate.score_band === "review_candidate" ||
       candidate.score_band === "strong_review_candidate") &&
     candidate.hard_gates.length === 0 &&
+    candidate.current_price_count > 0 &&
+    candidate.source_row_count > 0;
+
+  return noHardGateReviewCandidate || isPrivateCodeGlobalSuffixReviewCandidate(candidate);
+}
+
+function isPrivateCodeGlobalSuffixReviewCandidate(
+  candidate: OfflineFuzzyCandidate,
+): boolean {
+  return (
+    candidate.score_band === "review_candidate" &&
+    candidate.blockers.includes(PRIVATE_CODE_GLOBAL_SUFFIX_REVIEW_BLOCKER) &&
     candidate.current_price_count > 0 &&
     candidate.source_row_count > 0
   );

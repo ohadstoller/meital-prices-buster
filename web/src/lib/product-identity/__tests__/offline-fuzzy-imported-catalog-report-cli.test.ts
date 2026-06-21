@@ -916,6 +916,163 @@ describe(
       );
     });
 
+    it("surfaces unique private-code global-barcode suffix matches as review-only evidence", () => {
+      const tempRoot = createTempRoot();
+      const coveragePath = writeJson(tempRoot, "coverage.json", {
+        parsed_rows_included: true,
+        scans: [
+          {
+            receipt_id: "ignored_local_receipt_019",
+            parsedRows: [
+              {
+                row_id: "parsed_row_11",
+                code: "3427154",
+                code_shape: "other_numeric_shape",
+                name: "שמן זית כתית",
+                line_total: 32.9,
+              },
+            ],
+          },
+        ],
+      });
+      const catalogPath = writeJson(tempRoot, "catalog.json", {
+        canonical_products: [
+          {
+            canonical_product_id: "201",
+            canonical_key: "cp_olive_oil_suffix",
+            canonical_name: "שמן זית כתית מעולה ט",
+            normalized_name: "שמן זית כתית מעולה ט",
+            brand: null,
+            manufacturer_name: null,
+            category: null,
+            quantity_value: null,
+            quantity_unit: null,
+            pack_count: null,
+            barcode_aliases: [],
+            source_rows: [
+              {
+                source_product_id: "301",
+                canonical_key: "cp_olive_oil_suffix",
+                source_item_code: "7290003427154",
+                source_item_name: "שמן זית כתית מעולה ט",
+                normalized_name: "שמן זית כתית מעולה ט",
+                barcode_kind: "global_ean13",
+              },
+            ],
+            current_prices: [
+              {
+                source_product_id: "301",
+                source_item_code: "7290003427154",
+                price: 29.9,
+                snapshot_date: "2026-06-20",
+              },
+            ],
+          },
+        ],
+      });
+
+      const result = runCli([
+        "--coverage",
+        coveragePath,
+        "--catalog-fixture",
+        catalogPath,
+        "--max-candidates-per-row",
+        "1",
+      ]);
+      const report = JSON.parse(result.stdout);
+
+      expect(result.status).toBe(0);
+      expect(report.rows_with_review_candidates).toBe(1);
+      expect(report.row_candidates[0].top_candidates[0]).toMatchObject({
+        canonical_key: "cp_olive_oil_suffix",
+        score_band: "review_candidate",
+        hard_gates: ["private_code_without_chain_context"],
+        may_match_runtime: false,
+        may_enable_fuzzy_matching: false,
+      });
+      expect(report.row_candidates[0].top_candidates[0].blockers).toContain(
+        "private_code_global_suffix_review_only",
+      );
+    });
+
+    it("keeps private-code suffix matches blocked when the suffix is not unique", () => {
+      const tempRoot = createTempRoot();
+      const coveragePath = writeJson(tempRoot, "coverage.json", {
+        parsed_rows_included: true,
+        scans: [
+          {
+            receipt_id: "ignored_local_receipt_019",
+            parsedRows: [
+              {
+                row_id: "parsed_row_11",
+                code: "3427154",
+                code_shape: "other_numeric_shape",
+                name: "שמן זית כתית",
+                line_total: 32.9,
+              },
+            ],
+          },
+        ],
+      });
+      const catalogProduct = (id: string, canonicalName: string) => ({
+        canonical_product_id: id,
+        canonical_key: `cp_olive_oil_suffix_${id}`,
+        canonical_name: canonicalName,
+        normalized_name: canonicalName,
+        brand: null,
+        manufacturer_name: null,
+        category: null,
+        quantity_value: null,
+        quantity_unit: null,
+        pack_count: null,
+        barcode_aliases: [`7290003427154`],
+        source_rows: [
+          {
+            source_product_id: `source_${id}`,
+            canonical_key: `cp_olive_oil_suffix_${id}`,
+            source_item_code: "7290003427154",
+            source_item_name: canonicalName,
+            normalized_name: canonicalName,
+            barcode_kind: "global_ean13",
+          },
+        ],
+        current_prices: [
+          {
+            source_product_id: `source_${id}`,
+            source_item_code: "7290003427154",
+            price: 29.9,
+            snapshot_date: "2026-06-20",
+          },
+        ],
+      });
+      const catalogPath = writeJson(tempRoot, "catalog.json", {
+        canonical_products: [
+          catalogProduct("201", "שמן זית כתית מעולה ט"),
+          catalogProduct("202", "שמן זית כתית מעולה ס"),
+        ],
+      });
+
+      const result = runCli([
+        "--coverage",
+        coveragePath,
+        "--catalog-fixture",
+        catalogPath,
+        "--max-candidates-per-row",
+        "2",
+      ]);
+      const report = JSON.parse(result.stdout);
+
+      expect(result.status).toBe(0);
+      expect(report.rows_with_review_candidates).toBe(0);
+      expect(report.row_candidates[0].top_candidates).toHaveLength(2);
+      expect(
+        report.row_candidates[0].top_candidates.some(
+          (candidate: { blockers: string[] }) =>
+            candidate.blockers.includes("private_code_global_suffix_review_only"),
+        ),
+      ).toBe(false);
+    });
+
     it("fails closed in imported DB mode without a database URL", () => {
       const tempRoot = createTempRoot();
       const coveragePath = writeJson(tempRoot, "coverage.json", {

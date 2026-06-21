@@ -37,9 +37,18 @@ const NOISE_NAME_TOKENS = new Set([
 ]);
 const SOURCE_INDEPENDENT_CONTAINED_PACKAGE_REVIEW_BLOCKER =
   "source_independent_contained_package_review_only";
+const PRIVATE_CODE_GLOBAL_SUFFIX_REVIEW_BLOCKER =
+  "private_code_global_suffix_review_only";
 const CONTAINED_PACKAGE_MIN_SCORE = 0.5;
 const CONTAINED_PACKAGE_MIN_TOKEN_JACCARD = 0.65;
 const CONTAINED_PACKAGE_MIN_UNGATED_GAP = 0.08;
+const PRIVATE_CODE_SUFFIX_MIN_LENGTH = 6;
+const PRIVATE_CODE_SUFFIX_MIN_SCORE = 0.35;
+const PRIVATE_CODE_SUFFIX_MIN_TOKEN_JACCARD = 0.55;
+const PRIVATE_CODE_SUFFIX_ALLOWED_HARD_GATES = new Set<OfflineMatchHardGateKey>([
+  "private_code_without_chain_context",
+  "ambiguous_score_tie",
+]);
 
 interface PgClientConfig {
   connectionString: string;
@@ -132,6 +141,7 @@ interface CatalogSearchEntry {
   chainKeys: Set<string>;
   meaningfulTokens: Set<string>;
   product: ImportedCatalogProduct;
+  sourceCodes: string[];
 }
 
 interface ReceiptSourceContext {
@@ -791,6 +801,7 @@ function toCatalogSearchEntry(product: ImportedCatalogProduct): CatalogSearchEnt
       ].join(" "),
     ),
     product,
+    sourceCodes: globalSourceCodesForProduct(product),
   };
 }
 
@@ -799,7 +810,10 @@ function shouldScoreCandidatePair(
   rowTokens: Set<string>,
   catalogEntry: CatalogSearchEntry,
 ): boolean {
-  if (!hasTokenOverlap(rowTokens, catalogEntry.meaningfulTokens)) {
+  if (
+    !hasTokenOverlap(rowTokens, catalogEntry.meaningfulTokens) &&
+    !hasPrivateCodeGlobalSuffixSupport(row, catalogEntry)
+  ) {
     return false;
   }
 
@@ -809,6 +823,41 @@ function shouldScoreCandidatePair(
   }
 
   return true;
+}
+
+function hasPrivateCodeGlobalSuffixSupport(
+  row: ParsedReceiptRow,
+  catalogEntry: CatalogSearchEntry,
+): boolean {
+  if (!isPrivateCodeSuffixCandidate(row.code, row.code_shape)) return false;
+  return catalogEntry.sourceCodes.some((sourceCode) => sourceCode.endsWith(row.code ?? ""));
+}
+
+function isPrivateCodeSuffixCandidate(
+  code: string | null,
+  codeShape: string | null,
+): code is string {
+  if (!code || !/^\d+$/u.test(code)) return false;
+  if (code.length < PRIVATE_CODE_SUFFIX_MIN_LENGTH) return false;
+  return ![
+    "global_ean13_shape",
+    "global_upca_shape",
+    "global_ean8_shape",
+  ].includes(codeShape ?? "");
+}
+
+function globalSourceCodesForProduct(product: ImportedCatalogProduct): string[] {
+  const codes = [
+    ...product.barcode_aliases,
+    ...product.source_rows.map((sourceRow) => sourceRow.source_item_code),
+  ];
+
+  return uniqueStrings(
+    codes.filter((code) => {
+      const classified = classifySourceCode(code);
+      return Boolean(classified.normalizedCode && classified.isGlobalBarcode);
+    }),
+  );
 }
 
 function hasTokenOverlap(left: Set<string>, right: Set<string>): boolean {
@@ -974,12 +1023,13 @@ function toCandidateOutput(
     throw new Error("Scored imported-catalog fuzzy candidate is missing pair metadata.");
   }
   const { catalogProduct } = metadata;
+  const globalSourceCodes = globalSourceCodesForProduct(catalogProduct);
   const output: ImportedCatalogCandidateOutput = {
     pair_id: score.pairId,
     canonical_product_id: catalogProduct.canonical_product_id,
     canonical_key: catalogProduct.canonical_key,
     canonical_name: catalogProduct.canonical_name,
-    barcode_aliases: catalogProduct.barcode_aliases,
+    barcode_aliases: globalSourceCodes,
     current_price_count: catalogProduct.current_prices.length,
     source_row_count: catalogProduct.source_rows.length,
     score: score.score,
@@ -1012,7 +1062,81 @@ function toCandidateOutput(
     };
   }
 
+  if (
+    reportContext &&
+    isPrivateCodeGlobalSuffixReviewCandidate({
+      candidate: output,
+      metadataByPairId,
+      receiptRow: reportContext.receiptRow,
+      rowScores: reportContext.rowScores,
+      score,
+    })
+  ) {
+    return {
+      ...output,
+      score_band: "review_candidate",
+      blockers: uniqueStrings([
+        ...output.blockers,
+        PRIVATE_CODE_GLOBAL_SUFFIX_REVIEW_BLOCKER,
+      ]),
+    };
+  }
+
   return output;
+}
+
+function isPrivateCodeGlobalSuffixReviewCandidate({
+  candidate,
+  metadataByPairId,
+  receiptRow,
+  rowScores,
+  score,
+}: {
+  candidate: ImportedCatalogCandidateOutput;
+  metadataByPairId: Map<string, CandidateMetadata>;
+  receiptRow: ParsedReceiptRow;
+  rowScores: OfflineProductCandidatePairScore[];
+  score: OfflineProductCandidatePairScore;
+}): boolean {
+  if (!isPrivateCodeSuffixCandidate(receiptRow.code, receiptRow.code_shape)) return false;
+  const receiptCode = receiptRow.code;
+  if (candidate.current_price_count <= 0 || candidate.source_row_count <= 0) return false;
+  if (score.score < PRIVATE_CODE_SUFFIX_MIN_SCORE) return false;
+  if (componentScore(score, "token_jaccard") < PRIVATE_CODE_SUFFIX_MIN_TOKEN_JACCARD) {
+    return false;
+  }
+  if (componentScore(score, "token_containment") < 1) return false;
+  if (
+    score.hardGates.some(
+      (gate) => !PRIVATE_CODE_SUFFIX_ALLOWED_HARD_GATES.has(gate.key),
+    )
+  ) {
+    return false;
+  }
+  if (!score.pairId || !candidateHasCodeSuffix(candidate, receiptCode)) return false;
+
+  const suffixSupportedScores = rowScores.filter((rowScore) => {
+    if (!rowScore.pairId) return false;
+    const metadata = metadataByPairId.get(rowScore.pairId);
+    if (!metadata) return false;
+    return catalogProductHasCodeSuffix(metadata.catalogProduct, receiptCode);
+  });
+
+  return suffixSupportedScores.length === 1;
+}
+
+function candidateHasCodeSuffix(
+  candidate: ImportedCatalogCandidateOutput,
+  receiptCode: string,
+): boolean {
+  return candidate.barcode_aliases.some((code) => code.endsWith(receiptCode));
+}
+
+function catalogProductHasCodeSuffix(
+  product: ImportedCatalogProduct,
+  receiptCode: string,
+): boolean {
+  return globalSourceCodesForProduct(product).some((code) => code.endsWith(receiptCode));
 }
 
 function isSourceIndependentContainedPackageReviewCandidate({
