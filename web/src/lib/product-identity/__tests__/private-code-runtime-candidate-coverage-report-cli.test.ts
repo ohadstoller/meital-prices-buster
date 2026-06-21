@@ -88,6 +88,7 @@ describe(
       expect(result.stderr).toBe("");
       expect(report).toMatchObject({
         artifact: "private_code_runtime_candidate_coverage_report",
+        artifact_version: "1.1",
         status: "blocked_no_evaluator_ready_private_code_candidates",
         counts: {
           private_or_non_global_candidate_codes: 1,
@@ -388,6 +389,63 @@ describe(
       });
     });
 
+    it("keeps stale same-corpus coverage ahead of composite-line classification", () => {
+      const tempRoot = createTempRoot();
+      const broaderSourcePath = writeJson(tempRoot, "broader-source.json", {
+        artifact: "broader_source_evidence_inspection_report",
+        capability_flags: failClosedBroaderFlags(),
+        candidates: [
+          {
+            decision: { status: "blocked_private_or_non_global_code" },
+            receipt_rows: [
+              {
+                receipt_id: "ignored_local_receipt_009",
+                row_id: "parsed_row_02",
+                code: "3839998",
+                code_shape: "other_numeric_shape",
+                name: "עגבניות מרוסק/מחית/חומוס",
+              },
+            ],
+          },
+        ],
+      });
+      const offlineFuzzyPath = writeJson(tempRoot, "offline-fuzzy.json", {
+        artifact: "offline_fuzzy_imported_catalog_report",
+        capability_flags: failClosedOfflineFlags(),
+        row_candidates: [],
+      });
+
+      const result = runCli([
+        "--broader-source-evidence",
+        broaderSourcePath,
+        "--offline-fuzzy-report",
+        offlineFuzzyPath,
+      ]);
+      const report = JSON.parse(result.stdout);
+
+      expect(result.status).toBe(0);
+      expect(report.next_required_data).toMatchObject({
+        blocked_rows_by_required_input: {
+          same_corpus_offline_fuzzy_row: 1,
+          composite_receipt_line_resolution: 0,
+        },
+        largest_blocker_bucket: "same_corpus_offline_fuzzy_row",
+        primary_unlock: "same_corpus_offline_fuzzy_row",
+        safe_next_actions: ["rerun_offline_fuzzy_for_same_corpus"],
+      });
+      expect(report.rows[0]).toMatchObject({
+        decision: {
+          blockers: ["offline_fuzzy_report_missing_matching_receipt_row"],
+          next_action: "regenerate_offline_fuzzy_report_for_same_corpus",
+          status: "blocked_no_offline_fuzzy_row",
+        },
+        next_required_data: {
+          required_input: "same_corpus_offline_fuzzy_row",
+          safe_next_action: "rerun_offline_fuzzy_for_same_corpus",
+        },
+      });
+    });
+
     it("surfaces review-only candidates for evaluator packets after selected-store context exists", () => {
       const tempRoot = createTempRoot();
       const broaderSourcePath = writeJson(tempRoot, "broader-source.json", {
@@ -459,6 +517,90 @@ describe(
         evidence_role: "evaluator_packet_only",
         required_input: "source_review_evaluator_packet",
         safe_next_action: "prepare_separate_read_only_evaluator_packet",
+      });
+    });
+
+    it("routes slash-separated composite receipt labels to parser split or filter work", () => {
+      const tempRoot = createTempRoot();
+      const broaderSourcePath = writeJson(tempRoot, "broader-source.json", {
+        artifact: "broader_source_evidence_inspection_report",
+        capability_flags: failClosedBroaderFlags(),
+        candidates: [
+          {
+            decision: { status: "blocked_private_or_non_global_code" },
+            receipt_rows: [
+              {
+                receipt_id: "ignored_local_receipt_011",
+                row_id: "parsed_row_01",
+                code: "3290801",
+                code_shape: "other_numeric_shape",
+                name: "קוקטייל זיתים/מרוקאי/חרוזית 27",
+                receipt_chain_key: "shufersal",
+              },
+            ],
+          },
+        ],
+      });
+      const offlineFuzzyPath = writeJson(tempRoot, "offline-fuzzy.json", {
+        artifact: "offline_fuzzy_imported_catalog_report",
+        capability_flags: failClosedOfflineFlags(),
+        row_candidates: [
+          {
+            row_key: "ignored_local_receipt_011:parsed_row_01:3290801",
+            receipt_id: "ignored_local_receipt_011",
+            row_id: "parsed_row_01",
+            code: "3290801",
+            code_shape: "other_numeric_shape",
+            parsed_name: "קוקטייל זיתים/מרוקאי/חרוזית 27",
+            normalized_name: "קוקטייל זיתים מרוקאי חרוזית 27",
+            chain_key: "shufersal",
+            top_candidates: [
+              blockedCandidate({
+                canonicalKey: "cp_catalog_7290119772544",
+                canonicalName: "שוופס קוקטייל לימונערק",
+                hardGates: ["token_overlap_too_low", "ambiguous_score_tie"],
+              }),
+            ],
+          },
+        ],
+      });
+
+      const result = runCli([
+        "--broader-source-evidence",
+        broaderSourcePath,
+        "--offline-fuzzy-report",
+        offlineFuzzyPath,
+      ]);
+      const report = JSON.parse(result.stdout);
+
+      expect(result.status).toBe(0);
+      expect(report.next_required_data).toMatchObject({
+        blocked_rows_by_required_input: {
+          composite_receipt_line_resolution: 1,
+        },
+        largest_blocker_bucket: "composite_receipt_line_resolution",
+        primary_unlock: "composite_receipt_line_resolution",
+        safe_next_actions: ["split_or_filter_composite_receipt_line"],
+      });
+      expect(report.rows[0]).toMatchObject({
+        decision: {
+          blockers: expect.arrayContaining([
+            "composite_or_option_receipt_line",
+            "runtime_matching_not_enabled_by_this_report",
+          ]),
+          next_action: "keep_unmatched_or_filtered",
+          status: "blocked_no_evaluator_ready_candidate",
+        },
+        next_required_data: {
+          evidence_role: "receipt_line_quality_only",
+          required_input: "composite_receipt_line_resolution",
+          safe_next_action: "split_or_filter_composite_receipt_line",
+        },
+      });
+      expect(report.rows[0].top_candidates[0]).toMatchObject({
+        may_match_runtime: false,
+        may_enable_fuzzy_matching: false,
+        may_activate_alias: false,
       });
     });
 

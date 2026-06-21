@@ -1,6 +1,6 @@
 {
   "artifact": "private_code_runtime_candidate_coverage_report",
-  "artifact_version": "1.0",
+  "artifact_version": "1.1",
   "blockers": [
     "private_code_runtime_candidate_coverage_is_read_only",
     "db_writes_not_allowed_by_this_report",
@@ -11,6 +11,7 @@
     "offline_fuzzy_report_must_cover_same_receipt_corpus",
     "separate_evaluator_gate_required_for_review_candidates",
     "blocked_candidates_are_not_customer_facing_matches",
+    "composite_receipt_lines_require_parser_split_or_filter",
     "private_code_rows_require_chain_or_source_context"
   ],
   "capability_flags": {
@@ -25,6 +26,7 @@
     "ambiguous_score_tie_candidate_pairs": 73,
     "blocked_candidate_pairs": 100,
     "candidate_pairs_listed": 105,
+    "composite_receipt_line_rows": 7,
     "offline_rows_found": 21,
     "offline_rows_missing": 1,
     "private_code_hard_gate_candidate_pairs": 0,
@@ -46,7 +48,7 @@
     "blocked_no_evaluator_ready_candidate": 20,
     "review_only_private_code_candidate_present": 1
   },
-  "generated_at": "2026-06-21T00:44:39.683Z",
+  "generated_at": "2026-06-21T01:17:54.370Z",
   "input_refs": {
     "broader_source_evidence_ref": "docs/data/receipt-corpus-broader-source-evidence-2026-06-19.json",
     "offline_fuzzy_report_ref": "docs/data/offline-fuzzy-imported-catalog-current-corpus-2026-06-21.json"
@@ -54,15 +56,18 @@
   "next_required_data": {
     "blocked_rows_by_required_input": {
       "same_corpus_offline_fuzzy_row": 1,
-      "candidate_quality_improvement": 20,
+      "candidate_quality_improvement": 13,
+      "composite_receipt_line_resolution": 7,
       "receipt_source_context": 0,
       "source_review_evaluator_packet": 1
     },
+    "largest_blocker_bucket": "candidate_quality_improvement",
     "primary_unlock": "source_review_evaluator_packet",
     "safe_next_actions": [
       "rerun_offline_fuzzy_for_same_corpus",
       "improve_parser_or_source_context_before_runtime_use",
-      "prepare_separate_read_only_evaluator_packet"
+      "prepare_separate_read_only_evaluator_packet",
+      "split_or_filter_composite_receipt_line"
     ],
     "must_not_do": [
       "do_not_manually_enter_private_receipt_codes_as_product_truth",
@@ -2083,16 +2088,16 @@
       "broader_source_decision_status": "blocked_private_or_non_global_code",
       "decision": {
         "blockers": [
-          "no_evaluator_ready_private_code_candidate",
+          "composite_or_option_receipt_line",
           "runtime_matching_not_enabled_by_this_report"
         ],
         "next_action": "keep_unmatched_or_filtered",
         "status": "blocked_no_evaluator_ready_candidate"
       },
       "next_required_data": {
-        "evidence_role": "offline_scoring_refresh_only",
-        "required_input": "candidate_quality_improvement",
-        "safe_next_action": "improve_parser_or_source_context_before_runtime_use"
+        "evidence_role": "receipt_line_quality_only",
+        "required_input": "composite_receipt_line_resolution",
+        "safe_next_action": "split_or_filter_composite_receipt_line"
       },
       "offline_fuzzy_row_found": true,
       "offline_row_key": "ignored_local_receipt_006:parsed_row_04:3624441",
@@ -2288,16 +2293,16 @@
       "broader_source_decision_status": "blocked_private_or_non_global_code",
       "decision": {
         "blockers": [
-          "no_evaluator_ready_private_code_candidate",
+          "composite_or_option_receipt_line",
           "runtime_matching_not_enabled_by_this_report"
         ],
         "next_action": "keep_unmatched_or_filtered",
         "status": "blocked_no_evaluator_ready_candidate"
       },
       "next_required_data": {
-        "evidence_role": "offline_scoring_refresh_only",
-        "required_input": "candidate_quality_improvement",
-        "safe_next_action": "improve_parser_or_source_context_before_runtime_use"
+        "evidence_role": "receipt_line_quality_only",
+        "required_input": "composite_receipt_line_resolution",
+        "safe_next_action": "split_or_filter_composite_receipt_line"
       },
       "offline_fuzzy_row_found": true,
       "offline_row_key": "ignored_local_receipt_006:parsed_row_05:3624441",
@@ -2493,16 +2498,16 @@
       "broader_source_decision_status": "blocked_private_or_non_global_code",
       "decision": {
         "blockers": [
-          "no_evaluator_ready_private_code_candidate",
+          "composite_or_option_receipt_line",
           "runtime_matching_not_enabled_by_this_report"
         ],
         "next_action": "keep_unmatched_or_filtered",
         "status": "blocked_no_evaluator_ready_candidate"
       },
       "next_required_data": {
-        "evidence_role": "offline_scoring_refresh_only",
-        "required_input": "candidate_quality_improvement",
-        "safe_next_action": "improve_parser_or_source_context_before_runtime_use"
+        "evidence_role": "receipt_line_quality_only",
+        "required_input": "composite_receipt_line_resolution",
+        "safe_next_action": "split_or_filter_composite_receipt_line"
       },
       "offline_fuzzy_row_found": true,
       "offline_row_key": "ignored_local_receipt_006:parsed_row_06:3603257",
@@ -2688,16 +2693,16 @@
       "broader_source_decision_status": "blocked_private_or_non_global_code",
       "decision": {
         "blockers": [
-          "no_evaluator_ready_private_code_candidate",
+          "composite_or_option_receipt_line",
           "runtime_matching_not_enabled_by_this_report"
         ],
         "next_action": "keep_unmatched_or_filtered",
         "status": "blocked_no_evaluator_ready_candidate"
       },
       "next_required_data": {
-        "evidence_role": "offline_scoring_refresh_only",
-        "required_input": "candidate_quality_improvement",
-        "safe_next_action": "improve_parser_or_source_context_before_runtime_use"
+        "evidence_role": "receipt_line_quality_only",
+        "required_input": "composite_receipt_line_resolution",
+        "safe_next_action": "split_or_filter_composite_receipt_line"
       },
       "offline_fuzzy_row_found": true,
       "offline_row_key": "ignored_local_receipt_006:parsed_row_07:3623169",
@@ -3476,16 +3481,16 @@
       "broader_source_decision_status": "blocked_private_or_non_global_code",
       "decision": {
         "blockers": [
-          "no_evaluator_ready_private_code_candidate",
+          "composite_or_option_receipt_line",
           "runtime_matching_not_enabled_by_this_report"
         ],
         "next_action": "keep_unmatched_or_filtered",
         "status": "blocked_no_evaluator_ready_candidate"
       },
       "next_required_data": {
-        "evidence_role": "offline_scoring_refresh_only",
-        "required_input": "candidate_quality_improvement",
-        "safe_next_action": "improve_parser_or_source_context_before_runtime_use"
+        "evidence_role": "receipt_line_quality_only",
+        "required_input": "composite_receipt_line_resolution",
+        "safe_next_action": "split_or_filter_composite_receipt_line"
       },
       "offline_fuzzy_row_found": true,
       "offline_row_key": "ignored_local_receipt_011:parsed_row_01:3290801",
@@ -3681,16 +3686,16 @@
       "broader_source_decision_status": "blocked_private_or_non_global_code",
       "decision": {
         "blockers": [
-          "no_evaluator_ready_private_code_candidate",
+          "composite_or_option_receipt_line",
           "runtime_matching_not_enabled_by_this_report"
         ],
         "next_action": "keep_unmatched_or_filtered",
         "status": "blocked_no_evaluator_ready_candidate"
       },
       "next_required_data": {
-        "evidence_role": "offline_scoring_refresh_only",
-        "required_input": "candidate_quality_improvement",
-        "safe_next_action": "improve_parser_or_source_context_before_runtime_use"
+        "evidence_role": "receipt_line_quality_only",
+        "required_input": "composite_receipt_line_resolution",
+        "safe_next_action": "split_or_filter_composite_receipt_line"
       },
       "offline_fuzzy_row_found": true,
       "offline_row_key": "ignored_local_receipt_011:parsed_row_02:3290801",
@@ -3886,16 +3891,16 @@
       "broader_source_decision_status": "blocked_private_or_non_global_code",
       "decision": {
         "blockers": [
-          "no_evaluator_ready_private_code_candidate",
+          "composite_or_option_receipt_line",
           "runtime_matching_not_enabled_by_this_report"
         ],
         "next_action": "keep_unmatched_or_filtered",
         "status": "blocked_no_evaluator_ready_candidate"
       },
       "next_required_data": {
-        "evidence_role": "offline_scoring_refresh_only",
-        "required_input": "candidate_quality_improvement",
-        "safe_next_action": "improve_parser_or_source_context_before_runtime_use"
+        "evidence_role": "receipt_line_quality_only",
+        "required_input": "composite_receipt_line_resolution",
+        "safe_next_action": "split_or_filter_composite_receipt_line"
       },
       "offline_fuzzy_row_found": true,
       "offline_row_key": "ignored_local_receipt_011:parsed_row_03:3290801",

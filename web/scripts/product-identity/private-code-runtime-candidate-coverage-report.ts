@@ -78,17 +78,20 @@ interface PrivateCodeCoverageRow {
     evidence_role:
       | "receipt_source_context_only_not_product_truth"
       | "offline_scoring_refresh_only"
-      | "evaluator_packet_only";
+      | "evaluator_packet_only"
+      | "receipt_line_quality_only";
     required_input:
       | "same_corpus_offline_fuzzy_row"
       | "candidate_quality_improvement"
       | "receipt_source_context"
-      | "source_review_evaluator_packet";
+      | "source_review_evaluator_packet"
+      | "composite_receipt_line_resolution";
     safe_next_action:
       | "collect_receipt_chain_or_store_context"
       | "prepare_separate_read_only_evaluator_packet"
       | "rerun_offline_fuzzy_for_same_corpus"
-      | "improve_parser_or_source_context_before_runtime_use";
+      | "improve_parser_or_source_context_before_runtime_use"
+      | "split_or_filter_composite_receipt_line";
   };
   offline_fuzzy_row_found: boolean;
   offline_row_key: string;
@@ -117,7 +120,7 @@ interface PrivateCodeCoverageRow {
 
 interface PrivateCodeCoverageReport {
   artifact: "private_code_runtime_candidate_coverage_report";
-  artifact_version: "1.0";
+  artifact_version: "1.1";
   blockers: string[];
   capability_flags: {
     mayActivateAliases: false;
@@ -131,6 +134,7 @@ interface PrivateCodeCoverageReport {
     ambiguous_score_tie_candidate_pairs: number;
     blocked_candidate_pairs: number;
     candidate_pairs_listed: number;
+    composite_receipt_line_rows: number;
     offline_rows_found: number;
     offline_rows_missing: number;
     private_code_hard_gate_candidate_pairs: number;
@@ -155,12 +159,16 @@ interface PrivateCodeCoverageReport {
   };
   next_required_data: {
     blocked_rows_by_required_input: Record<PrivateCodeCoverageRow["next_required_data"]["required_input"], number>;
+    largest_blocker_bucket:
+      | "none_no_private_code_rows"
+      | PrivateCodeCoverageRow["next_required_data"]["required_input"];
     primary_unlock:
       | "none_no_private_code_rows"
       | "same_corpus_offline_fuzzy_row"
       | "candidate_quality_improvement"
       | "receipt_source_context"
-      | "source_review_evaluator_packet";
+      | "source_review_evaluator_packet"
+      | "composite_receipt_line_resolution";
     safe_next_actions: Array<PrivateCodeCoverageRow["next_required_data"]["safe_next_action"]>;
     must_not_do: string[];
   };
@@ -252,7 +260,7 @@ function run(options: CliOptions): PrivateCodeCoverageReport {
 
   return {
     artifact: "private_code_runtime_candidate_coverage_report",
-    artifact_version: "1.0",
+    artifact_version: "1.1",
     blockers: blockersForCounts(counts),
     capability_flags: {
       mayActivateAliases: false,
@@ -323,8 +331,13 @@ function buildPrivateCodeCoverageRow({
   const sourceContext = sourceContextForRow({ offlineRow, receiptRow });
   return {
     broader_source_decision_status: broaderDecisionStatus,
-    decision: decisionForRow({ offlineRow, sourceContext, topCandidates }),
-    next_required_data: nextRequiredDataForRow({ offlineRow, sourceContext, topCandidates }),
+    decision: decisionForRow({ offlineRow, receiptRow, sourceContext, topCandidates }),
+    next_required_data: nextRequiredDataForRow({
+      offlineRow,
+      receiptRow,
+      sourceContext,
+      topCandidates,
+    }),
     offline_fuzzy_row_found: offlineRow !== undefined,
     offline_row_key: rowKey,
     parsed_name: receiptRow.name,
@@ -353,10 +366,12 @@ function buildPrivateCodeCoverageRow({
 
 function nextRequiredDataForRow({
   offlineRow,
+  receiptRow,
   sourceContext,
   topCandidates,
 }: {
   offlineRow: OfflineRow | undefined;
+  receiptRow: ReceiptRow;
   sourceContext: ReturnType<typeof sourceContextForRow>;
   topCandidates: OfflineCandidate[];
 }): PrivateCodeCoverageRow["next_required_data"] {
@@ -365,6 +380,14 @@ function nextRequiredDataForRow({
       evidence_role: "offline_scoring_refresh_only",
       required_input: "same_corpus_offline_fuzzy_row",
       safe_next_action: "rerun_offline_fuzzy_for_same_corpus",
+    };
+  }
+
+  if (isCompositeOrOptionReceiptLine(receiptRow, offlineRow)) {
+    return {
+      evidence_role: "receipt_line_quality_only",
+      required_input: "composite_receipt_line_resolution",
+      safe_next_action: "split_or_filter_composite_receipt_line",
     };
   }
 
@@ -393,10 +416,12 @@ function nextRequiredDataForRow({
 
 function decisionForRow({
   offlineRow,
+  receiptRow,
   sourceContext,
   topCandidates,
 }: {
   offlineRow: OfflineRow | undefined;
+  receiptRow: ReceiptRow;
   sourceContext: ReturnType<typeof sourceContextForRow>;
   topCandidates: OfflineCandidate[];
 }): PrivateCodeCoverageRow["decision"] {
@@ -405,6 +430,17 @@ function decisionForRow({
       blockers: ["offline_fuzzy_report_missing_matching_receipt_row"],
       next_action: "regenerate_offline_fuzzy_report_for_same_corpus",
       status: "blocked_no_offline_fuzzy_row",
+    };
+  }
+
+  if (isCompositeOrOptionReceiptLine(receiptRow, offlineRow)) {
+    return {
+      blockers: [
+        "composite_or_option_receipt_line",
+        "runtime_matching_not_enabled_by_this_report",
+      ],
+      next_action: "keep_unmatched_or_filtered",
+      status: "blocked_no_evaluator_ready_candidate",
     };
   }
 
@@ -486,6 +522,10 @@ function buildCounts(
     blocked_candidate_pairs: listedCandidates.filter((candidate) => candidate.score_band === "blocked")
       .length,
     candidate_pairs_listed: listedCandidates.length,
+    composite_receipt_line_rows: rows.filter(
+      (row) =>
+        row.next_required_data.required_input === "composite_receipt_line_resolution",
+    ).length,
     offline_rows_found: rows.filter((row) => row.offline_fuzzy_row_found).length,
     offline_rows_missing: rows.filter((row) => !row.offline_fuzzy_row_found).length,
     private_code_hard_gate_candidate_pairs: listedCandidates.filter((candidate) =>
@@ -553,6 +593,9 @@ function blockersForCounts(counts: PrivateCodeCoverageReport["counts"]): string[
   if (counts.rows_with_all_candidates_blocked > 0) {
     blockers.push("blocked_candidates_are_not_customer_facing_matches");
   }
+  if (counts.composite_receipt_line_rows > 0) {
+    blockers.push("composite_receipt_lines_require_parser_split_or_filter");
+  }
   if (counts.rows_missing_chain_context > 0) {
     blockers.push("private_code_rows_require_chain_or_source_context");
   }
@@ -566,6 +609,7 @@ function buildNextRequiredData(
   const blockedRowsByRequiredInput = {
     same_corpus_offline_fuzzy_row: 0,
     candidate_quality_improvement: 0,
+    composite_receipt_line_resolution: 0,
     receipt_source_context: 0,
     source_review_evaluator_packet: 0,
   } satisfies Record<PrivateCodeCoverageRow["next_required_data"]["required_input"], number>;
@@ -576,6 +620,7 @@ function buildNextRequiredData(
 
   return {
     blocked_rows_by_required_input: blockedRowsByRequiredInput,
+    largest_blocker_bucket: largestBlockerBucketForRows(blockedRowsByRequiredInput, counts),
     primary_unlock: primaryUnlockForRows(blockedRowsByRequiredInput, counts),
     safe_next_actions: uniqueValues(
       rows.map((row) => row.next_required_data.safe_next_action),
@@ -592,6 +637,23 @@ function buildNextRequiredData(
   };
 }
 
+function largestBlockerBucketForRows(
+  blockedRowsByRequiredInput: Record<PrivateCodeCoverageRow["next_required_data"]["required_input"], number>,
+  counts: PrivateCodeCoverageReport["counts"],
+): PrivateCodeCoverageReport["next_required_data"]["largest_blocker_bucket"] {
+  if (counts.private_or_non_global_receipt_rows === 0) {
+    return "none_no_private_code_rows";
+  }
+
+  const entries = Object.entries(blockedRowsByRequiredInput) as Array<
+    [PrivateCodeCoverageRow["next_required_data"]["required_input"], number]
+  >;
+  const [largestBucket] = entries.reduce((largest, current) =>
+    current[1] > largest[1] ? current : largest,
+  );
+  return largestBucket;
+}
+
 function primaryUnlockForRows(
   blockedRowsByRequiredInput: Record<PrivateCodeCoverageRow["next_required_data"]["required_input"], number>,
   counts: PrivateCodeCoverageReport["counts"],
@@ -605,10 +667,30 @@ function primaryUnlockForRows(
   if (blockedRowsByRequiredInput.same_corpus_offline_fuzzy_row > 0) {
     return "same_corpus_offline_fuzzy_row";
   }
+  if (blockedRowsByRequiredInput.composite_receipt_line_resolution > 0) {
+    return "composite_receipt_line_resolution";
+  }
   if (blockedRowsByRequiredInput.receipt_source_context > 0) {
     return "receipt_source_context";
   }
   return "candidate_quality_improvement";
+}
+
+function isCompositeOrOptionReceiptLine(
+  receiptRow: ReceiptRow,
+  offlineRow: OfflineRow | undefined,
+): boolean {
+  const labels = [receiptRow.name, offlineRow?.parsed_name, offlineRow?.normalized_name]
+    .filter((value): value is string => Boolean(value && value.trim()));
+  return labels.some(hasSlashSeparatedHebrewOption);
+}
+
+function hasSlashSeparatedHebrewOption(value: string): boolean {
+  const normalized = value.trim();
+  if (!normalized.includes("/")) return false;
+  return /[\p{Script=Hebrew}][^/\n]*\/(?:[^/\n]*[\p{Script=Hebrew}]|$)/u.test(
+    normalized,
+  );
 }
 
 function uniqueValues<T extends string>(values: T[]): T[] {
