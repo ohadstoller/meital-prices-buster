@@ -194,6 +194,30 @@ export function extractKnownProductBrandTokens(rawName: string): string[] {
   return Array.from(brands).sort();
 }
 
+export function inferProductFamilyCategory(rawName: string): string | null {
+  const normalizedName = normalizeProductName(rawName);
+  const tokens = new Set(tokenizeNormalizedName(normalizedName));
+  const hasAny = (values: string[]) => values.some((value) => tokens.has(value));
+  const hasAll = (values: string[]) => values.every((value) => tokens.has(value));
+
+  if (hasAny(["טורטיה", "טורטיות"])) return "bakery_wrap";
+  if (hasAny(["שניצל", "שניצלים"])) return "meat";
+  if (hasAll(["נוזל", "כלים"])) return "cleaning";
+  if (hasAny(["כביסה"]) && hasAny(["גל", "ג'ל", "ג׳ל"])) {
+    return "cleaning";
+  }
+  if (hasAny(["חמאה"])) return "dairy_chilled";
+  if (hasAny(["שעועית"])) return "pantry";
+  if (hasAny(["חטיפים", "חטיפי"])) return "snacks";
+  if (hasAny(["פתיתים"])) return "pantry";
+  if (hasAny(["פסטה"])) return "pantry";
+  if (hasAny(["זרעי", "זרעים"])) return "pantry";
+  if (hasAll(["נייר", "טואלט"])) return "paper";
+  if (hasAny(["מטלית", "מטליות"])) return "cleaning";
+
+  return null;
+}
+
 export function candidateOnlyVariantTokens(
   receiptTokens: Iterable<string>,
   candidateTokens: Iterable<string>,

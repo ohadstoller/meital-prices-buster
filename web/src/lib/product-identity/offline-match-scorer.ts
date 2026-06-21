@@ -4,6 +4,7 @@ import { normalizeProductName } from "./normalize-product-name";
 import {
   candidateOnlyVariantTokens,
   extractKnownProductBrandTokens,
+  inferProductFamilyCategory,
 } from "./product-name-signals";
 
 export type OfflineMatchPairKind = "source_to_canonical" | "source_to_source";
@@ -367,7 +368,8 @@ function normalizeEntity(input: OfflineMatchProductIdentity): NormalizedEntity {
       inferredBrands: extractKnownProductBrandTokens(normalizedName),
       manufacturer: normalizeKnownValue(input.manufacturerName ?? null),
     },
-    category: normalizeName(input.category ?? ""),
+    category:
+      normalizeName(input.category ?? "") || inferProductFamilyCategory(normalizedName),
     code,
   };
 }

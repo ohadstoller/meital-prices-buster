@@ -356,6 +356,70 @@ describe("scoreOfflineProductCandidatePair", () => {
     expect(result.mayMatchRuntime).toBe(false);
   });
 
+  it("uses inferred product-family evidence when explicit categories are missing", () => {
+    const result = score({
+      left: source({
+        displayName: "גל כביסה פרסיל 2.5 ליטר",
+        sourceItemCode: "3834413",
+        chainKey: "shufersal",
+        storeRef: "shufersal-a",
+        brand: null,
+        manufacturerName: null,
+        category: null,
+        quantityValue: null,
+        quantityUnit: null,
+      }),
+      right: canonical({
+        displayName: "גל כביסה פרסיל 2.5 ליטר",
+        sourceItemCode: "7290016509786",
+        chainKey: "shufersal",
+        storeRef: "shufersal-a",
+        brand: null,
+        manufacturerName: null,
+        category: null,
+        quantityValue: null,
+        quantityUnit: null,
+      }),
+    });
+
+    expect(gateKeys(result)).toEqual([]);
+    expect(componentScore(result, "category_agreement")).toBe(1);
+    expect(result.blockers).not.toContain("missing_category_evidence");
+    expect(result.scoreBand).toBe("review_candidate");
+    expect(result.mayMatchRuntime).toBe(false);
+  });
+
+  it("blocks product-family conflicts for ingredient-like near misses", () => {
+    const result = score({
+      left: source({
+        displayName: "טורטיה זרעי ציה 320 גרם",
+        sourceItemCode: "3603257",
+        chainKey: "shufersal",
+        storeRef: "shufersal-a",
+        brand: null,
+        manufacturerName: null,
+        category: null,
+        quantityValue: null,
+        quantityUnit: null,
+      }),
+      right: canonical({
+        displayName: "זרעי ציה 320 גרם",
+        sourceItemCode: "7296073263845",
+        chainKey: "shufersal",
+        storeRef: "shufersal-a",
+        brand: null,
+        manufacturerName: null,
+        category: null,
+        quantityValue: null,
+        quantityUnit: null,
+      }),
+    });
+
+    expect(gateKeys(result)).toContain("category_conflict");
+    expect(result.scoreBand).toBe("blocked");
+    expect(result.mayMatchRuntime).toBe(false);
+  });
+
   it("keeps shared Hebrew plural variants below review when package evidence is missing", () => {
     const result = score({
       left: source({
@@ -386,11 +450,11 @@ describe("scoreOfflineProductCandidatePair", () => {
     expect(result.blockers).toEqual(
       expect.arrayContaining([
         "missing_quantity_evidence",
-        "missing_category_evidence",
         "private_code_chain_only_review_only",
       ]),
     );
     expect(componentScore(result, "brand_manufacturer_agreement")).toBe(1);
+    expect(componentScore(result, "category_agreement")).toBe(1);
     expect(result.scoreBand).toBe("weak_candidate");
     expect(result.mayMatchRuntime).toBe(false);
   });
