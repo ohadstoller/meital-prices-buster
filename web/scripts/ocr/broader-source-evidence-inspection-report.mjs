@@ -653,8 +653,9 @@ function buildSourceFileSummary(sourceDocuments) {
 
 function buildCandidate({ code, fixtureSourceCodes, readinessByCode, receiptRows, sourceDocuments }) {
   const codeShape = codeShapeForCode(code);
+  const sourceCodeVariants = sourceCodeVariantsFor(code);
   const selectedStoreReadiness = readinessByCode.get(code) ?? null;
-  const broaderMatches = buildBroaderMatches(code, sourceDocuments);
+  const broaderMatches = buildBroaderMatches(code, sourceCodeVariants, sourceDocuments);
   const foundChains = new Set(
     broaderMatches.filter((match) => match.found).map((match) => match.chain_key),
   );
@@ -674,6 +675,7 @@ function buildCandidate({ code, fixtureSourceCodes, readinessByCode, receiptRows
   return {
     code,
     code_shape: codeShape,
+    source_code_variants_searched: sourceCodeVariants,
     existing_seed_source_code: existingSeedSourceCode,
     receipt_rows: receiptRows,
     selected_store_readiness: selectedStoreReadiness
@@ -696,10 +698,16 @@ function buildCandidate({ code, fixtureSourceCodes, readinessByCode, receiptRows
   };
 }
 
-function buildBroaderMatches(code, sourceDocuments) {
+function buildBroaderMatches(code, sourceCodeVariants, sourceDocuments) {
   return sourceDocuments.map((document) => {
-    const duplicate = document.duplicateItemCodes.has(code);
-    const sourceRow = duplicate ? null : document.rowsByItemCode.get(code) ?? null;
+    const duplicateVariant = sourceCodeVariants.find((variant) =>
+      document.duplicateItemCodes.has(variant.code),
+    );
+    const foundVariant = duplicateVariant
+      ? null
+      : sourceCodeVariants.find((variant) => document.rowsByItemCode.has(variant.code)) ?? null;
+    const duplicate = Boolean(duplicateVariant);
+    const sourceRow = foundVariant ? document.rowsByItemCode.get(foundVariant.code) ?? null : null;
     return {
       chain_code: document.chainCode,
       chain_key: document.chainKey,
@@ -708,6 +716,8 @@ function buildBroaderMatches(code, sourceDocuments) {
       found: Boolean(sourceRow),
       item_code: sourceRow?.itemCode ?? code,
       item_name: sourceRow?.itemName ?? null,
+      lookup_code: foundVariant?.code ?? duplicateVariant?.code ?? code,
+      lookup_variant_kind: foundVariant?.variant_kind ?? duplicateVariant?.variant_kind ?? "original",
       manufacturer_name: sourceRow?.manufacturerName ?? null,
       price: sourceRow?.price ?? null,
       price_update_date: datePart(sourceRow?.priceUpdateDate ?? null),
@@ -721,6 +731,34 @@ function buildBroaderMatches(code, sourceDocuments) {
       unit_price: sourceRow?.unitPrice ?? null,
     };
   });
+}
+
+function sourceCodeVariantsFor(code) {
+  const variants = [
+    {
+      code,
+      code_shape: codeShapeForCode(code),
+      variant_kind: "original",
+    },
+  ];
+
+  if (/^\d{12}$/u.test(code)) {
+    variants.push({
+      code: `0${code}`,
+      code_shape: "global_ean13_shape",
+      variant_kind: "ean13_with_leading_zero",
+    });
+  }
+
+  if (/^0\d{12}$/u.test(code)) {
+    variants.push({
+      code: code.slice(1),
+      code_shape: "global_upca_shape",
+      variant_kind: "upca_without_leading_zero",
+    });
+  }
+
+  return variants;
 }
 
 function decideCandidate({

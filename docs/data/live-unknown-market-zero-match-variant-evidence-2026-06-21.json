@@ -1,0 +1,72 @@
+{
+  "artifact": "live_unknown_market_zero_match_variant_evidence",
+  "artifact_version": "1.0",
+  "generated_at": "2026-06-21T07:31:19Z",
+  "live_url": "https://web-production-f564a.up.railway.app",
+  "receipt_ref": "ignored_local_receipt_021",
+  "scan": {
+    "product_count": 0,
+    "match_diagnostics": [
+      {
+        "lineId": "ocr_line_1",
+        "name": "סנליות פיניש ?",
+        "barcode": "501141753976",
+        "status": "no_safe_match",
+        "reason": "no_seed_source_match"
+      },
+      {
+        "lineId": "ocr_line_2",
+        "name": "קטשופ היינץ רפ ?",
+        "barcode": "290011199395",
+        "status": "no_safe_match",
+        "reason": "no_seed_source_match"
+      },
+      {
+        "lineId": "ocr_line_3",
+        "name": "גילוח גיל",
+        "barcode": "7702018981564",
+        "status": "no_safe_match",
+        "reason": "no_seed_source_match"
+      }
+    ],
+    "intake": {
+      "mode": "google_vision_ocr_code_name_price_lines",
+      "ocrAttempted": true,
+      "evidenceStatus": "ocr_benchmark_accepted_exact_code_and_name_price_lines",
+      "detectedReceiptTotal": 14.99,
+      "sanitizedHeaderText": null,
+      "blockers": [
+        "ocr_output_name_only_rows_runtime_candidate_gated",
+        "broad_ocr_live_proof_blocked_until_source_alias_expansion",
+        "price_comparison_evaluator_gate_blocked"
+      ]
+    },
+    "capability_flags": {
+      "dbSeedRead": true,
+      "sourceCodeExactMatchingEnabled": true,
+      "activeAliasMatchingEnabled": true,
+      "broadFuzzyMatchingEnabled": false,
+      "fuzzyMatchingEnabled": false,
+      "guardedRuntimeCandidateMatchingEnabled": true,
+      "matchingMode": "guarded_runtime_candidates",
+      "runtimeCandidateMatchingEnabled": true,
+      "ocrProviderConfigured": true,
+      "ocrProviderExecutionAllowed": true,
+      "storePricesAvailable": true,
+      "livePriceComparisonReady": false,
+      "comparisonScope": {
+        "mode": "approved_evidence_store_set",
+        "chainCount": 2,
+        "storeCount": 4,
+        "includesBroaderProofStores": true,
+        "releaseStatus": "diagnostic_until_live_smoke"
+      }
+    }
+  },
+  "broader_source_evidence_ref": "docs/data/receipt-corpus-broader-source-evidence-variant-refresh-2026-06-21.json",
+  "global_exact_decision_ref": "docs/data/receipt-corpus-global-exact-source-decision-variant-refresh-2026-06-21.json",
+  "conclusion": {
+    "status": "blocked_zero_safe_matches",
+    "reason": "live OCR accepted three exact-code rows, but none were found in runtime source truth or the bounded official Shufersal/Rami Levy broader source sample, including UPC-A leading-zero EAN-13 variants"
+  }
+}
