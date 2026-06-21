@@ -995,6 +995,124 @@ describe(
       );
     });
 
+    it("uses narrow OCR token variants for private-code suffix review evidence only", () => {
+      const tempRoot = createTempRoot();
+      const coveragePath = writeJson(tempRoot, "coverage.json", {
+        parsed_rows_included: true,
+        scans: [
+          {
+            receipt_id: "ignored_local_receipt_019",
+            parsedRows: [
+              {
+                row_id: "parsed_row_12",
+                code: "2692393",
+                code_shape: "other_numeric_shape",
+                name: "שמן קנולה מןש",
+                line_total: 9,
+              },
+            ],
+          },
+        ],
+      });
+      const catalogPath = writeJson(tempRoot, "catalog.json", {
+        canonical_products: [
+          {
+            canonical_product_id: "201",
+            canonical_key: "cp_canola_enriched_suffix",
+            canonical_name: "שמן קנולה מזוכך מועש",
+            normalized_name: "שמן קנולה מזוכך מועש",
+            brand: null,
+            manufacturer_name: null,
+            category: null,
+            quantity_value: null,
+            quantity_unit: null,
+            pack_count: null,
+            barcode_aliases: [],
+            source_rows: [
+              {
+                source_product_id: "301",
+                canonical_key: "cp_canola_enriched_suffix",
+                source_item_code: "7290002692393",
+                source_item_name: "שמן קנולה מזוכך מועש",
+                normalized_name: "שמן קנולה מזוכך מועש",
+                barcode_kind: "global_ean13",
+              },
+            ],
+            current_prices: [
+              {
+                source_product_id: "301",
+                source_item_code: "7290002692393",
+                price: 8.9,
+                snapshot_date: "2026-06-20",
+              },
+            ],
+          },
+          {
+            canonical_product_id: "202",
+            canonical_key: "cp_canola_spray_no_suffix",
+            canonical_name: "תרסיס שמן קנולה רמיל",
+            normalized_name: "תרסיס שמן קנולה רמיל",
+            brand: null,
+            manufacturer_name: null,
+            category: null,
+            quantity_value: null,
+            quantity_unit: null,
+            pack_count: null,
+            barcode_aliases: [],
+            source_rows: [
+              {
+                source_product_id: "302",
+                canonical_key: "cp_canola_spray_no_suffix",
+                source_item_code: "7290117903001",
+                source_item_name: "תרסיס שמן קנולה רמיל",
+                normalized_name: "תרסיס שמן קנולה רמיל",
+                barcode_kind: "global_ean13",
+              },
+            ],
+            current_prices: [
+              {
+                source_product_id: "302",
+                source_item_code: "7290117903001",
+                price: 12.9,
+                snapshot_date: "2026-06-20",
+              },
+            ],
+          },
+        ],
+      });
+
+      const result = runCli([
+        "--coverage",
+        coveragePath,
+        "--catalog-fixture",
+        catalogPath,
+        "--max-candidates-per-row",
+        "2",
+      ]);
+      const report = JSON.parse(result.stdout);
+
+      expect(result.status).toBe(0);
+      expect(report.rows_with_review_candidates).toBe(1);
+      const suffixCandidate = report.row_candidates[0].top_candidates.find(
+        (candidate: { canonical_key: string }) =>
+          candidate.canonical_key === "cp_canola_enriched_suffix",
+      );
+      const noSuffixCandidate = report.row_candidates[0].top_candidates.find(
+        (candidate: { canonical_key: string }) =>
+          candidate.canonical_key === "cp_canola_spray_no_suffix",
+      );
+      expect(suffixCandidate).toMatchObject({
+        score_band: "review_candidate",
+        hard_gates: ["private_code_without_chain_context"],
+        may_match_runtime: false,
+        may_enable_fuzzy_matching: false,
+      });
+      expect(suffixCandidate.blockers).toContain(
+        "private_code_global_suffix_review_only",
+      );
+      expect(noSuffixCandidate?.score_band).not.toBe("review_candidate");
+    });
+
     it("keeps private-code suffix matches blocked when the suffix is not unique", () => {
       const tempRoot = createTempRoot();
       const coveragePath = writeJson(tempRoot, "coverage.json", {

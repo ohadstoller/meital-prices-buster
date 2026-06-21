@@ -1,0 +1,198 @@
+{
+  "artifact": "unsupported_code_name_candidate_report",
+  "artifact_version": "1.0",
+  "blockers": [
+    "unsupported_code_name_candidate_report_is_read_only",
+    "unsupported_receipt_code_ignored_as_source_truth",
+    "evaluator_guardrails_required_before_runtime_use",
+    "runtime_candidate_matching_not_enabled_by_this_report",
+    "fuzzy_matching_not_enabled_by_this_report",
+    "alias_activation_not_allowed_by_this_report",
+    "db_writes_not_allowed_by_this_report",
+    "live_proof_not_promoted_by_this_report"
+  ],
+  "capability_flags": {
+    "mayActivateAliases": false,
+    "mayClaimArbitraryHebrewReceiptSupport": false,
+    "mayEnableFuzzyMatching": false,
+    "mayEnableRuntimeCandidateMatching": false,
+    "mayPromoteLiveProof": false,
+    "mayWriteDb": false
+  },
+  "counts": {
+    "evaluator_ready_rows": 0,
+    "global_code_rows_excluded": 11,
+    "input_rows": 42,
+    "missing_code_rows": 4,
+    "name_package_candidate_rows": 3,
+    "private_code_global_suffix_candidate_rows": 2,
+    "private_or_non_global_code_rows": 27,
+    "unsupported_or_missing_code_rows": 31
+  },
+  "generated_at": "2026-06-21T11:22:34.845Z",
+  "input_refs": {
+    "offline_fuzzy_report_ref": "docs/data/offline-fuzzy-imported-catalog-ocr-token-variant-2026-06-21.json"
+  },
+  "rows": [
+    {
+      "chain_code": null,
+      "chain_key": null,
+      "code_scope": "unsupported_or_missing_receipt_code",
+      "decision": {
+        "blockers": [
+          "unsupported_receipt_code_ignored_as_source_truth",
+          "name_package_candidate_is_review_only",
+          "evaluator_guardrails_required_before_runtime_use",
+          "runtime_candidate_matching_not_enabled_by_this_report",
+          "fuzzy_matching_not_enabled_by_this_report",
+          "db_writes_not_allowed_by_this_report",
+          "live_proof_not_promoted_by_this_report"
+        ],
+        "next_action": "add_evaluator_positive_and_near_miss_cases_before_runtime_use",
+        "status": "review_only_name_package_candidate"
+      },
+      "line_total": 18.9,
+      "normalized_name": "שעועית לבנה 1 קג",
+      "offline_row_key": "ignored_local_receipt_001:parsed_row_01:no_code",
+      "parsed_name": "שעועית לבנה 1ק'ג",
+      "receipt_code": null,
+      "receipt_code_shape": "missing_code",
+      "receipt_id": "ignored_local_receipt_001",
+      "row_id": "parsed_row_01",
+      "source_context_status": null,
+      "store_ref": null,
+      "top_name_candidate": {
+        "barcode_aliases": [
+          "7290001990278"
+        ],
+        "blockers": [
+          "offline_scoring_only_not_runtime_match",
+          "not_auto_accept_allowed",
+          "alias_activation_not_allowed",
+          "gold_set_promotion_not_allowed",
+          "missing_brand_evidence",
+          "source_independent_contained_package_review_only"
+        ],
+        "canonical_key": "cp_catalog_search_single_shufersal_179_7290001990278",
+        "canonical_name": "שעועית לבנה 1 ק\"ג סוגת",
+        "current_price_count": 1,
+        "hard_gates": [],
+        "score": 0.572,
+        "score_band": "review_candidate",
+        "score_gap_to_next": 0.1458,
+        "source_row_count": 1
+      }
+    },
+    {
+      "chain_code": null,
+      "chain_key": null,
+      "code_scope": "unsupported_or_missing_receipt_code",
+      "decision": {
+        "blockers": [
+          "unsupported_receipt_code_ignored_as_source_truth",
+          "private_code_global_suffix_candidate_is_review_only",
+          "evaluator_guardrails_required_before_runtime_use",
+          "runtime_candidate_matching_not_enabled_by_this_report",
+          "fuzzy_matching_not_enabled_by_this_report",
+          "db_writes_not_allowed_by_this_report",
+          "live_proof_not_promoted_by_this_report"
+        ],
+        "next_action": "add_evaluator_positive_and_near_miss_cases_before_runtime_use",
+        "status": "review_only_private_code_global_suffix_candidate"
+      },
+      "line_total": 32.9,
+      "normalized_name": "שמן זית כתית",
+      "offline_row_key": "ignored_local_receipt_019:parsed_row_11:3427154",
+      "parsed_name": "שמן זית כתית",
+      "receipt_code": "3427154",
+      "receipt_code_shape": "other_numeric_shape",
+      "receipt_id": "ignored_local_receipt_019",
+      "row_id": "parsed_row_11",
+      "source_context_status": null,
+      "store_ref": null,
+      "top_name_candidate": {
+        "barcode_aliases": [
+          "7290003427154"
+        ],
+        "blockers": [
+          "offline_scoring_only_not_runtime_match",
+          "not_auto_accept_allowed",
+          "alias_activation_not_allowed",
+          "gold_set_promotion_not_allowed",
+          "missing_quantity_evidence",
+          "missing_brand_evidence",
+          "missing_category_evidence",
+          "private_code_without_chain_context",
+          "ambiguous_score_tie",
+          "private_code_global_suffix_review_only"
+        ],
+        "canonical_key": "cp_catalog_search_single_rami_levy_055_7290003427154",
+        "canonical_name": "שמן זית כתית מעולה ט",
+        "current_price_count": 1,
+        "hard_gates": [
+          "private_code_without_chain_context",
+          "ambiguous_score_tie"
+        ],
+        "score": 0.3955,
+        "score_band": "review_candidate",
+        "score_gap_to_next": 0,
+        "source_row_count": 1
+      }
+    },
+    {
+      "chain_code": null,
+      "chain_key": null,
+      "code_scope": "unsupported_or_missing_receipt_code",
+      "decision": {
+        "blockers": [
+          "unsupported_receipt_code_ignored_as_source_truth",
+          "private_code_global_suffix_candidate_is_review_only",
+          "evaluator_guardrails_required_before_runtime_use",
+          "runtime_candidate_matching_not_enabled_by_this_report",
+          "fuzzy_matching_not_enabled_by_this_report",
+          "db_writes_not_allowed_by_this_report",
+          "live_proof_not_promoted_by_this_report"
+        ],
+        "next_action": "add_evaluator_positive_and_near_miss_cases_before_runtime_use",
+        "status": "review_only_private_code_global_suffix_candidate"
+      },
+      "line_total": 9,
+      "normalized_name": "שמן קנולה מןש",
+      "offline_row_key": "ignored_local_receipt_019:parsed_row_12:2692393",
+      "parsed_name": "שמן קנולה מןש",
+      "receipt_code": "2692393",
+      "receipt_code_shape": "other_numeric_shape",
+      "receipt_id": "ignored_local_receipt_019",
+      "row_id": "parsed_row_12",
+      "source_context_status": null,
+      "store_ref": null,
+      "top_name_candidate": {
+        "barcode_aliases": [
+          "7290002692393"
+        ],
+        "blockers": [
+          "offline_scoring_only_not_runtime_match",
+          "not_auto_accept_allowed",
+          "alias_activation_not_allowed",
+          "gold_set_promotion_not_allowed",
+          "missing_quantity_evidence",
+          "missing_brand_evidence",
+          "missing_category_evidence",
+          "private_code_without_chain_context",
+          "private_code_global_suffix_review_only"
+        ],
+        "canonical_key": "cp_catalog_search_single_rami_levy_055_7290002692393",
+        "canonical_name": "שמן קנולה מזוכך מועש",
+        "current_price_count": 1,
+        "hard_gates": [
+          "private_code_without_chain_context"
+        ],
+        "score": 0.4355,
+        "score_band": "review_candidate",
+        "score_gap_to_next": 0.1433,
+        "source_row_count": 1
+      }
+    }
+  ],
+  "status": "blocked_name_candidates_require_evaluator_guardrails"
+}
