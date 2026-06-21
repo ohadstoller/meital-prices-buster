@@ -72,12 +72,12 @@ The checked-in experiment report passed the report-shape and safety checks, but 
 - Improved rows: `0`
 - Worsened rows: `0`
 - Newly ambiguous rows: `0`
-- Active-runtime rows stayed `2`
+- Active-runtime rows stayed `3`
 - Needs-review rows stayed `3`
-- Blocked rows stayed `17`
+- Blocked rows stayed `16`
 - No-candidate rows stayed `5`
 
-A fuller selected-store staging stress check also failed the useful-lift threshold: `0` improved rows, `5` worsened rows, and `5` newly ambiguous rows after adding `13,026` synthetic identity-only rows.
+A fuller selected-store staging stress check also failed the useful-lift threshold: `0` improved rows, `6` worsened rows, and `6` newly ambiguous rows after adding `13,026` synthetic identity-only rows.
 
 The acceptance outcome is: no production identity expansion path should be built from this experiment, and the bounded readiness decision is `not_ready_blocked_by_identity_alias`.
 

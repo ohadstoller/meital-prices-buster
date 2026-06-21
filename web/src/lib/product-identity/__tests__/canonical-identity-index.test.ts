@@ -75,6 +75,45 @@ const catalogRows: CanonicalIdentityCatalogRow[] = [
     quantityUnit: "גרם",
     packCount: 1,
   },
+  {
+    sourceProductId: "sp-frozen-peas",
+    sourceItemCode: "7296073224891",
+    sourceItemName: "אפונה ירוקה מוקפאת 800ג",
+    barcodeKind: "global_ean13",
+    canonicalProductId: "cp-frozen-peas",
+    canonicalName: "אפונה ירוקה מוקפאת 800ג",
+    brand: "שופרסל",
+    manufacturerName: "שופרסל",
+    quantityValue: 800,
+    quantityUnit: "גרם",
+    packCount: 1,
+  },
+  {
+    sourceProductId: "sp-elite-snack-mix",
+    sourceItemCode: "7290010116348",
+    sourceItemName: "מיקס חטיפי שוקולד מג",
+    barcodeKind: "global_ean13",
+    canonicalProductId: "cp-elite-snack-mix",
+    canonicalName: "מיקס מיני חטיפי עלית390ג",
+    brand: "עלית",
+    manufacturerName: "עלית",
+    quantityValue: 390,
+    quantityUnit: "גרם",
+    packCount: 1,
+  },
+  {
+    sourceProductId: "sp-pomegranate-juice",
+    sourceItemCode: "7290013608260",
+    sourceItemName: "מיץ רימונים סחוט 1 ל",
+    barcodeKind: "global_ean13",
+    canonicalProductId: "cp-pomegranate-juice",
+    canonicalName: "מיץ רימונים סחוט 1 ל",
+    brand: null,
+    manufacturerName: null,
+    quantityValue: 1,
+    quantityUnit: "ליטר",
+    packCount: 1,
+  },
 ];
 
 describe("canonical identity index diagnostics", () => {
@@ -176,6 +215,44 @@ describe("canonical identity index diagnostics", () => {
       },
       blockers: ["category_conflict"],
     });
+  });
+
+  it("accepts a unique exact global barcode when OCR name overlap is weak", () => {
+    const index = buildCanonicalIdentityIndex(catalogRows);
+
+    const result = matchCanonicalIdentity(
+      {
+        id: "receipt-frozen-peas-ocr-typo",
+        rawName: "אדונה קפואה שופרסל",
+        itemCode: "7296073224891",
+      },
+      index,
+    );
+
+    expect(result.status).toBe("active_runtime");
+    expect(result.selected).toMatchObject({
+      canonicalProductId: "cp-frozen-peas",
+      sourceProductId: "sp-frozen-peas",
+      evidenceKinds: ["exact_code"],
+    });
+    expect(result.blockers).toEqual([]);
+  });
+
+  it("does not let exact global code override a stronger conflicting name candidate", () => {
+    const index = buildCanonicalIdentityIndex(catalogRows);
+
+    const result = matchCanonicalIdentity(
+      {
+        id: "receipt-pomegranate-name-with-wrong-code",
+        rawName: "מיץ רימונים סחוט 2ליטר סנסו",
+        itemCode: "7290010116348",
+      },
+      index,
+    );
+
+    expect(result.status).toBe("blocked_ambiguous");
+    expect(result.selected?.canonicalProductId).toBe("cp-pomegranate-juice");
+    expect(result.blockers).toContain("quantity_value_conflict");
   });
 
   it("summarizes identity stages separately from runtime promotion authority", () => {

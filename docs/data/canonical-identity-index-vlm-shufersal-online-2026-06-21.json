@@ -1,7 +1,7 @@
 {
   "artifact": "canonical_identity_index_diagnostic_cli",
   "artifact_version": "0.1",
-  "generated_at": "2026-06-21T19:44:01.442Z",
+  "generated_at": "2026-06-21T19:55:40.529Z",
   "input_refs": {
     "source_report_ref": "web/experiments/vlm-receipt-intake/output/shufersal-online-85900705011-page1.json"
   },
@@ -31,19 +31,19 @@
     "summary": {
       "receiptRows": 27,
       "candidateFoundRows": 22,
-      "activeRuntimeRows": 2,
+      "activeRuntimeRows": 3,
       "needsReviewRows": 3,
-      "blockedRows": 17,
+      "blockedRows": 16,
       "noCandidateRows": 5,
       "statusCounts": {
-        "active_runtime": 2,
+        "active_runtime": 3,
         "needs_review": 3,
-        "blocked_ambiguous": 17,
+        "blocked_ambiguous": 16,
         "no_candidate": 5
       },
       "blockerCounts": {
         "below_runtime_threshold": 3,
-        "ambiguous_top_candidate": 12,
+        "ambiguous_top_candidate": 11,
         "quantity_value_conflict": 4,
         "exact_global_code_missing": 4,
         "variant_token_conflict": 1,
@@ -250,6 +250,105 @@
               "score": 0.5,
               "tokenContainment": 0.6,
               "tokenJaccard": 0.5,
+              "evidenceKinds": [
+                "name_tokens"
+              ],
+              "blockers": []
+            }
+          ],
+          "blockers": []
+        },
+        {
+          "lineId": "vlm_row_032",
+          "rawName": "אדונה קפואה שופרסל",
+          "itemCode": "7296073224891",
+          "status": "active_runtime",
+          "selected": {
+            "canonicalProductId": "10361",
+            "canonicalName": "אפונה ירוקה מוקפאת 800ג",
+            "sourceProductId": "11974",
+            "sourceItemCode": "7296073224891",
+            "sourceItemName": "אפונה ירוקה מוקפאת 800ג",
+            "alias": "אפונה ירוקה מוקפאת 800ג",
+            "score": 0.28,
+            "tokenContainment": 0,
+            "tokenJaccard": 0,
+            "evidenceKinds": [
+              "exact_code"
+            ],
+            "blockers": []
+          },
+          "candidates": [
+            {
+              "canonicalProductId": "10361",
+              "canonicalName": "אפונה ירוקה מוקפאת 800ג",
+              "sourceProductId": "11974",
+              "sourceItemCode": "7296073224891",
+              "sourceItemName": "אפונה ירוקה מוקפאת 800ג",
+              "alias": "אפונה ירוקה מוקפאת 800ג",
+              "score": 0.28,
+              "tokenContainment": 0,
+              "tokenJaccard": 0,
+              "evidenceKinds": [
+                "exact_code"
+              ],
+              "blockers": []
+            },
+            {
+              "canonicalProductId": "9508",
+              "canonicalName": "חלת שופרסל אפוי",
+              "sourceProductId": "11121",
+              "sourceItemCode": "7290002020455",
+              "sourceItemName": "חלת שופרסל אפוי",
+              "alias": "חלת שופרסל אפוי",
+              "score": 0.2707,
+              "tokenContainment": 0.3333,
+              "tokenJaccard": 0.2,
+              "evidenceKinds": [
+                "name_tokens"
+              ],
+              "blockers": []
+            },
+            {
+              "canonicalProductId": "10269",
+              "canonicalName": "בורגול שופרסל 500 גרם",
+              "sourceProductId": "11882",
+              "sourceItemCode": "7296073005858",
+              "sourceItemName": "בורגול שופרסל 500 גרם",
+              "alias": "בורגול שופרסל 500 גרם",
+              "score": 0.26,
+              "tokenContainment": 0.3333,
+              "tokenJaccard": 0.1667,
+              "evidenceKinds": [
+                "name_tokens"
+              ],
+              "blockers": []
+            },
+            {
+              "canonicalProductId": "10434",
+              "canonicalName": "במיה קפואה 600 גרם",
+              "sourceProductId": "12047",
+              "sourceItemCode": "7296073445166",
+              "sourceItemName": "במיה קפואה 600 גרם",
+              "alias": "במיה קפואה 600 גרם",
+              "score": 0.26,
+              "tokenContainment": 0.3333,
+              "tokenJaccard": 0.1667,
+              "evidenceKinds": [
+                "name_tokens"
+              ],
+              "blockers": []
+            },
+            {
+              "canonicalProductId": "8001",
+              "canonicalName": "פיצה מרגריטה קפואה 3",
+              "sourceProductId": "9614",
+              "sourceItemCode": "7290120871564",
+              "sourceItemName": "פיצה מרגריטה קפואה 3",
+              "alias": "פיצה מרגריטה קפואה 3",
+              "score": 0.26,
+              "tokenContainment": 0.3333,
+              "tokenJaccard": 0.1667,
               "evidenceKinds": [
                 "name_tokens"
               ],
@@ -1865,107 +1964,6 @@
               "score": 0.1857,
               "tokenContainment": 0.2,
               "tokenJaccard": 0.1429,
-              "evidenceKinds": [
-                "name_tokens"
-              ],
-              "blockers": []
-            }
-          ],
-          "blockers": [
-            "ambiguous_top_candidate"
-          ]
-        },
-        {
-          "lineId": "vlm_row_032",
-          "rawName": "אדונה קפואה שופרסל",
-          "itemCode": "7296073224891",
-          "status": "blocked_ambiguous",
-          "selected": {
-            "canonicalProductId": "10361",
-            "canonicalName": "אפונה ירוקה מוקפאת 800ג",
-            "sourceProductId": "11974",
-            "sourceItemCode": "7296073224891",
-            "sourceItemName": "אפונה ירוקה מוקפאת 800ג",
-            "alias": "אפונה ירוקה מוקפאת 800ג",
-            "score": 0.28,
-            "tokenContainment": 0,
-            "tokenJaccard": 0,
-            "evidenceKinds": [
-              "exact_code"
-            ],
-            "blockers": []
-          },
-          "candidates": [
-            {
-              "canonicalProductId": "10361",
-              "canonicalName": "אפונה ירוקה מוקפאת 800ג",
-              "sourceProductId": "11974",
-              "sourceItemCode": "7296073224891",
-              "sourceItemName": "אפונה ירוקה מוקפאת 800ג",
-              "alias": "אפונה ירוקה מוקפאת 800ג",
-              "score": 0.28,
-              "tokenContainment": 0,
-              "tokenJaccard": 0,
-              "evidenceKinds": [
-                "exact_code"
-              ],
-              "blockers": []
-            },
-            {
-              "canonicalProductId": "9508",
-              "canonicalName": "חלת שופרסל אפוי",
-              "sourceProductId": "11121",
-              "sourceItemCode": "7290002020455",
-              "sourceItemName": "חלת שופרסל אפוי",
-              "alias": "חלת שופרסל אפוי",
-              "score": 0.2707,
-              "tokenContainment": 0.3333,
-              "tokenJaccard": 0.2,
-              "evidenceKinds": [
-                "name_tokens"
-              ],
-              "blockers": []
-            },
-            {
-              "canonicalProductId": "10269",
-              "canonicalName": "בורגול שופרסל 500 גרם",
-              "sourceProductId": "11882",
-              "sourceItemCode": "7296073005858",
-              "sourceItemName": "בורגול שופרסל 500 גרם",
-              "alias": "בורגול שופרסל 500 גרם",
-              "score": 0.26,
-              "tokenContainment": 0.3333,
-              "tokenJaccard": 0.1667,
-              "evidenceKinds": [
-                "name_tokens"
-              ],
-              "blockers": []
-            },
-            {
-              "canonicalProductId": "10434",
-              "canonicalName": "במיה קפואה 600 גרם",
-              "sourceProductId": "12047",
-              "sourceItemCode": "7296073445166",
-              "sourceItemName": "במיה קפואה 600 גרם",
-              "alias": "במיה קפואה 600 גרם",
-              "score": 0.26,
-              "tokenContainment": 0.3333,
-              "tokenJaccard": 0.1667,
-              "evidenceKinds": [
-                "name_tokens"
-              ],
-              "blockers": []
-            },
-            {
-              "canonicalProductId": "8001",
-              "canonicalName": "פיצה מרגריטה קפואה 3",
-              "sourceProductId": "9614",
-              "sourceItemCode": "7290120871564",
-              "sourceItemName": "פיצה מרגריטה קפואה 3",
-              "alias": "פיצה מרגריטה קפואה 3",
-              "score": 0.26,
-              "tokenContainment": 0.3333,
-              "tokenJaccard": 0.1667,
               "evidenceKinds": [
                 "name_tokens"
               ],

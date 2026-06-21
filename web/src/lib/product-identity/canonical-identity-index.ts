@@ -242,6 +242,25 @@ export function matchCanonicalIdentity(
     return result(line, "no_candidate", null, [], ["no_identity_candidate"]);
   }
 
+  if (
+    receiptCode.isGlobalBarcode &&
+    selected.evidenceKinds.includes("exact_code")
+  ) {
+    const exactCanonicalIds = new Set(
+      candidates
+        .filter((candidate) => candidate.evidenceKinds.includes("exact_code"))
+        .map((candidate) => candidate.canonicalProductId),
+    );
+    if (exactCanonicalIds.size > 1) {
+      return result(line, "blocked_ambiguous", selected, candidates, [
+        "ambiguous_top_candidate",
+      ]);
+    }
+    if (selected.blockers.length === 0) {
+      return result(line, "active_runtime", selected, candidates, []);
+    }
+  }
+
   if (selected.blockers.length > 0) {
     return result(line, "blocked_ambiguous", selected, candidates, selected.blockers);
   }

@@ -20,15 +20,16 @@ The Shufersal Online canary accepted VLM rows were evaluated against the local o
 - Code-suffix keys: `42,943`
 - Receipt rows evaluated: `27`
 - Candidate found rows: `22`
-- Active-runtime-safe rows: `2`
+- Active-runtime-safe rows: `3`
 - Needs-review rows: `3`
-- Blocked rows: `17`
+- Blocked rows: `16`
 - No-candidate rows: `5`
 
 Active-runtime-safe rows:
 
 - `vlm_row_010` / `523224` / `מלח ים דק 500 גרם` -> `מלח ים דק 500ג מלח הארץ`
 - `vlm_row_015` / `7296073219347` / `לחם אחיד 750 ג' שופרסל` -> `לחם אחיד פרוס750ג שופרסל`
+- `vlm_row_032` / `7296073224891` / `אדונה קפואה שופרסל` -> `אפונה ירוקה מוקפאת 800ג`
 
 Needs-review rows:
 
@@ -38,7 +39,7 @@ Needs-review rows:
 
 The dominant blockers are:
 
-- `ambiguous_top_candidate`: `12`
+- `ambiguous_top_candidate`: `11`
 - `exact_global_code_missing`: `4`
 - `quantity_value_conflict`: `4`
 - `below_runtime_threshold`: `3`
@@ -48,7 +49,7 @@ The dominant blockers are:
 
 ## Interpretation
 
-This confirms the MVP bottleneck after VLM intake: row extraction is no longer the main issue for this canary, but automatic identity acceptance is still too risky for most rows. Valid global barcode misses now fail closed as `exact_global_code_missing` instead of falling back to noisy name-token candidates, and quantity/unit-only overlap no longer seeds name candidates.
+This confirms the MVP bottleneck after VLM intake: row extraction is no longer the main issue for this canary, but automatic identity acceptance is still too risky for most rows. Valid global barcode misses now fail closed as `exact_global_code_missing` instead of falling back to noisy name-token candidates, quantity/unit-only overlap no longer seeds name candidates, and exact global barcodes can become active only when the exact-code candidate is already the top-ranked candidate with no blockers. That allows the noisy `אדונה`/`אפונה` OCR row to resolve by exact barcode while keeping code/name pairing conflicts blocked.
 
 The correct next move is not broad runtime fuzzy matching. The next move is to improve the precomputed identity-index evidence and evaluator gates so more rows can become `active_runtime` safely.
 

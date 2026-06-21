@@ -18,8 +18,8 @@ Evaluator result:
 
 - Status: `evaluator_passed`
 - Total cases: `27`
-- Active-runtime candidates: `2`
-- Blocked non-promotable rows: `25`
+- Active-runtime candidates: `3`
+- Blocked non-promotable rows: `24`
 - False positives: `0`
 - Active rows with blockers: `0`
 - Missing selected active rows: `0`
@@ -32,16 +32,17 @@ Capability flags:
 - `mayEnableBroadFuzzyMatching`: `false`
 - `mayWriteDb`: `false`
 
-The two diagnostic active-runtime candidates are:
+The three diagnostic active-runtime candidates are:
 
 - `vlm_row_010` / `523224` / `מלח ים דק 500 גרם`
 - `vlm_row_015` / `7296073219347` / `לחם אחיד 750 ג' שופרסל`
+- `vlm_row_032` / `7296073224891` / `אדונה קפואה שופרסל`
 
 ## Interpretation
 
 The evaluator narrows the next runtime work: a future flagged diagnostic path may consume only the `active_runtime` identity-index rows that have selected source-backed candidates and no blockers.
 
-The other `25` rows remain deliberately non-promotable. They are useful for improving the identity index, but they cannot become customer-facing matches without additional evaluator evidence.
+The other `24` rows remain deliberately non-promotable. They are useful for improving the identity index, but they cannot become customer-facing matches without additional evaluator evidence.
 
 ## What Did Not Move
 

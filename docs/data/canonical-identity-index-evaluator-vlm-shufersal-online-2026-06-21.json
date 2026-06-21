@@ -1,7 +1,7 @@
 {
   "artifact": "canonical_identity_index_evaluator_cli",
   "artifact_version": "0.1",
-  "generated_at": "2026-06-21T19:44:18.423Z",
+  "generated_at": "2026-06-21T19:55:41.663Z",
   "input_refs": {
     "diagnostic_report_ref": "docs/data/canonical-identity-index-vlm-shufersal-online-2026-06-21.json"
   },
@@ -12,8 +12,8 @@
     "status": "evaluator_passed",
     "counts": {
       "totalCases": 27,
-      "activeRuntimeCandidates": 2,
-      "blockedNonPromotableRows": 25,
+      "activeRuntimeCandidates": 3,
+      "blockedNonPromotableRows": 24,
       "falsePositives": 0,
       "activeRowsWithBlockers": 0,
       "missingSelectedActiveRows": 0
@@ -46,6 +46,17 @@
         "status": "active_runtime",
         "selectedCanonicalProductId": "10349",
         "selectedCanonicalName": "לחם אחיד פרוס750ג שופרסל",
+        "blockers": []
+      },
+      {
+        "lineId": "vlm_row_032",
+        "rawName": "אדונה קפואה שופרסל",
+        "itemCode": "7296073224891",
+        "expected": "promote",
+        "result": "true_positive",
+        "status": "active_runtime",
+        "selectedCanonicalProductId": "10361",
+        "selectedCanonicalName": "אפונה ירוקה מוקפאת 800ג",
         "blockers": []
       },
       {
@@ -240,19 +251,6 @@
         "status": "blocked_ambiguous",
         "selectedCanonicalProductId": "6622",
         "selectedCanonicalName": "כנאפה קפוא",
-        "blockers": [
-          "ambiguous_top_candidate"
-        ]
-      },
-      {
-        "lineId": "vlm_row_032",
-        "rawName": "אדונה קפואה שופרסל",
-        "itemCode": "7296073224891",
-        "expected": "do_not_promote",
-        "result": "true_negative",
-        "status": "blocked_ambiguous",
-        "selectedCanonicalProductId": "10361",
-        "selectedCanonicalName": "אפונה ירוקה מוקפאת 800ג",
         "blockers": [
           "ambiguous_top_candidate"
         ]
