@@ -49,6 +49,19 @@ const catalogRows: CanonicalIdentityCatalogRow[] = [
     quantityUnit: null,
     packCount: null,
   },
+  {
+    sourceProductId: "sp-carrot-snacks",
+    sourceItemCode: "7290016584011",
+    sourceItemName: "חטיפוני גזר 350 גרם",
+    barcodeKind: "global_ean13",
+    canonicalProductId: "cp-carrot-snacks",
+    canonicalName: "חטיפוני גזר 350 גרם",
+    brand: null,
+    manufacturerName: null,
+    quantityValue: 350,
+    quantityUnit: "גרם",
+    packCount: 1,
+  },
 ];
 
 describe("canonical identity index diagnostics", () => {
@@ -107,6 +120,26 @@ describe("canonical identity index diagnostics", () => {
       selected: null,
       candidates: [],
       blockers: ["exact_global_code_missing"],
+    });
+  });
+
+  it("does not create name candidates from quantity and unit overlap alone", () => {
+    const index = buildCanonicalIdentityIndex(catalogRows);
+
+    const result = matchCanonicalIdentity(
+      {
+        id: "receipt-pan-quantity-only-overlap",
+        rawName: "מחבת נונסטיק 350 גרם",
+        itemCode: "80177173",
+      },
+      index,
+    );
+
+    expect(result).toMatchObject({
+      status: "no_candidate",
+      selected: null,
+      candidates: [],
+      blockers: ["no_identity_candidate"],
     });
   });
 

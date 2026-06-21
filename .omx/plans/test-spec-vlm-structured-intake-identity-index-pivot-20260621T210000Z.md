@@ -74,8 +74,8 @@ The checked-in experiment report passed the report-shape and safety checks, but 
 - Newly ambiguous rows: `0`
 - Active-runtime rows stayed `2`
 - Needs-review rows stayed `3`
-- Blocked rows stayed `18`
-- No-candidate rows stayed `4`
+- Blocked rows stayed `17`
+- No-candidate rows stayed `5`
 
 A fuller selected-store staging stress check also failed the useful-lift threshold: `0` improved rows, `5` worsened rows, and `5` newly ambiguous rows after adding `13,026` synthetic identity-only rows.
 

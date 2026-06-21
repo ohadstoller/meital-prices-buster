@@ -1,7 +1,7 @@
 {
   "artifact": "canonical_identity_index_evaluator_cli",
   "artifact_version": "0.1",
-  "generated_at": "2026-06-21T19:21:02.400Z",
+  "generated_at": "2026-06-21T19:32:57.781Z",
   "input_refs": {
     "diagnostic_report_ref": "docs/data/canonical-identity-index-vlm-shufersal-online-2026-06-21.json"
   },
@@ -94,8 +94,8 @@
         "expected": "do_not_promote",
         "result": "true_negative",
         "status": "blocked_ambiguous",
-        "selectedCanonicalProductId": "3742",
-        "selectedCanonicalName": "הולנדי פרוס 350גר",
+        "selectedCanonicalProductId": "8388",
+        "selectedCanonicalName": "מחבת + כלים לילדים",
         "blockers": [
           "ambiguous_top_candidate"
         ]
@@ -212,8 +212,8 @@
         "expected": "do_not_promote",
         "result": "true_negative",
         "status": "blocked_ambiguous",
-        "selectedCanonicalProductId": "2336",
-        "selectedCanonicalName": "פול ירוק סנפרוסט 800",
+        "selectedCanonicalProductId": "8476",
+        "selectedCanonicalName": "לוואצה פולי קפה רוסה",
         "blockers": [
           "ambiguous_top_candidate"
         ]
@@ -225,10 +225,10 @@
         "expected": "do_not_promote",
         "result": "true_negative",
         "status": "blocked_ambiguous",
-        "selectedCanonicalProductId": "10862",
-        "selectedCanonicalName": "בורגול 500 גרם",
+        "selectedCanonicalProductId": "1290",
+        "selectedCanonicalName": "קוקטייל זיתים 560 גרם",
         "blockers": [
-          "ambiguous_top_candidate"
+          "quantity_value_conflict"
         ]
       },
       {
@@ -238,8 +238,8 @@
         "expected": "do_not_promote",
         "result": "true_negative",
         "status": "blocked_ambiguous",
-        "selectedCanonicalProductId": "5354",
-        "selectedCanonicalName": "מלפפון במלח 7-9 רמי",
+        "selectedCanonicalProductId": "6622",
+        "selectedCanonicalName": "כנאפה קפוא",
         "blockers": [
           "ambiguous_top_candidate"
         ]
@@ -310,19 +310,6 @@
         ]
       },
       {
-        "lineId": "vlm_row_044",
-        "rawName": "סנפר עילי יחידה",
-        "itemCode": null,
-        "expected": "do_not_promote",
-        "result": "true_negative",
-        "status": "blocked_ambiguous",
-        "selectedCanonicalProductId": "9462",
-        "selectedCanonicalName": "אננס טרי יחידה",
-        "blockers": [
-          "ambiguous_top_candidate"
-        ]
-      },
-      {
         "lineId": "vlm_row_016",
         "rawName": "שמן חמניות שופרסל 1ליטר",
         "itemCode": "7296073484158",
@@ -359,6 +346,19 @@
         "selectedCanonicalName": null,
         "blockers": [
           "exact_global_code_missing"
+        ]
+      },
+      {
+        "lineId": "vlm_row_044",
+        "rawName": "סנפר עילי יחידה",
+        "itemCode": null,
+        "expected": "do_not_promote",
+        "result": "true_negative",
+        "status": "no_candidate",
+        "selectedCanonicalProductId": null,
+        "selectedCanonicalName": null,
+        "blockers": [
+          "no_identity_candidate"
         ]
       },
       {

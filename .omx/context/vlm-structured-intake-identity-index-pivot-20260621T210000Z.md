@@ -17,7 +17,7 @@ The next implementation slice should add diagnostic VLM structured intake behind
 - Current matcher output from those accepted rows: 0 cheaper findings, 7 located-but-not-cheaper, 20 no-safe-match.
 - Canonical identity experiment path: `web/experiments/canonical-identity-index/`.
 - On the 20 no-safe-match rows: 20/20 candidate retrieval, 0 active-runtime safe, 1 needs review, 19 blocked.
-- On all 27 accepted VLM rows after the global-code fail-closed guard: 23/27 candidate retrieval, 2 active-runtime safe, 3 needs review, 18 blocked, and 4 exact global-code source misses.
+- On all 27 accepted VLM rows after the global-code and quantity/unit seed fail-closed guards: 22/27 candidate retrieval, 2 active-runtime safe, 3 needs review, 17 blocked, and 5 no-candidate rows.
 
 ## Updated Interpretation
 
@@ -75,7 +75,7 @@ Build the canonical identity-index diagnostic over accepted VLM rows:
 
 The first tracked identity-index diagnostic is implemented in `web/src/lib/product-identity/canonical-identity-index.ts` and `web/scripts/product-identity/canonical-identity-index-diagnostic-report.ts`. Evidence is captured in `docs/data/canonical-identity-index-vlm-shufersal-online-2026-06-21.md` and `.json`.
 
-The Shufersal Online accepted VLM rows now show 23/27 candidate retrieval from the official identity corpus after valid global barcode misses were hardened to fail closed. Only 2 rows are `active_runtime`, 3 are `needs_review`, 18 are `blocked_ambiguous`, and 4 are `no_candidate` with `exact_global_code_missing`. The dominant blocker is still `ambiguous_top_candidate`, with source coverage as a secondary blocker for valid global-code misses.
+The Shufersal Online accepted VLM rows now show 22/27 candidate retrieval from the official identity corpus after valid global barcode misses and quantity/unit-only name overlaps were hardened to fail closed. Only 2 rows are `active_runtime`, 3 are `needs_review`, 17 are `blocked_ambiguous`, and 5 are `no_candidate`. The dominant blocker is still `ambiguous_top_candidate`, with source coverage as a secondary blocker for valid global-code misses.
 
 ## Next Concrete Slice After Identity Diagnostic
 
@@ -112,7 +112,7 @@ If the experiment succeeds, productionize an identity-only source expansion laye
 
 The diagnostic experiment is implemented in `web/src/lib/product-identity/identity-only-source-expansion-experiment.ts` and `web/scripts/product-identity/identity-only-source-expansion-experiment-report.ts`. Evidence is captured in `docs/data/identity-only-source-expansion-experiment-vlm-shufersal-online-2026-06-21.md` and `.json`.
 
-The Shufersal Online accepted VLM rows were tested against the baseline DB identity corpus plus the available official identity-only staging evidence from `docs/data/official-catalog-staging-row-bearing-2026-06-18.json`. The experiment added 11 identity-only rows, but active-runtime stayed 2, needs-review stayed 3, blocked stayed 18, no-candidate stayed 4, and improved rows stayed 0. A fuller selected-store staging stress check added 13,026 synthetic identity-only rows but improved 0 rows, worsened 5 rows, and created 5 newly ambiguous rows. The experiments did not meet the safe-lift threshold and must not be productionized.
+The Shufersal Online accepted VLM rows were tested against the baseline DB identity corpus plus the available official identity-only staging evidence from `docs/data/official-catalog-staging-row-bearing-2026-06-18.json`. The experiment added 11 identity-only rows, but active-runtime stayed 2, needs-review stayed 3, blocked stayed 17, no-candidate stayed 5, and improved rows stayed 0. A fuller selected-store staging stress check added 13,026 synthetic identity-only rows but improved 0 rows, worsened 5 rows, and created 5 newly ambiguous rows. The experiments did not meet the safe-lift threshold and must not be productionized.
 
 Current readiness decision: `not_ready_blocked_by_identity_alias`, recorded in `docs/data/mvp-readiness-decision-2026-06-21.json`.
 

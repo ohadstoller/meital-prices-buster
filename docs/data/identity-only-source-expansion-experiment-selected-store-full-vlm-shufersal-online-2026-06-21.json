@@ -1,7 +1,7 @@
 {
   "artifact": "identity_only_source_expansion_experiment_cli",
   "artifact_version": "0.1",
-  "generated_at": "2026-06-21T19:20:35.383Z",
+  "generated_at": "2026-06-21T19:32:58.563Z",
   "input_refs": {
     "source_report_ref": "web/experiments/vlm-receipt-intake/output/shufersal-online-85900705011-page1.json",
     "expanded_staging_ref": ".omx/tmp/selected-store-official-catalog-staging-full-2026-06-18.json"
@@ -33,43 +33,45 @@
     },
     "baseline": {
       "receiptRows": 27,
-      "candidateFoundRows": 23,
+      "candidateFoundRows": 22,
       "activeRuntimeRows": 2,
       "needsReviewRows": 3,
-      "blockedRows": 18,
-      "noCandidateRows": 4,
+      "blockedRows": 17,
+      "noCandidateRows": 5,
       "statusCounts": {
         "active_runtime": 2,
         "needs_review": 3,
-        "blocked_ambiguous": 18,
-        "no_candidate": 4
+        "blocked_ambiguous": 17,
+        "no_candidate": 5
       },
       "blockerCounts": {
         "below_runtime_threshold": 3,
-        "ambiguous_top_candidate": 14,
-        "quantity_value_conflict": 3,
+        "ambiguous_top_candidate": 12,
+        "quantity_value_conflict": 4,
         "exact_global_code_missing": 4,
         "variant_token_conflict": 1,
-        "percent_conflict": 1
+        "percent_conflict": 1,
+        "no_identity_candidate": 1
       }
     },
     "expanded": {
       "receiptRows": 27,
-      "candidateFoundRows": 23,
+      "candidateFoundRows": 22,
       "activeRuntimeRows": 0,
       "needsReviewRows": 0,
-      "blockedRows": 23,
-      "noCandidateRows": 4,
+      "blockedRows": 22,
+      "noCandidateRows": 5,
       "statusCounts": {
-        "blocked_ambiguous": 23,
-        "no_candidate": 4
+        "blocked_ambiguous": 22,
+        "no_candidate": 5
       },
       "blockerCounts": {
-        "ambiguous_top_candidate": 18,
-        "quantity_value_conflict": 4,
+        "ambiguous_top_candidate": 16,
+        "quantity_value_conflict": 5,
         "exact_global_code_missing": 4,
         "variant_token_conflict": 1,
-        "percent_conflict": 1
+        "percent_conflict": 1,
+        "no_identity_candidate": 1
       }
     },
     "delta": {
@@ -83,15 +85,16 @@
       "worsenedRowsCount": 5,
       "newlyAmbiguousRowsCount": 5,
       "blockerCounts": {
-        "ambiguous_top_candidate": 18,
-        "quantity_value_conflict": 4,
+        "ambiguous_top_candidate": 16,
+        "quantity_value_conflict": 5,
         "exact_global_code_missing": 4,
         "variant_token_conflict": 1,
-        "percent_conflict": 1
+        "percent_conflict": 1,
+        "no_identity_candidate": 1
       }
     },
     "identityResolutionBuckets": {
-      "officialIdentityRowResolved": 23,
+      "officialIdentityRowResolved": 22,
       "appCanonicalProductResolved": 0,
       "priceComparable": 0,
       "syntheticIdentityOnlyActiveRows": 0

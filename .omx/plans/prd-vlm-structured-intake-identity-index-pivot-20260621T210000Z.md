@@ -126,7 +126,7 @@ If it does not, do not productionize; document that source expansion alone is in
 
 The experiment ran against the Shufersal Online accepted VLM rows and the available official identity-only staging evidence. Evidence is recorded in `docs/data/identity-only-source-expansion-experiment-vlm-shufersal-online-2026-06-21.md` and `.json`.
 
-Result: the available expanded identity-only evidence added 11 synthetic identity-only rows, but produced 0 improved rows, 0 worsened rows, and 0 newly ambiguous rows. Active-runtime remained 2, needs-review remained 3, blocked remained 18, and no-candidate remained 4 after valid global barcode misses were hardened to fail closed. A fuller selected-store staging stress check added 13,026 synthetic identity-only rows, improved 0 rows, worsened 5 rows, and created 5 newly ambiguous rows. The safe-lift threshold was not met.
+Result: the available expanded identity-only evidence added 11 synthetic identity-only rows, but produced 0 improved rows, 0 worsened rows, and 0 newly ambiguous rows. Active-runtime remained 2, needs-review remained 3, blocked remained 17, and no-candidate remained 5 after valid global barcode misses and quantity/unit-only name overlaps were hardened to fail closed. A fuller selected-store staging stress check added 13,026 synthetic identity-only rows, improved 0 rows, worsened 5 rows, and created 5 newly ambiguous rows. The safe-lift threshold was not met.
 
 Do not productionize the identity-only source expansion layer from this result. The current bounded readiness decision is `not_ready_blocked_by_identity_alias`, recorded in `docs/data/mvp-readiness-decision-2026-06-21.json`.
 

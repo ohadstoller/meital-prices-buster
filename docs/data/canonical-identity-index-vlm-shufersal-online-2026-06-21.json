@@ -1,7 +1,7 @@
 {
   "artifact": "canonical_identity_index_diagnostic_cli",
   "artifact_version": "0.1",
-  "generated_at": "2026-06-21T19:20:36.152Z",
+  "generated_at": "2026-06-21T19:32:39.007Z",
   "input_refs": {
     "source_report_ref": "web/experiments/vlm-receipt-intake/output/shufersal-online-85900705011-page1.json"
   },
@@ -24,30 +24,31 @@
     "catalog": {
       "sourceRows": 12512,
       "aliasesIndexed": 20080,
-      "tokenKeys": 6402,
+      "tokenKeys": 5965,
       "exactCodeKeys": 10909,
       "codeSuffixKeys": 42943
     },
     "summary": {
       "receiptRows": 27,
-      "candidateFoundRows": 23,
+      "candidateFoundRows": 22,
       "activeRuntimeRows": 2,
       "needsReviewRows": 3,
-      "blockedRows": 18,
-      "noCandidateRows": 4,
+      "blockedRows": 17,
+      "noCandidateRows": 5,
       "statusCounts": {
         "active_runtime": 2,
         "needs_review": 3,
-        "blocked_ambiguous": 18,
-        "no_candidate": 4
+        "blocked_ambiguous": 17,
+        "no_candidate": 5
       },
       "blockerCounts": {
         "below_runtime_threshold": 3,
-        "ambiguous_top_candidate": 14,
-        "quantity_value_conflict": 3,
+        "ambiguous_top_candidate": 12,
+        "quantity_value_conflict": 4,
         "exact_global_code_missing": 4,
         "variant_token_conflict": 1,
-        "percent_conflict": 1
+        "percent_conflict": 1,
+        "no_identity_candidate": 1
       }
     },
     "rows": {
@@ -589,15 +590,15 @@
           "itemCode": "80177173",
           "status": "blocked_ambiguous",
           "selected": {
-            "canonicalProductId": "3742",
-            "canonicalName": "הולנדי פרוס 350גר",
-            "sourceProductId": "5355",
-            "sourceItemCode": "7290006920911",
-            "sourceItemName": "הולנדי פרוס 350גר",
-            "alias": "הולנדי פרוס 350גר",
-            "score": 0.3967,
-            "tokenContainment": 0.5,
-            "tokenJaccard": 0.3333,
+            "canonicalProductId": "8388",
+            "canonicalName": "מחבת + כלים לילדים",
+            "sourceProductId": "10001",
+            "sourceItemCode": "7777555501285",
+            "sourceItemName": "מחבת + כלים לילדים",
+            "alias": "מחבת + כלים לילדים",
+            "score": 0.2183,
+            "tokenContainment": 0.25,
+            "tokenJaccard": 0.1667,
             "evidenceKinds": [
               "name_tokens"
             ],
@@ -605,75 +606,75 @@
           },
           "candidates": [
             {
-              "canonicalProductId": "3742",
-              "canonicalName": "הולנדי פרוס 350גר",
-              "sourceProductId": "5355",
-              "sourceItemCode": "7290006920911",
-              "sourceItemName": "הולנדי פרוס 350גר",
-              "alias": "הולנדי פרוס 350גר",
-              "score": 0.3967,
-              "tokenContainment": 0.5,
-              "tokenJaccard": 0.3333,
+              "canonicalProductId": "8388",
+              "canonicalName": "מחבת + כלים לילדים",
+              "sourceProductId": "10001",
+              "sourceItemCode": "7777555501285",
+              "sourceItemName": "מחבת + כלים לילדים",
+              "alias": "מחבת + כלים לילדים",
+              "score": 0.2183,
+              "tokenContainment": 0.25,
+              "tokenJaccard": 0.1667,
               "evidenceKinds": [
                 "name_tokens"
               ],
               "blockers": []
             },
             {
-              "canonicalProductId": "4927",
-              "canonicalName": "חטיפוני גזר (350 גר)",
-              "sourceProductId": "6540",
-              "sourceItemCode": "7290016584011",
-              "sourceItemName": "חטיפוני גזר (350 גר)",
-              "alias": "חטיפוני גזר (350 גר)",
-              "score": 0.3967,
-              "tokenContainment": 0.5,
-              "tokenJaccard": 0.3333,
+              "canonicalProductId": "2082",
+              "canonicalName": "מחבת לפנקייק +מקל",
+              "sourceProductId": "3695",
+              "sourceItemCode": "5566774570682",
+              "sourceItemName": "מחבת לפנקייק +מקל",
+              "alias": "מחבת לפנקייק +מקל",
+              "score": 0.2183,
+              "tokenContainment": 0.25,
+              "tokenJaccard": 0.1667,
               "evidenceKinds": [
                 "name_tokens"
               ],
               "blockers": []
             },
             {
-              "canonicalProductId": "8629",
-              "canonicalName": "חמאת שקדים 350 גר",
-              "sourceProductId": "10242",
-              "sourceItemCode": "8010024006010",
-              "sourceItemName": "חמאת שקדים 350 גר",
-              "alias": "חמאת שקדים 350 גר",
-              "score": 0.3967,
-              "tokenContainment": 0.5,
-              "tokenJaccard": 0.3333,
+              "canonicalProductId": "2083",
+              "canonicalName": "מחבת עם תרווד",
+              "sourceProductId": "3696",
+              "sourceItemCode": "5566774570729",
+              "sourceItemName": "מחבת עם תרווד",
+              "alias": "מחבת עם תרווד",
+              "score": 0.2183,
+              "tokenContainment": 0.25,
+              "tokenJaccard": 0.1667,
               "evidenceKinds": [
                 "name_tokens"
               ],
               "blockers": []
             },
             {
-              "canonicalProductId": "3743",
-              "canonicalName": "חריפה פרוס 350גר",
-              "sourceProductId": "5356",
-              "sourceItemCode": "7290006920935",
-              "sourceItemName": "חריפה פרוס 350גר",
-              "alias": "חריפה פרוס 350גר",
-              "score": 0.3967,
-              "tokenContainment": 0.5,
-              "tokenJaccard": 0.3333,
+              "canonicalProductId": "7413",
+              "canonicalName": "מחבת ווד אדישן מקצוע",
+              "sourceProductId": "9026",
+              "sourceItemCode": "7290118072515",
+              "sourceItemName": "מחבת ווד אדישן מקצוע",
+              "alias": "מחבת ווד אדישן מקצוע",
+              "score": 0.2107,
+              "tokenContainment": 0.25,
+              "tokenJaccard": 0.1429,
               "evidenceKinds": [
                 "name_tokens"
               ],
               "blockers": []
             },
             {
-              "canonicalProductId": "6097",
-              "canonicalName": "לקט מסולסלים 350 גרם",
-              "sourceProductId": "7710",
-              "sourceItemCode": "7290104721953",
-              "sourceItemName": "לקט מסולסלים 350 גרם",
-              "alias": "לקט מסולסלים 350 גרם",
-              "score": 0.3967,
-              "tokenContainment": 0.5,
-              "tokenJaccard": 0.3333,
+              "canonicalProductId": "7412",
+              "canonicalName": "מחבת ווד אדישן מקצוע",
+              "sourceProductId": "9025",
+              "sourceItemCode": "7290118072508",
+              "sourceItemName": "מחבת ווד אדישן מקצוע",
+              "alias": "מחבת ווד אדישן מקצוע",
+              "score": 0.2107,
+              "tokenContainment": 0.25,
+              "tokenJaccard": 0.1429,
               "evidenceKinds": [
                 "name_tokens"
               ],
@@ -851,49 +852,56 @@
               ]
             },
             {
-              "canonicalProductId": "82",
-              "canonicalName": "מלטיזרס 135 גרם",
-              "sourceProductId": "167",
-              "sourceItemCode": "5000159555692",
-              "sourceItemName": "מלטיזרס 135 גר",
-              "alias": "מלטיזרס 135 גר",
-              "score": 0.3467,
+              "canonicalProductId": "5292",
+              "canonicalName": "מחית שזיף 100ג",
+              "sourceProductId": "6905",
+              "sourceItemCode": "7290018338971",
+              "sourceItemName": "מחית שזיף 100ג",
+              "alias": "מחית שזיף 100ג",
+              "score": 0.3314,
               "tokenContainment": 0.4,
-              "tokenJaccard": 0.3333,
+              "tokenJaccard": 0.2857,
               "evidenceKinds": [
                 "name_tokens"
               ],
-              "blockers": []
+              "blockers": [
+                "quantity_value_conflict"
+              ]
             },
             {
-              "canonicalProductId": "82",
-              "canonicalName": "מלטיזרס 135 גרם",
-              "sourceProductId": "166",
-              "sourceItemCode": "5000159555692",
-              "sourceItemName": "מלטיזרס 135 גרם",
-              "alias": "מלטיזרס 135 גרם",
-              "score": 0.3467,
+              "canonicalProductId": "5291",
+              "canonicalName": "מחית תפוח100ג",
+              "sourceProductId": "6904",
+              "sourceItemCode": "7290018338964",
+              "sourceItemName": "מחית תפוח100ג",
+              "alias": "מחית תפוח100ג",
+              "score": 0.3314,
               "tokenContainment": 0.4,
-              "tokenJaccard": 0.3333,
+              "tokenJaccard": 0.2857,
               "evidenceKinds": [
                 "name_tokens"
               ],
-              "blockers": []
+              "blockers": [
+                "quantity_value_conflict",
+                "variant_token_conflict"
+              ]
             },
             {
-              "canonicalProductId": "720",
-              "canonicalName": "קבנוס 135 גרם",
-              "sourceProductId": "1442",
-              "sourceItemCode": "7290012226120",
-              "sourceItemName": "קבנוס 135 גרם",
-              "alias": "קבנוס 135 גרם",
-              "score": 0.3467,
+              "canonicalProductId": "1804",
+              "canonicalName": "מחית תפוחים 700 גר",
+              "sourceProductId": "3417",
+              "sourceItemCode": "4009309740422",
+              "sourceItemName": "מחית תפוחים 700 גר",
+              "alias": "מחית תפוחים 700 גר",
+              "score": 0.3314,
               "tokenContainment": 0.4,
-              "tokenJaccard": 0.3333,
+              "tokenJaccard": 0.2857,
               "evidenceKinds": [
                 "name_tokens"
               ],
-              "blockers": []
+              "blockers": [
+                "quantity_value_conflict"
+              ]
             }
           ],
           "blockers": [
@@ -912,12 +920,11 @@
             "sourceItemCode": "7290004125417",
             "sourceItemName": "גיל 3% 200מל מהדרין",
             "alias": "גיל 3% 200מל מהדרין",
-            "score": 0.4578,
+            "score": 0.4178,
             "tokenContainment": 0.3333,
             "tokenJaccard": 0.2222,
             "evidenceKinds": [
-              "code_suffix",
-              "name_tokens"
+              "code_suffix"
             ],
             "blockers": [
               "quantity_value_conflict",
@@ -932,12 +939,11 @@
               "sourceItemCode": "7290004125417",
               "sourceItemName": "גיל 3% 200מל מהדרין",
               "alias": "גיל 3% 200מל מהדרין",
-              "score": 0.4578,
+              "score": 0.4178,
               "tokenContainment": 0.3333,
               "tokenJaccard": 0.2222,
               "evidenceKinds": [
-                "code_suffix",
-                "name_tokens"
+                "code_suffix"
               ],
               "blockers": [
                 "quantity_value_conflict",
@@ -951,12 +957,11 @@
               "sourceItemCode": "7290004125417",
               "sourceItemName": "גיל 3% 200מל מהדרין",
               "alias": "גיל 3% מהדרין 200מ\"ל",
-              "score": 0.4578,
+              "score": 0.4178,
               "tokenContainment": 0.3333,
               "tokenJaccard": 0.2222,
               "evidenceKinds": [
-                "code_suffix",
-                "name_tokens"
+                "code_suffix"
               ],
               "blockers": [
                 "quantity_value_conflict",
@@ -970,12 +975,11 @@
               "sourceItemCode": "7290004125417",
               "sourceItemName": "גיל 3% מהדרין 200מ\"ל",
               "alias": "גיל 3% מהדרין 200מ\"ל",
-              "score": 0.4578,
+              "score": 0.4178,
               "tokenContainment": 0.3333,
               "tokenJaccard": 0.2222,
               "evidenceKinds": [
-                "code_suffix",
-                "name_tokens"
+                "code_suffix"
               ],
               "blockers": [
                 "quantity_value_conflict",
@@ -1556,45 +1560,28 @@
           "itemCode": "104713",
           "status": "blocked_ambiguous",
           "selected": {
-            "canonicalProductId": "2336",
-            "canonicalName": "פול ירוק סנפרוסט 800",
-            "sourceProductId": "3949",
-            "sourceItemCode": "7290000104713",
-            "sourceItemName": "פול ירוק סנפרוסט 800",
-            "alias": "פול ירוק סנפרוסט 800",
-            "score": 0.36,
-            "tokenContainment": 0.2,
-            "tokenJaccard": 0.125,
+            "canonicalProductId": "8476",
+            "canonicalName": "לוואצה פולי קפה רוסה",
+            "sourceProductId": "10089",
+            "sourceItemCode": "8000070036321",
+            "sourceItemName": "לוואצה פולי קפה רוסה",
+            "alias": "לוואצה פולי קפה רוסה",
+            "score": 0.3314,
+            "tokenContainment": 0.4,
+            "tokenJaccard": 0.2857,
             "evidenceKinds": [
-              "code_suffix",
               "name_tokens"
             ],
             "blockers": []
           },
           "candidates": [
             {
-              "canonicalProductId": "2336",
-              "canonicalName": "פול ירוק סנפרוסט 800",
-              "sourceProductId": "3949",
-              "sourceItemCode": "7290000104713",
-              "sourceItemName": "פול ירוק סנפרוסט 800",
-              "alias": "פול ירוק סנפרוסט 800",
-              "score": 0.36,
-              "tokenContainment": 0.2,
-              "tokenJaccard": 0.125,
-              "evidenceKinds": [
-                "code_suffix",
-                "name_tokens"
-              ],
-              "blockers": []
-            },
-            {
-              "canonicalProductId": "3690",
-              "canonicalName": "אייס פופ 800 גר",
-              "sourceProductId": "5303",
-              "sourceItemCode": "7290006730084",
-              "sourceItemName": "אייס פופ 800 גר",
-              "alias": "אייס פופ 800 גר",
+              "canonicalProductId": "8476",
+              "canonicalName": "לוואצה פולי קפה רוסה",
+              "sourceProductId": "10089",
+              "sourceItemCode": "8000070036321",
+              "sourceItemName": "לוואצה פולי קפה רוסה",
+              "alias": "לוואצה פולי קפה רוסה",
               "score": 0.3314,
               "tokenContainment": 0.4,
               "tokenJaccard": 0.2857,
@@ -1604,12 +1591,12 @@
               "blockers": []
             },
             {
-              "canonicalProductId": "253",
-              "canonicalName": "אפונה וגזר 800 גרם",
-              "sourceProductId": "508",
-              "sourceItemCode": "7290000104881",
-              "sourceItemName": "אפונה וגזר 800 גרם",
-              "alias": "אפונה וגזר 800 גרם",
+              "canonicalProductId": "8359",
+              "canonicalName": "סטארבקס פולי קפה בלו",
+              "sourceProductId": "9972",
+              "sourceItemCode": "7613037204797",
+              "sourceItemName": "סטארבקס פולי קפה בלו",
+              "alias": "סטארבקס פולי קפה בלו",
               "score": 0.3314,
               "tokenContainment": 0.4,
               "tokenJaccard": 0.2857,
@@ -1619,27 +1606,46 @@
               "blockers": []
             },
             {
-              "canonicalProductId": "253",
-              "canonicalName": "אפונה וגזר 800 גרם",
-              "sourceProductId": "509",
-              "sourceItemCode": "7290000104881",
-              "sourceItemName": "לקט אפונה וגזר סנפרו",
-              "alias": "אפונה וגזר 800 גרם",
+              "canonicalProductId": "6797",
+              "canonicalName": "פולי אספרסו 450גר",
+              "sourceProductId": "8410",
+              "sourceItemCode": "7290110579487",
+              "sourceItemName": "פולי אספרסו 450גר",
+              "alias": "פולי אספרסו 450גר",
               "score": 0.3314,
               "tokenContainment": 0.4,
               "tokenJaccard": 0.2857,
               "evidenceKinds": [
                 "name_tokens"
               ],
-              "blockers": []
+              "blockers": [
+                "quantity_value_conflict"
+              ]
             },
             {
-              "canonicalProductId": "7330",
-              "canonicalName": "אפונה ירוקה 800 ג",
-              "sourceProductId": "8943",
-              "sourceItemCode": "7290117266588",
-              "sourceItemName": "אפונה ירוקה 800 ג",
-              "alias": "אפונה ירוקה 800 ג",
+              "canonicalProductId": "5373",
+              "canonicalName": "פולי סויה 600 גר רמי",
+              "sourceProductId": "6986",
+              "sourceItemCode": "7290018564103",
+              "sourceItemName": "פולי סויה 600 גר רמי",
+              "alias": "פולי סויה 600 גרם",
+              "score": 0.3314,
+              "tokenContainment": 0.4,
+              "tokenJaccard": 0.2857,
+              "evidenceKinds": [
+                "name_tokens"
+              ],
+              "blockers": [
+                "quantity_value_conflict"
+              ]
+            },
+            {
+              "canonicalProductId": "10811",
+              "canonicalName": "פולי קפה Starbucks אספרס",
+              "sourceProductId": "12424",
+              "sourceItemCode": "7613037204889",
+              "sourceItemName": "פולי קפה Starbucks אספרס",
+              "alias": "פולי קפה Starbucks אספרס",
               "score": 0.3314,
               "tokenContainment": 0.4,
               "tokenJaccard": 0.2857,
@@ -1659,99 +1665,111 @@
           "itemCode": "552194",
           "status": "blocked_ambiguous",
           "selected": {
-            "canonicalProductId": "10862",
-            "canonicalName": "בורגול 500 גרם",
-            "sourceProductId": "12475",
-            "sourceItemCode": "835811006985",
-            "sourceItemName": "בורגול 500 גרם",
-            "alias": "בורגול 500 גרם",
-            "score": 0.5333,
+            "canonicalProductId": "1290",
+            "canonicalName": "קוקטייל זיתים 560 גרם",
+            "sourceProductId": "2583",
+            "sourceItemCode": "7290113192393",
+            "sourceItemName": "קוקטייל זיתים 340 גר",
+            "alias": "קוקטייל זיתים 340 גר",
+            "score": 0.5013,
             "tokenContainment": 0.6667,
-            "tokenJaccard": 0.5,
+            "tokenJaccard": 0.4,
             "evidenceKinds": [
               "name_tokens"
             ],
-            "blockers": []
+            "blockers": [
+              "quantity_value_conflict"
+            ]
           },
           "candidates": [
             {
-              "canonicalProductId": "10862",
-              "canonicalName": "בורגול 500 גרם",
-              "sourceProductId": "12475",
-              "sourceItemCode": "835811006985",
-              "sourceItemName": "בורגול 500 גרם",
-              "alias": "בורגול 500 גרם",
-              "score": 0.5333,
+              "canonicalProductId": "1290",
+              "canonicalName": "קוקטייל זיתים 560 גרם",
+              "sourceProductId": "2583",
+              "sourceItemCode": "7290113192393",
+              "sourceItemName": "קוקטייל זיתים 340 גר",
+              "alias": "קוקטייל זיתים 340 גר",
+              "score": 0.5013,
               "tokenContainment": 0.6667,
-              "tokenJaccard": 0.5,
+              "tokenJaccard": 0.4,
               "evidenceKinds": [
                 "name_tokens"
               ],
-              "blockers": []
+              "blockers": [
+                "quantity_value_conflict"
+              ]
             },
             {
-              "canonicalProductId": "4993",
-              "canonicalName": "בורגול 500ג רמי לוי",
-              "sourceProductId": "6606",
-              "sourceItemCode": "7290016865875",
-              "sourceItemName": "בורגול 500ג רמי לוי",
-              "alias": "בורגול 500 גרם",
-              "score": 0.5333,
+              "canonicalProductId": "1290",
+              "canonicalName": "קוקטייל זיתים 560 גרם",
+              "sourceProductId": "2583",
+              "sourceItemCode": "7290113192393",
+              "sourceItemName": "קוקטייל זיתים 340 גר",
+              "alias": "קוקטייל זיתים 560 גרם",
+              "score": 0.5013,
               "tokenContainment": 0.6667,
-              "tokenJaccard": 0.5,
+              "tokenJaccard": 0.4,
               "evidenceKinds": [
                 "name_tokens"
               ],
-              "blockers": []
+              "blockers": [
+                "quantity_value_conflict"
+              ]
             },
             {
-              "canonicalProductId": "10269",
-              "canonicalName": "בורגול שופרסל 500 גרם",
-              "sourceProductId": "11882",
-              "sourceItemCode": "7296073005858",
-              "sourceItemName": "בורגול שופרסל 500 גרם",
-              "alias": "בורגול 500 גרם",
-              "score": 0.5333,
+              "canonicalProductId": "1290",
+              "canonicalName": "קוקטייל זיתים 560 גרם",
+              "sourceProductId": "2582",
+              "sourceItemCode": "7290113192393",
+              "sourceItemName": "קוקטייל זיתים 560 גרם",
+              "alias": "קוקטייל זיתים 560 גרם",
+              "score": 0.5013,
               "tokenContainment": 0.6667,
-              "tokenJaccard": 0.5,
+              "tokenJaccard": 0.4,
               "evidenceKinds": [
                 "name_tokens"
               ],
-              "blockers": []
+              "blockers": [
+                "quantity_value_conflict"
+              ]
             },
             {
-              "canonicalProductId": "4994",
-              "canonicalName": "גרישה 500ג רמי לוי",
-              "sourceProductId": "6607",
-              "sourceItemCode": "7290016865882",
-              "sourceItemName": "גרישה 500ג רמי לוי",
-              "alias": "גרישה 500 גרם",
-              "score": 0.5333,
+              "canonicalProductId": "571",
+              "canonicalName": "קוקטייל פירות 820 גרם",
+              "sourceProductId": "1145",
+              "sourceItemCode": "7290004737443",
+              "sourceItemName": "קוקטייל פירות 5 פירו",
+              "alias": "קוקטייל פירות 820 גרם",
+              "score": 0.5013,
               "tokenContainment": 0.6667,
-              "tokenJaccard": 0.5,
+              "tokenJaccard": 0.4,
               "evidenceKinds": [
                 "name_tokens"
               ],
-              "blockers": []
+              "blockers": [
+                "quantity_value_conflict"
+              ]
             },
             {
-              "canonicalProductId": "4991",
-              "canonicalName": "חיטה 500ג רמי לוי",
-              "sourceProductId": "6604",
-              "sourceItemCode": "7290016865851",
-              "sourceItemName": "חיטה 500ג רמי לוי",
-              "alias": "חיטה 500 גרם",
-              "score": 0.5333,
+              "canonicalProductId": "571",
+              "canonicalName": "קוקטייל פירות 820 גרם",
+              "sourceProductId": "1144",
+              "sourceItemCode": "7290004737443",
+              "sourceItemName": "קוקטייל פירות 820 גרם",
+              "alias": "קוקטייל פירות 820 גרם",
+              "score": 0.5013,
               "tokenContainment": 0.6667,
-              "tokenJaccard": 0.5,
+              "tokenJaccard": 0.4,
               "evidenceKinds": [
                 "name_tokens"
               ],
-              "blockers": []
+              "blockers": [
+                "quantity_value_conflict"
+              ]
             }
           ],
           "blockers": [
-            "ambiguous_top_candidate"
+            "quantity_value_conflict"
           ]
         },
         {
@@ -1760,15 +1778,15 @@
           "itemCode": "9392067",
           "status": "blocked_ambiguous",
           "selected": {
-            "canonicalProductId": "5354",
-            "canonicalName": "מלפפון במלח 7-9 רמי",
-            "sourceProductId": "6967",
-            "sourceItemCode": "7290018554005",
-            "sourceItemName": "מלפפון במלח 7-9 רמי",
-            "alias": "מלפפון במלח 7 9",
-            "score": 0.3314,
-            "tokenContainment": 0.4,
-            "tokenJaccard": 0.2857,
+            "canonicalProductId": "6622",
+            "canonicalName": "כנאפה קפוא",
+            "sourceProductId": "8235",
+            "sourceItemCode": "7290108506495",
+            "sourceItemName": "כנאפה קפוא",
+            "alias": "כנאפה קפוא",
+            "score": 0.1933,
+            "tokenContainment": 0.2,
+            "tokenJaccard": 0.1667,
             "evidenceKinds": [
               "name_tokens"
             ],
@@ -1776,75 +1794,75 @@
           },
           "candidates": [
             {
-              "canonicalProductId": "5354",
-              "canonicalName": "מלפפון במלח 7-9 רמי",
-              "sourceProductId": "6967",
-              "sourceItemCode": "7290018554005",
-              "sourceItemName": "מלפפון במלח 7-9 רמי",
-              "alias": "מלפפון במלח 7 9",
-              "score": 0.3314,
-              "tokenContainment": 0.4,
-              "tokenJaccard": 0.2857,
+              "canonicalProductId": "6622",
+              "canonicalName": "כנאפה קפוא",
+              "sourceProductId": "8235",
+              "sourceItemCode": "7290108506495",
+              "sourceItemName": "כנאפה קפוא",
+              "alias": "כנאפה קפוא",
+              "score": 0.1933,
+              "tokenContainment": 0.2,
+              "tokenJaccard": 0.1667,
               "evidenceKinds": [
                 "name_tokens"
               ],
               "blockers": []
             },
             {
-              "canonicalProductId": "3222",
-              "canonicalName": "פילה לברק 7-9",
-              "sourceProductId": "4835",
-              "sourceItemCode": "7290002830245",
-              "sourceItemName": "פילה לברק 7-9",
-              "alias": "פילה לברק 7-9",
-              "score": 0.3314,
-              "tokenContainment": 0.4,
-              "tokenJaccard": 0.2857,
+              "canonicalProductId": "5486",
+              "canonicalName": "כרובית קפוא",
+              "sourceProductId": "7099",
+              "sourceItemCode": "7290018863886",
+              "sourceItemName": "כרובית קפוא",
+              "alias": "כרובית קפוא",
+              "score": 0.1933,
+              "tokenContainment": 0.2,
+              "tokenJaccard": 0.1667,
               "evidenceKinds": [
                 "name_tokens"
               ],
               "blockers": []
             },
             {
-              "canonicalProductId": "1297",
-              "canonicalName": "מלפפון בחומץ 7-9 560 גרם",
-              "sourceProductId": "2597",
-              "sourceItemCode": "7290113192546",
-              "sourceItemName": "מלפפון בחומץ 7-9 290",
-              "alias": "מלפפון בחומץ 7-9 290",
-              "score": 0.32,
-              "tokenContainment": 0.4,
-              "tokenJaccard": 0.25,
+              "canonicalProductId": "5529",
+              "canonicalName": "ג'ינגר קפוא בריאבוע",
+              "sourceProductId": "7142",
+              "sourceItemCode": "7290018989456",
+              "sourceItemName": "ג'ינגר קפוא בריאבוע",
+              "alias": "ג'ינגר קפוא בריאבוע",
+              "score": 0.1857,
+              "tokenContainment": 0.2,
+              "tokenJaccard": 0.1429,
               "evidenceKinds": [
                 "name_tokens"
               ],
               "blockers": []
             },
             {
-              "canonicalProductId": "5354",
-              "canonicalName": "מלפפון במלח 7-9 רמי",
-              "sourceProductId": "6967",
-              "sourceItemCode": "7290018554005",
-              "sourceItemName": "מלפפון במלח 7-9 רמי",
-              "alias": "מלפפון במלח 7-9 רמי",
-              "score": 0.32,
-              "tokenContainment": 0.4,
-              "tokenJaccard": 0.25,
+              "canonicalProductId": "2776",
+              "canonicalName": "גרון הודו קפוא",
+              "sourceProductId": "4389",
+              "sourceItemCode": "7290001527245",
+              "sourceItemName": "גרון הודו קפוא",
+              "alias": "גרון הודו קפוא",
+              "score": 0.1857,
+              "tokenContainment": 0.2,
+              "tokenJaccard": 0.1429,
               "evidenceKinds": [
                 "name_tokens"
               ],
               "blockers": []
             },
             {
-              "canonicalProductId": "5355",
-              "canonicalName": "מלפפונים בחומץ 7-9 ר",
-              "sourceProductId": "6968",
-              "sourceItemCode": "7290018554012",
-              "sourceItemName": "מלפפונים בחומץ 7-9 ר",
-              "alias": "מלפפונים בחומץ 7-9 ר",
-              "score": 0.32,
-              "tokenContainment": 0.4,
-              "tokenJaccard": 0.25,
+              "canonicalProductId": "2923",
+              "canonicalName": "כתף קפוא שרגא",
+              "sourceProductId": "4536",
+              "sourceItemCode": "7290001993804",
+              "sourceItemName": "כתף קפוא שרגא",
+              "alias": "כתף קפוא שרגא",
+              "score": 0.1857,
+              "tokenContainment": 0.2,
+              "tokenJaccard": 0.1429,
               "evidenceKinds": [
                 "name_tokens"
               ],
@@ -2359,107 +2377,6 @@
           "blockers": [
             "ambiguous_top_candidate"
           ]
-        },
-        {
-          "lineId": "vlm_row_044",
-          "rawName": "סנפר עילי יחידה",
-          "itemCode": null,
-          "status": "blocked_ambiguous",
-          "selected": {
-            "canonicalProductId": "9462",
-            "canonicalName": "אננס טרי יחידה",
-            "sourceProductId": "11075",
-            "sourceItemCode": "7290000966496",
-            "sourceItemName": "אננס טרי יחידה",
-            "alias": "אננס טרי יחידה",
-            "score": 0.2707,
-            "tokenContainment": 0.3333,
-            "tokenJaccard": 0.2,
-            "evidenceKinds": [
-              "name_tokens"
-            ],
-            "blockers": []
-          },
-          "candidates": [
-            {
-              "canonicalProductId": "9462",
-              "canonicalName": "אננס טרי יחידה",
-              "sourceProductId": "11075",
-              "sourceItemCode": "7290000966496",
-              "sourceItemName": "אננס טרי יחידה",
-              "alias": "אננס טרי יחידה",
-              "score": 0.2707,
-              "tokenContainment": 0.3333,
-              "tokenJaccard": 0.2,
-              "evidenceKinds": [
-                "name_tokens"
-              ],
-              "blockers": []
-            },
-            {
-              "canonicalProductId": "5728",
-              "canonicalName": "בזיליקום יחידה ארוז",
-              "sourceProductId": "7341",
-              "sourceItemCode": "7290019462002",
-              "sourceItemName": "בזיליקום יחידה ארוז",
-              "alias": "בזיליקום יחידה ארוז",
-              "score": 0.2707,
-              "tokenContainment": 0.3333,
-              "tokenJaccard": 0.2,
-              "evidenceKinds": [
-                "name_tokens"
-              ],
-              "blockers": []
-            },
-            {
-              "canonicalProductId": "5134",
-              "canonicalName": "לוף בשקית יחידה -שדו",
-              "sourceProductId": "6747",
-              "sourceItemCode": "7290017487434",
-              "sourceItemName": "לוף בשקית יחידה -שדו",
-              "alias": "לוף בשקית יחידה -שדו",
-              "score": 0.26,
-              "tokenContainment": 0.3333,
-              "tokenJaccard": 0.1667,
-              "evidenceKinds": [
-                "name_tokens"
-              ],
-              "blockers": []
-            },
-            {
-              "canonicalProductId": "10524",
-              "canonicalName": "נר נשמה שבועי יחידה",
-              "sourceProductId": "12137",
-              "sourceItemCode": "7296073691778",
-              "sourceItemName": "נר נשמה שבועי יחידה",
-              "alias": "נר נשמה שבועי יחידה",
-              "score": 0.26,
-              "tokenContainment": 0.3333,
-              "tokenJaccard": 0.1667,
-              "evidenceKinds": [
-                "name_tokens"
-              ],
-              "blockers": []
-            },
-            {
-              "canonicalProductId": "9822",
-              "canonicalName": "קראנץ אגוזי לוז יחידה",
-              "sourceProductId": "11435",
-              "sourceItemCode": "7290019293804",
-              "sourceItemName": "קראנץ אגוזי לוז יחידה",
-              "alias": "קראנץ אגוזי לוז יחידה",
-              "score": 0.26,
-              "tokenContainment": 0.3333,
-              "tokenJaccard": 0.1667,
-              "evidenceKinds": [
-                "name_tokens"
-              ],
-              "blockers": []
-            }
-          ],
-          "blockers": [
-            "ambiguous_top_candidate"
-          ]
         }
       ],
       "noCandidate": [
@@ -2494,6 +2411,17 @@
           "candidates": [],
           "blockers": [
             "exact_global_code_missing"
+          ]
+        },
+        {
+          "lineId": "vlm_row_044",
+          "rawName": "סנפר עילי יחידה",
+          "itemCode": null,
+          "status": "no_candidate",
+          "selected": null,
+          "candidates": [],
+          "blockers": [
+            "no_identity_candidate"
           ]
         },
         {

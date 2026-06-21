@@ -135,6 +135,27 @@ const MIN_REVIEW_SCORE = 0.58;
 const AMBIGUITY_MARGIN = 0.08;
 const MIN_SUFFIX_LENGTH = 5;
 const MAX_SUFFIX_LENGTH = 8;
+const NAME_CANDIDATE_STOP_TOKENS = new Set([
+  "ג",
+  "גר",
+  "גרם",
+  "גרמים",
+  "יח",
+  "יחידה",
+  "יחידות",
+  "כפול",
+  "ל",
+  "ליטר",
+  "ליטרים",
+  "מל",
+  "מיליליטר",
+  "מיליליטרים",
+  "קג",
+  "קילו",
+  "קילוגרם",
+]);
+const QUANTITY_LIKE_TOKEN_REGEX =
+  /^\d+(?:[.,]\d+)?(?:%|ג|גר|גרם|גרמים|יח|יחידה|יחידות|ל|ליטר|ליטרים|מל|קג|קילו|קילוגרם)?$/u;
 
 export function buildCanonicalIdentityIndex(
   rows: CanonicalIdentityCatalogRow[],
@@ -145,7 +166,11 @@ export function buildCanonicalIdentityIndex(
   const aliasesByCodeSuffix = new Map<string, CanonicalIdentityAlias[]>();
 
   for (const alias of aliases) {
-    for (const token of alias.tokens) pushMapValue(aliasesByToken, token, alias);
+    for (const token of alias.tokens) {
+      if (isNameCandidateSeedToken(token)) {
+        pushMapValue(aliasesByToken, token, alias);
+      }
+    }
 
     if (!alias.sourceCode) continue;
     pushMapValue(aliasesByExactCode, alias.sourceCode, alias);
@@ -202,6 +227,7 @@ export function matchCanonicalIdentity(
   }
 
   for (const token of receiptTokens) {
+    if (!isNameCandidateSeedToken(token)) continue;
     for (const alias of index.aliasesByToken.get(token) ?? []) {
       addCandidateEvidence(candidateEvidence, alias, "name_tokens");
     }
@@ -430,6 +456,14 @@ function compareCandidates(
       Number(left.evidenceKinds.includes("code_suffix")) ||
     right.tokenContainment - left.tokenContainment ||
     left.canonicalName.localeCompare(right.canonicalName, "he")
+  );
+}
+
+function isNameCandidateSeedToken(token: string): boolean {
+  return (
+    token.length > 1 &&
+    !NAME_CANDIDATE_STOP_TOKENS.has(token) &&
+    !QUANTITY_LIKE_TOKEN_REGEX.test(token)
   );
 }
 

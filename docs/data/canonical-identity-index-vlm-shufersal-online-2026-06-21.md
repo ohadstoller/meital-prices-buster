@@ -19,11 +19,11 @@ The Shufersal Online canary accepted VLM rows were evaluated against the local o
 - Exact-code keys: `10,909`
 - Code-suffix keys: `42,943`
 - Receipt rows evaluated: `27`
-- Candidate found rows: `23`
+- Candidate found rows: `22`
 - Active-runtime-safe rows: `2`
 - Needs-review rows: `3`
-- Blocked rows: `18`
-- No-candidate rows: `4`
+- Blocked rows: `17`
+- No-candidate rows: `5`
 
 Active-runtime-safe rows:
 
@@ -38,16 +38,17 @@ Needs-review rows:
 
 The dominant blockers are:
 
-- `ambiguous_top_candidate`: `14`
+- `ambiguous_top_candidate`: `12`
 - `exact_global_code_missing`: `4`
-- `quantity_value_conflict`: `3`
+- `quantity_value_conflict`: `4`
 - `below_runtime_threshold`: `3`
 - `variant_token_conflict`: `1`
 - `percent_conflict`: `1`
+- `no_identity_candidate`: `1`
 
 ## Interpretation
 
-This confirms the MVP bottleneck after VLM intake: row extraction is no longer the main issue for this canary, but automatic identity acceptance is still too risky for most rows. Valid global barcode misses now fail closed as `exact_global_code_missing` instead of falling back to noisy name-token candidates.
+This confirms the MVP bottleneck after VLM intake: row extraction is no longer the main issue for this canary, but automatic identity acceptance is still too risky for most rows. Valid global barcode misses now fail closed as `exact_global_code_missing` instead of falling back to noisy name-token candidates, and quantity/unit-only overlap no longer seeds name candidates.
 
 The correct next move is not broad runtime fuzzy matching. The next move is to improve the precomputed identity-index evidence and evaluator gates so more rows can become `active_runtime` safely.
 
