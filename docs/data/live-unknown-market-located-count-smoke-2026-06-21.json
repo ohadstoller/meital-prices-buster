@@ -1,0 +1,137 @@
+{
+  "artifact": "live_railway_smoke",
+  "baseUrl": "https://web-production-f564a.up.railway.app",
+  "receiptInput": "local_test_receipt_uploaded",
+  "proofContext": {
+    "environment": "remote",
+    "proofScope": "remote_unasserted_deploy_smoke",
+    "acceptedAsCurrentLocalProof": false,
+    "acceptedAsLatestProof": false,
+    "freshness": "remote_deploy_freshness_unverified",
+    "deployedCommitSha": null,
+    "deployedBranch": null,
+    "expectedCommitSha": null
+  },
+  "version": {
+    "status": 200,
+    "git": {
+      "commitSha": null,
+      "branch": null
+    },
+    "railway": {
+      "deploymentId": "5280d47c-4b73-4eaf-b9cc-9980fffb6565",
+      "environmentName": "production",
+      "projectId": "428884af-5dee-475e-ad1b-a258aa3add80",
+      "serviceId": "ba0564ce-d5dd-4055-9fa6-b746003fabe5",
+      "serviceName": "web"
+    }
+  },
+  "health": {
+    "status": 200,
+    "seedCounts": {
+      "chains": 2,
+      "stores": 4,
+      "canonicalProducts": 1599,
+      "sourceProducts": 3195,
+      "inactiveProductAliases": 1599,
+      "storePrices": 3216
+    }
+  },
+  "scan": {
+    "status": 200,
+    "sessionIdPresent": true,
+    "products": 0,
+    "unmatched": 3,
+    "locatedRows": 0,
+    "locatedButNotCheaper": 0,
+    "trueUnmatched": 3,
+    "unmatchedReasonCounts": {
+      "no_seed_source_match": 3
+    },
+    "intake": {
+      "mode": "google_vision_ocr_code_name_price_lines",
+      "ocrAttempted": true,
+      "evidenceStatus": "ocr_benchmark_accepted_exact_code_and_name_price_lines",
+      "detectedReceiptTotal": 14.99,
+      "sanitizedHeaderText": null,
+      "blockers": [
+        "ocr_output_name_only_rows_runtime_candidate_gated",
+        "broad_ocr_live_proof_blocked_until_source_alias_expansion",
+        "price_comparison_evaluator_gate_blocked"
+      ]
+    },
+    "capabilityFlags": {
+      "dbSeedRead": true,
+      "sourceCodeExactMatchingEnabled": true,
+      "activeAliasMatchingEnabled": true,
+      "broadFuzzyMatchingEnabled": false,
+      "fuzzyMatchingEnabled": false,
+      "guardedRuntimeCandidateMatchingEnabled": true,
+      "matchingMode": "guarded_runtime_candidates",
+      "runtimeCandidateMatchingEnabled": true,
+      "ocrProviderConfigured": true,
+      "ocrProviderExecutionAllowed": true,
+      "storePricesAvailable": true,
+      "livePriceComparisonReady": false,
+      "comparisonScope": {
+        "mode": "approved_evidence_store_set",
+        "chainCount": 2,
+        "storeCount": 4,
+        "includesBroaderProofStores": true,
+        "releaseStatus": "diagnostic_until_live_smoke"
+      }
+    },
+    "details": {
+      "included": true,
+      "schemaVersion": 1,
+      "redactionPolicy": "allowlisted_product_row_fields"
+    },
+    "matchedProducts": [],
+    "unmatchedProducts": [
+      {
+        "id": "ocr_line_1",
+        "name": "סנליות פיניש ?",
+        "nameSource": "inline",
+        "barcode": "501141753976",
+        "pricePaid": 39.9,
+        "receiptUnitPrice": null,
+        "receiptQuantity": null,
+        "receiptLineTotal": null,
+        "reason": "no_seed_source_match"
+      },
+      {
+        "id": "ocr_line_2",
+        "name": "קטשופ היינץ רפ ?",
+        "nameSource": "inline",
+        "barcode": "290011199395",
+        "pricePaid": 11.99,
+        "receiptUnitPrice": null,
+        "receiptQuantity": null,
+        "receiptLineTotal": null,
+        "reason": "no_seed_source_match"
+      },
+      {
+        "id": "ocr_line_3",
+        "name": "גילוח גיל",
+        "nameSource": "inline",
+        "barcode": "7702018981564",
+        "pricePaid": 14.9,
+        "receiptUnitPrice": null,
+        "receiptQuantity": null,
+        "receiptLineTotal": null,
+        "reason": "no_seed_source_match"
+      }
+    ]
+  },
+  "chatStep": {
+    "status": 200,
+    "products": 0,
+    "totalPages": 1
+  },
+  "share": {
+    "status": 200,
+    "contentType": "image/png",
+    "bytes": 23303
+  },
+  "browser": null
+}

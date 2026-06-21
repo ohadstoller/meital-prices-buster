@@ -84,6 +84,9 @@ describe("live Railway smoke harness", () => {
         status: 200,
         products: 1,
         unmatched: 0,
+        locatedRows: 1,
+        locatedButNotCheaper: 0,
+        trueUnmatched: 0,
       },
       chatStep: {
         status: 200,
@@ -165,6 +168,9 @@ describe("live Railway smoke harness", () => {
     expect(report.scan).toMatchObject({
       products: 0,
       unmatched: 2,
+      locatedRows: 1,
+      locatedButNotCheaper: 1,
+      trueUnmatched: 1,
       unmatchedReasonCounts: {
         matched_runtime_candidate_not_cheaper: 1,
         missing_code: 1,
@@ -301,6 +307,9 @@ describe("live Railway smoke harness", () => {
           reason: "matched_source_not_cheaper",
         },
       ],
+      locatedRows: 2,
+      locatedButNotCheaper: 1,
+      trueUnmatched: 0,
     });
     expect(Object.keys(report.scan.matchedProducts[0])).toEqual([
       "id",

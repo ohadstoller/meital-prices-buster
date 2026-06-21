@@ -15,6 +15,10 @@ const ACCEPTED_GOOGLE_VISION_OCR_MODES = new Set([
   "google_vision_ocr_code_price_lines",
   "google_vision_ocr_code_name_price_lines",
 ]);
+const LOCATED_NOT_CHEAPER_REASONS = new Set([
+  "matched_runtime_candidate_not_cheaper",
+  "matched_source_not_cheaper",
+]);
 
 async function main() {
   const options = parseArgs(process.argv.slice(2));
@@ -89,6 +93,9 @@ async function main() {
     );
   }
   const unmatchedReasonCounts = countUnmatchedReasons(scan.body.unmatchedProducts);
+  const locatedNotCheaperCount = countLocatedNotCheaperRows(unmatchedReasonCounts);
+  const locatedRowCount = scanProductCount + locatedNotCheaperCount;
+  const trueUnmatchedCount = Math.max(0, scanUnmatchedCount - locatedNotCheaperCount);
   for (const [reason, expectedCount] of options.expectUnmatchedReasonCounts) {
     const actualCount = unmatchedReasonCounts[reason] ?? 0;
     assert(
@@ -143,6 +150,9 @@ async function main() {
       sessionIdPresent: true,
       products: scanProductCount,
       unmatched: scanUnmatchedCount,
+      locatedRows: locatedRowCount,
+      locatedButNotCheaper: locatedNotCheaperCount,
+      trueUnmatched: trueUnmatchedCount,
       unmatchedReasonCounts,
       intake: scan.body.intake ?? null,
       capabilityFlags: scan.body.capabilityFlags ?? null,
@@ -291,6 +301,12 @@ function countUnmatchedReasons(unmatchedProducts) {
     counts[reason] = (counts[reason] ?? 0) + 1;
     return counts;
   }, {});
+}
+
+function countLocatedNotCheaperRows(unmatchedReasonCounts) {
+  return Object.entries(unmatchedReasonCounts).reduce((total, [reason, count]) => {
+    return LOCATED_NOT_CHEAPER_REASONS.has(reason) ? total + count : total;
+  }, 0);
 }
 
 function sanitizeMatchedProducts(products) {
@@ -464,6 +480,10 @@ async function runBrowserUploadFlow(page, homeStatus, receiptPath, expectedCount
   const unmatchedCount = Array.isArray(scanBody.unmatchedProducts)
     ? scanBody.unmatchedProducts.length
     : 0;
+  const unmatchedReasonCounts = countUnmatchedReasons(scanBody.unmatchedProducts);
+  const locatedNotCheaperCount = countLocatedNotCheaperRows(unmatchedReasonCounts);
+  const locatedRowCount = matchedCount + locatedNotCheaperCount;
+  const trueUnmatchedCount = Math.max(0, unmatchedCount - locatedNotCheaperCount);
   const receiptLineCount = matchedCount + unmatchedCount;
   if (expectedCounts.products !== null) {
     assert(
@@ -521,6 +541,9 @@ async function runBrowserUploadFlow(page, homeStatus, receiptPath, expectedCount
       scanStatus: scanResponse.status(),
       products: matchedCount,
       unmatched: unmatchedCount,
+      locatedRows: locatedRowCount,
+      locatedButNotCheaper: locatedNotCheaperCount,
+      trueUnmatched: trueUnmatchedCount,
       finalPath: new URL(page.url()).pathname,
     };
   }
@@ -573,6 +596,9 @@ async function runBrowserUploadFlow(page, homeStatus, receiptPath, expectedCount
     scanStatus: scanResponse.status(),
     products: matchedCount,
     unmatched: unmatchedCount,
+    locatedRows: locatedRowCount,
+    locatedButNotCheaper: locatedNotCheaperCount,
+    trueUnmatched: trueUnmatchedCount,
     finalPath: new URL(page.url()).pathname,
   };
 }
