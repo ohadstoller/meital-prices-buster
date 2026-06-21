@@ -22,20 +22,20 @@ was enabled, and no live-proof gate moved.
 
 ## Results
 
-- Accepted parsed receipt rows: `41`
-- Current rows counted as matched: `10`
+- Accepted parsed receipt rows: `31`
+- Current rows counted as matched: `11`
 - Current customer-facing cheaper rows: `4`
-- Current matched-but-not-cheaper rows: `6`
-- Current true unmatched rows: `31`
-- Majority target: `25` rows / `60%`
-- Rows still needed for majority: `15`
+- Current matched-but-not-cheaper rows: `7`
+- Current true unmatched rows: `20`
+- Majority target: `19` rows / `60%`
+- Rows still needed for majority: `8`
 
 The refreshed offline fuzzy report now has:
 
 - `3` review-candidate unsupported/private/no-code rows
 - `0` strong review candidates
 - `0` weak candidate pairs
-- `9,748` blocked name-candidate pairs
+- `9,570` blocked name-candidate pairs
 
 The previous flour/fiber weak candidate is no longer a weak candidate under the
 current code path. It is blocked by `variant_token_conflict`, which keeps
@@ -62,8 +62,8 @@ one of:
 ## Verification
 
 - `pnpm --dir web exec vitest run src/lib/product-identity/__tests__/offline-match-scorer.test.ts src/lib/product-identity/__tests__/runtime-candidate-scorer.test.ts --pool=forks --maxWorkers=1`
-- `pnpm --silent --dir web identity:offline-fuzzy-imported-catalog -- --coverage ../docs/data/receipt-overlap-coverage-contained-package-corpus-rerun-2026-06-21.json --catalog-fixture ../tmp/offline-fuzzy-imported-catalog-fixture-2026-06-20.json --receipt-source-context ../docs/data/receipt-source-context-overlay-after-deposit-filter-2026-06-21.json --format=json`
+- `pnpm --silent --dir web identity:offline-fuzzy-imported-catalog -- --coverage ../docs/data/receipt-overlap-coverage-after-source-backed-located-import-2026-06-21.json --catalog-fixture ../tmp/offline-fuzzy-imported-catalog-fixture-2026-06-20.json --receipt-source-context ../docs/data/receipt-source-context-overlay-fallback-filter-2026-06-21.json --format=json`
 - `pnpm --silent --dir web identity:unsupported-code-name-candidates -- --offline-fuzzy-report ../docs/data/offline-fuzzy-imported-catalog-current-code-refresh-2026-06-21.json --format=json`
 - `pnpm --silent --dir web identity:unsupported-code-name-candidate-evaluator -- --offline-fuzzy-report ../docs/data/offline-fuzzy-imported-catalog-current-code-refresh-2026-06-21.json --format=json`
 - `pnpm --silent --dir web identity:guardrail-ready-runtime-smoke -- --unsupported-name-candidate-evaluator-report ../docs/data/unsupported-code-name-candidate-evaluator-current-code-refresh-2026-06-21.json --format=json`
-- `pnpm --silent --dir web identity:receipt-corpus-mvp-coverage-actions -- --match-rate-report ../docs/data/receipt-corpus-match-rate-gate-brand-package-corpus-rerun-2026-06-21.json --source-coverage-report ../docs/data/receipt-corpus-source-coverage-brand-package-corpus-rerun-2026-06-21.json --offline-fuzzy-report ../docs/data/offline-fuzzy-imported-catalog-current-code-refresh-2026-06-21.json --unsupported-name-candidate-report ../docs/data/unsupported-code-name-candidates-current-code-refresh-2026-06-21.json --unsupported-name-candidate-evaluator-report ../docs/data/unsupported-code-name-candidate-evaluator-current-code-refresh-2026-06-21.json --guardrail-runtime-smoke-report ../docs/data/guardrail-ready-runtime-candidate-smoke-current-code-refresh-2026-06-21.json --format=json`
+- `pnpm --silent --dir web identity:receipt-corpus-mvp-coverage-actions -- --match-rate-report ../docs/data/receipt-corpus-match-rate-gate-after-source-backed-located-import-2026-06-21.json --source-coverage-report ../docs/data/receipt-corpus-source-coverage-after-source-backed-located-import-2026-06-21.json --offline-fuzzy-report ../docs/data/offline-fuzzy-imported-catalog-current-code-refresh-2026-06-21.json --unsupported-name-candidate-report ../docs/data/unsupported-code-name-candidates-current-code-refresh-2026-06-21.json --unsupported-name-candidate-evaluator-report ../docs/data/unsupported-code-name-candidate-evaluator-current-code-refresh-2026-06-21.json --guardrail-runtime-smoke-report ../docs/data/guardrail-ready-runtime-candidate-smoke-current-code-refresh-2026-06-21.json --format=json`

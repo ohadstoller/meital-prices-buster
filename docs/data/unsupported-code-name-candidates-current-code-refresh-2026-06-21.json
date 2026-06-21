@@ -21,14 +21,14 @@
   },
   "counts": {
     "evaluator_ready_rows": 0,
-    "global_code_rows_excluded": 17,
-    "input_rows": 41,
+    "global_code_rows_excluded": 13,
+    "input_rows": 31,
     "missing_code_rows": 4,
     "name_package_candidate_rows": 3,
-    "private_or_non_global_code_rows": 20,
-    "unsupported_or_missing_code_rows": 24
+    "private_or_non_global_code_rows": 14,
+    "unsupported_or_missing_code_rows": 18
   },
-  "generated_at": "2026-06-21T07:52:15.294Z",
+  "generated_at": "2026-06-21T07:58:25.397Z",
   "input_refs": {
     "offline_fuzzy_report_ref": "docs/data/offline-fuzzy-imported-catalog-current-code-refresh-2026-06-21.json"
   },

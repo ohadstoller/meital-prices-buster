@@ -27,7 +27,7 @@
     "runtime_candidate_matches": 3,
     "runtime_candidate_unmatched_rows": 0
   },
-  "generated_at": "2026-06-21T07:52:21.632Z",
+  "generated_at": "2026-06-21T07:58:37.205Z",
   "input_refs": {
     "unsupported_name_candidate_evaluator_report_ref": "docs/data/unsupported-code-name-candidate-evaluator-current-code-refresh-2026-06-21.json"
   },

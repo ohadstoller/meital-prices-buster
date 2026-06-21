@@ -2,32 +2,32 @@
   "artifact": "offline_fuzzy_imported_catalog_report",
   "artifact_version": "1.0",
   "status": "blocked_review_only_offline_fuzzy_imported_catalog",
-  "generated_at": "2026-06-21T07:51:42.248Z",
+  "generated_at": "2026-06-21T07:58:17.607Z",
   "input_refs": {
-    "coverage_ref": "docs/data/receipt-overlap-coverage-contained-package-corpus-rerun-2026-06-21.json",
+    "coverage_ref": "docs/data/receipt-overlap-coverage-after-source-backed-located-import-2026-06-21.json",
     "catalog_ref": "tmp/offline-fuzzy-imported-catalog-fixture-2026-06-20.json",
-    "receipt_source_context_ref": "docs/data/receipt-source-context-overlay-after-deposit-filter-2026-06-21.json"
+    "receipt_source_context_ref": "docs/data/receipt-source-context-overlay-fallback-filter-2026-06-21.json"
   },
   "input_counts": {
-    "parsed_rows": 41,
-    "parsed_rows_with_names": 41,
+    "parsed_rows": 31,
+    "parsed_rows_with_names": 31,
     "receipt_source_contexts_loaded": 18,
-    "receipt_source_contexts_applied": 38,
+    "receipt_source_contexts_applied": 28,
     "catalog_canonical_products": 10389,
     "catalog_source_rows": 11402,
     "catalog_current_price_rows": 11402,
-    "candidate_pairs_considered": 249336,
-    "candidate_pairs_prefiltered": 239585,
-    "candidate_pairs_scored": 9751
+    "candidate_pairs_considered": 187002,
+    "candidate_pairs_prefiltered": 177429,
+    "candidate_pairs_scored": 9573
   },
   "score_band_counts": {
     "review_candidate": 3,
-    "blocked": 9748
+    "blocked": 9570
   },
   "hard_gate_counts": {
-    "variant_token_conflict": 1354,
-    "ambiguous_score_tie": 144,
-    "token_overlap_too_low": 9716,
+    "variant_token_conflict": 1347,
+    "ambiguous_score_tie": 78,
+    "token_overlap_too_low": 9538,
     "brand_manufacturer_conflict": 5116,
     "category_conflict": 272,
     "quantity_value_conflict": 7203,
@@ -35,34 +35,34 @@
   },
   "rows_with_review_candidates": 3,
   "rows_with_strong_review_candidates": 0,
-  "ambiguous_pair_count": 144,
+  "ambiguous_pair_count": 78,
   "ambiguous_pair_ids_truncated": true,
   "ambiguous_pair_ids": [
     "ignored_local_receipt_006:parsed_row_03:3636350->cp:cp_catalog_search_single_shufersal_179_7290003107216",
-    "ignored_local_receipt_006:parsed_row_08:3579610->cp:cp_catalog_search_global_7290107871990",
-    "ignored_local_receipt_006:parsed_row_08:3579610->cp:cp_catalog_search_global_8008912010300",
-    "ignored_local_receipt_006:parsed_row_08:3579610->cp:cp_catalog_search_single_shufersal_179_7296073011248",
+    "ignored_local_receipt_006:parsed_row_05:3579610->cp:cp_catalog_search_global_7290107871990",
+    "ignored_local_receipt_006:parsed_row_05:3579610->cp:cp_catalog_search_global_8008912010300",
+    "ignored_local_receipt_006:parsed_row_05:3579610->cp:cp_catalog_search_single_shufersal_179_7296073011248",
     "ignored_local_receipt_006:parsed_row_03:3636350->cp:cp_catalog_search_single_shufersal_179_7296073021568",
     "ignored_local_receipt_006:parsed_row_03:3636350->cp:cp_catalog_search_single_shufersal_179_7296073472797",
-    "ignored_local_receipt_006:parsed_row_08:3579610->cp:cp_catalog_search_global_7290000060217",
-    "ignored_local_receipt_006:parsed_row_08:3579610->cp:cp_catalog_search_global_7290000060248",
-    "ignored_local_receipt_006:parsed_row_08:3579610->cp:cp_catalog_search_global_7290000060781",
-    "ignored_local_receipt_006:parsed_row_08:3579610->cp:cp_catalog_search_global_7290000060842",
-    "ignored_local_receipt_006:parsed_row_08:3579610->cp:cp_catalog_search_global_8008912010423",
-    "ignored_local_receipt_006:parsed_row_08:3579610->cp:cp_catalog_search_global_8076809580144",
-    "ignored_local_receipt_006:parsed_row_08:3579610->cp:cp_catalog_search_single_shufersal_179_7290000060828",
-    "ignored_local_receipt_006:parsed_row_08:3579610->cp:cp_catalog_search_single_shufersal_179_7290000060859",
-    "ignored_local_receipt_006:parsed_row_08:3579610->cp:cp_catalog_search_single_shufersal_179_7296073011217",
-    "ignored_local_receipt_006:parsed_row_08:3579610->cp:cp_catalog_search_single_shufersal_179_7296073011224",
-    "ignored_local_receipt_006:parsed_row_08:3579610->cp:cp_catalog_search_single_shufersal_179_8008343201377",
+    "ignored_local_receipt_006:parsed_row_05:3579610->cp:cp_catalog_search_global_7290000060217",
+    "ignored_local_receipt_006:parsed_row_05:3579610->cp:cp_catalog_search_global_7290000060248",
+    "ignored_local_receipt_006:parsed_row_05:3579610->cp:cp_catalog_search_global_7290000060781",
+    "ignored_local_receipt_006:parsed_row_05:3579610->cp:cp_catalog_search_global_7290000060842",
+    "ignored_local_receipt_006:parsed_row_05:3579610->cp:cp_catalog_search_global_8008912010423",
+    "ignored_local_receipt_006:parsed_row_05:3579610->cp:cp_catalog_search_global_8076809580144",
+    "ignored_local_receipt_006:parsed_row_05:3579610->cp:cp_catalog_search_single_shufersal_179_7290000060828",
+    "ignored_local_receipt_006:parsed_row_05:3579610->cp:cp_catalog_search_single_shufersal_179_7290000060859",
+    "ignored_local_receipt_006:parsed_row_05:3579610->cp:cp_catalog_search_single_shufersal_179_7296073011217",
+    "ignored_local_receipt_006:parsed_row_05:3579610->cp:cp_catalog_search_single_shufersal_179_7296073011224",
+    "ignored_local_receipt_006:parsed_row_05:3579610->cp:cp_catalog_search_single_shufersal_179_8008343201377",
     "ignored_local_receipt_006:parsed_row_01:3624298->cp:cp_catalog_search_global_3046920028752",
     "ignored_local_receipt_006:parsed_row_01:3624298->cp:cp_catalog_search_global_7610400091060",
-    "ignored_local_receipt_006:parsed_row_10:3631824->cp:cp_catalog_search_single_shufersal_179_4823077630057",
+    "ignored_local_receipt_006:parsed_row_07:3631824->cp:cp_catalog_search_single_shufersal_179_4823077630057",
     "ignored_local_receipt_006:parsed_row_01:3624298->cp:cp_catalog_search_global_3046920028004",
     "ignored_local_receipt_006:parsed_row_01:3624298->cp:cp_catalog_search_global_3046920029759",
     "ignored_local_receipt_006:parsed_row_01:3624298->cp:cp_catalog_search_single_shufersal_179_3046920028363",
-    "ignored_local_receipt_006:parsed_row_10:3631824->cp:cp_catalog_search_global_3451790562990",
-    "ignored_local_receipt_006:parsed_row_10:3631824->cp:cp_catalog_search_global_7290000453897"
+    "ignored_local_receipt_006:parsed_row_07:3631824->cp:cp_catalog_search_global_3451790562990",
+    "ignored_local_receipt_006:parsed_row_07:3631824->cp:cp_catalog_search_global_7290000453897"
   ],
   "row_candidates": [
     {
@@ -2277,383 +2277,21 @@
       ]
     },
     {
-      "row_key": "ignored_local_receipt_006:parsed_row_04:3624441",
+      "row_key": "ignored_local_receipt_006:parsed_row_04:3603257",
       "receipt_id": "ignored_local_receipt_006",
       "row_id": "parsed_row_04",
-      "code": "3624441",
-      "code_shape": "other_numeric_shape",
-      "chain_code": "7290027600007",
-      "chain_key": "shufersal",
-      "parsed_name": "עגבניות מרוסק/מחית/חומוס/שוע",
-      "normalized_name": "עגבניות מרוסק מחית חומוס שוע",
-      "source_context_status": "ocr_header_chain_only_not_store_evidence",
-      "store_ref": null,
-      "line_total": 1,
-      "top_candidates": [
-        {
-          "pair_id": "ignored_local_receipt_006:parsed_row_04:3624441->cp:cp_catalog_search_single_shufersal_179_8005110191015",
-          "canonical_product_id": "cp_catalog_search_single_shufersal_179_8005110191015",
-          "canonical_key": "cp_catalog_search_single_shufersal_179_8005110191015",
-          "canonical_name": "מחית עגבניות קלה+בזיל700",
-          "barcode_aliases": [
-            "8005110191015"
-          ],
-          "current_price_count": 1,
-          "source_row_count": 1,
-          "score": 0.2655,
-          "score_band": "blocked",
-          "hard_gates": [
-            "token_overlap_too_low",
-            "ambiguous_score_tie"
-          ],
-          "blockers": [
-            "offline_scoring_only_not_runtime_match",
-            "not_auto_accept_allowed",
-            "alias_activation_not_allowed",
-            "gold_set_promotion_not_allowed",
-            "missing_quantity_evidence",
-            "missing_brand_evidence",
-            "private_code_chain_only_review_only",
-            "missing_category_evidence",
-            "token_overlap_too_low",
-            "ambiguous_score_tie"
-          ],
-          "may_auto_accept": false,
-          "may_activate_alias": false,
-          "may_match_runtime": false,
-          "may_enable_fuzzy_matching": false
-        },
-        {
-          "pair_id": "ignored_local_receipt_006:parsed_row_04:3624441->cp:cp_catalog_search_global_7290001247082",
-          "canonical_product_id": "cp_catalog_search_global_7290001247082",
-          "canonical_key": "cp_catalog_search_global_7290001247082",
-          "canonical_name": "ספרינג קרטוניות עגבניות",
-          "barcode_aliases": [
-            "7290001247082"
-          ],
-          "current_price_count": 2,
-          "source_row_count": 2,
-          "score": 0.2374,
-          "score_band": "blocked",
-          "hard_gates": [
-            "token_overlap_too_low",
-            "ambiguous_score_tie"
-          ],
-          "blockers": [
-            "offline_scoring_only_not_runtime_match",
-            "not_auto_accept_allowed",
-            "alias_activation_not_allowed",
-            "gold_set_promotion_not_allowed",
-            "missing_quantity_evidence",
-            "missing_brand_evidence",
-            "private_code_chain_only_review_only",
-            "missing_category_evidence",
-            "token_overlap_too_low",
-            "ambiguous_score_tie"
-          ],
-          "may_auto_accept": false,
-          "may_activate_alias": false,
-          "may_match_runtime": false,
-          "may_enable_fuzzy_matching": false
-        },
-        {
-          "pair_id": "ignored_local_receipt_006:parsed_row_04:3624441->cp:cp_catalog_search_single_shufersal_179_7290000000916",
-          "canonical_product_id": "cp_catalog_search_single_shufersal_179_7290000000916",
-          "canonical_key": "cp_catalog_search_single_shufersal_179_7290000000916",
-          "canonical_name": "עגבניות שרי בודד",
-          "barcode_aliases": [
-            "7290000000916"
-          ],
-          "current_price_count": 1,
-          "source_row_count": 1,
-          "score": 0.2374,
-          "score_band": "blocked",
-          "hard_gates": [
-            "token_overlap_too_low",
-            "ambiguous_score_tie"
-          ],
-          "blockers": [
-            "offline_scoring_only_not_runtime_match",
-            "not_auto_accept_allowed",
-            "alias_activation_not_allowed",
-            "gold_set_promotion_not_allowed",
-            "missing_quantity_evidence",
-            "missing_brand_evidence",
-            "private_code_chain_only_review_only",
-            "missing_category_evidence",
-            "token_overlap_too_low",
-            "ambiguous_score_tie"
-          ],
-          "may_auto_accept": false,
-          "may_activate_alias": false,
-          "may_match_runtime": false,
-          "may_enable_fuzzy_matching": false
-        },
-        {
-          "pair_id": "ignored_local_receipt_006:parsed_row_04:3624441->cp:cp_catalog_search_single_shufersal_179_7290000993560",
-          "canonical_product_id": "cp_catalog_search_single_shufersal_179_7290000993560",
-          "canonical_key": "cp_catalog_search_single_shufersal_179_7290000993560",
-          "canonical_name": "עגבניות שרי שוקו",
-          "barcode_aliases": [
-            "7290000993560"
-          ],
-          "current_price_count": 1,
-          "source_row_count": 1,
-          "score": 0.2374,
-          "score_band": "blocked",
-          "hard_gates": [
-            "token_overlap_too_low",
-            "ambiguous_score_tie"
-          ],
-          "blockers": [
-            "offline_scoring_only_not_runtime_match",
-            "not_auto_accept_allowed",
-            "alias_activation_not_allowed",
-            "gold_set_promotion_not_allowed",
-            "missing_quantity_evidence",
-            "missing_brand_evidence",
-            "private_code_chain_only_review_only",
-            "missing_category_evidence",
-            "token_overlap_too_low",
-            "ambiguous_score_tie"
-          ],
-          "may_auto_accept": false,
-          "may_activate_alias": false,
-          "may_match_runtime": false,
-          "may_enable_fuzzy_matching": false
-        },
-        {
-          "pair_id": "ignored_local_receipt_006:parsed_row_04:3624441->cp:cp_catalog_search_single_shufersal_179_7290002766056",
-          "canonical_product_id": "cp_catalog_search_single_shufersal_179_7290002766056",
-          "canonical_key": "cp_catalog_search_single_shufersal_179_7290002766056",
-          "canonical_name": "עגבניות שרי תמר",
-          "barcode_aliases": [
-            "7290002766056"
-          ],
-          "current_price_count": 1,
-          "source_row_count": 1,
-          "score": 0.2374,
-          "score_band": "blocked",
-          "hard_gates": [
-            "token_overlap_too_low",
-            "ambiguous_score_tie"
-          ],
-          "blockers": [
-            "offline_scoring_only_not_runtime_match",
-            "not_auto_accept_allowed",
-            "alias_activation_not_allowed",
-            "gold_set_promotion_not_allowed",
-            "missing_quantity_evidence",
-            "missing_brand_evidence",
-            "private_code_chain_only_review_only",
-            "missing_category_evidence",
-            "token_overlap_too_low",
-            "ambiguous_score_tie"
-          ],
-          "may_auto_accept": false,
-          "may_activate_alias": false,
-          "may_match_runtime": false,
-          "may_enable_fuzzy_matching": false
-        }
-      ]
-    },
-    {
-      "row_key": "ignored_local_receipt_006:parsed_row_05:3624441",
-      "receipt_id": "ignored_local_receipt_006",
-      "row_id": "parsed_row_05",
-      "code": "3624441",
-      "code_shape": "other_numeric_shape",
-      "chain_code": "7290027600007",
-      "chain_key": "shufersal",
-      "parsed_name": "עגבניות מרוסק/מחית/חומוס/שוע",
-      "normalized_name": "עגבניות מרוסק מחית חומוס שוע",
-      "source_context_status": "ocr_header_chain_only_not_store_evidence",
-      "store_ref": null,
-      "line_total": 1,
-      "top_candidates": [
-        {
-          "pair_id": "ignored_local_receipt_006:parsed_row_05:3624441->cp:cp_catalog_search_single_shufersal_179_8005110191015",
-          "canonical_product_id": "cp_catalog_search_single_shufersal_179_8005110191015",
-          "canonical_key": "cp_catalog_search_single_shufersal_179_8005110191015",
-          "canonical_name": "מחית עגבניות קלה+בזיל700",
-          "barcode_aliases": [
-            "8005110191015"
-          ],
-          "current_price_count": 1,
-          "source_row_count": 1,
-          "score": 0.2655,
-          "score_band": "blocked",
-          "hard_gates": [
-            "token_overlap_too_low",
-            "ambiguous_score_tie"
-          ],
-          "blockers": [
-            "offline_scoring_only_not_runtime_match",
-            "not_auto_accept_allowed",
-            "alias_activation_not_allowed",
-            "gold_set_promotion_not_allowed",
-            "missing_quantity_evidence",
-            "missing_brand_evidence",
-            "private_code_chain_only_review_only",
-            "missing_category_evidence",
-            "token_overlap_too_low",
-            "ambiguous_score_tie"
-          ],
-          "may_auto_accept": false,
-          "may_activate_alias": false,
-          "may_match_runtime": false,
-          "may_enable_fuzzy_matching": false
-        },
-        {
-          "pair_id": "ignored_local_receipt_006:parsed_row_05:3624441->cp:cp_catalog_search_global_7290001247082",
-          "canonical_product_id": "cp_catalog_search_global_7290001247082",
-          "canonical_key": "cp_catalog_search_global_7290001247082",
-          "canonical_name": "ספרינג קרטוניות עגבניות",
-          "barcode_aliases": [
-            "7290001247082"
-          ],
-          "current_price_count": 2,
-          "source_row_count": 2,
-          "score": 0.2374,
-          "score_band": "blocked",
-          "hard_gates": [
-            "token_overlap_too_low",
-            "ambiguous_score_tie"
-          ],
-          "blockers": [
-            "offline_scoring_only_not_runtime_match",
-            "not_auto_accept_allowed",
-            "alias_activation_not_allowed",
-            "gold_set_promotion_not_allowed",
-            "missing_quantity_evidence",
-            "missing_brand_evidence",
-            "private_code_chain_only_review_only",
-            "missing_category_evidence",
-            "token_overlap_too_low",
-            "ambiguous_score_tie"
-          ],
-          "may_auto_accept": false,
-          "may_activate_alias": false,
-          "may_match_runtime": false,
-          "may_enable_fuzzy_matching": false
-        },
-        {
-          "pair_id": "ignored_local_receipt_006:parsed_row_05:3624441->cp:cp_catalog_search_single_shufersal_179_7290000000916",
-          "canonical_product_id": "cp_catalog_search_single_shufersal_179_7290000000916",
-          "canonical_key": "cp_catalog_search_single_shufersal_179_7290000000916",
-          "canonical_name": "עגבניות שרי בודד",
-          "barcode_aliases": [
-            "7290000000916"
-          ],
-          "current_price_count": 1,
-          "source_row_count": 1,
-          "score": 0.2374,
-          "score_band": "blocked",
-          "hard_gates": [
-            "token_overlap_too_low",
-            "ambiguous_score_tie"
-          ],
-          "blockers": [
-            "offline_scoring_only_not_runtime_match",
-            "not_auto_accept_allowed",
-            "alias_activation_not_allowed",
-            "gold_set_promotion_not_allowed",
-            "missing_quantity_evidence",
-            "missing_brand_evidence",
-            "private_code_chain_only_review_only",
-            "missing_category_evidence",
-            "token_overlap_too_low",
-            "ambiguous_score_tie"
-          ],
-          "may_auto_accept": false,
-          "may_activate_alias": false,
-          "may_match_runtime": false,
-          "may_enable_fuzzy_matching": false
-        },
-        {
-          "pair_id": "ignored_local_receipt_006:parsed_row_05:3624441->cp:cp_catalog_search_single_shufersal_179_7290000993560",
-          "canonical_product_id": "cp_catalog_search_single_shufersal_179_7290000993560",
-          "canonical_key": "cp_catalog_search_single_shufersal_179_7290000993560",
-          "canonical_name": "עגבניות שרי שוקו",
-          "barcode_aliases": [
-            "7290000993560"
-          ],
-          "current_price_count": 1,
-          "source_row_count": 1,
-          "score": 0.2374,
-          "score_band": "blocked",
-          "hard_gates": [
-            "token_overlap_too_low",
-            "ambiguous_score_tie"
-          ],
-          "blockers": [
-            "offline_scoring_only_not_runtime_match",
-            "not_auto_accept_allowed",
-            "alias_activation_not_allowed",
-            "gold_set_promotion_not_allowed",
-            "missing_quantity_evidence",
-            "missing_brand_evidence",
-            "private_code_chain_only_review_only",
-            "missing_category_evidence",
-            "token_overlap_too_low",
-            "ambiguous_score_tie"
-          ],
-          "may_auto_accept": false,
-          "may_activate_alias": false,
-          "may_match_runtime": false,
-          "may_enable_fuzzy_matching": false
-        },
-        {
-          "pair_id": "ignored_local_receipt_006:parsed_row_05:3624441->cp:cp_catalog_search_single_shufersal_179_7290002766056",
-          "canonical_product_id": "cp_catalog_search_single_shufersal_179_7290002766056",
-          "canonical_key": "cp_catalog_search_single_shufersal_179_7290002766056",
-          "canonical_name": "עגבניות שרי תמר",
-          "barcode_aliases": [
-            "7290002766056"
-          ],
-          "current_price_count": 1,
-          "source_row_count": 1,
-          "score": 0.2374,
-          "score_band": "blocked",
-          "hard_gates": [
-            "token_overlap_too_low",
-            "ambiguous_score_tie"
-          ],
-          "blockers": [
-            "offline_scoring_only_not_runtime_match",
-            "not_auto_accept_allowed",
-            "alias_activation_not_allowed",
-            "gold_set_promotion_not_allowed",
-            "missing_quantity_evidence",
-            "missing_brand_evidence",
-            "private_code_chain_only_review_only",
-            "missing_category_evidence",
-            "token_overlap_too_low",
-            "ambiguous_score_tie"
-          ],
-          "may_auto_accept": false,
-          "may_activate_alias": false,
-          "may_match_runtime": false,
-          "may_enable_fuzzy_matching": false
-        }
-      ]
-    },
-    {
-      "row_key": "ignored_local_receipt_006:parsed_row_06:3603257",
-      "receipt_id": "ignored_local_receipt_006",
-      "row_id": "parsed_row_06",
       "code": "3603257",
       "code_shape": "other_numeric_shape",
       "chain_code": "7290027600007",
       "chain_key": "shufersal",
-      "parsed_name": "טורטיה זרעי ציה/",
+      "parsed_name": "טורטיה זרעי ציה",
       "normalized_name": "טורטיה זרעי ציה",
       "source_context_status": "ocr_header_chain_only_not_store_evidence",
       "store_ref": null,
       "line_total": 11.9,
       "top_candidates": [
         {
-          "pair_id": "ignored_local_receipt_006:parsed_row_06:3603257->cp:cp_catalog_search_single_shufersal_179_7290014325012",
+          "pair_id": "ignored_local_receipt_006:parsed_row_04:3603257->cp:cp_catalog_search_single_shufersal_179_7290014325012",
           "canonical_product_id": "cp_catalog_search_single_shufersal_179_7290014325012",
           "canonical_key": "cp_catalog_search_single_shufersal_179_7290014325012",
           "canonical_name": "זרעי ציה 200 גרם",
@@ -2685,7 +2323,7 @@
           "may_enable_fuzzy_matching": false
         },
         {
-          "pair_id": "ignored_local_receipt_006:parsed_row_06:3603257->cp:cp_catalog_search_single_shufersal_179_7290117382868",
+          "pair_id": "ignored_local_receipt_006:parsed_row_04:3603257->cp:cp_catalog_search_single_shufersal_179_7290117382868",
           "canonical_product_id": "cp_catalog_search_single_shufersal_179_7290117382868",
           "canonical_key": "cp_catalog_search_single_shufersal_179_7290117382868",
           "canonical_name": "טורטיה כוסמין 240 גרם",
@@ -2715,7 +2353,7 @@
           "may_enable_fuzzy_matching": false
         },
         {
-          "pair_id": "ignored_local_receipt_006:parsed_row_06:3603257->cp:cp_catalog_search_global_7290113192881",
+          "pair_id": "ignored_local_receipt_006:parsed_row_04:3603257->cp:cp_catalog_search_global_7290113192881",
           "canonical_product_id": "cp_catalog_search_global_7290113192881",
           "canonical_key": "cp_catalog_search_global_7290113192881",
           "canonical_name": "טורטיה מופחת קלוריות270ג",
@@ -2745,7 +2383,7 @@
           "may_enable_fuzzy_matching": false
         },
         {
-          "pair_id": "ignored_local_receipt_006:parsed_row_06:3603257->cp:cp_catalog_search_single_shufersal_179_7296073424581",
+          "pair_id": "ignored_local_receipt_006:parsed_row_04:3603257->cp:cp_catalog_search_single_shufersal_179_7296073424581",
           "canonical_product_id": "cp_catalog_search_single_shufersal_179_7296073424581",
           "canonical_key": "cp_catalog_search_single_shufersal_179_7296073424581",
           "canonical_name": "טורטיה קמח כוסמין40*8גרם",
@@ -2775,7 +2413,7 @@
           "may_enable_fuzzy_matching": false
         },
         {
-          "pair_id": "ignored_local_receipt_006:parsed_row_06:3603257->cp:cp_catalog_search_single_shufersal_179_7296073553281",
+          "pair_id": "ignored_local_receipt_006:parsed_row_04:3603257->cp:cp_catalog_search_single_shufersal_179_7296073553281",
           "canonical_product_id": "cp_catalog_search_single_shufersal_179_7296073553281",
           "canonical_key": "cp_catalog_search_single_shufersal_179_7296073553281",
           "canonical_name": "טורטיה חיטה מלאה 40*8גרם",
@@ -2809,183 +2447,9 @@
       ]
     },
     {
-      "row_key": "ignored_local_receipt_006:parsed_row_07:3623169",
+      "row_key": "ignored_local_receipt_006:parsed_row_05:3579610",
       "receipt_id": "ignored_local_receipt_006",
-      "row_id": "parsed_row_07",
-      "code": "3623169",
-      "code_shape": "other_numeric_shape",
-      "chain_code": "7290027600007",
-      "chain_key": "shufersal",
-      "parsed_name": "טורטיה חיטה/פשתן וציה/כוסמת/",
-      "normalized_name": "טורטיה חיטה פשתן וציה כוסמת",
-      "source_context_status": "ocr_header_chain_only_not_store_evidence",
-      "store_ref": null,
-      "line_total": 1,
-      "top_candidates": [
-        {
-          "pair_id": "ignored_local_receipt_006:parsed_row_07:3623169->cp:cp_catalog_search_single_shufersal_179_7296073553281",
-          "canonical_product_id": "cp_catalog_search_single_shufersal_179_7296073553281",
-          "canonical_key": "cp_catalog_search_single_shufersal_179_7296073553281",
-          "canonical_name": "טורטיה חיטה מלאה 40*8גרם",
-          "barcode_aliases": [
-            "7296073553281"
-          ],
-          "current_price_count": 1,
-          "source_row_count": 1,
-          "score": 0.298,
-          "score_band": "blocked",
-          "hard_gates": [
-            "token_overlap_too_low",
-            "variant_token_conflict",
-            "ambiguous_score_tie"
-          ],
-          "blockers": [
-            "offline_scoring_only_not_runtime_match",
-            "not_auto_accept_allowed",
-            "alias_activation_not_allowed",
-            "gold_set_promotion_not_allowed",
-            "missing_quantity_evidence",
-            "missing_brand_evidence",
-            "private_code_chain_only_review_only",
-            "token_overlap_too_low",
-            "variant_token_conflict",
-            "ambiguous_score_tie"
-          ],
-          "may_auto_accept": false,
-          "may_activate_alias": false,
-          "may_match_runtime": false,
-          "may_enable_fuzzy_matching": false
-        },
-        {
-          "pair_id": "ignored_local_receipt_006:parsed_row_07:3623169->cp:cp_catalog_search_single_shufersal_179_7296073553298",
-          "canonical_product_id": "cp_catalog_search_single_shufersal_179_7296073553298",
-          "canonical_key": "cp_catalog_search_single_shufersal_179_7296073553298",
-          "canonical_name": "טורטיות פשתן וצ'יה 40*ג8",
-          "barcode_aliases": [
-            "7296073553298"
-          ],
-          "current_price_count": 1,
-          "source_row_count": 1,
-          "score": 0.298,
-          "score_band": "blocked",
-          "hard_gates": [
-            "token_overlap_too_low",
-            "ambiguous_score_tie"
-          ],
-          "blockers": [
-            "offline_scoring_only_not_runtime_match",
-            "not_auto_accept_allowed",
-            "alias_activation_not_allowed",
-            "gold_set_promotion_not_allowed",
-            "missing_quantity_evidence",
-            "missing_brand_evidence",
-            "private_code_chain_only_review_only",
-            "token_overlap_too_low",
-            "ambiguous_score_tie"
-          ],
-          "may_auto_accept": false,
-          "may_activate_alias": false,
-          "may_match_runtime": false,
-          "may_enable_fuzzy_matching": false
-        },
-        {
-          "pair_id": "ignored_local_receipt_006:parsed_row_07:3623169->cp:cp_catalog_search_single_shufersal_179_7296073553274",
-          "canonical_product_id": "cp_catalog_search_single_shufersal_179_7296073553274",
-          "canonical_key": "cp_catalog_search_single_shufersal_179_7296073553274",
-          "canonical_name": "טורטיה חיטה 8יח 40* גרם",
-          "barcode_aliases": [
-            "7296073553274"
-          ],
-          "current_price_count": 1,
-          "source_row_count": 1,
-          "score": 0.2924,
-          "score_band": "blocked",
-          "hard_gates": [
-            "token_overlap_too_low",
-            "ambiguous_score_tie"
-          ],
-          "blockers": [
-            "offline_scoring_only_not_runtime_match",
-            "not_auto_accept_allowed",
-            "alias_activation_not_allowed",
-            "gold_set_promotion_not_allowed",
-            "missing_quantity_evidence",
-            "missing_brand_evidence",
-            "private_code_chain_only_review_only",
-            "token_overlap_too_low",
-            "ambiguous_score_tie"
-          ],
-          "may_auto_accept": false,
-          "may_activate_alias": false,
-          "may_match_runtime": false,
-          "may_enable_fuzzy_matching": false
-        },
-        {
-          "pair_id": "ignored_local_receipt_006:parsed_row_07:3623169->cp:cp_catalog_search_single_shufersal_179_7290117382868",
-          "canonical_product_id": "cp_catalog_search_single_shufersal_179_7290117382868",
-          "canonical_key": "cp_catalog_search_single_shufersal_179_7290117382868",
-          "canonical_name": "טורטיה כוסמין 240 גרם",
-          "barcode_aliases": [
-            "7290117382868"
-          ],
-          "current_price_count": 1,
-          "source_row_count": 1,
-          "score": 0.258,
-          "score_band": "blocked",
-          "hard_gates": [
-            "token_overlap_too_low"
-          ],
-          "blockers": [
-            "offline_scoring_only_not_runtime_match",
-            "not_auto_accept_allowed",
-            "alias_activation_not_allowed",
-            "gold_set_promotion_not_allowed",
-            "missing_quantity_evidence",
-            "missing_brand_evidence",
-            "private_code_chain_only_review_only",
-            "token_overlap_too_low"
-          ],
-          "may_auto_accept": false,
-          "may_activate_alias": false,
-          "may_match_runtime": false,
-          "may_enable_fuzzy_matching": false
-        },
-        {
-          "pair_id": "ignored_local_receipt_006:parsed_row_07:3623169->cp:cp_catalog_search_global_7290113192881",
-          "canonical_product_id": "cp_catalog_search_global_7290113192881",
-          "canonical_key": "cp_catalog_search_global_7290113192881",
-          "canonical_name": "טורטיה מופחת קלוריות270ג",
-          "barcode_aliases": [
-            "7290113192881"
-          ],
-          "current_price_count": 2,
-          "source_row_count": 2,
-          "score": 0.2502,
-          "score_band": "blocked",
-          "hard_gates": [
-            "token_overlap_too_low"
-          ],
-          "blockers": [
-            "offline_scoring_only_not_runtime_match",
-            "not_auto_accept_allowed",
-            "alias_activation_not_allowed",
-            "gold_set_promotion_not_allowed",
-            "missing_quantity_evidence",
-            "missing_brand_evidence",
-            "private_code_chain_only_review_only",
-            "token_overlap_too_low"
-          ],
-          "may_auto_accept": false,
-          "may_activate_alias": false,
-          "may_match_runtime": false,
-          "may_enable_fuzzy_matching": false
-        }
-      ]
-    },
-    {
-      "row_key": "ignored_local_receipt_006:parsed_row_08:3579610",
-      "receipt_id": "ignored_local_receipt_006",
-      "row_id": "parsed_row_08",
+      "row_id": "parsed_row_05",
       "code": "3579610",
       "code_shape": "other_numeric_shape",
       "chain_code": "7290027600007",
@@ -2997,7 +2461,7 @@
       "line_total": 3,
       "top_candidates": [
         {
-          "pair_id": "ignored_local_receipt_006:parsed_row_08:3579610->cp:cp_catalog_search_global_7290107871990",
+          "pair_id": "ignored_local_receipt_006:parsed_row_05:3579610->cp:cp_catalog_search_global_7290107871990",
           "canonical_product_id": "cp_catalog_search_global_7290107871990",
           "canonical_key": "cp_catalog_search_global_7290107871990",
           "canonical_name": "פסטה צינורות 500 גרם",
@@ -3026,7 +2490,7 @@
           "may_enable_fuzzy_matching": false
         },
         {
-          "pair_id": "ignored_local_receipt_006:parsed_row_08:3579610->cp:cp_catalog_search_global_8008912010300",
+          "pair_id": "ignored_local_receipt_006:parsed_row_05:3579610->cp:cp_catalog_search_global_8008912010300",
           "canonical_product_id": "cp_catalog_search_global_8008912010300",
           "canonical_key": "cp_catalog_search_global_8008912010300",
           "canonical_name": "פסטה פרפלה 500 גרם",
@@ -3055,7 +2519,7 @@
           "may_enable_fuzzy_matching": false
         },
         {
-          "pair_id": "ignored_local_receipt_006:parsed_row_08:3579610->cp:cp_catalog_search_single_shufersal_179_7296073011248",
+          "pair_id": "ignored_local_receipt_006:parsed_row_05:3579610->cp:cp_catalog_search_single_shufersal_179_7296073011248",
           "canonical_product_id": "cp_catalog_search_single_shufersal_179_7296073011248",
           "canonical_key": "cp_catalog_search_single_shufersal_179_7296073011248",
           "canonical_name": "פסטה פרפלה 500 גרם",
@@ -3084,7 +2548,7 @@
           "may_enable_fuzzy_matching": false
         },
         {
-          "pair_id": "ignored_local_receipt_006:parsed_row_08:3579610->cp:cp_catalog_search_global_7290000060217",
+          "pair_id": "ignored_local_receipt_006:parsed_row_05:3579610->cp:cp_catalog_search_global_7290000060217",
           "canonical_product_id": "cp_catalog_search_global_7290000060217",
           "canonical_key": "cp_catalog_search_global_7290000060217",
           "canonical_name": "פסטה מקרוני 7 500 גרם",
@@ -3113,7 +2577,7 @@
           "may_enable_fuzzy_matching": false
         },
         {
-          "pair_id": "ignored_local_receipt_006:parsed_row_08:3579610->cp:cp_catalog_search_global_7290000060248",
+          "pair_id": "ignored_local_receipt_006:parsed_row_05:3579610->cp:cp_catalog_search_global_7290000060248",
           "canonical_product_id": "cp_catalog_search_global_7290000060248",
           "canonical_key": "cp_catalog_search_global_7290000060248",
           "canonical_name": "פסטה אסם תלתלים 500 גרם",
@@ -3144,9 +2608,9 @@
       ]
     },
     {
-      "row_key": "ignored_local_receipt_006:parsed_row_09:3580313",
+      "row_key": "ignored_local_receipt_006:parsed_row_06:3580313",
       "receipt_id": "ignored_local_receipt_006",
-      "row_id": "parsed_row_09",
+      "row_id": "parsed_row_06",
       "code": "3580313",
       "code_shape": "other_numeric_shape",
       "chain_code": "7290027600007",
@@ -3158,7 +2622,7 @@
       "line_total": 2,
       "top_candidates": [
         {
-          "pair_id": "ignored_local_receipt_006:parsed_row_09:3580313->cp:cp_catalog_search_single_shufersal_179_4823077630057",
+          "pair_id": "ignored_local_receipt_006:parsed_row_06:3580313->cp:cp_catalog_search_single_shufersal_179_4823077630057",
           "canonical_product_id": "cp_catalog_search_single_shufersal_179_4823077630057",
           "canonical_key": "cp_catalog_search_single_shufersal_179_4823077630057",
           "canonical_name": "חמאה 82.5% רושן 200 גרם",
@@ -3190,7 +2654,7 @@
           "may_enable_fuzzy_matching": false
         },
         {
-          "pair_id": "ignored_local_receipt_006:parsed_row_09:3580313->cp:cp_catalog_search_single_shufersal_179_7296073005858",
+          "pair_id": "ignored_local_receipt_006:parsed_row_06:3580313->cp:cp_catalog_search_single_shufersal_179_7296073005858",
           "canonical_product_id": "cp_catalog_search_single_shufersal_179_7296073005858",
           "canonical_key": "cp_catalog_search_single_shufersal_179_7296073005858",
           "canonical_name": "בורגול שופרסל 500 גרם",
@@ -3222,7 +2686,7 @@
           "may_enable_fuzzy_matching": false
         },
         {
-          "pair_id": "ignored_local_receipt_006:parsed_row_09:3580313->cp:cp_catalog_search_single_shufersal_179_7296073006053",
+          "pair_id": "ignored_local_receipt_006:parsed_row_06:3580313->cp:cp_catalog_search_single_shufersal_179_7296073006053",
           "canonical_product_id": "cp_catalog_search_single_shufersal_179_7296073006053",
           "canonical_key": "cp_catalog_search_single_shufersal_179_7296073006053",
           "canonical_name": "פרג שופרסל 100 גרם",
@@ -3254,7 +2718,7 @@
           "may_enable_fuzzy_matching": false
         },
         {
-          "pair_id": "ignored_local_receipt_006:parsed_row_09:3580313->cp:cp_catalog_search_single_shufersal_179_7296073263845",
+          "pair_id": "ignored_local_receipt_006:parsed_row_06:3580313->cp:cp_catalog_search_single_shufersal_179_7296073263845",
           "canonical_product_id": "cp_catalog_search_single_shufersal_179_7296073263845",
           "canonical_key": "cp_catalog_search_single_shufersal_179_7296073263845",
           "canonical_name": "קינואה שופרסל 500 גרם",
@@ -3286,7 +2750,7 @@
           "may_enable_fuzzy_matching": false
         },
         {
-          "pair_id": "ignored_local_receipt_006:parsed_row_09:3580313->cp:cp_catalog_search_single_shufersal_179_7290009011128",
+          "pair_id": "ignored_local_receipt_006:parsed_row_06:3580313->cp:cp_catalog_search_single_shufersal_179_7290009011128",
           "canonical_product_id": "cp_catalog_search_single_shufersal_179_7290009011128",
           "canonical_key": "cp_catalog_search_single_shufersal_179_7290009011128",
           "canonical_name": "נתחי סלמון טרי שופרסל לק",
@@ -3320,9 +2784,9 @@
       ]
     },
     {
-      "row_key": "ignored_local_receipt_006:parsed_row_10:3631824",
+      "row_key": "ignored_local_receipt_006:parsed_row_07:3631824",
       "receipt_id": "ignored_local_receipt_006",
-      "row_id": "parsed_row_10",
+      "row_id": "parsed_row_07",
       "code": "3631824",
       "code_shape": "other_numeric_shape",
       "chain_code": "7290027600007",
@@ -3334,7 +2798,7 @@
       "line_total": 4.9,
       "top_candidates": [
         {
-          "pair_id": "ignored_local_receipt_006:parsed_row_10:3631824->cp:cp_catalog_search_single_shufersal_179_4823077630057",
+          "pair_id": "ignored_local_receipt_006:parsed_row_07:3631824->cp:cp_catalog_search_single_shufersal_179_4823077630057",
           "canonical_product_id": "cp_catalog_search_single_shufersal_179_4823077630057",
           "canonical_key": "cp_catalog_search_single_shufersal_179_4823077630057",
           "canonical_name": "חמאה 82.5% רושן 200 גרם",
@@ -3363,7 +2827,7 @@
           "may_enable_fuzzy_matching": false
         },
         {
-          "pair_id": "ignored_local_receipt_006:parsed_row_10:3631824->cp:cp_catalog_search_global_3451790562990",
+          "pair_id": "ignored_local_receipt_006:parsed_row_07:3631824->cp:cp_catalog_search_global_3451790562990",
           "canonical_product_id": "cp_catalog_search_global_3451790562990",
           "canonical_key": "cp_catalog_search_global_3451790562990",
           "canonical_name": "חמאה מלוחה אלוויר 200 גר",
@@ -3393,7 +2857,7 @@
           "may_enable_fuzzy_matching": false
         },
         {
-          "pair_id": "ignored_local_receipt_006:parsed_row_10:3631824->cp:cp_catalog_search_global_7290000453897",
+          "pair_id": "ignored_local_receipt_006:parsed_row_07:3631824->cp:cp_catalog_search_global_7290000453897",
           "canonical_product_id": "cp_catalog_search_global_7290000453897",
           "canonical_key": "cp_catalog_search_global_7290000453897",
           "canonical_name": "מרגרינה בטעם חמאה 200 גר",
@@ -3425,7 +2889,7 @@
           "may_enable_fuzzy_matching": false
         },
         {
-          "pair_id": "ignored_local_receipt_006:parsed_row_10:3631824->cp:cp_catalog_search_global_7290116932033",
+          "pair_id": "ignored_local_receipt_006:parsed_row_07:3631824->cp:cp_catalog_search_global_7290116932033",
           "canonical_product_id": "cp_catalog_search_global_7290116932033",
           "canonical_key": "cp_catalog_search_global_7290116932033",
           "canonical_name": "חמאה מהדרין 200ג תנובה",
@@ -3455,7 +2919,7 @@
           "may_enable_fuzzy_matching": false
         },
         {
-          "pair_id": "ignored_local_receipt_006:parsed_row_10:3631824->cp:cp_catalog_search_global_7290102397747",
+          "pair_id": "ignored_local_receipt_006:parsed_row_07:3631824->cp:cp_catalog_search_global_7290102397747",
           "canonical_product_id": "cp_catalog_search_global_7290102397747",
           "canonical_key": "cp_catalog_search_global_7290102397747",
           "canonical_name": "מוצרלה נעם 200 גרם",
@@ -3517,567 +2981,9 @@
       "top_candidates": []
     },
     {
-      "row_key": "ignored_local_receipt_009:parsed_row_03:7290117264492",
-      "receipt_id": "ignored_local_receipt_009",
-      "row_id": "parsed_row_03",
-      "code": "7290117264492",
-      "code_shape": "global_ean13_shape",
-      "chain_code": "7290058140886",
-      "chain_key": "rami_levy",
-      "parsed_name": "לת שלום:",
-      "normalized_name": "לת שלום",
-      "source_context_status": "ocr_header_chain_only_not_store_evidence",
-      "store_ref": null,
-      "line_total": 15.9,
-      "top_candidates": []
-    },
-    {
-      "row_key": "ignored_local_receipt_011:parsed_row_01:3290801",
+      "row_key": "ignored_local_receipt_011:parsed_row_01:3281765",
       "receipt_id": "ignored_local_receipt_011",
       "row_id": "parsed_row_01",
-      "code": "3290801",
-      "code_shape": "other_numeric_shape",
-      "chain_code": "7290027600007",
-      "chain_key": "shufersal",
-      "parsed_name": "קוקטייל זיתים/מרוקאי/חרוזית 27",
-      "normalized_name": "קוקטייל זיתים מרוקאי חרוזית 27",
-      "source_context_status": "ocr_header_chain_only_not_store_evidence",
-      "store_ref": null,
-      "line_total": 1,
-      "top_candidates": [
-        {
-          "pair_id": "ignored_local_receipt_011:parsed_row_01:3290801->cp:cp_catalog_search_single_shufersal_179_7290119772544",
-          "canonical_product_id": "cp_catalog_search_single_shufersal_179_7290119772544",
-          "canonical_key": "cp_catalog_search_single_shufersal_179_7290119772544",
-          "canonical_name": "שוופס קוקטייל לימונערק",
-          "barcode_aliases": [
-            "7290119772544"
-          ],
-          "current_price_count": 1,
-          "source_row_count": 1,
-          "score": 0.2374,
-          "score_band": "blocked",
-          "hard_gates": [
-            "token_overlap_too_low",
-            "ambiguous_score_tie"
-          ],
-          "blockers": [
-            "offline_scoring_only_not_runtime_match",
-            "not_auto_accept_allowed",
-            "alias_activation_not_allowed",
-            "gold_set_promotion_not_allowed",
-            "missing_quantity_evidence",
-            "missing_brand_evidence",
-            "private_code_chain_only_review_only",
-            "missing_category_evidence",
-            "token_overlap_too_low",
-            "ambiguous_score_tie"
-          ],
-          "may_auto_accept": false,
-          "may_activate_alias": false,
-          "may_match_runtime": false,
-          "may_enable_fuzzy_matching": false
-        },
-        {
-          "pair_id": "ignored_local_receipt_011:parsed_row_01:3290801->cp:cp_catalog_search_global_7290005113222",
-          "canonical_product_id": "cp_catalog_search_global_7290005113222",
-          "canonical_key": "cp_catalog_search_global_7290005113222",
-          "canonical_name": "מיקס זיתים 340 גרם",
-          "barcode_aliases": [
-            "7290005113222"
-          ],
-          "current_price_count": 2,
-          "source_row_count": 2,
-          "score": 0.2255,
-          "score_band": "blocked",
-          "hard_gates": [
-            "token_overlap_too_low",
-            "ambiguous_score_tie"
-          ],
-          "blockers": [
-            "offline_scoring_only_not_runtime_match",
-            "not_auto_accept_allowed",
-            "alias_activation_not_allowed",
-            "gold_set_promotion_not_allowed",
-            "missing_quantity_evidence",
-            "missing_brand_evidence",
-            "private_code_chain_only_review_only",
-            "missing_category_evidence",
-            "token_overlap_too_low",
-            "ambiguous_score_tie"
-          ],
-          "may_auto_accept": false,
-          "may_activate_alias": false,
-          "may_match_runtime": false,
-          "may_enable_fuzzy_matching": false
-        },
-        {
-          "pair_id": "ignored_local_receipt_011:parsed_row_01:3290801->cp:cp_catalog_search_global_7290018091111",
-          "canonical_product_id": "cp_catalog_search_global_7290018091111",
-          "canonical_key": "cp_catalog_search_global_7290018091111",
-          "canonical_name": "מאמאמיה פיצה עם זיתים",
-          "barcode_aliases": [
-            "7290018091111"
-          ],
-          "current_price_count": 2,
-          "source_row_count": 2,
-          "score": 0.2255,
-          "score_band": "blocked",
-          "hard_gates": [
-            "token_overlap_too_low",
-            "ambiguous_score_tie"
-          ],
-          "blockers": [
-            "offline_scoring_only_not_runtime_match",
-            "not_auto_accept_allowed",
-            "alias_activation_not_allowed",
-            "gold_set_promotion_not_allowed",
-            "missing_quantity_evidence",
-            "missing_brand_evidence",
-            "private_code_chain_only_review_only",
-            "missing_category_evidence",
-            "token_overlap_too_low",
-            "ambiguous_score_tie"
-          ],
-          "may_auto_accept": false,
-          "may_activate_alias": false,
-          "may_match_runtime": false,
-          "may_enable_fuzzy_matching": false
-        },
-        {
-          "pair_id": "ignored_local_receipt_011:parsed_row_01:3290801->cp:cp_catalog_search_single_shufersal_179_7290119772698",
-          "canonical_product_id": "cp_catalog_search_single_shufersal_179_7290119772698",
-          "canonical_key": "cp_catalog_search_single_shufersal_179_7290119772698",
-          "canonical_name": "קוקטייל מוחיטו 280 מ\"ל",
-          "barcode_aliases": [
-            "7290119772698"
-          ],
-          "current_price_count": 1,
-          "source_row_count": 1,
-          "score": 0.2255,
-          "score_band": "blocked",
-          "hard_gates": [
-            "token_overlap_too_low",
-            "ambiguous_score_tie"
-          ],
-          "blockers": [
-            "offline_scoring_only_not_runtime_match",
-            "not_auto_accept_allowed",
-            "alias_activation_not_allowed",
-            "gold_set_promotion_not_allowed",
-            "missing_quantity_evidence",
-            "missing_brand_evidence",
-            "private_code_chain_only_review_only",
-            "missing_category_evidence",
-            "token_overlap_too_low",
-            "ambiguous_score_tie"
-          ],
-          "may_auto_accept": false,
-          "may_activate_alias": false,
-          "may_match_runtime": false,
-          "may_enable_fuzzy_matching": false
-        },
-        {
-          "pair_id": "ignored_local_receipt_011:parsed_row_01:3290801->cp:cp_catalog_search_single_shufersal_179_7296073117872",
-          "canonical_product_id": "cp_catalog_search_single_shufersal_179_7296073117872",
-          "canonical_key": "cp_catalog_search_single_shufersal_179_7296073117872",
-          "canonical_name": "חרוזי זיתים מושחרים 560",
-          "barcode_aliases": [
-            "7296073117872"
-          ],
-          "current_price_count": 1,
-          "source_row_count": 1,
-          "score": 0.2255,
-          "score_band": "blocked",
-          "hard_gates": [
-            "token_overlap_too_low",
-            "ambiguous_score_tie"
-          ],
-          "blockers": [
-            "offline_scoring_only_not_runtime_match",
-            "not_auto_accept_allowed",
-            "alias_activation_not_allowed",
-            "gold_set_promotion_not_allowed",
-            "missing_quantity_evidence",
-            "missing_brand_evidence",
-            "private_code_chain_only_review_only",
-            "missing_category_evidence",
-            "token_overlap_too_low",
-            "ambiguous_score_tie"
-          ],
-          "may_auto_accept": false,
-          "may_activate_alias": false,
-          "may_match_runtime": false,
-          "may_enable_fuzzy_matching": false
-        }
-      ]
-    },
-    {
-      "row_key": "ignored_local_receipt_011:parsed_row_02:3290801",
-      "receipt_id": "ignored_local_receipt_011",
-      "row_id": "parsed_row_02",
-      "code": "3290801",
-      "code_shape": "other_numeric_shape",
-      "chain_code": "7290027600007",
-      "chain_key": "shufersal",
-      "parsed_name": "קוקטייל זיתים/מרוקאי/חרוזית 27",
-      "normalized_name": "קוקטייל זיתים מרוקאי חרוזית 27",
-      "source_context_status": "ocr_header_chain_only_not_store_evidence",
-      "store_ref": null,
-      "line_total": 1,
-      "top_candidates": [
-        {
-          "pair_id": "ignored_local_receipt_011:parsed_row_02:3290801->cp:cp_catalog_search_single_shufersal_179_7290119772544",
-          "canonical_product_id": "cp_catalog_search_single_shufersal_179_7290119772544",
-          "canonical_key": "cp_catalog_search_single_shufersal_179_7290119772544",
-          "canonical_name": "שוופס קוקטייל לימונערק",
-          "barcode_aliases": [
-            "7290119772544"
-          ],
-          "current_price_count": 1,
-          "source_row_count": 1,
-          "score": 0.2374,
-          "score_band": "blocked",
-          "hard_gates": [
-            "token_overlap_too_low",
-            "ambiguous_score_tie"
-          ],
-          "blockers": [
-            "offline_scoring_only_not_runtime_match",
-            "not_auto_accept_allowed",
-            "alias_activation_not_allowed",
-            "gold_set_promotion_not_allowed",
-            "missing_quantity_evidence",
-            "missing_brand_evidence",
-            "private_code_chain_only_review_only",
-            "missing_category_evidence",
-            "token_overlap_too_low",
-            "ambiguous_score_tie"
-          ],
-          "may_auto_accept": false,
-          "may_activate_alias": false,
-          "may_match_runtime": false,
-          "may_enable_fuzzy_matching": false
-        },
-        {
-          "pair_id": "ignored_local_receipt_011:parsed_row_02:3290801->cp:cp_catalog_search_global_7290005113222",
-          "canonical_product_id": "cp_catalog_search_global_7290005113222",
-          "canonical_key": "cp_catalog_search_global_7290005113222",
-          "canonical_name": "מיקס זיתים 340 גרם",
-          "barcode_aliases": [
-            "7290005113222"
-          ],
-          "current_price_count": 2,
-          "source_row_count": 2,
-          "score": 0.2255,
-          "score_band": "blocked",
-          "hard_gates": [
-            "token_overlap_too_low",
-            "ambiguous_score_tie"
-          ],
-          "blockers": [
-            "offline_scoring_only_not_runtime_match",
-            "not_auto_accept_allowed",
-            "alias_activation_not_allowed",
-            "gold_set_promotion_not_allowed",
-            "missing_quantity_evidence",
-            "missing_brand_evidence",
-            "private_code_chain_only_review_only",
-            "missing_category_evidence",
-            "token_overlap_too_low",
-            "ambiguous_score_tie"
-          ],
-          "may_auto_accept": false,
-          "may_activate_alias": false,
-          "may_match_runtime": false,
-          "may_enable_fuzzy_matching": false
-        },
-        {
-          "pair_id": "ignored_local_receipt_011:parsed_row_02:3290801->cp:cp_catalog_search_global_7290018091111",
-          "canonical_product_id": "cp_catalog_search_global_7290018091111",
-          "canonical_key": "cp_catalog_search_global_7290018091111",
-          "canonical_name": "מאמאמיה פיצה עם זיתים",
-          "barcode_aliases": [
-            "7290018091111"
-          ],
-          "current_price_count": 2,
-          "source_row_count": 2,
-          "score": 0.2255,
-          "score_band": "blocked",
-          "hard_gates": [
-            "token_overlap_too_low",
-            "ambiguous_score_tie"
-          ],
-          "blockers": [
-            "offline_scoring_only_not_runtime_match",
-            "not_auto_accept_allowed",
-            "alias_activation_not_allowed",
-            "gold_set_promotion_not_allowed",
-            "missing_quantity_evidence",
-            "missing_brand_evidence",
-            "private_code_chain_only_review_only",
-            "missing_category_evidence",
-            "token_overlap_too_low",
-            "ambiguous_score_tie"
-          ],
-          "may_auto_accept": false,
-          "may_activate_alias": false,
-          "may_match_runtime": false,
-          "may_enable_fuzzy_matching": false
-        },
-        {
-          "pair_id": "ignored_local_receipt_011:parsed_row_02:3290801->cp:cp_catalog_search_single_shufersal_179_7290119772698",
-          "canonical_product_id": "cp_catalog_search_single_shufersal_179_7290119772698",
-          "canonical_key": "cp_catalog_search_single_shufersal_179_7290119772698",
-          "canonical_name": "קוקטייל מוחיטו 280 מ\"ל",
-          "barcode_aliases": [
-            "7290119772698"
-          ],
-          "current_price_count": 1,
-          "source_row_count": 1,
-          "score": 0.2255,
-          "score_band": "blocked",
-          "hard_gates": [
-            "token_overlap_too_low",
-            "ambiguous_score_tie"
-          ],
-          "blockers": [
-            "offline_scoring_only_not_runtime_match",
-            "not_auto_accept_allowed",
-            "alias_activation_not_allowed",
-            "gold_set_promotion_not_allowed",
-            "missing_quantity_evidence",
-            "missing_brand_evidence",
-            "private_code_chain_only_review_only",
-            "missing_category_evidence",
-            "token_overlap_too_low",
-            "ambiguous_score_tie"
-          ],
-          "may_auto_accept": false,
-          "may_activate_alias": false,
-          "may_match_runtime": false,
-          "may_enable_fuzzy_matching": false
-        },
-        {
-          "pair_id": "ignored_local_receipt_011:parsed_row_02:3290801->cp:cp_catalog_search_single_shufersal_179_7296073117872",
-          "canonical_product_id": "cp_catalog_search_single_shufersal_179_7296073117872",
-          "canonical_key": "cp_catalog_search_single_shufersal_179_7296073117872",
-          "canonical_name": "חרוזי זיתים מושחרים 560",
-          "barcode_aliases": [
-            "7296073117872"
-          ],
-          "current_price_count": 1,
-          "source_row_count": 1,
-          "score": 0.2255,
-          "score_band": "blocked",
-          "hard_gates": [
-            "token_overlap_too_low",
-            "ambiguous_score_tie"
-          ],
-          "blockers": [
-            "offline_scoring_only_not_runtime_match",
-            "not_auto_accept_allowed",
-            "alias_activation_not_allowed",
-            "gold_set_promotion_not_allowed",
-            "missing_quantity_evidence",
-            "missing_brand_evidence",
-            "private_code_chain_only_review_only",
-            "missing_category_evidence",
-            "token_overlap_too_low",
-            "ambiguous_score_tie"
-          ],
-          "may_auto_accept": false,
-          "may_activate_alias": false,
-          "may_match_runtime": false,
-          "may_enable_fuzzy_matching": false
-        }
-      ]
-    },
-    {
-      "row_key": "ignored_local_receipt_011:parsed_row_03:3290801",
-      "receipt_id": "ignored_local_receipt_011",
-      "row_id": "parsed_row_03",
-      "code": "3290801",
-      "code_shape": "other_numeric_shape",
-      "chain_code": "7290027600007",
-      "chain_key": "shufersal",
-      "parsed_name": "קוקטייל זיתים/מרוקאי/חרוזית 27",
-      "normalized_name": "קוקטייל זיתים מרוקאי חרוזית 27",
-      "source_context_status": "ocr_header_chain_only_not_store_evidence",
-      "store_ref": null,
-      "line_total": 1,
-      "top_candidates": [
-        {
-          "pair_id": "ignored_local_receipt_011:parsed_row_03:3290801->cp:cp_catalog_search_single_shufersal_179_7290119772544",
-          "canonical_product_id": "cp_catalog_search_single_shufersal_179_7290119772544",
-          "canonical_key": "cp_catalog_search_single_shufersal_179_7290119772544",
-          "canonical_name": "שוופס קוקטייל לימונערק",
-          "barcode_aliases": [
-            "7290119772544"
-          ],
-          "current_price_count": 1,
-          "source_row_count": 1,
-          "score": 0.2374,
-          "score_band": "blocked",
-          "hard_gates": [
-            "token_overlap_too_low",
-            "ambiguous_score_tie"
-          ],
-          "blockers": [
-            "offline_scoring_only_not_runtime_match",
-            "not_auto_accept_allowed",
-            "alias_activation_not_allowed",
-            "gold_set_promotion_not_allowed",
-            "missing_quantity_evidence",
-            "missing_brand_evidence",
-            "private_code_chain_only_review_only",
-            "missing_category_evidence",
-            "token_overlap_too_low",
-            "ambiguous_score_tie"
-          ],
-          "may_auto_accept": false,
-          "may_activate_alias": false,
-          "may_match_runtime": false,
-          "may_enable_fuzzy_matching": false
-        },
-        {
-          "pair_id": "ignored_local_receipt_011:parsed_row_03:3290801->cp:cp_catalog_search_global_7290005113222",
-          "canonical_product_id": "cp_catalog_search_global_7290005113222",
-          "canonical_key": "cp_catalog_search_global_7290005113222",
-          "canonical_name": "מיקס זיתים 340 גרם",
-          "barcode_aliases": [
-            "7290005113222"
-          ],
-          "current_price_count": 2,
-          "source_row_count": 2,
-          "score": 0.2255,
-          "score_band": "blocked",
-          "hard_gates": [
-            "token_overlap_too_low",
-            "ambiguous_score_tie"
-          ],
-          "blockers": [
-            "offline_scoring_only_not_runtime_match",
-            "not_auto_accept_allowed",
-            "alias_activation_not_allowed",
-            "gold_set_promotion_not_allowed",
-            "missing_quantity_evidence",
-            "missing_brand_evidence",
-            "private_code_chain_only_review_only",
-            "missing_category_evidence",
-            "token_overlap_too_low",
-            "ambiguous_score_tie"
-          ],
-          "may_auto_accept": false,
-          "may_activate_alias": false,
-          "may_match_runtime": false,
-          "may_enable_fuzzy_matching": false
-        },
-        {
-          "pair_id": "ignored_local_receipt_011:parsed_row_03:3290801->cp:cp_catalog_search_global_7290018091111",
-          "canonical_product_id": "cp_catalog_search_global_7290018091111",
-          "canonical_key": "cp_catalog_search_global_7290018091111",
-          "canonical_name": "מאמאמיה פיצה עם זיתים",
-          "barcode_aliases": [
-            "7290018091111"
-          ],
-          "current_price_count": 2,
-          "source_row_count": 2,
-          "score": 0.2255,
-          "score_band": "blocked",
-          "hard_gates": [
-            "token_overlap_too_low",
-            "ambiguous_score_tie"
-          ],
-          "blockers": [
-            "offline_scoring_only_not_runtime_match",
-            "not_auto_accept_allowed",
-            "alias_activation_not_allowed",
-            "gold_set_promotion_not_allowed",
-            "missing_quantity_evidence",
-            "missing_brand_evidence",
-            "private_code_chain_only_review_only",
-            "missing_category_evidence",
-            "token_overlap_too_low",
-            "ambiguous_score_tie"
-          ],
-          "may_auto_accept": false,
-          "may_activate_alias": false,
-          "may_match_runtime": false,
-          "may_enable_fuzzy_matching": false
-        },
-        {
-          "pair_id": "ignored_local_receipt_011:parsed_row_03:3290801->cp:cp_catalog_search_single_shufersal_179_7290119772698",
-          "canonical_product_id": "cp_catalog_search_single_shufersal_179_7290119772698",
-          "canonical_key": "cp_catalog_search_single_shufersal_179_7290119772698",
-          "canonical_name": "קוקטייל מוחיטו 280 מ\"ל",
-          "barcode_aliases": [
-            "7290119772698"
-          ],
-          "current_price_count": 1,
-          "source_row_count": 1,
-          "score": 0.2255,
-          "score_band": "blocked",
-          "hard_gates": [
-            "token_overlap_too_low",
-            "ambiguous_score_tie"
-          ],
-          "blockers": [
-            "offline_scoring_only_not_runtime_match",
-            "not_auto_accept_allowed",
-            "alias_activation_not_allowed",
-            "gold_set_promotion_not_allowed",
-            "missing_quantity_evidence",
-            "missing_brand_evidence",
-            "private_code_chain_only_review_only",
-            "missing_category_evidence",
-            "token_overlap_too_low",
-            "ambiguous_score_tie"
-          ],
-          "may_auto_accept": false,
-          "may_activate_alias": false,
-          "may_match_runtime": false,
-          "may_enable_fuzzy_matching": false
-        },
-        {
-          "pair_id": "ignored_local_receipt_011:parsed_row_03:3290801->cp:cp_catalog_search_single_shufersal_179_7296073117872",
-          "canonical_product_id": "cp_catalog_search_single_shufersal_179_7296073117872",
-          "canonical_key": "cp_catalog_search_single_shufersal_179_7296073117872",
-          "canonical_name": "חרוזי זיתים מושחרים 560",
-          "barcode_aliases": [
-            "7296073117872"
-          ],
-          "current_price_count": 1,
-          "source_row_count": 1,
-          "score": 0.2255,
-          "score_band": "blocked",
-          "hard_gates": [
-            "token_overlap_too_low",
-            "ambiguous_score_tie"
-          ],
-          "blockers": [
-            "offline_scoring_only_not_runtime_match",
-            "not_auto_accept_allowed",
-            "alias_activation_not_allowed",
-            "gold_set_promotion_not_allowed",
-            "missing_quantity_evidence",
-            "missing_brand_evidence",
-            "private_code_chain_only_review_only",
-            "missing_category_evidence",
-            "token_overlap_too_low",
-            "ambiguous_score_tie"
-          ],
-          "may_auto_accept": false,
-          "may_activate_alias": false,
-          "may_match_runtime": false,
-          "may_enable_fuzzy_matching": false
-        }
-      ]
-    },
-    {
-      "row_key": "ignored_local_receipt_011:parsed_row_04:3281765",
-      "receipt_id": "ignored_local_receipt_011",
-      "row_id": "parsed_row_04",
       "code": "3281765",
       "code_shape": "other_numeric_shape",
       "chain_code": "7290027600007",
@@ -4089,7 +2995,7 @@
       "line_total": 2,
       "top_candidates": [
         {
-          "pair_id": "ignored_local_receipt_011:parsed_row_04:3281765->cp:cp_catalog_search_single_shufersal_179_7290020188168",
+          "pair_id": "ignored_local_receipt_011:parsed_row_01:3281765->cp:cp_catalog_search_single_shufersal_179_7290020188168",
           "canonical_product_id": "cp_catalog_search_single_shufersal_179_7290020188168",
           "canonical_key": "cp_catalog_search_single_shufersal_179_7290020188168",
           "canonical_name": "נוזל כלים תפוח 750מ XPO",
@@ -4124,7 +3030,7 @@
           "may_enable_fuzzy_matching": false
         },
         {
-          "pair_id": "ignored_local_receipt_011:parsed_row_04:3281765->cp:cp_catalog_search_single_shufersal_179_7290020188199",
+          "pair_id": "ignored_local_receipt_011:parsed_row_01:3281765->cp:cp_catalog_search_single_shufersal_179_7290020188199",
           "canonical_product_id": "cp_catalog_search_single_shufersal_179_7290020188199",
           "canonical_key": "cp_catalog_search_single_shufersal_179_7290020188199",
           "canonical_name": "נוזל כלים תפוח 1ל XPO",
@@ -4159,7 +3065,7 @@
           "may_enable_fuzzy_matching": false
         },
         {
-          "pair_id": "ignored_local_receipt_011:parsed_row_04:3281765->cp:cp_catalog_search_single_shufersal_179_7290011996222",
+          "pair_id": "ignored_local_receipt_011:parsed_row_01:3281765->cp:cp_catalog_search_single_shufersal_179_7290011996222",
           "canonical_product_id": "cp_catalog_search_single_shufersal_179_7290011996222",
           "canonical_key": "cp_catalog_search_single_shufersal_179_7290011996222",
           "canonical_name": "נוזל אגוזי קוקוס 400 מ\"ל",
@@ -4191,7 +3097,7 @@
           "may_enable_fuzzy_matching": false
         },
         {
-          "pair_id": "ignored_local_receipt_011:parsed_row_04:3281765->cp:cp_catalog_search_single_shufersal_179_7290012962448",
+          "pair_id": "ignored_local_receipt_011:parsed_row_01:3281765->cp:cp_catalog_search_single_shufersal_179_7290012962448",
           "canonical_product_id": "cp_catalog_search_single_shufersal_179_7290012962448",
           "canonical_key": "cp_catalog_search_single_shufersal_179_7290012962448",
           "canonical_name": "מדליק פחמים נוזל250 איזי",
@@ -4223,7 +3129,7 @@
           "may_enable_fuzzy_matching": false
         },
         {
-          "pair_id": "ignored_local_receipt_011:parsed_row_04:3281765->cp:cp_catalog_search_single_shufersal_179_7296073726128",
+          "pair_id": "ignored_local_receipt_011:parsed_row_01:3281765->cp:cp_catalog_search_single_shufersal_179_7296073726128",
           "canonical_product_id": "cp_catalog_search_single_shufersal_179_7296073726128",
           "canonical_key": "cp_catalog_search_single_shufersal_179_7296073726128",
           "canonical_name": "נוזל קוקוס 400 מ\"ל FU",
@@ -4314,51 +3220,6 @@
       "source_context_status": null,
       "store_ref": null,
       "line_total": 14.9,
-      "top_candidates": []
-    },
-    {
-      "row_key": "ignored_local_receipt_022:parsed_row_01:7290117264492",
-      "receipt_id": "ignored_local_receipt_022",
-      "row_id": "parsed_row_01",
-      "code": "7290117264492",
-      "code_shape": "global_ean13_shape",
-      "chain_code": "7290058140886",
-      "chain_key": "rami_levy",
-      "parsed_name": "OCR line 1",
-      "normalized_name": "ocr line 1",
-      "source_context_status": "ocr_header_chain_only_not_store_evidence",
-      "store_ref": null,
-      "line_total": 15.9,
-      "top_candidates": []
-    },
-    {
-      "row_key": "ignored_local_receipt_022:parsed_row_02:7290117264492",
-      "receipt_id": "ignored_local_receipt_022",
-      "row_id": "parsed_row_02",
-      "code": "7290117264492",
-      "code_shape": "global_ean13_shape",
-      "chain_code": "7290058140886",
-      "chain_key": "rami_levy",
-      "parsed_name": "OCR line 2",
-      "normalized_name": "ocr line 2",
-      "source_context_status": "ocr_header_chain_only_not_store_evidence",
-      "store_ref": null,
-      "line_total": 15.9,
-      "top_candidates": []
-    },
-    {
-      "row_key": "ignored_local_receipt_022:parsed_row_03:7290117264492",
-      "receipt_id": "ignored_local_receipt_022",
-      "row_id": "parsed_row_03",
-      "code": "7290117264492",
-      "code_shape": "global_ean13_shape",
-      "chain_code": "7290058140886",
-      "chain_key": "rami_levy",
-      "parsed_name": "OCR line 3",
-      "normalized_name": "ocr line 3",
-      "source_context_status": "ocr_header_chain_only_not_store_evidence",
-      "store_ref": null,
-      "line_total": 15.9,
       "top_candidates": []
     },
     {
