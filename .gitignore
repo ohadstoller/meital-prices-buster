@@ -31,6 +31,12 @@ meital-raz-petel/
 # Local receipt images for OCR smoke tests — never commit raw receipts
 /receipts/
 
+# Local VLM/OCR experiment media/provider outputs may contain raw receipts or image refs
+/web/experiments/**/output/*.jpg
+/web/experiments/**/output/*.jpeg
+/web/experiments/**/output/*.png
+/web/experiments/**/output/*vlm-scan.json
+
 # Environment files — never commit secrets
 .env
 .env.*

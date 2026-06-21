@@ -83,6 +83,60 @@ receipt image -> VLM structured row extraction -> validation/gates -> canonical 
 
 1. Diagnostic VLM structured-intake replay behind flag.
 2. Canonical identity index diagnostic report over accepted VLM rows.
-3. Runtime diagnostic counters that expose each stage.
-4. Only after evaluator proof: activate safe identity-index rows for runtime lookup.
-5. Only after local/live smoke: consider customer-facing promotion.
+3. Canonical identity-index evaluator over diagnostic statuses.
+4. Diagnostic identity-only source expansion experiment.
+5. Runtime diagnostic counters that expose each stage.
+6. Only after evaluator proof: activate safe identity-index rows for runtime lookup.
+7. Only after local/live smoke: consider customer-facing promotion.
+
+## Next Planned Slice: Identity-Only Source Expansion Experiment
+
+After the canonical identity-index evaluator checkpoint, run a diagnostic-only experiment to test whether broader official product identity coverage improves matchability for the same accepted VLM receipt rows.
+
+This is not a comparison-price expansion. Broader official Shufersal/Rami Levy product rows may be used as identity evidence only, especially Shufersal Online/current broader `PriceFull` rows. Customer-facing savings must still compare only against approved MVP comparison-store prices.
+
+### Experiment Scope
+
+- Use the accepted cached Shufersal Online VLM rows.
+- Include Rami Levy VLM canary rows only if a usable cached artifact already exists.
+- Establish a baseline from the current DB/source identity rows and canonical identity-index diagnostic.
+- Build an expanded identity-only corpus from official catalog rows without DB truth writes.
+- Re-run the identity-index diagnostic against the expanded identity-only corpus.
+- Emit a delta report with rows tested, candidate-found count, `active_runtime`, `needs_review`, blocked count, blocker reasons, improved rows, and rows that got worse or became newly ambiguous.
+- Split identity-resolution buckets into `official_identity_row_resolved`, `app_canonical_product_resolved`, and `price_comparable`. Synthetic identity-only identifiers such as `identity_only:*` must not count as app-canonical readiness or customer-facing price comparability.
+
+### Experiment Constraints
+
+- No DB truth writes.
+- No alias activation.
+- No broad/default fuzzy runtime enablement.
+- No customer-facing promotion.
+- No production VLM promotion.
+- Keep comparison-price scope limited to approved MVP comparison stores.
+- Treat broader official product rows as identity evidence only, not automatic price-comparison rows.
+- Keep fail-closed statuses: `active_runtime`, `needs_review`, and `blocked_ambiguous`.
+
+### Decision Rule
+
+If the expanded identity-only corpus moves at least `5` previously blocked rows into safe `active_runtime` diagnostic lookup or `needs_review`, or at least `20%` of previously blocked rows improve, whichever is lower, and it has `0` active rows with blockers, `0` synthetic `identity_only:*` rows counted as app-canonical readiness, `0` customer-facing price-comparability claims from identity-only rows, `0` worsened rows, and `0` newly ambiguous rows, productionize an identity-only source expansion layer/import path in a separate slice.
+
+If it does not, do not productionize; document that source expansion alone is insufficient and continue with identity ambiguity resolution or VLM/intake price-evidence diagnostics.
+
+## Bounded MVP Readiness Checkpoint
+
+The current target is a bounded MVP readiness checkpoint, not an infinite loop to finish every possible blocker.
+
+After the identity-index evaluator and identity-only source expansion experiment, produce a short readiness decision:
+
+- `ready_for_constrained_mvp_demo`
+- `not_ready_blocked_by_intake`
+- `not_ready_blocked_by_identity_alias`
+- `not_ready_blocked_by_source_coverage`
+- `not_ready_blocked_by_price_evidence`
+- `not_ready_blocked_by_live_deploy_proof`
+
+If the experiment does not meet the safe-lift threshold above, stop expanding scope and report the blocker instead of continuing with arbitrary additional matching/import/OCR slices.
+
+Only continue implementation when the next slice directly moves a named readiness blocker and has a concrete verification artifact.
+
+The MVP goal is considered handled for this loop when the repo contains a verified readiness decision: either a constrained MVP demo is ready with evidence, or the remaining blocker is explicitly classified with the next recommended product/engineering decision. The loop should not continue indefinitely by adding new speculative matching/import/OCR slices.

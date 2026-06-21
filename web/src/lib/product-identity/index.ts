@@ -37,6 +37,7 @@ export {
   matchCanonicalIdentity,
   summarizeCanonicalIdentityMatches,
 } from "./canonical-identity-index";
+export { buildCanonicalIdentityIndexEvaluatorReport } from "./canonical-identity-index-evaluator";
 export { buildRuntimeCandidateEvaluatorReport } from "./runtime-candidate-evaluator-report";
 export { buildFullCatalogRuntimeReadinessReport } from "./full-catalog-runtime-readiness-report";
 export {
@@ -171,6 +172,13 @@ export type {
   CanonicalIdentityStatus,
   CanonicalIdentitySummary,
 } from "./canonical-identity-index";
+export type {
+  CanonicalIdentityIndexEvaluatorCaseResult,
+  CanonicalIdentityIndexEvaluatorExpectation,
+  CanonicalIdentityIndexEvaluatorReport,
+  CanonicalIdentityIndexEvaluatorResult,
+  CanonicalIdentityIndexEvaluatorStatus,
+} from "./canonical-identity-index-evaluator";
 export type {
   RuntimeCandidateBlocker,
   RuntimeCandidateCatalogRow,

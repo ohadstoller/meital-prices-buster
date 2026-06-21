@@ -37,3 +37,48 @@ Test a diagnostic VLM structured-intake path and its validation boundaries. This
 ## Acceptance Gate
 
 The slice passes only if VLM intake is feature-flagged, replayable without provider calls, validated before matching, and documented as diagnostic. It must not write DB truth, activate aliases, enable broad/default fuzzy matching, or claim arbitrary Hebrew receipt support.
+
+## Next Planned Slice Test Spec: Identity-Only Source Expansion Experiment
+
+This follow-up experiment tests whether broader official identity evidence improves canonical identity-index outcomes without changing runtime/customer-facing behavior.
+
+### Baseline / Delta Tests
+
+- Given accepted cached Shufersal Online VLM rows, the report records baseline counts from the current DB/source identity corpus.
+- Given an expanded identity-only corpus built from official Shufersal/Rami Levy catalog rows, the report records expanded counts for the same row set.
+- The delta includes rows tested, candidate-found count, `active_runtime`, `needs_review`, blocked count, blocker counts, improved rows, and rows that got worse or became newly ambiguous.
+- The delta separates `official_identity_row_resolved`, `app_canonical_product_resolved`, and `price_comparable` bucket counts.
+- Synthetic `identity_only:*` rows are never counted as app-canonical readiness or customer-facing price comparability.
+- Rami Levy VLM canary rows may be included only if a usable cached artifact already exists.
+
+### Safety Tests
+
+- Expanded identity rows cannot write `canonical_products`, `source_products`, `product_aliases`, `store_prices`, or import snapshots.
+- Expanded identity rows cannot activate aliases.
+- Expanded identity rows cannot enable broad/default runtime fuzzy matching.
+- Expanded identity rows cannot promote customer-facing matches.
+- Expanded identity rows cannot change the approved MVP comparison-store price scope.
+- Rows without clean evidence remain `blocked_ambiguous` or `needs_review`, never silently promoted.
+
+### Experiment Acceptance
+
+The experiment is considered useful only if it moves at least `5` previously blocked rows into safe `active_runtime` diagnostic lookup or `needs_review`, or at least `20%` of previously blocked rows improve, whichever is lower. It must also have `0` active rows with blockers, `0` synthetic identity-only rows counted as app-canonical readiness, `0` customer-facing price-comparability claims from identity-only rows, `0` worsened rows, and `0` newly ambiguous rows. Otherwise, the result remains diagnostic evidence and no production identity expansion path is built from it.
+
+## MVP Readiness Decision Tests
+
+After the identity-index evaluator and identity-only source expansion experiment, the status/evidence docs must record one readiness decision:
+
+- `ready_for_constrained_mvp_demo`
+- `not_ready_blocked_by_intake`
+- `not_ready_blocked_by_identity_alias`
+- `not_ready_blocked_by_source_coverage`
+- `not_ready_blocked_by_price_evidence`
+- `not_ready_blocked_by_live_deploy_proof`
+
+Checks:
+
+- A constrained demo decision must cite local/live evidence for intake, identity, comparable price evidence, and fail-closed customer output.
+- A blocked decision must name exactly which blocker is dominant and the next recommended product/engineering decision.
+- If the identity-only expansion experiment does not meet the defined safe-lift threshold, follow-up work stops at the blocker decision rather than adding speculative matching/import/OCR slices.
+- Any continued implementation must directly move a named readiness blocker and produce a concrete verification artifact.
+- Customer-facing MVP claims remain fail-closed: no arbitrary receipt support, no production VLM promotion, and no DB/alias/fuzzy promotion unless local/live evidence and evaluator gates verify it.

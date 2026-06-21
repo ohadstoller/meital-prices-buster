@@ -85,3 +85,42 @@ Improve identity-index candidate quality and evaluator coverage:
 2. Improve package/quantity/name-signal normalization only when evaluator cases prove fewer false blocks without creating false positives.
 3. Keep runtime broad fuzzy disabled.
 4. Do not promote customer-facing matches until evaluator and local/live smoke pass.
+
+## Identity-Index Evaluator Checkpoint
+
+The evaluator slice is implemented in `web/src/lib/product-identity/canonical-identity-index-evaluator.ts` and `web/scripts/product-identity/canonical-identity-index-evaluator-report.ts`. Evidence is captured in `docs/data/canonical-identity-index-evaluator-vlm-shufersal-online-2026-06-21.md` and `.json`.
+
+The Shufersal Online accepted VLM rows now pass the diagnostic evaluator with 27 cases, 2 active-runtime candidates, 25 blocked non-promotable rows, 0 false positives, 0 active rows with blockers, and 0 missing selected active rows. Capability remains deliberately narrow: `mayPromoteIdentityIndexDiagnosticLookupRows=true`, while customer-facing promotion, alias activation, broad fuzzy matching, and DB writes remain false.
+
+## Next Concrete Slice After Evaluator
+
+First run an identity-only source expansion experiment before changing customer-facing runtime behavior:
+
+1. Use the same accepted cached Shufersal Online VLM rows, and include Rami Levy canary rows only if a usable cached artifact already exists.
+2. Establish a baseline from the current DB/source identity rows.
+3. Build an expanded identity-only corpus from official Shufersal/Rami Levy catalog files, especially Shufersal Online/current broader `PriceFull` rows.
+4. Re-run the identity-index diagnostic against the expanded identity-only corpus.
+5. Emit a delta report for candidate-found rows, `active_runtime`, `needs_review`, blocked counts, blocker reasons, improved rows, rows that became worse/newly ambiguous, and identity-resolution buckets: `official_identity_row_resolved`, `app_canonical_product_resolved`, and `price_comparable`.
+
+The experiment must not write DB truth rows, activate aliases, enable broad/default fuzzy runtime matching, promote customer-facing matches, or expand comparison-price scope. Broader official rows are identity evidence only; approved MVP comparison stores remain the only customer-facing price comparison corpus.
+
+Success requires at least `5` previously blocked rows, or at least `20%` of previously blocked rows, whichever is lower, to improve into safe diagnostic lookup or review status, with `0` active rows with blockers, `0` synthetic identity-only rows counted as app-canonical readiness, `0` customer-facing price-comparability claims from identity-only rows, `0` worsened rows, and `0` newly ambiguous rows.
+
+If the experiment succeeds, productionize an identity-only source expansion layer/import path as a separate slice. If it does not, document that source expansion alone is insufficient and continue with the MVP readiness decision rather than starting speculative work.
+
+## MVP Readiness Checkpoint / Stop Rule
+
+This thread's current target is a bounded MVP readiness checkpoint, not an unbounded "finish every blocker" loop.
+
+After the identity-index evaluator and identity-only source expansion experiment, produce one short readiness decision:
+
+- `ready_for_constrained_mvp_demo`
+- `not_ready_blocked_by_intake`
+- `not_ready_blocked_by_identity_alias`
+- `not_ready_blocked_by_source_coverage`
+- `not_ready_blocked_by_price_evidence`
+- `not_ready_blocked_by_live_deploy_proof`
+
+If the identity-only source expansion experiment does not meet the defined safe-lift threshold, stop expanding scope and report the classified blocker instead of starting arbitrary additional matching/import/OCR slices.
+
+Only continue implementation when the next slice directly moves a named readiness blocker and has a concrete verification artifact. Customer-facing claims stay fail-closed: no arbitrary receipt support, no production VLM promotion, and no DB/alias/fuzzy promotion unless local/live evidence and evaluator gates verify it.

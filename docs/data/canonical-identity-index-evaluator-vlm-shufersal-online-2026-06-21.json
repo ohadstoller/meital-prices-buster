@@ -1,0 +1,379 @@
+{
+  "artifact": "canonical_identity_index_evaluator_cli",
+  "artifact_version": "0.1",
+  "generated_at": "2026-06-21T18:56:18.521Z",
+  "input_refs": {
+    "diagnostic_report_ref": "docs/data/canonical-identity-index-vlm-shufersal-online-2026-06-21.json"
+  },
+  "report": {
+    "artifact": "canonical_identity_index_evaluator",
+    "artifactVersion": "0.1",
+    "sourceArtifactRef": "web/experiments/vlm-receipt-intake/output/shufersal-online-85900705011-page1.json",
+    "status": "evaluator_passed",
+    "counts": {
+      "totalCases": 27,
+      "activeRuntimeCandidates": 2,
+      "blockedNonPromotableRows": 25,
+      "falsePositives": 0,
+      "activeRowsWithBlockers": 0,
+      "missingSelectedActiveRows": 0
+    },
+    "capabilityFlags": {
+      "mayActivateAliases": false,
+      "mayEnableBroadFuzzyMatching": false,
+      "mayPromoteCustomerFacingMatches": false,
+      "mayPromoteIdentityIndexDiagnosticLookupRows": true,
+      "mayWriteDb": false
+    },
+    "caseResults": [
+      {
+        "lineId": "vlm_row_010",
+        "rawName": "מלח ים דק 500 גרם",
+        "itemCode": "523224",
+        "expected": "promote",
+        "result": "true_positive",
+        "status": "active_runtime",
+        "selectedCanonicalProductId": "411",
+        "selectedCanonicalName": "מלח ים דק 500ג מלח הארץ",
+        "blockers": []
+      },
+      {
+        "lineId": "vlm_row_015",
+        "rawName": "לחם אחיד 750 ג' שופרסל",
+        "itemCode": "7296073219347",
+        "expected": "promote",
+        "result": "true_positive",
+        "status": "active_runtime",
+        "selectedCanonicalProductId": "10349",
+        "selectedCanonicalName": "לחם אחיד פרוס750ג שופרסל",
+        "blockers": []
+      },
+      {
+        "lineId": "vlm_row_011",
+        "rawName": "מלח הארץ עדין צנצנת 1 ק\"ג",
+        "itemCode": "523804",
+        "expected": "do_not_promote",
+        "result": "true_negative",
+        "status": "needs_review",
+        "selectedCanonicalProductId": "2624",
+        "selectedCanonicalName": "מלח עדין מלח הארץ 1",
+        "blockers": [
+          "below_runtime_threshold"
+        ]
+      },
+      {
+        "lineId": "vlm_row_014",
+        "rawName": "חטיפים מתוקים עלית 390 גרם",
+        "itemCode": "3806851",
+        "expected": "do_not_promote",
+        "result": "true_negative",
+        "status": "needs_review",
+        "selectedCanonicalProductId": "670",
+        "selectedCanonicalName": "מיקס מיני חטיפי עלית390ג",
+        "blockers": [
+          "below_runtime_threshold"
+        ]
+      },
+      {
+        "lineId": "vlm_row_021",
+        "rawName": "כביסה בדין כחול 4 ק'ג",
+        "itemCode": "342856",
+        "expected": "do_not_promote",
+        "result": "true_negative",
+        "status": "needs_review",
+        "selectedCanonicalProductId": "2556",
+        "selectedCanonicalName": "בדין מרכך כביסה כחול",
+        "blockers": [
+          "below_runtime_threshold"
+        ]
+      },
+      {
+        "lineId": "vlm_row_012",
+        "rawName": "מחבת נונסטיק 350 גרם",
+        "itemCode": "80177173",
+        "expected": "do_not_promote",
+        "result": "true_negative",
+        "status": "blocked_ambiguous",
+        "selectedCanonicalProductId": "3742",
+        "selectedCanonicalName": "הולנדי פרוס 350גר",
+        "blockers": [
+          "ambiguous_top_candidate"
+        ]
+      },
+      {
+        "lineId": "vlm_row_013",
+        "rawName": "מיץ רימונים סחוט 2ליטר סנסו",
+        "itemCode": "7290010116348",
+        "expected": "do_not_promote",
+        "result": "true_negative",
+        "status": "blocked_ambiguous",
+        "selectedCanonicalProductId": "755",
+        "selectedCanonicalName": "מיץ רימונים סחוט 1 ל",
+        "blockers": [
+          "quantity_value_conflict"
+        ]
+      },
+      {
+        "lineId": "vlm_row_016",
+        "rawName": "שמן חמניות שופרסל 1ליטר",
+        "itemCode": "7296073484158",
+        "expected": "do_not_promote",
+        "result": "true_negative",
+        "status": "blocked_ambiguous",
+        "selectedCanonicalProductId": "4787",
+        "selectedCanonicalName": "שמן חמניות 1ליטר 15",
+        "blockers": [
+          "ambiguous_top_candidate"
+        ]
+      },
+      {
+        "lineId": "vlm_row_017",
+        "rawName": "מחית פירות קיפון 135גר",
+        "itemCode": "8715700442473",
+        "expected": "do_not_promote",
+        "result": "true_negative",
+        "status": "blocked_ambiguous",
+        "selectedCanonicalProductId": "2672",
+        "selectedCanonicalName": "מחית מיקס פירות 90 ג",
+        "blockers": [
+          "quantity_value_conflict"
+        ]
+      },
+      {
+        "lineId": "vlm_row_018",
+        "rawName": "יוג' בטעם תפוז 3% 120מל",
+        "itemCode": "4125417",
+        "expected": "do_not_promote",
+        "result": "true_negative",
+        "status": "blocked_ambiguous",
+        "selectedCanonicalProductId": "542",
+        "selectedCanonicalName": "גיל 3% מהדרין 200מ\"ל",
+        "blockers": [
+          "quantity_value_conflict",
+          "variant_token_conflict"
+        ]
+      },
+      {
+        "lineId": "vlm_row_019",
+        "rawName": "קוטג' 250 גרם גבינת 6%",
+        "itemCode": "4127329",
+        "expected": "do_not_promote",
+        "result": "true_negative",
+        "status": "blocked_ambiguous",
+        "selectedCanonicalProductId": "549",
+        "selectedCanonicalName": "קוטג' 5% 250 גרם בעלז",
+        "blockers": [
+          "percent_conflict"
+        ]
+      },
+      {
+        "lineId": "vlm_row_020",
+        "rawName": "חלב מועשר 1.5% 1 ליטר",
+        "itemCode": "7290114310239",
+        "expected": "do_not_promote",
+        "result": "true_negative",
+        "status": "blocked_ambiguous",
+        "selectedCanonicalProductId": "1316",
+        "selectedCanonicalName": "חלב מועשר בחלבון 1 ליטר",
+        "blockers": [
+          "ambiguous_top_candidate"
+        ]
+      },
+      {
+        "lineId": "vlm_row_022",
+        "rawName": "נוזל כביסה לימונ+11 מאובח",
+        "itemCode": "7296073393634",
+        "expected": "do_not_promote",
+        "result": "true_negative",
+        "status": "blocked_ambiguous",
+        "selectedCanonicalProductId": "7393",
+        "selectedCanonicalName": "אטבי כביסה 24",
+        "blockers": [
+          "ambiguous_top_candidate"
+        ]
+      },
+      {
+        "lineId": "vlm_row_023",
+        "rawName": "נוזל כביסה עם מסאבאב 1 ליטר",
+        "itemCode": "3807246",
+        "expected": "do_not_promote",
+        "result": "true_negative",
+        "status": "blocked_ambiguous",
+        "selectedCanonicalProductId": "3713",
+        "selectedCanonicalName": "נוזל חלונות 1ליטר רמ",
+        "blockers": [
+          "ambiguous_top_candidate"
+        ]
+      },
+      {
+        "lineId": "vlm_row_024",
+        "rawName": "טופין פיקנטי 300 גרם",
+        "itemCode": "7290110322038",
+        "expected": "do_not_promote",
+        "result": "true_negative",
+        "status": "blocked_ambiguous",
+        "selectedCanonicalProductId": "1941",
+        "selectedCanonicalName": "מלטיזרס 300 גר",
+        "blockers": [
+          "ambiguous_top_candidate"
+        ]
+      },
+      {
+        "lineId": "vlm_row_025",
+        "rawName": "אפיקית ירקות",
+        "itemCode": "195216",
+        "expected": "do_not_promote",
+        "result": "true_negative",
+        "status": "blocked_ambiguous",
+        "selectedCanonicalProductId": "2907",
+        "selectedCanonicalName": "חמוצים/ירקות",
+        "blockers": [
+          "ambiguous_top_candidate"
+        ]
+      },
+      {
+        "lineId": "vlm_row_026",
+        "rawName": "קוקטייל פירות ויין 1.5*6 ל'",
+        "itemCode": "7290110151418",
+        "expected": "do_not_promote",
+        "result": "true_negative",
+        "status": "blocked_ambiguous",
+        "selectedCanonicalProductId": "571",
+        "selectedCanonicalName": "קוקטייל פירות 820 גרם",
+        "blockers": [
+          "ambiguous_top_candidate"
+        ]
+      },
+      {
+        "lineId": "vlm_row_027",
+        "rawName": "פולי קפה דהל 800 גרם",
+        "itemCode": "104713",
+        "expected": "do_not_promote",
+        "result": "true_negative",
+        "status": "blocked_ambiguous",
+        "selectedCanonicalProductId": "2336",
+        "selectedCanonicalName": "פול ירוק סנפרוסט 800",
+        "blockers": [
+          "ambiguous_top_candidate"
+        ]
+      },
+      {
+        "lineId": "vlm_row_028",
+        "rawName": "קוקטייל 500 גרם",
+        "itemCode": "552194",
+        "expected": "do_not_promote",
+        "result": "true_negative",
+        "status": "blocked_ambiguous",
+        "selectedCanonicalProductId": "10862",
+        "selectedCanonicalName": "בורגול 500 גרם",
+        "blockers": [
+          "ambiguous_top_candidate"
+        ]
+      },
+      {
+        "lineId": "vlm_row_031",
+        "rawName": "אמרנוני קפוא 7-9 80%",
+        "itemCode": "9392067",
+        "expected": "do_not_promote",
+        "result": "true_negative",
+        "status": "blocked_ambiguous",
+        "selectedCanonicalProductId": "5354",
+        "selectedCanonicalName": "מלפפון במלח 7-9 רמי",
+        "blockers": [
+          "ambiguous_top_candidate"
+        ]
+      },
+      {
+        "lineId": "vlm_row_032",
+        "rawName": "אדונה קפואה שופרסל",
+        "itemCode": "7296073224891",
+        "expected": "do_not_promote",
+        "result": "true_negative",
+        "status": "blocked_ambiguous",
+        "selectedCanonicalProductId": "10361",
+        "selectedCanonicalName": "אפונה ירוקה מוקפאת 800ג",
+        "blockers": [
+          "ambiguous_top_candidate"
+        ]
+      },
+      {
+        "lineId": "vlm_row_033",
+        "rawName": "אורגנו יבש טעים",
+        "itemCode": "8349529",
+        "expected": "do_not_promote",
+        "result": "true_negative",
+        "status": "blocked_ambiguous",
+        "selectedCanonicalProductId": "3943",
+        "selectedCanonicalName": "אורגנו",
+        "blockers": [
+          "ambiguous_top_candidate"
+        ]
+      },
+      {
+        "lineId": "vlm_row_034",
+        "rawName": "פרגיות פרימיום שופרסל קג",
+        "itemCode": "9011418",
+        "expected": "do_not_promote",
+        "result": "true_negative",
+        "status": "blocked_ambiguous",
+        "selectedCanonicalProductId": "3155",
+        "selectedCanonicalName": "כנפיים פרימיום",
+        "blockers": [
+          "ambiguous_top_candidate"
+        ]
+      },
+      {
+        "lineId": "vlm_row_036",
+        "rawName": "שניצל סופר פרימיום קג",
+        "itemCode": "9012835",
+        "expected": "do_not_promote",
+        "result": "true_negative",
+        "status": "blocked_ambiguous",
+        "selectedCanonicalProductId": "3149",
+        "selectedCanonicalName": "שניצל דק דק פרימיום",
+        "blockers": [
+          "ambiguous_top_candidate"
+        ]
+      },
+      {
+        "lineId": "vlm_row_037",
+        "rawName": "קומוייזר טרי ז'ול עצמי",
+        "itemCode": "9802481",
+        "expected": "do_not_promote",
+        "result": "true_negative",
+        "status": "blocked_ambiguous",
+        "selectedCanonicalProductId": "9462",
+        "selectedCanonicalName": "אננס טרי יחידה",
+        "blockers": [
+          "ambiguous_top_candidate"
+        ]
+      },
+      {
+        "lineId": "vlm_row_044",
+        "rawName": "סנפר עילי יחידה",
+        "itemCode": null,
+        "expected": "do_not_promote",
+        "result": "true_negative",
+        "status": "blocked_ambiguous",
+        "selectedCanonicalProductId": "9462",
+        "selectedCanonicalName": "אננס טרי יחידה",
+        "blockers": [
+          "ambiguous_top_candidate"
+        ]
+      },
+      {
+        "lineId": "vlm_row_045",
+        "rawName": "סדרן עלים",
+        "itemCode": "7296073362777",
+        "expected": "do_not_promote",
+        "result": "true_negative",
+        "status": "blocked_ambiguous",
+        "selectedCanonicalProductId": "2814",
+        "selectedCanonicalName": "טימין עלים",
+        "blockers": [
+          "ambiguous_top_candidate"
+        ]
+      }
+    ]
+  }
+}
