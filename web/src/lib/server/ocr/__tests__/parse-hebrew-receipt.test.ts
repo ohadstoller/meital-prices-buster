@@ -125,6 +125,22 @@ describe("parseHebrewReceiptTextToLines", () => {
     expect(lines).toEqual([]);
   });
 
+  it("keeps deposit rows out of the product matching feed", () => {
+    const lines = parseHebrewReceiptTextToLines(`
+      פקדון תירוש סגל 1 ליטר 3834365 0.30
+      פיקדון בקבוק 2118195 1.20
+      מיץ ענבים תירוש סגל 1 ליטר 7290000000000 12.90
+    `);
+
+    expect(lines).toEqual([
+      expect.objectContaining({
+        itemCode: "7290000000000",
+        lineTotal: 12.9,
+        rawName: "מיץ ענבים תירוש סגל 1 ליטר",
+      }),
+    ]);
+  });
+
   it("uses adjacent Hebrew product text when OCR splits the name away from the code row", () => {
     const lines = parseHebrewReceiptTextToLines(`
       כבש רמי לוי

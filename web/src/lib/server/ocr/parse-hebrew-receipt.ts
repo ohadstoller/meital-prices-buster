@@ -3,7 +3,8 @@ import type { ReceiptLineInput } from "@/lib/backend/runtime-matcher";
 const MAX_OCR_LINES = 80;
 const SUMMARY_OR_PAYMENT_HINTS =
   /(?:סה["'״׳]?כ|לתשלום|מע["'״׳]?מ|אשראי|מזומן|עודף|כרטיס|חשבונית|קבלה|טלפון|ת\.פ|ח\.פ)/u;
-const NON_PRODUCT_SERVICE_LINE_HINTS = /(?:דמי\s*משלוח|משלוח\s*[-–—]|משלוח\s*$)/u;
+const NON_PRODUCT_SERVICE_LINE_HINTS =
+  /(?:דמי\s*משלוח|משלוח\s*[-–—]|משלוח\s*$|פי?קדון)/u;
 const RECEIPT_TOTAL_HINT = /(?:לתשלום|ל\s*ת\s*ש\s*ל\s*ו\s*ם)/u;
 const COLUMN_OR_HEADER_HINTS = /(?:שם\s*פריט|פריט|מחיר|סכום|כמות|קוד|ברקוד)/u;
 const ADJACENT_NON_PRODUCT_NAME_HINTS = /(?:מועדון|לקוחות|מצטרפים|קופון|תודה|סניף)/u;
