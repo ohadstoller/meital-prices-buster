@@ -1,7 +1,7 @@
 {
   "artifact": "identity_only_source_expansion_experiment_cli",
   "artifact_version": "0.1",
-  "generated_at": "2026-06-21T20:06:05.561Z",
+  "generated_at": "2026-06-21T20:18:45.372Z",
   "input_refs": {
     "source_report_ref": "web/experiments/vlm-receipt-intake/output/shufersal-online-85900705011-page1.json",
     "expanded_staging_ref": "docs/data/official-catalog-staging-row-bearing-2026-06-18.json"

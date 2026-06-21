@@ -96,6 +96,15 @@ describe("product name signals", () => {
     expect(siftedComparison.blockers).toContain("variant_token_conflict");
   });
 
+  it("reports one-sided beverage flavor descriptors as unsafe variants", () => {
+    const comparison = compareProductNameSignals(
+      extractProductNameSignals("מיץ רימונים סחוט 2 ליטר"),
+      extractProductNameSignals("מיץ תפוזים סחוט 2 ליטר"),
+    );
+
+    expect(comparison.blockers).toContain("variant_token_conflict");
+  });
+
   it("reports receipt-only flour descriptors as unsafe missing candidate variants", () => {
     const comparison = compareProductNameSignals(
       extractProductNameSignals("קמח חיטה לבן סיבים 1 קג"),

@@ -1,7 +1,7 @@
 {
   "artifact": "canonical_identity_index_diagnostic_cli",
   "artifact_version": "0.1",
-  "generated_at": "2026-06-21T20:06:06.030Z",
+  "generated_at": "2026-06-21T20:18:28.601Z",
   "input_refs": {
     "source_report_ref": "web/experiments/vlm-receipt-intake/output/shufersal-online-85900705011-page1.json"
   },
@@ -852,7 +852,9 @@
               "evidenceKinds": [
                 "name_tokens"
               ],
-              "blockers": []
+              "blockers": [
+                "variant_token_conflict"
+              ]
             },
             {
               "canonicalProductId": "859",
@@ -867,7 +869,9 @@
               "evidenceKinds": [
                 "name_tokens"
               ],
-              "blockers": []
+              "blockers": [
+                "variant_token_conflict"
+              ]
             },
             {
               "canonicalProductId": "10014",

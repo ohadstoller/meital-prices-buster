@@ -69,12 +69,15 @@ const PRODUCT_VARIANT_TOKENS = new Set([
   "מנטה",
   "מנופה",
   "מריר",
+  "ענבים",
   "סנסיטיב",
   "סיבים",
   "עדין",
   "קולור",
   "קרמל",
+  "רימונים",
   "תפוח",
+  "תפוזים",
 ]);
 
 export function extractProductNameSignals(rawName: string): ProductNameSignals {

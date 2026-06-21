@@ -1,7 +1,7 @@
 {
   "artifact": "canonical_identity_index_evaluator_cli",
   "artifact_version": "0.1",
-  "generated_at": "2026-06-21T20:06:22.242Z",
+  "generated_at": "2026-06-21T20:18:45.219Z",
   "input_refs": {
     "diagnostic_report_ref": "docs/data/canonical-identity-index-vlm-shufersal-online-2026-06-21.json"
   },

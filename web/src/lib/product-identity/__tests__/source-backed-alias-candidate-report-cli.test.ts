@@ -382,6 +382,7 @@ describe(
         evaluator_eligible: false,
         hard_gates: [
           "token_overlap_too_low",
+          "variant_token_conflict",
           "quantity_unit_conflict",
           "brand_manufacturer_conflict",
         ],
