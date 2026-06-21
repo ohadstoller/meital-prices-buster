@@ -1,0 +1,43 @@
+{
+  "artifact": "receipt_intake_survival_report",
+  "artifact_version": "1.0",
+  "blockers": [
+    "missing_intake_diagnostics",
+    "intake_survival_gate_is_diagnostic_only",
+    "ground_truth_row_recall_not_scored",
+    "matching_source_evidence_still_required"
+  ],
+  "capability_flags": {
+    "mayActivateAliases": false,
+    "mayClaimArbitraryHebrewReceiptSupport": false,
+    "mayEnableBroadFuzzyMatching": false,
+    "mayPromoteLiveProof": false,
+    "mayUseAsMatchingEvidence": false,
+    "mayWriteDb": false
+  },
+  "counts": {
+    "accepted_corpus_rows_from_scan_response": 42,
+    "images_uploaded": 21,
+    "normalized_candidate_count_total": 0,
+    "ocr_attempted_count": 21,
+    "ocr_line_count_total": 0,
+    "parsed_line_count_total": 0,
+    "rejected_row_count_total": 0,
+    "scans_with_diagnostics": 0,
+    "scans_with_layout_tokens": 0,
+    "scans_with_rejected_rows": 0,
+    "total_images_discovered": 21
+  },
+  "generated_at": "2026-06-21T14:54:00.140Z",
+  "input_refs": {
+    "corpus_ref": "docs/data/local-corpus-located-counters-smoke-2026-06-21.json"
+  },
+  "metrics": {
+    "normalized_candidates_per_ocr_attempt": 0,
+    "parsed_lines_per_ocr_attempt": 0,
+    "parsed_to_normalized_candidate_rate_percent": null,
+    "rejected_to_observed_intake_row_rate_percent": null
+  },
+  "status": "blocked_missing_intake_diagnostics",
+  "strategy_counts": {}
+}
