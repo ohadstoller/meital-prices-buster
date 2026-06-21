@@ -110,6 +110,90 @@ describe("runtime catalog candidate scorer", () => {
     expect(componentScore(result, "normalized_name_exact")).toBe(0);
   });
 
+  it("allows a no-code contained-name exact-package candidate without broad fuzzy fallback", () => {
+    const result = selectRuntimeCatalogCandidate(
+      receipt({
+        id: "receipt-no-code-white-beans",
+        rawName: "שעועית לבנה 1ק'ג",
+        itemCode: null,
+        lineTotal: 18.9,
+      }),
+      [
+        catalog({
+          canonicalProductId: "cp_beans_white_1kg_sugat",
+          canonicalName: "שעועית לבנה 1 ק\"ג סוגת",
+          sourceProductId: "sp_shufersal_beans_white_1kg_sugat",
+          sourceItemCode: "7290001990278",
+          sourceItemName: "שעועית לבנה 1 ק\"ג סוגת",
+          normalizedSourceName: "שעועית לבנה 1 ק\"ג סוגת",
+          barcodeKind: "global_ean13",
+          brand: null,
+          manufacturerName: null,
+          quantityValue: null,
+          quantityUnit: null,
+          unitOfMeasure: null,
+        }),
+      ],
+      { allowNameFallbackWhenReceiptCodePresent: true },
+    );
+
+    expect(result.status).toBe("matched");
+    expect(result.selected).toMatchObject({
+      canonicalProductId: "cp_beans_white_1kg_sugat",
+      mayMatchRuntime: true,
+    });
+    expect(result.selected?.score).toBeLessThan(0.82);
+    expect(componentScore(result.selected!, "token_containment")).toBe(1);
+    expect(componentScore(result.selected!, "package")).toBe(1);
+    expect(componentScore(result.selected!, "normalized_name_exact")).toBe(0);
+  });
+
+  it("keeps generic no-code package rows unmatched when alternatives are too close", () => {
+    const result = selectRuntimeCatalogCandidate(
+      receipt({
+        id: "receipt-generic-beans",
+        rawName: "שעועית 1ק'ג",
+        itemCode: null,
+        lineTotal: 18.9,
+      }),
+      [
+        catalog({
+          canonicalProductId: "cp_beans_white_1kg_sugat",
+          canonicalName: "שעועית לבנה 1 ק\"ג סוגת",
+          sourceProductId: "sp_shufersal_beans_white_1kg_sugat",
+          sourceItemCode: "7290001990278",
+          sourceItemName: "שעועית לבנה 1 ק\"ג סוגת",
+          normalizedSourceName: "שעועית לבנה 1 ק\"ג סוגת",
+          barcodeKind: "global_ean13",
+          brand: null,
+          manufacturerName: null,
+          quantityValue: null,
+          quantityUnit: null,
+          unitOfMeasure: null,
+        }),
+        catalog({
+          canonicalProductId: "cp_beans_red_1kg_sugat",
+          canonicalName: "שעועית אדומה 1 ק\"ג סוגת",
+          sourceProductId: "sp_shufersal_beans_red_1kg_sugat",
+          sourceItemCode: "7290001990279",
+          sourceItemName: "שעועית אדומה 1 ק\"ג סוגת",
+          normalizedSourceName: "שעועית אדומה 1 ק\"ג סוגת",
+          barcodeKind: "global_ean13",
+          brand: null,
+          manufacturerName: null,
+          quantityValue: null,
+          quantityUnit: null,
+          unitOfMeasure: null,
+        }),
+      ],
+      { allowNameFallbackWhenReceiptCodePresent: true },
+    );
+
+    expect(result.status).toBe("no_match");
+    expect(result.selected).toBeNull();
+    expect(result.blockers).toContain("low_score");
+  });
+
   it("fails closed when the receipt line already has an unmatched source code", () => {
     const result = selectRuntimeCatalogCandidate(
       receipt({ itemCode: "9999999999999" }),

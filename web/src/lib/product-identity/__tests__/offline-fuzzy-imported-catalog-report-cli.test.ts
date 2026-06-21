@@ -554,6 +554,308 @@ describe(
       );
     });
 
+    it("surfaces unique no-code contained-name package candidates as review-only", () => {
+      const tempRoot = createTempRoot();
+      const coveragePath = writeJson(tempRoot, "coverage.json", {
+        parsed_rows_included: true,
+        scans: [
+          {
+            receipt_id: "ignored_local_receipt_001",
+            parsedRows: [
+              {
+                row_id: "parsed_row_01",
+                code: null,
+                code_shape: "missing_code",
+                name: "שעועית לבנה 1ק'ג",
+                line_total: 18.9,
+              },
+            ],
+          },
+        ],
+      });
+      const contextPath = writeJson(tempRoot, "receipt-source-context.json", {
+        artifact: "receipt_source_context_overlay",
+        capability_flags: {
+          mayWriteDb: false,
+          mayEnableRuntimeMatching: false,
+          mayEnableFuzzyMatching: false,
+          mayPromoteLiveProof: false,
+        },
+        contexts: [
+          {
+            receipt_id: "ignored_local_receipt_001",
+            chain_key: "shufersal",
+            chain_code: "7290027600007",
+            store_ref: null,
+            source_context_status: "ocr_header_chain_only_not_store_evidence",
+          },
+        ],
+      });
+      const catalogPath = writeJson(tempRoot, "catalog.json", {
+        canonical_products: [
+          {
+            canonical_product_id: "201",
+            canonical_key: "cp_beans_white_1kg_sugat",
+            canonical_name: "שעועית לבנה 1 ק\"ג סוגת",
+            normalized_name: "שעועית לבנה 1 ק\"ג סוגת",
+            brand: null,
+            manufacturer_name: null,
+            category: null,
+            quantity_value: null,
+            quantity_unit: null,
+            pack_count: null,
+            barcode_aliases: ["7290001990278"],
+            source_rows: [
+              {
+                source_product_id: "301",
+                canonical_key: "cp_beans_white_1kg_sugat",
+                source_item_code: "7290001990278",
+                source_item_name: "שעועית לבנה 1 ק\"ג סוגת",
+                normalized_name: "שעועית לבנה 1 ק\"ג סוגת",
+                barcode_kind: "global_ean13",
+                chain_key: "shufersal",
+                chain_code: "7290027600007",
+                store_ref: "shufersal:179",
+              },
+            ],
+            current_prices: [
+              {
+                source_product_id: "301",
+                source_item_code: "7290001990278",
+                chain_code: "7290027600007",
+                external_store_id: "179",
+                price: 8.9,
+                snapshot_date: "2026-06-20",
+              },
+            ],
+          },
+          {
+            canonical_product_id: "202",
+            canonical_key: "cp_flour_white_1kg",
+            canonical_name: "קמח לבן 1 ק\"ג",
+            normalized_name: "קמח לבן 1 ק\"ג",
+            brand: null,
+            manufacturer_name: null,
+            category: null,
+            quantity_value: null,
+            quantity_unit: null,
+            pack_count: null,
+            barcode_aliases: ["7290003107216"],
+            source_rows: [
+              {
+                source_product_id: "302",
+                canonical_key: "cp_flour_white_1kg",
+                source_item_code: "7290003107216",
+                source_item_name: "קמח לבן 1 ק\"ג",
+                normalized_name: "קמח לבן 1 ק\"ג",
+                barcode_kind: "global_ean13",
+                chain_key: "shufersal",
+                chain_code: "7290027600007",
+                store_ref: "shufersal:179",
+              },
+            ],
+            current_prices: [
+              {
+                source_product_id: "302",
+                source_item_code: "7290003107216",
+                chain_code: "7290027600007",
+                external_store_id: "179",
+                price: 5.9,
+                snapshot_date: "2026-06-20",
+              },
+            ],
+          },
+        ],
+      });
+
+      const result = runCli([
+        "--coverage",
+        coveragePath,
+        "--catalog-fixture",
+        catalogPath,
+        "--receipt-source-context",
+        contextPath,
+        "--max-candidates-per-row",
+        "2",
+      ]);
+      const report = JSON.parse(result.stdout);
+
+      expect(result.status).toBe(0);
+      expect(result.stderr).toBe("");
+      expect(report.rows_with_review_candidates).toBe(1);
+      expect(report.row_candidates[0].top_candidates[0]).toMatchObject({
+        canonical_key: "cp_beans_white_1kg_sugat",
+        score_band: "review_candidate",
+        hard_gates: [],
+        may_match_runtime: false,
+        may_enable_fuzzy_matching: false,
+      });
+      expect(report.row_candidates[0].top_candidates[0].blockers).toContain(
+        "source_independent_contained_package_review_only",
+      );
+    });
+
+    it("does not promote no-code contained-name package rows with close ungated alternatives", () => {
+      const tempRoot = createTempRoot();
+      const coveragePath = writeJson(tempRoot, "coverage.json", {
+        parsed_rows_included: true,
+        scans: [
+          {
+            receipt_id: "ignored_local_receipt_001",
+            parsedRows: [
+              {
+                row_id: "parsed_row_01",
+                code: null,
+                code_shape: "missing_code",
+                name: "שעועית 1ק'ג",
+                line_total: 18.9,
+              },
+            ],
+          },
+        ],
+      });
+      const catalogPath = writeJson(tempRoot, "catalog.json", {
+        canonical_products: [
+          {
+            canonical_product_id: "201",
+            canonical_key: "cp_beans_white_1kg_sugat",
+            canonical_name: "שעועית לבנה 1 ק\"ג סוגת",
+            normalized_name: "שעועית לבנה 1 ק\"ג סוגת",
+            barcode_aliases: ["7290001990278"],
+            source_rows: [
+              {
+                source_product_id: "301",
+                canonical_key: "cp_beans_white_1kg_sugat",
+                source_item_code: "7290001990278",
+                source_item_name: "שעועית לבנה 1 ק\"ג סוגת",
+                normalized_name: "שעועית לבנה 1 ק\"ג סוגת",
+                barcode_kind: "global_ean13",
+              },
+            ],
+            current_prices: [
+              {
+                source_product_id: "301",
+                source_item_code: "7290001990278",
+                price: 8.9,
+                snapshot_date: "2026-06-20",
+              },
+            ],
+          },
+          {
+            canonical_product_id: "202",
+            canonical_key: "cp_beans_red_1kg_sugat",
+            canonical_name: "שעועית אדומה 1 ק\"ג סוגת",
+            normalized_name: "שעועית אדומה 1 ק\"ג סוגת",
+            barcode_aliases: ["7290001990279"],
+            source_rows: [
+              {
+                source_product_id: "302",
+                canonical_key: "cp_beans_red_1kg_sugat",
+                source_item_code: "7290001990279",
+                source_item_name: "שעועית אדומה 1 ק\"ג סוגת",
+                normalized_name: "שעועית אדומה 1 ק\"ג סוגת",
+                barcode_kind: "global_ean13",
+              },
+            ],
+            current_prices: [
+              {
+                source_product_id: "302",
+                source_item_code: "7290001990279",
+                price: 8.9,
+                snapshot_date: "2026-06-20",
+              },
+            ],
+          },
+        ],
+      });
+
+      const result = runCli([
+        "--coverage",
+        coveragePath,
+        "--catalog-fixture",
+        catalogPath,
+        "--max-candidates-per-row",
+        "2",
+      ]);
+      const report = JSON.parse(result.stdout);
+
+      expect(result.status).toBe(0);
+      expect(report.rows_with_review_candidates).toBe(0);
+      expect(report.row_candidates[0].top_candidates).toHaveLength(2);
+      expect(report.row_candidates[0].top_candidates[0].score_band).not.toBe(
+        "review_candidate",
+      );
+    });
+
+    it("does not promote contained-package rows when receipt tokens are not a catalog prefix", () => {
+      const tempRoot = createTempRoot();
+      const coveragePath = writeJson(tempRoot, "coverage.json", {
+        parsed_rows_included: true,
+        scans: [
+          {
+            receipt_id: "ignored_local_receipt_001",
+            parsedRows: [
+              {
+                row_id: "parsed_row_01",
+                code: null,
+                code_shape: "missing_code",
+                name: "לבנה שעועית 1ק'ג",
+                line_total: 18.9,
+              },
+            ],
+          },
+        ],
+      });
+      const catalogPath = writeJson(tempRoot, "catalog.json", {
+        canonical_products: [
+          {
+            canonical_product_id: "201",
+            canonical_key: "cp_beans_white_1kg_sugat",
+            canonical_name: "שעועית לבנה 1 ק\"ג סוגת",
+            normalized_name: "שעועית לבנה 1 ק\"ג סוגת",
+            barcode_aliases: ["7290001990278"],
+            source_rows: [
+              {
+                source_product_id: "301",
+                canonical_key: "cp_beans_white_1kg_sugat",
+                source_item_code: "7290001990278",
+                source_item_name: "שעועית לבנה 1 ק\"ג סוגת",
+                normalized_name: "שעועית לבנה 1 ק\"ג סוגת",
+                barcode_kind: "global_ean13",
+              },
+            ],
+            current_prices: [
+              {
+                source_product_id: "301",
+                source_item_code: "7290001990278",
+                price: 8.9,
+                snapshot_date: "2026-06-20",
+              },
+            ],
+          },
+        ],
+      });
+
+      const result = runCli([
+        "--coverage",
+        coveragePath,
+        "--catalog-fixture",
+        catalogPath,
+        "--max-candidates-per-row",
+        "1",
+      ]);
+      const report = JSON.parse(result.stdout);
+
+      expect(result.status).toBe(0);
+      expect(report.rows_with_review_candidates).toBe(0);
+      expect(report.row_candidates[0].top_candidates[0]).toMatchObject({
+        canonical_key: "cp_beans_white_1kg_sugat",
+      });
+      expect(report.row_candidates[0].top_candidates[0].score_band).not.toBe(
+        "review_candidate",
+      );
+    });
+
     it("fails closed in imported DB mode without a database URL", () => {
       const tempRoot = createTempRoot();
       const coveragePath = writeJson(tempRoot, "coverage.json", {

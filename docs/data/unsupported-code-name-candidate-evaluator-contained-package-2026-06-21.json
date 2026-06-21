@@ -1,0 +1,209 @@
+{
+  "artifact": "unsupported_code_name_candidate_evaluator_report",
+  "artifact_version": "1.0",
+  "blockers": [
+    "unsupported_code_name_candidate_evaluator_report_is_read_only",
+    "unsupported_receipt_code_ignored_as_source_truth",
+    "runtime_candidate_matching_not_enabled_by_this_report",
+    "fuzzy_matching_not_enabled_by_this_report",
+    "alias_activation_not_allowed_by_this_report",
+    "db_writes_not_allowed_by_this_report",
+    "live_proof_not_promoted_by_this_report",
+    "local_ocr_browser_smoke_required_before_runtime_use"
+  ],
+  "capability_flags": {
+    "mayActivateAliases": false,
+    "mayClaimArbitraryHebrewReceiptSupport": false,
+    "mayEnableFuzzyMatching": false,
+    "mayEnableRuntimeCandidateMatching": false,
+    "mayPromoteLiveProof": false,
+    "mayWriteDb": false
+  },
+  "counts": {
+    "global_code_rows_excluded": 17,
+    "guardrail_cases": 11,
+    "input_rows": 41,
+    "negative_guardrail_cases": 8,
+    "positive_guardrail_cases": 3,
+    "unsupported_candidate_rows": 2
+  },
+  "evaluated_rows": [
+    {
+      "guardrail_case_ids": [
+        "unsupported-positive-no-code-1-cp_catalog_search_single_shufersal_179_7290001990278",
+        "unsupported-negative-near-miss-1-cp_catalog_search_single_shufersal_179_7290003107223",
+        "unsupported-negative-near-miss-1-cp_catalog_search_single_shufersal_179_7296073552598",
+        "unsupported-negative-near-miss-1-cp_catalog_search_single_shufersal_179_7290000591728",
+        "unsupported-negative-global-code-1-cp_catalog_search_single_shufersal_179_7290001990278"
+      ],
+      "line_total": 18.9,
+      "normalized_name": "שעועית לבנה 1 קג",
+      "offline_row_key": "ignored_local_receipt_001:parsed_row_01:no_code",
+      "receipt_code": null,
+      "receipt_code_shape": "missing_code",
+      "receipt_id": "ignored_local_receipt_001",
+      "row_id": "parsed_row_01",
+      "top_name_candidate": {
+        "barcode_aliases": [
+          "7290001990278"
+        ],
+        "canonical_key": "cp_catalog_search_single_shufersal_179_7290001990278",
+        "canonical_name": "שעועית לבנה 1 ק\"ג סוגת",
+        "current_price_count": 1,
+        "score": 0.5395,
+        "score_band": "review_candidate",
+        "source_row_count": 1
+      }
+    },
+    {
+      "guardrail_case_ids": [
+        "unsupported-positive-no-code-2-cp_catalog_search_single_shufersal_179_7290016509786",
+        "unsupported-positive-private-code-2-cp_catalog_search_single_shufersal_179_7290016509786",
+        "unsupported-negative-near-miss-2-cp_catalog_search_global_7290016509809",
+        "unsupported-negative-near-miss-2-cp_catalog_search_global_7290016509830",
+        "unsupported-negative-near-miss-2-cp_catalog_search_single_shufersal_179_7290112494795",
+        "unsupported-negative-global-code-2-cp_catalog_search_single_shufersal_179_7290016509786"
+      ],
+      "line_total": 29.9,
+      "normalized_name": "גל כביסה פרסיל 2.5 ליטר",
+      "offline_row_key": "ignored_local_receipt_003:parsed_row_01:3834413",
+      "receipt_code": "3834413",
+      "receipt_code_shape": "other_numeric_shape",
+      "receipt_id": "ignored_local_receipt_003",
+      "row_id": "parsed_row_01",
+      "top_name_candidate": {
+        "barcode_aliases": [
+          "7290016509786"
+        ],
+        "canonical_key": "cp_catalog_search_single_shufersal_179_7290016509786",
+        "canonical_name": "גל כביסה פרסיל 2.5 ליטר",
+        "current_price_count": 1,
+        "score": 0.7295,
+        "score_band": "review_candidate",
+        "source_row_count": 1
+      }
+    }
+  ],
+  "generated_at": "2026-06-21T03:22:01.571Z",
+  "guardrail": {
+    "status": "guardrail_passed",
+    "counts": {
+      "falseNegatives": 0,
+      "falsePositives": 0,
+      "totalCases": 11,
+      "trueNegativeBlocks": 8,
+      "truePositiveMatches": 3,
+      "wrongCanonicalMatches": 0
+    },
+    "capabilityFlags": {
+      "mayEnableRuntimeCandidateMatching": true,
+      "mayPersistAliases": false,
+      "mayPromoteBroadLiveProof": false,
+      "mayWriteDb": false
+    },
+    "caseResults": [
+      {
+        "caseId": "unsupported-positive-no-code-1-cp_catalog_search_single_shufersal_179_7290001990278",
+        "expected": "match",
+        "selectedCanonicalProductId": "cp_catalog_search_single_shufersal_179_7290001990278",
+        "status": "true_positive",
+        "blockers": []
+      },
+      {
+        "caseId": "unsupported-negative-near-miss-1-cp_catalog_search_single_shufersal_179_7290003107223",
+        "expected": "no_match",
+        "selectedCanonicalProductId": null,
+        "status": "true_negative",
+        "blockers": [
+          "token_overlap_too_low"
+        ]
+      },
+      {
+        "caseId": "unsupported-negative-near-miss-1-cp_catalog_search_single_shufersal_179_7296073552598",
+        "expected": "no_match",
+        "selectedCanonicalProductId": null,
+        "status": "true_negative",
+        "blockers": [
+          "token_overlap_too_low"
+        ]
+      },
+      {
+        "caseId": "unsupported-negative-near-miss-1-cp_catalog_search_single_shufersal_179_7290000591728",
+        "expected": "no_match",
+        "selectedCanonicalProductId": null,
+        "status": "true_negative",
+        "blockers": [
+          "token_overlap_too_low"
+        ]
+      },
+      {
+        "caseId": "unsupported-negative-global-code-1-cp_catalog_search_single_shufersal_179_7290001990278",
+        "expected": "no_match",
+        "selectedCanonicalProductId": null,
+        "status": "true_negative",
+        "blockers": [
+          "receipt_source_code_requires_exact_match"
+        ]
+      },
+      {
+        "caseId": "unsupported-positive-no-code-2-cp_catalog_search_single_shufersal_179_7290016509786",
+        "expected": "match",
+        "selectedCanonicalProductId": "cp_catalog_search_single_shufersal_179_7290016509786",
+        "status": "true_positive",
+        "blockers": []
+      },
+      {
+        "caseId": "unsupported-positive-private-code-2-cp_catalog_search_single_shufersal_179_7290016509786",
+        "expected": "match",
+        "selectedCanonicalProductId": "cp_catalog_search_single_shufersal_179_7290016509786",
+        "status": "true_positive",
+        "blockers": []
+      },
+      {
+        "caseId": "unsupported-negative-near-miss-2-cp_catalog_search_global_7290016509809",
+        "expected": "no_match",
+        "selectedCanonicalProductId": null,
+        "status": "true_negative",
+        "blockers": [
+          "low_score"
+        ]
+      },
+      {
+        "caseId": "unsupported-negative-near-miss-2-cp_catalog_search_global_7290016509830",
+        "expected": "no_match",
+        "selectedCanonicalProductId": null,
+        "status": "true_negative",
+        "blockers": [
+          "low_score"
+        ]
+      },
+      {
+        "caseId": "unsupported-negative-near-miss-2-cp_catalog_search_single_shufersal_179_7290112494795",
+        "expected": "no_match",
+        "selectedCanonicalProductId": null,
+        "status": "true_negative",
+        "blockers": [
+          "low_score"
+        ]
+      },
+      {
+        "caseId": "unsupported-negative-global-code-2-cp_catalog_search_single_shufersal_179_7290016509786",
+        "expected": "no_match",
+        "selectedCanonicalProductId": null,
+        "status": "true_negative",
+        "blockers": [
+          "receipt_source_code_requires_exact_match"
+        ]
+      }
+    ]
+  },
+  "guardrail_contract": {
+    "guardrail_capability_flags_are_readiness_only": true,
+    "local_ocr_browser_smoke_required_before_runtime_use": true,
+    "top_level_capability_flags_are_authoritative": true
+  },
+  "input_refs": {
+    "offline_fuzzy_report_ref": "docs/data/offline-fuzzy-imported-catalog-contained-package-2026-06-21.json"
+  },
+  "status": "blocked_guardrails_ready_runtime_smoke_required"
+}

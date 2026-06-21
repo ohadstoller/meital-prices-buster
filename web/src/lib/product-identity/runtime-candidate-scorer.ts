@@ -159,6 +159,8 @@ const DEFAULT_OPTIONS: ScoreContext = {
   ambiguityMargin: 0.08,
   allowNameFallbackWhenReceiptCodePresent: false,
 };
+const CONTAINED_PACKAGE_MIN_SCORE = 0.5;
+const CONTAINED_PACKAGE_MIN_TOKEN_JACCARD = 0.65;
 
 const COMPONENT_WEIGHTS: Record<RuntimeCandidateComponentScore["key"], number> = {
   brand_manufacturer: 0.07,
@@ -225,12 +227,20 @@ export function scoreRuntimeCatalogCandidate(
   const score = round4(
     components.reduce((sum, item) => sum + item.weightedScore, 0),
   );
+  const canUseContainedPackageProfile = isContainedPackageRuntimeProfile({
+    blockers,
+    candidateSignals: candidateSignals.signals,
+    components,
+    receiptSignals,
+    score,
+  });
+  const passesScoreGate = score >= context.minimumScore || canUseContainedPackageProfile;
   const blockersWithLowScore =
-    score < context.minimumScore && blockers.length === 0
+    !passesScoreGate && blockers.length === 0
       ? [...blockers, "low_score" as const]
       : blockers;
   const unique = uniqueBlockers(blockersWithLowScore);
-  const mayMatchRuntime = unique.length === 0 && score >= context.minimumScore;
+  const mayMatchRuntime = unique.length === 0 && passesScoreGate;
 
   return {
     status: mayMatchRuntime ? "candidate" : "blocked",
@@ -249,6 +259,42 @@ export function scoreRuntimeCatalogCandidate(
     mayPersistAlias: false,
     mayWriteDb: false,
   };
+}
+
+function isContainedPackageRuntimeProfile({
+  blockers,
+  candidateSignals,
+  components,
+  receiptSignals,
+  score,
+}: {
+  blockers: RuntimeCandidateBlocker[];
+  candidateSignals: ProductNameSignals;
+  components: RuntimeCandidateComponentScore[];
+  receiptSignals: ProductNameSignals;
+  score: number;
+}): boolean {
+  if (blockers.length > 0) return false;
+  if (score < CONTAINED_PACKAGE_MIN_SCORE) return false;
+  if (componentScore(components, "normalized_name_exact") > 0) return false;
+  if (componentScore(components, "token_containment") < 1) return false;
+  if (componentScore(components, "token_jaccard") < CONTAINED_PACKAGE_MIN_TOKEN_JACCARD) {
+    return false;
+  }
+  if (componentScore(components, "package") < 1) return false;
+  if (!hasReceiptTokenPrefix(receiptSignals.tokens, candidateSignals.tokens)) {
+    return false;
+  }
+
+  return true;
+}
+
+function hasReceiptTokenPrefix(receiptTokens: string[], candidateTokens: string[]): boolean {
+  if (receiptTokens.length === 0 || candidateTokens.length <= receiptTokens.length) {
+    return false;
+  }
+
+  return receiptTokens.every((token, index) => candidateTokens[index] === token);
 }
 
 export function selectRuntimeCatalogCandidate(
@@ -535,6 +581,13 @@ function knownValues(
       .map((value) => normalizeProductName(value ?? ""))
       .filter(Boolean),
   );
+}
+
+function componentScore(
+  components: RuntimeCandidateComponentScore[],
+  key: RuntimeCandidateComponentScore["key"],
+): number {
+  return components.find((component) => component.key === key)?.score ?? 0;
 }
 
 function component(

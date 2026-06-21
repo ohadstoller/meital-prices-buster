@@ -35,6 +35,11 @@ const NOISE_NAME_TOKENS = new Set([
   "קופה",
   "ש",
 ]);
+const SOURCE_INDEPENDENT_CONTAINED_PACKAGE_REVIEW_BLOCKER =
+  "source_independent_contained_package_review_only";
+const CONTAINED_PACKAGE_MIN_SCORE = 0.5;
+const CONTAINED_PACKAGE_MIN_TOKEN_JACCARD = 0.65;
+const CONTAINED_PACKAGE_MIN_UNGATED_GAP = 0.08;
 
 interface PgClientConfig {
   connectionString: string;
@@ -358,7 +363,7 @@ async function run(options: CliOptions): Promise<OfflineFuzzyImportedCatalogRepo
       candidate_pairs_prefiltered: candidatePairsConsidered - pairs.length,
       candidate_pairs_scored: pairs.length,
     },
-    score_band_counts: countBy(scoreReport.scores, (score) => score.scoreBand),
+    score_band_counts: countAdjustedScoreBands(scoreReport.scores, rowCandidates),
     hard_gate_counts: countHardGates(scoreReport.scores),
     rows_with_review_candidates: rowCandidates.filter((row) =>
       row.top_candidates.some((candidate) => candidate.score_band === "review_candidate"),
@@ -794,10 +799,21 @@ function hasTokenOverlap(left: Set<string>, right: Set<string>): boolean {
 }
 
 function meaningfulNameTokens(normalizedName: string): Set<string> {
-  return new Set(
-    Array.from(tokenizeProductNameForCandidateScoring(normalizedName))
-      .filter(isMeaningfulNameToken),
+  return new Set(meaningfulNameTokenList(normalizedName));
+}
+
+function meaningfulNameTokenList(normalizedName: string): string[] {
+  return Array.from(tokenizeProductNameForCandidateScoring(normalizedName)).filter(
+    isMeaningfulNameToken,
   );
+}
+
+function hasReceiptTokenPrefix(receiptTokens: string[], candidateTokens: string[]): boolean {
+  if (receiptTokens.length === 0 || candidateTokens.length <= receiptTokens.length) {
+    return false;
+  }
+
+  return receiptTokens.every((token, index) => candidateTokens[index] === token);
 }
 
 function isMeaningfulNameToken(token: string): boolean {
@@ -894,10 +910,16 @@ function buildRowCandidates({
   }
 
   return receiptRows.map((row) => {
-    const topCandidates = (scoresByRowKey.get(row.row_key) ?? [])
-      .sort(compareScores)
+    const sortedScores = (scoresByRowKey.get(row.row_key) ?? []).sort(compareScores);
+    const topCandidates = sortedScores
       .slice(0, maxCandidatesPerRow)
-      .map((score) => toCandidateOutput(score, metadataByPairId));
+      .map((score, index) =>
+        toCandidateOutput(score, metadataByPairId, {
+          candidateIndex: index,
+          receiptRow: row,
+          rowScores: sortedScores,
+        }),
+      );
 
     return {
       row_key: row.row_key,
@@ -920,13 +942,18 @@ function buildRowCandidates({
 function toCandidateOutput(
   score: OfflineProductCandidatePairScore,
   metadataByPairId: Map<string, CandidateMetadata>,
+  reportContext?: {
+    candidateIndex: number;
+    receiptRow: ParsedReceiptRow;
+    rowScores: OfflineProductCandidatePairScore[];
+  },
 ): ImportedCatalogCandidateOutput {
   const metadata = score.pairId ? metadataByPairId.get(score.pairId) : undefined;
   if (!score.pairId || !metadata) {
     throw new Error("Scored imported-catalog fuzzy candidate is missing pair metadata.");
   }
   const { catalogProduct } = metadata;
-  return {
+  const output: ImportedCatalogCandidateOutput = {
     pair_id: score.pairId,
     canonical_product_id: catalogProduct.canonical_product_id,
     canonical_key: catalogProduct.canonical_key,
@@ -943,6 +970,83 @@ function toCandidateOutput(
     may_match_runtime: false,
     may_enable_fuzzy_matching: false,
   };
+
+  if (
+    reportContext &&
+    isSourceIndependentContainedPackageReviewCandidate({
+      candidate: output,
+      candidateIndex: reportContext.candidateIndex,
+      receiptRow: reportContext.receiptRow,
+      rowScores: reportContext.rowScores,
+      score,
+    })
+  ) {
+    return {
+      ...output,
+      score_band: "review_candidate",
+      blockers: uniqueStrings([
+        ...output.blockers,
+        SOURCE_INDEPENDENT_CONTAINED_PACKAGE_REVIEW_BLOCKER,
+      ]),
+    };
+  }
+
+  return output;
+}
+
+function isSourceIndependentContainedPackageReviewCandidate({
+  candidate,
+  candidateIndex,
+  receiptRow,
+  rowScores,
+  score,
+}: {
+  candidate: ImportedCatalogCandidateOutput;
+  candidateIndex: number;
+  receiptRow: ParsedReceiptRow;
+  rowScores: OfflineProductCandidatePairScore[];
+  score: OfflineProductCandidatePairScore;
+}): boolean {
+  if (candidateIndex !== 0) return false;
+  if (receiptRow.code && receiptRow.code_shape !== "missing_code") return false;
+  if (score.scoreBand !== "weak_candidate") return false;
+  if (score.score < CONTAINED_PACKAGE_MIN_SCORE) return false;
+  if (score.hardGates.length > 0) return false;
+  if (candidate.current_price_count <= 0 || candidate.source_row_count <= 0) return false;
+
+  if (componentScore(score, "token_containment") < 1) return false;
+  if (componentScore(score, "token_jaccard") < CONTAINED_PACKAGE_MIN_TOKEN_JACCARD) {
+    return false;
+  }
+  if (componentScore(score, "quantity_unit_pack_agreement") < 1) return false;
+  if (
+    !hasReceiptTokenPrefix(
+      meaningfulNameTokenList(receiptRow.normalized_name),
+      meaningfulNameTokenList(normalizeProductName(candidate.canonical_name)),
+    )
+  ) {
+    return false;
+  }
+
+  const nextUngatedScore = rowScores.find(
+    (candidateScore) =>
+      candidateScore.pairId !== score.pairId && candidateScore.hardGates.length === 0,
+  );
+  if (
+    nextUngatedScore &&
+    score.score - nextUngatedScore.score < CONTAINED_PACKAGE_MIN_UNGATED_GAP
+  ) {
+    return false;
+  }
+
+  return true;
+}
+
+function componentScore(
+  score: OfflineProductCandidatePairScore,
+  key: OfflineProductCandidatePairScore["components"][number]["key"],
+): number {
+  return score.components.find((component) => component.key === key)?.score ?? 0;
 }
 
 function compareScores(
@@ -971,6 +1075,22 @@ function countHardGates(scores: OfflineProductCandidatePairScore[]): Record<stri
   return counts;
 }
 
+function countAdjustedScoreBands(
+  scores: OfflineProductCandidatePairScore[],
+  rowCandidates: ImportedCatalogRowCandidates[],
+): Record<string, number> {
+  const adjustedBandsByPairId = new Map<string, OfflineMatchScoreBand>();
+  for (const candidate of rowCandidates.flatMap((row) => row.top_candidates)) {
+    adjustedBandsByPairId.set(candidate.pair_id, candidate.score_band);
+  }
+  return countBy(
+    scores,
+    (score) =>
+      (score.pairId ? adjustedBandsByPairId.get(score.pairId) : undefined) ??
+      score.scoreBand,
+  );
+}
+
 function asArray(value: unknown): unknown[] {
   return Array.isArray(value) ? value : [];
 }
@@ -978,6 +1098,10 @@ function asArray(value: unknown): unknown[] {
 function asStringArray(value: unknown): string[] {
   if (!Array.isArray(value)) return [];
   return value.filter((entry): entry is string => typeof entry === "string" && entry.length > 0);
+}
+
+function uniqueStrings(values: string[]): string[] {
+  return Array.from(new Set(values));
 }
 
 function stringField(value: unknown, fieldName: string): string {
