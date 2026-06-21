@@ -33,6 +33,8 @@ guardrails still pass, including the private-code global-suffix check.
   `guardrail-ready-runtime-candidate-smoke-ocr-token-variant-2026-06-21.json`
 - Local OCR/API smoke against the local full-catalog DB:
   `local-ocr-token-variant-unknown-market-smoke-2026-06-21.json`
+- Live Railway OCR/API smoke:
+  `live-ocr-token-variant-unknown-market-smoke-2026-06-21.json`
 
 Key results:
 
@@ -42,6 +44,9 @@ Key results:
   matches and `0` runtime-candidate unmatched rows.
 - Local OCR/API smoke for the unknown-market fixture improves from `1` located
   row to `2` located rows.
+- Live Railway commit `5b9e5c6ddc0c953a844aece94629fff3dfbd399b` matches the
+  local behavior with `2` located rows, `2` located-but-not-cheaper rows, and
+  `0` customer-facing cheaper findings.
 - Customer-facing cheaper findings remain `0`, because both located rows are
   matched-but-not-cheaper.
 
