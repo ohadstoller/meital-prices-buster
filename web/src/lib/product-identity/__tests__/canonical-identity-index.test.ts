@@ -62,6 +62,19 @@ const catalogRows: CanonicalIdentityCatalogRow[] = [
     quantityUnit: "גרם",
     packCount: 1,
   },
+  {
+    sourceProductId: "sp-soy-beans",
+    sourceItemCode: "7290000000213",
+    sourceItemName: "פולי סויה 800 גרם",
+    barcodeKind: "global_ean13",
+    canonicalProductId: "cp-soy-beans",
+    canonicalName: "פולי סויה 800 גרם",
+    brand: null,
+    manufacturerName: null,
+    quantityValue: 800,
+    quantityUnit: "גרם",
+    packCount: 1,
+  },
 ];
 
 describe("canonical identity index diagnostics", () => {
@@ -140,6 +153,28 @@ describe("canonical identity index diagnostics", () => {
       selected: null,
       candidates: [],
       blockers: ["no_identity_candidate"],
+    });
+  });
+
+  it("blocks candidates with conflicting inferred product families", () => {
+    const index = buildCanonicalIdentityIndex(catalogRows);
+
+    const result = matchCanonicalIdentity(
+      {
+        id: "receipt-coffee-vs-soy",
+        rawName: "פולי קפה דהל 800 גרם",
+        itemCode: "104713",
+      },
+      index,
+    );
+
+    expect(result).toMatchObject({
+      status: "blocked_ambiguous",
+      selected: {
+        canonicalProductId: "cp-soy-beans",
+        blockers: ["category_conflict"],
+      },
+      blockers: ["category_conflict"],
     });
   });
 

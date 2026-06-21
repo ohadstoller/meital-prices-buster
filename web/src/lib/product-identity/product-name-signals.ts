@@ -3,6 +3,7 @@ import { normalizeProductName } from "./normalize-product-name";
 export type ProductQuantityBaseUnit = "גרם" | "מל";
 
 export type ProductNameSignalBlocker =
+  | "category_conflict"
   | "pack_count_conflict"
   | "percent_conflict"
   | "quantity_unit_conflict"
@@ -26,6 +27,7 @@ export interface ProductNameSignals {
   normalizedName: string;
   tokens: string[];
   knownBrandTokens: string[];
+  productFamilyCategory: string | null;
   percents: number[];
   package: ProductPackageSignals;
 }
@@ -83,6 +85,7 @@ export function extractProductNameSignals(rawName: string): ProductNameSignals {
     normalizedName,
     tokens: tokenizeNormalizedName(normalizedName),
     knownBrandTokens: extractKnownProductBrandTokens(normalizedName),
+    productFamilyCategory: inferProductFamilyCategory(normalizedName),
     percents: extractPercents(normalizedName),
     package: {
       quantity: extractQuantitySignal(normalizedName),
@@ -96,6 +99,14 @@ export function compareProductNameSignals(
   right: ProductNameSignals,
 ): ProductNameSignalComparison {
   const blockers: ProductNameSignalBlocker[] = [];
+
+  if (
+    left.productFamilyCategory &&
+    right.productFamilyCategory &&
+    left.productFamilyCategory !== right.productFamilyCategory
+  ) {
+    blockers.push("category_conflict");
+  }
 
   if (
     left.percents.length > 0 &&
@@ -212,6 +223,8 @@ export function inferProductFamilyCategory(rawName: string): string | null {
   }
   if (hasAny(["חמאה"])) return "dairy_chilled";
   if (hasAny(["חלה", "חלת"])) return "bakery_bread";
+  if (hasAny(["קפה"])) return "coffee";
+  if (hasAny(["פול", "פולי", "סויה"])) return "legumes";
   if (hasAny(["שעועית"])) return "pantry";
   if (hasAny(["חטיפים", "חטיפי"])) return "snacks";
   if (hasAny(["פתיתים"])) return "ptitim";
@@ -219,6 +232,10 @@ export function inferProductFamilyCategory(rawName: string): string | null {
   if (hasAny(["זרעי", "זרעים"])) return "pantry";
   if (hasAll(["נייר", "טואלט"])) return "paper";
   if (hasAny(["מטלית", "מטליות"])) return "cleaning";
+  if (hasAny(["מחבת", "תרווד"])) return "cookware";
+  if (hasAny(["אסטוניש"])) return "cleaning";
+  if (hasAny(["פרגיות", "כנפיים", "כרעיים", "שוקיים"])) return "meat";
+  if (hasAny(["אורגנו", "בזיליקום", "זעתר"])) return "spices_herbs";
 
   return null;
 }

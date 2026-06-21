@@ -1,7 +1,7 @@
 {
   "artifact": "identity_only_source_expansion_experiment_cli",
   "artifact_version": "0.1",
-  "generated_at": "2026-06-21T19:32:58.563Z",
+  "generated_at": "2026-06-21T19:44:19.080Z",
   "input_refs": {
     "source_report_ref": "web/experiments/vlm-receipt-intake/output/shufersal-online-85900705011-page1.json",
     "expanded_staging_ref": ".omx/tmp/selected-store-official-catalog-staging-full-2026-06-18.json"

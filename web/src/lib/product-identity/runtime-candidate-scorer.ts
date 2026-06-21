@@ -19,6 +19,7 @@ export type RuntimeCandidateSelectionStatus =
 export type RuntimeCandidateBlocker =
   | "ambiguous_top_candidate"
   | "brand_manufacturer_conflict"
+  | "category_conflict"
   | "global_barcode_mismatch"
   | "low_score"
   | "missing_normalized_name"
