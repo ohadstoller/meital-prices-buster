@@ -12,6 +12,7 @@ import {
   type OfflineProductCandidatePair,
   type OfflineProductCandidatePairScore,
 } from "../../src/lib/product-identity";
+import { tokenizeProductNameForCandidateScoring } from "../../src/lib/product-identity/hebrew-token-variants";
 
 const require = createRequire(import.meta.url);
 const { Client } = require("pg") as {
@@ -794,9 +795,7 @@ function hasTokenOverlap(left: Set<string>, right: Set<string>): boolean {
 
 function meaningfulNameTokens(normalizedName: string): Set<string> {
   return new Set(
-    normalizeProductName(normalizedName)
-      .split(/\s+/u)
-      .map((token) => token.trim())
+    Array.from(tokenizeProductNameForCandidateScoring(normalizedName))
       .filter(isMeaningfulNameToken),
   );
 }

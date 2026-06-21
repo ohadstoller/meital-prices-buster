@@ -1,4 +1,5 @@
 import { classifySourceCode } from "./classify-source-code";
+import { tokenizeProductNameForCandidateScoring } from "./hebrew-token-variants";
 import { normalizeProductName } from "./normalize-product-name";
 
 export type OfflineMatchPairKind = "source_to_canonical" | "source_to_source";
@@ -380,7 +381,7 @@ function normalizeCodeFact(input: OfflineMatchProductIdentity): CodeFact {
 }
 
 function tokenSet(normalizedName: string): Set<string> {
-  return new Set(normalizedName.split(/\s+/u).filter(Boolean));
+  return tokenizeProductNameForCandidateScoring(normalizedName);
 }
 
 function extractPercents(normalizedName: string): number[] {

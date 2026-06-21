@@ -226,6 +226,78 @@ describe("scoreOfflineProductCandidatePair", () => {
     expect(componentScore(result, "quantity_unit_pack_agreement")).toBe(1);
   });
 
+  it("compares Hebrew full plural and construct plural tokens as candidate evidence", () => {
+    const result = score({
+      left: source({
+        displayName: "חטיפים מתוקים עלית 390 גרם",
+        sourceItemCode: "3806851",
+        chainKey: "shufersal",
+        storeRef: null,
+        brand: null,
+        manufacturerName: null,
+        category: null,
+        quantityValue: null,
+        quantityUnit: null,
+      }),
+      right: canonical({
+        displayName: "מיקס מיני חטיפי עלית390ג",
+        sourceItemCode: "7290010116348",
+        chainKey: "shufersal",
+        storeRef: "shufersal-a",
+        brand: null,
+        manufacturerName: null,
+        category: null,
+        quantityValue: null,
+        quantityUnit: null,
+      }),
+    });
+
+    expect(componentScore(result, "token_jaccard")).toBeGreaterThanOrEqual(0.45);
+    expect(gateKeys(result)).not.toContain("token_overlap_too_low");
+    expect(result.blockers).toContain("private_code_chain_only_review_only");
+    expect(result.scoreBand).toBe("weak_candidate");
+    expect(result.mayMatchRuntime).toBe(false);
+  });
+
+  it("keeps shared Hebrew plural variants below review when package evidence is missing", () => {
+    const result = score({
+      left: source({
+        displayName: "חטיפים עלית",
+        sourceItemCode: "3806851",
+        chainKey: "shufersal",
+        storeRef: null,
+        brand: null,
+        manufacturerName: null,
+        category: null,
+        quantityValue: null,
+        quantityUnit: null,
+      }),
+      right: canonical({
+        displayName: "חטיפי עלית",
+        sourceItemCode: "7290010116348",
+        chainKey: "shufersal",
+        storeRef: "shufersal-a",
+        brand: null,
+        manufacturerName: null,
+        category: null,
+        quantityValue: null,
+        quantityUnit: null,
+      }),
+    });
+
+    expect(gateKeys(result)).toEqual([]);
+    expect(result.blockers).toEqual(
+      expect.arrayContaining([
+        "missing_quantity_evidence",
+        "missing_brand_evidence",
+        "missing_category_evidence",
+        "private_code_chain_only_review_only",
+      ]),
+    );
+    expect(result.scoreBand).toBe("weak_candidate");
+    expect(result.mayMatchRuntime).toBe(false);
+  });
+
   it("normalizes liter and milliliter quantities before comparing packages", () => {
     const result = score({
       left: source({
