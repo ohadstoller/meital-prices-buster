@@ -207,6 +207,25 @@ describe("scoreOfflineProductCandidatePair", () => {
     expect(componentScore(result, "quantity_unit_pack_agreement")).toBe(1);
   });
 
+  it("normalizes official Hebrew kilogram units before comparing receipt shorthand", () => {
+    const result = score({
+      left: source({
+        displayName: "שעועית לבנה 1ק'ג",
+        quantityValue: null,
+        quantityUnit: null,
+      }),
+      right: canonical({
+        displayName: 'שעועית לבנה 1 ק"ג סוגת',
+        quantityValue: 1,
+        quantityUnit: "קילוגרם",
+      }),
+    });
+
+    expect(gateKeys(result)).not.toContain("quantity_unit_conflict");
+    expect(gateKeys(result)).not.toContain("quantity_value_conflict");
+    expect(componentScore(result, "quantity_unit_pack_agreement")).toBe(1);
+  });
+
   it("normalizes liter and milliliter quantities before comparing packages", () => {
     const result = score({
       left: source({

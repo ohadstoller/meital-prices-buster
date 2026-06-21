@@ -410,16 +410,16 @@ function normalizeQuantityUnit(value: string | null | undefined): string | null 
   }
 
   const normalized = normalizeName(value);
-  if (["גרם", "g", "gr"].includes(normalized)) {
+  if (["גרם", "גרמים", "ג", "g", "gr"].includes(normalized)) {
     return "גרם";
   }
-  if (["קג", "קילו", "kg"].includes(normalized)) {
+  if (["קג", "קילו", "קילוגרם", "קילוגרמים", "kg"].includes(normalized)) {
     return "קג";
   }
-  if (["ליטר", "l"].includes(normalized)) {
+  if (["ליטר", "ליטרים", "ל", "l"].includes(normalized)) {
     return "ליטר";
   }
-  if (["מל", "ml"].includes(normalized)) {
+  if (["מל", "מיליליטר", "מיליליטרים", "ml"].includes(normalized)) {
     return "מל";
   }
 
