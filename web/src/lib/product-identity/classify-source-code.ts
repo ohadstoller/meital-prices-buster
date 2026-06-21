@@ -137,3 +137,27 @@ export function classifySourceCode(
     reason: "not_code_like",
   });
 }
+
+export function equivalentGlobalSourceCodeVariants(
+  input: string | null | undefined,
+): string[] {
+  const classified = classifySourceCode(input);
+  const normalizedCode = classified.normalizedCode;
+  if (!normalizedCode || !classified.isGlobalBarcode) return [];
+
+  const variants = [normalizedCode];
+  if (classified.barcodeKind === "global_upca") {
+    const ean13Variant = `0${normalizedCode}`;
+    if (hasValidEan13Checksum(ean13Variant)) variants.push(ean13Variant);
+  }
+
+  if (
+    classified.barcodeKind === "global_ean13" &&
+    normalizedCode.startsWith("0")
+  ) {
+    const upcaVariant = normalizedCode.slice(1);
+    if (hasValidUpcaChecksum(upcaVariant)) variants.push(upcaVariant);
+  }
+
+  return [...new Set(variants)];
+}

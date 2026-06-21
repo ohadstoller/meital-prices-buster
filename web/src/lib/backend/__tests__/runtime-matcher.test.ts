@@ -111,6 +111,104 @@ describe("buildRuntimeScanResponse", () => {
     expect(report.blockerCodes).toContain("store_prices_missing_price_comparison_blocked");
   });
 
+  it("matches UPC-A receipt codes to official leading-zero EAN-13 source rows", () => {
+    const report = buildRuntimeScanResponse({
+      receiptLines: [
+        {
+          id: "line_upca",
+          rawName: "דגני בוקר",
+          itemCode: "884912129512",
+          lineTotal: 39.9,
+        },
+      ],
+      catalogRows: [
+        {
+          ...baseRow,
+          sourceProductId: "sp_cereal_ean",
+          sourceItemCode: "0884912129512",
+          sourceItemName: "דגני בוקר",
+          normalizedSourceName: "דגני בוקר",
+          barcodeKind: "global_ean13",
+          canonicalProductId: "cp_cereal",
+          canonicalName: "דגני בוקר",
+          normalizedCanonicalName: "דגני בוקר",
+          price: 35.9,
+          unitPrice: 35.9,
+        },
+      ],
+      enableLivePriceComparison: true,
+      receiptStore: { name: "demo", chain: "manual", city: "Ramat Gan" },
+      snapshotDate: "2026-06-10",
+    });
+
+    expect(report.scanResponse.products).toHaveLength(1);
+    expect(report.scanResponse.products[0]).toMatchObject({
+      name: "דגני בוקר",
+      barcode: "884912129512",
+      pricePaid: 39.9,
+      priceFair: 35.9,
+      diff: 4,
+      matchType: "barcode",
+      matchEvidence: {
+        kind: "global_barcode",
+        matchedValue: "884912129512",
+        sourceName: "דגני בוקר",
+      },
+    });
+    expect(report.unmatchedLines).toEqual([]);
+  });
+
+  it("fails closed when UPC-A and leading-zero EAN-13 variants point to different canonicals", () => {
+    const report = buildRuntimeScanResponse({
+      receiptLines: [
+        {
+          id: "line_upca_conflict",
+          rawName: "דגני בוקר",
+          itemCode: "884912129512",
+          lineTotal: 39.9,
+        },
+      ],
+      catalogRows: [
+        {
+          ...baseRow,
+          sourceProductId: "sp_cereal_ean",
+          sourceItemCode: "0884912129512",
+          sourceItemName: "דגני בוקר",
+          normalizedSourceName: "דגני בוקר",
+          barcodeKind: "global_ean13",
+          canonicalProductId: "cp_cereal_ean",
+          canonicalName: "דגני בוקר",
+          normalizedCanonicalName: "דגני בוקר",
+          price: 35.9,
+        },
+        {
+          ...baseRow,
+          sourceProductId: "sp_cereal_upca_conflict",
+          sourceItemCode: "884912129512",
+          sourceItemName: "דגני בוקר אחר",
+          normalizedSourceName: "דגני בוקר אחר",
+          barcodeKind: "global_upca",
+          canonicalProductId: "cp_cereal_upca_conflict",
+          canonicalName: "דגני בוקר אחר",
+          normalizedCanonicalName: "דגני בוקר אחר",
+          price: 34.9,
+        },
+      ],
+      enableLivePriceComparison: true,
+      receiptStore: { name: "demo", chain: "manual", city: "Ramat Gan" },
+      snapshotDate: "2026-06-10",
+    });
+
+    expect(report.scanResponse.products).toEqual([]);
+    expect(report.unmatchedLines).toEqual([
+      expect.objectContaining({
+        lineId: "line_upca_conflict",
+        itemCode: "884912129512",
+        reason: "ambiguous_source_code",
+      }),
+    ]);
+  });
+
   it("keeps located-only exact source rows out of customer-facing cheaper cards", () => {
     const locatedOnlyRow = {
       ...baseRow,

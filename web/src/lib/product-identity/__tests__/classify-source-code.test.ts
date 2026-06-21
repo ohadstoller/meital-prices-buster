@@ -6,6 +6,7 @@ import {
   PRODUCT_MATCH_DECISIONS,
   REVIEW_STATUSES,
   classifySourceCode,
+  equivalentGlobalSourceCodeVariants,
   type CanonicalProductIdentity,
   type ProductAliasIdentity,
   type ProductMatchCandidateIdentity,
@@ -131,6 +132,22 @@ describe("classifySourceCode", () => {
       isWeighted: false,
       reason: "valid_upca",
     });
+  });
+
+  it("returns safe UPC-A and leading-zero EAN-13 equivalent variants", () => {
+    expect(equivalentGlobalSourceCodeVariants("884912129512")).toEqual([
+      "884912129512",
+      "0884912129512",
+    ]);
+    expect(equivalentGlobalSourceCodeVariants("0884912129512")).toEqual([
+      "0884912129512",
+      "884912129512",
+    ]);
+  });
+
+  it("does not invent equivalent variants for private or invalid source codes", () => {
+    expect(equivalentGlobalSourceCodeVariants("12345")).toEqual([]);
+    expect(equivalentGlobalSourceCodeVariants("4006381333932")).toEqual([]);
   });
 
   it("classifies invalid 13-digit barcode-like values as invalid", () => {
