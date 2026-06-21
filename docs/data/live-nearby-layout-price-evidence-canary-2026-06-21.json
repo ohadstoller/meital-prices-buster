@@ -1,0 +1,85 @@
+{
+  "artifact": "live_nearby_layout_price_evidence_canary",
+  "artifact_version": "1.0",
+  "created_at": "2026-06-21",
+  "scope": "live_railway_single_receipt_diagnostic_smoke",
+  "status": "test_only_not_evidence",
+  "output_sanitized": true,
+  "raw_ocr_text_committed": false,
+  "raw_receipt_path_committed": false,
+  "raw_receipt_filename_committed": false,
+  "base_url": "https://web-production-f564a.up.railway.app",
+  "deployment": {
+    "commit_sha": "328194cb765fc76b0a630679ac730a96db3eac52",
+    "branch": "main",
+    "deployment_id": "5a8f3250-8204-405f-8b8d-9a07ac3fe5d6",
+    "environment_name": "production",
+    "service_name": "web"
+  },
+  "command": "pnpm --dir web ocr:live-corpus-smoke --base-url https://web-production-f564a.up.railway.app --receipts-dir /tmp/meital-live-canary --limit 1 --expect-ocr --include-parsed-rows --request-timeout-ms 90000",
+  "single_canary_result": {
+    "http_status": 200,
+    "ocr_attempted": true,
+    "intake_mode": "google_vision_ocr_code_name_price_lines",
+    "evidence_status": "ocr_benchmark_accepted_exact_code_and_name_price_lines",
+    "ocr_line_count": 218,
+    "normalized_candidate_count": 57,
+    "rejected_row_count": 27,
+    "parsed_line_count": 57,
+    "layout_tokens": 548,
+    "strategy_counts": {
+      "layout_columnar_code_name_row": 30,
+      "columnar_code_name_block": 27
+    },
+    "parsed_row_shape": {
+      "total_rows": 57,
+      "rows_with_code": 57,
+      "rows_without_code": 0,
+      "rows_with_receipt_line_total": 7,
+      "rows_with_receipt_quantity": 0,
+      "rows_with_receipt_unit_price": 0,
+      "rows_with_comparable_receipt_price": 7,
+      "rows_with_blocked_receipt_price": 50,
+      "rows_blocked_by_quantity_price": 0
+    },
+    "matching_outcome": {
+      "customer_facing_cheaper_rows": 0,
+      "located_but_not_cheaper_rows": 2,
+      "located_rows": 2,
+      "runtime_candidate_located_rows": 0,
+      "true_unmatched_rows": 55,
+      "matched_product_count": 0,
+      "unmatched_product_count": 57
+    },
+    "unmatched_reason_counts": {
+      "no_seed_source_match": 38,
+      "matched_source_price_missing": 6,
+      "ambiguous_receipt_unit_price": 6,
+      "matched_source_not_cheaper": 2,
+      "matched_runtime_candidate_price_missing": 5
+    }
+  },
+  "comparison_to_previous_live_canary": {
+    "previous_artifact": "docs/data/receipt-intake-price-evidence-corpus-smoke-2026-06-21.json",
+    "previous_rows_with_comparable_receipt_price": 0,
+    "current_rows_with_comparable_receipt_price": 7,
+    "interpretation": "Nearby layout price evidence reconstruction improved live receipt-price survival for the Shufersal Online canary. Matching/source coverage still blocks customer-facing cheaper findings."
+  },
+  "gates_moved": [
+    "live_diagnostic_nearby_layout_price_evidence_observed"
+  ],
+  "gates_not_moved": [
+    "ocr_benchmark_acceptance",
+    "parser_acceptance_for_arbitrary_hebrew_receipts",
+    "db_truth_import",
+    "alias_activation",
+    "broad_fuzzy_matching",
+    "customer_facing_cheaper_evidence_for_this_canary",
+    "live_proof_promotion"
+  ],
+  "next_required_evidence": [
+    "Run the diagnostics-enabled corpus smoke across more receipt fixtures to measure whether comparable receipt-price evidence improves beyond this canary.",
+    "Inspect the rows with matched_source_price_missing and no_seed_source_match to decide whether full-catalog source lookup, store-price import, or guarded candidate matching is the next limiting factor.",
+    "Keep ambiguous_receipt_unit_price rows blocked until the layout parser can prove unit price or line total safely."
+  ]
+}
