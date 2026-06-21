@@ -1,263 +1,213 @@
 # 08 — Development Roadmap
 
 **Parent:** [00-overview.md](./00-overview.md)
+**Status:** Active after backend replan, 2026-06-05
 
 ---
 
-## Timeline Overview
+## Current State
 
-| Week | Dates | Focus | Key Deliverable |
-|------|-------|-------|----------------|
-| 1 | Apr 3-9 | Frontend UI | Clickable mobile prototype (all 16 screens, MSW mocks) |
-| 2 | Apr 10-16 | OCR & LLM Integration | Real receipt -> chat -> PNG round-trip (single chain) |
-| 3 | Apr 17-23 | Backend, DB, Scrape | End-to-end with real data on Railway staging |
-| Buffer | Apr 24-30 | Integration, Testing, Deploy | Client signs off; live on production |
+The frontend prototype and Railway web deployment are already live and should remain intact.
 
----
+What is solid:
 
-## Week 1: Frontend UI (Apr 3-9)
+- Next.js frontend flow, RTL UX, MSW fixtures.
+- Railway web deployment from `/web`.
+- Frontend-facing scan/chat/share concept.
+- Railway as the hosting platform.
 
-### Objective
+What is replanned:
 
-Build all 16 wireframe screens as a clickable mobile prototype, running against MSW mock data. Get client feedback on 2 design iterations.
+- database schema,
+- price ingestion,
+- product matching,
+- backend implementation sequence,
+- matching quality gates.
 
-### Tasks
+## Guiding Rule
 
-| # | Task | Est. | Acceptance |
-|---|------|------|------------|
-| 1.1 | Bootstrap Next.js 15 project: App Router, TypeScript, Tailwind, `dir="rtl"`, Heebo font | 2h | `npm run dev` serves landing page in Hebrew RTL |
-| 1.2 | Set up design tokens (grayscale palette from wireframes) | 1h | Tokens match wireframe colors, fonts, radii |
-| 1.3 | Build shared components: `ChatHeader`, `MessageRow`, `ChatScrollPad`, `ChatInputBar`, `ErrorScreen` | 4h | Components render correctly with mock data |
-| 1.4 | Build Entry screens: Landing, Upload picker, Preview, OCR processing animation | 4h | 4 screens navigable, file input triggers camera on mobile |
-| 1.5 | Build Chat screens: Intro+Summary, Progressive reveal, Insight card, Chain comparison bar | 6h | Chat pagination works with mock data (page 1/6 -> 2/6 -> ...) |
-| 1.6 | Build Summary + Share screens: Frayer Tax summary, Share inline, PNG placeholder, Restart | 3h | Share CTA visible, restart loops back to upload |
-| 1.7 | Build all 8 Error screens | 2h | Each error code renders correct copy + recovery CTA |
-| 1.8 | Set up MSW with fixture data, create all mock handlers | 4h | All API calls intercepted, all fixture scenarios work |
-| 1.9 | Set up Zustand store for scan session state | 2h | State persists across route navigations |
-| 1.10 | Client iteration 1: send prototype link, collect feedback | 2h | Feedback documented, issues logged |
-| 1.11 | Apply client feedback, design iteration 2 | 4h | Client approves UI direction |
-| 1.12 | Mobile testing (Safari iOS, Chrome Android) | 2h | All screens render correctly on real devices |
+Do not disturb the frontend or deployment plan unless the new backend contract proves a real integration issue. The backend should adapt to the existing app flow with fixture-compatible responses, plus a concrete frontend compatibility migration for unmatched products and nullable backend fields.
 
-### Deliverable
+The first backend target is a proof-of-concept MVP: 2 selected chains, selected stores/products, and an end-to-end staging flow that works with real OCR, real imported prices, and conservative canonical matching. Top-3, top-6, and broader chain coverage are expansion work after the proof is trusted.
 
-Clickable mobile prototype with:
-- All 16 screens navigable
-- Mock data powering the full happy path
-- RTL layout verified
-- Client approval on UI direction
+Frontend compatibility checklist before mocks are disabled:
 
-### Exit Criteria
+- update `web/src/types/api.ts` for unmatched products, nullable price/location fields, identity fields, `runtimeMatchMethod`, `matchConfidence`, `matchReasons`, `matchedCount`, and `unmatchedCount`;
+- update `web/src/store/scan-session.ts` for unmatched counts and nullable fields;
+- update `web/src/components/ProductCard.tsx` so unmatched products do not call `toFixed()` on null values;
+- update `web/src/app/chat/page.tsx` if the backend ever changes the existing `ChatStepRequest.page` / `ChatStepResponse.isFinalPage` contract;
+- update MSW fixtures, including an unmatched product fixture;
+- add or update component/store tests for unmatched products;
+- run frontend typecheck, tests, and production build before setting `NEXT_PUBLIC_ENABLE_MOCKS=false`.
 
-- [ ] All 16 screens render on mobile Safari and Chrome
-- [ ] RTL layout correct (verified by screenshot comparison with wireframes)
-- [ ] MSW mocks serve all scenarios (happy, no products, OCR fail, rate limit)
-- [ ] Chat pagination works (page counter, "show more" / "skip to summary")
-- [ ] Client has reviewed and approved the prototype (2 iterations completed)
-- [ ] Lighthouse mobile score >= 85 on landing page
+## Phase 0 — Backend Replan
 
----
+**Goal:** Replace stale backend architecture assumptions before implementation.
 
-## Week 2: OCR & LLM Integration (Apr 10-16)
+| Task | Acceptance |
+|---|---|
+| Archive old docs | Old docs copied under `docs/archive/backend-replan-2026-06-05/` with reference-only note |
+| Update active architecture | `00`, `02`, `03`, `05`, `06`, `07`, `08`, and `STATUS` reflect source/canonical/alias model |
+| Preserve stable docs | `01-frontend-plan.md` and `04-infra-railway.md` remain the active frontend/deploy references |
+| Save ralplan artifact | `.omx/plans/` contains the backend replan implementation plan |
 
-### Objective
+## Phase 1 — Schema And Local Backend Skeleton
 
-Wire up real OCR (GLM) and chat orchestration (Claude Haiku). Achieve a working round-trip: real receipt photo -> OCR -> price comparison (against seed data) -> chat messages -> PNG generation.
+**Goal:** Create the database foundation and MVP seed data without connecting production users to unfinished matching.
 
-### Tasks
+| Task | Acceptance |
+|---|---|
+| Add migrations | Tables from `02-data-model.md` exist locally and on staging Postgres; migration apply/reset runs are serialized; reset uses `TEST_DATABASE_URL` only |
+| Enable DB extensions | `pg_trgm`, `pgcrypto`, and trigram indexes created |
+| Add shared TypeScript types | `web/src/types/api.ts` reflects canonical/source/match fields and nullable unmatched price fields |
+| Add normalizer utility | Hebrew product-name normalization has unit tests |
+| Add barcode classifier | EAN-13, private, weighted, invalid, unknown cases tested |
+| Add seed data | Small source/canonical/alias fixture for the selected 2-chain MVP supports current MSW-compatible flow |
 
-| # | Task | Est. | Acceptance |
-|---|------|------|------------|
-| 2.1 | GLM OCR: Hebrew validation benchmark (10 receipts, 3 chains) | 4h | >= 80% product-line accuracy or fallback decision made |
-| 2.2 | Lock GLM variant (Flash/4V/4.5V) and privacy posture decision | 1h | Decision documented, API key provisioned |
-| 2.3 | Implement `POST /api/scan`: file validation, EXIF strip, OCR call, response parsing | 6h | Upload a Shufersal receipt photo -> get structured product list |
-| 2.4 | Claude Haiku chat orchestration: Meital persona prompt, response formatting | 4h | Chat messages match Meital's tone from wireframes |
-| 2.5 | Implement `POST /api/chat-step`: pagination logic, Claude API call per page | 4h | Progressive reveal works: 2-3 products per page, insight cards inline |
-| 2.6 | Insight bank matching logic: barcode match then category match | 2h | Products with insights show InsightCard; others show plain comparison |
-| 2.7 | Implement `POST /api/share`: Satori PNG generation (1080x1350). **Sub-task:** Bundle `Heebo-Regular.woff2` and `Heebo-Bold.woff2` from `public/fonts/` and load them as `ArrayBuffer` in the share route handler for Satori server-side rendering. | 5h | PNG includes Frayer Tax summary, top outliers, "prices as of YYYY-MM-DD" footer, branding footer. Heebo font renders correctly in PNG. |
-| 2.8 | Wire frontend to real API endpoints (swap MSW off) | 2h | Toggle `NEXT_PUBLIC_ENABLE_MOCKS=false`, full flow works |
-| 2.9 | Test end-to-end: real receipt -> chat -> PNG with seed data (single chain) | 3h | Round-trip works against Shufersal seed data |
-| 2.10 | Set up Railway project: web, db, analytics services | 2h | All 3 services running on Railway |
-| 2.11 | Set up Sentry: project, DSN, source maps, breadcrumb policy | 2h | Test error captured with source-mapped stack trace |
-| 2.12 | Set up Umami: Docker container, custom domain, shared link | 3h | Dashboard accessible, pageview event fires |
-| 2.13 | Set up pino logging with redaction rules | 1h | Structured JSON logs in Railway, image data redacted |
-| 2.14 | Validate HEIC support on Railway Nixpacks (sharp + libheif) | 1h | HEIC image decodes successfully on Railway, or client-side fallback planned |
+Verification:
 
-> **Why tasks 2.10-2.13 are pulled forward from week 3:** These are infrastructure setup tasks with no dependency on real price data. Running them in week 2 (in parallel with API development) decompresses week 3 so it can focus entirely on data import, matching, and integration. Total week 2: ~40h (aggressive but parallelizable — Railway/Sentry/Umami/pino setup is independent of API work).
+- migration test or local reset succeeds against `TEST_DATABASE_URL`,
+- DB-backed `pnpm db:migrate` and `pnpm db:verify` pass on test/staging Postgres before seed/import/runtime DB slices depend on the schema,
+- DB TLS verification is configured with system roots or `DATABASE_SSL_CA`; insecure TLS is local/private-test opt-in only,
+- normalizer tests cover Hebrew examples and near misses,
+- no runtime endpoint depends on the old global `products.item_code` model.
+- frontend typecheck/tests/build pass after the compatibility migration.
 
-### Deliverable
+## Phase 2 — OCR And Runtime API Integration
 
-Working end-to-end flow:
-- Real receipt photo uploaded
-- OCR extracts products
-- Price comparison against seed data (20 products, 4 chains)
-- Chat messages in Meital persona
-- PNG generated and downloadable (binary response, Heebo font rendered via Satori)
-- Railway infrastructure live (web, db, Umami, Sentry, pino)
+**Goal:** Make the existing frontend flow work against real API routes using seed/canonical data.
 
-### Exit Criteria
+| Task | Acceptance |
+|---|---|
+| OCR benchmark | At least 10 Hebrew receipts from the selected 2-chain MVP scope; provider decision documented |
+| `POST /api/scan` | Validates image, strips EXIF, parses OCR, returns typed response |
+| Runtime matcher | Reads active aliases only; returns unmatched when uncertain, including duplicate active `normalized_alias` candidates that do not collapse to exactly one safe canonical product after context gates |
+| `POST /api/chat-step` | Uses stored scan result; LLM formats copy only |
+| `POST /api/share` | Generates PNG from matched facts only |
+| MSW toggle | `NEXT_PUBLIC_ENABLE_MOCKS=false` works in staging |
 
-- [ ] GLM OCR Hebrew accuracy >= 80% on 10-receipt benchmark (or fallback to Gemini decided + implemented)
-- [ ] Privacy posture for OCR documented
-- [ ] Full round-trip works: photo -> OCR -> chat -> PNG
-- [ ] Claude Haiku messages match Meital persona tone
-- [ ] Insight cards render correctly for matched products
-- [ ] Satori PNG is 1080x1350 with correct content, Heebo font renders correctly
-- [ ] File validation rejects non-images and >10MB files
-- [ ] Railway project running with web, db, and Umami services
-- [ ] Sentry captures test error with source-mapped stack trace
-- [ ] Umami dashboard shows pageview event
-- [ ] pino logs are structured JSON with image data redacted
-- [ ] HEIC support validated on Railway (or client-side fallback planned)
+Verification:
 
----
+- OCR gate passes or fallback is chosen: product-line precision >=90%, product-line recall >=80%, exact price extraction >=95%, chain/store extraction good enough for the selected MVP receipts, and barcode extraction validated when barcodes appear.
+- end-to-end scan works with seed data,
+- unmatched products do not affect totals,
+- financial summary tests prove `frayerTax` uses matched-only totals,
+- expired scan sessions return `SESSION_LOST`,
+- Sentry/log scrubbing verified with an intentional scan error,
+- `exiftool` verifies image metadata stripping.
 
-## Week 3: Backend, DB, Scrape (Apr 17-23)
+## Phase 3 — 2-Chain Price Import Proof
 
-### Objective
+**Goal:** Load the selected 2-chain MVP price slice into the new source/prices model.
 
-Replace seed data with real price data from top 6 chains. Deploy to Railway staging. Harden security, add observability.
+| Task | Acceptance |
+|---|---|
+| Select MVP chains/stores/products | 2 chains, store subset, demo receipt set, and seed canonical set documented |
+| Kaggle freshness check | Import warns or fails degraded state if selected-chain source is stale |
+| Staging loader | Raw rows land in `staging_price_rows` with source metadata |
+| Store/source upserts | `chains`, `stores`, `source_products` populated by chain-scoped codes |
+| Price loader | `store_prices` populated with `source_product_id` and snapshot ID |
+| Import reporting | Row counts, warnings, duration, snapshot date recorded |
+| 2-chain smoke | Selected 2 chains import successfully before expanding |
 
-### Tasks
+Verification:
 
-> Tasks 3.1 (Railway setup), 3.8 (Sentry), 3.9 (Umami), and 3.10 (pino) were moved to week 2 to decompress this week. See week 2 tasks 2.10-2.13.
+- import can be rerun,
+- row counts are explainable,
+- latest snapshot appears in `/api/health`,
+- source item codes are never treated as globally unique.
 
-| # | Task | Est. | Acceptance |
-|---|------|------|------------|
-| 3.1 | Run database migrations on Railway Postgres | 1h | All tables created, pg_trgm extension enabled |
-| 3.2 | Write import script (`scripts/import-prices.ts`) | 8h | Script downloads, parses, normalizes, upserts from Kaggle CSV |
-| 3.3 | Run import for top 6 chains | 2-4h | Row counts within 5% of expected (~8M prices) |
-| 3.4 | Implement pg_trgm fuzzy matching, tune threshold on real OCR output | 4h | Fuzzy match returns correct product for 10 OCR-degraded names; false-positive rate <5% on 20-product hand-graded test set |
-| 3.5 | Load insight bank (from client CSV or placeholder ~50 rows) | 1h | Insights match by barcode and category |
-| 3.6 | Implement in-memory rate limiting middleware | 2h | 11th request returns 429 with correct headers |
-| 3.7 | Security review: EXIF stripping, file validation, security headers, Sentry scrubbing | 2h | All items in security checklist pass |
-| 3.8 | Israeli Privacy Law compliance review | 1h | Data flow documented, no PII persisted, cross-border transfer documented |
-| 3.9 | Deploy to Railway staging, smoke test | 2h | Full end-to-end works on staging with real data |
+## Phase 4 — Canonical Matching Layer
 
-### Deliverable
+**Goal:** Build safe product identity for the MVP proof before claiming real fair-price comparisons.
 
-Staging deployment on Railway with:
-- Real price data from 6 chains
-- Full end-to-end flow with real OCR + real DB
-- Security hardening complete
-- Observability (Umami, Sentry, pino) operational (set up in week 2)
-- Privacy compliance documented
+| Task | Acceptance |
+|---|---|
+| Canonical seed | High-volume obvious products created manually or by strict barcode rules |
+| Candidate generator | Produces `product_match_candidates` with reasons and scores |
+| Hard gates | Size/unit/brand/category conflicts reject unsafe candidates |
+| Bounded Hungarian helper | Used only inside small post-gate blocks if useful |
+| MVP gold set | 40-60 labeled items from selected chains with positives and near-miss negatives |
+| Expansion gold set | 100-200 labeled items before top-3/top-6 expansion |
+| Alias acceptance | Auto-accept only above strict threshold; ambiguous items stay reviewable |
 
-### Exit Criteria
+Verification:
 
-- [ ] Import script completed for 6 chains (row counts verified)
-- [ ] Barcode lookup < 5ms, fuzzy match < 50ms (benchmarked)
-- [ ] Fuzzy matching false-positive rate <5% on 20-product hand-graded test set
-- [ ] Rate limiting works (429 on burst, headers present)
-- [ ] Security headers present on all responses
-- [ ] EXIF stripping verified with `exiftool`
-- [ ] Full end-to-end scan works on staging with real data
+- false positives on the MVP gold/demo set are 0 before the live proof,
+- false positives on broader gold set are <= 1-2% before production expansion claims,
+- coverage is reported separately and may be lower,
+- every accepted alias has method, confidence, and reasons,
+- manual review can override or deactivate aliases.
 
----
+## Phase 5 — 2-Chain MVP Staging
 
-## Buffer Week: Integration, Testing, Deploy (Apr 24-30)
+**Goal:** Connect OCR/runtime APIs to the selected 2-chain real imported data in staging.
 
-### Objective
+| Task | Acceptance |
+|---|---|
+| Import selected chains | Exactly 2 selected MVP chains and selected store/product slice imported first |
+| Link accepted aliases | `store_prices.canonical_product_id` treated as derived/cache data, recomputed or cleared from active aliases, and verified before runtime price reads depend on it |
+| Runtime price queries | Cheapest-chain comparison works for canonical products |
+| Insight bank load | Insights attach by canonical ID or accepted barcode alias |
+| Observability | Import, match, scan, and unmatched metrics visible |
 
-Integration testing, client UAT, bug fixes, production deployment. This week absorbs schedule risk from weeks 1-3.
+Verification:
 
-### Tasks
+- staging scan works on real receipts,
+- matched/unmatched counts are shown,
+- unmatched lines are harmless and transparent,
+- stale import state returns degraded health.
 
-| # | Task | Est. | Acceptance |
-|---|------|------|------------|
-| 4.1 | Write E2E tests (Playwright): happy path, error paths | 4h | Playwright suite passes on staging |
-| 4.2 | Client UAT: send staging URL, collect feedback | 4h | Client tests with real receipts, feedback documented |
-| 4.3 | Fix bugs from UAT | 4-8h | All critical bugs fixed |
-| 4.4 | Performance optimization: Lighthouse audit, image optimization | 2h | Lighthouse mobile >= 85 |
-| 4.5 | Custom domain setup (if client provides domain) | 1h | HTTPS live on custom domain |
-| 4.6 | Production deploy | 1h | Production environment live on Railway |
-| 4.7 | Smoke test on production | 1h | Full scan works on production |
-| 4.8 | Configure provider spend caps (Anthropic, Zhipu) | 0.5h | Hard monthly limits set in provider consoles |
-| 4.9 | Handoff documentation: README, env vars, deploy process | 2h | Client/future maintainer can understand the setup |
-| 4.10 | Define and deploy Content Security Policy (CSP) | 2h | CSP deployed in report-only mode; no violations on happy path. See `05-security-privacy.md` CSP section. |
-| 4.11 | Client sign-off | — | Client confirms delivery, final payment triggered |
+## Phase 6 — MVP Production Launch
 
-### Deliverable
+**Goal:** Switch production from mock data to the constrained MVP backend only after trust gates pass.
 
-Production deployment:
-- Live on custom domain with HTTPS
-- All tests passing
-- Client has signed off
-- Handoff documentation complete
+| Task | Acceptance |
+|---|---|
+| Provider spend caps | OCR, LLM, Railway caps/alerts configured |
+| Security pass | Upload, EXIF, logs, Sentry, CSP report-only checked |
+| Performance pass | Scan p95 target and DB match target checked |
+| UAT | Client tests real receipts on staging |
+| Production env flip | `NEXT_PUBLIC_ENABLE_MOCKS=false` only after gates pass |
+| Smoke test | Production scan/chat/share works |
 
-### Exit Criteria
+Verification:
 
-- [ ] Production is live and accessible
-- [ ] E2E tests pass (Playwright happy path + 3 error paths)
-- [ ] Client has tested with at least 3 real receipts on production
-- [ ] Lighthouse mobile score >= 85
-- [ ] Spend caps configured on all provider consoles
-- [ ] Client signs off on delivery
+- tests pass,
+- Railway deploy healthy,
+- Umami events fire without receipt text,
+- Sentry catches source-mapped test error without private data,
+- client signs off.
 
----
+## Phase 2+ Candidates
+
+These remain intentionally out of v1 unless evidence requires them:
+
+- Redis rate limiting,
+- scheduled ETL worker,
+- pgvector/embeddings,
+- manual review UI,
+- top-3/top-6/broader chain coverage,
+- user receipt history,
+- WhatsApp bot,
+- activism/community features.
 
 ## Risk Register
 
-### Risk 1: GLM Hebrew OCR quality insufficient
+| Risk | Probability | Impact | Mitigation |
+|---|---|---|---|
+| False product matches corrupt fair-price claims | Medium | High | Conservative aliases, hard gates, gold-set false-positive target |
+| Kaggle/source data is stale | Medium | Medium | Freshness gate, OpenIsraeli/portal fallback |
+| OCR quality on Hebrew receipts is insufficient | Medium | High | Benchmark GLM/Gemini before locking provider |
+| Matching coverage starts low | High | Medium | Accept unmatched; improve aliases iteratively |
+| Stale docs revive old schema | Medium | Medium | Archive note and active docs all reference source/canonical/alias |
+| Client insight bank arrives late | Medium | Low | Use placeholder insights and canonical attachment later |
 
-- **Probability:** Medium
-- **Impact:** High (blocks week 2)
-- **Trigger:** <80% accuracy on 10-receipt benchmark
-- **Contingency:** Switch to Gemini 2.5 Flash (pre-researched fallback). Estimated cost: 1 day of week 2.
-- **Budget impact:** Gemini is slightly more expensive per call but within budget.
-- **Schedule impact:** 1 day absorbed by buffer week if switch happens late in week 2.
+## Acceptance Signal For Backend Implementation
 
-### Risk 2: Client delays branding/insight bank delivery
+Backend implementation can start when:
 
-- **Probability:** High (creative directors are busy)
-- **Impact:** Medium (blocks final UI polish and insight matching)
-- **Trigger:** Branding assets or insight CSV not delivered by end of week 2
-- **Contingency:**
-  - UI ships in wireframe-grayscale (design tokens are swappable)
-  - Insight bank uses 10 placeholder entries for development/testing
-  - Client can deliver assets during buffer week; color/font swap is <2h
-- **Schedule impact:** None if contingency activates. Only cosmetic polish is delayed.
-
-### Risk 3: Price import takes longer than expected
-
-- **Probability:** Low-Medium
-- **Impact:** Medium (delays week 3)
-- **Trigger:** Import script bugs, encoding issues across chains, Kaggle data quality problems
-- **Contingency:**
-  - Start with Shufersal only (most familiar from legacy project). ~2M records, ~1h import.
-  - Add remaining 5 chains incrementally.
-  - If full import fails, ship with top 3 chains (Shufersal, Rami Levy, Victory) — covers ~60% of market.
-- **Schedule impact:** 0.5-1 day. Absorbed by buffer week.
-
----
-
-## Dependencies & Blockers
-
-| Dependency | Owner | Needed By | Status |
-|-----------|-------|-----------|--------|
-| Client branding assets (logo, colors, fonts) | Client | End of week 2 (for final UI) | Pending |
-| Client insight bank CSV (~50 rows) | Client | End of week 2 (for insight matching) | Pending |
-| Zhipu API key | Ohad | Start of week 2 | Pending |
-| Anthropic API key | Ohad | Start of week 2 | Available |
-| Railway project setup | Ohad | Start of week 2 | Pending |
-| Custom domain | Client | Buffer week | Pending |
-| Client availability for 2 UI review sessions | Client | Week 1 | Pending |
-| Client availability for UAT | Client | Buffer week | Pending |
-
----
-
-## Payment Milestones
-
-| Milestone | Amount | Trigger | Expected Date |
-|-----------|--------|---------|---------------|
-| Phase 0: Spec + Architecture | ~11,333 NIS | This document approved | Apr 2 |
-| Week 1: UI Delivery | ~11,333 NIS | Client approves mobile prototype | Apr 9 |
-| Final Delivery | ~11,334 NIS | Production live, client signs off | Apr 30 |
-
----
-
-## Weekly Cadence
-
-- **Monday AM:** Weekly planning, review priorities
-- **Wednesday:** Mid-week check-in (async, send client a progress screenshot)
-- **Friday PM:** Weekly wrap-up, update roadmap, document blockers
-- **Client reviews:** End of week 1 (UI), end of buffer week (UAT)
+- active docs are reviewed and accepted,
+- schema migrations are scoped from `02-data-model.md`,
+- runtime API additions from `03-api-surface.md` are reflected in shared types,
+- the first gold-set examples are ready to seed matching tests.
