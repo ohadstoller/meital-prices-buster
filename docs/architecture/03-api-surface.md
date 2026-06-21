@@ -1,364 +1,303 @@
 # 03 — API Surface
 
 **Parent:** [00-overview.md](./00-overview.md)
+**Status:** Active after backend replan, 2026-06-05
 
 ---
 
 ## Overview
 
-Four API endpoints implemented as Next.js Route Handlers under `app/api/`. All endpoints return JSON. All POST endpoints accept JSON or multipart/form-data (scan only).
+The frontend flow remains the same: upload receipt, reveal chat pages, generate a share image, and expose a health check for Railway.
+
+The backend contract now makes product identity explicit. APIs may return OCR text and source product names for display, but price comparison is only calculated when a receipt line resolves to an accepted canonical product from [`02-data-model.md`](./02-data-model.md).
 
 **Base URL:** `https://<domain>/api`
 
----
-
 ## Error Envelope
 
-All error responses use a consistent shape:
+All JSON error responses use this shape:
 
 ```typescript
 interface ApiError {
   error: {
-    code: string;       // Stable machine-readable code (see table below)
-    message: string;    // Human-readable Hebrew message for display
-    details?: unknown;  // Optional structured data (e.g., retry-after seconds)
+    code: string;
+    message: string;
+    details?: unknown;
   };
 }
 ```
 
-### Error Codes
-
 | Code | HTTP Status | Trigger | Client Screen |
-|------|------------|---------|---------------|
-| `BAD_PHOTO` | 422 | Image quality check failed (blurry, not a receipt) | Error: Bad Photo |
-| `NO_PRODUCTS` | 422 | OCR succeeded but extracted 0 products | Error: No Products |
-| `OCR_FAILED` | 502 | GLM API returned an error or timed out | Error: OCR Failed |
-| `RATE_LIMITED` | 429 | Per-IP token bucket exhausted | Error: Rate Limited |
-| `FILE_TOO_LARGE` | 413 | Upload exceeds 10 MB | Error: File Too Large |
-| `INVALID_FILE_TYPE` | 415 | Magic-byte check failed (not JPEG/PNG/HEIC) | Error: Bad Photo |
-| `SESSION_NOT_FOUND` | 410 | Session ID not found or expired | Error: Session Lost |
-| `PNG_RENDER_FAILED` | 500 | Satori rendering threw an error | Error: PNG Failed |
-| `INTERNAL_ERROR` | 500 | Unhandled server error | Error: OCR Failed (generic) |
+|---|---:|---|---|
+| `BAD_PHOTO` | 422 | Image quality check failed or magic-byte check failed | Bad photo |
+| `NO_PRODUCTS` | 422 | OCR returned no product lines | No products |
+| `OCR_FAILED` | 502 | OCR provider failed or timed out | OCR failed |
+| `RATE_LIMITED` | 429 | Token bucket exhausted | Rate limited |
+| `FILE_TOO_LARGE` | 413 | Upload exceeds 10 MB | File too large |
+| `PNG_RENDER` | 500 | Share image generation failed | PNG failed |
+| `SESSION_LOST` | 410 | Scan session expired or missing | Session lost |
+| `INTERNAL` | 500 | Unhandled server error | Generic failed state |
 
-> The `OFFLINE` error is detected client-side (`navigator.onLine`) and never reaches the API.
+`OFFLINE` remains client-side only.
 
----
+## `POST /api/scan`
 
-## Endpoints
+Receives a receipt image, extracts receipt lines, resolves products conservatively, and returns the scan result.
 
-### POST /api/scan
+### Request
 
-Receives a receipt image, runs OCR, matches products against the price database, and returns the full scan result.
-
-**Request:**
-
-```
+```text
 Content-Type: multipart/form-data
 
-Field: image (File) — JPEG, PNG, or HEIC, max 10 MB
+image: File  // JPEG, PNG, or HEIC, max 10 MB
 ```
 
-**Response (200):**
+### Response
 
 ```typescript
 interface ScanResponse {
-  sessionId: string;          // UUID — used by chat-step and share
-  snapshotDate: string;       // ISO date (YYYY-MM-DD) — the price data snapshot used for comparison
+  sessionId: string;
+  snapshotDate: string;
   store: {
-    name: string;             // e.g., "שופרסל דיל"
-    chain: string;            // e.g., "שופרסל"
-    city: string | null;      // e.g., "רמת גן"
+    name: string | null;   // current frontend type is string; backend integration must allow null
+    chain: string | null;
+    city: string | null;
   };
   summary: {
-    totalPaid: number;        // Receipt total as read by OCR
-    fairTotal: number;        // Sum of cheapest prices across all chains
-    frayerTax: number;        // totalPaid - fairTotal
-    frayerTaxPercent: number; // (frayerTax / totalPaid) * 100
-    productCount: number;     // Total products extracted
-    matchedCount: number;     // Products matched in DB
-    outlierCount: number;     // Products with >20% markup
+    paidTotal: number;          // compatibility alias for matchedPaidTotal
+    receiptPaidTotal: number;   // all OCR/extracted receipt lines
+    matchedPaidTotal: number;   // only lines with accepted canonical matches
+    unmatchedPaidTotal: number; // OCR/extracted lines that stayed unmatched
+    fairTotal: number;          // matched canonical products only
+    frayerTax: number;          // matchedPaidTotal - fairTotal
+    frayerTaxPct: number;  // preserve current frontend name
+    itemCount: number;     // preserve current frontend name
+    matchedCount: number;
+    unmatchedCount: number;
+    outlierCount: number;
+    topOutliers: Array<{ id: string; name: string; diff: number }>;
+    annualProjection: number;
   };
   products: MatchedProduct[];
 }
 
 interface MatchedProduct {
-  id: string;                   // Unique ID within this session
-  name: string;                 // Product name (from OCR or DB)
-  barcode: string | null;       // EAN-13 if detected
-  pricePaid: number;            // Price on receipt
-  priceFair: number | null;     // Cheapest found (null if unmatched)
-  diff: number | null;          // pricePaid - priceFair
-  cheapestChain: string | null; // e.g., "רמי לוי"
-  cheapestStore: string | null; // e.g., "רמי לוי, גבעת שמואל"
+  id: string;
+  name: string;
+  ocrName?: string;
+  barcode: string | null;
+  pricePaid: number;
+
+  canonicalProductId: string | null;
+  sourceProductId: string | null;
   matchType: 'barcode' | 'fuzzy' | 'unmatched';
-  matchConfidence: number;      // 0-1 (1.0 for barcode, 0.3-0.9 for fuzzy, 0 for unmatched)
-  insight: Insight | null;      // Non-null if product matches the insight bank
-  chainComparison: ChainPrice[]; // Top 4 chains for this product
+  runtimeMatchMethod:
+    | 'barcode_global'
+    | 'alias_exact'
+    | 'alias_fuzzy'
+    | 'manual_review'
+    | 'unmatched';
+  matchConfidence: number;
+  matchReasons: string[];
+
+  priceFair: number | null;
+  diff: number | null;
+  cheapestChain: string | null;
+  cheapestStore: string | null;
+  cheapestCity: string | null;  // current frontend displays this field
+  hasInsight: boolean;          // preserve current frontend flag
+  insight?: Insight | null;
+  chainComparison?: ChainPrice[];
 }
 
 interface Insight {
-  category: string;             // e.g., "import monopoly"
-  text: string;                 // Hebrew editorial commentary
-  reasonCategory: string;       // e.g., "מונופול ייבוא"
+  category: string;
+  text: string;
+  reasonCategory?: string;
 }
 
 interface ChainPrice {
-  chainName: string;            // e.g., "שופרסל"
+  chainName: string;
   price: number;
-  isUserChain: boolean;         // True for the chain on the receipt
+  isUserChain: boolean;
   isCheapest: boolean;
 }
 ```
 
-**Error responses:** `BAD_PHOTO` (422), `NO_PRODUCTS` (422, standard error envelope), `OCR_FAILED` (502), `RATE_LIMITED` (429), `FILE_TOO_LARGE` (413), `INVALID_FILE_TYPE` (415).
+### Matching Semantics
 
-**Processing pipeline:**
+| Runtime case | API behavior |
+|---|---|
+| Valid global barcode maps to one active alias | `matchType='barcode'`, `runtimeMatchMethod='barcode_global'`, confidence `1`, fair price allowed |
+| Receipt/source alias exact-normalizes to exactly one active canonical after context gates | `matchType='fuzzy'`, `runtimeMatchMethod='alias_exact'`, fair price allowed |
+| Trigram candidate passes hard gates, strict threshold, and ambiguity checks | `matchType='fuzzy'`, `runtimeMatchMethod='alias_fuzzy'`, fair price allowed |
+| Candidate exists but fails size/unit/brand/category gate | `matchType='unmatched'`, fair price fields `null` |
+| Multiple plausible canonical products remain | `matchType='unmatched'`, fair price fields `null`, aggregate/debug only unless a redacted review queue exists |
+| No active alias/candidate | `matchType='unmatched'`, fair price fields `null` |
 
-1. Validate file (magic bytes, size) — reject if invalid
-2. Strip EXIF with `sharp` — remove GPS, device serial, timestamps
-3. Send image buffer to GLM OCR API — extract product list
-4. For each product: match by barcode (B-tree lookup) then by fuzzy name (pg_trgm)
-5. For each matched product: query cheapest price across all chains
-6. Check insight bank for matches
-7. Calculate summary (total paid, fair total, Frayer Tax)
-8. Persist session to `scan_sessions` table (TTL 30 min)
-9. Return response
+Unmatched products are still displayed in the chat, but they are excluded from `paidTotal`, `fairTotal`, `frayerTax`, `frayerTaxPct`, `outlierCount`, insight matching, and cheapest-chain claims. Their paid value is reported through `unmatchedPaidTotal`.
 
-**Expected latency:** 3-8 seconds (dominated by OCR API call at 1-3s).
+### Summary Math
 
----
+Financial comparison must use matched-only totals:
 
-### POST /api/chat-step
+```text
+receiptPaidTotal = sum(pricePaid for every OCR/extracted receipt line)
+matchedPaidTotal = sum(pricePaid for products with canonicalProductId)
+unmatchedPaidTotal = receiptPaidTotal - matchedPaidTotal
+fairTotal = sum(priceFair for matched products)
+frayerTax = matchedPaidTotal - fairTotal
+frayerTaxPct = matchedPaidTotal > 0 ? frayerTax / matchedPaidTotal * 100 : 0
+paidTotal = matchedPaidTotal
+```
 
-Button-driven chat progression. Returns the next page of products formatted as chat messages.
+`paidTotal` is preserved as a frontend compatibility field, but it must not mean full receipt total while `fairTotal` is matched-only. The full receipt total belongs in `receiptPaidTotal`. API tests must include a receipt with at least one unmatched line and prove that unmatched prices do not inflate `frayerTax`.
 
-**Request:**
+Alias lookup must never use "best row wins" semantics for product identity. If exact or fuzzy lookup leaves multiple canonical products after context gates, return unmatched. Source-product ambiguity can create `product_match_candidates`; raw receipt aliases should only be counted in aggregate unless a later production review queue has an approved TTL/redaction policy.
+
+### Processing Pipeline
+
+1. Validate image size and magic bytes.
+2. Strip EXIF and orientation metadata.
+3. Send the cleaned image buffer to the selected OCR provider.
+4. Parse OCR output into receipt lines: product name, paid price, optional quantity, optional barcode.
+5. Normalize each line using the shared product-name normalizer.
+6. Match in this order:
+   - active `product_aliases` by validated global barcode,
+   - active `product_aliases.normalized_alias` exact match,
+   - bounded `pg_trgm` candidate lookup with hard gates and threshold,
+   - unmatched.
+7. For accepted canonical matches, query current prices from `store_prices` using `canonical_product_id`.
+8. Attach matching insight if the canonical product or alias has one.
+9. Persist a short-lived `scan_sessions` row with text-only product data.
+10. Return the response.
+
+The LLM is allowed to format chat copy. It must not choose canonical product identity, compute fair prices, or override unmatched decisions.
+
+### Latency Target
+
+Expected end-to-end latency is 3-8 seconds, dominated by OCR. Database matching should remain below 100 ms for a typical receipt after indexes are warm.
+
+## `POST /api/chat-step`
+
+Button-driven progression through the already persisted scan result.
+
+### Request
 
 ```typescript
 interface ChatStepRequest {
-  sessionId: string;    // From ScanResponse
-  action: 'next' | 'skip_to_summary';
+  sessionId: string;
+  page: number; // preserve current frontend contract
 }
 ```
 
-**Response (200):**
+### Response
 
 ```typescript
 interface ChatStepResponse {
-  sessionId: string;
-  page: number;                // Current page (1-indexed)
-  totalPages: number;          // Total pages (ceil(products.length / productsPerPage))
-  messages: ChatMessage[];     // Meital's messages for this page
-  products: MatchedProduct[];  // 2-3 products for this page
-  isLastPage: boolean;
-  summary: FrayerSummary | null; // Non-null only when action='skip_to_summary' or isLastPage
-}
-
-interface ChatMessage {
-  from: 'meital';
-  text: string;               // Hebrew text, formatted by Claude Haiku
-}
-
-interface FrayerSummary {
-  totalPaid: number;
-  fairTotal: number;
-  frayerTax: number;
-  annualProjection: number;    // frayerTax * 52 (assuming weekly shopping)
-  topOutliers: Array<{
-    name: string;
-    diff: number;
-  }>;
+  page: number;
+  totalPages: number;
+  products: MatchedProduct[];
+  isFinalPage: boolean; // preserve current frontend contract
 }
 ```
 
-**Error responses:** `SESSION_NOT_FOUND` (410), `RATE_LIMITED` (429).
+### Notes
 
-**Notes:**
-- Products per page: 2-3 (configured server-side, default 2).
-- Claude Haiku formats the `messages` array using the Meital persona prompt. The prompt includes the product data and any matched insights.
-- The `skip_to_summary` action skips remaining products and returns the Frayer Tax summary immediately.
+- Product page size stays server-configured, default 2-3 products.
+- Session lookup must filter `expires_at > now()`; expired or missing rows return `SESSION_LOST`.
+- Current frontend code builds chat messages locally from returned products. Do not switch this route to a `messages[]` contract unless the frontend is migrated in the same implementation slice.
+- If Claude/Anthropic is introduced for wording later, it may format text using only already-computed product facts.
+- The prompt must include a rule that unmatched products cannot be described as overpriced or cheap.
+- Error responses: `SESSION_LOST`, `RATE_LIMITED`, `INTERNAL`.
 
----
+## `POST /api/share`
 
-### POST /api/share
+Generates a branded PNG from the stored scan session.
 
-Generates a branded PNG infographic summarizing the scan result.
-
-**Request:**
+### Request
 
 ```typescript
 interface ShareRequest {
-  sessionId: string;    // From ScanResponse
+  sessionId: string;
 }
 ```
 
-**Response (200):**
+### Response
 
-```
+```text
 Content-Type: image/png
 Content-Disposition: inline; filename="meital-frayer-tax.png"
-
-<binary PNG data>
 ```
 
-The response is a raw binary PNG (1080x1350). No JSON wrapper. The frontend uses `URL.createObjectURL(blob)` to create a download link or pass to the Web Share API.
+Successful responses are raw PNG bytes. Error responses use the JSON error envelope.
 
-**Error responses:** `SESSION_NOT_FOUND` (410), `PNG_RENDER_FAILED` (500), `RATE_LIMITED` (429). Error responses are still JSON with the standard error envelope — only successful responses are binary PNG.
+### Share Rules
 
-**Notes:**
-- PNG generated server-side using Satori (React-to-SVG-to-PNG).
-- Dimensions: 1080x1350px (optimized for WhatsApp/Instagram story sharing).
-- Content: Meital avatar, store name, Frayer Tax total, top 3-5 outliers, "prices as of YYYY-MM-DD" footer, branding footer with app URL.
-- Binary response avoids the ~33% base64 size overhead and simplifies client-side blob handling.
+- Dimensions stay 1080x1350.
+- Include matched product count and unmatched product count.
+- Use matched-only summary math; unmatched products may be counted but cannot raise the displayed Frayer Tax.
+- Include "prices as of YYYY-MM-DD".
+- Top outliers must come only from matched canonical products.
+- Do not include raw OCR text for unmatched lines unless the user has already seen it in the chat.
 
----
+## `GET /api/health`
 
-### GET /api/health
-
-Health check endpoint for Railway monitoring.
-
-**Response (200):**
+Railway health endpoint.
 
 ```typescript
 interface HealthResponse {
-  status: 'ok';
-  timestamp: string;    // ISO 8601
-  version: string;      // From package.json
+  status: 'ok' | 'degraded';
+  timestamp: string;
+  version: string;
   db: 'connected' | 'error';
+  latestSnapshotDate: string | null;
 }
 ```
 
-**Side effects:**
-- Cleanup expired `scan_sessions` rows: `DELETE FROM scan_sessions WHERE expires_at < NOW()`
-- Cleanup old `analytics_events` rows (90-day retention): `DELETE FROM analytics_events WHERE created_at < NOW() - INTERVAL '90 days'`
+The endpoint may clean expired `scan_sessions` rows. It should not trigger imports or matching jobs.
 
----
+Expired-session cleanup is mandatory somewhere in the runtime path. `GET /api/health` may perform opportunistic cleanup, but chat/share correctness must not depend on health checks running.
 
 ## Rate Limiting
 
-### Implementation
+Use an in-memory token bucket for v1:
 
-In-memory per-IP token bucket. Implemented as middleware wrapping all `POST /api/*` Route Handlers.
+| Endpoint | Burst | Sustained |
+|---|---:|---:|
+| `POST /api/scan` | 10 requests | 2/min/IP |
+| `POST /api/chat-step` | 60 requests | 30/min/IP |
+| `POST /api/share` | 20 requests | 5/min/IP |
 
-### Configuration
+If real abuse appears, replace the backing store with Railway Redis without changing endpoint contracts.
 
-| Parameter | Value | Notes |
-|-----------|-------|-------|
-| Bucket size | 10 tokens | Max burst |
-| Refill rate | 2 tokens/minute | Sustained rate |
-| Key | Client IP (`req.headers['x-forwarded-for']` or `req.ip`) | Railway provides the real IP via `x-forwarded-for` |
+## Frontend Compatibility Migration
 
-### Response Headers (all POST responses)
+The current frontend source of truth is [`web/src/types/api.ts`](../../web/src/types/api.ts). Backend integration should preserve current field names where possible and migrate deliberately where nullable/unmatched behavior is required.
 
-```
-X-RateLimit-Limit: 10
-X-RateLimit-Remaining: 7
-X-RateLimit-Reset: 1714924800    # Unix timestamp when bucket refills to max
-```
+Required changes before disabling mocks:
 
-### Rate-limited response (429)
+- update `web/src/types/api.ts` for nullable `Store` fields, nullable unmatched price/location fields, `matchType: 'unmatched'`, identity fields, `runtimeMatchMethod`, `matchConfidence`, `matchReasons`, `matchedCount`, and `unmatchedCount`;
+- keep current summary names (`paidTotal`, `frayerTaxPct`, `itemCount`) unless the frontend is migrated in the same slice;
+- add `receiptPaidTotal`, `matchedPaidTotal`, and `unmatchedPaidTotal`, and treat `paidTotal` as the matched-only compatibility field;
+- keep current `ChatStepRequest.page` and `ChatStepResponse.isFinalPage` unless the frontend is migrated in the same slice;
+- keep `hasInsight` and optional `insight`, with optional `reasonCategory`;
+- keep `cheapestCity` because `ProductCard` renders it;
+- update `web/src/store/scan-session.ts` for unmatched counts and nullable fields;
+- update `web/src/components/ProductCard.tsx` so unmatched products do not call `toFixed()` on null values;
+- update MSW fixtures and tests to include at least one unmatched product.
 
-```json
-{
-  "error": {
-    "code": "RATE_LIMITED",
-    "message": "סרקת הרבה קבלות בזמן קצר. תני לי 60 שניות לנשום.",
-    "details": {
-      "retryAfter": 60
-    }
-  }
-}
-```
+The frontend should treat:
 
-Headers:
-
-```
-Retry-After: 60
-X-RateLimit-Limit: 10
-X-RateLimit-Remaining: 0
-X-RateLimit-Reset: 1714924860
-```
-
----
-
-## Idempotency Strategy
-
-1. `POST /api/scan` returns a `sessionId` (UUID). This ID is the idempotency key for subsequent calls.
-2. `POST /api/chat-step` and `POST /api/share` are idempotent by session — calling `chat-step` with the same `sessionId` and `action: 'next'` when already on the last page returns the summary (does not error).
-3. `POST /api/share` regenerates the PNG on each call (no caching). PNG generation is fast (<500ms) and stateless, so caching is not worth the complexity.
-4. Sessions expire after 30 minutes. After expiry, all endpoints return `SESSION_NOT_FOUND` (410).
-
----
-
-## External API Configuration
-
-### Timeouts & Retry Policy
-
-| Provider | Timeout | Retry | Backoff |
-|----------|---------|-------|---------|
-| GLM OCR (Zhipu) | 15 seconds | Once on 429/5xx | Exponential: 1s, then 2s |
-| Claude Haiku (Anthropic) | 10 seconds | Once on 429/5xx | Exponential: 1s, then 2s |
-
-**Behavior after retry exhaustion:**
-- GLM OCR: Map to `OCR_FAILED` (502) error response. Log the provider error code and latency via pino.
-- Claude Haiku: Map to `INTERNAL_ERROR` (500) error response. The chat-step fails; client sees a retry CTA.
-
-**Implementation:** Use `AbortController` with `setTimeout` for fetch timeouts. Wrap in a retry helper:
-
-```typescript
-async function fetchWithRetry(url: string, options: RequestInit, config: {
-  timeoutMs: number;
-  maxRetries: number;
-  backoffMs: number[];
-}): Promise<Response> { /* ... */ }
-```
-
-### OCR Prompt Template (GLM)
-
-**Input:** Binary image buffer (`Content-Type: image/jpeg` or `image/png`)
-
-**Expected output contract:** Structured JSON:
-
-```typescript
-interface OcrResult {
-  storeName: string;        // Hebrew store name from receipt header
-  chainName: string;        // Chain name (e.g., "שופרסל")
-  city: string | null;      // City if visible on receipt
-  products: Array<{
-    name: string;           // Product name (Hebrew)
-    barcode: string | null; // EAN-13 if visible
-    price: number;          // Price in NIS
-    quantity: number;       // Default 1 if not specified
-  }>;
-}
-```
-
-> **Prompt content: TBD by week 2.** The exact prompt wording will be developed during the GLM Hebrew validation benchmark (task 2.1). The prompt must instruct the model to extract structured product data from Israeli supermarket receipts, handling Hebrew text, mixed Hebrew/English product names, and thermal paper degradation.
-
----
-
-## TypeScript Shared Types
-
-All request/response interfaces are defined in a shared file:
-
-```
-src/types/api.ts     # All interfaces above (ScanResponse, ChatStepRequest, etc.)
-```
-
-Both the frontend (MSW fixtures, fetch calls) and the backend (Route Handlers) import from this file. This is the contract — if a type changes, both sides get a compile error.
-
----
+- `priceFair === null` as unmatched,
+- missing/empty `chainComparison` as no reliable comparison,
+- `matchConfidence` as a display/debug signal, not as a user-facing promise.
 
 ## Acceptance Criteria
 
-- [ ] All 4 endpoints return correct response shapes matching TypeScript interfaces
-- [ ] Error responses use the standard error envelope shape
-- [ ] All error codes from the table are implemented and return correct HTTP status codes
-- [ ] Rate limit headers are present on all POST responses
-- [ ] Rate-limited response (429) includes `Retry-After` header and Hebrew message
-- [ ] `sessionId` from `/api/scan` is accepted by `/api/chat-step` and `/api/share`
-- [ ] Expired session returns 410 with `SESSION_NOT_FOUND`
-- [ ] `/api/health` returns 200 with DB connection status
-- [ ] File upload >10MB returns 413
-- [ ] Non-image file (PDF, text) returns 415
-- [ ] Multipart parsing handles HEIC files from iOS
+- The frontend can keep the current receipt/chat/share flow with the concrete unmatched-field compatibility migration listed above.
+- Runtime matching uses `product_aliases` and `canonical_products`; no old global `products.item_code` dependency remains.
+- Unmatched products never affect financial summaries.
+- API tests cover barcode match, alias exact match, fuzzy accepted match, hard-gate rejection, and no-match behavior.
+- API tests cover summary math with unmatched products and expired-session reads returning `SESSION_LOST`.
+- Logs and Sentry events never include image bytes or full request bodies.

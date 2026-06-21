@@ -1,5 +1,7 @@
 # Meital Makhsehat HaMekhirim 2.0 — Project Specification
 
+> **Reference-only after backend replan (2026-06-05):** this original project spec is useful for product scope, client-facing flow, budget, and historical context. Do not use its backend/database/scraping/matching sections as active implementation guidance. The active backend plan starts at [`architecture/00-overview.md`](./architecture/00-overview.md); the old architecture snapshot is archived under [`archive/backend-replan-2026-06-05/`](./archive/backend-replan-2026-06-05/).
+
 **Version:** 1.0
 **Date:** March 31, 2026
 **Prepared by:** Ohad Stoller
@@ -112,6 +114,8 @@ The following features from the original brief are **explicitly excluded** from 
 
 ## 4. Technical Architecture
 
+> **Backend/data sections superseded:** Sections 4.1-4.4 below are historical and should not drive implementation. The active backend/data plan is the source/canonical/alias architecture in [`architecture/00-overview.md`](./architecture/00-overview.md), with the first live proof constrained to 2 selected chains and selected stores/products.
+
 ### 4.1 Technology Stack
 
 | Component | Technology | Why |
@@ -119,7 +123,7 @@ The following features from the original brief are **explicitly excluded** from 
 | Web Framework | Next.js 15 (React, TypeScript) — single full-stack service on Railway | SEO via server-side rendering, single codebase, single Railway service for frontend + API routes |
 | Styling | Tailwind CSS | Fast development, excellent RTL/Hebrew support |
 | Database | PostgreSQL on Railway | Reliable, co-located with app, ~$5-15/mo for full dataset |
-| Product Matching | Fuzzy threshold — **technique TBD** (candidates: PostgreSQL `pg_trgm`, `fuzzystrmatch`, or Node lib like `fuse.js`) | Threshold-based similarity over OCR product names; lighter than vector embeddings. Decision deferred to backend phase |
+| Product Matching | **Superseded for implementation** | Use the active source/canonical/alias model, accepted aliases, hard gates, and conservative offline scoring in `architecture/02-data-model.md` and `architecture/07-data-pipeline.md` |
 | Receipt OCR | GLM OCR (Zhipu AI) — **model variant TBD** | Cost-effective vision model. Hebrew quality, model variant, and privacy posture (China-routed) to be researched and decided in backend phase |
 | Chat Orchestration | Claude Haiku 4.5 API (upgradable to Sonnet 4.6) | Formats responses in Meital's persona. Haiku for cost efficiency; Sonnet available if higher-quality Hebrew output is needed |
 | Image Generation | Satori (via `@vercel/og` or direct) | Server-side React-to-PNG rendering. Runs on Node anywhere — the "vercel" prefix is just packaging |
@@ -134,7 +138,9 @@ The following features from the original brief are **explicitly excluded** from 
 
 ### 4.2 Price Database
 
-The app compares prices across **32 Israeli supermarket chains** covering ~2,300 stores and ~150,000 unique products (~13.4 million price records). Data comes from publicly mandated Price Transparency Law feeds.
+> **Superseded for implementation:** the active MVP does not start with all 32 chains. It starts with 2 selected chains, selected stores/products, and a canonical truth set that can be queried end to end. Broader per-store coverage is an expansion phase after match quality is proven.
+
+Historical assumption: the original spec imagined comparing prices across **32 Israeli supermarket chains** covering ~2,300 stores and ~150,000 unique products (~13.4 million price records). This is not the active MVP implementation path.
 
 **Chosen approach: Full per-store data.** We store every product's price at every individual store. This enables Meital to point to specific cheaper stores by name and city — critical for emotional impact (e.g., showing periphery/ultra-Orthodox city prices vs. center prices).
 
@@ -168,12 +174,15 @@ We evaluated three approaches before choosing:
 
 ### 4.4 Data Pipeline
 
-The app uses a **static price dataset** — a one-time snapshot of publicly available pricing data:
+> **Superseded for implementation:** follow [`architecture/07-data-pipeline.md`](./architecture/07-data-pipeline.md). The active path is 2-chain MVP import first, source/canonical/alias normalization, accepted aliases, and missed matches preferred over false matches.
 
-1. Download price feeds from Israeli supermarket chains (mandated by Price Transparency Law since 2015)
-2. Parse and normalize data from 32 chains into a unified database schema (barcode, product name, chain, store, city, price, promotional price)
-3. Index product names with PostgreSQL `pg_trgm` (or equivalent) for fuzzy threshold matching from OCR results — no embeddings layer
-4. Load client-provided insight bank (~50 products with editorial content)
+The old spec assumed a **static price dataset** and broad import. The active backend plan supersedes that with an MVP-first path:
+
+1. Select 2 MVP chains, selected stores/products, and a demo receipt set.
+2. Import source price rows into the source/canonical/alias schema.
+3. Build a queryable canonical truth set with accepted aliases and hard rejection gates.
+4. Use `pg_trgm` only for conservative candidate generation, not as final product identity.
+5. Load client-provided insight bank against accepted canonical products or reviewed aliases.
 
 The scrape is deferred until late in development — the front-end is built first against fixtures/seed data, and the real scrape lands in week 3. Live data updates (scheduled scraping) are a Phase 2 enhancement.
 
@@ -211,7 +220,7 @@ This architecture keeps per-receipt costs under **0.05 NIS** (~$0.01), compared 
 
 > **Wireframes (mid-fi, grayscale)**: A complete set of mobile wireframes covering all 16 screens (entry, chat, summary, share, errors) plus a logic graph is checked in at [`docs/wireframes/`](./wireframes/). Open `docs/wireframes/project/Meital 2.0 Wireframes.html` for the interactive canvas, or the `-print.html` / `-deck.html` variants for paged / slide views. These are the source of truth for screen behavior, copy, and flow.
 
-> **Architecture plan (locked 2026-05-06)**: A multi-doc architecture plan generated via the ralplan consensus workflow (Planner → Architect → Critic) lives at [`docs/architecture/`](./architecture/). Start at `00-overview.md` for principles, ADRs, pre-mortem, and the system context diagram, then follow the cross-links to the eight detail docs (frontend, data model, API surface, infra/Railway, security/privacy, observability, data pipeline, development roadmap). This plan is the source of truth for implementation decisions; this spec remains the source of truth for client-facing scope and timeline.
+> **Architecture plan:** The active implementation source of truth lives at [`docs/architecture/`](./architecture/), starting with [`architecture/00-overview.md`](./architecture/00-overview.md), and status is tracked in [`STATUS.md`](./STATUS.md). This project spec is historical/reference-only for product intent and client-facing context; backend/data/timeline sections here are superseded.
 
 | # | Deliverable | Description |
 |---|------------|-------------|
@@ -236,14 +245,14 @@ These items need client input before development begins:
 
 ### 6.0 Decisions Deferred to Backend Phase (developer-owned, no client input needed)
 
-These were intentionally deferred during the 2026-05-06 delta interview. Frontend will be built first against mocked data; these will be locked before backend integration begins.
+These were intentionally deferred during the 2026-05-06 delta interview. This table is historical; active backend decisions and gates are tracked in [`STATUS.md`](./STATUS.md) and [`architecture/08-development-roadmap.md`](./architecture/08-development-roadmap.md).
 
 | # | Decision | Options | Lock by |
 |---|----------|---------|---------|
 | A | GLM OCR model variant | GLM-4V-Flash (free, rate-limited) · GLM-4V (paid) · GLM-4.5V (newer/pricier) | Start of week 2 (before OCR integration) |
-| B | GLM Hebrew validation plan | Manual grading of N real receipts; defined accept threshold (e.g., ≥80% product-line accuracy on a 10-receipt benchmark) | Start of week 2 |
+| B | OCR validation plan | Active gate: at least 10 Hebrew receipts from the selected 2-chain MVP scope, product-line precision >=90%, recall >=80%, exact price extraction >=95% | Backend MVP phase |
 | C | OCR privacy posture | Accept China-routed (Zhipu) for receipt PII OR add Gemini Flash as fallback OR switch primary | Start of week 2 |
-| D | Fuzzy threshold technique | `pg_trgm` similarity (most likely) · `fuzzystrmatch`/Levenshtein · Node lib (`fuse.js`, `fuzzysort`) | Start of week 3 (before product matching code) |
+| D | Product matching technique | Active decision: source/canonical/alias model; `pg_trgm` may generate candidates, but accepted aliases and hard gates decide identity | Backend MVP phase |
 | E | Bot protection on upload endpoint | None (rely on rate limit + spend caps) · Cloudflare Turnstile (free, invisible) · hCaptcha | End of week 3, based on observed traffic / threat signals |
 
 ### 6.1 Location-Based Price Comparison
@@ -269,6 +278,8 @@ These were intentionally deferred during the 2026-05-06 delta interview. Fronten
 ---
 
 ## 7. Timeline
+
+> **Historical/reference-only:** this timeline has been superseded by [`architecture/08-development-roadmap.md`](./architecture/08-development-roadmap.md) and [`STATUS.md`](./STATUS.md).
 
 | Phase | Dates | Milestone | Deliverable |
 |-------|-------|-----------|-------------|
