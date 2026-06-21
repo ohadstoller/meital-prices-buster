@@ -735,6 +735,37 @@ describe("DB-backed source-of-truth evaluator", () => {
     );
   });
 
+  it("accepts deterministic catalog-search canonical keys for accepted exact-code positives", () => {
+    const baseSnapshot = buildSnapshot();
+    const milkRows = baseSnapshot.sourceRows.filter(
+      (row) => row.sourceItemCode === "7290004131074",
+    );
+
+    expect(milkRows).toHaveLength(2);
+
+    const report = buildReport(
+      buildSnapshot({
+        sourceRows: milkRows.map((row) => ({
+          ...row,
+          canonicalKey: "cp_catalog_search_global_7290004131074",
+        })),
+      }),
+    );
+
+    expect(report.status).toBe("blocked_db_source_of_truth_evaluator");
+    expect(report.totals.falsePositives).toBe(0);
+    expect(report.totals.wrongCanonicalMatches).toBe(0);
+    expect(report.cases.find((goldCase) => goldCase.caseId === "GC-B01")).toMatchObject({
+      outcome: "pass_exact_source_code_catalog_search_equivalent",
+      falsePositive: false,
+      wrongCanonicalMatch: false,
+      matchedCanonicalKeys: ["cp_catalog_search_global_7290004131074"],
+      blockers: expect.arrayContaining([
+        "exact_source_code_maps_catalog_search_canonical_equivalent",
+      ]),
+    });
+  });
+
   it("fails closed when controlled catalog expansion price rows are missing", () => {
     const expansionCounts: DbControlledCatalogExpansionCounts = {
       canonicalProducts: 3,
@@ -856,6 +887,100 @@ describe("DB-backed source-of-truth evaluator CLI", { timeout: REPORT_CLI_TEST_T
         mayPromoteLiveProof: false,
       });
       expect(report.storePriceProof.status).toBe("verified_first_live_subset");
+    });
+  }, REPORT_CLI_TEST_TIMEOUT_MS);
+
+  it("accepts selected-store catalog-search import evidence as controlled count growth", () => {
+    const catalogSearchCounts: DbControlledCatalogExpansionCounts = {
+      canonicalProducts: 5,
+      inactiveProductAliases: 5,
+      sourceProducts: 7,
+      storePrices: 7,
+    };
+    const snapshot = buildStorePriceSnapshot();
+    snapshot.counts = {
+      ...snapshot.counts,
+      activeProductAliases: 0,
+      canonicalProducts:
+        expectedSeedCounts.canonicalProducts + catalogSearchCounts.canonicalProducts,
+      chains: 2,
+      importSnapshots: 1,
+      inactiveProductAliases:
+        expectedSeedCounts.inactiveProductAliases +
+        catalogSearchCounts.inactiveProductAliases,
+      sourceProducts:
+        expectedSeedCounts.sourceProducts + catalogSearchCounts.sourceProducts,
+      storePrices: storePriceScope.targetStorePriceRows + catalogSearchCounts.storePrices,
+      stores: 2,
+    };
+    const catalogSearchReport = {
+      artifactKind: "selected_store_catalog_search_import_report",
+      artifactVersion: "1.0",
+      capabilityFlags: {
+        activeAliasesWritten: false,
+        aliasActivationAllowed: false,
+        fuzzyMatchingAllowed: false,
+        liveProofPromoted: false,
+      },
+      counts: {
+        accepted_new_candidates: 6,
+        accepted_new_source_rows: 8,
+        blocked_candidates: 1,
+        selected_stores: 2,
+      },
+      databaseCounts: {
+        active_aliases_for_imported_barcodes: 0,
+        content_bound_alias_rows: catalogSearchCounts.canonicalProducts,
+        content_bound_source_products: catalogSearchCounts.sourceProducts,
+        content_bound_store_prices: catalogSearchCounts.storePrices,
+        inactive_product_aliases: catalogSearchCounts.inactiveProductAliases,
+        skipped_conflicting_candidates: 1,
+        source_products: catalogSearchCounts.sourceProducts,
+        store_prices: catalogSearchCounts.storePrices,
+      },
+      policy: {
+        arbitrary_hebrew_receipt_support_claimed: false,
+        fuzzy_matching_enabled: false,
+        import_policy: "selected_store_catalog_search_import_2026_06_19",
+        no_manual_receipt_codes_as_truth: true,
+      },
+      selectedStores: [
+        {
+          chainKey: "shufersal",
+          externalStoreId: "179",
+        },
+        {
+          chainKey: "rami_levy",
+          externalStoreId: "055",
+        },
+      ],
+      status: "verification_completed",
+    };
+
+    withTempJson("snapshot.json", snapshot, (snapshotPath) => {
+      withTempJson("catalog-search-report.json", catalogSearchReport, (reportPath) => {
+        const result = runCli(
+          [
+            "--db-snapshot",
+            snapshotPath,
+            "--selected-store-catalog-search-import-report",
+            reportPath,
+            "--format=json",
+          ],
+          {
+            DATABASE_SSL: undefined,
+            DATABASE_SSL_CA: undefined,
+            DATABASE_SSL_INSECURE: undefined,
+            DATABASE_URL: undefined,
+            PGSSLMODE: undefined,
+            TEST_DATABASE_URL: undefined,
+          },
+        );
+
+        expect(result.status).toBe(0);
+        const report = JSON.parse(result.stdout) as ReturnType<typeof buildReport>;
+        expect(report.dbSnapshot.countFailures).toEqual([]);
+      });
     });
   }, REPORT_CLI_TEST_TIMEOUT_MS);
 

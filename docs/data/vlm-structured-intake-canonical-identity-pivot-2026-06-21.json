@@ -1,0 +1,102 @@
+{
+  "artifact": "vlm_structured_intake_canonical_identity_pivot",
+  "artifact_version": 1,
+  "generated_at": "2026-06-21",
+  "status": "planning_checkpoint",
+  "scope": {
+    "receipt_sources": "arbitrary_readable_hebrew_supermarket_receipts",
+    "comparison_sources": ["shufersal", "rami_levy"],
+    "customer_output_policy": "fail_closed"
+  },
+  "input_artifacts": {
+    "vlm_receipt_intake_report": "web/experiments/vlm-receipt-intake/output/shufersal-online-85900705011-page1.json",
+    "canonical_identity_no_safe_match_report": "web/experiments/canonical-identity-index/output/shufersal-online-85900705011-page1.json",
+    "canonical_identity_accepted_rows_report": "web/experiments/canonical-identity-index/output/shufersal-online-85900705011-page1-accepted.json"
+  },
+  "side_experiment_summary": {
+    "vlm_canary": {
+      "candidate_rows_from_side_checkpoint": 35,
+      "accepted_product_rows": 27,
+      "rejected_rows_from_side_checkpoint": 8,
+      "artifact_validation_rejected_rows": 0,
+      "rows_with_comparable_price_evidence": 27,
+      "cheaper_findings": 0,
+      "located_but_not_cheaper": 7,
+      "true_no_safe_match": 20
+    },
+    "canonical_identity_no_safe_match_rows": {
+      "receipt_rows": 20,
+      "candidate_found_rows": 20,
+      "active_runtime_safe_rows": 0,
+      "needs_review_rows": 1,
+      "blocked_rows": 19,
+      "top_blockers": {
+        "ambiguous_top_candidate": 16,
+        "quantity_value_conflict": 2,
+        "variant_token_conflict": 1,
+        "percent_conflict": 1,
+        "below_runtime_threshold": 1
+      }
+    },
+    "canonical_identity_all_accepted_rows": {
+      "receipt_rows": 27,
+      "candidate_found_rows": 27,
+      "active_runtime_safe_rows": 2,
+      "needs_review_rows": 3,
+      "blocked_rows": 22,
+      "top_blockers": {
+        "ambiguous_top_candidate": 18,
+        "below_runtime_threshold": 3,
+        "quantity_value_conflict": 3,
+        "variant_token_conflict": 1,
+        "percent_conflict": 1
+      }
+    },
+    "source_coverage_checkpoint": {
+      "source_products_total": 12512,
+      "shufersal_source_products": 3378,
+      "rami_levy_source_products": 9134,
+      "source_files": 2,
+      "note": "Side check indicates the local DB is still closer to a selected-store/source-file subset than a full official identity corpus."
+    }
+  },
+  "bottleneck_split": {
+    "intake": "Structured VLM intake materially improves row survival on the Shufersal Online canary, but must remain diagnostic and feature-flagged until integrated with cached outputs and validation gates.",
+    "identity": "Candidate retrieval is high, but most rows remain unsafe to activate due to ambiguity, quantity, variant, percent, and threshold blockers.",
+    "source_coverage": "Broad official identity coverage is incomplete; several online/private-brand rows are absent from current source/staging coverage."
+  },
+  "architecture_direction": {
+    "pipeline": [
+      "receipt_image",
+      "vlm_structured_row_extraction",
+      "validation_gates",
+      "canonical_identity_index",
+      "approved_comparison_store_prices",
+      "fail_closed_savings_output"
+    ],
+    "identity_corpus": "broader_official_product_identity_rows",
+    "comparison_price_corpus": "approved_mvp_comparison_store_prices",
+    "identity_statuses": ["active_runtime", "needs_review", "blocked_ambiguous"],
+    "runtime_matching_policy": "query_safe_precomputed_identity_index_only"
+  },
+  "capability_flags": {
+    "vlm_runtime_enabled": false,
+    "vlm_diagnostic_integration_planned": true,
+    "canonical_identity_index_runtime_ready": false,
+    "broad_fuzzy_customer_matching_enabled": false,
+    "alias_activation_allowed": false,
+    "db_truth_write_allowed": false,
+    "arbitrary_hebrew_receipt_support_claim_allowed": false,
+    "live_proof_promoted": false
+  },
+  "next_slice": {
+    "name": "diagnostic_vlm_structured_intake_replay",
+    "requirements": [
+      "Feature flag disabled by default",
+      "Replay cached/saved VLM output without requiring live provider calls in tests",
+      "Validate rows before matching",
+      "Emit stage counters from extracted to validated to candidate to canonical to price to cheaper/not-cheaper/unmatched",
+      "Do not write DB truth, activate aliases, enable broad fuzzy matching, or replace the current scan path blindly"
+    ]
+  }
+}

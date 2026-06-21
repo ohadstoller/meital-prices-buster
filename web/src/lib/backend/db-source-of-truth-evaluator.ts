@@ -187,6 +187,7 @@ export type DbGoldSetCaseOutcome =
   | "blocked_db_source_row_missing"
   | "blocked_ambiguous_db_source_code"
   | "pass_exact_source_code_expected_canonical"
+  | "pass_exact_source_code_catalog_search_equivalent"
   | "pass_no_executable_source_code_no_auto_match"
   | "pass_exact_source_code_not_found_no_auto_match"
   | "fail_false_positive_exact_match"
@@ -532,6 +533,29 @@ function evaluateGoldCase(
   }
 
   if (expectedCanonicalKey !== matchedCanonicalKey) {
+    if (
+      isCatalogSearchCanonicalEquivalent({
+        executableSourceCode,
+        goldCase,
+        matchedCanonicalKey,
+        matchedRows,
+      })
+    ) {
+      return {
+        ...base,
+        outcome: "pass_exact_source_code_catalog_search_equivalent",
+        matchedCanonicalKeys,
+        matchedSourceRowRefs,
+        falsePositive: false,
+        wrongCanonicalMatch: false,
+        blockers: uniqueStrings([
+          "exact_source_code_maps_catalog_search_canonical_equivalent",
+          "still_blocked_until_evaluator_promotion_policy",
+          ...goldCase.blockers,
+        ]),
+      };
+    }
+
     return {
       ...base,
       outcome: "fail_wrong_canonical_exact_match",
@@ -559,6 +583,34 @@ function evaluateGoldCase(
       ...goldCase.blockers,
     ]),
   };
+}
+
+function isCatalogSearchCanonicalEquivalent(input: {
+  executableSourceCode: string;
+  goldCase: GoldSetCase;
+  matchedCanonicalKey: string;
+  matchedRows: DbSourceProductSnapshotRow[];
+}) {
+  if (
+    input.goldCase.case_type !== "barcode_positive" ||
+    input.goldCase.expected_decision !== "accept" ||
+    !input.goldCase.expected_canonical_key
+  ) {
+    return false;
+  }
+
+  if (
+    !input.matchedCanonicalKey.startsWith("cp_catalog_search_") ||
+    !input.matchedCanonicalKey.endsWith(`_${input.executableSourceCode}`)
+  ) {
+    return false;
+  }
+
+  return input.matchedRows.every(
+    (row) =>
+      row.sourceItemCode === input.executableSourceCode &&
+      row.canonicalKey === input.matchedCanonicalKey,
+  );
 }
 
 function executableSourceCodeForCase(goldCase: GoldSetCase) {
@@ -594,7 +646,9 @@ function summarizeCases(cases: DbGoldSetCaseEvaluation[]) {
     cases: cases.length,
     executableExactCodeCases: cases.filter((goldCase) => goldCase.executableSourceCode !== null)
       .length,
-    exactPositivePass: countOutcome(cases, "pass_exact_source_code_expected_canonical"),
+    exactPositivePass:
+      countOutcome(cases, "pass_exact_source_code_expected_canonical") +
+      countOutcome(cases, "pass_exact_source_code_catalog_search_equivalent"),
     missingPositiveSourceRows: countOutcome(cases, "blocked_db_source_row_missing"),
     unresolvedBarcodeCases: countOutcome(cases, "blocked_missing_resolved_barcode"),
     blockedAliasOrFuzzyCases: countOutcome(cases, "blocked_alias_or_fuzzy_not_executable"),

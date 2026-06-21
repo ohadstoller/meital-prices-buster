@@ -63,6 +63,7 @@ interface Options {
   goldSetPath: string;
   mappingContractPath: string;
   oneStoreExactCodeImportReportPath: string | null;
+  selectedStoreCatalogSearchImportReportPath: string | null;
   seedApprovalPath: string;
   snapshotPath: string | null;
   storePriceApprovalPath: string;
@@ -94,6 +95,7 @@ function parseArgs(argv: string[]): Options {
     goldSetPath: DEFAULT_GOLD_SET_PATH,
     mappingContractPath: DEFAULT_MAPPING_CONTRACT_PATH,
     oneStoreExactCodeImportReportPath: null,
+    selectedStoreCatalogSearchImportReportPath: null,
     seedApprovalPath: DEFAULT_SEED_APPROVAL_PATH,
     snapshotPath: null,
     storePriceApprovalPath: DEFAULT_STORE_PRICE_APPROVAL_PATH,
@@ -166,6 +168,12 @@ function parseArgs(argv: string[]): Options {
 
     if (arg === "--one-store-exact-code-import-report") {
       options.oneStoreExactCodeImportReportPath = requireNextArg(argv, index, arg);
+      index += 1;
+      continue;
+    }
+
+    if (arg === "--selected-store-catalog-search-import-report") {
+      options.selectedStoreCatalogSearchImportReportPath = requireNextArg(argv, index, arg);
       index += 1;
       continue;
     }
@@ -746,6 +754,130 @@ function loadBroaderStoreExactCodeImportCounts(
     sourceProducts,
     storePrices,
     stores: broaderProofStores,
+  };
+}
+
+function loadSelectedStoreCatalogSearchImportCounts(
+  reportPath: string | null,
+): DbControlledCatalogExpansionCounts | undefined {
+  if (!reportPath) return undefined;
+
+  const report = JSON.parse(readFileSync(reportPath, "utf8")) as {
+    artifactKind?: unknown;
+    capabilityFlags?: {
+      activeAliasesWritten?: unknown;
+      aliasActivationAllowed?: unknown;
+      fuzzyMatchingAllowed?: unknown;
+      liveProofPromoted?: unknown;
+    };
+    counts?: {
+      selected_stores?: unknown;
+    };
+    databaseCounts?: {
+      active_aliases_for_imported_barcodes?: unknown;
+      content_bound_alias_rows?: unknown;
+      content_bound_source_products?: unknown;
+      content_bound_store_prices?: unknown;
+      inactive_product_aliases?: unknown;
+      source_products?: unknown;
+      store_prices?: unknown;
+    };
+    policy?: {
+      arbitrary_hebrew_receipt_support_claimed?: unknown;
+      fuzzy_matching_enabled?: unknown;
+      import_policy?: unknown;
+      no_manual_receipt_codes_as_truth?: unknown;
+    };
+    selectedStores?: unknown;
+    status?: unknown;
+  };
+
+  if (report.artifactKind !== "selected_store_catalog_search_import_report") {
+    throw new Error(
+      "Unsupported selected-store catalog-search import report: expected selected_store_catalog_search_import_report.",
+    );
+  }
+  if (!isVerifiedSelectedStoreExpansionStatus(report.status)) {
+    throw new Error(
+      `Selected-store catalog-search import report is not verified/written: ${String(report.status)}`,
+    );
+  }
+  const counts = report.databaseCounts;
+  if (!counts) {
+    throw new Error("Selected-store catalog-search import report is missing databaseCounts.");
+  }
+  if (
+    report.policy?.import_policy !== "selected_store_catalog_search_import_2026_06_19" ||
+    report.policy?.no_manual_receipt_codes_as_truth !== true ||
+    report.policy?.fuzzy_matching_enabled !== false ||
+    report.policy?.arbitrary_hebrew_receipt_support_claimed !== false
+  ) {
+    throw new Error("Selected-store catalog-search import report policy is not fail-closed.");
+  }
+  if (
+    report.capabilityFlags?.activeAliasesWritten !== false ||
+    report.capabilityFlags?.aliasActivationAllowed !== false ||
+    report.capabilityFlags?.fuzzyMatchingAllowed !== false ||
+    report.capabilityFlags?.liveProofPromoted !== false
+  ) {
+    throw new Error("Selected-store catalog-search import report capability flags are not fail-closed.");
+  }
+  if (nonNegativeInteger(report.counts?.selected_stores, "counts.selected_stores") !== 2) {
+    throw new Error("Selected-store catalog-search import report must include exactly two selected stores.");
+  }
+  if (!Array.isArray(report.selectedStores) || report.selectedStores.length !== 2) {
+    throw new Error("Selected-store catalog-search import report must include exactly two selected stores.");
+  }
+  const selectedStoreKeys = new Set(
+    report.selectedStores.map((store) => {
+      const value = store as { chainKey?: unknown; externalStoreId?: unknown };
+      return `${String(value.chainKey)}:${String(value.externalStoreId)}`;
+    }),
+  );
+  if (!selectedStoreKeys.has("shufersal:179") || !selectedStoreKeys.has("rami_levy:055")) {
+    throw new Error("Selected-store catalog-search import report is not for the locked comparison stores.");
+  }
+
+  const canonicalProducts = nonNegativeInteger(
+    counts.content_bound_alias_rows,
+    "databaseCounts.content_bound_alias_rows",
+  );
+  const inactiveProductAliases = nonNegativeInteger(
+    counts.inactive_product_aliases,
+    "databaseCounts.inactive_product_aliases",
+  );
+  const sourceProducts = nonNegativeInteger(
+    counts.source_products,
+    "databaseCounts.source_products",
+  );
+  const storePrices = nonNegativeInteger(counts.store_prices, "databaseCounts.store_prices");
+  const contentBoundSourceProducts = nonNegativeInteger(
+    counts.content_bound_source_products,
+    "databaseCounts.content_bound_source_products",
+  );
+  const contentBoundStorePrices = nonNegativeInteger(
+    counts.content_bound_store_prices,
+    "databaseCounts.content_bound_store_prices",
+  );
+  const activeImportedAliases = nonNegativeInteger(
+    counts.active_aliases_for_imported_barcodes,
+    "databaseCounts.active_aliases_for_imported_barcodes",
+  );
+
+  if (
+    canonicalProducts !== inactiveProductAliases ||
+    sourceProducts !== contentBoundSourceProducts ||
+    storePrices !== contentBoundStorePrices ||
+    activeImportedAliases !== 0
+  ) {
+    throw new Error("Selected-store catalog-search import report databaseCounts are not fail-closed.");
+  }
+
+  return {
+    canonicalProducts,
+    inactiveProductAliases,
+    sourceProducts,
+    storePrices,
   };
 }
 
@@ -1447,12 +1579,19 @@ async function main() {
   const broaderStoreExactCodeImportCounts = loadBroaderStoreExactCodeImportCounts(
     options.broaderStoreExactCodeImportReportPath,
   );
+  const selectedStoreCatalogSearchImportCounts =
+    loadSelectedStoreCatalogSearchImportCounts(
+      options.selectedStoreCatalogSearchImportReportPath,
+    );
   const snapshot = await loadSnapshot(options, seedImportId, storePriceScope);
   const report = buildDbSourceOfTruthEvaluatorReport({
     approvedActiveAliasManifest,
     controlledCatalogExpansionCounts: addControlledCounts(
-      addControlledCounts(controlledCatalogExpansionCounts, oneStoreExactCodeImportCounts),
-      broaderStoreExactCodeImportCounts,
+      addControlledCounts(
+        addControlledCounts(controlledCatalogExpansionCounts, oneStoreExactCodeImportCounts),
+        broaderStoreExactCodeImportCounts,
+      ),
+      selectedStoreCatalogSearchImportCounts,
     ),
     fixture: sourceArtifacts.fixture,
     goldSet,
