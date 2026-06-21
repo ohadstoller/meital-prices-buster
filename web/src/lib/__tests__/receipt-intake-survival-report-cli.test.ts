@@ -40,6 +40,13 @@ describe(
           ocr_attempted_count: 21,
           ocr_line_count_total: 210,
           parsed_line_count_total: 42,
+          parsed_rows_blocked_by_quantity_price: 3,
+          parsed_rows_with_code: 32,
+          parsed_rows_with_comparable_receipt_price: 31,
+          parsed_rows_with_receipt_line_total: 34,
+          parsed_rows_with_receipt_quantity: 8,
+          parsed_rows_with_receipt_unit_price: 5,
+          parsed_rows_without_code: 10,
           rejected_row_count_total: 8,
           scans_with_diagnostics: 21,
           scans_with_layout_tokens: 9,
@@ -50,6 +57,8 @@ describe(
           normalized_candidates_per_ocr_attempt: 2.38,
           parsed_lines_per_ocr_attempt: 2,
           parsed_to_normalized_candidate_rate_percent: 84,
+          receipt_price_comparable_row_rate_percent: 73.81,
+          receipt_unit_price_row_rate_percent: 11.9,
           rejected_to_observed_intake_row_rate_percent: 13.79,
         },
         strategy_counts: {
@@ -100,6 +109,7 @@ describe(
           normalized_candidates_per_ocr_attempt: 0,
           parsed_lines_per_ocr_attempt: 0,
           parsed_to_normalized_candidate_rate_percent: null,
+          receipt_price_comparable_row_rate_percent: 73.81,
         },
         blockers: expect.arrayContaining(["missing_intake_diagnostics"]),
       });
@@ -201,22 +211,51 @@ function corpusReport({
     scans_with_rejected_rows: 6,
   } as Record<string, unknown> | undefined,
   parsedRows = 42,
+  parsedRowShape,
 }: {
   includeIntakeDiagnostics?: boolean;
   intakeDiagnostics?: Record<string, unknown>;
   parsedRows?: number;
+  parsedRowShape?: Record<string, unknown>;
 } = {}) {
+  const resolvedParsedRowShape = parsedRowShape ?? defaultParsedRowShape(parsedRows);
+
   return {
     aggregate: {
       ...(includeIntakeDiagnostics ? { intake_diagnostics: intakeDiagnostics } : {}),
       ocr_attempted_count: 21,
       parsed_row_shape: {
         total_rows: parsedRows,
+        ...resolvedParsedRowShape,
       },
     },
     artifact: "live_ocr_corpus_smoke",
     images_uploaded: 23,
     status: "test_only_not_evidence",
     total_images_discovered: 23,
+  };
+}
+
+function defaultParsedRowShape(parsedRows: number): Record<string, unknown> {
+  if (parsedRows === 0) {
+    return {
+      rows_with_code: 0,
+      rows_without_code: 0,
+      rows_with_receipt_line_total: 0,
+      rows_with_receipt_quantity: 0,
+      rows_with_receipt_unit_price: 0,
+      rows_with_comparable_receipt_price: 0,
+      rows_blocked_by_quantity_price: 0,
+    };
+  }
+
+  return {
+    rows_with_code: 32,
+    rows_without_code: 10,
+    rows_with_receipt_line_total: 34,
+    rows_with_receipt_quantity: 8,
+    rows_with_receipt_unit_price: 5,
+    rows_with_comparable_receipt_price: 31,
+    rows_blocked_by_quantity_price: 3,
   };
 }

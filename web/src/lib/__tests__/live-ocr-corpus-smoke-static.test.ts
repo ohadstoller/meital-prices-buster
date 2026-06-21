@@ -81,6 +81,8 @@ interface SmokeReport {
       rows_with_receipt_line_total: number;
       rows_with_receipt_quantity: number;
       rows_with_receipt_unit_price: number;
+      rows_with_comparable_receipt_price: number;
+      rows_blocked_by_quantity_price: number;
       matched_rows_without_code: number;
       unmatched_rows_without_code: number;
     };
@@ -128,6 +130,8 @@ interface SmokeReport {
       rows_with_receipt_line_total: number;
       rows_with_receipt_quantity: number;
       rows_with_receipt_unit_price: number;
+      rows_with_comparable_receipt_price: number;
+      rows_blocked_by_quantity_price: number;
       matched_rows_without_code: number;
       unmatched_rows_without_code: number;
     };
@@ -495,6 +499,8 @@ describe("live OCR corpus smoke harness", () => {
         rows_with_receipt_line_total: 2,
         rows_with_receipt_quantity: 1,
         rows_with_receipt_unit_price: 1,
+        rows_with_comparable_receipt_price: 2,
+        rows_blocked_by_quantity_price: 0,
         matched_rows_without_code: 1,
         unmatched_rows_without_code: 1,
       });
@@ -505,6 +511,8 @@ describe("live OCR corpus smoke harness", () => {
         rows_with_receipt_line_total: 2,
         rows_with_receipt_quantity: 1,
         rows_with_receipt_unit_price: 1,
+        rows_with_comparable_receipt_price: 2,
+        rows_blocked_by_quantity_price: 0,
         matched_rows_without_code: 1,
         unmatched_rows_without_code: 1,
       });
@@ -638,6 +646,139 @@ describe("live OCR corpus smoke harness", () => {
           matched_source_not_cheaper: 1,
           no_seed_source_match: 1,
         },
+      });
+    } finally {
+      await api.close();
+    }
+  });
+
+  it("marks multi-unit rows without unit price as not comparable price evidence", async () => {
+    const receiptCorpus = createReceiptCorpus([["quantity-total-only.jpg", "image"]]);
+    const api = await startFakeApi({
+      scanResponseForOrdinal: () => ({
+        sessionId: "scan_quantity_total_only",
+        products: [],
+        unmatchedProducts: [
+          {
+            id: "blocked_quantity_row",
+            barcode: "8410376037883",
+            name: "עוגיות שוקולד ציפס",
+            pricePaid: 37.2,
+            reason: "blocked_columnar_price",
+            receiptLineTotal: 37.2,
+            receiptQuantity: 3,
+            receiptUnitPrice: null,
+          },
+        ],
+        intake: {
+          mode: "google_vision_ocr_code_name_price_lines",
+          ocrAttempted: true,
+          evidenceStatus: "ocr_benchmark_accepted_exact_code_and_name_price_lines",
+          detectedReceiptTotal: 327,
+        },
+        capabilityFlags: {
+          storePricesAvailable: true,
+          livePriceComparisonReady: false,
+        },
+      }),
+    });
+
+    try {
+      const { stdout } = await execFileAsync(
+        "node",
+        [
+          scriptPath,
+          "--base-url",
+          api.baseUrl,
+          "--receipts-dir",
+          receiptCorpus.receiptsDir,
+          "--expect-ocr",
+          "--include-parsed-rows",
+        ],
+        {
+          cwd: repoRoot,
+          encoding: "utf8",
+          timeout: 10_000,
+        },
+      );
+      const report = JSON.parse(stdout) as SmokeReport;
+
+      expect(report.aggregate.parsed_row_shape).toMatchObject({
+        total_rows: 1,
+        rows_with_receipt_line_total: 1,
+        rows_with_receipt_quantity: 1,
+        rows_with_receipt_unit_price: 0,
+        rows_with_comparable_receipt_price: 0,
+        rows_blocked_by_quantity_price: 1,
+      });
+      expect(report.scans[0].parsedRows?.[0]).toMatchObject({
+        receipt_line_total: 37.2,
+        receipt_quantity: 3,
+        receipt_unit_price: null,
+      });
+    } finally {
+      await api.close();
+    }
+  });
+
+  it("marks fractional quantity rows without unit price as not comparable price evidence", async () => {
+    const receiptCorpus = createReceiptCorpus([["weighted-total-only.jpg", "image"]]);
+    const api = await startFakeApi({
+      scanResponseForOrdinal: () => ({
+        sessionId: "scan_weighted_total_only",
+        products: [],
+        unmatchedProducts: [
+          {
+            id: "blocked_weighted_row",
+            barcode: "22",
+            name: "עגבניה",
+            pricePaid: 4.88,
+            reason: "blocked_columnar_price",
+            receiptLineTotal: 4.88,
+            receiptQuantity: 0.41,
+            receiptUnitPrice: null,
+          },
+        ],
+        intake: {
+          mode: "google_vision_ocr_code_name_price_lines",
+          ocrAttempted: true,
+          evidenceStatus: "ocr_benchmark_accepted_exact_code_and_name_price_lines",
+          detectedReceiptTotal: 18.36,
+        },
+        capabilityFlags: {
+          storePricesAvailable: true,
+          livePriceComparisonReady: false,
+        },
+      }),
+    });
+
+    try {
+      const { stdout } = await execFileAsync(
+        "node",
+        [
+          scriptPath,
+          "--base-url",
+          api.baseUrl,
+          "--receipts-dir",
+          receiptCorpus.receiptsDir,
+          "--expect-ocr",
+          "--include-parsed-rows",
+        ],
+        {
+          cwd: repoRoot,
+          encoding: "utf8",
+          timeout: 10_000,
+        },
+      );
+      const report = JSON.parse(stdout) as SmokeReport;
+
+      expect(report.aggregate.parsed_row_shape).toMatchObject({
+        total_rows: 1,
+        rows_with_receipt_line_total: 1,
+        rows_with_receipt_quantity: 1,
+        rows_with_receipt_unit_price: 0,
+        rows_with_comparable_receipt_price: 0,
+        rows_blocked_by_quantity_price: 1,
       });
     } finally {
       await api.close();

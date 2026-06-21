@@ -1,0 +1,54 @@
+{
+  "artifact": "receipt_intake_survival_report",
+  "artifact_version": "1.0",
+  "blockers": [
+    "intake_survival_gate_is_diagnostic_only",
+    "ground_truth_row_recall_not_scored",
+    "matching_source_evidence_still_required"
+  ],
+  "capability_flags": {
+    "mayActivateAliases": false,
+    "mayClaimArbitraryHebrewReceiptSupport": false,
+    "mayEnableBroadFuzzyMatching": false,
+    "mayPromoteLiveProof": false,
+    "mayUseAsMatchingEvidence": false,
+    "mayWriteDb": false
+  },
+  "counts": {
+    "accepted_corpus_rows_from_scan_response": 57,
+    "images_uploaded": 1,
+    "normalized_candidate_count_total": 57,
+    "ocr_attempted_count": 1,
+    "ocr_line_count_total": 218,
+    "parsed_line_count_total": 57,
+    "parsed_rows_blocked_by_quantity_price": 0,
+    "parsed_rows_with_code": 57,
+    "parsed_rows_with_comparable_receipt_price": 0,
+    "parsed_rows_with_receipt_line_total": 0,
+    "parsed_rows_with_receipt_quantity": 0,
+    "parsed_rows_with_receipt_unit_price": 0,
+    "parsed_rows_without_code": 0,
+    "rejected_row_count_total": 27,
+    "scans_with_diagnostics": 1,
+    "scans_with_layout_tokens": 1,
+    "scans_with_rejected_rows": 1,
+    "total_images_discovered": 1
+  },
+  "generated_at": "2026-06-21T15:41:44.562Z",
+  "input_refs": {
+    "corpus_ref": "docs/data/receipt-intake-price-evidence-corpus-smoke-2026-06-21.json"
+  },
+  "metrics": {
+    "normalized_candidates_per_ocr_attempt": 57,
+    "parsed_lines_per_ocr_attempt": 57,
+    "parsed_to_normalized_candidate_rate_percent": 100,
+    "receipt_price_comparable_row_rate_percent": 0,
+    "receipt_unit_price_row_rate_percent": 0,
+    "rejected_to_observed_intake_row_rate_percent": 32.14
+  },
+  "status": "diagnostic_intake_survival_measured",
+  "strategy_counts": {
+    "layout_columnar_code_name_row": 30,
+    "columnar_code_name_block": 27
+  }
+}

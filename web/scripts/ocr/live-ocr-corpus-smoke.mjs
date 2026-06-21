@@ -577,6 +577,9 @@ function summarizeAggregateCodeShape(scans) {
 }
 
 function summarizeParsedRowShape(parsedRows) {
+  const rowsWithComparableReceiptPrice = parsedRows.filter(hasComparableReceiptPrice).length;
+  const rowsBlockedByQuantityPrice = parsedRows.filter(hasBlockedQuantityPrice).length;
+
   return {
     total_rows: parsedRows.length,
     rows_with_code: parsedRows.filter((row) => typeof row.code === "string").length,
@@ -586,6 +589,8 @@ function summarizeParsedRowShape(parsedRows) {
     rows_with_receipt_quantity: parsedRows.filter((row) => row.receipt_quantity !== null).length,
     rows_with_receipt_unit_price: parsedRows.filter((row) => row.receipt_unit_price !== null)
       .length,
+    rows_with_comparable_receipt_price: rowsWithComparableReceiptPrice,
+    rows_blocked_by_quantity_price: rowsBlockedByQuantityPrice,
     matched_rows_without_code: parsedRows.filter(
       (row) => row.code === null && row.matched_seed_source === true,
     ).length,
@@ -607,6 +612,11 @@ function summarizeAggregateParsedRowShape(scans) {
         summary.rows_with_receipt_quantity + scan.parsedRowShape.rows_with_receipt_quantity,
       rows_with_receipt_unit_price:
         summary.rows_with_receipt_unit_price + scan.parsedRowShape.rows_with_receipt_unit_price,
+      rows_with_comparable_receipt_price:
+        summary.rows_with_comparable_receipt_price +
+        scan.parsedRowShape.rows_with_comparable_receipt_price,
+      rows_blocked_by_quantity_price:
+        summary.rows_blocked_by_quantity_price + scan.parsedRowShape.rows_blocked_by_quantity_price,
       matched_rows_without_code:
         summary.matched_rows_without_code + scan.parsedRowShape.matched_rows_without_code,
       unmatched_rows_without_code:
@@ -619,10 +629,31 @@ function summarizeAggregateParsedRowShape(scans) {
       rows_with_receipt_line_total: 0,
       rows_with_receipt_quantity: 0,
       rows_with_receipt_unit_price: 0,
+      rows_with_comparable_receipt_price: 0,
+      rows_blocked_by_quantity_price: 0,
       matched_rows_without_code: 0,
       unmatched_rows_without_code: 0,
     },
   );
+}
+
+function hasComparableReceiptPrice(row) {
+  if (row.receipt_unit_price !== null) return true;
+  if (row.receipt_line_total === null) return false;
+  return row.receipt_quantity === null || isSingleQuantity(row.receipt_quantity);
+}
+
+function hasBlockedQuantityPrice(row) {
+  return (
+    row.receipt_line_total !== null &&
+    row.receipt_unit_price === null &&
+    typeof row.receipt_quantity === "number" &&
+    !isSingleQuantity(row.receipt_quantity)
+  );
+}
+
+function isSingleQuantity(value) {
+  return typeof value === "number" && Math.abs(value - 1) < 0.001;
 }
 
 function summarizeAggregateIntakeDiagnostics(scans) {

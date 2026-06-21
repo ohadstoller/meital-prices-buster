@@ -24,6 +24,13 @@ interface IntakeSurvivalReport {
     ocr_attempted_count: number;
     ocr_line_count_total: number;
     parsed_line_count_total: number;
+    parsed_rows_blocked_by_quantity_price: number;
+    parsed_rows_with_code: number;
+    parsed_rows_with_comparable_receipt_price: number;
+    parsed_rows_with_receipt_line_total: number;
+    parsed_rows_with_receipt_quantity: number;
+    parsed_rows_with_receipt_unit_price: number;
+    parsed_rows_without_code: number;
     rejected_row_count_total: number;
     scans_with_diagnostics: number;
     scans_with_layout_tokens: number;
@@ -38,6 +45,8 @@ interface IntakeSurvivalReport {
     normalized_candidates_per_ocr_attempt: number | null;
     parsed_lines_per_ocr_attempt: number | null;
     parsed_to_normalized_candidate_rate_percent: number | null;
+    receipt_price_comparable_row_rate_percent: number | null;
+    receipt_unit_price_row_rate_percent: number | null;
     rejected_to_observed_intake_row_rate_percent: number | null;
   };
   status:
@@ -119,7 +128,8 @@ function parseArgs(argv: string[]): CliOptions {
 function run(options: CliOptions): IntakeSurvivalReport {
   const corpus = normalizeCorpus(loadJson(options.corpusPath));
   const diagnostics = normalizeIntakeDiagnostics(corpus.aggregate.intake_diagnostics);
-  const acceptedCorpusRows = normalizeParsedRowShape(corpus.aggregate.parsed_row_shape).total_rows;
+  const parsedRowShape = normalizeParsedRowShape(corpus.aggregate.parsed_row_shape);
+  const acceptedCorpusRows = parsedRowShape.total_rows;
   const ocrAttemptedCount = nonNegativeInteger(
     corpus.aggregate.ocr_attempted_count,
     "aggregate.ocr_attempted_count",
@@ -145,6 +155,14 @@ function run(options: CliOptions): IntakeSurvivalReport {
       ocr_attempted_count: ocrAttemptedCount,
       ocr_line_count_total: diagnostics.ocr_line_count_total,
       parsed_line_count_total: diagnostics.parsed_line_count_total,
+      parsed_rows_blocked_by_quantity_price: parsedRowShape.rows_blocked_by_quantity_price,
+      parsed_rows_with_code: parsedRowShape.rows_with_code,
+      parsed_rows_with_comparable_receipt_price:
+        parsedRowShape.rows_with_comparable_receipt_price,
+      parsed_rows_with_receipt_line_total: parsedRowShape.rows_with_receipt_line_total,
+      parsed_rows_with_receipt_quantity: parsedRowShape.rows_with_receipt_quantity,
+      parsed_rows_with_receipt_unit_price: parsedRowShape.rows_with_receipt_unit_price,
+      parsed_rows_without_code: parsedRowShape.rows_without_code,
       rejected_row_count_total: diagnostics.rejected_row_count_total,
       scans_with_diagnostics: diagnostics.scans_with_diagnostics,
       scans_with_layout_tokens: diagnostics.scans_with_layout_tokens,
@@ -170,6 +188,14 @@ function run(options: CliOptions): IntakeSurvivalReport {
       parsed_to_normalized_candidate_rate_percent: percentOrNull(
         diagnostics.parsed_line_count_total,
         diagnostics.normalized_candidate_count_total,
+      ),
+      receipt_price_comparable_row_rate_percent: percentOrNull(
+        parsedRowShape.rows_with_comparable_receipt_price,
+        acceptedCorpusRows,
+      ),
+      receipt_unit_price_row_rate_percent: percentOrNull(
+        parsedRowShape.rows_with_receipt_unit_price,
+        acceptedCorpusRows,
       ),
       rejected_to_observed_intake_row_rate_percent: percentOrNull(
         diagnostics.rejected_row_count_total,
@@ -266,13 +292,81 @@ function normalizeIntakeDiagnostics(value: unknown): IntakeDiagnosticsAggregate 
   };
 }
 
-function normalizeParsedRowShape(value: unknown): { total_rows: number } {
+interface ParsedRowShapeAggregate {
+  total_rows: number;
+  rows_blocked_by_quantity_price: number;
+  rows_with_code: number;
+  rows_with_comparable_receipt_price: number;
+  rows_with_receipt_line_total: number;
+  rows_with_receipt_quantity: number;
+  rows_with_receipt_unit_price: number;
+  rows_without_code: number;
+}
+
+function normalizeParsedRowShape(value: unknown): ParsedRowShapeAggregate {
   if (!isRecord(value)) {
     throw new Error("aggregate.parsed_row_shape is required.");
   }
+  const totalRows = nonNegativeInteger(value.total_rows, "aggregate.parsed_row_shape.total_rows");
+  const rowsWithReceiptLineTotal = optionalNonNegativeInteger(
+    value.rows_with_receipt_line_total,
+    "aggregate.parsed_row_shape.rows_with_receipt_line_total",
+  );
+  const rowsWithReceiptQuantity = optionalNonNegativeInteger(
+    value.rows_with_receipt_quantity,
+    "aggregate.parsed_row_shape.rows_with_receipt_quantity",
+  );
+  const rowsWithReceiptUnitPrice = optionalNonNegativeInteger(
+    value.rows_with_receipt_unit_price,
+    "aggregate.parsed_row_shape.rows_with_receipt_unit_price",
+  );
+
   return {
-    total_rows: nonNegativeInteger(value.total_rows, "aggregate.parsed_row_shape.total_rows"),
+    total_rows: totalRows,
+    rows_blocked_by_quantity_price: optionalNonNegativeInteger(
+      value.rows_blocked_by_quantity_price,
+      "aggregate.parsed_row_shape.rows_blocked_by_quantity_price",
+    ),
+    rows_with_code: optionalNonNegativeInteger(
+      value.rows_with_code,
+      "aggregate.parsed_row_shape.rows_with_code",
+    ),
+    rows_with_comparable_receipt_price:
+      value.rows_with_comparable_receipt_price === undefined
+        ? inferComparableReceiptPriceRows({
+            rowsWithReceiptLineTotal,
+            rowsWithReceiptQuantity,
+            rowsWithReceiptUnitPrice,
+            totalRows,
+          })
+        : nonNegativeInteger(
+            value.rows_with_comparable_receipt_price,
+            "aggregate.parsed_row_shape.rows_with_comparable_receipt_price",
+          ),
+    rows_with_receipt_line_total: rowsWithReceiptLineTotal,
+    rows_with_receipt_quantity: rowsWithReceiptQuantity,
+    rows_with_receipt_unit_price: rowsWithReceiptUnitPrice,
+    rows_without_code: optionalNonNegativeInteger(
+      value.rows_without_code,
+      "aggregate.parsed_row_shape.rows_without_code",
+    ),
   };
+}
+
+function inferComparableReceiptPriceRows({
+  rowsWithReceiptLineTotal,
+  rowsWithReceiptQuantity,
+  rowsWithReceiptUnitPrice,
+  totalRows,
+}: {
+  rowsWithReceiptLineTotal: number;
+  rowsWithReceiptQuantity: number;
+  rowsWithReceiptUnitPrice: number;
+  totalRows: number;
+}): number {
+  if (rowsWithReceiptLineTotal === 0 && rowsWithReceiptUnitPrice === 0) return 0;
+  const blockedQuantityRows = Math.max(0, rowsWithReceiptQuantity - rowsWithReceiptUnitPrice);
+  return Math.min(totalRows, Math.max(0, rowsWithReceiptLineTotal - blockedQuantityRows));
 }
 
 function normalizeCountRecord(value: unknown, fieldName: string): Record<string, number> {
@@ -330,6 +424,11 @@ function nonNegativeInteger(value: unknown, fieldName: string): number {
     throw new Error(`${fieldName} must be a non-negative integer.`);
   }
   return value;
+}
+
+function optionalNonNegativeInteger(value: unknown, fieldName: string): number {
+  if (value === undefined) return 0;
+  return nonNegativeInteger(value, fieldName);
 }
 
 function ratioOrNull(numerator: number, denominator: number): number | null {
