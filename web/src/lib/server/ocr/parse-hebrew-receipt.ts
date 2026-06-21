@@ -1,7 +1,10 @@
 import type { ReceiptLineInput } from "@/lib/backend/runtime-matcher";
 import { classifySourceCode } from "@/lib/product-identity/classify-source-code";
 import { isCompositeOrOptionReceiptName } from "@/lib/product-identity/receipt-line-quality";
-import { normalizeHebrewReceiptIntakeRows } from "./receipt-intake-normalizer";
+import {
+  normalizeHebrewReceiptIntakeRows,
+  type ReceiptIntakeNormalizerOptions,
+} from "./receipt-intake-normalizer";
 
 const MAX_OCR_LINES = 80;
 const SUMMARY_OR_PAYMENT_HINTS =
@@ -54,6 +57,7 @@ export interface ParsedOcrReceiptLine {
 
 export interface HebrewReceiptParserOptions {
   includeNameOnlyPriceLines?: boolean;
+  ocrLayout?: ReceiptIntakeNormalizerOptions["layout"];
 }
 
 export function parseHebrewReceiptTextToLines(
@@ -66,7 +70,9 @@ export function parseHebrewReceiptTextToLines(
     .split(/\r?\n/u)
     .map((line) => normalizeOcrLine(line))
     .filter((line) => line.length > 0);
-  const normalizedIntake = normalizeHebrewReceiptIntakeRows(rows);
+  const normalizedIntake = normalizeHebrewReceiptIntakeRows(rows, {
+    layout: options.ocrLayout,
+  });
   const consumedIntakeRows = normalizedIntake.consumedRowIndexes;
   for (const intakeLine of toReceiptLines(normalizedIntake.candidates)) {
     if (parsedLines.length >= MAX_OCR_LINES) break;

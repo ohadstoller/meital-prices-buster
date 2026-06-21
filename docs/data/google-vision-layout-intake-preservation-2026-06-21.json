@@ -1,0 +1,46 @@
+{
+  "artifact": "google_vision_layout_intake_preservation",
+  "artifact_version": "1.0",
+  "created_at": "2026-06-21",
+  "scope": "local_code_and_unit_verification",
+  "output_sanitized": true,
+  "raw_ocr_text_committed": false,
+  "raw_receipt_path_committed": false,
+  "provider_request_feature": "DOCUMENT_TEXT_DETECTION",
+  "official_docs_basis": {
+    "source": "Google Cloud Vision API documentation",
+    "finding": "DOCUMENT_TEXT_DETECTION exposes fullTextAnnotation pages, blocks, paragraphs, words, symbols, confidence, and bounding boxes."
+  },
+  "preserved_layout_fields": [
+    "pages",
+    "blocks",
+    "tokens",
+    "confidence",
+    "bounding_box_vertices",
+    "page_relative_bounds"
+  ],
+  "intake_bridge": {
+    "google_vision_result_has_optional_layout": true,
+    "scan_route_passes_layout_to_parser": true,
+    "normalizer_records_layout_counters": true,
+    "geometry_driven_row_reconstruction_enabled": false
+  },
+  "verification": {
+    "targeted_tests": [
+      "pnpm --dir web exec vitest run src/app/api/scan/__tests__/route.test.ts src/lib/server/ocr/__tests__/google-vision.test.ts src/lib/server/ocr/__tests__/parse-hebrew-receipt.test.ts --pool=forks --maxWorkers=1"
+    ],
+    "typecheck": "pnpm --dir web exec tsc --noEmit",
+    "lint": "pnpm --dir web lint",
+    "full_tests": "pnpm --dir web test",
+    "result": "passed"
+  },
+  "gates_not_moved": [
+    "db_truth_import",
+    "alias_activation",
+    "broad_fuzzy_matching",
+    "customer_facing_cheaper_evidence",
+    "arbitrary_hebrew_receipt_support",
+    "live_proof_promotion",
+    "railway_deploy"
+  ]
+}

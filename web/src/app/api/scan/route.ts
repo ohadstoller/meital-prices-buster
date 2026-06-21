@@ -158,6 +158,7 @@ async function resolveReceiptIntake(parsedRequest: ParsedScanRequest) {
     const includeNameOnlyPriceLines = isOcrNameOnlyRuntimeFeedEnabled();
     const receiptLines = parseHebrewReceiptTextToLines(ocrResult.text, {
       includeNameOnlyPriceLines,
+      ocrLayout: ocrResult.layout,
     });
     const detectedReceiptTotal = parseHebrewReceiptTotal(ocrResult.text);
     const sanitizedHeaderText = extractSanitizedReceiptHeaderText(ocrResult.text);

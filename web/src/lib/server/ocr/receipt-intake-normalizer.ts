@@ -52,6 +52,21 @@ export interface ReceiptIntakeNormalizationResult {
   consumedRowIndexes: Set<number>;
   rejectedRows: RejectedReceiptIntakeRow[];
   strategyCounts: Record<string, number>;
+  layoutCounters: ReceiptIntakeLayoutCounters;
+}
+
+export interface ReceiptIntakeLayoutCounters {
+  pages: number;
+  blocks: number;
+  tokens: number;
+}
+
+export interface ReceiptIntakeNormalizerOptions {
+  layout?: {
+    pages?: readonly unknown[];
+    blocks?: readonly unknown[];
+    tokens?: readonly unknown[];
+  };
 }
 
 interface ProductCandidate {
@@ -62,28 +77,32 @@ interface ProductCandidate {
 
 export function normalizeHebrewReceiptIntakeText(
   text: string,
+  options: ReceiptIntakeNormalizerOptions = {},
 ): ReceiptIntakeNormalizationResult {
   return normalizeHebrewReceiptIntakeRows(
     text
       .split(/\r?\n/u)
       .map((line) => normalizeOcrLine(line))
       .filter((line) => line.length > 0),
+    options,
   );
 }
 
 export function normalizeHebrewReceiptIntakeRows(
   rows: string[],
+  options: ReceiptIntakeNormalizerOptions = {},
 ): ReceiptIntakeNormalizationResult {
   const columnarBlock = parseGenericColumnarCodeNameBlock(rows);
   return {
     ...columnarBlock,
     strategyCounts: countStrategies(columnarBlock.candidates),
+    layoutCounters: countLayout(options.layout),
   };
 }
 
 function parseGenericColumnarCodeNameBlock(
   rows: string[],
-): Omit<ReceiptIntakeNormalizationResult, "strategyCounts"> {
+): Omit<ReceiptIntakeNormalizationResult, "strategyCounts" | "layoutCounters"> {
   const emptyResult = {
     candidates: [],
     consumedRowIndexes: new Set<number>(),
@@ -318,6 +337,16 @@ function countStrategies(candidates: NormalizedReceiptRowCandidate[]) {
       (counts[candidate.extractionStrategy] ?? 0) + 1;
     return counts;
   }, {});
+}
+
+function countLayout(
+  layout: ReceiptIntakeNormalizerOptions["layout"] | undefined,
+): ReceiptIntakeLayoutCounters {
+  return {
+    pages: layout?.pages?.length ?? 0,
+    blocks: layout?.blocks?.length ?? 0,
+    tokens: layout?.tokens?.length ?? 0,
+  };
 }
 
 function normalizeOcrLine(line: string) {

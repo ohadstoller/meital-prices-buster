@@ -479,10 +479,27 @@ describe("parseHebrewReceiptTextToLines", () => {
       13.90
       1
     `;
-    const intake = normalizeHebrewReceiptIntakeText(text);
-    const lines = parseHebrewReceiptTextToLines(text);
+    const intake = normalizeHebrewReceiptIntakeText(text, {
+      layout: {
+        pages: [{}],
+        blocks: [{}, {}],
+        tokens: [{}, {}, {}],
+      },
+    });
+    const lines = parseHebrewReceiptTextToLines(text, {
+      ocrLayout: {
+        pages: [{}],
+        blocks: [{}, {}],
+        tokens: [{}, {}, {}],
+      },
+    });
 
     expect(intake.candidates.length).toBeGreaterThanOrEqual(18);
+    expect(intake.layoutCounters).toEqual({
+      pages: 1,
+      blocks: 2,
+      tokens: 3,
+    });
     expect(intake.strategyCounts).toEqual({
       columnar_code_name_block: intake.candidates.length,
     });
