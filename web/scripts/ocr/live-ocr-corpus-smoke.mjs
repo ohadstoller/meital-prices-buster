@@ -180,6 +180,7 @@ async function scanReceiptImage(baseUrl, imagePath, ordinal) {
   const ocrAttemptedFromError = OCR_ATTEMPT_ERROR_CODES.has(errorCode);
   const products = Array.isArray(body?.products) ? body.products : [];
   const unmatchedProducts = Array.isArray(body?.unmatchedProducts) ? body.unmatchedProducts : [];
+  const intakeDiagnostics = sanitizeIntakeDiagnostics(body?.intake?.diagnostics);
   const parsedRows = [
     ...products.map((product, rowIndex) =>
       sanitizeParsedRow({
@@ -245,6 +246,7 @@ async function scanReceiptImage(baseUrl, imagePath, ordinal) {
       Number.isFinite(body.intake.detectedReceiptTotal)
         ? Math.round(body.intake.detectedReceiptTotal * 100) / 100
         : null,
+    intakeDiagnostics,
     sanitized_header_text: sanitizeHeaderHint(body?.intake?.sanitizedHeaderText),
     ocrAttempted: body?.intake?.ocrAttempted === true || ocrAttemptedFromError,
     customerFacingCheaperRows: acceptedMatchedRows,
@@ -349,6 +351,7 @@ function buildReport({
   const parsedCodes = scans.flatMap((scan) => scan.parsedCodes);
   const parsedCodeShape = summarizeAggregateCodeShape(scans);
   const parsedRowShape = summarizeAggregateParsedRowShape(scans);
+  const intakeDiagnostics = summarizeAggregateIntakeDiagnostics(scans);
   const sourceOverlap = summarizeSourceOverlap(parsedCodes, sourceCatalog.sourceCodeSet);
   const locatedButNotCheaperRows = sum(scans, (scan) => scan.locatedButNotCheaperRows);
   const matchedProductCount = sum(scans, (scan) => scan.products);
@@ -397,6 +400,7 @@ function buildReport({
       unmatched_reason_counts: unmatchedReasonCounts,
       parsed_code_shape: parsedCodeShape,
       parsed_row_shape: parsedRowShape,
+      intake_diagnostics: intakeDiagnostics,
       parsed_source_overlap: {
         ...sourceOverlap,
         unmatched_no_seed_source_match_rows: unmatchedReasonCounts.no_seed_source_match ?? 0,
@@ -447,6 +451,39 @@ function sanitizeScanForOutput(scan, { includeParsedRows }) {
     delete sanitizedScan.parsedRows;
   }
   return sanitizedScan;
+}
+
+function sanitizeIntakeDiagnostics(value) {
+  if (!value || typeof value !== "object") return null;
+  const strategyCounts = sanitizeCountRecord(value.strategyCounts);
+  const layoutCounters = {
+    pages: nonNegativeInteger(value.layoutCounters?.pages),
+    blocks: nonNegativeInteger(value.layoutCounters?.blocks),
+    tokens: nonNegativeInteger(value.layoutCounters?.tokens),
+  };
+
+  return {
+    ocrLineCount: nonNegativeInteger(value.ocrLineCount),
+    normalizedCandidateCount: nonNegativeInteger(value.normalizedCandidateCount),
+    rejectedRowCount: nonNegativeInteger(value.rejectedRowCount),
+    strategyCounts,
+    layoutCounters,
+    parsedLineCount: nonNegativeInteger(value.parsedLineCount),
+  };
+}
+
+function sanitizeCountRecord(value) {
+  if (!value || typeof value !== "object") return {};
+  return Object.entries(value).reduce((record, [key, count]) => {
+    if (!/^[a-z0-9_:-]+$/u.test(key)) return record;
+    record[key] = nonNegativeInteger(count);
+    return record;
+  }, {});
+}
+
+function nonNegativeInteger(value) {
+  if (typeof value !== "number" || !Number.isFinite(value) || value < 0) return 0;
+  return Math.floor(value);
 }
 
 function countBy(values, getKey) {
@@ -530,6 +567,32 @@ function summarizeAggregateParsedRowShape(scans) {
       unmatched_rows_without_code: 0,
     },
   );
+}
+
+function summarizeAggregateIntakeDiagnostics(scans) {
+  const diagnostics = scans
+    .map((scan) => scan.intakeDiagnostics)
+    .filter((value) => value !== null);
+
+  return {
+    scans_with_diagnostics: diagnostics.length,
+    ocr_line_count_total: sum(diagnostics, (value) => value.ocrLineCount),
+    normalized_candidate_count_total: sum(
+      diagnostics,
+      (value) => value.normalizedCandidateCount,
+    ),
+    rejected_row_count_total: sum(diagnostics, (value) => value.rejectedRowCount),
+    parsed_line_count_total: sum(diagnostics, (value) => value.parsedLineCount),
+    strategy_counts: mergeCountRecords(diagnostics.map((value) => value.strategyCounts)),
+    layout_counters: {
+      pages: sum(diagnostics, (value) => value.layoutCounters.pages),
+      blocks: sum(diagnostics, (value) => value.layoutCounters.blocks),
+      tokens: sum(diagnostics, (value) => value.layoutCounters.tokens),
+    },
+    scans_with_layout_tokens: diagnostics.filter((value) => value.layoutCounters.tokens > 0)
+      .length,
+    scans_with_rejected_rows: diagnostics.filter((value) => value.rejectedRowCount > 0).length,
+  };
 }
 
 function summarizeSourceOverlap(parsedCodes, sourceCodeSet) {

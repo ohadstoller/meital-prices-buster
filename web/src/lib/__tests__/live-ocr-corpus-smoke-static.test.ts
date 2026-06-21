@@ -81,6 +81,21 @@ interface SmokeReport {
       matched_rows_without_code: number;
       unmatched_rows_without_code: number;
     };
+    intake_diagnostics: {
+      scans_with_diagnostics: number;
+      ocr_line_count_total: number;
+      normalized_candidate_count_total: number;
+      rejected_row_count_total: number;
+      parsed_line_count_total: number;
+      strategy_counts: Record<string, number>;
+      layout_counters: {
+        pages: number;
+        blocks: number;
+        tokens: number;
+      };
+      scans_with_layout_tokens: number;
+      scans_with_rejected_rows: number;
+    };
   };
   scans: Array<{
     ordinal: number;
@@ -113,6 +128,18 @@ interface SmokeReport {
       matched_rows_without_code: number;
       unmatched_rows_without_code: number;
     };
+    intakeDiagnostics: {
+      ocrLineCount: number;
+      normalizedCandidateCount: number;
+      rejectedRowCount: number;
+      strategyCounts: Record<string, number>;
+      layoutCounters: {
+        pages: number;
+        blocks: number;
+        tokens: number;
+      };
+      parsedLineCount: number;
+    } | null;
     parsedRows?: Array<{
       row_id: string;
       code: string | null;
@@ -159,6 +186,37 @@ describe("live OCR corpus smoke harness", () => {
           ocrAttempted: true,
           evidenceStatus: "ocr_output_test_only_not_benchmark_accepted",
           detectedReceiptTotal: ordinal === 1 ? 7.35 : null,
+          diagnostics:
+            ordinal === 1
+              ? {
+                  ocrLineCount: 12,
+                  normalizedCandidateCount: 2,
+                  rejectedRowCount: 1,
+                  strategyCounts: {
+                    inline_code_name_price_row: 1,
+                    layout_columnar_code_name_row: 1,
+                  },
+                  layoutCounters: {
+                    pages: 1,
+                    blocks: 3,
+                    tokens: 44,
+                  },
+                  parsedLineCount: 1,
+                }
+              : {
+                  ocrLineCount: 8,
+                  normalizedCandidateCount: 1,
+                  rejectedRowCount: 0,
+                  strategyCounts: {
+                    inline_code_name_price_row: 1,
+                  },
+                  layoutCounters: {
+                    pages: 1,
+                    blocks: 2,
+                    tokens: 25,
+                  },
+                  parsedLineCount: 1,
+                },
         },
         capabilityFlags: {
           storePricesAvailable: true,
@@ -232,6 +290,24 @@ describe("live OCR corpus smoke harness", () => {
           other_numeric_codes: 0,
           non_numeric_codes: 0,
         },
+        intake_diagnostics: {
+          scans_with_diagnostics: 2,
+          ocr_line_count_total: 20,
+          normalized_candidate_count_total: 3,
+          rejected_row_count_total: 1,
+          parsed_line_count_total: 2,
+          strategy_counts: {
+            inline_code_name_price_row: 2,
+            layout_columnar_code_name_row: 1,
+          },
+          layout_counters: {
+            pages: 2,
+            blocks: 5,
+            tokens: 69,
+          },
+          scans_with_layout_tokens: 2,
+          scans_with_rejected_rows: 1,
+        },
         parsed_source_overlap: {
           total_parsed_code_hits: 1,
           unique_parsed_code_hits: 1,
@@ -262,6 +338,21 @@ describe("live OCR corpus smoke harness", () => {
             other_numeric_codes: 0,
             non_numeric_codes: 0,
           },
+          intakeDiagnostics: {
+            ocrLineCount: 12,
+            normalizedCandidateCount: 2,
+            rejectedRowCount: 1,
+            strategyCounts: {
+              inline_code_name_price_row: 1,
+              layout_columnar_code_name_row: 1,
+            },
+            layoutCounters: {
+              pages: 1,
+              blocks: 3,
+              tokens: 44,
+            },
+            parsedLineCount: 1,
+          },
         }),
         expect.objectContaining({
           ordinal: 2,
@@ -280,6 +371,20 @@ describe("live OCR corpus smoke harness", () => {
             global_upca_codes: 0,
             other_numeric_codes: 0,
             non_numeric_codes: 0,
+          },
+          intakeDiagnostics: {
+            ocrLineCount: 8,
+            normalizedCandidateCount: 1,
+            rejectedRowCount: 0,
+            strategyCounts: {
+              inline_code_name_price_row: 1,
+            },
+            layoutCounters: {
+              pages: 1,
+              blocks: 2,
+              tokens: 25,
+            },
+            parsedLineCount: 1,
           },
         }),
       ]);

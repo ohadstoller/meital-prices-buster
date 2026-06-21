@@ -1,0 +1,61 @@
+{
+  "artifact": "receipt_intake_diagnostics_corpus_smoke",
+  "artifact_version": "1.0",
+  "created_at": "2026-06-21",
+  "scope": "live_ocr_corpus_smoke_report_shape",
+  "output_sanitized": true,
+  "raw_ocr_text_committed": false,
+  "raw_receipt_path_committed": false,
+  "receipt_filenames_committed": false,
+  "secrets_committed": false,
+  "report_contract": {
+    "script": "web/scripts/ocr/live-ocr-corpus-smoke.mjs",
+    "aggregate_field": "aggregate.intake_diagnostics",
+    "scan_field": "scans[].intakeDiagnostics",
+    "fields": [
+      "scans_with_diagnostics",
+      "ocr_line_count_total",
+      "normalized_candidate_count_total",
+      "rejected_row_count_total",
+      "parsed_line_count_total",
+      "strategy_counts",
+      "layout_counters",
+      "scans_with_layout_tokens",
+      "scans_with_rejected_rows"
+    ]
+  },
+  "why": "The MVP pivot requires measuring receipt-intake row survival before matching. This report makes OCR/parser intake counters visible in corpus smoke output without persisting raw OCR text or local receipt paths.",
+  "capability_flags": {
+    "mvp_proof_evidence": false,
+    "ocr_benchmark_evidence": false,
+    "parser_acceptance_evidence": false,
+    "matching_demo_input": false,
+    "evaluator_input": false,
+    "source_resolution_input": false,
+    "live_proof_input": false
+  },
+  "verification": {
+    "targeted_tests": [
+      {
+        "command": "pnpm --dir web exec vitest run src/lib/__tests__/live-ocr-corpus-smoke-static.test.ts --pool=forks --maxWorkers=1",
+        "result": "passed",
+        "test_files": 1,
+        "tests": 8
+      }
+    ]
+  },
+  "gates_not_moved": [
+    "db_truth_import",
+    "alias_activation",
+    "broad_fuzzy_matching",
+    "customer_facing_cheaper_evidence",
+    "arbitrary_hebrew_receipt_support",
+    "parser_acceptance",
+    "live_proof_promotion"
+  ],
+  "next_actions": [
+    "Run the live/local corpus smoke after Railway serves the diagnostics-enabled commit.",
+    "Use aggregate.intake_diagnostics to compare row survival across arbitrary receipt layouts before optimizing matching.",
+    "Keep matching/source expansion separate from intake survival diagnostics."
+  ]
+}
