@@ -31,9 +31,11 @@ still do not have safe runtime DB source rows, and the UPC-shaped examples
 remain blocked unless a future source-evidence/import gate proves an official
 equivalent row.
 
-Live Railway readback after this slice served `main` commit
-`16276bdad847e7ec129a66cf38dba4f0d9b7c0b1` on deployment
-`a6062921-5e77-4f3a-83ff-262cf1b97129`.
+Live Railway smoke passed after this slice on `main` commit
+`16276bdad847e7ec129a66cf38dba4f0d9b7c0b1`; a later docs-only deployment
+also passed the same smoke with unchanged runtime behavior. Exact deployment
+SHAs may advance for docs-only status commits without changing this runtime
+claim.
 
 ## Verification
 
