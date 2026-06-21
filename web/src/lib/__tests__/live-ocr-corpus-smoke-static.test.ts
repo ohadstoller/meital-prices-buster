@@ -40,7 +40,11 @@ interface SmokeReport {
   aggregate: {
     ocr_attempted_count: number;
     detected_receipt_total_count: number;
+    customer_facing_cheaper_rows: number;
+    located_but_not_cheaper_rows: number;
+    located_rows: number;
     matched_product_count: number;
+    runtime_candidate_located_rows: number;
     unmatched_product_count: number;
     scans_with_matched_products: number;
     scans_with_live_price_comparison: number;
@@ -83,7 +87,11 @@ interface SmokeReport {
     mode: string | null;
     ocrAttempted: boolean;
     detectedReceiptTotal: number | null;
+    customerFacingCheaperRows: number;
+    locatedButNotCheaperRows: number;
+    locatedRows: number;
     products: number;
+    runtimeCandidateLocatedRows: number;
     unmatched: number;
     unmatchedReasonCounts: Record<string, number>;
     sanitized_header_text?: string | null;
@@ -422,6 +430,107 @@ describe("live OCR corpus smoke harness", () => {
       ]);
       expect(stdout).not.toContain(receiptCorpus.receiptsDir);
       expect(stdout).not.toContain("name-only-row");
+    } finally {
+      await api.close();
+    }
+  });
+
+  it("reports located rows separately from customer-facing cheaper findings", async () => {
+    const receiptCorpus = createReceiptCorpus([["located-not-cheaper.jpg", "image"]]);
+    const api = await startFakeApi({
+      scanResponseForOrdinal: () => ({
+        sessionId: "scan_located",
+        products: [
+          {
+            id: "cheaper_runtime",
+            barcode: null,
+            name: "שעועית לבנה 1 קג",
+            pricePaid: 18.9,
+            priceFair: 17.5,
+            receiptLineTotal: 18.9,
+            matchType: "runtime_candidate",
+          },
+        ],
+        unmatchedProducts: [
+          {
+            id: "located_source_not_cheaper",
+            barcode: "7290000189192",
+            name: "סופר מטלית מטליות",
+            pricePaid: 15.9,
+            reason: "matched_source_not_cheaper",
+            receiptLineTotal: 15.9,
+          },
+          {
+            id: "located_runtime_not_cheaper",
+            barcode: "3806851",
+            name: "חטיפים מתוקים עלית",
+            pricePaid: 23.5,
+            reason: "matched_runtime_candidate_not_cheaper",
+            receiptLineTotal: 23.5,
+          },
+          {
+            id: "true_unmatched",
+            barcode: "12345",
+            name: "לא מזוהה",
+            pricePaid: 11.9,
+            reason: "no_seed_source_match",
+            receiptLineTotal: 11.9,
+          },
+        ],
+        intake: {
+          mode: "google_vision_ocr_code_name_price_lines",
+          ocrAttempted: true,
+          evidenceStatus: "ocr_benchmark_accepted_exact_code_and_name_price_lines",
+          detectedReceiptTotal: 70.2,
+        },
+        capabilityFlags: {
+          storePricesAvailable: true,
+          livePriceComparisonReady: true,
+        },
+      }),
+    });
+
+    try {
+      const { stdout } = await execFileAsync(
+        "node",
+        [
+          scriptPath,
+          "--base-url",
+          api.baseUrl,
+          "--receipts-dir",
+          receiptCorpus.receiptsDir,
+          "--expect-ocr",
+          "--include-parsed-rows",
+        ],
+        {
+          cwd: repoRoot,
+          encoding: "utf8",
+          timeout: 10_000,
+        },
+      );
+      const report = JSON.parse(stdout) as SmokeReport;
+
+      expect(report.aggregate).toMatchObject({
+        customer_facing_cheaper_rows: 1,
+        located_but_not_cheaper_rows: 2,
+        located_rows: 3,
+        matched_product_count: 1,
+        runtime_candidate_located_rows: 2,
+        unmatched_product_count: 3,
+      });
+      expect(report.scans[0]).toMatchObject({
+        customerFacingCheaperRows: 1,
+        locatedButNotCheaperRows: 2,
+        locatedRows: 3,
+        products: 1,
+        runtimeCandidateLocatedRows: 2,
+        unmatched: 3,
+        unmatchedReasonCounts: {
+          matched_runtime_candidate_not_cheaper: 1,
+          matched_source_not_cheaper: 1,
+          no_seed_source_match: 1,
+        },
+      });
     } finally {
       await api.close();
     }
