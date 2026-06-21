@@ -157,6 +157,56 @@ describe(
       });
     });
 
+    it("surfaces private-code global suffix candidates separately from generic name/package candidates", () => {
+      const tempRoot = createTempRoot();
+      const offlineFuzzyPath = writeJson(tempRoot, "offline-fuzzy.json", offlineFuzzyReport({
+        rowCandidates: [
+          rowCandidate({
+            code: "3427154",
+            codeShape: "other_numeric_shape",
+            rowKey: "ignored_local_receipt_019:parsed_row_11:3427154",
+            topCandidates: [
+              candidate({
+                barcodeAliases: ["7290003427154"],
+                blockers: [
+                  "offline_scoring_only_not_runtime_match",
+                  "private_code_global_suffix_review_only",
+                ],
+                canonicalKey: "cp_olive_oil_suffix",
+                canonicalName: "שמן זית כתית מעולה ט",
+                hardGates: ["private_code_without_chain_context"],
+                score: 0.3955,
+                scoreBand: "review_candidate",
+              }),
+            ],
+          }),
+        ],
+      }));
+
+      const result = runCli([
+        "--offline-fuzzy-report",
+        offlineFuzzyPath,
+        "--format=json",
+      ]);
+      const report = JSON.parse(result.stdout);
+
+      expect(result.status).toBe(0);
+      expect(report.rows).toHaveLength(1);
+      expect(report.rows[0]).toMatchObject({
+        decision: {
+          status: "review_only_private_code_global_suffix_candidate",
+        },
+        top_name_candidate: {
+          canonical_key: "cp_olive_oil_suffix",
+          hard_gates: ["private_code_without_chain_context"],
+          score_band: "review_candidate",
+        },
+      });
+      expect(report.rows[0].decision.blockers).toContain(
+        "private_code_global_suffix_candidate_is_review_only",
+      );
+    });
+
     it("excludes barcode-shaped rows from name fallback even if upstream code_shape is missing", () => {
       const tempRoot = createTempRoot();
       const offlineFuzzyPath = writeJson(tempRoot, "offline-fuzzy.json", offlineFuzzyReport({
@@ -325,24 +375,30 @@ function rowCandidate({
 }
 
 function candidate({
+  barcodeAliases = ["7290016509786"],
+  blockers = ["offline_scoring_only_not_runtime_match"],
   canonicalKey,
   canonicalName,
+  hardGates = [],
   score,
   scoreBand,
 }: {
+  barcodeAliases?: string[];
+  blockers?: string[];
   canonicalKey: string;
   canonicalName: string;
+  hardGates?: string[];
   score: number;
   scoreBand: string;
 }) {
   return {
-    barcode_aliases: ["7290016509786"],
-    blockers: ["offline_scoring_only_not_runtime_match"],
+    barcode_aliases: barcodeAliases,
+    blockers,
     canonical_key: canonicalKey,
     canonical_name: canonicalName,
     canonical_product_id: canonicalKey,
     current_price_count: 1,
-    hard_gates: [] as string[],
+    hard_gates: hardGates,
     may_activate_alias: false,
     may_auto_accept: false,
     may_enable_fuzzy_matching: false,

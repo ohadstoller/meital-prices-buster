@@ -177,6 +177,72 @@ describe(
       expect(report.blockers).toContain("guardrail_false_positive_or_wrong_canonical");
     });
 
+    it("evaluates private-code global suffix candidates while keeping runtime matching disabled", () => {
+      const tempRoot = createTempRoot();
+      const offlineFuzzyPath = writeJson(tempRoot, "offline-fuzzy.json", offlineFuzzyReport({
+        rowCandidates: [
+          rowCandidate({
+            code: "3427154",
+            codeShape: "other_numeric_shape",
+            rowKey: "ignored_local_receipt_019:parsed_row_11:3427154",
+            topCandidates: [
+              candidate({
+                barcodeAliases: ["7290003427154"],
+                blockers: [
+                  "offline_scoring_only_not_runtime_match",
+                  "private_code_global_suffix_review_only",
+                ],
+                canonicalKey: "cp_olive_oil_suffix",
+                canonicalName: "שמן זית כתית מעולה ט",
+                hardGates: ["private_code_without_chain_context"],
+                score: 0.3955,
+                scoreBand: "review_candidate",
+              }),
+            ],
+          }),
+        ],
+      }));
+
+      const result = runCli([
+        "--offline-fuzzy-report",
+        offlineFuzzyPath,
+        "--format=json",
+      ]);
+      const report = JSON.parse(result.stdout);
+
+      expect(result.status).toBe(0);
+      expect(report).toMatchObject({
+        status: "blocked_guardrail_false_negatives_present",
+        counts: {
+          unsupported_candidate_rows: 1,
+          positive_guardrail_cases: 2,
+          negative_guardrail_cases: 1,
+        },
+        capability_flags: {
+          mayEnableRuntimeCandidateMatching: false,
+          mayEnableFuzzyMatching: false,
+          mayWriteDb: false,
+        },
+        guardrail: {
+          status: "guardrail_passed",
+          counts: {
+            falsePositives: 0,
+            wrongCanonicalMatches: 0,
+          },
+        },
+      });
+      expect(report.blockers).toContain(
+        "guardrail_false_negative_candidate_not_runtime_ready",
+      );
+      expect(report.evaluated_rows[0]).toMatchObject({
+        offline_row_key: "ignored_local_receipt_019:parsed_row_11:3427154",
+        receipt_code: "3427154",
+        top_name_candidate: {
+          canonical_key: "cp_olive_oil_suffix",
+        },
+      });
+    });
+
     it("fails closed if the upstream offline fuzzy report advertises runtime matching", () => {
       const tempRoot = createTempRoot();
       const offlineFuzzyPath = writeJson(tempRoot, "offline-fuzzy.json", offlineFuzzyReport({
@@ -276,24 +342,32 @@ function rowCandidate({
 }
 
 function candidate({
+  barcodeAliases,
+  blockers = ["offline_scoring_only_not_runtime_match"],
   canonicalKey,
   canonicalName,
+  hardGates = [],
   score,
   scoreBand,
 }: {
+  barcodeAliases?: string[];
+  blockers?: string[];
   canonicalKey: string;
   canonicalName: string;
+  hardGates?: string[];
   score: number;
   scoreBand: string;
 }) {
   return {
-    barcode_aliases: [canonicalKey === "cp_catalog_laundry_gel" ? "7290016509786" : "7290016509809"],
-    blockers: ["offline_scoring_only_not_runtime_match"],
+    barcode_aliases:
+      barcodeAliases ??
+      [canonicalKey === "cp_catalog_laundry_gel" ? "7290016509786" : "7290016509809"],
+    blockers,
     canonical_key: canonicalKey,
     canonical_name: canonicalName,
     canonical_product_id: canonicalKey,
     current_price_count: 1,
-    hard_gates: [] as string[],
+    hard_gates: hardGates,
     may_activate_alias: false,
     may_auto_accept: false,
     may_enable_fuzzy_matching: false,

@@ -92,6 +92,7 @@ interface UnsupportedCodeNameCandidateEvaluatorReport {
     offline_fuzzy_report_ref: string;
   };
   status:
+    | "blocked_guardrail_false_negatives_present"
     | "blocked_guardrail_failures_present"
     | "blocked_guardrails_ready_runtime_smoke_required"
     | "blocked_no_unsupported_code_name_candidates";
@@ -131,6 +132,8 @@ const DEFAULT_OFFLINE_FUZZY_REPORT_PATH = path.join(
   REPO_ROOT,
   "docs/data/offline-fuzzy-imported-catalog-current-corpus-2026-06-21.json",
 );
+const PRIVATE_CODE_GLOBAL_SUFFIX_REVIEW_BLOCKER =
+  "private_code_global_suffix_review_only";
 
 function parseArgs(argv: string[]): CliOptions {
   const options: CliOptions = {
@@ -374,6 +377,9 @@ function resolveStatus(
   if (guardrail.status === "guardrail_failed") {
     return "blocked_guardrail_failures_present";
   }
+  if (guardrail.counts.falseNegatives > 0) {
+    return "blocked_guardrail_false_negatives_present";
+  }
   return "blocked_guardrails_ready_runtime_smoke_required";
 }
 
@@ -465,10 +471,22 @@ function isGlobalCodeValue(code: string | null): boolean {
 }
 
 function isReviewCandidate(candidate: OfflineFuzzyCandidate): boolean {
-  return (
+  const noHardGateReviewCandidate =
     (candidate.score_band === "review_candidate" ||
       candidate.score_band === "strong_review_candidate") &&
     candidate.hard_gates.length === 0 &&
+    candidate.current_price_count > 0 &&
+    candidate.source_row_count > 0;
+
+  return noHardGateReviewCandidate || isPrivateCodeGlobalSuffixReviewCandidate(candidate);
+}
+
+function isPrivateCodeGlobalSuffixReviewCandidate(
+  candidate: OfflineFuzzyCandidate,
+): boolean {
+  return (
+    candidate.score_band === "review_candidate" &&
+    candidate.blockers.includes(PRIVATE_CODE_GLOBAL_SUFFIX_REVIEW_BLOCKER) &&
     candidate.current_price_count > 0 &&
     candidate.source_row_count > 0
   );
@@ -502,6 +520,10 @@ function blockersForStatus(
 
   if (status === "blocked_guardrail_failures_present") {
     blockers.push("guardrail_false_positive_or_wrong_canonical");
+  }
+
+  if (status === "blocked_guardrail_false_negatives_present") {
+    blockers.push("guardrail_false_negative_candidate_not_runtime_ready");
   }
 
   return blockers;
