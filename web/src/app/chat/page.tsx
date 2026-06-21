@@ -14,6 +14,12 @@ import { PageIndicator } from "@/components/PageIndicator";
 import { ChatSequence, type SequenceItem } from "@/components/ChatSequence";
 import { DayDivider } from "@/components/fin";
 import { useScanSession } from "@/store/scan-session";
+import {
+  countLocatedNotCheaperRows,
+  formatReceiptRows,
+  locatedNotCheaperSentence,
+  trueUnmatchedSentence,
+} from "@/lib/receipt-display";
 import { typingFor } from "@/lib/utils";
 import type { ChatStepRequest, ChatStepResponse, MatchedProduct } from "@/types/api";
 
@@ -43,8 +49,11 @@ export default function ChatPage() {
   const introItems = useMemo<SequenceItem[]>(() => {
     if (!session.sessionId) return [];
     const hasCheaperEvidence = session.products.length > 0;
+    const locatedNotCheaperCount = countLocatedNotCheaperRows(session.unmatchedProducts);
     const intro = hasCheaperEvidence
       ? "טוב, עברתי על הקבלה שהעלאת. אני מציגה רק שורות שבהן מצאתי ראיה בטוחה למחיר זול יותר."
+      : locatedNotCheaperCount > 0
+        ? `טוב, עברתי על הקבלה שהעלאת. זיהיתי ${formatReceiptRows(locatedNotCheaperCount)}, אבל לא מצאתי מחיר זול יותר, אז אני לא מציגה חיסכון.`
       : "טוב, עברתי על הקבלה שהעלאת. לא מצאתי ראיה בטוחה למחיר זול יותר, אז אני לא מציגה חיסכון.";
     return [
       {
@@ -68,6 +77,7 @@ export default function ChatPage() {
             itemCount={session.itemCount!}
             receiptLineCount={session.receiptLineCount ?? undefined}
             unmatchedCount={session.unmatchedCount ?? undefined}
+            locatedNotCheaperCount={locatedNotCheaperCount}
             outlierCount={session.outlierCount!}
           />
         ),
@@ -84,17 +94,31 @@ export default function ChatPage() {
     session.receiptLineCount,
     session.sessionId,
     session.unmatchedCount,
+    session.unmatchedProducts,
   ]);
 
   const summaryItems = useMemo<SequenceItem[]>(() => {
     if (phase !== "summary" || !session.sessionId) return [];
     const hasCheaperEvidence = session.products.length > 0;
     if (!hasCheaperEvidence) {
+      const locatedNotCheaperCount = countLocatedNotCheaperRows(session.unmatchedProducts);
+      const trueUnmatchedCount = Math.max(
+        (session.unmatchedCount ?? session.unmatchedProducts.length) - locatedNotCheaperCount,
+        0
+      );
       const done = "סיימתי לעבור על הקבלה.";
       const noSavings = "לא מצאתי ראיה בטוחה למחיר זול יותר.";
+      const located =
+        locatedNotCheaperCount > 0
+          ? locatedNotCheaperSentence(locatedNotCheaperCount)
+          : null;
+      const unmatched =
+        trueUnmatchedCount > 0
+          ? trueUnmatchedSentence(trueUnmatchedCount)
+          : null;
       const safety = "אני מעדיפה לפספס חיסכון מאשר להציג השוואה לא בטוחה.";
       const share = "אפשר לשתף את הבדיקה או לבדוק קבלה אחרת.";
-      return [
+      const items: SequenceItem[] = [
         {
           key: "summary-zero-done",
           typingMs: typingFor(done),
@@ -106,6 +130,24 @@ export default function ChatPage() {
           holdMs: 700,
           node: <MessageRow animate={false}>{noSavings}</MessageRow>,
         },
+      ];
+      if (located) {
+        items.push({
+          key: "summary-zero-located",
+          typingMs: typingFor(located),
+          holdMs: 700,
+          node: <MessageRow animate={false}>{located}</MessageRow>,
+        });
+      }
+      if (unmatched) {
+        items.push({
+          key: "summary-zero-unmatched",
+          typingMs: typingFor(unmatched),
+          holdMs: 700,
+          node: <MessageRow animate={false}>{unmatched}</MessageRow>,
+        });
+      }
+      items.push(
         {
           key: "summary-zero-safety",
           typingMs: typingFor(safety),
@@ -117,7 +159,8 @@ export default function ChatPage() {
           typingMs: typingFor(share),
           node: <MessageRow animate={false}>{share}</MessageRow>,
         },
-      ];
+      );
+      return items;
     }
 
     const done = "סיימתי לעבור על הכל.";
@@ -170,6 +213,8 @@ export default function ChatPage() {
     session.products.length,
     session.sessionId,
     session.topOutliers,
+    session.unmatchedCount,
+    session.unmatchedProducts,
   ]);
 
   if (!session.sessionId) return null;

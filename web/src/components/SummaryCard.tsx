@@ -7,6 +7,10 @@ import {
   MustardHighlight,
   StruckPrice,
 } from "@/components/fin";
+import {
+  locatedNotCheaperSentence,
+  trueUnmatchedSentence,
+} from "@/lib/receipt-display";
 
 interface Props {
   paidTotal: number;
@@ -16,6 +20,7 @@ interface Props {
   itemCount: number;
   receiptLineCount?: number;
   unmatchedCount?: number;
+  locatedNotCheaperCount?: number;
   outlierCount: number;
 }
 
@@ -31,10 +36,19 @@ export function SummaryCard({
   itemCount,
   receiptLineCount,
   unmatchedCount = 0,
+  locatedNotCheaperCount = 0,
   outlierCount,
 }: Props) {
   const inferredUnmatchedCount = Math.max((receiptLineCount ?? itemCount) - itemCount, 0);
   const displayedUnmatchedCount = Math.max(unmatchedCount, inferredUnmatchedCount);
+  const displayedLocatedNotCheaperCount = Math.min(
+    Math.max(locatedNotCheaperCount, 0),
+    displayedUnmatchedCount
+  );
+  const trueUnmatchedCount = Math.max(
+    displayedUnmatchedCount - displayedLocatedNotCheaperCount,
+    0
+  );
   const hasUnmatchedRows = displayedUnmatchedCount > 0;
   const hasCheaperEvidence = itemCount > 0 && frayerTax > 0;
 
@@ -55,9 +69,16 @@ export function SummaryCard({
           </MustardHighlight>
         </div>
 
-        <p className="mt-2 text-[11px] font-medium leading-relaxed text-ink-70">
-          {displayedUnmatchedCount} שורות נקראו, אבל אף שורה לא הוכיחה מחיר זול יותר.
-        </p>
+        {displayedLocatedNotCheaperCount > 0 ? (
+          <p className="mt-2 text-[11px] font-medium leading-relaxed text-ink-70">
+            {locatedNotCheaperSentence(displayedLocatedNotCheaperCount)}
+            {trueUnmatchedCount > 0 ? ` ${trueUnmatchedSentence(trueUnmatchedCount)}` : ""}
+          </p>
+        ) : (
+          <p className="mt-2 text-[11px] font-medium leading-relaxed text-ink-70">
+            {displayedUnmatchedCount} שורות נקראו, אבל אף שורה לא הוכיחה מחיר זול יותר.
+          </p>
+        )}
         <p className="mt-1 text-[11px] font-medium leading-relaxed text-ink-70">
           כשאין ראיה בטוחה, אני לא מציגה חיסכון.
         </p>
@@ -100,7 +121,9 @@ export function SummaryCard({
       </p>
       {hasUnmatchedRows && (
         <p className="mt-1 text-[11px] font-medium leading-relaxed text-ink-70">
-          {displayedUnmatchedCount} שורות שלא נמצאה להן ראיה זולה בטוחה לא נכנסו לחישוב.
+          {displayedLocatedNotCheaperCount > 0
+            ? `${locatedNotCheaperSentence(displayedLocatedNotCheaperCount)} ${trueUnmatchedSentence(trueUnmatchedCount)}`
+            : `${displayedUnmatchedCount} שורות שלא נמצאה להן ראיה זולה בטוחה לא נכנסו לחישוב.`}
         </p>
       )}
     </EvidenceBubble>

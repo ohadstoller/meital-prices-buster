@@ -45,7 +45,58 @@ describe("Chat copy", () => {
     expect(screen.queryByText("לגלות הכל")).not.toBeInTheDocument();
   });
 
-  it("frames zero-product OCR results as no safe cheaper evidence", () => {
+  it("separates cheaper evidence from located-but-not-cheaper rows", () => {
+    useScanSession.getState().setScanResult({
+      ...fixture,
+      summary: {
+        ...fixture.summary,
+        paidTotal: 12,
+        fairTotal: 9,
+        frayerTax: 3,
+        frayerTaxPct: 25,
+        itemCount: 1,
+        matchedCount: 1,
+        receiptLineCount: 3,
+        unmatchedCount: 2,
+        outlierCount: 1,
+      },
+      products: fixture.products.slice(0, 1),
+      unmatchedProducts: [
+        {
+          id: "u_1",
+          name: "שמן זית כתית",
+          barcode: "3427154",
+          pricePaid: 32.9,
+          reason: "matched_runtime_candidate_not_cheaper",
+        },
+        {
+          id: "u_2",
+          name: "חלב 3% בנר",
+          barcode: "42244",
+          pricePaid: 9.9,
+          reason: "no_seed_source_match",
+        },
+      ],
+    });
+
+    render(<ChatPage />);
+
+    act(() => {
+      vi.advanceTimersByTime(25_000);
+    });
+
+    expect(
+      screen.getByText(
+        "טוב, עברתי על הקבלה שהעלאת. אני מציגה רק שורות שבהן מצאתי ראיה בטוחה למחיר זול יותר."
+      )
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText("שורה אחת זוהתה, אבל לא היתה זולה יותר. שורה אחת נשארה בלי התאמה בטוחה.")
+    ).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "ספרי לי עוד" })).toBeInTheDocument();
+  });
+
+  it("frames zero-product OCR results with located-but-not-cheaper rows", () => {
     useScanSession.getState().setScanResult({
       ...fixture,
       summary: {
@@ -89,10 +140,13 @@ describe("Chat copy", () => {
 
     expect(
       screen.getByText(
-        "טוב, עברתי על הקבלה שהעלאת. לא מצאתי ראיה בטוחה למחיר זול יותר, אז אני לא מציגה חיסכון."
+        "טוב, עברתי על הקבלה שהעלאת. זיהיתי שורה אחת, אבל לא מצאתי מחיר זול יותר, אז אני לא מציגה חיסכון."
       )
     ).toBeInTheDocument();
     expect(screen.getByText("לא מצאתי חיסכון בטוח")).toBeInTheDocument();
+    expect(
+      screen.getByText("שורה אחת זוהתה, אבל לא היתה זולה יותר. שורה אחת נשארה בלי התאמה בטוחה.")
+    ).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "לסיכום" })).toBeInTheDocument();
     expect(screen.queryByText("ספרי לי עוד")).not.toBeInTheDocument();
   });
@@ -145,6 +199,8 @@ describe("Chat copy", () => {
 
     expect(screen.getByText("סיימתי לעבור על הקבלה.")).toBeInTheDocument();
     expect(screen.getByText("לא מצאתי ראיה בטוחה למחיר זול יותר.")).toBeInTheDocument();
+    expect(screen.getByText("שורה אחת זוהתה, אבל לא היתה זולה יותר.")).toBeInTheDocument();
+    expect(screen.getByText("שורה אחת נשארה בלי התאמה בטוחה.")).toBeInTheDocument();
     expect(
       screen.getByText("אני מעדיפה לפספס חיסכון מאשר להציג השוואה לא בטוחה.")
     ).toBeInTheDocument();
