@@ -24,11 +24,16 @@ does not write DB truth, and does not import new source rows.
 
 Sanitized receipt ref: `ignored_local_receipt_021`.
 
-The current local smoke still reports `17` OCR rows, `0` customer-facing cheaper
-cards, `2` located-but-not-cheaper rows, and `15` true unmatched rows. This is
-expected: the visible exact-code misses in this fixture still do not have safe
-runtime DB source rows, and the UPC-shaped examples remain blocked unless a
-future source-evidence/import gate proves an official equivalent row.
+The current local and live Railway smokes still report `17` OCR rows, `0`
+customer-facing cheaper cards, `2` located-but-not-cheaper rows, and `15` true
+unmatched rows. This is expected: the visible exact-code misses in this fixture
+still do not have safe runtime DB source rows, and the UPC-shaped examples
+remain blocked unless a future source-evidence/import gate proves an official
+equivalent row.
+
+Live Railway readback after this slice served `main` commit
+`16276bdad847e7ec129a66cf38dba4f0d9b7c0b1` on deployment
+`a6062921-5e77-4f3a-83ff-262cf1b97129`.
 
 ## Verification
 
@@ -37,6 +42,7 @@ Commands run:
 ```bash
 pnpm --dir web exec vitest run src/lib/product-identity/__tests__/classify-source-code.test.ts src/lib/backend/__tests__/runtime-matcher.test.ts --pool=forks --maxWorkers=1
 pnpm --dir web smoke:local:e2e -- --receipt <sanitized-local-receipt> --expect-filtered-only --include-scan-details
+pnpm --dir web smoke:live -- --base-url https://web-production-f564a.up.railway.app --receipt <sanitized-local-receipt> --expect-ocr --expect-filtered-only --include-scan-details
 ```
 
 ## Gates
