@@ -255,6 +255,66 @@ describe(
       });
     });
 
+    it("fails closed when receipt source context belongs to a different coverage corpus", () => {
+      const tempRoot = createTempRoot();
+      const coveragePath = writeJson(tempRoot, "coverage-current.json", {
+        parsed_rows_included: true,
+        scans: [
+          {
+            receipt_id: "ignored_local_receipt_019",
+            parsedRows: [
+              {
+                row_id: "parsed_row_01",
+                code: "263830",
+                code_shape: "other_numeric_shape",
+                name: "חיתולי פרידום",
+                line_total: 55,
+              },
+            ],
+          },
+        ],
+      });
+      const staleContextPath = writeJson(tempRoot, "receipt-source-context-stale.json", {
+        artifact: "receipt_source_context_overlay",
+        input_refs: {
+          corpus_ref: "docs/data/older-corpus-with-reused-receipt-ids.json",
+        },
+        capability_flags: {
+          mayWriteDb: false,
+          mayEnableRuntimeMatching: false,
+          mayEnableFuzzyMatching: false,
+          mayPromoteLiveProof: false,
+        },
+        contexts: [
+          {
+            receipt_id: "ignored_local_receipt_019",
+            chain_key: "shufersal",
+            chain_code: "7290027600007",
+            store_ref: null,
+            source_context_status: "ocr_header_chain_only_not_store_evidence",
+          },
+        ],
+      });
+      const catalogPath = writeJson(tempRoot, "catalog.json", {
+        canonical_products: [],
+      });
+
+      const result = runCli([
+        "--coverage",
+        coveragePath,
+        "--catalog-fixture",
+        catalogPath,
+        "--receipt-source-context",
+        staleContextPath,
+      ]);
+
+      expect(result.status).not.toBe(0);
+      expect(result.stdout).toBe("");
+      expect(result.stderr).toContain(
+        "Receipt source context corpus_ref does not match coverage input",
+      );
+    });
+
     it("counts chain-only receipt source context as applied while preserving storeless evidence", () => {
       const tempRoot = createTempRoot();
       const coveragePath = writeJson(tempRoot, "coverage.json", {

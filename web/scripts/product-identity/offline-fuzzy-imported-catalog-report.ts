@@ -312,7 +312,7 @@ function parsePositiveInteger(value: string, flag: string): number {
 async function run(options: CliOptions): Promise<OfflineFuzzyImportedCatalogReport> {
   const coverage = loadJson(options.coveragePath);
   const receiptSourceContexts = options.receiptSourceContextPath
-    ? loadReceiptSourceContexts(options.receiptSourceContextPath)
+    ? loadReceiptSourceContexts(options.receiptSourceContextPath, options.coveragePath)
     : new Map<string, ReceiptSourceContext>();
   const receiptRows = collectParsedReceiptRows(coverage, receiptSourceContexts);
   const catalogProducts = options.catalogFixturePath
@@ -406,7 +406,10 @@ function loadCatalogFixture(filePath: string): ImportedCatalogProduct[] {
   return fixture.canonical_products.map(normalizeCatalogProduct);
 }
 
-function loadReceiptSourceContexts(filePath: string): Map<string, ReceiptSourceContext> {
+function loadReceiptSourceContexts(
+  filePath: string,
+  coveragePath: string,
+): Map<string, ReceiptSourceContext> {
   const input = loadJson(filePath);
   if (!isRecord(input) || !Array.isArray(input.contexts)) {
     throw new Error("Receipt source context input must include contexts[].");
@@ -418,6 +421,7 @@ function loadReceiptSourceContexts(filePath: string): Map<string, ReceiptSourceC
     "mayEnableFuzzyMatching",
     "mayPromoteLiveProof",
   ]);
+  assertReceiptSourceContextCorpusMatchesCoverage(input, coveragePath);
 
   const contexts = new Map<string, ReceiptSourceContext>();
   for (const value of input.contexts) {
@@ -433,6 +437,23 @@ function loadReceiptSourceContexts(filePath: string): Map<string, ReceiptSourceC
     });
   }
   return contexts;
+}
+
+function assertReceiptSourceContextCorpusMatchesCoverage(
+  input: Record<string, unknown>,
+  coveragePath: string,
+): void {
+  if (!isRecord(input.input_refs)) return;
+
+  const corpusRef = nullableString(input.input_refs.corpus_ref);
+  if (!corpusRef) return;
+
+  const coverageRef = repoRelativeOrSanitized(coveragePath);
+  if (normalizePathRef(corpusRef) === normalizePathRef(coverageRef)) return;
+
+  throw new Error(
+    `Receipt source context corpus_ref does not match coverage input: expected ${coverageRef}, got ${corpusRef}.`,
+  );
 }
 
 function collectParsedReceiptRows(
@@ -1154,6 +1175,10 @@ function repoRelativeOrSanitized(filePath: string): string {
     return relativePath;
   }
   return "local_tmp_sanitized_input";
+}
+
+function normalizePathRef(value: string): string {
+  return value.replaceAll("\\", "/").replace(/^\.\//u, "");
 }
 
 function printHelp(): void {
