@@ -1,0 +1,1172 @@
+{
+  "artifact": "receipt_corpus_source_coverage_report",
+  "artifact_version": "1.0",
+  "blockers": [
+    "db_writes_not_allowed_by_this_report",
+    "alias_activation_not_allowed_by_this_report",
+    "runtime_candidate_matching_not_allowed_by_this_report",
+    "fuzzy_matching_not_allowed_by_this_report",
+    "live_proof_promotion_not_allowed_by_this_report"
+  ],
+  "capability_flags": {
+    "mayActivateAliases": false,
+    "mayEnableFuzzyMatching": false,
+    "mayEnableRuntimeCandidateMatching": false,
+    "mayPromoteLiveProof": false,
+    "mayWriteCanonicalProducts": false,
+    "mayWriteProductAliases": false,
+    "mayWriteSourceProducts": false,
+    "mayWriteStorePrices": false
+  },
+  "counts": {
+    "already_customer_facing_cheaper_rows": 4,
+    "no_official_source_rows": 32,
+    "parsed_rows": 41,
+    "parsed_rows_with_code": 37,
+    "parsed_rows_with_receipt_quantity": 4,
+    "parsed_rows_with_receipt_unit_price": 4,
+    "review_only_strict_source_candidates": 0,
+    "source_backed_rows": 8,
+    "source_backed_rows_without_unit_price": 4,
+    "source_price_not_cheaper_rows": 5,
+    "unit_price_evidence_blocked_rows": 0
+  },
+  "generated_at": "2026-06-21T03:29:18.747Z",
+  "input_refs": {
+    "corpus_ref": "docs/data/receipt-overlap-coverage-contained-package-corpus-rerun-2026-06-21.json",
+    "source_backed_report_ref": "docs/data/source-backed-alias-candidates-name-cleanup-2026-06-19.json"
+  },
+  "rows": [
+    {
+      "decision": {
+        "blockers": [],
+        "next_action": "keep_current_customer_facing_match",
+        "status": "already_customer_facing_cheaper_evidence"
+      },
+      "matched_seed_source": true,
+      "parsed_name": "שעועית לבנה 1ק'ג",
+      "receipt_code": null,
+      "receipt_code_shape": null,
+      "receipt_id": "ignored_local_receipt_001",
+      "receipt_line_total": null,
+      "receipt_quantity": null,
+      "receipt_unit_price": null,
+      "row_id": "parsed_row_01",
+      "source_evidence": {
+        "cheaper_than_displayed_line_total": null,
+        "cheaper_than_receipt_unit_price": null,
+        "cheapest_official_source_row": null,
+        "cheapest_official_unit_price": null,
+        "exact_code_source_row_count": 0
+      },
+      "unmatched_reason": null
+    },
+    {
+      "decision": {
+        "blockers": [
+          "missing_official_exact_code_source_evidence"
+        ],
+        "next_action": "keep_unmatched_or_filtered",
+        "status": "blocked_missing_official_exact_code_source_evidence"
+      },
+      "matched_seed_source": false,
+      "parsed_name": "שניצל דק טרי פרימיום קג ימ",
+      "receipt_code": null,
+      "receipt_code_shape": null,
+      "receipt_id": "ignored_local_receipt_001",
+      "receipt_line_total": null,
+      "receipt_quantity": null,
+      "receipt_unit_price": null,
+      "row_id": "parsed_row_02",
+      "source_evidence": {
+        "cheaper_than_displayed_line_total": null,
+        "cheaper_than_receipt_unit_price": null,
+        "cheapest_official_source_row": null,
+        "cheapest_official_unit_price": null,
+        "exact_code_source_row_count": 0
+      },
+      "unmatched_reason": "missing_code"
+    },
+    {
+      "decision": {
+        "blockers": [
+          "missing_official_exact_code_source_evidence"
+        ],
+        "next_action": "keep_unmatched_or_filtered",
+        "status": "blocked_missing_official_exact_code_source_evidence"
+      },
+      "matched_seed_source": false,
+      "parsed_name": "חטיפים מתוקים עלית 390 גרם",
+      "receipt_code": "3806851",
+      "receipt_code_shape": "other_numeric_shape",
+      "receipt_id": "ignored_local_receipt_002",
+      "receipt_line_total": null,
+      "receipt_quantity": null,
+      "receipt_unit_price": null,
+      "row_id": "parsed_row_01",
+      "source_evidence": {
+        "cheaper_than_displayed_line_total": null,
+        "cheaper_than_receipt_unit_price": null,
+        "cheapest_official_source_row": null,
+        "cheapest_official_unit_price": null,
+        "exact_code_source_row_count": 0
+      },
+      "unmatched_reason": "no_seed_source_match"
+    },
+    {
+      "decision": {
+        "blockers": [
+          "missing_official_exact_code_source_evidence"
+        ],
+        "next_action": "keep_unmatched_or_filtered",
+        "status": "blocked_missing_official_exact_code_source_evidence"
+      },
+      "matched_seed_source": false,
+      "parsed_name": "ימ שניצל דק טרי פרימיום קג",
+      "receipt_code": null,
+      "receipt_code_shape": null,
+      "receipt_id": "ignored_local_receipt_002",
+      "receipt_line_total": null,
+      "receipt_quantity": null,
+      "receipt_unit_price": null,
+      "row_id": "parsed_row_02",
+      "source_evidence": {
+        "cheaper_than_displayed_line_total": null,
+        "cheaper_than_receipt_unit_price": null,
+        "cheapest_official_source_row": null,
+        "cheapest_official_unit_price": null,
+        "exact_code_source_row_count": 0
+      },
+      "unmatched_reason": "missing_code"
+    },
+    {
+      "decision": {
+        "blockers": [
+          "missing_official_exact_code_source_evidence"
+        ],
+        "next_action": "keep_unmatched_or_filtered",
+        "status": "blocked_missing_official_exact_code_source_evidence"
+      },
+      "matched_seed_source": false,
+      "parsed_name": "גל כביסה פרסיל 2.5 ליטר",
+      "receipt_code": "3834413",
+      "receipt_code_shape": "other_numeric_shape",
+      "receipt_id": "ignored_local_receipt_003",
+      "receipt_line_total": null,
+      "receipt_quantity": null,
+      "receipt_unit_price": null,
+      "row_id": "parsed_row_01",
+      "source_evidence": {
+        "cheaper_than_displayed_line_total": null,
+        "cheaper_than_receipt_unit_price": null,
+        "cheapest_official_source_row": null,
+        "cheapest_official_unit_price": null,
+        "exact_code_source_row_count": 0
+      },
+      "unmatched_reason": "matched_runtime_candidate_not_cheaper"
+    },
+    {
+      "decision": {
+        "blockers": [
+          "missing_official_exact_code_source_evidence"
+        ],
+        "next_action": "keep_unmatched_or_filtered",
+        "status": "blocked_missing_official_exact_code_source_evidence"
+      },
+      "matched_seed_source": false,
+      "parsed_name": "שניצל דק טרי פרימיום קג ימ",
+      "receipt_code": null,
+      "receipt_code_shape": null,
+      "receipt_id": "ignored_local_receipt_003",
+      "receipt_line_total": null,
+      "receipt_quantity": null,
+      "receipt_unit_price": null,
+      "row_id": "parsed_row_02",
+      "source_evidence": {
+        "cheaper_than_displayed_line_total": null,
+        "cheaper_than_receipt_unit_price": null,
+        "cheapest_official_source_row": null,
+        "cheapest_official_unit_price": null,
+        "exact_code_source_row_count": 0
+      },
+      "unmatched_reason": "missing_code"
+    },
+    {
+      "decision": {
+        "blockers": [
+          "missing_official_exact_code_source_evidence"
+        ],
+        "next_action": "keep_unmatched_or_filtered",
+        "status": "blocked_missing_official_exact_code_source_evidence"
+      },
+      "matched_seed_source": false,
+      "parsed_name": "פתיתים אפויים אסם 400-500",
+      "receipt_code": "3695518",
+      "receipt_code_shape": "other_numeric_shape",
+      "receipt_id": "ignored_local_receipt_004",
+      "receipt_line_total": null,
+      "receipt_quantity": null,
+      "receipt_unit_price": null,
+      "row_id": "parsed_row_01",
+      "source_evidence": {
+        "cheaper_than_displayed_line_total": null,
+        "cheaper_than_receipt_unit_price": null,
+        "cheapest_official_source_row": null,
+        "cheapest_official_unit_price": null,
+        "exact_code_source_row_count": 0
+      },
+      "unmatched_reason": "no_seed_source_match"
+    },
+    {
+      "decision": {
+        "blockers": [
+          "missing_official_exact_code_source_evidence"
+        ],
+        "next_action": "keep_unmatched_or_filtered",
+        "status": "blocked_missing_official_exact_code_source_evidence"
+      },
+      "matched_seed_source": false,
+      "parsed_name": "שוקולד חלב אצבעות קינדר 0",
+      "receipt_code": "3709565",
+      "receipt_code_shape": "other_numeric_shape",
+      "receipt_id": "ignored_local_receipt_004",
+      "receipt_line_total": null,
+      "receipt_quantity": null,
+      "receipt_unit_price": null,
+      "row_id": "parsed_row_02",
+      "source_evidence": {
+        "cheaper_than_displayed_line_total": null,
+        "cheaper_than_receipt_unit_price": null,
+        "cheapest_official_source_row": null,
+        "cheapest_official_unit_price": null,
+        "exact_code_source_row_count": 0
+      },
+      "unmatched_reason": "no_seed_source_match"
+    },
+    {
+      "decision": {
+        "blockers": [
+          "missing_official_exact_code_source_evidence"
+        ],
+        "next_action": "keep_unmatched_or_filtered",
+        "status": "blocked_missing_official_exact_code_source_evidence"
+      },
+      "matched_seed_source": false,
+      "parsed_name": "ליפטון ילו לייבל100ש1.5*",
+      "receipt_code": "2118195",
+      "receipt_code_shape": "other_numeric_shape",
+      "receipt_id": "ignored_local_receipt_005",
+      "receipt_line_total": null,
+      "receipt_quantity": null,
+      "receipt_unit_price": null,
+      "row_id": "parsed_row_01",
+      "source_evidence": {
+        "cheaper_than_displayed_line_total": null,
+        "cheaper_than_receipt_unit_price": null,
+        "cheapest_official_source_row": null,
+        "cheapest_official_unit_price": null,
+        "exact_code_source_row_count": 0
+      },
+      "unmatched_reason": "no_seed_source_match"
+    },
+    {
+      "decision": {
+        "blockers": [
+          "missing_official_exact_code_source_evidence"
+        ],
+        "next_action": "keep_unmatched_or_filtered",
+        "status": "blocked_missing_official_exact_code_source_evidence"
+      },
+      "matched_seed_source": false,
+      "parsed_name": "קונפיטורה שקדיה 450 גרם",
+      "receipt_code": "2120839",
+      "receipt_code_shape": "other_numeric_shape",
+      "receipt_id": "ignored_local_receipt_005",
+      "receipt_line_total": null,
+      "receipt_quantity": null,
+      "receipt_unit_price": null,
+      "row_id": "parsed_row_02",
+      "source_evidence": {
+        "cheaper_than_displayed_line_total": null,
+        "cheaper_than_receipt_unit_price": null,
+        "cheapest_official_source_row": null,
+        "cheapest_official_unit_price": null,
+        "exact_code_source_row_count": 0
+      },
+      "unmatched_reason": "no_seed_source_match"
+    },
+    {
+      "decision": {
+        "blockers": [
+          "missing_official_exact_code_source_evidence"
+        ],
+        "next_action": "keep_unmatched_or_filtered",
+        "status": "blocked_missing_official_exact_code_source_evidence"
+      },
+      "matched_seed_source": false,
+      "parsed_name": "שוקולד לינדט אקסלנס 50-100 ג",
+      "receipt_code": "3624298",
+      "receipt_code_shape": "other_numeric_shape",
+      "receipt_id": "ignored_local_receipt_006",
+      "receipt_line_total": null,
+      "receipt_quantity": null,
+      "receipt_unit_price": null,
+      "row_id": "parsed_row_01",
+      "source_evidence": {
+        "cheaper_than_displayed_line_total": null,
+        "cheaper_than_receipt_unit_price": null,
+        "cheapest_official_source_row": null,
+        "cheapest_official_unit_price": null,
+        "exact_code_source_row_count": 0
+      },
+      "unmatched_reason": "no_seed_source_match"
+    },
+    {
+      "decision": {
+        "blockers": [
+          "missing_official_exact_code_source_evidence"
+        ],
+        "next_action": "keep_unmatched_or_filtered",
+        "status": "blocked_missing_official_exact_code_source_evidence"
+      },
+      "matched_seed_source": false,
+      "parsed_name": "קמח חיטה לבן +ם",
+      "receipt_code": "3579979",
+      "receipt_code_shape": "other_numeric_shape",
+      "receipt_id": "ignored_local_receipt_006",
+      "receipt_line_total": null,
+      "receipt_quantity": null,
+      "receipt_unit_price": null,
+      "row_id": "parsed_row_02",
+      "source_evidence": {
+        "cheaper_than_displayed_line_total": null,
+        "cheaper_than_receipt_unit_price": null,
+        "cheapest_official_source_row": null,
+        "cheapest_official_unit_price": null,
+        "exact_code_source_row_count": 0
+      },
+      "unmatched_reason": "no_seed_source_match"
+    },
+    {
+      "decision": {
+        "blockers": [
+          "missing_official_exact_code_source_evidence"
+        ],
+        "next_action": "keep_unmatched_or_filtered",
+        "status": "blocked_missing_official_exact_code_source_evidence"
+      },
+      "matched_seed_source": false,
+      "parsed_name": "קמח חיטה לבן +סיבים 1 קג",
+      "receipt_code": "3636350",
+      "receipt_code_shape": "other_numeric_shape",
+      "receipt_id": "ignored_local_receipt_006",
+      "receipt_line_total": null,
+      "receipt_quantity": null,
+      "receipt_unit_price": null,
+      "row_id": "parsed_row_03",
+      "source_evidence": {
+        "cheaper_than_displayed_line_total": null,
+        "cheaper_than_receipt_unit_price": null,
+        "cheapest_official_source_row": null,
+        "cheapest_official_unit_price": null,
+        "exact_code_source_row_count": 0
+      },
+      "unmatched_reason": "no_seed_source_match"
+    },
+    {
+      "decision": {
+        "blockers": [
+          "missing_official_exact_code_source_evidence"
+        ],
+        "next_action": "keep_unmatched_or_filtered",
+        "status": "blocked_missing_official_exact_code_source_evidence"
+      },
+      "matched_seed_source": false,
+      "parsed_name": "עגבניות מרוסק/מחית/חומוס/שוע",
+      "receipt_code": "3624441",
+      "receipt_code_shape": "other_numeric_shape",
+      "receipt_id": "ignored_local_receipt_006",
+      "receipt_line_total": null,
+      "receipt_quantity": null,
+      "receipt_unit_price": null,
+      "row_id": "parsed_row_04",
+      "source_evidence": {
+        "cheaper_than_displayed_line_total": null,
+        "cheaper_than_receipt_unit_price": null,
+        "cheapest_official_source_row": null,
+        "cheapest_official_unit_price": null,
+        "exact_code_source_row_count": 0
+      },
+      "unmatched_reason": "composite_or_option_receipt_line"
+    },
+    {
+      "decision": {
+        "blockers": [
+          "missing_official_exact_code_source_evidence"
+        ],
+        "next_action": "keep_unmatched_or_filtered",
+        "status": "blocked_missing_official_exact_code_source_evidence"
+      },
+      "matched_seed_source": false,
+      "parsed_name": "עגבניות מרוסק/מחית/חומוס/שוע",
+      "receipt_code": "3624441",
+      "receipt_code_shape": "other_numeric_shape",
+      "receipt_id": "ignored_local_receipt_006",
+      "receipt_line_total": null,
+      "receipt_quantity": null,
+      "receipt_unit_price": null,
+      "row_id": "parsed_row_05",
+      "source_evidence": {
+        "cheaper_than_displayed_line_total": null,
+        "cheaper_than_receipt_unit_price": null,
+        "cheapest_official_source_row": null,
+        "cheapest_official_unit_price": null,
+        "exact_code_source_row_count": 0
+      },
+      "unmatched_reason": "composite_or_option_receipt_line"
+    },
+    {
+      "decision": {
+        "blockers": [
+          "missing_official_exact_code_source_evidence"
+        ],
+        "next_action": "keep_unmatched_or_filtered",
+        "status": "blocked_missing_official_exact_code_source_evidence"
+      },
+      "matched_seed_source": false,
+      "parsed_name": "טורטיה זרעי ציה/",
+      "receipt_code": "3603257",
+      "receipt_code_shape": "other_numeric_shape",
+      "receipt_id": "ignored_local_receipt_006",
+      "receipt_line_total": null,
+      "receipt_quantity": null,
+      "receipt_unit_price": null,
+      "row_id": "parsed_row_06",
+      "source_evidence": {
+        "cheaper_than_displayed_line_total": null,
+        "cheaper_than_receipt_unit_price": null,
+        "cheapest_official_source_row": null,
+        "cheapest_official_unit_price": null,
+        "exact_code_source_row_count": 0
+      },
+      "unmatched_reason": "composite_or_option_receipt_line"
+    },
+    {
+      "decision": {
+        "blockers": [
+          "missing_official_exact_code_source_evidence"
+        ],
+        "next_action": "keep_unmatched_or_filtered",
+        "status": "blocked_missing_official_exact_code_source_evidence"
+      },
+      "matched_seed_source": false,
+      "parsed_name": "טורטיה חיטה/פשתן וציה/כוסמת/",
+      "receipt_code": "3623169",
+      "receipt_code_shape": "other_numeric_shape",
+      "receipt_id": "ignored_local_receipt_006",
+      "receipt_line_total": null,
+      "receipt_quantity": null,
+      "receipt_unit_price": null,
+      "row_id": "parsed_row_07",
+      "source_evidence": {
+        "cheaper_than_displayed_line_total": null,
+        "cheaper_than_receipt_unit_price": null,
+        "cheapest_official_source_row": null,
+        "cheapest_official_unit_price": null,
+        "exact_code_source_row_count": 0
+      },
+      "unmatched_reason": "composite_or_option_receipt_line"
+    },
+    {
+      "decision": {
+        "blockers": [
+          "missing_official_exact_code_source_evidence"
+        ],
+        "next_action": "keep_unmatched_or_filtered",
+        "status": "blocked_missing_official_exact_code_source_evidence"
+      },
+      "matched_seed_source": false,
+      "parsed_name": "פסטה רומן 500 ג",
+      "receipt_code": "3579610",
+      "receipt_code_shape": "other_numeric_shape",
+      "receipt_id": "ignored_local_receipt_006",
+      "receipt_line_total": null,
+      "receipt_quantity": null,
+      "receipt_unit_price": null,
+      "row_id": "parsed_row_08",
+      "source_evidence": {
+        "cheaper_than_displayed_line_total": null,
+        "cheaper_than_receipt_unit_price": null,
+        "cheapest_official_source_row": null,
+        "cheapest_official_unit_price": null,
+        "exact_code_source_row_count": 0
+      },
+      "unmatched_reason": "no_seed_source_match"
+    },
+    {
+      "decision": {
+        "blockers": [
+          "missing_official_exact_code_source_evidence"
+        ],
+        "next_action": "keep_unmatched_or_filtered",
+        "status": "blocked_missing_official_exact_code_source_evidence"
+      },
+      "matched_seed_source": false,
+      "parsed_name": "חמאה שופרסל 200",
+      "receipt_code": "3580313",
+      "receipt_code_shape": "other_numeric_shape",
+      "receipt_id": "ignored_local_receipt_006",
+      "receipt_line_total": null,
+      "receipt_quantity": null,
+      "receipt_unit_price": null,
+      "row_id": "parsed_row_09",
+      "source_evidence": {
+        "cheaper_than_displayed_line_total": null,
+        "cheaper_than_receipt_unit_price": null,
+        "cheapest_official_source_row": null,
+        "cheapest_official_unit_price": null,
+        "exact_code_source_row_count": 0
+      },
+      "unmatched_reason": "no_seed_source_match"
+    },
+    {
+      "decision": {
+        "blockers": [
+          "missing_official_exact_code_source_evidence"
+        ],
+        "next_action": "keep_unmatched_or_filtered",
+        "status": "blocked_missing_official_exact_code_source_evidence"
+      },
+      "matched_seed_source": false,
+      "parsed_name": "חמאה שופרסל 200 גרם",
+      "receipt_code": "3631824",
+      "receipt_code_shape": "other_numeric_shape",
+      "receipt_id": "ignored_local_receipt_006",
+      "receipt_line_total": null,
+      "receipt_quantity": null,
+      "receipt_unit_price": null,
+      "row_id": "parsed_row_10",
+      "source_evidence": {
+        "cheaper_than_displayed_line_total": null,
+        "cheaper_than_receipt_unit_price": null,
+        "cheapest_official_source_row": null,
+        "cheapest_official_unit_price": null,
+        "exact_code_source_row_count": 0
+      },
+      "unmatched_reason": "no_seed_source_match"
+    },
+    {
+      "decision": {
+        "blockers": [
+          "missing_official_exact_code_source_evidence"
+        ],
+        "next_action": "keep_unmatched_or_filtered",
+        "status": "blocked_missing_official_exact_code_source_evidence"
+      },
+      "matched_seed_source": false,
+      "parsed_name": "דבש רמי לוי",
+      "receipt_code": "7290117264492",
+      "receipt_code_shape": "global_ean13_shape",
+      "receipt_id": "ignored_local_receipt_009",
+      "receipt_line_total": null,
+      "receipt_quantity": null,
+      "receipt_unit_price": null,
+      "row_id": "parsed_row_01",
+      "source_evidence": {
+        "cheaper_than_displayed_line_total": null,
+        "cheaper_than_receipt_unit_price": null,
+        "cheapest_official_source_row": null,
+        "cheapest_official_unit_price": null,
+        "exact_code_source_row_count": 0
+      },
+      "unmatched_reason": "no_seed_source_match"
+    },
+    {
+      "decision": {
+        "blockers": [
+          "missing_official_exact_code_source_evidence"
+        ],
+        "next_action": "keep_unmatched_or_filtered",
+        "status": "blocked_missing_official_exact_code_source_evidence"
+      },
+      "matched_seed_source": false,
+      "parsed_name": "דבש רמי לוי",
+      "receipt_code": "7290117264492",
+      "receipt_code_shape": "global_ean13_shape",
+      "receipt_id": "ignored_local_receipt_009",
+      "receipt_line_total": null,
+      "receipt_quantity": null,
+      "receipt_unit_price": null,
+      "row_id": "parsed_row_02",
+      "source_evidence": {
+        "cheaper_than_displayed_line_total": null,
+        "cheaper_than_receipt_unit_price": null,
+        "cheapest_official_source_row": null,
+        "cheapest_official_unit_price": null,
+        "exact_code_source_row_count": 0
+      },
+      "unmatched_reason": "no_seed_source_match"
+    },
+    {
+      "decision": {
+        "blockers": [
+          "missing_official_exact_code_source_evidence"
+        ],
+        "next_action": "keep_unmatched_or_filtered",
+        "status": "blocked_missing_official_exact_code_source_evidence"
+      },
+      "matched_seed_source": false,
+      "parsed_name": "לת שלום:",
+      "receipt_code": "7290117264492",
+      "receipt_code_shape": "global_ean13_shape",
+      "receipt_id": "ignored_local_receipt_009",
+      "receipt_line_total": null,
+      "receipt_quantity": null,
+      "receipt_unit_price": null,
+      "row_id": "parsed_row_03",
+      "source_evidence": {
+        "cheaper_than_displayed_line_total": null,
+        "cheaper_than_receipt_unit_price": null,
+        "cheapest_official_source_row": null,
+        "cheapest_official_unit_price": null,
+        "exact_code_source_row_count": 0
+      },
+      "unmatched_reason": "no_seed_source_match"
+    },
+    {
+      "decision": {
+        "blockers": [
+          "missing_official_exact_code_source_evidence"
+        ],
+        "next_action": "keep_unmatched_or_filtered",
+        "status": "blocked_missing_official_exact_code_source_evidence"
+      },
+      "matched_seed_source": false,
+      "parsed_name": "קוקטייל זיתים/מרוקאי/חרוזית 27",
+      "receipt_code": "3290801",
+      "receipt_code_shape": "other_numeric_shape",
+      "receipt_id": "ignored_local_receipt_011",
+      "receipt_line_total": null,
+      "receipt_quantity": null,
+      "receipt_unit_price": null,
+      "row_id": "parsed_row_01",
+      "source_evidence": {
+        "cheaper_than_displayed_line_total": null,
+        "cheaper_than_receipt_unit_price": null,
+        "cheapest_official_source_row": null,
+        "cheapest_official_unit_price": null,
+        "exact_code_source_row_count": 0
+      },
+      "unmatched_reason": "composite_or_option_receipt_line"
+    },
+    {
+      "decision": {
+        "blockers": [
+          "missing_official_exact_code_source_evidence"
+        ],
+        "next_action": "keep_unmatched_or_filtered",
+        "status": "blocked_missing_official_exact_code_source_evidence"
+      },
+      "matched_seed_source": false,
+      "parsed_name": "קוקטייל זיתים/מרוקאי/חרוזית 27",
+      "receipt_code": "3290801",
+      "receipt_code_shape": "other_numeric_shape",
+      "receipt_id": "ignored_local_receipt_011",
+      "receipt_line_total": null,
+      "receipt_quantity": null,
+      "receipt_unit_price": null,
+      "row_id": "parsed_row_02",
+      "source_evidence": {
+        "cheaper_than_displayed_line_total": null,
+        "cheaper_than_receipt_unit_price": null,
+        "cheapest_official_source_row": null,
+        "cheapest_official_unit_price": null,
+        "exact_code_source_row_count": 0
+      },
+      "unmatched_reason": "composite_or_option_receipt_line"
+    },
+    {
+      "decision": {
+        "blockers": [
+          "missing_official_exact_code_source_evidence"
+        ],
+        "next_action": "keep_unmatched_or_filtered",
+        "status": "blocked_missing_official_exact_code_source_evidence"
+      },
+      "matched_seed_source": false,
+      "parsed_name": "קוקטייל זיתים/מרוקאי/חרוזית 27",
+      "receipt_code": "3290801",
+      "receipt_code_shape": "other_numeric_shape",
+      "receipt_id": "ignored_local_receipt_011",
+      "receipt_line_total": null,
+      "receipt_quantity": null,
+      "receipt_unit_price": null,
+      "row_id": "parsed_row_03",
+      "source_evidence": {
+        "cheaper_than_displayed_line_total": null,
+        "cheaper_than_receipt_unit_price": null,
+        "cheapest_official_source_row": null,
+        "cheapest_official_unit_price": null,
+        "exact_code_source_row_count": 0
+      },
+      "unmatched_reason": "composite_or_option_receipt_line"
+    },
+    {
+      "decision": {
+        "blockers": [
+          "missing_official_exact_code_source_evidence"
+        ],
+        "next_action": "keep_unmatched_or_filtered",
+        "status": "blocked_missing_official_exact_code_source_evidence"
+      },
+      "matched_seed_source": false,
+      "parsed_name": "נוזל כלים אקולר",
+      "receipt_code": "3281765",
+      "receipt_code_shape": "other_numeric_shape",
+      "receipt_id": "ignored_local_receipt_011",
+      "receipt_line_total": null,
+      "receipt_quantity": null,
+      "receipt_unit_price": null,
+      "row_id": "parsed_row_04",
+      "source_evidence": {
+        "cheaper_than_displayed_line_total": null,
+        "cheaper_than_receipt_unit_price": null,
+        "cheapest_official_source_row": null,
+        "cheapest_official_unit_price": null,
+        "exact_code_source_row_count": 0
+      },
+      "unmatched_reason": "no_seed_source_match"
+    },
+    {
+      "decision": {
+        "blockers": [
+          "official_source_price_is_not_strictly_cheaper_than_receipt_unit_price"
+        ],
+        "next_action": "keep_unmatched_or_filtered",
+        "status": "blocked_no_strictly_cheaper_official_price"
+      },
+      "matched_seed_source": false,
+      "parsed_name": "פיתו אסליות 5ית",
+      "receipt_code": "7296073515357",
+      "receipt_code_shape": "global_ean13_shape",
+      "receipt_id": "ignored_local_receipt_019",
+      "receipt_line_total": null,
+      "receipt_quantity": null,
+      "receipt_unit_price": null,
+      "row_id": "parsed_row_01",
+      "source_evidence": {
+        "cheaper_than_displayed_line_total": false,
+        "cheaper_than_receipt_unit_price": null,
+        "cheapest_official_source_row": {
+          "chain_key": "shufersal",
+          "item_code": "7296073515357",
+          "item_name": "פיתות אסליות 5*100גרם",
+          "item_price": 10,
+          "price_update_date": "2024-12-11",
+          "source_file": "PriceFull7290027600007-001-001-20260617-030717.gz",
+          "source_row_ref": "PriceFull7290027600007-001-001-20260617-030717.gz#row=5231&ItemCode=7296073515357",
+          "store_code": "001"
+        },
+        "cheapest_official_unit_price": 10,
+        "exact_code_source_row_count": 10
+      },
+      "unmatched_reason": "no_seed_source_match"
+    },
+    {
+      "decision": {
+        "blockers": [
+          "missing_official_exact_code_source_evidence"
+        ],
+        "next_action": "keep_unmatched_or_filtered",
+        "status": "blocked_missing_official_exact_code_source_evidence"
+      },
+      "matched_seed_source": false,
+      "parsed_name": "סנליות פיניש ?",
+      "receipt_code": "501141753976",
+      "receipt_code_shape": "global_upca_shape",
+      "receipt_id": "ignored_local_receipt_021",
+      "receipt_line_total": null,
+      "receipt_quantity": null,
+      "receipt_unit_price": null,
+      "row_id": "parsed_row_01",
+      "source_evidence": {
+        "cheaper_than_displayed_line_total": null,
+        "cheaper_than_receipt_unit_price": null,
+        "cheapest_official_source_row": null,
+        "cheapest_official_unit_price": null,
+        "exact_code_source_row_count": 0
+      },
+      "unmatched_reason": "no_seed_source_match"
+    },
+    {
+      "decision": {
+        "blockers": [
+          "missing_official_exact_code_source_evidence"
+        ],
+        "next_action": "keep_unmatched_or_filtered",
+        "status": "blocked_missing_official_exact_code_source_evidence"
+      },
+      "matched_seed_source": false,
+      "parsed_name": "קטשופ היינץ רפ ?",
+      "receipt_code": "290011199395",
+      "receipt_code_shape": "global_upca_shape",
+      "receipt_id": "ignored_local_receipt_021",
+      "receipt_line_total": null,
+      "receipt_quantity": null,
+      "receipt_unit_price": null,
+      "row_id": "parsed_row_02",
+      "source_evidence": {
+        "cheaper_than_displayed_line_total": null,
+        "cheaper_than_receipt_unit_price": null,
+        "cheapest_official_source_row": null,
+        "cheapest_official_unit_price": null,
+        "exact_code_source_row_count": 0
+      },
+      "unmatched_reason": "no_seed_source_match"
+    },
+    {
+      "decision": {
+        "blockers": [
+          "missing_official_exact_code_source_evidence"
+        ],
+        "next_action": "keep_unmatched_or_filtered",
+        "status": "blocked_missing_official_exact_code_source_evidence"
+      },
+      "matched_seed_source": false,
+      "parsed_name": "גילוח גיל",
+      "receipt_code": "7702018981564",
+      "receipt_code_shape": "global_ean13_shape",
+      "receipt_id": "ignored_local_receipt_021",
+      "receipt_line_total": null,
+      "receipt_quantity": null,
+      "receipt_unit_price": null,
+      "row_id": "parsed_row_03",
+      "source_evidence": {
+        "cheaper_than_displayed_line_total": null,
+        "cheaper_than_receipt_unit_price": null,
+        "cheapest_official_source_row": null,
+        "cheapest_official_unit_price": null,
+        "exact_code_source_row_count": 0
+      },
+      "unmatched_reason": "no_seed_source_match"
+    },
+    {
+      "decision": {
+        "blockers": [
+          "missing_official_exact_code_source_evidence"
+        ],
+        "next_action": "keep_unmatched_or_filtered",
+        "status": "blocked_missing_official_exact_code_source_evidence"
+      },
+      "matched_seed_source": false,
+      "parsed_name": "OCR line 1",
+      "receipt_code": "7290117264492",
+      "receipt_code_shape": "global_ean13_shape",
+      "receipt_id": "ignored_local_receipt_022",
+      "receipt_line_total": null,
+      "receipt_quantity": null,
+      "receipt_unit_price": null,
+      "row_id": "parsed_row_01",
+      "source_evidence": {
+        "cheaper_than_displayed_line_total": null,
+        "cheaper_than_receipt_unit_price": null,
+        "cheapest_official_source_row": null,
+        "cheapest_official_unit_price": null,
+        "exact_code_source_row_count": 0
+      },
+      "unmatched_reason": "no_seed_source_match"
+    },
+    {
+      "decision": {
+        "blockers": [
+          "missing_official_exact_code_source_evidence"
+        ],
+        "next_action": "keep_unmatched_or_filtered",
+        "status": "blocked_missing_official_exact_code_source_evidence"
+      },
+      "matched_seed_source": false,
+      "parsed_name": "OCR line 2",
+      "receipt_code": "7290117264492",
+      "receipt_code_shape": "global_ean13_shape",
+      "receipt_id": "ignored_local_receipt_022",
+      "receipt_line_total": null,
+      "receipt_quantity": null,
+      "receipt_unit_price": null,
+      "row_id": "parsed_row_02",
+      "source_evidence": {
+        "cheaper_than_displayed_line_total": null,
+        "cheaper_than_receipt_unit_price": null,
+        "cheapest_official_source_row": null,
+        "cheapest_official_unit_price": null,
+        "exact_code_source_row_count": 0
+      },
+      "unmatched_reason": "no_seed_source_match"
+    },
+    {
+      "decision": {
+        "blockers": [
+          "missing_official_exact_code_source_evidence"
+        ],
+        "next_action": "keep_unmatched_or_filtered",
+        "status": "blocked_missing_official_exact_code_source_evidence"
+      },
+      "matched_seed_source": false,
+      "parsed_name": "OCR line 3",
+      "receipt_code": "7290117264492",
+      "receipt_code_shape": "global_ean13_shape",
+      "receipt_id": "ignored_local_receipt_022",
+      "receipt_line_total": null,
+      "receipt_quantity": null,
+      "receipt_unit_price": null,
+      "row_id": "parsed_row_03",
+      "source_evidence": {
+        "cheaper_than_displayed_line_total": null,
+        "cheaper_than_receipt_unit_price": null,
+        "cheapest_official_source_row": null,
+        "cheapest_official_unit_price": null,
+        "exact_code_source_row_count": 0
+      },
+      "unmatched_reason": "no_seed_source_match"
+    },
+    {
+      "decision": {
+        "blockers": [],
+        "next_action": "keep_current_customer_facing_match",
+        "status": "already_customer_facing_cheaper_evidence"
+      },
+      "matched_seed_source": true,
+      "parsed_name": "עוגיות שוקולד ציפס ל",
+      "receipt_code": "8410376037883",
+      "receipt_code_shape": "global_ean13_shape",
+      "receipt_id": "ignored_local_receipt_023",
+      "receipt_line_total": 37.2,
+      "receipt_quantity": 3,
+      "receipt_unit_price": 12.4,
+      "row_id": "parsed_row_01",
+      "source_evidence": {
+        "cheaper_than_displayed_line_total": true,
+        "cheaper_than_receipt_unit_price": true,
+        "cheapest_official_source_row": {
+          "chain_key": "rami_levy",
+          "item_code": "8410376037883",
+          "item_name": "עוגיות שוקולד ציפס ל",
+          "item_price": 11.9,
+          "price_update_date": "2025-04-20",
+          "source_file": "PriceFull7290058140886-002-202606171215.gz",
+          "source_row_ref": "PriceFull7290058140886-002-202606171215.gz#row=6112&ItemCode=8410376037883",
+          "store_code": "002"
+        },
+        "cheapest_official_unit_price": 11.9,
+        "exact_code_source_row_count": 5
+      },
+      "unmatched_reason": null
+    },
+    {
+      "decision": {
+        "blockers": [],
+        "next_action": "keep_current_customer_facing_match",
+        "status": "already_customer_facing_cheaper_evidence"
+      },
+      "matched_seed_source": true,
+      "parsed_name": "גולון-ביסקויט ל.גלוט",
+      "receipt_code": "8410376061772",
+      "receipt_code_shape": "global_ean13_shape",
+      "receipt_id": "ignored_local_receipt_023",
+      "receipt_line_total": 41.8,
+      "receipt_quantity": 2,
+      "receipt_unit_price": 20.9,
+      "row_id": "parsed_row_02",
+      "source_evidence": {
+        "cheaper_than_displayed_line_total": true,
+        "cheaper_than_receipt_unit_price": true,
+        "cheapest_official_source_row": {
+          "chain_key": "rami_levy",
+          "item_code": "8410376061772",
+          "item_name": "גולון-ביסקויט ל.גלוט",
+          "item_price": 17.9,
+          "price_update_date": "2026-04-07",
+          "source_file": "PriceFull7290058140886-005-202606171800.gz",
+          "source_row_ref": "PriceFull7290058140886-005-202606171800.gz#row=2407&ItemCode=8410376061772",
+          "store_code": "005"
+        },
+        "cheapest_official_unit_price": 17.9,
+        "exact_code_source_row_count": 2
+      },
+      "unmatched_reason": null
+    },
+    {
+      "decision": {
+        "blockers": [],
+        "next_action": "keep_current_customer_facing_match",
+        "status": "already_customer_facing_cheaper_evidence"
+      },
+      "matched_seed_source": true,
+      "parsed_name": "ביסקוויט עם מילוי קר",
+      "receipt_code": "8410376064353",
+      "receipt_code_shape": "global_ean13_shape",
+      "receipt_id": "ignored_local_receipt_023",
+      "receipt_line_total": 120,
+      "receipt_quantity": 6,
+      "receipt_unit_price": 20,
+      "row_id": "parsed_row_03",
+      "source_evidence": {
+        "cheaper_than_displayed_line_total": true,
+        "cheaper_than_receipt_unit_price": true,
+        "cheapest_official_source_row": {
+          "chain_key": "rami_levy",
+          "item_code": "8410376064353",
+          "item_name": "ביסקוויט עם מילוי קר",
+          "item_price": 18.9,
+          "price_update_date": "2026-05-14",
+          "source_file": "PriceFull7290058140886-001-202606171215.gz",
+          "source_row_ref": "PriceFull7290058140886-001-202606171215.gz#row=2176&ItemCode=8410376064353",
+          "store_code": "001"
+        },
+        "cheapest_official_unit_price": 18.9,
+        "exact_code_source_row_count": 8
+      },
+      "unmatched_reason": null
+    },
+    {
+      "decision": {
+        "blockers": [
+          "official_source_price_is_not_strictly_cheaper_than_receipt_unit_price"
+        ],
+        "next_action": "keep_unmatched_or_filtered",
+        "status": "blocked_no_strictly_cheaper_official_price"
+      },
+      "matched_seed_source": false,
+      "parsed_name": "סופר מטלית מטליות",
+      "receipt_code": "7290000189192",
+      "receipt_code_shape": "global_ean13_shape",
+      "receipt_id": "ignored_local_receipt_023",
+      "receipt_line_total": null,
+      "receipt_quantity": null,
+      "receipt_unit_price": null,
+      "row_id": "parsed_row_04",
+      "source_evidence": {
+        "cheaper_than_displayed_line_total": false,
+        "cheaper_than_receipt_unit_price": null,
+        "cheapest_official_source_row": {
+          "chain_key": "rami_levy",
+          "item_code": "7290000189192",
+          "item_name": "סופר מטלית מטליות ני",
+          "item_price": 15.9,
+          "price_update_date": "2025-10-29",
+          "source_file": "PriceFull7290058140886-001-202606171215.gz",
+          "source_row_ref": "PriceFull7290058140886-001-202606171215.gz#row=5448&ItemCode=7290000189192",
+          "store_code": "001"
+        },
+        "cheapest_official_unit_price": 15.9,
+        "exact_code_source_row_count": 21
+      },
+      "unmatched_reason": "matched_source_not_cheaper"
+    },
+    {
+      "decision": {
+        "blockers": [
+          "official_source_price_is_not_strictly_cheaper_than_receipt_unit_price"
+        ],
+        "next_action": "keep_unmatched_or_filtered",
+        "status": "blocked_no_strictly_cheaper_official_price"
+      },
+      "matched_seed_source": false,
+      "parsed_name": "קוקו פבלס דגני בו",
+      "receipt_code": "884912129512",
+      "receipt_code_shape": "global_upca_shape",
+      "receipt_id": "ignored_local_receipt_023",
+      "receipt_line_total": null,
+      "receipt_quantity": null,
+      "receipt_unit_price": null,
+      "row_id": "parsed_row_05",
+      "source_evidence": {
+        "cheaper_than_displayed_line_total": false,
+        "cheaper_than_receipt_unit_price": null,
+        "cheapest_official_source_row": {
+          "chain_key": "shufersal",
+          "item_code": "884912129512",
+          "item_name": "דגני קוקו פבלס 311 גרם",
+          "item_price": 25.9,
+          "price_update_date": "2024-12-24",
+          "source_file": "PriceFull7290027600007-001-001-20260617-030717.gz",
+          "source_row_ref": "PriceFull7290027600007-001-001-20260617-030717.gz#row=6485&ItemCode=884912129512",
+          "store_code": "001"
+        },
+        "cheapest_official_unit_price": 25.9,
+        "exact_code_source_row_count": 1
+      },
+      "unmatched_reason": "matched_source_not_cheaper"
+    },
+    {
+      "decision": {
+        "blockers": [
+          "official_source_price_is_not_strictly_cheaper_than_receipt_unit_price"
+        ],
+        "next_action": "keep_unmatched_or_filtered",
+        "status": "blocked_no_strictly_cheaper_official_price"
+      },
+      "matched_seed_source": false,
+      "parsed_name": "פסק זמן מילוי וופ",
+      "receipt_code": "7290119373048",
+      "receipt_code_shape": "global_ean13_shape",
+      "receipt_id": "ignored_local_receipt_023",
+      "receipt_line_total": 10.7,
+      "receipt_quantity": 2,
+      "receipt_unit_price": 5.35,
+      "row_id": "parsed_row_06",
+      "source_evidence": {
+        "cheaper_than_displayed_line_total": false,
+        "cheaper_than_receipt_unit_price": false,
+        "cheapest_official_source_row": {
+          "chain_key": "shufersal",
+          "item_code": "7290119373048",
+          "item_name": "אצבעות ש.קרמל פ.זמן108ג",
+          "item_price": 14.9,
+          "price_update_date": "2026-04-21",
+          "source_file": "PriceFull7290027600007-001-002-20260617-030717.gz",
+          "source_row_ref": "PriceFull7290027600007-001-002-20260617-030717.gz#row=5434&ItemCode=7290119373048",
+          "store_code": "002"
+        },
+        "cheapest_official_unit_price": 14.9,
+        "exact_code_source_row_count": 1
+      },
+      "unmatched_reason": "matched_source_not_cheaper"
+    },
+    {
+      "decision": {
+        "blockers": [
+          "official_source_price_is_not_strictly_cheaper_than_receipt_unit_price"
+        ],
+        "next_action": "keep_unmatched_or_filtered",
+        "status": "blocked_no_strictly_cheaper_official_price"
+      },
+      "matched_seed_source": false,
+      "parsed_name": "נייר טואלט רמי לו",
+      "receipt_code": "7290016272796",
+      "receipt_code_shape": "global_ean13_shape",
+      "receipt_id": "ignored_local_receipt_023",
+      "receipt_line_total": null,
+      "receipt_quantity": null,
+      "receipt_unit_price": null,
+      "row_id": "parsed_row_07",
+      "source_evidence": {
+        "cheaper_than_displayed_line_total": false,
+        "cheaper_than_receipt_unit_price": null,
+        "cheapest_official_source_row": {
+          "chain_key": "rami_levy",
+          "item_code": "7290016272796",
+          "item_name": "נייר טואלט רמי לוי 3",
+          "item_price": 29.9,
+          "price_update_date": "2025-02-09",
+          "source_file": "PriceFull7290058140886-001-202606171215.gz",
+          "source_row_ref": "PriceFull7290058140886-001-202606171215.gz#row=3951&ItemCode=7290016272796",
+          "store_code": "001"
+        },
+        "cheapest_official_unit_price": 29.9,
+        "exact_code_source_row_count": 11
+      },
+      "unmatched_reason": "matched_source_not_cheaper"
+    }
+  ],
+  "status": "blocked_valid_no_new_strict_source_candidates"
+}

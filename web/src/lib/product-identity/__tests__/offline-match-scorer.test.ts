@@ -229,6 +229,39 @@ describe("scoreOfflineProductCandidatePair", () => {
   it("compares Hebrew full plural and construct plural tokens as candidate evidence", () => {
     const result = score({
       left: source({
+        displayName: "חטיפים מתוקים עלית",
+        sourceItemCode: "3806851",
+        chainKey: "shufersal",
+        storeRef: null,
+        brand: null,
+        manufacturerName: null,
+        category: null,
+        quantityValue: null,
+        quantityUnit: null,
+      }),
+      right: canonical({
+        displayName: "מיקס מיני חטיפי עלית",
+        sourceItemCode: "7290010116348",
+        chainKey: "shufersal",
+        storeRef: "shufersal-a",
+        brand: null,
+        manufacturerName: null,
+        category: null,
+        quantityValue: null,
+        quantityUnit: null,
+      }),
+    });
+
+    expect(componentScore(result, "token_jaccard")).toBeGreaterThanOrEqual(0.45);
+    expect(gateKeys(result)).not.toContain("token_overlap_too_low");
+    expect(result.blockers).toContain("private_code_chain_only_review_only");
+    expect(result.scoreBand).toBe("weak_candidate");
+    expect(result.mayMatchRuntime).toBe(false);
+  });
+
+  it("elevates source-backed inferred-brand package variants to review evidence only", () => {
+    const result = score({
+      left: source({
         displayName: "חטיפים מתוקים עלית 390 גרם",
         sourceItemCode: "3806851",
         chainKey: "shufersal",
@@ -252,10 +285,74 @@ describe("scoreOfflineProductCandidatePair", () => {
       }),
     });
 
-    expect(componentScore(result, "token_jaccard")).toBeGreaterThanOrEqual(0.45);
-    expect(gateKeys(result)).not.toContain("token_overlap_too_low");
+    expect(gateKeys(result)).toEqual([]);
+    expect(componentScore(result, "brand_manufacturer_agreement")).toBe(1);
+    expect(componentScore(result, "quantity_unit_pack_agreement")).toBe(1);
+    expect(result.scoreBand).toBe("review_candidate");
     expect(result.blockers).toContain("private_code_chain_only_review_only");
-    expect(result.scoreBand).toBe("weak_candidate");
+    expect(result.mayAutoAccept).toBe(false);
+    expect(result.mayMatchRuntime).toBe(false);
+  });
+
+  it("blocks inferred-brand package variants when known brand tokens disagree", () => {
+    const result = score({
+      left: source({
+        displayName: "חטיפים מתוקים עלית 390 גרם",
+        sourceItemCode: "3806851",
+        chainKey: "shufersal",
+        storeRef: "shufersal-a",
+        brand: null,
+        manufacturerName: null,
+        category: null,
+        quantityValue: null,
+        quantityUnit: null,
+      }),
+      right: canonical({
+        displayName: "מיקס מיני חטיפי אסם390ג",
+        sourceItemCode: "7290010116348",
+        chainKey: "shufersal",
+        storeRef: "shufersal-a",
+        brand: null,
+        manufacturerName: null,
+        category: null,
+        quantityValue: null,
+        quantityUnit: null,
+      }),
+    });
+
+    expect(gateKeys(result)).toContain("brand_manufacturer_conflict");
+    expect(result.scoreBand).toBe("blocked");
+    expect(result.mayMatchRuntime).toBe(false);
+  });
+
+  it("blocks inferred-brand package variants when the catalog has a missing variant descriptor", () => {
+    const result = score({
+      left: source({
+        displayName: "גל כביסה פרסיל 2.5 ליטר",
+        sourceItemCode: "3834413",
+        chainKey: "shufersal",
+        storeRef: "shufersal-a",
+        brand: null,
+        manufacturerName: null,
+        category: null,
+        quantityValue: null,
+        quantityUnit: null,
+      }),
+      right: canonical({
+        displayName: "גל כב.פרסיל קולור 2.5 ל",
+        sourceItemCode: "7290016509809",
+        chainKey: "shufersal",
+        storeRef: "shufersal-a",
+        brand: null,
+        manufacturerName: null,
+        category: null,
+        quantityValue: null,
+        quantityUnit: null,
+      }),
+    });
+
+    expect(gateKeys(result)).toContain("variant_token_conflict");
+    expect(result.scoreBand).toBe("blocked");
     expect(result.mayMatchRuntime).toBe(false);
   });
 
@@ -289,11 +386,11 @@ describe("scoreOfflineProductCandidatePair", () => {
     expect(result.blockers).toEqual(
       expect.arrayContaining([
         "missing_quantity_evidence",
-        "missing_brand_evidence",
         "missing_category_evidence",
         "private_code_chain_only_review_only",
       ]),
     );
+    expect(componentScore(result, "brand_manufacturer_agreement")).toBe(1);
     expect(result.scoreBand).toBe("weak_candidate");
     expect(result.mayMatchRuntime).toBe(false);
   });

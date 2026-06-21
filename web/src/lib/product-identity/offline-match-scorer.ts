@@ -1,6 +1,10 @@
 import { classifySourceCode } from "./classify-source-code";
 import { tokenizeProductNameForCandidateScoring } from "./hebrew-token-variants";
 import { normalizeProductName } from "./normalize-product-name";
+import {
+  candidateOnlyVariantTokens,
+  extractKnownProductBrandTokens,
+} from "./product-name-signals";
 
 export type OfflineMatchPairKind = "source_to_canonical" | "source_to_source";
 
@@ -41,6 +45,7 @@ export type OfflineMatchHardGateKey =
   | "percent_conflict"
   | "brand_manufacturer_conflict"
   | "category_conflict"
+  | "variant_token_conflict"
   | "same_normalized_name_unsafe_metadata"
   | "ambiguous_score_tie";
 
@@ -152,6 +157,7 @@ interface QuantityFact {
 
 interface BrandManufacturerFact {
   brand: string | null;
+  inferredBrands: string[];
   manufacturer: string | null;
 }
 
@@ -226,6 +232,12 @@ export function scoreOfflineProductCandidatePair(
       `token jaccard ${round4(tokenJaccard)} below ${context.minimumTokenJaccard}`,
     ]));
   }
+  const candidateOnlyVariants = candidateOnlyVariantTokens(left.tokens, right.tokens);
+  if (candidateOnlyVariants.length > 0) {
+    hardGates.push(hardGate("variant_token_conflict", [
+      `candidate-only variant token(s): ${candidateOnlyVariants.join(",")}`,
+    ]));
+  }
 
   components.push(component("normalized_name_exact", exactName ? 1 : 0, [
     exactName ? "normalized names match exactly" : "normalized names differ",
@@ -272,7 +284,7 @@ export function scoreOfflineProductCandidatePair(
     pairId: pair.pairId,
     pairKind: pair.pairKind,
     score,
-    scoreBand: scoreBand(score, hardGates, context),
+    scoreBand: scoreBand(score, components, hardGates, context),
     components,
     hardGates,
     blockers,
@@ -352,6 +364,7 @@ function normalizeEntity(input: OfflineMatchProductIdentity): NormalizedEntity {
     quantity,
     brandManufacturer: {
       brand: normalizeKnownValue(input.brand ?? null),
+      inferredBrands: extractKnownProductBrandTokens(normalizedName),
       manufacturer: normalizeKnownValue(input.manufacturerName ?? null),
     },
     category: normalizeName(input.category ?? ""),
@@ -610,8 +623,8 @@ function scoreBrandManufacturerAgreement(
 
 function knownBrandManufacturerValues(value: BrandManufacturerFact): Set<string> {
   return new Set(
-    [value.brand, value.manufacturer].filter((item): item is string =>
-      Boolean(item),
+    [value.brand, value.manufacturer, ...value.inferredBrands].filter(
+      (item): item is string => Boolean(item),
     ),
   );
 }
@@ -732,13 +745,36 @@ function hardGate(
   return { key, blocked: true, reasons };
 }
 
+function isBrandPackageVariantReviewCandidate(
+  components: OfflineMatchComponentScore[],
+): boolean {
+  return (
+    componentScore(components, "normalized_name_exact") === 0 &&
+    componentScore(components, "brand_manufacturer_agreement") === 1 &&
+    componentScore(components, "quantity_unit_pack_agreement") === 1 &&
+    componentScore(components, "token_containment") >= 0.8 &&
+    componentScore(components, "token_jaccard") >= 0.6
+  );
+}
+
+function componentScore(
+  components: OfflineMatchComponentScore[],
+  key: OfflineMatchComponentKey,
+): number {
+  return components.find((component) => component.key === key)?.score ?? 0;
+}
+
 function scoreBand(
   score: number,
+  components: OfflineMatchComponentScore[],
   hardGates: OfflineMatchHardGate[],
   context: ScoreContext,
 ): OfflineMatchScoreBand {
   if (hardGates.length > 0) {
     return "blocked";
+  }
+  if (isBrandPackageVariantReviewCandidate(components)) {
+    return "review_candidate";
   }
   if (score >= context.strongReviewThreshold) {
     return "strong_review_candidate";
@@ -759,6 +795,7 @@ function hasUnsafeMetadataGate(hardGates: OfflineMatchHardGate[]): boolean {
     "percent_conflict",
     "brand_manufacturer_conflict",
     "category_conflict",
+    "variant_token_conflict",
   ]);
 
   return hardGates.some((gate) => unsafeGates.has(gate.key));

@@ -12,6 +12,7 @@ describe("product name signals", () => {
 
     expect(signals.normalizedName).toBe("תנובה חלב 3% 1 ליטר");
     expect(signals.tokens).toEqual(["תנובה", "חלב", "3%", "1", "ליטר"]);
+    expect(signals.knownBrandTokens).toEqual(["תנובה"]);
     expect(signals.percents).toEqual([3]);
     expect(signals.package.quantity).toMatchObject({
       baseUnit: "מל",
@@ -32,6 +33,15 @@ describe("product name signals", () => {
       value: 250,
     });
     expect(signals.package.packCount).toBe(6);
+  });
+
+  it("extracts conservative known brand tokens from noisy OCR names", () => {
+    expect(extractProductNameSignals("חטיפים מתוקים עלית 390 גרם").knownBrandTokens).toEqual([
+      "עלית",
+    ]);
+    expect(extractProductNameSignals("נוזל כלים אקולר").knownBrandTokens).toEqual([
+      "אקול",
+    ]);
   });
 
   it("compares compatible kg/gram and liter/ml package evidence", () => {
@@ -60,6 +70,15 @@ describe("product name signals", () => {
 
     expect(packageComparison.blockers).toContain("quantity_value_conflict");
     expect(percentComparison.blockers).toContain("percent_conflict");
+  });
+
+  it("reports catalog-only variant descriptors as unsafe name matches", () => {
+    const comparison = compareProductNameSignals(
+      extractProductNameSignals("גל כביסה פרסיל 2.5 ליטר"),
+      extractProductNameSignals("גל כביסה פרסיל קולור 2.5 ליטר"),
+    );
+
+    expect(comparison.blockers).toContain("variant_token_conflict");
   });
 
   it("keeps unit aliases stable for scorer consumers", () => {

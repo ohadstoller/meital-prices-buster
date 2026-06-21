@@ -6,7 +6,8 @@ export type ProductNameSignalBlocker =
   | "pack_count_conflict"
   | "percent_conflict"
   | "quantity_unit_conflict"
-  | "quantity_value_conflict";
+  | "quantity_value_conflict"
+  | "variant_token_conflict";
 
 export interface ProductQuantitySignal {
   value: number | null;
@@ -24,6 +25,7 @@ export interface ProductNameSignals {
   rawName: string;
   normalizedName: string;
   tokens: string[];
+  knownBrandTokens: string[];
   percents: number[];
   package: ProductPackageSignals;
 }
@@ -40,6 +42,35 @@ const QUANTITY_REGEX = new RegExp(
   "u",
 );
 const PACK_COUNT_REGEX = /(\d+)\s*(יחידות|יחידה|יח|מארז|pack|packs)(?=$|\s)/u;
+const KNOWN_BRAND_ALIASES: Array<{ canonical: string; aliases: string[] }> = [
+  { canonical: "אקול", aliases: ["אקול", "אקולר"] },
+  { canonical: "אסם", aliases: ["אסם", "אוסם"] },
+  { canonical: "עלית", aliases: ["עלית"] },
+  { canonical: "קינדר", aliases: ["קינדר"] },
+  { canonical: "לינדט", aliases: ["לינדט"] },
+  { canonical: "ליפטון", aliases: ["ליפטון"] },
+  { canonical: "פרסיל", aliases: ["פרסיל"] },
+  { canonical: "סוגת", aliases: ["סוגת"] },
+  { canonical: "שופרסל", aliases: ["שופרסל"] },
+  { canonical: "תנובה", aliases: ["תנובה"] },
+  { canonical: "טרה", aliases: ["טרה"] },
+];
+const PRODUCT_VARIANT_TOKENS = new Set([
+  "בייבי",
+  "בהיר",
+  "בטעם",
+  "חריף",
+  "טבעי",
+  "לבן",
+  "לימון",
+  "מנטה",
+  "מריר",
+  "סנסיטיב",
+  "עדין",
+  "קולור",
+  "קרמל",
+  "תפוח",
+]);
 
 export function extractProductNameSignals(rawName: string): ProductNameSignals {
   const normalizedName = normalizeProductName(rawName);
@@ -48,6 +79,7 @@ export function extractProductNameSignals(rawName: string): ProductNameSignals {
     rawName,
     normalizedName,
     tokens: tokenizeNormalizedName(normalizedName),
+    knownBrandTokens: extractKnownProductBrandTokens(normalizedName),
     percents: extractPercents(normalizedName),
     package: {
       quantity: extractQuantitySignal(normalizedName),
@@ -93,6 +125,9 @@ export function compareProductNameSignals(
   ) {
     blockers.push("pack_count_conflict");
   }
+  if (candidateOnlyVariantTokens(left.tokens, right.tokens).length > 0) {
+    blockers.push("variant_token_conflict");
+  }
 
   return {
     blockers,
@@ -100,7 +135,8 @@ export function compareProductNameSignals(
     packageCompatible:
       !blockers.includes("quantity_unit_conflict") &&
       !blockers.includes("quantity_value_conflict") &&
-      !blockers.includes("pack_count_conflict"),
+      !blockers.includes("pack_count_conflict") &&
+      !blockers.includes("variant_token_conflict"),
   };
 }
 
@@ -144,11 +180,43 @@ export function tokenizeNormalizedName(normalizedName: string): string[] {
   return normalizedName.split(/\s+/u).filter(Boolean);
 }
 
+export function extractKnownProductBrandTokens(rawName: string): string[] {
+  const normalizedName = normalizeProductName(rawName);
+  const tokens = new Set(tokenizeNormalizedName(normalizedName));
+  const brands = new Set<string>();
+
+  for (const { aliases, canonical } of KNOWN_BRAND_ALIASES) {
+    if (aliases.some((alias) => aliasMatchesTokens(alias, tokens))) {
+      brands.add(canonical);
+    }
+  }
+
+  return Array.from(brands).sort();
+}
+
+export function candidateOnlyVariantTokens(
+  receiptTokens: Iterable<string>,
+  candidateTokens: Iterable<string>,
+): string[] {
+  const receiptTokenSet = new Set(receiptTokens);
+
+  return Array.from(candidateTokens)
+    .filter(
+      (token) => PRODUCT_VARIANT_TOKENS.has(token) && !receiptTokenSet.has(token),
+    )
+    .sort();
+}
+
 function extractQuantitySignal(normalizedName: string): ProductQuantitySignal {
   const match = normalizedName.match(QUANTITY_REGEX);
   if (!match) return emptyQuantitySignal();
 
   return buildQuantitySignal(Number(match[1]), match[2]);
+}
+
+function aliasMatchesTokens(alias: string, tokens: Set<string>): boolean {
+  const aliasTokens = tokenizeNormalizedName(normalizeProductName(alias));
+  return aliasTokens.length > 0 && aliasTokens.every((token) => tokens.has(token));
 }
 
 function extractPackCount(normalizedName: string): number | null {

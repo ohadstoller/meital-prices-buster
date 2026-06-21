@@ -27,7 +27,8 @@ export type RuntimeCandidateBlocker =
   | "quantity_unit_conflict"
   | "quantity_value_conflict"
   | "receipt_source_code_requires_exact_match"
-  | "token_overlap_too_low";
+  | "token_overlap_too_low"
+  | "variant_token_conflict";
 
 export interface RuntimeCandidateReceiptLine {
   id: string;
@@ -210,7 +211,13 @@ export function scoreRuntimeCatalogCandidate(
     blockers.push("token_overlap_too_low");
   }
 
-  const brandScore = scoreBrandManufacturer(receiptLine, candidate, blockers);
+  const brandScore = scoreBrandManufacturer(
+    receiptLine,
+    candidate,
+    receiptSignals,
+    candidateSignals.signals,
+    blockers,
+  );
   addGlobalBarcodeBlocker(receiptLine, candidate, blockers);
 
   const components: RuntimeCandidateComponentScore[] = [
@@ -234,7 +241,12 @@ export function scoreRuntimeCatalogCandidate(
     receiptSignals,
     score,
   });
-  const passesScoreGate = score >= context.minimumScore || canUseContainedPackageProfile;
+  const canUseBrandPackageVariantProfile =
+    blockers.length === 0 && isBrandPackageVariantRuntimeProfile(components);
+  const passesScoreGate =
+    score >= context.minimumScore ||
+    canUseContainedPackageProfile ||
+    canUseBrandPackageVariantProfile;
   const blockersWithLowScore =
     !passesScoreGate && blockers.length === 0
       ? [...blockers, "low_score" as const]
@@ -287,6 +299,18 @@ function isContainedPackageRuntimeProfile({
   }
 
   return true;
+}
+
+function isBrandPackageVariantRuntimeProfile(
+  components: RuntimeCandidateComponentScore[],
+): boolean {
+  return (
+    componentScore(components, "normalized_name_exact") === 0 &&
+    componentScore(components, "brand_manufacturer") === 1 &&
+    componentScore(components, "package") === 1 &&
+    componentScore(components, "token_containment") >= 0.8 &&
+    componentScore(components, "token_jaccard") >= 0.6
+  );
 }
 
 function hasReceiptTokenPrefix(receiptTokens: string[], candidateTokens: string[]): boolean {
@@ -513,10 +537,20 @@ function scorePackageEvidence(
 function scoreBrandManufacturer(
   receiptLine: RuntimeCandidateReceiptLine,
   candidate: RuntimeCandidateCatalogRow,
+  receiptSignals: ProductNameSignals,
+  candidateSignals: ProductNameSignals,
   blockers: RuntimeCandidateBlocker[],
 ): number {
-  const left = knownValues(receiptLine.brand, receiptLine.manufacturerName);
-  const right = knownValues(candidate.brand, candidate.manufacturerName);
+  const left = knownValues(
+    receiptLine.brand,
+    receiptLine.manufacturerName,
+    receiptSignals.knownBrandTokens,
+  );
+  const right = knownValues(
+    candidate.brand,
+    candidate.manufacturerName,
+    candidateSignals.knownBrandTokens,
+  );
   if (left.size === 0 || right.size === 0) return 0.55;
 
   const overlaps = Array.from(left).some((value) => right.has(value));
@@ -575,9 +609,10 @@ function normalizeOptions(options: RuntimeCandidateScoringOptions): ScoreContext
 function knownValues(
   first: string | null | undefined,
   second: string | null | undefined,
+  inferredValues: string[] = [],
 ): Set<string> {
   return new Set(
-    [first, second]
+    [first, second, ...inferredValues]
       .map((value) => normalizeProductName(value ?? ""))
       .filter(Boolean),
   );

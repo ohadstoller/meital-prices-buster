@@ -1,0 +1,75 @@
+{
+  "artifact": "receipt_corpus_mvp_coverage_action_report",
+  "artifact_version": "1.0",
+  "blockers": [
+    "report_is_diagnostic_only",
+    "db_writes_not_allowed_by_this_report",
+    "runtime_matching_not_enabled_by_this_report",
+    "broad_fuzzy_matching_not_enabled_by_this_report",
+    "alias_activation_not_allowed_by_this_report",
+    "live_proof_not_promoted_by_this_report",
+    "arbitrary_hebrew_receipt_support_not_claimed",
+    "receipt_corpus_majority_match_rate_not_met",
+    "no_strict_exact_code_import_candidates"
+  ],
+  "capability_flags": {
+    "mayActivateAliases": false,
+    "mayClaimArbitraryHebrewReceiptSupport": false,
+    "mayEnableBroadFuzzyMatching": false,
+    "mayEnableRuntimeCandidateMatching": false,
+    "mayPromoteLiveProof": false,
+    "mayWriteDb": false
+  },
+  "counts": {
+    "accepted_parsed_rows": 41,
+    "customer_facing_cheaper_rows": 4,
+    "current_match_rate_percent": 21.95,
+    "current_matched_but_not_cheaper_rows": 5,
+    "current_rows_counted_as_matched": 9,
+    "current_true_unmatched_rows": 32,
+    "majority_target_percent": 60,
+    "majority_target_rows": 25,
+    "rows_needed_for_majority": 16
+  },
+  "generated_at": "2026-06-21T03:29:20.508Z",
+  "input_consistency": {
+    "offline_fuzzy_count_delta_vs_match_rate": 0,
+    "offline_fuzzy_parsed_rows": 41,
+    "status": "aligned"
+  },
+  "input_refs": {
+    "match_rate_report_ref": "docs/data/receipt-corpus-match-rate-gate-contained-package-corpus-rerun-2026-06-21.json",
+    "offline_fuzzy_report_ref": "docs/data/offline-fuzzy-imported-catalog-contained-package-2026-06-21.json",
+    "source_coverage_report_ref": "docs/data/receipt-corpus-source-coverage-contained-package-corpus-rerun-2026-06-21.json",
+    "unsupported_name_candidate_report_ref": "docs/data/unsupported-code-name-candidates-contained-package-2026-06-21.json"
+  },
+  "next_actions": [
+    {
+      "action": "improve_guarded_name_package_scorer_quality",
+      "expected_effect": "Move plausible private/no-code rows from weak or blocked diagnostics into evaluator-ready candidates without enabling runtime fuzzy matching.",
+      "priority": 2,
+      "row_count": 11
+    },
+    {
+      "action": "expand_official_source_coverage_for_exact_code_misses",
+      "expected_effect": "Add only source-backed exact-code rows when official evidence exists; current strict candidates are counted separately.",
+      "priority": 3,
+      "row_count": 0
+    },
+    {
+      "action": "rerun_match_rate_gate_and_local_browser_smoke",
+      "expected_effect": "Remeasure matched-row coverage and verify the browser flow only after a safe import or scorer gate moves.",
+      "priority": 4,
+      "row_count": 16
+    }
+  ],
+  "potential_unlocks": {
+    "blocked_name_candidate_pairs": 9740,
+    "exact_code_import_candidates": 0,
+    "source_backed_not_cheaper_rows": 5,
+    "strong_name_candidate_rows": 0,
+    "unsupported_name_candidate_rows": 2,
+    "weak_name_candidate_pairs": 9
+  },
+  "status": "blocked_below_majority_match_rate"
+}

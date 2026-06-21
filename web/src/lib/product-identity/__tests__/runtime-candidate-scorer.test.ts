@@ -56,23 +56,23 @@ describe("runtime catalog candidate scorer", () => {
     const result = scoreRuntimeCatalogCandidate(
       receipt({
         id: "receipt-private-elite-snacks",
-        rawName: "חטיפים מתוקים עלית 390 גרם",
+        rawName: "חטיפים מתוקים עלית",
         itemCode: "3806851",
         lineTotal: 15.9,
       }),
       catalog({
         canonicalProductId: "cp_elite_mini_snack_mix_390g",
-        canonicalName: "מיקס מיני חטיפי עלית390ג",
+        canonicalName: "מיקס מיני חטיפי עלית",
         sourceProductId: "sp_rami_levy_elite_mini_snack_mix_390g",
         sourceItemCode: "7290010116348",
-        sourceItemName: "מיקס מיני חטיפי עלית390ג",
-        normalizedSourceName: "מיקס מיני חטיפי עלית390ג",
+        sourceItemName: "מיקס מיני חטיפי עלית",
+        normalizedSourceName: "מיקס מיני חטיפי עלית",
         barcodeKind: "global_ean13",
         brand: null,
         manufacturerName: "שטראוס גרופ בעמ",
-        quantityValue: 390,
-        quantityUnit: "גרם",
-        unitOfMeasure: "390 גרם",
+        quantityValue: null,
+        quantityUnit: null,
+        unitOfMeasure: null,
       }),
     );
 
@@ -81,6 +81,105 @@ describe("runtime catalog candidate scorer", () => {
     expect(result.status).toBe("blocked");
     expect(result.mayMatchRuntime).toBe(false);
     expect(result.mayPersistAlias).toBe(false);
+  });
+
+  it("allows a private-code brand/package variant only when inferred brand and package evidence agree", () => {
+    const result = selectRuntimeCatalogCandidate(
+      receipt({
+        id: "receipt-private-elite-snacks",
+        rawName: "חטיפים מתוקים עלית 390 גרם",
+        itemCode: "3806851",
+        lineTotal: 15.9,
+      }),
+      [
+        catalog({
+          canonicalProductId: "cp_elite_mini_snack_mix_390g",
+          canonicalName: "מיקס מיני חטיפי עלית390ג",
+          sourceProductId: "sp_rami_levy_elite_mini_snack_mix_390g",
+          sourceItemCode: "7290010116348",
+          sourceItemName: "מיקס מיני חטיפי עלית390ג",
+          normalizedSourceName: "מיקס מיני חטיפי עלית390ג",
+          barcodeKind: "global_ean13",
+          brand: null,
+          manufacturerName: null,
+          quantityValue: null,
+          quantityUnit: null,
+          unitOfMeasure: null,
+        }),
+      ],
+      { allowNameFallbackWhenReceiptCodePresent: true },
+    );
+
+    expect(result.status).toBe("matched");
+    expect(result.selected).toMatchObject({
+      canonicalProductId: "cp_elite_mini_snack_mix_390g",
+      mayMatchRuntime: true,
+    });
+    expect(result.selected?.score).toBeLessThan(0.82);
+    expect(componentScore(result.selected!, "brand_manufacturer")).toBe(1);
+    expect(componentScore(result.selected!, "package")).toBe(1);
+    expect(componentScore(result.selected!, "token_containment")).toBeGreaterThanOrEqual(
+      0.8,
+    );
+  });
+
+  it("keeps inferred-brand package variants blocked when the brand token conflicts", () => {
+    const result = scoreRuntimeCatalogCandidate(
+      receipt({
+        id: "receipt-private-elite-snacks",
+        rawName: "חטיפים מתוקים עלית 390 גרם",
+        itemCode: "3806851",
+        lineTotal: 15.9,
+      }),
+      catalog({
+        canonicalProductId: "cp_ossem_snack_mix_390g",
+        canonicalName: "מיקס מיני חטיפי אסם390ג",
+        sourceProductId: "sp_rami_levy_ossem_snack_mix_390g",
+        sourceItemCode: "7290010116348",
+        sourceItemName: "מיקס מיני חטיפי אסם390ג",
+        normalizedSourceName: "מיקס מיני חטיפי אסם390ג",
+        barcodeKind: "global_ean13",
+        brand: null,
+        manufacturerName: null,
+        quantityValue: null,
+        quantityUnit: null,
+        unitOfMeasure: null,
+      }),
+    );
+
+    expect(result.status).toBe("blocked");
+    expect(result.blockers).toContain("brand_manufacturer_conflict");
+    expect(result.mayMatchRuntime).toBe(false);
+  });
+
+  it("blocks inferred-brand package variants when the catalog has a missing variant descriptor", () => {
+    const result = scoreRuntimeCatalogCandidate(
+      receipt({
+        id: "receipt-private-persil",
+        rawName: "גל כביסה פרסיל 2.5 ליטר",
+        itemCode: "3834413",
+        lineTotal: 29.9,
+      }),
+      catalog({
+        canonicalProductId: "cp_persil_color_2_5l",
+        canonicalName: "גל כב.פרסיל קולור 2.5 ל",
+        sourceProductId: "sp_persil_color_2_5l",
+        sourceItemCode: "7290016509809",
+        sourceItemName: "גל כב.פרסיל קולור 2.5 ל",
+        normalizedSourceName: "גל כב.פרסיל קולור 2.5 ל",
+        barcodeKind: "global_ean13",
+        brand: null,
+        manufacturerName: null,
+        quantityValue: null,
+        quantityUnit: null,
+        unitOfMeasure: null,
+      }),
+      { allowNameFallbackWhenReceiptCodePresent: true },
+    );
+
+    expect(result.status).toBe("blocked");
+    expect(result.blockers).toContain("variant_token_conflict");
+    expect(result.mayMatchRuntime).toBe(false);
   });
 
   it("does not treat Hebrew token variants as exact normalized-name matches", () => {
