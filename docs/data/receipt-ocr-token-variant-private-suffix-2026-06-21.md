@@ -44,7 +44,7 @@ Key results:
   matches and `0` runtime-candidate unmatched rows.
 - Local OCR/API smoke for the unknown-market fixture improves from `1` located
   row to `2` located rows.
-- Live Railway commit `5b9e5c6ddc0c953a844aece94629fff3dfbd399b` matches the
+- Live Railway commit `5c7995f0d09e166b19d088e628ffea30691d80d6` matches the
   local behavior with `2` located rows, `2` located-but-not-cheaper rows, and
   `0` customer-facing cheaper findings.
 - Customer-facing cheaper findings remain `0`, because both located rows are
