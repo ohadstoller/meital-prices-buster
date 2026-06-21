@@ -188,6 +188,75 @@ describe(
       });
     });
 
+    it("uses completed guardrail runtime smoke evidence without counting it as majority coverage", () => {
+      const tempRoot = createTempRoot();
+      const paths = writeInputReports(tempRoot, {
+        guardrailRuntimeSmokeReport: guardrailRuntimeSmokeReport({
+          runtimeCandidateMatches: 3,
+        }),
+        matchRateReport: matchRateReport({
+          acceptedParsedRows: 35,
+          matchedButNotCheaperRows: 6,
+          rowsCountedAsMatched: 10,
+          rowsCountedAsTrulyUnmatched: 25,
+          matchRatePercent: 28.57,
+        }),
+        offlineFuzzyReport: offlineFuzzyReport({
+          inputCounts: {
+            candidate_pairs_scored: 9_570,
+            parsed_rows: 35,
+          },
+          scoreBandCounts: {
+            blocked: 9_567,
+            review_candidate: 3,
+            weak_candidate: 3,
+          },
+        }),
+        sourceCoverageReport: sourceCoverageReport(),
+        unsupportedNameCandidateReport: unsupportedNameCandidateReport({
+          namePackageCandidateRows: 3,
+        }),
+        unsupportedNameCandidateEvaluatorReport: unsupportedNameCandidateEvaluatorReport({
+          unsupportedCandidateRows: 3,
+        }),
+      });
+
+      const result = runCli(argsFor(paths));
+      const report = JSON.parse(result.stdout);
+
+      expect(result.status).toBe(0);
+      expect(result.stderr).toBe("");
+      expect(report).toMatchObject({
+        counts: {
+          accepted_parsed_rows: 35,
+          current_rows_counted_as_matched: 10,
+          rows_needed_for_majority: 11,
+        },
+        guardrail_runtime_smoke: {
+          customer_facing_cheaper_rows: 0,
+          runtime_candidate_matches: 3,
+          status: "passed_runtime_candidate_smoke",
+          smoke_does_not_count_as_corpus_majority_match: true,
+        },
+        potential_unlocks: {
+          guardrail_passed_unsupported_name_candidate_rows: 3,
+          guardrail_runtime_smoke_matched_rows: 3,
+        },
+      });
+      expect(report.blockers).toContain("guardrail_runtime_smoke_does_not_count_as_majority");
+      expect(report.blockers).not.toContain(
+        "local_ocr_browser_smoke_required_for_guardrail_ready_candidates",
+      );
+      expect(report.next_actions[0]).toMatchObject({
+        action: "improve_guarded_name_package_scorer_quality",
+        priority: 1,
+        row_count: 3,
+      });
+      expect(report.next_actions.map((action: { action: string }) => action.action)).not.toContain(
+        "run_guardrail_ready_name_candidate_runtime_smoke",
+      );
+    });
+
     it("fails closed when any upstream may* capability flag is true", () => {
       const tempRoot = createTempRoot();
       const paths = writeInputReports(tempRoot, {
@@ -235,6 +304,35 @@ describe(
       expect(result.stdout).toBe("");
       expect(result.stderr).toContain(
         "positive_guardrail_cases must be positive when unsupported_candidate_rows is positive.",
+      );
+    });
+
+    it("fails closed when completed runtime smoke exceeds current guardrail-ready rows", () => {
+      const tempRoot = createTempRoot();
+      const paths = writeInputReports(tempRoot, {
+        guardrailRuntimeSmokeReport: guardrailRuntimeSmokeReport({
+          runtimeCandidateMatches: 1,
+        }),
+        matchRateReport: matchRateReport(),
+        offlineFuzzyReport: offlineFuzzyReport(),
+        sourceCoverageReport: sourceCoverageReport(),
+        unsupportedNameCandidateReport: unsupportedNameCandidateReport({
+          namePackageCandidateRows: 1,
+        }),
+        unsupportedNameCandidateEvaluatorReport: {
+          ...unsupportedNameCandidateEvaluatorReport({
+            unsupportedCandidateRows: 0,
+          }),
+          status: "blocked_no_unsupported_candidates",
+        },
+      });
+
+      const result = runCli(argsFor(paths));
+
+      expect(result.status).toBe(1);
+      expect(result.stdout).toBe("");
+      expect(result.stderr).toContain(
+        "Guardrail runtime smoke matched rows cannot exceed guardrail-ready unsupported-code rows.",
       );
     });
 
@@ -300,6 +398,7 @@ describe(
 );
 
 interface InputReportPaths {
+  guardrailRuntimeSmokeReportPath?: string;
   matchRateReportPath: string;
   offlineFuzzyReportPath: string;
   sourceCoverageReportPath: string;
@@ -316,6 +415,7 @@ function createTempRoot() {
 function writeInputReports(
   tempRoot: string,
   reports: {
+    guardrailRuntimeSmokeReport?: unknown;
     matchRateReport: unknown;
     offlineFuzzyReport: unknown;
     sourceCoverageReport: unknown;
@@ -348,6 +448,13 @@ function writeInputReports(
       reports.unsupportedNameCandidateEvaluatorReport,
     );
   }
+  if (reports.guardrailRuntimeSmokeReport) {
+    paths.guardrailRuntimeSmokeReportPath = writeJson(
+      tempRoot,
+      "guardrail-runtime-smoke.json",
+      reports.guardrailRuntimeSmokeReport,
+    );
+  }
   return paths;
 }
 
@@ -371,6 +478,14 @@ function argsFor(paths: InputReportPaths) {
       paths.unsupportedNameCandidateEvaluatorReportPath,
     );
   }
+  if (paths.guardrailRuntimeSmokeReportPath) {
+    args.splice(
+      args.length - 1,
+      0,
+      "--guardrail-runtime-smoke-report",
+      paths.guardrailRuntimeSmokeReportPath,
+    );
+  }
   return args;
 }
 
@@ -381,13 +496,17 @@ function writeJson(tempRoot: string, filename: string, value: unknown) {
 }
 
 function matchRateReport({
+  acceptedParsedRows = 42,
   capabilityFlags = matchRateCapabilityFlags(),
   matchRatePercent = 21.43,
+  matchedButNotCheaperRows = 5,
   rowsCountedAsMatched = 9,
   rowsCountedAsTrulyUnmatched = 33,
 }: {
+  acceptedParsedRows?: number;
   capabilityFlags?: Record<string, unknown>;
   matchRatePercent?: number;
+  matchedButNotCheaperRows?: number;
   rowsCountedAsMatched?: number;
   rowsCountedAsTrulyUnmatched?: number;
 } = {}) {
@@ -395,9 +514,9 @@ function matchRateReport({
     artifact: "receipt_corpus_match_rate_gate_report",
     capability_flags: capabilityFlags,
     counts: {
-      accepted_parsed_rows: 42,
+      accepted_parsed_rows: acceptedParsedRows,
       customer_facing_cheaper_rows: 4,
-      matched_but_not_cheaper_rows: 5,
+      matched_but_not_cheaper_rows: matchedButNotCheaperRows,
       minimum_match_rate_percent: 60,
       rows_counted_as_matched: rowsCountedAsMatched,
       rows_counted_as_truly_unmatched: rowsCountedAsTrulyUnmatched,
@@ -536,6 +655,39 @@ function unsupportedNameCandidateEvaluatorReport({
       },
     },
     status: "blocked_guardrails_ready_runtime_smoke_required",
+  };
+}
+
+function guardrailRuntimeSmokeReport({
+  runtimeCandidateMatches = 1,
+}: {
+  runtimeCandidateMatches?: number;
+} = {}) {
+  return {
+    artifact: "guardrail_ready_runtime_candidate_smoke_report",
+    artifact_version: "1.0",
+    capability_flags: {
+      mayActivateAliases: false,
+      mayClaimArbitraryHebrewReceiptSupport: false,
+      mayEnableBroadFuzzyMatching: false,
+      mayEnableFuzzyMatching: false,
+      mayEnableRuntimeCandidateMatching: false,
+      mayEnableRuntimeCandidateMatchingByDefault: false,
+      mayPromoteLiveProof: false,
+      mayWriteDb: false,
+    },
+    counts: {
+      customer_facing_cheaper_rows: 0,
+      evaluator_rows: runtimeCandidateMatches,
+      runtime_candidate_matches: runtimeCandidateMatches,
+      runtime_candidate_unmatched_rows: 0,
+    },
+    runtime_smoke_contract: {
+      explicit_runtime_flags_used: true,
+      live_price_comparison_disabled: true,
+      smoke_does_not_count_as_corpus_majority_match: true,
+    },
+    status: "passed_runtime_candidate_smoke",
   };
 }
 

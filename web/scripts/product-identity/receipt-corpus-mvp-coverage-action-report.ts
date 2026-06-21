@@ -2,6 +2,7 @@ import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 
 interface CliOptions {
+  guardrailRuntimeSmokeReportPath: string | null;
   matchRateReportPath: string;
   offlineFuzzyReportPath: string;
   sourceCoverageReportPath: string;
@@ -83,6 +84,23 @@ interface UnsupportedNameCandidateEvaluatorReport {
   status: string;
 }
 
+interface GuardrailRuntimeSmokeReport {
+  artifact: "guardrail_ready_runtime_candidate_smoke_report";
+  capability_flags: Record<string, unknown>;
+  counts: {
+    customer_facing_cheaper_rows: number;
+    evaluator_rows: number;
+    runtime_candidate_matches: number;
+    runtime_candidate_unmatched_rows: number;
+  };
+  runtime_smoke_contract: {
+    explicit_runtime_flags_used: true;
+    live_price_comparison_disabled: true;
+    smoke_does_not_count_as_corpus_majority_match: true;
+  };
+  status: string;
+}
+
 interface MvpCoverageActionReport {
   artifact: "receipt_corpus_mvp_coverage_action_report";
   artifact_version: "1.0";
@@ -113,12 +131,19 @@ interface MvpCoverageActionReport {
     status: "aligned" | "warning_offline_fuzzy_input_drift";
   };
   input_refs: {
+    guardrail_runtime_smoke_report_ref: string | null;
     match_rate_report_ref: string;
     offline_fuzzy_report_ref: string;
     source_coverage_report_ref: string;
     unsupported_name_candidate_evaluator_report_ref: string | null;
     unsupported_name_candidate_report_ref: string;
   };
+  guardrail_runtime_smoke: {
+    customer_facing_cheaper_rows: number;
+    runtime_candidate_matches: number;
+    smoke_does_not_count_as_corpus_majority_match: true;
+    status: string;
+  } | null;
   next_actions: Array<{
     action:
       | "run_guardrail_ready_name_candidate_runtime_smoke"
@@ -134,6 +159,7 @@ interface MvpCoverageActionReport {
     blocked_name_candidate_pairs: number;
     exact_code_import_candidates: number;
     guardrail_passed_unsupported_name_candidate_rows: number;
+    guardrail_runtime_smoke_matched_rows: number;
     source_backed_not_cheaper_rows: number;
     strong_name_candidate_rows: number;
     unsupported_name_candidate_rows: number;
@@ -164,6 +190,7 @@ const DEFAULT_UNSUPPORTED_NAME_CANDIDATE_REPORT_PATH = path.join(
 
 function parseArgs(argv: string[]): CliOptions {
   const options: CliOptions = {
+    guardrailRuntimeSmokeReportPath: null,
     matchRateReportPath: DEFAULT_MATCH_RATE_REPORT_PATH,
     offlineFuzzyReportPath: DEFAULT_OFFLINE_FUZZY_REPORT_PATH,
     sourceCoverageReportPath: DEFAULT_SOURCE_COVERAGE_REPORT_PATH,
@@ -209,6 +236,12 @@ function parseArgs(argv: string[]): CliOptions {
       continue;
     }
 
+    if (arg === "--guardrail-runtime-smoke-report") {
+      options.guardrailRuntimeSmokeReportPath = path.resolve(requireNextArg(argv, index, arg));
+      index += 1;
+      continue;
+    }
+
     if (arg === "--format=json" || arg === "--format") {
       if (arg === "--format") {
         const value = requireNextArg(argv, index, arg);
@@ -244,6 +277,15 @@ function run(options: CliOptions): MvpCoverageActionReport {
       : normalizeUnsupportedNameCandidateEvaluatorReport(
           loadJson(options.unsupportedNameCandidateEvaluatorReportPath),
         );
+  const guardrailRuntimeSmokeReport =
+    options.guardrailRuntimeSmokeReportPath === null
+      ? null
+      : normalizeGuardrailRuntimeSmokeReport(loadJson(options.guardrailRuntimeSmokeReportPath));
+  if (guardrailRuntimeSmokeReport && unsupportedNameCandidateEvaluatorReport === null) {
+    throw new Error(
+      "Guardrail runtime smoke evidence requires an unsupported-code/name evaluator report.",
+    );
+  }
   const guardrailReadyUnsupportedNameCandidateRows = unsupportedNameCandidateEvaluatorReport
     ? guardrailReadyRows(unsupportedNameCandidateEvaluatorReport)
     : 0;
@@ -253,6 +295,14 @@ function run(options: CliOptions): MvpCoverageActionReport {
   ) {
     throw new Error(
       "Guardrail-ready unsupported-code rows cannot exceed unsupported name-candidate rows.",
+    );
+  }
+  if (
+    guardrailRuntimeSmokeMatches(guardrailRuntimeSmokeReport) >
+    guardrailReadyUnsupportedNameCandidateRows
+  ) {
+    throw new Error(
+      "Guardrail runtime smoke matched rows cannot exceed guardrail-ready unsupported-code rows.",
     );
   }
 
@@ -269,6 +319,9 @@ function run(options: CliOptions): MvpCoverageActionReport {
       sourceCoverageReport.counts.review_only_strict_source_candidates,
     guardrail_passed_unsupported_name_candidate_rows:
       guardrailReadyUnsupportedNameCandidateRows,
+    guardrail_runtime_smoke_matched_rows: guardrailRuntimeSmokeMatches(
+      guardrailRuntimeSmokeReport,
+    ),
     source_backed_not_cheaper_rows: sourceCoverageReport.counts.source_price_not_cheaper_rows,
     strong_name_candidate_rows: offlineFuzzyReport.rows_with_strong_review_candidates,
     unsupported_name_candidate_rows:
@@ -280,6 +333,7 @@ function run(options: CliOptions): MvpCoverageActionReport {
     artifact: "receipt_corpus_mvp_coverage_action_report",
     artifact_version: "1.0",
     blockers: blockersForReport({
+      guardrailRuntimeSmokeReport,
       offlineDelta,
       rowsNeeded,
       potentialUnlocks,
@@ -304,6 +358,10 @@ function run(options: CliOptions): MvpCoverageActionReport {
       status: offlineDelta === 0 ? "aligned" : "warning_offline_fuzzy_input_drift",
     },
     input_refs: {
+      guardrail_runtime_smoke_report_ref:
+        options.guardrailRuntimeSmokeReportPath === null
+          ? null
+          : repoRelativeOrSanitized(options.guardrailRuntimeSmokeReportPath),
       match_rate_report_ref: repoRelativeOrSanitized(options.matchRateReportPath),
       offline_fuzzy_report_ref: repoRelativeOrSanitized(options.offlineFuzzyReportPath),
       source_coverage_report_ref: repoRelativeOrSanitized(options.sourceCoverageReportPath),
@@ -315,7 +373,18 @@ function run(options: CliOptions): MvpCoverageActionReport {
         options.unsupportedNameCandidateReportPath,
       ),
     },
+    guardrail_runtime_smoke: guardrailRuntimeSmokeReport
+      ? {
+          customer_facing_cheaper_rows:
+            guardrailRuntimeSmokeReport.counts.customer_facing_cheaper_rows,
+          runtime_candidate_matches:
+            guardrailRuntimeSmokeReport.counts.runtime_candidate_matches,
+          smoke_does_not_count_as_corpus_majority_match: true,
+          status: guardrailRuntimeSmokeReport.status,
+        }
+      : null,
     next_actions: nextActions({
+      guardrailRuntimeSmokeReport,
       offlineDelta,
       potentialUnlocks,
       rowsNeeded,
@@ -550,18 +619,88 @@ function guardrailReadyRows(report: UnsupportedNameCandidateEvaluatorReport): nu
   return report.counts.unsupported_candidate_rows;
 }
 
+function normalizeGuardrailRuntimeSmokeReport(value: unknown): GuardrailRuntimeSmokeReport {
+  if (
+    !isRecord(value) ||
+    value.artifact !== "guardrail_ready_runtime_candidate_smoke_report"
+  ) {
+    throw new Error("Input must be guardrail_ready_runtime_candidate_smoke_report.");
+  }
+  assertCapabilityFlagsFalse(recordField(value, "capability_flags"));
+  const counts = recordField(value, "counts");
+  const contract = recordField(value, "runtime_smoke_contract");
+  if (contract.explicit_runtime_flags_used !== true) {
+    throw new Error("runtime_smoke_contract.explicit_runtime_flags_used must be true.");
+  }
+  if (contract.live_price_comparison_disabled !== true) {
+    throw new Error("runtime_smoke_contract.live_price_comparison_disabled must be true.");
+  }
+  if (contract.smoke_does_not_count_as_corpus_majority_match !== true) {
+    throw new Error(
+      "runtime_smoke_contract.smoke_does_not_count_as_corpus_majority_match must be true.",
+    );
+  }
+
+  const runtimeCandidateMatches = nonNegativeInteger(
+    counts.runtime_candidate_matches,
+    "runtime_candidate_matches",
+  );
+  const runtimeCandidateUnmatchedRows = nonNegativeInteger(
+    counts.runtime_candidate_unmatched_rows,
+    "runtime_candidate_unmatched_rows",
+  );
+  const evaluatorRows = nonNegativeInteger(counts.evaluator_rows, "evaluator_rows");
+  if (runtimeCandidateMatches + runtimeCandidateUnmatchedRows !== evaluatorRows) {
+    throw new Error(
+      "runtime_candidate_matches plus runtime_candidate_unmatched_rows must equal evaluator_rows.",
+    );
+  }
+
+  return {
+    artifact: "guardrail_ready_runtime_candidate_smoke_report",
+    capability_flags: failClosedFlags(),
+    counts: {
+      customer_facing_cheaper_rows: nonNegativeInteger(
+        counts.customer_facing_cheaper_rows,
+        "customer_facing_cheaper_rows",
+      ),
+      evaluator_rows: evaluatorRows,
+      runtime_candidate_matches: runtimeCandidateMatches,
+      runtime_candidate_unmatched_rows: runtimeCandidateUnmatchedRows,
+    },
+    runtime_smoke_contract: {
+      explicit_runtime_flags_used: true,
+      live_price_comparison_disabled: true,
+      smoke_does_not_count_as_corpus_majority_match: true,
+    },
+    status: stringField(value.status, "status"),
+  };
+}
+
+function guardrailRuntimeSmokeMatches(report: GuardrailRuntimeSmokeReport | null): number {
+  if (report?.status !== "passed_runtime_candidate_smoke") return 0;
+  return report.counts.runtime_candidate_matches;
+}
+
 function nextActions({
+  guardrailRuntimeSmokeReport,
   offlineDelta,
   potentialUnlocks,
   rowsNeeded,
 }: {
+  guardrailRuntimeSmokeReport: GuardrailRuntimeSmokeReport | null;
   offlineDelta: number;
   potentialUnlocks: MvpCoverageActionReport["potential_unlocks"];
   rowsNeeded: number;
 }): MvpCoverageActionReport["next_actions"] {
   const actions: MvpCoverageActionReport["next_actions"] = [];
+  const guardrailRuntimeSmokePassed =
+    guardrailRuntimeSmokeReport?.status === "passed_runtime_candidate_smoke";
 
-  if (potentialUnlocks.guardrail_passed_unsupported_name_candidate_rows > 0) {
+  if (
+    potentialUnlocks.guardrail_passed_unsupported_name_candidate_rows > 0 &&
+    !guardrailRuntimeSmokePassed
+  ) {
     actions.push({
       action: "run_guardrail_ready_name_candidate_runtime_smoke",
       expected_effect:
@@ -571,21 +710,23 @@ function nextActions({
     });
   }
 
+  let nextPriority = 1;
   if (offlineDelta !== 0) {
     actions.push({
       action: "optimize_or_refresh_current_corpus_name_candidate_scoring",
       expected_effect:
         "Align name-candidate evidence with the current match-rate corpus before using it as a release metric.",
-      priority: 1,
+      priority: actionPriority(nextPriority),
       row_count: Math.abs(offlineDelta),
     });
+    nextPriority += 1;
   }
 
   actions.push({
     action: "improve_guarded_name_package_scorer_quality",
     expected_effect:
       "Move plausible private/no-code rows from weak or blocked diagnostics into evaluator-ready candidates without enabling runtime fuzzy matching.",
-    priority: 2,
+    priority: actionPriority(nextPriority),
     row_count:
       Math.max(
         0,
@@ -594,31 +735,42 @@ function nextActions({
       ) +
       potentialUnlocks.weak_name_candidate_pairs,
   });
+  nextPriority += 1;
 
   actions.push({
     action: "expand_official_source_coverage_for_exact_code_misses",
     expected_effect:
       "Add only source-backed exact-code rows when official evidence exists; current strict candidates are counted separately.",
-    priority: 3,
+    priority: actionPriority(nextPriority),
     row_count: potentialUnlocks.exact_code_import_candidates,
   });
+  nextPriority += 1;
 
   actions.push({
     action: "rerun_match_rate_gate_and_local_browser_smoke",
     expected_effect:
       "Remeasure matched-row coverage and verify the browser flow only after a safe import or scorer gate moves.",
-    priority: 4,
+    priority: actionPriority(nextPriority),
     row_count: rowsNeeded,
   });
 
   return actions;
 }
 
+function actionPriority(value: number): 1 | 2 | 3 | 4 {
+  if (value <= 1) return 1;
+  if (value === 2) return 2;
+  if (value === 3) return 3;
+  return 4;
+}
+
 function blockersForReport({
+  guardrailRuntimeSmokeReport,
   offlineDelta,
   rowsNeeded,
   potentialUnlocks,
 }: {
+  guardrailRuntimeSmokeReport: GuardrailRuntimeSmokeReport | null;
   offlineDelta: number;
   rowsNeeded: number;
   potentialUnlocks: MvpCoverageActionReport["potential_unlocks"];
@@ -642,8 +794,14 @@ function blockersForReport({
   if (potentialUnlocks.exact_code_import_candidates === 0) {
     blockers.push("no_strict_exact_code_import_candidates");
   }
-  if (potentialUnlocks.guardrail_passed_unsupported_name_candidate_rows > 0) {
+  if (
+    potentialUnlocks.guardrail_passed_unsupported_name_candidate_rows > 0 &&
+    guardrailRuntimeSmokeReport?.status !== "passed_runtime_candidate_smoke"
+  ) {
     blockers.push("local_ocr_browser_smoke_required_for_guardrail_ready_candidates");
+  }
+  if (guardrailRuntimeSmokeReport?.status === "passed_runtime_candidate_smoke") {
+    blockers.push("guardrail_runtime_smoke_does_not_count_as_majority");
   }
 
   return blockers;
