@@ -8,6 +8,8 @@ const DEFAULT_BASE_URL = "https://web-production-f564a.up.railway.app";
 const IMAGE_EXTENSIONS = new Set([".jpg", ".jpeg", ".png", ".heic", ".heif", ".webp"]);
 const OCR_ATTEMPT_ERROR_CODES = new Set(["NO_PRODUCTS", "OCR_FAILED"]);
 const SOURCE_CATALOG_REF = "docs/data/mvp-canonical-seed-fixture.json";
+const FALLBACK_OCR_ROW_NAME_PATTERN = /^OCR line \d+$/u;
+const PAYMENT_ROW_NAME_PATTERN = /^(?:לתשלום|לת שלום|ל ת שלום|שלום)$/u;
 
 async function main() {
   const options = parseArgs(process.argv.slice(2));
@@ -173,10 +175,6 @@ async function scanReceiptImage(baseUrl, imagePath, ordinal) {
   const ocrAttemptedFromError = OCR_ATTEMPT_ERROR_CODES.has(errorCode);
   const products = Array.isArray(body?.products) ? body.products : [];
   const unmatchedProducts = Array.isArray(body?.unmatchedProducts) ? body.unmatchedProducts : [];
-  const parsedCodes = [
-    ...products.map((product) => product?.barcode),
-    ...unmatchedProducts.map((product) => product?.barcode),
-  ].filter((value) => typeof value === "string" && value.length > 0);
   const parsedRows = [
     ...products.map((product, rowIndex) =>
       sanitizeParsedRow({
@@ -206,7 +204,20 @@ async function scanReceiptImage(baseUrl, imagePath, ordinal) {
       }),
     ),
   ].filter(Boolean);
+  const parsedCodes = parsedRows
+    .map((row) => row.code)
+    .filter((value) => typeof value === "string" && value.length > 0);
   const parsedRowShape = summarizeParsedRowShape(parsedRows);
+  const acceptedMatchedRows = parsedRows.filter(
+    (row) => row.matched_seed_source === true,
+  ).length;
+  const acceptedUnmatchedRows = parsedRows.filter(
+    (row) => row.matched_seed_source !== true,
+  ).length;
+  const acceptedUnmatchedReasonCounts = countBy(
+    parsedRows.filter((row) => row.matched_seed_source !== true),
+    (row) => row.unmatched_reason ?? "unknown",
+  );
 
   return {
     receipt_id: `ignored_local_receipt_${String(ordinal).padStart(3, "0")}`,
@@ -225,16 +236,13 @@ async function scanReceiptImage(baseUrl, imagePath, ordinal) {
         : null,
     sanitized_header_text: sanitizeHeaderHint(body?.intake?.sanitizedHeaderText),
     ocrAttempted: body?.intake?.ocrAttempted === true || ocrAttemptedFromError,
-    products: products.length,
-    unmatched: unmatchedProducts.length,
+    products: acceptedMatchedRows,
+    unmatched: acceptedUnmatchedRows,
     parsedCodes,
     parsedRows,
     parsedRowShape,
     parsedCodeShape: summarizeCodeShape(parsedCodes),
-    unmatchedReasonCounts: countBy(
-      unmatchedProducts,
-      (product) => product?.reason ?? "unknown",
-    ),
+    unmatchedReasonCounts: acceptedUnmatchedReasonCounts,
     storePricesAvailable: body?.capabilityFlags?.storePricesAvailable === true,
     livePriceComparisonReady: body?.capabilityFlags?.livePriceComparisonReady === true,
   };
@@ -252,6 +260,9 @@ function sanitizeParsedRow(row) {
   const receiptQuantity = finiteQuantity(row.receiptQuantity);
   const receiptUnitPrice = finiteNumber(row.receiptUnitPrice);
   if (!code && !name && lineTotal === null) return null;
+  if (row.matched !== true && isLowConfidenceCorpusRow({ name, nameSource: row.nameSource })) {
+    return null;
+  }
 
   return {
     row_id: `parsed_row_${String(row.rowIndex + 1).padStart(2, "0")}`,
@@ -269,6 +280,17 @@ function sanitizeParsedRow(row) {
     matched_seed_source: row.matched,
     unmatched_reason: row.matched ? null : row.reason,
   };
+}
+
+function isLowConfidenceCorpusRow({ name, nameSource }) {
+  if (typeof name !== "string" || name.length === 0) return false;
+  if (nameSource === "fallback" || FALLBACK_OCR_ROW_NAME_PATTERN.test(name)) return true;
+
+  const normalized = name
+    .replace(/[^\p{L}\p{N}]+/gu, " ")
+    .replace(/\s+/gu, " ")
+    .trim();
+  return PAYMENT_ROW_NAME_PATTERN.test(normalized);
 }
 
 function finiteNumber(value) {

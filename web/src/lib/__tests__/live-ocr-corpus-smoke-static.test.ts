@@ -427,6 +427,125 @@ describe("live OCR corpus smoke harness", () => {
     }
   });
 
+  it("keeps fallback and payment-noise OCR rows out of accepted corpus diagnostics", async () => {
+    const receiptCorpus = createReceiptCorpus([["fallback-noise.jpg", "image"]]);
+    const api = await startFakeApi({
+      scanResponseForOrdinal: () => ({
+        sessionId: "scan_fallback_noise",
+        products: [
+          {
+            id: "matched_code",
+            barcode: "7290004131074",
+            name: "חלב תנובה 3%",
+            pricePaid: 7.35,
+            receiptLineTotal: 7.35,
+          },
+        ],
+        unmatchedProducts: [
+          {
+            id: "accepted_unmatched",
+            barcode: "7290000000002",
+            name: "מוצר אמיתי",
+            nameSource: "inline",
+            pricePaid: 12.9,
+            reason: "no_seed_source_match",
+            receiptLineTotal: 12.9,
+          },
+          {
+            id: "fallback_unmatched",
+            barcode: "7290117264492",
+            name: "OCR line 1",
+            nameSource: "fallback",
+            pricePaid: 15.9,
+            reason: "no_seed_source_match",
+            receiptLineTotal: 15.9,
+          },
+          {
+            id: "split_payment_unmatched",
+            barcode: "7290117264492",
+            name: "לת שלום:",
+            nameSource: "adjacent",
+            pricePaid: 15.9,
+            reason: "no_seed_source_match",
+            receiptLineTotal: 15.9,
+          },
+        ],
+        intake: {
+          mode: "google_vision_ocr_code_name_price_lines",
+          ocrAttempted: true,
+          evidenceStatus: "ocr_benchmark_accepted_exact_code_and_name_price_lines",
+          detectedReceiptTotal: 36.15,
+        },
+        capabilityFlags: {
+          storePricesAvailable: true,
+          livePriceComparisonReady: true,
+        },
+      }),
+    });
+
+    try {
+      const { stdout } = await execFileAsync(
+        "node",
+        [
+          scriptPath,
+          "--base-url",
+          api.baseUrl,
+          "--receipts-dir",
+          receiptCorpus.receiptsDir,
+          "--expect-ocr",
+          "--include-parsed-rows",
+        ],
+        {
+          cwd: repoRoot,
+          encoding: "utf8",
+          timeout: 10_000,
+        },
+      );
+      const report = JSON.parse(stdout) as SmokeReport;
+
+      expect(report.aggregate).toMatchObject({
+        matched_product_count: 1,
+        unmatched_product_count: 1,
+        unmatched_reason_counts: {
+          no_seed_source_match: 1,
+        },
+        parsed_code_shape: {
+          total_codes: 2,
+          unique_codes: 2,
+        },
+        parsed_row_shape: {
+          total_rows: 2,
+          rows_with_code: 2,
+        },
+      });
+      expect(report.scans[0]).toMatchObject({
+        products: 1,
+        unmatched: 1,
+        unmatchedReasonCounts: {
+          no_seed_source_match: 1,
+        },
+      });
+      expect(report.scans[0].parsedRows).toEqual([
+        expect.objectContaining({
+          code: "7290004131074",
+          name: "חלב תנובה 3%",
+          matched_seed_source: true,
+        }),
+        expect.objectContaining({
+          code: "7290000000002",
+          name: "מוצר אמיתי",
+          matched_seed_source: false,
+          name_source: "inline",
+        }),
+      ]);
+      expect(stdout).not.toContain("OCR line 1");
+      expect(stdout).not.toContain("לת שלום");
+      expect(stdout).not.toContain("7290117264492");
+    } finally {
+      await api.close();
+    }
+  });
+
   it("passes through sanitized header hints without persisting raw OCR header text", async () => {
     const receiptCorpus = createReceiptCorpus([["rami-levy-header.jpg", "image"]]);
     const api = await startFakeApi({

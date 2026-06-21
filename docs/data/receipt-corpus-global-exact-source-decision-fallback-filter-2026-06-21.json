@@ -1,0 +1,166 @@
+{
+  "artifact": "receipt_corpus_global_exact_source_decision_report",
+  "artifact_version": "1.0",
+  "blockers": [
+    "report_is_diagnostic_only",
+    "db_writes_not_allowed_by_this_report",
+    "runtime_matching_not_enabled_by_this_report",
+    "broad_fuzzy_matching_not_enabled_by_this_report",
+    "alias_activation_not_allowed_by_this_report",
+    "live_proof_not_promoted_by_this_report",
+    "arbitrary_hebrew_receipt_support_not_claimed",
+    "no_global_exact_selected_store_import_candidates",
+    "global_exact_codes_not_found_in_broader_source_evidence"
+  ],
+  "capability_flags": {
+    "mayActivateAliases": false,
+    "mayClaimArbitraryHebrewReceiptSupport": false,
+    "mayEnableBroadFuzzyMatching": false,
+    "mayEnableRuntimeCandidateMatching": false,
+    "mayPromoteLiveProof": false,
+    "mayWriteDb": false
+  },
+  "counts": {
+    "blocked_missing_selected_store_source_price_proof_codes": 0,
+    "blocked_not_found_in_broader_sample_codes": 4,
+    "exact_global_cluster_rows": 5,
+    "exact_global_unique_codes": 4,
+    "private_or_chain_code_rows_waiting_after_this_decision": 12,
+    "review_only_selected_store_import_candidate_codes": 0
+  },
+  "generated_at": "2026-06-21T05:50:43.359Z",
+  "input_refs": {
+    "broader_source_evidence_ref": "docs/data/receipt-corpus-broader-source-evidence-composite-cleanup-2026-06-21.json",
+    "unmatched_cluster_report_ref": "docs/data/receipt-corpus-unmatched-clusters-fallback-filter-2026-06-21.json"
+  },
+  "next_actions": [
+    {
+      "action": "skip_global_exact_import_for_current_cluster",
+      "row_count": 5
+    },
+    {
+      "action": "move_to_private_code_source_context_and_guarded_scorer",
+      "row_count": 12
+    },
+    {
+      "action": "move_to_no_code_parser_and_guarded_scorer",
+      "row_count": 3
+    }
+  ],
+  "rows": [
+    {
+      "code": "7290117264492",
+      "code_shape": "global_ean13_shape",
+      "decision": {
+        "blockers": [
+          "official_source_evidence_not_found_for_code"
+        ],
+        "next_action": "move_to_private_code_or_name_scorer_work",
+        "status": "blocked_not_found_in_broader_sample"
+      },
+      "found_broader_chain_count": 0,
+      "found_broader_rows": 0,
+      "receipt_rows": [
+        {
+          "parsed_name": "דבש רמי לוי",
+          "receipt_id": "ignored_local_receipt_009",
+          "row_id": "parsed_row_01"
+        },
+        {
+          "parsed_name": "דבש רמי לוי",
+          "receipt_id": "ignored_local_receipt_009",
+          "row_id": "parsed_row_02"
+        }
+      ],
+      "selected_store_readiness": {
+        "decision_reason": "selected_store_source_rows_found_0_of_2",
+        "decision_status": "rejected_or_blocked",
+        "found_selected_store_rows": 0,
+        "readiness_bucket": "blocked_not_found_in_selected_official_sources",
+        "selected_store_rows_required": 2
+      }
+    },
+    {
+      "code": "501141753976",
+      "code_shape": "global_upca_shape",
+      "decision": {
+        "blockers": [
+          "official_source_evidence_not_found_for_code"
+        ],
+        "next_action": "move_to_private_code_or_name_scorer_work",
+        "status": "blocked_not_found_in_broader_sample"
+      },
+      "found_broader_chain_count": 0,
+      "found_broader_rows": 0,
+      "receipt_rows": [
+        {
+          "parsed_name": "סנליות פיניש ?",
+          "receipt_id": "ignored_local_receipt_021",
+          "row_id": "parsed_row_01"
+        }
+      ],
+      "selected_store_readiness": {
+        "decision_reason": "selected_store_source_rows_found_0_of_2",
+        "decision_status": "rejected_or_blocked",
+        "found_selected_store_rows": 0,
+        "readiness_bucket": "blocked_not_found_in_selected_official_sources",
+        "selected_store_rows_required": 2
+      }
+    },
+    {
+      "code": "290011199395",
+      "code_shape": "global_upca_shape",
+      "decision": {
+        "blockers": [
+          "official_source_evidence_not_found_for_code"
+        ],
+        "next_action": "move_to_private_code_or_name_scorer_work",
+        "status": "blocked_not_found_in_broader_sample"
+      },
+      "found_broader_chain_count": 0,
+      "found_broader_rows": 0,
+      "receipt_rows": [
+        {
+          "parsed_name": "קטשופ היינץ רפ ?",
+          "receipt_id": "ignored_local_receipt_021",
+          "row_id": "parsed_row_02"
+        }
+      ],
+      "selected_store_readiness": {
+        "decision_reason": "selected_store_source_rows_found_0_of_2",
+        "decision_status": "rejected_or_blocked",
+        "found_selected_store_rows": 0,
+        "readiness_bucket": "blocked_not_found_in_selected_official_sources",
+        "selected_store_rows_required": 2
+      }
+    },
+    {
+      "code": "7702018981564",
+      "code_shape": "global_ean13_shape",
+      "decision": {
+        "blockers": [
+          "official_source_evidence_not_found_for_code"
+        ],
+        "next_action": "move_to_private_code_or_name_scorer_work",
+        "status": "blocked_not_found_in_broader_sample"
+      },
+      "found_broader_chain_count": 0,
+      "found_broader_rows": 0,
+      "receipt_rows": [
+        {
+          "parsed_name": "גילוח גיל",
+          "receipt_id": "ignored_local_receipt_021",
+          "row_id": "parsed_row_03"
+        }
+      ],
+      "selected_store_readiness": {
+        "decision_reason": "selected_store_source_rows_found_0_of_2",
+        "decision_status": "rejected_or_blocked",
+        "found_selected_store_rows": 0,
+        "readiness_bucket": "blocked_not_found_in_selected_official_sources",
+        "selected_store_rows_required": 2
+      }
+    }
+  ],
+  "status": "blocked_no_global_exact_import_candidates"
+}
