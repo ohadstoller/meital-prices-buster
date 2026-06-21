@@ -111,6 +111,45 @@ describe("buildRuntimeScanResponse", () => {
     expect(report.blockerCodes).toContain("store_prices_missing_price_comparison_blocked");
   });
 
+  it("keeps located-only exact source rows out of customer-facing cheaper cards", () => {
+    const locatedOnlyRow = {
+      ...baseRow,
+      customerFacingCheaperEligible: false,
+      price: 3.5,
+      unitPrice: 3.5,
+    };
+
+    const report = buildRuntimeScanResponse({
+      receiptLines: [
+        {
+          id: "line_1",
+          rawName: "3% milk",
+          itemCode: "7290004131074",
+          lineTotal: 9.9,
+        },
+      ],
+      catalogRows: [locatedOnlyRow],
+      enableLivePriceComparison: true,
+      receiptStore: { name: "demo", chain: "manual", city: "Ramat Gan" },
+      snapshotDate: "2026-06-10",
+    });
+
+    expect(report.scanResponse.products).toEqual([]);
+    expect(report.unmatchedLines).toEqual([
+      expect.objectContaining({
+        itemCode: "7290004131074",
+        reason: "matched_source_not_cheaper",
+      }),
+    ]);
+    expect(report.scanResponse.matchDiagnostics).toEqual([
+      expect.objectContaining({
+        reason: "matched_source_not_cheaper",
+        selectedPrice: 3.5,
+        status: "found_not_cheaper",
+      }),
+    ]);
+  });
+
   it("matches an approved active alias by exact normalized receipt-line name", () => {
     const report = buildRuntimeScanResponse({
       receiptLines: [

@@ -46,6 +46,7 @@ export async function loadManualSeedDemoCatalog(): Promise<RuntimeCatalogRow[]> 
     quantity_unit: string | null;
     unit_of_measure: string | null;
     pack_count: number | null;
+    customer_facing_cheaper_eligible: boolean;
   }>(
     `
       SELECT
@@ -72,7 +73,9 @@ export async function loadManualSeedDemoCatalog(): Promise<RuntimeCatalogRow[]> 
         sp.quantity_value::text AS quantity_value,
         sp.quantity_unit,
         sp.unit_of_measure,
-        sp.pack_count
+        sp.pack_count,
+        COALESCE((pa.reasons->>'customer_facing_cheaper_eligible')::boolean, true)
+          AS customer_facing_cheaper_eligible
       FROM source_products sp
       JOIN chains ON chains.id = sp.chain_id
       JOIN product_aliases pa
@@ -130,6 +133,7 @@ export async function loadManualSeedDemoCatalog(): Promise<RuntimeCatalogRow[]> 
     quantityUnit: row.quantity_unit,
     unitOfMeasure: row.unit_of_measure,
     packCount: row.pack_count,
+    customerFacingCheaperEligible: row.customer_facing_cheaper_eligible,
   }));
 }
 
@@ -165,6 +169,7 @@ export async function loadActiveAliasCatalog(): Promise<RuntimeActiveAliasRow[]>
     quantity_unit: string | null;
     unit_of_measure: string | null;
     pack_count: number | null;
+    customer_facing_cheaper_eligible: boolean;
   }>(
     `
       SELECT
@@ -197,7 +202,9 @@ export async function loadActiveAliasCatalog(): Promise<RuntimeActiveAliasRow[]>
         sp.quantity_value::text AS quantity_value,
         sp.quantity_unit,
         sp.unit_of_measure,
-        sp.pack_count
+        sp.pack_count,
+        COALESCE((pa.reasons->>'customer_facing_cheaper_eligible')::boolean, true)
+          AS customer_facing_cheaper_eligible
       FROM product_aliases pa
       JOIN canonical_products cp ON cp.id = pa.canonical_product_id
       JOIN source_products sp ON sp.id = pa.source_product_id
@@ -257,6 +264,7 @@ export async function loadActiveAliasCatalog(): Promise<RuntimeActiveAliasRow[]>
     quantityUnit: row.quantity_unit,
     unitOfMeasure: row.unit_of_measure,
     packCount: row.pack_count,
+    customerFacingCheaperEligible: row.customer_facing_cheaper_eligible,
   }));
 }
 

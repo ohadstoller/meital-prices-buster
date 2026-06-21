@@ -1,0 +1,23 @@
+{
+  "artifact": "local_e2e_db_access_path",
+  "artifact_version": "1.0",
+  "status": "ready",
+  "database_ref": "postgresql:///meital_runtime_candidate_e2e_20260619_2008",
+  "output_sanitized": true,
+  "recommended_env": {
+    "DATABASE_URL": "postgresql:///meital_runtime_candidate_e2e_20260619_2008",
+    "NEXT_PUBLIC_ENABLE_MOCKS": "false",
+    "OCR_GOOGLE_VISION_TEST_ONLY_ENABLE_EXECUTION": "true",
+    "RUNTIME_CANDIDATE_GUARDRAIL_ACCEPTED": "true",
+    "RUNTIME_CANDIDATE_MATCHING_ENABLED": "true",
+    "OCR_NAME_ONLY_RUNTIME_FEED_ENABLED": "true"
+  },
+  "counts": {
+    "chains": 2,
+    "stores": 5,
+    "canonicalProducts": 10909,
+    "sourceProducts": 12512,
+    "storePrices": 12511
+  },
+  "blockers": []
+}

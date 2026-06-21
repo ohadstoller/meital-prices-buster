@@ -17,6 +17,8 @@
     "db:verify:one-store-exact-code-cheaper": "node scripts/db/import-one-store-exact-code-cheaper-candidates.mjs --verify-only",
     "db:import:broader-store-exact-code-cheaper": "node scripts/db/import-broader-store-exact-code-cheaper-candidates.mjs",
     "db:verify:broader-store-exact-code-cheaper": "node scripts/db/import-broader-store-exact-code-cheaper-candidates.mjs --verify-only",
+    "db:import:source-backed-located-not-cheaper": "node scripts/db/import-source-backed-located-not-cheaper-candidates.mjs",
+    "db:verify:source-backed-located-not-cheaper": "node scripts/db/import-source-backed-located-not-cheaper-candidates.mjs --verify-only",
     "db:official-source-evidence-fixture": "node scripts/db/build-official-source-evidence-fixture.mjs",
     "db:stage:official-catalog": "node scripts/db/stage-official-catalog.mjs",
     "db:report:selected-store-staging-drift": "node scripts/db/report-selected-store-staging-drift.mjs",

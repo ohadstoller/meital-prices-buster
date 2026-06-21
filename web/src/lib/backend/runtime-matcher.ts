@@ -50,6 +50,7 @@ export interface RuntimeCatalogRow {
   quantityUnit?: string | null;
   unitOfMeasure?: string | null;
   packCount?: number | null;
+  customerFacingCheaperEligible?: boolean | null;
 }
 
 export interface RuntimeActiveAliasRow extends RuntimeCatalogRow {
@@ -481,8 +482,31 @@ function matchGroupOrPushUnmatched(
       : group.matchKind === "runtime_candidate"
         ? "matched_runtime_candidate_not_cheaper"
         : "matched_source_not_cheaper";
+  const customerFacingRows = group.rows.filter(isCustomerFacingCheaperEligibleRow);
+  const selectedLocatedOnlyRow = chooseBestCatalogRow(
+    group.rows,
+    canUseLivePriceComparison,
+    snapshotDate,
+  );
+  const customerFacingGroup =
+    customerFacingRows.length === group.rows.length
+      ? group
+      : { ...group, rows: customerFacingRows };
 
-  if (priceComparisonRequested && !hasPricedCatalogRow(group.rows)) {
+  if (customerFacingRows.length === 0) {
+    const receiptPrice = normalizeReceiptPriceEvidence(line);
+    pushUnmatchedLine(unmatchedLines, line, notCheaperReason);
+    pushMatchDiagnostic(matchDiagnostics, line, "found_not_cheaper", notCheaperReason, {
+      canonicalProductId: group.canonicalProductId,
+      matchKind: group.matchKind,
+      receiptComparableUnitPrice: receiptPrice.comparableUnitPrice,
+      receiptQuantity: receiptPrice.quantity,
+      selectedPrice: selectedLocatedOnlyRow.price,
+    });
+    return;
+  }
+
+  if (priceComparisonRequested && !hasPricedCatalogRow(customerFacingGroup.rows)) {
     pushUnmatchedLine(unmatchedLines, line, priceMissingReason);
     pushMatchDiagnostic(
       matchDiagnostics,
@@ -497,7 +521,10 @@ function matchGroupOrPushUnmatched(
     return;
   }
 
-  if (priceComparisonRequested && !hasComparablePricedCatalogRow(group.rows, snapshotDate)) {
+  if (
+    priceComparisonRequested &&
+    !hasComparablePricedCatalogRow(customerFacingGroup.rows, snapshotDate)
+  ) {
     pushUnmatchedLine(unmatchedLines, line, staleOrNoComparableReason);
     pushMatchDiagnostic(
       matchDiagnostics,
@@ -522,7 +549,11 @@ function matchGroupOrPushUnmatched(
     return;
   }
 
-  const selectedRow = chooseBestCatalogRow(group.rows, canUseLivePriceComparison, snapshotDate);
+  const selectedRow = chooseBestCatalogRow(
+    customerFacingGroup.rows,
+    canUseLivePriceComparison,
+    snapshotDate,
+  );
 
   if (
     canUseLivePriceComparison &&
@@ -543,7 +574,7 @@ function matchGroupOrPushUnmatched(
   products.push(
     toMatchedProduct(
       line,
-      group,
+      customerFacingGroup,
       products.length,
       canUseLivePriceComparison,
       selectedRow,
@@ -559,13 +590,17 @@ function matchGroupOrPushUnmatched(
       ? "found_strictly_cheaper"
       : "matched_without_live_price_comparison",
     {
-      canonicalProductId: group.canonicalProductId,
-      matchKind: group.matchKind,
+      canonicalProductId: customerFacingGroup.canonicalProductId,
+      matchKind: customerFacingGroup.matchKind,
       receiptComparableUnitPrice: receiptPrice.comparableUnitPrice,
       receiptQuantity: receiptPrice.quantity,
       selectedPrice: selectedRow.price,
     },
   );
+}
+
+function isCustomerFacingCheaperEligibleRow(row: RuntimeCatalogRow) {
+  return row.customerFacingCheaperEligible !== false;
 }
 
 function pushUnmatchedLine(

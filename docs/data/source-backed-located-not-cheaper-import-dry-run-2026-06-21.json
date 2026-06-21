@@ -1,0 +1,229 @@
+{
+  "artifactKind": "source_backed_located_not_cheaper_import_report",
+  "artifactVersion": "1.0",
+  "mode": "dry-run",
+  "status": "dry_run_valid",
+  "capabilityFlags": {
+    "activeAliasesWritten": false,
+    "aliasActivationAllowed": false,
+    "canonicalProductsWritten": false,
+    "customerFacingCheaperEligible": false,
+    "fuzzyMatchingAllowed": false,
+    "liveProofPromoted": false,
+    "sourceProductsWritten": false,
+    "stagingRowsWritten": false,
+    "storePricesWritten": false
+  },
+  "counts": {
+    "accepted_candidates": 1,
+    "accepted_source_rows": 1,
+    "accepted_store_prices": 1,
+    "located_proof_stores": 1,
+    "rejected_candidates": 30
+  },
+  "databaseCounts": null,
+  "generatedAt": "2026-06-21T06:37:08.345Z",
+  "inputRefs": {
+    "source_coverage_report": "docs/data/receipt-corpus-source-coverage-family-granularity-2026-06-21.json",
+    "source_coverage_report_sha256": "a5ac927695763e996cc6b05373d0097f1ff12f95bd289df6f9ec83e5b786898d"
+  },
+  "policy": {
+    "arbitrary_hebrew_receipt_support_claimed": false,
+    "customer_facing_cheaper_eligible": false,
+    "fuzzy_matching_enabled": false,
+    "identity_rule": "official_source_backed_global_code_located_not_cheaper",
+    "import_policy": "source_backed_located_not_cheaper_import_2026_06_21",
+    "no_manual_receipt_codes_as_truth": true,
+    "runtime_use": "exact_code_location_only_when_ocr_or_input_supplies_same_source_code",
+    "runtime_snapshot_date": "2026-06-19"
+  },
+  "locatedProofStores": [
+    {
+      "chain_code": "7290027600007",
+      "chain_key": "shufersal",
+      "external_store_id": "001",
+      "name": "Shufersal located-only proof store 001",
+      "store_ref": "store_shufersal_located_001"
+    }
+  ],
+  "blockers": [
+    "customer_facing_cheaper_evidence_not_created",
+    "active_aliases_not_written",
+    "runtime_fuzzy_matching_disabled",
+    "broad_arbitrary_receipt_support_not_claimed",
+    "located_only_import_does_not_clear_live_proof_gate"
+  ],
+  "rejectedReasonCounts": {
+    "already_customer_facing_cheaper_evidence": 4,
+    "not_source_backed_not_cheaper_candidate": 20,
+    "matched_seed_source_already_located": 6
+  },
+  "rejectedSamples": [
+    {
+      "reason": "already_customer_facing_cheaper_evidence",
+      "receipt_code": null,
+      "source_row_ref": null
+    },
+    {
+      "reason": "not_source_backed_not_cheaper_candidate",
+      "receipt_code": null,
+      "source_row_ref": null
+    },
+    {
+      "reason": "matched_seed_source_already_located",
+      "receipt_code": "3806851",
+      "source_row_ref": null
+    },
+    {
+      "reason": "not_source_backed_not_cheaper_candidate",
+      "receipt_code": null,
+      "source_row_ref": null
+    },
+    {
+      "reason": "matched_seed_source_already_located",
+      "receipt_code": "3834413",
+      "source_row_ref": null
+    },
+    {
+      "reason": "not_source_backed_not_cheaper_candidate",
+      "receipt_code": null,
+      "source_row_ref": null
+    },
+    {
+      "reason": "not_source_backed_not_cheaper_candidate",
+      "receipt_code": "3695518",
+      "source_row_ref": null
+    },
+    {
+      "reason": "not_source_backed_not_cheaper_candidate",
+      "receipt_code": "3709565",
+      "source_row_ref": null
+    },
+    {
+      "reason": "not_source_backed_not_cheaper_candidate",
+      "receipt_code": "2118195",
+      "source_row_ref": null
+    },
+    {
+      "reason": "not_source_backed_not_cheaper_candidate",
+      "receipt_code": "2120839",
+      "source_row_ref": null
+    },
+    {
+      "reason": "not_source_backed_not_cheaper_candidate",
+      "receipt_code": "3624298",
+      "source_row_ref": null
+    },
+    {
+      "reason": "not_source_backed_not_cheaper_candidate",
+      "receipt_code": "3579979",
+      "source_row_ref": null
+    },
+    {
+      "reason": "not_source_backed_not_cheaper_candidate",
+      "receipt_code": "3636350",
+      "source_row_ref": null
+    },
+    {
+      "reason": "not_source_backed_not_cheaper_candidate",
+      "receipt_code": "3603257",
+      "source_row_ref": null
+    },
+    {
+      "reason": "not_source_backed_not_cheaper_candidate",
+      "receipt_code": "3579610",
+      "source_row_ref": null
+    },
+    {
+      "reason": "not_source_backed_not_cheaper_candidate",
+      "receipt_code": "3580313",
+      "source_row_ref": null
+    },
+    {
+      "reason": "not_source_backed_not_cheaper_candidate",
+      "receipt_code": "3631824",
+      "source_row_ref": null
+    },
+    {
+      "reason": "not_source_backed_not_cheaper_candidate",
+      "receipt_code": "7290117264492",
+      "source_row_ref": null
+    },
+    {
+      "reason": "not_source_backed_not_cheaper_candidate",
+      "receipt_code": "7290117264492",
+      "source_row_ref": null
+    },
+    {
+      "reason": "not_source_backed_not_cheaper_candidate",
+      "receipt_code": "3281765",
+      "source_row_ref": null
+    },
+    {
+      "reason": "not_source_backed_not_cheaper_candidate",
+      "receipt_code": "501141753976",
+      "source_row_ref": null
+    },
+    {
+      "reason": "not_source_backed_not_cheaper_candidate",
+      "receipt_code": "290011199395",
+      "source_row_ref": null
+    },
+    {
+      "reason": "not_source_backed_not_cheaper_candidate",
+      "receipt_code": "7702018981564",
+      "source_row_ref": null
+    },
+    {
+      "reason": "already_customer_facing_cheaper_evidence",
+      "receipt_code": "8410376037883",
+      "source_row_ref": "PriceFull7290058140886-002-202606171215.gz#row=6112&ItemCode=8410376037883"
+    },
+    {
+      "reason": "already_customer_facing_cheaper_evidence",
+      "receipt_code": "8410376061772",
+      "source_row_ref": "PriceFull7290058140886-005-202606171800.gz#row=2407&ItemCode=8410376061772"
+    }
+  ],
+  "acceptedCandidates": [
+    {
+      "barcode_kind": "global_ean13",
+      "canonical_key": "cp_source_backed_located_not_cheaper_7296073515357",
+      "canonical_name": "פיתות אסליות 5*100גרם",
+      "customer_facing_cheaper_eligible": false,
+      "identity_rule": "official_source_backed_global_code_located_not_cheaper",
+      "manufacturer_name": null,
+      "normalized_name": "פיתות אסליות 5*100גרם",
+      "quantity_unit": null,
+      "quantity_value": null,
+      "receipt_code": "7296073515357",
+      "receipt_line_total": null,
+      "receipt_quantity": null,
+      "receipt_unit_price": null,
+      "source_rows": [
+        {
+          "barcode_kind": "global_ean13",
+          "chain_code": "7290027600007",
+          "chain_key": "shufersal",
+          "item_price": 10,
+          "manufacturer_name": null,
+          "normalized_source_item_name": "פיתות אסליות 5*100גרם",
+          "price_update_date": "2024-12-11",
+          "quantity_unit": null,
+          "quantity_value": null,
+          "source_file": "PriceFull7290027600007-001-001-20260617-030717.gz",
+          "source_file_snapshot_date": "2026-06-17",
+          "source_item_code": "7296073515357",
+          "source_item_name": "פיתות אסליות 5*100גרם",
+          "source_row_ref": "PriceFull7290027600007-001-001-20260617-030717.gz#row=5231&ItemCode=7296073515357",
+          "snapshot_date": "2026-06-19",
+          "store_code": "001",
+          "store_ref": "store_shufersal_located_001",
+          "unit_of_measure": null,
+          "unit_price": 10
+        }
+      ],
+      "unit_of_measure": null
+    }
+  ]
+}
