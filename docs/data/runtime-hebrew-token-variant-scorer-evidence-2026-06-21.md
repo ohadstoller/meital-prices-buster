@@ -42,13 +42,20 @@ earlier on token overlap. That row is still not a runtime match.
   reports `blocked_evaluator_ready_runtime_smoke_required`, `1` private review
   candidate row, `6` guardrail cases, `0` false positives, and `0`
   wrong-canonical matches.
+- Local OCR/browser smoke:
+  [`local-runtime-hebrew-token-variant-unsupported-code-browser-smoke-2026-06-21.json`](./local-runtime-hebrew-token-variant-unsupported-code-browser-smoke-2026-06-21.json)
+  passed with guarded runtime-candidate flags enabled. The Persil private-code
+  row was recognized and withheld as `matched_runtime_candidate_not_cheaper`;
+  the second row remained `missing_code`.
 
 ## Current Gate
 
 The runtime scorer is now consistent with the offline scorer for Hebrew token
-variants, but the candidate still needs real-flow proof before runtime use:
+variants, and the single Persil unsupported-code candidate has local real-flow
+proof. This does not move the broader corpus-majority gate because it is a
+matched-but-not-cheaper row already tracked as located coverage, not a new
+customer-facing cheaper finding.
 
-- local OCR/API/browser smoke required;
 - runtime candidate matching remains flag-gated;
 - broad fuzzy matching remains disabled;
 - alias activation remains disabled;
