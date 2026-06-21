@@ -2,9 +2,9 @@ import { classifySourceCode } from "./classify-source-code";
 import { tokenizeProductNameForCandidateScoring } from "./hebrew-token-variants";
 import { normalizeProductName } from "./normalize-product-name";
 import {
-  candidateOnlyVariantTokens,
   extractKnownProductBrandTokens,
   inferProductFamilyCategory,
+  oneSidedVariantTokens,
 } from "./product-name-signals";
 
 export type OfflineMatchPairKind = "source_to_canonical" | "source_to_source";
@@ -233,10 +233,10 @@ export function scoreOfflineProductCandidatePair(
       `token jaccard ${round4(tokenJaccard)} below ${context.minimumTokenJaccard}`,
     ]));
   }
-  const candidateOnlyVariants = candidateOnlyVariantTokens(left.tokens, right.tokens);
-  if (candidateOnlyVariants.length > 0) {
+  const variantConflicts = oneSidedVariantTokens(left.tokens, right.tokens);
+  if (variantConflicts.length > 0) {
     hardGates.push(hardGate("variant_token_conflict", [
-      `candidate-only variant token(s): ${candidateOnlyVariants.join(",")}`,
+      `one-sided variant token(s): ${variantConflicts.join(",")}`,
     ]));
   }
 

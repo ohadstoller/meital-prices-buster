@@ -2,7 +2,7 @@
   "artifact": "offline_fuzzy_imported_catalog_report",
   "artifact_version": "1.0",
   "status": "blocked_review_only_offline_fuzzy_imported_catalog",
-  "generated_at": "2026-06-21T04:22:13.902Z",
+  "generated_at": "2026-06-21T05:17:30.169Z",
   "input_refs": {
     "coverage_ref": "docs/data/receipt-overlap-coverage-composite-cleanup-corpus-rerun-2026-06-21.json",
     "catalog_ref": "tmp/offline-fuzzy-imported-catalog-fixture-2026-06-20.json",
@@ -22,11 +22,10 @@
   },
   "score_band_counts": {
     "review_candidate": 3,
-    "blocked": 9567,
-    "weak_candidate": 3
+    "blocked": 9570
   },
   "hard_gate_counts": {
-    "variant_token_conflict": 1071,
+    "variant_token_conflict": 1347,
     "ambiguous_score_tie": 88,
     "token_overlap_too_low": 9538,
     "brand_manufacturer_conflict": 5116,
@@ -1995,6 +1994,7 @@
           "score": 0.3755,
           "score_band": "blocked",
           "hard_gates": [
+            "variant_token_conflict",
             "ambiguous_score_tie"
           ],
           "blockers": [
@@ -2006,6 +2006,7 @@
             "missing_brand_evidence",
             "private_code_chain_only_review_only",
             "missing_category_evidence",
+            "variant_token_conflict",
             "ambiguous_score_tie"
           ],
           "may_auto_accept": false,
@@ -2057,7 +2058,8 @@
           "score": 0.3089,
           "score_band": "blocked",
           "hard_gates": [
-            "token_overlap_too_low"
+            "token_overlap_too_low",
+            "variant_token_conflict"
           ],
           "blockers": [
             "offline_scoring_only_not_runtime_match",
@@ -2068,7 +2070,8 @@
             "missing_brand_evidence",
             "private_code_chain_only_review_only",
             "missing_category_evidence",
-            "token_overlap_too_low"
+            "token_overlap_too_low",
+            "variant_token_conflict"
           ],
           "may_auto_accept": false,
           "may_activate_alias": false,
@@ -2135,6 +2138,7 @@
           "score": 0.5128,
           "score_band": "blocked",
           "hard_gates": [
+            "variant_token_conflict",
             "ambiguous_score_tie"
           ],
           "blockers": [
@@ -2145,6 +2149,7 @@
             "missing_brand_evidence",
             "private_code_chain_only_review_only",
             "missing_category_evidence",
+            "variant_token_conflict",
             "ambiguous_score_tie"
           ],
           "may_auto_accept": false,
@@ -2197,6 +2202,7 @@
           "score": 0.5057,
           "score_band": "blocked",
           "hard_gates": [
+            "variant_token_conflict",
             "ambiguous_score_tie"
           ],
           "blockers": [
@@ -2207,6 +2213,7 @@
             "missing_brand_evidence",
             "private_code_chain_only_review_only",
             "missing_category_evidence",
+            "variant_token_conflict",
             "ambiguous_score_tie"
           ],
           "may_auto_accept": false,
@@ -2225,8 +2232,10 @@
           "current_price_count": 1,
           "source_row_count": 1,
           "score": 0.4738,
-          "score_band": "weak_candidate",
-          "hard_gates": [],
+          "score_band": "blocked",
+          "hard_gates": [
+            "variant_token_conflict"
+          ],
           "blockers": [
             "offline_scoring_only_not_runtime_match",
             "not_auto_accept_allowed",
@@ -2234,7 +2243,8 @@
             "gold_set_promotion_not_allowed",
             "missing_brand_evidence",
             "private_code_chain_only_review_only",
-            "missing_category_evidence"
+            "missing_category_evidence",
+            "variant_token_conflict"
           ],
           "may_auto_accept": false,
           "may_activate_alias": false,
@@ -2422,7 +2432,8 @@
           "score": 0.2699,
           "score_band": "blocked",
           "hard_gates": [
-            "token_overlap_too_low"
+            "token_overlap_too_low",
+            "variant_token_conflict"
           ],
           "blockers": [
             "offline_scoring_only_not_runtime_match",
@@ -2432,7 +2443,8 @@
             "missing_quantity_evidence",
             "missing_brand_evidence",
             "private_code_chain_only_review_only",
-            "token_overlap_too_low"
+            "token_overlap_too_low",
+            "variant_token_conflict"
           ],
           "may_auto_accept": false,
           "may_activate_alias": false,

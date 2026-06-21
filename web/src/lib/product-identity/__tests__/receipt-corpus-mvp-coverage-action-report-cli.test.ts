@@ -93,7 +93,12 @@ describe(
         priority: 1,
         row_count: 2,
       });
-      expect(report.next_actions[3]).toMatchObject({
+      expect(
+        report.next_actions.find(
+          (action: { action: string }) =>
+            action.action === "rerun_match_rate_gate_and_local_browser_smoke",
+        ),
+      ).toMatchObject({
         action: "rerun_match_rate_gate_and_local_browser_smoke",
         row_count: 17,
       });
@@ -255,6 +260,55 @@ describe(
       expect(report.next_actions.map((action: { action: string }) => action.action)).not.toContain(
         "run_guardrail_ready_name_candidate_runtime_smoke",
       );
+    });
+
+    it("omits zero-row scorer and import actions after weak candidates are blocked", () => {
+      const tempRoot = createTempRoot();
+      const paths = writeInputReports(tempRoot, {
+        guardrailRuntimeSmokeReport: guardrailRuntimeSmokeReport({
+          runtimeCandidateMatches: 3,
+        }),
+        matchRateReport: matchRateReport({
+          acceptedParsedRows: 35,
+          matchedButNotCheaperRows: 6,
+          rowsCountedAsMatched: 10,
+          rowsCountedAsTrulyUnmatched: 25,
+          matchRatePercent: 28.57,
+        }),
+        offlineFuzzyReport: offlineFuzzyReport({
+          inputCounts: {
+            candidate_pairs_scored: 9_570,
+            parsed_rows: 35,
+          },
+          scoreBandCounts: {
+            blocked: 9_570,
+            review_candidate: 3,
+          },
+        }),
+        sourceCoverageReport: sourceCoverageReport(),
+        unsupportedNameCandidateReport: unsupportedNameCandidateReport({
+          namePackageCandidateRows: 3,
+        }),
+        unsupportedNameCandidateEvaluatorReport: unsupportedNameCandidateEvaluatorReport({
+          unsupportedCandidateRows: 3,
+        }),
+      });
+
+      const result = runCli(argsFor(paths));
+      const report = JSON.parse(result.stdout);
+
+      expect(result.status).toBe(0);
+      expect(report.potential_unlocks).toMatchObject({
+        exact_code_import_candidates: 0,
+        weak_name_candidate_pairs: 0,
+      });
+      expect(report.next_actions).toEqual([
+        expect.objectContaining({
+          action: "rerun_match_rate_gate_and_local_browser_smoke",
+          priority: 1,
+          row_count: 11,
+        }),
+      ]);
     });
 
     it("fails closed when any upstream may* capability flag is true", () => {

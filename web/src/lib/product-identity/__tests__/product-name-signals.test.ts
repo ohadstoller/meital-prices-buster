@@ -81,6 +81,29 @@ describe("product name signals", () => {
     expect(comparison.blockers).toContain("variant_token_conflict");
   });
 
+  it("reports flour processing descriptors as unsafe catalog-only variants", () => {
+    const wholeWheatComparison = compareProductNameSignals(
+      extractProductNameSignals("קמח חיטה לבן סיבים 1 קג"),
+      extractProductNameSignals("קמח חיטה מלאה 1 קג"),
+    );
+    const siftedComparison = compareProductNameSignals(
+      extractProductNameSignals("קמח חיטה לבן סיבים 1 קג"),
+      extractProductNameSignals("קמח חיטה לבן מנופה 1 קג"),
+    );
+
+    expect(wholeWheatComparison.blockers).toContain("variant_token_conflict");
+    expect(siftedComparison.blockers).toContain("variant_token_conflict");
+  });
+
+  it("reports receipt-only flour descriptors as unsafe missing candidate variants", () => {
+    const comparison = compareProductNameSignals(
+      extractProductNameSignals("קמח חיטה לבן סיבים 1 קג"),
+      extractProductNameSignals("קמח חיטה לבן 1 קג"),
+    );
+
+    expect(comparison.blockers).toContain("variant_token_conflict");
+  });
+
   it("keeps unit aliases stable for scorer consumers", () => {
     expect(normalizeProductQuantityUnit("גרמים")).toBe("גרם");
     expect(normalizeProductQuantityUnit("מיליליטר")).toBe("מל");

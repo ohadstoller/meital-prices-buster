@@ -63,9 +63,12 @@ const PRODUCT_VARIANT_TOKENS = new Set([
   "טבעי",
   "לבן",
   "לימון",
+  "מלאה",
   "מנטה",
+  "מנופה",
   "מריר",
   "סנסיטיב",
+  "סיבים",
   "עדין",
   "קולור",
   "קרמל",
@@ -125,7 +128,7 @@ export function compareProductNameSignals(
   ) {
     blockers.push("pack_count_conflict");
   }
-  if (candidateOnlyVariantTokens(left.tokens, right.tokens).length > 0) {
+  if (oneSidedVariantTokens(left.tokens, right.tokens).length > 0) {
     blockers.push("variant_token_conflict");
   }
 
@@ -218,17 +221,26 @@ export function inferProductFamilyCategory(rawName: string): string | null {
   return null;
 }
 
-export function candidateOnlyVariantTokens(
-  receiptTokens: Iterable<string>,
-  candidateTokens: Iterable<string>,
+export function oneSidedVariantTokens(
+  leftTokens: Iterable<string>,
+  rightTokens: Iterable<string>,
 ): string[] {
-  const receiptTokenSet = new Set(receiptTokens);
+  const leftTokenSet = new Set(leftTokens);
+  const rightTokenSet = new Set(rightTokens);
+  const variants = new Set<string>();
 
-  return Array.from(candidateTokens)
-    .filter(
-      (token) => PRODUCT_VARIANT_TOKENS.has(token) && !receiptTokenSet.has(token),
-    )
-    .sort();
+  for (const token of leftTokenSet) {
+    if (PRODUCT_VARIANT_TOKENS.has(token) && !rightTokenSet.has(token)) {
+      variants.add(token);
+    }
+  }
+  for (const token of rightTokenSet) {
+    if (PRODUCT_VARIANT_TOKENS.has(token) && !leftTokenSet.has(token)) {
+      variants.add(token);
+    }
+  }
+
+  return Array.from(variants).sort();
 }
 
 function extractQuantitySignal(normalizedName: string): ProductQuantitySignal {

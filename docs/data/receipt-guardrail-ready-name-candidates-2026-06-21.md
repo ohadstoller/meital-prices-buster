@@ -1,6 +1,6 @@
 # Receipt Guardrail-Ready Name Candidates - 2026-06-21
 
-Status: `runtime_candidate_recognition_smoke_recorded_majority_still_blocked`
+Status: `runtime_candidate_recognition_smoke_recorded_weak_candidates_blocked_majority_still_blocked`
 
 This slice wires the unsupported-code/name evaluator into the static MVP coverage action report. It is read-only and does not move runtime matching, fuzzy matching, alias activation, DB writes, live proof, or arbitrary Hebrew receipt support.
 
@@ -17,7 +17,7 @@ This slice wires the unsupported-code/name evaluator into the static MVP coverag
 - `guardrail_passed_unsupported_name_candidate_rows`: `3`
 - `guardrail_runtime_smoke_matched_rows`: `3`
 - `unsupported_name_candidate_rows`: `3`
-- `weak_name_candidate_pairs`: `3`
+- `weak_name_candidate_pairs`: `0`
 - `current_rows_counted_as_matched`: `10`
 - `rows_needed_for_majority`: `11`
 
@@ -29,7 +29,7 @@ The runtime recognition smoke passed for all `3` guardrail-passed unsupported/pr
 
 This smoke deliberately disables live price comparison, so it proves only that the explicit-flag runtime scorer can recognize the rows. It does not create customer-facing cheaper findings, does not count as corpus-majority proof by itself, and does not enable runtime candidates by default.
 
-The refreshed coverage action artifact records the completed smoke and removes `run_guardrail_ready_name_candidate_runtime_smoke` from the active next-action list. The top next action is now `improve_guarded_name_package_scorer_quality` for the remaining `3` weak/name-package candidates; the corpus still needs `11` additional located rows to reach the diagnostic `60%` majority target.
+The refreshed coverage action artifact records the completed smoke and removes `run_guardrail_ready_name_candidate_runtime_smoke` from the active next-action list. After the flour/fiber variant guardrail refresh, `weak_name_candidate_pairs` is now `0`, exact-code import candidates remain `0`, and the post-smoke action list contains only `rerun_match_rate_gate_and_local_browser_smoke` with `11` rows still needed for the diagnostic `60%` majority target. This rerun is a verification gate, not a claim that coverage has improved.
 
 ## Verification
 

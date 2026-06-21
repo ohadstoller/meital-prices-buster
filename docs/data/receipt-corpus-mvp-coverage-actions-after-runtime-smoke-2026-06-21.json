@@ -32,7 +32,7 @@
     "majority_target_rows": 21,
     "rows_needed_for_majority": 11
   },
-  "generated_at": "2026-06-21T05:02:43.674Z",
+  "generated_at": "2026-06-21T05:21:50.028Z",
   "input_consistency": {
     "offline_fuzzy_count_delta_vs_match_rate": 0,
     "offline_fuzzy_parsed_rows": 35,
@@ -54,33 +54,21 @@
   },
   "next_actions": [
     {
-      "action": "improve_guarded_name_package_scorer_quality",
-      "expected_effect": "Move plausible private/no-code rows from weak or blocked diagnostics into evaluator-ready candidates without enabling runtime fuzzy matching.",
-      "priority": 1,
-      "row_count": 3
-    },
-    {
-      "action": "expand_official_source_coverage_for_exact_code_misses",
-      "expected_effect": "Add only source-backed exact-code rows when official evidence exists; current strict candidates are counted separately.",
-      "priority": 2,
-      "row_count": 0
-    },
-    {
       "action": "rerun_match_rate_gate_and_local_browser_smoke",
       "expected_effect": "Remeasure matched-row coverage and verify the browser flow only after a safe import or scorer gate moves.",
-      "priority": 3,
+      "priority": 1,
       "row_count": 11
     }
   ],
   "potential_unlocks": {
-    "blocked_name_candidate_pairs": 9567,
+    "blocked_name_candidate_pairs": 9570,
     "exact_code_import_candidates": 0,
     "guardrail_passed_unsupported_name_candidate_rows": 3,
     "guardrail_runtime_smoke_matched_rows": 3,
     "source_backed_not_cheaper_rows": 5,
     "strong_name_candidate_rows": 0,
     "unsupported_name_candidate_rows": 3,
-    "weak_name_candidate_pairs": 3
+    "weak_name_candidate_pairs": 0
   },
   "status": "blocked_below_majority_match_rate"
 }

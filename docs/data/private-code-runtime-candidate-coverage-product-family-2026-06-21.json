@@ -21,7 +21,7 @@
   },
   "counts": {
     "ambiguous_score_tie_candidate_pairs": 39,
-    "blocked_candidate_pairs": 67,
+    "blocked_candidate_pairs": 68,
     "candidate_pairs_listed": 70,
     "composite_receipt_line_rows": 0,
     "offline_rows_found": 14,
@@ -34,7 +34,7 @@
     "rows_missing_store_context": 14,
     "rows_with_chain_context": 14,
     "rows_with_store_context": 0,
-    "rows_with_all_candidates_blocked": 11,
+    "rows_with_all_candidates_blocked": 12,
     "rows_with_review_candidates": 2,
     "rows_with_strong_review_candidates": 0,
     "rows_with_top_candidates": 14,
@@ -44,7 +44,7 @@
     "review_only_private_code_candidate_present": 2,
     "blocked_no_evaluator_ready_candidate": 12
   },
-  "generated_at": "2026-06-21T04:22:31.189Z",
+  "generated_at": "2026-06-21T05:18:10.025Z",
   "input_refs": {
     "broader_source_evidence_ref": "docs/data/receipt-corpus-broader-source-evidence-composite-cleanup-2026-06-21.json",
     "offline_fuzzy_report_ref": "docs/data/offline-fuzzy-imported-catalog-product-family-2026-06-21.json"
@@ -1523,6 +1523,7 @@
             "missing_brand_evidence",
             "private_code_chain_only_review_only",
             "missing_category_evidence",
+            "variant_token_conflict",
             "ambiguous_score_tie"
           ],
           "canonical_key": "cp_catalog_search_single_shufersal_179_7296073472797",
@@ -1530,6 +1531,7 @@
           "canonical_product_id": "cp_catalog_search_single_shufersal_179_7296073472797",
           "current_price_count": 1,
           "hard_gates": [
+            "variant_token_conflict",
             "ambiguous_score_tie"
           ],
           "may_activate_alias": false,
@@ -1585,14 +1587,16 @@
             "missing_brand_evidence",
             "private_code_chain_only_review_only",
             "missing_category_evidence",
-            "token_overlap_too_low"
+            "token_overlap_too_low",
+            "variant_token_conflict"
           ],
           "canonical_key": "cp_catalog_search_single_shufersal_179_7296073108443",
           "canonical_name": "קמח חיטה מלאה 1 ק\"ג",
           "canonical_product_id": "cp_catalog_search_single_shufersal_179_7296073108443",
           "current_price_count": 1,
           "hard_gates": [
-            "token_overlap_too_low"
+            "token_overlap_too_low",
+            "variant_token_conflict"
           ],
           "may_activate_alias": false,
           "may_auto_accept": false,
@@ -1686,6 +1690,7 @@
             "missing_brand_evidence",
             "private_code_chain_only_review_only",
             "missing_category_evidence",
+            "variant_token_conflict",
             "ambiguous_score_tie"
           ],
           "canonical_key": "cp_catalog_search_single_shufersal_179_7290003107216",
@@ -1693,6 +1698,7 @@
           "canonical_product_id": "cp_catalog_search_single_shufersal_179_7290003107216",
           "current_price_count": 1,
           "hard_gates": [
+            "variant_token_conflict",
             "ambiguous_score_tie"
           ],
           "may_activate_alias": false,
@@ -1748,6 +1754,7 @@
             "missing_brand_evidence",
             "private_code_chain_only_review_only",
             "missing_category_evidence",
+            "variant_token_conflict",
             "ambiguous_score_tie"
           ],
           "canonical_key": "cp_catalog_search_single_shufersal_179_7296073472797",
@@ -1755,6 +1762,7 @@
           "canonical_product_id": "cp_catalog_search_single_shufersal_179_7296073472797",
           "current_price_count": 1,
           "hard_gates": [
+            "variant_token_conflict",
             "ambiguous_score_tie"
           ],
           "may_activate_alias": false,
@@ -1777,20 +1785,23 @@
             "gold_set_promotion_not_allowed",
             "missing_brand_evidence",
             "private_code_chain_only_review_only",
-            "missing_category_evidence"
+            "missing_category_evidence",
+            "variant_token_conflict"
           ],
           "canonical_key": "cp_catalog_search_single_shufersal_179_7296073108443",
           "canonical_name": "קמח חיטה מלאה 1 ק\"ג",
           "canonical_product_id": "cp_catalog_search_single_shufersal_179_7296073108443",
           "current_price_count": 1,
-          "hard_gates": [],
+          "hard_gates": [
+            "variant_token_conflict"
+          ],
           "may_activate_alias": false,
           "may_auto_accept": false,
           "may_enable_fuzzy_matching": false,
           "may_match_runtime": false,
           "pair_id": "ignored_local_receipt_006:parsed_row_03:3636350->cp:cp_catalog_search_single_shufersal_179_7296073108443",
           "score": 0.4738,
-          "score_band": "weak_candidate",
+          "score_band": "blocked",
           "source_row_count": 1
         },
         {
@@ -1997,14 +2008,16 @@
             "missing_quantity_evidence",
             "missing_brand_evidence",
             "private_code_chain_only_review_only",
-            "token_overlap_too_low"
+            "token_overlap_too_low",
+            "variant_token_conflict"
           ],
           "canonical_key": "cp_catalog_search_single_shufersal_179_7296073553281",
           "canonical_name": "טורטיה חיטה מלאה 40*8גרם",
           "canonical_product_id": "cp_catalog_search_single_shufersal_179_7296073553281",
           "current_price_count": 1,
           "hard_gates": [
-            "token_overlap_too_low"
+            "token_overlap_too_low",
+            "variant_token_conflict"
           ],
           "may_activate_alias": false,
           "may_auto_accept": false,

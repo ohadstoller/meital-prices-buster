@@ -722,29 +722,33 @@ function nextActions({
     nextPriority += 1;
   }
 
-  actions.push({
-    action: "improve_guarded_name_package_scorer_quality",
-    expected_effect:
-      "Move plausible private/no-code rows from weak or blocked diagnostics into evaluator-ready candidates without enabling runtime fuzzy matching.",
-    priority: actionPriority(nextPriority),
-    row_count:
-      Math.max(
-        0,
-        potentialUnlocks.unsupported_name_candidate_rows -
-          potentialUnlocks.guardrail_passed_unsupported_name_candidate_rows,
-      ) +
-      potentialUnlocks.weak_name_candidate_pairs,
-  });
-  nextPriority += 1;
+  const scorerQualityRows =
+    Math.max(
+      0,
+      potentialUnlocks.unsupported_name_candidate_rows -
+        potentialUnlocks.guardrail_passed_unsupported_name_candidate_rows,
+    ) + potentialUnlocks.weak_name_candidate_pairs;
+  if (scorerQualityRows > 0) {
+    actions.push({
+      action: "improve_guarded_name_package_scorer_quality",
+      expected_effect:
+        "Move plausible private/no-code rows from weak or blocked diagnostics into evaluator-ready candidates without enabling runtime fuzzy matching.",
+      priority: actionPriority(nextPriority),
+      row_count: scorerQualityRows,
+    });
+    nextPriority += 1;
+  }
 
-  actions.push({
-    action: "expand_official_source_coverage_for_exact_code_misses",
-    expected_effect:
-      "Add only source-backed exact-code rows when official evidence exists; current strict candidates are counted separately.",
-    priority: actionPriority(nextPriority),
-    row_count: potentialUnlocks.exact_code_import_candidates,
-  });
-  nextPriority += 1;
+  if (potentialUnlocks.exact_code_import_candidates > 0) {
+    actions.push({
+      action: "expand_official_source_coverage_for_exact_code_misses",
+      expected_effect:
+        "Add only source-backed exact-code rows when official evidence exists; current strict candidates are counted separately.",
+      priority: actionPriority(nextPriority),
+      row_count: potentialUnlocks.exact_code_import_candidates,
+    });
+    nextPriority += 1;
+  }
 
   actions.push({
     action: "rerun_match_rate_gate_and_local_browser_smoke",

@@ -420,6 +420,68 @@ describe("scoreOfflineProductCandidatePair", () => {
     expect(result.mayMatchRuntime).toBe(false);
   });
 
+  it("blocks flour processing variants from weak candidate promotion", () => {
+    const result = score({
+      left: source({
+        displayName: "קמח חיטה לבן סיבים 1 קג",
+        sourceItemCode: "3636350",
+        chainKey: "shufersal",
+        storeRef: null,
+        brand: null,
+        manufacturerName: null,
+        category: null,
+        quantityValue: null,
+        quantityUnit: null,
+      }),
+      right: canonical({
+        displayName: "קמח חיטה מלאה 1 קג",
+        sourceItemCode: "7296073108443",
+        chainKey: "shufersal",
+        storeRef: "shufersal-a",
+        brand: null,
+        manufacturerName: null,
+        category: null,
+        quantityValue: null,
+        quantityUnit: null,
+      }),
+    });
+
+    expect(gateKeys(result)).toContain("variant_token_conflict");
+    expect(result.scoreBand).toBe("blocked");
+    expect(result.mayMatchRuntime).toBe(false);
+  });
+
+  it("blocks plain flour candidates when the receipt names a fiber variant", () => {
+    const result = score({
+      left: source({
+        displayName: "קמח חיטה לבן סיבים 1 קג",
+        sourceItemCode: "3636350",
+        chainKey: "shufersal",
+        storeRef: null,
+        brand: null,
+        manufacturerName: null,
+        category: null,
+        quantityValue: null,
+        quantityUnit: null,
+      }),
+      right: canonical({
+        displayName: "קמח חיטה לבן 1 קג",
+        sourceItemCode: "7290003107216",
+        chainKey: "shufersal",
+        storeRef: "shufersal-a",
+        brand: null,
+        manufacturerName: null,
+        category: null,
+        quantityValue: null,
+        quantityUnit: null,
+      }),
+    });
+
+    expect(gateKeys(result)).toContain("variant_token_conflict");
+    expect(result.scoreBand).toBe("blocked");
+    expect(result.mayMatchRuntime).toBe(false);
+  });
+
   it("keeps shared Hebrew plural variants below review when package evidence is missing", () => {
     const result = score({
       left: source({
