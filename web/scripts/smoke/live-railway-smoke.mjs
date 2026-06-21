@@ -508,15 +508,34 @@ async function runBrowserUploadFlow(page, homeStatus, receiptPath, expectedCount
       allowsZeroCheaperBrowserPath(expectedCounts),
       "Browser upload flow produced zero matched products without an explicit zero-cheaper expectation. Pass --expect-filtered-only or --expect-products 0.",
     );
-    await page.getByText(/לא מצאתי ראיה בטוחה למחיר זול יותר/u).waitFor({
-      state: "visible",
-      timeout: 45_000,
-    });
     await page.getByText(/לא מצאתי חיסכון בטוח/u).waitFor({
       state: "visible",
       timeout: 45_000,
     });
-    if (unmatchedCount > 0) {
+    if (locatedNotCheaperCount > 0) {
+      await page
+        .getByText(
+          locatedNotCheaperCount === 1
+            ? /שורה אחת זוהתה/u
+            : new RegExp(`${locatedNotCheaperCount} שורות זוה`, "u"),
+        )
+        .waitFor({
+          state: "visible",
+          timeout: 45_000,
+        });
+      if (trueUnmatchedCount > 0) {
+        await page
+          .getByText(
+            trueUnmatchedCount === 1
+              ? /שורה אחת נשארה/u
+              : new RegExp(`${trueUnmatchedCount} שורות נשארו`, "u"),
+          )
+          .waitFor({
+            state: "visible",
+            timeout: 45_000,
+          });
+      }
+    } else if (unmatchedCount > 0) {
       await page.getByText(new RegExp(`${unmatchedCount} שורות נקראו`, "u")).waitFor({
         state: "visible",
         timeout: 45_000,
@@ -556,7 +575,30 @@ async function runBrowserUploadFlow(page, homeStatus, receiptPath, expectedCount
     state: "visible",
     timeout: 45_000,
   });
-  if (unmatchedCount > 0) {
+  if (locatedNotCheaperCount > 0) {
+    await page
+      .getByText(
+        locatedNotCheaperCount === 1
+          ? /שורה אחת זוהתה/u
+          : new RegExp(`${locatedNotCheaperCount} שורות זוה`, "u"),
+      )
+      .waitFor({
+        state: "visible",
+        timeout: 45_000,
+      });
+    if (trueUnmatchedCount > 0) {
+      await page
+        .getByText(
+          trueUnmatchedCount === 1
+            ? /שורה אחת נשארה/u
+            : new RegExp(`${trueUnmatchedCount} שורות נשארו`, "u"),
+        )
+        .waitFor({
+          state: "visible",
+          timeout: 45_000,
+        });
+    }
+  } else if (unmatchedCount > 0) {
     await page.getByText(`${unmatchedCount} שורות שלא נמצאה להן ראיה זולה בטוחה לא נכנסו לחישוב.`).waitFor({
       state: "visible",
       timeout: 45_000,
