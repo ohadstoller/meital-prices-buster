@@ -3,6 +3,8 @@ import { normalizeProductName } from "./normalize-product-name";
 const TOKEN_VARIANTS: Record<string, string[]> = {
   חטיפים: ["חטיפי"],
   חטיפי: ["חטיפים"],
+  מןש: ["מועש"],
+  מועש: ["מןש"],
 };
 
 export function tokenizeProductNameForCandidateScoring(value: string): Set<string> {

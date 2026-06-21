@@ -371,6 +371,59 @@ describe("runtime catalog candidate scorer", () => {
     );
   });
 
+  it("uses a narrow Hebrew OCR token variant for private-code suffix evidence", () => {
+    const result = selectRuntimeCatalogCandidate(
+      receipt({
+        id: "receipt-private-canola-suffix",
+        rawName: "שמן קנולה מןש",
+        itemCode: "2692393",
+        lineTotal: 9,
+      }),
+      [
+        catalog({
+          canonicalProductId: "cp_canola_enriched",
+          canonicalName: "שמן קנולה מזוכך מועש",
+          sourceProductId: "sp_rami_canola_enriched",
+          sourceItemCode: "7290002692393",
+          sourceItemName: "שמן קנולה מזוכך מועש",
+          normalizedSourceName: "שמן קנולה מזוכך מועש",
+          barcodeKind: "global_ean13",
+          brand: null,
+          manufacturerName: null,
+          quantityValue: null,
+          quantityUnit: null,
+          unitOfMeasure: null,
+        }),
+        catalog({
+          canonicalProductId: "cp_canola_spray",
+          canonicalName: "תרסיס שמן קנולה רמיל",
+          sourceProductId: "sp_rami_canola_spray",
+          sourceItemCode: "7290117903001",
+          sourceItemName: "תרסיס שמן קנולה רמיל",
+          normalizedSourceName: "תרסיס שמן קנולה רמיל",
+          barcodeKind: "global_ean13",
+          brand: null,
+          manufacturerName: null,
+          quantityValue: null,
+          quantityUnit: null,
+          unitOfMeasure: null,
+        }),
+      ],
+      { allowNameFallbackWhenReceiptCodePresent: true },
+    );
+
+    expect(result.status).toBe("matched");
+    expect(result.selected).toMatchObject({
+      canonicalProductId: "cp_canola_enriched",
+      mayMatchRuntime: true,
+    });
+    expect(result.selected?.score).toBeLessThan(0.82);
+    expect(componentScore(result.selected!, "token_containment")).toBe(1);
+    expect(componentScore(result.selected!, "token_jaccard")).toBeGreaterThanOrEqual(
+      0.55,
+    );
+  });
+
   it("keeps private-code suffix matches ambiguous when multiple canonical products share the suffix evidence", () => {
     const result = selectRuntimeCatalogCandidate(
       receipt({
