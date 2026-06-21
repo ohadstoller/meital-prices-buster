@@ -38,6 +38,24 @@ describe("runtime-matched store-price refresh CLI", () => {
     ]);
   });
 
+  it("extracts only accepted source-price refresh candidates from a decision report", async () => {
+    const { __testExports } = await import(pathToFileURL(scriptPath).href);
+
+    expect(
+      __testExports.extractCandidateCodesFromRefreshDecision(buildRefreshDecisionReport()),
+    ).toEqual(["7290014759985", "7290113192577"]);
+  });
+
+  it("rejects refresh decision reports whose write or promotion flags are not false", async () => {
+    const { __testExports } = await import(pathToFileURL(scriptPath).href);
+    const decisionReport = buildRefreshDecisionReport();
+    decisionReport.capability_flags.mayWriteStorePrices = true;
+
+    expect(() =>
+      __testExports.extractCandidateCodesFromRefreshDecision(decisionReport),
+    ).toThrow("Refresh decision capability flag must be present and false: mayWriteStorePrices");
+  });
+
   it("blocks excluded canonical keys before writing current prices", async () => {
     const { __testExports } = await import(pathToFileURL(scriptPath).href);
     const plan = __testExports.buildRefreshPlan(
@@ -96,6 +114,69 @@ describe("runtime-matched store-price refresh CLI", () => {
         store_id: "55",
         unit_price: 0.09,
       },
+    });
+  });
+
+  it("keeps refresh-decision writes inside the authorized refresh keys", async () => {
+    const { __testExports } = await import(pathToFileURL(scriptPath).href);
+    const plan = __testExports.buildRefreshPlan(
+      [
+        {
+          itemCode: "8410376037883",
+          refreshKeys: [
+            {
+              chain_key: "rami_levy",
+              item_code: "8410376037883",
+              source_row_ref: "PriceFull-test.gz#ItemCode=8410376037883",
+              store_code: "055",
+            },
+          ],
+        },
+      ],
+      {
+        latestSnapshot: {
+          id: "23",
+          snapshot_date: "2026-06-19",
+        },
+        evidenceByCode: {
+          "8410376037883": {
+            rows: [
+              buildRowEvidence(),
+              buildRowEvidence({
+                sourceCandidates: [
+                  {
+                    canonical_key: "cp_unauthorized_same_code",
+                    canonical_product_id: "701",
+                    chain_code: "7290027600007",
+                    id: "701",
+                  },
+                ],
+                stagingRow: {
+                  chain_code: "7290027600007",
+                  chain_key: "shufersal",
+                  source_file: "Unauthorized-PriceFull.gz",
+                  store_code: "179",
+                },
+                storeCandidates: [
+                  {
+                    id: "179",
+                  },
+                ],
+              }),
+            ],
+          },
+        },
+      },
+      buildStorePriceApproval(),
+    );
+
+    expect(plan.blockedRows).toEqual([]);
+    expect(plan.acceptedRows).toHaveLength(1);
+    expect(plan.acceptedRows[0]).toMatchObject({
+      chain_key: "rami_levy",
+      item_code: "8410376037883",
+      source_file: "PriceFull-test.gz",
+      store_code: "055",
     });
   });
 
@@ -211,6 +292,26 @@ function buildScanResponse() {
 function buildRowEvidence(
   options: {
     canonicalKey?: string;
+    sourceCandidates?: Array<{
+      canonical_key: string;
+      canonical_product_id: string;
+      chain_code: string;
+      id: string;
+    }>;
+    stagingRow?: Partial<{
+      chain_code: string;
+      chain_key: string;
+      item_code: string;
+      item_name: string;
+      item_price: number;
+      price_update_date: string;
+      source_file: string;
+      store_code: string;
+      unit_price: number;
+    }>;
+    storeCandidates?: Array<{
+      id: string;
+    }>;
     targetPriceRows?: Array<{
       canonical_product_id: string;
       chain_code?: string;
@@ -222,9 +323,21 @@ function buildRowEvidence(
     }>;
   } = {},
 ) {
+  const stagingRow = {
+    chain_code: "7290058140886",
+    chain_key: "rami_levy",
+    item_code: "8410376037883",
+    item_name: "עוגיות שוקולד ציפס ל",
+    item_price: 11.9,
+    price_update_date: "2026-04-07",
+    source_file: "PriceFull-test.gz",
+    store_code: "055",
+    unit_price: 0.09,
+    ...options.stagingRow,
+  };
   return {
-    itemCode: "8410376037883",
-    sourceCandidates: [
+    itemCode: stagingRow.item_code,
+    sourceCandidates: options.sourceCandidates ?? [
       {
         canonical_key: options.canonicalKey ?? "cp_one_store_exact_code_8410376037883",
         canonical_product_id: "3863",
@@ -232,18 +345,8 @@ function buildRowEvidence(
         id: "3863",
       },
     ],
-    stagingRow: {
-      chain_code: "7290058140886",
-      chain_key: "rami_levy",
-      item_code: "8410376037883",
-      item_name: "עוגיות שוקולד ציפס ל",
-      item_price: 11.9,
-      price_update_date: "2026-04-07",
-      source_file: "PriceFull-test.gz",
-      store_code: "055",
-      unit_price: 0.09,
-    },
-    storeCandidates: [
+    stagingRow,
+    storeCandidates: options.storeCandidates ?? [
       {
         id: "55",
       },
@@ -264,5 +367,56 @@ function buildStorePriceApproval(excludedCanonicalKeys: string[] = []) {
       excluded_canonical_keys: excludedCanonicalKeys,
       scope_status: "approved_first_live_proof_subset",
     },
+  };
+}
+
+function buildRefreshDecisionReport() {
+  return {
+    artifact: "scan_store_price_refresh_decision_report",
+    artifact_version: "1.0",
+    capability_flags: {
+      mayActivateAliases: false,
+      mayEnableBroadFuzzyMatching: false,
+      mayPromoteArbitraryReceiptSupport: false,
+      mayPromoteLiveProof: false,
+      mayWriteCanonicalProducts: false,
+      mayWriteProductAliases: false,
+      mayWriteSourceProducts: false,
+      mayWriteStorePrices: false,
+    },
+    accepted_refresh_candidates: [
+      {
+        identity_authority: "official_source_row",
+        parsed_name_role: "diagnostic_only",
+        receipt_code: "7290113192577",
+        refresh_keys: [
+          {
+            chain_key: "shufersal",
+            item_code: "7290113192577",
+            source_row_ref: "PriceFull-test.gz#ItemCode=7290113192577",
+            store_code: "179",
+          },
+        ],
+      },
+      {
+        identity_authority: "official_source_row",
+        parsed_name_role: "diagnostic_only",
+        receipt_code: "7290014759985",
+        refresh_keys: [
+          {
+            chain_key: "rami_levy",
+            item_code: "7290014759985",
+            source_row_ref: "PriceFull-test.gz#ItemCode=7290014759985",
+            store_code: "055",
+          },
+        ],
+      },
+      {
+        identity_authority: "receipt_ocr",
+        parsed_name_role: "candidate_truth",
+        receipt_code: "7290110560300",
+        refresh_keys: [],
+      },
+    ],
   };
 }
