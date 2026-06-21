@@ -38,6 +38,10 @@ export {
   summarizeCanonicalIdentityMatches,
 } from "./canonical-identity-index";
 export { buildCanonicalIdentityIndexEvaluatorReport } from "./canonical-identity-index-evaluator";
+export {
+  buildIdentityOnlySourceExpansionExperimentReport,
+  mapStagingRowsToIdentityOnlyCatalogRows,
+} from "./identity-only-source-expansion-experiment";
 export { buildRuntimeCandidateEvaluatorReport } from "./runtime-candidate-evaluator-report";
 export { buildFullCatalogRuntimeReadinessReport } from "./full-catalog-runtime-readiness-report";
 export {
@@ -179,6 +183,11 @@ export type {
   CanonicalIdentityIndexEvaluatorResult,
   CanonicalIdentityIndexEvaluatorStatus,
 } from "./canonical-identity-index-evaluator";
+export type {
+  IdentityOnlyDeltaRow,
+  IdentityOnlySourceExpansionExperimentReport,
+  OfficialCatalogStagingRow,
+} from "./identity-only-source-expansion-experiment";
 export type {
   RuntimeCandidateBlocker,
   RuntimeCandidateCatalogRow,

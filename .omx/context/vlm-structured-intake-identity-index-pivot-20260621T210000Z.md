@@ -108,6 +108,14 @@ Success requires at least `5` previously blocked rows, or at least `20%` of prev
 
 If the experiment succeeds, productionize an identity-only source expansion layer/import path as a separate slice. If it does not, document that source expansion alone is insufficient and continue with the MVP readiness decision rather than starting speculative work.
 
+## Identity-Only Source Expansion Experiment Checkpoint
+
+The diagnostic experiment is implemented in `web/src/lib/product-identity/identity-only-source-expansion-experiment.ts` and `web/scripts/product-identity/identity-only-source-expansion-experiment-report.ts`. Evidence is captured in `docs/data/identity-only-source-expansion-experiment-vlm-shufersal-online-2026-06-21.md` and `.json`.
+
+The Shufersal Online accepted VLM rows were tested against the baseline DB identity corpus plus the available official identity-only staging evidence from `docs/data/official-catalog-staging-row-bearing-2026-06-18.json`. The experiment added 11 identity-only rows, but active-runtime stayed 2, needs-review stayed 3, blocked stayed 22, and improved rows stayed 0. It did not meet the safe-lift threshold and must not be productionized.
+
+Current readiness decision: `not_ready_blocked_by_identity_alias`, recorded in `docs/data/mvp-readiness-decision-2026-06-21.json`.
+
 ## MVP Readiness Checkpoint / Stop Rule
 
 This thread's current target is a bounded MVP readiness checkpoint, not an unbounded "finish every blocker" loop.

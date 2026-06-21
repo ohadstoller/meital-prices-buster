@@ -1,0 +1,113 @@
+{
+  "artifact": "identity_only_source_expansion_experiment_cli",
+  "artifact_version": "0.1",
+  "generated_at": "2026-06-21T19:09:56.427Z",
+  "input_refs": {
+    "source_report_ref": "web/experiments/vlm-receipt-intake/output/shufersal-online-85900705011-page1.json",
+    "expanded_staging_ref": "docs/data/official-catalog-staging-row-bearing-2026-06-18.json"
+  },
+  "report": {
+    "artifact": "identity_only_source_expansion_experiment",
+    "artifactVersion": "0.1",
+    "status": "diagnostic_only_no_runtime_promotion",
+    "sourceArtifactRef": "web/experiments/vlm-receipt-intake/output/shufersal-online-85900705011-page1.json",
+    "stagingArtifactRef": "docs/data/official-catalog-staging-row-bearing-2026-06-18.json",
+    "blockers": [
+      "identity_only_source_expansion_diagnostic_only",
+      "comparison_price_scope_unchanged",
+      "customer_facing_promotion_blocked"
+    ],
+    "capabilityFlags": {
+      "mayWriteDb": false,
+      "mayActivateAliases": false,
+      "mayEnableBroadFuzzyMatching": false,
+      "mayPromoteCustomerFacingMatches": false,
+      "mayExpandComparisonPriceScope": false,
+      "mayPromoteProductionVlm": false
+    },
+    "inputs": {
+      "baselineCatalogRows": 12512,
+      "expandedCatalogRows": 12523,
+      "identityOnlyRowsAdded": 11,
+      "receiptRows": 27
+    },
+    "baseline": {
+      "receiptRows": 27,
+      "candidateFoundRows": 27,
+      "activeRuntimeRows": 2,
+      "needsReviewRows": 3,
+      "blockedRows": 22,
+      "noCandidateRows": 0,
+      "statusCounts": {
+        "active_runtime": 2,
+        "needs_review": 3,
+        "blocked_ambiguous": 22
+      },
+      "blockerCounts": {
+        "below_runtime_threshold": 3,
+        "ambiguous_top_candidate": 18,
+        "quantity_value_conflict": 3,
+        "variant_token_conflict": 1,
+        "percent_conflict": 1
+      }
+    },
+    "expanded": {
+      "receiptRows": 27,
+      "candidateFoundRows": 27,
+      "activeRuntimeRows": 2,
+      "needsReviewRows": 3,
+      "blockedRows": 22,
+      "noCandidateRows": 0,
+      "statusCounts": {
+        "active_runtime": 2,
+        "needs_review": 3,
+        "blocked_ambiguous": 22
+      },
+      "blockerCounts": {
+        "below_runtime_threshold": 3,
+        "ambiguous_top_candidate": 18,
+        "quantity_value_conflict": 3,
+        "variant_token_conflict": 1,
+        "percent_conflict": 1
+      }
+    },
+    "delta": {
+      "rowsTested": 27,
+      "candidateFoundDelta": 0,
+      "activeRuntimeDelta": 0,
+      "needsReviewDelta": 0,
+      "blockedDelta": 0,
+      "noCandidateDelta": 0,
+      "improvedRowsCount": 0,
+      "worsenedRowsCount": 0,
+      "newlyAmbiguousRowsCount": 0,
+      "blockerCounts": {
+        "below_runtime_threshold": 3,
+        "ambiguous_top_candidate": 18,
+        "quantity_value_conflict": 3,
+        "variant_token_conflict": 1,
+        "percent_conflict": 1
+      }
+    },
+    "identityResolutionBuckets": {
+      "officialIdentityRowResolved": 27,
+      "appCanonicalProductResolved": 2,
+      "priceComparable": 0,
+      "syntheticIdentityOnlyActiveRows": 0
+    },
+    "rows": {
+      "improved": [],
+      "worsened": [],
+      "newlyAmbiguous": []
+    },
+    "decision": {
+      "status": "experiment_did_not_meet_safe_lift",
+      "shouldProductionizeIdentityOnlyLayer": false,
+      "readinessDecision": "not_ready_blocked_by_identity_alias",
+      "rationale": [
+        "Expanded official identity evidence did not meet the safe-lift threshold.",
+        "Do not productionize source expansion from this experiment alone."
+      ]
+    }
+  }
+}

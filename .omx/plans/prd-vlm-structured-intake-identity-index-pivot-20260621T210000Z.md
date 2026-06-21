@@ -122,6 +122,14 @@ If the expanded identity-only corpus moves at least `5` previously blocked rows 
 
 If it does not, do not productionize; document that source expansion alone is insufficient and continue with identity ambiguity resolution or VLM/intake price-evidence diagnostics.
 
+### Experiment Result
+
+The experiment ran against the Shufersal Online accepted VLM rows and the available official identity-only staging evidence. Evidence is recorded in `docs/data/identity-only-source-expansion-experiment-vlm-shufersal-online-2026-06-21.md` and `.json`.
+
+Result: the available expanded identity-only evidence added 11 synthetic identity-only rows, but produced 0 improved rows, 0 worsened rows, and 0 newly ambiguous rows. Active-runtime remained 2, needs-review remained 3, and blocked remained 22. The safe-lift threshold was not met.
+
+Do not productionize the identity-only source expansion layer from this result. The current bounded readiness decision is `not_ready_blocked_by_identity_alias`, recorded in `docs/data/mvp-readiness-decision-2026-06-21.json`.
+
 ## Bounded MVP Readiness Checkpoint
 
 The current target is a bounded MVP readiness checkpoint, not an infinite loop to finish every possible blocker.

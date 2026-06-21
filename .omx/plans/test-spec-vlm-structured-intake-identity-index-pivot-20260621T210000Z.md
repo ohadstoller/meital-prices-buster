@@ -64,6 +64,20 @@ This follow-up experiment tests whether broader official identity evidence impro
 
 The experiment is considered useful only if it moves at least `5` previously blocked rows into safe `active_runtime` diagnostic lookup or `needs_review`, or at least `20%` of previously blocked rows improve, whichever is lower. It must also have `0` active rows with blockers, `0` synthetic identity-only rows counted as app-canonical readiness, `0` customer-facing price-comparability claims from identity-only rows, `0` worsened rows, and `0` newly ambiguous rows. Otherwise, the result remains diagnostic evidence and no production identity expansion path is built from it.
 
+### Experiment Result
+
+The checked-in experiment report passed the report-shape and safety checks, but did not pass the useful-lift threshold:
+
+- Rows tested: `27`
+- Improved rows: `0`
+- Worsened rows: `0`
+- Newly ambiguous rows: `0`
+- Active-runtime rows stayed `2`
+- Needs-review rows stayed `3`
+- Blocked rows stayed `22`
+
+The acceptance outcome is: no production identity expansion path should be built from this experiment, and the bounded readiness decision is `not_ready_blocked_by_identity_alias`.
+
 ## MVP Readiness Decision Tests
 
 After the identity-index evaluator and identity-only source expansion experiment, the status/evidence docs must record one readiness decision:
