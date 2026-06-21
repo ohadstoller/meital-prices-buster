@@ -1,0 +1,3309 @@
+{
+  "artifact": "offline_fuzzy_imported_catalog_report",
+  "artifact_version": "1.0",
+  "status": "blocked_review_only_offline_fuzzy_imported_catalog",
+  "generated_at": "2026-06-21T12:51:43.603Z",
+  "input_refs": {
+    "coverage_ref": "docs/data/receipt-overlap-coverage-fallback-filter-corpus-rerun-2026-06-21.json",
+    "catalog_ref": "tmp/offline-fuzzy-imported-catalog-fixture-2026-06-20.json",
+    "receipt_source_context_ref": "docs/data/receipt-source-context-overlay-fallback-filter-2026-06-21.json"
+  },
+  "input_counts": {
+    "parsed_rows": 31,
+    "parsed_rows_with_names": 31,
+    "receipt_source_contexts_loaded": 18,
+    "receipt_source_contexts_applied": 28,
+    "catalog_canonical_products": 10389,
+    "catalog_source_rows": 11402,
+    "catalog_current_price_rows": 11402,
+    "candidate_pairs_considered": 187002,
+    "candidate_pairs_prefiltered": 177426,
+    "candidate_pairs_scored": 9576
+  },
+  "score_band_counts": {
+    "review_candidate": 3,
+    "blocked": 9570,
+    "weak_candidate": 3
+  },
+  "hard_gate_counts": {
+    "variant_token_conflict": 1347,
+    "ambiguous_score_tie": 63,
+    "token_overlap_too_low": 9538,
+    "brand_manufacturer_conflict": 5116,
+    "category_conflict": 272,
+    "quantity_value_conflict": 7203,
+    "quantity_unit_conflict": 388
+  },
+  "rows_with_review_candidates": 3,
+  "rows_with_strong_review_candidates": 0,
+  "ambiguous_pair_count": 63,
+  "ambiguous_pair_ids_truncated": true,
+  "ambiguous_pair_ids": [
+    "ignored_local_receipt_006:parsed_row_03:3636350->cp:cp_catalog_search_single_shufersal_179_7290003107216",
+    "ignored_local_receipt_006:parsed_row_05:3579610->cp:cp_catalog_search_global_7290107871990",
+    "ignored_local_receipt_006:parsed_row_05:3579610->cp:cp_catalog_search_global_8008912010300",
+    "ignored_local_receipt_006:parsed_row_05:3579610->cp:cp_catalog_search_single_shufersal_179_7296073011248",
+    "ignored_local_receipt_006:parsed_row_03:3636350->cp:cp_catalog_search_single_shufersal_179_7296073021568",
+    "ignored_local_receipt_006:parsed_row_03:3636350->cp:cp_catalog_search_single_shufersal_179_7296073472797",
+    "ignored_local_receipt_006:parsed_row_05:3579610->cp:cp_catalog_search_global_7290000060217",
+    "ignored_local_receipt_006:parsed_row_05:3579610->cp:cp_catalog_search_global_7290000060248",
+    "ignored_local_receipt_006:parsed_row_05:3579610->cp:cp_catalog_search_global_7290000060781",
+    "ignored_local_receipt_006:parsed_row_05:3579610->cp:cp_catalog_search_global_7290000060842",
+    "ignored_local_receipt_006:parsed_row_05:3579610->cp:cp_catalog_search_global_8008912010423",
+    "ignored_local_receipt_006:parsed_row_05:3579610->cp:cp_catalog_search_global_8076809580144",
+    "ignored_local_receipt_006:parsed_row_05:3579610->cp:cp_catalog_search_single_shufersal_179_7290000060828",
+    "ignored_local_receipt_006:parsed_row_05:3579610->cp:cp_catalog_search_single_shufersal_179_7290000060859",
+    "ignored_local_receipt_006:parsed_row_05:3579610->cp:cp_catalog_search_single_shufersal_179_7296073011217",
+    "ignored_local_receipt_006:parsed_row_05:3579610->cp:cp_catalog_search_single_shufersal_179_7296073011224",
+    "ignored_local_receipt_006:parsed_row_05:3579610->cp:cp_catalog_search_single_shufersal_179_8008343201377",
+    "ignored_local_receipt_006:parsed_row_01:3624298->cp:cp_catalog_search_global_3046920028752",
+    "ignored_local_receipt_006:parsed_row_01:3624298->cp:cp_catalog_search_global_7610400091060",
+    "ignored_local_receipt_006:parsed_row_07:3631824->cp:cp_catalog_search_single_shufersal_179_4823077630057",
+    "ignored_local_receipt_006:parsed_row_01:3624298->cp:cp_catalog_search_global_3046920028004",
+    "ignored_local_receipt_006:parsed_row_01:3624298->cp:cp_catalog_search_global_3046920029759",
+    "ignored_local_receipt_006:parsed_row_01:3624298->cp:cp_catalog_search_single_shufersal_179_3046920028363",
+    "ignored_local_receipt_006:parsed_row_07:3631824->cp:cp_catalog_search_global_3451790562990",
+    "ignored_local_receipt_006:parsed_row_07:3631824->cp:cp_catalog_search_global_7290000453897"
+  ],
+  "row_candidates": [
+    {
+      "row_key": "ignored_local_receipt_001:parsed_row_01:no_code",
+      "receipt_id": "ignored_local_receipt_001",
+      "row_id": "parsed_row_01",
+      "code": null,
+      "code_shape": "missing_code",
+      "chain_code": "7290027600007",
+      "chain_key": "shufersal",
+      "parsed_name": "שעועית לבנה 1ק'ג",
+      "normalized_name": "שעועית לבנה 1 קג",
+      "source_context_status": "ocr_header_chain_only_not_store_evidence",
+      "store_ref": null,
+      "line_total": 18.9,
+      "top_candidates": [
+        {
+          "pair_id": "ignored_local_receipt_001:parsed_row_01:no_code->cp:cp_catalog_search_single_shufersal_179_7290001990278",
+          "canonical_product_id": "cp_catalog_search_single_shufersal_179_7290001990278",
+          "canonical_key": "cp_catalog_search_single_shufersal_179_7290001990278",
+          "canonical_name": "שעועית לבנה 1 ק\"ג סוגת",
+          "barcode_aliases": [
+            "7290001990278"
+          ],
+          "current_price_count": 1,
+          "source_row_count": 1,
+          "score": 0.572,
+          "score_band": "review_candidate",
+          "hard_gates": [],
+          "blockers": [
+            "offline_scoring_only_not_runtime_match",
+            "not_auto_accept_allowed",
+            "alias_activation_not_allowed",
+            "gold_set_promotion_not_allowed",
+            "missing_brand_evidence",
+            "source_independent_contained_package_review_only"
+          ],
+          "may_auto_accept": false,
+          "may_activate_alias": false,
+          "may_match_runtime": false,
+          "may_enable_fuzzy_matching": false
+        },
+        {
+          "pair_id": "ignored_local_receipt_001:parsed_row_01:no_code->cp:cp_catalog_search_single_shufersal_179_7290003107223",
+          "canonical_product_id": "cp_catalog_search_single_shufersal_179_7290003107223",
+          "canonical_key": "cp_catalog_search_single_shufersal_179_7290003107223",
+          "canonical_name": "סולת 1 ק\"ג",
+          "barcode_aliases": [
+            "7290003107223"
+          ],
+          "current_price_count": 1,
+          "source_row_count": 1,
+          "score": 0.4262,
+          "score_band": "blocked",
+          "hard_gates": [
+            "token_overlap_too_low"
+          ],
+          "blockers": [
+            "offline_scoring_only_not_runtime_match",
+            "not_auto_accept_allowed",
+            "alias_activation_not_allowed",
+            "gold_set_promotion_not_allowed",
+            "missing_brand_evidence",
+            "missing_category_evidence",
+            "token_overlap_too_low"
+          ],
+          "may_auto_accept": false,
+          "may_activate_alias": false,
+          "may_match_runtime": false,
+          "may_enable_fuzzy_matching": false
+        },
+        {
+          "pair_id": "ignored_local_receipt_001:parsed_row_01:no_code->cp:cp_catalog_search_single_shufersal_179_7296073552598",
+          "canonical_product_id": "cp_catalog_search_single_shufersal_179_7296073552598",
+          "canonical_key": "cp_catalog_search_single_shufersal_179_7296073552598",
+          "canonical_name": "קינואה 1 ק\"ג",
+          "barcode_aliases": [
+            "7296073552598"
+          ],
+          "current_price_count": 1,
+          "source_row_count": 1,
+          "score": 0.4262,
+          "score_band": "blocked",
+          "hard_gates": [
+            "token_overlap_too_low"
+          ],
+          "blockers": [
+            "offline_scoring_only_not_runtime_match",
+            "not_auto_accept_allowed",
+            "alias_activation_not_allowed",
+            "gold_set_promotion_not_allowed",
+            "missing_brand_evidence",
+            "missing_category_evidence",
+            "token_overlap_too_low"
+          ],
+          "may_auto_accept": false,
+          "may_activate_alias": false,
+          "may_match_runtime": false,
+          "may_enable_fuzzy_matching": false
+        },
+        {
+          "pair_id": "ignored_local_receipt_001:parsed_row_01:no_code->cp:cp_catalog_search_single_shufersal_179_7290000591728",
+          "canonical_product_id": "cp_catalog_search_single_shufersal_179_7290000591728",
+          "canonical_key": "cp_catalog_search_single_shufersal_179_7290000591728",
+          "canonical_name": "מצות 1 ק\"ג מצות ראשון",
+          "barcode_aliases": [
+            "7290000591728"
+          ],
+          "current_price_count": 1,
+          "source_row_count": 1,
+          "score": 0.3962,
+          "score_band": "blocked",
+          "hard_gates": [
+            "token_overlap_too_low"
+          ],
+          "blockers": [
+            "offline_scoring_only_not_runtime_match",
+            "not_auto_accept_allowed",
+            "alias_activation_not_allowed",
+            "gold_set_promotion_not_allowed",
+            "missing_brand_evidence",
+            "missing_category_evidence",
+            "token_overlap_too_low"
+          ],
+          "may_auto_accept": false,
+          "may_activate_alias": false,
+          "may_match_runtime": false,
+          "may_enable_fuzzy_matching": false
+        },
+        {
+          "pair_id": "ignored_local_receipt_001:parsed_row_01:no_code->cp:cp_catalog_search_single_shufersal_179_7290003107216",
+          "canonical_product_id": "cp_catalog_search_single_shufersal_179_7290003107216",
+          "canonical_key": "cp_catalog_search_single_shufersal_179_7290003107216",
+          "canonical_name": "קמח לבן 1 ק\"ג",
+          "barcode_aliases": [
+            "7290003107216"
+          ],
+          "current_price_count": 1,
+          "source_row_count": 1,
+          "score": 0.3962,
+          "score_band": "blocked",
+          "hard_gates": [
+            "token_overlap_too_low",
+            "variant_token_conflict"
+          ],
+          "blockers": [
+            "offline_scoring_only_not_runtime_match",
+            "not_auto_accept_allowed",
+            "alias_activation_not_allowed",
+            "gold_set_promotion_not_allowed",
+            "missing_brand_evidence",
+            "missing_category_evidence",
+            "token_overlap_too_low",
+            "variant_token_conflict"
+          ],
+          "may_auto_accept": false,
+          "may_activate_alias": false,
+          "may_match_runtime": false,
+          "may_enable_fuzzy_matching": false
+        }
+      ]
+    },
+    {
+      "row_key": "ignored_local_receipt_001:parsed_row_02:no_code",
+      "receipt_id": "ignored_local_receipt_001",
+      "row_id": "parsed_row_02",
+      "code": null,
+      "code_shape": "missing_code",
+      "chain_code": "7290027600007",
+      "chain_key": "shufersal",
+      "parsed_name": "שניצל דק טרי פרימיום קג ימ",
+      "normalized_name": "שניצל דק טרי פרימיום קג ימ",
+      "source_context_status": "ocr_header_chain_only_not_store_evidence",
+      "store_ref": null,
+      "line_total": 3,
+      "top_candidates": [
+        {
+          "pair_id": "ignored_local_receipt_001:parsed_row_02:no_code->cp:cp_catalog_search_single_shufersal_179_7290002285816",
+          "canonical_product_id": "cp_catalog_search_single_shufersal_179_7290002285816",
+          "canonical_key": "cp_catalog_search_single_shufersal_179_7290002285816",
+          "canonical_name": "שניצל פרימ טרי אר עטרה",
+          "barcode_aliases": [
+            "7290002285816"
+          ],
+          "current_price_count": 1,
+          "source_row_count": 1,
+          "score": 0.3747,
+          "score_band": "weak_candidate",
+          "hard_gates": [],
+          "blockers": [
+            "offline_scoring_only_not_runtime_match",
+            "not_auto_accept_allowed",
+            "alias_activation_not_allowed",
+            "gold_set_promotion_not_allowed",
+            "missing_quantity_evidence",
+            "missing_brand_evidence"
+          ],
+          "may_auto_accept": false,
+          "may_activate_alias": false,
+          "may_match_runtime": false,
+          "may_enable_fuzzy_matching": false
+        },
+        {
+          "pair_id": "ignored_local_receipt_001:parsed_row_02:no_code->cp:cp_catalog_search_global_7290008409216",
+          "canonical_product_id": "cp_catalog_search_global_7290008409216",
+          "canonical_key": "cp_catalog_search_global_7290008409216",
+          "canonical_name": "שניצל דק דק פריך 700 גרם",
+          "barcode_aliases": [
+            "7290008409216"
+          ],
+          "current_price_count": 2,
+          "source_row_count": 2,
+          "score": 0.2924,
+          "score_band": "blocked",
+          "hard_gates": [
+            "token_overlap_too_low"
+          ],
+          "blockers": [
+            "offline_scoring_only_not_runtime_match",
+            "not_auto_accept_allowed",
+            "alias_activation_not_allowed",
+            "gold_set_promotion_not_allowed",
+            "missing_quantity_evidence",
+            "missing_brand_evidence",
+            "token_overlap_too_low"
+          ],
+          "may_auto_accept": false,
+          "may_activate_alias": false,
+          "may_match_runtime": false,
+          "may_enable_fuzzy_matching": false
+        },
+        {
+          "pair_id": "ignored_local_receipt_001:parsed_row_02:no_code->cp:cp_catalog_search_global_7290014749887",
+          "canonical_product_id": "cp_catalog_search_global_7290014749887",
+          "canonical_key": "cp_catalog_search_global_7290014749887",
+          "canonical_name": "שניצל דק קריספי קלאסי720",
+          "barcode_aliases": [
+            "7290014749887"
+          ],
+          "current_price_count": 2,
+          "source_row_count": 2,
+          "score": 0.2924,
+          "score_band": "blocked",
+          "hard_gates": [
+            "token_overlap_too_low"
+          ],
+          "blockers": [
+            "offline_scoring_only_not_runtime_match",
+            "not_auto_accept_allowed",
+            "alias_activation_not_allowed",
+            "gold_set_promotion_not_allowed",
+            "missing_quantity_evidence",
+            "missing_brand_evidence",
+            "token_overlap_too_low"
+          ],
+          "may_auto_accept": false,
+          "may_activate_alias": false,
+          "may_match_runtime": false,
+          "may_enable_fuzzy_matching": false
+        },
+        {
+          "pair_id": "ignored_local_receipt_001:parsed_row_02:no_code->cp:cp_catalog_search_single_shufersal_179_7290000616889",
+          "canonical_product_id": "cp_catalog_search_single_shufersal_179_7290000616889",
+          "canonical_key": "cp_catalog_search_single_shufersal_179_7290000616889",
+          "canonical_name": "שניצל עוף טרי ארוז שלי",
+          "barcode_aliases": [
+            "7290000616889"
+          ],
+          "current_price_count": 1,
+          "source_row_count": 1,
+          "score": 0.2924,
+          "score_band": "blocked",
+          "hard_gates": [
+            "token_overlap_too_low"
+          ],
+          "blockers": [
+            "offline_scoring_only_not_runtime_match",
+            "not_auto_accept_allowed",
+            "alias_activation_not_allowed",
+            "gold_set_promotion_not_allowed",
+            "missing_quantity_evidence",
+            "missing_brand_evidence",
+            "token_overlap_too_low"
+          ],
+          "may_auto_accept": false,
+          "may_activate_alias": false,
+          "may_match_runtime": false,
+          "may_enable_fuzzy_matching": false
+        },
+        {
+          "pair_id": "ignored_local_receipt_001:parsed_row_02:no_code->cp:cp_catalog_search_single_shufersal_179_7290005590252",
+          "canonical_product_id": "cp_catalog_search_single_shufersal_179_7290005590252",
+          "canonical_key": "cp_catalog_search_single_shufersal_179_7290005590252",
+          "canonical_name": "שניצל עוף טרי ארוז שלי ק",
+          "barcode_aliases": [
+            "7290005590252"
+          ],
+          "current_price_count": 1,
+          "source_row_count": 1,
+          "score": 0.2813,
+          "score_band": "blocked",
+          "hard_gates": [
+            "token_overlap_too_low"
+          ],
+          "blockers": [
+            "offline_scoring_only_not_runtime_match",
+            "not_auto_accept_allowed",
+            "alias_activation_not_allowed",
+            "gold_set_promotion_not_allowed",
+            "missing_quantity_evidence",
+            "missing_brand_evidence",
+            "token_overlap_too_low"
+          ],
+          "may_auto_accept": false,
+          "may_activate_alias": false,
+          "may_match_runtime": false,
+          "may_enable_fuzzy_matching": false
+        }
+      ]
+    },
+    {
+      "row_key": "ignored_local_receipt_002:parsed_row_01:3806851",
+      "receipt_id": "ignored_local_receipt_002",
+      "row_id": "parsed_row_01",
+      "code": "3806851",
+      "code_shape": "other_numeric_shape",
+      "chain_code": "7290027600007",
+      "chain_key": "shufersal",
+      "parsed_name": "חטיפים מתוקים עלית 390 גרם",
+      "normalized_name": "חטיפים מתוקים עלית 390 גרם",
+      "source_context_status": "ocr_header_chain_only_not_store_evidence",
+      "store_ref": null,
+      "line_total": 23.5,
+      "top_candidates": [
+        {
+          "pair_id": "ignored_local_receipt_002:parsed_row_01:3806851->cp:cp_catalog_search_global_7290010116348",
+          "canonical_product_id": "cp_catalog_search_global_7290010116348",
+          "canonical_key": "cp_catalog_search_global_7290010116348",
+          "canonical_name": "מיקס מיני חטיפי עלית390ג",
+          "barcode_aliases": [
+            "7290010116348"
+          ],
+          "current_price_count": 2,
+          "source_row_count": 2,
+          "score": 0.5983,
+          "score_band": "review_candidate",
+          "hard_gates": [],
+          "blockers": [
+            "offline_scoring_only_not_runtime_match",
+            "not_auto_accept_allowed",
+            "alias_activation_not_allowed",
+            "gold_set_promotion_not_allowed",
+            "private_code_chain_only_review_only"
+          ],
+          "may_auto_accept": false,
+          "may_activate_alias": false,
+          "may_match_runtime": false,
+          "may_enable_fuzzy_matching": false
+        },
+        {
+          "pair_id": "ignored_local_receipt_002:parsed_row_01:3806851->cp:cp_catalog_search_global_7290109581156",
+          "canonical_product_id": "cp_catalog_search_global_7290109581156",
+          "canonical_key": "cp_catalog_search_global_7290109581156",
+          "canonical_name": "קציצות של סבתא פרז 390 ג",
+          "barcode_aliases": [
+            "7290109581156"
+          ],
+          "current_price_count": 2,
+          "source_row_count": 2,
+          "score": 0.3528,
+          "score_band": "blocked",
+          "hard_gates": [
+            "token_overlap_too_low"
+          ],
+          "blockers": [
+            "offline_scoring_only_not_runtime_match",
+            "not_auto_accept_allowed",
+            "alias_activation_not_allowed",
+            "gold_set_promotion_not_allowed",
+            "missing_brand_evidence",
+            "private_code_chain_only_review_only",
+            "missing_category_evidence",
+            "token_overlap_too_low"
+          ],
+          "may_auto_accept": false,
+          "may_activate_alias": false,
+          "may_match_runtime": false,
+          "may_enable_fuzzy_matching": false
+        },
+        {
+          "pair_id": "ignored_local_receipt_002:parsed_row_01:3806851->cp:cp_catalog_search_global_7290000174099",
+          "canonical_product_id": "cp_catalog_search_global_7290000174099",
+          "canonical_key": "cp_catalog_search_global_7290000174099",
+          "canonical_name": "בפלות שוקולד 500ג עלית",
+          "barcode_aliases": [
+            "7290000174099"
+          ],
+          "current_price_count": 2,
+          "source_row_count": 2,
+          "score": 0.2819,
+          "score_band": "blocked",
+          "hard_gates": [
+            "token_overlap_too_low",
+            "quantity_value_conflict"
+          ],
+          "blockers": [
+            "offline_scoring_only_not_runtime_match",
+            "not_auto_accept_allowed",
+            "alias_activation_not_allowed",
+            "gold_set_promotion_not_allowed",
+            "private_code_chain_only_review_only",
+            "missing_category_evidence",
+            "token_overlap_too_low",
+            "quantity_value_conflict"
+          ],
+          "may_auto_accept": false,
+          "may_activate_alias": false,
+          "may_match_runtime": false,
+          "may_enable_fuzzy_matching": false
+        },
+        {
+          "pair_id": "ignored_local_receipt_002:parsed_row_01:3806851->cp:cp_catalog_search_global_7290000174723",
+          "canonical_product_id": "cp_catalog_search_global_7290000174723",
+          "canonical_key": "cp_catalog_search_global_7290000174723",
+          "canonical_name": "שוקולית בקופסא 500ג עלית",
+          "barcode_aliases": [
+            "7290000174723"
+          ],
+          "current_price_count": 2,
+          "source_row_count": 2,
+          "score": 0.2819,
+          "score_band": "blocked",
+          "hard_gates": [
+            "token_overlap_too_low",
+            "quantity_value_conflict"
+          ],
+          "blockers": [
+            "offline_scoring_only_not_runtime_match",
+            "not_auto_accept_allowed",
+            "alias_activation_not_allowed",
+            "gold_set_promotion_not_allowed",
+            "private_code_chain_only_review_only",
+            "missing_category_evidence",
+            "token_overlap_too_low",
+            "quantity_value_conflict"
+          ],
+          "may_auto_accept": false,
+          "may_activate_alias": false,
+          "may_match_runtime": false,
+          "may_enable_fuzzy_matching": false
+        },
+        {
+          "pair_id": "ignored_local_receipt_002:parsed_row_01:3806851->cp:cp_catalog_search_global_7290000176413",
+          "canonical_product_id": "cp_catalog_search_global_7290000176413",
+          "canonical_key": "cp_catalog_search_global_7290000176413",
+          "canonical_name": "קפה נמס עלית 50 גרם",
+          "barcode_aliases": [
+            "7290000176413"
+          ],
+          "current_price_count": 2,
+          "source_row_count": 2,
+          "score": 0.2819,
+          "score_band": "blocked",
+          "hard_gates": [
+            "token_overlap_too_low",
+            "quantity_value_conflict"
+          ],
+          "blockers": [
+            "offline_scoring_only_not_runtime_match",
+            "not_auto_accept_allowed",
+            "alias_activation_not_allowed",
+            "gold_set_promotion_not_allowed",
+            "private_code_chain_only_review_only",
+            "missing_category_evidence",
+            "token_overlap_too_low",
+            "quantity_value_conflict"
+          ],
+          "may_auto_accept": false,
+          "may_activate_alias": false,
+          "may_match_runtime": false,
+          "may_enable_fuzzy_matching": false
+        }
+      ]
+    },
+    {
+      "row_key": "ignored_local_receipt_002:parsed_row_02:no_code",
+      "receipt_id": "ignored_local_receipt_002",
+      "row_id": "parsed_row_02",
+      "code": null,
+      "code_shape": "missing_code",
+      "chain_code": "7290027600007",
+      "chain_key": "shufersal",
+      "parsed_name": "ימ שניצל דק טרי פרימיום קג",
+      "normalized_name": "ימ שניצל דק טרי פרימיום קג",
+      "source_context_status": "ocr_header_chain_only_not_store_evidence",
+      "store_ref": null,
+      "line_total": 3,
+      "top_candidates": [
+        {
+          "pair_id": "ignored_local_receipt_002:parsed_row_02:no_code->cp:cp_catalog_search_single_shufersal_179_7290002285816",
+          "canonical_product_id": "cp_catalog_search_single_shufersal_179_7290002285816",
+          "canonical_key": "cp_catalog_search_single_shufersal_179_7290002285816",
+          "canonical_name": "שניצל פרימ טרי אר עטרה",
+          "barcode_aliases": [
+            "7290002285816"
+          ],
+          "current_price_count": 1,
+          "source_row_count": 1,
+          "score": 0.3747,
+          "score_band": "weak_candidate",
+          "hard_gates": [],
+          "blockers": [
+            "offline_scoring_only_not_runtime_match",
+            "not_auto_accept_allowed",
+            "alias_activation_not_allowed",
+            "gold_set_promotion_not_allowed",
+            "missing_quantity_evidence",
+            "missing_brand_evidence"
+          ],
+          "may_auto_accept": false,
+          "may_activate_alias": false,
+          "may_match_runtime": false,
+          "may_enable_fuzzy_matching": false
+        },
+        {
+          "pair_id": "ignored_local_receipt_002:parsed_row_02:no_code->cp:cp_catalog_search_global_7290008409216",
+          "canonical_product_id": "cp_catalog_search_global_7290008409216",
+          "canonical_key": "cp_catalog_search_global_7290008409216",
+          "canonical_name": "שניצל דק דק פריך 700 גרם",
+          "barcode_aliases": [
+            "7290008409216"
+          ],
+          "current_price_count": 2,
+          "source_row_count": 2,
+          "score": 0.2924,
+          "score_band": "blocked",
+          "hard_gates": [
+            "token_overlap_too_low"
+          ],
+          "blockers": [
+            "offline_scoring_only_not_runtime_match",
+            "not_auto_accept_allowed",
+            "alias_activation_not_allowed",
+            "gold_set_promotion_not_allowed",
+            "missing_quantity_evidence",
+            "missing_brand_evidence",
+            "token_overlap_too_low"
+          ],
+          "may_auto_accept": false,
+          "may_activate_alias": false,
+          "may_match_runtime": false,
+          "may_enable_fuzzy_matching": false
+        },
+        {
+          "pair_id": "ignored_local_receipt_002:parsed_row_02:no_code->cp:cp_catalog_search_global_7290014749887",
+          "canonical_product_id": "cp_catalog_search_global_7290014749887",
+          "canonical_key": "cp_catalog_search_global_7290014749887",
+          "canonical_name": "שניצל דק קריספי קלאסי720",
+          "barcode_aliases": [
+            "7290014749887"
+          ],
+          "current_price_count": 2,
+          "source_row_count": 2,
+          "score": 0.2924,
+          "score_band": "blocked",
+          "hard_gates": [
+            "token_overlap_too_low"
+          ],
+          "blockers": [
+            "offline_scoring_only_not_runtime_match",
+            "not_auto_accept_allowed",
+            "alias_activation_not_allowed",
+            "gold_set_promotion_not_allowed",
+            "missing_quantity_evidence",
+            "missing_brand_evidence",
+            "token_overlap_too_low"
+          ],
+          "may_auto_accept": false,
+          "may_activate_alias": false,
+          "may_match_runtime": false,
+          "may_enable_fuzzy_matching": false
+        },
+        {
+          "pair_id": "ignored_local_receipt_002:parsed_row_02:no_code->cp:cp_catalog_search_single_shufersal_179_7290000616889",
+          "canonical_product_id": "cp_catalog_search_single_shufersal_179_7290000616889",
+          "canonical_key": "cp_catalog_search_single_shufersal_179_7290000616889",
+          "canonical_name": "שניצל עוף טרי ארוז שלי",
+          "barcode_aliases": [
+            "7290000616889"
+          ],
+          "current_price_count": 1,
+          "source_row_count": 1,
+          "score": 0.2924,
+          "score_band": "blocked",
+          "hard_gates": [
+            "token_overlap_too_low"
+          ],
+          "blockers": [
+            "offline_scoring_only_not_runtime_match",
+            "not_auto_accept_allowed",
+            "alias_activation_not_allowed",
+            "gold_set_promotion_not_allowed",
+            "missing_quantity_evidence",
+            "missing_brand_evidence",
+            "token_overlap_too_low"
+          ],
+          "may_auto_accept": false,
+          "may_activate_alias": false,
+          "may_match_runtime": false,
+          "may_enable_fuzzy_matching": false
+        },
+        {
+          "pair_id": "ignored_local_receipt_002:parsed_row_02:no_code->cp:cp_catalog_search_single_shufersal_179_7290005590252",
+          "canonical_product_id": "cp_catalog_search_single_shufersal_179_7290005590252",
+          "canonical_key": "cp_catalog_search_single_shufersal_179_7290005590252",
+          "canonical_name": "שניצל עוף טרי ארוז שלי ק",
+          "barcode_aliases": [
+            "7290005590252"
+          ],
+          "current_price_count": 1,
+          "source_row_count": 1,
+          "score": 0.2813,
+          "score_band": "blocked",
+          "hard_gates": [
+            "token_overlap_too_low"
+          ],
+          "blockers": [
+            "offline_scoring_only_not_runtime_match",
+            "not_auto_accept_allowed",
+            "alias_activation_not_allowed",
+            "gold_set_promotion_not_allowed",
+            "missing_quantity_evidence",
+            "missing_brand_evidence",
+            "token_overlap_too_low"
+          ],
+          "may_auto_accept": false,
+          "may_activate_alias": false,
+          "may_match_runtime": false,
+          "may_enable_fuzzy_matching": false
+        }
+      ]
+    },
+    {
+      "row_key": "ignored_local_receipt_003:parsed_row_01:3834413",
+      "receipt_id": "ignored_local_receipt_003",
+      "row_id": "parsed_row_01",
+      "code": "3834413",
+      "code_shape": "other_numeric_shape",
+      "chain_code": "7290027600007",
+      "chain_key": "shufersal",
+      "parsed_name": "גל כביסה פרסיל 2.5 ליטר",
+      "normalized_name": "גל כביסה פרסיל 2.5 ליטר",
+      "source_context_status": "ocr_header_chain_only_not_store_evidence",
+      "store_ref": null,
+      "line_total": 29.9,
+      "top_candidates": [
+        {
+          "pair_id": "ignored_local_receipt_003:parsed_row_01:3834413->cp:cp_catalog_search_single_shufersal_179_7290016509786",
+          "canonical_product_id": "cp_catalog_search_single_shufersal_179_7290016509786",
+          "canonical_key": "cp_catalog_search_single_shufersal_179_7290016509786",
+          "canonical_name": "גל כביסה פרסיל 2.5 ליטר",
+          "barcode_aliases": [
+            "7290016509786"
+          ],
+          "current_price_count": 1,
+          "source_row_count": 1,
+          "score": 0.84,
+          "score_band": "review_candidate",
+          "hard_gates": [],
+          "blockers": [
+            "offline_scoring_only_not_runtime_match",
+            "not_auto_accept_allowed",
+            "alias_activation_not_allowed",
+            "gold_set_promotion_not_allowed",
+            "private_code_chain_only_review_only"
+          ],
+          "may_auto_accept": false,
+          "may_activate_alias": false,
+          "may_match_runtime": false,
+          "may_enable_fuzzy_matching": false
+        },
+        {
+          "pair_id": "ignored_local_receipt_003:parsed_row_01:3834413->cp:cp_catalog_search_global_7290016509809",
+          "canonical_product_id": "cp_catalog_search_global_7290016509809",
+          "canonical_key": "cp_catalog_search_global_7290016509809",
+          "canonical_name": "גל כב.פרסיל קולור 2.5 ל",
+          "barcode_aliases": [
+            "7290016509809"
+          ],
+          "current_price_count": 2,
+          "source_row_count": 2,
+          "score": 0.6567,
+          "score_band": "blocked",
+          "hard_gates": [
+            "variant_token_conflict"
+          ],
+          "blockers": [
+            "offline_scoring_only_not_runtime_match",
+            "not_auto_accept_allowed",
+            "alias_activation_not_allowed",
+            "gold_set_promotion_not_allowed",
+            "private_code_chain_only_review_only",
+            "variant_token_conflict"
+          ],
+          "may_auto_accept": false,
+          "may_activate_alias": false,
+          "may_match_runtime": false,
+          "may_enable_fuzzy_matching": false
+        },
+        {
+          "pair_id": "ignored_local_receipt_003:parsed_row_01:3834413->cp:cp_catalog_search_global_7290016509830",
+          "canonical_product_id": "cp_catalog_search_global_7290016509830",
+          "canonical_key": "cp_catalog_search_global_7290016509830",
+          "canonical_name": "ג'ל כב.פרסיל בייבי 2.5 ל",
+          "barcode_aliases": [
+            "7290016509830"
+          ],
+          "current_price_count": 2,
+          "source_row_count": 2,
+          "score": 0.6567,
+          "score_band": "blocked",
+          "hard_gates": [
+            "variant_token_conflict"
+          ],
+          "blockers": [
+            "offline_scoring_only_not_runtime_match",
+            "not_auto_accept_allowed",
+            "alias_activation_not_allowed",
+            "gold_set_promotion_not_allowed",
+            "private_code_chain_only_review_only",
+            "variant_token_conflict"
+          ],
+          "may_auto_accept": false,
+          "may_activate_alias": false,
+          "may_match_runtime": false,
+          "may_enable_fuzzy_matching": false
+        },
+        {
+          "pair_id": "ignored_local_receipt_003:parsed_row_01:3834413->cp:cp_catalog_search_single_shufersal_179_7290112494795",
+          "canonical_product_id": "cp_catalog_search_single_shufersal_179_7290112494795",
+          "canonical_key": "cp_catalog_search_single_shufersal_179_7290112494795",
+          "canonical_name": "גל כביסה בדין כחול 2.5ל",
+          "barcode_aliases": [
+            "7290112494795"
+          ],
+          "current_price_count": 1,
+          "source_row_count": 1,
+          "score": 0.4643,
+          "score_band": "blocked",
+          "hard_gates": [
+            "brand_manufacturer_conflict"
+          ],
+          "blockers": [
+            "offline_scoring_only_not_runtime_match",
+            "not_auto_accept_allowed",
+            "alias_activation_not_allowed",
+            "gold_set_promotion_not_allowed",
+            "private_code_chain_only_review_only",
+            "brand_manufacturer_conflict"
+          ],
+          "may_auto_accept": false,
+          "may_activate_alias": false,
+          "may_match_runtime": false,
+          "may_enable_fuzzy_matching": false
+        },
+        {
+          "pair_id": "ignored_local_receipt_003:parsed_row_01:3834413->cp:cp_catalog_search_single_shufersal_179_7290019274063",
+          "canonical_product_id": "cp_catalog_search_single_shufersal_179_7290019274063",
+          "canonical_key": "cp_catalog_search_single_shufersal_179_7290019274063",
+          "canonical_name": "גל כביסה בייבי 1.35 ל",
+          "barcode_aliases": [
+            "7290019274063"
+          ],
+          "current_price_count": 1,
+          "source_row_count": 1,
+          "score": 0.2557,
+          "score_band": "blocked",
+          "hard_gates": [
+            "token_overlap_too_low",
+            "variant_token_conflict",
+            "quantity_value_conflict",
+            "brand_manufacturer_conflict"
+          ],
+          "blockers": [
+            "offline_scoring_only_not_runtime_match",
+            "not_auto_accept_allowed",
+            "alias_activation_not_allowed",
+            "gold_set_promotion_not_allowed",
+            "private_code_chain_only_review_only",
+            "token_overlap_too_low",
+            "variant_token_conflict",
+            "quantity_value_conflict",
+            "brand_manufacturer_conflict"
+          ],
+          "may_auto_accept": false,
+          "may_activate_alias": false,
+          "may_match_runtime": false,
+          "may_enable_fuzzy_matching": false
+        }
+      ]
+    },
+    {
+      "row_key": "ignored_local_receipt_003:parsed_row_02:no_code",
+      "receipt_id": "ignored_local_receipt_003",
+      "row_id": "parsed_row_02",
+      "code": null,
+      "code_shape": "missing_code",
+      "chain_code": "7290027600007",
+      "chain_key": "shufersal",
+      "parsed_name": "שניצל דק טרי פרימיום קג ימ",
+      "normalized_name": "שניצל דק טרי פרימיום קג ימ",
+      "source_context_status": "ocr_header_chain_only_not_store_evidence",
+      "store_ref": null,
+      "line_total": 4,
+      "top_candidates": [
+        {
+          "pair_id": "ignored_local_receipt_003:parsed_row_02:no_code->cp:cp_catalog_search_single_shufersal_179_7290002285816",
+          "canonical_product_id": "cp_catalog_search_single_shufersal_179_7290002285816",
+          "canonical_key": "cp_catalog_search_single_shufersal_179_7290002285816",
+          "canonical_name": "שניצל פרימ טרי אר עטרה",
+          "barcode_aliases": [
+            "7290002285816"
+          ],
+          "current_price_count": 1,
+          "source_row_count": 1,
+          "score": 0.3747,
+          "score_band": "weak_candidate",
+          "hard_gates": [],
+          "blockers": [
+            "offline_scoring_only_not_runtime_match",
+            "not_auto_accept_allowed",
+            "alias_activation_not_allowed",
+            "gold_set_promotion_not_allowed",
+            "missing_quantity_evidence",
+            "missing_brand_evidence"
+          ],
+          "may_auto_accept": false,
+          "may_activate_alias": false,
+          "may_match_runtime": false,
+          "may_enable_fuzzy_matching": false
+        },
+        {
+          "pair_id": "ignored_local_receipt_003:parsed_row_02:no_code->cp:cp_catalog_search_global_7290008409216",
+          "canonical_product_id": "cp_catalog_search_global_7290008409216",
+          "canonical_key": "cp_catalog_search_global_7290008409216",
+          "canonical_name": "שניצל דק דק פריך 700 גרם",
+          "barcode_aliases": [
+            "7290008409216"
+          ],
+          "current_price_count": 2,
+          "source_row_count": 2,
+          "score": 0.2924,
+          "score_band": "blocked",
+          "hard_gates": [
+            "token_overlap_too_low"
+          ],
+          "blockers": [
+            "offline_scoring_only_not_runtime_match",
+            "not_auto_accept_allowed",
+            "alias_activation_not_allowed",
+            "gold_set_promotion_not_allowed",
+            "missing_quantity_evidence",
+            "missing_brand_evidence",
+            "token_overlap_too_low"
+          ],
+          "may_auto_accept": false,
+          "may_activate_alias": false,
+          "may_match_runtime": false,
+          "may_enable_fuzzy_matching": false
+        },
+        {
+          "pair_id": "ignored_local_receipt_003:parsed_row_02:no_code->cp:cp_catalog_search_global_7290014749887",
+          "canonical_product_id": "cp_catalog_search_global_7290014749887",
+          "canonical_key": "cp_catalog_search_global_7290014749887",
+          "canonical_name": "שניצל דק קריספי קלאסי720",
+          "barcode_aliases": [
+            "7290014749887"
+          ],
+          "current_price_count": 2,
+          "source_row_count": 2,
+          "score": 0.2924,
+          "score_band": "blocked",
+          "hard_gates": [
+            "token_overlap_too_low"
+          ],
+          "blockers": [
+            "offline_scoring_only_not_runtime_match",
+            "not_auto_accept_allowed",
+            "alias_activation_not_allowed",
+            "gold_set_promotion_not_allowed",
+            "missing_quantity_evidence",
+            "missing_brand_evidence",
+            "token_overlap_too_low"
+          ],
+          "may_auto_accept": false,
+          "may_activate_alias": false,
+          "may_match_runtime": false,
+          "may_enable_fuzzy_matching": false
+        },
+        {
+          "pair_id": "ignored_local_receipt_003:parsed_row_02:no_code->cp:cp_catalog_search_single_shufersal_179_7290000616889",
+          "canonical_product_id": "cp_catalog_search_single_shufersal_179_7290000616889",
+          "canonical_key": "cp_catalog_search_single_shufersal_179_7290000616889",
+          "canonical_name": "שניצל עוף טרי ארוז שלי",
+          "barcode_aliases": [
+            "7290000616889"
+          ],
+          "current_price_count": 1,
+          "source_row_count": 1,
+          "score": 0.2924,
+          "score_band": "blocked",
+          "hard_gates": [
+            "token_overlap_too_low"
+          ],
+          "blockers": [
+            "offline_scoring_only_not_runtime_match",
+            "not_auto_accept_allowed",
+            "alias_activation_not_allowed",
+            "gold_set_promotion_not_allowed",
+            "missing_quantity_evidence",
+            "missing_brand_evidence",
+            "token_overlap_too_low"
+          ],
+          "may_auto_accept": false,
+          "may_activate_alias": false,
+          "may_match_runtime": false,
+          "may_enable_fuzzy_matching": false
+        },
+        {
+          "pair_id": "ignored_local_receipt_003:parsed_row_02:no_code->cp:cp_catalog_search_single_shufersal_179_7290005590252",
+          "canonical_product_id": "cp_catalog_search_single_shufersal_179_7290005590252",
+          "canonical_key": "cp_catalog_search_single_shufersal_179_7290005590252",
+          "canonical_name": "שניצל עוף טרי ארוז שלי ק",
+          "barcode_aliases": [
+            "7290005590252"
+          ],
+          "current_price_count": 1,
+          "source_row_count": 1,
+          "score": 0.2813,
+          "score_band": "blocked",
+          "hard_gates": [
+            "token_overlap_too_low"
+          ],
+          "blockers": [
+            "offline_scoring_only_not_runtime_match",
+            "not_auto_accept_allowed",
+            "alias_activation_not_allowed",
+            "gold_set_promotion_not_allowed",
+            "missing_quantity_evidence",
+            "missing_brand_evidence",
+            "token_overlap_too_low"
+          ],
+          "may_auto_accept": false,
+          "may_activate_alias": false,
+          "may_match_runtime": false,
+          "may_enable_fuzzy_matching": false
+        }
+      ]
+    },
+    {
+      "row_key": "ignored_local_receipt_004:parsed_row_01:3695518",
+      "receipt_id": "ignored_local_receipt_004",
+      "row_id": "parsed_row_01",
+      "code": "3695518",
+      "code_shape": "other_numeric_shape",
+      "chain_code": "7290027600007",
+      "chain_key": "shufersal",
+      "parsed_name": "פתיתים אפויים אסם 400-500",
+      "normalized_name": "פתיתים אפויים אסם 400 500",
+      "source_context_status": "ocr_header_chain_only_not_store_evidence",
+      "store_ref": null,
+      "line_total": 1,
+      "top_candidates": [
+        {
+          "pair_id": "ignored_local_receipt_004:parsed_row_01:3695518->cp:cp_catalog_search_global_7290122781663",
+          "canonical_product_id": "cp_catalog_search_global_7290122781663",
+          "canonical_key": "cp_catalog_search_global_7290122781663",
+          "canonical_name": "פתיתים ללא גלוטן350 אסם",
+          "barcode_aliases": [
+            "7290122781663"
+          ],
+          "current_price_count": 2,
+          "source_row_count": 2,
+          "score": 0.376,
+          "score_band": "blocked",
+          "hard_gates": [
+            "token_overlap_too_low"
+          ],
+          "blockers": [
+            "offline_scoring_only_not_runtime_match",
+            "not_auto_accept_allowed",
+            "alias_activation_not_allowed",
+            "gold_set_promotion_not_allowed",
+            "missing_quantity_evidence",
+            "private_code_chain_only_review_only",
+            "token_overlap_too_low"
+          ],
+          "may_auto_accept": false,
+          "may_activate_alias": false,
+          "may_match_runtime": false,
+          "may_enable_fuzzy_matching": false
+        },
+        {
+          "pair_id": "ignored_local_receipt_004:parsed_row_01:3695518->cp:cp_catalog_search_global_7290000060972",
+          "canonical_product_id": "cp_catalog_search_global_7290000060972",
+          "canonical_key": "cp_catalog_search_global_7290000060972",
+          "canonical_name": "אטריות דקיקות אסם 400 גר",
+          "barcode_aliases": [
+            "7290000060972"
+          ],
+          "current_price_count": 2,
+          "source_row_count": 2,
+          "score": 0.3435,
+          "score_band": "blocked",
+          "hard_gates": [
+            "token_overlap_too_low"
+          ],
+          "blockers": [
+            "offline_scoring_only_not_runtime_match",
+            "not_auto_accept_allowed",
+            "alias_activation_not_allowed",
+            "gold_set_promotion_not_allowed",
+            "missing_quantity_evidence",
+            "private_code_chain_only_review_only",
+            "missing_category_evidence",
+            "token_overlap_too_low"
+          ],
+          "may_auto_accept": false,
+          "may_activate_alias": false,
+          "may_match_runtime": false,
+          "may_enable_fuzzy_matching": false
+        },
+        {
+          "pair_id": "ignored_local_receipt_004:parsed_row_01:3695518->cp:cp_catalog_search_single_shufersal_179_7290000070322",
+          "canonical_product_id": "cp_catalog_search_single_shufersal_179_7290000070322",
+          "canonical_key": "cp_catalog_search_single_shufersal_179_7290000070322",
+          "canonical_name": "מרק פטריות אסם 400 גרם",
+          "barcode_aliases": [
+            "7290000070322"
+          ],
+          "current_price_count": 1,
+          "source_row_count": 1,
+          "score": 0.3435,
+          "score_band": "blocked",
+          "hard_gates": [
+            "token_overlap_too_low"
+          ],
+          "blockers": [
+            "offline_scoring_only_not_runtime_match",
+            "not_auto_accept_allowed",
+            "alias_activation_not_allowed",
+            "gold_set_promotion_not_allowed",
+            "missing_quantity_evidence",
+            "private_code_chain_only_review_only",
+            "missing_category_evidence",
+            "token_overlap_too_low"
+          ],
+          "may_auto_accept": false,
+          "may_activate_alias": false,
+          "may_match_runtime": false,
+          "may_enable_fuzzy_matching": false
+        },
+        {
+          "pair_id": "ignored_local_receipt_004:parsed_row_01:3695518->cp:cp_catalog_search_single_shufersal_179_7296073725947",
+          "canonical_product_id": "cp_catalog_search_single_shufersal_179_7296073725947",
+          "canonical_key": "cp_catalog_search_single_shufersal_179_7296073725947",
+          "canonical_name": "פתיתים אפויים קוסקוס 500",
+          "barcode_aliases": [
+            "7296073725947"
+          ],
+          "current_price_count": 1,
+          "source_row_count": 1,
+          "score": 0.341,
+          "score_band": "blocked",
+          "hard_gates": [
+            "brand_manufacturer_conflict"
+          ],
+          "blockers": [
+            "offline_scoring_only_not_runtime_match",
+            "not_auto_accept_allowed",
+            "alias_activation_not_allowed",
+            "gold_set_promotion_not_allowed",
+            "missing_quantity_evidence",
+            "private_code_chain_only_review_only",
+            "brand_manufacturer_conflict"
+          ],
+          "may_auto_accept": false,
+          "may_activate_alias": false,
+          "may_match_runtime": false,
+          "may_enable_fuzzy_matching": false
+        },
+        {
+          "pair_id": "ignored_local_receipt_004:parsed_row_01:3695518->cp:cp_catalog_search_global_7290000074184",
+          "canonical_product_id": "cp_catalog_search_global_7290000074184",
+          "canonical_key": "cp_catalog_search_global_7290000074184",
+          "canonical_name": "פתי בר קלאסי 500 גרם אסם",
+          "barcode_aliases": [
+            "7290000074184"
+          ],
+          "current_price_count": 2,
+          "source_row_count": 2,
+          "score": 0.3379,
+          "score_band": "blocked",
+          "hard_gates": [
+            "token_overlap_too_low"
+          ],
+          "blockers": [
+            "offline_scoring_only_not_runtime_match",
+            "not_auto_accept_allowed",
+            "alias_activation_not_allowed",
+            "gold_set_promotion_not_allowed",
+            "missing_quantity_evidence",
+            "private_code_chain_only_review_only",
+            "missing_category_evidence",
+            "token_overlap_too_low"
+          ],
+          "may_auto_accept": false,
+          "may_activate_alias": false,
+          "may_match_runtime": false,
+          "may_enable_fuzzy_matching": false
+        }
+      ]
+    },
+    {
+      "row_key": "ignored_local_receipt_004:parsed_row_02:3709565",
+      "receipt_id": "ignored_local_receipt_004",
+      "row_id": "parsed_row_02",
+      "code": "3709565",
+      "code_shape": "other_numeric_shape",
+      "chain_code": "7290027600007",
+      "chain_key": "shufersal",
+      "parsed_name": "שוקולד חלב אצבעות קינדר 0",
+      "normalized_name": "שוקולד חלב אצבעות קינדר 0",
+      "source_context_status": "ocr_header_chain_only_not_store_evidence",
+      "store_ref": null,
+      "line_total": 1,
+      "top_candidates": [
+        {
+          "pair_id": "ignored_local_receipt_004:parsed_row_02:3709565->cp:cp_catalog_search_single_shufersal_179_8000500018828",
+          "canonical_product_id": "cp_catalog_search_single_shufersal_179_8000500018828",
+          "canonical_key": "cp_catalog_search_single_shufersal_179_8000500018828",
+          "canonical_name": "שוקולד קינדר 300ג",
+          "barcode_aliases": [
+            "8000500018828"
+          ],
+          "current_price_count": 1,
+          "source_row_count": 1,
+          "score": 0.3606,
+          "score_band": "blocked",
+          "hard_gates": [
+            "token_overlap_too_low",
+            "ambiguous_score_tie"
+          ],
+          "blockers": [
+            "offline_scoring_only_not_runtime_match",
+            "not_auto_accept_allowed",
+            "alias_activation_not_allowed",
+            "gold_set_promotion_not_allowed",
+            "missing_quantity_evidence",
+            "private_code_chain_only_review_only",
+            "missing_category_evidence",
+            "token_overlap_too_low",
+            "ambiguous_score_tie"
+          ],
+          "may_auto_accept": false,
+          "may_activate_alias": false,
+          "may_match_runtime": false,
+          "may_enable_fuzzy_matching": false
+        },
+        {
+          "pair_id": "ignored_local_receipt_004:parsed_row_02:3709565->cp:cp_catalog_search_single_shufersal_179_8000500071083",
+          "canonical_product_id": "cp_catalog_search_single_shufersal_179_8000500071083",
+          "canonical_key": "cp_catalog_search_single_shufersal_179_8000500071083",
+          "canonical_name": "אצבעות קינדר 200 גרם",
+          "barcode_aliases": [
+            "8000500071083"
+          ],
+          "current_price_count": 1,
+          "source_row_count": 1,
+          "score": 0.3606,
+          "score_band": "blocked",
+          "hard_gates": [
+            "token_overlap_too_low",
+            "ambiguous_score_tie"
+          ],
+          "blockers": [
+            "offline_scoring_only_not_runtime_match",
+            "not_auto_accept_allowed",
+            "alias_activation_not_allowed",
+            "gold_set_promotion_not_allowed",
+            "missing_quantity_evidence",
+            "private_code_chain_only_review_only",
+            "missing_category_evidence",
+            "token_overlap_too_low",
+            "ambiguous_score_tie"
+          ],
+          "may_auto_accept": false,
+          "may_activate_alias": false,
+          "may_match_runtime": false,
+          "may_enable_fuzzy_matching": false
+        },
+        {
+          "pair_id": "ignored_local_receipt_004:parsed_row_02:3709565->cp:cp_catalog_search_global_8000500167656",
+          "canonical_product_id": "cp_catalog_search_global_8000500167656",
+          "canonical_key": "cp_catalog_search_global_8000500167656",
+          "canonical_name": "קינדר שוקולד עם דגנים94ג",
+          "barcode_aliases": [
+            "8000500167656"
+          ],
+          "current_price_count": 2,
+          "source_row_count": 2,
+          "score": 0.3379,
+          "score_band": "blocked",
+          "hard_gates": [
+            "token_overlap_too_low",
+            "ambiguous_score_tie"
+          ],
+          "blockers": [
+            "offline_scoring_only_not_runtime_match",
+            "not_auto_accept_allowed",
+            "alias_activation_not_allowed",
+            "gold_set_promotion_not_allowed",
+            "missing_quantity_evidence",
+            "private_code_chain_only_review_only",
+            "missing_category_evidence",
+            "token_overlap_too_low",
+            "ambiguous_score_tie"
+          ],
+          "may_auto_accept": false,
+          "may_activate_alias": false,
+          "may_match_runtime": false,
+          "may_enable_fuzzy_matching": false
+        },
+        {
+          "pair_id": "ignored_local_receipt_004:parsed_row_02:3709565->cp:cp_catalog_search_global_5413548280189",
+          "canonical_product_id": "cp_catalog_search_global_5413548280189",
+          "canonical_key": "cp_catalog_search_global_5413548280189",
+          "canonical_name": "קינדר שוקובונס 125 גרם",
+          "barcode_aliases": [
+            "5413548280189"
+          ],
+          "current_price_count": 2,
+          "source_row_count": 2,
+          "score": 0.3035,
+          "score_band": "blocked",
+          "hard_gates": [
+            "token_overlap_too_low"
+          ],
+          "blockers": [
+            "offline_scoring_only_not_runtime_match",
+            "not_auto_accept_allowed",
+            "alias_activation_not_allowed",
+            "gold_set_promotion_not_allowed",
+            "missing_quantity_evidence",
+            "private_code_chain_only_review_only",
+            "missing_category_evidence",
+            "token_overlap_too_low"
+          ],
+          "may_auto_accept": false,
+          "may_activate_alias": false,
+          "may_match_runtime": false,
+          "may_enable_fuzzy_matching": false
+        },
+        {
+          "pair_id": "ignored_local_receipt_004:parsed_row_02:3709565->cp:cp_catalog_search_global_8000500029350",
+          "canonical_product_id": "cp_catalog_search_global_8000500029350",
+          "canonical_key": "cp_catalog_search_global_8000500029350",
+          "canonical_name": "קינדר בואנו 3*43 גרם",
+          "barcode_aliases": [
+            "8000500029350"
+          ],
+          "current_price_count": 2,
+          "source_row_count": 2,
+          "score": 0.3035,
+          "score_band": "blocked",
+          "hard_gates": [
+            "token_overlap_too_low"
+          ],
+          "blockers": [
+            "offline_scoring_only_not_runtime_match",
+            "not_auto_accept_allowed",
+            "alias_activation_not_allowed",
+            "gold_set_promotion_not_allowed",
+            "missing_quantity_evidence",
+            "private_code_chain_only_review_only",
+            "missing_category_evidence",
+            "token_overlap_too_low"
+          ],
+          "may_auto_accept": false,
+          "may_activate_alias": false,
+          "may_match_runtime": false,
+          "may_enable_fuzzy_matching": false
+        }
+      ]
+    },
+    {
+      "row_key": "ignored_local_receipt_005:parsed_row_01:2118195",
+      "receipt_id": "ignored_local_receipt_005",
+      "row_id": "parsed_row_01",
+      "code": "2118195",
+      "code_shape": "other_numeric_shape",
+      "chain_code": "7290027600007",
+      "chain_key": "shufersal",
+      "parsed_name": "ליפטון ילו לייבל100ש1.5*",
+      "normalized_name": "ליפטון ילו לייבל 100 שקיות",
+      "source_context_status": "ocr_header_chain_only_not_store_evidence",
+      "store_ref": null,
+      "line_total": 11.9,
+      "top_candidates": [
+        {
+          "pair_id": "ignored_local_receipt_005:parsed_row_01:2118195->cp:cp_catalog_search_global_7290012803055",
+          "canonical_product_id": "cp_catalog_search_global_7290012803055",
+          "canonical_key": "cp_catalog_search_global_7290012803055",
+          "canonical_name": "סוכרלוז 100 שקיות",
+          "barcode_aliases": [
+            "7290012803055"
+          ],
+          "current_price_count": 2,
+          "source_row_count": 2,
+          "score": 0.2669,
+          "score_band": "blocked",
+          "hard_gates": [
+            "token_overlap_too_low",
+            "brand_manufacturer_conflict"
+          ],
+          "blockers": [
+            "offline_scoring_only_not_runtime_match",
+            "not_auto_accept_allowed",
+            "alias_activation_not_allowed",
+            "gold_set_promotion_not_allowed",
+            "missing_quantity_evidence",
+            "private_code_chain_only_review_only",
+            "missing_category_evidence",
+            "token_overlap_too_low",
+            "brand_manufacturer_conflict"
+          ],
+          "may_auto_accept": false,
+          "may_activate_alias": false,
+          "may_match_runtime": false,
+          "may_enable_fuzzy_matching": false
+        },
+        {
+          "pair_id": "ignored_local_receipt_005:parsed_row_01:2118195->cp:cp_catalog_search_single_shufersal_179_7290019635147",
+          "canonical_product_id": "cp_catalog_search_single_shufersal_179_7290019635147",
+          "canonical_key": "cp_catalog_search_single_shufersal_179_7290019635147",
+          "canonical_name": "חמאה איטלקית 100 גרם",
+          "barcode_aliases": [
+            "7290019635147"
+          ],
+          "current_price_count": 1,
+          "source_row_count": 1,
+          "score": 0.2255,
+          "score_band": "blocked",
+          "hard_gates": [
+            "token_overlap_too_low"
+          ],
+          "blockers": [
+            "offline_scoring_only_not_runtime_match",
+            "not_auto_accept_allowed",
+            "alias_activation_not_allowed",
+            "gold_set_promotion_not_allowed",
+            "missing_quantity_evidence",
+            "missing_brand_evidence",
+            "private_code_chain_only_review_only",
+            "missing_category_evidence",
+            "token_overlap_too_low"
+          ],
+          "may_auto_accept": false,
+          "may_activate_alias": false,
+          "may_match_runtime": false,
+          "may_enable_fuzzy_matching": false
+        },
+        {
+          "pair_id": "ignored_local_receipt_005:parsed_row_01:2118195->cp:cp_catalog_search_single_shufersal_179_7296073731825",
+          "canonical_product_id": "cp_catalog_search_single_shufersal_179_7296073731825",
+          "canonical_key": "cp_catalog_search_single_shufersal_179_7296073731825",
+          "canonical_name": "שקיות אשפה L+שרוך100 LU",
+          "barcode_aliases": [
+            "7296073731825"
+          ],
+          "current_price_count": 1,
+          "source_row_count": 1,
+          "score": 0.2179,
+          "score_band": "blocked",
+          "hard_gates": [
+            "token_overlap_too_low",
+            "brand_manufacturer_conflict"
+          ],
+          "blockers": [
+            "offline_scoring_only_not_runtime_match",
+            "not_auto_accept_allowed",
+            "alias_activation_not_allowed",
+            "gold_set_promotion_not_allowed",
+            "missing_quantity_evidence",
+            "private_code_chain_only_review_only",
+            "missing_category_evidence",
+            "token_overlap_too_low",
+            "brand_manufacturer_conflict"
+          ],
+          "may_auto_accept": false,
+          "may_activate_alias": false,
+          "may_match_runtime": false,
+          "may_enable_fuzzy_matching": false
+        },
+        {
+          "pair_id": "ignored_local_receipt_005:parsed_row_01:2118195->cp:cp_catalog_search_global_7290014455252",
+          "canonical_product_id": "cp_catalog_search_global_7290014455252",
+          "canonical_key": "cp_catalog_search_global_7290014455252",
+          "canonical_name": "גרנה פדנו מגורדת 100 גרם",
+          "barcode_aliases": [
+            "7290014455252"
+          ],
+          "current_price_count": 2,
+          "source_row_count": 2,
+          "score": 0.2177,
+          "score_band": "blocked",
+          "hard_gates": [
+            "token_overlap_too_low"
+          ],
+          "blockers": [
+            "offline_scoring_only_not_runtime_match",
+            "not_auto_accept_allowed",
+            "alias_activation_not_allowed",
+            "gold_set_promotion_not_allowed",
+            "missing_quantity_evidence",
+            "missing_brand_evidence",
+            "private_code_chain_only_review_only",
+            "missing_category_evidence",
+            "token_overlap_too_low"
+          ],
+          "may_auto_accept": false,
+          "may_activate_alias": false,
+          "may_match_runtime": false,
+          "may_enable_fuzzy_matching": false
+        },
+        {
+          "pair_id": "ignored_local_receipt_005:parsed_row_01:2118195->cp:cp_catalog_search_single_shufersal_179_5901576058585",
+          "canonical_product_id": "cp_catalog_search_single_shufersal_179_5901576058585",
+          "canonical_key": "cp_catalog_search_single_shufersal_179_5901576058585",
+          "canonical_name": "פילה סלמון מעושן פרוס100",
+          "barcode_aliases": [
+            "5901576058585"
+          ],
+          "current_price_count": 1,
+          "source_row_count": 1,
+          "score": 0.2177,
+          "score_band": "blocked",
+          "hard_gates": [
+            "token_overlap_too_low"
+          ],
+          "blockers": [
+            "offline_scoring_only_not_runtime_match",
+            "not_auto_accept_allowed",
+            "alias_activation_not_allowed",
+            "gold_set_promotion_not_allowed",
+            "missing_quantity_evidence",
+            "missing_brand_evidence",
+            "private_code_chain_only_review_only",
+            "missing_category_evidence",
+            "token_overlap_too_low"
+          ],
+          "may_auto_accept": false,
+          "may_activate_alias": false,
+          "may_match_runtime": false,
+          "may_enable_fuzzy_matching": false
+        }
+      ]
+    },
+    {
+      "row_key": "ignored_local_receipt_005:parsed_row_02:2120839",
+      "receipt_id": "ignored_local_receipt_005",
+      "row_id": "parsed_row_02",
+      "code": "2120839",
+      "code_shape": "other_numeric_shape",
+      "chain_code": "7290027600007",
+      "chain_key": "shufersal",
+      "parsed_name": "קונפיטורה שקדיה 450 גרם",
+      "normalized_name": "קונפיטורה שקדיה 450 גרם",
+      "source_context_status": "ocr_header_chain_only_not_store_evidence",
+      "store_ref": null,
+      "line_total": 11.9,
+      "top_candidates": [
+        {
+          "pair_id": "ignored_local_receipt_005:parsed_row_02:2120839->cp:cp_catalog_search_global_7290109358765",
+          "canonical_product_id": "cp_catalog_search_global_7290109358765",
+          "canonical_key": "cp_catalog_search_global_7290109358765",
+          "canonical_name": "קראנץ רולס 450 גרם",
+          "barcode_aliases": [
+            "7290109358765"
+          ],
+          "current_price_count": 2,
+          "source_row_count": 2,
+          "score": 0.3962,
+          "score_band": "blocked",
+          "hard_gates": [
+            "token_overlap_too_low",
+            "ambiguous_score_tie"
+          ],
+          "blockers": [
+            "offline_scoring_only_not_runtime_match",
+            "not_auto_accept_allowed",
+            "alias_activation_not_allowed",
+            "gold_set_promotion_not_allowed",
+            "missing_brand_evidence",
+            "private_code_chain_only_review_only",
+            "missing_category_evidence",
+            "token_overlap_too_low",
+            "ambiguous_score_tie"
+          ],
+          "may_auto_accept": false,
+          "may_activate_alias": false,
+          "may_match_runtime": false,
+          "may_enable_fuzzy_matching": false
+        },
+        {
+          "pair_id": "ignored_local_receipt_005:parsed_row_02:2120839->cp:cp_catalog_search_single_shufersal_179_7296073515135",
+          "canonical_product_id": "cp_catalog_search_single_shufersal_179_7296073515135",
+          "canonical_key": "cp_catalog_search_single_shufersal_179_7296073515135",
+          "canonical_name": "מלית תמרים 450 גרם",
+          "barcode_aliases": [
+            "7296073515135"
+          ],
+          "current_price_count": 1,
+          "source_row_count": 1,
+          "score": 0.3962,
+          "score_band": "blocked",
+          "hard_gates": [
+            "token_overlap_too_low",
+            "ambiguous_score_tie"
+          ],
+          "blockers": [
+            "offline_scoring_only_not_runtime_match",
+            "not_auto_accept_allowed",
+            "alias_activation_not_allowed",
+            "gold_set_promotion_not_allowed",
+            "missing_brand_evidence",
+            "private_code_chain_only_review_only",
+            "missing_category_evidence",
+            "token_overlap_too_low",
+            "ambiguous_score_tie"
+          ],
+          "may_auto_accept": false,
+          "may_activate_alias": false,
+          "may_match_runtime": false,
+          "may_enable_fuzzy_matching": false
+        },
+        {
+          "pair_id": "ignored_local_receipt_005:parsed_row_02:2120839->cp:cp_catalog_search_global_7791875005353",
+          "canonical_product_id": "cp_catalog_search_global_7791875005353",
+          "canonical_key": "cp_catalog_search_global_7791875005353",
+          "canonical_name": "ריבת חלב הוואנה 450 גרם",
+          "barcode_aliases": [
+            "7791875005353"
+          ],
+          "current_price_count": 2,
+          "source_row_count": 2,
+          "score": 0.3866,
+          "score_band": "blocked",
+          "hard_gates": [
+            "token_overlap_too_low",
+            "ambiguous_score_tie"
+          ],
+          "blockers": [
+            "offline_scoring_only_not_runtime_match",
+            "not_auto_accept_allowed",
+            "alias_activation_not_allowed",
+            "gold_set_promotion_not_allowed",
+            "missing_brand_evidence",
+            "private_code_chain_only_review_only",
+            "missing_category_evidence",
+            "token_overlap_too_low",
+            "ambiguous_score_tie"
+          ],
+          "may_auto_accept": false,
+          "may_activate_alias": false,
+          "may_match_runtime": false,
+          "may_enable_fuzzy_matching": false
+        },
+        {
+          "pair_id": "ignored_local_receipt_005:parsed_row_02:2120839->cp:cp_catalog_search_single_shufersal_179_7290119045013",
+          "canonical_product_id": "cp_catalog_search_single_shufersal_179_7290119045013",
+          "canonical_key": "cp_catalog_search_single_shufersal_179_7290119045013",
+          "canonical_name": "עוגת גבינה אפויה 450 גרם",
+          "barcode_aliases": [
+            "7290119045013"
+          ],
+          "current_price_count": 1,
+          "source_row_count": 1,
+          "score": 0.3866,
+          "score_band": "blocked",
+          "hard_gates": [
+            "token_overlap_too_low",
+            "ambiguous_score_tie"
+          ],
+          "blockers": [
+            "offline_scoring_only_not_runtime_match",
+            "not_auto_accept_allowed",
+            "alias_activation_not_allowed",
+            "gold_set_promotion_not_allowed",
+            "missing_brand_evidence",
+            "private_code_chain_only_review_only",
+            "missing_category_evidence",
+            "token_overlap_too_low",
+            "ambiguous_score_tie"
+          ],
+          "may_auto_accept": false,
+          "may_activate_alias": false,
+          "may_match_runtime": false,
+          "may_enable_fuzzy_matching": false
+        },
+        {
+          "pair_id": "ignored_local_receipt_005:parsed_row_02:2120839->cp:cp_catalog_search_single_shufersal_179_7296073691365",
+          "canonical_product_id": "cp_catalog_search_single_shufersal_179_7296073691365",
+          "canonical_key": "cp_catalog_search_single_shufersal_179_7296073691365",
+          "canonical_name": "פולי סויה שלמים 450 גרם",
+          "barcode_aliases": [
+            "7296073691365"
+          ],
+          "current_price_count": 1,
+          "source_row_count": 1,
+          "score": 0.3866,
+          "score_band": "blocked",
+          "hard_gates": [
+            "token_overlap_too_low",
+            "ambiguous_score_tie"
+          ],
+          "blockers": [
+            "offline_scoring_only_not_runtime_match",
+            "not_auto_accept_allowed",
+            "alias_activation_not_allowed",
+            "gold_set_promotion_not_allowed",
+            "missing_brand_evidence",
+            "private_code_chain_only_review_only",
+            "missing_category_evidence",
+            "token_overlap_too_low",
+            "ambiguous_score_tie"
+          ],
+          "may_auto_accept": false,
+          "may_activate_alias": false,
+          "may_match_runtime": false,
+          "may_enable_fuzzy_matching": false
+        }
+      ]
+    },
+    {
+      "row_key": "ignored_local_receipt_006:parsed_row_01:3624298",
+      "receipt_id": "ignored_local_receipt_006",
+      "row_id": "parsed_row_01",
+      "code": "3624298",
+      "code_shape": "other_numeric_shape",
+      "chain_code": "7290027600007",
+      "chain_key": "shufersal",
+      "parsed_name": "שוקולד לינדט אקסלנס 50-100 ג",
+      "normalized_name": "שוקולד לינדט אקסלנס 50 100 גרם",
+      "source_context_status": "ocr_header_chain_only_not_store_evidence",
+      "store_ref": null,
+      "line_total": 1,
+      "top_candidates": [
+        {
+          "pair_id": "ignored_local_receipt_006:parsed_row_01:3624298->cp:cp_catalog_search_global_3046920028752",
+          "canonical_product_id": "cp_catalog_search_global_3046920028752",
+          "canonical_key": "cp_catalog_search_global_3046920028752",
+          "canonical_name": "שוק.מריר לינדט מנטה 100ג",
+          "barcode_aliases": [
+            "3046920028752"
+          ],
+          "current_price_count": 2,
+          "source_row_count": 2,
+          "score": 0.4742,
+          "score_band": "blocked",
+          "hard_gates": [
+            "token_overlap_too_low",
+            "variant_token_conflict",
+            "ambiguous_score_tie"
+          ],
+          "blockers": [
+            "offline_scoring_only_not_runtime_match",
+            "not_auto_accept_allowed",
+            "alias_activation_not_allowed",
+            "gold_set_promotion_not_allowed",
+            "private_code_chain_only_review_only",
+            "missing_category_evidence",
+            "token_overlap_too_low",
+            "variant_token_conflict",
+            "ambiguous_score_tie"
+          ],
+          "may_auto_accept": false,
+          "may_activate_alias": false,
+          "may_match_runtime": false,
+          "may_enable_fuzzy_matching": false
+        },
+        {
+          "pair_id": "ignored_local_receipt_006:parsed_row_01:3624298->cp:cp_catalog_search_global_7610400091060",
+          "canonical_product_id": "cp_catalog_search_global_7610400091060",
+          "canonical_key": "cp_catalog_search_global_7610400091060",
+          "canonical_name": "שוק.מריר לינדט תפוז 100ג",
+          "barcode_aliases": [
+            "7610400091060"
+          ],
+          "current_price_count": 2,
+          "source_row_count": 2,
+          "score": 0.4742,
+          "score_band": "blocked",
+          "hard_gates": [
+            "token_overlap_too_low",
+            "variant_token_conflict",
+            "ambiguous_score_tie"
+          ],
+          "blockers": [
+            "offline_scoring_only_not_runtime_match",
+            "not_auto_accept_allowed",
+            "alias_activation_not_allowed",
+            "gold_set_promotion_not_allowed",
+            "private_code_chain_only_review_only",
+            "missing_category_evidence",
+            "token_overlap_too_low",
+            "variant_token_conflict",
+            "ambiguous_score_tie"
+          ],
+          "may_auto_accept": false,
+          "may_activate_alias": false,
+          "may_match_runtime": false,
+          "may_enable_fuzzy_matching": false
+        },
+        {
+          "pair_id": "ignored_local_receipt_006:parsed_row_01:3624298->cp:cp_catalog_search_global_3046920028004",
+          "canonical_product_id": "cp_catalog_search_global_3046920028004",
+          "canonical_key": "cp_catalog_search_global_3046920028004",
+          "canonical_name": "שוק.מריר לינדט 70% 100ג",
+          "barcode_aliases": [
+            "3046920028004"
+          ],
+          "current_price_count": 2,
+          "source_row_count": 2,
+          "score": 0.4562,
+          "score_band": "blocked",
+          "hard_gates": [
+            "token_overlap_too_low",
+            "variant_token_conflict",
+            "ambiguous_score_tie"
+          ],
+          "blockers": [
+            "offline_scoring_only_not_runtime_match",
+            "not_auto_accept_allowed",
+            "alias_activation_not_allowed",
+            "gold_set_promotion_not_allowed",
+            "private_code_chain_only_review_only",
+            "missing_category_evidence",
+            "token_overlap_too_low",
+            "variant_token_conflict",
+            "ambiguous_score_tie"
+          ],
+          "may_auto_accept": false,
+          "may_activate_alias": false,
+          "may_match_runtime": false,
+          "may_enable_fuzzy_matching": false
+        },
+        {
+          "pair_id": "ignored_local_receipt_006:parsed_row_01:3624298->cp:cp_catalog_search_global_3046920029759",
+          "canonical_product_id": "cp_catalog_search_global_3046920029759",
+          "canonical_key": "cp_catalog_search_global_3046920029759",
+          "canonical_name": "שוק.מריר לינדט 90% 100ג",
+          "barcode_aliases": [
+            "3046920029759"
+          ],
+          "current_price_count": 2,
+          "source_row_count": 2,
+          "score": 0.4562,
+          "score_band": "blocked",
+          "hard_gates": [
+            "token_overlap_too_low",
+            "variant_token_conflict",
+            "ambiguous_score_tie"
+          ],
+          "blockers": [
+            "offline_scoring_only_not_runtime_match",
+            "not_auto_accept_allowed",
+            "alias_activation_not_allowed",
+            "gold_set_promotion_not_allowed",
+            "private_code_chain_only_review_only",
+            "missing_category_evidence",
+            "token_overlap_too_low",
+            "variant_token_conflict",
+            "ambiguous_score_tie"
+          ],
+          "may_auto_accept": false,
+          "may_activate_alias": false,
+          "may_match_runtime": false,
+          "may_enable_fuzzy_matching": false
+        },
+        {
+          "pair_id": "ignored_local_receipt_006:parsed_row_01:3624298->cp:cp_catalog_search_single_shufersal_179_3046920028363",
+          "canonical_product_id": "cp_catalog_search_single_shufersal_179_3046920028363",
+          "canonical_key": "cp_catalog_search_single_shufersal_179_3046920028363",
+          "canonical_name": "שוק.מריר לינדט 85% 100ג",
+          "barcode_aliases": [
+            "3046920028363"
+          ],
+          "current_price_count": 1,
+          "source_row_count": 1,
+          "score": 0.4562,
+          "score_band": "blocked",
+          "hard_gates": [
+            "token_overlap_too_low",
+            "variant_token_conflict",
+            "ambiguous_score_tie"
+          ],
+          "blockers": [
+            "offline_scoring_only_not_runtime_match",
+            "not_auto_accept_allowed",
+            "alias_activation_not_allowed",
+            "gold_set_promotion_not_allowed",
+            "private_code_chain_only_review_only",
+            "missing_category_evidence",
+            "token_overlap_too_low",
+            "variant_token_conflict",
+            "ambiguous_score_tie"
+          ],
+          "may_auto_accept": false,
+          "may_activate_alias": false,
+          "may_match_runtime": false,
+          "may_enable_fuzzy_matching": false
+        }
+      ]
+    },
+    {
+      "row_key": "ignored_local_receipt_006:parsed_row_02:3579979",
+      "receipt_id": "ignored_local_receipt_006",
+      "row_id": "parsed_row_02",
+      "code": "3579979",
+      "code_shape": "other_numeric_shape",
+      "chain_code": "7290027600007",
+      "chain_key": "shufersal",
+      "parsed_name": "קמח חיטה לבן +ם",
+      "normalized_name": "קמח חיטה לבן",
+      "source_context_status": "ocr_header_chain_only_not_store_evidence",
+      "store_ref": null,
+      "line_total": 3,
+      "top_candidates": [
+        {
+          "pair_id": "ignored_local_receipt_006:parsed_row_02:3579979->cp:cp_catalog_search_single_shufersal_179_7296073021568",
+          "canonical_product_id": "cp_catalog_search_single_shufersal_179_7296073021568",
+          "canonical_key": "cp_catalog_search_single_shufersal_179_7296073021568",
+          "canonical_name": "קמח חיטה לבן בהיר 1 ק\"ג",
+          "barcode_aliases": [
+            "7296073021568"
+          ],
+          "current_price_count": 1,
+          "source_row_count": 1,
+          "score": 0.3755,
+          "score_band": "blocked",
+          "hard_gates": [
+            "variant_token_conflict",
+            "ambiguous_score_tie"
+          ],
+          "blockers": [
+            "offline_scoring_only_not_runtime_match",
+            "not_auto_accept_allowed",
+            "alias_activation_not_allowed",
+            "gold_set_promotion_not_allowed",
+            "missing_quantity_evidence",
+            "missing_brand_evidence",
+            "private_code_chain_only_review_only",
+            "missing_category_evidence",
+            "variant_token_conflict",
+            "ambiguous_score_tie"
+          ],
+          "may_auto_accept": false,
+          "may_activate_alias": false,
+          "may_match_runtime": false,
+          "may_enable_fuzzy_matching": false
+        },
+        {
+          "pair_id": "ignored_local_receipt_006:parsed_row_02:3579979->cp:cp_catalog_search_single_shufersal_179_7296073472797",
+          "canonical_product_id": "cp_catalog_search_single_shufersal_179_7296073472797",
+          "canonical_key": "cp_catalog_search_single_shufersal_179_7296073472797",
+          "canonical_name": "קמח חיטה לבן מנופה 1 ק\"ג",
+          "barcode_aliases": [
+            "7296073472797"
+          ],
+          "current_price_count": 1,
+          "source_row_count": 1,
+          "score": 0.3755,
+          "score_band": "blocked",
+          "hard_gates": [
+            "variant_token_conflict",
+            "ambiguous_score_tie"
+          ],
+          "blockers": [
+            "offline_scoring_only_not_runtime_match",
+            "not_auto_accept_allowed",
+            "alias_activation_not_allowed",
+            "gold_set_promotion_not_allowed",
+            "missing_quantity_evidence",
+            "missing_brand_evidence",
+            "private_code_chain_only_review_only",
+            "missing_category_evidence",
+            "variant_token_conflict",
+            "ambiguous_score_tie"
+          ],
+          "may_auto_accept": false,
+          "may_activate_alias": false,
+          "may_match_runtime": false,
+          "may_enable_fuzzy_matching": false
+        },
+        {
+          "pair_id": "ignored_local_receipt_006:parsed_row_02:3579979->cp:cp_catalog_search_single_shufersal_179_7290003107216",
+          "canonical_product_id": "cp_catalog_search_single_shufersal_179_7290003107216",
+          "canonical_key": "cp_catalog_search_single_shufersal_179_7290003107216",
+          "canonical_name": "קמח לבן 1 ק\"ג",
+          "barcode_aliases": [
+            "7290003107216"
+          ],
+          "current_price_count": 1,
+          "source_row_count": 1,
+          "score": 0.3222,
+          "score_band": "blocked",
+          "hard_gates": [
+            "token_overlap_too_low"
+          ],
+          "blockers": [
+            "offline_scoring_only_not_runtime_match",
+            "not_auto_accept_allowed",
+            "alias_activation_not_allowed",
+            "gold_set_promotion_not_allowed",
+            "missing_quantity_evidence",
+            "missing_brand_evidence",
+            "private_code_chain_only_review_only",
+            "missing_category_evidence",
+            "token_overlap_too_low"
+          ],
+          "may_auto_accept": false,
+          "may_activate_alias": false,
+          "may_match_runtime": false,
+          "may_enable_fuzzy_matching": false
+        },
+        {
+          "pair_id": "ignored_local_receipt_006:parsed_row_02:3579979->cp:cp_catalog_search_single_shufersal_179_7296073108443",
+          "canonical_product_id": "cp_catalog_search_single_shufersal_179_7296073108443",
+          "canonical_key": "cp_catalog_search_single_shufersal_179_7296073108443",
+          "canonical_name": "קמח חיטה מלאה 1 ק\"ג",
+          "barcode_aliases": [
+            "7296073108443"
+          ],
+          "current_price_count": 1,
+          "source_row_count": 1,
+          "score": 0.3089,
+          "score_band": "blocked",
+          "hard_gates": [
+            "token_overlap_too_low",
+            "variant_token_conflict"
+          ],
+          "blockers": [
+            "offline_scoring_only_not_runtime_match",
+            "not_auto_accept_allowed",
+            "alias_activation_not_allowed",
+            "gold_set_promotion_not_allowed",
+            "missing_quantity_evidence",
+            "missing_brand_evidence",
+            "private_code_chain_only_review_only",
+            "missing_category_evidence",
+            "token_overlap_too_low",
+            "variant_token_conflict"
+          ],
+          "may_auto_accept": false,
+          "may_activate_alias": false,
+          "may_match_runtime": false,
+          "may_enable_fuzzy_matching": false
+        },
+        {
+          "pair_id": "ignored_local_receipt_006:parsed_row_02:3579979->cp:cp_catalog_search_single_shufersal_179_7290000591742",
+          "canonical_product_id": "cp_catalog_search_single_shufersal_179_7290000591742",
+          "canonical_key": "cp_catalog_search_single_shufersal_179_7290000591742",
+          "canonical_name": "קמח מצות לבן 500ג ראשון",
+          "barcode_aliases": [
+            "7290000591742"
+          ],
+          "current_price_count": 1,
+          "source_row_count": 1,
+          "score": 0.2993,
+          "score_band": "blocked",
+          "hard_gates": [
+            "token_overlap_too_low"
+          ],
+          "blockers": [
+            "offline_scoring_only_not_runtime_match",
+            "not_auto_accept_allowed",
+            "alias_activation_not_allowed",
+            "gold_set_promotion_not_allowed",
+            "missing_quantity_evidence",
+            "missing_brand_evidence",
+            "private_code_chain_only_review_only",
+            "missing_category_evidence",
+            "token_overlap_too_low"
+          ],
+          "may_auto_accept": false,
+          "may_activate_alias": false,
+          "may_match_runtime": false,
+          "may_enable_fuzzy_matching": false
+        }
+      ]
+    },
+    {
+      "row_key": "ignored_local_receipt_006:parsed_row_03:3636350",
+      "receipt_id": "ignored_local_receipt_006",
+      "row_id": "parsed_row_03",
+      "code": "3636350",
+      "code_shape": "other_numeric_shape",
+      "chain_code": "7290027600007",
+      "chain_key": "shufersal",
+      "parsed_name": "קמח חיטה לבן +סיבים 1 קג",
+      "normalized_name": "קמח חיטה לבן סיבים 1 קג",
+      "source_context_status": "ocr_header_chain_only_not_store_evidence",
+      "store_ref": null,
+      "line_total": 6.9,
+      "top_candidates": [
+        {
+          "pair_id": "ignored_local_receipt_006:parsed_row_03:3636350->cp:cp_catalog_search_single_shufersal_179_7290003107216",
+          "canonical_product_id": "cp_catalog_search_single_shufersal_179_7290003107216",
+          "canonical_key": "cp_catalog_search_single_shufersal_179_7290003107216",
+          "canonical_name": "קמח לבן 1 ק\"ג",
+          "barcode_aliases": [
+            "7290003107216"
+          ],
+          "current_price_count": 1,
+          "source_row_count": 1,
+          "score": 0.5128,
+          "score_band": "blocked",
+          "hard_gates": [
+            "variant_token_conflict",
+            "ambiguous_score_tie"
+          ],
+          "blockers": [
+            "offline_scoring_only_not_runtime_match",
+            "not_auto_accept_allowed",
+            "alias_activation_not_allowed",
+            "gold_set_promotion_not_allowed",
+            "missing_brand_evidence",
+            "private_code_chain_only_review_only",
+            "missing_category_evidence",
+            "variant_token_conflict",
+            "ambiguous_score_tie"
+          ],
+          "may_auto_accept": false,
+          "may_activate_alias": false,
+          "may_match_runtime": false,
+          "may_enable_fuzzy_matching": false
+        },
+        {
+          "pair_id": "ignored_local_receipt_006:parsed_row_03:3636350->cp:cp_catalog_search_single_shufersal_179_7296073021568",
+          "canonical_product_id": "cp_catalog_search_single_shufersal_179_7296073021568",
+          "canonical_key": "cp_catalog_search_single_shufersal_179_7296073021568",
+          "canonical_name": "קמח חיטה לבן בהיר 1 ק\"ג",
+          "barcode_aliases": [
+            "7296073021568"
+          ],
+          "current_price_count": 1,
+          "source_row_count": 1,
+          "score": 0.5057,
+          "score_band": "blocked",
+          "hard_gates": [
+            "variant_token_conflict",
+            "ambiguous_score_tie"
+          ],
+          "blockers": [
+            "offline_scoring_only_not_runtime_match",
+            "not_auto_accept_allowed",
+            "alias_activation_not_allowed",
+            "gold_set_promotion_not_allowed",
+            "missing_brand_evidence",
+            "private_code_chain_only_review_only",
+            "missing_category_evidence",
+            "variant_token_conflict",
+            "ambiguous_score_tie"
+          ],
+          "may_auto_accept": false,
+          "may_activate_alias": false,
+          "may_match_runtime": false,
+          "may_enable_fuzzy_matching": false
+        },
+        {
+          "pair_id": "ignored_local_receipt_006:parsed_row_03:3636350->cp:cp_catalog_search_single_shufersal_179_7296073472797",
+          "canonical_product_id": "cp_catalog_search_single_shufersal_179_7296073472797",
+          "canonical_key": "cp_catalog_search_single_shufersal_179_7296073472797",
+          "canonical_name": "קמח חיטה לבן מנופה 1 ק\"ג",
+          "barcode_aliases": [
+            "7296073472797"
+          ],
+          "current_price_count": 1,
+          "source_row_count": 1,
+          "score": 0.5057,
+          "score_band": "blocked",
+          "hard_gates": [
+            "variant_token_conflict",
+            "ambiguous_score_tie"
+          ],
+          "blockers": [
+            "offline_scoring_only_not_runtime_match",
+            "not_auto_accept_allowed",
+            "alias_activation_not_allowed",
+            "gold_set_promotion_not_allowed",
+            "missing_brand_evidence",
+            "private_code_chain_only_review_only",
+            "missing_category_evidence",
+            "variant_token_conflict",
+            "ambiguous_score_tie"
+          ],
+          "may_auto_accept": false,
+          "may_activate_alias": false,
+          "may_match_runtime": false,
+          "may_enable_fuzzy_matching": false
+        },
+        {
+          "pair_id": "ignored_local_receipt_006:parsed_row_03:3636350->cp:cp_catalog_search_single_shufersal_179_7296073108443",
+          "canonical_product_id": "cp_catalog_search_single_shufersal_179_7296073108443",
+          "canonical_key": "cp_catalog_search_single_shufersal_179_7296073108443",
+          "canonical_name": "קמח חיטה מלאה 1 ק\"ג",
+          "barcode_aliases": [
+            "7296073108443"
+          ],
+          "current_price_count": 1,
+          "source_row_count": 1,
+          "score": 0.4738,
+          "score_band": "blocked",
+          "hard_gates": [
+            "variant_token_conflict"
+          ],
+          "blockers": [
+            "offline_scoring_only_not_runtime_match",
+            "not_auto_accept_allowed",
+            "alias_activation_not_allowed",
+            "gold_set_promotion_not_allowed",
+            "missing_brand_evidence",
+            "private_code_chain_only_review_only",
+            "missing_category_evidence",
+            "variant_token_conflict"
+          ],
+          "may_auto_accept": false,
+          "may_activate_alias": false,
+          "may_match_runtime": false,
+          "may_enable_fuzzy_matching": false
+        },
+        {
+          "pair_id": "ignored_local_receipt_006:parsed_row_03:3636350->cp:cp_catalog_search_single_shufersal_179_7290003107360",
+          "canonical_product_id": "cp_catalog_search_single_shufersal_179_7290003107360",
+          "canonical_key": "cp_catalog_search_single_shufersal_179_7290003107360",
+          "canonical_name": "קמח לבן בהיר מנופה 1ק\"ג",
+          "barcode_aliases": [
+            "7290003107360"
+          ],
+          "current_price_count": 1,
+          "source_row_count": 1,
+          "score": 0.4462,
+          "score_band": "blocked",
+          "hard_gates": [
+            "variant_token_conflict"
+          ],
+          "blockers": [
+            "offline_scoring_only_not_runtime_match",
+            "not_auto_accept_allowed",
+            "alias_activation_not_allowed",
+            "gold_set_promotion_not_allowed",
+            "missing_brand_evidence",
+            "private_code_chain_only_review_only",
+            "missing_category_evidence",
+            "variant_token_conflict"
+          ],
+          "may_auto_accept": false,
+          "may_activate_alias": false,
+          "may_match_runtime": false,
+          "may_enable_fuzzy_matching": false
+        }
+      ]
+    },
+    {
+      "row_key": "ignored_local_receipt_006:parsed_row_04:3603257",
+      "receipt_id": "ignored_local_receipt_006",
+      "row_id": "parsed_row_04",
+      "code": "3603257",
+      "code_shape": "other_numeric_shape",
+      "chain_code": "7290027600007",
+      "chain_key": "shufersal",
+      "parsed_name": "טורטיה זרעי ציה",
+      "normalized_name": "טורטיה זרעי ציה",
+      "source_context_status": "ocr_header_chain_only_not_store_evidence",
+      "store_ref": null,
+      "line_total": 11.9,
+      "top_candidates": [
+        {
+          "pair_id": "ignored_local_receipt_006:parsed_row_04:3603257->cp:cp_catalog_search_single_shufersal_179_7290014325012",
+          "canonical_product_id": "cp_catalog_search_single_shufersal_179_7290014325012",
+          "canonical_key": "cp_catalog_search_single_shufersal_179_7290014325012",
+          "canonical_name": "זרעי ציה 200 גרם",
+          "barcode_aliases": [
+            "7290014325012"
+          ],
+          "current_price_count": 1,
+          "source_row_count": 1,
+          "score": 0.3047,
+          "score_band": "blocked",
+          "hard_gates": [
+            "token_overlap_too_low",
+            "category_conflict"
+          ],
+          "blockers": [
+            "offline_scoring_only_not_runtime_match",
+            "not_auto_accept_allowed",
+            "alias_activation_not_allowed",
+            "gold_set_promotion_not_allowed",
+            "missing_quantity_evidence",
+            "missing_brand_evidence",
+            "private_code_chain_only_review_only",
+            "token_overlap_too_low",
+            "category_conflict"
+          ],
+          "may_auto_accept": false,
+          "may_activate_alias": false,
+          "may_match_runtime": false,
+          "may_enable_fuzzy_matching": false
+        },
+        {
+          "pair_id": "ignored_local_receipt_006:parsed_row_04:3603257->cp:cp_catalog_search_single_shufersal_179_7290117382868",
+          "canonical_product_id": "cp_catalog_search_single_shufersal_179_7290117382868",
+          "canonical_key": "cp_catalog_search_single_shufersal_179_7290117382868",
+          "canonical_name": "טורטיה כוסמין 240 גרם",
+          "barcode_aliases": [
+            "7290117382868"
+          ],
+          "current_price_count": 1,
+          "source_row_count": 1,
+          "score": 0.2746,
+          "score_band": "blocked",
+          "hard_gates": [
+            "token_overlap_too_low"
+          ],
+          "blockers": [
+            "offline_scoring_only_not_runtime_match",
+            "not_auto_accept_allowed",
+            "alias_activation_not_allowed",
+            "gold_set_promotion_not_allowed",
+            "missing_quantity_evidence",
+            "missing_brand_evidence",
+            "private_code_chain_only_review_only",
+            "token_overlap_too_low"
+          ],
+          "may_auto_accept": false,
+          "may_activate_alias": false,
+          "may_match_runtime": false,
+          "may_enable_fuzzy_matching": false
+        },
+        {
+          "pair_id": "ignored_local_receipt_006:parsed_row_04:3603257->cp:cp_catalog_search_global_7290113192881",
+          "canonical_product_id": "cp_catalog_search_global_7290113192881",
+          "canonical_key": "cp_catalog_search_global_7290113192881",
+          "canonical_name": "טורטיה מופחת קלוריות270ג",
+          "barcode_aliases": [
+            "7290113192881"
+          ],
+          "current_price_count": 2,
+          "source_row_count": 2,
+          "score": 0.2699,
+          "score_band": "blocked",
+          "hard_gates": [
+            "token_overlap_too_low"
+          ],
+          "blockers": [
+            "offline_scoring_only_not_runtime_match",
+            "not_auto_accept_allowed",
+            "alias_activation_not_allowed",
+            "gold_set_promotion_not_allowed",
+            "missing_quantity_evidence",
+            "missing_brand_evidence",
+            "private_code_chain_only_review_only",
+            "token_overlap_too_low"
+          ],
+          "may_auto_accept": false,
+          "may_activate_alias": false,
+          "may_match_runtime": false,
+          "may_enable_fuzzy_matching": false
+        },
+        {
+          "pair_id": "ignored_local_receipt_006:parsed_row_04:3603257->cp:cp_catalog_search_single_shufersal_179_7296073424581",
+          "canonical_product_id": "cp_catalog_search_single_shufersal_179_7296073424581",
+          "canonical_key": "cp_catalog_search_single_shufersal_179_7296073424581",
+          "canonical_name": "טורטיה קמח כוסמין40*8גרם",
+          "barcode_aliases": [
+            "7296073424581"
+          ],
+          "current_price_count": 1,
+          "source_row_count": 1,
+          "score": 0.2699,
+          "score_band": "blocked",
+          "hard_gates": [
+            "token_overlap_too_low"
+          ],
+          "blockers": [
+            "offline_scoring_only_not_runtime_match",
+            "not_auto_accept_allowed",
+            "alias_activation_not_allowed",
+            "gold_set_promotion_not_allowed",
+            "missing_quantity_evidence",
+            "missing_brand_evidence",
+            "private_code_chain_only_review_only",
+            "token_overlap_too_low"
+          ],
+          "may_auto_accept": false,
+          "may_activate_alias": false,
+          "may_match_runtime": false,
+          "may_enable_fuzzy_matching": false
+        },
+        {
+          "pair_id": "ignored_local_receipt_006:parsed_row_04:3603257->cp:cp_catalog_search_single_shufersal_179_7296073553281",
+          "canonical_product_id": "cp_catalog_search_single_shufersal_179_7296073553281",
+          "canonical_key": "cp_catalog_search_single_shufersal_179_7296073553281",
+          "canonical_name": "טורטיה חיטה מלאה 40*8גרם",
+          "barcode_aliases": [
+            "7296073553281"
+          ],
+          "current_price_count": 1,
+          "source_row_count": 1,
+          "score": 0.2699,
+          "score_band": "blocked",
+          "hard_gates": [
+            "token_overlap_too_low",
+            "variant_token_conflict"
+          ],
+          "blockers": [
+            "offline_scoring_only_not_runtime_match",
+            "not_auto_accept_allowed",
+            "alias_activation_not_allowed",
+            "gold_set_promotion_not_allowed",
+            "missing_quantity_evidence",
+            "missing_brand_evidence",
+            "private_code_chain_only_review_only",
+            "token_overlap_too_low",
+            "variant_token_conflict"
+          ],
+          "may_auto_accept": false,
+          "may_activate_alias": false,
+          "may_match_runtime": false,
+          "may_enable_fuzzy_matching": false
+        }
+      ]
+    },
+    {
+      "row_key": "ignored_local_receipt_006:parsed_row_05:3579610",
+      "receipt_id": "ignored_local_receipt_006",
+      "row_id": "parsed_row_05",
+      "code": "3579610",
+      "code_shape": "other_numeric_shape",
+      "chain_code": "7290027600007",
+      "chain_key": "shufersal",
+      "parsed_name": "פסטה רומן 500 ג",
+      "normalized_name": "פסטה רומן 500 גרם",
+      "source_context_status": "ocr_header_chain_only_not_store_evidence",
+      "store_ref": null,
+      "line_total": 3,
+      "top_candidates": [
+        {
+          "pair_id": "ignored_local_receipt_006:parsed_row_05:3579610->cp:cp_catalog_search_global_7290107871990",
+          "canonical_product_id": "cp_catalog_search_global_7290107871990",
+          "canonical_key": "cp_catalog_search_global_7290107871990",
+          "canonical_name": "פסטה צינורות 500 גרם",
+          "barcode_aliases": [
+            "7290107871990"
+          ],
+          "current_price_count": 2,
+          "source_row_count": 2,
+          "score": 0.507,
+          "score_band": "blocked",
+          "hard_gates": [
+            "ambiguous_score_tie"
+          ],
+          "blockers": [
+            "offline_scoring_only_not_runtime_match",
+            "not_auto_accept_allowed",
+            "alias_activation_not_allowed",
+            "gold_set_promotion_not_allowed",
+            "missing_brand_evidence",
+            "private_code_chain_only_review_only",
+            "ambiguous_score_tie"
+          ],
+          "may_auto_accept": false,
+          "may_activate_alias": false,
+          "may_match_runtime": false,
+          "may_enable_fuzzy_matching": false
+        },
+        {
+          "pair_id": "ignored_local_receipt_006:parsed_row_05:3579610->cp:cp_catalog_search_global_8008912010300",
+          "canonical_product_id": "cp_catalog_search_global_8008912010300",
+          "canonical_key": "cp_catalog_search_global_8008912010300",
+          "canonical_name": "פסטה פרפלה 500 גרם",
+          "barcode_aliases": [
+            "8008912010300"
+          ],
+          "current_price_count": 2,
+          "source_row_count": 2,
+          "score": 0.507,
+          "score_band": "blocked",
+          "hard_gates": [
+            "ambiguous_score_tie"
+          ],
+          "blockers": [
+            "offline_scoring_only_not_runtime_match",
+            "not_auto_accept_allowed",
+            "alias_activation_not_allowed",
+            "gold_set_promotion_not_allowed",
+            "missing_brand_evidence",
+            "private_code_chain_only_review_only",
+            "ambiguous_score_tie"
+          ],
+          "may_auto_accept": false,
+          "may_activate_alias": false,
+          "may_match_runtime": false,
+          "may_enable_fuzzy_matching": false
+        },
+        {
+          "pair_id": "ignored_local_receipt_006:parsed_row_05:3579610->cp:cp_catalog_search_single_shufersal_179_7296073011248",
+          "canonical_product_id": "cp_catalog_search_single_shufersal_179_7296073011248",
+          "canonical_key": "cp_catalog_search_single_shufersal_179_7296073011248",
+          "canonical_name": "פסטה פרפלה 500 גרם",
+          "barcode_aliases": [
+            "7296073011248"
+          ],
+          "current_price_count": 1,
+          "source_row_count": 1,
+          "score": 0.507,
+          "score_band": "blocked",
+          "hard_gates": [
+            "ambiguous_score_tie"
+          ],
+          "blockers": [
+            "offline_scoring_only_not_runtime_match",
+            "not_auto_accept_allowed",
+            "alias_activation_not_allowed",
+            "gold_set_promotion_not_allowed",
+            "missing_brand_evidence",
+            "private_code_chain_only_review_only",
+            "ambiguous_score_tie"
+          ],
+          "may_auto_accept": false,
+          "may_activate_alias": false,
+          "may_match_runtime": false,
+          "may_enable_fuzzy_matching": false
+        },
+        {
+          "pair_id": "ignored_local_receipt_006:parsed_row_05:3579610->cp:cp_catalog_search_global_7290000060217",
+          "canonical_product_id": "cp_catalog_search_global_7290000060217",
+          "canonical_key": "cp_catalog_search_global_7290000060217",
+          "canonical_name": "פסטה מקרוני 7 500 גרם",
+          "barcode_aliases": [
+            "7290000060217"
+          ],
+          "current_price_count": 2,
+          "source_row_count": 2,
+          "score": 0.487,
+          "score_band": "blocked",
+          "hard_gates": [
+            "ambiguous_score_tie"
+          ],
+          "blockers": [
+            "offline_scoring_only_not_runtime_match",
+            "not_auto_accept_allowed",
+            "alias_activation_not_allowed",
+            "gold_set_promotion_not_allowed",
+            "missing_brand_evidence",
+            "private_code_chain_only_review_only",
+            "ambiguous_score_tie"
+          ],
+          "may_auto_accept": false,
+          "may_activate_alias": false,
+          "may_match_runtime": false,
+          "may_enable_fuzzy_matching": false
+        },
+        {
+          "pair_id": "ignored_local_receipt_006:parsed_row_05:3579610->cp:cp_catalog_search_global_7290000060248",
+          "canonical_product_id": "cp_catalog_search_global_7290000060248",
+          "canonical_key": "cp_catalog_search_global_7290000060248",
+          "canonical_name": "פסטה אסם תלתלים 500 גרם",
+          "barcode_aliases": [
+            "7290000060248"
+          ],
+          "current_price_count": 2,
+          "source_row_count": 2,
+          "score": 0.487,
+          "score_band": "blocked",
+          "hard_gates": [
+            "ambiguous_score_tie"
+          ],
+          "blockers": [
+            "offline_scoring_only_not_runtime_match",
+            "not_auto_accept_allowed",
+            "alias_activation_not_allowed",
+            "gold_set_promotion_not_allowed",
+            "missing_brand_evidence",
+            "private_code_chain_only_review_only",
+            "ambiguous_score_tie"
+          ],
+          "may_auto_accept": false,
+          "may_activate_alias": false,
+          "may_match_runtime": false,
+          "may_enable_fuzzy_matching": false
+        }
+      ]
+    },
+    {
+      "row_key": "ignored_local_receipt_006:parsed_row_06:3580313",
+      "receipt_id": "ignored_local_receipt_006",
+      "row_id": "parsed_row_06",
+      "code": "3580313",
+      "code_shape": "other_numeric_shape",
+      "chain_code": "7290027600007",
+      "chain_key": "shufersal",
+      "parsed_name": "חמאה שופרסל 200",
+      "normalized_name": "חמאה שופרסל 200",
+      "source_context_status": "ocr_header_chain_only_not_store_evidence",
+      "store_ref": null,
+      "line_total": 2,
+      "top_candidates": [
+        {
+          "pair_id": "ignored_local_receipt_006:parsed_row_06:3580313->cp:cp_catalog_search_single_shufersal_179_4823077630057",
+          "canonical_product_id": "cp_catalog_search_single_shufersal_179_4823077630057",
+          "canonical_key": "cp_catalog_search_single_shufersal_179_4823077630057",
+          "canonical_name": "חמאה 82.5% רושן 200 גרם",
+          "barcode_aliases": [
+            "4823077630057"
+          ],
+          "current_price_count": 1,
+          "source_row_count": 1,
+          "score": 0.3234,
+          "score_band": "blocked",
+          "hard_gates": [
+            "token_overlap_too_low",
+            "ambiguous_score_tie"
+          ],
+          "blockers": [
+            "offline_scoring_only_not_runtime_match",
+            "not_auto_accept_allowed",
+            "alias_activation_not_allowed",
+            "gold_set_promotion_not_allowed",
+            "missing_quantity_evidence",
+            "missing_brand_evidence",
+            "private_code_chain_only_review_only",
+            "token_overlap_too_low",
+            "ambiguous_score_tie"
+          ],
+          "may_auto_accept": false,
+          "may_activate_alias": false,
+          "may_match_runtime": false,
+          "may_enable_fuzzy_matching": false
+        },
+        {
+          "pair_id": "ignored_local_receipt_006:parsed_row_06:3580313->cp:cp_catalog_search_single_shufersal_179_7296073005858",
+          "canonical_product_id": "cp_catalog_search_single_shufersal_179_7296073005858",
+          "canonical_key": "cp_catalog_search_single_shufersal_179_7296073005858",
+          "canonical_name": "בורגול שופרסל 500 גרם",
+          "barcode_aliases": [
+            "7296073005858"
+          ],
+          "current_price_count": 1,
+          "source_row_count": 1,
+          "score": 0.3201,
+          "score_band": "blocked",
+          "hard_gates": [
+            "token_overlap_too_low",
+            "ambiguous_score_tie"
+          ],
+          "blockers": [
+            "offline_scoring_only_not_runtime_match",
+            "not_auto_accept_allowed",
+            "alias_activation_not_allowed",
+            "gold_set_promotion_not_allowed",
+            "missing_quantity_evidence",
+            "private_code_chain_only_review_only",
+            "missing_category_evidence",
+            "token_overlap_too_low",
+            "ambiguous_score_tie"
+          ],
+          "may_auto_accept": false,
+          "may_activate_alias": false,
+          "may_match_runtime": false,
+          "may_enable_fuzzy_matching": false
+        },
+        {
+          "pair_id": "ignored_local_receipt_006:parsed_row_06:3580313->cp:cp_catalog_search_single_shufersal_179_7296073006053",
+          "canonical_product_id": "cp_catalog_search_single_shufersal_179_7296073006053",
+          "canonical_key": "cp_catalog_search_single_shufersal_179_7296073006053",
+          "canonical_name": "פרג שופרסל 100 גרם",
+          "barcode_aliases": [
+            "7296073006053"
+          ],
+          "current_price_count": 1,
+          "source_row_count": 1,
+          "score": 0.3201,
+          "score_band": "blocked",
+          "hard_gates": [
+            "token_overlap_too_low",
+            "ambiguous_score_tie"
+          ],
+          "blockers": [
+            "offline_scoring_only_not_runtime_match",
+            "not_auto_accept_allowed",
+            "alias_activation_not_allowed",
+            "gold_set_promotion_not_allowed",
+            "missing_quantity_evidence",
+            "private_code_chain_only_review_only",
+            "missing_category_evidence",
+            "token_overlap_too_low",
+            "ambiguous_score_tie"
+          ],
+          "may_auto_accept": false,
+          "may_activate_alias": false,
+          "may_match_runtime": false,
+          "may_enable_fuzzy_matching": false
+        },
+        {
+          "pair_id": "ignored_local_receipt_006:parsed_row_06:3580313->cp:cp_catalog_search_single_shufersal_179_7296073263845",
+          "canonical_product_id": "cp_catalog_search_single_shufersal_179_7296073263845",
+          "canonical_key": "cp_catalog_search_single_shufersal_179_7296073263845",
+          "canonical_name": "קינואה שופרסל 500 גרם",
+          "barcode_aliases": [
+            "7296073263845"
+          ],
+          "current_price_count": 1,
+          "source_row_count": 1,
+          "score": 0.3201,
+          "score_band": "blocked",
+          "hard_gates": [
+            "token_overlap_too_low",
+            "ambiguous_score_tie"
+          ],
+          "blockers": [
+            "offline_scoring_only_not_runtime_match",
+            "not_auto_accept_allowed",
+            "alias_activation_not_allowed",
+            "gold_set_promotion_not_allowed",
+            "missing_quantity_evidence",
+            "private_code_chain_only_review_only",
+            "missing_category_evidence",
+            "token_overlap_too_low",
+            "ambiguous_score_tie"
+          ],
+          "may_auto_accept": false,
+          "may_activate_alias": false,
+          "may_match_runtime": false,
+          "may_enable_fuzzy_matching": false
+        },
+        {
+          "pair_id": "ignored_local_receipt_006:parsed_row_06:3580313->cp:cp_catalog_search_single_shufersal_179_7290009011128",
+          "canonical_product_id": "cp_catalog_search_single_shufersal_179_7290009011128",
+          "canonical_key": "cp_catalog_search_single_shufersal_179_7290009011128",
+          "canonical_name": "נתחי סלמון טרי שופרסל לק",
+          "barcode_aliases": [
+            "7290009011128"
+          ],
+          "current_price_count": 1,
+          "source_row_count": 1,
+          "score": 0.3154,
+          "score_band": "blocked",
+          "hard_gates": [
+            "token_overlap_too_low",
+            "ambiguous_score_tie"
+          ],
+          "blockers": [
+            "offline_scoring_only_not_runtime_match",
+            "not_auto_accept_allowed",
+            "alias_activation_not_allowed",
+            "gold_set_promotion_not_allowed",
+            "missing_quantity_evidence",
+            "private_code_chain_only_review_only",
+            "missing_category_evidence",
+            "token_overlap_too_low",
+            "ambiguous_score_tie"
+          ],
+          "may_auto_accept": false,
+          "may_activate_alias": false,
+          "may_match_runtime": false,
+          "may_enable_fuzzy_matching": false
+        }
+      ]
+    },
+    {
+      "row_key": "ignored_local_receipt_006:parsed_row_07:3631824",
+      "receipt_id": "ignored_local_receipt_006",
+      "row_id": "parsed_row_07",
+      "code": "3631824",
+      "code_shape": "other_numeric_shape",
+      "chain_code": "7290027600007",
+      "chain_key": "shufersal",
+      "parsed_name": "חמאה שופרסל 200 גרם",
+      "normalized_name": "חמאה שופרסל 200 גרם",
+      "source_context_status": "ocr_header_chain_only_not_store_evidence",
+      "store_ref": null,
+      "line_total": 4.9,
+      "top_candidates": [
+        {
+          "pair_id": "ignored_local_receipt_006:parsed_row_07:3631824->cp:cp_catalog_search_single_shufersal_179_4823077630057",
+          "canonical_product_id": "cp_catalog_search_single_shufersal_179_4823077630057",
+          "canonical_key": "cp_catalog_search_single_shufersal_179_4823077630057",
+          "canonical_name": "חמאה 82.5% רושן 200 גרם",
+          "barcode_aliases": [
+            "4823077630057"
+          ],
+          "current_price_count": 1,
+          "source_row_count": 1,
+          "score": 0.469,
+          "score_band": "blocked",
+          "hard_gates": [
+            "ambiguous_score_tie"
+          ],
+          "blockers": [
+            "offline_scoring_only_not_runtime_match",
+            "not_auto_accept_allowed",
+            "alias_activation_not_allowed",
+            "gold_set_promotion_not_allowed",
+            "missing_brand_evidence",
+            "private_code_chain_only_review_only",
+            "ambiguous_score_tie"
+          ],
+          "may_auto_accept": false,
+          "may_activate_alias": false,
+          "may_match_runtime": false,
+          "may_enable_fuzzy_matching": false
+        },
+        {
+          "pair_id": "ignored_local_receipt_006:parsed_row_07:3631824->cp:cp_catalog_search_global_3451790562990",
+          "canonical_product_id": "cp_catalog_search_global_3451790562990",
+          "canonical_key": "cp_catalog_search_global_3451790562990",
+          "canonical_name": "חמאה מלוחה אלוויר 200 גר",
+          "barcode_aliases": [
+            "3451790562990"
+          ],
+          "current_price_count": 2,
+          "source_row_count": 2,
+          "score": 0.445,
+          "score_band": "blocked",
+          "hard_gates": [
+            "brand_manufacturer_conflict",
+            "ambiguous_score_tie"
+          ],
+          "blockers": [
+            "offline_scoring_only_not_runtime_match",
+            "not_auto_accept_allowed",
+            "alias_activation_not_allowed",
+            "gold_set_promotion_not_allowed",
+            "private_code_chain_only_review_only",
+            "brand_manufacturer_conflict",
+            "ambiguous_score_tie"
+          ],
+          "may_auto_accept": false,
+          "may_activate_alias": false,
+          "may_match_runtime": false,
+          "may_enable_fuzzy_matching": false
+        },
+        {
+          "pair_id": "ignored_local_receipt_006:parsed_row_07:3631824->cp:cp_catalog_search_global_7290000453897",
+          "canonical_product_id": "cp_catalog_search_global_7290000453897",
+          "canonical_key": "cp_catalog_search_global_7290000453897",
+          "canonical_name": "מרגרינה בטעם חמאה 200 גר",
+          "barcode_aliases": [
+            "7290000453897"
+          ],
+          "current_price_count": 2,
+          "source_row_count": 2,
+          "score": 0.445,
+          "score_band": "blocked",
+          "hard_gates": [
+            "variant_token_conflict",
+            "brand_manufacturer_conflict",
+            "ambiguous_score_tie"
+          ],
+          "blockers": [
+            "offline_scoring_only_not_runtime_match",
+            "not_auto_accept_allowed",
+            "alias_activation_not_allowed",
+            "gold_set_promotion_not_allowed",
+            "private_code_chain_only_review_only",
+            "variant_token_conflict",
+            "brand_manufacturer_conflict",
+            "ambiguous_score_tie"
+          ],
+          "may_auto_accept": false,
+          "may_activate_alias": false,
+          "may_match_runtime": false,
+          "may_enable_fuzzy_matching": false
+        },
+        {
+          "pair_id": "ignored_local_receipt_006:parsed_row_07:3631824->cp:cp_catalog_search_global_7290116932033",
+          "canonical_product_id": "cp_catalog_search_global_7290116932033",
+          "canonical_key": "cp_catalog_search_global_7290116932033",
+          "canonical_name": "חמאה מהדרין 200ג תנובה",
+          "barcode_aliases": [
+            "7290116932033"
+          ],
+          "current_price_count": 2,
+          "source_row_count": 2,
+          "score": 0.445,
+          "score_band": "blocked",
+          "hard_gates": [
+            "brand_manufacturer_conflict",
+            "ambiguous_score_tie"
+          ],
+          "blockers": [
+            "offline_scoring_only_not_runtime_match",
+            "not_auto_accept_allowed",
+            "alias_activation_not_allowed",
+            "gold_set_promotion_not_allowed",
+            "private_code_chain_only_review_only",
+            "brand_manufacturer_conflict",
+            "ambiguous_score_tie"
+          ],
+          "may_auto_accept": false,
+          "may_activate_alias": false,
+          "may_match_runtime": false,
+          "may_enable_fuzzy_matching": false
+        },
+        {
+          "pair_id": "ignored_local_receipt_006:parsed_row_07:3631824->cp:cp_catalog_search_global_7290102397747",
+          "canonical_product_id": "cp_catalog_search_global_7290102397747",
+          "canonical_key": "cp_catalog_search_global_7290102397747",
+          "canonical_name": "מוצרלה נעם 200 גרם",
+          "barcode_aliases": [
+            "7290102397747"
+          ],
+          "current_price_count": 2,
+          "source_row_count": 2,
+          "score": 0.3962,
+          "score_band": "blocked",
+          "hard_gates": [
+            "token_overlap_too_low"
+          ],
+          "blockers": [
+            "offline_scoring_only_not_runtime_match",
+            "not_auto_accept_allowed",
+            "alias_activation_not_allowed",
+            "gold_set_promotion_not_allowed",
+            "missing_brand_evidence",
+            "private_code_chain_only_review_only",
+            "missing_category_evidence",
+            "token_overlap_too_low"
+          ],
+          "may_auto_accept": false,
+          "may_activate_alias": false,
+          "may_match_runtime": false,
+          "may_enable_fuzzy_matching": false
+        }
+      ]
+    },
+    {
+      "row_key": "ignored_local_receipt_009:parsed_row_01:7290117264492",
+      "receipt_id": "ignored_local_receipt_009",
+      "row_id": "parsed_row_01",
+      "code": "7290117264492",
+      "code_shape": "global_ean13_shape",
+      "chain_code": "7290058140886",
+      "chain_key": "rami_levy",
+      "parsed_name": "דבש רמי לוי",
+      "normalized_name": "דבש רמי לוי",
+      "source_context_status": "ocr_header_chain_only_not_store_evidence",
+      "store_ref": null,
+      "line_total": 15.9,
+      "top_candidates": []
+    },
+    {
+      "row_key": "ignored_local_receipt_009:parsed_row_02:7290117264492",
+      "receipt_id": "ignored_local_receipt_009",
+      "row_id": "parsed_row_02",
+      "code": "7290117264492",
+      "code_shape": "global_ean13_shape",
+      "chain_code": "7290058140886",
+      "chain_key": "rami_levy",
+      "parsed_name": "דבש רמי לוי",
+      "normalized_name": "דבש רמי לוי",
+      "source_context_status": "ocr_header_chain_only_not_store_evidence",
+      "store_ref": null,
+      "line_total": 15.9,
+      "top_candidates": []
+    },
+    {
+      "row_key": "ignored_local_receipt_011:parsed_row_01:3281765",
+      "receipt_id": "ignored_local_receipt_011",
+      "row_id": "parsed_row_01",
+      "code": "3281765",
+      "code_shape": "other_numeric_shape",
+      "chain_code": "7290027600007",
+      "chain_key": "shufersal",
+      "parsed_name": "נוזל כלים אקולר",
+      "normalized_name": "נוזל כלים אקולר",
+      "source_context_status": "ocr_header_chain_only_not_store_evidence",
+      "store_ref": null,
+      "line_total": 2,
+      "top_candidates": [
+        {
+          "pair_id": "ignored_local_receipt_011:parsed_row_01:3281765->cp:cp_catalog_search_single_shufersal_179_7290020188168",
+          "canonical_product_id": "cp_catalog_search_single_shufersal_179_7290020188168",
+          "canonical_key": "cp_catalog_search_single_shufersal_179_7290020188168",
+          "canonical_name": "נוזל כלים תפוח 750מ XPO",
+          "barcode_aliases": [
+            "7290020188168"
+          ],
+          "current_price_count": 1,
+          "source_row_count": 1,
+          "score": 0.2898,
+          "score_band": "blocked",
+          "hard_gates": [
+            "token_overlap_too_low",
+            "variant_token_conflict",
+            "brand_manufacturer_conflict",
+            "ambiguous_score_tie"
+          ],
+          "blockers": [
+            "offline_scoring_only_not_runtime_match",
+            "not_auto_accept_allowed",
+            "alias_activation_not_allowed",
+            "gold_set_promotion_not_allowed",
+            "missing_quantity_evidence",
+            "private_code_chain_only_review_only",
+            "token_overlap_too_low",
+            "variant_token_conflict",
+            "brand_manufacturer_conflict",
+            "ambiguous_score_tie"
+          ],
+          "may_auto_accept": false,
+          "may_activate_alias": false,
+          "may_match_runtime": false,
+          "may_enable_fuzzy_matching": false
+        },
+        {
+          "pair_id": "ignored_local_receipt_011:parsed_row_01:3281765->cp:cp_catalog_search_single_shufersal_179_7290020188199",
+          "canonical_product_id": "cp_catalog_search_single_shufersal_179_7290020188199",
+          "canonical_key": "cp_catalog_search_single_shufersal_179_7290020188199",
+          "canonical_name": "נוזל כלים תפוח 1ל XPO",
+          "barcode_aliases": [
+            "7290020188199"
+          ],
+          "current_price_count": 1,
+          "source_row_count": 1,
+          "score": 0.2898,
+          "score_band": "blocked",
+          "hard_gates": [
+            "token_overlap_too_low",
+            "variant_token_conflict",
+            "brand_manufacturer_conflict",
+            "ambiguous_score_tie"
+          ],
+          "blockers": [
+            "offline_scoring_only_not_runtime_match",
+            "not_auto_accept_allowed",
+            "alias_activation_not_allowed",
+            "gold_set_promotion_not_allowed",
+            "missing_quantity_evidence",
+            "private_code_chain_only_review_only",
+            "token_overlap_too_low",
+            "variant_token_conflict",
+            "brand_manufacturer_conflict",
+            "ambiguous_score_tie"
+          ],
+          "may_auto_accept": false,
+          "may_activate_alias": false,
+          "may_match_runtime": false,
+          "may_enable_fuzzy_matching": false
+        },
+        {
+          "pair_id": "ignored_local_receipt_011:parsed_row_01:3281765->cp:cp_catalog_search_single_shufersal_179_7290011996222",
+          "canonical_product_id": "cp_catalog_search_single_shufersal_179_7290011996222",
+          "canonical_key": "cp_catalog_search_single_shufersal_179_7290011996222",
+          "canonical_name": "נוזל אגוזי קוקוס 400 מ\"ל",
+          "barcode_aliases": [
+            "7290011996222"
+          ],
+          "current_price_count": 1,
+          "source_row_count": 1,
+          "score": 0.1954,
+          "score_band": "blocked",
+          "hard_gates": [
+            "token_overlap_too_low",
+            "brand_manufacturer_conflict"
+          ],
+          "blockers": [
+            "offline_scoring_only_not_runtime_match",
+            "not_auto_accept_allowed",
+            "alias_activation_not_allowed",
+            "gold_set_promotion_not_allowed",
+            "missing_quantity_evidence",
+            "private_code_chain_only_review_only",
+            "missing_category_evidence",
+            "token_overlap_too_low",
+            "brand_manufacturer_conflict"
+          ],
+          "may_auto_accept": false,
+          "may_activate_alias": false,
+          "may_match_runtime": false,
+          "may_enable_fuzzy_matching": false
+        },
+        {
+          "pair_id": "ignored_local_receipt_011:parsed_row_01:3281765->cp:cp_catalog_search_single_shufersal_179_7290012962448",
+          "canonical_product_id": "cp_catalog_search_single_shufersal_179_7290012962448",
+          "canonical_key": "cp_catalog_search_single_shufersal_179_7290012962448",
+          "canonical_name": "מדליק פחמים נוזל250 איזי",
+          "barcode_aliases": [
+            "7290012962448"
+          ],
+          "current_price_count": 1,
+          "source_row_count": 1,
+          "score": 0.1954,
+          "score_band": "blocked",
+          "hard_gates": [
+            "token_overlap_too_low",
+            "brand_manufacturer_conflict"
+          ],
+          "blockers": [
+            "offline_scoring_only_not_runtime_match",
+            "not_auto_accept_allowed",
+            "alias_activation_not_allowed",
+            "gold_set_promotion_not_allowed",
+            "missing_quantity_evidence",
+            "private_code_chain_only_review_only",
+            "missing_category_evidence",
+            "token_overlap_too_low",
+            "brand_manufacturer_conflict"
+          ],
+          "may_auto_accept": false,
+          "may_activate_alias": false,
+          "may_match_runtime": false,
+          "may_enable_fuzzy_matching": false
+        },
+        {
+          "pair_id": "ignored_local_receipt_011:parsed_row_01:3281765->cp:cp_catalog_search_single_shufersal_179_7296073726128",
+          "canonical_product_id": "cp_catalog_search_single_shufersal_179_7296073726128",
+          "canonical_key": "cp_catalog_search_single_shufersal_179_7296073726128",
+          "canonical_name": "נוזל קוקוס 400 מ\"ל FU",
+          "barcode_aliases": [
+            "7296073726128"
+          ],
+          "current_price_count": 1,
+          "source_row_count": 1,
+          "score": 0.1954,
+          "score_band": "blocked",
+          "hard_gates": [
+            "token_overlap_too_low",
+            "brand_manufacturer_conflict"
+          ],
+          "blockers": [
+            "offline_scoring_only_not_runtime_match",
+            "not_auto_accept_allowed",
+            "alias_activation_not_allowed",
+            "gold_set_promotion_not_allowed",
+            "missing_quantity_evidence",
+            "private_code_chain_only_review_only",
+            "missing_category_evidence",
+            "token_overlap_too_low",
+            "brand_manufacturer_conflict"
+          ],
+          "may_auto_accept": false,
+          "may_activate_alias": false,
+          "may_match_runtime": false,
+          "may_enable_fuzzy_matching": false
+        }
+      ]
+    },
+    {
+      "row_key": "ignored_local_receipt_019:parsed_row_01:7296073515357",
+      "receipt_id": "ignored_local_receipt_019",
+      "row_id": "parsed_row_01",
+      "code": "7296073515357",
+      "code_shape": "global_ean13_shape",
+      "chain_code": "7290027600007",
+      "chain_key": "shufersal",
+      "parsed_name": "פיתו אסליות 5ית",
+      "normalized_name": "פיתו אסליות 5 ית",
+      "source_context_status": "ocr_header_chain_only_not_store_evidence",
+      "store_ref": null,
+      "line_total": 10,
+      "top_candidates": []
+    },
+    {
+      "row_key": "ignored_local_receipt_021:parsed_row_01:501141753976",
+      "receipt_id": "ignored_local_receipt_021",
+      "row_id": "parsed_row_01",
+      "code": "501141753976",
+      "code_shape": "global_upca_shape",
+      "chain_code": null,
+      "chain_key": null,
+      "parsed_name": "סנליות פיניש ?",
+      "normalized_name": "סנליות פיניש",
+      "source_context_status": null,
+      "store_ref": null,
+      "line_total": 39.9,
+      "top_candidates": []
+    },
+    {
+      "row_key": "ignored_local_receipt_021:parsed_row_02:290011199395",
+      "receipt_id": "ignored_local_receipt_021",
+      "row_id": "parsed_row_02",
+      "code": "290011199395",
+      "code_shape": "global_upca_shape",
+      "chain_code": null,
+      "chain_key": null,
+      "parsed_name": "קטשופ היינץ רפ ?",
+      "normalized_name": "קטשופ היינץ רפ",
+      "source_context_status": null,
+      "store_ref": null,
+      "line_total": 11.99,
+      "top_candidates": []
+    },
+    {
+      "row_key": "ignored_local_receipt_021:parsed_row_03:7702018981564",
+      "receipt_id": "ignored_local_receipt_021",
+      "row_id": "parsed_row_03",
+      "code": "7702018981564",
+      "code_shape": "global_ean13_shape",
+      "chain_code": null,
+      "chain_key": null,
+      "parsed_name": "גילוח גיל",
+      "normalized_name": "גילוח גיל",
+      "source_context_status": null,
+      "store_ref": null,
+      "line_total": 14.9,
+      "top_candidates": []
+    },
+    {
+      "row_key": "ignored_local_receipt_023:parsed_row_01:8410376037883",
+      "receipt_id": "ignored_local_receipt_023",
+      "row_id": "parsed_row_01",
+      "code": "8410376037883",
+      "code_shape": "global_ean13_shape",
+      "chain_code": "7290058140886",
+      "chain_key": "rami_levy",
+      "parsed_name": "עוגיות שוקולד ציפס ל",
+      "normalized_name": "עוגיות שוקולד ציפס ל",
+      "source_context_status": "fixture_filename_chain_only_not_store_evidence",
+      "store_ref": null,
+      "line_total": 37.2,
+      "top_candidates": []
+    },
+    {
+      "row_key": "ignored_local_receipt_023:parsed_row_02:8410376061772",
+      "receipt_id": "ignored_local_receipt_023",
+      "row_id": "parsed_row_02",
+      "code": "8410376061772",
+      "code_shape": "global_ean13_shape",
+      "chain_code": "7290058140886",
+      "chain_key": "rami_levy",
+      "parsed_name": "גולון-ביסקויט ל.גלוט",
+      "normalized_name": "גולון ביסקויט ל גלוט",
+      "source_context_status": "fixture_filename_chain_only_not_store_evidence",
+      "store_ref": null,
+      "line_total": 41.8,
+      "top_candidates": []
+    },
+    {
+      "row_key": "ignored_local_receipt_023:parsed_row_03:8410376064353",
+      "receipt_id": "ignored_local_receipt_023",
+      "row_id": "parsed_row_03",
+      "code": "8410376064353",
+      "code_shape": "global_ean13_shape",
+      "chain_code": "7290058140886",
+      "chain_key": "rami_levy",
+      "parsed_name": "ביסקוויט עם מילוי קר",
+      "normalized_name": "ביסקוויט עם מילוי קר",
+      "source_context_status": "fixture_filename_chain_only_not_store_evidence",
+      "store_ref": null,
+      "line_total": 120,
+      "top_candidates": []
+    },
+    {
+      "row_key": "ignored_local_receipt_023:parsed_row_04:7290000189192",
+      "receipt_id": "ignored_local_receipt_023",
+      "row_id": "parsed_row_04",
+      "code": "7290000189192",
+      "code_shape": "global_ean13_shape",
+      "chain_code": "7290058140886",
+      "chain_key": "rami_levy",
+      "parsed_name": "סופר מטלית מטליות",
+      "normalized_name": "סופר מטלית מטליות",
+      "source_context_status": "fixture_filename_chain_only_not_store_evidence",
+      "store_ref": null,
+      "line_total": 15.9,
+      "top_candidates": []
+    },
+    {
+      "row_key": "ignored_local_receipt_023:parsed_row_05:884912129512",
+      "receipt_id": "ignored_local_receipt_023",
+      "row_id": "parsed_row_05",
+      "code": "884912129512",
+      "code_shape": "global_upca_shape",
+      "chain_code": "7290058140886",
+      "chain_key": "rami_levy",
+      "parsed_name": "קוקו פבלס דגני בו",
+      "normalized_name": "קוקו פבלס דגני בו",
+      "source_context_status": "fixture_filename_chain_only_not_store_evidence",
+      "store_ref": null,
+      "line_total": 21.6,
+      "top_candidates": []
+    },
+    {
+      "row_key": "ignored_local_receipt_023:parsed_row_06:7290119373048",
+      "receipt_id": "ignored_local_receipt_023",
+      "row_id": "parsed_row_06",
+      "code": "7290119373048",
+      "code_shape": "global_ean13_shape",
+      "chain_code": "7290058140886",
+      "chain_key": "rami_levy",
+      "parsed_name": "פסק זמן מילוי וופ",
+      "normalized_name": "פסק זמן מילוי וופ",
+      "source_context_status": "fixture_filename_chain_only_not_store_evidence",
+      "store_ref": null,
+      "line_total": 10.7,
+      "top_candidates": []
+    },
+    {
+      "row_key": "ignored_local_receipt_023:parsed_row_07:7290016272796",
+      "receipt_id": "ignored_local_receipt_023",
+      "row_id": "parsed_row_07",
+      "code": "7290016272796",
+      "code_shape": "global_ean13_shape",
+      "chain_code": "7290058140886",
+      "chain_key": "rami_levy",
+      "parsed_name": "נייר טואלט רמי לו",
+      "normalized_name": "נייר טואלט רמי לו",
+      "source_context_status": "fixture_filename_chain_only_not_store_evidence",
+      "store_ref": null,
+      "line_total": 29.9,
+      "top_candidates": []
+    }
+  ],
+  "capability_flags": {
+    "mayAutoAcceptAliases": false,
+    "mayActivateAliases": false,
+    "mayMatchRuntime": false,
+    "mayEnableFuzzyMatching": false,
+    "mayWriteDb": false,
+    "mayPromoteLiveProof": false
+  },
+  "blockers": [
+    "offline_fuzzy_candidates_are_review_only",
+    "runtime_fuzzy_matching_not_enabled",
+    "false_positive_evaluator_required_before_any_promotion",
+    "source_review_required_before_alias_activation",
+    "db_writes_not_allowed_by_this_report",
+    "live_proof_not_promoted_by_offline_candidates"
+  ]
+}
