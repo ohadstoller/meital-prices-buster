@@ -1,0 +1,750 @@
+{
+  "artifact": "live_railway_smoke",
+  "baseUrl": "https://web-production-f564a.up.railway.app",
+  "receiptInput": "local_test_receipt_uploaded",
+  "proofContext": {
+    "environment": "remote",
+    "proofScope": "remote_unasserted_deploy_smoke",
+    "acceptedAsCurrentLocalProof": false,
+    "acceptedAsLatestProof": false,
+    "freshness": "remote_deploy_version_readback_latest_unasserted",
+    "deployedCommitSha": "9e4014dad445f8296476b09be1a0898aaad2801c",
+    "deployedBranch": "main",
+    "expectedCommitSha": null
+  },
+  "version": {
+    "status": 200,
+    "git": {
+      "commitSha": "9e4014dad445f8296476b09be1a0898aaad2801c",
+      "branch": "main"
+    },
+    "railway": {
+      "deploymentId": "ef897bdf-7e69-4bfe-826f-5dbb32a87431",
+      "environmentName": "production",
+      "projectId": "428884af-5dee-475e-ad1b-a258aa3add80",
+      "serviceId": "ba0564ce-d5dd-4055-9fa6-b746003fabe5",
+      "serviceName": "web"
+    }
+  },
+  "health": {
+    "status": 200,
+    "seedCounts": {
+      "chains": 2,
+      "stores": 4,
+      "canonicalProducts": 10975,
+      "sourceProducts": 12577,
+      "inactiveProductAliases": 10975,
+      "storePrices": 12602
+    }
+  },
+  "scan": {
+    "status": 200,
+    "sessionIdPresent": true,
+    "products": 0,
+    "unmatched": 57,
+    "locatedRows": 4,
+    "locatedButNotCheaper": 4,
+    "trueUnmatched": 53,
+    "unmatchedReasonCounts": {
+      "no_seed_source_match": 38,
+      "matched_source_price_missing": 2,
+      "ambiguous_receipt_unit_price": 8,
+      "matched_source_not_cheaper": 4,
+      "matched_runtime_candidate_price_missing": 5
+    },
+    "intake": {
+      "mode": "google_vision_ocr_code_name_price_lines",
+      "ocrAttempted": true,
+      "evidenceStatus": "ocr_benchmark_accepted_exact_code_and_name_price_lines",
+      "detectedReceiptTotal": null,
+      "sanitizedHeaderText": "shufersal chain_only",
+      "diagnostics": {
+        "ocrLineCount": 218,
+        "normalizedCandidateCount": 57,
+        "rejectedRowCount": 27,
+        "strategyCounts": {
+          "layout_columnar_code_name_row": 30,
+          "columnar_code_name_block": 27
+        },
+        "layoutCounters": {
+          "pages": 1,
+          "blocks": 182,
+          "tokens": 548
+        },
+        "parsedLineCount": 57
+      },
+      "blockers": [
+        "ocr_output_name_only_rows_runtime_candidate_gated",
+        "broad_ocr_live_proof_blocked_until_source_alias_expansion",
+        "price_comparison_evaluator_gate_blocked"
+      ]
+    },
+    "capabilityFlags": {
+      "dbSeedRead": true,
+      "sourceCodeExactMatchingEnabled": true,
+      "activeAliasMatchingEnabled": true,
+      "broadFuzzyMatchingEnabled": false,
+      "fuzzyMatchingEnabled": false,
+      "guardedRuntimeCandidateMatchingEnabled": true,
+      "matchingMode": "guarded_runtime_candidates",
+      "runtimeCandidateMatchingEnabled": true,
+      "ocrProviderConfigured": true,
+      "ocrProviderExecutionAllowed": true,
+      "storePricesAvailable": true,
+      "livePriceComparisonReady": false,
+      "comparisonScope": {
+        "mode": "approved_evidence_store_set",
+        "chainCount": 2,
+        "storeCount": 4,
+        "includesBroaderProofStores": true,
+        "releaseStatus": "diagnostic_until_live_smoke"
+      }
+    },
+    "details": {
+      "included": true,
+      "schemaVersion": 1,
+      "redactionPolicy": "allowlisted_product_row_fields"
+    },
+    "matchedProducts": [],
+    "unmatchedProducts": [
+      {
+        "id": "ocr_line_1",
+        "name": "דנטאלית תעודת משלוח שופרסל",
+        "nameSource": "columnar",
+        "barcode": "19500617706",
+        "pricePaid": 0,
+        "receiptUnitPrice": null,
+        "receiptQuantity": null,
+        "receiptLineTotal": null,
+        "reason": "no_seed_source_match"
+      },
+      {
+        "id": "ocr_line_2",
+        "name": "עוסק מורשה",
+        "nameSource": "columnar",
+        "barcode": "520022732",
+        "pricePaid": 0,
+        "receiptUnitPrice": null,
+        "receiptQuantity": null,
+        "receiptLineTotal": null,
+        "reason": "no_seed_source_match"
+      },
+      {
+        "id": "ocr_line_3",
+        "name": "א עוסקים ת הזמנה",
+        "nameSource": "columnar",
+        "barcode": "557652476",
+        "pricePaid": 0,
+        "receiptUnitPrice": null,
+        "receiptQuantity": null,
+        "receiptLineTotal": null,
+        "reason": "no_seed_source_match"
+      },
+      {
+        "id": "ocr_line_4",
+        "name": "פקס 03-",
+        "nameSource": "columnar",
+        "barcode": "9483838",
+        "pricePaid": 0,
+        "receiptUnitPrice": null,
+        "receiptQuantity": null,
+        "receiptLineTotal": null,
+        "reason": "no_seed_source_match"
+      },
+      {
+        "id": "ocr_line_5",
+        "name": "מס הזמנה",
+        "nameSource": "columnar",
+        "barcode": "3536315",
+        "pricePaid": 0,
+        "receiptUnitPrice": null,
+        "receiptQuantity": null,
+        "receiptLineTotal": null,
+        "reason": "no_seed_source_match"
+      },
+      {
+        "id": "ocr_line_6",
+        "name": "שמן קנולה מועשר 750 מ\"ל יח",
+        "nameSource": "columnar",
+        "barcode": "243566",
+        "pricePaid": 0,
+        "receiptUnitPrice": null,
+        "receiptQuantity": null,
+        "receiptLineTotal": null,
+        "reason": "no_seed_source_match"
+      },
+      {
+        "id": "ocr_line_7",
+        "name": "אפונה 500 גרם יח",
+        "nameSource": "columnar",
+        "barcode": "3643684",
+        "pricePaid": 5.9,
+        "receiptUnitPrice": null,
+        "receiptQuantity": null,
+        "receiptLineTotal": 5.9,
+        "reason": "no_seed_source_match"
+      },
+      {
+        "id": "ocr_line_8",
+        "name": "חטיף חלבון וניל קראנץ 60 ג יח",
+        "nameSource": "columnar",
+        "barcode": "7290018043295",
+        "pricePaid": 0,
+        "receiptUnitPrice": null,
+        "receiptQuantity": null,
+        "receiptLineTotal": null,
+        "reason": "no_seed_source_match"
+      },
+      {
+        "id": "ocr_line_9",
+        "name": "פריכיות פלפל שחור 30 גרם יח",
+        "nameSource": "columnar",
+        "barcode": "7290110560300",
+        "pricePaid": 0,
+        "receiptUnitPrice": null,
+        "receiptQuantity": null,
+        "receiptLineTotal": null,
+        "reason": "matched_source_price_missing"
+      },
+      {
+        "id": "ocr_line_10",
+        "name": "פריכיות משולש מלח ים 30 גר יח",
+        "nameSource": "columnar",
+        "barcode": "7290110560317",
+        "pricePaid": 0,
+        "receiptUnitPrice": null,
+        "receiptQuantity": null,
+        "receiptLineTotal": null,
+        "reason": "ambiguous_receipt_unit_price"
+      },
+      {
+        "id": "ocr_line_11",
+        "name": "פריכיות משולשות אפונה 30 ג יח",
+        "nameSource": "columnar",
+        "barcode": "7290110560324",
+        "pricePaid": 0,
+        "receiptUnitPrice": null,
+        "receiptQuantity": null,
+        "receiptLineTotal": null,
+        "reason": "no_seed_source_match"
+      },
+      {
+        "id": "ocr_line_12",
+        "name": "פריכיות תפו\"א אורז 30 גרם יח",
+        "nameSource": "columnar",
+        "barcode": "7290112332585",
+        "pricePaid": 0,
+        "receiptUnitPrice": null,
+        "receiptQuantity": null,
+        "receiptLineTotal": null,
+        "reason": "no_seed_source_match"
+      },
+      {
+        "id": "ocr_line_13",
+        "name": "פריכתפו\"א אפונה סלק 30 ג יח",
+        "nameSource": "columnar",
+        "barcode": "7290112353412",
+        "pricePaid": 0,
+        "receiptUnitPrice": null,
+        "receiptQuantity": null,
+        "receiptLineTotal": null,
+        "reason": "no_seed_source_match"
+      },
+      {
+        "id": "ocr_line_14",
+        "name": "כרוב כבוש בית השיטה 560 יח",
+        "nameSource": "columnar",
+        "barcode": "7290113192577",
+        "pricePaid": 8.19,
+        "receiptUnitPrice": null,
+        "receiptQuantity": null,
+        "receiptLineTotal": 8.19,
+        "reason": "matched_source_not_cheaper"
+      },
+      {
+        "id": "ocr_line_15",
+        "name": "חרוזית קוקטייל זיתים 275 ג יח",
+        "nameSource": "columnar",
+        "barcode": "7290113193017",
+        "pricePaid": 13.9,
+        "receiptUnitPrice": null,
+        "receiptQuantity": null,
+        "receiptLineTotal": 13.9,
+        "reason": "matched_source_not_cheaper"
+      },
+      {
+        "id": "ocr_line_16",
+        "name": "זית שחור חרוזית קלמטה 560 יח",
+        "nameSource": "columnar",
+        "barcode": "7290113193031",
+        "pricePaid": 13.9,
+        "receiptUnitPrice": null,
+        "receiptQuantity": null,
+        "receiptLineTotal": 13.9,
+        "reason": "matched_source_not_cheaper"
+      },
+      {
+        "id": "ocr_line_17",
+        "name": "גב לבנה רכה שומן 250 ג יח",
+        "nameSource": "columnar",
+        "barcode": "48185",
+        "pricePaid": 0,
+        "receiptUnitPrice": null,
+        "receiptQuantity": null,
+        "receiptLineTotal": null,
+        "reason": "no_seed_source_match"
+      },
+      {
+        "id": "ocr_line_18",
+        "name": "גב עמק פרוס 28 קופסא 400 ג יח",
+        "nameSource": "columnar",
+        "barcode": "4125776",
+        "pricePaid": 0,
+        "receiptUnitPrice": null,
+        "receiptQuantity": null,
+        "receiptLineTotal": null,
+        "reason": "no_seed_source_match"
+      },
+      {
+        "id": "ocr_line_19",
+        "name": "2868996 קוטג קוטג 250 רכיבים גרם טבעי בעלז 250 ג יח יח",
+        "nameSource": "columnar",
+        "barcode": "4127329",
+        "pricePaid": 0,
+        "receiptUnitPrice": null,
+        "receiptQuantity": null,
+        "receiptLineTotal": null,
+        "reason": "no_seed_source_match"
+      },
+      {
+        "id": "ocr_line_20",
+        "name": "חלב בקרטון שומן ל יח",
+        "nameSource": "columnar",
+        "barcode": "4131074",
+        "pricePaid": 0,
+        "receiptUnitPrice": null,
+        "receiptQuantity": null,
+        "receiptLineTotal": null,
+        "reason": "no_seed_source_match"
+      },
+      {
+        "id": "ocr_line_21",
+        "name": "צפתית מעודנת פיראוס 200 ג יח",
+        "nameSource": "columnar",
+        "barcode": "4131814",
+        "pricePaid": 0,
+        "receiptUnitPrice": null,
+        "receiptQuantity": null,
+        "receiptLineTotal": null,
+        "reason": "no_seed_source_match"
+      },
+      {
+        "id": "ocr_line_22",
+        "name": "גבינת פרמזן גבע 200 גר יח",
+        "nameSource": "columnar",
+        "barcode": "7290014759985",
+        "pricePaid": 25.5,
+        "receiptUnitPrice": null,
+        "receiptQuantity": null,
+        "receiptLineTotal": 25.5,
+        "reason": "matched_source_not_cheaper"
+      },
+      {
+        "id": "ocr_line_23",
+        "name": "ביצים שופרסל 12 יחידות יח",
+        "nameSource": "columnar",
+        "barcode": "7296073224709",
+        "pricePaid": 0,
+        "receiptUnitPrice": null,
+        "receiptQuantity": null,
+        "receiptLineTotal": null,
+        "reason": "ambiguous_receipt_unit_price"
+      },
+      {
+        "id": "ocr_line_24",
+        "name": "ביצים ארוזות 12 יחידות יח",
+        "nameSource": "columnar",
+        "barcode": "7290015710084",
+        "pricePaid": 0,
+        "receiptUnitPrice": null,
+        "receiptQuantity": null,
+        "receiptLineTotal": null,
+        "reason": "no_seed_source_match"
+      },
+      {
+        "id": "ocr_line_25",
+        "name": "גבינת עמק 28 חריץ במשקל קג",
+        "nameSource": "columnar",
+        "barcode": "55350",
+        "pricePaid": 0,
+        "receiptUnitPrice": null,
+        "receiptQuantity": null,
+        "receiptLineTotal": null,
+        "reason": "no_seed_source_match"
+      },
+      {
+        "id": "ocr_line_26",
+        "name": "מוצרלה בגליל 22 במשקל קג",
+        "nameSource": "columnar",
+        "barcode": "554815",
+        "pricePaid": 0,
+        "receiptUnitPrice": null,
+        "receiptQuantity": null,
+        "receiptLineTotal": null,
+        "reason": "no_seed_source_match"
+      },
+      {
+        "id": "ocr_line_27",
+        "name": "סנובון לובר 55 גרם יח",
+        "nameSource": "columnar",
+        "barcode": "287485",
+        "pricePaid": 0,
+        "receiptUnitPrice": null,
+        "receiptQuantity": null,
+        "receiptLineTotal": null,
+        "reason": "no_seed_source_match"
+      },
+      {
+        "id": "ocr_line_28",
+        "name": "נוזל כלים אקולוגי 700 מ\"ל יח",
+        "nameSource": "columnar",
+        "barcode": "7290011765620",
+        "pricePaid": 9.9,
+        "receiptUnitPrice": null,
+        "receiptQuantity": null,
+        "receiptLineTotal": 9.9,
+        "reason": "no_seed_source_match"
+      },
+      {
+        "id": "ocr_line_29",
+        "name": "נוזל לניקוי אסלות 750 מ\"ל יח",
+        "nameSource": "columnar",
+        "barcode": "7290108351729",
+        "pricePaid": 11.9,
+        "receiptUnitPrice": null,
+        "receiptQuantity": null,
+        "receiptLineTotal": 11.9,
+        "reason": "no_seed_source_match"
+      },
+      {
+        "id": "ocr_line_30",
+        "name": "של קין 36 .6 ראשון לציון 5802 60 402 260 1533",
+        "nameSource": "columnar",
+        "barcode": "16331",
+        "pricePaid": 0,
+        "receiptUnitPrice": null,
+        "receiptQuantity": null,
+        "receiptLineTotal": null,
+        "reason": "no_seed_source_match"
+      },
+      {
+        "id": "ocr_line_31",
+        "name": "שמן קנולה מועשר 750 מ\"ל",
+        "nameSource": "columnar",
+        "barcode": "243566",
+        "pricePaid": 0,
+        "receiptUnitPrice": null,
+        "receiptQuantity": null,
+        "receiptLineTotal": null,
+        "reason": "no_seed_source_match"
+      },
+      {
+        "id": "ocr_line_32",
+        "name": "אפונה 500 גרם",
+        "nameSource": "columnar",
+        "barcode": "3643684",
+        "pricePaid": 0,
+        "receiptUnitPrice": null,
+        "receiptQuantity": null,
+        "receiptLineTotal": null,
+        "reason": "matched_runtime_candidate_price_missing"
+      },
+      {
+        "id": "ocr_line_33",
+        "name": "חטיף חלבון וניל קראנץ60ג",
+        "nameSource": "columnar",
+        "barcode": "7290018043295",
+        "pricePaid": 0,
+        "receiptUnitPrice": null,
+        "receiptQuantity": null,
+        "receiptLineTotal": null,
+        "reason": "no_seed_source_match"
+      },
+      {
+        "id": "ocr_line_34",
+        "name": "פריכיות פלפל שחור30 גרם",
+        "nameSource": "columnar",
+        "barcode": "7290110560300",
+        "pricePaid": 0,
+        "receiptUnitPrice": null,
+        "receiptQuantity": null,
+        "receiptLineTotal": null,
+        "reason": "matched_source_price_missing"
+      },
+      {
+        "id": "ocr_line_35",
+        "name": "פריכיות משולש מלח ים30גר",
+        "nameSource": "columnar",
+        "barcode": "7290110560317",
+        "pricePaid": 0,
+        "receiptUnitPrice": null,
+        "receiptQuantity": null,
+        "receiptLineTotal": null,
+        "reason": "ambiguous_receipt_unit_price"
+      },
+      {
+        "id": "ocr_line_36",
+        "name": "פריכיות משולשות אפונה30ג",
+        "nameSource": "columnar",
+        "barcode": "7290110560324",
+        "pricePaid": 0,
+        "receiptUnitPrice": null,
+        "receiptQuantity": null,
+        "receiptLineTotal": null,
+        "reason": "no_seed_source_match"
+      },
+      {
+        "id": "ocr_line_37",
+        "name": "פריכיות תפו\"א אורז30 גרם",
+        "nameSource": "columnar",
+        "barcode": "7290112332585",
+        "pricePaid": 0,
+        "receiptUnitPrice": null,
+        "receiptQuantity": null,
+        "receiptLineTotal": null,
+        "reason": "no_seed_source_match"
+      },
+      {
+        "id": "ocr_line_38",
+        "name": "פריכיות תפו\"א. אורז30 גרם",
+        "nameSource": "columnar",
+        "barcode": "7290112332585",
+        "pricePaid": 0,
+        "receiptUnitPrice": null,
+        "receiptQuantity": null,
+        "receiptLineTotal": null,
+        "reason": "no_seed_source_match"
+      },
+      {
+        "id": "ocr_line_39",
+        "name": "פריכתפו\"א אפונה סלק30ג",
+        "nameSource": "columnar",
+        "barcode": "7290112353412",
+        "pricePaid": 0,
+        "receiptUnitPrice": null,
+        "receiptQuantity": null,
+        "receiptLineTotal": null,
+        "reason": "no_seed_source_match"
+      },
+      {
+        "id": "ocr_line_40",
+        "name": "קוקטייל זיתים 560 גרם",
+        "nameSource": "columnar",
+        "barcode": "7290113192",
+        "pricePaid": 0,
+        "receiptUnitPrice": null,
+        "receiptQuantity": null,
+        "receiptLineTotal": null,
+        "reason": "matched_runtime_candidate_price_missing"
+      },
+      {
+        "id": "ocr_line_41",
+        "name": "כרוב כבוש בית השיטה 560",
+        "nameSource": "columnar",
+        "barcode": "7290113192577",
+        "pricePaid": 0,
+        "receiptUnitPrice": null,
+        "receiptQuantity": null,
+        "receiptLineTotal": null,
+        "reason": "ambiguous_receipt_unit_price"
+      },
+      {
+        "id": "ocr_line_42",
+        "name": "חרוזית קוקטייל זיתים275ג",
+        "nameSource": "columnar",
+        "barcode": "7290113193017",
+        "pricePaid": 0,
+        "receiptUnitPrice": null,
+        "receiptQuantity": null,
+        "receiptLineTotal": null,
+        "reason": "ambiguous_receipt_unit_price"
+      },
+      {
+        "id": "ocr_line_43",
+        "name": "זית שחור חרוזית קלמטה560",
+        "nameSource": "columnar",
+        "barcode": "7290113193031",
+        "pricePaid": 0,
+        "receiptUnitPrice": null,
+        "receiptQuantity": null,
+        "receiptLineTotal": null,
+        "reason": "ambiguous_receipt_unit_price"
+      },
+      {
+        "id": "ocr_line_44",
+        "name": "גב לבנה רכה 5% שומן 250ג",
+        "nameSource": "columnar",
+        "barcode": "48185",
+        "pricePaid": 0,
+        "receiptUnitPrice": null,
+        "receiptQuantity": null,
+        "receiptLineTotal": null,
+        "reason": "no_seed_source_match"
+      },
+      {
+        "id": "ocr_line_45",
+        "name": "גב עמק פרוס 28%קופסא400ג",
+        "nameSource": "columnar",
+        "barcode": "4125776",
+        "pricePaid": 0,
+        "receiptUnitPrice": null,
+        "receiptQuantity": null,
+        "receiptLineTotal": null,
+        "reason": "matched_runtime_candidate_price_missing"
+      },
+      {
+        "id": "ocr_line_46",
+        "name": "קוטג' 5% 250 גרם בעלז",
+        "nameSource": "columnar",
+        "barcode": "4127329",
+        "pricePaid": 0,
+        "receiptUnitPrice": null,
+        "receiptQuantity": null,
+        "receiptLineTotal": null,
+        "reason": "matched_runtime_candidate_price_missing"
+      },
+      {
+        "id": "ocr_line_47",
+        "name": "קוטג' 5% רכיבים טבעי250ג",
+        "nameSource": "columnar",
+        "barcode": "2868996",
+        "pricePaid": 0,
+        "receiptUnitPrice": null,
+        "receiptQuantity": null,
+        "receiptLineTotal": null,
+        "reason": "no_seed_source_match"
+      },
+      {
+        "id": "ocr_line_48",
+        "name": "חלב בקרטון 3% שומן 1 ל'",
+        "nameSource": "columnar",
+        "barcode": "4131074",
+        "pricePaid": 0,
+        "receiptUnitPrice": null,
+        "receiptQuantity": null,
+        "receiptLineTotal": null,
+        "reason": "matched_runtime_candidate_price_missing"
+      },
+      {
+        "id": "ocr_line_49",
+        "name": "צפתית מעודנת5%פיראוס200ג",
+        "nameSource": "columnar",
+        "barcode": "4131814",
+        "pricePaid": 0,
+        "receiptUnitPrice": null,
+        "receiptQuantity": null,
+        "receiptLineTotal": null,
+        "reason": "no_seed_source_match"
+      },
+      {
+        "id": "ocr_line_50",
+        "name": "גבינת פרמזן / גבע 200 גר",
+        "nameSource": "columnar",
+        "barcode": "7290014759985",
+        "pricePaid": 0,
+        "receiptUnitPrice": null,
+        "receiptQuantity": null,
+        "receiptLineTotal": null,
+        "reason": "ambiguous_receipt_unit_price"
+      },
+      {
+        "id": "ocr_line_51",
+        "name": "ביצים L שופרסל 12 יחידות",
+        "nameSource": "columnar",
+        "barcode": "7296073224709",
+        "pricePaid": 0,
+        "receiptUnitPrice": null,
+        "receiptQuantity": null,
+        "receiptLineTotal": null,
+        "reason": "ambiguous_receipt_unit_price"
+      },
+      {
+        "id": "ocr_line_52",
+        "name": "ביצים L ארוזות 12 יחידות",
+        "nameSource": "columnar",
+        "barcode": "7290015710084",
+        "pricePaid": 0,
+        "receiptUnitPrice": null,
+        "receiptQuantity": null,
+        "receiptLineTotal": null,
+        "reason": "no_seed_source_match"
+      },
+      {
+        "id": "ocr_line_53",
+        "name": "גבינת עמק 28% חריץ במשקל",
+        "nameSource": "columnar",
+        "barcode": "55350",
+        "pricePaid": 0,
+        "receiptUnitPrice": null,
+        "receiptQuantity": null,
+        "receiptLineTotal": null,
+        "reason": "no_seed_source_match"
+      },
+      {
+        "id": "ocr_line_54",
+        "name": "0.3% מוצרלה בגליל 22% במשקל",
+        "nameSource": "columnar",
+        "barcode": "554815",
+        "pricePaid": 0,
+        "receiptUnitPrice": null,
+        "receiptQuantity": null,
+        "receiptLineTotal": null,
+        "reason": "no_seed_source_match"
+      },
+      {
+        "id": "ocr_line_55",
+        "name": "סנובון לובר 3 55 גרם",
+        "nameSource": "columnar",
+        "barcode": "287485",
+        "pricePaid": 0,
+        "receiptUnitPrice": null,
+        "receiptQuantity": null,
+        "receiptLineTotal": null,
+        "reason": "no_seed_source_match"
+      },
+      {
+        "id": "ocr_line_56",
+        "name": "נוזל כלים אקולוגי 700מ\"ל",
+        "nameSource": "columnar",
+        "barcode": "7290011765620",
+        "pricePaid": 0,
+        "receiptUnitPrice": null,
+        "receiptQuantity": null,
+        "receiptLineTotal": null,
+        "reason": "no_seed_source_match"
+      },
+      {
+        "id": "ocr_line_57",
+        "name": "נוזל לניקוי אסלות 750מ\"ל",
+        "nameSource": "columnar",
+        "barcode": "7290108351729",
+        "pricePaid": 0,
+        "receiptUnitPrice": null,
+        "receiptQuantity": null,
+        "receiptLineTotal": null,
+        "reason": "no_seed_source_match"
+      }
+    ]
+  },
+  "chatStep": {
+    "status": 200,
+    "products": 0,
+    "totalPages": 1
+  },
+  "share": {
+    "status": 200,
+    "contentType": "image/png",
+    "bytes": 23323
+  },
+  "browser": null
+}

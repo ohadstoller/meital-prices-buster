@@ -1,0 +1,488 @@
+{
+  "accepted_refresh_candidates": [
+    {
+      "identity_authority": "official_source_row",
+      "line_id": "ocr_line_14",
+      "parsed_name_role": "diagnostic_only",
+      "parsed_name": "כרוב כבוש בית השיטה 560 יח",
+      "refresh_keys": [
+        {
+          "chain_key": "shufersal",
+          "item_code": "7290113192577",
+          "source_row_ref": "PriceFull7290027600007-007-179-20260619-030000.gz#ItemCode=7290113192577",
+          "store_code": "179"
+        },
+        {
+          "chain_key": "rami_levy",
+          "item_code": "7290113192577",
+          "source_row_ref": "PriceFull7290058140886-055-202606190010.gz#ItemCode=7290113192577",
+          "store_code": "055"
+        }
+      ],
+      "receipt_code": "7290113192577",
+      "receipt_price_evidence": {
+        "basis": "line_total",
+        "has_comparable_receipt_price": true,
+        "line_total": 8.19,
+        "quantity": null,
+        "receipt_unit_price": null
+      },
+      "source_rows": [
+        {
+          "chain_key": "shufersal",
+          "item_code": "7290113192577",
+          "item_name": "כרוב כבוש בית השיטה 560",
+          "item_price": 11.9,
+          "price_update_date": "2025-01-13",
+          "source_file": "PriceFull7290027600007-007-179-20260619-030000.gz",
+          "source_row_ref": "PriceFull7290027600007-007-179-20260619-030000.gz#ItemCode=7290113192577",
+          "store_code": "179",
+          "unit_price": 2.13
+        },
+        {
+          "chain_key": "rami_levy",
+          "item_code": "7290113192577",
+          "item_name": "כרוב כבוש 430 גרם בי",
+          "item_price": 8.6,
+          "price_update_date": "2025-01-01",
+          "source_file": "PriceFull7290058140886-055-202606190010.gz",
+          "source_row_ref": "PriceFull7290058140886-055-202606190010.gz#ItemCode=7290113192577",
+          "store_code": "055",
+          "unit_price": 0.02
+        }
+      ]
+    },
+    {
+      "identity_authority": "official_source_row",
+      "line_id": "ocr_line_22",
+      "parsed_name_role": "diagnostic_only",
+      "parsed_name": "גבינת פרמזן גבע 200 גר יח",
+      "refresh_keys": [
+        {
+          "chain_key": "shufersal",
+          "item_code": "7290014759985",
+          "source_row_ref": "PriceFull7290027600007-007-179-20260619-030000.gz#ItemCode=7290014759985",
+          "store_code": "179"
+        },
+        {
+          "chain_key": "rami_levy",
+          "item_code": "7290014759985",
+          "source_row_ref": "PriceFull7290058140886-055-202606190010.gz#ItemCode=7290014759985",
+          "store_code": "055"
+        }
+      ],
+      "receipt_code": "7290014759985",
+      "receipt_price_evidence": {
+        "basis": "line_total",
+        "has_comparable_receipt_price": true,
+        "line_total": 25.5,
+        "quantity": null,
+        "receipt_unit_price": null
+      },
+      "source_rows": [
+        {
+          "chain_key": "shufersal",
+          "item_code": "7290014759985",
+          "item_name": "גבינת גבע / פרמזן 200 גר",
+          "item_price": 33.9,
+          "price_update_date": "2025-05-11",
+          "source_file": "PriceFull7290027600007-007-179-20260619-030000.gz",
+          "source_row_ref": "PriceFull7290027600007-007-179-20260619-030000.gz#ItemCode=7290014759985",
+          "store_code": "179",
+          "unit_price": 16.95
+        },
+        {
+          "chain_key": "rami_levy",
+          "item_code": "7290014759985",
+          "item_name": "פלח פרמזן גבע 23% 20",
+          "item_price": 27.9,
+          "price_update_date": "2025-09-15",
+          "source_file": "PriceFull7290058140886-055-202606190010.gz",
+          "source_row_ref": "PriceFull7290058140886-055-202606190010.gz#ItemCode=7290014759985",
+          "store_code": "055",
+          "unit_price": 0.14
+        }
+      ]
+    }
+  ],
+  "artifact": "scan_store_price_refresh_decision_report",
+  "artifact_version": "1.0",
+  "blocked_rows": [
+    {
+      "blocker": "receipt_price_evidence_not_comparable",
+      "line_id": "ocr_line_9",
+      "next_action": "refresh_store_prices_after_price_evidence",
+      "parsed_name": "פריכיות פלפל שחור 30 גרם יח",
+      "receipt_code": "7290110560300"
+    },
+    {
+      "blocker": "receipt_price_evidence_not_comparable",
+      "line_id": "ocr_line_34",
+      "next_action": "refresh_store_prices_after_price_evidence",
+      "parsed_name": "פריכיות פלפל שחור30 גרם",
+      "receipt_code": "7290110560300"
+    },
+    {
+      "blocker": "receipt_price_evidence_not_comparable",
+      "line_id": "ocr_line_41",
+      "next_action": "refresh_store_prices_after_price_evidence",
+      "parsed_name": "כרוב כבוש בית השיטה 560",
+      "receipt_code": "7290113192577"
+    },
+    {
+      "blocker": "receipt_price_evidence_not_comparable",
+      "line_id": "ocr_line_50",
+      "next_action": "refresh_store_prices_after_price_evidence",
+      "parsed_name": "גבינת פרמזן / גבע 200 גר",
+      "receipt_code": "7290014759985"
+    }
+  ],
+  "blockers": [
+    "decision_report_is_read_only",
+    "store_price_writes_require_controlled_db_refresh_and_evaluator",
+    "aliases_and_broad_fuzzy_matching_remain_disabled",
+    "arbitrary_hebrew_receipt_support_not_claimed",
+    "receipt_price_evidence_repair_required_before_some_refreshes"
+  ],
+  "capability_flags": {
+    "mayActivateAliases": false,
+    "mayEnableBroadFuzzyMatching": false,
+    "mayPromoteArbitraryReceiptSupport": false,
+    "mayPromoteLiveProof": false,
+    "mayWriteCanonicalProducts": false,
+    "mayWriteProductAliases": false,
+    "mayWriteSourceProducts": false,
+    "mayWriteStorePrices": false
+  },
+  "counts": {
+    "accepted_refresh_candidate_rows": 2,
+    "blocked_until_price_evidence_rows": 4,
+    "ignored_rows": 51,
+    "total_rows": 57,
+    "unique_item_codes": 2
+  },
+  "generated_at": "2026-06-21T17:29:14.030Z",
+  "ignored_rows": [
+    {
+      "line_id": "ocr_line_1",
+      "next_action": "review_private_code_or_header_context",
+      "parsed_name": "דנטאלית תעודת משלוח שופרסל",
+      "receipt_code": "19500617706"
+    },
+    {
+      "line_id": "ocr_line_2",
+      "next_action": "review_private_code_or_header_context",
+      "parsed_name": "עוסק מורשה",
+      "receipt_code": "520022732"
+    },
+    {
+      "line_id": "ocr_line_3",
+      "next_action": "review_private_code_or_header_context",
+      "parsed_name": "א עוסקים ת הזמנה",
+      "receipt_code": "557652476"
+    },
+    {
+      "line_id": "ocr_line_4",
+      "next_action": "review_private_code_or_header_context",
+      "parsed_name": "פקס 03-",
+      "receipt_code": "9483838"
+    },
+    {
+      "line_id": "ocr_line_5",
+      "next_action": "review_private_code_or_header_context",
+      "parsed_name": "מס הזמנה",
+      "receipt_code": "3536315"
+    },
+    {
+      "line_id": "ocr_line_6",
+      "next_action": "review_private_code_or_header_context",
+      "parsed_name": "שמן קנולה מועשר 750 מ\"ל יח",
+      "receipt_code": "243566"
+    },
+    {
+      "line_id": "ocr_line_7",
+      "next_action": "review_private_code_or_header_context",
+      "parsed_name": "אפונה 500 גרם יח",
+      "receipt_code": "3643684"
+    },
+    {
+      "line_id": "ocr_line_8",
+      "next_action": "inspect_broader_official_catalog_or_name_candidate",
+      "parsed_name": "חטיף חלבון וניל קראנץ 60 ג יח",
+      "receipt_code": "7290018043295"
+    },
+    {
+      "line_id": "ocr_line_10",
+      "next_action": "repair_receipt_price_evidence",
+      "parsed_name": "פריכיות משולש מלח ים 30 גר יח",
+      "receipt_code": "7290110560317"
+    },
+    {
+      "line_id": "ocr_line_11",
+      "next_action": "inspect_broader_official_catalog_or_name_candidate",
+      "parsed_name": "פריכיות משולשות אפונה 30 ג יח",
+      "receipt_code": "7290110560324"
+    },
+    {
+      "line_id": "ocr_line_12",
+      "next_action": "inspect_broader_official_catalog_or_name_candidate",
+      "parsed_name": "פריכיות תפו\"א אורז 30 גרם יח",
+      "receipt_code": "7290112332585"
+    },
+    {
+      "line_id": "ocr_line_13",
+      "next_action": "inspect_broader_official_catalog_or_name_candidate",
+      "parsed_name": "פריכתפו\"א אפונה סלק 30 ג יח",
+      "receipt_code": "7290112353412"
+    },
+    {
+      "line_id": "ocr_line_15",
+      "next_action": "keep_located_not_cheaper",
+      "parsed_name": "חרוזית קוקטייל זיתים 275 ג יח",
+      "receipt_code": "7290113193017"
+    },
+    {
+      "line_id": "ocr_line_16",
+      "next_action": "keep_located_not_cheaper",
+      "parsed_name": "זית שחור חרוזית קלמטה 560 יח",
+      "receipt_code": "7290113193031"
+    },
+    {
+      "line_id": "ocr_line_17",
+      "next_action": "review_private_code_or_header_context",
+      "parsed_name": "גב לבנה רכה שומן 250 ג יח",
+      "receipt_code": "48185"
+    },
+    {
+      "line_id": "ocr_line_18",
+      "next_action": "review_private_code_or_header_context",
+      "parsed_name": "גב עמק פרוס 28 קופסא 400 ג יח",
+      "receipt_code": "4125776"
+    },
+    {
+      "line_id": "ocr_line_19",
+      "next_action": "review_private_code_or_header_context",
+      "parsed_name": "2868996 קוטג קוטג 250 רכיבים גרם טבעי בעלז 250 ג יח יח",
+      "receipt_code": "4127329"
+    },
+    {
+      "line_id": "ocr_line_20",
+      "next_action": "review_private_code_or_header_context",
+      "parsed_name": "חלב בקרטון שומן ל יח",
+      "receipt_code": "4131074"
+    },
+    {
+      "line_id": "ocr_line_21",
+      "next_action": "review_private_code_or_header_context",
+      "parsed_name": "צפתית מעודנת פיראוס 200 ג יח",
+      "receipt_code": "4131814"
+    },
+    {
+      "line_id": "ocr_line_23",
+      "next_action": "repair_receipt_price_evidence",
+      "parsed_name": "ביצים שופרסל 12 יחידות יח",
+      "receipt_code": "7296073224709"
+    },
+    {
+      "line_id": "ocr_line_24",
+      "next_action": "inspect_broader_official_catalog_or_name_candidate",
+      "parsed_name": "ביצים ארוזות 12 יחידות יח",
+      "receipt_code": "7290015710084"
+    },
+    {
+      "line_id": "ocr_line_25",
+      "next_action": "review_private_code_or_header_context",
+      "parsed_name": "גבינת עמק 28 חריץ במשקל קג",
+      "receipt_code": "55350"
+    },
+    {
+      "line_id": "ocr_line_26",
+      "next_action": "review_private_code_or_header_context",
+      "parsed_name": "מוצרלה בגליל 22 במשקל קג",
+      "receipt_code": "554815"
+    },
+    {
+      "line_id": "ocr_line_27",
+      "next_action": "review_private_code_or_header_context",
+      "parsed_name": "סנובון לובר 55 גרם יח",
+      "receipt_code": "287485"
+    },
+    {
+      "line_id": "ocr_line_28",
+      "next_action": "inspect_broader_official_catalog_or_name_candidate",
+      "parsed_name": "נוזל כלים אקולוגי 700 מ\"ל יח",
+      "receipt_code": "7290011765620"
+    },
+    {
+      "line_id": "ocr_line_29",
+      "next_action": "inspect_broader_official_catalog_or_name_candidate",
+      "parsed_name": "נוזל לניקוי אסלות 750 מ\"ל יח",
+      "receipt_code": "7290108351729"
+    },
+    {
+      "line_id": "ocr_line_30",
+      "next_action": "review_private_code_or_header_context",
+      "parsed_name": "של קין 36 .6 ראשון לציון 5802 60 402 260 1533",
+      "receipt_code": "16331"
+    },
+    {
+      "line_id": "ocr_line_31",
+      "next_action": "review_private_code_or_header_context",
+      "parsed_name": "שמן קנולה מועשר 750 מ\"ל",
+      "receipt_code": "243566"
+    },
+    {
+      "line_id": "ocr_line_32",
+      "next_action": "review_runtime_candidate_price_coverage",
+      "parsed_name": "אפונה 500 גרם",
+      "receipt_code": "3643684"
+    },
+    {
+      "line_id": "ocr_line_33",
+      "next_action": "inspect_broader_official_catalog_or_name_candidate",
+      "parsed_name": "חטיף חלבון וניל קראנץ60ג",
+      "receipt_code": "7290018043295"
+    },
+    {
+      "line_id": "ocr_line_35",
+      "next_action": "repair_receipt_price_evidence",
+      "parsed_name": "פריכיות משולש מלח ים30גר",
+      "receipt_code": "7290110560317"
+    },
+    {
+      "line_id": "ocr_line_36",
+      "next_action": "inspect_broader_official_catalog_or_name_candidate",
+      "parsed_name": "פריכיות משולשות אפונה30ג",
+      "receipt_code": "7290110560324"
+    },
+    {
+      "line_id": "ocr_line_37",
+      "next_action": "inspect_broader_official_catalog_or_name_candidate",
+      "parsed_name": "פריכיות תפו\"א אורז30 גרם",
+      "receipt_code": "7290112332585"
+    },
+    {
+      "line_id": "ocr_line_38",
+      "next_action": "inspect_broader_official_catalog_or_name_candidate",
+      "parsed_name": "פריכיות תפו\"א. אורז30 גרם",
+      "receipt_code": "7290112332585"
+    },
+    {
+      "line_id": "ocr_line_39",
+      "next_action": "inspect_broader_official_catalog_or_name_candidate",
+      "parsed_name": "פריכתפו\"א אפונה סלק30ג",
+      "receipt_code": "7290112353412"
+    },
+    {
+      "line_id": "ocr_line_40",
+      "next_action": "review_runtime_candidate_price_coverage",
+      "parsed_name": "קוקטייל זיתים 560 גרם",
+      "receipt_code": "7290113192"
+    },
+    {
+      "line_id": "ocr_line_42",
+      "next_action": "repair_receipt_price_evidence",
+      "parsed_name": "חרוזית קוקטייל זיתים275ג",
+      "receipt_code": "7290113193017"
+    },
+    {
+      "line_id": "ocr_line_43",
+      "next_action": "repair_receipt_price_evidence",
+      "parsed_name": "זית שחור חרוזית קלמטה560",
+      "receipt_code": "7290113193031"
+    },
+    {
+      "line_id": "ocr_line_44",
+      "next_action": "review_private_code_or_header_context",
+      "parsed_name": "גב לבנה רכה 5% שומן 250ג",
+      "receipt_code": "48185"
+    },
+    {
+      "line_id": "ocr_line_45",
+      "next_action": "review_runtime_candidate_price_coverage",
+      "parsed_name": "גב עמק פרוס 28%קופסא400ג",
+      "receipt_code": "4125776"
+    },
+    {
+      "line_id": "ocr_line_46",
+      "next_action": "review_runtime_candidate_price_coverage",
+      "parsed_name": "קוטג' 5% 250 גרם בעלז",
+      "receipt_code": "4127329"
+    },
+    {
+      "line_id": "ocr_line_47",
+      "next_action": "review_private_code_or_header_context",
+      "parsed_name": "קוטג' 5% רכיבים טבעי250ג",
+      "receipt_code": "2868996"
+    },
+    {
+      "line_id": "ocr_line_48",
+      "next_action": "review_runtime_candidate_price_coverage",
+      "parsed_name": "חלב בקרטון 3% שומן 1 ל'",
+      "receipt_code": "4131074"
+    },
+    {
+      "line_id": "ocr_line_49",
+      "next_action": "review_private_code_or_header_context",
+      "parsed_name": "צפתית מעודנת5%פיראוס200ג",
+      "receipt_code": "4131814"
+    },
+    {
+      "line_id": "ocr_line_51",
+      "next_action": "repair_receipt_price_evidence",
+      "parsed_name": "ביצים L שופרסל 12 יחידות",
+      "receipt_code": "7296073224709"
+    },
+    {
+      "line_id": "ocr_line_52",
+      "next_action": "inspect_broader_official_catalog_or_name_candidate",
+      "parsed_name": "ביצים L ארוזות 12 יחידות",
+      "receipt_code": "7290015710084"
+    },
+    {
+      "line_id": "ocr_line_53",
+      "next_action": "review_private_code_or_header_context",
+      "parsed_name": "גבינת עמק 28% חריץ במשקל",
+      "receipt_code": "55350"
+    },
+    {
+      "line_id": "ocr_line_54",
+      "next_action": "review_private_code_or_header_context",
+      "parsed_name": "0.3% מוצרלה בגליל 22% במשקל",
+      "receipt_code": "554815"
+    },
+    {
+      "line_id": "ocr_line_55",
+      "next_action": "review_private_code_or_header_context",
+      "parsed_name": "סנובון לובר 3 55 גרם",
+      "receipt_code": "287485"
+    },
+    {
+      "line_id": "ocr_line_56",
+      "next_action": "inspect_broader_official_catalog_or_name_candidate",
+      "parsed_name": "נוזל כלים אקולוגי 700מ\"ל",
+      "receipt_code": "7290011765620"
+    },
+    {
+      "line_id": "ocr_line_57",
+      "next_action": "inspect_broader_official_catalog_or_name_candidate",
+      "parsed_name": "נוזל לניקוי אסלות 750מ\"ל",
+      "receipt_code": "7290108351729"
+    }
+  ],
+  "input_refs": {
+    "gap_report_ref": "docs/data/live-shufersal-online-source-price-gap-triage-2026-06-21.json",
+    "provenance_ref": "docs/data/live-shufersal-online-source-price-gap-triage-2026-06-21.json",
+    "previous_decision_ref": "docs/data/live-shufersal-online-store-price-refresh-decisions-2026-06-21.json",
+    "latest_portal_snapshot_id": "23",
+    "latest_portal_snapshot_date": "2026-06-19"
+  },
+  "status": "refresh_candidates_present",
+  "realignment": {
+    "status": "realigned_to_latest_portal_staging_snapshot",
+    "source": "railway_postgres_staging_price_rows_read_only",
+    "latest_portal_snapshot_id": "23",
+    "latest_portal_snapshot_date": "2026-06-19",
+    "writes_allowed_by_this_artifact": false
+  }
+}
