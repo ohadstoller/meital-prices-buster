@@ -167,7 +167,7 @@ export interface ScanResponse {
     id: string;
     name: string;
     /** OCR/parser provenance for the displayed unmatched name when available. */
-    nameSource?: "inline" | "adjacent" | "fallback" | "manual";
+    nameSource?: "inline" | "adjacent" | "columnar" | "fallback" | "manual";
     barcode: string | null;
     pricePaid: number;
     /** Receipt unit price when OCR/manual input found quantity evidence. */

@@ -15,8 +15,12 @@ const NAME_ONLY_NON_PRODUCT_HINTS =
 const NAME_ONLY_HEBREW_TOKEN_PATTERN = /[\u0590-\u05ff]{2,}/gu;
 const MIN_NAME_ONLY_LINE_TOTAL = 3;
 const TOTAL_NEARBY_ROWS = 6;
+const TOTAL_LOOKAHEAD_ROWS = 18;
 const ITEM_CODE_PATTERN = /\b\d{7,14}\b/gu;
+const COLUMNAR_SOURCE_CODE_PATTERN =
+  /(?<![\p{L}\p{N}])(?:[A-Za-z]?\d{5,14})(?![\p{L}\p{N}])/gu;
 const PRICE_PATTERN = /(?<!\d)(\d{1,4}[.,]\d{2})(?!\d)/gu;
+const NEGATIVE_AMOUNT_ROW_PATTERN = /^\s*-\s*\d{1,4}[.,]\d{2}\s*$/u;
 const UNIT_PRICE_MULTIPLIER_PATTERN = /^\s*(?:x|X|×)\s*(\d+(?:[.,]\d+)?)(?:\b|$)/u;
 const UNIT_PRICE_MULTIPLIER_CLEANUP_PATTERN = /\b(?:x|X|×)\s*\d+\b/gu;
 const STANDALONE_UNIT_PRICE_MULTIPLIER_PATTERN =
@@ -62,8 +66,24 @@ export function parseHebrewReceiptTextToLines(
     .map((line) => normalizeOcrLine(line))
     .filter((line) => line.length > 0);
 
-  for (const [rowIndex, row] of rows.entries()) {
+  for (let rowIndex = 0; rowIndex < rows.length; rowIndex += 1) {
     if (parsedLines.length >= MAX_OCR_LINES) break;
+    const columnarBlock = parseColumnarCodePriceBlock(
+      rows,
+      rowIndex,
+      parsedLines.length,
+    );
+    if (columnarBlock) {
+      for (const columnarLine of columnarBlock.lines) {
+        if (parsedLines.length >= MAX_OCR_LINES) break;
+        if (hasEquivalentReceiptLine(columnarLine, parsedLines)) continue;
+        parsedLines.push(columnarLine);
+      }
+      rowIndex = columnarBlock.nextIndex - 1;
+      continue;
+    }
+
+    const row = rows[rowIndex];
     const parsed = parseReceiptRow(
       row,
       parsedLines.length,
@@ -101,26 +121,79 @@ export function parseHebrewReceiptTotal(text: string): number | null {
     const priceCandidates = collectPriceCandidates(row);
     if (priceCandidates.length > 0) {
       totalCandidates.push(Math.max(...priceCandidates.map((candidate) => candidate.value)));
-      continue;
     }
 
-    const nearbyRows = [
-      ...rows.slice(Math.max(0, index - TOTAL_NEARBY_ROWS), index),
-      ...rows.slice(index + 1, index + 1 + TOTAL_NEARBY_ROWS),
-    ];
-    const nearbyPriceCandidates = nearbyRows
-      .filter((nearbyRow) => isStandaloneAmountRow(nearbyRow))
-      .flatMap((nearbyRow) => collectPriceCandidates(nearbyRow))
+    const nearbyPriceCandidates = collectStandaloneTotalCandidates(rows, index)
       .filter((candidate) => candidate.value > 0);
     if (nearbyPriceCandidates.length > 0) {
-      totalCandidates.push(
-        Math.max(...nearbyPriceCandidates.map((candidate) => candidate.value)),
-      );
+      totalCandidates.push(chooseReceiptTotalAmount(nearbyPriceCandidates));
     }
   }
 
   if (totalCandidates.length === 0) return null;
   return Math.max(...totalCandidates);
+}
+
+interface ReceiptTotalCandidate {
+  value: number;
+  row: string;
+  direction: "before" | "after";
+}
+
+function collectStandaloneTotalCandidates(
+  rows: string[],
+  totalHintIndex: number,
+): ReceiptTotalCandidate[] {
+  const candidates: ReceiptTotalCandidate[] = [];
+  const beforeRows = rows.slice(
+    Math.max(0, totalHintIndex - TOTAL_NEARBY_ROWS),
+    totalHintIndex,
+  );
+  const afterRows = rows.slice(
+    totalHintIndex + 1,
+    totalHintIndex + 1 + TOTAL_LOOKAHEAD_ROWS,
+  );
+
+  for (const row of beforeRows) {
+    if (!isStandaloneAmountRow(row)) continue;
+    for (const candidate of collectPriceCandidates(row)) {
+      candidates.push({ value: candidate.value, row, direction: "before" });
+    }
+  }
+
+  for (const row of afterRows) {
+    if (!isStandaloneAmountRow(row)) continue;
+    for (const candidate of collectPriceCandidates(row)) {
+      candidates.push({ value: candidate.value, row, direction: "after" });
+    }
+  }
+
+  return candidates;
+}
+
+function chooseReceiptTotalAmount(candidates: ReceiptTotalCandidate[]) {
+  const afterCandidates = candidates.filter((candidate) => candidate.direction === "after");
+  const hasChangeOrRoundingTail = afterCandidates.some((candidate) =>
+    NEGATIVE_AMOUNT_ROW_PATTERN.test(candidate.row),
+  );
+
+  if (hasChangeOrRoundingTail) {
+    const distinctPositiveAfterValues = [
+      ...new Set(
+        afterCandidates
+          .filter((candidate) => !NEGATIVE_AMOUNT_ROW_PATTERN.test(candidate.row))
+          .map((candidate) => candidate.value)
+          .filter((value) => value > 0)
+          .sort((a, b) => b - a),
+      ),
+    ];
+
+    if (distinctPositiveAfterValues.length >= 2) {
+      return distinctPositiveAfterValues[1];
+    }
+  }
+
+  return Math.max(...candidates.map((candidate) => candidate.value));
 }
 
 export function extractSanitizedReceiptHeaderText(text: string): string | null {
@@ -215,6 +288,124 @@ function parseNameOnlyPriceRow(row: string, index: number): ReceiptLineInput | n
   };
   const multiplier = chooseMultiplier(priceCandidates);
   return multiplier ? attachMultiplierToLine(line, multiplier) : line;
+}
+
+interface ColumnarProductCandidate {
+  itemCode: string;
+  rawName: string;
+  nextIndex: number;
+}
+
+function parseColumnarCodePriceBlock(
+  rows: string[],
+  startIndex: number,
+  startingParsedIndex: number,
+): { lines: ReceiptLineInput[]; nextIndex: number } | null {
+  const parsedLines: ReceiptLineInput[] = [];
+  const productCandidates: ColumnarProductCandidate[] = [];
+  let cursor = startIndex;
+  while (cursor < rows.length) {
+    const candidate = readColumnarProductCandidate(rows, cursor);
+    if (!candidate) break;
+    productCandidates.push(candidate);
+    cursor = candidate.nextIndex;
+  }
+
+  if (productCandidates.length < 2) return null;
+
+  const priceCandidates: number[] = [];
+  let priceCursor = cursor;
+  while (priceCursor < rows.length && isStandaloneAmountRow(rows[priceCursor])) {
+    const [priceCandidate] = collectPriceCandidates(rows[priceCursor]);
+    if (!priceCandidate || priceCandidate.value <= 0) break;
+    priceCandidates.push(priceCandidate.value);
+    priceCursor += 1;
+  }
+
+  if (priceCandidates.length !== productCandidates.length) return null;
+
+  for (const [candidateIndex, candidate] of productCandidates.entries()) {
+    parsedLines.push({
+      id: `ocr_line_${startingParsedIndex + parsedLines.length + 1}`,
+      rawName: candidate.rawName,
+      rawNameSource: "columnar",
+      itemCode: candidate.itemCode,
+      lineTotal: priceCandidates[candidateIndex],
+      quantity: null,
+      unit: null,
+      unitPrice: null,
+    });
+  }
+
+  return { lines: parsedLines, nextIndex: priceCursor };
+}
+
+function readColumnarProductCandidate(
+  rows: string[],
+  rowIndex: number,
+): ColumnarProductCandidate | null {
+  const row = rows[rowIndex];
+  if (!row || !isColumnarProductCandidateRow(row)) return null;
+
+  const inlineCode = chooseColumnarSourceCode(row);
+  if (inlineCode) {
+    const rawName = cleanColumnarRawName(row, inlineCode);
+    return rawName ? { itemCode: inlineCode, rawName, nextIndex: rowIndex + 1 } : null;
+  }
+
+  const nextRow = rows[rowIndex + 1];
+  const nextRowCode = nextRow ? chooseColumnarSourceCode(nextRow) : null;
+  if (!nextRow || !nextRowCode || !isColumnarCodeOnlyRow(nextRow, nextRowCode)) {
+    return null;
+  }
+
+  const rawName = cleanStandaloneNameCandidate(row);
+  return rawName ? { itemCode: nextRowCode, rawName, nextIndex: rowIndex + 2 } : null;
+}
+
+function isColumnarProductCandidateRow(row: string) {
+  return (
+    !SUMMARY_OR_PAYMENT_HINTS.test(row) &&
+    !NON_PRODUCT_SERVICE_LINE_HINTS.test(row) &&
+    !COLUMN_OR_HEADER_HINTS.test(row) &&
+    collectPriceCandidates(row).length === 0 &&
+    /[\u0590-\u05ff]/u.test(row)
+  );
+}
+
+function chooseColumnarSourceCode(row: string) {
+  const codes = [...row.matchAll(COLUMNAR_SOURCE_CODE_PATTERN)].map((match) => match[0]);
+  return codes.at(-1) ?? null;
+}
+
+function isColumnarCodeOnlyRow(row: string, code: string) {
+  return row
+    .replace(code, " ")
+    .replace(/[^\p{L}\p{N}]+/gu, " ")
+    .trim().length === 0;
+}
+
+function cleanColumnarRawName(row: string, itemCode: string) {
+  const rawName = cleanProductNameNoise(
+    row
+      .replace(itemCode, " ")
+      .replace(/\s+/gu, " ")
+      .trim(),
+  );
+  if (!/[\u0590-\u05ff]/u.test(rawName)) return null;
+  return rawName;
+}
+
+function hasEquivalentReceiptLine(
+  line: ReceiptLineInput,
+  previousLines: ReceiptLineInput[],
+) {
+  return previousLines.some(
+    (previousLine) =>
+      previousLine.itemCode === line.itemCode &&
+      previousLine.rawName === line.rawName &&
+      roundMoney(previousLine.lineTotal) === roundMoney(line.lineTotal),
+  );
 }
 
 function hasSafeNameOnlyProductSignal(rawName: string) {

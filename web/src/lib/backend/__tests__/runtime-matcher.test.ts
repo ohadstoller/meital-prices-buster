@@ -1045,6 +1045,34 @@ describe("buildRuntimeScanResponse", () => {
     ]);
   });
 
+  it("keeps five and six digit OCR private codes available for safe source lookup fallback", () => {
+    const report = buildRuntimeScanResponse({
+      receiptLines: [
+        {
+          id: "line_private_five",
+          rawName: "חלב 3% בנר",
+          itemCode: "42244",
+          lineTotal: 9.9,
+        },
+        {
+          id: "line_private_six",
+          rawName: "חיתולי פרידום",
+          itemCode: "263830",
+          lineTotal: 55,
+        },
+      ],
+      catalogRows: [baseRow],
+      receiptStore: { name: "unknown", chain: "unknown", city: "Petah Tikva" },
+      snapshotDate: "2026-06-10",
+    });
+
+    expect(report.scanResponse.products).toEqual([]);
+    expect(report.unmatchedLines.map((line) => line.reason)).toEqual([
+      "no_seed_source_match",
+      "no_seed_source_match",
+    ]);
+  });
+
   it("detects store prices without enabling live price comparison before evaluator gates", () => {
     const report = buildRuntimeScanResponse({
       receiptLines: [
