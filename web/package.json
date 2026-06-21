@@ -57,6 +57,7 @@
     "identity:receipt-source-context-overlay": "tsx scripts/product-identity/receipt-source-context-overlay-report.ts",
     "identity:receipt-corpus-match-rate-gate": "tsx scripts/product-identity/receipt-corpus-match-rate-gate-report.ts",
     "identity:receipt-corpus-mvp-coverage-actions": "tsx scripts/product-identity/receipt-corpus-mvp-coverage-action-report.ts",
+    "identity:receipt-corpus-global-exact-source-decision": "tsx scripts/product-identity/receipt-corpus-global-exact-source-decision-report.ts",
     "identity:receipt-corpus-unmatched-clusters": "tsx scripts/product-identity/receipt-corpus-unmatched-cluster-report.ts",
     "identity:selected-store-receipt-context-collection": "tsx scripts/product-identity/selected-store-receipt-context-collection-report.ts",
     "identity:selected-store-receipt-context-candidate-template": "tsx scripts/product-identity/selected-store-receipt-context-candidate-template-report.ts",
