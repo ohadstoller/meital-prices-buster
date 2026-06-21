@@ -112,13 +112,14 @@ describe(
           blocked_rows_by_required_input: {
             candidate_quality_improvement: 0,
             same_corpus_offline_fuzzy_row: 0,
-            selected_store_receipt_context: 1,
+            receipt_source_context: 1,
             source_review_evaluator_packet: 0,
           },
-          primary_unlock: "selected_store_receipt_context",
-          safe_next_actions: ["collect_selected_store_receipt_or_manifest_context"],
+          primary_unlock: "receipt_source_context",
+          safe_next_actions: ["collect_receipt_chain_or_store_context"],
           must_not_do: [
             "do_not_manually_enter_private_receipt_codes_as_product_truth",
+            "do_not_treat_receipt_chain_or_store_context_as_product_identity",
             "do_not_activate_aliases_from_this_report",
             "do_not_enable_runtime_matching_from_this_report",
             "do_not_enable_fuzzy_matching_from_this_report",
@@ -131,8 +132,8 @@ describe(
         receipt_code: "3833648",
         next_required_data: {
           evidence_role: "receipt_source_context_only_not_product_truth",
-          required_input: "selected_store_receipt_context",
-          safe_next_action: "collect_selected_store_receipt_or_manifest_context",
+          required_input: "receipt_source_context",
+          safe_next_action: "collect_receipt_chain_or_store_context",
         },
         source_context: {
           chain_context_available: false,
@@ -149,7 +150,7 @@ describe(
       });
     });
 
-    it("keeps review-only private-code candidates blocked on selected-store context first", () => {
+    it("moves chain-independent review-only private-code candidates to evaluator packets", () => {
       const tempRoot = createTempRoot();
       const broaderSourcePath = writeJson(tempRoot, "broader-source.json", {
         artifact: "broader_source_evidence_inspection_report",
@@ -210,11 +211,11 @@ describe(
           blocked_rows_by_required_input: {
             candidate_quality_improvement: 0,
             same_corpus_offline_fuzzy_row: 0,
-            selected_store_receipt_context: 1,
-            source_review_evaluator_packet: 0,
+            receipt_source_context: 0,
+            source_review_evaluator_packet: 1,
           },
-          primary_unlock: "selected_store_receipt_context",
-          safe_next_actions: ["collect_selected_store_receipt_or_manifest_context"],
+          primary_unlock: "source_review_evaluator_packet",
+          safe_next_actions: ["prepare_separate_read_only_evaluator_packet"],
         },
       });
       expect(report.blockers).toContain("separate_evaluator_gate_required_for_review_candidates");
@@ -224,9 +225,9 @@ describe(
         next_action: "separate_evaluator_review_required",
       });
       expect(report.rows[0].next_required_data).toMatchObject({
-        evidence_role: "receipt_source_context_only_not_product_truth",
-        required_input: "selected_store_receipt_context",
-        safe_next_action: "collect_selected_store_receipt_or_manifest_context",
+        evidence_role: "evaluator_packet_only",
+        required_input: "source_review_evaluator_packet",
+        safe_next_action: "prepare_separate_read_only_evaluator_packet",
       });
       expect(report.rows[0].top_candidates[0]).toMatchObject({
         may_match_runtime: false,
@@ -297,9 +298,9 @@ describe(
         },
         next_required_data: {
           blocked_rows_by_required_input: {
-            selected_store_receipt_context: 1,
+            candidate_quality_improvement: 1,
           },
-          primary_unlock: "selected_store_receipt_context",
+          primary_unlock: "candidate_quality_improvement",
         },
         capability_flags: {
           mayEnableFuzzyMatching: false,
@@ -308,6 +309,7 @@ describe(
         },
       });
       expect(report.blockers).not.toContain("private_code_rows_require_chain_or_source_context");
+      expect(report.blockers).not.toContain("private_code_rows_require_store_context");
       expect(report.rows[0]).toMatchObject({
         source_context: {
           chain_context_available: true,
@@ -318,16 +320,16 @@ describe(
           source_context_required: true,
         },
       });
-      expect(report.rows[0].decision.blockers).toContain(
+      expect(report.rows[0].decision.blockers).not.toContain(
         "private_code_without_store_context",
       );
       expect(report.rows[0].decision.blockers).not.toContain(
         "private_code_without_chain_context",
       );
       expect(report.rows[0].next_required_data).toMatchObject({
-        evidence_role: "receipt_source_context_only_not_product_truth",
-        required_input: "selected_store_receipt_context",
-        safe_next_action: "collect_selected_store_receipt_or_manifest_context",
+        evidence_role: "offline_scoring_refresh_only",
+        required_input: "candidate_quality_improvement",
+        safe_next_action: "improve_parser_or_source_context_before_runtime_use",
       });
     });
 
@@ -443,7 +445,7 @@ describe(
       expect(result.status).toBe(0);
       expect(report.next_required_data).toMatchObject({
         blocked_rows_by_required_input: {
-          selected_store_receipt_context: 0,
+          receipt_source_context: 0,
           source_review_evaluator_packet: 1,
         },
         primary_unlock: "source_review_evaluator_packet",

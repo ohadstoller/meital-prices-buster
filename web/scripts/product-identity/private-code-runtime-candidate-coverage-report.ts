@@ -82,10 +82,10 @@ interface PrivateCodeCoverageRow {
     required_input:
       | "same_corpus_offline_fuzzy_row"
       | "candidate_quality_improvement"
-      | "selected_store_receipt_context"
+      | "receipt_source_context"
       | "source_review_evaluator_packet";
     safe_next_action:
-      | "collect_selected_store_receipt_or_manifest_context"
+      | "collect_receipt_chain_or_store_context"
       | "prepare_separate_read_only_evaluator_packet"
       | "rerun_offline_fuzzy_for_same_corpus"
       | "improve_parser_or_source_context_before_runtime_use";
@@ -159,7 +159,7 @@ interface PrivateCodeCoverageReport {
       | "none_no_private_code_rows"
       | "same_corpus_offline_fuzzy_row"
       | "candidate_quality_improvement"
-      | "selected_store_receipt_context"
+      | "receipt_source_context"
       | "source_review_evaluator_packet";
     safe_next_actions: Array<PrivateCodeCoverageRow["next_required_data"]["safe_next_action"]>;
     must_not_do: string[];
@@ -368,19 +368,19 @@ function nextRequiredDataForRow({
     };
   }
 
-  if (!sourceContext.storeContextAvailable) {
-    return {
-      evidence_role: "receipt_source_context_only_not_product_truth",
-      required_input: "selected_store_receipt_context",
-      safe_next_action: "collect_selected_store_receipt_or_manifest_context",
-    };
-  }
-
   if (topCandidates.some(isReviewCandidate)) {
     return {
       evidence_role: "evaluator_packet_only",
       required_input: "source_review_evaluator_packet",
       safe_next_action: "prepare_separate_read_only_evaluator_packet",
+    };
+  }
+
+  if (!sourceContext.chainContextAvailable) {
+    return {
+      evidence_role: "receipt_source_context_only_not_product_truth",
+      required_input: "receipt_source_context",
+      safe_next_action: "collect_receipt_chain_or_store_context",
     };
   }
 
@@ -441,8 +441,6 @@ function blockedCandidateDecisionBlockers(
   const blockers = ["no_evaluator_ready_private_code_candidate"];
   if (!sourceContext.chainContextAvailable) {
     blockers.push("private_code_without_chain_context");
-  } else if (!sourceContext.storeContextAvailable) {
-    blockers.push("private_code_without_store_context");
   }
   blockers.push("runtime_matching_not_enabled_by_this_report");
   return blockers;
@@ -558,9 +556,6 @@ function blockersForCounts(counts: PrivateCodeCoverageReport["counts"]): string[
   if (counts.rows_missing_chain_context > 0) {
     blockers.push("private_code_rows_require_chain_or_source_context");
   }
-  if (counts.rows_missing_store_context > 0) {
-    blockers.push("private_code_rows_require_store_context");
-  }
   return blockers;
 }
 
@@ -571,7 +566,7 @@ function buildNextRequiredData(
   const blockedRowsByRequiredInput = {
     same_corpus_offline_fuzzy_row: 0,
     candidate_quality_improvement: 0,
-    selected_store_receipt_context: 0,
+    receipt_source_context: 0,
     source_review_evaluator_packet: 0,
   } satisfies Record<PrivateCodeCoverageRow["next_required_data"]["required_input"], number>;
 
@@ -587,6 +582,7 @@ function buildNextRequiredData(
     ) as PrivateCodeCoverageReport["next_required_data"]["safe_next_actions"],
     must_not_do: [
       "do_not_manually_enter_private_receipt_codes_as_product_truth",
+      "do_not_treat_receipt_chain_or_store_context_as_product_identity",
       "do_not_activate_aliases_from_this_report",
       "do_not_enable_runtime_matching_from_this_report",
       "do_not_enable_fuzzy_matching_from_this_report",
@@ -603,14 +599,14 @@ function primaryUnlockForRows(
   if (counts.private_or_non_global_receipt_rows === 0) {
     return "none_no_private_code_rows";
   }
+  if (blockedRowsByRequiredInput.source_review_evaluator_packet > 0) {
+    return "source_review_evaluator_packet";
+  }
   if (blockedRowsByRequiredInput.same_corpus_offline_fuzzy_row > 0) {
     return "same_corpus_offline_fuzzy_row";
   }
-  if (blockedRowsByRequiredInput.selected_store_receipt_context > 0) {
-    return "selected_store_receipt_context";
-  }
-  if (blockedRowsByRequiredInput.source_review_evaluator_packet > 0) {
-    return "source_review_evaluator_packet";
+  if (blockedRowsByRequiredInput.receipt_source_context > 0) {
+    return "receipt_source_context";
   }
   return "candidate_quality_improvement";
 }
