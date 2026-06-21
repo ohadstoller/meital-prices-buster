@@ -1,4 +1,7 @@
-import { classifySourceCode } from "@/lib/product-identity/classify-source-code";
+import {
+  classifySourceCode,
+  equivalentGlobalSourceCodeVariants,
+} from "@/lib/product-identity/classify-source-code";
 import { normalizeProductName } from "@/lib/product-identity/normalize-product-name";
 import { isCompositeOrOptionReceiptName } from "@/lib/product-identity/receipt-line-quality";
 import {
@@ -201,6 +204,7 @@ export function buildRuntimeScanResponse(
   for (const line of input.receiptLines) {
     const sourceCodeClassification = classifySourceCode(line.itemCode);
     const sourceCode = normalizeSourceCode(line.itemCode);
+    const sourceCodeVariants = normalizeSourceCodeVariants(line.itemCode);
     if (hasBlockingInvalidBarcodeCode(line.itemCode)) {
       pushUnmatchedLine(unmatchedLines, line, "invalid_source_code");
       pushMatchDiagnostic(matchDiagnostics, line, "no_safe_match", "invalid_source_code");
@@ -208,7 +212,7 @@ export function buildRuntimeScanResponse(
     }
 
     if (sourceCode) {
-      const group = exactSourceIndex.get(sourceCode);
+      const group = findExactSourceCodeGroup(exactSourceIndex, sourceCodeVariants);
 
       if (sourceCodeClassification.barcodeKind === "chain_private") {
         const compatibleGroup = choosePrivateSourceCodeGroup(
@@ -644,11 +648,11 @@ function buildExactSourceCodeIndex(catalogRows: RuntimeCatalogRow[]) {
   const rowsBySourceCode = new Map<string, RuntimeCatalogRow[]>();
 
   for (const row of catalogRows) {
-    const sourceCode = normalizeSourceCode(row.sourceItemCode);
-    if (!sourceCode) continue;
-    const rows = rowsBySourceCode.get(sourceCode) ?? [];
-    rows.push(row);
-    rowsBySourceCode.set(sourceCode, rows);
+    for (const sourceCode of normalizeSourceCodeVariants(row.sourceItemCode)) {
+      const rows = rowsBySourceCode.get(sourceCode) ?? [];
+      rows.push(row);
+      rowsBySourceCode.set(sourceCode, rows);
+    }
   }
 
   for (const [sourceCode, rows] of rowsBySourceCode) {
@@ -672,6 +676,38 @@ function buildExactSourceCodeIndex(catalogRows: RuntimeCatalogRow[]) {
   }
 
   return grouped;
+}
+
+function findExactSourceCodeGroup(
+  exactSourceIndex: Map<string, CatalogGroup | "ambiguous">,
+  sourceCodeVariants: string[],
+): CatalogGroup | "ambiguous" | undefined {
+  let selected: CatalogGroup | "ambiguous" | undefined;
+
+  for (const variant of sourceCodeVariants) {
+    const group = exactSourceIndex.get(variant);
+    if (!group) continue;
+    if (!selected) {
+      selected = group;
+      continue;
+    }
+
+    if (selected === "ambiguous" || group === "ambiguous") return "ambiguous";
+    if (!sameCatalogGroupIdentity(selected, group)) return "ambiguous";
+  }
+
+  return selected;
+}
+
+function sameCatalogGroupIdentity(left: CatalogGroup, right: CatalogGroup): boolean {
+  return (
+    left.canonicalProductId === right.canonicalProductId &&
+    rowIdentitySet(left.rows) === rowIdentitySet(right.rows)
+  );
+}
+
+function rowIdentitySet(rows: RuntimeCatalogRow[]): string {
+  return [...new Set(rows.map((row) => row.sourceProductId))].sort().join("|");
 }
 
 function buildActiveAliasIndex(activeAliasRows: RuntimeActiveAliasRow[]) {
@@ -776,7 +812,7 @@ function chooseActiveAliasGroup(
   if (!group || group === "ambiguous" || !sourceCode) return group;
 
   const codeCompatibleRows = group.rows.filter((row) => {
-    if (normalizeSourceCode(row.sourceItemCode) !== sourceCode) return false;
+    if (!sourceCodesEquivalent(row.sourceItemCode, sourceCode)) return false;
     if (sourceCodeKind !== "chain_private") return true;
     return classifyCatalogRowChain(row) === receiptChainKey;
   });
@@ -1108,6 +1144,24 @@ function normalizeSourceCode(value: string | null | undefined): string | null {
   if (!RUNTIME_SOURCE_CODE.test(normalized)) return null;
   if (classified.barcodeKind === "invalid") return null;
   return normalized;
+}
+
+function normalizeSourceCodeVariants(value: string | null | undefined): string[] {
+  const sourceCode = normalizeSourceCode(value);
+  if (!sourceCode) return [];
+
+  const variants = equivalentGlobalSourceCodeVariants(value).filter((variant) =>
+    RUNTIME_SOURCE_CODE.test(variant),
+  );
+  return variants.length > 0 ? variants : [sourceCode];
+}
+
+function sourceCodesEquivalent(
+  catalogSourceCode: string | null | undefined,
+  receiptSourceCode: string | null,
+): boolean {
+  if (!receiptSourceCode) return false;
+  return normalizeSourceCodeVariants(catalogSourceCode).includes(receiptSourceCode);
 }
 
 function hasBlockingInvalidBarcodeCode(value: string | null | undefined): boolean {

@@ -1,4 +1,7 @@
-export { classifySourceCode } from "./classify-source-code";
+export {
+  classifySourceCode,
+  equivalentGlobalSourceCodeVariants,
+} from "./classify-source-code";
 export {
   classifyGoldSetExpectation,
   evaluateGoldSetReadiness,
