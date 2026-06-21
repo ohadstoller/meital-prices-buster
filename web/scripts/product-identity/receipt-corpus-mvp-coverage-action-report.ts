@@ -5,6 +5,7 @@ interface CliOptions {
   matchRateReportPath: string;
   offlineFuzzyReportPath: string;
   sourceCoverageReportPath: string;
+  unsupportedNameCandidateEvaluatorReportPath: string | null;
   unsupportedNameCandidateReportPath: string;
 }
 
@@ -59,6 +60,29 @@ interface UnsupportedNameCandidateReport {
   };
 }
 
+interface UnsupportedNameCandidateEvaluatorReport {
+  artifact: "unsupported_code_name_candidate_evaluator_report";
+  capability_flags: Record<string, unknown>;
+  counts: {
+    guardrail_cases: number;
+    negative_guardrail_cases: number;
+    positive_guardrail_cases: number;
+    unsupported_candidate_rows: number;
+  };
+  guardrail: {
+    status: string;
+    counts: {
+      falseNegatives: number;
+      falsePositives: number;
+      totalCases: number;
+      trueNegativeBlocks: number;
+      truePositiveMatches: number;
+      wrongCanonicalMatches: number;
+    };
+  };
+  status: string;
+}
+
 interface MvpCoverageActionReport {
   artifact: "receipt_corpus_mvp_coverage_action_report";
   artifact_version: "1.0";
@@ -92,10 +116,12 @@ interface MvpCoverageActionReport {
     match_rate_report_ref: string;
     offline_fuzzy_report_ref: string;
     source_coverage_report_ref: string;
+    unsupported_name_candidate_evaluator_report_ref: string | null;
     unsupported_name_candidate_report_ref: string;
   };
   next_actions: Array<{
     action:
+      | "run_guardrail_ready_name_candidate_runtime_smoke"
       | "optimize_or_refresh_current_corpus_name_candidate_scoring"
       | "improve_guarded_name_package_scorer_quality"
       | "expand_official_source_coverage_for_exact_code_misses"
@@ -107,6 +133,7 @@ interface MvpCoverageActionReport {
   potential_unlocks: {
     blocked_name_candidate_pairs: number;
     exact_code_import_candidates: number;
+    guardrail_passed_unsupported_name_candidate_rows: number;
     source_backed_not_cheaper_rows: number;
     strong_name_candidate_rows: number;
     unsupported_name_candidate_rows: number;
@@ -140,6 +167,7 @@ function parseArgs(argv: string[]): CliOptions {
     matchRateReportPath: DEFAULT_MATCH_RATE_REPORT_PATH,
     offlineFuzzyReportPath: DEFAULT_OFFLINE_FUZZY_REPORT_PATH,
     sourceCoverageReportPath: DEFAULT_SOURCE_COVERAGE_REPORT_PATH,
+    unsupportedNameCandidateEvaluatorReportPath: null,
     unsupportedNameCandidateReportPath: DEFAULT_UNSUPPORTED_NAME_CANDIDATE_REPORT_PATH,
   };
 
@@ -167,6 +195,14 @@ function parseArgs(argv: string[]): CliOptions {
 
     if (arg === "--unsupported-name-candidate-report") {
       options.unsupportedNameCandidateReportPath = path.resolve(
+        requireNextArg(argv, index, arg),
+      );
+      index += 1;
+      continue;
+    }
+
+    if (arg === "--unsupported-name-candidate-evaluator-report") {
+      options.unsupportedNameCandidateEvaluatorReportPath = path.resolve(
         requireNextArg(argv, index, arg),
       );
       index += 1;
@@ -202,6 +238,23 @@ function run(options: CliOptions): MvpCoverageActionReport {
   const unsupportedNameCandidateReport = normalizeUnsupportedNameCandidateReport(
     loadJson(options.unsupportedNameCandidateReportPath),
   );
+  const unsupportedNameCandidateEvaluatorReport =
+    options.unsupportedNameCandidateEvaluatorReportPath === null
+      ? null
+      : normalizeUnsupportedNameCandidateEvaluatorReport(
+          loadJson(options.unsupportedNameCandidateEvaluatorReportPath),
+        );
+  const guardrailReadyUnsupportedNameCandidateRows = unsupportedNameCandidateEvaluatorReport
+    ? guardrailReadyRows(unsupportedNameCandidateEvaluatorReport)
+    : 0;
+  if (
+    guardrailReadyUnsupportedNameCandidateRows >
+    unsupportedNameCandidateReport.counts.name_package_candidate_rows
+  ) {
+    throw new Error(
+      "Guardrail-ready unsupported-code rows cannot exceed unsupported name-candidate rows.",
+    );
+  }
 
   const acceptedRows = matchRateReport.counts.accepted_parsed_rows;
   const targetRows = Math.ceil(
@@ -214,6 +267,8 @@ function run(options: CliOptions): MvpCoverageActionReport {
     blocked_name_candidate_pairs: offlineFuzzyReport.score_band_counts.blocked ?? 0,
     exact_code_import_candidates:
       sourceCoverageReport.counts.review_only_strict_source_candidates,
+    guardrail_passed_unsupported_name_candidate_rows:
+      guardrailReadyUnsupportedNameCandidateRows,
     source_backed_not_cheaper_rows: sourceCoverageReport.counts.source_price_not_cheaper_rows,
     strong_name_candidate_rows: offlineFuzzyReport.rows_with_strong_review_candidates,
     unsupported_name_candidate_rows:
@@ -252,6 +307,10 @@ function run(options: CliOptions): MvpCoverageActionReport {
       match_rate_report_ref: repoRelativeOrSanitized(options.matchRateReportPath),
       offline_fuzzy_report_ref: repoRelativeOrSanitized(options.offlineFuzzyReportPath),
       source_coverage_report_ref: repoRelativeOrSanitized(options.sourceCoverageReportPath),
+      unsupported_name_candidate_evaluator_report_ref:
+        options.unsupportedNameCandidateEvaluatorReportPath === null
+          ? null
+          : repoRelativeOrSanitized(options.unsupportedNameCandidateEvaluatorReportPath),
       unsupported_name_candidate_report_ref: repoRelativeOrSanitized(
         options.unsupportedNameCandidateReportPath,
       ),
@@ -400,6 +459,97 @@ function normalizeUnsupportedNameCandidateReport(value: unknown): UnsupportedNam
   };
 }
 
+function normalizeUnsupportedNameCandidateEvaluatorReport(
+  value: unknown,
+): UnsupportedNameCandidateEvaluatorReport {
+  if (
+    !isRecord(value) ||
+    value.artifact !== "unsupported_code_name_candidate_evaluator_report"
+  ) {
+    throw new Error("Input must be unsupported_code_name_candidate_evaluator_report.");
+  }
+  assertCapabilityFlagsFalse(recordField(value, "capability_flags"));
+  const counts = recordField(value, "counts");
+  const guardrail = recordField(value, "guardrail");
+  const guardrailCounts = recordField(guardrail, "counts");
+  const guardrailCases = nonNegativeInteger(counts.guardrail_cases, "guardrail_cases");
+  const negativeGuardrailCases = nonNegativeInteger(
+    counts.negative_guardrail_cases,
+    "negative_guardrail_cases",
+  );
+  const positiveGuardrailCases = nonNegativeInteger(
+    counts.positive_guardrail_cases,
+    "positive_guardrail_cases",
+  );
+  const unsupportedCandidateRows = nonNegativeInteger(
+    counts.unsupported_candidate_rows,
+    "unsupported_candidate_rows",
+  );
+  const totalCases = nonNegativeInteger(
+    guardrailCounts.totalCases,
+    "guardrail.counts.totalCases",
+  );
+  if (positiveGuardrailCases + negativeGuardrailCases !== guardrailCases) {
+    throw new Error(
+      "positive_guardrail_cases plus negative_guardrail_cases must equal guardrail_cases.",
+    );
+  }
+  if (totalCases !== guardrailCases) {
+    throw new Error("guardrail.counts.totalCases must equal guardrail_cases.");
+  }
+  if (unsupportedCandidateRows > 0 && positiveGuardrailCases === 0) {
+    throw new Error(
+      "positive_guardrail_cases must be positive when unsupported_candidate_rows is positive.",
+    );
+  }
+  return {
+    artifact: "unsupported_code_name_candidate_evaluator_report",
+    capability_flags: failClosedFlags(),
+    counts: {
+      guardrail_cases: guardrailCases,
+      negative_guardrail_cases: negativeGuardrailCases,
+      positive_guardrail_cases: positiveGuardrailCases,
+      unsupported_candidate_rows: unsupportedCandidateRows,
+    },
+    guardrail: {
+      status: stringField(guardrail.status, "guardrail.status"),
+      counts: {
+        falseNegatives: nonNegativeInteger(
+          guardrailCounts.falseNegatives,
+          "guardrail.counts.falseNegatives",
+        ),
+        falsePositives: nonNegativeInteger(
+          guardrailCounts.falsePositives,
+          "guardrail.counts.falsePositives",
+        ),
+        totalCases,
+        trueNegativeBlocks: nonNegativeInteger(
+          guardrailCounts.trueNegativeBlocks,
+          "guardrail.counts.trueNegativeBlocks",
+        ),
+        truePositiveMatches: nonNegativeInteger(
+          guardrailCounts.truePositiveMatches,
+          "guardrail.counts.truePositiveMatches",
+        ),
+        wrongCanonicalMatches: nonNegativeInteger(
+          guardrailCounts.wrongCanonicalMatches,
+          "guardrail.counts.wrongCanonicalMatches",
+        ),
+      },
+    },
+    status: stringField(value.status, "status"),
+  };
+}
+
+function guardrailReadyRows(report: UnsupportedNameCandidateEvaluatorReport): number {
+  if (report.status !== "blocked_guardrails_ready_runtime_smoke_required") return 0;
+  if (report.guardrail.status !== "guardrail_passed") return 0;
+  if (report.guardrail.counts.falseNegatives !== 0) return 0;
+  if (report.guardrail.counts.falsePositives !== 0) return 0;
+  if (report.guardrail.counts.wrongCanonicalMatches !== 0) return 0;
+  return report.counts.unsupported_candidate_rows;
+}
+
 function nextActions({
   offlineDelta,
   potentialUnlocks,
@@ -410,6 +560,16 @@ function nextActions({
   rowsNeeded: number;
 }): MvpCoverageActionReport["next_actions"] {
   const actions: MvpCoverageActionReport["next_actions"] = [];
+
+  if (potentialUnlocks.guardrail_passed_unsupported_name_candidate_rows > 0) {
+    actions.push({
+      action: "run_guardrail_ready_name_candidate_runtime_smoke",
+      expected_effect:
+        "Verify guardrail-passed unsupported/private-code name candidates through the local OCR/API/browser path before any runtime candidate flag can move.",
+      priority: 1,
+      row_count: potentialUnlocks.guardrail_passed_unsupported_name_candidate_rows,
+    });
+  }
 
   if (offlineDelta !== 0) {
     actions.push({
@@ -427,7 +587,11 @@ function nextActions({
       "Move plausible private/no-code rows from weak or blocked diagnostics into evaluator-ready candidates without enabling runtime fuzzy matching.",
     priority: 2,
     row_count:
-      potentialUnlocks.unsupported_name_candidate_rows +
+      Math.max(
+        0,
+        potentialUnlocks.unsupported_name_candidate_rows -
+          potentialUnlocks.guardrail_passed_unsupported_name_candidate_rows,
+      ) +
       potentialUnlocks.weak_name_candidate_pairs,
   });
 
@@ -477,6 +641,9 @@ function blockersForReport({
   }
   if (potentialUnlocks.exact_code_import_candidates === 0) {
     blockers.push("no_strict_exact_code_import_candidates");
+  }
+  if (potentialUnlocks.guardrail_passed_unsupported_name_candidate_rows > 0) {
+    blockers.push("local_ocr_browser_smoke_required_for_guardrail_ready_candidates");
   }
 
   return blockers;
@@ -528,6 +695,13 @@ function recordField(value: unknown, fieldName: string): Record<string, unknown>
     throw new Error(`Input is missing ${fieldName}.`);
   }
   return value[fieldName];
+}
+
+function stringField(value: unknown, fieldName: string): string {
+  if (typeof value !== "string" || value.length === 0) {
+    throw new Error(`Input is missing ${fieldName}.`);
+  }
+  return value;
 }
 
 function finiteNumber(value: unknown, fieldName: string): number {

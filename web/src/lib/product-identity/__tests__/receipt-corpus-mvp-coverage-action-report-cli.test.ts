@@ -145,6 +145,49 @@ describe(
       expect(report.blockers).not.toContain("no_strict_exact_code_import_candidates");
     });
 
+    it("surfaces guardrail-passed unsupported name candidates as runtime-smoke work", () => {
+      const tempRoot = createTempRoot();
+      const paths = writeInputReports(tempRoot, {
+        matchRateReport: matchRateReport(),
+        offlineFuzzyReport: offlineFuzzyReport(),
+        sourceCoverageReport: sourceCoverageReport(),
+        unsupportedNameCandidateReport: unsupportedNameCandidateReport({
+          namePackageCandidateRows: 3,
+        }),
+        unsupportedNameCandidateEvaluatorReport: unsupportedNameCandidateEvaluatorReport({
+          unsupportedCandidateRows: 3,
+        }),
+      });
+
+      const result = runCli(argsFor(paths));
+      const report = JSON.parse(result.stdout);
+
+      expect(result.status).toBe(0);
+      expect(result.stderr).toBe("");
+      expect(report).toMatchObject({
+        potential_unlocks: {
+          guardrail_passed_unsupported_name_candidate_rows: 3,
+          unsupported_name_candidate_rows: 3,
+        },
+        input_refs: {
+          unsupported_name_candidate_evaluator_report_ref:
+            "unsupported-name-candidate-evaluator.json",
+        },
+      });
+      expect(report.blockers).toContain(
+        "local_ocr_browser_smoke_required_for_guardrail_ready_candidates",
+      );
+      expect(report.next_actions[0]).toMatchObject({
+        action: "run_guardrail_ready_name_candidate_runtime_smoke",
+        priority: 1,
+        row_count: 3,
+      });
+      expect(report.next_actions[1]).toMatchObject({
+        action: "improve_guarded_name_package_scorer_quality",
+        row_count: 1,
+      });
+    });
+
     it("fails closed when any upstream may* capability flag is true", () => {
       const tempRoot = createTempRoot();
       const paths = writeInputReports(tempRoot, {
@@ -165,6 +208,33 @@ describe(
       expect(result.stdout).toBe("");
       expect(result.stderr).toContain(
         "mayWriteDb must be false for MVP coverage action aggregation.",
+      );
+    });
+
+    it("fails closed when evaluator guardrail case counts are inconsistent", () => {
+      const tempRoot = createTempRoot();
+      const paths = writeInputReports(tempRoot, {
+        matchRateReport: matchRateReport(),
+        offlineFuzzyReport: offlineFuzzyReport(),
+        sourceCoverageReport: sourceCoverageReport(),
+        unsupportedNameCandidateReport: unsupportedNameCandidateReport({
+          namePackageCandidateRows: 3,
+        }),
+        unsupportedNameCandidateEvaluatorReport: unsupportedNameCandidateEvaluatorReport({
+          guardrailCases: 0,
+          negativeGuardrailCases: 0,
+          positiveGuardrailCases: 0,
+          totalCases: 0,
+          unsupportedCandidateRows: 3,
+        }),
+      });
+
+      const result = runCli(argsFor(paths));
+
+      expect(result.status).not.toBe(0);
+      expect(result.stdout).toBe("");
+      expect(result.stderr).toContain(
+        "positive_guardrail_cases must be positive when unsupported_candidate_rows is positive.",
       );
     });
 
@@ -233,6 +303,7 @@ interface InputReportPaths {
   matchRateReportPath: string;
   offlineFuzzyReportPath: string;
   sourceCoverageReportPath: string;
+  unsupportedNameCandidateEvaluatorReportPath?: string;
   unsupportedNameCandidateReportPath: string;
 }
 
@@ -248,10 +319,11 @@ function writeInputReports(
     matchRateReport: unknown;
     offlineFuzzyReport: unknown;
     sourceCoverageReport: unknown;
+    unsupportedNameCandidateEvaluatorReport?: unknown;
     unsupportedNameCandidateReport: unknown;
   },
 ): InputReportPaths {
-  return {
+  const paths: InputReportPaths = {
     matchRateReportPath: writeJson(tempRoot, "match-rate.json", reports.matchRateReport),
     offlineFuzzyReportPath: writeJson(
       tempRoot,
@@ -269,10 +341,18 @@ function writeInputReports(
       reports.unsupportedNameCandidateReport,
     ),
   };
+  if (reports.unsupportedNameCandidateEvaluatorReport) {
+    paths.unsupportedNameCandidateEvaluatorReportPath = writeJson(
+      tempRoot,
+      "unsupported-name-candidate-evaluator.json",
+      reports.unsupportedNameCandidateEvaluatorReport,
+    );
+  }
+  return paths;
 }
 
 function argsFor(paths: InputReportPaths) {
-  return [
+  const args = [
     "--match-rate-report",
     paths.matchRateReportPath,
     "--offline-fuzzy-report",
@@ -283,6 +363,15 @@ function argsFor(paths: InputReportPaths) {
     paths.unsupportedNameCandidateReportPath,
     "--format=json",
   ];
+  if (paths.unsupportedNameCandidateEvaluatorReportPath) {
+    args.splice(
+      args.length - 1,
+      0,
+      "--unsupported-name-candidate-evaluator-report",
+      paths.unsupportedNameCandidateEvaluatorReportPath,
+    );
+  }
+  return args;
 }
 
 function writeJson(tempRoot: string, filename: string, value: unknown) {
@@ -403,6 +492,50 @@ function unsupportedNameCandidateReport({
       name_package_candidate_rows: namePackageCandidateRows,
       unsupported_or_missing_code_rows: 22,
     },
+  };
+}
+
+function unsupportedNameCandidateEvaluatorReport({
+  unsupportedCandidateRows = 1,
+  guardrailCases = unsupportedCandidateRows * 4,
+  negativeGuardrailCases = unsupportedCandidateRows * 2,
+  positiveGuardrailCases = unsupportedCandidateRows * 2,
+  totalCases = guardrailCases,
+}: {
+  unsupportedCandidateRows?: number;
+  guardrailCases?: number;
+  negativeGuardrailCases?: number;
+  positiveGuardrailCases?: number;
+  totalCases?: number;
+} = {}) {
+  return {
+    artifact: "unsupported_code_name_candidate_evaluator_report",
+    capability_flags: {
+      mayActivateAliases: false,
+      mayClaimArbitraryHebrewReceiptSupport: false,
+      mayEnableFuzzyMatching: false,
+      mayEnableRuntimeCandidateMatching: false,
+      mayPromoteLiveProof: false,
+      mayWriteDb: false,
+    },
+    counts: {
+      guardrail_cases: guardrailCases,
+      negative_guardrail_cases: negativeGuardrailCases,
+      positive_guardrail_cases: positiveGuardrailCases,
+      unsupported_candidate_rows: unsupportedCandidateRows,
+    },
+    guardrail: {
+      status: "guardrail_passed",
+      counts: {
+        falseNegatives: 0,
+        falsePositives: 0,
+        totalCases,
+        trueNegativeBlocks: negativeGuardrailCases,
+        truePositiveMatches: positiveGuardrailCases,
+        wrongCanonicalMatches: 0,
+      },
+    },
+    status: "blocked_guardrails_ready_runtime_smoke_required",
   };
 }
 
