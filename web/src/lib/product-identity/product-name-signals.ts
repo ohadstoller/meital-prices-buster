@@ -203,6 +203,7 @@ export function inferProductFamilyCategory(rawName: string): string | null {
   const hasAny = (values: string[]) => values.some((value) => tokens.has(value));
   const hasAll = (values: string[]) => values.every((value) => tokens.has(value));
 
+  if (hasAny(["הצומח", "צומח", "צמחוני", "טבעוני"])) return "plant_based";
   if (hasAny(["טורטיה", "טורטיות"])) return "bakery_wrap";
   if (hasAny(["שניצל", "שניצלים"])) return "meat";
   if (hasAll(["נוזל", "כלים"])) return "cleaning";
@@ -210,10 +211,11 @@ export function inferProductFamilyCategory(rawName: string): string | null {
     return "cleaning";
   }
   if (hasAny(["חמאה"])) return "dairy_chilled";
+  if (hasAny(["חלה", "חלת"])) return "bakery_bread";
   if (hasAny(["שעועית"])) return "pantry";
   if (hasAny(["חטיפים", "חטיפי"])) return "snacks";
-  if (hasAny(["פתיתים"])) return "pantry";
-  if (hasAny(["פסטה"])) return "pantry";
+  if (hasAny(["פתיתים"])) return "ptitim";
+  if (hasAny(["פסטה"])) return "pasta";
   if (hasAny(["זרעי", "זרעים"])) return "pantry";
   if (hasAll(["נייר", "טואלט"])) return "paper";
   if (hasAny(["מטלית", "מטליות"])) return "cleaning";

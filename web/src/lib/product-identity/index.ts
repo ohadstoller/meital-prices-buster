@@ -20,6 +20,7 @@ export {
 export {
   compareProductNameSignals,
   extractProductNameSignals,
+  inferProductFamilyCategory,
   normalizeProductQuantityUnit,
 } from "./product-name-signals";
 export {

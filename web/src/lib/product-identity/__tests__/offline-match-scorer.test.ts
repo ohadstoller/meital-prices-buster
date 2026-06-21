@@ -420,6 +420,88 @@ describe("scoreOfflineProductCandidatePair", () => {
     expect(result.mayMatchRuntime).toBe(false);
   });
 
+  it("blocks receipt-overlap category near misses before they can become fuzzy candidates", () => {
+    const ptitimVsPasta = score({
+      left: source({
+        displayName: "פתיתים אפויים אסם 500 גרם",
+        sourceItemCode: "3695518",
+        chainKey: "shufersal",
+        storeRef: null,
+        brand: null,
+        manufacturerName: null,
+        category: null,
+        quantityValue: null,
+        quantityUnit: null,
+      }),
+      right: canonical({
+        displayName: "פסטה אסם תלתלים 500 גרם",
+        sourceItemCode: "7290000060248",
+        chainKey: "shufersal",
+        storeRef: "shufersal-a",
+        brand: null,
+        manufacturerName: null,
+        category: null,
+        quantityValue: null,
+        quantityUnit: null,
+      }),
+    });
+    const butterVsChallah = score({
+      left: source({
+        displayName: "חמאה שופרסל 200 גרם",
+        sourceItemCode: "3580313",
+        chainKey: "shufersal",
+        storeRef: null,
+        brand: null,
+        manufacturerName: null,
+        category: null,
+        quantityValue: null,
+        quantityUnit: null,
+      }),
+      right: canonical({
+        displayName: "חלת שופרסל אפוי",
+        sourceItemCode: "7290002020455",
+        chainKey: "shufersal",
+        storeRef: "shufersal-a",
+        brand: null,
+        manufacturerName: null,
+        category: null,
+        quantityValue: null,
+        quantityUnit: null,
+      }),
+    });
+    const freshVsPlantBasedSchnitzel = score({
+      left: source({
+        displayName: "שניצל דק טרי פרימיום קג",
+        sourceItemCode: null,
+        chainKey: "shufersal",
+        storeRef: null,
+        brand: null,
+        manufacturerName: null,
+        category: null,
+        quantityValue: null,
+        quantityUnit: null,
+      }),
+      right: canonical({
+        displayName: "שניצל דק מן הצומח",
+        sourceItemCode: "7290109580821",
+        chainKey: "shufersal",
+        storeRef: "shufersal-a",
+        brand: null,
+        manufacturerName: null,
+        category: null,
+        quantityValue: null,
+        quantityUnit: null,
+      }),
+    });
+
+    expect(gateKeys(ptitimVsPasta)).toContain("category_conflict");
+    expect(gateKeys(butterVsChallah)).toContain("category_conflict");
+    expect(gateKeys(freshVsPlantBasedSchnitzel)).toContain("category_conflict");
+    expect(ptitimVsPasta.scoreBand).toBe("blocked");
+    expect(butterVsChallah.scoreBand).toBe("blocked");
+    expect(freshVsPlantBasedSchnitzel.scoreBand).toBe("blocked");
+  });
+
   it("blocks flour processing variants from weak candidate promotion", () => {
     const result = score({
       left: source({

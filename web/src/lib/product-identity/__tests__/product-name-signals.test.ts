@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest";
 import {
   compareProductNameSignals,
   extractProductNameSignals,
+  inferProductFamilyCategory,
   normalizeProductQuantityUnit,
 } from "..";
 
@@ -108,5 +109,14 @@ describe("product name signals", () => {
     expect(normalizeProductQuantityUnit("גרמים")).toBe("גרם");
     expect(normalizeProductQuantityUnit("מיליליטר")).toBe("מל");
     expect(normalizeProductQuantityUnit("ל")).toBe("ליטר");
+  });
+
+  it("keeps receipt-overlap product families specific enough for safe candidate scoring", () => {
+    expect(inferProductFamilyCategory("פתיתים אפויים אסם 500 גרם")).toBe("ptitim");
+    expect(inferProductFamilyCategory("פסטה אסם תלתלים 500 גרם")).toBe("pasta");
+    expect(inferProductFamilyCategory("חמאה שופרסל 200 גרם")).toBe("dairy_chilled");
+    expect(inferProductFamilyCategory("חלת שופרסל אפוי")).toBe("bakery_bread");
+    expect(inferProductFamilyCategory("שניצל דק טרי פרימיום קג")).toBe("meat");
+    expect(inferProductFamilyCategory("שניצל דק מן הצומח")).toBe("plant_based");
   });
 });
