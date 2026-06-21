@@ -1,0 +1,51 @@
+{
+  "artifact": "live_unknown_market_columnar_parser_smoke",
+  "artifact_version": "1.0",
+  "created_at": "2026-06-21",
+  "receipt_id": "ignored_local_receipt_021",
+  "scope": "live_railway_ocr_api_smoke_after_columnar_parser_deploy",
+  "status": "passed_filtered_only",
+  "output_sanitized": true,
+  "raw_ocr_text_committed": false,
+  "raw_receipt_path_committed": false,
+  "deployment": {
+    "commit_sha": "a308c401dc0bd71f2e63bb712e7c94aed8bad6b2",
+    "branch": "main",
+    "railway_deployment_id": "dff61fe2-804c-4bae-9460-cb8e869af8df"
+  },
+  "production_database_counts": {
+    "chains": 2,
+    "stores": 4,
+    "canonical_products": 10975,
+    "source_products": 12577,
+    "inactive_product_aliases": 10975,
+    "store_prices": 12598
+  },
+  "scan": {
+    "parsed_rows": 17,
+    "customer_facing_cheaper_products": 0,
+    "located_rows": 0,
+    "located_but_not_cheaper_rows": 0,
+    "true_unmatched_rows": 17,
+    "detected_receipt_total": 582.33,
+    "unmatched_reason_counts": {
+      "no_seed_source_match": 15,
+      "invalid_source_code": 1,
+      "composite_or_option_receipt_line": 1
+    },
+    "intake_mode": "google_vision_ocr_code_name_price_lines",
+    "ocr_attempted": true
+  },
+  "decision": {
+    "live_parser_intake_improved": true,
+    "matching_coverage_improved": false,
+    "reason_matching_still_zero": "unknown-market rows still lack safe selected-store source evidence or evaluator-accepted runtime-name candidates"
+  },
+  "gates_not_moved": [
+    "db_truth_import",
+    "alias_activation",
+    "broad_fuzzy_matching",
+    "arbitrary_hebrew_receipt_support",
+    "live_proof_promotion"
+  ]
+}
