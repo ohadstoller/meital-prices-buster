@@ -9,8 +9,7 @@
     "alias_activation_not_allowed_by_this_report",
     "db_writes_not_allowed_by_this_report",
     "live_proof_not_promoted_by_this_report",
-    "local_ocr_browser_smoke_required_before_runtime_use",
-    "guardrail_false_negative_candidate_not_runtime_ready"
+    "local_ocr_browser_smoke_required_before_runtime_use"
   ],
   "capability_flags": {
     "mayActivateAliases": false,
@@ -22,10 +21,10 @@
   },
   "counts": {
     "global_code_rows_excluded": 11,
-    "guardrail_cases": 11,
+    "guardrail_cases": 10,
     "input_rows": 42,
     "negative_guardrail_cases": 8,
-    "positive_guardrail_cases": 3,
+    "positive_guardrail_cases": 2,
     "unsupported_candidate_rows": 2
   },
   "evaluated_rows": [
@@ -58,7 +57,6 @@
     },
     {
       "guardrail_case_ids": [
-        "unsupported-positive-no-code-2-cp_catalog_search_single_rami_levy_055_7290003427154",
         "unsupported-positive-private-code-2-cp_catalog_search_single_rami_levy_055_7290003427154",
         "unsupported-negative-near-miss-2-cp_catalog_search_single_rami_levy_055_7290112198808",
         "unsupported-negative-near-miss-2-cp_catalog_search_single_rami_levy_055_7290117263389",
@@ -85,15 +83,15 @@
       }
     }
   ],
-  "generated_at": "2026-06-21T10:36:26.938Z",
+  "generated_at": "2026-06-21T10:44:19.224Z",
   "guardrail": {
     "status": "guardrail_passed",
     "counts": {
-      "falseNegatives": 2,
+      "falseNegatives": 0,
       "falsePositives": 0,
-      "totalCases": 11,
+      "totalCases": 10,
       "trueNegativeBlocks": 8,
-      "truePositiveMatches": 1,
+      "truePositiveMatches": 2,
       "wrongCanonicalMatches": 0
     },
     "capabilityFlags": {
@@ -147,22 +145,11 @@
         ]
       },
       {
-        "caseId": "unsupported-positive-no-code-2-cp_catalog_search_single_rami_levy_055_7290003427154",
-        "expected": "match",
-        "selectedCanonicalProductId": null,
-        "status": "false_negative",
-        "blockers": [
-          "low_score"
-        ]
-      },
-      {
         "caseId": "unsupported-positive-private-code-2-cp_catalog_search_single_rami_levy_055_7290003427154",
         "expected": "match",
-        "selectedCanonicalProductId": null,
-        "status": "false_negative",
-        "blockers": [
-          "low_score"
-        ]
+        "selectedCanonicalProductId": "cp_catalog_search_single_rami_levy_055_7290003427154",
+        "status": "true_positive",
+        "blockers": []
       },
       {
         "caseId": "unsupported-negative-near-miss-2-cp_catalog_search_single_rami_levy_055_7290112198808",
@@ -210,5 +197,5 @@
   "input_refs": {
     "offline_fuzzy_report_ref": "docs/data/offline-fuzzy-imported-catalog-private-suffix-2026-06-21.json"
   },
-  "status": "blocked_guardrail_false_negatives_present"
+  "status": "blocked_guardrails_ready_runtime_smoke_required"
 }

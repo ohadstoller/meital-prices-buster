@@ -332,6 +332,121 @@ describe("runtime catalog candidate scorer", () => {
     });
   });
 
+  it("allows a private receipt code only when it is a suffix of a global source code with contained name evidence", () => {
+    const result = selectRuntimeCatalogCandidate(
+      receipt({
+        id: "receipt-private-olive-oil-suffix",
+        rawName: "שמן זית כתית",
+        itemCode: "3427154",
+        lineTotal: 32.9,
+      }),
+      [
+        catalog({
+          canonicalProductId: "cp_olive_oil_extra_virgin",
+          canonicalName: "שמן זית כתית מעולה ט",
+          sourceProductId: "sp_rami_olive_oil_extra_virgin",
+          sourceItemCode: "7290003427154",
+          sourceItemName: "שמן זית כתית מעולה ט",
+          normalizedSourceName: "שמן זית כתית מעולה ט",
+          barcodeKind: "global_ean13",
+          brand: null,
+          manufacturerName: null,
+          quantityValue: null,
+          quantityUnit: null,
+          unitOfMeasure: null,
+        }),
+      ],
+      { allowNameFallbackWhenReceiptCodePresent: true },
+    );
+
+    expect(result.status).toBe("matched");
+    expect(result.selected).toMatchObject({
+      canonicalProductId: "cp_olive_oil_extra_virgin",
+      mayMatchRuntime: true,
+    });
+    expect(result.selected?.score).toBeLessThan(0.82);
+    expect(componentScore(result.selected!, "token_containment")).toBe(1);
+    expect(componentScore(result.selected!, "token_jaccard")).toBeGreaterThanOrEqual(
+      0.55,
+    );
+  });
+
+  it("keeps private-code suffix matches ambiguous when multiple canonical products share the suffix evidence", () => {
+    const result = selectRuntimeCatalogCandidate(
+      receipt({
+        id: "receipt-private-olive-oil-suffix",
+        rawName: "שמן זית כתית",
+        itemCode: "3427154",
+        lineTotal: 32.9,
+      }),
+      [
+        catalog({
+          canonicalProductId: "cp_olive_oil_first",
+          canonicalName: "שמן זית כתית מעולה ט",
+          sourceProductId: "sp_olive_oil_first",
+          sourceItemCode: "7290003427154",
+          sourceItemName: "שמן זית כתית מעולה ט",
+          normalizedSourceName: "שמן זית כתית מעולה ט",
+          brand: null,
+          manufacturerName: null,
+          quantityValue: null,
+          quantityUnit: null,
+          unitOfMeasure: null,
+        }),
+        catalog({
+          canonicalProductId: "cp_olive_oil_second",
+          canonicalName: "שמן זית כתית מעולה ס",
+          sourceProductId: "sp_olive_oil_second",
+          sourceItemCode: "7290003427154",
+          sourceItemName: "שמן זית כתית מעולה ס",
+          normalizedSourceName: "שמן זית כתית מעולה ס",
+          brand: null,
+          manufacturerName: null,
+          quantityValue: null,
+          quantityUnit: null,
+          unitOfMeasure: null,
+        }),
+      ],
+      { allowNameFallbackWhenReceiptCodePresent: true },
+    );
+
+    expect(result.status).toBe("blocked");
+    expect(result.selected).toBeNull();
+    expect(result.blockers).toContain("ambiguous_top_candidate");
+  });
+
+  it("keeps private-code suffix-like rows blocked when the candidate source code is not global", () => {
+    const result = selectRuntimeCatalogCandidate(
+      receipt({
+        id: "receipt-private-olive-oil-suffix",
+        rawName: "שמן זית כתית",
+        itemCode: "3427154",
+        lineTotal: 32.9,
+      }),
+      [
+        catalog({
+          canonicalProductId: "cp_olive_oil_private_source",
+          canonicalName: "שמן זית כתית מעולה ט",
+          sourceProductId: "sp_olive_oil_private_source",
+          sourceItemCode: "x3427154",
+          sourceItemName: "שמן זית כתית מעולה ט",
+          normalizedSourceName: "שמן זית כתית מעולה ט",
+          barcodeKind: "chain_private",
+          brand: null,
+          manufacturerName: null,
+          quantityValue: null,
+          quantityUnit: null,
+          unitOfMeasure: null,
+        }),
+      ],
+      { allowNameFallbackWhenReceiptCodePresent: true },
+    );
+
+    expect(result.status).toBe("no_match");
+    expect(result.selected).toBeNull();
+    expect(result.blockers).toContain("low_score");
+  });
+
   it("blocks explicit name fallback before scoring when the receipt has a valid global barcode miss", () => {
     const result = selectRuntimeCatalogCandidate(
       receipt({ itemCode: "4006381333931" }),

@@ -162,6 +162,9 @@ const DEFAULT_OPTIONS: ScoreContext = {
 };
 const CONTAINED_PACKAGE_MIN_SCORE = 0.5;
 const CONTAINED_PACKAGE_MIN_TOKEN_JACCARD = 0.65;
+const PRIVATE_CODE_SUFFIX_MIN_LENGTH = 6;
+const PRIVATE_CODE_SUFFIX_MIN_SCORE = 0.35;
+const PRIVATE_CODE_SUFFIX_MIN_TOKEN_JACCARD = 0.55;
 
 const COMPONENT_WEIGHTS: Record<RuntimeCandidateComponentScore["key"], number> = {
   brand_manufacturer: 0.07,
@@ -243,10 +246,18 @@ export function scoreRuntimeCatalogCandidate(
   });
   const canUseBrandPackageVariantProfile =
     blockers.length === 0 && isBrandPackageVariantRuntimeProfile(components);
+  const canUsePrivateCodeGlobalSuffixProfile = isPrivateCodeGlobalSuffixProfile({
+    blockers,
+    candidate,
+    components,
+    receiptLine,
+    score,
+  });
   const passesScoreGate =
     score >= context.minimumScore ||
     canUseContainedPackageProfile ||
-    canUseBrandPackageVariantProfile;
+    canUseBrandPackageVariantProfile ||
+    canUsePrivateCodeGlobalSuffixProfile;
   const blockersWithLowScore =
     !passesScoreGate && blockers.length === 0
       ? [...blockers, "low_score" as const]
@@ -311,6 +322,37 @@ function isBrandPackageVariantRuntimeProfile(
     componentScore(components, "token_containment") >= 0.8 &&
     componentScore(components, "token_jaccard") >= 0.6
   );
+}
+
+function isPrivateCodeGlobalSuffixProfile({
+  blockers,
+  candidate,
+  components,
+  receiptLine,
+  score,
+}: {
+  blockers: RuntimeCandidateBlocker[];
+  candidate: RuntimeCandidateCatalogRow;
+  components: RuntimeCandidateComponentScore[];
+  receiptLine: RuntimeCandidateReceiptLine;
+  score: number;
+}): boolean {
+  if (blockers.length > 0) return false;
+  if (score < PRIVATE_CODE_SUFFIX_MIN_SCORE) return false;
+  const receiptCode = classifySourceCode(receiptLine.itemCode);
+  const candidateCode = classifySourceCode(candidate.sourceItemCode);
+  if (receiptCode.barcodeKind !== "chain_private" || !receiptCode.normalizedCode) {
+    return false;
+  }
+  if (receiptCode.normalizedCode.length < PRIVATE_CODE_SUFFIX_MIN_LENGTH) return false;
+  if (!candidateCode.isGlobalBarcode || !candidateCode.normalizedCode) return false;
+  if (!candidateCode.normalizedCode.endsWith(receiptCode.normalizedCode)) return false;
+  if (componentScore(components, "token_containment") < 1) return false;
+  if (componentScore(components, "token_jaccard") < PRIVATE_CODE_SUFFIX_MIN_TOKEN_JACCARD) {
+    return false;
+  }
+
+  return true;
 }
 
 function hasReceiptTokenPrefix(receiptTokens: string[], candidateTokens: string[]): boolean {

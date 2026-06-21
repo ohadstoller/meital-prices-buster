@@ -2,7 +2,7 @@
   "artifact": "offline_fuzzy_imported_catalog_report",
   "artifact_version": "1.0",
   "status": "blocked_review_only_offline_fuzzy_imported_catalog",
-  "generated_at": "2026-06-21T10:36:25.699Z",
+  "generated_at": "2026-06-21T10:44:17.999Z",
   "input_refs": {
     "coverage_ref": "docs/data/local-corpus-located-counters-smoke-2026-06-21.json",
     "catalog_ref": "tmp/offline-fuzzy-imported-catalog-fixture-2026-06-20.json",

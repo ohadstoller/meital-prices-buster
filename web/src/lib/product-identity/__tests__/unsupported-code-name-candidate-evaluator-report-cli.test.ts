@@ -184,6 +184,10 @@ describe(
           rowCandidate({
             code: "3427154",
             codeShape: "other_numeric_shape",
+            normalizedName: "שמן זית כתית",
+            parsedName: "שמן זית כתית",
+            receiptId: "ignored_local_receipt_019",
+            rowId: "parsed_row_11",
             rowKey: "ignored_local_receipt_019:parsed_row_11:3427154",
             topCandidates: [
               candidate({
@@ -212,10 +216,10 @@ describe(
 
       expect(result.status).toBe(0);
       expect(report).toMatchObject({
-        status: "blocked_guardrail_false_negatives_present",
+        status: "blocked_guardrails_ready_runtime_smoke_required",
         counts: {
           unsupported_candidate_rows: 1,
-          positive_guardrail_cases: 2,
+          positive_guardrail_cases: 1,
           negative_guardrail_cases: 1,
         },
         capability_flags: {
@@ -226,12 +230,14 @@ describe(
         guardrail: {
           status: "guardrail_passed",
           counts: {
+            falseNegatives: 0,
             falsePositives: 0,
+            truePositiveMatches: 1,
             wrongCanonicalMatches: 0,
           },
         },
       });
-      expect(report.blockers).toContain(
+      expect(report.blockers).not.toContain(
         "guardrail_false_negative_candidate_not_runtime_ready",
       );
       expect(report.evaluated_rows[0]).toMatchObject({
@@ -316,11 +322,19 @@ function failClosedOfflineFuzzyFlags() {
 function rowCandidate({
   code,
   codeShape,
+  normalizedName = "גל כביסה פרסיל 2.5 ליטר",
+  parsedName = "מבצע: גל כביסה פרסיל 2.5 ליטר",
+  receiptId = "ignored_local_receipt_003",
+  rowId = "parsed_row_01",
   rowKey = "ignored_local_receipt_003:parsed_row_01:3834413",
   topCandidates,
 }: {
   code: string | null;
   codeShape: string | null;
+  normalizedName?: string;
+  parsedName?: string;
+  receiptId?: string;
+  rowId?: string;
   rowKey?: string;
   topCandidates: ReturnType<typeof candidate>[];
 }) {
@@ -330,10 +344,10 @@ function rowCandidate({
     code,
     code_shape: codeShape,
     line_total: 29.9,
-    normalized_name: "גל כביסה פרסיל 2.5 ליטר",
-    parsed_name: "מבצע: גל כביסה פרסיל 2.5 ליטר",
-    receipt_id: "ignored_local_receipt_003",
-    row_id: "parsed_row_01",
+    normalized_name: normalizedName,
+    parsed_name: parsedName,
+    receipt_id: receiptId,
+    row_id: rowId,
     row_key: rowKey,
     source_context_status: "ocr_header_chain_only_not_store_evidence",
     store_ref: null,
