@@ -108,8 +108,23 @@ interface LayoutVisualRow {
   tokens: LayoutTokenModel[];
 }
 
+interface LayoutPriceEvidenceRow {
+  pageIndex: number;
+  centerY: number;
+  tokens: LayoutTokenModel[];
+}
+
+interface LayoutProductEvidenceRow {
+  visualRow: LayoutVisualRow;
+  productTokens: LayoutTokenModel[];
+  productText: string;
+  receiptCode: string;
+  rawName: string;
+}
+
 const MIN_LAYOUT_PRODUCT_CANDIDATES = 2;
 const LAYOUT_ROW_Y_TOLERANCE = 0.012;
+const LAYOUT_PRICE_ROW_Y_TOLERANCE = 0.024;
 const MONEY_TOLERANCE = 0.02;
 const UNIT_MULTIPLIER_PATTERN =
   /(?<!\d)(\d{1,4}[.,]\d{2})\s*(?:x|X|×)\s*(\d+(?:[.,]\d+)?)(?!\d)/u;
@@ -163,7 +178,8 @@ function parseLayoutColumnarCodeNameRows(
     };
   }
 
-  const candidates: NormalizedReceiptRowCandidate[] = [];
+  const priceEvidenceRows = collectStandaloneLayoutPriceEvidenceRows(visualRows);
+  const productRows: LayoutProductEvidenceRow[] = [];
   for (const visualRow of visualRows) {
     const productTokens = visualRow.tokens.filter(isLayoutProductEvidenceToken);
     if (productTokens.length < 2) continue;
@@ -177,21 +193,43 @@ function parseLayoutColumnarCodeNameRows(
     if (hasInlinePriceEvidence(rows, receiptCode)) continue;
     const rawName = cleanProductName(productText.replace(receiptCode, " "));
     if (!rawName) continue;
+    productRows.push({
+      visualRow,
+      productTokens,
+      productText,
+      receiptCode,
+      rawName,
+    });
+  }
 
-    const priceEvidence = extractLayoutRowPriceEvidence(visualRow.tokens);
+  const candidates: NormalizedReceiptRowCandidate[] = [];
+  const productVisualRows = productRows.map(({ visualRow }) => visualRow);
+  for (const productRow of productRows) {
+    const nearbyPriceTokens = findNearbyLayoutPriceEvidenceTokens(
+      productRow.visualRow,
+      priceEvidenceRows,
+      productVisualRows,
+    );
+    const priceEvidence = nearbyPriceTokens
+      ? extractNearbyLayoutRowPriceEvidence(productRow.visualRow.tokens, nearbyPriceTokens)
+      : extractLayoutRowPriceEvidence(productRow.visualRow.tokens);
 
     candidates.push({
       receiptRowId: `receipt_layout_row_${candidates.length + 1}`,
-      rawName,
-      receiptCode,
+      rawName: productRow.rawName,
+      receiptCode: productRow.receiptCode,
       quantity: priceEvidence.quantity,
       unitPrice: priceEvidence.unitPrice,
       lineTotal: priceEvidence.lineTotal,
       discount: null,
       extractionStrategy: "layout_columnar_code_name_row",
-      confidence: averageLayoutConfidence(productTokens),
+      confidence: averageLayoutConfidence(productRow.productTokens),
       warnings: priceEvidence.warnings,
-      sourceRowIndexes: findSourceRowIndexes(rows, receiptCode, rawName),
+      sourceRowIndexes: findSourceRowIndexes(
+        rows,
+        productRow.receiptCode,
+        productRow.rawName,
+      ),
     });
   }
 
@@ -487,6 +525,90 @@ function extractLayoutRowPriceEvidence(tokens: LayoutTokenModel[]): {
   }
 
   return blockedLayoutPriceEvidence();
+}
+
+function extractNearbyLayoutRowPriceEvidence(
+  productTokens: LayoutTokenModel[],
+  priceTokens: LayoutTokenModel[],
+) {
+  if (hasUnresolvedStandaloneQuantityToken(productTokens)) {
+    return blockedLayoutPriceEvidence();
+  }
+  return extractLayoutRowPriceEvidence(priceTokens);
+}
+
+function collectStandaloneLayoutPriceEvidenceRows(
+  visualRows: LayoutVisualRow[],
+): LayoutPriceEvidenceRow[] {
+  return visualRows
+    .filter(isStandaloneLayoutPriceEvidenceRow)
+    .map((row) => ({
+      pageIndex: row.pageIndex,
+      centerY: row.centerY,
+      tokens: row.tokens,
+    }));
+}
+
+function isStandaloneLayoutPriceEvidenceRow(row: LayoutVisualRow) {
+  if (row.tokens.some(isLayoutProductEvidenceToken)) return false;
+  if (!row.tokens.some((token) => parsePriceToken(token.text) !== null)) return false;
+  const text = row.tokens.map((token) => token.text).join(" ");
+  if (SUMMARY_OR_PAYMENT_HINTS.test(text) || PROMOTION_OR_DISCOUNT_HINT.test(text)) {
+    return false;
+  }
+  if (row.tokens.some((token) => token.text.includes("-"))) return false;
+  return row.tokens.every(isLayoutPriceEvidenceToken);
+}
+
+function isLayoutPriceEvidenceToken(token: LayoutTokenModel) {
+  return (
+    parsePriceToken(token.text) !== null ||
+    parseQuantity(token.text) !== null ||
+    /^(?:x|X|×)$/u.test(token.text)
+  );
+}
+
+function findNearbyLayoutPriceEvidenceTokens(
+  productRow: LayoutVisualRow,
+  priceEvidenceRows: LayoutPriceEvidenceRow[],
+  productRows: LayoutVisualRow[],
+): LayoutTokenModel[] | null {
+  const candidates = priceEvidenceRows
+    .map((priceRow) => toNearbyPriceEvidenceCandidate(productRow, priceRow))
+    .filter(
+      (
+        candidate,
+      ): candidate is { row: LayoutPriceEvidenceRow; distanceY: number } =>
+        candidate !== null,
+    )
+    .sort((left, right) => left.distanceY - right.distanceY);
+
+  if (candidates.length !== 1) return null;
+  const [candidate] = candidates;
+  const competingProductRows = productRows.filter(
+    (candidateProductRow) =>
+      candidateProductRow !== productRow &&
+      toNearbyPriceEvidenceCandidate(candidateProductRow, candidate.row) !== null,
+  );
+  return competingProductRows.length === 0 ? candidate.row.tokens : null;
+}
+
+function toNearbyPriceEvidenceCandidate(
+  productRow: LayoutVisualRow,
+  priceRow: LayoutPriceEvidenceRow,
+): { row: LayoutPriceEvidenceRow; distanceY: number } | null {
+  const productLeft = Math.min(...productRow.tokens.map((token) => token.left));
+  const maxRight = Math.max(...priceRow.tokens.map((token) => token.right));
+  const distanceY = Math.abs(priceRow.centerY - productRow.centerY);
+  if (
+    priceRow.pageIndex !== productRow.pageIndex ||
+    distanceY <= LAYOUT_ROW_Y_TOLERANCE ||
+    distanceY > LAYOUT_PRICE_ROW_Y_TOLERANCE ||
+    maxRight >= productLeft
+  ) {
+    return null;
+  }
+  return { row: priceRow, distanceY };
 }
 
 function blockedLayoutPriceEvidence() {

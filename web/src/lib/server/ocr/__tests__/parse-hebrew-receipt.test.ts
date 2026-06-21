@@ -692,6 +692,215 @@ describe("parseHebrewReceiptTextToLines", () => {
     ).toHaveProperty("priceComparisonBasis", "unit_price");
   });
 
+  it("pairs nearby standalone layout price rows when product and price columns are separated", () => {
+    const rows = [
+      "שם פריט קוד",
+      "7290113193017 חרוזית קוקטייל זיתים275ג",
+      "7290113193031 זית שחור חרוזית קלמטה560",
+      "13.90",
+      "15.90",
+    ];
+    const layout = {
+      pages: [{ pageIndex: 0, width: 1000, height: 1800 }],
+      blocks: [],
+      tokens: [
+        layoutToken("13.90", 0.08, 0.216, 0.14, 0.236),
+        layoutToken("7290113193017", 0.64, 0.2, 0.86, 0.22),
+        layoutToken("חרוזית", 0.52, 0.2, 0.61, 0.22),
+        layoutToken("קוקטייל", 0.42, 0.2, 0.51, 0.22),
+        layoutToken("זיתים275ג", 0.3, 0.2, 0.41, 0.22),
+        layoutToken("15.90", 0.08, 0.296, 0.14, 0.316),
+        layoutToken("7290113193031", 0.64, 0.28, 0.86, 0.3),
+        layoutToken("זית", 0.56, 0.28, 0.62, 0.3),
+        layoutToken("שחור", 0.48, 0.28, 0.55, 0.3),
+        layoutToken("חרוזית", 0.38, 0.28, 0.47, 0.3),
+        layoutToken("קלמטה560", 0.26, 0.28, 0.37, 0.3),
+      ],
+    };
+
+    const lines = parseHebrewReceiptTextToLines(rows.join("\n"), {
+      ocrLayout: layout,
+    });
+
+    expect(lines).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({
+          itemCode: "7290113193017",
+          lineTotal: 13.9,
+          rawNameSource: "columnar",
+        }),
+        expect.objectContaining({
+          itemCode: "7290113193031",
+          lineTotal: 15.9,
+          rawNameSource: "columnar",
+        }),
+      ]),
+    );
+    expect(
+      lines.find((line) => line.itemCode === "7290113193017"),
+    ).not.toHaveProperty("priceComparisonBasis", "blocked_columnar_price");
+  });
+
+  it("blocks nearby layout price pairing when two price rows are equally plausible", () => {
+    const rows = [
+      "שם פריט קוד",
+      "7290113193017 חרוזית קוקטייל זיתים275ג",
+      "7290113193031 זית שחור חרוזית קלמטה560",
+      "13.90",
+      "12.90",
+      "15.90",
+    ];
+    const layout = {
+      pages: [{ pageIndex: 0, width: 1000, height: 1800 }],
+      blocks: [],
+      tokens: [
+        layoutToken("13.90", 0.08, 0.216, 0.14, 0.236),
+        layoutToken("12.90", 0.08, 0.218, 0.14, 0.238),
+        layoutToken("7290113193017", 0.64, 0.2, 0.86, 0.22),
+        layoutToken("חרוזית", 0.52, 0.2, 0.61, 0.22),
+        layoutToken("קוקטייל", 0.42, 0.2, 0.51, 0.22),
+        layoutToken("זיתים275ג", 0.3, 0.2, 0.41, 0.22),
+        layoutToken("15.90", 0.08, 0.296, 0.14, 0.316),
+        layoutToken("7290113193031", 0.64, 0.28, 0.86, 0.3),
+        layoutToken("זית", 0.56, 0.28, 0.62, 0.3),
+        layoutToken("שחור", 0.48, 0.28, 0.55, 0.3),
+        layoutToken("חרוזית", 0.38, 0.28, 0.47, 0.3),
+        layoutToken("קלמטה560", 0.26, 0.28, 0.37, 0.3),
+      ],
+    };
+
+    const lines = parseHebrewReceiptTextToLines(rows.join("\n"), {
+      ocrLayout: layout,
+    });
+
+    expect(lines.find((line) => line.itemCode === "7290113193017")).toMatchObject({
+      lineTotal: 0,
+      priceComparisonBasis: "blocked_columnar_price",
+    });
+    expect(lines.find((line) => line.itemCode === "7290113193031")).toMatchObject({
+      lineTotal: 15.9,
+    });
+  });
+
+  it("blocks nearby layout price pairing when multiple price rows are inside tolerance", () => {
+    const rows = [
+      "שם פריט קוד",
+      "7290113193017 חרוזית קוקטייל זיתים275ג",
+      "7290113193031 זית שחור חרוזית קלמטה560",
+      "13.90",
+      "12.90",
+      "15.90",
+    ];
+    const layout = {
+      pages: [{ pageIndex: 0, width: 1000, height: 1800 }],
+      blocks: [],
+      tokens: [
+        layoutToken("13.90", 0.08, 0.216, 0.14, 0.236),
+        layoutToken("12.90", 0.08, 0.222, 0.14, 0.242),
+        layoutToken("7290113193017", 0.64, 0.2, 0.86, 0.22),
+        layoutToken("חרוזית", 0.52, 0.2, 0.61, 0.22),
+        layoutToken("קוקטייל", 0.42, 0.2, 0.51, 0.22),
+        layoutToken("זיתים275ג", 0.3, 0.2, 0.41, 0.22),
+        layoutToken("15.90", 0.08, 0.296, 0.14, 0.316),
+        layoutToken("7290113193031", 0.64, 0.28, 0.86, 0.3),
+        layoutToken("זית", 0.56, 0.28, 0.62, 0.3),
+        layoutToken("שחור", 0.48, 0.28, 0.55, 0.3),
+        layoutToken("חרוזית", 0.38, 0.28, 0.47, 0.3),
+        layoutToken("קלמטה560", 0.26, 0.28, 0.37, 0.3),
+      ],
+    };
+
+    const lines = parseHebrewReceiptTextToLines(rows.join("\n"), {
+      ocrLayout: layout,
+    });
+
+    expect(lines.find((line) => line.itemCode === "7290113193017")).toMatchObject({
+      lineTotal: 0,
+      priceComparisonBasis: "blocked_columnar_price",
+    });
+    expect(lines.find((line) => line.itemCode === "7290113193031")).toMatchObject({
+      lineTotal: 15.9,
+    });
+  });
+
+  it("blocks nearby layout price pairing when one price row could belong to multiple products", () => {
+    const rows = [
+      "שם פריט קוד",
+      "7290113193017 חרוזית קוקטייל זיתים275ג",
+      "7290113193031 זית שחור חרוזית קלמטה560",
+      "13.90",
+    ];
+    const layout = {
+      pages: [{ pageIndex: 0, width: 1000, height: 1800 }],
+      blocks: [],
+      tokens: [
+        layoutToken("13.90", 0.08, 0.216, 0.14, 0.236),
+        layoutToken("7290113193017", 0.64, 0.2, 0.86, 0.22),
+        layoutToken("חרוזית", 0.52, 0.2, 0.61, 0.22),
+        layoutToken("קוקטייל", 0.42, 0.2, 0.51, 0.22),
+        layoutToken("זיתים275ג", 0.3, 0.2, 0.41, 0.22),
+        layoutToken("7290113193031", 0.64, 0.232, 0.86, 0.252),
+        layoutToken("זית", 0.56, 0.232, 0.62, 0.252),
+        layoutToken("שחור", 0.48, 0.232, 0.55, 0.252),
+        layoutToken("חרוזית", 0.38, 0.232, 0.47, 0.252),
+        layoutToken("קלמטה560", 0.26, 0.232, 0.37, 0.252),
+      ],
+    };
+
+    const lines = parseHebrewReceiptTextToLines(rows.join("\n"), {
+      ocrLayout: layout,
+    });
+
+    expect(lines.find((line) => line.itemCode === "7290113193017")).toMatchObject({
+      lineTotal: 0,
+      priceComparisonBasis: "blocked_columnar_price",
+    });
+    expect(lines.find((line) => line.itemCode === "7290113193031")).toMatchObject({
+      lineTotal: 0,
+      priceComparisonBasis: "blocked_columnar_price",
+    });
+  });
+
+  it("blocks nearby layout price pairing when the product row has unresolved quantity", () => {
+    const rows = [
+      "שם פריט קוד",
+      "7290113193017 חרוזית קוקטייל זיתים275ג 3",
+      "7290113193031 זית שחור חרוזית קלמטה560",
+      "37.20",
+      "15.90",
+    ];
+    const layout = {
+      pages: [{ pageIndex: 0, width: 1000, height: 1800 }],
+      blocks: [],
+      tokens: [
+        layoutToken("37.20", 0.08, 0.216, 0.14, 0.236),
+        layoutToken("7290113193017", 0.64, 0.2, 0.86, 0.22),
+        layoutToken("חרוזית", 0.52, 0.2, 0.61, 0.22),
+        layoutToken("קוקטייל", 0.42, 0.2, 0.51, 0.22),
+        layoutToken("זיתים275ג", 0.3, 0.2, 0.41, 0.22),
+        layoutToken("3", 0.22, 0.2, 0.24, 0.22),
+        layoutToken("15.90", 0.08, 0.296, 0.14, 0.316),
+        layoutToken("7290113193031", 0.64, 0.28, 0.86, 0.3),
+        layoutToken("זית", 0.56, 0.28, 0.62, 0.3),
+        layoutToken("שחור", 0.48, 0.28, 0.55, 0.3),
+        layoutToken("חרוזית", 0.38, 0.28, 0.47, 0.3),
+        layoutToken("קלמטה560", 0.26, 0.28, 0.37, 0.3),
+      ],
+    };
+
+    const lines = parseHebrewReceiptTextToLines(rows.join("\n"), {
+      ocrLayout: layout,
+    });
+
+    expect(lines.find((line) => line.itemCode === "7290113193017")).toMatchObject({
+      lineTotal: 0,
+      priceComparisonBasis: "blocked_columnar_price",
+    });
+    expect(lines.find((line) => line.itemCode === "7290113193031")).toMatchObject({
+      lineTotal: 15.9,
+    });
+  });
+
   it("blocks same-row layout price evidence when quantity is unresolved", () => {
     const rows = [
       "שם פריט קוד",

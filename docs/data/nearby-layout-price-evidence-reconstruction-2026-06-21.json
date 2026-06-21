@@ -1,0 +1,61 @@
+{
+  "artifact": "nearby_layout_price_evidence_reconstruction",
+  "artifact_version": "1.0",
+  "created_at": "2026-06-21",
+  "scope": "local_code_and_unit_verification",
+  "output_sanitized": true,
+  "raw_ocr_text_committed": false,
+  "raw_receipt_path_committed": false,
+  "implemented_strategy": {
+    "name": "nearby_standalone_layout_price_row",
+    "description": "When Google Vision layout tokens place a product code/name row and a single standalone price row in a nearby left-side column, the receipt-intake normalizer can attach that price evidence to the product row.",
+    "customer_facing_price_claim_guard": "Only one unambiguous nearby standalone price row on the same page, left of the product row, within the guarded vertical tolerance, and eligible for exactly one product row is accepted. Multiple plausible nearby price rows, shared price rows, and unresolved quantity evidence remain blocked as blocked_columnar_price.",
+    "discount_or_summary_rows_allowed": false,
+    "product_row_tokens_used_for_price_extraction": false
+  },
+  "regression_cases": [
+    {
+      "case": "nearby_separated_price_rows",
+      "expected": "Two product code/name rows pair with their unique nearby standalone price rows and carry lineTotal evidence."
+    },
+    {
+      "case": "ambiguous_nearby_price_rows",
+      "expected": "A product row with two equally plausible nearby price rows remains blocked_columnar_price, while the next unambiguous product row can still carry lineTotal evidence."
+    },
+    {
+      "case": "non_equal_multiple_nearby_price_rows",
+      "expected": "A product row with multiple nearby price rows inside tolerance remains blocked_columnar_price even when one is closer than the others."
+    },
+    {
+      "case": "shared_nearby_price_row",
+      "expected": "A standalone price row that is eligible for more than one nearby product row is not attached to either row."
+    },
+    {
+      "case": "nearby_price_with_unresolved_product_quantity",
+      "expected": "A nearby line-total price is blocked when the product row contains unresolved quantity evidence that is not reconciled to a unit price."
+    }
+  ],
+  "verification": {
+    "targeted_tests": [
+      "pnpm --dir web exec vitest run src/lib/server/ocr/__tests__/parse-hebrew-receipt.test.ts --pool=forks --maxWorkers=1",
+      "pnpm --dir web exec vitest run src/lib/server/ocr/__tests__/parse-hebrew-receipt.test.ts src/lib/__tests__/live-ocr-corpus-smoke-static.test.ts src/lib/__tests__/receipt-intake-survival-report-cli.test.ts src/lib/backend/__tests__/runtime-matcher.test.ts src/app/api/scan/__tests__/route.test.ts --pool=forks --maxWorkers=1"
+    ],
+    "result": "targeted_tests_passed"
+  },
+  "gates_moved": [
+    "local_parser_nearby_standalone_layout_price_evidence"
+  ],
+  "gates_not_moved": [
+    "db_truth_import",
+    "alias_activation",
+    "broad_fuzzy_matching",
+    "arbitrary_hebrew_receipt_support",
+    "live_proof_promotion",
+    "railway_deploy"
+  ],
+  "next_required_evidence": [
+    "Rerun the diagnostics-enabled OCR corpus smoke after deployment to measure whether separated column rows now produce comparable receipt-price evidence.",
+    "Inspect Shufersal Online canary rows that still remain blocked to decide whether additional layout reconstruction is needed.",
+    "Keep discount, promotion, summary, and ambiguous price rows blocked unless a later evaluator-backed layout rule proves them safe."
+  ]
+}
