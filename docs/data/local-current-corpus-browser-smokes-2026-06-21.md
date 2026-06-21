@@ -3,6 +3,7 @@
 Machine-readable evidence:
 
 - [`local-current-corpus-runtime-candidate-browser-smoke-2026-06-21.json`](./local-current-corpus-runtime-candidate-browser-smoke-2026-06-21.json)
+- [`local-current-corpus-runtime-candidate-browser-smoke-rerun-2026-06-21.json`](./local-current-corpus-runtime-candidate-browser-smoke-rerun-2026-06-21.json)
 - [`local-current-corpus-unsupported-code-name-browser-smoke-2026-06-21.json`](./local-current-corpus-unsupported-code-name-browser-smoke-2026-06-21.json)
 
 ## Main Demo Receipt
@@ -26,6 +27,12 @@ Result: passed.
 - Customer-facing cheaper findings: `3`.
 - Additional rows safely located but filtered as not cheaper: `4`.
 - Browser final path: `/share`.
+
+A fresh rerun against the same local full-catalog DB also passed with the same
+shape: `3` customer-facing cheaper findings, `4` safely located but not-cheaper
+rows, share PNG generation, and final browser path `/share`. This confirms the
+guardrail/scorer refresh did not regress the local demo receipt flow, but it
+does not move the corpus-majority gate.
 
 The `3` customer-facing findings are official barcode matches:
 
