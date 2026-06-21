@@ -16,7 +16,7 @@ import type {
 export interface ReceiptLineInput {
   id: string;
   rawName: string;
-  rawNameSource?: "inline" | "adjacent" | "fallback" | "manual";
+  rawNameSource?: "inline" | "adjacent" | "columnar" | "fallback" | "manual";
   itemCode: string | null;
   lineTotal: number;
   quantity?: number | null;
@@ -155,7 +155,7 @@ const ZERO_FLAGS: RuntimeCapabilityFlags = {
     releaseStatus: "diagnostic_until_live_smoke",
   },
 };
-const RUNTIME_SOURCE_CODE = /^[0-9]{7,14}$/;
+const RUNTIME_SOURCE_CODE = /^[0-9]{5,14}$/;
 
 export function buildRuntimeScanResponse(
   input: RuntimeMatcherInput,

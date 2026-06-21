@@ -1,0 +1,56 @@
+{
+  "artifact": "unknown_market_columnar_parser_local_smoke",
+  "artifact_version": "1.0",
+  "created_at": "2026-06-21",
+  "receipt_id": "ignored_local_receipt_021",
+  "scope": "local_ocr_api_smoke_after_columnar_parser_fix",
+  "status": "passed_filtered_only",
+  "output_sanitized": true,
+  "raw_ocr_text_committed": false,
+  "raw_receipt_path_committed": false,
+  "local_database_counts": {
+    "chains": 2,
+    "stores": 5,
+    "canonical_products": 10909,
+    "source_products": 12512,
+    "store_prices": 12511
+  },
+  "before_reference": {
+    "artifact": "docs/data/live-unknown-market-after-expanded-db-smoke-2026-06-21.json",
+    "parsed_rows": 3,
+    "located_rows": 0,
+    "true_unmatched_rows": 3,
+    "detected_receipt_total": 14.99
+  },
+  "after_local_smoke": {
+    "parsed_rows": 17,
+    "parsed_row_sources": {
+      "inline": 3,
+      "columnar": 14
+    },
+    "customer_facing_cheaper_products": 0,
+    "located_rows": 0,
+    "located_but_not_cheaper_rows": 0,
+    "true_unmatched_rows": 17,
+    "detected_receipt_total": 582.33,
+    "unmatched_reason_counts": {
+      "no_seed_source_match": 15,
+      "invalid_source_code": 1,
+      "composite_or_option_receipt_line": 1
+    }
+  },
+  "decision": {
+    "parser_columnar_intake_improved": true,
+    "receipt_total_detection_improved": true,
+    "matching_coverage_improved": false,
+    "reason_matching_still_zero": "unknown-market rows still lack safe selected-store source evidence or evaluator-accepted runtime-name candidates",
+    "next_lane": "source-backed candidate coverage for newly extracted private/name rows, while keeping broad fuzzy matching disabled"
+  },
+  "gates_not_moved": [
+    "db_truth_import",
+    "alias_activation",
+    "broad_fuzzy_matching",
+    "arbitrary_hebrew_receipt_support",
+    "live_proof_promotion"
+  ]
+}

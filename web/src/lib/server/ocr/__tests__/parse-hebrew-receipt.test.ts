@@ -348,6 +348,48 @@ describe("parseHebrewReceiptTextToLines", () => {
     ]);
   });
 
+  it("pairs conservative columnar OCR product-code rows with a same-size price column", () => {
+    const lines = parseHebrewReceiptTextToLines(`
+      שם פריט
+      קוד פריט
+      חיתולי פרידום 263830
+      דגנים דליפקאו 3801580
+      חלב 3% בנר
+      42244
+      55.00
+      10.00
+      9.00
+      סנליות פיניש 501141753976 39.90
+    `);
+
+    expect(lines).toEqual([
+      expect.objectContaining({
+        itemCode: "263830",
+        lineTotal: 55,
+        rawName: "חיתולי פרידום",
+        rawNameSource: "columnar",
+      }),
+      expect.objectContaining({
+        itemCode: "3801580",
+        lineTotal: 10,
+        rawName: "דגנים דליפקאו",
+        rawNameSource: "columnar",
+      }),
+      expect.objectContaining({
+        itemCode: "42244",
+        lineTotal: 9,
+        rawName: "חלב 3% בנר",
+        rawNameSource: "columnar",
+      }),
+      expect.objectContaining({
+        itemCode: "501141753976",
+        lineTotal: 39.9,
+        rawName: "סנליות פיניש",
+        rawNameSource: "inline",
+      }),
+    ]);
+  });
+
   it("blocks unit-price comparison when a following multiplier row does not reconcile", () => {
     const lines = parseHebrewReceiptTextToLines(`
       37.20 עוגיות שוקולד ציפ 8410376037883
@@ -458,6 +500,36 @@ describe("parseHebrewReceiptTextToLines", () => {
         0.00
       `),
     ).toBe(47.7);
+
+    expect(
+      parseHebrewReceiptTotal(`
+        גילוח גיל 7702018981564 14.90
+        לתשלום 14.99
+        502.33
+        מזומן
+      `),
+    ).toBe(502.33);
+
+    expect(
+      parseHebrewReceiptTotal(`
+        לת שלום:
+        מזומן (
+        עיגול חשבון
+        כ פריטים 31
+        5.99
+        14.99
+        10.49
+        16.90
+        10.90
+        6.90
+        18.90
+        17.90
+        582.33
+        600.00
+        -0.03
+        -17.70
+      `),
+    ).toBe(582.33);
 
     expect(
       parseHebrewReceiptTotal(`
