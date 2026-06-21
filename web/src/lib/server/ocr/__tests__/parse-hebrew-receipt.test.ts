@@ -609,13 +609,15 @@ describe("parseHebrewReceiptTextToLines", () => {
           receiptCode: "7290000189192",
           rawName: "סופר מטלית מטליות",
           extractionStrategy: "layout_columnar_code_name_row",
-          warnings: expect.arrayContaining(["layout_price_pairing_unverified"]),
+          lineTotal: 15.9,
+          warnings: [],
         }),
         expect.objectContaining({
           receiptCode: "884912129512",
           rawName: "דגני בוקר קוקו פבלס 311 גרם",
           extractionStrategy: "layout_columnar_code_name_row",
-          warnings: expect.arrayContaining(["layout_price_pairing_unverified"]),
+          lineTotal: 21.6,
+          warnings: [],
         }),
       ]),
     );
@@ -625,16 +627,110 @@ describe("parseHebrewReceiptTextToLines", () => {
           itemCode: "884912129512",
           rawName: "דגני בוקר קוקו פבלס 311 גרם",
           rawNameSource: "columnar",
-          priceComparisonBasis: "blocked_columnar_price",
+          lineTotal: 21.6,
         }),
         expect.objectContaining({
           itemCode: "8410376037883",
           rawName: "עוגיות שוקולד ציפס",
           rawNameSource: "columnar",
-          priceComparisonBasis: "blocked_columnar_price",
+          lineTotal: 29.9,
         }),
       ]),
     );
+    expect(
+      lines.find((line) => line.itemCode === "884912129512"),
+    ).not.toHaveProperty("priceComparisonBasis", "blocked_columnar_price");
+  });
+
+  it("uses reconciled layout unit-price multiplier evidence for same-row visual columns", () => {
+    const rows = [
+      "שם פריט קוד",
+      "8410376037883 עוגיות שוקולד ציפס",
+      "7290000189192 סופר מטלית מטליות",
+      "37.20",
+      "12.40 X 3",
+      "15.90",
+    ];
+    const layout = {
+      pages: [{ pageIndex: 0, width: 1000, height: 1800 }],
+      blocks: [],
+      tokens: [
+        layoutToken("37.20", 0.08, 0.2, 0.14, 0.22),
+        layoutToken("12.40", 0.16, 0.2, 0.22, 0.22),
+        layoutToken("X", 0.24, 0.2, 0.25, 0.22),
+        layoutToken("3", 0.27, 0.2, 0.28, 0.22),
+        layoutToken("8410376037883", 0.64, 0.2, 0.86, 0.22),
+        layoutToken("עוגיות", 0.52, 0.2, 0.61, 0.22),
+        layoutToken("שוקולד", 0.42, 0.2, 0.51, 0.22),
+        layoutToken("ציפס", 0.34, 0.2, 0.41, 0.22),
+        layoutToken("15.90", 0.08, 0.3, 0.14, 0.32),
+        layoutToken("7290000189192", 0.64, 0.3, 0.86, 0.32),
+        layoutToken("סופר", 0.5, 0.3, 0.58, 0.32),
+        layoutToken("מטלית", 0.4, 0.3, 0.48, 0.32),
+        layoutToken("מטליות", 0.3, 0.3, 0.38, 0.32),
+      ],
+    };
+
+    const lines = parseHebrewReceiptTextToLines(rows.join("\n"), {
+      ocrLayout: layout,
+    });
+
+    expect(lines).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({
+          itemCode: "8410376037883",
+          rawName: "עוגיות שוקולד ציפס",
+          rawNameSource: "columnar",
+          lineTotal: 37.2,
+          quantity: 3,
+          unitPrice: 12.4,
+        }),
+      ]),
+    );
+    expect(
+      lines.find((line) => line.itemCode === "8410376037883"),
+    ).toHaveProperty("priceComparisonBasis", "unit_price");
+  });
+
+  it("blocks same-row layout price evidence when quantity is unresolved", () => {
+    const rows = [
+      "שם פריט קוד",
+      "8410376037883 עוגיות שוקולד ציפס",
+      "7290000189192 סופר מטלית מטליות",
+      "37.20",
+      "3",
+      "15.90",
+    ];
+    const layout = {
+      pages: [{ pageIndex: 0, width: 1000, height: 1800 }],
+      blocks: [],
+      tokens: [
+        layoutToken("37.20", 0.08, 0.2, 0.14, 0.22),
+        layoutToken("3", 0.2, 0.2, 0.22, 0.22),
+        layoutToken("8410376037883", 0.64, 0.2, 0.86, 0.22),
+        layoutToken("עוגיות", 0.52, 0.2, 0.61, 0.22),
+        layoutToken("שוקולד", 0.42, 0.2, 0.51, 0.22),
+        layoutToken("ציפס", 0.34, 0.2, 0.41, 0.22),
+        layoutToken("15.90", 0.08, 0.3, 0.14, 0.32),
+        layoutToken("7290000189192", 0.64, 0.3, 0.86, 0.32),
+        layoutToken("סופר", 0.5, 0.3, 0.58, 0.32),
+        layoutToken("מטלית", 0.4, 0.3, 0.48, 0.32),
+        layoutToken("מטליות", 0.3, 0.3, 0.38, 0.32),
+      ],
+    };
+
+    const lines = parseHebrewReceiptTextToLines(rows.join("\n"), {
+      ocrLayout: layout,
+    });
+
+    expect(
+      lines.find((line) => line.itemCode === "8410376037883"),
+    ).toMatchObject({
+      lineTotal: 0,
+      quantity: null,
+      unitPrice: null,
+      priceComparisonBasis: "blocked_columnar_price",
+    });
   });
 
   it("does not downgrade healthy inline code-price rows when layout tokens are available", () => {

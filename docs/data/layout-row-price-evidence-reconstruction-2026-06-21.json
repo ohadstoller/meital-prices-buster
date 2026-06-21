@@ -1,0 +1,55 @@
+{
+  "artifact": "layout_row_price_evidence_reconstruction",
+  "artifact_version": "1.0",
+  "created_at": "2026-06-21",
+  "scope": "local_code_and_unit_verification",
+  "output_sanitized": true,
+  "raw_ocr_text_committed": false,
+  "raw_receipt_path_committed": false,
+  "implemented_strategy": {
+    "name": "same_visual_row_price_evidence",
+    "description": "When Google Vision layout tokens place product code/name and price tokens on the same visual row, the receipt-intake normalizer can carry line-total evidence into the parser.",
+    "unit_price_multiplier_support": true,
+    "customer_facing_price_claim_guard": "Only reconciled unit-price × quantity evidence is treated as unit-price comparison evidence. Ambiguous separated column blocks remain blocked with layout_price_pairing_unverified."
+  },
+  "regression_cases": [
+    {
+      "case": "same_visual_row_line_total",
+      "expected": "Columnar layout candidates carry lineTotal and are not marked blocked_columnar_price when a single same-row price is present."
+    },
+    {
+      "case": "same_visual_row_unit_multiplier",
+      "expected": "A row with line total 37.20 and unit-price multiplier 12.40 X 3 is parsed with unitPrice 12.40, quantity 3, and unit_price comparison basis."
+    },
+    {
+      "case": "same_visual_row_unresolved_quantity",
+      "expected": "A row with line total 37.20 and quantity-like token 3 but no reconciled unit price remains blocked_columnar_price."
+    }
+  ],
+  "verification": {
+    "targeted_tests": [
+      "pnpm --dir web exec vitest run src/lib/server/ocr/__tests__/parse-hebrew-receipt.test.ts --pool=forks --maxWorkers=1",
+      "pnpm --dir web exec vitest run src/app/api/scan/__tests__/route.test.ts src/lib/server/ocr/__tests__/google-vision.test.ts src/lib/server/ocr/__tests__/parse-hebrew-receipt.test.ts src/lib/backend/__tests__/runtime-matcher.test.ts --pool=forks --maxWorkers=1"
+    ],
+    "typecheck": "pnpm --dir web exec tsc --noEmit",
+    "lint": "pnpm --dir web lint",
+    "result": "passed"
+  },
+  "gates_moved": [
+    "local_parser_same_visual_row_price_evidence"
+  ],
+  "gates_not_moved": [
+    "db_truth_import",
+    "alias_activation",
+    "broad_fuzzy_matching",
+    "customer_facing_cheaper_evidence_for_separated_column_blocks",
+    "arbitrary_hebrew_receipt_support",
+    "live_proof_promotion",
+    "railway_deploy"
+  ],
+  "next_required_evidence": [
+    "Run a diagnostics-enabled OCR corpus smoke where Google Vision layout tokens complete before timeout.",
+    "Measure how many normalized receipt rows now have usable same-row price or unit-price evidence.",
+    "Keep separated Shufersal Online price/quantity/discount block reconstruction as a separate guarded gate."
+  ]
+}

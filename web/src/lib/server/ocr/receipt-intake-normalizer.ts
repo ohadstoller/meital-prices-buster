@@ -110,6 +110,9 @@ interface LayoutVisualRow {
 
 const MIN_LAYOUT_PRODUCT_CANDIDATES = 2;
 const LAYOUT_ROW_Y_TOLERANCE = 0.012;
+const MONEY_TOLERANCE = 0.02;
+const UNIT_MULTIPLIER_PATTERN =
+  /(?<!\d)(\d{1,4}[.,]\d{2})\s*(?:x|X|×)\s*(\d+(?:[.,]\d+)?)(?!\d)/u;
 
 export function normalizeHebrewReceiptIntakeText(
   text: string,
@@ -175,17 +178,19 @@ function parseLayoutColumnarCodeNameRows(
     const rawName = cleanProductName(productText.replace(receiptCode, " "));
     if (!rawName) continue;
 
+    const priceEvidence = extractLayoutRowPriceEvidence(visualRow.tokens);
+
     candidates.push({
       receiptRowId: `receipt_layout_row_${candidates.length + 1}`,
       rawName,
       receiptCode,
-      quantity: null,
-      unitPrice: null,
-      lineTotal: null,
+      quantity: priceEvidence.quantity,
+      unitPrice: priceEvidence.unitPrice,
+      lineTotal: priceEvidence.lineTotal,
       discount: null,
       extractionStrategy: "layout_columnar_code_name_row",
       confidence: averageLayoutConfidence(productTokens),
-      warnings: ["layout_price_pairing_unverified"],
+      warnings: priceEvidence.warnings,
       sourceRowIndexes: findSourceRowIndexes(rows, receiptCode, rawName),
     });
   }
@@ -424,6 +429,110 @@ function isStandaloneAmountRow(row: string) {
     .replace(/(?:ש["'״׳]?ח|₪)/gu, " ")
     .replace(/[^\p{L}\p{N}]+/gu, " ")
     .trim().length === 0;
+}
+
+function extractLayoutRowPriceEvidence(tokens: LayoutTokenModel[]): {
+  lineTotal: number | null;
+  quantity: number | null;
+  unitPrice: number | null;
+  warnings: string[];
+} {
+  const priceTokens = tokens
+    .map((token) => ({
+      token,
+      price: parsePriceToken(token.text),
+    }))
+    .filter((candidate): candidate is { token: LayoutTokenModel; price: number } =>
+      candidate.price !== null,
+    );
+
+  if (priceTokens.length === 0 || priceTokens.some(({ token }) => /-/u.test(token.text))) {
+    return blockedLayoutPriceEvidence();
+  }
+
+  const rowTextLeftToRight = [...tokens]
+    .sort((left, right) => left.centerX - right.centerX)
+    .map((token) => token.text)
+    .join(" ");
+  const multiplier = parseUnitMultiplier(rowTextLeftToRight);
+  if (multiplier) {
+    const expectedLineTotal = roundMoney(multiplier.unitPrice * multiplier.quantity);
+    const reconciledLineTotal = priceTokens
+      .map(({ price }) => price)
+      .find((price) => Math.abs(roundMoney(price) - expectedLineTotal) <= MONEY_TOLERANCE);
+    if (reconciledLineTotal !== undefined) {
+      return {
+        lineTotal: roundMoney(reconciledLineTotal),
+        quantity: multiplier.quantity,
+        unitPrice: multiplier.unitPrice,
+        warnings: [],
+      };
+    }
+
+    return blockedLayoutPriceEvidence();
+  }
+
+  if (hasUnresolvedStandaloneQuantityToken(tokens)) {
+    return blockedLayoutPriceEvidence();
+  }
+
+  const uniquePrices = [...new Set(priceTokens.map(({ price }) => roundMoney(price)))];
+  if (uniquePrices.length === 1) {
+    return {
+      lineTotal: uniquePrices[0],
+      quantity: null,
+      unitPrice: null,
+      warnings: [],
+    };
+  }
+
+  return blockedLayoutPriceEvidence();
+}
+
+function blockedLayoutPriceEvidence() {
+  return {
+    lineTotal: null,
+    quantity: null,
+    unitPrice: null,
+    warnings: ["layout_price_pairing_unverified"],
+  };
+}
+
+function parsePriceToken(value: string) {
+  const match = value.match(/^(\d{1,4}[.,]\d{2})$/u);
+  if (!match) return null;
+  const parsed = Number(match[1].replace(",", "."));
+  if (!Number.isFinite(parsed) || parsed < 0) return null;
+  return roundMoney(parsed);
+}
+
+function parseUnitMultiplier(value: string) {
+  const match = value.match(UNIT_MULTIPLIER_PATTERN);
+  if (!match) return null;
+  const unitPrice = parsePriceToken(match[1]);
+  const quantity = parseQuantity(match[2]);
+  if (unitPrice === null || quantity === null) return null;
+  return { unitPrice, quantity };
+}
+
+function parseQuantity(value: string) {
+  const parsed = Number(value.replace(",", "."));
+  if (!Number.isFinite(parsed) || parsed <= 0) return null;
+  return Math.round(parsed * 1000) / 1000;
+}
+
+function hasUnresolvedStandaloneQuantityToken(tokens: LayoutTokenModel[]) {
+  return tokens.some((token) => {
+    if (parsePriceToken(token.text) !== null) return false;
+    const match = token.text.match(/^(\d{1,2})(?:[.,]\d+)?$/u);
+    if (!match) return false;
+    const quantity = parseQuantity(match[1]);
+    return quantity !== null && quantity > 1;
+  });
+}
+
+function roundMoney(value: number) {
+  return Math.round(value * 100) / 100;
 }
 
 function dedupeProductCandidates(candidates: ProductCandidate[]) {
