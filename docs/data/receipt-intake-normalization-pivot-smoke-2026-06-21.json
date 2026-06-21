@@ -1,0 +1,65 @@
+{
+  "artifact": "receipt_intake_normalization_pivot_smoke",
+  "artifact_version": "1.0",
+  "created_at": "2026-06-21",
+  "scope": "local_intake_only_after_mvp_pivot",
+  "output_sanitized": true,
+  "raw_ocr_text_committed": false,
+  "raw_receipt_path_committed": false,
+  "canary_fixture_ref": "sanitized_receipt_online_grocery_20260614_11_shufersal_19500617706_page1_redacted",
+  "canary_before_reference": {
+    "live_commit": "f9f5b3d",
+    "accepted_rows": 1,
+    "accepted_row_reason": "current live parser accepted only the inline fallback row while many visible product rows were present"
+  },
+  "canary_after_local_intake": {
+    "ocr_lines": 218,
+    "normalized_product_candidates": 27,
+    "parser_bridge_rows": 27,
+    "rows_with_receipt_code": 27,
+    "rejected_non_product_rows": 27,
+    "extraction_strategy_counts": {
+      "columnar_code_name_block": 27
+    },
+    "blocked_columnar_price_rows": 27,
+    "sample_receipt_codes": [
+      "243566",
+      "3643684",
+      "7290018043295",
+      "7290110560300",
+      "7290110560317",
+      "7290110560324",
+      "7290112332585",
+      "7290112332585"
+    ]
+  },
+  "additional_layout_regression": {
+    "fixture_ref": "sanitized_unknown_market_columnar_layout",
+    "evidence": "targeted parser test keeps same-size product/price column pairing on the precise existing parser path",
+    "previous_smoke_artifact": "docs/data/unknown-market-columnar-parser-local-smoke-2026-06-21.json"
+  },
+  "matcher_counters": {
+    "exact_code_matched_rows": null,
+    "guarded_name_located_rows": null,
+    "located_but_not_cheaper_rows": null,
+    "customer_facing_cheaper_findings": null,
+    "true_unmatched_rows": null,
+    "reason": "not run in this intake-only pivot smoke"
+  },
+  "decision": {
+    "receipt_intake_layer_added": true,
+    "canary_row_survival_improved": true,
+    "store_specific_parser_solution_rejected": true,
+    "matching_coverage_changed": false,
+    "may_claim_arbitrary_hebrew_receipt_support": false
+  },
+  "gates_not_moved": [
+    "db_truth_import",
+    "alias_activation",
+    "broad_fuzzy_matching",
+    "customer_facing_cheaper_evidence",
+    "arbitrary_hebrew_receipt_support",
+    "live_proof_promotion",
+    "railway_deploy"
+  ]
+}

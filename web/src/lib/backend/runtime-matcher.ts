@@ -25,7 +25,11 @@ export interface ReceiptLineInput {
   quantity?: number | null;
   unit?: string | null;
   unitPrice?: number | null;
-  priceComparisonBasis?: "line_total" | "unit_price" | "blocked_multiplier";
+  priceComparisonBasis?:
+    | "line_total"
+    | "unit_price"
+    | "blocked_multiplier"
+    | "blocked_columnar_price";
 }
 
 export interface RuntimeCatalogRow {
@@ -1050,7 +1054,10 @@ interface ReceiptPriceEvidence {
 }
 
 function normalizeReceiptPriceEvidence(line: ReceiptLineInput): ReceiptPriceEvidence {
-  if (line.priceComparisonBasis === "blocked_multiplier") {
+  if (
+    line.priceComparisonBasis === "blocked_multiplier" ||
+    line.priceComparisonBasis === "blocked_columnar_price"
+  ) {
     return {
       status: "blocked",
       basis: "line_total",

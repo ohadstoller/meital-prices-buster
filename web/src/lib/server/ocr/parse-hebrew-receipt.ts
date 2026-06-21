@@ -1,6 +1,7 @@
 import type { ReceiptLineInput } from "@/lib/backend/runtime-matcher";
 import { classifySourceCode } from "@/lib/product-identity/classify-source-code";
 import { isCompositeOrOptionReceiptName } from "@/lib/product-identity/receipt-line-quality";
+import { normalizeHebrewReceiptIntakeRows } from "./receipt-intake-normalizer";
 
 const MAX_OCR_LINES = 80;
 const SUMMARY_OR_PAYMENT_HINTS =
@@ -65,9 +66,19 @@ export function parseHebrewReceiptTextToLines(
     .split(/\r?\n/u)
     .map((line) => normalizeOcrLine(line))
     .filter((line) => line.length > 0);
+  const normalizedIntake = normalizeHebrewReceiptIntakeRows(rows);
+  const consumedIntakeRows = normalizedIntake.consumedRowIndexes;
+  for (const intakeLine of toReceiptLines(normalizedIntake.candidates)) {
+    if (parsedLines.length >= MAX_OCR_LINES) break;
+    parsedLines.push({
+      ...intakeLine,
+      id: `ocr_line_${parsedLines.length + 1}`,
+    });
+  }
 
   for (let rowIndex = 0; rowIndex < rows.length; rowIndex += 1) {
     if (parsedLines.length >= MAX_OCR_LINES) break;
+    if (consumedIntakeRows.has(rowIndex)) continue;
     const columnarBlock = parseColumnarCodePriceBlock(
       rows,
       rowIndex,
@@ -107,6 +118,31 @@ export function parseHebrewReceiptTextToLines(
   }
 
   return dropDuplicateUnitPriceFragments(parsedLines);
+}
+
+function toReceiptLines(
+  candidates: ReturnType<typeof normalizeHebrewReceiptIntakeRows>["candidates"],
+): ReceiptLineInput[] {
+  return candidates
+    .filter((candidate) => candidate.receiptCode && candidate.rawName)
+    .map((candidate) => ({
+      id: candidate.receiptRowId,
+      rawName: candidate.rawName,
+      rawNameSource:
+        candidate.extractionStrategy === "columnar_code_name_block"
+          ? "columnar"
+          : "inline",
+      itemCode: candidate.receiptCode ?? null,
+      lineTotal: candidate.lineTotal ?? 0,
+      quantity: candidate.quantity ?? null,
+      unit: null,
+      unitPrice: candidate.unitPrice ?? null,
+      priceComparisonBasis: candidate.warnings.includes(
+        "columnar_price_pairing_unverified",
+      )
+        ? "blocked_columnar_price"
+        : undefined,
+    }));
 }
 
 export function parseHebrewReceiptTotal(text: string): number | null {

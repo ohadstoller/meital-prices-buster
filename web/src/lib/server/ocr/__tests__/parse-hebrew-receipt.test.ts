@@ -4,6 +4,7 @@ import {
   parseHebrewReceiptTextToLines,
   parseHebrewReceiptTotal,
 } from "../parse-hebrew-receipt";
+import { normalizeHebrewReceiptIntakeText } from "../receipt-intake-normalizer";
 
 describe("parseHebrewReceiptTextToLines", () => {
   it("extracts only conservative item-code and price rows", () => {
@@ -388,6 +389,149 @@ describe("parseHebrewReceiptTextToLines", () => {
         rawNameSource: "inline",
       }),
     ]);
+  });
+
+  it("normalizes detached product and price column OCR blocks before matching", () => {
+    const text = `
+      שופרסל
+      תעודת משלוח 19500617706 שופרסל Online
+      קוד פריט
+      תאור
+      243566
+      שמן קנולה מועשר 750 מ"ל
+      מבצע: 3290458 10 שמן קנולה מועשר 750 מ"ל
+      3643684
+      אפונה 500 גרם
+      יח
+      7290018043295 חטיף חלבון וניל קראנץ60ג
+      יח 7290110560300 פריכיות פלפל שחור30 גרם
+      מבצע: 3290779 5ב20 פריכיות משולשות 30 גרם
+      יח 7290110560317 פריכיות משולש מלח ים30גר
+      7290110560324 פריכיות משולשות+אפונה30ג
+      יח 7290112332585 פריכיות תפו"א,אורז30 גרם
+      7290112332585 פריכיות תפו"א. אורז30 גרם
+      יח 7290112353412 פריכתפו"א אפונה סלק30ג
+      יח 393 7290113192 קוקטייל זיתים 560 גרם
+      יח 7290113192577 כרוב כבוש בית השיטה 560
+      יח 7290113193017 חרוזית קוקטייל זיתים275ג
+      יח 7290113193031 זית שחור חרוזית קלמטה560
+      יח גב לבנה רכה 5% שומן 250ג
+      48185
+      4125776
+      4127329
+      2868996
+      4131074
+      4131814
+      גב,עמק פרוס 28%קופסא400ג
+      קוטג' 5% 250 גרם בעלז
+      קוטג' 5% רכיבים טבעי250ג
+      חלב בקרטון 3% שומן 1 ל'
+      צפתית מעודנת5%פיראוס200ג
+      7290014759985 גבינת פרמזן / גבע 200 גר
+      7296073224709 ביצים L שופרסל 12 יחידות
+      7290015710084 ביצים L ארוזות 12 יחידות
+      יח 7290011765620 נוזל כלים אקולוגי 700מ"ל
+      מבצע: 3281765 קופ אישי 2.00הנחה נוזל כלים אקולר 1.00
+      7290108351729 נוזל לניקוי אסלות 750מ"ל
+      המשך בעמוד הבא
+      25.80
+      11.90
+      2
+      2
+      3.80-
+      3.80-
+      1.00
+      19.80
+      9.90
+      2
+      2
+      5.90
+      5.90
+      1
+      1
+      27.80
+      13.90
+      2
+      2
+      5.00
+      5.00
+      1
+      1
+      1.00-
+      1.00-
+      1.00
+      5.00
+      5.00
+      1
+      11.90
+      11.90
+      1
+      1
+      1.90-
+      1.90-
+      8.19
+      8.19
+      1
+      13.90
+      13.90
+      1
+      13.90
+      13.90
+      1
+    `;
+    const intake = normalizeHebrewReceiptIntakeText(text);
+    const lines = parseHebrewReceiptTextToLines(text);
+
+    expect(intake.candidates.length).toBeGreaterThanOrEqual(18);
+    expect(intake.strategyCounts).toEqual({
+      columnar_code_name_block: intake.candidates.length,
+    });
+    expect(
+      intake.candidates.every(
+        (candidate) =>
+          candidate.extractionStrategy === "columnar_code_name_block" &&
+          candidate.warnings.includes("columnar_price_pairing_unverified"),
+      ),
+    ).toBe(true);
+    expect(
+      intake.rejectedRows.some((row) => row.reason === "promo_or_discount"),
+    ).toBe(true);
+
+    expect(lines.length).toBeGreaterThanOrEqual(18);
+    expect(lines).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({
+          itemCode: "243566",
+          rawName: "שמן קנולה מועשר 750 מ\"ל",
+          rawNameSource: "columnar",
+        }),
+        expect.objectContaining({
+          itemCode: "7290018043295",
+          rawName: "חטיף חלבון וניל קראנץ60ג",
+          rawNameSource: "columnar",
+        }),
+        expect.objectContaining({
+          itemCode: "7290110560300",
+          rawName: "פריכיות פלפל שחור30 גרם",
+          rawNameSource: "columnar",
+        }),
+        expect.objectContaining({
+          itemCode: "4131074",
+          rawName: "חלב בקרטון 3% שומן 1 ל'",
+          rawNameSource: "columnar",
+        }),
+      ]),
+    );
+    expect(lines.map((line) => line.rawName)).not.toContain(
+      "קופ אישי הנחה נוזל כלים אקולר",
+    );
+    expect(
+      lines.every(
+        (line) =>
+          (line as { priceComparisonBasis?: string }).priceComparisonBasis ===
+          "blocked_columnar_price",
+      ),
+    ).toBe(true);
   });
 
   it("blocks unit-price comparison when a following multiplier row does not reconcile", () => {
