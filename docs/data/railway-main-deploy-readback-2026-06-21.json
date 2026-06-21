@@ -1,0 +1,63 @@
+{
+  "artifact": "railway_main_deploy_readback",
+  "artifact_version": "1.0",
+  "generated_at": "2026-06-21T08:16:44.692Z",
+  "output_sanitized": true,
+  "git": {
+    "branch": "codex/frontend-copy-ux",
+    "head": "9d62b1f5294f12b81745a04d6074e0a706ea6b8f",
+    "origin_main": "9d62b1f5294f12b81745a04d6074e0a706ea6b8f",
+    "behind_origin_main": 0,
+    "ahead_origin_main": 0
+  },
+  "railway": {
+    "base_url": "https://web-production-f564a.up.railway.app",
+    "version": {
+      "status": "ok",
+      "git": {
+        "commitSha": "9d62b1f5294f12b81745a04d6074e0a706ea6b8f",
+        "branch": "main"
+      },
+      "railway": {
+        "deploymentId": "0ff1f34e-b03c-488f-951a-526d386cabe3",
+        "environmentName": "production",
+        "projectId": "428884af-5dee-475e-ad1b-a258aa3add80",
+        "serviceId": "ba0564ce-d5dd-4055-9fa6-b746003fabe5",
+        "serviceName": "web"
+      }
+    },
+    "health": {
+      "database": {
+        "configured": true,
+        "reachable": true,
+        "schemaReady": true,
+        "seedCounts": {
+          "chains": 2,
+          "stores": 4,
+          "canonicalProducts": 1599,
+          "sourceProducts": 3195,
+          "inactiveProductAliases": 1599,
+          "storePrices": 3216
+        }
+      }
+    }
+  },
+  "local_e2e_db": {
+    "database_ref": "postgresql:///meital_runtime_candidate_e2e_20260619_2008",
+    "counts": {
+      "chains": 2,
+      "stores": 5,
+      "canonicalProducts": 10909,
+      "sourceProducts": 12512,
+      "storePrices": 12511
+    }
+  },
+  "parity": {
+    "deployed_commit_matches_head": true,
+    "deployed_branch_is_main": true,
+    "production_db_matches_local_expanded_catalog": false
+  },
+  "blockers": [
+    "production_db_not_materialized_with_expanded_local_catalog"
+  ]
+}

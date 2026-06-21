@@ -6,7 +6,7 @@
 - **Archived pre-replan docs:** [`archive/backend-replan-2026-06-05/`](./archive/backend-replan-2026-06-05/)
 - **Live URL:** https://web-production-f564a.up.railway.app
 - **Branch model:** feature/infra branches -> PR -> merge to `main`; client-owned Railway target source is `main`, set by dashboard action, with public smoke verified through `/api/version` and live browser/OCR checks
-- **Deploy mechanism:** client-owned Railway GitHub source deploy is verified publicly with the web app live; authenticated Railway CLI/OAuth readback is current again as of 2026-06-20 in [`data/railway-auth-deploy-readback-current-2026-06-20.md`](./data/railway-auth-deploy-readback-current-2026-06-20.md). The latest verified live web deployment is Railway CLI upload `5280d47c-4b73-4eaf-b9cc-9980fffb6565`, documented in [`data/live-located-not-cheaper-guard-deploy-2026-06-21.md`](./data/live-located-not-cheaper-guard-deploy-2026-06-21.md); `/api/version` returns that deployment id with `commitSha=null`, so GitHub-source commit readback still needs a later main/source redeploy cleanup.
+- **Deploy mechanism:** client-owned Railway GitHub source deploy is verified publicly with the web app live; authenticated Railway CLI/OAuth readback is current again as of 2026-06-20 in [`data/railway-auth-deploy-readback-current-2026-06-20.md`](./data/railway-auth-deploy-readback-current-2026-06-20.md). The latest verified live web deployment serves `main` at commit `9d62b1f5294f12b81745a04d6074e0a706ea6b8f`, documented in [`data/railway-main-deploy-readback-2026-06-21.md`](./data/railway-main-deploy-readback-2026-06-21.md). The live code is current, but production Railway Postgres is still smaller than the expanded local full-catalog E2E DB, so production DB materialization remains the next infra/backend parity blocker.
 - **Last updated:** 2026-06-21
 
 ---
@@ -14,6 +14,8 @@
 ## Where We Are
 
 The frontend prototype is shipped and live on Railway. The client-owned Railway web service is now deployed with MSW disabled against the DB-backed manual seed-demo API path and has live health/API/browser smoke evidence.
+
+2026-06-21 Railway main deploy readback is documented in [`data/railway-main-deploy-readback-2026-06-21.md`](./data/railway-main-deploy-readback-2026-06-21.md): Railway is serving `main` at commit `9d62b1f5294f12b81745a04d6074e0a706ea6b8f`, and `/api/health` reports a reachable production DB with `1599` canonical products, `3195` source products, and `3216` store prices. The local expanded E2E DB still has `10909` canonical products, `12512` source products, and `12511` store prices, so `production_db_not_materialized_with_expanded_local_catalog` remains the live coverage blocker. This readback moves deploy-code parity forward, not DB import, alias activation, broad fuzzy matching, arbitrary Hebrew receipt support, or the receipt-corpus majority gate.
 
 The backend database, scraping/import, and product matching plan was replanned on 2026-06-05. The active backend plan now uses:
 
