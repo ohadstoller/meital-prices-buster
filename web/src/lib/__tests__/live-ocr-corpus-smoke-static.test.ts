@@ -38,6 +38,9 @@ interface SmokeReport {
     };
   };
   aggregate: {
+    http_status_counts: Record<string, number>;
+    evidence_status_counts: Record<string, number>;
+    error_code_counts: Record<string, number>;
     ocr_attempted_count: number;
     detected_receipt_total_count: number;
     customer_facing_cheaper_rows: number;
@@ -868,6 +871,89 @@ describe("live OCR corpus smoke harness", () => {
     }
   });
 
+  it("fails closed with sanitized JSON when a scan request times out", async () => {
+    const receiptCorpus = createReceiptCorpus([["slow-scan.jpg", "image"]]);
+    const api = await startFakeApi({
+      scanDelayMsForOrdinal: () => 100,
+      scanResponseForOrdinal: () => ({
+        sessionId: "late_scan",
+        products: [],
+        unmatchedProducts: [],
+        intake: {
+          mode: "google_vision_ocr_code_name_price_lines",
+          ocrAttempted: true,
+          evidenceStatus: "ocr_benchmark_accepted_exact_code_and_name_price_lines",
+        },
+      }),
+    });
+
+    try {
+      await expect(
+        execFileAsync(
+          "node",
+          [
+            scriptPath,
+            "--base-url",
+            api.baseUrl,
+            "--receipts-dir",
+            receiptCorpus.receiptsDir,
+            "--expect-ocr",
+            "--request-timeout-ms",
+            "10",
+          ],
+          {
+            cwd: repoRoot,
+            encoding: "utf8",
+            timeout: 10_000,
+          },
+        ),
+      ).rejects.toMatchObject({
+        code: 1,
+        stdout: expect.stringContaining('"status": "blocked_expected_ocr_not_attempted"'),
+      });
+      const result = await execFileAsync(
+        "node",
+        [
+          scriptPath,
+          "--base-url",
+          api.baseUrl,
+          "--receipts-dir",
+          receiptCorpus.receiptsDir,
+          "--request-timeout-ms",
+          "10",
+        ],
+        {
+          cwd: repoRoot,
+          encoding: "utf8",
+          timeout: 10_000,
+        },
+      );
+      const report = JSON.parse(result.stdout) as SmokeReport;
+
+      expect(report.aggregate.error_code_counts).toEqual({
+        REQUEST_FAILED: 1,
+      });
+      expect(report.aggregate.intake_mode_counts).toEqual({
+        request_timeout_no_ocr_attempt: 1,
+      });
+      expect(report.scans[0]).toMatchObject({
+        status: 0,
+        ok: false,
+        errorCode: "REQUEST_FAILED",
+        mode: "request_timeout_no_ocr_attempt",
+        evidenceStatus: "ocr_request_timed_out_test_only",
+        ocrAttempted: false,
+        parsedRowShape: {
+          total_rows: 0,
+        },
+      });
+      expect(result.stdout).not.toContain(receiptCorpus.receiptsDir);
+      expect(result.stdout).not.toContain("slow-scan");
+    } finally {
+      await api.close();
+    }
+  });
+
   it("fails closed when OCR was expected but the corpus is empty", async () => {
     const receiptCorpus = createReceiptCorpus([]);
     const api = await startFakeApi({
@@ -965,9 +1051,11 @@ function createReceiptCorpus(files: Array<[string, string]>) {
 }
 
 async function startFakeApi({
+  scanDelayMsForOrdinal,
   scanResponseForOrdinal,
   scanStatusForOrdinal,
 }: {
+  scanDelayMsForOrdinal?: (ordinal: number) => number;
   scanResponseForOrdinal: (ordinal: number) => Record<string, unknown>;
   scanStatusForOrdinal?: (ordinal: number) => number;
 }) {
@@ -995,6 +1083,10 @@ async function startFakeApi({
       const body = await readRequestBody(request);
       scanRequestBodies.push(body);
       const ordinal = scanRequestBodies.length;
+      const delayMs = scanDelayMsForOrdinal?.(ordinal) ?? 0;
+      if (delayMs > 0) {
+        await new Promise((resolve) => setTimeout(resolve, delayMs));
+      }
       response.statusCode = scanStatusForOrdinal?.(ordinal) ?? 200;
       return writeJson(response, scanResponseForOrdinal(ordinal));
     }

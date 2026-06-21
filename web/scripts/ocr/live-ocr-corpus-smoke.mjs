@@ -7,6 +7,7 @@ import { fileURLToPath } from "node:url";
 const DEFAULT_BASE_URL = "https://web-production-f564a.up.railway.app";
 const IMAGE_EXTENSIONS = new Set([".jpg", ".jpeg", ".png", ".heic", ".heif", ".webp"]);
 const OCR_ATTEMPT_ERROR_CODES = new Set(["NO_PRODUCTS", "OCR_FAILED"]);
+const DEFAULT_REQUEST_TIMEOUT_MS = 120_000;
 const SOURCE_CATALOG_REF = "docs/data/mvp-canonical-seed-fixture.json";
 const FALLBACK_OCR_ROW_NAME_PATTERN = /^OCR line \d+$/u;
 const PAYMENT_ROW_NAME_PATTERN = /^(?:לתשלום|לת שלום|ל ת שלום|שלום)$/u;
@@ -28,7 +29,11 @@ async function main() {
   const scans = [];
 
   for (const [index, imagePath] of imagePaths.entries()) {
-    scans.push(await scanReceiptImage(baseUrl, imagePath, index + 1));
+    scans.push(
+      await scanReceiptImage(baseUrl, imagePath, index + 1, {
+        requestTimeoutMs: options.requestTimeoutMs,
+      }),
+    );
   }
 
   const report = buildReport({
@@ -69,6 +74,7 @@ function parseArgs(args) {
     limit: null,
     expectOcr: false,
     includeParsedRows: false,
+    requestTimeoutMs: DEFAULT_REQUEST_TIMEOUT_MS,
     skipHealth: false,
   };
 
@@ -99,6 +105,11 @@ function parseArgs(args) {
     }
     if (arg === "--include-parsed-rows") {
       options.includeParsedRows = true;
+      continue;
+    }
+    if (arg === "--request-timeout-ms") {
+      options.requestTimeoutMs = parsePositiveInteger(requireValue(args, index, arg), arg);
+      index += 1;
       continue;
     }
     if (arg === "--skip-health") {
@@ -162,7 +173,7 @@ async function getHealth(baseUrl) {
   };
 }
 
-async function scanReceiptImage(baseUrl, imagePath, ordinal) {
+async function scanReceiptImage(baseUrl, imagePath, ordinal, { requestTimeoutMs }) {
   const bytes = readFileSync(imagePath);
   const form = new FormData();
   form.append(
@@ -171,10 +182,25 @@ async function scanReceiptImage(baseUrl, imagePath, ordinal) {
     `receipt-${String(ordinal).padStart(3, "0")}${path.extname(imagePath).toLowerCase() || ".jpg"}`,
   );
 
-  const response = await fetch(`${baseUrl}/api/scan`, {
-    method: "POST",
-    body: form,
-  });
+  const abortController = new AbortController();
+  const timeout = setTimeout(() => abortController.abort(), requestTimeoutMs);
+  let response;
+  try {
+    response = await fetch(`${baseUrl}/api/scan`, {
+      method: "POST",
+      body: form,
+      signal: abortController.signal,
+    });
+  } catch (error) {
+    return failedScan({
+      errorCode: "REQUEST_FAILED",
+      ordinal,
+      requestTimedOut:
+        error instanceof Error && (error.name === "AbortError" || abortController.signal.aborted),
+    });
+  } finally {
+    clearTimeout(timeout);
+  }
   const body = await readJsonResponse(response);
   const errorCode = body?.error?.code ?? null;
   const ocrAttemptedFromError = OCR_ATTEMPT_ERROR_CODES.has(errorCode);
@@ -263,6 +289,36 @@ async function scanReceiptImage(baseUrl, imagePath, ordinal) {
     unmatchedReasonCounts: acceptedUnmatchedReasonCounts,
     storePricesAvailable: body?.capabilityFlags?.storePricesAvailable === true,
     livePriceComparisonReady: body?.capabilityFlags?.livePriceComparisonReady === true,
+  };
+}
+
+function failedScan({ errorCode, ordinal, requestTimedOut }) {
+  return {
+    receipt_id: `ignored_local_receipt_${String(ordinal).padStart(3, "0")}`,
+    ordinal,
+    status: 0,
+    ok: false,
+    errorCode,
+    mode: requestTimedOut ? "request_timeout_no_ocr_attempt" : null,
+    evidenceStatus: requestTimedOut ? "ocr_request_timed_out_test_only" : null,
+    detectedReceiptTotal: null,
+    intakeDiagnostics: null,
+    sanitized_header_text: null,
+    ocrAttempted: false,
+    customerFacingCheaperRows: 0,
+    locatedButNotCheaperRows: 0,
+    locatedRows: 0,
+    products: 0,
+    runtimeCandidateLocatedRows: 0,
+    trueUnmatchedRows: 0,
+    unmatched: 0,
+    parsedCodes: [],
+    parsedRows: [],
+    parsedRowShape: summarizeParsedRowShape([]),
+    parsedCodeShape: summarizeCodeShape([]),
+    unmatchedReasonCounts: {},
+    storePricesAvailable: false,
+    livePriceComparisonReady: false,
   };
 }
 
@@ -669,14 +725,15 @@ function trimTrailingSlash(value) {
 }
 
 function printHelp() {
-  console.log(`Usage: pnpm --dir web ocr:live-corpus-smoke [--base-url URL] [--receipts-dir DIR] [--limit N] [--expect-ocr] [--include-parsed-rows] [--skip-health]
+  console.log(`Usage: pnpm --dir web ocr:live-corpus-smoke [--base-url URL] [--receipts-dir DIR] [--limit N] [--expect-ocr] [--include-parsed-rows] [--request-timeout-ms N] [--skip-health]
 
 Uploads local ignored receipt images to an existing /api/scan endpoint and emits
 aggregate-only diagnostic JSON. This is test-only and does not create OCR
 benchmark evidence, parser acceptance, receipt evidence, or live-proof evidence.
 Pass --include-parsed-rows to include sanitized parser rows grouped by opaque
-receipt id for source-overlap diagnostics. Raw OCR text, paths, filenames, and
-secrets are never included.`);
+receipt id for source-overlap diagnostics. Pass --request-timeout-ms to bound
+each /api/scan upload. Raw OCR text, paths, filenames, and secrets are never
+included.`);
 }
 
 main().catch((error) => {

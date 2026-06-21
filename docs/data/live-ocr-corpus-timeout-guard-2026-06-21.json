@@ -1,0 +1,44 @@
+{
+  "artifact": "live_ocr_corpus_timeout_guard",
+  "artifact_version": "1.0",
+  "generated_at": "2026-06-21T15:07:00.000Z",
+  "status": "diagnostic_timeout_guard_verified",
+  "input_refs": {
+    "command": "pnpm --silent --dir web ocr:live-corpus-smoke -- --limit 1 --include-parsed-rows --request-timeout-ms 5000",
+    "target": "live_railway_public_app"
+  },
+  "observed_result": {
+    "script_exit_code": 0,
+    "images_uploaded": 1,
+    "scan_status": 0,
+    "scan_ok": false,
+    "error_code": "REQUEST_FAILED",
+    "intake_mode": "request_timeout_no_ocr_attempt",
+    "evidence_status": "ocr_request_timed_out_test_only",
+    "ocr_attempted": false,
+    "parsed_rows": 0,
+    "matched_rows": 0,
+    "unmatched_rows": 0,
+    "intake_diagnostics_present": false
+  },
+  "sanitization": {
+    "provider_text_persisted": false,
+    "receipt_paths_persisted": false,
+    "receipt_filenames_persisted": false,
+    "parsed_rows_included": true,
+    "parsed_rows_empty": true
+  },
+  "capability_flags": {
+    "mayActivateAliases": false,
+    "mayClaimArbitraryHebrewReceiptSupport": false,
+    "mayEnableBroadFuzzyMatching": false,
+    "mayPromoteLiveProof": false,
+    "mayUseAsMatchingEvidence": false,
+    "mayWriteDb": false
+  },
+  "notes": [
+    "This artifact verifies the live OCR corpus smoke harness can bound slow /api/scan calls and emit sanitized JSON instead of hanging.",
+    "A timed-out request is not OCR evidence and does not move parser, matcher, source, DB, alias, or live-proof gates.",
+    "The receipt-intake survival gate still requires a diagnostics-enabled corpus smoke with successful OCR attempts."
+  ]
+}
