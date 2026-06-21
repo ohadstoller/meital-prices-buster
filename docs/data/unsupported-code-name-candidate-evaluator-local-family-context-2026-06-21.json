@@ -1,0 +1,429 @@
+{
+  "artifact": "unsupported_code_name_candidate_evaluator_report",
+  "artifact_version": "1.0",
+  "blockers": [
+    "unsupported_code_name_candidate_evaluator_report_is_read_only",
+    "unsupported_receipt_code_ignored_as_source_truth",
+    "runtime_candidate_matching_not_enabled_by_this_report",
+    "fuzzy_matching_not_enabled_by_this_report",
+    "alias_activation_not_allowed_by_this_report",
+    "db_writes_not_allowed_by_this_report",
+    "live_proof_not_promoted_by_this_report",
+    "local_ocr_browser_smoke_required_before_runtime_use"
+  ],
+  "capability_flags": {
+    "mayActivateAliases": false,
+    "mayClaimArbitraryHebrewReceiptSupport": false,
+    "mayEnableFuzzyMatching": false,
+    "mayEnableRuntimeCandidateMatching": false,
+    "mayPromoteLiveProof": false,
+    "mayWriteDb": false
+  },
+  "counts": {
+    "global_code_rows_excluded": 11,
+    "guardrail_cases": 27,
+    "input_rows": 42,
+    "negative_guardrail_cases": 20,
+    "positive_guardrail_cases": 7,
+    "unsupported_candidate_rows": 5
+  },
+  "evaluated_rows": [
+    {
+      "guardrail_case_ids": [
+        "unsupported-positive-no-code-1-cp_catalog_search_single_shufersal_179_7290001990278",
+        "unsupported-negative-near-miss-1-cp_catalog_search_single_shufersal_179_7290003107223",
+        "unsupported-negative-near-miss-1-cp_catalog_search_single_shufersal_179_7296073552598",
+        "unsupported-negative-near-miss-1-cp_catalog_search_single_shufersal_179_7290000591728",
+        "unsupported-negative-global-code-1-cp_catalog_search_single_shufersal_179_7290001990278"
+      ],
+      "line_total": 18.9,
+      "normalized_name": "שעועית לבנה 1 קג",
+      "offline_row_key": "ignored_local_receipt_001:parsed_row_01:no_code",
+      "receipt_code": null,
+      "receipt_code_shape": "missing_code",
+      "receipt_id": "ignored_local_receipt_001",
+      "row_id": "parsed_row_01",
+      "top_name_candidate": {
+        "barcode_aliases": [
+          "7290001990278"
+        ],
+        "canonical_key": "cp_catalog_search_single_shufersal_179_7290001990278",
+        "canonical_name": "שעועית לבנה 1 ק\"ג סוגת",
+        "current_price_count": 1,
+        "score": 0.572,
+        "score_band": "review_candidate",
+        "source_row_count": 1
+      }
+    },
+    {
+      "guardrail_case_ids": [
+        "unsupported-positive-no-code-2-cp_catalog_search_global_7290010116348",
+        "unsupported-positive-private-code-2-cp_catalog_search_global_7290010116348",
+        "unsupported-negative-near-miss-2-cp_catalog_search_global_7290109581156",
+        "unsupported-negative-near-miss-2-cp_catalog_search_global_7290000174099",
+        "unsupported-negative-near-miss-2-cp_catalog_search_global_7290000174723",
+        "unsupported-negative-global-code-2-cp_catalog_search_global_7290010116348"
+      ],
+      "line_total": 23.5,
+      "normalized_name": "חטיפים מתוקים עלית 390 גרם",
+      "offline_row_key": "ignored_local_receipt_002:parsed_row_01:3806851",
+      "receipt_code": "3806851",
+      "receipt_code_shape": "other_numeric_shape",
+      "receipt_id": "ignored_local_receipt_002",
+      "row_id": "parsed_row_01",
+      "top_name_candidate": {
+        "barcode_aliases": [
+          "7290010116348"
+        ],
+        "canonical_key": "cp_catalog_search_global_7290010116348",
+        "canonical_name": "מיקס מיני חטיפי עלית390ג",
+        "current_price_count": 2,
+        "score": 0.5983,
+        "score_band": "review_candidate",
+        "source_row_count": 2
+      }
+    },
+    {
+      "guardrail_case_ids": [
+        "unsupported-positive-no-code-3-cp_catalog_search_single_shufersal_179_7290016509786",
+        "unsupported-positive-private-code-3-cp_catalog_search_single_shufersal_179_7290016509786",
+        "unsupported-negative-near-miss-3-cp_catalog_search_global_7290016509809",
+        "unsupported-negative-near-miss-3-cp_catalog_search_global_7290016509830",
+        "unsupported-negative-near-miss-3-cp_catalog_search_single_shufersal_179_7290112494795",
+        "unsupported-negative-global-code-3-cp_catalog_search_single_shufersal_179_7290016509786"
+      ],
+      "line_total": 29.9,
+      "normalized_name": "גל כביסה פרסיל 2.5 ליטר",
+      "offline_row_key": "ignored_local_receipt_003:parsed_row_01:3834413",
+      "receipt_code": "3834413",
+      "receipt_code_shape": "other_numeric_shape",
+      "receipt_id": "ignored_local_receipt_003",
+      "row_id": "parsed_row_01",
+      "top_name_candidate": {
+        "barcode_aliases": [
+          "7290016509786"
+        ],
+        "canonical_key": "cp_catalog_search_single_shufersal_179_7290016509786",
+        "canonical_name": "גל כביסה פרסיל 2.5 ליטר",
+        "current_price_count": 1,
+        "score": 0.84,
+        "score_band": "review_candidate",
+        "source_row_count": 1
+      }
+    },
+    {
+      "guardrail_case_ids": [
+        "unsupported-positive-private-code-4-cp_catalog_search_single_rami_levy_055_7290003427154",
+        "unsupported-negative-near-miss-4-cp_catalog_search_single_rami_levy_055_7290112198808",
+        "unsupported-negative-near-miss-4-cp_catalog_search_single_rami_levy_055_7290117263389",
+        "unsupported-negative-near-miss-4-cp_catalog_search_single_shufersal_179_7296073693284",
+        "unsupported-negative-global-code-4-cp_catalog_search_single_rami_levy_055_7290003427154"
+      ],
+      "line_total": 32.9,
+      "normalized_name": "שמן זית כתית",
+      "offline_row_key": "ignored_local_receipt_019:parsed_row_11:3427154",
+      "receipt_code": "3427154",
+      "receipt_code_shape": "other_numeric_shape",
+      "receipt_id": "ignored_local_receipt_019",
+      "row_id": "parsed_row_11",
+      "top_name_candidate": {
+        "barcode_aliases": [
+          "7290003427154"
+        ],
+        "canonical_key": "cp_catalog_search_single_rami_levy_055_7290003427154",
+        "canonical_name": "שמן זית כתית מעולה ט",
+        "current_price_count": 1,
+        "score": 0.3955,
+        "score_band": "review_candidate",
+        "source_row_count": 1
+      }
+    },
+    {
+      "guardrail_case_ids": [
+        "unsupported-positive-private-code-5-cp_catalog_search_single_rami_levy_055_7290002692393",
+        "unsupported-negative-near-miss-5-cp_catalog_search_single_rami_levy_055_7290000144474",
+        "unsupported-negative-near-miss-5-cp_catalog_search_single_rami_levy_055_7290020080004",
+        "unsupported-negative-near-miss-5-cp_catalog_search_single_rami_levy_055_7290020080059",
+        "unsupported-negative-global-code-5-cp_catalog_search_single_rami_levy_055_7290002692393"
+      ],
+      "line_total": 9,
+      "normalized_name": "שמן קנולה מןש",
+      "offline_row_key": "ignored_local_receipt_019:parsed_row_12:2692393",
+      "receipt_code": "2692393",
+      "receipt_code_shape": "other_numeric_shape",
+      "receipt_id": "ignored_local_receipt_019",
+      "row_id": "parsed_row_12",
+      "top_name_candidate": {
+        "barcode_aliases": [
+          "7290002692393"
+        ],
+        "canonical_key": "cp_catalog_search_single_rami_levy_055_7290002692393",
+        "canonical_name": "שמן קנולה מזוכך מועש",
+        "current_price_count": 1,
+        "score": 0.4355,
+        "score_band": "review_candidate",
+        "source_row_count": 1
+      }
+    }
+  ],
+  "generated_at": "2026-06-21T13:14:12.775Z",
+  "guardrail": {
+    "status": "guardrail_passed",
+    "counts": {
+      "falseNegatives": 0,
+      "falsePositives": 0,
+      "totalCases": 27,
+      "trueNegativeBlocks": 20,
+      "truePositiveMatches": 7,
+      "wrongCanonicalMatches": 0
+    },
+    "capabilityFlags": {
+      "mayEnableRuntimeCandidateMatching": true,
+      "mayPersistAliases": false,
+      "mayPromoteBroadLiveProof": false,
+      "mayWriteDb": false
+    },
+    "caseResults": [
+      {
+        "caseId": "unsupported-positive-no-code-1-cp_catalog_search_single_shufersal_179_7290001990278",
+        "expected": "match",
+        "selectedCanonicalProductId": "cp_catalog_search_single_shufersal_179_7290001990278",
+        "status": "true_positive",
+        "blockers": []
+      },
+      {
+        "caseId": "unsupported-negative-near-miss-1-cp_catalog_search_single_shufersal_179_7290003107223",
+        "expected": "no_match",
+        "selectedCanonicalProductId": null,
+        "status": "true_negative",
+        "blockers": [
+          "token_overlap_too_low"
+        ]
+      },
+      {
+        "caseId": "unsupported-negative-near-miss-1-cp_catalog_search_single_shufersal_179_7296073552598",
+        "expected": "no_match",
+        "selectedCanonicalProductId": null,
+        "status": "true_negative",
+        "blockers": [
+          "token_overlap_too_low"
+        ]
+      },
+      {
+        "caseId": "unsupported-negative-near-miss-1-cp_catalog_search_single_shufersal_179_7290000591728",
+        "expected": "no_match",
+        "selectedCanonicalProductId": null,
+        "status": "true_negative",
+        "blockers": [
+          "token_overlap_too_low"
+        ]
+      },
+      {
+        "caseId": "unsupported-negative-global-code-1-cp_catalog_search_single_shufersal_179_7290001990278",
+        "expected": "no_match",
+        "selectedCanonicalProductId": null,
+        "status": "true_negative",
+        "blockers": [
+          "receipt_source_code_requires_exact_match"
+        ]
+      },
+      {
+        "caseId": "unsupported-positive-no-code-2-cp_catalog_search_global_7290010116348",
+        "expected": "match",
+        "selectedCanonicalProductId": "cp_catalog_search_global_7290010116348",
+        "status": "true_positive",
+        "blockers": []
+      },
+      {
+        "caseId": "unsupported-positive-private-code-2-cp_catalog_search_global_7290010116348",
+        "expected": "match",
+        "selectedCanonicalProductId": "cp_catalog_search_global_7290010116348",
+        "status": "true_positive",
+        "blockers": []
+      },
+      {
+        "caseId": "unsupported-negative-near-miss-2-cp_catalog_search_global_7290109581156",
+        "expected": "no_match",
+        "selectedCanonicalProductId": null,
+        "status": "true_negative",
+        "blockers": [
+          "token_overlap_too_low"
+        ]
+      },
+      {
+        "caseId": "unsupported-negative-near-miss-2-cp_catalog_search_global_7290000174099",
+        "expected": "no_match",
+        "selectedCanonicalProductId": null,
+        "status": "true_negative",
+        "blockers": [
+          "quantity_value_conflict",
+          "token_overlap_too_low"
+        ]
+      },
+      {
+        "caseId": "unsupported-negative-near-miss-2-cp_catalog_search_global_7290000174723",
+        "expected": "no_match",
+        "selectedCanonicalProductId": null,
+        "status": "true_negative",
+        "blockers": [
+          "quantity_value_conflict",
+          "token_overlap_too_low"
+        ]
+      },
+      {
+        "caseId": "unsupported-negative-global-code-2-cp_catalog_search_global_7290010116348",
+        "expected": "no_match",
+        "selectedCanonicalProductId": null,
+        "status": "true_negative",
+        "blockers": [
+          "receipt_source_code_requires_exact_match"
+        ]
+      },
+      {
+        "caseId": "unsupported-positive-no-code-3-cp_catalog_search_single_shufersal_179_7290016509786",
+        "expected": "match",
+        "selectedCanonicalProductId": "cp_catalog_search_single_shufersal_179_7290016509786",
+        "status": "true_positive",
+        "blockers": []
+      },
+      {
+        "caseId": "unsupported-positive-private-code-3-cp_catalog_search_single_shufersal_179_7290016509786",
+        "expected": "match",
+        "selectedCanonicalProductId": "cp_catalog_search_single_shufersal_179_7290016509786",
+        "status": "true_positive",
+        "blockers": []
+      },
+      {
+        "caseId": "unsupported-negative-near-miss-3-cp_catalog_search_global_7290016509809",
+        "expected": "no_match",
+        "selectedCanonicalProductId": null,
+        "status": "true_negative",
+        "blockers": [
+          "variant_token_conflict"
+        ]
+      },
+      {
+        "caseId": "unsupported-negative-near-miss-3-cp_catalog_search_global_7290016509830",
+        "expected": "no_match",
+        "selectedCanonicalProductId": null,
+        "status": "true_negative",
+        "blockers": [
+          "variant_token_conflict"
+        ]
+      },
+      {
+        "caseId": "unsupported-negative-near-miss-3-cp_catalog_search_single_shufersal_179_7290112494795",
+        "expected": "no_match",
+        "selectedCanonicalProductId": null,
+        "status": "true_negative",
+        "blockers": [
+          "low_score"
+        ]
+      },
+      {
+        "caseId": "unsupported-negative-global-code-3-cp_catalog_search_single_shufersal_179_7290016509786",
+        "expected": "no_match",
+        "selectedCanonicalProductId": null,
+        "status": "true_negative",
+        "blockers": [
+          "receipt_source_code_requires_exact_match"
+        ]
+      },
+      {
+        "caseId": "unsupported-positive-private-code-4-cp_catalog_search_single_rami_levy_055_7290003427154",
+        "expected": "match",
+        "selectedCanonicalProductId": "cp_catalog_search_single_rami_levy_055_7290003427154",
+        "status": "true_positive",
+        "blockers": []
+      },
+      {
+        "caseId": "unsupported-negative-near-miss-4-cp_catalog_search_single_rami_levy_055_7290112198808",
+        "expected": "no_match",
+        "selectedCanonicalProductId": null,
+        "status": "true_negative",
+        "blockers": [
+          "low_score"
+        ]
+      },
+      {
+        "caseId": "unsupported-negative-near-miss-4-cp_catalog_search_single_rami_levy_055_7290117263389",
+        "expected": "no_match",
+        "selectedCanonicalProductId": null,
+        "status": "true_negative",
+        "blockers": [
+          "low_score"
+        ]
+      },
+      {
+        "caseId": "unsupported-negative-near-miss-4-cp_catalog_search_single_shufersal_179_7296073693284",
+        "expected": "no_match",
+        "selectedCanonicalProductId": null,
+        "status": "true_negative",
+        "blockers": [
+          "low_score"
+        ]
+      },
+      {
+        "caseId": "unsupported-negative-global-code-4-cp_catalog_search_single_rami_levy_055_7290003427154",
+        "expected": "no_match",
+        "selectedCanonicalProductId": null,
+        "status": "true_negative",
+        "blockers": [
+          "receipt_source_code_requires_exact_match"
+        ]
+      },
+      {
+        "caseId": "unsupported-positive-private-code-5-cp_catalog_search_single_rami_levy_055_7290002692393",
+        "expected": "match",
+        "selectedCanonicalProductId": "cp_catalog_search_single_rami_levy_055_7290002692393",
+        "status": "true_positive",
+        "blockers": []
+      },
+      {
+        "caseId": "unsupported-negative-near-miss-5-cp_catalog_search_single_rami_levy_055_7290000144474",
+        "expected": "no_match",
+        "selectedCanonicalProductId": null,
+        "status": "true_negative",
+        "blockers": [
+          "token_overlap_too_low"
+        ]
+      },
+      {
+        "caseId": "unsupported-negative-near-miss-5-cp_catalog_search_single_rami_levy_055_7290020080004",
+        "expected": "no_match",
+        "selectedCanonicalProductId": null,
+        "status": "true_negative",
+        "blockers": [
+          "token_overlap_too_low"
+        ]
+      },
+      {
+        "caseId": "unsupported-negative-near-miss-5-cp_catalog_search_single_rami_levy_055_7290020080059",
+        "expected": "no_match",
+        "selectedCanonicalProductId": null,
+        "status": "true_negative",
+        "blockers": [
+          "token_overlap_too_low"
+        ]
+      },
+      {
+        "caseId": "unsupported-negative-global-code-5-cp_catalog_search_single_rami_levy_055_7290002692393",
+        "expected": "no_match",
+        "selectedCanonicalProductId": null,
+        "status": "true_negative",
+        "blockers": [
+          "receipt_source_code_requires_exact_match"
+        ]
+      }
+    ]
+  },
+  "guardrail_contract": {
+    "guardrail_capability_flags_are_readiness_only": true,
+    "local_ocr_browser_smoke_required_before_runtime_use": true,
+    "top_level_capability_flags_are_authoritative": true
+  },
+  "input_refs": {
+    "offline_fuzzy_report_ref": "docs/data/offline-fuzzy-imported-catalog-local-family-context-2026-06-21.json"
+  },
+  "status": "blocked_guardrails_ready_runtime_smoke_required"
+}

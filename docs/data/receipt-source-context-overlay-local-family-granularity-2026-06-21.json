@@ -1,0 +1,213 @@
+{
+  "artifact": "receipt_source_context_overlay",
+  "artifact_version": "1.0",
+  "blockers": [
+    "receipt_source_context_overlay_is_read_only",
+    "chain_only_context_is_not_store_or_product_identity_evidence",
+    "db_writes_not_allowed_by_this_report",
+    "runtime_matching_not_enabled_by_this_report",
+    "fuzzy_matching_not_enabled_by_this_report",
+    "live_proof_not_promoted_by_this_report"
+  ],
+  "capability_flags": {
+    "mayEnableFuzzyMatching": false,
+    "mayEnableRuntimeMatching": false,
+    "mayPromoteLiveProof": false,
+    "mayWriteDb": false
+  },
+  "contexts": [
+    {
+      "chain_code": "7290027600007",
+      "chain_key": "shufersal",
+      "context_source": "sanitized_ocr_header",
+      "external_store_id": null,
+      "receipt_id": "ignored_local_receipt_001",
+      "source_context_status": "ocr_header_chain_only_not_store_evidence",
+      "store_ref": null,
+      "store_context_match_method": null
+    },
+    {
+      "chain_code": "7290027600007",
+      "chain_key": "shufersal",
+      "context_source": "sanitized_ocr_header",
+      "external_store_id": null,
+      "receipt_id": "ignored_local_receipt_002",
+      "source_context_status": "ocr_header_chain_only_not_store_evidence",
+      "store_ref": null,
+      "store_context_match_method": null
+    },
+    {
+      "chain_code": "7290027600007",
+      "chain_key": "shufersal",
+      "context_source": "sanitized_ocr_header",
+      "external_store_id": null,
+      "receipt_id": "ignored_local_receipt_003",
+      "source_context_status": "ocr_header_chain_only_not_store_evidence",
+      "store_ref": null,
+      "store_context_match_method": null
+    },
+    {
+      "chain_code": "7290027600007",
+      "chain_key": "shufersal",
+      "context_source": "sanitized_ocr_header",
+      "external_store_id": null,
+      "receipt_id": "ignored_local_receipt_004",
+      "source_context_status": "ocr_header_chain_only_not_store_evidence",
+      "store_ref": null,
+      "store_context_match_method": null
+    },
+    {
+      "chain_code": "7290027600007",
+      "chain_key": "shufersal",
+      "context_source": "sanitized_ocr_header",
+      "external_store_id": null,
+      "receipt_id": "ignored_local_receipt_005",
+      "source_context_status": "ocr_header_chain_only_not_store_evidence",
+      "store_ref": null,
+      "store_context_match_method": null
+    },
+    {
+      "chain_code": "7290027600007",
+      "chain_key": "shufersal",
+      "context_source": "sanitized_ocr_header",
+      "external_store_id": null,
+      "receipt_id": "ignored_local_receipt_006",
+      "source_context_status": "ocr_header_chain_only_not_store_evidence",
+      "store_ref": null,
+      "store_context_match_method": null
+    },
+    {
+      "chain_code": "7290027600007",
+      "chain_key": "shufersal",
+      "context_source": "manifest_retailer_or_chain",
+      "external_store_id": null,
+      "receipt_id": "ignored_local_receipt_009",
+      "source_context_status": "receipt_source_manifest_chain_only_not_store_evidence",
+      "store_ref": null,
+      "store_context_match_method": null
+    },
+    {
+      "chain_code": "7290027600007",
+      "chain_key": "shufersal",
+      "context_source": "sanitized_ocr_header",
+      "external_store_id": null,
+      "receipt_id": "ignored_local_receipt_010",
+      "source_context_status": "ocr_header_chain_only_not_store_evidence",
+      "store_ref": null,
+      "store_context_match_method": null
+    },
+    {
+      "chain_code": "7290027600007",
+      "chain_key": "shufersal",
+      "context_source": "manifest_retailer_or_chain",
+      "external_store_id": null,
+      "receipt_id": "ignored_local_receipt_011",
+      "source_context_status": "receipt_source_manifest_chain_only_not_store_evidence",
+      "store_ref": null,
+      "store_context_match_method": null
+    },
+    {
+      "chain_code": "7290027600007",
+      "chain_key": "shufersal",
+      "context_source": "manifest_retailer_or_chain",
+      "external_store_id": null,
+      "receipt_id": "ignored_local_receipt_012",
+      "source_context_status": "receipt_source_manifest_chain_only_not_store_evidence",
+      "store_ref": null,
+      "store_context_match_method": null
+    },
+    {
+      "chain_code": "7290027600007",
+      "chain_key": "shufersal",
+      "context_source": "manifest_retailer_or_chain",
+      "external_store_id": null,
+      "receipt_id": "ignored_local_receipt_015",
+      "source_context_status": "receipt_source_manifest_chain_only_not_store_evidence",
+      "store_ref": null,
+      "store_context_match_method": null
+    },
+    {
+      "chain_code": "7290027600007",
+      "chain_key": "shufersal",
+      "context_source": "manifest_retailer_or_chain",
+      "external_store_id": null,
+      "receipt_id": "ignored_local_receipt_016",
+      "source_context_status": "receipt_source_manifest_chain_only_not_store_evidence",
+      "store_ref": null,
+      "store_context_match_method": null
+    },
+    {
+      "chain_code": "7290027600007",
+      "chain_key": "shufersal",
+      "context_source": "manifest_retailer_or_chain",
+      "external_store_id": null,
+      "receipt_id": "ignored_local_receipt_017",
+      "source_context_status": "receipt_source_manifest_chain_only_not_store_evidence",
+      "store_ref": null,
+      "store_context_match_method": null
+    },
+    {
+      "chain_code": "7290027600007",
+      "chain_key": "shufersal",
+      "context_source": "fixture_filename",
+      "external_store_id": null,
+      "receipt_id": "ignored_local_receipt_018",
+      "source_context_status": "fixture_filename_chain_only_not_store_evidence",
+      "store_ref": null,
+      "store_context_match_method": null
+    },
+    {
+      "chain_code": "7290058140886",
+      "chain_key": "rami_levy",
+      "context_source": "sanitized_ocr_header",
+      "external_store_id": null,
+      "receipt_id": "ignored_local_receipt_020",
+      "source_context_status": "ocr_header_chain_only_not_store_evidence",
+      "store_ref": null,
+      "store_context_match_method": null
+    },
+    {
+      "chain_code": "7290058140886",
+      "chain_key": "rami_levy",
+      "context_source": "fixture_filename",
+      "external_store_id": null,
+      "receipt_id": "ignored_local_receipt_021",
+      "source_context_status": "fixture_filename_chain_only_not_store_evidence",
+      "store_ref": null,
+      "store_context_match_method": null
+    }
+  ],
+  "counts": {
+    "contexts_emitted": 16,
+    "contexts_from_fixture_filename": 2,
+    "contexts_from_ocr_header": 8,
+    "contexts_from_source_manifest": 6,
+    "contexts_with_store_ref": 0,
+    "no_code_rows": 4,
+    "no_code_rows_with_context": 4,
+    "no_code_rows_with_store_context": 0,
+    "private_or_non_global_rows": 28,
+    "private_or_non_global_rows_with_context": 14,
+    "private_or_non_global_rows_with_store_context": 0,
+    "rami_levy_contexts": 2,
+    "receipts_in_corpus": 21,
+    "shufersal_contexts": 14,
+    "unsupported_chain_receipts": 1
+  },
+  "evidence_boundaries": {
+    "alias_activation_input": false,
+    "db_write_input": false,
+    "evaluator_input": false,
+    "live_proof_input": false,
+    "matching_demo_input": false,
+    "runtime_matching_input": false,
+    "source_resolution_input": false
+  },
+  "generated_at": "2026-06-21T13:13:39.810Z",
+  "input_refs": {
+    "corpus_ref": "docs/data/local-family-granularity-corpus-smoke-2026-06-21.json",
+    "receipts_dir_ref": "receipts",
+    "source_manifest_ref": "receipts/receipt-online-grocery-20260614-sources.json"
+  },
+  "status": "blocked_context_only_not_matching_evidence"
+}

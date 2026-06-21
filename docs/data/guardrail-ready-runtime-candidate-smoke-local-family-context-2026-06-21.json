@@ -1,0 +1,117 @@
+{
+  "artifact": "guardrail_ready_runtime_candidate_smoke_report",
+  "artifact_version": "1.0",
+  "blockers": [
+    "runtime_candidate_smoke_is_read_only",
+    "runtime_candidate_matching_not_enabled_by_default",
+    "live_price_comparison_disabled_for_smoke",
+    "fuzzy_matching_not_enabled_by_this_report",
+    "alias_activation_not_allowed_by_this_report",
+    "db_writes_not_allowed_by_this_report",
+    "live_proof_not_promoted_by_this_report",
+    "corpus_majority_gate_requires_separate_match_rate_rerun"
+  ],
+  "capability_flags": {
+    "mayActivateAliases": false,
+    "mayClaimArbitraryHebrewReceiptSupport": false,
+    "mayEnableBroadFuzzyMatching": false,
+    "mayEnableFuzzyMatching": false,
+    "mayEnableRuntimeCandidateMatching": false,
+    "mayEnableRuntimeCandidateMatchingByDefault": false,
+    "mayPromoteLiveProof": false,
+    "mayWriteDb": false
+  },
+  "counts": {
+    "customer_facing_cheaper_rows": 0,
+    "evaluator_rows": 5,
+    "runtime_candidate_matches": 5,
+    "runtime_candidate_unmatched_rows": 0
+  },
+  "generated_at": "2026-06-21T13:14:13.732Z",
+  "input_refs": {
+    "unsupported_name_candidate_evaluator_report_ref": "docs/data/unsupported-code-name-candidate-evaluator-local-family-context-2026-06-21.json"
+  },
+  "rows": [
+    {
+      "diagnostic": {
+        "reason": "matched_without_live_price_comparison",
+        "status": "found_stale_or_no_comparable_price"
+      },
+      "match_type": "runtime_candidate",
+      "normalized_name": "שעועית לבנה 1 קג",
+      "offline_row_key": "ignored_local_receipt_001:parsed_row_01:no_code",
+      "receipt_code": null,
+      "receipt_id": "ignored_local_receipt_001",
+      "row_id": "parsed_row_01",
+      "smoke_status": "matched_runtime_candidate",
+      "top_canonical_key": "cp_catalog_search_single_shufersal_179_7290001990278",
+      "top_canonical_name": "שעועית לבנה 1 ק\"ג סוגת"
+    },
+    {
+      "diagnostic": {
+        "reason": "matched_without_live_price_comparison",
+        "status": "found_stale_or_no_comparable_price"
+      },
+      "match_type": "runtime_candidate",
+      "normalized_name": "חטיפים מתוקים עלית 390 גרם",
+      "offline_row_key": "ignored_local_receipt_002:parsed_row_01:3806851",
+      "receipt_code": "3806851",
+      "receipt_id": "ignored_local_receipt_002",
+      "row_id": "parsed_row_01",
+      "smoke_status": "matched_runtime_candidate",
+      "top_canonical_key": "cp_catalog_search_global_7290010116348",
+      "top_canonical_name": "מיקס מיני חטיפי עלית390ג"
+    },
+    {
+      "diagnostic": {
+        "reason": "matched_without_live_price_comparison",
+        "status": "found_stale_or_no_comparable_price"
+      },
+      "match_type": "runtime_candidate",
+      "normalized_name": "גל כביסה פרסיל 2.5 ליטר",
+      "offline_row_key": "ignored_local_receipt_003:parsed_row_01:3834413",
+      "receipt_code": "3834413",
+      "receipt_id": "ignored_local_receipt_003",
+      "row_id": "parsed_row_01",
+      "smoke_status": "matched_runtime_candidate",
+      "top_canonical_key": "cp_catalog_search_single_shufersal_179_7290016509786",
+      "top_canonical_name": "גל כביסה פרסיל 2.5 ליטר"
+    },
+    {
+      "diagnostic": {
+        "reason": "matched_without_live_price_comparison",
+        "status": "found_stale_or_no_comparable_price"
+      },
+      "match_type": "runtime_candidate",
+      "normalized_name": "שמן זית כתית",
+      "offline_row_key": "ignored_local_receipt_019:parsed_row_11:3427154",
+      "receipt_code": "3427154",
+      "receipt_id": "ignored_local_receipt_019",
+      "row_id": "parsed_row_11",
+      "smoke_status": "matched_runtime_candidate",
+      "top_canonical_key": "cp_catalog_search_single_rami_levy_055_7290003427154",
+      "top_canonical_name": "שמן זית כתית מעולה ט"
+    },
+    {
+      "diagnostic": {
+        "reason": "matched_without_live_price_comparison",
+        "status": "found_stale_or_no_comparable_price"
+      },
+      "match_type": "runtime_candidate",
+      "normalized_name": "שמן קנולה מןש",
+      "offline_row_key": "ignored_local_receipt_019:parsed_row_12:2692393",
+      "receipt_code": "2692393",
+      "receipt_id": "ignored_local_receipt_019",
+      "row_id": "parsed_row_12",
+      "smoke_status": "matched_runtime_candidate",
+      "top_canonical_key": "cp_catalog_search_single_rami_levy_055_7290002692393",
+      "top_canonical_name": "שמן קנולה מזוכך מועש"
+    }
+  ],
+  "runtime_smoke_contract": {
+    "explicit_runtime_flags_used": true,
+    "live_price_comparison_disabled": true,
+    "smoke_does_not_count_as_corpus_majority_match": true
+  },
+  "status": "passed_runtime_candidate_smoke"
+}

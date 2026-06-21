@@ -1,0 +1,80 @@
+{
+  "artifact": "receipt_corpus_mvp_coverage_action_report",
+  "artifact_version": "1.0",
+  "blockers": [
+    "report_is_diagnostic_only",
+    "db_writes_not_allowed_by_this_report",
+    "runtime_matching_not_enabled_by_this_report",
+    "broad_fuzzy_matching_not_enabled_by_this_report",
+    "alias_activation_not_allowed_by_this_report",
+    "live_proof_not_promoted_by_this_report",
+    "arbitrary_hebrew_receipt_support_not_claimed",
+    "receipt_corpus_majority_match_rate_not_met",
+    "no_strict_exact_code_import_candidates",
+    "guardrail_runtime_smoke_does_not_count_as_majority"
+  ],
+  "capability_flags": {
+    "mayActivateAliases": false,
+    "mayClaimArbitraryHebrewReceiptSupport": false,
+    "mayEnableBroadFuzzyMatching": false,
+    "mayEnableRuntimeCandidateMatching": false,
+    "mayPromoteLiveProof": false,
+    "mayWriteDb": false
+  },
+  "counts": {
+    "accepted_parsed_rows": 42,
+    "customer_facing_cheaper_rows": 4,
+    "current_match_rate_percent": 28.57,
+    "current_matched_but_not_cheaper_rows": 8,
+    "current_rows_counted_as_matched": 12,
+    "current_true_unmatched_rows": 30,
+    "majority_target_percent": 60,
+    "majority_target_rows": 26,
+    "rows_needed_for_majority": 14
+  },
+  "generated_at": "2026-06-21T13:14:14.377Z",
+  "input_consistency": {
+    "offline_fuzzy_count_delta_vs_match_rate": 0,
+    "offline_fuzzy_parsed_rows": 42,
+    "status": "aligned"
+  },
+  "input_refs": {
+    "guardrail_runtime_smoke_report_ref": "docs/data/guardrail-ready-runtime-candidate-smoke-local-family-context-2026-06-21.json",
+    "match_rate_report_ref": "docs/data/receipt-corpus-match-rate-gate-local-family-granularity-2026-06-21.json",
+    "offline_fuzzy_report_ref": "docs/data/offline-fuzzy-imported-catalog-local-family-context-2026-06-21.json",
+    "source_coverage_report_ref": "docs/data/receipt-corpus-source-coverage-local-family-granularity-2026-06-21.json",
+    "unsupported_name_candidate_evaluator_report_ref": "docs/data/unsupported-code-name-candidate-evaluator-local-family-context-2026-06-21.json",
+    "unsupported_name_candidate_report_ref": "docs/data/unsupported-code-name-candidates-local-family-context-2026-06-21.json"
+  },
+  "guardrail_runtime_smoke": {
+    "customer_facing_cheaper_rows": 0,
+    "runtime_candidate_matches": 5,
+    "smoke_does_not_count_as_corpus_majority_match": true,
+    "status": "passed_runtime_candidate_smoke"
+  },
+  "next_actions": [
+    {
+      "action": "improve_guarded_name_package_scorer_quality",
+      "expected_effect": "Move plausible private/no-code rows from weak or blocked diagnostics into evaluator-ready candidates without enabling runtime fuzzy matching.",
+      "priority": 1,
+      "row_count": 3
+    },
+    {
+      "action": "rerun_match_rate_gate_and_local_browser_smoke",
+      "expected_effect": "Remeasure matched-row coverage and verify the browser flow only after a safe import or scorer gate moves.",
+      "priority": 2,
+      "row_count": 14
+    }
+  ],
+  "potential_unlocks": {
+    "blocked_name_candidate_pairs": 11503,
+    "exact_code_import_candidates": 0,
+    "guardrail_passed_unsupported_name_candidate_rows": 5,
+    "guardrail_runtime_smoke_matched_rows": 5,
+    "source_backed_not_cheaper_rows": 4,
+    "strong_name_candidate_rows": 0,
+    "unsupported_name_candidate_rows": 5,
+    "weak_name_candidate_pairs": 3
+  },
+  "status": "blocked_below_majority_match_rate"
+}
