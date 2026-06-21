@@ -1,0 +1,2153 @@
+{
+  "artifact": "scan_source_price_gap_report",
+  "artifact_version": "1.0",
+  "blockers": [
+    "diagnostic_report_is_read_only",
+    "source_or_store_price_writes_require_separate_controlled_import",
+    "aliases_and_broad_fuzzy_matching_remain_disabled",
+    "arbitrary_hebrew_receipt_support_not_claimed",
+    "receipt_price_evidence_repair_required_for_some_located_rows",
+    "store_price_refresh_required_for_existing_source_matches",
+    "broader_official_catalog_or_guarded_name_candidate_work_required"
+  ],
+  "capability_flags": {
+    "mayActivateAliases": false,
+    "mayEnableBroadFuzzyMatching": false,
+    "mayPromoteArbitraryReceiptSupport": false,
+    "mayPromoteLiveProof": false,
+    "mayWriteCanonicalProducts": false,
+    "mayWriteProductAliases": false,
+    "mayWriteSourceProducts": false,
+    "mayWriteStorePrices": false
+  },
+  "counts": {
+    "ambiguous_or_blocked_price_rows": 6,
+    "customer_facing_cheaper_rows": 0,
+    "exact_code_selected_staging_candidates": 0,
+    "global_code_rows": 29,
+    "private_or_header_context_rows": 23,
+    "located_but_not_cheaper_rows": 2,
+    "matched_source_price_missing_rows": 6,
+    "no_selected_staging_source_rows": 15,
+    "runtime_candidate_price_missing_rows": 5,
+    "rows_with_comparable_receipt_price": 7,
+    "rows_with_provided_staging_evidence": 14,
+    "total_scan_rows": 57
+  },
+  "generated_at": "2026-06-21T16:46:04.327Z",
+  "input_refs": {
+    "provenance_ref": "docs/data/live-nearby-layout-price-evidence-canary-2026-06-21.json",
+    "scan_response_ref": "local_artifact:live-shufersal-online-canary-scan-response.json",
+    "staging_report_ref": "local_artifact:selected-store-staging-auto-decision-full-2026-06-19.json"
+  },
+  "next_actions": {
+    "keep_customer_facing_cheaper": 0,
+    "keep_located_not_cheaper": 2,
+    "refresh_store_prices_for_matched_source": 2,
+    "refresh_store_prices_after_price_evidence": 4,
+    "review_runtime_candidate_price_coverage": 5,
+    "repair_receipt_price_evidence": 6,
+    "consider_controlled_source_import_from_selected_staging": 0,
+    "inspect_broader_official_catalog_or_name_candidate": 15,
+    "review_private_code_or_header_context": 23,
+    "keep_unmatched": 0
+  },
+  "rows": [
+    {
+      "code_scope": {
+        "barcode_kind": "chain_private",
+        "is_global_barcode": false,
+        "reason": "numeric_private_source_code"
+      },
+      "diagnostics": {
+        "canonical_product_id": null,
+        "match_kind": null,
+        "runtime_status": "no_safe_match",
+        "selected_price": null
+      },
+      "line_id": "ocr_line_1",
+      "next_action": "review_private_code_or_header_context",
+      "parsed_name": "דנטאלית תעודת משלוח שופרסל",
+      "price_evidence": {
+        "basis": "blocked_columnar_price",
+        "has_comparable_receipt_price": false,
+        "line_total": null,
+        "quantity": null,
+        "receipt_unit_price": null
+      },
+      "receipt_code": "19500617706",
+      "row_status": "unmatched_or_filtered",
+      "staging_evidence": {
+        "chain_count": 0,
+        "cheapest_unit_price": null,
+        "provided_staging_row_count": 0,
+        "source_rows": [],
+        "store_count": 0
+      },
+      "unmatched_reason": "no_seed_source_match"
+    },
+    {
+      "code_scope": {
+        "barcode_kind": "chain_private",
+        "is_global_barcode": false,
+        "reason": "numeric_private_source_code"
+      },
+      "diagnostics": {
+        "canonical_product_id": null,
+        "match_kind": null,
+        "runtime_status": "no_safe_match",
+        "selected_price": null
+      },
+      "line_id": "ocr_line_2",
+      "next_action": "review_private_code_or_header_context",
+      "parsed_name": "עוסק מורשה",
+      "price_evidence": {
+        "basis": "blocked_columnar_price",
+        "has_comparable_receipt_price": false,
+        "line_total": null,
+        "quantity": null,
+        "receipt_unit_price": null
+      },
+      "receipt_code": "520022732",
+      "row_status": "unmatched_or_filtered",
+      "staging_evidence": {
+        "chain_count": 0,
+        "cheapest_unit_price": null,
+        "provided_staging_row_count": 0,
+        "source_rows": [],
+        "store_count": 0
+      },
+      "unmatched_reason": "no_seed_source_match"
+    },
+    {
+      "code_scope": {
+        "barcode_kind": "chain_private",
+        "is_global_barcode": false,
+        "reason": "numeric_private_source_code"
+      },
+      "diagnostics": {
+        "canonical_product_id": null,
+        "match_kind": null,
+        "runtime_status": "no_safe_match",
+        "selected_price": null
+      },
+      "line_id": "ocr_line_3",
+      "next_action": "review_private_code_or_header_context",
+      "parsed_name": "א עוסקים ת הזמנה",
+      "price_evidence": {
+        "basis": "blocked_columnar_price",
+        "has_comparable_receipt_price": false,
+        "line_total": null,
+        "quantity": null,
+        "receipt_unit_price": null
+      },
+      "receipt_code": "557652476",
+      "row_status": "unmatched_or_filtered",
+      "staging_evidence": {
+        "chain_count": 0,
+        "cheapest_unit_price": null,
+        "provided_staging_row_count": 0,
+        "source_rows": [],
+        "store_count": 0
+      },
+      "unmatched_reason": "no_seed_source_match"
+    },
+    {
+      "code_scope": {
+        "barcode_kind": "chain_private",
+        "is_global_barcode": false,
+        "reason": "numeric_private_source_code"
+      },
+      "diagnostics": {
+        "canonical_product_id": null,
+        "match_kind": null,
+        "runtime_status": "no_safe_match",
+        "selected_price": null
+      },
+      "line_id": "ocr_line_4",
+      "next_action": "review_private_code_or_header_context",
+      "parsed_name": "פקס 03-",
+      "price_evidence": {
+        "basis": "blocked_columnar_price",
+        "has_comparable_receipt_price": false,
+        "line_total": null,
+        "quantity": null,
+        "receipt_unit_price": null
+      },
+      "receipt_code": "9483838",
+      "row_status": "unmatched_or_filtered",
+      "staging_evidence": {
+        "chain_count": 0,
+        "cheapest_unit_price": null,
+        "provided_staging_row_count": 0,
+        "source_rows": [],
+        "store_count": 0
+      },
+      "unmatched_reason": "no_seed_source_match"
+    },
+    {
+      "code_scope": {
+        "barcode_kind": "chain_private",
+        "is_global_barcode": false,
+        "reason": "numeric_private_source_code"
+      },
+      "diagnostics": {
+        "canonical_product_id": null,
+        "match_kind": null,
+        "runtime_status": "no_safe_match",
+        "selected_price": null
+      },
+      "line_id": "ocr_line_5",
+      "next_action": "review_private_code_or_header_context",
+      "parsed_name": "מס הזמנה",
+      "price_evidence": {
+        "basis": "blocked_columnar_price",
+        "has_comparable_receipt_price": false,
+        "line_total": null,
+        "quantity": null,
+        "receipt_unit_price": null
+      },
+      "receipt_code": "3536315",
+      "row_status": "unmatched_or_filtered",
+      "staging_evidence": {
+        "chain_count": 0,
+        "cheapest_unit_price": null,
+        "provided_staging_row_count": 0,
+        "source_rows": [],
+        "store_count": 0
+      },
+      "unmatched_reason": "no_seed_source_match"
+    },
+    {
+      "code_scope": {
+        "barcode_kind": "chain_private",
+        "is_global_barcode": false,
+        "reason": "numeric_private_source_code"
+      },
+      "diagnostics": {
+        "canonical_product_id": null,
+        "match_kind": null,
+        "runtime_status": "no_safe_match",
+        "selected_price": null
+      },
+      "line_id": "ocr_line_6",
+      "next_action": "review_private_code_or_header_context",
+      "parsed_name": "שמן קנולה מועשר 750 מ\"ל יח",
+      "price_evidence": {
+        "basis": "blocked_columnar_price",
+        "has_comparable_receipt_price": false,
+        "line_total": null,
+        "quantity": null,
+        "receipt_unit_price": null
+      },
+      "receipt_code": "243566",
+      "row_status": "unmatched_or_filtered",
+      "staging_evidence": {
+        "chain_count": 0,
+        "cheapest_unit_price": null,
+        "provided_staging_row_count": 0,
+        "source_rows": [],
+        "store_count": 0
+      },
+      "unmatched_reason": "no_seed_source_match"
+    },
+    {
+      "code_scope": {
+        "barcode_kind": "chain_private",
+        "is_global_barcode": false,
+        "reason": "numeric_private_source_code"
+      },
+      "diagnostics": {
+        "canonical_product_id": null,
+        "match_kind": null,
+        "runtime_status": "no_safe_match",
+        "selected_price": null
+      },
+      "line_id": "ocr_line_7",
+      "next_action": "review_private_code_or_header_context",
+      "parsed_name": "אפונה 500 גרם יח",
+      "price_evidence": {
+        "basis": "line_total",
+        "has_comparable_receipt_price": true,
+        "line_total": 5.9,
+        "quantity": null,
+        "receipt_unit_price": null
+      },
+      "receipt_code": "3643684",
+      "row_status": "unmatched_or_filtered",
+      "staging_evidence": {
+        "chain_count": 0,
+        "cheapest_unit_price": null,
+        "provided_staging_row_count": 0,
+        "source_rows": [],
+        "store_count": 0
+      },
+      "unmatched_reason": "no_seed_source_match"
+    },
+    {
+      "code_scope": {
+        "barcode_kind": "global_ean13",
+        "is_global_barcode": true,
+        "reason": "valid_ean13"
+      },
+      "diagnostics": {
+        "canonical_product_id": null,
+        "match_kind": null,
+        "runtime_status": "no_safe_match",
+        "selected_price": null
+      },
+      "line_id": "ocr_line_8",
+      "next_action": "inspect_broader_official_catalog_or_name_candidate",
+      "parsed_name": "חטיף חלבון וניל קראנץ 60 ג יח",
+      "price_evidence": {
+        "basis": "blocked_columnar_price",
+        "has_comparable_receipt_price": false,
+        "line_total": null,
+        "quantity": null,
+        "receipt_unit_price": null
+      },
+      "receipt_code": "7290018043295",
+      "row_status": "unmatched_or_filtered",
+      "staging_evidence": {
+        "chain_count": 0,
+        "cheapest_unit_price": null,
+        "provided_staging_row_count": 0,
+        "source_rows": [],
+        "store_count": 0
+      },
+      "unmatched_reason": "no_seed_source_match"
+    },
+    {
+      "code_scope": {
+        "barcode_kind": "global_ean13",
+        "is_global_barcode": true,
+        "reason": "valid_ean13"
+      },
+      "diagnostics": {
+        "canonical_product_id": "1447",
+        "match_kind": "source_code",
+        "runtime_status": "found_stale_or_no_comparable_price",
+        "selected_price": null
+      },
+      "line_id": "ocr_line_9",
+      "next_action": "refresh_store_prices_after_price_evidence",
+      "parsed_name": "פריכיות פלפל שחור 30 גרם יח",
+      "price_evidence": {
+        "basis": "blocked_columnar_price",
+        "has_comparable_receipt_price": false,
+        "line_total": null,
+        "quantity": null,
+        "receipt_unit_price": null
+      },
+      "receipt_code": "7290110560300",
+      "row_status": "unmatched_or_filtered",
+      "staging_evidence": {
+        "chain_count": 2,
+        "cheapest_unit_price": 4.9,
+        "provided_staging_row_count": 2,
+        "source_rows": [
+          {
+            "chain_key": "shufersal",
+            "item_code": "7290110560300",
+            "item_name": "פריכיות פלפל שחור30 גרם",
+            "item_price": 7.5,
+            "price_update_date": "2024-12-30",
+            "source_file": "PriceFull7290027600007-007-179-20260619-030000.gz",
+            "source_row_ref": "PriceFull7290027600007-007-179-20260619-030000.gz#row=2093&ItemCode=7290110560300",
+            "store_code": "179"
+          },
+          {
+            "chain_key": "rami_levy",
+            "item_code": "7290110560300",
+            "item_name": "פריכיות משולשות פלפל",
+            "item_price": 4.9,
+            "price_update_date": "2026-04-07",
+            "source_file": "PriceFull7290058140886-055-202606191200.gz",
+            "source_row_ref": "PriceFull7290058140886-055-202606191200.gz#row=7560&ItemCode=7290110560300",
+            "store_code": "055"
+          }
+        ],
+        "store_count": 2
+      },
+      "unmatched_reason": "matched_source_price_missing"
+    },
+    {
+      "code_scope": {
+        "barcode_kind": "global_ean13",
+        "is_global_barcode": true,
+        "reason": "valid_ean13"
+      },
+      "diagnostics": {
+        "canonical_product_id": "7308",
+        "match_kind": "source_code",
+        "runtime_status": "no_safe_match",
+        "selected_price": null
+      },
+      "line_id": "ocr_line_10",
+      "next_action": "repair_receipt_price_evidence",
+      "parsed_name": "פריכיות משולש מלח ים 30 גר יח",
+      "price_evidence": {
+        "basis": "blocked_columnar_price",
+        "has_comparable_receipt_price": false,
+        "line_total": null,
+        "quantity": null,
+        "receipt_unit_price": null
+      },
+      "receipt_code": "7290110560317",
+      "row_status": "unmatched_or_filtered",
+      "staging_evidence": {
+        "chain_count": 1,
+        "cheapest_unit_price": 4.9,
+        "provided_staging_row_count": 1,
+        "source_rows": [
+          {
+            "chain_key": "rami_levy",
+            "item_code": "7290110560317",
+            "item_name": "פריכיות משולשות מלח",
+            "item_price": 4.9,
+            "price_update_date": "2026-04-07",
+            "source_file": "PriceFull7290058140886-055-202606191200.gz",
+            "source_row_ref": "PriceFull7290058140886-055-202606191200.gz#row=6915&ItemCode=7290110560317",
+            "store_code": "055"
+          }
+        ],
+        "store_count": 1
+      },
+      "unmatched_reason": "ambiguous_receipt_unit_price"
+    },
+    {
+      "code_scope": {
+        "barcode_kind": "global_ean13",
+        "is_global_barcode": true,
+        "reason": "valid_ean13"
+      },
+      "diagnostics": {
+        "canonical_product_id": null,
+        "match_kind": null,
+        "runtime_status": "no_safe_match",
+        "selected_price": null
+      },
+      "line_id": "ocr_line_11",
+      "next_action": "inspect_broader_official_catalog_or_name_candidate",
+      "parsed_name": "פריכיות משולשות אפונה 30 ג יח",
+      "price_evidence": {
+        "basis": "blocked_columnar_price",
+        "has_comparable_receipt_price": false,
+        "line_total": null,
+        "quantity": null,
+        "receipt_unit_price": null
+      },
+      "receipt_code": "7290110560324",
+      "row_status": "unmatched_or_filtered",
+      "staging_evidence": {
+        "chain_count": 0,
+        "cheapest_unit_price": null,
+        "provided_staging_row_count": 0,
+        "source_rows": [],
+        "store_count": 0
+      },
+      "unmatched_reason": "no_seed_source_match"
+    },
+    {
+      "code_scope": {
+        "barcode_kind": "global_ean13",
+        "is_global_barcode": true,
+        "reason": "valid_ean13"
+      },
+      "diagnostics": {
+        "canonical_product_id": null,
+        "match_kind": null,
+        "runtime_status": "no_safe_match",
+        "selected_price": null
+      },
+      "line_id": "ocr_line_12",
+      "next_action": "inspect_broader_official_catalog_or_name_candidate",
+      "parsed_name": "פריכיות תפו\"א אורז 30 גרם יח",
+      "price_evidence": {
+        "basis": "blocked_columnar_price",
+        "has_comparable_receipt_price": false,
+        "line_total": null,
+        "quantity": null,
+        "receipt_unit_price": null
+      },
+      "receipt_code": "7290112332585",
+      "row_status": "unmatched_or_filtered",
+      "staging_evidence": {
+        "chain_count": 0,
+        "cheapest_unit_price": null,
+        "provided_staging_row_count": 0,
+        "source_rows": [],
+        "store_count": 0
+      },
+      "unmatched_reason": "no_seed_source_match"
+    },
+    {
+      "code_scope": {
+        "barcode_kind": "global_ean13",
+        "is_global_barcode": true,
+        "reason": "valid_ean13"
+      },
+      "diagnostics": {
+        "canonical_product_id": null,
+        "match_kind": null,
+        "runtime_status": "no_safe_match",
+        "selected_price": null
+      },
+      "line_id": "ocr_line_13",
+      "next_action": "inspect_broader_official_catalog_or_name_candidate",
+      "parsed_name": "פריכתפו\"א אפונה סלק 30 ג יח",
+      "price_evidence": {
+        "basis": "blocked_columnar_price",
+        "has_comparable_receipt_price": false,
+        "line_total": null,
+        "quantity": null,
+        "receipt_unit_price": null
+      },
+      "receipt_code": "7290112353412",
+      "row_status": "unmatched_or_filtered",
+      "staging_evidence": {
+        "chain_count": 0,
+        "cheapest_unit_price": null,
+        "provided_staging_row_count": 0,
+        "source_rows": [],
+        "store_count": 0
+      },
+      "unmatched_reason": "no_seed_source_match"
+    },
+    {
+      "code_scope": {
+        "barcode_kind": "global_ean13",
+        "is_global_barcode": true,
+        "reason": "valid_ean13"
+      },
+      "diagnostics": {
+        "canonical_product_id": "1585",
+        "match_kind": "source_code",
+        "runtime_status": "found_stale_or_no_comparable_price",
+        "selected_price": null
+      },
+      "line_id": "ocr_line_14",
+      "next_action": "refresh_store_prices_for_matched_source",
+      "parsed_name": "כרוב כבוש בית השיטה 560 יח",
+      "price_evidence": {
+        "basis": "line_total",
+        "has_comparable_receipt_price": true,
+        "line_total": 8.19,
+        "quantity": null,
+        "receipt_unit_price": null
+      },
+      "receipt_code": "7290113192577",
+      "row_status": "unmatched_or_filtered",
+      "staging_evidence": {
+        "chain_count": 2,
+        "cheapest_unit_price": 8.6,
+        "provided_staging_row_count": 2,
+        "source_rows": [
+          {
+            "chain_key": "shufersal",
+            "item_code": "7290113192577",
+            "item_name": "כרוב כבוש בית השיטה 560",
+            "item_price": 11.9,
+            "price_update_date": "2025-01-13",
+            "source_file": "PriceFull7290027600007-007-179-20260619-030000.gz",
+            "source_row_ref": "PriceFull7290027600007-007-179-20260619-030000.gz#row=2283&ItemCode=7290113192577",
+            "store_code": "179"
+          },
+          {
+            "chain_key": "rami_levy",
+            "item_code": "7290113192577",
+            "item_name": "כרוב כבוש 430 גרם בי",
+            "item_price": 8.6,
+            "price_update_date": "2025-01-01",
+            "source_file": "PriceFull7290058140886-055-202606191200.gz",
+            "source_row_ref": "PriceFull7290058140886-055-202606191200.gz#row=8917&ItemCode=7290113192577",
+            "store_code": "055"
+          }
+        ],
+        "store_count": 2
+      },
+      "unmatched_reason": "matched_source_price_missing"
+    },
+    {
+      "code_scope": {
+        "barcode_kind": "global_ean13",
+        "is_global_barcode": true,
+        "reason": "valid_ean13"
+      },
+      "diagnostics": {
+        "canonical_product_id": "7578",
+        "match_kind": "source_code",
+        "runtime_status": "found_not_cheaper",
+        "selected_price": 14.9
+      },
+      "line_id": "ocr_line_15",
+      "next_action": "keep_located_not_cheaper",
+      "parsed_name": "חרוזית קוקטייל זיתים 275 ג יח",
+      "price_evidence": {
+        "basis": "line_total",
+        "has_comparable_receipt_price": true,
+        "line_total": 13.9,
+        "quantity": null,
+        "receipt_unit_price": null
+      },
+      "receipt_code": "7290113193017",
+      "row_status": "unmatched_or_filtered",
+      "staging_evidence": {
+        "chain_count": 1,
+        "cheapest_unit_price": 14.9,
+        "provided_staging_row_count": 1,
+        "source_rows": [
+          {
+            "chain_key": "rami_levy",
+            "item_code": "7290113193017",
+            "item_name": "חרוזית קוקטיל זיתים",
+            "item_price": 14.9,
+            "price_update_date": "2026-01-05",
+            "source_file": "PriceFull7290058140886-055-202606191200.gz",
+            "source_row_ref": "PriceFull7290058140886-055-202606191200.gz#row=8843&ItemCode=7290113193017",
+            "store_code": "055"
+          }
+        ],
+        "store_count": 1
+      },
+      "unmatched_reason": "matched_source_not_cheaper"
+    },
+    {
+      "code_scope": {
+        "barcode_kind": "global_ean13",
+        "is_global_barcode": true,
+        "reason": "valid_ean13"
+      },
+      "diagnostics": {
+        "canonical_product_id": "7579",
+        "match_kind": "source_code",
+        "runtime_status": "found_not_cheaper",
+        "selected_price": 14.9
+      },
+      "line_id": "ocr_line_16",
+      "next_action": "keep_located_not_cheaper",
+      "parsed_name": "זית שחור חרוזית קלמטה 560 יח",
+      "price_evidence": {
+        "basis": "line_total",
+        "has_comparable_receipt_price": true,
+        "line_total": 13.9,
+        "quantity": null,
+        "receipt_unit_price": null
+      },
+      "receipt_code": "7290113193031",
+      "row_status": "unmatched_or_filtered",
+      "staging_evidence": {
+        "chain_count": 1,
+        "cheapest_unit_price": 14.9,
+        "provided_staging_row_count": 1,
+        "source_rows": [
+          {
+            "chain_key": "rami_levy",
+            "item_code": "7290113193031",
+            "item_name": "חרוזית קלמטה 275 גרם",
+            "item_price": 14.9,
+            "price_update_date": "2025-02-11",
+            "source_file": "PriceFull7290058140886-055-202606191200.gz",
+            "source_row_ref": "PriceFull7290058140886-055-202606191200.gz#row=8844&ItemCode=7290113193031",
+            "store_code": "055"
+          }
+        ],
+        "store_count": 1
+      },
+      "unmatched_reason": "matched_source_not_cheaper"
+    },
+    {
+      "code_scope": {
+        "barcode_kind": "chain_private",
+        "is_global_barcode": false,
+        "reason": "numeric_private_source_code"
+      },
+      "diagnostics": {
+        "canonical_product_id": null,
+        "match_kind": null,
+        "runtime_status": "no_safe_match",
+        "selected_price": null
+      },
+      "line_id": "ocr_line_17",
+      "next_action": "review_private_code_or_header_context",
+      "parsed_name": "גב לבנה רכה שומן 250 ג יח",
+      "price_evidence": {
+        "basis": "blocked_columnar_price",
+        "has_comparable_receipt_price": false,
+        "line_total": null,
+        "quantity": null,
+        "receipt_unit_price": null
+      },
+      "receipt_code": "48185",
+      "row_status": "unmatched_or_filtered",
+      "staging_evidence": {
+        "chain_count": 0,
+        "cheapest_unit_price": null,
+        "provided_staging_row_count": 0,
+        "source_rows": [],
+        "store_count": 0
+      },
+      "unmatched_reason": "no_seed_source_match"
+    },
+    {
+      "code_scope": {
+        "barcode_kind": "chain_private",
+        "is_global_barcode": false,
+        "reason": "numeric_private_source_code"
+      },
+      "diagnostics": {
+        "canonical_product_id": null,
+        "match_kind": null,
+        "runtime_status": "no_safe_match",
+        "selected_price": null
+      },
+      "line_id": "ocr_line_18",
+      "next_action": "review_private_code_or_header_context",
+      "parsed_name": "גב עמק פרוס 28 קופסא 400 ג יח",
+      "price_evidence": {
+        "basis": "blocked_columnar_price",
+        "has_comparable_receipt_price": false,
+        "line_total": null,
+        "quantity": null,
+        "receipt_unit_price": null
+      },
+      "receipt_code": "4125776",
+      "row_status": "unmatched_or_filtered",
+      "staging_evidence": {
+        "chain_count": 0,
+        "cheapest_unit_price": null,
+        "provided_staging_row_count": 0,
+        "source_rows": [],
+        "store_count": 0
+      },
+      "unmatched_reason": "no_seed_source_match"
+    },
+    {
+      "code_scope": {
+        "barcode_kind": "chain_private",
+        "is_global_barcode": false,
+        "reason": "numeric_private_source_code"
+      },
+      "diagnostics": {
+        "canonical_product_id": null,
+        "match_kind": null,
+        "runtime_status": "no_safe_match",
+        "selected_price": null
+      },
+      "line_id": "ocr_line_19",
+      "next_action": "review_private_code_or_header_context",
+      "parsed_name": "2868996 קוטג קוטג 250 רכיבים גרם טבעי בעלז 250 ג יח יח",
+      "price_evidence": {
+        "basis": "blocked_columnar_price",
+        "has_comparable_receipt_price": false,
+        "line_total": null,
+        "quantity": null,
+        "receipt_unit_price": null
+      },
+      "receipt_code": "4127329",
+      "row_status": "unmatched_or_filtered",
+      "staging_evidence": {
+        "chain_count": 0,
+        "cheapest_unit_price": null,
+        "provided_staging_row_count": 0,
+        "source_rows": [],
+        "store_count": 0
+      },
+      "unmatched_reason": "no_seed_source_match"
+    },
+    {
+      "code_scope": {
+        "barcode_kind": "chain_private",
+        "is_global_barcode": false,
+        "reason": "numeric_private_source_code"
+      },
+      "diagnostics": {
+        "canonical_product_id": null,
+        "match_kind": null,
+        "runtime_status": "no_safe_match",
+        "selected_price": null
+      },
+      "line_id": "ocr_line_20",
+      "next_action": "review_private_code_or_header_context",
+      "parsed_name": "חלב בקרטון שומן ל יח",
+      "price_evidence": {
+        "basis": "blocked_columnar_price",
+        "has_comparable_receipt_price": false,
+        "line_total": null,
+        "quantity": null,
+        "receipt_unit_price": null
+      },
+      "receipt_code": "4131074",
+      "row_status": "unmatched_or_filtered",
+      "staging_evidence": {
+        "chain_count": 0,
+        "cheapest_unit_price": null,
+        "provided_staging_row_count": 0,
+        "source_rows": [],
+        "store_count": 0
+      },
+      "unmatched_reason": "no_seed_source_match"
+    },
+    {
+      "code_scope": {
+        "barcode_kind": "chain_private",
+        "is_global_barcode": false,
+        "reason": "numeric_private_source_code"
+      },
+      "diagnostics": {
+        "canonical_product_id": null,
+        "match_kind": null,
+        "runtime_status": "no_safe_match",
+        "selected_price": null
+      },
+      "line_id": "ocr_line_21",
+      "next_action": "review_private_code_or_header_context",
+      "parsed_name": "צפתית מעודנת פיראוס 200 ג יח",
+      "price_evidence": {
+        "basis": "blocked_columnar_price",
+        "has_comparable_receipt_price": false,
+        "line_total": null,
+        "quantity": null,
+        "receipt_unit_price": null
+      },
+      "receipt_code": "4131814",
+      "row_status": "unmatched_or_filtered",
+      "staging_evidence": {
+        "chain_count": 0,
+        "cheapest_unit_price": null,
+        "provided_staging_row_count": 0,
+        "source_rows": [],
+        "store_count": 0
+      },
+      "unmatched_reason": "no_seed_source_match"
+    },
+    {
+      "code_scope": {
+        "barcode_kind": "global_ean13",
+        "is_global_barcode": true,
+        "reason": "valid_ean13"
+      },
+      "diagnostics": {
+        "canonical_product_id": "1058",
+        "match_kind": "source_code",
+        "runtime_status": "found_stale_or_no_comparable_price",
+        "selected_price": null
+      },
+      "line_id": "ocr_line_22",
+      "next_action": "refresh_store_prices_for_matched_source",
+      "parsed_name": "גבינת פרמזן גבע 200 גר יח",
+      "price_evidence": {
+        "basis": "line_total",
+        "has_comparable_receipt_price": true,
+        "line_total": 25.5,
+        "quantity": null,
+        "receipt_unit_price": null
+      },
+      "receipt_code": "7290014759985",
+      "row_status": "unmatched_or_filtered",
+      "staging_evidence": {
+        "chain_count": 2,
+        "cheapest_unit_price": 27.9,
+        "provided_staging_row_count": 2,
+        "source_rows": [
+          {
+            "chain_key": "shufersal",
+            "item_code": "7290014759985",
+            "item_name": "גבינת גבע / פרמזן 200 גר",
+            "item_price": 33.9,
+            "price_update_date": "2025-05-11",
+            "source_file": "PriceFull7290027600007-007-179-20260619-030000.gz",
+            "source_row_ref": "PriceFull7290027600007-007-179-20260619-030000.gz#row=1386&ItemCode=7290014759985",
+            "store_code": "179"
+          },
+          {
+            "chain_key": "rami_levy",
+            "item_code": "7290014759985",
+            "item_name": "פלח פרמזן גבע 23% 20",
+            "item_price": 27.9,
+            "price_update_date": "2025-09-15",
+            "source_file": "PriceFull7290058140886-055-202606191200.gz",
+            "source_row_ref": "PriceFull7290058140886-055-202606191200.gz#row=3904&ItemCode=7290014759985",
+            "store_code": "055"
+          }
+        ],
+        "store_count": 2
+      },
+      "unmatched_reason": "matched_source_price_missing"
+    },
+    {
+      "code_scope": {
+        "barcode_kind": "global_ean13",
+        "is_global_barcode": true,
+        "reason": "valid_ean13"
+      },
+      "diagnostics": {
+        "canonical_product_id": "10879",
+        "match_kind": "source_code",
+        "runtime_status": "no_safe_match",
+        "selected_price": null
+      },
+      "line_id": "ocr_line_23",
+      "next_action": "repair_receipt_price_evidence",
+      "parsed_name": "ביצים שופרסל 12 יחידות יח",
+      "price_evidence": {
+        "basis": "blocked_columnar_price",
+        "has_comparable_receipt_price": false,
+        "line_total": null,
+        "quantity": null,
+        "receipt_unit_price": null
+      },
+      "receipt_code": "7296073224709",
+      "row_status": "unmatched_or_filtered",
+      "staging_evidence": {
+        "chain_count": 1,
+        "cheapest_unit_price": 14.24,
+        "provided_staging_row_count": 1,
+        "source_rows": [
+          {
+            "chain_key": "shufersal",
+            "item_code": "7296073224709",
+            "item_name": "12 ביצי משק L שופרסל",
+            "item_price": 14.24,
+            "price_update_date": "2025-11-02",
+            "source_file": "PriceFull7290027600007-007-179-20260619-030000.gz",
+            "source_row_ref": "PriceFull7290027600007-007-179-20260619-030000.gz#row=2693&ItemCode=7296073224709",
+            "store_code": "179"
+          }
+        ],
+        "store_count": 1
+      },
+      "unmatched_reason": "ambiguous_receipt_unit_price"
+    },
+    {
+      "code_scope": {
+        "barcode_kind": "global_ean13",
+        "is_global_barcode": true,
+        "reason": "valid_ean13"
+      },
+      "diagnostics": {
+        "canonical_product_id": null,
+        "match_kind": null,
+        "runtime_status": "no_safe_match",
+        "selected_price": null
+      },
+      "line_id": "ocr_line_24",
+      "next_action": "inspect_broader_official_catalog_or_name_candidate",
+      "parsed_name": "ביצים ארוזות 12 יחידות יח",
+      "price_evidence": {
+        "basis": "blocked_columnar_price",
+        "has_comparable_receipt_price": false,
+        "line_total": null,
+        "quantity": null,
+        "receipt_unit_price": null
+      },
+      "receipt_code": "7290015710084",
+      "row_status": "unmatched_or_filtered",
+      "staging_evidence": {
+        "chain_count": 0,
+        "cheapest_unit_price": null,
+        "provided_staging_row_count": 0,
+        "source_rows": [],
+        "store_count": 0
+      },
+      "unmatched_reason": "no_seed_source_match"
+    },
+    {
+      "code_scope": {
+        "barcode_kind": "chain_private",
+        "is_global_barcode": false,
+        "reason": "numeric_private_source_code"
+      },
+      "diagnostics": {
+        "canonical_product_id": null,
+        "match_kind": null,
+        "runtime_status": "no_safe_match",
+        "selected_price": null
+      },
+      "line_id": "ocr_line_25",
+      "next_action": "review_private_code_or_header_context",
+      "parsed_name": "גבינת עמק 28 חריץ במשקל קג",
+      "price_evidence": {
+        "basis": "blocked_columnar_price",
+        "has_comparable_receipt_price": false,
+        "line_total": null,
+        "quantity": null,
+        "receipt_unit_price": null
+      },
+      "receipt_code": "55350",
+      "row_status": "unmatched_or_filtered",
+      "staging_evidence": {
+        "chain_count": 0,
+        "cheapest_unit_price": null,
+        "provided_staging_row_count": 0,
+        "source_rows": [],
+        "store_count": 0
+      },
+      "unmatched_reason": "no_seed_source_match"
+    },
+    {
+      "code_scope": {
+        "barcode_kind": "chain_private",
+        "is_global_barcode": false,
+        "reason": "numeric_private_source_code"
+      },
+      "diagnostics": {
+        "canonical_product_id": null,
+        "match_kind": null,
+        "runtime_status": "no_safe_match",
+        "selected_price": null
+      },
+      "line_id": "ocr_line_26",
+      "next_action": "review_private_code_or_header_context",
+      "parsed_name": "מוצרלה בגליל 22 במשקל קג",
+      "price_evidence": {
+        "basis": "blocked_columnar_price",
+        "has_comparable_receipt_price": false,
+        "line_total": null,
+        "quantity": null,
+        "receipt_unit_price": null
+      },
+      "receipt_code": "554815",
+      "row_status": "unmatched_or_filtered",
+      "staging_evidence": {
+        "chain_count": 0,
+        "cheapest_unit_price": null,
+        "provided_staging_row_count": 0,
+        "source_rows": [],
+        "store_count": 0
+      },
+      "unmatched_reason": "no_seed_source_match"
+    },
+    {
+      "code_scope": {
+        "barcode_kind": "chain_private",
+        "is_global_barcode": false,
+        "reason": "numeric_private_source_code"
+      },
+      "diagnostics": {
+        "canonical_product_id": null,
+        "match_kind": null,
+        "runtime_status": "no_safe_match",
+        "selected_price": null
+      },
+      "line_id": "ocr_line_27",
+      "next_action": "review_private_code_or_header_context",
+      "parsed_name": "סנובון לובר 55 גרם יח",
+      "price_evidence": {
+        "basis": "blocked_columnar_price",
+        "has_comparable_receipt_price": false,
+        "line_total": null,
+        "quantity": null,
+        "receipt_unit_price": null
+      },
+      "receipt_code": "287485",
+      "row_status": "unmatched_or_filtered",
+      "staging_evidence": {
+        "chain_count": 0,
+        "cheapest_unit_price": null,
+        "provided_staging_row_count": 0,
+        "source_rows": [],
+        "store_count": 0
+      },
+      "unmatched_reason": "no_seed_source_match"
+    },
+    {
+      "code_scope": {
+        "barcode_kind": "global_ean13",
+        "is_global_barcode": true,
+        "reason": "valid_ean13"
+      },
+      "diagnostics": {
+        "canonical_product_id": null,
+        "match_kind": null,
+        "runtime_status": "no_safe_match",
+        "selected_price": null
+      },
+      "line_id": "ocr_line_28",
+      "next_action": "inspect_broader_official_catalog_or_name_candidate",
+      "parsed_name": "נוזל כלים אקולוגי 700 מ\"ל יח",
+      "price_evidence": {
+        "basis": "line_total",
+        "has_comparable_receipt_price": true,
+        "line_total": 9.9,
+        "quantity": null,
+        "receipt_unit_price": null
+      },
+      "receipt_code": "7290011765620",
+      "row_status": "unmatched_or_filtered",
+      "staging_evidence": {
+        "chain_count": 0,
+        "cheapest_unit_price": null,
+        "provided_staging_row_count": 0,
+        "source_rows": [],
+        "store_count": 0
+      },
+      "unmatched_reason": "no_seed_source_match"
+    },
+    {
+      "code_scope": {
+        "barcode_kind": "global_ean13",
+        "is_global_barcode": true,
+        "reason": "valid_ean13"
+      },
+      "diagnostics": {
+        "canonical_product_id": null,
+        "match_kind": null,
+        "runtime_status": "no_safe_match",
+        "selected_price": null
+      },
+      "line_id": "ocr_line_29",
+      "next_action": "inspect_broader_official_catalog_or_name_candidate",
+      "parsed_name": "נוזל לניקוי אסלות 750 מ\"ל יח",
+      "price_evidence": {
+        "basis": "line_total",
+        "has_comparable_receipt_price": true,
+        "line_total": 11.9,
+        "quantity": null,
+        "receipt_unit_price": null
+      },
+      "receipt_code": "7290108351729",
+      "row_status": "unmatched_or_filtered",
+      "staging_evidence": {
+        "chain_count": 0,
+        "cheapest_unit_price": null,
+        "provided_staging_row_count": 0,
+        "source_rows": [],
+        "store_count": 0
+      },
+      "unmatched_reason": "no_seed_source_match"
+    },
+    {
+      "code_scope": {
+        "barcode_kind": "chain_private",
+        "is_global_barcode": false,
+        "reason": "numeric_private_source_code"
+      },
+      "diagnostics": {
+        "canonical_product_id": null,
+        "match_kind": null,
+        "runtime_status": "no_safe_match",
+        "selected_price": null
+      },
+      "line_id": "ocr_line_30",
+      "next_action": "review_private_code_or_header_context",
+      "parsed_name": "של קין 36 .6 ראשון לציון 5802 60 402 260 1533",
+      "price_evidence": {
+        "basis": "blocked_columnar_price",
+        "has_comparable_receipt_price": false,
+        "line_total": null,
+        "quantity": null,
+        "receipt_unit_price": null
+      },
+      "receipt_code": "16331",
+      "row_status": "unmatched_or_filtered",
+      "staging_evidence": {
+        "chain_count": 0,
+        "cheapest_unit_price": null,
+        "provided_staging_row_count": 0,
+        "source_rows": [],
+        "store_count": 0
+      },
+      "unmatched_reason": "no_seed_source_match"
+    },
+    {
+      "code_scope": {
+        "barcode_kind": "chain_private",
+        "is_global_barcode": false,
+        "reason": "numeric_private_source_code"
+      },
+      "diagnostics": {
+        "canonical_product_id": null,
+        "match_kind": null,
+        "runtime_status": "no_safe_match",
+        "selected_price": null
+      },
+      "line_id": "ocr_line_31",
+      "next_action": "review_private_code_or_header_context",
+      "parsed_name": "שמן קנולה מועשר 750 מ\"ל",
+      "price_evidence": {
+        "basis": "blocked_columnar_price",
+        "has_comparable_receipt_price": false,
+        "line_total": null,
+        "quantity": null,
+        "receipt_unit_price": null
+      },
+      "receipt_code": "243566",
+      "row_status": "unmatched_or_filtered",
+      "staging_evidence": {
+        "chain_count": 0,
+        "cheapest_unit_price": null,
+        "provided_staging_row_count": 0,
+        "source_rows": [],
+        "store_count": 0
+      },
+      "unmatched_reason": "no_seed_source_match"
+    },
+    {
+      "code_scope": {
+        "barcode_kind": "chain_private",
+        "is_global_barcode": false,
+        "reason": "numeric_private_source_code"
+      },
+      "diagnostics": {
+        "canonical_product_id": "792",
+        "match_kind": "runtime_candidate",
+        "runtime_status": "found_stale_or_no_comparable_price",
+        "selected_price": null
+      },
+      "line_id": "ocr_line_32",
+      "next_action": "review_runtime_candidate_price_coverage",
+      "parsed_name": "אפונה 500 גרם",
+      "price_evidence": {
+        "basis": "blocked_columnar_price",
+        "has_comparable_receipt_price": false,
+        "line_total": null,
+        "quantity": null,
+        "receipt_unit_price": null
+      },
+      "receipt_code": "3643684",
+      "row_status": "unmatched_or_filtered",
+      "staging_evidence": {
+        "chain_count": 0,
+        "cheapest_unit_price": null,
+        "provided_staging_row_count": 0,
+        "source_rows": [],
+        "store_count": 0
+      },
+      "unmatched_reason": "matched_runtime_candidate_price_missing"
+    },
+    {
+      "code_scope": {
+        "barcode_kind": "global_ean13",
+        "is_global_barcode": true,
+        "reason": "valid_ean13"
+      },
+      "diagnostics": {
+        "canonical_product_id": null,
+        "match_kind": null,
+        "runtime_status": "no_safe_match",
+        "selected_price": null
+      },
+      "line_id": "ocr_line_33",
+      "next_action": "inspect_broader_official_catalog_or_name_candidate",
+      "parsed_name": "חטיף חלבון וניל קראנץ60ג",
+      "price_evidence": {
+        "basis": "blocked_columnar_price",
+        "has_comparable_receipt_price": false,
+        "line_total": null,
+        "quantity": null,
+        "receipt_unit_price": null
+      },
+      "receipt_code": "7290018043295",
+      "row_status": "unmatched_or_filtered",
+      "staging_evidence": {
+        "chain_count": 0,
+        "cheapest_unit_price": null,
+        "provided_staging_row_count": 0,
+        "source_rows": [],
+        "store_count": 0
+      },
+      "unmatched_reason": "no_seed_source_match"
+    },
+    {
+      "code_scope": {
+        "barcode_kind": "global_ean13",
+        "is_global_barcode": true,
+        "reason": "valid_ean13"
+      },
+      "diagnostics": {
+        "canonical_product_id": "1447",
+        "match_kind": "source_code",
+        "runtime_status": "found_stale_or_no_comparable_price",
+        "selected_price": null
+      },
+      "line_id": "ocr_line_34",
+      "next_action": "refresh_store_prices_after_price_evidence",
+      "parsed_name": "פריכיות פלפל שחור30 גרם",
+      "price_evidence": {
+        "basis": "blocked_columnar_price",
+        "has_comparable_receipt_price": false,
+        "line_total": null,
+        "quantity": null,
+        "receipt_unit_price": null
+      },
+      "receipt_code": "7290110560300",
+      "row_status": "unmatched_or_filtered",
+      "staging_evidence": {
+        "chain_count": 2,
+        "cheapest_unit_price": 4.9,
+        "provided_staging_row_count": 2,
+        "source_rows": [
+          {
+            "chain_key": "shufersal",
+            "item_code": "7290110560300",
+            "item_name": "פריכיות פלפל שחור30 גרם",
+            "item_price": 7.5,
+            "price_update_date": "2024-12-30",
+            "source_file": "PriceFull7290027600007-007-179-20260619-030000.gz",
+            "source_row_ref": "PriceFull7290027600007-007-179-20260619-030000.gz#row=2093&ItemCode=7290110560300",
+            "store_code": "179"
+          },
+          {
+            "chain_key": "rami_levy",
+            "item_code": "7290110560300",
+            "item_name": "פריכיות משולשות פלפל",
+            "item_price": 4.9,
+            "price_update_date": "2026-04-07",
+            "source_file": "PriceFull7290058140886-055-202606191200.gz",
+            "source_row_ref": "PriceFull7290058140886-055-202606191200.gz#row=7560&ItemCode=7290110560300",
+            "store_code": "055"
+          }
+        ],
+        "store_count": 2
+      },
+      "unmatched_reason": "matched_source_price_missing"
+    },
+    {
+      "code_scope": {
+        "barcode_kind": "global_ean13",
+        "is_global_barcode": true,
+        "reason": "valid_ean13"
+      },
+      "diagnostics": {
+        "canonical_product_id": "7308",
+        "match_kind": "source_code",
+        "runtime_status": "no_safe_match",
+        "selected_price": null
+      },
+      "line_id": "ocr_line_35",
+      "next_action": "repair_receipt_price_evidence",
+      "parsed_name": "פריכיות משולש מלח ים30גר",
+      "price_evidence": {
+        "basis": "blocked_columnar_price",
+        "has_comparable_receipt_price": false,
+        "line_total": null,
+        "quantity": null,
+        "receipt_unit_price": null
+      },
+      "receipt_code": "7290110560317",
+      "row_status": "unmatched_or_filtered",
+      "staging_evidence": {
+        "chain_count": 1,
+        "cheapest_unit_price": 4.9,
+        "provided_staging_row_count": 1,
+        "source_rows": [
+          {
+            "chain_key": "rami_levy",
+            "item_code": "7290110560317",
+            "item_name": "פריכיות משולשות מלח",
+            "item_price": 4.9,
+            "price_update_date": "2026-04-07",
+            "source_file": "PriceFull7290058140886-055-202606191200.gz",
+            "source_row_ref": "PriceFull7290058140886-055-202606191200.gz#row=6915&ItemCode=7290110560317",
+            "store_code": "055"
+          }
+        ],
+        "store_count": 1
+      },
+      "unmatched_reason": "ambiguous_receipt_unit_price"
+    },
+    {
+      "code_scope": {
+        "barcode_kind": "global_ean13",
+        "is_global_barcode": true,
+        "reason": "valid_ean13"
+      },
+      "diagnostics": {
+        "canonical_product_id": null,
+        "match_kind": null,
+        "runtime_status": "no_safe_match",
+        "selected_price": null
+      },
+      "line_id": "ocr_line_36",
+      "next_action": "inspect_broader_official_catalog_or_name_candidate",
+      "parsed_name": "פריכיות משולשות אפונה30ג",
+      "price_evidence": {
+        "basis": "blocked_columnar_price",
+        "has_comparable_receipt_price": false,
+        "line_total": null,
+        "quantity": null,
+        "receipt_unit_price": null
+      },
+      "receipt_code": "7290110560324",
+      "row_status": "unmatched_or_filtered",
+      "staging_evidence": {
+        "chain_count": 0,
+        "cheapest_unit_price": null,
+        "provided_staging_row_count": 0,
+        "source_rows": [],
+        "store_count": 0
+      },
+      "unmatched_reason": "no_seed_source_match"
+    },
+    {
+      "code_scope": {
+        "barcode_kind": "global_ean13",
+        "is_global_barcode": true,
+        "reason": "valid_ean13"
+      },
+      "diagnostics": {
+        "canonical_product_id": null,
+        "match_kind": null,
+        "runtime_status": "no_safe_match",
+        "selected_price": null
+      },
+      "line_id": "ocr_line_37",
+      "next_action": "inspect_broader_official_catalog_or_name_candidate",
+      "parsed_name": "פריכיות תפו\"א אורז30 גרם",
+      "price_evidence": {
+        "basis": "blocked_columnar_price",
+        "has_comparable_receipt_price": false,
+        "line_total": null,
+        "quantity": null,
+        "receipt_unit_price": null
+      },
+      "receipt_code": "7290112332585",
+      "row_status": "unmatched_or_filtered",
+      "staging_evidence": {
+        "chain_count": 0,
+        "cheapest_unit_price": null,
+        "provided_staging_row_count": 0,
+        "source_rows": [],
+        "store_count": 0
+      },
+      "unmatched_reason": "no_seed_source_match"
+    },
+    {
+      "code_scope": {
+        "barcode_kind": "global_ean13",
+        "is_global_barcode": true,
+        "reason": "valid_ean13"
+      },
+      "diagnostics": {
+        "canonical_product_id": null,
+        "match_kind": null,
+        "runtime_status": "no_safe_match",
+        "selected_price": null
+      },
+      "line_id": "ocr_line_38",
+      "next_action": "inspect_broader_official_catalog_or_name_candidate",
+      "parsed_name": "פריכיות תפו\"א. אורז30 גרם",
+      "price_evidence": {
+        "basis": "blocked_columnar_price",
+        "has_comparable_receipt_price": false,
+        "line_total": null,
+        "quantity": null,
+        "receipt_unit_price": null
+      },
+      "receipt_code": "7290112332585",
+      "row_status": "unmatched_or_filtered",
+      "staging_evidence": {
+        "chain_count": 0,
+        "cheapest_unit_price": null,
+        "provided_staging_row_count": 0,
+        "source_rows": [],
+        "store_count": 0
+      },
+      "unmatched_reason": "no_seed_source_match"
+    },
+    {
+      "code_scope": {
+        "barcode_kind": "global_ean13",
+        "is_global_barcode": true,
+        "reason": "valid_ean13"
+      },
+      "diagnostics": {
+        "canonical_product_id": null,
+        "match_kind": null,
+        "runtime_status": "no_safe_match",
+        "selected_price": null
+      },
+      "line_id": "ocr_line_39",
+      "next_action": "inspect_broader_official_catalog_or_name_candidate",
+      "parsed_name": "פריכתפו\"א אפונה סלק30ג",
+      "price_evidence": {
+        "basis": "blocked_columnar_price",
+        "has_comparable_receipt_price": false,
+        "line_total": null,
+        "quantity": null,
+        "receipt_unit_price": null
+      },
+      "receipt_code": "7290112353412",
+      "row_status": "unmatched_or_filtered",
+      "staging_evidence": {
+        "chain_count": 0,
+        "cheapest_unit_price": null,
+        "provided_staging_row_count": 0,
+        "source_rows": [],
+        "store_count": 0
+      },
+      "unmatched_reason": "no_seed_source_match"
+    },
+    {
+      "code_scope": {
+        "barcode_kind": "chain_private",
+        "is_global_barcode": false,
+        "reason": "numeric_private_source_code"
+      },
+      "diagnostics": {
+        "canonical_product_id": "1577",
+        "match_kind": "runtime_candidate",
+        "runtime_status": "found_stale_or_no_comparable_price",
+        "selected_price": null
+      },
+      "line_id": "ocr_line_40",
+      "next_action": "review_runtime_candidate_price_coverage",
+      "parsed_name": "קוקטייל זיתים 560 גרם",
+      "price_evidence": {
+        "basis": "blocked_columnar_price",
+        "has_comparable_receipt_price": false,
+        "line_total": null,
+        "quantity": null,
+        "receipt_unit_price": null
+      },
+      "receipt_code": "7290113192",
+      "row_status": "unmatched_or_filtered",
+      "staging_evidence": {
+        "chain_count": 0,
+        "cheapest_unit_price": null,
+        "provided_staging_row_count": 0,
+        "source_rows": [],
+        "store_count": 0
+      },
+      "unmatched_reason": "matched_runtime_candidate_price_missing"
+    },
+    {
+      "code_scope": {
+        "barcode_kind": "global_ean13",
+        "is_global_barcode": true,
+        "reason": "valid_ean13"
+      },
+      "diagnostics": {
+        "canonical_product_id": "1585",
+        "match_kind": "source_code",
+        "runtime_status": "found_stale_or_no_comparable_price",
+        "selected_price": null
+      },
+      "line_id": "ocr_line_41",
+      "next_action": "refresh_store_prices_after_price_evidence",
+      "parsed_name": "כרוב כבוש בית השיטה 560",
+      "price_evidence": {
+        "basis": "blocked_columnar_price",
+        "has_comparable_receipt_price": false,
+        "line_total": null,
+        "quantity": null,
+        "receipt_unit_price": null
+      },
+      "receipt_code": "7290113192577",
+      "row_status": "unmatched_or_filtered",
+      "staging_evidence": {
+        "chain_count": 2,
+        "cheapest_unit_price": 8.6,
+        "provided_staging_row_count": 2,
+        "source_rows": [
+          {
+            "chain_key": "shufersal",
+            "item_code": "7290113192577",
+            "item_name": "כרוב כבוש בית השיטה 560",
+            "item_price": 11.9,
+            "price_update_date": "2025-01-13",
+            "source_file": "PriceFull7290027600007-007-179-20260619-030000.gz",
+            "source_row_ref": "PriceFull7290027600007-007-179-20260619-030000.gz#row=2283&ItemCode=7290113192577",
+            "store_code": "179"
+          },
+          {
+            "chain_key": "rami_levy",
+            "item_code": "7290113192577",
+            "item_name": "כרוב כבוש 430 גרם בי",
+            "item_price": 8.6,
+            "price_update_date": "2025-01-01",
+            "source_file": "PriceFull7290058140886-055-202606191200.gz",
+            "source_row_ref": "PriceFull7290058140886-055-202606191200.gz#row=8917&ItemCode=7290113192577",
+            "store_code": "055"
+          }
+        ],
+        "store_count": 2
+      },
+      "unmatched_reason": "matched_source_price_missing"
+    },
+    {
+      "code_scope": {
+        "barcode_kind": "global_ean13",
+        "is_global_barcode": true,
+        "reason": "valid_ean13"
+      },
+      "diagnostics": {
+        "canonical_product_id": "7578",
+        "match_kind": "source_code",
+        "runtime_status": "no_safe_match",
+        "selected_price": null
+      },
+      "line_id": "ocr_line_42",
+      "next_action": "repair_receipt_price_evidence",
+      "parsed_name": "חרוזית קוקטייל זיתים275ג",
+      "price_evidence": {
+        "basis": "blocked_columnar_price",
+        "has_comparable_receipt_price": false,
+        "line_total": null,
+        "quantity": null,
+        "receipt_unit_price": null
+      },
+      "receipt_code": "7290113193017",
+      "row_status": "unmatched_or_filtered",
+      "staging_evidence": {
+        "chain_count": 1,
+        "cheapest_unit_price": 14.9,
+        "provided_staging_row_count": 1,
+        "source_rows": [
+          {
+            "chain_key": "rami_levy",
+            "item_code": "7290113193017",
+            "item_name": "חרוזית קוקטיל זיתים",
+            "item_price": 14.9,
+            "price_update_date": "2026-01-05",
+            "source_file": "PriceFull7290058140886-055-202606191200.gz",
+            "source_row_ref": "PriceFull7290058140886-055-202606191200.gz#row=8843&ItemCode=7290113193017",
+            "store_code": "055"
+          }
+        ],
+        "store_count": 1
+      },
+      "unmatched_reason": "ambiguous_receipt_unit_price"
+    },
+    {
+      "code_scope": {
+        "barcode_kind": "global_ean13",
+        "is_global_barcode": true,
+        "reason": "valid_ean13"
+      },
+      "diagnostics": {
+        "canonical_product_id": "7579",
+        "match_kind": "source_code",
+        "runtime_status": "no_safe_match",
+        "selected_price": null
+      },
+      "line_id": "ocr_line_43",
+      "next_action": "repair_receipt_price_evidence",
+      "parsed_name": "זית שחור חרוזית קלמטה560",
+      "price_evidence": {
+        "basis": "blocked_columnar_price",
+        "has_comparable_receipt_price": false,
+        "line_total": null,
+        "quantity": null,
+        "receipt_unit_price": null
+      },
+      "receipt_code": "7290113193031",
+      "row_status": "unmatched_or_filtered",
+      "staging_evidence": {
+        "chain_count": 1,
+        "cheapest_unit_price": 14.9,
+        "provided_staging_row_count": 1,
+        "source_rows": [
+          {
+            "chain_key": "rami_levy",
+            "item_code": "7290113193031",
+            "item_name": "חרוזית קלמטה 275 גרם",
+            "item_price": 14.9,
+            "price_update_date": "2025-02-11",
+            "source_file": "PriceFull7290058140886-055-202606191200.gz",
+            "source_row_ref": "PriceFull7290058140886-055-202606191200.gz#row=8844&ItemCode=7290113193031",
+            "store_code": "055"
+          }
+        ],
+        "store_count": 1
+      },
+      "unmatched_reason": "ambiguous_receipt_unit_price"
+    },
+    {
+      "code_scope": {
+        "barcode_kind": "chain_private",
+        "is_global_barcode": false,
+        "reason": "numeric_private_source_code"
+      },
+      "diagnostics": {
+        "canonical_product_id": null,
+        "match_kind": null,
+        "runtime_status": "no_safe_match",
+        "selected_price": null
+      },
+      "line_id": "ocr_line_44",
+      "next_action": "review_private_code_or_header_context",
+      "parsed_name": "גב לבנה רכה 5% שומן 250ג",
+      "price_evidence": {
+        "basis": "blocked_columnar_price",
+        "has_comparable_receipt_price": false,
+        "line_total": null,
+        "quantity": null,
+        "receipt_unit_price": null
+      },
+      "receipt_code": "48185",
+      "row_status": "unmatched_or_filtered",
+      "staging_evidence": {
+        "chain_count": 0,
+        "cheapest_unit_price": null,
+        "provided_staging_row_count": 0,
+        "source_rows": [],
+        "store_count": 0
+      },
+      "unmatched_reason": "no_seed_source_match"
+    },
+    {
+      "code_scope": {
+        "barcode_kind": "chain_private",
+        "is_global_barcode": false,
+        "reason": "numeric_private_source_code"
+      },
+      "diagnostics": {
+        "canonical_product_id": "832",
+        "match_kind": "runtime_candidate",
+        "runtime_status": "found_stale_or_no_comparable_price",
+        "selected_price": null
+      },
+      "line_id": "ocr_line_45",
+      "next_action": "review_runtime_candidate_price_coverage",
+      "parsed_name": "גב עמק פרוס 28%קופסא400ג",
+      "price_evidence": {
+        "basis": "blocked_columnar_price",
+        "has_comparable_receipt_price": false,
+        "line_total": null,
+        "quantity": null,
+        "receipt_unit_price": null
+      },
+      "receipt_code": "4125776",
+      "row_status": "unmatched_or_filtered",
+      "staging_evidence": {
+        "chain_count": 0,
+        "cheapest_unit_price": null,
+        "provided_staging_row_count": 0,
+        "source_rows": [],
+        "store_count": 0
+      },
+      "unmatched_reason": "matched_runtime_candidate_price_missing"
+    },
+    {
+      "code_scope": {
+        "barcode_kind": "chain_private",
+        "is_global_barcode": false,
+        "reason": "numeric_private_source_code"
+      },
+      "diagnostics": {
+        "canonical_product_id": "835",
+        "match_kind": "runtime_candidate",
+        "runtime_status": "found_stale_or_no_comparable_price",
+        "selected_price": null
+      },
+      "line_id": "ocr_line_46",
+      "next_action": "review_runtime_candidate_price_coverage",
+      "parsed_name": "קוטג' 5% 250 גרם בעלז",
+      "price_evidence": {
+        "basis": "blocked_columnar_price",
+        "has_comparable_receipt_price": false,
+        "line_total": null,
+        "quantity": null,
+        "receipt_unit_price": null
+      },
+      "receipt_code": "4127329",
+      "row_status": "unmatched_or_filtered",
+      "staging_evidence": {
+        "chain_count": 0,
+        "cheapest_unit_price": null,
+        "provided_staging_row_count": 0,
+        "source_rows": [],
+        "store_count": 0
+      },
+      "unmatched_reason": "matched_runtime_candidate_price_missing"
+    },
+    {
+      "code_scope": {
+        "barcode_kind": "chain_private",
+        "is_global_barcode": false,
+        "reason": "numeric_private_source_code"
+      },
+      "diagnostics": {
+        "canonical_product_id": null,
+        "match_kind": null,
+        "runtime_status": "no_safe_match",
+        "selected_price": null
+      },
+      "line_id": "ocr_line_47",
+      "next_action": "review_private_code_or_header_context",
+      "parsed_name": "קוטג' 5% רכיבים טבעי250ג",
+      "price_evidence": {
+        "basis": "blocked_columnar_price",
+        "has_comparable_receipt_price": false,
+        "line_total": null,
+        "quantity": null,
+        "receipt_unit_price": null
+      },
+      "receipt_code": "2868996",
+      "row_status": "unmatched_or_filtered",
+      "staging_evidence": {
+        "chain_count": 0,
+        "cheapest_unit_price": null,
+        "provided_staging_row_count": 0,
+        "source_rows": [],
+        "store_count": 0
+      },
+      "unmatched_reason": "no_seed_source_match"
+    },
+    {
+      "code_scope": {
+        "barcode_kind": "chain_private",
+        "is_global_barcode": false,
+        "reason": "numeric_private_source_code"
+      },
+      "diagnostics": {
+        "canonical_product_id": "7",
+        "match_kind": "runtime_candidate",
+        "runtime_status": "found_stale_or_no_comparable_price",
+        "selected_price": null
+      },
+      "line_id": "ocr_line_48",
+      "next_action": "review_runtime_candidate_price_coverage",
+      "parsed_name": "חלב בקרטון 3% שומן 1 ל'",
+      "price_evidence": {
+        "basis": "blocked_columnar_price",
+        "has_comparable_receipt_price": false,
+        "line_total": null,
+        "quantity": null,
+        "receipt_unit_price": null
+      },
+      "receipt_code": "4131074",
+      "row_status": "unmatched_or_filtered",
+      "staging_evidence": {
+        "chain_count": 0,
+        "cheapest_unit_price": null,
+        "provided_staging_row_count": 0,
+        "source_rows": [],
+        "store_count": 0
+      },
+      "unmatched_reason": "matched_runtime_candidate_price_missing"
+    },
+    {
+      "code_scope": {
+        "barcode_kind": "chain_private",
+        "is_global_barcode": false,
+        "reason": "numeric_private_source_code"
+      },
+      "diagnostics": {
+        "canonical_product_id": null,
+        "match_kind": null,
+        "runtime_status": "no_safe_match",
+        "selected_price": null
+      },
+      "line_id": "ocr_line_49",
+      "next_action": "review_private_code_or_header_context",
+      "parsed_name": "צפתית מעודנת5%פיראוס200ג",
+      "price_evidence": {
+        "basis": "blocked_columnar_price",
+        "has_comparable_receipt_price": false,
+        "line_total": null,
+        "quantity": null,
+        "receipt_unit_price": null
+      },
+      "receipt_code": "4131814",
+      "row_status": "unmatched_or_filtered",
+      "staging_evidence": {
+        "chain_count": 0,
+        "cheapest_unit_price": null,
+        "provided_staging_row_count": 0,
+        "source_rows": [],
+        "store_count": 0
+      },
+      "unmatched_reason": "no_seed_source_match"
+    },
+    {
+      "code_scope": {
+        "barcode_kind": "global_ean13",
+        "is_global_barcode": true,
+        "reason": "valid_ean13"
+      },
+      "diagnostics": {
+        "canonical_product_id": "1058",
+        "match_kind": "source_code",
+        "runtime_status": "found_stale_or_no_comparable_price",
+        "selected_price": null
+      },
+      "line_id": "ocr_line_50",
+      "next_action": "refresh_store_prices_after_price_evidence",
+      "parsed_name": "גבינת פרמזן / גבע 200 גר",
+      "price_evidence": {
+        "basis": "blocked_columnar_price",
+        "has_comparable_receipt_price": false,
+        "line_total": null,
+        "quantity": null,
+        "receipt_unit_price": null
+      },
+      "receipt_code": "7290014759985",
+      "row_status": "unmatched_or_filtered",
+      "staging_evidence": {
+        "chain_count": 2,
+        "cheapest_unit_price": 27.9,
+        "provided_staging_row_count": 2,
+        "source_rows": [
+          {
+            "chain_key": "shufersal",
+            "item_code": "7290014759985",
+            "item_name": "גבינת גבע / פרמזן 200 גר",
+            "item_price": 33.9,
+            "price_update_date": "2025-05-11",
+            "source_file": "PriceFull7290027600007-007-179-20260619-030000.gz",
+            "source_row_ref": "PriceFull7290027600007-007-179-20260619-030000.gz#row=1386&ItemCode=7290014759985",
+            "store_code": "179"
+          },
+          {
+            "chain_key": "rami_levy",
+            "item_code": "7290014759985",
+            "item_name": "פלח פרמזן גבע 23% 20",
+            "item_price": 27.9,
+            "price_update_date": "2025-09-15",
+            "source_file": "PriceFull7290058140886-055-202606191200.gz",
+            "source_row_ref": "PriceFull7290058140886-055-202606191200.gz#row=3904&ItemCode=7290014759985",
+            "store_code": "055"
+          }
+        ],
+        "store_count": 2
+      },
+      "unmatched_reason": "matched_source_price_missing"
+    },
+    {
+      "code_scope": {
+        "barcode_kind": "global_ean13",
+        "is_global_barcode": true,
+        "reason": "valid_ean13"
+      },
+      "diagnostics": {
+        "canonical_product_id": "10879",
+        "match_kind": "source_code",
+        "runtime_status": "no_safe_match",
+        "selected_price": null
+      },
+      "line_id": "ocr_line_51",
+      "next_action": "repair_receipt_price_evidence",
+      "parsed_name": "ביצים L שופרסל 12 יחידות",
+      "price_evidence": {
+        "basis": "blocked_columnar_price",
+        "has_comparable_receipt_price": false,
+        "line_total": null,
+        "quantity": null,
+        "receipt_unit_price": null
+      },
+      "receipt_code": "7296073224709",
+      "row_status": "unmatched_or_filtered",
+      "staging_evidence": {
+        "chain_count": 1,
+        "cheapest_unit_price": 14.24,
+        "provided_staging_row_count": 1,
+        "source_rows": [
+          {
+            "chain_key": "shufersal",
+            "item_code": "7296073224709",
+            "item_name": "12 ביצי משק L שופרסל",
+            "item_price": 14.24,
+            "price_update_date": "2025-11-02",
+            "source_file": "PriceFull7290027600007-007-179-20260619-030000.gz",
+            "source_row_ref": "PriceFull7290027600007-007-179-20260619-030000.gz#row=2693&ItemCode=7296073224709",
+            "store_code": "179"
+          }
+        ],
+        "store_count": 1
+      },
+      "unmatched_reason": "ambiguous_receipt_unit_price"
+    },
+    {
+      "code_scope": {
+        "barcode_kind": "global_ean13",
+        "is_global_barcode": true,
+        "reason": "valid_ean13"
+      },
+      "diagnostics": {
+        "canonical_product_id": null,
+        "match_kind": null,
+        "runtime_status": "no_safe_match",
+        "selected_price": null
+      },
+      "line_id": "ocr_line_52",
+      "next_action": "inspect_broader_official_catalog_or_name_candidate",
+      "parsed_name": "ביצים L ארוזות 12 יחידות",
+      "price_evidence": {
+        "basis": "blocked_columnar_price",
+        "has_comparable_receipt_price": false,
+        "line_total": null,
+        "quantity": null,
+        "receipt_unit_price": null
+      },
+      "receipt_code": "7290015710084",
+      "row_status": "unmatched_or_filtered",
+      "staging_evidence": {
+        "chain_count": 0,
+        "cheapest_unit_price": null,
+        "provided_staging_row_count": 0,
+        "source_rows": [],
+        "store_count": 0
+      },
+      "unmatched_reason": "no_seed_source_match"
+    },
+    {
+      "code_scope": {
+        "barcode_kind": "chain_private",
+        "is_global_barcode": false,
+        "reason": "numeric_private_source_code"
+      },
+      "diagnostics": {
+        "canonical_product_id": null,
+        "match_kind": null,
+        "runtime_status": "no_safe_match",
+        "selected_price": null
+      },
+      "line_id": "ocr_line_53",
+      "next_action": "review_private_code_or_header_context",
+      "parsed_name": "גבינת עמק 28% חריץ במשקל",
+      "price_evidence": {
+        "basis": "blocked_columnar_price",
+        "has_comparable_receipt_price": false,
+        "line_total": null,
+        "quantity": null,
+        "receipt_unit_price": null
+      },
+      "receipt_code": "55350",
+      "row_status": "unmatched_or_filtered",
+      "staging_evidence": {
+        "chain_count": 0,
+        "cheapest_unit_price": null,
+        "provided_staging_row_count": 0,
+        "source_rows": [],
+        "store_count": 0
+      },
+      "unmatched_reason": "no_seed_source_match"
+    },
+    {
+      "code_scope": {
+        "barcode_kind": "chain_private",
+        "is_global_barcode": false,
+        "reason": "numeric_private_source_code"
+      },
+      "diagnostics": {
+        "canonical_product_id": null,
+        "match_kind": null,
+        "runtime_status": "no_safe_match",
+        "selected_price": null
+      },
+      "line_id": "ocr_line_54",
+      "next_action": "review_private_code_or_header_context",
+      "parsed_name": "0.3% מוצרלה בגליל 22% במשקל",
+      "price_evidence": {
+        "basis": "blocked_columnar_price",
+        "has_comparable_receipt_price": false,
+        "line_total": null,
+        "quantity": null,
+        "receipt_unit_price": null
+      },
+      "receipt_code": "554815",
+      "row_status": "unmatched_or_filtered",
+      "staging_evidence": {
+        "chain_count": 0,
+        "cheapest_unit_price": null,
+        "provided_staging_row_count": 0,
+        "source_rows": [],
+        "store_count": 0
+      },
+      "unmatched_reason": "no_seed_source_match"
+    },
+    {
+      "code_scope": {
+        "barcode_kind": "chain_private",
+        "is_global_barcode": false,
+        "reason": "numeric_private_source_code"
+      },
+      "diagnostics": {
+        "canonical_product_id": null,
+        "match_kind": null,
+        "runtime_status": "no_safe_match",
+        "selected_price": null
+      },
+      "line_id": "ocr_line_55",
+      "next_action": "review_private_code_or_header_context",
+      "parsed_name": "סנובון לובר 3 55 גרם",
+      "price_evidence": {
+        "basis": "blocked_columnar_price",
+        "has_comparable_receipt_price": false,
+        "line_total": null,
+        "quantity": null,
+        "receipt_unit_price": null
+      },
+      "receipt_code": "287485",
+      "row_status": "unmatched_or_filtered",
+      "staging_evidence": {
+        "chain_count": 0,
+        "cheapest_unit_price": null,
+        "provided_staging_row_count": 0,
+        "source_rows": [],
+        "store_count": 0
+      },
+      "unmatched_reason": "no_seed_source_match"
+    },
+    {
+      "code_scope": {
+        "barcode_kind": "global_ean13",
+        "is_global_barcode": true,
+        "reason": "valid_ean13"
+      },
+      "diagnostics": {
+        "canonical_product_id": null,
+        "match_kind": null,
+        "runtime_status": "no_safe_match",
+        "selected_price": null
+      },
+      "line_id": "ocr_line_56",
+      "next_action": "inspect_broader_official_catalog_or_name_candidate",
+      "parsed_name": "נוזל כלים אקולוגי 700מ\"ל",
+      "price_evidence": {
+        "basis": "blocked_columnar_price",
+        "has_comparable_receipt_price": false,
+        "line_total": null,
+        "quantity": null,
+        "receipt_unit_price": null
+      },
+      "receipt_code": "7290011765620",
+      "row_status": "unmatched_or_filtered",
+      "staging_evidence": {
+        "chain_count": 0,
+        "cheapest_unit_price": null,
+        "provided_staging_row_count": 0,
+        "source_rows": [],
+        "store_count": 0
+      },
+      "unmatched_reason": "no_seed_source_match"
+    },
+    {
+      "code_scope": {
+        "barcode_kind": "global_ean13",
+        "is_global_barcode": true,
+        "reason": "valid_ean13"
+      },
+      "diagnostics": {
+        "canonical_product_id": null,
+        "match_kind": null,
+        "runtime_status": "no_safe_match",
+        "selected_price": null
+      },
+      "line_id": "ocr_line_57",
+      "next_action": "inspect_broader_official_catalog_or_name_candidate",
+      "parsed_name": "נוזל לניקוי אסלות 750מ\"ל",
+      "price_evidence": {
+        "basis": "blocked_columnar_price",
+        "has_comparable_receipt_price": false,
+        "line_total": null,
+        "quantity": null,
+        "receipt_unit_price": null
+      },
+      "receipt_code": "7290108351729",
+      "row_status": "unmatched_or_filtered",
+      "staging_evidence": {
+        "chain_count": 0,
+        "cheapest_unit_price": null,
+        "provided_staging_row_count": 0,
+        "source_rows": [],
+        "store_count": 0
+      },
+      "unmatched_reason": "no_seed_source_match"
+    }
+  ],
+  "status": "diagnostic_only_store_price_refresh_candidates_present"
+}

@@ -77,6 +77,7 @@
     "identity:full-catalog-runtime-readiness": "tsx scripts/product-identity/full-catalog-runtime-readiness-report.ts",
     "identity:runtime-candidate-evaluator": "tsx scripts/product-identity/runtime-candidate-evaluator-report.ts",
     "identity:current-receipt-runtime-gaps": "tsx scripts/product-identity/current-receipt-runtime-gap-report.ts",
+    "identity:scan-source-price-gaps": "tsx scripts/product-identity/scan-source-price-gap-report.ts",
     "identity:current-receipt-exact-code-import-decision": "tsx scripts/product-identity/current-receipt-exact-code-import-decision-report.ts",
     "identity:receipt-corpus-source-coverage": "tsx scripts/product-identity/receipt-corpus-source-coverage-report.ts",
     "identity:source-backed-alias-candidates": "tsx scripts/product-identity/source-backed-alias-candidate-report.ts",
