@@ -1,4 +1,6 @@
 import type { ReceiptLineInput } from "@/lib/backend/runtime-matcher";
+import { classifySourceCode } from "@/lib/product-identity/classify-source-code";
+import { isCompositeOrOptionReceiptName } from "@/lib/product-identity/receipt-line-quality";
 
 const MAX_OCR_LINES = 80;
 const SUMMARY_OR_PAYMENT_HINTS =
@@ -36,6 +38,7 @@ const RAMI_LEVY_SELECTED_STORE_PATTERN =
   /(?:רמת\s*החייל|דבורה\s*הנביאה\s*127|selected[_\s-]*store[_\s-]*id\s*0?55|(?:StoreID|StoreId|store\s*id|סניף|חנות|מספר\s*חנות)\D{0,12}0?55\b)/iu;
 const SHUFERSAL_SELECTED_STORE_PATTERN =
   /(?:הרואה\s*152|הרא.?ה\s*152|selected[_\s-]*store[_\s-]*id\s*179|(?:StoreID|StoreId|store\s*id|סניף|חנות|מספר\s*חנות)\D{0,12}179\b)/iu;
+const SLASH_PATTERN = /\//gu;
 
 export interface ParsedOcrReceiptLine {
   id: string;
@@ -168,6 +171,10 @@ function parseReceiptRow(
   const lineTotal = chooseLineTotal(priceCandidates);
   const multiplier = chooseMultiplier(priceCandidates);
   const rawNameEvidence = resolveRawName(row, itemCode, rows, rowIndex, index);
+  if (shouldDropUnsafeCompositeReceiptRow(rawNameEvidence.name, itemCode)) {
+    return null;
+  }
+
   const line: ReceiptLineInput = {
     id: `ocr_line_${index + 1}`,
     rawName: rawNameEvidence.name,
@@ -360,7 +367,22 @@ function cleanProductNameNoise(value: string) {
 
   return withoutLeadingPromotionCode
     .replace(/\s+/gu, " ")
+    .trim()
+    .replace(/\/$/u, (match, offset, input) =>
+      countSlashes(input) === 1 ? "" : match,
+    )
     .trim();
+}
+
+function shouldDropUnsafeCompositeReceiptRow(rawName: string, itemCode: string) {
+  if (countSlashes(rawName) < 2) return false;
+  if (!isCompositeOrOptionReceiptName(rawName)) return false;
+
+  return !classifySourceCode(itemCode).isGlobalBarcode;
+}
+
+function countSlashes(value: string) {
+  return value.match(SLASH_PATTERN)?.length ?? 0;
 }
 
 function stripTrailingNameOnlyPrivateCodeFragment(value: string) {

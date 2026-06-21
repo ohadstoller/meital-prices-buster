@@ -215,12 +215,34 @@ describe("parseHebrewReceiptTextToLines", () => {
       expect.objectContaining({
         itemCode: "3603257",
         lineTotal: 9.9,
-        rawName: "טורטיה זרעי ציה/",
+        rawName: "טורטיה זרעי ציה",
       }),
       expect.objectContaining({
         itemCode: "1234567",
         lineTotal: 4.5,
         rawName: "קמח תופח",
+      }),
+    ]);
+  });
+
+  it("filters unsafe private-code option rows while cleaning single trailing slash OCR noise", () => {
+    const lines = parseHebrewReceiptTextToLines(`
+      עגבניות מרוסק/מחית/חומוס/שוע 3624441 1.00
+      טורטיה חיטה/פשתן וציה/כוסמת/ 3623169 1.00
+      טורטיה זרעי ציה/ 3603257 11.90
+      רוטב חמוץ/מתוק 7290004131074 8.90
+    `);
+
+    expect(lines).toEqual([
+      expect.objectContaining({
+        itemCode: "3603257",
+        lineTotal: 11.9,
+        rawName: "טורטיה זרעי ציה",
+      }),
+      expect.objectContaining({
+        itemCode: "7290004131074",
+        lineTotal: 8.9,
+        rawName: "רוטב חמוץ/מתוק",
       }),
     ]);
   });
