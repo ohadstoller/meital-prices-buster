@@ -65,6 +65,7 @@
     "identity:selected-store-receipt-context-patch-preview": "tsx scripts/product-identity/selected-store-receipt-context-manifest-patch-preview-report.ts",
     "identity:private-code-runtime-candidates": "tsx scripts/product-identity/private-code-runtime-candidate-coverage-report.ts",
     "identity:private-code-chain-only-evaluator": "tsx scripts/product-identity/private-code-chain-only-evaluator-report.ts",
+    "identity:private-code-source-independent-evaluator": "tsx scripts/product-identity/private-code-source-independent-evaluator-report.ts",
     "identity:unsupported-code-name-candidates": "tsx scripts/product-identity/unsupported-code-name-candidate-report.ts",
     "identity:unsupported-code-name-candidate-evaluator": "tsx scripts/product-identity/unsupported-code-name-candidate-evaluator-report.ts",
     "identity:private-code-store-context-decision": "tsx scripts/product-identity/private-code-store-context-decision-report.ts",
