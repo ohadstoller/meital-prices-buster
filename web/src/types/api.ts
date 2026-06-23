@@ -125,6 +125,55 @@ export interface MatchDiagnostic {
   receiptQuantity?: number | null;
 }
 
+export interface ScanDebugTrace {
+  enabled: true;
+  generatedAt: string;
+  scanId: string;
+  summary: {
+    parsedRows: number;
+    normalizedRows: number;
+    barcodeMatches: number;
+    barcodeMisses: number;
+    aliasMatches: number;
+    aliasAttempts: number;
+    runtimeCandidateMatches: number;
+    cheaperRows: number;
+    locatedButNotCheaperRows: number;
+    unmatchedRows: number;
+  };
+  intakeRows: Array<{
+    rowId: string;
+    rawName: string;
+    code: string | null;
+    lineTotal: number;
+    quantity?: number | null;
+    unitPrice?: number | null;
+    extractionReason?: string | null;
+  }>;
+  normalizedRows: Array<{
+    rowId: string;
+    cleanName: string;
+    normalizedCode: string | null;
+    priceComparisonBasis?: MatchedProduct["priceComparisonBasis"];
+    lineTotal: number;
+    quantity?: number | null;
+    unitPrice?: number | null;
+  }>;
+  barcodeMatches: MatchDiagnostic[];
+  barcodeMisses: MatchDiagnostic[];
+  aliasMatches: MatchDiagnostic[];
+  aliasCandidates: {
+    successful: MatchDiagnostic[];
+    failedTopCandidates: MatchDiagnostic[];
+    note: string;
+  };
+  finalRows: {
+    cheaper: MatchedProduct[];
+    locatedButNotCheaper: NonNullable<ScanResponse["unmatchedProducts"]>;
+    unmatched: NonNullable<ScanResponse["unmatchedProducts"]>;
+  };
+}
+
 export interface ScanSummary {
   /** Compatibility alias for matchedPaidTotal. */
   paidTotal: number;
@@ -175,6 +224,7 @@ export interface ScanResponse {
   store: Store;
   summary: ScanSummary;
   products: MatchedProduct[];
+  debugTrace?: ScanDebugTrace;
   matchDiagnostics?: MatchDiagnostic[];
   unmatchedProducts?: Array<{
     id: string;

@@ -93,4 +93,24 @@ describe("parseScanRequest", () => {
     expect(parsed.uploadedImage?.size).toBeGreaterThan(0);
     expect(parsed.uploadedImage?.bytes.byteLength).toBeGreaterThan(0);
   });
+
+  it("accepts a multipart debug flag without storing scan data in browser storage", async () => {
+    const form = new FormData();
+    form.set("debug", "1");
+    form.append(
+      "receiptImage",
+      new Blob(["receipt-bytes"], { type: "image/jpeg" }),
+      "receipt.jpg",
+    );
+    const request = new Request("http://localhost/api/scan", {
+      method: "POST",
+      headers: { "content-length": "512" },
+      body: form,
+    });
+
+    const parsed = await parseScanRequest(request);
+
+    expect(parsed.debugRequested).toBe(true);
+    expect(parsed.intakeMode).toBe("uploaded_image_pending_ocr");
+  });
 });

@@ -23,7 +23,7 @@ import {
   type ParsedScanRequest,
   ScanRequestValidationError,
 } from "@/lib/server/scan-request";
-import type { ApiError, ScanResponse } from "@/types/api";
+import type { ApiError, MatchDiagnostic, ScanDebugTrace, ScanResponse } from "@/types/api";
 
 export const runtime = "nodejs";
 
@@ -82,10 +82,18 @@ export async function POST(request: Request) {
       },
     };
     const sessionId = await saveScanSession(response);
+    const debugTrace = parsedRequest.debugRequested
+      ? buildScanDebugTrace({
+          intake,
+          response,
+          scanId: sessionId,
+        })
+      : undefined;
 
     return Response.json({
       ...response,
       sessionId,
+      ...(debugTrace ? { debugTrace } : {}),
     } satisfies ScanResponse);
   } catch (error) {
     if (error instanceof ScanRequestValidationError) {
@@ -111,6 +119,104 @@ export async function POST(request: Request) {
     };
     return Response.json(body, { status: 503 });
   }
+}
+
+function buildScanDebugTrace({
+  intake,
+  response,
+  scanId,
+}: {
+  intake: Awaited<ReturnType<typeof resolveReceiptIntake>>;
+  response: ScanResponse;
+  scanId: string;
+}): ScanDebugTrace {
+  const diagnostics = response.matchDiagnostics ?? [];
+  const unmatchedProducts = response.unmatchedProducts ?? [];
+  const barcodeMatches = diagnostics.filter(
+    (row) => row.matchKind === "source_code" && row.status !== "no_safe_match",
+  );
+  const barcodeMisses = diagnostics.filter(
+    (row) =>
+      row.matchKind === "source_code" &&
+      (row.status === "no_safe_match" || row.status === "ambiguous_conflict"),
+  );
+  const aliasMatches = diagnostics.filter(
+    (row) => row.matchKind === "active_alias" && row.status !== "no_safe_match",
+  );
+  const runtimeCandidateMatches = diagnostics.filter(
+    (row) => row.matchKind === "runtime_candidate" && row.status !== "no_safe_match",
+  );
+  const locatedButNotCheaper = unmatchedProducts.filter((row) =>
+    isLocatedButNotCheaperReason(row.reason),
+  );
+  const trulyUnmatched = unmatchedProducts.filter(
+    (row) => !isLocatedButNotCheaperReason(row.reason),
+  );
+
+  return {
+    enabled: true,
+    generatedAt: new Date().toISOString(),
+    scanId,
+    summary: {
+      parsedRows: intake.receiptLines.length,
+      normalizedRows:
+        response.intake?.diagnostics?.normalizedCandidateCount ?? intake.receiptLines.length,
+      barcodeMatches: barcodeMatches.length,
+      barcodeMisses: barcodeMisses.length,
+      aliasMatches: aliasMatches.length,
+      aliasAttempts: aliasMatches.length,
+      runtimeCandidateMatches: runtimeCandidateMatches.length,
+      cheaperRows: response.products.length,
+      locatedButNotCheaperRows: locatedButNotCheaper.length,
+      unmatchedRows: trulyUnmatched.length,
+    },
+    intakeRows: intake.receiptLines.map((line) => ({
+      rowId: line.id,
+      rawName: line.rawName,
+      code: line.itemCode,
+      lineTotal: line.lineTotal,
+      quantity: line.quantity,
+      unitPrice: line.unitPrice,
+      extractionReason: line.rawNameSource ?? null,
+    })),
+    normalizedRows: intake.receiptLines.map((line) => ({
+      rowId: line.id,
+      cleanName: line.rawName.trim().replace(/\s+/g, " "),
+      normalizedCode: line.itemCode?.trim() || null,
+      priceComparisonBasis: line.priceComparisonBasis ?? "line_total",
+      lineTotal: line.lineTotal,
+      quantity: line.quantity,
+      unitPrice: line.unitPrice,
+    })),
+    barcodeMatches,
+    barcodeMisses,
+    aliasMatches,
+    aliasCandidates: {
+      successful: [...aliasMatches, ...runtimeCandidateMatches],
+      failedTopCandidates: topFailedAliasDiagnostics(diagnostics),
+      note:
+        "Current runtime emits final alias/runtime-candidate decisions only; per-candidate score breakdown requires a deeper scorer trace slice.",
+    },
+    finalRows: {
+      cheaper: response.products,
+      locatedButNotCheaper,
+      unmatched: trulyUnmatched,
+    },
+  };
+}
+
+function topFailedAliasDiagnostics(diagnostics: MatchDiagnostic[]) {
+  return diagnostics
+    .filter((row) =>
+      row.matchKind === "active_alias" || row.matchKind === "runtime_candidate"
+        ? row.status !== "found_cheaper" && row.status !== "found_not_cheaper"
+        : false,
+    )
+    .slice(0, 25);
+}
+
+function isLocatedButNotCheaperReason(reason: string) {
+  return reason.startsWith("matched_") && reason.endsWith("_not_cheaper");
 }
 
 async function resolveReceiptIntake(parsedRequest: ParsedScanRequest) {

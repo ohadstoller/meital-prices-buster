@@ -5,6 +5,7 @@ import {
 } from "@/lib/backend/runtime-matcher";
 
 export interface ParsedScanRequest {
+  debugRequested: boolean;
   receiptLines: ReceiptLineInput[];
   receiptStore: Store;
   intakeMode:
@@ -23,6 +24,7 @@ export interface UploadedReceiptImage {
 }
 
 interface JsonScanBody {
+  debug?: unknown;
   lines?: unknown;
   store?: Partial<Store>;
 }
@@ -66,6 +68,7 @@ export async function parseScanRequest(request: Request): Promise<ParsedScanRequ
     if (hasOwn(jsonBody, "lines")) {
       const lines = normalizeSuppliedReceiptLines(jsonBody.lines);
       return {
+        debugRequested: normalizeDebugFlag(jsonBody.debug),
         receiptLines: lines,
         receiptStore: normalizeStore(jsonBody.store),
         intakeMode: "manual_request_lines",
@@ -85,6 +88,7 @@ export async function parseScanRequest(request: Request): Promise<ParsedScanRequ
     if (typeof linesJson === "string") {
       const lines = normalizeSuppliedReceiptLines(parseLinesJson(linesJson));
       return {
+        debugRequested: normalizeDebugFlag(form.get("debug")),
         receiptLines: lines,
         receiptStore: normalizeStoreFromForm(form),
         intakeMode: "manual_request_lines",
@@ -95,6 +99,7 @@ export async function parseScanRequest(request: Request): Promise<ParsedScanRequ
 
     if (isUploadedFile(uploadedImage)) {
       return {
+        debugRequested: normalizeDebugFlag(form.get("debug")),
         receiptLines: [],
         receiptStore: normalizeStoreFromForm(form),
         intakeMode: "uploaded_image_pending_ocr",
@@ -104,6 +109,7 @@ export async function parseScanRequest(request: Request): Promise<ParsedScanRequ
     }
 
     return {
+      debugRequested: normalizeDebugFlag(form.get("debug")),
       receiptLines: buildManualSeedDemoReceiptLines(),
       receiptStore: normalizeStoreFromForm(form),
       intakeMode: "manual_seed_demo_without_ocr",
@@ -113,12 +119,17 @@ export async function parseScanRequest(request: Request): Promise<ParsedScanRequ
   }
 
   return {
+    debugRequested: false,
     receiptLines: buildManualSeedDemoReceiptLines(),
     receiptStore: DEFAULT_STORE,
     intakeMode: "manual_seed_demo_without_ocr",
     uploadedImage: null,
     uploadedImagePresent: false,
   };
+}
+
+function normalizeDebugFlag(value: unknown): boolean {
+  return value === true || value === "true" || value === "1";
 }
 
 async function readUploadedImage(file: UploadedFormFile): Promise<UploadedReceiptImage> {

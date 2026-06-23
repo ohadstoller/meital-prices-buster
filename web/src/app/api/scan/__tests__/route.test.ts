@@ -264,6 +264,62 @@ describe("POST /api/scan OCR intake", () => {
     });
   });
 
+  it("returns a sanitized response-only debug trace when requested", async () => {
+    vi.mocked(isGoogleVisionConfigured).mockReturnValue(true);
+    vi.mocked(isGoogleVisionOcrExecutionAllowed).mockReturnValue(true);
+    vi.mocked(extractTextWithGoogleVision).mockResolvedValue({
+      provider: "google_vision",
+      text: "חלב תנובה 3% 1 ליטר 7290004131074 7.35\nלתשלום: 7.35",
+    });
+
+    const response = await POST(buildImageRequest({ debug: true }));
+    const body = (await response.json()) as ScanResponse;
+
+    expect(response.status).toBe(200);
+    expect(body.debugTrace).toMatchObject({
+      enabled: true,
+      scanId: "scan_session_1",
+      summary: {
+        parsedRows: 1,
+        barcodeMatches: 1,
+        cheaperRows: 1,
+      },
+      intakeRows: [
+        expect.objectContaining({
+          code: "7290004131074",
+          rawName: "חלב תנובה 3% 1 ליטר",
+        }),
+      ],
+      normalizedRows: [
+        expect.objectContaining({
+          normalizedCode: "7290004131074",
+          cleanName: "חלב תנובה 3% 1 ליטר",
+        }),
+      ],
+      barcodeMatches: [
+        expect.objectContaining({
+          barcode: "7290004131074",
+          status: "found_cheaper",
+        }),
+      ],
+      aliasCandidates: {
+        note: expect.stringContaining("final alias/runtime-candidate decisions"),
+      },
+      finalRows: {
+        cheaper: [
+          expect.objectContaining({
+            barcode: "7290004131074",
+          }),
+        ],
+      },
+    });
+    expect(saveScanSession).toHaveBeenCalledWith(
+      expect.not.objectContaining({
+        debugTrace: expect.anything(),
+      }),
+    );
+  });
+
   it("wires canonical identity lookup as diagnostic-only behind explicit server flags", async () => {
     process.env.CANONICAL_IDENTITY_DIAGNOSTIC_LOOKUP_ENABLED = "true";
     process.env.CANONICAL_IDENTITY_DIAGNOSTIC_LOOKUP_ACCEPTED = "true";
@@ -769,8 +825,11 @@ describe("POST /api/scan OCR intake", () => {
   });
 });
 
-function buildImageRequest() {
+function buildImageRequest(options: { debug?: boolean } = {}) {
   const form = new FormData();
+  if (options.debug) {
+    form.set("debug", "1");
+  }
   form.append(
     "receiptImage",
     new Blob(["receipt-image"], { type: "image/jpeg" }),
