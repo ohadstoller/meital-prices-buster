@@ -165,7 +165,7 @@ function ProcessingContent() {
         </ol>
 
         <Kicker color="var(--color-ink-50)" size={10}>
-          ~ 5–10 שניות
+          ~ 5–20 שניות
         </Kicker>
       </main>
     </div>

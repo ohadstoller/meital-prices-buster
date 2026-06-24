@@ -43,10 +43,12 @@ const sourceReviewPath = path.join(
   "docs/data/ocr-demo-upca-source-review-2026-06-17.json",
 );
 const statusPath = path.join(repoRoot, "docs/STATUS.md");
+const statusHistoryPath = path.join(repoRoot, "docs/archive/status-history-2026-06-23.md");
 
 const plan = JSON.parse(readFileSync(planPath, "utf8")) as UpcaSeedFixtureExpansionPlan;
 const sourceReview = readFileSync(sourceReviewPath, "utf8");
 const statusDoc = readFileSync(statusPath, "utf8");
+const statusHistory = readFileSync(statusHistoryPath, "utf8");
 
 describe("MVP UPC-A seed fixture expansion plan", () => {
   it("approves only artifact edits while keeping runtime and DB writes blocked", () => {
@@ -108,6 +110,7 @@ describe("MVP UPC-A seed fixture expansion plan", () => {
     expect(plan.explicit_exclusions).toContain("do_not_include_7290119373048");
     expect(sourceReview).toContain("accept_for_next_fixture_expansion_plan_only");
     expect(sourceReview).toContain("block_identity_conflict");
-    expect(statusDoc).toContain("data/mvp-upca-seed-fixture-expansion-plan-2026-06-17.json");
+    expect(statusDoc).toContain("archive/status-history-2026-06-23.md");
+    expect(statusHistory).toContain("data/mvp-upca-seed-fixture-expansion-plan-2026-06-17.json");
   });
 });

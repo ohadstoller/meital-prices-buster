@@ -35,6 +35,8 @@ meital-raz-petel/
 /web/experiments/**/output/*.jpg
 /web/experiments/**/output/*.jpeg
 /web/experiments/**/output/*.png
+/web/experiments/**/output/*.json
+/web/experiments/**/output/*.jsonl
 /web/experiments/**/output/*vlm-scan.json
 
 # Environment files — never commit secrets

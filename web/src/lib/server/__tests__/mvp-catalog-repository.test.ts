@@ -69,10 +69,14 @@ describe("calculateScanSessionTotals", () => {
     expect(source).toContain("const LATEST_PORTAL_STAGING_SNAPSHOT_DATE_SQL");
     expect(source).toContain("import_snapshots.source = 'portal'");
     expect(source).toContain("row_counts->>'staging_rows'");
+    expect(source).toContain("const REGULAR_PRICE_LATERAL_JOIN_SQL");
+    expect(source).toContain("const EFFECTIVE_PRICE_LATERAL_JOIN_SQL");
+    expect(source).toContain("to_regclass('public.effective_store_prices')");
+    expect(source).toContain("LEFT JOIN effective_store_prices");
+    expect(source).toContain("COALESCE(effective_store_prices.effective_price, store_prices.price)");
     expect(manualSeedLoader).toContain("pa.active = false");
-    expect(manualSeedLoader).toContain("LEFT JOIN LATERAL");
-    expect(manualSeedLoader).toContain("store_prices.snapshot_date = (");
-    expect(manualSeedLoader).toContain("LATEST_PORTAL_STAGING_SNAPSHOT_DATE_SQL");
+    expect(manualSeedLoader).toContain("loadLatestPriceLateralJoinSql");
+    expect(manualSeedLoader).toContain("${latestPriceJoinSql}");
     expect(manualSeedLoader).not.toContain("pa.active = true");
   });
 
@@ -89,9 +93,8 @@ describe("calculateScanSessionTotals", () => {
     expect(activeAliasLoader).toContain("pa.active = true");
     expect(activeAliasLoader).toContain("pa.source_product_id IS NOT NULL");
     expect(activeAliasLoader).toContain("JOIN source_products sp");
-    expect(activeAliasLoader).toContain("LEFT JOIN LATERAL");
-    expect(activeAliasLoader).toContain("store_prices.snapshot_date = (");
-    expect(activeAliasLoader).toContain("LATEST_PORTAL_STAGING_SNAPSHOT_DATE_SQL");
+    expect(activeAliasLoader).toContain("loadLatestPriceLateralJoinSql");
+    expect(activeAliasLoader).toContain("${latestPriceJoinSql}");
     expect(activeAliasLoader).not.toContain("INSERT INTO product_aliases");
   });
 });

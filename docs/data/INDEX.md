@@ -1,0 +1,42 @@
+# Evidence Index
+
+`docs/data/` contains durable evidence and generated reports. It currently has
+hundreds of files; do not scan the whole directory for ordinary status work.
+Start here, then open only the referenced artifact needed for the question.
+
+## Current Anchors
+
+| Area | Start here | Why |
+| --- | --- | --- |
+| Current project status | [`../STATUS.md`](../STATUS.md) | Short dashboard and current blockers |
+| Live app smoke | [`live-guarded-unknown-market-main-merge-smoke-2026-06-21.md`](./live-guarded-unknown-market-main-merge-smoke-2026-06-21.md) | Latest cited guarded unknown-market live smoke |
+| Railway source/readback | [`railway-auth-deploy-readback-current-2026-06-20.md`](./railway-auth-deploy-readback-current-2026-06-20.md) | Authenticated deploy metadata and source binding |
+| Production catalog materialization | [`selected-store-catalog-search-production-materialization-2026-06-21.md`](./selected-store-catalog-search-production-materialization-2026-06-21.md) | Expanded selected-store runtime rows in Railway Postgres |
+| MVP readiness | [`mvp-readiness-decision-2026-06-21.json`](./mvp-readiness-decision-2026-06-21.json) | Current bounded decision: blocked by identity/alias |
+| VLM diagnostic intake | [`vlm-structured-intake-replay-shufersal-online-2026-06-21.md`](./vlm-structured-intake-replay-shufersal-online-2026-06-21.md) | Cached structured VLM replay, no provider call or DB write |
+| Canonical identity diagnostic | [`canonical-identity-index-vlm-shufersal-online-2026-06-21.md`](./canonical-identity-index-vlm-shufersal-online-2026-06-21.md) | Source-backed identity-index diagnostic counts |
+| Canonical identity evaluator | [`canonical-identity-index-evaluator-vlm-shufersal-online-2026-06-21.md`](./canonical-identity-index-evaluator-vlm-shufersal-online-2026-06-21.md) | Evaluator pass/fail shape for diagnostic rows |
+| Identity-only source expansion | [`identity-only-source-expansion-experiment-vlm-shufersal-online-2026-06-21.md`](./identity-only-source-expansion-experiment-vlm-shufersal-online-2026-06-21.md) | Failed safe-lift experiment; do not productionize |
+| Rami Levy coverage uplift | [`rami-levy-coverage-uplift-audit-2026-06-22.md`](./rami-levy-coverage-uplift-audit-2026-06-22.md) | Latest coverage audit and blocked refresh state |
+| Located-not-cheaper import | [`source-backed-located-not-cheaper-import-2026-06-21.md`](./source-backed-located-not-cheaper-import-2026-06-21.md) | Corpus located-row improvement without savings promotion |
+
+## Heavy Artifacts
+
+These files are useful for deep source-evidence debugging, but they are too
+large for routine status context:
+
+- [`receipt-corpus-broader-source-evidence-refresh-2026-06-21.json`](./receipt-corpus-broader-source-evidence-refresh-2026-06-21.json)
+- [`receipt-corpus-broader-source-evidence-variant-refresh-2026-06-21.json`](./receipt-corpus-broader-source-evidence-variant-refresh-2026-06-21.json)
+
+Use the matching `.md` summaries or decision JSON first. Open the heavy JSON
+only when debugging exact official-source coverage.
+
+## Rules
+
+- Machine-readable `.json` files are evidence, not narrative docs.
+- Markdown evidence should summarize the decision, command, counts, and gates
+  moved or explicitly not moved.
+- If a new run changes current status, update [`../STATUS.md`](../STATUS.md)
+  with a short delta and add the detailed evidence here.
+- Do not commit raw receipt images, raw provider payloads, secrets, or local
+  paths. Curated sanitized evidence belongs here; experiment outputs do not.

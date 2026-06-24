@@ -1,0 +1,64 @@
+{
+  "artifact": "grocery_skill_lookup_results",
+  "fixture": true,
+  "notes": [
+    "Synthetic lookup fixture for exercising the read-only benchmark shape.",
+    "Replace with saved Israeli grocery skill or Supermarket Prices MCP results before using as diagnostic evidence."
+  ],
+  "rows": [
+    {
+      "barcode": "7296073484158",
+      "productName": "שמן חמניות שופרסל 1ליטר",
+      "candidates": [
+        {
+          "source": "fixture",
+          "itemCode": "7296073484158",
+          "itemName": "שמן חמניות שופרסל 1 ליטר",
+          "matchKind": "exact_barcode",
+          "chainName": "Shufersal",
+          "storeId": "413",
+          "unitPrice": 12.9
+        }
+      ]
+    },
+    {
+      "barcode": "4127329",
+      "productName": "קוטג' 250 גרם גבינת 6%",
+      "candidates": [
+        {
+          "source": "fixture",
+          "itemCode": "4127329",
+          "itemName": "קוטג' 250 גרם גבינת 6%",
+          "matchKind": "exact_barcode",
+          "chainName": "Shufersal",
+          "storeId": "413",
+          "unitPrice": 5.7
+        }
+      ]
+    },
+    {
+      "barcode": "342856",
+      "productName": "כביסה בדין כחול 4 ק'ג",
+      "candidates": [
+        {
+          "source": "fixture",
+          "itemCode": "342856",
+          "itemName": "בדין מרכך כביסה כחול",
+          "matchKind": "exact_barcode",
+          "chainName": "Shufersal",
+          "storeId": "413",
+          "unitPrice": 20
+        },
+        {
+          "source": "fixture",
+          "itemCode": "342856",
+          "itemName": "בדין מרכך כביסה לבן",
+          "matchKind": "exact_barcode",
+          "chainName": "Rami Levy",
+          "storeId": "001",
+          "unitPrice": 19.5
+        }
+      ]
+    }
+  ]
+}

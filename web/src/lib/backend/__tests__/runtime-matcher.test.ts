@@ -987,6 +987,136 @@ describe("buildRuntimeScanResponse", () => {
     });
   });
 
+  it("matches Shufersal chain short codes through a guarded global suffix candidate", () => {
+    const report = buildRuntimeScanResponse({
+      receiptLines: [
+        {
+          id: "line_bisli_short_code",
+          rawName: "ביסלי גריל 70 גרם",
+          itemCode: "66141",
+          lineTotal: 3.59,
+        },
+      ],
+      catalogRows: [
+        {
+          ...baseRow,
+          sourceProductId: "sp_bisli_grill",
+          sourceItemCode: "7290000066141",
+          chainShortCodes: ["66141"],
+          sourceItemName: "ביסלי גריל 70 גרם",
+          normalizedSourceName: "ביסלי גריל 70 גרם",
+          canonicalProductId: "cp_bisli_grill",
+          canonicalName: "ביסלי גריל 70 גרם",
+          normalizedCanonicalName: "ביסלי גריל 70 גרם",
+          price: 2.9,
+          unitPrice: 2.9,
+        },
+      ],
+      enableLivePriceComparison: true,
+      enableChainShortCodeMatching: true,
+      receiptStore: { name: "שופרסל", chain: "שופרסל", city: "Ramat Gan" },
+      snapshotDate: "2026-06-10",
+    });
+
+    expect(report.scanResponse.products).toHaveLength(1);
+    expect(report.scanResponse.products[0]).toMatchObject({
+      name: "ביסלי גריל 70 גרם",
+      barcode: null,
+      matchType: "chain_short_code",
+      pricePaid: 3.59,
+      priceFair: 2.9,
+      diff: 0.69,
+      matchEvidence: {
+        kind: "chain_short_code",
+        matchedValue: "66141",
+        sourceName: "ביסלי גריל 70 גרם",
+        sourceBacked: true,
+        runtimeOnly: true,
+        evaluatorGuarded: true,
+      },
+    });
+    expect(report.unmatchedLines).toEqual([]);
+  });
+
+  it("does not infer Shufersal chain short codes without an active DB candidate", () => {
+    const report = buildRuntimeScanResponse({
+      receiptLines: [
+        {
+          id: "line_bisli_short_code_without_candidate",
+          rawName: "ביסלי גריל 70 גרם",
+          itemCode: "66141",
+          lineTotal: 3.59,
+        },
+      ],
+      catalogRows: [
+        {
+          ...baseRow,
+          sourceProductId: "sp_bisli_grill",
+          sourceItemCode: "7290000066141",
+          sourceItemName: "ביסלי גריל 70 גרם",
+          normalizedSourceName: "ביסלי גריל 70 גרם",
+          canonicalProductId: "cp_bisli_grill",
+          canonicalName: "ביסלי גריל 70 גרם",
+          normalizedCanonicalName: "ביסלי גריל 70 גרם",
+          price: 2.9,
+          unitPrice: 2.9,
+        },
+      ],
+      enableLivePriceComparison: true,
+      enableChainShortCodeMatching: true,
+      receiptStore: { name: "שופרסל", chain: "שופרסל", city: "Ramat Gan" },
+      snapshotDate: "2026-06-10",
+    });
+
+    expect(report.scanResponse.products).toEqual([]);
+    expect(report.unmatchedLines).toEqual([
+      expect.objectContaining({
+        lineId: "line_bisli_short_code_without_candidate",
+        reason: "no_seed_source_match",
+      }),
+    ]);
+  });
+
+  it("does not use Shufersal chain short codes outside Shufersal context", () => {
+    const report = buildRuntimeScanResponse({
+      receiptLines: [
+        {
+          id: "line_bisli_short_code_wrong_chain",
+          rawName: "ביסלי גריל 70 גרם",
+          itemCode: "66141",
+          lineTotal: 3.59,
+        },
+      ],
+      catalogRows: [
+        {
+          ...baseRow,
+          sourceProductId: "sp_bisli_grill",
+          sourceItemCode: "7290000066141",
+          chainShortCodes: ["66141"],
+          sourceItemName: "ביסלי גריל 70 גרם",
+          normalizedSourceName: "ביסלי גריל 70 גרם",
+          canonicalProductId: "cp_bisli_grill",
+          canonicalName: "ביסלי גריל 70 גרם",
+          normalizedCanonicalName: "ביסלי גריל 70 גרם",
+          price: 2.9,
+          unitPrice: 2.9,
+        },
+      ],
+      enableLivePriceComparison: true,
+      enableChainShortCodeMatching: true,
+      receiptStore: { name: "חצי חינם", chain: "חצי חינם", city: "Holon" },
+      snapshotDate: "2026-06-10",
+    });
+
+    expect(report.scanResponse.products).toEqual([]);
+    expect(report.unmatchedLines).toEqual([
+      expect.objectContaining({
+        lineId: "line_bisli_short_code_wrong_chain",
+        reason: "no_seed_source_match",
+      }),
+    ]);
+  });
+
   it("does not exact-match private source codes without compatible receipt chain context", () => {
     const report = buildRuntimeScanResponse({
       receiptLines: [
@@ -1024,6 +1154,63 @@ describe("buildRuntimeScanResponse", () => {
         reason: "no_seed_source_match",
       }),
     ]);
+  });
+
+  it("does not use a safe promo price below the receipt quantity minimum", () => {
+    const report = buildRuntimeScanResponse({
+      receiptLines: [
+        {
+          id: "line_bisli_single",
+          rawName: "ביסלי גריל 70 גרם",
+          itemCode: "7290000066141",
+          lineTotal: 3,
+          quantity: 1,
+          unitPrice: 3,
+          priceComparisonBasis: "unit_price",
+        },
+      ],
+      catalogRows: [
+        {
+          ...baseRow,
+          sourceProductId: "sp_bisli_grill_bulk_promo",
+          sourceItemCode: "7290000066141",
+          sourceItemName: "ביסלי גריל 70 גרם",
+          normalizedSourceName: "ביסלי גריל 70 גרם",
+          canonicalProductId: "cp_bisli_grill",
+          canonicalName: "ביסלי גריל 70 גרם",
+          normalizedCanonicalName: "ביסלי גריל 70 גרם",
+          price: 2.82,
+          safePromoMinQty: 9,
+          effectivePriceSource: "safe_promo",
+          promoStatus: "safe_effective_price",
+        },
+        {
+          ...baseRow,
+          sourceProductId: "sp_bisli_grill_single_promo",
+          sourceItemCode: "7290000066141",
+          sourceItemName: "ביסלי גריל 70 גרם",
+          normalizedSourceName: "ביסלי גריל 70 גרם",
+          canonicalProductId: "cp_bisli_grill",
+          canonicalName: "ביסלי גריל 70 גרם",
+          normalizedCanonicalName: "ביסלי גריל 70 גרם",
+          price: 2.9,
+          safePromoMinQty: 1,
+          effectivePriceSource: "safe_promo",
+          promoStatus: "safe_effective_price",
+        },
+      ],
+      activeAliasRows: [],
+      enableLivePriceComparison: true,
+      receiptStore: { name: "שופרסל", chain: "שופרסל", city: "רמת גן" },
+      snapshotDate: "2026-06-10",
+    });
+
+    expect(report.scanResponse.products).toHaveLength(1);
+    expect(report.scanResponse.products[0]).toMatchObject({
+      priceFair: 2.9,
+      diff: 0.1,
+      fairUnitPrice: 2.9,
+    });
   });
 
   it("can ignore an unsupported private receipt code and use guarded runtime candidate evidence", () => {

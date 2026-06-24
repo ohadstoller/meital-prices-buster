@@ -5,8 +5,7 @@ import type {
   RuntimeCatalogRow,
 } from "@/lib/backend/runtime-matcher";
 import {
-  loadActiveAliasCatalog,
-  loadManualSeedDemoCatalog,
+  loadTargetedRuntimeCatalog,
   saveScanSession,
 } from "@/lib/server/mvp-catalog-repository";
 import {
@@ -17,8 +16,7 @@ import {
 import type { ScanResponse } from "@/types/api";
 
 vi.mock("@/lib/server/mvp-catalog-repository", () => ({
-  loadActiveAliasCatalog: vi.fn(),
-  loadManualSeedDemoCatalog: vi.fn(),
+  loadTargetedRuntimeCatalog: vi.fn(),
   saveScanSession: vi.fn(),
 }));
 
@@ -59,8 +57,7 @@ describe("POST /api/scan OCR intake", () => {
     delete process.env.OCR_NAME_ONLY_RUNTIME_FEED_ENABLED;
     delete process.env.CANONICAL_IDENTITY_DIAGNOSTIC_LOOKUP_ENABLED;
     delete process.env.CANONICAL_IDENTITY_DIAGNOSTIC_LOOKUP_ACCEPTED;
-    vi.mocked(loadActiveAliasCatalog).mockResolvedValue([]);
-    vi.mocked(loadManualSeedDemoCatalog).mockResolvedValue(catalogRows);
+    mockTargetedRuntimeCatalog(catalogRows);
     vi.mocked(saveScanSession).mockResolvedValue("scan_session_1");
     vi.mocked(extractTextWithGoogleVision).mockReset();
     vi.mocked(isGoogleVisionConfigured).mockReset();
@@ -93,7 +90,7 @@ describe("POST /api/scan OCR intake", () => {
     process.env.RUNTIME_CANDIDATE_GUARDRAIL_ACCEPTED = "true";
     vi.mocked(isGoogleVisionConfigured).mockReturnValue(false);
     vi.mocked(isGoogleVisionOcrExecutionAllowed).mockReturnValue(false);
-    vi.mocked(loadManualSeedDemoCatalog).mockResolvedValue([
+    mockTargetedRuntimeCatalog([
       {
         ...catalogRows[0],
         sourceProductId: "sp_milk_shufersal",
@@ -264,6 +261,28 @@ describe("POST /api/scan OCR intake", () => {
     });
   });
 
+  it("loads only receipt-scoped runtime catalog rows after OCR intake", async () => {
+    vi.mocked(isGoogleVisionConfigured).mockReturnValue(true);
+    vi.mocked(isGoogleVisionOcrExecutionAllowed).mockReturnValue(true);
+    vi.mocked(extractTextWithGoogleVision).mockResolvedValue({
+      provider: "google_vision",
+      text: "שופרסל בעמ\nחלב תנובה 3% 1 ליטר 7290004131074 7.35\nלתשלום: 7.35",
+    });
+
+    const response = await POST(buildImageRequest());
+
+    expect(response.status).toBe(200);
+    expect(loadTargetedRuntimeCatalog).toHaveBeenCalledWith(
+      expect.objectContaining({
+        receiptLines: expect.arrayContaining([
+          expect.objectContaining({ itemCode: "7290004131074" }),
+        ]),
+        receiptStore: expect.objectContaining({ chain: "שופרסל" }),
+        enableChainShortCodeMatching: true,
+      }),
+    );
+  });
+
   it("returns a sanitized response-only debug trace when requested", async () => {
     vi.mocked(isGoogleVisionConfigured).mockReturnValue(true);
     vi.mocked(isGoogleVisionOcrExecutionAllowed).mockReturnValue(true);
@@ -325,7 +344,7 @@ describe("POST /api/scan OCR intake", () => {
     process.env.CANONICAL_IDENTITY_DIAGNOSTIC_LOOKUP_ACCEPTED = "true";
     vi.mocked(isGoogleVisionConfigured).mockReturnValue(false);
     vi.mocked(isGoogleVisionOcrExecutionAllowed).mockReturnValue(false);
-    vi.mocked(loadManualSeedDemoCatalog).mockResolvedValue([
+    mockTargetedRuntimeCatalog([
       {
         ...catalogRows[0],
         sourceProductId: "sp_badin_blue",
@@ -417,7 +436,7 @@ describe("POST /api/scan OCR intake", () => {
   it("reports exact-code hits that are found but not cheaper without returning product cards", async () => {
     vi.mocked(isGoogleVisionConfigured).mockReturnValue(true);
     vi.mocked(isGoogleVisionOcrExecutionAllowed).mockReturnValue(true);
-    vi.mocked(loadManualSeedDemoCatalog).mockResolvedValue([
+    mockTargetedRuntimeCatalog([
       {
         ...catalogRows[0],
         price: 7.35,
@@ -459,7 +478,7 @@ describe("POST /api/scan OCR intake", () => {
   it("reports exact-code hits with stale prices as non-comparable API evidence", async () => {
     vi.mocked(isGoogleVisionConfigured).mockReturnValue(true);
     vi.mocked(isGoogleVisionOcrExecutionAllowed).mockReturnValue(true);
-    vi.mocked(loadManualSeedDemoCatalog).mockResolvedValue([
+    mockTargetedRuntimeCatalog([
       {
         ...catalogRows[0],
         sourceProductId: "sp_tnuva_milk_stale",
@@ -507,7 +526,7 @@ describe("POST /api/scan OCR intake", () => {
   it("matches OCR-extracted UPC-A codes against priced catalog rows without promoting OCR proof", async () => {
     vi.mocked(isGoogleVisionConfigured).mockReturnValue(true);
     vi.mocked(isGoogleVisionOcrExecutionAllowed).mockReturnValue(true);
-    vi.mocked(loadManualSeedDemoCatalog).mockResolvedValue([
+    mockTargetedRuntimeCatalog([
       {
         ...catalogRows[0],
         sourceProductId: "sp_cocoa_shufersal",
@@ -595,7 +614,7 @@ describe("POST /api/scan OCR intake", () => {
     process.env.OCR_NAME_ONLY_RUNTIME_FEED_ENABLED = "true";
     vi.mocked(isGoogleVisionConfigured).mockReturnValue(true);
     vi.mocked(isGoogleVisionOcrExecutionAllowed).mockReturnValue(true);
-    vi.mocked(loadManualSeedDemoCatalog).mockResolvedValue([
+    mockTargetedRuntimeCatalog([
       {
         ...catalogRows[0],
         sourceProductId: "sp_cookies_rami_levy",
@@ -670,7 +689,7 @@ describe("POST /api/scan OCR intake", () => {
   it("normalizes OCR quantity rows before returning cheaper evidence", async () => {
     vi.mocked(isGoogleVisionConfigured).mockReturnValue(true);
     vi.mocked(isGoogleVisionOcrExecutionAllowed).mockReturnValue(true);
-    vi.mocked(loadManualSeedDemoCatalog).mockResolvedValue([
+    mockTargetedRuntimeCatalog([
       {
         ...catalogRows[0],
         sourceProductId: "sp_cookies_rami_levy",
@@ -724,7 +743,7 @@ describe("POST /api/scan OCR intake", () => {
   it("preserves OCR quantity evidence on unmatched rows", async () => {
     vi.mocked(isGoogleVisionConfigured).mockReturnValue(true);
     vi.mocked(isGoogleVisionOcrExecutionAllowed).mockReturnValue(true);
-    vi.mocked(loadManualSeedDemoCatalog).mockResolvedValue([]);
+    mockTargetedRuntimeCatalog([]);
     vi.mocked(extractTextWithGoogleVision).mockResolvedValue({
       provider: "google_vision",
       text: [
@@ -784,8 +803,7 @@ describe("POST /api/scan OCR intake", () => {
 
     vi.mocked(isGoogleVisionConfigured).mockReturnValue(true);
     vi.mocked(isGoogleVisionOcrExecutionAllowed).mockReturnValue(true);
-    vi.mocked(loadManualSeedDemoCatalog).mockResolvedValue([]);
-    vi.mocked(loadActiveAliasCatalog).mockResolvedValue(activeAliasRows);
+    mockTargetedRuntimeCatalog([], activeAliasRows);
     vi.mocked(extractTextWithGoogleVision).mockResolvedValue({
       provider: "google_vision",
       text: "קולגייט טוטאל לבן 7290119373048 10.70\nלתשלום: 10.70",
@@ -848,5 +866,15 @@ function buildJsonRequest(body: unknown) {
     method: "POST",
     headers: { "content-type": "application/json" },
     body: JSON.stringify(body),
+  });
+}
+
+function mockTargetedRuntimeCatalog(
+  rows: RuntimeCatalogRow[],
+  activeAliasRows: RuntimeActiveAliasRow[] = [],
+) {
+  vi.mocked(loadTargetedRuntimeCatalog).mockResolvedValue({
+    catalogRows: rows,
+    activeAliasRows,
   });
 }

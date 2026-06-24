@@ -6,7 +6,9 @@
 
 ## Current Deployment State (live)
 
-> Source of truth for what's actually running. Update this section whenever infra state changes. Last verified: 2026-06-15.
+> Operational summary. Update this section only when infra reality changes.
+> Last docs reconciliation: 2026-06-23. Latest cited Railway auth/source
+> readback: 2026-06-20. Latest cited public smoke: 2026-06-21.
 
 | Field | Value |
 |-------|-------|
@@ -16,32 +18,31 @@
 | Live URL | https://web-production-f564a.up.railway.app |
 | Custom domain | _none yet_ (the live URL is a Railway-managed generated service domain) |
 | Services deployed | `web` (`ba0564ce-d5dd-4055-9fa6-b746003fabe5`) and `Postgres` (`dc03b052-9a18-4865-ae96-71a15e528029`) |
-| Active web deployment | `d84918fe-0017-499f-939e-4d89e2663ddc` — 2026-06-15T14:22:00Z, status SUCCESS / RUNNING |
-| Active Postgres deployment | `6adf3b9e-8db0-419f-867d-f61cd5fe45c7` — 2026-06-15T13:29:01Z, status SUCCESS / RUNNING |
 | Builder | **Railpack** (Railway has migrated away from Nixpacks; auto-detected for Next.js) |
 | Region | `sfo` (single replica) — revisit EU region before production traffic if required |
-| Source | Manual `railway up` from local `/web`; GitHub source is not yet connected on the client-owned project |
-| Deploy mechanism | **Manual Railway CLI deploy** for the client-owned project. GitHub auto-deploy remains a follow-up before normal production operations. |
+| Source | GitHub repo `ohadstoller/meital-prices-buster`, branch `main`, root `/web`; authenticated readback is in [`../data/railway-auth-deploy-readback-current-2026-06-20.md`](../data/railway-auth-deploy-readback-current-2026-06-20.md) |
+| Deploy mechanism | PR -> merge to `main` -> Railway source deploy. Manual `railway up` is fallback only. |
+| Latest smoke anchor | [`../data/live-guarded-unknown-market-main-merge-smoke-2026-06-21.md`](../data/live-guarded-unknown-market-main-merge-smoke-2026-06-21.md) |
 
 ### Ownership migration status
 
 Target owner is the client Railway account `manager@studiohess.org` in a client-owned workspace/project named `Meital`.
 
-Verified 2026-06-15:
+Verified in the current evidence set:
 
 - Client workspace is on Pro.
-- `ohadstoller@gmail.com` was invited by the user as Admin; Ohad should still accept/confirm the invitation before Daniel's 2FA flow is no longer needed.
 - A new client-owned Railway project was created instead of transferring the older Ohad-owned project.
 - The client-owned app is live and connected to client-owned Postgres.
+- Ohad can manage/read the client-owned project after the 2026-06-20 Railway auth repair.
+- The client-owned `web` service source is bound to GitHub branch `main`, root `/web`.
 - The older Ohad-owned `meital-prices-buster` Railway project and `https://meital.up.railway.app` URL may still exist as a legacy deployment until intentionally decommissioned or transferred.
 
 Remaining ownership/deploy follow-up:
 
-1. Accept/confirm Ohad's Admin invitation from `ohadstoller@gmail.com`.
-2. Connect the client-owned `web` service to GitHub auto-deploy from `ohadstoller/meital-prices-buster`, branch `main`, root `/web`, or explicitly keep manual CLI deploys as the policy.
-3. Decide whether to keep, transfer, or decommission the older Ohad-owned Railway project/URL.
-4. Add a custom/client domain when ready.
-5. Revisit region selection before production traffic if data-residency or latency requires EU hosting.
+1. Decide whether to keep, transfer, or decommission the older Ohad-owned Railway project/URL.
+2. Add a custom/client domain when ready.
+3. Revisit region selection before production traffic if data-residency or latency requires EU hosting.
+4. Keep authenticated Railway CLI/API readback healthy enough to verify deploy metadata after source deploys.
 
 ### Services NOT yet provisioned
 
@@ -79,13 +80,14 @@ Three services on a single Railway project once fully provisioned:
 # Database
 DATABASE_URL=${{Postgres.DATABASE_URL}}            # Railway internal reference in the client-owned project
 
-# OCR (GLM / Zhipu)
-ZHIPU_API_KEY=<secret>
-ZHIPU_MODEL=glm-4v-flash                          # TBD: glm-4v, glm-4.5v
+# OCR
+GOOGLE_CLOUD_VISION_API_KEY=<secret>
+ENABLE_TEST_ONLY_GOOGLE_VISION_OCR=false          # true only for explicit local/test OCR execution
+GOOGLE_VISION_OCR_ALLOW_PRODUCTION_TESTS=false    # production test escape hatch; keep false by default
+OCR_GOOGLE_VISION_TEST_ONLY_ENABLE_EXECUTION=false
 
 # Chat (Claude)
-ANTHROPIC_API_KEY=<secret>
-ANTHROPIC_MODEL=claude-haiku-4-5-20250506          # Upgradable to sonnet
+ANTHROPIC_API_KEY=<secret>                         # optional future chat orchestration
 
 # Analytics (Umami)
 NEXT_PUBLIC_UMAMI_WEBSITE_ID=<uuid>                  # From Umami dashboard after site creation
@@ -96,7 +98,13 @@ NEXT_PUBLIC_SENTRY_DSN=https://<key>@o<org>.ingest.sentry.io/<project>
 SENTRY_AUTH_TOKEN=<secret>                          # For source map uploads
 
 # App config
-NEXT_PUBLIC_ENABLE_MOCKS=true                       # keep true until real backend/API flow is ready
+NEXT_PUBLIC_ENABLE_MOCKS=false                      # true only for local MSW mock mode
+CANONICAL_IDENTITY_DIAGNOSTIC_LOOKUP_ENABLED=false
+CANONICAL_IDENTITY_DIAGNOSTIC_LOOKUP_ACCEPTED=false
+RUNTIME_CANDIDATE_MATCHING_ENABLED=false
+RUNTIME_CANDIDATE_GUARDRAIL_ACCEPTED=false
+OCR_NAME_ONLY_RUNTIME_FEED_ENABLED=false
+VLM_STRUCTURED_INTAKE_REPLAY_ENABLED=false
 RATE_LIMIT_BUCKET_SIZE=10
 RATE_LIMIT_REFILL_RATE=2
 
@@ -129,20 +137,20 @@ TRACKER_SCRIPT_NAME=script.js                      # Default tracker script name
 ### Secrets Management
 
 - **Railway Secret Manager:** All secrets stored as Railway environment variables (encrypted at rest, not exposed in build logs).
-- **`.env.example`:** Checked into repo with placeholder values and comments. No real secrets.
+- **`web/.env.example`:** Checked into repo with placeholder values and comments. No real secrets.
 - **`.env.local`:** Local development only. Listed in `.gitignore`.
 
 ---
 
 ## Deploy Flow
 
-### Current client-owned deployment (manual CLI)
+### Current client-owned deployment
 
 ```
-Developer deploys from local /web with Railway CLI
+Developer merges reviewed code to main
         |
         v
-Railway uploads the /web app to the client-owned web service
+Railway source deploy reads GitHub branch main with root /web
         |
         v
 Railway builds via Railpack
@@ -152,11 +160,13 @@ Railway builds via Railpack
 Traffic serves from https://web-production-f564a.up.railway.app
 ```
 
-**Workflow rule until GitHub auto-deploy is connected:** keep normal code work on feature/infra branches and merge to `main`, then deploy from a clean `/web` checkout with `railway up --detach -m "<summary>"`. Do not treat the current client project as webhook-backed until the Railway source connection is explicitly verified.
+**Workflow rule:** keep normal code work on feature/infra branches, merge to
+`main`, then verify Railway source deployment metadata plus public smoke.
 
 ### Fallback (manual CLI)
 
-`railway up --detach -m "<summary>"` from the `/web` directory is the current client-owned deploy path until GitHub auto-deploy is connected. Use it for:
+`railway up --detach -m "<summary>"` from the `/web` directory is fallback only.
+Use it for:
 - Hotfixes when GitHub is unreachable
 - One-off previews from a non-main branch (not recommended once PR previews are wired)
 
@@ -182,7 +192,9 @@ restartPolicyType = "ON_FAILURE"
 restartPolicyMaxRetries = 3
 ```
 
-> `/api/health` currently exists as a basic liveness route. Railway `healthcheckPath` is still unset; wire it after the backend lands and the route includes the planned database connectivity check.
+> `/api/health` exists and has DB configured/reachable/schema-ready evidence in
+> the current smoke artifacts. Railway `healthcheckPath` may still be unset; set
+> it only after confirming the desired health-check contract for normal deploys.
 
 ---
 
@@ -214,7 +226,7 @@ railway link \
 ### Deploy from local (fallback)
 
 ```bash
-# Preferred deploy path is PR -> merge to main -> Railway webhook.
+# Preferred deploy path is PR -> merge to main -> Railway source deploy.
 # Use this only for an explicit out-of-band deploy:
 railway up --detach -m "deploy: <short summary>"
 
@@ -279,34 +291,38 @@ railway variable unset OLD_VAR --service web
 
 | Provider | Estimated Monthly | Hard Cap | Notes |
 |----------|------------------|----------|-------|
-| Zhipu (GLM OCR) | $0-15 | Set in Zhipu console | Flash tier may be free |
-| Anthropic (Claude Haiku) | $2-30 | Set in Anthropic console | ~$0.002-0.005/session |
+| Google Vision OCR | $0-25 | Set in Google Cloud billing | Current controlled OCR provider |
+| OpenAI VLM diagnostics | $0-40 | Set in OpenAI usage limits | Local/diagnostic experiment path only |
+| Anthropic chat | $0-30 | Set in Anthropic console | Optional future chat orchestration |
 | Sentry | $0 | Free tier 5K events/mo | |
-| **External total** | **$2-45/month** | | |
+| **External total** | **$0-95/month** | | Depends on diagnostic usage |
 
 ### Pessimistic Cost Scenario
 
-If GLM OCR Hebrew quality is insufficient and we fall back to Gemini 2.5 Flash for OCR + Claude Sonnet for chat formatting:
+If repeated VLM diagnostics are enabled and chat formatting moves to a paid
+LLM path, provider spend can exceed the current controlled OCR-only baseline:
 
 | Component | Pessimistic Monthly | Notes |
 |-----------|-------------------|-------|
 | Railway (web + db + Umami) | $11-28 | Same as baseline |
-| Gemini 2.5 Flash (OCR) | $15-40 | ~$0.01-0.03/receipt at scale |
-| Claude Sonnet (chat) | $20-40 | ~$0.01-0.02/session (vs $0.002 for Haiku) |
+| OpenAI VLM diagnostics | $15-40 | Depends on image count/model |
+| Paid chat formatting | $20-40 | Depends on selected model/session count |
 | Sentry | $0 | Free tier |
 | **Pessimistic total** | **$46-108/month** | |
 
 **Trigger conditions for entering the pessimistic scenario:**
-1. GLM Hebrew OCR accuracy fails the 10-receipt benchmark (<80%) AND Gemini Flash is selected as fallback.
-2. Claude Haiku chat quality is deemed insufficient by client review AND Sonnet is required.
-3. Both conditions simultaneously represent the worst case. If only one triggers, costs stay in the $25-55/mo range.
+1. Diagnostic VLM extraction is run repeatedly beyond cached replay fixtures.
+2. Chat formatting is enabled with a paid model for client-facing flows.
+3. Both conditions simultaneously represent the worst case. If only one triggers,
+   costs should stay closer to the baseline.
 
 > If pessimistic costs exceed the $50 Railway re-evaluation threshold from ADR-1, discuss with client before proceeding.
 
 ### Hard Caps (Financial Failsafe)
 
-1. **Anthropic console:** Set monthly spending limit to $50. API returns 429 if exceeded.
-2. **Zhipu console:** Set monthly spending limit to equivalent of $30. API returns error if exceeded.
+1. **Anthropic console:** Set monthly spending limit before enabling paid chat.
+2. **Google Cloud Vision / OpenAI diagnostics:** set provider-side caps or billing
+   alerts before repeated OCR/VLM experiment runs.
 3. **Railway:** Set usage alerts at $30 and $50 thresholds. Railway does not auto-scale beyond plan limits.
 
 ### Monitoring Dashboard
@@ -376,7 +392,7 @@ Railway supports one-click rollback via the dashboard:
 
 Railway supports multiple environments per project:
 
-- **Production:** `main` branch auto-deploys
+- **Production:** `main` branch source-deploys through Railway
 - **Staging:** Create a separate Railway environment linked to a `staging` branch (or PR previews serve this purpose)
 
 For a solo developer on a 4-week timeline, **PR previews are sufficient** as a staging mechanism. A dedicated staging environment is optional.
@@ -387,12 +403,12 @@ For a solo developer on a 4-week timeline, **PR previews are sufficient** as a s
 
 - [x] Client-owned `web` service is deployed and returns HTTP 200
 - [x] Client-owned Railway Postgres is provisioned and Phase 1a `db:verify` passes
-- [ ] Push to `main` branch triggers client-owned Railway build and deploy
-- [ ] Health check (`GET /api/health`) returns 200 with `db: "connected"` after the health route includes the planned DB check
+- [x] Client-owned `web` service is source-bound to GitHub branch `main`, root `/web`
+- [x] Health check (`GET /api/health`) returns 200 with DB configured/reachable/schema-ready evidence in current smoke artifacts
 - [ ] HTTPS is live on custom domain (no mixed content warnings)
 - [ ] Umami is accessible at analytics subdomain
 - [ ] Environment variables are set and not exposed in build logs
-- [ ] `.env.example` is in repo with all variable names and placeholder values
+- [x] `web/.env.example` is in repo with current local placeholders
 - [ ] Railway usage dashboard shows resource consumption
-- [ ] Anthropic and Zhipu spend caps are configured in their respective consoles
+- [ ] Provider spend caps/alerts are configured for active OCR/LLM/VLM providers
 - [ ] `pg_dump` produces a valid backup file

@@ -64,10 +64,11 @@ export interface MatchedProduct {
   cheapestChain: string;
   cheapestStore: string;
   cheapestCity: string;
-  /** "barcode" = exact EAN/source code, "source_code" = seed source-code proof, "active_alias" = approved exact alias, "runtime_candidate" = guarded runtime-only name/package candidate. */
+  /** "barcode" = exact EAN/source code, "source_code" = seed source-code proof, "chain_short_code" = guarded chain-specific suffix candidate, "active_alias" = approved exact alias, "runtime_candidate" = guarded runtime-only name/package candidate. */
   matchType:
     | "barcode"
     | "source_code"
+    | "chain_short_code"
     | "active_alias"
     | "runtime_candidate"
     /** @deprecated Legacy name retained for old persisted/mock sessions only. */
@@ -76,6 +77,7 @@ export interface MatchedProduct {
     kind:
       | "global_barcode"
       | "private_source_code"
+      | "chain_short_code"
       | "active_alias"
       | "runtime_candidate";
     /** Short user-facing match evidence label. */
@@ -115,6 +117,7 @@ export interface MatchDiagnostic {
   reason: string;
   matchKind?:
     | "source_code"
+    | "chain_short_code"
     | "active_alias"
     | "runtime_candidate"
     | "identity_index"
@@ -288,6 +291,7 @@ export interface ScanResponse {
     broadFuzzyMatchingEnabled?: boolean;
     canonicalIdentityDiagnosticLookupEnabled?: boolean;
     guardedRuntimeCandidateMatchingEnabled?: boolean;
+    chainShortCodeMatchingEnabled?: boolean;
     matchingMode?: "exact_and_alias_only" | "guarded_runtime_candidates";
     runtimeCandidateMatchingEnabled?: boolean;
     ocrProviderConfigured: boolean;

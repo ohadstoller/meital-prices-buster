@@ -12,6 +12,7 @@ const PRICE_PATTERN = /(?<!\d)(\d{1,4}[.,]\d{2})(?!\d)/gu;
 const UNIT_MARKER_PATTERN = /^(?:יח|קג)\s+/u;
 const LEADING_NOISE_NUMBER_PATTERN =
   /^(?:\d{1,4}|[.,]?\d+[.,]\d+)\s+(?=[\p{L}])/u;
+const GENERIC_PRODUCT_NAME_TOKENS = new Set(["גרם", "ליטר", "מל", "קג", "יח"]);
 const MIN_COLUMNAR_PRODUCT_CANDIDATES = 4;
 const MIN_STANDALONE_AMOUNT_BLOCK_ROWS = 2;
 
@@ -789,13 +790,39 @@ function averageLayoutConfidence(tokens: LayoutTokenModel[]) {
 }
 
 function findSourceRowIndexes(rows: string[], receiptCode: string, rawName: string) {
-  const firstNameToken = rawName.split(/\s+/u).find(Boolean);
+  const requiredNameTokens = extractSourceRowNameTokens(rawName);
   return rows.reduce<number[]>((indexes, row, rowIndex) => {
-    if (row.includes(receiptCode) || (firstNameToken && row.includes(firstNameToken))) {
+    if (row.includes(receiptCode)) {
+      indexes.push(rowIndex);
+      return indexes;
+    }
+
+    if (
+      !rowContainsDifferentSourceCode(row, receiptCode) &&
+      rowContainsRequiredNameEvidence(row, requiredNameTokens)
+    ) {
       indexes.push(rowIndex);
     }
     return indexes;
   }, []);
+}
+
+function rowContainsDifferentSourceCode(row: string, receiptCode: string) {
+  return [...row.matchAll(SOURCE_CODE_PATTERN)].some((match) => match[0] !== receiptCode);
+}
+
+function extractSourceRowNameTokens(rawName: string) {
+  return rawName
+    .split(/\s+/u)
+    .map((token) => token.trim())
+    .filter((token) => /[\u0590-\u05ff]/u.test(token))
+    .filter((token) => token.length >= 2)
+    .filter((token) => !GENERIC_PRODUCT_NAME_TOKENS.has(token));
+}
+
+function rowContainsRequiredNameEvidence(row: string, requiredNameTokens: string[]) {
+  if (requiredNameTokens.length === 0) return false;
+  return requiredNameTokens.every((token) => row.includes(token));
 }
 
 function hasInlinePriceEvidence(rows: string[], receiptCode: string) {

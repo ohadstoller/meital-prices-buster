@@ -182,9 +182,13 @@ Meital is designed around data minimization:
 | Storage limitation | `scan_sessions` expire after 30 minutes |
 | Security safeguards | TLS, EXIF stripping, magic-byte validation, secrets in Railway |
 | User rights | No account and no durable user profile in v1 |
-| Cross-border transfer | OCR provider decision must be documented before production |
+| Cross-border transfer | Current controlled OCR uses Google Vision; production arbitrary-receipt OCR/VLM policy must be documented before real traffic |
 
-The OCR provider decision is still open. GLM/Zhipu may be cheaper, while Gemini may be simpler from a jurisdiction and procurement standpoint. This decision belongs in the backend implementation phase after a Hebrew receipt OCR benchmark.
+The current controlled OCR path uses Google Vision for exact code+price intake
+evidence. That does not settle the production policy for arbitrary receipts or
+diagnostic VLM extraction. Any production OCR/VLM provider change must document
+privacy posture, spend caps, retention behavior, and benchmark evidence before
+real traffic.
 
 ## Threat Model
 

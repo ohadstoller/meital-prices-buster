@@ -5,6 +5,7 @@ import {
 import {
   loadActiveAliasCatalog,
   loadManualSeedDemoCatalog,
+  loadTargetedRuntimeCatalog,
   saveScanSession,
 } from "@/lib/server/mvp-catalog-repository";
 import {
@@ -23,7 +24,7 @@ import {
   type ParsedScanRequest,
   ScanRequestValidationError,
 } from "@/lib/server/scan-request";
-import type { ApiError, MatchDiagnostic, ScanDebugTrace, ScanResponse } from "@/types/api";
+import type { ApiError, MatchDiagnostic, ScanDebugTrace, ScanResponse, Store } from "@/types/api";
 
 export const runtime = "nodejs";
 
@@ -39,10 +40,22 @@ export async function POST(request: Request) {
   try {
     const parsedRequest = await parseScanRequest(request);
     const intake = await resolveReceiptIntake(parsedRequest);
-    const [catalogRows, activeAliasRows] = await Promise.all([
-      loadManualSeedDemoCatalog(),
-      loadActiveAliasCatalog(),
-    ]);
+    const runtimeReceiptStore = resolveRuntimeReceiptStore(
+      parsedRequest.receiptStore,
+      intake.sanitizedHeaderText,
+    );
+    const { catalogRows, activeAliasRows } =
+      parsedRequest.intakeMode === "manual_seed_demo_without_ocr"
+        ? {
+            catalogRows: await loadManualSeedDemoCatalog(),
+            activeAliasRows: await loadActiveAliasCatalog(),
+          }
+        : await loadTargetedRuntimeCatalog({
+            receiptLines: intake.receiptLines,
+            receiptStore: runtimeReceiptStore,
+            enableChainShortCodeMatching: isChainShortCodeMatchingEnabled(),
+            enableActiveAliasMatching: true,
+          });
     const snapshotDate =
       latestSnapshotDate([...catalogRows, ...activeAliasRows]) ?? currentDate();
     const result = buildRuntimeScanResponse({
@@ -52,12 +65,13 @@ export async function POST(request: Request) {
       enableLivePriceComparison: true,
       enableRuntimeCandidateMatching: isRuntimeCandidateMatchingEnabled(),
       runtimeCandidateGuardrailAccepted: isRuntimeCandidateGuardrailAccepted(),
+      enableChainShortCodeMatching: isChainShortCodeMatchingEnabled(),
       enableCanonicalIdentityDiagnosticLookup:
         isCanonicalIdentityDiagnosticLookupEnabled(),
       canonicalIdentityDiagnosticAccepted:
         isCanonicalIdentityDiagnosticLookupAccepted(),
       ocrExactCodeRuntimeFeedAccepted: intake.ocrExactCodeRuntimeFeedAccepted,
-      receiptStore: parsedRequest.receiptStore,
+      receiptStore: runtimeReceiptStore,
       snapshotDate,
     });
 
@@ -339,8 +353,34 @@ function latestSnapshotDate(rows: Array<{ snapshotDate: string | null }>) {
     .at(-1);
 }
 
+function resolveRuntimeReceiptStore(
+  requestStore: Store,
+  sanitizedHeaderText: string | null,
+): Store {
+  const headerText = sanitizedHeaderText ?? "";
+  if (headerText.includes("shufersal")) {
+    return {
+      ...requestStore,
+      chain: "שופרסל",
+      name: requestStore.name === "MVP proof receipt" ? "שופרסל" : requestStore.name,
+    };
+  }
+  if (headerText.includes("rami_levy")) {
+    return {
+      ...requestStore,
+      chain: "רמי לוי",
+      name: requestStore.name === "MVP proof receipt" ? "רמי לוי" : requestStore.name,
+    };
+  }
+  return requestStore;
+}
+
 function currentDate() {
   return new Date().toISOString().slice(0, 10);
+}
+
+function isChainShortCodeMatchingEnabled() {
+  return process.env.ENABLE_CHAIN_SHORT_CODE_MATCHING !== "false";
 }
 
 function isRuntimeCandidateMatchingEnabled() {

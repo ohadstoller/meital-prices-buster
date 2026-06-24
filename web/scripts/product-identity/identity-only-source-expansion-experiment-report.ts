@@ -12,6 +12,10 @@ import {
   mapStagingRowsToIdentityOnlyCatalogRows,
   type OfficialCatalogStagingRow,
 } from "../../src/lib/product-identity/identity-only-source-expansion-experiment";
+import {
+  DEFAULT_DIAGNOSTIC_CHAIN_CODES,
+  DEFAULT_LOCAL_DIAGNOSTIC_DATABASE_URL,
+} from "./diagnostic-config";
 
 const require = createRequire(import.meta.url);
 const { Client } = require("pg") as {
@@ -53,13 +57,12 @@ interface CliReport {
 }
 
 const WEB_ROOT = process.cwd();
-const DEFAULT_LOCAL_DATABASE_URL = "postgresql:///meital_runtime_candidate_e2e_20260619_2008";
-const DEFAULT_CHAIN_CODES = ["7290027600007", "7290058140886"];
+const DEFAULT_CHAIN_CODES = [...DEFAULT_DIAGNOSTIC_CHAIN_CODES];
 
 async function main() {
   const options = parseArgs(process.argv.slice(2));
   const databaseUrl =
-    options.databaseUrl ?? process.env.DATABASE_URL ?? DEFAULT_LOCAL_DATABASE_URL;
+    options.databaseUrl ?? process.env.DATABASE_URL ?? DEFAULT_LOCAL_DIAGNOSTIC_DATABASE_URL;
   const inputPath = path.resolve(WEB_ROOT, options.inputPath);
   const stagingPath = path.resolve(WEB_ROOT, options.stagingPath);
   const input = loadJson(inputPath);

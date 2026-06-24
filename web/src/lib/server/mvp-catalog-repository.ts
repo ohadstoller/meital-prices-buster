@@ -1,8 +1,10 @@
-import type { ScanResponse } from "@/types/api";
+import type { ScanResponse, Store } from "@/types/api";
 import type {
+  ReceiptLineInput,
   RuntimeActiveAliasRow,
   RuntimeCatalogRow,
 } from "@/lib/backend/runtime-matcher";
+import { normalizeProductName } from "@/lib/product-identity/normalize-product-name";
 import { queryDatabase } from "./db";
 
 const MANUAL_SEED_DEMO_CHAIN_CODES = ["7290027600007", "7290058140886"];
@@ -17,10 +19,360 @@ const LATEST_PORTAL_STAGING_SNAPSHOT_DATE_SQL = `
           ORDER BY import_snapshots.id DESC
           LIMIT 1
         `;
+const REGULAR_PRICE_LATERAL_JOIN_SQL = `
+      LEFT JOIN LATERAL (
+        SELECT
+          store_prices.snapshot_date,
+          store_prices.price,
+          store_prices.unit_price,
+          store_prices.price_update_date
+        FROM store_prices
+        WHERE store_prices.source_product_id = sp.id
+          AND (stores.id IS NULL OR store_prices.store_id = stores.id)
+          AND store_prices.snapshot_date = (${LATEST_PORTAL_STAGING_SNAPSHOT_DATE_SQL})
+        ORDER BY store_prices.snapshot_date DESC, store_prices.imported_at DESC
+        LIMIT 1
+      ) latest_price ON true
+    `;
+const EFFECTIVE_PRICE_LATERAL_JOIN_SQL = `
+      LEFT JOIN LATERAL (
+        SELECT
+          store_prices.snapshot_date,
+          CASE
+            WHEN effective_store_prices.promo_status IN ('regular_price', 'safe_effective_price')
+              THEN COALESCE(effective_store_prices.effective_price, store_prices.price)
+            ELSE store_prices.price
+          END AS price,
+          store_prices.unit_price,
+          store_prices.price_update_date
+        FROM store_prices
+        LEFT JOIN effective_store_prices
+          ON effective_store_prices.store_price_id = store_prices.id
+        WHERE store_prices.source_product_id = sp.id
+          AND (stores.id IS NULL OR store_prices.store_id = stores.id)
+          AND store_prices.snapshot_date = (${LATEST_PORTAL_STAGING_SNAPSHOT_DATE_SQL})
+        ORDER BY
+          store_prices.snapshot_date DESC,
+          CASE
+            WHEN effective_store_prices.promo_status IN ('regular_price', 'safe_effective_price')
+              THEN COALESCE(effective_store_prices.effective_price, store_prices.price)
+            ELSE store_prices.price
+          END ASC NULLS LAST,
+          COALESCE(effective_store_prices.updated_at, store_prices.imported_at) DESC
+        LIMIT 1
+      ) latest_price ON true
+    `;
+const SHORT_CODE_SOURCE_PRODUCTS_WITH_TABLE_SQL = `
+      short_code_source_products AS (
+        SELECT
+          chain_short_code_candidates.source_product_id AS id,
+          chain_short_code_candidates.short_code AS chain_short_code
+        FROM receipt_codes
+        JOIN chain_short_code_candidates
+          ON chain_short_code_candidates.short_code = receipt_codes.code
+         AND chain_short_code_candidates.chain_key = $3::text
+         AND chain_short_code_candidates.candidate_status = 'active_runtime'
+        WHERE $3::text = 'shufersal'
+          AND $4::boolean = true
+      ),
+`;
+const SHORT_CODE_SOURCE_PRODUCTS_DISABLED_SQL = `
+      short_code_source_products AS (
+        SELECT NULL::bigint AS id, NULL::text AS chain_short_code
+        WHERE false
+      ),
+`;
+
+function targetedSourceCandidatesCteSql({
+  includeChainShortCodeCandidates,
+}: {
+  includeChainShortCodeCandidates: boolean;
+}) {
+  return `
+      WITH receipt_codes(code) AS (
+        SELECT DISTINCT unnest($1::text[])
+      ),
+      latest_snapshot AS (
+        ${LATEST_PORTAL_STAGING_SNAPSHOT_DATE_SQL}
+      ),
+      exact_source_products AS (
+        SELECT sp.id, NULL::text AS chain_short_code
+        FROM receipt_codes
+        JOIN source_products sp ON sp.source_item_code = receipt_codes.code
+        JOIN chains ON chains.id = sp.chain_id
+        WHERE chains.chain_code = ANY($2::text[])
+      ),
+      ${
+        includeChainShortCodeCandidates
+          ? SHORT_CODE_SOURCE_PRODUCTS_WITH_TABLE_SQL
+          : SHORT_CODE_SOURCE_PRODUCTS_DISABLED_SQL
+      }
+      candidate_source_products AS (
+        SELECT
+          id,
+          array_remove(array_agg(DISTINCT chain_short_code), NULL) AS chain_short_codes
+        FROM (
+          SELECT id, chain_short_code FROM exact_source_products
+          UNION ALL
+          SELECT id, chain_short_code FROM short_code_source_products
+        ) candidates
+        GROUP BY id
+      )
+    `;
+}
+const TARGETED_SOURCE_CATALOG_SELECT_SQL = `
+      SELECT
+        sp.id::text AS source_product_id,
+        sp.source_item_code,
+        candidate_source_products.chain_short_codes,
+        sp.source_item_name,
+        sp.normalized_name AS normalized_source_name,
+        sp.barcode_kind,
+        pa.canonical_product_id::text AS canonical_product_id,
+        cp.canonical_name,
+        cp.normalized_name AS normalized_canonical_name,
+        chains.chain_code,
+        chains.name AS chain_name,
+        chains.hebrew_name AS chain_hebrew_name,
+        stores.name AS store_name,
+        COALESCE(stores.raw->>'store_ref', stores.external_store_id, sp.raw->>'store_ref') AS store_ref,
+        stores.city AS store_city,
+        store_prices.snapshot_date::text AS snapshot_date,
+    `;
+const TARGETED_SOURCE_CATALOG_FROM_SQL = `
+        store_prices.unit_price::text AS unit_price,
+        store_prices.price_update_date::text AS price_update_date,
+        sp.brand,
+        sp.manufacturer_name,
+        sp.quantity_value::text AS quantity_value,
+        sp.quantity_unit,
+        sp.unit_of_measure,
+        sp.pack_count,
+        COALESCE((pa.reasons->>'customer_facing_cheaper_eligible')::boolean, true)
+          AS customer_facing_cheaper_eligible
+      FROM candidate_source_products
+      JOIN source_products sp ON sp.id = candidate_source_products.id
+      JOIN chains ON chains.id = sp.chain_id
+      JOIN product_aliases pa
+        ON pa.normalized_alias = sp.source_item_code
+       AND pa.alias_type = 'barcode'
+       AND pa.alias_creation_method = 'barcode_global'
+       AND pa.active = false
+       AND pa.source_product_id IS NULL
+       AND pa.reasons->>'seed_policy' = $5
+      JOIN canonical_products cp ON cp.id = pa.canonical_product_id
+      LEFT JOIN store_prices
+        ON store_prices.source_product_id = sp.id
+       AND store_prices.snapshot_date = (SELECT snapshot_date FROM latest_snapshot)
+      LEFT JOIN stores ON stores.id = store_prices.store_id
+    `;
+function targetedEffectiveSourceCatalogSql(includeChainShortCodeCandidates: boolean) {
+  return `
+      ${targetedSourceCandidatesCteSql({ includeChainShortCodeCandidates })}
+      ${TARGETED_SOURCE_CATALOG_SELECT_SQL}
+        CASE
+          WHEN effective_store_prices.promo_status IN ('regular_price', 'safe_effective_price')
+            THEN COALESCE(effective_store_prices.effective_price, store_prices.price)
+          ELSE store_prices.price
+        END::text AS price,
+        effective_store_prices.effective_price_source::text AS effective_price_source,
+        effective_store_prices.promo_status::text AS promo_status,
+        effective_store_prices.safe_promo_min_qty::text AS safe_promo_min_qty,
+      ${TARGETED_SOURCE_CATALOG_FROM_SQL}
+      LEFT JOIN effective_store_prices
+        ON effective_store_prices.store_price_id = store_prices.id
+      ORDER BY
+        sp.source_item_code ASC,
+        CASE
+          WHEN effective_store_prices.promo_status IN ('regular_price', 'safe_effective_price')
+            THEN COALESCE(effective_store_prices.effective_price, store_prices.price)
+          ELSE store_prices.price
+        END ASC NULLS LAST,
+        store_prices.id ASC
+    `;
+}
+
+function targetedRegularSourceCatalogSql(includeChainShortCodeCandidates: boolean) {
+  return `
+      ${targetedSourceCandidatesCteSql({ includeChainShortCodeCandidates })}
+      ${TARGETED_SOURCE_CATALOG_SELECT_SQL}
+        store_prices.price::text AS price,
+        NULL::text AS effective_price_source,
+        NULL::text AS promo_status,
+        NULL::text AS safe_promo_min_qty,
+      ${TARGETED_SOURCE_CATALOG_FROM_SQL}
+      ORDER BY sp.source_item_code ASC, store_prices.price ASC NULLS LAST, store_prices.id ASC
+    `;
+}
+const TARGETED_ACTIVE_ALIAS_CANDIDATES_CTE_SQL = `
+      WITH receipt_names(normalized_name) AS (
+        SELECT DISTINCT unnest($1::text[])
+      ),
+      latest_snapshot AS (
+        ${LATEST_PORTAL_STAGING_SNAPSHOT_DATE_SQL}
+      )
+    `;
+const TARGETED_ACTIVE_ALIAS_SELECT_SQL = `
+      SELECT
+        pa.id::text AS alias_id,
+        pa.alias_name,
+        pa.normalized_alias,
+        pa.alias_type,
+        pa.alias_creation_method,
+        pa.confidence::text AS alias_confidence,
+        sp.id::text AS source_product_id,
+        sp.source_item_code,
+        sp.source_item_name,
+        sp.normalized_name AS normalized_source_name,
+        sp.barcode_kind,
+        pa.canonical_product_id::text AS canonical_product_id,
+        cp.canonical_name,
+        cp.normalized_name AS normalized_canonical_name,
+        chains.chain_code,
+        chains.name AS chain_name,
+        chains.hebrew_name AS chain_hebrew_name,
+        stores.name AS store_name,
+        COALESCE(stores.raw->>'store_ref', stores.external_store_id, sp.raw->>'store_ref') AS store_ref,
+        stores.city AS store_city,
+        store_prices.snapshot_date::text AS snapshot_date,
+    `;
+const TARGETED_ACTIVE_ALIAS_FROM_SQL = `
+        store_prices.unit_price::text AS unit_price,
+        store_prices.price_update_date::text AS price_update_date,
+        sp.brand,
+        sp.manufacturer_name,
+        sp.quantity_value::text AS quantity_value,
+        sp.quantity_unit,
+        sp.unit_of_measure,
+        sp.pack_count,
+        COALESCE((pa.reasons->>'customer_facing_cheaper_eligible')::boolean, true)
+          AS customer_facing_cheaper_eligible
+      FROM receipt_names
+      JOIN product_aliases pa
+        ON pa.normalized_alias = receipt_names.normalized_name
+       AND pa.active = true
+       AND pa.source_product_id IS NOT NULL
+      JOIN canonical_products cp ON cp.id = pa.canonical_product_id
+      JOIN source_products sp ON sp.id = pa.source_product_id
+      JOIN chains ON chains.id = sp.chain_id
+      LEFT JOIN store_prices
+        ON store_prices.source_product_id = sp.id
+       AND store_prices.snapshot_date = (SELECT snapshot_date FROM latest_snapshot)
+      LEFT JOIN stores ON stores.id = store_prices.store_id
+    `;
+const TARGETED_EFFECTIVE_ACTIVE_ALIAS_SQL = `
+      ${TARGETED_ACTIVE_ALIAS_CANDIDATES_CTE_SQL}
+      ${TARGETED_ACTIVE_ALIAS_SELECT_SQL}
+        CASE
+          WHEN effective_store_prices.promo_status IN ('regular_price', 'safe_effective_price')
+            THEN COALESCE(effective_store_prices.effective_price, store_prices.price)
+          ELSE store_prices.price
+        END::text AS price,
+        effective_store_prices.effective_price_source::text AS effective_price_source,
+        effective_store_prices.promo_status::text AS promo_status,
+        effective_store_prices.safe_promo_min_qty::text AS safe_promo_min_qty,
+      ${TARGETED_ACTIVE_ALIAS_FROM_SQL}
+      LEFT JOIN effective_store_prices
+        ON effective_store_prices.store_price_id = store_prices.id
+      WHERE chains.chain_code = ANY($2::text[])
+      ORDER BY pa.normalized_alias ASC, price ASC NULLS LAST, store_prices.id ASC
+    `;
+const TARGETED_REGULAR_ACTIVE_ALIAS_SQL = `
+      ${TARGETED_ACTIVE_ALIAS_CANDIDATES_CTE_SQL}
+      ${TARGETED_ACTIVE_ALIAS_SELECT_SQL}
+        store_prices.price::text AS price,
+        NULL::text AS effective_price_source,
+        NULL::text AS promo_status,
+        NULL::text AS safe_promo_min_qty,
+      ${TARGETED_ACTIVE_ALIAS_FROM_SQL}
+      WHERE chains.chain_code = ANY($2::text[])
+      ORDER BY pa.normalized_alias ASC, store_prices.price ASC NULLS LAST, store_prices.id ASC
+    `;
+
+interface RuntimeCatalogDbRow {
+  source_product_id: string;
+  source_item_code: string;
+  chain_short_codes?: string[] | null;
+  source_item_name: string;
+  normalized_source_name: string;
+  barcode_kind: string;
+  canonical_product_id: string;
+  canonical_name: string;
+  normalized_canonical_name: string;
+  chain_code: string | null;
+  chain_name: string;
+  chain_hebrew_name: string | null;
+  store_name: string | null;
+  store_ref: string | null;
+  store_city: string | null;
+  snapshot_date: string | null;
+  price: string | null;
+  unit_price: string | null;
+  price_update_date: string | null;
+  brand: string | null;
+  manufacturer_name: string | null;
+  quantity_value: string | null;
+  quantity_unit: string | null;
+  unit_of_measure: string | null;
+  pack_count: number | null;
+  customer_facing_cheaper_eligible: boolean;
+  effective_price_source?: string | null;
+  promo_status?: string | null;
+  safe_promo_min_qty?: string | null;
+}
+
+interface RuntimeActiveAliasDbRow extends RuntimeCatalogDbRow {
+  alias_id: string;
+  alias_name: string;
+  normalized_alias: string;
+  alias_type: string;
+  alias_creation_method: string;
+  alias_confidence: string;
+}
+
+export interface TargetedRuntimeCatalogInput {
+  receiptLines: ReceiptLineInput[];
+  receiptStore: Store;
+  enableChainShortCodeMatching: boolean;
+  enableActiveAliasMatching: boolean;
+}
+
+export interface TargetedRuntimeCatalogResult {
+  catalogRows: RuntimeCatalogRow[];
+  activeAliasRows: RuntimeActiveAliasRow[];
+}
+
+type RepositoryChainKey = "shufersal" | "rami_levy";
+
+export async function loadTargetedRuntimeCatalog(
+  input: TargetedRuntimeCatalogInput,
+): Promise<TargetedRuntimeCatalogResult> {
+  const receiptCodes = extractReceiptCodes(input.receiptLines);
+  const receiptNames = extractReceiptNames(input.receiptLines);
+  const receiptChainKey = classifyReceiptStoreForRepository(input.receiptStore);
+  const effectivePricesAvailable = await hasEffectiveStorePricesTable();
+  const [catalogRows, activeAliasRows] = await Promise.all([
+    loadTargetedSourceCatalogRows({
+      receiptCodes,
+      receiptChainKey,
+      effectivePricesAvailable,
+      enableChainShortCodeMatching: input.enableChainShortCodeMatching,
+    }),
+    input.enableActiveAliasMatching
+      ? loadTargetedActiveAliasRows({
+          normalizedReceiptNames: receiptNames,
+          effectivePricesAvailable,
+        })
+      : Promise.resolve([]),
+  ]);
+
+  return { catalogRows, activeAliasRows };
+}
 
 export async function loadManualSeedDemoCatalog(): Promise<RuntimeCatalogRow[]> {
   // This is an internal demo bridge over inactive seed aliases. Runtime alias
   // matching stays disabled until the evaluator/promotion gates explicitly move.
+  const latestPriceJoinSql = await loadLatestPriceLateralJoinSql();
   const result = await queryDatabase<{
     source_product_id: string;
     source_item_code: string;
@@ -89,19 +441,7 @@ export async function loadManualSeedDemoCatalog(): Promise<RuntimeCatalogRow[]> 
       LEFT JOIN stores
         ON stores.chain_id = sp.chain_id
        AND stores.raw->>'store_ref' = sp.raw->>'store_ref'
-      LEFT JOIN LATERAL (
-        SELECT
-          store_prices.snapshot_date,
-          store_prices.price,
-          store_prices.unit_price,
-          store_prices.price_update_date
-        FROM store_prices
-        WHERE store_prices.source_product_id = sp.id
-          AND (stores.id IS NULL OR store_prices.store_id = stores.id)
-          AND store_prices.snapshot_date = (${LATEST_PORTAL_STAGING_SNAPSHOT_DATE_SQL})
-        ORDER BY store_prices.snapshot_date DESC, store_prices.imported_at DESC
-        LIMIT 1
-      ) latest_price ON true
+      ${latestPriceJoinSql}
       WHERE chains.chain_code = ANY($1::text[])
       ORDER BY cp.canonical_name ASC, chains.name ASC, sp.source_item_code ASC
     `,
@@ -138,6 +478,7 @@ export async function loadManualSeedDemoCatalog(): Promise<RuntimeCatalogRow[]> 
 }
 
 export async function loadActiveAliasCatalog(): Promise<RuntimeActiveAliasRow[]> {
+  const latestPriceJoinSql = await loadLatestPriceLateralJoinSql();
   const result = await queryDatabase<{
     alias_id: string;
     alias_name: string;
@@ -212,19 +553,7 @@ export async function loadActiveAliasCatalog(): Promise<RuntimeActiveAliasRow[]>
       LEFT JOIN stores
         ON stores.chain_id = sp.chain_id
        AND stores.raw->>'store_ref' = sp.raw->>'store_ref'
-      LEFT JOIN LATERAL (
-        SELECT
-          store_prices.snapshot_date,
-          store_prices.price,
-          store_prices.unit_price,
-          store_prices.price_update_date
-        FROM store_prices
-        WHERE store_prices.source_product_id = sp.id
-          AND (stores.id IS NULL OR store_prices.store_id = stores.id)
-          AND store_prices.snapshot_date = (${LATEST_PORTAL_STAGING_SNAPSHOT_DATE_SQL})
-        ORDER BY store_prices.snapshot_date DESC, store_prices.imported_at DESC
-        LIMIT 1
-      ) latest_price ON true
+      ${latestPriceJoinSql}
       WHERE pa.active = true
         AND pa.source_product_id IS NOT NULL
         AND chains.chain_code = ANY($1::text[])
@@ -266,6 +595,171 @@ export async function loadActiveAliasCatalog(): Promise<RuntimeActiveAliasRow[]>
     packCount: row.pack_count,
     customerFacingCheaperEligible: row.customer_facing_cheaper_eligible,
   }));
+}
+
+async function loadTargetedSourceCatalogRows({
+  receiptCodes,
+  receiptChainKey,
+  effectivePricesAvailable,
+  enableChainShortCodeMatching,
+}: {
+  receiptCodes: string[];
+  receiptChainKey: RepositoryChainKey | null;
+  effectivePricesAvailable: boolean;
+  enableChainShortCodeMatching: boolean;
+}): Promise<RuntimeCatalogRow[]> {
+  if (receiptCodes.length === 0) return [];
+  const includeChainShortCodeCandidates =
+    enableChainShortCodeMatching &&
+    receiptChainKey === "shufersal" &&
+    (await hasChainShortCodeCandidatesTable());
+
+  const result = await queryDatabase<RuntimeCatalogDbRow>(
+    effectivePricesAvailable
+      ? targetedEffectiveSourceCatalogSql(includeChainShortCodeCandidates)
+      : targetedRegularSourceCatalogSql(includeChainShortCodeCandidates),
+    [
+      receiptCodes,
+      MANUAL_SEED_DEMO_CHAIN_CODES,
+      receiptChainKey,
+      enableChainShortCodeMatching,
+      MANUAL_SEED_DEMO_ALIAS_POLICY,
+    ],
+  );
+
+  return result.rows.map(mapRuntimeCatalogDbRow);
+}
+
+async function loadTargetedActiveAliasRows({
+  normalizedReceiptNames,
+  effectivePricesAvailable,
+}: {
+  normalizedReceiptNames: string[];
+  effectivePricesAvailable: boolean;
+}): Promise<RuntimeActiveAliasRow[]> {
+  if (normalizedReceiptNames.length === 0) return [];
+
+  const result = await queryDatabase<RuntimeActiveAliasDbRow>(
+    effectivePricesAvailable
+      ? TARGETED_EFFECTIVE_ACTIVE_ALIAS_SQL
+      : TARGETED_REGULAR_ACTIVE_ALIAS_SQL,
+    [normalizedReceiptNames, MANUAL_SEED_DEMO_CHAIN_CODES],
+  );
+
+  return result.rows.map((row) => ({
+    ...mapRuntimeCatalogDbRow(row),
+    aliasId: row.alias_id,
+    aliasName: row.alias_name,
+    normalizedAlias: row.normalized_alias,
+    aliasType: row.alias_type,
+    aliasCreationMethod: row.alias_creation_method,
+    aliasConfidence: Number.parseFloat(row.alias_confidence),
+  }));
+}
+
+function mapRuntimeCatalogDbRow(row: RuntimeCatalogDbRow): RuntimeCatalogRow {
+  return {
+    sourceProductId: row.source_product_id,
+    sourceItemCode: row.source_item_code,
+    chainShortCodes: row.chain_short_codes ?? [],
+    sourceItemName: row.source_item_name,
+    normalizedSourceName: row.normalized_source_name,
+    barcodeKind: row.barcode_kind,
+    canonicalProductId: row.canonical_product_id,
+    canonicalName: row.canonical_name,
+    normalizedCanonicalName: row.normalized_canonical_name,
+    chainCode: row.chain_code,
+    chainName: row.chain_name,
+    chainHebrewName: row.chain_hebrew_name,
+    storeName: row.store_name,
+    storeRef: row.store_ref,
+    storeCity: row.store_city,
+    snapshotDate: row.snapshot_date,
+    price: parseNullableNumber(row.price),
+    unitPrice: parseNullableNumber(row.unit_price),
+    priceUpdateDate: row.price_update_date,
+    brand: row.brand,
+    manufacturerName: row.manufacturer_name,
+    quantityValue: parseNullableNumber(row.quantity_value),
+    quantityUnit: row.quantity_unit,
+    unitOfMeasure: row.unit_of_measure,
+    packCount: row.pack_count,
+    customerFacingCheaperEligible: row.customer_facing_cheaper_eligible,
+    effectivePriceSource: row.effective_price_source ?? null,
+    promoStatus: row.promo_status ?? null,
+    safePromoMinQty: parseNullableNumber(row.safe_promo_min_qty ?? null),
+  };
+}
+
+function extractReceiptCodes(lines: ReceiptLineInput[]) {
+  return [
+    ...new Set(
+      lines
+        .map((line) => String(line.itemCode ?? "").replace(/\D/g, ""))
+        .filter((code) => code.length >= 5),
+    ),
+  ];
+}
+
+function extractReceiptNames(lines: ReceiptLineInput[]) {
+  return [
+    ...new Set(
+      lines
+        .map((line) => normalizeProductName(line.rawName))
+        .filter((value): value is string => Boolean(value)),
+    ),
+  ];
+}
+
+function classifyReceiptStoreForRepository(store: Store): RepositoryChainKey | null {
+  const normalized = `${store.chain} ${store.name}`.toLowerCase();
+  if (
+    normalized.includes("7290027600007") ||
+    normalized.includes("shufersal") ||
+    normalized.includes("שופרסל")
+  ) {
+    return "shufersal";
+  }
+  if (
+    normalized.includes("7290058140886") ||
+    normalized.includes("rami") ||
+    normalized.includes("רמי לוי")
+  ) {
+    return "rami_levy";
+  }
+  return null;
+}
+
+async function loadLatestPriceLateralJoinSql() {
+  return (await hasEffectiveStorePricesTable())
+    ? EFFECTIVE_PRICE_LATERAL_JOIN_SQL
+    : REGULAR_PRICE_LATERAL_JOIN_SQL;
+}
+
+async function hasEffectiveStorePricesTable() {
+  try {
+    const result = await queryDatabase<{ present: boolean }>(
+      `
+        SELECT to_regclass('public.effective_store_prices') IS NOT NULL AS present
+      `,
+    );
+    return result.rows[0]?.present === true;
+  } catch {
+    return false;
+  }
+}
+
+async function hasChainShortCodeCandidatesTable() {
+  try {
+    const result = await queryDatabase<{ present: boolean }>(
+      `
+        SELECT to_regclass('public.chain_short_code_candidates') IS NOT NULL AS present
+      `,
+    );
+    return result.rows[0]?.present === true;
+  } catch {
+    return false;
+  }
 }
 
 export async function saveScanSession(response: ScanResponse): Promise<string> {

@@ -12,6 +12,7 @@ const APPLICATION_TABLES = [
   "product_aliases",
   "store_prices",
   "promotions",
+  "chain_short_code_candidates",
   "product_match_candidates",
   "insights",
   "scan_sessions",
@@ -39,6 +40,9 @@ const REQUIRED_INDEXES = [
   "idx_store_prices_store_snapshot",
   "idx_promotions_canonical",
   "idx_promotions_source",
+  "idx_chain_short_code_candidates_lookup",
+  "idx_chain_short_code_candidates_source",
+  "idx_chain_short_code_candidates_canonical",
   "idx_match_candidates_decision",
   "idx_match_candidates_score",
   "idx_insights_canonical",
@@ -52,6 +56,7 @@ const REQUIRED_INDEXES = [
 const REQUIRED_MIGRATIONS = [
   "001_phase1a_schema",
   "002_add_global_upca_barcode_kind",
+  "003_chain_short_code_candidates",
 ];
 
 function databaseUrl() {

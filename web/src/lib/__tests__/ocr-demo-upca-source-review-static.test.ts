@@ -52,6 +52,7 @@ const artifactPath = path.join(
   "docs/data/ocr-demo-upca-source-review-2026-06-17.json",
 );
 const statusPath = path.join(repoRoot, "docs/STATUS.md");
+const statusHistoryPath = path.join(repoRoot, "docs/archive/status-history-2026-06-23.md");
 const sourceKindDocPath = path.join(
   repoRoot,
   "docs/data/upca-source-code-kind-support-2026-06-17.md",
@@ -61,6 +62,7 @@ const artifact = JSON.parse(
   readFileSync(artifactPath, "utf8"),
 ) as OcrDemoSourceReviewArtifact;
 const statusDoc = readFileSync(statusPath, "utf8");
+const statusHistory = readFileSync(statusHistoryPath, "utf8");
 const sourceKindDoc = readFileSync(sourceKindDocPath, "utf8");
 
 function candidate(id: string) {
@@ -139,8 +141,9 @@ describe("OCR demo UPC-A source-review artifact", () => {
     ]);
   });
 
-  it("is referenced by status while preserving source-kind support boundaries", () => {
-    expect(statusDoc).toContain("data/ocr-demo-upca-source-review-2026-06-17.json");
+  it("keeps the old status reference in history while preserving source-kind support boundaries", () => {
+    expect(statusDoc).toContain("archive/status-history-2026-06-23.md");
+    expect(statusHistory).toContain("data/ocr-demo-upca-source-review-2026-06-17.json");
     expect(sourceKindDoc).toContain("This artifact records capability support only.");
   });
 });

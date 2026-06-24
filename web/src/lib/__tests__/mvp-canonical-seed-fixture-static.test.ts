@@ -216,7 +216,9 @@ const sourceEvidence = JSON.parse(
 ) as SourceResolutionEvidence;
 const upcaPlan = JSON.parse(readFileSync(upcaPlanPath, "utf8")) as UpcaSeedFixtureExpansionPlan;
 const sourceEvidenceDoc = readFileSync(sourceEvidenceDocPath, "utf8");
+const statusHistoryPath = path.join(repoRoot, "docs/archive/status-history-2026-06-23.md");
 const statusDoc = readFileSync(statusPath, "utf8");
+const statusHistory = readFileSync(statusHistoryPath, "utf8");
 const receiptOverlapSourceCrossReference = JSON.parse(
   readFileSync(receiptOverlapSourceCrossReferencePath, "utf8"),
 ) as {
@@ -739,35 +741,41 @@ describe("MVP canonical seed fixture artifact", () => {
     expect(sourceEvidenceDoc).toContain("mvp-receipt-test-surrogates.json");
   });
 
-  it("documents the fixture as non-promoting after controlled seed/import use", () => {
+  it("keeps fixture history available without bloating the active status dashboard", () => {
     expect(fixtureText).not.toContain('"ready_for_db_seed": true');
     expect(fixtureText).not.toContain('"ready_for_alias_activation": true');
     expect(fixtureText).not.toContain('"ready_for_runtime_matching": true');
     expect(fixtureText).not.toContain('"ready_for_evaluator": true');
     expect(fixtureText).not.toContain('"ready_for_live_proof": true');
-    expect(statusDoc).toContain("the seed now has 11 canonical products, 22 source rows");
-    expect(statusDoc).toContain("11 inactive barcode aliases");
-    expect(statusDoc).toContain(
+    expect(statusDoc).toContain("short operational dashboard");
+    expect(statusDoc).toContain("archive/status-history-2026-06-23.md");
+    expect(statusHistory).toContain("the seed now has 11 canonical products, 22 source rows");
+    expect(statusHistory).toContain("11 inactive barcode aliases");
+    expect(statusHistory).toContain(
       "the later Cocoa Pebbles and Pesek Zman activations add 4 approved source-backed active receipt-name alias rows across 2 alias groups",
     );
-    expect(statusDoc).toContain(
+    expect(statusHistory).toContain(
       "returns `3` matched cheaper findings / `4` unmatched or filtered rows",
     );
-    expect(statusDoc).toContain(
+    expect(statusHistory).toContain(
       "latest local and public Railway mocks-off OCR/browser proof is now the parser duplicate-fragment fix evidence",
     );
-    expect(statusDoc).toContain(
+    expect(statusHistory).toContain(
       "Latest local and public OCR/browser proof now reports `3` cheaper findings and `4` unmatched or filtered rows",
     );
-    expect(statusDoc).toContain("Authenticated Railway metadata readback remains a separate infra cleanup task");
-    expect(statusDoc).toContain("latest Railway DB evaluator reports `canonicalCacheMismatches=0`");
-    expect(statusDoc).toContain("Import snapshot `23` wrote 13,036 `staging_price_rows`");
-    expect(statusDoc).toContain("3,179 staged rows with current selected-store prices");
-    expect(statusDoc).toContain("2 materialized store-price refresh rows");
-    expect(statusDoc).toContain("14 two-store missing global-code candidates");
-    expect(statusDoc).toContain("all 14 have normalized-name and quantity-unit identity risks");
-    expect(statusDoc).toContain("fuzzy matching remains disabled");
-    expect(statusDoc).toContain("live proof remains controlled/test-only");
+    expect(statusHistory).toContain(
+      "Authenticated Railway metadata readback remains a separate infra cleanup task",
+    );
+    expect(statusHistory).toContain("latest Railway DB evaluator reports `canonicalCacheMismatches=0`");
+    expect(statusHistory).toContain("Import snapshot `23` wrote 13,036 `staging_price_rows`");
+    expect(statusHistory).toContain("3,179 staged rows with current selected-store prices");
+    expect(statusHistory).toContain("2 materialized store-price refresh rows");
+    expect(statusHistory).toContain("14 two-store missing global-code candidates");
+    expect(statusHistory).toContain(
+      "all 14 have normalized-name and quantity-unit identity risks",
+    );
+    expect(statusHistory).toContain("fuzzy matching remains disabled");
+    expect(statusHistory).toContain("live proof remains controlled/test-only");
     expect(blockedNameCleanupActivationReport.status).toBe("blocked_conflicting_active_aliases");
     expect(blockedNameCleanupActivationReport.transaction_outcome).toBe("rolled_back");
     expect(blockedNameCleanupActivationReport.db_effects.inserted_alias_rows).toBe(0);

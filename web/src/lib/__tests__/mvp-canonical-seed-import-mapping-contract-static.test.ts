@@ -127,6 +127,7 @@ const proofScopePath = path.join(repoRoot, "docs/data/mvp-proof-scope.md");
 const dataModelPath = path.join(repoRoot, "docs/architecture/02-data-model.md");
 const migrationPath = path.join(repoRoot, "web/db/migrations/001_phase1a_schema.sql");
 const statusPath = path.join(repoRoot, "docs/STATUS.md");
+const statusHistoryPath = path.join(repoRoot, "docs/archive/status-history-2026-06-23.md");
 
 const contractText = readFileSync(contractPath, "utf8");
 const schema = JSON.parse(readFileSync(schemaPath, "utf8")) as Record<string, unknown>;
@@ -139,6 +140,7 @@ const proofScope = readFileSync(proofScopePath, "utf8");
 const dataModel = readFileSync(dataModelPath, "utf8");
 const migration = readFileSync(migrationPath, "utf8");
 const statusDoc = readFileSync(statusPath, "utf8");
+const statusHistory = readFileSync(statusHistoryPath, "utf8");
 
 const expectedRefs = {
   canonical_seed_fixture: "docs/data/mvp-canonical-seed-fixture.json",
@@ -537,11 +539,16 @@ describe("MVP canonical seed import mapping contract", () => {
     expect(storePricesMapping.identity_rule).toContain("canonical_product_id is derived/cache");
   });
 
-  it("updates status while preserving DB/import/runtime/evaluator blockers", () => {
-    expect(statusDoc).toContain("Backend canonical seed import mapping contract added");
-    expect(statusDoc).toContain("draft/non-seed-ready");
-    expect(statusDoc).toContain("store_prices stay zero-row blocked");
-    expect(statusDoc).toContain("DB seed/import/runtime/evaluator/live-proof readiness remains blocked");
-    expect(statusDoc).toContain("Re-auth Railway CLI and run the implemented non-destructive seed/import command");
+  it("preserves historical status evidence outside the active dashboard", () => {
+    expect(statusDoc).toContain("archive/status-history-2026-06-23.md");
+    expect(statusHistory).toContain("Backend canonical seed import mapping contract added");
+    expect(statusHistory).toContain("draft/non-seed-ready");
+    expect(statusHistory).toContain("store_prices stay zero-row blocked");
+    expect(statusHistory).toContain(
+      "DB seed/import/runtime/evaluator/live-proof readiness remains blocked",
+    );
+    expect(statusHistory).toContain(
+      "Re-auth Railway CLI and run the implemented non-destructive seed/import command",
+    );
   });
 });

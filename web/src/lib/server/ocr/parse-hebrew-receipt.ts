@@ -22,14 +22,16 @@ const MIN_NAME_ONLY_LINE_TOTAL = 3;
 const TOTAL_NEARBY_ROWS = 6;
 const TOTAL_LOOKAHEAD_ROWS = 18;
 const ITEM_CODE_PATTERN = /\b\d{7,14}\b/gu;
+const INLINE_SOURCE_CODE_PATTERN =
+  /(?<![\p{L}\p{N}])(?:[A-Za-z]?\d{5,14})(?![\p{L}\p{N}])/gu;
 const COLUMNAR_SOURCE_CODE_PATTERN =
   /(?<![\p{L}\p{N}])(?:[A-Za-z]?\d{5,14})(?![\p{L}\p{N}])/gu;
 const PRICE_PATTERN = /(?<!\d)(\d{1,4}[.,]\d{2})(?!\d)/gu;
 const NEGATIVE_AMOUNT_ROW_PATTERN = /^\s*-\s*\d{1,4}[.,]\d{2}\s*$/u;
-const UNIT_PRICE_MULTIPLIER_PATTERN = /^\s*(?:x|X|×)\s*(\d+(?:[.,]\d+)?)(?:\b|$)/u;
-const UNIT_PRICE_MULTIPLIER_CLEANUP_PATTERN = /\b(?:x|X|×)\s*\d+\b/gu;
+const UNIT_PRICE_MULTIPLIER_PATTERN = /^\s*(?:x|X|×|\*)\s*(\d+(?:[.,]\d+)?)(?:\b|$)/u;
+const UNIT_PRICE_MULTIPLIER_CLEANUP_PATTERN = /(?:\b(?:x|X|×)|\*)\s*\d+\b/gu;
 const STANDALONE_UNIT_PRICE_MULTIPLIER_PATTERN =
-  /^\s*(\d{1,4}[.,]\d{2})\s*(?:x|X|×)\s*(\d+(?:[.,]\d+)?)\s*$/u;
+  /^\s*(\d{1,4}[.,]\d{2})\s*(?:x|X|×|\*)\s*(\d+(?:[.,]\d+)?)\s*$/u;
 const MONEY_TOLERANCE = 0.02;
 const STANDALONE_MULTIPLIER_LOOKBACK_ROWS = 4;
 const DUPLICATE_UNIT_PRICE_FRAGMENT_LOOKBACK_ROWS = 4;
@@ -177,9 +179,7 @@ function toReceiptLines(
       quantity: candidate.quantity ?? null,
       unit: null,
       unitPrice: candidate.unitPrice ?? null,
-      priceComparisonBasis: hasBlockedColumnarPriceWarning(candidate.warnings)
-        ? "blocked_columnar_price"
-        : undefined,
+      priceComparisonBasis: normalizedCandidatePriceComparisonBasis(candidate),
     }));
 }
 
@@ -188,6 +188,21 @@ function hasBlockedColumnarPriceWarning(warnings: string[]) {
     warnings.includes("columnar_price_pairing_unverified") ||
     warnings.includes("layout_price_pairing_unverified")
   );
+}
+
+function normalizedCandidatePriceComparisonBasis(
+  candidate: ReturnType<typeof normalizeHebrewReceiptIntakeRows>["candidates"][number],
+): ReceiptLineInput["priceComparisonBasis"] {
+  if (hasBlockedColumnarPriceWarning(candidate.warnings)) {
+    return "blocked_columnar_price";
+  }
+  if (
+    typeof candidate.quantity === "number" &&
+    typeof candidate.unitPrice === "number"
+  ) {
+    return "unit_price";
+  }
+  return undefined;
 }
 
 export function parseHebrewReceiptTotal(text: string): number | null {
@@ -311,14 +326,14 @@ function parseReceiptRow(
 ): ReceiptLineInput | null {
   if (SUMMARY_OR_PAYMENT_HINTS.test(row) || NON_PRODUCT_SERVICE_LINE_HINTS.test(row)) return null;
 
-  const itemCodes = [...row.matchAll(ITEM_CODE_PATTERN)].map((match) => match[0]);
+  const priceCandidates = collectPriceCandidates(row);
+  const itemCodes = collectInlineItemCodes(row, priceCandidates);
   if (itemCodes.length === 0) {
     return options.includeNameOnlyPriceLines === true
       ? parseNameOnlyPriceRow(row, index)
       : null;
   }
 
-  const priceCandidates = collectPriceCandidates(row);
   if (priceCandidates.length === 0) return null;
 
   const itemCode = chooseItemCode(itemCodes);
@@ -341,6 +356,26 @@ function parseReceiptRow(
   };
 
   return multiplier ? attachMultiplierToLine(line, multiplier) : line;
+}
+
+function collectInlineItemCodes(row: string, priceCandidates: PriceCandidate[]) {
+  const itemCodes = [...row.matchAll(ITEM_CODE_PATTERN)].map((match) => match[0]);
+  if (itemCodes.length > 0) return itemCodes;
+  if (!isSafeInlinePrivateCodeRow(row, priceCandidates)) return [];
+  return [...row.matchAll(INLINE_SOURCE_CODE_PATTERN)].map((match) => match[0]);
+}
+
+function isSafeInlinePrivateCodeRow(row: string, priceCandidates: PriceCandidate[]) {
+  if (priceCandidates.length === 0) return false;
+  if (NEGATIVE_AMOUNT_ROW_PATTERN.test(row)) return false;
+
+  const sourceCodes = [...row.matchAll(INLINE_SOURCE_CODE_PATTERN)].map(
+    (match) => match[0],
+  );
+  if (sourceCodes.length !== 1) return false;
+
+  const rawName = cleanColumnarRawName(row, sourceCodes[0]);
+  return rawName !== null && hasSafeNameOnlyProductSignal(rawName);
 }
 
 function parseNameOnlyPriceRow(row: string, index: number): ReceiptLineInput | null {
@@ -743,15 +778,6 @@ function attachStandaloneMultiplierToPreviousLines(
         priceComparisonBasis: "blocked_multiplier",
       };
     }
-    return true;
-  }
-
-  const previousLine = parsedLines.at(-1);
-  if (previousLine && !previousLine.priceComparisonBasis) {
-    parsedLines[parsedLines.length - 1] = attachMultiplierToLine(
-      previousLine,
-      multiplier,
-    );
     return true;
   }
 

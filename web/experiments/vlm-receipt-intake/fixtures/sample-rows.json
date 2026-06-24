@@ -1,0 +1,31 @@
+{
+  "receipt_type": "synthetic_vlm_rows_fixture",
+  "store_name": "fixture",
+  "warnings": [
+    "Synthetic rows used only to verify the side experiment can feed Meital runtime matching."
+  ],
+  "rows": [
+    {
+      "row_index": 1,
+      "name_he": "חלב תנובה 3% 1 ליטר",
+      "code": "7290004131074",
+      "quantity": 2,
+      "unit_price": 6.9,
+      "line_total": 13.8,
+      "confidence": 0.95,
+      "raw_text": "חלב תנובה 3% 1 ליטר 7290004131074 2 6.90 13.80",
+      "notes": null
+    },
+    {
+      "row_index": 2,
+      "name_he": "קוטג טרה 5% 250 גרם",
+      "code": "7290002868996",
+      "quantity": 1,
+      "unit_price": 7.5,
+      "line_total": 7.5,
+      "confidence": 0.95,
+      "raw_text": "קוטג טרה 5% 250 גרם 7290002868996 1 7.50",
+      "notes": null
+    }
+  ]
+}

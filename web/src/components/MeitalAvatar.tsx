@@ -9,8 +9,7 @@ interface Props {
 }
 
 /**
- * Meital's illustrated avatar (from /public/meital-avatar.svg). A mustard
- * disc sits behind so the character pops on cream surfaces.
+ * Meital's avatar uses tiny WebP sources sized for the compact chat UI.
  */
 export function MeitalAvatar({ size = 32, border = true, className }: Props) {
   return (
@@ -23,15 +22,21 @@ export function MeitalAvatar({ size = 32, border = true, className }: Props) {
       style={{ width: size, height: size }}
       aria-hidden
     >
-      <Image
-        src="/meital-avatar.svg"
-        width={size}
-        height={size}
-        alt="מיטל"
-        priority
-        unoptimized
-        className="block h-full w-full"
-      />
+      <picture className="block h-full w-full">
+        <source
+          type="image/webp"
+          srcSet="/meital-avatar-96.webp 96w, /meital-avatar-192.webp 192w"
+          sizes={`${size}px`}
+        />
+        <Image
+          src="/meital-avatar-96.webp"
+          width={size}
+          height={size}
+          alt="מיטל"
+          unoptimized
+          className="block h-full w-full object-cover"
+        />
+      </picture>
     </div>
   );
 }

@@ -991,10 +991,77 @@ describe("parseHebrewReceiptTextToLines", () => {
     expect(lines[0]).not.toHaveProperty("priceComparisonBasis");
   });
 
-  it("blocks unit-price comparison when a following multiplier row does not reconcile", () => {
+  it("preserves sibling Shufersal short-code rows when layout candidates share a first token", () => {
+    const rows = [
+      "ביסלי בוניקין 167 3.59",
+      "66165",
+      "1234ש\"ח ביסלי 67-76 גרם 7 0.59-",
+      "66172 ביסלי פיצה 70 גרם 3.59",
+      "1234ש\"ח ניסלי 67-70 גרם",
+      "-0.59",
+      "66141 ביסלי גריל 70 גרם 3.59",
+      "1234ש\"ח ניסלי 67-70 גרם",
+      "66158",
+      "-0.59",
+      "ביסלי בצל 67 גרם 3.59",
+    ];
+    const layout = {
+      pages: [{ pageIndex: 0, width: 1000, height: 1800 }],
+      blocks: [],
+      tokens: [
+        layoutToken("3.59", 0.08, 0.2, 0.14, 0.22),
+        layoutToken("66165", 0.72, 0.2, 0.8, 0.22),
+        layoutToken("ביסלי", 0.58, 0.2, 0.66, 0.22),
+        layoutToken("בוניקין", 0.46, 0.2, 0.56, 0.22),
+        layoutToken("167", 0.4, 0.2, 0.44, 0.22),
+        layoutToken("3.59", 0.08, 0.3, 0.14, 0.32),
+        layoutToken("66158", 0.72, 0.3, 0.8, 0.32),
+        layoutToken("ביסלי", 0.58, 0.3, 0.66, 0.32),
+        layoutToken("בצל", 0.5, 0.3, 0.56, 0.32),
+        layoutToken("67", 0.45, 0.3, 0.49, 0.32),
+        layoutToken("גרם", 0.38, 0.3, 0.44, 0.32),
+      ],
+    };
+
+    const intake = normalizeHebrewReceiptIntakeRows(rows, { layout });
+    const lines = parseHebrewReceiptTextToLines(rows.join("\n"), {
+      ocrLayout: layout,
+    });
+
+    expect(intake.candidates).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({
+          receiptCode: "66165",
+          rawName: "ביסלי בוניקין 167",
+        }),
+        expect.objectContaining({
+          receiptCode: "66158",
+          rawName: "ביסלי בצל 67 גרם",
+        }),
+      ]),
+    );
+    expect(lines).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({
+          itemCode: "66172",
+          rawName: "ביסלי פיצה 70 גרם",
+          lineTotal: 3.59,
+        }),
+        expect.objectContaining({
+          itemCode: "66141",
+          rawName: "ביסלי גריל 70 גרם",
+          lineTotal: 3.59,
+        }),
+      ]),
+    );
+    expect(lines.filter((line) => line.itemCode === "66172")).toHaveLength(1);
+    expect(lines.filter((line) => line.itemCode === "66141")).toHaveLength(1);
+    expect(lines.some((line) => line.lineTotal < 0)).toBe(false);
+  });
+
+  it("blocks unit-price comparison when inline multiplier evidence does not reconcile", () => {
     const lines = parseHebrewReceiptTextToLines(`
-      37.20 עוגיות שוקולד ציפ 8410376037883
-      12.40 X 4
+      37.20 עוגיות שוקולד ציפ 8410376037883 12.40 X 4
     `);
 
     expect(lines).toEqual([
@@ -1005,6 +1072,85 @@ describe("parseHebrewReceiptTextToLines", () => {
         unitPrice: null,
         priceComparisonBasis: "blocked_multiplier",
         rawName: "עוגיות שוקולד ציפ",
+      }),
+    ]);
+  });
+
+  it("does not block a previous product when a standalone multiplier row does not reconcile", () => {
+    const lines = parseHebrewReceiptTextToLines(`
+      66141 ביסלי גריל 70 גרם 3.59
+      9.99 x 2
+      7296073132936 עינת מאפין טיש שופ 9.99
+    `);
+
+    expect(lines).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({
+          itemCode: "66141",
+          lineTotal: 3.59,
+          quantity: null,
+          unitPrice: null,
+          rawName: "ביסלי גריל 70 גרם",
+        }),
+      ]),
+    );
+    expect(lines.find((line) => line.itemCode === "66141")).not.toHaveProperty(
+      "priceComparisonBasis",
+    );
+  });
+
+  it("keeps a standalone multiplier pending until a later product row reconciles", () => {
+    const lines = parseHebrewReceiptTextToLines(`
+      66141 ביסלי גריל 70 גרם 3.59
+      9.99 x 2
+      7296073132936 עינת מאפין טיש שופ 19.98
+    `);
+
+    expect(lines).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({
+          itemCode: "66141",
+          lineTotal: 3.59,
+          quantity: null,
+          unitPrice: null,
+          rawName: "ביסלי גריל 70 גרם",
+        }),
+        expect.objectContaining({
+          itemCode: "7296073132936",
+          lineTotal: 19.98,
+          quantity: 2,
+          unitPrice: 9.99,
+          priceComparisonBasis: "unit_price",
+          rawName: "עינת מאפין טיש שופ",
+        }),
+      ]),
+    );
+    expect(lines.find((line) => line.itemCode === "66141")).not.toHaveProperty(
+      "priceComparisonBasis",
+    );
+  });
+
+  it("blocks a standalone multiplier when multiple previous rows reconcile", () => {
+    const lines = parseHebrewReceiptTextToLines(`
+      7290000066141 ביסלי גריל 70 גרם 19.98
+      7290000066172 ביסלי פיצה 70 גרם 19.98
+      9.99 x 2
+    `);
+
+    expect(lines).toEqual([
+      expect.objectContaining({
+        itemCode: "7290000066141",
+        lineTotal: 19.98,
+        quantity: null,
+        unitPrice: null,
+        priceComparisonBasis: "blocked_multiplier",
+      }),
+      expect.objectContaining({
+        itemCode: "7290000066172",
+        lineTotal: 19.98,
+        quantity: null,
+        unitPrice: null,
+        priceComparisonBasis: "blocked_multiplier",
       }),
     ]);
   });

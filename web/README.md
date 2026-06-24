@@ -21,19 +21,23 @@ Open http://localhost:3000. The app runs in `dir="rtl"` with Hebrew copy by defa
 
 ### Environment
 
-Copy `.env.example` to `.env.local` and fill in any keys you need locally. During the frontend-only phase, MSW serves all backend responses from `src/mocks/`, so most env vars aren't required to run the UI.
+Copy `.env.example` to `.env.local` and fill in only the keys needed for the path
+you are running. MSW is now optional local mock mode; the verified Railway path
+uses the DB-backed API with `NEXT_PUBLIC_ENABLE_MOCKS=false`.
 
 | Var | Purpose |
 |-----|---------|
-| `NEXT_PUBLIC_ENABLE_MOCKS` | `true` to route fetches through MSW (current default in prod too) |
-| `ANTHROPIC_API_KEY` | Chat orchestration (Claude Haiku) — not yet wired |
-| `ZHIPU_API_KEY` | OCR (GLM) — not yet wired |
-| `DATABASE_URL` | Postgres on Railway — not yet provisioned |
+| `NEXT_PUBLIC_ENABLE_MOCKS` | `true` for local MSW mocks; `false` for DB-backed scan/API paths |
+| `DATABASE_URL` | Local or Railway Postgres for runtime/API and non-reset DB scripts |
 | `TEST_DATABASE_URL` | Test/staging Postgres for migration verification and `db:reset:test`; reset never uses `DATABASE_URL` |
 | `DATABASE_SSL` | Set `true` to enable verified TLS for DB scripts |
 | `DATABASE_SSL_CA` | Optional CA certificate for verified DB TLS; `\n` escapes are supported |
 | `DATABASE_SSL_INSECURE` | Explicit local/private-test opt-in for unverified DB TLS; do not use for staging or production |
-| `NEXT_PUBLIC_SENTRY_DSN` | Error tracking — not yet wired |
+| `GOOGLE_CLOUD_VISION_API_KEY` | Google Vision OCR for controlled OCR paths |
+| `ENABLE_TEST_ONLY_GOOGLE_VISION_OCR` | Local/test opt-in for executing Google Vision OCR |
+| `OPENAI_API_KEY` | Local `web/experiments` VLM diagnostics only, not normal runtime |
+| `ANTHROPIC_API_KEY` | Optional future chat orchestration; not required for current scan flow |
+| `NEXT_PUBLIC_SENTRY_DSN` | Optional future error tracking |
 
 ## Scripts
 
@@ -54,17 +58,30 @@ pnpm db:reset:test # drop/recreate public schema, requires TEST_DATABASE_URL and
 
 ## Tests
 
-22 Vitest specs cover components (`src/components/__tests__/`), utilities (`src/lib/__tests__/`), and the scan-session store (`src/store/__tests__/`). MSW is wired via `src/mocks/` and the `MswProvider` component.
+Vitest covers API routes, backend/readiness reports, product identity, OCR,
+components, and store behavior. Playwright specs live under `e2e/`. The count
+changes often; use this when you need the current list:
+
+```bash
+rg --files web | rg '(\\.test|\\.spec)\\.(ts|tsx|js|jsx)$'
+```
+
+MSW is wired via `src/mocks/` and `MswProvider`, but it is not the production
+default.
 
 ## Deploy
 
-Production is at https://web-production-a3b3d.up.railway.app — single Railway service, region `sfo`, builder Railpack. **Deploys are currently manual.** From a clean `main` checkout:
+Production is at https://web-production-f564a.up.railway.app — single Railway
+service, region `sfo`, builder Railpack. The client-owned Railway service is
+source-bound to GitHub branch `main` with root `/web`; manual CLI deploy is the
+fallback path for explicit out-of-band releases.
 
 ```bash
-railway up --detach -m "deploy: <short summary>"
+railway up --detach -m "deploy: <short summary>" # fallback only
 ```
 
-Full runbook (link, rollback, logs, env vars, GitHub auto-deploy migration) lives in [`../docs/architecture/04-infra-railway.md`](../docs/architecture/04-infra-railway.md#deployment-operations).
+Full runbook (source binding, rollback, logs, env vars, manual fallback) lives
+in [`../docs/architecture/04-infra-railway.md`](../docs/architecture/04-infra-railway.md#deployment-operations).
 
 ## Important: this is NOT the Next.js you know
 
