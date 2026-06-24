@@ -11,6 +11,10 @@ const upcaMigrationSql = readFileSync(
   path.join(webRoot, "db/migrations/002_add_global_upca_barcode_kind.sql"),
   "utf8",
 );
+const broadMatchingMigrationSql = readFileSync(
+  path.join(webRoot, "db/migrations/004_match_keys_promos_effective_prices.sql"),
+  "utf8",
+);
 const runnerScript = readFileSync(path.join(webRoot, "scripts/db/migrate.mjs"), "utf8");
 const verifierScript = readFileSync(path.join(webRoot, "scripts/db/verify-schema.mjs"), "utf8");
 
@@ -154,6 +158,7 @@ describe("Phase 1a database migration", () => {
     expect(verifierScript).toContain("verifyExtensions");
     expect(verifierScript).toContain("verifyConstraints");
     expect(verifierScript).toContain("002_add_global_upca_barcode_kind");
+    expect(verifierScript).toContain("004_match_keys_promos_effective_prices");
     expect(verifierScript).toContain("884912129512");
     expect(verifierScript).toContain("global_upca");
     expect(verifierScript).toContain("gin_trgm_ops");
@@ -186,5 +191,19 @@ describe("Phase 1a database migration", () => {
     expect(upcaMigrationSql).not.toMatch(/\bINSERT\b/iu);
     expect(upcaMigrationSql).not.toMatch(/\bUPDATE\b/iu);
     expect(upcaMigrationSql).not.toMatch(/\bDELETE\b/iu);
+  });
+
+  it("keeps broad matching and promo pricing schema additive", () => {
+    expect(broadMatchingMigrationSql).toMatch(/ALTER TABLE source_products\s+ADD COLUMN IF NOT EXISTS match_key TEXT/iu);
+    expect(broadMatchingMigrationSql).toMatch(/ALTER TABLE canonical_products\s+ADD COLUMN IF NOT EXISTS match_key TEXT/iu);
+    expect(broadMatchingMigrationSql).toMatch(/CREATE TABLE IF NOT EXISTS staging_promo_rows/iu);
+    expect(broadMatchingMigrationSql).toMatch(/CREATE TABLE IF NOT EXISTS effective_store_prices/iu);
+    expect(broadMatchingMigrationSql).toContain("idx_source_products_match_key");
+    expect(broadMatchingMigrationSql).toContain("idx_source_products_match_tokens_gin");
+    expect(broadMatchingMigrationSql).toContain("idx_effective_store_prices_source");
+    expect(broadMatchingMigrationSql).toContain("uniq_active_chain_short_code_candidate");
+    expect(broadMatchingMigrationSql).toContain("ADD COLUMN IF NOT EXISTS import_snapshot_id");
+    expect(broadMatchingMigrationSql).not.toMatch(/\bDROP TABLE\b/iu);
+    expect(broadMatchingMigrationSql).not.toMatch(/\bDELETE FROM\b/iu);
   });
 });
