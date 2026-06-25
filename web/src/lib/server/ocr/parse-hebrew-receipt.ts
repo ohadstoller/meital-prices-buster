@@ -743,12 +743,26 @@ function parseSplitPriceEvidenceRow(
   const rawName = cleanStandaloneNameCandidate(row);
   if (options.allowProductName && !rawName) return null;
   if (!options.allowProductName && rawName) return null;
+  const multiplier = chooseMultiplier(priceCandidates);
 
   return {
-    lineTotal: chooseLineTotal(priceCandidates),
-    multiplier: chooseMultiplier(priceCandidates),
+    lineTotal: chooseSplitLineTotal(priceCandidates, multiplier),
+    multiplier,
     rawName,
   };
+}
+
+function chooseSplitLineTotal(
+  priceCandidates: PriceCandidate[],
+  multiplier: UnitPriceMultiplier | null,
+) {
+  const explicitTotal = priceCandidates.find(
+    (candidate) => !candidate.isUnitPriceMultiplier,
+  );
+  if (explicitTotal) return explicitTotal.value;
+  return multiplier
+    ? roundMoney(multiplier.unitPrice * multiplier.quantity)
+    : chooseLineTotal(priceCandidates);
 }
 
 function upsertSplitReceiptLine(

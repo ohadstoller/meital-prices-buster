@@ -1168,6 +1168,24 @@ describe("parseHebrewReceiptTextToLines", () => {
     ]);
   });
 
+  it("computes split-row totals from multiplier-only price evidence", () => {
+    const lines = parseHebrewReceiptTextToLines(`
+      מרשמלו שופרסל 180 גר 7296073091165
+      5.79 X 3
+    `);
+
+    expect(lines).toEqual([
+      expect.objectContaining({
+        itemCode: "7296073091165",
+        rawName: "מרשמלו שופרסל 180 גר",
+        lineTotal: 17.37,
+        quantity: 3,
+        unitPrice: 5.79,
+        priceComparisonBasis: "unit_price",
+      }),
+    ]);
+  });
+
   it("upgrades blocked layout candidates when following OCR text has price evidence", () => {
     const rows = [
       "שם פריט קוד",
