@@ -35,6 +35,7 @@ const STANDALONE_UNIT_PRICE_MULTIPLIER_PATTERN =
 const MONEY_TOLERANCE = 0.02;
 const STANDALONE_MULTIPLIER_LOOKBACK_ROWS = 4;
 const DUPLICATE_UNIT_PRICE_FRAGMENT_LOOKBACK_ROWS = 4;
+const BLOCKED_COLUMNAR_PRICE_LOOKAHEAD_ROWS = 3;
 const ADJACENT_NAME_LOOKAROUND_ROWS = 2;
 const FALLBACK_OCR_LINE_NAME = /^OCR line \d+$/u;
 const PROMOTION_PREFIX_PATTERN =
@@ -105,10 +106,26 @@ export function parseHebrewReceiptTextWithDiagnostics(
       id: `ocr_line_${parsedLines.length + 1}`,
     });
   }
+  recoverBlockedColumnarCandidatePrices(
+    parsedLines,
+    normalizedIntake.candidates,
+    rows,
+  );
 
   for (let rowIndex = 0; rowIndex < rows.length; rowIndex += 1) {
     if (parsedLines.length >= MAX_OCR_LINES) break;
+    const splitRow = parseSplitCodePriceRows(
+      rows,
+      rowIndex,
+      parsedLines.length,
+    );
+    if (splitRow) {
+      upsertSplitReceiptLine(parsedLines, splitRow.line);
+      rowIndex = splitRow.nextIndex - 1;
+      continue;
+    }
     if (consumedIntakeRows.has(rowIndex)) continue;
+
     const columnarBlock = parseColumnarCodePriceBlock(
       rows,
       rowIndex,
@@ -203,6 +220,182 @@ function normalizedCandidatePriceComparisonBasis(
     return "unit_price";
   }
   return undefined;
+}
+
+function recoverBlockedColumnarCandidatePrices(
+  parsedLines: ReceiptLineInput[],
+  candidates: ReturnType<typeof normalizeHebrewReceiptIntakeRows>["candidates"],
+  rows: string[],
+) {
+  for (const candidate of candidates) {
+    if (
+      !candidate.receiptCode ||
+      !candidate.rawName ||
+      candidate.extractionStrategy !== "layout_columnar_code_name_row" ||
+      !hasBlockedColumnarPriceWarning(candidate.warnings)
+    ) {
+      continue;
+    }
+
+    const existingIndex = parsedLines.findIndex(
+      (line) =>
+        line.itemCode === candidate.receiptCode &&
+        line.rawName === candidate.rawName &&
+        line.lineTotal === 0 &&
+        line.priceComparisonBasis === "blocked_columnar_price",
+    );
+    if (existingIndex < 0) continue;
+
+    const priceEvidence = recoverBlockedColumnarPriceEvidence(
+      candidate,
+      rows,
+      !hasImmediatelyPreviousBlockedLayoutCandidate(candidate, candidates),
+    );
+    if (!priceEvidence) continue;
+
+    const baseLine: ReceiptLineInput = {
+      ...parsedLines[existingIndex],
+      lineTotal: priceEvidence.lineTotal,
+      quantity: null,
+      unit: null,
+      unitPrice: null,
+      priceComparisonBasis: undefined,
+    };
+
+    parsedLines[existingIndex] = priceEvidence.multiplier
+      ? attachMultiplierToLine(baseLine, priceEvidence.multiplier)
+      : baseLine;
+  }
+}
+
+function recoverBlockedColumnarPriceEvidence(
+  candidate: ReturnType<typeof normalizeHebrewReceiptIntakeRows>["candidates"][number],
+  rows: string[],
+  allowLookahead: boolean,
+): { lineTotal: number; multiplier: UnitPriceMultiplier | null } | null {
+  const receiptCode = candidate.receiptCode;
+  if (!receiptCode) return null;
+
+  const rowIndexes = candidate.sourceRowIndexes
+    .filter((rowIndex) => rowIndex >= 0 && rowIndex < rows.length)
+    .sort((left, right) => left - right);
+  if (rowIndexes.length === 0) return null;
+
+  const sourceRowIndexSet = new Set(rowIndexes);
+  const explicitTotals: number[] = [];
+  let multiplier: UnitPriceMultiplier | null = null;
+
+  for (const rowIndex of rowIndexes) {
+    const row = rows[rowIndex];
+    if (!row) continue;
+    const evidence = readBlockedColumnarPriceEvidenceRow(
+      row,
+      receiptCode,
+      true,
+    );
+    if (!evidence) continue;
+    explicitTotals.push(...evidence.explicitTotals);
+    multiplier ??= evidence.multiplier;
+  }
+
+  if (allowLookahead) {
+    const maxSourceRowIndex = Math.max(...rowIndexes);
+    for (
+      let rowIndex = maxSourceRowIndex + 1;
+      rowIndex <= maxSourceRowIndex + BLOCKED_COLUMNAR_PRICE_LOOKAHEAD_ROWS &&
+      rowIndex < rows.length;
+      rowIndex += 1
+    ) {
+      const row = rows[rowIndex];
+      if (!row) continue;
+      const rowCode = chooseColumnarSourceCode(row);
+      if (rowCode && rowCode !== receiptCode) break;
+      if (sourceRowIndexSet.has(rowIndex)) continue;
+
+      const evidence = readBlockedColumnarPriceEvidenceRow(
+        row,
+        receiptCode,
+        false,
+      );
+      if (!evidence) continue;
+      explicitTotals.push(...evidence.explicitTotals);
+      multiplier ??= evidence.multiplier;
+    }
+  }
+
+  const lineTotal =
+    explicitTotals.length > 0
+      ? explicitTotals[explicitTotals.length - 1]
+      : multiplier
+        ? roundMoney(multiplier.unitPrice * multiplier.quantity)
+        : null;
+  if (lineTotal === null || lineTotal <= 0) return null;
+
+  return { lineTotal, multiplier };
+}
+
+function hasImmediatelyPreviousBlockedLayoutCandidate(
+  candidate: ReturnType<typeof normalizeHebrewReceiptIntakeRows>["candidates"][number],
+  candidates: ReturnType<typeof normalizeHebrewReceiptIntakeRows>["candidates"],
+) {
+  const candidateMinRowIndex = Math.min(...candidate.sourceRowIndexes);
+  if (!Number.isFinite(candidateMinRowIndex)) return false;
+
+  return candidates.some((previousCandidate) => {
+    if (previousCandidate === candidate) return false;
+    if (
+      previousCandidate.extractionStrategy !== "layout_columnar_code_name_row" ||
+      !hasBlockedColumnarPriceWarning(previousCandidate.warnings)
+    ) {
+      return false;
+    }
+    const previousMaxRowIndex = Math.max(...previousCandidate.sourceRowIndexes);
+    return previousMaxRowIndex === candidateMinRowIndex - 1;
+  });
+}
+
+function readBlockedColumnarPriceEvidenceRow(
+  row: string | undefined,
+  receiptCode: string,
+  isSourceRow: boolean,
+): { explicitTotals: number[]; multiplier: UnitPriceMultiplier | null } | null {
+  if (!row || !isRecoverableBlockedColumnarPriceRow(row, receiptCode, isSourceRow)) {
+    return null;
+  }
+
+  const priceCandidates = collectPriceCandidates(row);
+  if (priceCandidates.length === 0) return null;
+
+  const explicitTotals = priceCandidates
+    .filter((candidate) => !candidate.isUnitPriceMultiplier)
+    .map((candidate) => candidate.value);
+  return {
+    explicitTotals,
+    multiplier: chooseMultiplier(priceCandidates),
+  };
+}
+
+function isRecoverableBlockedColumnarPriceRow(
+  row: string,
+  receiptCode: string,
+  isSourceRow: boolean,
+) {
+  if (
+    SUMMARY_OR_PAYMENT_HINTS.test(row) ||
+    NON_PRODUCT_SERVICE_LINE_HINTS.test(row) ||
+    COLUMN_OR_HEADER_HINTS.test(row) ||
+    NEGATIVE_AMOUNT_ROW_PATTERN.test(row) ||
+    /-/u.test(row)
+  ) {
+    return false;
+  }
+
+  const rowCode = chooseColumnarSourceCode(row);
+  if (rowCode && rowCode !== receiptCode) return false;
+  if (!isSourceRow && rowCode === receiptCode) return false;
+
+  const rawName = cleanStandaloneNameCandidate(row);
+  return isSourceRow || !rawName;
 }
 
 export function parseHebrewReceiptTotal(text: string): number | null {
@@ -410,6 +603,191 @@ interface ColumnarProductCandidate {
   itemCode: string;
   rawName: string;
   nextIndex: number;
+}
+
+interface SplitProductCandidate {
+  itemCode: string;
+  rawName: string | null;
+  rawNameSource: "inline" | "adjacent";
+  nextIndex: number;
+}
+
+interface SplitPriceEvidence {
+  lineTotal: number;
+  multiplier: UnitPriceMultiplier | null;
+  rawName: string | null;
+}
+
+function parseSplitCodePriceRows(
+  rows: string[],
+  startIndex: number,
+  startingParsedIndex: number,
+): { line: ReceiptLineInput; nextIndex: number } | null {
+  const product = readSplitProductCandidate(rows, startIndex);
+  if (!product) return null;
+  if (hasPreviousUnpricedSplitProductCandidate(rows, startIndex)) return null;
+
+  const priceRow = rows[product.nextIndex];
+  if (!priceRow) return null;
+
+  const priceEvidence = parseSplitPriceEvidenceRow(priceRow, {
+    allowProductName: product.rawName === null,
+  });
+  if (!priceEvidence) return null;
+
+  const rawName = product.rawName ?? priceEvidence.rawName;
+  if (!rawName) return null;
+  if (shouldDropUnsafeCompositeReceiptRow(rawName, product.itemCode)) return null;
+
+  const line: ReceiptLineInput = {
+    id: `ocr_line_${startingParsedIndex + 1}`,
+    rawName,
+    rawNameSource: product.rawNameSource,
+    itemCode: product.itemCode,
+    lineTotal: priceEvidence.lineTotal,
+    quantity: null,
+    unit: null,
+    unitPrice: null,
+  };
+
+  return {
+    line: priceEvidence.multiplier
+      ? attachMultiplierToLine(line, priceEvidence.multiplier)
+      : line,
+    nextIndex: product.nextIndex + 1,
+  };
+}
+
+function hasPreviousUnpricedSplitProductCandidate(
+  rows: string[],
+  rowIndex: number,
+) {
+  const previous = rows[rowIndex - 1];
+  return Boolean(previous && isSplitProductCandidateRow(previous));
+}
+
+function readSplitProductCandidate(
+  rows: string[],
+  rowIndex: number,
+): SplitProductCandidate | null {
+  const row = rows[rowIndex];
+  if (!row || !isSplitProductCandidateRow(row)) return null;
+
+  const inlineCode = chooseColumnarSourceCode(row);
+  if (inlineCode) {
+    if (isColumnarCodeOnlyRow(row, inlineCode)) {
+      return {
+        itemCode: inlineCode,
+        rawName: null,
+        rawNameSource: "adjacent",
+        nextIndex: rowIndex + 1,
+      };
+    }
+
+    const rawName = cleanColumnarRawName(row, inlineCode);
+    return rawName
+      ? {
+          itemCode: inlineCode,
+          rawName,
+          rawNameSource: "inline",
+          nextIndex: rowIndex + 1,
+        }
+      : null;
+  }
+
+  const nextRow = rows[rowIndex + 1];
+  const nextRowCode = nextRow ? chooseColumnarSourceCode(nextRow) : null;
+  if (!nextRow || !nextRowCode || !isColumnarCodeOnlyRow(nextRow, nextRowCode)) {
+    return null;
+  }
+
+  const rawName = cleanStandaloneNameCandidate(row);
+  return rawName
+    ? {
+        itemCode: nextRowCode,
+        rawName,
+        rawNameSource: "adjacent",
+        nextIndex: rowIndex + 2,
+      }
+    : null;
+}
+
+function isSplitProductCandidateRow(row: string) {
+  return (
+    !SUMMARY_OR_PAYMENT_HINTS.test(row) &&
+    !NON_PRODUCT_SERVICE_LINE_HINTS.test(row) &&
+    !COLUMN_OR_HEADER_HINTS.test(row) &&
+    collectPriceCandidates(row).length === 0 &&
+    (/[\u0590-\u05ff]/u.test(row) || chooseColumnarSourceCode(row) !== null)
+  );
+}
+
+function parseSplitPriceEvidenceRow(
+  row: string,
+  options: { allowProductName: boolean },
+): SplitPriceEvidence | null {
+  if (
+    SUMMARY_OR_PAYMENT_HINTS.test(row) ||
+    NON_PRODUCT_SERVICE_LINE_HINTS.test(row) ||
+    COLUMN_OR_HEADER_HINTS.test(row) ||
+    NEGATIVE_AMOUNT_ROW_PATTERN.test(row) ||
+    /-/u.test(row) ||
+    chooseColumnarSourceCode(row)
+  ) {
+    return null;
+  }
+
+  const priceCandidates = collectPriceCandidates(row);
+  if (priceCandidates.length === 0) return null;
+
+  const rawName = cleanStandaloneNameCandidate(row);
+  if (options.allowProductName && !rawName) return null;
+  if (!options.allowProductName && rawName) return null;
+  const multiplier = chooseMultiplier(priceCandidates);
+
+  return {
+    lineTotal: chooseSplitLineTotal(priceCandidates, multiplier),
+    multiplier,
+    rawName,
+  };
+}
+
+function chooseSplitLineTotal(
+  priceCandidates: PriceCandidate[],
+  multiplier: UnitPriceMultiplier | null,
+) {
+  const explicitTotal = priceCandidates.find(
+    (candidate) => !candidate.isUnitPriceMultiplier,
+  );
+  if (explicitTotal) return explicitTotal.value;
+  return multiplier
+    ? roundMoney(multiplier.unitPrice * multiplier.quantity)
+    : chooseLineTotal(priceCandidates);
+}
+
+function upsertSplitReceiptLine(
+  parsedLines: ReceiptLineInput[],
+  line: ReceiptLineInput,
+) {
+  const existingIndex = parsedLines.findIndex(
+    (previousLine) =>
+      previousLine.itemCode === line.itemCode &&
+      previousLine.rawName === line.rawName &&
+      previousLine.lineTotal === 0 &&
+      previousLine.priceComparisonBasis === "blocked_columnar_price",
+  );
+
+  if (existingIndex >= 0) {
+    parsedLines[existingIndex] = {
+      ...line,
+      id: parsedLines[existingIndex].id,
+    };
+    return;
+  }
+
+  if (!hasEquivalentReceiptLine(line, parsedLines)) {
+    parsedLines.push(line);
+  }
 }
 
 function parseColumnarCodePriceBlock(

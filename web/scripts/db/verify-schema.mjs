@@ -7,10 +7,12 @@ const APPLICATION_TABLES = [
   "stores",
   "import_snapshots",
   "staging_price_rows",
+  "staging_promo_rows",
   "source_products",
   "canonical_products",
   "product_aliases",
   "store_prices",
+  "effective_store_prices",
   "promotions",
   "chain_short_code_candidates",
   "product_match_candidates",
@@ -28,8 +30,12 @@ const REQUIRED_INDEXES = [
   "idx_staging_chain_store",
   "idx_source_products_chain_code",
   "idx_source_products_barcode_kind",
+  "idx_source_products_match_key",
+  "idx_source_products_match_tokens_gin",
   "idx_source_products_norm_trgm",
   "idx_canonical_products_category",
+  "idx_canonical_products_match_key",
+  "idx_canonical_products_match_tokens_gin",
   "idx_canonical_products_norm_trgm",
   "idx_product_aliases_canonical",
   "uniq_active_alias_source",
@@ -38,11 +44,23 @@ const REQUIRED_INDEXES = [
   "idx_store_prices_source_snapshot",
   "idx_store_prices_canonical_snapshot",
   "idx_store_prices_store_snapshot",
+  "idx_effective_store_prices_source",
+  "idx_effective_store_prices_canonical",
+  "idx_effective_store_prices_store_snapshot",
+  "idx_effective_store_prices_promo_status",
+  "idx_effective_store_prices_promo_row",
   "idx_promotions_canonical",
   "idx_promotions_source",
+  "idx_staging_promo_import",
+  "idx_staging_promo_chain_store_item",
+  "idx_staging_promo_active_dates",
+  "idx_staging_promo_promotion_id",
+  "idx_staging_promo_status",
   "idx_chain_short_code_candidates_lookup",
   "idx_chain_short_code_candidates_source",
   "idx_chain_short_code_candidates_canonical",
+  "idx_chain_short_code_candidates_global_code",
+  "uniq_active_chain_short_code_candidate",
   "idx_match_candidates_decision",
   "idx_match_candidates_score",
   "idx_insights_canonical",
@@ -57,6 +75,7 @@ const REQUIRED_MIGRATIONS = [
   "001_phase1a_schema",
   "002_add_global_upca_barcode_kind",
   "003_chain_short_code_candidates",
+  "004_match_keys_promos_effective_prices",
 ];
 
 function databaseUrl() {
@@ -353,6 +372,41 @@ async function verifyConstraints(client) {
         (store_id, source_product_id, price, snapshot_date, source)
        VALUES ($1, $2, -1, CURRENT_DATE, 'manual')`,
       [storeA, sourceA],
+    );
+    const storePrice = await queryValue(
+      client,
+      `INSERT INTO store_prices
+        (store_id, source_product_id, canonical_product_id, import_snapshot_id, price, snapshot_date, source)
+       VALUES ($1, $2, $3, $4, 1, CURRENT_DATE, 'manual')
+       RETURNING id`,
+      [storeA, sourceA, canonical, snapshot],
+    );
+    await expectViolation(
+      client,
+      "staging_promo_rows positive min quantity check",
+      `INSERT INTO staging_promo_rows
+        (import_snapshot_id, chain_key, min_qty)
+       VALUES ($1, 'verify', 0)`,
+      [snapshot],
+    );
+    await expectViolation(
+      client,
+      "effective_store_prices nonnegative effective price check",
+      `INSERT INTO effective_store_prices
+        (
+          store_price_id,
+          store_id,
+          source_product_id,
+          canonical_product_id,
+          price_import_snapshot_id,
+          snapshot_date,
+          regular_price,
+          effective_price,
+          effective_price_source,
+          promo_status
+        )
+       VALUES ($1, $2, $3, $4, $5, CURRENT_DATE, 1, -1, 'regular_price', 'regular_price')`,
+      [storePrice, storeA, sourceA, canonical, snapshot],
     );
     await expectViolation(
       client,

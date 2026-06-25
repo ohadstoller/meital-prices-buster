@@ -3,8 +3,6 @@ import {
   buildRuntimeScanResponse,
 } from "@/lib/backend/runtime-matcher";
 import {
-  loadActiveAliasCatalog,
-  loadManualSeedDemoCatalog,
   loadTargetedRuntimeCatalog,
   saveScanSession,
 } from "@/lib/server/mvp-catalog-repository";
@@ -44,18 +42,12 @@ export async function POST(request: Request) {
       parsedRequest.receiptStore,
       intake.sanitizedHeaderText,
     );
-    const { catalogRows, activeAliasRows } =
-      parsedRequest.intakeMode === "manual_seed_demo_without_ocr"
-        ? {
-            catalogRows: await loadManualSeedDemoCatalog(),
-            activeAliasRows: await loadActiveAliasCatalog(),
-          }
-        : await loadTargetedRuntimeCatalog({
-            receiptLines: intake.receiptLines,
-            receiptStore: runtimeReceiptStore,
-            enableChainShortCodeMatching: isChainShortCodeMatchingEnabled(),
-            enableActiveAliasMatching: true,
-          });
+    const { catalogRows, activeAliasRows } = await loadTargetedRuntimeCatalog({
+      receiptLines: intake.receiptLines,
+      receiptStore: runtimeReceiptStore,
+      enableChainShortCodeMatching: isChainShortCodeMatchingEnabled(),
+      enableActiveAliasMatching: true,
+    });
     const snapshotDate =
       latestSnapshotDate([...catalogRows, ...activeAliasRows]) ?? currentDate();
     const result = buildRuntimeScanResponse({

@@ -1130,6 +1130,185 @@ describe("parseHebrewReceiptTextToLines", () => {
     );
   });
 
+  it("recovers Shufersal split product-code rows with following price evidence", () => {
+    const lines = parseHebrewReceiptTextToLines(`
+      מרשמלו שופרסל 180 גר 7296073091165
+      17.37 ליחידה 5.79 X 3
+      66158
+      ביסלי בצל 67 גרם 3.59
+      עוגת מאפין וניל שופר
+      7296073132950
+      19.98 ליחידה 9.99 X 2
+    `);
+
+    expect(lines).toEqual([
+      expect.objectContaining({
+        itemCode: "7296073091165",
+        rawName: "מרשמלו שופרסל 180 גר",
+        lineTotal: 17.37,
+        quantity: 3,
+        unitPrice: 5.79,
+        priceComparisonBasis: "unit_price",
+      }),
+      expect.objectContaining({
+        itemCode: "66158",
+        rawName: "ביסלי בצל 67 גרם",
+        lineTotal: 3.59,
+        quantity: null,
+        unitPrice: null,
+      }),
+      expect.objectContaining({
+        itemCode: "7296073132950",
+        rawName: "עוגת מאפין וניל שופר",
+        lineTotal: 19.98,
+        quantity: 2,
+        unitPrice: 9.99,
+        priceComparisonBasis: "unit_price",
+      }),
+    ]);
+  });
+
+  it("computes split-row totals from multiplier-only price evidence", () => {
+    const lines = parseHebrewReceiptTextToLines(`
+      מרשמלו שופרסל 180 גר 7296073091165
+      5.79 X 3
+    `);
+
+    expect(lines).toEqual([
+      expect.objectContaining({
+        itemCode: "7296073091165",
+        rawName: "מרשמלו שופרסל 180 גר",
+        lineTotal: 17.37,
+        quantity: 3,
+        unitPrice: 5.79,
+        priceComparisonBasis: "unit_price",
+      }),
+    ]);
+  });
+
+  it("upgrades blocked layout candidates when following OCR text has price evidence", () => {
+    const rows = [
+      "שם פריט קוד",
+      "מרשמלו שופרסל 180 גר 7296073091165",
+      "17.37 ליחידה 5.79 X 3",
+      "66158",
+      "ביסלי בצל 67 גרם 3.59",
+      "עוגת מאפין וניל שופר",
+      "7296073132950",
+      "19.98 ליחידה 9.99 X 2",
+    ];
+    const layout = {
+      pages: [{ pageIndex: 0, width: 1000, height: 1800 }],
+      blocks: [],
+      tokens: [
+        layoutToken("7296073091165", 0.64, 0.2, 0.86, 0.22),
+        layoutToken("מרשמלו", 0.52, 0.2, 0.61, 0.22),
+        layoutToken("שופרסל", 0.42, 0.2, 0.51, 0.22),
+        layoutToken("180", 0.36, 0.2, 0.41, 0.22),
+        layoutToken("גר", 0.3, 0.2, 0.35, 0.22),
+        layoutToken("66158", 0.64, 0.3, 0.74, 0.32),
+        layoutToken("ביסלי", 0.52, 0.3, 0.61, 0.32),
+        layoutToken("בצל", 0.44, 0.3, 0.51, 0.32),
+        layoutToken("67", 0.39, 0.3, 0.43, 0.32),
+        layoutToken("גרם", 0.32, 0.3, 0.38, 0.32),
+        layoutToken("7296073132950", 0.64, 0.4, 0.86, 0.42),
+        layoutToken("עוגת", 0.55, 0.4, 0.62, 0.42),
+        layoutToken("מאפין", 0.46, 0.4, 0.54, 0.42),
+        layoutToken("וניל", 0.38, 0.4, 0.45, 0.42),
+        layoutToken("שופר", 0.3, 0.4, 0.37, 0.42),
+      ],
+    };
+
+    const lines = parseHebrewReceiptTextToLines(rows.join("\n"), {
+      ocrLayout: layout,
+    });
+
+    expect(lines.filter((line) => line.itemCode === "7296073091165")).toHaveLength(1);
+    expect(lines.find((line) => line.itemCode === "7296073091165")).toMatchObject({
+      rawName: "מרשמלו שופרסל 180 גר",
+      lineTotal: 17.37,
+      quantity: 3,
+      unitPrice: 5.79,
+      priceComparisonBasis: "unit_price",
+    });
+    expect(lines.filter((line) => line.itemCode === "66158")).toHaveLength(1);
+    expect(lines.find((line) => line.itemCode === "66158")).toMatchObject({
+      rawName: "ביסלי בצל 67 גרם",
+      lineTotal: 3.59,
+    });
+    expect(lines.filter((line) => line.itemCode === "7296073132950")).toHaveLength(1);
+    expect(lines.find((line) => line.itemCode === "7296073132950")).toMatchObject({
+      rawName: "עוגת מאפין וניל שופר",
+      lineTotal: 19.98,
+      quantity: 2,
+      unitPrice: 9.99,
+      priceComparisonBasis: "unit_price",
+    });
+  });
+
+  it("recovers blocked Shufersal layout prices from split nearby OCR rows", () => {
+    const rows = [
+      "7296073091165 מרשמלו שופרסל 180 גר",
+      "ליחידה",
+      "מועדון",
+      "5.79 x 3",
+      "66158",
+      "-0.59",
+      "ביסלי בצל 67 גרם 3.59",
+      "-0.59",
+      "7296073132950 עוגת מאפין וניל שופר",
+      "ליחידה 19.98",
+      "9.99 x 2",
+    ];
+    const layout = {
+      pages: [{ pageIndex: 0, width: 1000, height: 1800 }],
+      blocks: [],
+      tokens: [
+        layoutToken("7296073091165", 0.64, 0.2, 0.86, 0.22),
+        layoutToken("מרשמלו", 0.52, 0.2, 0.61, 0.22),
+        layoutToken("שופרסל", 0.42, 0.2, 0.51, 0.22),
+        layoutToken("180", 0.36, 0.2, 0.41, 0.22),
+        layoutToken("גר", 0.3, 0.2, 0.35, 0.22),
+        layoutToken("66158", 0.64, 0.3, 0.74, 0.32),
+        layoutToken("ביסלי", 0.52, 0.3, 0.61, 0.32),
+        layoutToken("בצל", 0.44, 0.3, 0.51, 0.32),
+        layoutToken("67", 0.39, 0.3, 0.43, 0.32),
+        layoutToken("גרם", 0.32, 0.3, 0.38, 0.32),
+        layoutToken("7296073132950", 0.64, 0.4, 0.86, 0.42),
+        layoutToken("עוגת", 0.55, 0.4, 0.62, 0.42),
+        layoutToken("מאפין", 0.46, 0.4, 0.54, 0.42),
+        layoutToken("וניל", 0.38, 0.4, 0.45, 0.42),
+        layoutToken("שופר", 0.3, 0.4, 0.37, 0.42),
+      ],
+    };
+
+    const lines = parseHebrewReceiptTextToLines(rows.join("\n"), {
+      ocrLayout: layout,
+    });
+
+    expect(lines.find((line) => line.itemCode === "7296073091165")).toMatchObject({
+      rawName: "מרשמלו שופרסל 180 גר",
+      lineTotal: 17.37,
+      quantity: 3,
+      unitPrice: 5.79,
+      priceComparisonBasis: "unit_price",
+    });
+    expect(lines.find((line) => line.itemCode === "66158")).toMatchObject({
+      rawName: "ביסלי בצל 67 גרם",
+      lineTotal: 3.59,
+      quantity: null,
+      unitPrice: null,
+      priceComparisonBasis: undefined,
+    });
+    expect(lines.find((line) => line.itemCode === "7296073132950")).toMatchObject({
+      rawName: "עוגת מאפין וניל שופר",
+      lineTotal: 19.98,
+      quantity: 2,
+      unitPrice: 9.99,
+      priceComparisonBasis: "unit_price",
+    });
+  });
+
   it("blocks a standalone multiplier when multiple previous rows reconcile", () => {
     const lines = parseHebrewReceiptTextToLines(`
       7290000066141 ביסלי גריל 70 גרם 19.98
