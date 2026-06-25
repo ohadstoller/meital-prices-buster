@@ -1,0 +1,404 @@
+{
+  "artifactKind": "rami_levy_store_metadata_backfill_report",
+  "artifactVersion": "1.0",
+  "capabilityFlags": {
+    "storeMetadataWritten": false
+  },
+  "counts": {
+    "officialMetadataStores": 0,
+    "parsedManifestStores": 34,
+    "placeholderMetadataStores": 34
+  },
+  "databaseResult": {
+    "verifiedStores": 34
+  },
+  "generatedAt": "2026-06-25T07:04:09.126Z",
+  "inputRefs": {
+    "input_ref": "docs/data/rami-levy-full-catalog-manifest-2026-06-25.json",
+    "input_sha256": "8fdbdbcc892855a8309b99f944f11155b273c08fefc07c81d1d66501452ac0fc",
+    "input_type": "rami_levy_full_catalog_manifest"
+  },
+  "metadataSourceProof": {
+    "official_metadata_source_proven": false,
+    "source": "pricefull_manifest_store_ids_only"
+  },
+  "mode": "verify-only",
+  "portalStoresSample": [
+    {
+      "address": null,
+      "city": null,
+      "externalStoreId": "011",
+      "metadata_status": "official_metadata_missing",
+      "name": null,
+      "raw": {
+        "import_policy": "rami_levy_store_metadata_backfill_2026_06_25",
+        "metadata_status": "official_metadata_missing",
+        "source_file": "PriceFull7290058140886-011-202606250010.gz",
+        "source_kind": "pricefull_manifest_store_ids_only",
+        "store_ref": "store_rami_levy_011"
+      },
+      "storeType": null
+    },
+    {
+      "address": null,
+      "city": null,
+      "externalStoreId": "017",
+      "metadata_status": "official_metadata_missing",
+      "name": null,
+      "raw": {
+        "import_policy": "rami_levy_store_metadata_backfill_2026_06_25",
+        "metadata_status": "official_metadata_missing",
+        "source_file": "PriceFull7290058140886-017-202606250010.gz",
+        "source_kind": "pricefull_manifest_store_ids_only",
+        "store_ref": "store_rami_levy_017"
+      },
+      "storeType": null
+    },
+    {
+      "address": null,
+      "city": null,
+      "externalStoreId": "039",
+      "metadata_status": "official_metadata_missing",
+      "name": null,
+      "raw": {
+        "import_policy": "rami_levy_store_metadata_backfill_2026_06_25",
+        "metadata_status": "official_metadata_missing",
+        "source_file": "pricefull7290058140886-039-202606240531.gz",
+        "source_kind": "pricefull_manifest_store_ids_only",
+        "store_ref": "store_rami_levy_039"
+      },
+      "storeType": null
+    },
+    {
+      "address": null,
+      "city": null,
+      "externalStoreId": "043",
+      "metadata_status": "official_metadata_missing",
+      "name": null,
+      "raw": {
+        "import_policy": "rami_levy_store_metadata_backfill_2026_06_25",
+        "metadata_status": "official_metadata_missing",
+        "source_file": "PriceFull7290058140886-043-202606250010.gz",
+        "source_kind": "pricefull_manifest_store_ids_only",
+        "store_ref": "store_rami_levy_043"
+      },
+      "storeType": null
+    },
+    {
+      "address": null,
+      "city": null,
+      "externalStoreId": "062",
+      "metadata_status": "official_metadata_missing",
+      "name": null,
+      "raw": {
+        "import_policy": "rami_levy_store_metadata_backfill_2026_06_25",
+        "metadata_status": "official_metadata_missing",
+        "source_file": "PriceFull7290058140886-062-202606250110.gz",
+        "source_kind": "pricefull_manifest_store_ids_only",
+        "store_ref": "store_rami_levy_062"
+      },
+      "storeType": null
+    },
+    {
+      "address": null,
+      "city": null,
+      "externalStoreId": "700",
+      "metadata_status": "official_metadata_missing",
+      "name": null,
+      "raw": {
+        "import_policy": "rami_levy_store_metadata_backfill_2026_06_25",
+        "metadata_status": "official_metadata_missing",
+        "source_file": "PriceFull7290058140886-700-202606250010.gz",
+        "source_kind": "pricefull_manifest_store_ids_only",
+        "store_ref": "store_rami_levy_700"
+      },
+      "storeType": null
+    },
+    {
+      "address": null,
+      "city": null,
+      "externalStoreId": "708",
+      "metadata_status": "official_metadata_missing",
+      "name": null,
+      "raw": {
+        "import_policy": "rami_levy_store_metadata_backfill_2026_06_25",
+        "metadata_status": "official_metadata_missing",
+        "source_file": "PriceFull7290058140886-708-202606250010.gz",
+        "source_kind": "pricefull_manifest_store_ids_only",
+        "store_ref": "store_rami_levy_708"
+      },
+      "storeType": null
+    },
+    {
+      "address": null,
+      "city": null,
+      "externalStoreId": "709",
+      "metadata_status": "official_metadata_missing",
+      "name": null,
+      "raw": {
+        "import_policy": "rami_levy_store_metadata_backfill_2026_06_25",
+        "metadata_status": "official_metadata_missing",
+        "source_file": "PriceFull7290058140886-709-202606250010.gz",
+        "source_kind": "pricefull_manifest_store_ids_only",
+        "store_ref": "store_rami_levy_709"
+      },
+      "storeType": null
+    },
+    {
+      "address": null,
+      "city": null,
+      "externalStoreId": "710",
+      "metadata_status": "official_metadata_missing",
+      "name": null,
+      "raw": {
+        "import_policy": "rami_levy_store_metadata_backfill_2026_06_25",
+        "metadata_status": "official_metadata_missing",
+        "source_file": "PriceFull7290058140886-710-202606250010.gz",
+        "source_kind": "pricefull_manifest_store_ids_only",
+        "store_ref": "store_rami_levy_710"
+      },
+      "storeType": null
+    },
+    {
+      "address": null,
+      "city": null,
+      "externalStoreId": "711",
+      "metadata_status": "official_metadata_missing",
+      "name": null,
+      "raw": {
+        "import_policy": "rami_levy_store_metadata_backfill_2026_06_25",
+        "metadata_status": "official_metadata_missing",
+        "source_file": "PriceFull7290058140886-711-202606250010.gz",
+        "source_kind": "pricefull_manifest_store_ids_only",
+        "store_ref": "store_rami_levy_711"
+      },
+      "storeType": null
+    },
+    {
+      "address": null,
+      "city": null,
+      "externalStoreId": "713",
+      "metadata_status": "official_metadata_missing",
+      "name": null,
+      "raw": {
+        "import_policy": "rami_levy_store_metadata_backfill_2026_06_25",
+        "metadata_status": "official_metadata_missing",
+        "source_file": "PriceFull7290058140886-713-202606250010.gz",
+        "source_kind": "pricefull_manifest_store_ids_only",
+        "store_ref": "store_rami_levy_713"
+      },
+      "storeType": null
+    },
+    {
+      "address": null,
+      "city": null,
+      "externalStoreId": "714",
+      "metadata_status": "official_metadata_missing",
+      "name": null,
+      "raw": {
+        "import_policy": "rami_levy_store_metadata_backfill_2026_06_25",
+        "metadata_status": "official_metadata_missing",
+        "source_file": "PriceFull7290058140886-714-202606250010.gz",
+        "source_kind": "pricefull_manifest_store_ids_only",
+        "store_ref": "store_rami_levy_714"
+      },
+      "storeType": null
+    },
+    {
+      "address": null,
+      "city": null,
+      "externalStoreId": "715",
+      "metadata_status": "official_metadata_missing",
+      "name": null,
+      "raw": {
+        "import_policy": "rami_levy_store_metadata_backfill_2026_06_25",
+        "metadata_status": "official_metadata_missing",
+        "source_file": "PriceFull7290058140886-715-202606250010.gz",
+        "source_kind": "pricefull_manifest_store_ids_only",
+        "store_ref": "store_rami_levy_715"
+      },
+      "storeType": null
+    },
+    {
+      "address": null,
+      "city": null,
+      "externalStoreId": "716",
+      "metadata_status": "official_metadata_missing",
+      "name": null,
+      "raw": {
+        "import_policy": "rami_levy_store_metadata_backfill_2026_06_25",
+        "metadata_status": "official_metadata_missing",
+        "source_file": "PriceFull7290058140886-716-202606250010.gz",
+        "source_kind": "pricefull_manifest_store_ids_only",
+        "store_ref": "store_rami_levy_716"
+      },
+      "storeType": null
+    },
+    {
+      "address": null,
+      "city": null,
+      "externalStoreId": "717",
+      "metadata_status": "official_metadata_missing",
+      "name": null,
+      "raw": {
+        "import_policy": "rami_levy_store_metadata_backfill_2026_06_25",
+        "metadata_status": "official_metadata_missing",
+        "source_file": "PriceFull7290058140886-717-202606250010.gz",
+        "source_kind": "pricefull_manifest_store_ids_only",
+        "store_ref": "store_rami_levy_717"
+      },
+      "storeType": null
+    },
+    {
+      "address": null,
+      "city": null,
+      "externalStoreId": "718",
+      "metadata_status": "official_metadata_missing",
+      "name": null,
+      "raw": {
+        "import_policy": "rami_levy_store_metadata_backfill_2026_06_25",
+        "metadata_status": "official_metadata_missing",
+        "source_file": "PriceFull7290058140886-718-202606250010.gz",
+        "source_kind": "pricefull_manifest_store_ids_only",
+        "store_ref": "store_rami_levy_718"
+      },
+      "storeType": null
+    },
+    {
+      "address": null,
+      "city": null,
+      "externalStoreId": "719",
+      "metadata_status": "official_metadata_missing",
+      "name": null,
+      "raw": {
+        "import_policy": "rami_levy_store_metadata_backfill_2026_06_25",
+        "metadata_status": "official_metadata_missing",
+        "source_file": "PriceFull7290058140886-719-202606250010.gz",
+        "source_kind": "pricefull_manifest_store_ids_only",
+        "store_ref": "store_rami_levy_719"
+      },
+      "storeType": null
+    },
+    {
+      "address": null,
+      "city": null,
+      "externalStoreId": "720",
+      "metadata_status": "official_metadata_missing",
+      "name": null,
+      "raw": {
+        "import_policy": "rami_levy_store_metadata_backfill_2026_06_25",
+        "metadata_status": "official_metadata_missing",
+        "source_file": "PriceFull7290058140886-720-202606250010.gz",
+        "source_kind": "pricefull_manifest_store_ids_only",
+        "store_ref": "store_rami_levy_720"
+      },
+      "storeType": null
+    },
+    {
+      "address": null,
+      "city": null,
+      "externalStoreId": "721",
+      "metadata_status": "official_metadata_missing",
+      "name": null,
+      "raw": {
+        "import_policy": "rami_levy_store_metadata_backfill_2026_06_25",
+        "metadata_status": "official_metadata_missing",
+        "source_file": "PriceFull7290058140886-721-202606250010.gz",
+        "source_kind": "pricefull_manifest_store_ids_only",
+        "store_ref": "store_rami_levy_721"
+      },
+      "storeType": null
+    },
+    {
+      "address": null,
+      "city": null,
+      "externalStoreId": "722",
+      "metadata_status": "official_metadata_missing",
+      "name": null,
+      "raw": {
+        "import_policy": "rami_levy_store_metadata_backfill_2026_06_25",
+        "metadata_status": "official_metadata_missing",
+        "source_file": "PriceFull7290058140886-722-202606250010.gz",
+        "source_kind": "pricefull_manifest_store_ids_only",
+        "store_ref": "store_rami_levy_722"
+      },
+      "storeType": null
+    },
+    {
+      "address": null,
+      "city": null,
+      "externalStoreId": "723",
+      "metadata_status": "official_metadata_missing",
+      "name": null,
+      "raw": {
+        "import_policy": "rami_levy_store_metadata_backfill_2026_06_25",
+        "metadata_status": "official_metadata_missing",
+        "source_file": "PriceFull7290058140886-723-202606250010.gz",
+        "source_kind": "pricefull_manifest_store_ids_only",
+        "store_ref": "store_rami_levy_723"
+      },
+      "storeType": null
+    },
+    {
+      "address": null,
+      "city": null,
+      "externalStoreId": "724",
+      "metadata_status": "official_metadata_missing",
+      "name": null,
+      "raw": {
+        "import_policy": "rami_levy_store_metadata_backfill_2026_06_25",
+        "metadata_status": "official_metadata_missing",
+        "source_file": "PriceFull7290058140886-724-202606250010.gz",
+        "source_kind": "pricefull_manifest_store_ids_only",
+        "store_ref": "store_rami_levy_724"
+      },
+      "storeType": null
+    },
+    {
+      "address": null,
+      "city": null,
+      "externalStoreId": "725",
+      "metadata_status": "official_metadata_missing",
+      "name": null,
+      "raw": {
+        "import_policy": "rami_levy_store_metadata_backfill_2026_06_25",
+        "metadata_status": "official_metadata_missing",
+        "source_file": "PriceFull7290058140886-725-202606250010.gz",
+        "source_kind": "pricefull_manifest_store_ids_only",
+        "store_ref": "store_rami_levy_725"
+      },
+      "storeType": null
+    },
+    {
+      "address": null,
+      "city": null,
+      "externalStoreId": "726",
+      "metadata_status": "official_metadata_missing",
+      "name": null,
+      "raw": {
+        "import_policy": "rami_levy_store_metadata_backfill_2026_06_25",
+        "metadata_status": "official_metadata_missing",
+        "source_file": "PriceFull7290058140886-726-202606250010.gz",
+        "source_kind": "pricefull_manifest_store_ids_only",
+        "store_ref": "store_rami_levy_726"
+      },
+      "storeType": null
+    },
+    {
+      "address": null,
+      "city": null,
+      "externalStoreId": "727",
+      "metadata_status": "official_metadata_missing",
+      "name": null,
+      "raw": {
+        "import_policy": "rami_levy_store_metadata_backfill_2026_06_25",
+        "metadata_status": "official_metadata_missing",
+        "source_file": "PriceFull7290058140886-727-202606250010.gz",
+        "source_kind": "pricefull_manifest_store_ids_only",
+        "store_ref": "store_rami_levy_727"
+      },
+      "storeType": null
+    }
+  ],
+  "status": "verify_valid"
+}

@@ -72,7 +72,7 @@ const SHORT_CODE_SOURCE_PRODUCTS_WITH_TABLE_SQL = `
           ON chain_short_code_candidates.short_code = receipt_codes.code
          AND chain_short_code_candidates.chain_key = $3::text
          AND chain_short_code_candidates.candidate_status = 'active_runtime'
-        WHERE $3::text = 'shufersal'
+        WHERE $3::text IN ('shufersal', 'rami_levy')
           AND $4::boolean = true
       ),
 `;
@@ -80,6 +80,8 @@ const SHORT_CODE_SOURCE_PRODUCTS_DISABLED_SQL = `
       short_code_source_products AS (
         SELECT NULL::bigint AS id, NULL::text AS chain_short_code
         WHERE false
+          AND $3::text IS NOT NULL
+          AND $4::boolean IS NOT NULL
       ),
 `;
 
@@ -91,9 +93,6 @@ function targetedSourceCandidatesCteSql({
   return `
       WITH receipt_codes(code) AS (
         SELECT DISTINCT unnest($1::text[])
-      ),
-      latest_snapshot AS (
-        ${LATEST_PORTAL_STAGING_SNAPSHOT_DATE_SQL}
       ),
       exact_source_products AS (
         SELECT sp.id, NULL::text AS chain_short_code
@@ -128,7 +127,7 @@ const TARGETED_SOURCE_CATALOG_SELECT_SQL = `
         sp.source_item_name,
         sp.normalized_name AS normalized_source_name,
         sp.barcode_kind,
-        pa.canonical_product_id::text AS canonical_product_id,
+        COALESCE(pa.canonical_product_id, store_prices.canonical_product_id)::text AS canonical_product_id,
         cp.canonical_name,
         cp.normalized_name AS normalized_canonical_name,
         chains.chain_code,
@@ -153,18 +152,39 @@ const TARGETED_SOURCE_CATALOG_FROM_SQL = `
       FROM candidate_source_products
       JOIN source_products sp ON sp.id = candidate_source_products.id
       JOIN chains ON chains.id = sp.chain_id
-      JOIN product_aliases pa
+      LEFT JOIN LATERAL (
+        SELECT DISTINCT ON (store_prices.store_id)
+          store_prices.*
+        FROM store_prices
+        WHERE store_prices.source_product_id = sp.id
+        ORDER BY
+          store_prices.store_id,
+          store_prices.snapshot_date DESC,
+          store_prices.imported_at DESC,
+          store_prices.id DESC
+      ) store_prices ON true
+      LEFT JOIN stores ON stores.id = store_prices.store_id
+      LEFT JOIN product_aliases pa
         ON pa.normalized_alias = sp.source_item_code
        AND pa.alias_type = 'barcode'
        AND pa.alias_creation_method = 'barcode_global'
        AND pa.active = false
        AND pa.source_product_id IS NULL
        AND pa.reasons->>'seed_policy' = $5
-      JOIN canonical_products cp ON cp.id = pa.canonical_product_id
-      LEFT JOIN store_prices
-        ON store_prices.source_product_id = sp.id
-       AND store_prices.snapshot_date = (SELECT snapshot_date FROM latest_snapshot)
-      LEFT JOIN stores ON stores.id = store_prices.store_id
+      JOIN canonical_products cp ON cp.id = COALESCE(pa.canonical_product_id, store_prices.canonical_product_id)
+    `;
+const TARGETED_EFFECTIVE_PRICE_LATERAL_JOIN_SQL = `
+      LEFT JOIN LATERAL (
+        SELECT effective_store_prices.*
+        FROM effective_store_prices
+        WHERE effective_store_prices.store_price_id = store_prices.id
+        ORDER BY
+          effective_store_prices.snapshot_date DESC,
+          effective_store_prices.promo_import_snapshot_id DESC NULLS LAST,
+          effective_store_prices.updated_at DESC,
+          effective_store_prices.id DESC
+        LIMIT 1
+      ) effective_store_prices ON true
     `;
 function targetedEffectiveSourceCatalogSql(includeChainShortCodeCandidates: boolean) {
   return `
@@ -179,8 +199,7 @@ function targetedEffectiveSourceCatalogSql(includeChainShortCodeCandidates: bool
         effective_store_prices.promo_status::text AS promo_status,
         effective_store_prices.safe_promo_min_qty::text AS safe_promo_min_qty,
       ${TARGETED_SOURCE_CATALOG_FROM_SQL}
-      LEFT JOIN effective_store_prices
-        ON effective_store_prices.store_price_id = store_prices.id
+      ${TARGETED_EFFECTIVE_PRICE_LATERAL_JOIN_SQL}
       ORDER BY
         sp.source_item_code ASC,
         CASE
@@ -207,9 +226,6 @@ function targetedRegularSourceCatalogSql(includeChainShortCodeCandidates: boolea
 const TARGETED_ACTIVE_ALIAS_CANDIDATES_CTE_SQL = `
       WITH receipt_names(normalized_name) AS (
         SELECT DISTINCT unnest($1::text[])
-      ),
-      latest_snapshot AS (
-        ${LATEST_PORTAL_STAGING_SNAPSHOT_DATE_SQL}
       )
     `;
 const TARGETED_ACTIVE_ALIAS_SELECT_SQL = `
@@ -255,9 +271,17 @@ const TARGETED_ACTIVE_ALIAS_FROM_SQL = `
       JOIN canonical_products cp ON cp.id = pa.canonical_product_id
       JOIN source_products sp ON sp.id = pa.source_product_id
       JOIN chains ON chains.id = sp.chain_id
-      LEFT JOIN store_prices
-        ON store_prices.source_product_id = sp.id
-       AND store_prices.snapshot_date = (SELECT snapshot_date FROM latest_snapshot)
+      LEFT JOIN LATERAL (
+        SELECT DISTINCT ON (store_prices.store_id)
+          store_prices.*
+        FROM store_prices
+        WHERE store_prices.source_product_id = sp.id
+        ORDER BY
+          store_prices.store_id,
+          store_prices.snapshot_date DESC,
+          store_prices.imported_at DESC,
+          store_prices.id DESC
+      ) store_prices ON true
       LEFT JOIN stores ON stores.id = store_prices.store_id
     `;
 const TARGETED_EFFECTIVE_ACTIVE_ALIAS_SQL = `
@@ -272,8 +296,7 @@ const TARGETED_EFFECTIVE_ACTIVE_ALIAS_SQL = `
         effective_store_prices.promo_status::text AS promo_status,
         effective_store_prices.safe_promo_min_qty::text AS safe_promo_min_qty,
       ${TARGETED_ACTIVE_ALIAS_FROM_SQL}
-      LEFT JOIN effective_store_prices
-        ON effective_store_prices.store_price_id = store_prices.id
+      ${TARGETED_EFFECTIVE_PRICE_LATERAL_JOIN_SQL}
       WHERE chains.chain_code = ANY($2::text[])
       ORDER BY pa.normalized_alias ASC, price ASC NULLS LAST, store_prices.id ASC
     `;
@@ -611,7 +634,7 @@ async function loadTargetedSourceCatalogRows({
   if (receiptCodes.length === 0) return [];
   const includeChainShortCodeCandidates =
     enableChainShortCodeMatching &&
-    receiptChainKey === "shufersal" &&
+    receiptChainKey !== null &&
     (await hasChainShortCodeCandidatesTable());
 
   const result = await queryDatabase<RuntimeCatalogDbRow>(

@@ -1,0 +1,26 @@
+import { spawnSync } from "node:child_process";
+import { describe, expect, it } from "vitest";
+
+describe("chain short-code candidate materializer CLI", () => {
+  it("requires an explicit database target", () => {
+    const env = { ...process.env };
+    delete env.DATABASE_URL;
+    delete env.TEST_DATABASE_URL;
+
+    const result = spawnSync(
+      "pnpm",
+      ["exec", "tsx", "scripts/db/materialize-chain-short-code-candidates.ts", "--dry-run"],
+      {
+        cwd: process.cwd(),
+        encoding: "utf8",
+        env,
+      },
+    );
+
+    expect(result.status).toBe(1);
+    expect(result.stdout).toBe("");
+    expect(result.stderr).toContain(
+      "Set DATABASE_URL or pass --database-url before materializing chain short-code candidates.",
+    );
+  });
+});

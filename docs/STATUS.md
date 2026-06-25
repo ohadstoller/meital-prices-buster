@@ -5,9 +5,9 @@ preserved at [`archive/status-history-2026-06-23.md`](./archive/status-history-2
 For evidence lookup, start with [`data/INDEX.md`](./data/INDEX.md). For active
 planning context, start with [`PLAN_INDEX.md`](./PLAN_INDEX.md).
 
-- **Last edited:** 2026-06-23
-- **Current fact horizon:** cited evidence through 2026-06-22; no new deploy or
-  DB write is implied by this cleanup.
+- **Last edited:** 2026-06-25
+- **Current fact horizon:** cited local evidence through 2026-06-25; no new
+  Railway deploy or production DB write is implied by this update.
 - **Plan source of truth:** [`architecture/00-overview.md`](./architecture/00-overview.md)
   plus the active plan index above.
 - **Live URL:** https://web-production-f564a.up.railway.app
@@ -24,6 +24,14 @@ promotion rules. See
 [`plans/shufersal-local-product-matching-poc-2026-06-24.md`](./plans/shufersal-local-product-matching-poc-2026-06-24.md).
 This note is a pointer only and does not change the current blockers,
 production readiness state, or Railway data scope.
+
+The Rami Levy full-catalog local import plan was implemented locally on
+2026-06-25 and then merged into a combined Shufersal plus Rami Levy local
+operational-catalog candidate database:
+`postgresql:///meital_combined_catalog_local_20260625`. Evidence starts at
+[`data/combined-catalog-local-materialization-2026-06-25.md`](./data/combined-catalog-local-materialization-2026-06-25.md).
+This is a local Postgres proof only; it does not change Railway production data
+or customer-facing savings eligibility.
 
 ## Current State
 
@@ -50,11 +58,18 @@ VLM structured intake and canonical identity work are diagnostic-only unless a
 future slice explicitly promotes them behind evaluator evidence and feature
 flags.
 
-The latest Rami Levy coverage uplift is documented in
-[`data/rami-levy-coverage-uplift-audit-2026-06-22.md`](./data/rami-levy-coverage-uplift-audit-2026-06-22.md).
-It did not move customer-facing readiness: accepted store-price refresh rows
-remain `0` from the committed row-bearing staging artifact, and guarded
-name/package matching remains evaluator-only with `evaluator_ready_rows=0`.
+The latest Rami Levy coverage uplift audit remains
+[`data/rami-levy-coverage-uplift-audit-2026-06-22.md`](./data/rami-levy-coverage-uplift-audit-2026-06-22.md)
+for production-readiness context. A newer local combined-catalog candidate
+database, `meital_combined_catalog_local_20260625`, contains both broad
+Shufersal and full accepted Rami Levy runtime data: Shufersal has `421` stores,
+`36,792` source products, and `2,281,929` store-price rows; Rami Levy has `34`
+stores, `4,205` accepted source products, `8,214` store-price rows, and `8,214`
+regular effective-price rows. The derived short-code table now has both chain
+keys (`97,483` active Shufersal candidates and `11,629` active Rami Levy
+candidates). Rami private source codes remain out of `barcode_global` aliases
+(`0` private barcode-global aliases). The Rami collision gate blocked `14,122`
+codes from runtime truth and kept them staging-only.
 
 ## Active Blockers
 
@@ -70,9 +85,11 @@ name/package matching remains evaluator-only with `evaluator_ready_rows=0`.
 4. **Corpus majority gate:** after the source-backed located-not-cheaper import,
    the corpus still recorded `11` located rows, `35.48%` diagnostic match rate,
    and `8` more located rows needed for the `60%` target.
-5. **Rami Levy refresh evidence:** real refresh/import for the latest Rami Levy
-   rows needs a regenerated full row-bearing selected-store official staging
-   artifact or authenticated DB/Railway access to the materialized staging rows.
+5. **Rami Levy production promotion:** Rami Levy now exists in a combined local
+   Shufersal plus Rami Levy candidate DB, but production promotion is still not
+   approved. Store metadata remains placeholder-only (`34` stores with official
+   metadata missing), the collision gate blocked `14,122` codes, and
+   customer-facing cheaper claims still require evaluator/smoke evidence.
 6. **Launch hardening:** UAT, production smoke, custom domain, Umami/Sentry,
    spend caps, CSP report-only, and HEIC fallback remain launch-readiness work.
 7. **Destructive test DB:** configure a separate non-production
@@ -88,9 +105,9 @@ name/package matching remains evaluator-only with `evaluator_ready_rows=0`.
 3. If continuing identity work, target ambiguity, quantity/package, variant, and
    percent conflicts. Do not start another broad source-expansion pass from the
    failed identity-only experiment.
-4. If continuing Rami Levy coverage, regenerate full row-bearing official staging
-   or regain authenticated DB/Railway access, then rerun guarded source/price
-   decisions before any write.
+4. If continuing Rami Levy coverage, review the blocked collision groups,
+   identify an official store metadata source, and run guarded source/price
+   decisions against the local full-catalog DB before any production promotion.
 5. For launch readiness, keep infrastructure/docs updates tied to verified
    deployment, DB, and smoke evidence.
 

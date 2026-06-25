@@ -26,6 +26,65 @@ describe("buildChainShortCodeCandidateRows", () => {
     );
   });
 
+  it("marks a unique Rami Levy suffix as active_runtime", () => {
+    const rows = buildChainShortCodeCandidateRows([
+      sourceRow({
+        chainCode: "7290058140886",
+        chainName: "rami_levy",
+        chainHebrewName: "רמי לוי",
+        sourceProductId: "rami_1",
+        sourceItemCode: "7290000066141",
+        canonicalProductId: "rami_canonical_1",
+      }),
+    ]);
+
+    expect(rows).toContainEqual(
+      expect.objectContaining({
+        chainKey: "rami_levy",
+        shortCode: "66141",
+        globalItemCode: "7290000066141",
+        sourceProductId: "rami_1",
+        canonicalProductId: "rami_canonical_1",
+        suffixLength: 5,
+        candidateStatus: "active_runtime",
+        blockers: [],
+      }),
+    );
+  });
+
+  it("keeps identical suffixes scoped by chain", () => {
+    const rows = buildChainShortCodeCandidateRows([
+      sourceRow({
+        chainCode: "7290027600007",
+        chainName: "shufersal",
+        sourceProductId: "shufersal_1",
+        sourceItemCode: "7290000066141",
+        canonicalProductId: "shufersal_canonical_1",
+      }),
+      sourceRow({
+        chainCode: "7290058140886",
+        chainName: "rami_levy",
+        sourceProductId: "rami_1",
+        sourceItemCode: "7290000066141",
+        canonicalProductId: "rami_canonical_1",
+      }),
+    ]);
+
+    const suffixRows = rows.filter((row) => row.shortCode === "66141");
+    expect(suffixRows).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({
+          chainKey: "shufersal",
+          candidateStatus: "active_runtime",
+        }),
+        expect.objectContaining({
+          chainKey: "rami_levy",
+          candidateStatus: "active_runtime",
+        }),
+      ]),
+    );
+  });
+
   it("blocks an ambiguous suffix when two global items share the same chain short code", () => {
     const rows = buildChainShortCodeCandidateRows([
       sourceRow({
@@ -58,12 +117,12 @@ describe("buildChainShortCodeCandidateRows", () => {
     );
   });
 
-  it("ignores non-Shufersal and non-global rows", () => {
+  it("ignores unsupported-chain and non-global rows", () => {
     const rows = buildChainShortCodeCandidateRows([
       sourceRow({
-        chainCode: "7290058140886",
-        chainName: "rami_levy",
-        sourceProductId: "rami_1",
+        chainCode: "7290000000000",
+        chainName: "unsupported",
+        sourceProductId: "unsupported_1",
         sourceItemCode: "7290000066141",
       }),
       sourceRow({

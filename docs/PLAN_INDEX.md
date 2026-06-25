@@ -10,6 +10,8 @@ Open these first for current backend/OCR direction:
 
 | Area | Current artifact |
 | --- | --- |
+| Combined Shufersal plus Rami Levy local catalog DB | [`docs/data/combined-catalog-local-materialization-2026-06-25.md`](./data/combined-catalog-local-materialization-2026-06-25.md) |
+| Rami Levy full local catalog import | [`docs/plans/rami-levy-full-catalog-local-import-2026-06-25.md`](./plans/rami-levy-full-catalog-local-import-2026-06-25.md) |
 | VLM structured intake and identity-index pivot | `.omx/plans/prd-vlm-structured-intake-identity-index-pivot-20260621T210000Z.md`, `.omx/plans/test-spec-vlm-structured-intake-identity-index-pivot-20260621T210000Z.md` |
 | Generic receipt intake normalization | `.omx/plans/prd-receipt-intake-normalization-pivot-20260621T135357Z.md`, `.omx/plans/adr-receipt-intake-normalization-pivot-20260621T135357Z.md`, `.omx/plans/test-spec-receipt-intake-normalization-pivot-20260621T135357Z.md` |
 | Full selected-store runtime source/search catalog | `.omx/plans/prd-full-selected-store-runtime-source-search-pivot-20260620T022554Z.md`, `.omx/plans/test-spec-full-selected-store-runtime-source-search-pivot-20260620T022554Z.md` |

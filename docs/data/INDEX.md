@@ -18,6 +18,12 @@ Start here, then open only the referenced artifact needed for the question.
 | Canonical identity evaluator | [`canonical-identity-index-evaluator-vlm-shufersal-online-2026-06-21.md`](./canonical-identity-index-evaluator-vlm-shufersal-online-2026-06-21.md) | Evaluator pass/fail shape for diagnostic rows |
 | Identity-only source expansion | [`identity-only-source-expansion-experiment-vlm-shufersal-online-2026-06-21.md`](./identity-only-source-expansion-experiment-vlm-shufersal-online-2026-06-21.md) | Failed safe-lift experiment; do not productionize |
 | Rami Levy coverage uplift | [`rami-levy-coverage-uplift-audit-2026-06-22.md`](./rami-levy-coverage-uplift-audit-2026-06-22.md) | Latest coverage audit and blocked refresh state |
+| Combined local catalog DB | [`combined-catalog-local-materialization-2026-06-25.md`](./combined-catalog-local-materialization-2026-06-25.md) | Local Shufersal plus full accepted Rami Levy candidate DB |
+| Combined runtime smoke | [`combined-catalog-runtime-targeted-smoke-2026-06-25.json`](./combined-catalog-runtime-targeted-smoke-2026-06-25.json) | Rami private exact, Rami short-code, and Shufersal exact-code readback |
+| Rami Levy full catalog local import | [`rami-levy-full-catalog-import-report-2026-06-25.json`](./rami-levy-full-catalog-import-report-2026-06-25.json) | Local DB materialization of accepted Rami global/private codes |
+| Rami Levy source-code collision gate | [`rami-levy-source-code-collision-summary-2026-06-25.json`](./rami-levy-source-code-collision-summary-2026-06-25.json) | Fail-closed split of accepted vs blocked Rami source codes |
+| Rami Levy private-code runtime smoke | [`rami-levy-runtime-private-code-smoke-2026-06-25.json`](./rami-levy-runtime-private-code-smoke-2026-06-25.json) | Targeted runtime readback for accepted private code `10115777` |
+| Rami Levy local-only heavy artifacts | [`rami-levy-local-only-heavy-artifacts-2026-06-25.md`](./rami-levy-local-only-heavy-artifacts-2026-06-25.md) | Hashes and replacements for large generated reports kept out of git |
 | Located-not-cheaper import | [`source-backed-located-not-cheaper-import-2026-06-21.md`](./source-backed-located-not-cheaper-import-2026-06-21.md) | Corpus located-row improvement without savings promotion |
 
 ## Heavy Artifacts
@@ -27,6 +33,8 @@ large for routine status context:
 
 - [`receipt-corpus-broader-source-evidence-refresh-2026-06-21.json`](./receipt-corpus-broader-source-evidence-refresh-2026-06-21.json)
 - [`receipt-corpus-broader-source-evidence-variant-refresh-2026-06-21.json`](./receipt-corpus-broader-source-evidence-variant-refresh-2026-06-21.json)
+- `rami-levy-full-catalog-staging-report-2026-06-25.json` was kept as a local-only debug artifact under `tmp/rami-levy-local-evidence-2026-06-25/`; use [`rami-levy-full-catalog-staging-summary-2026-06-25.json`](./rami-levy-full-catalog-staging-summary-2026-06-25.json) first.
+- Detailed Rami source-code collision reports were kept as local-only debug artifacts under `tmp/rami-levy-local-evidence-2026-06-25/`; use the committed `*-collision-summary-2026-06-25.json` files first.
 
 Use the matching `.md` summaries or decision JSON first. Open the heavy JSON
 only when debugging exact official-source coverage.

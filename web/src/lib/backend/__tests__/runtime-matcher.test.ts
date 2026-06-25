@@ -1038,6 +1038,116 @@ describe("buildRuntimeScanResponse", () => {
     expect(report.unmatchedLines).toEqual([]);
   });
 
+  it("matches Rami Levy chain short codes through a guarded chain-scoped suffix candidate", () => {
+    const report = buildRuntimeScanResponse({
+      receiptLines: [
+        {
+          id: "line_rami_short_code",
+          rawName: "דבש לחיץ 400 גרם",
+          itemCode: "000019",
+          lineTotal: 7.9,
+        },
+      ],
+      catalogRows: [
+        {
+          ...baseRow,
+          sourceProductId: "sp_rami_dvash",
+          sourceItemCode: "7297395000019",
+          chainShortCodes: ["000019"],
+          sourceItemName: "דבש לחיץ 400 גרם",
+          normalizedSourceName: "דבש לחיץ 400 גרם",
+          canonicalProductId: "cp_rami_dvash",
+          canonicalName: "דבש לחיץ 400 גרם",
+          normalizedCanonicalName: "דבש לחיץ 400 גרם",
+          chainCode: "7290058140886",
+          chainName: "rami_levy",
+          chainHebrewName: "רמי לוי",
+          storeName: "רמי לוי",
+          storeRef: "store_rami_levy_062",
+          price: 6.9,
+          unitPrice: 6.9,
+        },
+      ],
+      enableLivePriceComparison: true,
+      enableChainShortCodeMatching: true,
+      receiptStore: { name: "רמי לוי", chain: "רמי לוי", city: "נשר" },
+      snapshotDate: "2026-06-10",
+    });
+
+    expect(report.scanResponse.products).toHaveLength(1);
+    expect(report.scanResponse.products[0]).toMatchObject({
+      name: "דבש לחיץ 400 גרם",
+      barcode: null,
+      matchType: "chain_short_code",
+      pricePaid: 7.9,
+      priceFair: 6.9,
+      diff: 1,
+      matchEvidence: {
+        kind: "chain_short_code",
+        matchedValue: "000019",
+        sourceName: "דבש לחיץ 400 גרם",
+        sourceBacked: true,
+        runtimeOnly: true,
+        evaluatorGuarded: true,
+      },
+    });
+    expect(report.unmatchedLines).toEqual([]);
+  });
+
+  it("keeps identical Shufersal and Rami Levy short codes scoped by receipt chain", () => {
+    const report = buildRuntimeScanResponse({
+      receiptLines: [
+        {
+          id: "line_shared_short_code",
+          rawName: "דבש לחיץ 400 גרם",
+          itemCode: "000019",
+          lineTotal: 7.9,
+        },
+      ],
+      catalogRows: [
+        {
+          ...baseRow,
+          sourceProductId: "sp_shufersal_other",
+          sourceItemCode: "7290000000019",
+          chainShortCodes: ["000019"],
+          sourceItemName: "מוצר שופרסל אחר",
+          normalizedSourceName: "מוצר שופרסל אחר",
+          canonicalProductId: "cp_shufersal_other",
+          canonicalName: "מוצר שופרסל אחר",
+          normalizedCanonicalName: "מוצר שופרסל אחר",
+          price: 1.9,
+        },
+        {
+          ...baseRow,
+          sourceProductId: "sp_rami_dvash",
+          sourceItemCode: "7297395000019",
+          chainShortCodes: ["000019"],
+          sourceItemName: "דבש לחיץ 400 גרם",
+          normalizedSourceName: "דבש לחיץ 400 גרם",
+          canonicalProductId: "cp_rami_dvash",
+          canonicalName: "דבש לחיץ 400 גרם",
+          normalizedCanonicalName: "דבש לחיץ 400 גרם",
+          chainCode: "7290058140886",
+          chainName: "rami_levy",
+          chainHebrewName: "רמי לוי",
+          storeName: "רמי לוי",
+          price: 6.9,
+        },
+      ],
+      enableLivePriceComparison: true,
+      enableChainShortCodeMatching: true,
+      receiptStore: { name: "רמי לוי", chain: "רמי לוי", city: "נשר" },
+      snapshotDate: "2026-06-10",
+    });
+
+    expect(report.scanResponse.products).toHaveLength(1);
+    expect(report.scanResponse.products[0]).toMatchObject({
+      name: "דבש לחיץ 400 גרם",
+      matchType: "chain_short_code",
+      priceFair: 6.9,
+    });
+  });
+
   it("does not infer Shufersal chain short codes without an active DB candidate", () => {
     const report = buildRuntimeScanResponse({
       receiptLines: [

@@ -784,26 +784,28 @@ function buildChainShortCodeIndex(catalogRows: RuntimeCatalogRow[]) {
   const rowsByShortCode = new Map<string, RuntimeCatalogRow[]>();
 
   for (const row of catalogRows) {
-    if (classifyCatalogRowChain(row) !== "shufersal") continue;
+    const chainKey = classifyCatalogRowChain(row);
+    if (!chainKey) continue;
     if (!isGlobalCatalogBarcodeKind(row.barcodeKind)) continue;
     if (!/^[0-9]{8,14}$/.test(row.sourceItemCode)) continue;
 
     for (const shortCode of row.chainShortCodes ?? []) {
-      const rows = rowsByShortCode.get(shortCode) ?? [];
+      const indexKey = chainShortCodeIndexKey(chainKey, shortCode);
+      const rows = rowsByShortCode.get(indexKey) ?? [];
       rows.push(row);
-      rowsByShortCode.set(shortCode, rows);
+      rowsByShortCode.set(indexKey, rows);
     }
   }
 
-  for (const [shortCode, rows] of rowsByShortCode) {
+  for (const [indexKey, rows] of rowsByShortCode) {
     const canonicalIds = new Set(rows.map((row) => row.canonicalProductId));
     const globalCodes = new Set(rows.map((row) => row.sourceItemCode));
     if (canonicalIds.size !== 1 || globalCodes.size !== 1) {
-      grouped.set(shortCode, "ambiguous");
+      grouped.set(indexKey, "ambiguous");
       continue;
     }
 
-    grouped.set(shortCode, {
+    grouped.set(indexKey, {
       canonicalProductId: rows[0].canonicalProductId,
       canonicalName: rows[0].canonicalName,
       barcode: null,
@@ -813,6 +815,10 @@ function buildChainShortCodeIndex(catalogRows: RuntimeCatalogRow[]) {
   }
 
   return grouped;
+}
+
+function chainShortCodeIndexKey(chainKey: SupportedChainKey, shortCode: string) {
+  return `${chainKey}:${shortCode}`;
 }
 
 function findExactSourceCodeGroup(
@@ -967,7 +973,7 @@ function chooseChainShortCodeGroup(
   receiptChainKey: SupportedChainKey | null,
   chainShortCodeMatchingEnabled: boolean,
 ): CatalogGroup | "ambiguous" | undefined {
-  if (!chainShortCodeMatchingEnabled || receiptChainKey !== "shufersal") {
+  if (!chainShortCodeMatchingEnabled || !receiptChainKey) {
     return undefined;
   }
 
@@ -976,7 +982,9 @@ function chooseChainShortCodeGroup(
     return undefined;
   }
 
-  const group = chainShortCodeIndex.get(sourceCode);
+  const group = chainShortCodeIndex.get(
+    chainShortCodeIndexKey(receiptChainKey, sourceCode),
+  );
   if (!group || group === "ambiguous") return group;
 
   const selection = selectRuntimeCatalogCandidate(

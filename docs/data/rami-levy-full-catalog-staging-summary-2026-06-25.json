@@ -1,0 +1,1457 @@
+{
+  "artifactKind": "official_catalog_staging_report",
+  "artifactVersion": "1.0",
+  "capabilityFlags": {
+    "aliasActivationAllowed": false,
+    "canonicalWritesAllowed": false,
+    "fuzzyMatchingAllowed": false,
+    "liveProofPromoted": false,
+    "productAliasesWritten": false,
+    "sourceProductsWritten": false,
+    "sourceTruthWritesAllowed": false,
+    "stagingRowsWritten": false,
+    "storePricesWritten": false
+  },
+  "counts": {
+    "chain_counts": {
+      "rami_levy": {
+        "chain_code": "7290058140886",
+        "source_files": 34,
+        "staging_rows": 115459,
+        "stores": [
+          "011",
+          "017",
+          "039",
+          "043",
+          "062",
+          "700",
+          "708",
+          "709",
+          "710",
+          "711",
+          "713",
+          "714",
+          "715",
+          "716",
+          "717",
+          "718",
+          "719",
+          "720",
+          "721",
+          "722",
+          "723",
+          "724",
+          "725",
+          "726",
+          "727",
+          "728",
+          "729",
+          "730",
+          "731",
+          "732",
+          "733",
+          "734",
+          "736",
+          "737"
+        ]
+      }
+    },
+    "code_kind_counts": {
+      "global_ean13": 108191,
+      "chain_private": 3019,
+      "global_upca": 1152,
+      "weighted_internal": 2652,
+      "invalid": 445
+    },
+    "duplicate_rows": 89,
+    "source_files": 34,
+    "source_rows_seen": 115548,
+    "staging_rows": 115459,
+    "warnings": 2359
+  },
+  "generatedAt": "2026-06-24T23:40:54.156Z",
+  "inputRefs": {
+    "input_ref": "data/official-catalogs/rami-levy/pricefull/snapshot-2026-06-25",
+    "input_type": "price_source_dir"
+  },
+  "mode": "read-only",
+  "sourceFiles": [
+    {
+      "chain_code": "7290058140886",
+      "chain_key": "rami_levy",
+      "download_url": null,
+      "duplicate_row_count": 10,
+      "external_store_id": "011",
+      "source_file": "PriceFull7290058140886-011-202606250010.gz",
+      "snapshot_date": "2026-06-25",
+      "source_row_count": 9339,
+      "staging_row_count": 9329,
+      "warning_count": 334
+    },
+    {
+      "chain_code": "7290058140886",
+      "chain_key": "rami_levy",
+      "download_url": null,
+      "duplicate_row_count": 12,
+      "external_store_id": "017",
+      "source_file": "PriceFull7290058140886-017-202606250010.gz",
+      "snapshot_date": "2026-06-25",
+      "source_row_count": 9537,
+      "staging_row_count": 9525,
+      "warning_count": 325
+    },
+    {
+      "chain_code": "7290058140886",
+      "chain_key": "rami_levy",
+      "download_url": null,
+      "duplicate_row_count": 0,
+      "external_store_id": "039",
+      "source_file": "pricefull7290058140886-039-202606240531.gz",
+      "snapshot_date": "2026-06-24",
+      "source_row_count": 15561,
+      "staging_row_count": 15561,
+      "warning_count": 0
+    },
+    {
+      "chain_code": "7290058140886",
+      "chain_key": "rami_levy",
+      "download_url": null,
+      "duplicate_row_count": 7,
+      "external_store_id": "043",
+      "source_file": "PriceFull7290058140886-043-202606250010.gz",
+      "snapshot_date": "2026-06-25",
+      "source_row_count": 8483,
+      "staging_row_count": 8476,
+      "warning_count": 276
+    },
+    {
+      "chain_code": "7290058140886",
+      "chain_key": "rami_levy",
+      "download_url": null,
+      "duplicate_row_count": 9,
+      "external_store_id": "062",
+      "source_file": "PriceFull7290058140886-062-202606250110.gz",
+      "snapshot_date": "2026-06-25",
+      "source_row_count": 9214,
+      "staging_row_count": 9205,
+      "warning_count": 315
+    },
+    {
+      "chain_code": "7290058140886",
+      "chain_key": "rami_levy",
+      "download_url": null,
+      "duplicate_row_count": 14,
+      "external_store_id": "700",
+      "source_file": "PriceFull7290058140886-700-202606250010.gz",
+      "snapshot_date": "2026-06-25",
+      "source_row_count": 2023,
+      "staging_row_count": 2009,
+      "warning_count": 30
+    },
+    {
+      "chain_code": "7290058140886",
+      "chain_key": "rami_levy",
+      "download_url": null,
+      "duplicate_row_count": 1,
+      "external_store_id": "708",
+      "source_file": "PriceFull7290058140886-708-202606250010.gz",
+      "snapshot_date": "2026-06-25",
+      "source_row_count": 1741,
+      "staging_row_count": 1740,
+      "warning_count": 28
+    },
+    {
+      "chain_code": "7290058140886",
+      "chain_key": "rami_levy",
+      "download_url": null,
+      "duplicate_row_count": 1,
+      "external_store_id": "709",
+      "source_file": "PriceFull7290058140886-709-202606250010.gz",
+      "snapshot_date": "2026-06-25",
+      "source_row_count": 2464,
+      "staging_row_count": 2463,
+      "warning_count": 34
+    },
+    {
+      "chain_code": "7290058140886",
+      "chain_key": "rami_levy",
+      "download_url": null,
+      "duplicate_row_count": 1,
+      "external_store_id": "710",
+      "source_file": "PriceFull7290058140886-710-202606250010.gz",
+      "snapshot_date": "2026-06-25",
+      "source_row_count": 1541,
+      "staging_row_count": 1540,
+      "warning_count": 14
+    },
+    {
+      "chain_code": "7290058140886",
+      "chain_key": "rami_levy",
+      "download_url": null,
+      "duplicate_row_count": 1,
+      "external_store_id": "711",
+      "source_file": "PriceFull7290058140886-711-202606250010.gz",
+      "snapshot_date": "2026-06-25",
+      "source_row_count": 1913,
+      "staging_row_count": 1912,
+      "warning_count": 26
+    },
+    {
+      "chain_code": "7290058140886",
+      "chain_key": "rami_levy",
+      "download_url": null,
+      "duplicate_row_count": 5,
+      "external_store_id": "713",
+      "source_file": "PriceFull7290058140886-713-202606250010.gz",
+      "snapshot_date": "2026-06-25",
+      "source_row_count": 4214,
+      "staging_row_count": 4209,
+      "warning_count": 108
+    },
+    {
+      "chain_code": "7290058140886",
+      "chain_key": "rami_levy",
+      "download_url": null,
+      "duplicate_row_count": 1,
+      "external_store_id": "714",
+      "source_file": "PriceFull7290058140886-714-202606250010.gz",
+      "snapshot_date": "2026-06-25",
+      "source_row_count": 2398,
+      "staging_row_count": 2397,
+      "warning_count": 28
+    },
+    {
+      "chain_code": "7290058140886",
+      "chain_key": "rami_levy",
+      "download_url": null,
+      "duplicate_row_count": 0,
+      "external_store_id": "715",
+      "source_file": "PriceFull7290058140886-715-202606250010.gz",
+      "snapshot_date": "2026-06-25",
+      "source_row_count": 2374,
+      "staging_row_count": 2374,
+      "warning_count": 43
+    },
+    {
+      "chain_code": "7290058140886",
+      "chain_key": "rami_levy",
+      "download_url": null,
+      "duplicate_row_count": 1,
+      "external_store_id": "716",
+      "source_file": "PriceFull7290058140886-716-202606250010.gz",
+      "snapshot_date": "2026-06-25",
+      "source_row_count": 1975,
+      "staging_row_count": 1974,
+      "warning_count": 30
+    },
+    {
+      "chain_code": "7290058140886",
+      "chain_key": "rami_levy",
+      "download_url": null,
+      "duplicate_row_count": 0,
+      "external_store_id": "717",
+      "source_file": "PriceFull7290058140886-717-202606250010.gz",
+      "snapshot_date": "2026-06-25",
+      "source_row_count": 1804,
+      "staging_row_count": 1804,
+      "warning_count": 40
+    },
+    {
+      "chain_code": "7290058140886",
+      "chain_key": "rami_levy",
+      "download_url": null,
+      "duplicate_row_count": 2,
+      "external_store_id": "718",
+      "source_file": "PriceFull7290058140886-718-202606250010.gz",
+      "snapshot_date": "2026-06-25",
+      "source_row_count": 1261,
+      "staging_row_count": 1259,
+      "warning_count": 43
+    },
+    {
+      "chain_code": "7290058140886",
+      "chain_key": "rami_levy",
+      "download_url": null,
+      "duplicate_row_count": 2,
+      "external_store_id": "719",
+      "source_file": "PriceFull7290058140886-719-202606250010.gz",
+      "snapshot_date": "2026-06-25",
+      "source_row_count": 1982,
+      "staging_row_count": 1980,
+      "warning_count": 24
+    },
+    {
+      "chain_code": "7290058140886",
+      "chain_key": "rami_levy",
+      "download_url": null,
+      "duplicate_row_count": 2,
+      "external_store_id": "720",
+      "source_file": "PriceFull7290058140886-720-202606250010.gz",
+      "snapshot_date": "2026-06-25",
+      "source_row_count": 2278,
+      "staging_row_count": 2276,
+      "warning_count": 54
+    },
+    {
+      "chain_code": "7290058140886",
+      "chain_key": "rami_levy",
+      "download_url": null,
+      "duplicate_row_count": 2,
+      "external_store_id": "721",
+      "source_file": "PriceFull7290058140886-721-202606250010.gz",
+      "snapshot_date": "2026-06-25",
+      "source_row_count": 3592,
+      "staging_row_count": 3590,
+      "warning_count": 52
+    },
+    {
+      "chain_code": "7290058140886",
+      "chain_key": "rami_levy",
+      "download_url": null,
+      "duplicate_row_count": 1,
+      "external_store_id": "722",
+      "source_file": "PriceFull7290058140886-722-202606250010.gz",
+      "snapshot_date": "2026-06-25",
+      "source_row_count": 1528,
+      "staging_row_count": 1527,
+      "warning_count": 17
+    },
+    {
+      "chain_code": "7290058140886",
+      "chain_key": "rami_levy",
+      "download_url": null,
+      "duplicate_row_count": 3,
+      "external_store_id": "723",
+      "source_file": "PriceFull7290058140886-723-202606250010.gz",
+      "snapshot_date": "2026-06-25",
+      "source_row_count": 2318,
+      "staging_row_count": 2315,
+      "warning_count": 34
+    },
+    {
+      "chain_code": "7290058140886",
+      "chain_key": "rami_levy",
+      "download_url": null,
+      "duplicate_row_count": 1,
+      "external_store_id": "724",
+      "source_file": "PriceFull7290058140886-724-202606250010.gz",
+      "snapshot_date": "2026-06-25",
+      "source_row_count": 2126,
+      "staging_row_count": 2125,
+      "warning_count": 64
+    },
+    {
+      "chain_code": "7290058140886",
+      "chain_key": "rami_levy",
+      "download_url": null,
+      "duplicate_row_count": 1,
+      "external_store_id": "725",
+      "source_file": "PriceFull7290058140886-725-202606250010.gz",
+      "snapshot_date": "2026-06-25",
+      "source_row_count": 1486,
+      "staging_row_count": 1485,
+      "warning_count": 23
+    },
+    {
+      "chain_code": "7290058140886",
+      "chain_key": "rami_levy",
+      "download_url": null,
+      "duplicate_row_count": 1,
+      "external_store_id": "726",
+      "source_file": "PriceFull7290058140886-726-202606250010.gz",
+      "snapshot_date": "2026-06-25",
+      "source_row_count": 1730,
+      "staging_row_count": 1729,
+      "warning_count": 25
+    },
+    {
+      "chain_code": "7290058140886",
+      "chain_key": "rami_levy",
+      "download_url": null,
+      "duplicate_row_count": 1,
+      "external_store_id": "727",
+      "source_file": "PriceFull7290058140886-727-202606250010.gz",
+      "snapshot_date": "2026-06-25",
+      "source_row_count": 1685,
+      "staging_row_count": 1684,
+      "warning_count": 31
+    },
+    {
+      "chain_code": "7290058140886",
+      "chain_key": "rami_levy",
+      "download_url": null,
+      "duplicate_row_count": 1,
+      "external_store_id": "728",
+      "source_file": "PriceFull7290058140886-728-202606250010.gz",
+      "snapshot_date": "2026-06-25",
+      "source_row_count": 1278,
+      "staging_row_count": 1277,
+      "warning_count": 17
+    },
+    {
+      "chain_code": "7290058140886",
+      "chain_key": "rami_levy",
+      "download_url": null,
+      "duplicate_row_count": 1,
+      "external_store_id": "729",
+      "source_file": "PriceFull7290058140886-729-202606250010.gz",
+      "snapshot_date": "2026-06-25",
+      "source_row_count": 2333,
+      "staging_row_count": 2332,
+      "warning_count": 38
+    },
+    {
+      "chain_code": "7290058140886",
+      "chain_key": "rami_levy",
+      "download_url": null,
+      "duplicate_row_count": 1,
+      "external_store_id": "730",
+      "source_file": "PriceFull7290058140886-730-202606250010.gz",
+      "snapshot_date": "2026-06-25",
+      "source_row_count": 2863,
+      "staging_row_count": 2862,
+      "warning_count": 48
+    },
+    {
+      "chain_code": "7290058140886",
+      "chain_key": "rami_levy",
+      "download_url": null,
+      "duplicate_row_count": 1,
+      "external_store_id": "731",
+      "source_file": "PriceFull7290058140886-731-202606250010.gz",
+      "snapshot_date": "2026-06-25",
+      "source_row_count": 2454,
+      "staging_row_count": 2453,
+      "warning_count": 80
+    },
+    {
+      "chain_code": "7290058140886",
+      "chain_key": "rami_levy",
+      "download_url": null,
+      "duplicate_row_count": 1,
+      "external_store_id": "732",
+      "source_file": "PriceFull7290058140886-732-202606250211.gz",
+      "snapshot_date": "2026-06-25",
+      "source_row_count": 2425,
+      "staging_row_count": 2424,
+      "warning_count": 34
+    },
+    {
+      "chain_code": "7290058140886",
+      "chain_key": "rami_levy",
+      "download_url": null,
+      "duplicate_row_count": 1,
+      "external_store_id": "733",
+      "source_file": "PriceFull7290058140886-733-202606250010.gz",
+      "snapshot_date": "2026-06-25",
+      "source_row_count": 2540,
+      "staging_row_count": 2539,
+      "warning_count": 25
+    },
+    {
+      "chain_code": "7290058140886",
+      "chain_key": "rami_levy",
+      "download_url": null,
+      "duplicate_row_count": 1,
+      "external_store_id": "734",
+      "source_file": "PriceFull7290058140886-734-202606250010.gz",
+      "snapshot_date": "2026-06-25",
+      "source_row_count": 2177,
+      "staging_row_count": 2176,
+      "warning_count": 24
+    },
+    {
+      "chain_code": "7290058140886",
+      "chain_key": "rami_levy",
+      "download_url": null,
+      "duplicate_row_count": 2,
+      "external_store_id": "736",
+      "source_file": "PriceFull7290058140886-736-202606250010.gz",
+      "snapshot_date": "2026-06-25",
+      "source_row_count": 3063,
+      "staging_row_count": 3061,
+      "warning_count": 75
+    },
+    {
+      "chain_code": "7290058140886",
+      "chain_key": "rami_levy",
+      "download_url": null,
+      "duplicate_row_count": 1,
+      "external_store_id": "737",
+      "source_file": "PriceFull7290058140886-737-202606250010.gz",
+      "snapshot_date": "2026-06-25",
+      "source_row_count": 1848,
+      "staging_row_count": 1847,
+      "warning_count": 20
+    }
+  ],
+  "reportDetail": "summary",
+  "stagingRowsOmitted": 115459,
+  "stagingRowsSample": [
+    {
+      "chain_code": "7290058140886",
+      "chain_key": "rami_levy",
+      "code_classification": {
+        "input": "7290010154678",
+        "normalizedCode": "7290010154678",
+        "barcodeKind": "global_ean13",
+        "isGlobalBarcode": true,
+        "isWeighted": false,
+        "reason": "valid_ean13"
+      },
+      "item_code": "7290010154678",
+      "item_name": "אריסה מרוקאית תבליני",
+      "item_price": 15.7,
+      "manufacturer_name": "לא ידוע",
+      "normalized_name": "אריסה מרוקאית תבליני",
+      "price_update_date": "2025-01-16",
+      "quantity_unit": "גרמים",
+      "quantity_value": 250,
+      "raw": {
+        "bIsWeighted": "0",
+        "ItemCode": "7290010154678",
+        "ItemName": "אריסה מרוקאית תבליני",
+        "code_classification": {
+          "input": "7290010154678",
+          "normalizedCode": "7290010154678",
+          "barcodeKind": "global_ean13",
+          "isGlobalBarcode": true,
+          "isWeighted": false,
+          "reason": "valid_ean13"
+        },
+        "normalized_name": "אריסה מרוקאית תבליני",
+        "row_number": 1
+      },
+      "row_number": 1,
+      "snapshot_date": "2026-06-25",
+      "source_file": "PriceFull7290058140886-011-202606250010.gz",
+      "source_row_ref": "PriceFull7290058140886-011-202606250010.gz#row=1&ItemCode=7290010154678",
+      "store_code": "011",
+      "unit_of_measure": "100 גרם",
+      "unit_price": 0.06
+    },
+    {
+      "chain_code": "7290058140886",
+      "chain_key": "rami_levy",
+      "code_classification": {
+        "input": "7290010154685",
+        "normalizedCode": "7290010154685",
+        "barcodeKind": "global_ean13",
+        "isGlobalBarcode": true,
+        "isWeighted": false,
+        "reason": "valid_ean13"
+      },
+      "item_code": "7290010154685",
+      "item_name": "סלט שום כתוש 250 ג",
+      "item_price": 15.7,
+      "manufacturer_name": "לא ידוע",
+      "normalized_name": "סלט שום כתוש 250 ג",
+      "price_update_date": "2025-01-16",
+      "quantity_unit": "גרמים",
+      "quantity_value": 250,
+      "raw": {
+        "bIsWeighted": "0",
+        "ItemCode": "7290010154685",
+        "ItemName": "סלט שום כתוש 250 ג",
+        "code_classification": {
+          "input": "7290010154685",
+          "normalizedCode": "7290010154685",
+          "barcodeKind": "global_ean13",
+          "isGlobalBarcode": true,
+          "isWeighted": false,
+          "reason": "valid_ean13"
+        },
+        "normalized_name": "סלט שום כתוש 250 ג",
+        "row_number": 2
+      },
+      "row_number": 2,
+      "snapshot_date": "2026-06-25",
+      "source_file": "PriceFull7290058140886-011-202606250010.gz",
+      "source_row_ref": "PriceFull7290058140886-011-202606250010.gz#row=2&ItemCode=7290010154685",
+      "store_code": "011",
+      "unit_of_measure": "100 גרם",
+      "unit_price": 0.06
+    },
+    {
+      "chain_code": "7290058140886",
+      "chain_key": "rami_levy",
+      "code_classification": {
+        "input": "7290107955768",
+        "normalizedCode": "7290107955768",
+        "barcodeKind": "global_ean13",
+        "isGlobalBarcode": true,
+        "isWeighted": false,
+        "reason": "valid_ean13"
+      },
+      "item_code": "7290107955768",
+      "item_name": "שוקולד פרה לל\"ס 100",
+      "item_price": 8.5,
+      "manufacturer_name": "לא ידוע",
+      "normalized_name": "שוקולד פרה ללס 100",
+      "price_update_date": "2026-04-07",
+      "quantity_unit": "גרמים",
+      "quantity_value": 100,
+      "raw": {
+        "bIsWeighted": "0",
+        "ItemCode": "7290107955768",
+        "ItemName": "שוקולד פרה לל\"ס 100",
+        "code_classification": {
+          "input": "7290107955768",
+          "normalizedCode": "7290107955768",
+          "barcodeKind": "global_ean13",
+          "isGlobalBarcode": true,
+          "isWeighted": false,
+          "reason": "valid_ean13"
+        },
+        "normalized_name": "שוקולד פרה ללס 100",
+        "row_number": 3
+      },
+      "row_number": 3,
+      "snapshot_date": "2026-06-25",
+      "source_file": "PriceFull7290058140886-011-202606250010.gz",
+      "source_row_ref": "PriceFull7290058140886-011-202606250010.gz#row=3&ItemCode=7290107955768",
+      "store_code": "011",
+      "unit_of_measure": "100 גרם",
+      "unit_price": 0.09
+    },
+    {
+      "chain_code": "7290058140886",
+      "chain_key": "rami_levy",
+      "code_classification": {
+        "input": "7290017023212",
+        "normalizedCode": "7290017023212",
+        "barcodeKind": "global_ean13",
+        "isGlobalBarcode": true,
+        "isWeighted": false,
+        "reason": "valid_ean13"
+      },
+      "item_code": "7290017023212",
+      "item_name": "רביעיית פחיות שוופס",
+      "item_price": 12.5,
+      "manufacturer_name": "לא ידוע",
+      "normalized_name": "רביעיית פחיות שוופס",
+      "price_update_date": "2025-02-18",
+      "quantity_unit": "ליטרים",
+      "quantity_value": 1.32,
+      "raw": {
+        "bIsWeighted": "0",
+        "ItemCode": "7290017023212",
+        "ItemName": "רביעיית פחיות שוופס",
+        "code_classification": {
+          "input": "7290017023212",
+          "normalizedCode": "7290017023212",
+          "barcodeKind": "global_ean13",
+          "isGlobalBarcode": true,
+          "isWeighted": false,
+          "reason": "valid_ean13"
+        },
+        "normalized_name": "רביעיית פחיות שוופס",
+        "row_number": 4
+      },
+      "row_number": 4,
+      "snapshot_date": "2026-06-25",
+      "source_file": "PriceFull7290058140886-011-202606250010.gz",
+      "source_row_ref": "PriceFull7290058140886-011-202606250010.gz#row=4&ItemCode=7290017023212",
+      "store_code": "011",
+      "unit_of_measure": "ליטר",
+      "unit_price": 9.47
+    },
+    {
+      "chain_code": "7290058140886",
+      "chain_key": "rami_levy",
+      "code_classification": {
+        "input": "7290017023229",
+        "normalizedCode": "7290017023229",
+        "barcodeKind": "global_ean13",
+        "isGlobalBarcode": true,
+        "isWeighted": false,
+        "reason": "valid_ean13"
+      },
+      "item_code": "7290017023229",
+      "item_name": "גזוז בטעם תות ליים ש",
+      "item_price": 12.5,
+      "manufacturer_name": "לא ידוע",
+      "normalized_name": "גזוז בטעם תות ליים ש",
+      "price_update_date": "2025-02-18",
+      "quantity_unit": "ליטרים",
+      "quantity_value": 1.32,
+      "raw": {
+        "bIsWeighted": "0",
+        "ItemCode": "7290017023229",
+        "ItemName": "גזוז בטעם תות ליים ש",
+        "code_classification": {
+          "input": "7290017023229",
+          "normalizedCode": "7290017023229",
+          "barcodeKind": "global_ean13",
+          "isGlobalBarcode": true,
+          "isWeighted": false,
+          "reason": "valid_ean13"
+        },
+        "normalized_name": "גזוז בטעם תות ליים ש",
+        "row_number": 5
+      },
+      "row_number": 5,
+      "snapshot_date": "2026-06-25",
+      "source_file": "PriceFull7290058140886-011-202606250010.gz",
+      "source_row_ref": "PriceFull7290058140886-011-202606250010.gz#row=5&ItemCode=7290017023229",
+      "store_code": "011",
+      "unit_of_measure": "ליטר",
+      "unit_price": 9.47
+    },
+    {
+      "chain_code": "7290058140886",
+      "chain_key": "rami_levy",
+      "code_classification": {
+        "input": "7290017023236",
+        "normalizedCode": "7290017023236",
+        "barcodeKind": "global_ean13",
+        "isGlobalBarcode": true,
+        "isWeighted": false,
+        "reason": "valid_ean13"
+      },
+      "item_code": "7290017023236",
+      "item_name": "רביעיית פחיות שוופס",
+      "item_price": 12.5,
+      "manufacturer_name": "לא ידוע",
+      "normalized_name": "רביעיית פחיות שוופס",
+      "price_update_date": "2025-02-18",
+      "quantity_unit": "ליטרים",
+      "quantity_value": 1.32,
+      "raw": {
+        "bIsWeighted": "0",
+        "ItemCode": "7290017023236",
+        "ItemName": "רביעיית פחיות שוופס",
+        "code_classification": {
+          "input": "7290017023236",
+          "normalizedCode": "7290017023236",
+          "barcodeKind": "global_ean13",
+          "isGlobalBarcode": true,
+          "isWeighted": false,
+          "reason": "valid_ean13"
+        },
+        "normalized_name": "רביעיית פחיות שוופס",
+        "row_number": 6
+      },
+      "row_number": 6,
+      "snapshot_date": "2026-06-25",
+      "source_file": "PriceFull7290058140886-011-202606250010.gz",
+      "source_row_ref": "PriceFull7290058140886-011-202606250010.gz#row=6&ItemCode=7290017023236",
+      "store_code": "011",
+      "unit_of_measure": "ליטר",
+      "unit_price": 9.47
+    },
+    {
+      "chain_code": "7290058140886",
+      "chain_key": "rami_levy",
+      "code_classification": {
+        "input": "7290017873725",
+        "normalizedCode": "7290017873725",
+        "barcodeKind": "global_ean13",
+        "isGlobalBarcode": true,
+        "isWeighted": false,
+        "reason": "valid_ean13"
+      },
+      "item_code": "7290017873725",
+      "item_name": "מגבונים לחים בניחוח",
+      "item_price": 24.9,
+      "manufacturer_name": "לא ידוע",
+      "normalized_name": "מגבונים לחים בניחוח",
+      "price_update_date": "2025-06-09",
+      "quantity_unit": "יחידות",
+      "quantity_value": 1,
+      "raw": {
+        "bIsWeighted": "0",
+        "ItemCode": "7290017873725",
+        "ItemName": "מגבונים לחים בניחוח",
+        "code_classification": {
+          "input": "7290017873725",
+          "normalizedCode": "7290017873725",
+          "barcodeKind": "global_ean13",
+          "isGlobalBarcode": true,
+          "isWeighted": false,
+          "reason": "valid_ean13"
+        },
+        "normalized_name": "מגבונים לחים בניחוח",
+        "row_number": 7
+      },
+      "row_number": 7,
+      "snapshot_date": "2026-06-25",
+      "source_file": "PriceFull7290058140886-011-202606250010.gz",
+      "source_row_ref": "PriceFull7290058140886-011-202606250010.gz#row=7&ItemCode=7290017873725",
+      "store_code": "011",
+      "unit_of_measure": "יחידות",
+      "unit_price": 24.9
+    },
+    {
+      "chain_code": "7290058140886",
+      "chain_key": "rami_levy",
+      "code_classification": {
+        "input": "7290108620245",
+        "normalizedCode": "7290108620245",
+        "barcodeKind": "global_ean13",
+        "isGlobalBarcode": true,
+        "isWeighted": false,
+        "reason": "valid_ean13"
+      },
+      "item_code": "7290108620245",
+      "item_name": "תירוש לבן מובחר 100%",
+      "item_price": 17.9,
+      "manufacturer_name": "לא ידוע",
+      "normalized_name": "תירוש לבן מובחר 100%",
+      "price_update_date": "2026-01-20",
+      "quantity_unit": "ליטרים",
+      "quantity_value": 1,
+      "raw": {
+        "bIsWeighted": "0",
+        "ItemCode": "7290108620245",
+        "ItemName": "תירוש לבן מובחר 100%",
+        "code_classification": {
+          "input": "7290108620245",
+          "normalizedCode": "7290108620245",
+          "barcodeKind": "global_ean13",
+          "isGlobalBarcode": true,
+          "isWeighted": false,
+          "reason": "valid_ean13"
+        },
+        "normalized_name": "תירוש לבן מובחר 100%",
+        "row_number": 8
+      },
+      "row_number": 8,
+      "snapshot_date": "2026-06-25",
+      "source_file": "PriceFull7290058140886-011-202606250010.gz",
+      "source_row_ref": "PriceFull7290058140886-011-202606250010.gz#row=8&ItemCode=7290108620245",
+      "store_code": "011",
+      "unit_of_measure": "ליטר",
+      "unit_price": 17.9
+    },
+    {
+      "chain_code": "7290058140886",
+      "chain_key": "rami_levy",
+      "code_classification": {
+        "input": "5410228217732",
+        "normalizedCode": "5410228217732",
+        "barcodeKind": "global_ean13",
+        "isGlobalBarcode": true,
+        "isWeighted": false,
+        "reason": "valid_ean13"
+      },
+      "item_code": "5410228217732",
+      "item_name": "סטלה ארטואה - פחית 4",
+      "item_price": 12.9,
+      "manufacturer_name": "לא ידוע",
+      "normalized_name": "סטלה ארטואה פחית 4",
+      "price_update_date": "2026-05-11",
+      "quantity_unit": "מיליליטרים",
+      "quantity_value": 440,
+      "raw": {
+        "bIsWeighted": "0",
+        "ItemCode": "5410228217732",
+        "ItemName": "סטלה ארטואה - פחית 4",
+        "code_classification": {
+          "input": "5410228217732",
+          "normalizedCode": "5410228217732",
+          "barcodeKind": "global_ean13",
+          "isGlobalBarcode": true,
+          "isWeighted": false,
+          "reason": "valid_ean13"
+        },
+        "normalized_name": "סטלה ארטואה פחית 4",
+        "row_number": 9
+      },
+      "row_number": 9,
+      "snapshot_date": "2026-06-25",
+      "source_file": "PriceFull7290058140886-011-202606250010.gz",
+      "source_row_ref": "PriceFull7290058140886-011-202606250010.gz#row=9&ItemCode=5410228217732",
+      "store_code": "011",
+      "unit_of_measure": "100 מיליליטר",
+      "unit_price": 0.03
+    },
+    {
+      "chain_code": "7290058140886",
+      "chain_key": "rami_levy",
+      "code_classification": {
+        "input": "7290118073710",
+        "normalizedCode": "7290118073710",
+        "barcodeKind": "global_ean13",
+        "isGlobalBarcode": true,
+        "isWeighted": false,
+        "reason": "valid_ean13"
+      },
+      "item_code": "7290118073710",
+      "item_name": "מקל מטאטא/מגב מחוזק",
+      "item_price": 6.9,
+      "manufacturer_name": "לא ידוע",
+      "normalized_name": "מקל מטאטא מגב מחוזק",
+      "price_update_date": "2025-07-14",
+      "quantity_unit": "יחידות",
+      "quantity_value": 1,
+      "raw": {
+        "bIsWeighted": "0",
+        "ItemCode": "7290118073710",
+        "ItemName": "מקל מטאטא/מגב מחוזק",
+        "code_classification": {
+          "input": "7290118073710",
+          "normalizedCode": "7290118073710",
+          "barcodeKind": "global_ean13",
+          "isGlobalBarcode": true,
+          "isWeighted": false,
+          "reason": "valid_ean13"
+        },
+        "normalized_name": "מקל מטאטא מגב מחוזק",
+        "row_number": 10
+      },
+      "row_number": 10,
+      "snapshot_date": "2026-06-25",
+      "source_file": "PriceFull7290058140886-011-202606250010.gz",
+      "source_row_ref": "PriceFull7290058140886-011-202606250010.gz#row=10&ItemCode=7290118073710",
+      "store_code": "011",
+      "unit_of_measure": "יחידות",
+      "unit_price": 6.9
+    },
+    {
+      "chain_code": "7290058140886",
+      "chain_key": "rami_levy",
+      "code_classification": {
+        "input": "80995128",
+        "normalizedCode": "80995128",
+        "barcodeKind": "chain_private",
+        "isGlobalBarcode": false,
+        "isWeighted": false,
+        "reason": "numeric_private_source_code"
+      },
+      "item_code": "80995128",
+      "item_name": "מנטוס מסטיק בטעם הדר",
+      "item_price": 10.9,
+      "manufacturer_name": "לא ידוע",
+      "normalized_name": "מנטוס מסטיק בטעם הדר",
+      "price_update_date": "2026-04-07",
+      "quantity_unit": "גרמים",
+      "quantity_value": 60,
+      "raw": {
+        "bIsWeighted": "0",
+        "ItemCode": "80995128",
+        "ItemName": "מנטוס מסטיק בטעם הדר",
+        "code_classification": {
+          "input": "80995128",
+          "normalizedCode": "80995128",
+          "barcodeKind": "chain_private",
+          "isGlobalBarcode": false,
+          "isWeighted": false,
+          "reason": "numeric_private_source_code"
+        },
+        "normalized_name": "מנטוס מסטיק בטעם הדר",
+        "row_number": 11
+      },
+      "row_number": 11,
+      "snapshot_date": "2026-06-25",
+      "source_file": "PriceFull7290058140886-011-202606250010.gz",
+      "source_row_ref": "PriceFull7290058140886-011-202606250010.gz#row=11&ItemCode=80995128",
+      "store_code": "011",
+      "unit_of_measure": "100 גרם",
+      "unit_price": 0.18
+    },
+    {
+      "chain_code": "7290058140886",
+      "chain_key": "rami_levy",
+      "code_classification": {
+        "input": "7290112499639",
+        "normalizedCode": "7290112499639",
+        "barcodeKind": "global_ean13",
+        "isGlobalBarcode": true,
+        "isWeighted": false,
+        "reason": "valid_ean13"
+      },
+      "item_code": "7290112499639",
+      "item_name": "מגנום טילון וניל ציפ",
+      "item_price": 10.9,
+      "manufacturer_name": "לא ידוע",
+      "normalized_name": "מגנום טילון וניל ציפ",
+      "price_update_date": "2026-05-14",
+      "quantity_unit": "גרמים",
+      "quantity_value": 110,
+      "raw": {
+        "bIsWeighted": "0",
+        "ItemCode": "7290112499639",
+        "ItemName": "מגנום טילון וניל ציפ",
+        "code_classification": {
+          "input": "7290112499639",
+          "normalizedCode": "7290112499639",
+          "barcodeKind": "global_ean13",
+          "isGlobalBarcode": true,
+          "isWeighted": false,
+          "reason": "valid_ean13"
+        },
+        "normalized_name": "מגנום טילון וניל ציפ",
+        "row_number": 12
+      },
+      "row_number": 12,
+      "snapshot_date": "2026-06-25",
+      "source_file": "PriceFull7290058140886-011-202606250010.gz",
+      "source_row_ref": "PriceFull7290058140886-011-202606250010.gz#row=12&ItemCode=7290112499639",
+      "store_code": "011",
+      "unit_of_measure": "100 גרם",
+      "unit_price": 0.1
+    },
+    {
+      "chain_code": "7290058140886",
+      "chain_key": "rami_levy",
+      "code_classification": {
+        "input": "7290112004413",
+        "normalizedCode": "7290112004413",
+        "barcodeKind": "global_ean13",
+        "isGlobalBarcode": true,
+        "isWeighted": false,
+        "reason": "valid_ean13"
+      },
+      "item_code": "7290112004413",
+      "item_name": "וניש קליה ספריי להסר",
+      "item_price": 18.5,
+      "manufacturer_name": "לא ידוע",
+      "normalized_name": "וניש קליה ספריי להסר",
+      "price_update_date": "2025-02-18",
+      "quantity_unit": "מיליליטרים",
+      "quantity_value": 750,
+      "raw": {
+        "bIsWeighted": "0",
+        "ItemCode": "7290112004413",
+        "ItemName": "וניש קליה ספריי להסר",
+        "code_classification": {
+          "input": "7290112004413",
+          "normalizedCode": "7290112004413",
+          "barcodeKind": "global_ean13",
+          "isGlobalBarcode": true,
+          "isWeighted": false,
+          "reason": "valid_ean13"
+        },
+        "normalized_name": "וניש קליה ספריי להסר",
+        "row_number": 13
+      },
+      "row_number": 13,
+      "snapshot_date": "2026-06-25",
+      "source_file": "PriceFull7290058140886-011-202606250010.gz",
+      "source_row_ref": "PriceFull7290058140886-011-202606250010.gz#row=13&ItemCode=7290112004413",
+      "store_code": "011",
+      "unit_of_measure": "100 מיליליטר",
+      "unit_price": 0.02
+    },
+    {
+      "chain_code": "7290058140886",
+      "chain_key": "rami_levy",
+      "code_classification": {
+        "input": "8001090184375",
+        "normalizedCode": "8001090184375",
+        "barcodeKind": "global_ean13",
+        "isGlobalBarcode": true,
+        "isWeighted": false,
+        "reason": "valid_ean13"
+      },
+      "item_code": "8001090184375",
+      "item_name": "נוזל כלים פיירי אורג",
+      "item_price": 15.9,
+      "manufacturer_name": "לא ידוע",
+      "normalized_name": "נוזל כלים פיירי אורג",
+      "price_update_date": "2025-02-11",
+      "quantity_unit": "מיליליטרים",
+      "quantity_value": 900,
+      "raw": {
+        "bIsWeighted": "0",
+        "ItemCode": "8001090184375",
+        "ItemName": "נוזל כלים פיירי אורג",
+        "code_classification": {
+          "input": "8001090184375",
+          "normalizedCode": "8001090184375",
+          "barcodeKind": "global_ean13",
+          "isGlobalBarcode": true,
+          "isWeighted": false,
+          "reason": "valid_ean13"
+        },
+        "normalized_name": "נוזל כלים פיירי אורג",
+        "row_number": 14
+      },
+      "row_number": 14,
+      "snapshot_date": "2026-06-25",
+      "source_file": "PriceFull7290058140886-011-202606250010.gz",
+      "source_row_ref": "PriceFull7290058140886-011-202606250010.gz#row=14&ItemCode=8001090184375",
+      "store_code": "011",
+      "unit_of_measure": "100 מיליליטר",
+      "unit_price": 0.02
+    },
+    {
+      "chain_code": "7290058140886",
+      "chain_key": "rami_levy",
+      "code_classification": {
+        "input": "7290118072379",
+        "normalizedCode": "7290118072379",
+        "barcodeKind": "global_ean13",
+        "isGlobalBarcode": true,
+        "isWeighted": false,
+        "reason": "valid_ean13"
+      },
+      "item_code": "7290118072379",
+      "item_name": "קערה עמוקה שקוף נצנץ",
+      "item_price": 7.9,
+      "manufacturer_name": "לא ידוע",
+      "normalized_name": "קערה עמוקה שקוף נצנץ",
+      "price_update_date": "2025-06-29",
+      "quantity_unit": "יחידות",
+      "quantity_value": 1,
+      "raw": {
+        "bIsWeighted": "0",
+        "ItemCode": "7290118072379",
+        "ItemName": "קערה עמוקה שקוף נצנץ",
+        "code_classification": {
+          "input": "7290118072379",
+          "normalizedCode": "7290118072379",
+          "barcodeKind": "global_ean13",
+          "isGlobalBarcode": true,
+          "isWeighted": false,
+          "reason": "valid_ean13"
+        },
+        "normalized_name": "קערה עמוקה שקוף נצנץ",
+        "row_number": 15
+      },
+      "row_number": 15,
+      "snapshot_date": "2026-06-25",
+      "source_file": "PriceFull7290058140886-011-202606250010.gz",
+      "source_row_ref": "PriceFull7290058140886-011-202606250010.gz#row=15&ItemCode=7290118072379",
+      "store_code": "011",
+      "unit_of_measure": "יחידות",
+      "unit_price": 7.9
+    },
+    {
+      "chain_code": "7290058140886",
+      "chain_key": "rami_levy",
+      "code_classification": {
+        "input": "7290018294352",
+        "normalizedCode": "7290018294352",
+        "barcodeKind": "global_ean13",
+        "isGlobalBarcode": true,
+        "isWeighted": false,
+        "reason": "valid_ean13"
+      },
+      "item_code": "7290018294352",
+      "item_name": "ערק כרמל 37.5% 700 מ",
+      "item_price": 54.9,
+      "manufacturer_name": "לא ידוע",
+      "normalized_name": "ערק כרמל 37.5% 700 מ",
+      "price_update_date": "2025-11-30",
+      "quantity_unit": "מיליליטרים",
+      "quantity_value": 700,
+      "raw": {
+        "bIsWeighted": "0",
+        "ItemCode": "7290018294352",
+        "ItemName": "ערק כרמל 37.5% 700 מ",
+        "code_classification": {
+          "input": "7290018294352",
+          "normalizedCode": "7290018294352",
+          "barcodeKind": "global_ean13",
+          "isGlobalBarcode": true,
+          "isWeighted": false,
+          "reason": "valid_ean13"
+        },
+        "normalized_name": "ערק כרמל 37.5% 700 מ",
+        "row_number": 16
+      },
+      "row_number": 16,
+      "snapshot_date": "2026-06-25",
+      "source_file": "PriceFull7290058140886-011-202606250010.gz",
+      "source_row_ref": "PriceFull7290058140886-011-202606250010.gz#row=16&ItemCode=7290018294352",
+      "store_code": "011",
+      "unit_of_measure": "100 מיליליטר",
+      "unit_price": 0.08
+    },
+    {
+      "chain_code": "7290058140886",
+      "chain_key": "rami_levy",
+      "code_classification": {
+        "input": "7290115207941",
+        "normalizedCode": "7290115207941",
+        "barcodeKind": "global_ean13",
+        "isGlobalBarcode": true,
+        "isWeighted": false,
+        "reason": "valid_ean13"
+      },
+      "item_code": "7290115207941",
+      "item_name": "ויטמינצ'יק אננס 1 לי",
+      "item_price": 12.9,
+      "manufacturer_name": "לא ידוע",
+      "normalized_name": "ויטמינציק אננס 1 לי",
+      "price_update_date": "2026-04-07",
+      "quantity_unit": "ליטרים",
+      "quantity_value": 1,
+      "raw": {
+        "bIsWeighted": "0",
+        "ItemCode": "7290115207941",
+        "ItemName": "ויטמינצ'יק אננס 1 לי",
+        "code_classification": {
+          "input": "7290115207941",
+          "normalizedCode": "7290115207941",
+          "barcodeKind": "global_ean13",
+          "isGlobalBarcode": true,
+          "isWeighted": false,
+          "reason": "valid_ean13"
+        },
+        "normalized_name": "ויטמינציק אננס 1 לי",
+        "row_number": 17
+      },
+      "row_number": 17,
+      "snapshot_date": "2026-06-25",
+      "source_file": "PriceFull7290058140886-011-202606250010.gz",
+      "source_row_ref": "PriceFull7290058140886-011-202606250010.gz#row=17&ItemCode=7290115207941",
+      "store_code": "011",
+      "unit_of_measure": "ליטר",
+      "unit_price": 12.9
+    },
+    {
+      "chain_code": "7290058140886",
+      "chain_key": "rami_levy",
+      "code_classification": {
+        "input": "7290116055688",
+        "normalizedCode": "7290116055688",
+        "barcodeKind": "global_ean13",
+        "isGlobalBarcode": true,
+        "isWeighted": false,
+        "reason": "valid_ean13"
+      },
+      "item_code": "7290116055688",
+      "item_name": "כוסות אספרסו 40 יח'",
+      "item_price": 4.9,
+      "manufacturer_name": "לא ידוע",
+      "normalized_name": "כוסות אספרסו 40 יח",
+      "price_update_date": "2025-01-23",
+      "quantity_unit": "יחידות",
+      "quantity_value": 1,
+      "raw": {
+        "bIsWeighted": "0",
+        "ItemCode": "7290116055688",
+        "ItemName": "כוסות אספרסו 40 יח'",
+        "code_classification": {
+          "input": "7290116055688",
+          "normalizedCode": "7290116055688",
+          "barcodeKind": "global_ean13",
+          "isGlobalBarcode": true,
+          "isWeighted": false,
+          "reason": "valid_ean13"
+        },
+        "normalized_name": "כוסות אספרסו 40 יח",
+        "row_number": 18
+      },
+      "row_number": 18,
+      "snapshot_date": "2026-06-25",
+      "source_file": "PriceFull7290058140886-011-202606250010.gz",
+      "source_row_ref": "PriceFull7290058140886-011-202606250010.gz#row=18&ItemCode=7290116055688",
+      "store_code": "011",
+      "unit_of_measure": "יחידות",
+      "unit_price": 4.9
+    },
+    {
+      "chain_code": "7290058140886",
+      "chain_key": "rami_levy",
+      "code_classification": {
+        "input": "7297307070420",
+        "normalizedCode": "7297307070420",
+        "barcodeKind": "global_ean13",
+        "isGlobalBarcode": true,
+        "isWeighted": false,
+        "reason": "valid_ean13"
+      },
+      "item_code": "7297307070420",
+      "item_name": "מגבת גוף דניאל 130*7",
+      "item_price": 29.9,
+      "manufacturer_name": "לא ידוע",
+      "normalized_name": "מגבת גוף דניאל 130*7",
+      "price_update_date": "2026-05-26",
+      "quantity_unit": "יחידות",
+      "quantity_value": 1,
+      "raw": {
+        "bIsWeighted": "0",
+        "ItemCode": "7297307070420",
+        "ItemName": "מגבת גוף דניאל 130*7",
+        "code_classification": {
+          "input": "7297307070420",
+          "normalizedCode": "7297307070420",
+          "barcodeKind": "global_ean13",
+          "isGlobalBarcode": true,
+          "isWeighted": false,
+          "reason": "valid_ean13"
+        },
+        "normalized_name": "מגבת גוף דניאל 130*7",
+        "row_number": 19
+      },
+      "row_number": 19,
+      "snapshot_date": "2026-06-25",
+      "source_file": "PriceFull7290058140886-011-202606250010.gz",
+      "source_row_ref": "PriceFull7290058140886-011-202606250010.gz#row=19&ItemCode=7297307070420",
+      "store_code": "011",
+      "unit_of_measure": "יחידות",
+      "unit_price": 29.9
+    },
+    {
+      "chain_code": "7290058140886",
+      "chain_key": "rami_levy",
+      "code_classification": {
+        "input": "7290112004772",
+        "normalizedCode": "7290112004772",
+        "barcodeKind": "global_ean13",
+        "isGlobalBarcode": true,
+        "isWeighted": false,
+        "reason": "valid_ean13"
+      },
+      "item_code": "7290112004772",
+      "item_name": "אלקטריק רפיל כביסה ב",
+      "item_price": 19.7,
+      "manufacturer_name": "לא ידוע",
+      "normalized_name": "אלקטריק רפיל כביסה ב",
+      "price_update_date": "2025-01-01",
+      "quantity_unit": "מיליליטרים",
+      "quantity_value": 19,
+      "raw": {
+        "bIsWeighted": "0",
+        "ItemCode": "7290112004772",
+        "ItemName": "אלקטריק רפיל כביסה ב",
+        "code_classification": {
+          "input": "7290112004772",
+          "normalizedCode": "7290112004772",
+          "barcodeKind": "global_ean13",
+          "isGlobalBarcode": true,
+          "isWeighted": false,
+          "reason": "valid_ean13"
+        },
+        "normalized_name": "אלקטריק רפיל כביסה ב",
+        "row_number": 20
+      },
+      "row_number": 20,
+      "snapshot_date": "2026-06-25",
+      "source_file": "PriceFull7290058140886-011-202606250010.gz",
+      "source_row_ref": "PriceFull7290058140886-011-202606250010.gz#row=20&ItemCode=7290112004772",
+      "store_code": "011",
+      "unit_of_measure": "100 מיליליטר",
+      "unit_price": 1.04
+    }
+  ],
+  "status": "read_only_valid",
+  "writeResult": null,
+  "warningsOmitted": 2359,
+  "warningsSample": [
+    {
+      "item_code": "7290123640181",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 262,
+      "source_file": "PriceFull7290058140886-011-202606250010.gz"
+    },
+    {
+      "item_code": "70970475344",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 384,
+      "source_file": "PriceFull7290058140886-011-202606250010.gz"
+    },
+    {
+      "item_code": "7290121042819",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 415,
+      "source_file": "PriceFull7290058140886-011-202606250010.gz"
+    },
+    {
+      "item_code": "7290120124752",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 786,
+      "source_file": "PriceFull7290058140886-011-202606250010.gz"
+    },
+    {
+      "item_code": "7290121042307",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 815,
+      "source_file": "PriceFull7290058140886-011-202606250010.gz"
+    },
+    {
+      "item_code": "7290121042314",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 822,
+      "source_file": "PriceFull7290058140886-011-202606250010.gz"
+    },
+    {
+      "item_code": "7290019351023",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 948,
+      "source_file": "PriceFull7290058140886-011-202606250010.gz"
+    },
+    {
+      "item_code": "6975439400629",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 1072,
+      "source_file": "PriceFull7290058140886-011-202606250010.gz"
+    },
+    {
+      "reason": "duplicate_chain_store_item_source_snapshot",
+      "row_number": 1080,
+      "source_file": "PriceFull7290058140886-011-202606250010.gz",
+      "item_code": "7290000996117"
+    },
+    {
+      "item_code": "7290019406143",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 1146,
+      "source_file": "PriceFull7290058140886-011-202606250010.gz"
+    },
+    {
+      "item_code": "7290111350740",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 1220,
+      "source_file": "PriceFull7290058140886-011-202606250010.gz"
+    },
+    {
+      "item_code": "3858887585205",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 1223,
+      "source_file": "PriceFull7290058140886-011-202606250010.gz"
+    },
+    {
+      "item_code": "729872546585",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 1236,
+      "source_file": "PriceFull7290058140886-011-202606250010.gz"
+    },
+    {
+      "item_code": "5608246606083",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 1249,
+      "source_file": "PriceFull7290058140886-011-202606250010.gz"
+    },
+    {
+      "item_code": "7290110117924",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 1388,
+      "source_file": "PriceFull7290058140886-011-202606250010.gz"
+    },
+    {
+      "item_code": "7290015745512",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 1393,
+      "source_file": "PriceFull7290058140886-011-202606250010.gz"
+    },
+    {
+      "item_code": "7290110117931",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 1394,
+      "source_file": "PriceFull7290058140886-011-202606250010.gz"
+    },
+    {
+      "item_code": "7290110117948",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 1404,
+      "source_file": "PriceFull7290058140886-011-202606250010.gz"
+    },
+    {
+      "item_code": "7290016528817",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 1405,
+      "source_file": "PriceFull7290058140886-011-202606250010.gz"
+    },
+    {
+      "item_code": "7290016528831",
+      "reason": "invalid_quantity_value:0.00",
+      "row_number": 1433,
+      "source_file": "PriceFull7290058140886-011-202606250010.gz"
+    }
+  ]
+}
