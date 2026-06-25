@@ -130,6 +130,31 @@ describe("loadTargetedRuntimeCatalog", () => {
     });
   });
 
+  it("gates exact private source-code rows by the detected receipt chain in SQL", async () => {
+    mockTargetedQueries({
+      chainShortCodeCandidatesPresent: true,
+      sourceRows: [],
+    });
+
+    await loadTargetedRuntimeCatalog({
+      receiptLines: [
+        {
+          id: "line_private_unknown_chain",
+          rawName: "טחינה",
+          itemCode: "3834413",
+          lineTotal: 10,
+        },
+      ],
+      receiptStore: { name: "Unknown market", chain: "Unknown market", city: null },
+      enableChainShortCodeMatching: true,
+      enableActiveAliasMatching: false,
+    });
+
+    const sourceSql = findSourceCatalogSql();
+    expect(sourceSql).toContain("sp.barcode_kind <> 'chain_private'");
+    expect(sourceSql).toContain("chains.name = $3::text");
+  });
+
   it("uses latest store prices per source product instead of one global portal snapshot", async () => {
     mockTargetedQueries({
       chainShortCodeCandidatesPresent: false,

@@ -100,6 +100,10 @@ function targetedSourceCandidatesCteSql({
         JOIN source_products sp ON sp.source_item_code = receipt_codes.code
         JOIN chains ON chains.id = sp.chain_id
         WHERE chains.chain_code = ANY($2::text[])
+          AND (
+            sp.barcode_kind <> 'chain_private'
+            OR chains.name = $3::text
+          )
       ),
       ${
         includeChainShortCodeCandidates
