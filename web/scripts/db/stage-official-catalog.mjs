@@ -1,13 +1,14 @@
 #!/usr/bin/env node
 
 import { execFile } from "node:child_process";
-import { readdir, readFile } from "node:fs/promises";
+import { createHash } from "node:crypto";
+import { mkdir, readdir, readFile } from "node:fs/promises";
 import { mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { promisify } from "node:util";
-import { gunzipSync } from "node:zlib";
+import { gunzipSync, inflateRawSync } from "node:zlib";
 import pg from "pg";
 
 const { Client } = pg;
@@ -21,8 +22,10 @@ const DEFAULT_NETWORK_TIMEOUT_MS = 45_000;
 const SHUFERSAL_LISTING_URL =
   "https://prices.shufersal.co.il/FileObject/UpdateCategory?catID=2";
 const RAMI_BASE_URL = "https://url.publishedprices.co.il";
-const RAMI_USERNAME = "RamiLevi";
+const DEFAULT_RAMI_USERNAME = process.env.RAMI_LEVY_PORTAL_USERNAME ?? "ramilevi";
+const DEFAULT_RAMI_PORTAL_MAX_PAGES = 100;
 const STAGING_WRITE_BATCH_SIZE = 500;
+const SUMMARY_SAMPLE_LIMIT = 20;
 
 const DIGIT_CODE_WITH_SEPARATORS = /^[0-9\s-]+$/u;
 const CODE_LIKE_ASCII = /^[A-Za-z0-9_.-]+$/u;
@@ -44,10 +47,13 @@ async function main() {
   const options = parseArgs(process.argv.slice(2));
   const sourceFiles = options.officialSourceEvidencePath
     ? await loadSourceEvidenceFixture(options.officialSourceEvidencePath)
+    : options.allLatestStores
+      ? await loadFullPortalLatestPriceFiles(options)
     : options.selectedStoreMappingPath
       ? await loadSelectedStorePriceFiles(
           options.selectedStoreMappingPath,
           options.networkTimeoutMs,
+          options.portalUsername,
         )
       : await loadPriceSourceDir(options.priceSourceDir);
   const parsed = buildStagingRows(sourceFiles);
@@ -60,13 +66,16 @@ async function main() {
   const report = buildReport({
     inputRef:
       options.officialSourceEvidencePath ??
+      options.portalListingFixturePath ??
       options.selectedStoreMappingPath ??
       options.priceSourceDir,
     inputType: options.officialSourceEvidencePath
       ? "official_source_evidence_fixture"
-      : options.selectedStoreMappingPath
-        ? "selected_store_official_portals"
-        : "price_source_dir",
+      : options.allLatestStores
+        ? `${options.portalChain}_public_portal_full_listing`
+        : options.selectedStoreMappingPath
+          ? "selected_store_official_portals"
+          : "price_source_dir",
     mode: options.writeStaging ? "write-staging" : "read-only",
     parsed,
     reportDetail: options.reportDetail,
@@ -78,8 +87,15 @@ async function main() {
 
 function parseArgs(args) {
   const options = {
+    allLatestStores: false,
+    downloadDir: null,
     officialSourceEvidencePath: null,
+    manifestOutputPath: null,
     networkTimeoutMs: DEFAULT_NETWORK_TIMEOUT_MS,
+    portalChain: null,
+    portalListingFixturePath: null,
+    portalMaxPages: DEFAULT_RAMI_PORTAL_MAX_PAGES,
+    portalUsername: DEFAULT_RAMI_USERNAME,
     priceSourceDir: null,
     reportDetail: "full",
     selectedStoreMappingPath: null,
@@ -92,6 +108,51 @@ function parseArgs(args) {
 
     if (arg === "--official-source-evidence") {
       options.officialSourceEvidencePath = path.resolve(requireNextArg(args, index, arg));
+      index += 1;
+      continue;
+    }
+
+    if (arg === "--portal-chain") {
+      const value = requireNextArg(args, index, arg);
+      if (value !== "rami_levy") {
+        throw new Error(`Unsupported --portal-chain value: ${value}`);
+      }
+      options.portalChain = value;
+      index += 1;
+      continue;
+    }
+
+    if (arg === "--all-latest-stores") {
+      options.allLatestStores = true;
+      continue;
+    }
+
+    if (arg === "--portal-username") {
+      options.portalUsername = requireNextArg(args, index, arg);
+      index += 1;
+      continue;
+    }
+
+    if (arg === "--portal-listing-fixture") {
+      options.portalListingFixturePath = path.resolve(requireNextArg(args, index, arg));
+      index += 1;
+      continue;
+    }
+
+    if (arg === "--portal-max-pages") {
+      options.portalMaxPages = parsePositiveInteger(requireNextArg(args, index, arg), arg);
+      index += 1;
+      continue;
+    }
+
+    if (arg === "--download-dir") {
+      options.downloadDir = path.resolve(requireNextArg(args, index, arg));
+      index += 1;
+      continue;
+    }
+
+    if (arg === "--manifest-output") {
+      options.manifestOutputPath = path.resolve(requireNextArg(args, index, arg));
       index += 1;
       continue;
     }
@@ -109,11 +170,7 @@ function parseArgs(args) {
     }
 
     if (arg === "--network-timeout-ms") {
-      const value = Number(requireNextArg(args, index, arg));
-      if (!Number.isInteger(value) || value <= 0) {
-        throw new Error(`Unsupported --network-timeout-ms value: ${args[index + 1]}`);
-      }
-      options.networkTimeoutMs = value;
+      options.networkTimeoutMs = parsePositiveInteger(requireNextArg(args, index, arg), arg);
       index += 1;
       continue;
     }
@@ -142,14 +199,21 @@ function parseArgs(args) {
   }
 
   const sourceModeCount = [
+    options.allLatestStores,
     options.officialSourceEvidencePath,
     options.priceSourceDir,
     options.selectedStoreMappingPath,
   ].filter(Boolean).length;
   if (sourceModeCount !== 1) {
     throw new Error(
-      "Provide exactly one of --official-source-evidence, --price-source-dir, or --selected-stores-from-mapping.",
+      "Provide exactly one of --official-source-evidence, --price-source-dir, --selected-stores-from-mapping, or --all-latest-stores.",
     );
+  }
+  if (options.allLatestStores && options.portalChain !== "rami_levy") {
+    throw new Error("--all-latest-stores currently requires --portal-chain rami_levy.");
+  }
+  if (options.allLatestStores && !options.downloadDir) {
+    throw new Error("--all-latest-stores requires --download-dir.");
   }
 
   return options;
@@ -161,6 +225,14 @@ function requireNextArg(args, index, flag) {
     throw new Error(`${flag} requires a value.`);
   }
   return value;
+}
+
+function parsePositiveInteger(value, flag) {
+  const parsed = Number(value);
+  if (!Number.isInteger(parsed) || parsed <= 0) {
+    throw new Error(`Unsupported ${flag} value: ${value}`);
+  }
+  return parsed;
 }
 
 async function loadSourceEvidenceFixture(filePath) {
@@ -218,12 +290,220 @@ async function loadPriceSourceDir(sourceDir) {
   const sourceFiles = [];
   for (const fileName of files) {
     const buffer = await readFile(path.join(sourceDir, fileName));
-    sourceFiles.push(parsePriceFullXml(gunzipSync(buffer).toString("utf8"), fileName));
+    sourceFiles.push(parsePriceFullXml(decompressPriceFileBuffer(buffer, fileName).toString("utf8"), fileName));
   }
   return sourceFiles;
 }
 
-async function loadSelectedStorePriceFiles(mappingPath, timeoutMs) {
+async function loadFullPortalLatestPriceFiles(options) {
+  const config = Object.entries(CHAIN_CONFIGS).find(
+    ([, candidate]) => candidate.chainKey === options.portalChain,
+  );
+  assert(config, `Unsupported portal chain: ${options.portalChain}.`);
+  const [chainCode, chainConfig] = config;
+  assert(chainConfig.portalKind === "rami_levy", "Full portal latest-store mode currently supports Rami Levy only.");
+
+  await mkdir(options.downloadDir, { recursive: true });
+  const listingFiles = options.portalListingFixturePath
+    ? await loadRamiPortalListingFixture(options.portalListingFixturePath)
+    : await listRamiLevyPortalFiles({
+        chainCode,
+        maxPages: options.portalMaxPages,
+        portalUsername: options.portalUsername,
+        timeoutMs: options.networkTimeoutMs,
+      });
+  const selectedFiles = selectLatestRamiLevyPriceFullFiles(listingFiles, chainCode);
+  assert(selectedFiles.length > 0, `No Rami Levy PriceFull files found for chain ${chainCode}.`);
+
+  const sourceFiles = [];
+  const liveSession = options.portalListingFixturePath
+    ? null
+    : await createRamiLevyPortalSession(options.portalUsername, options.networkTimeoutMs);
+
+  try {
+    for (const selected of selectedFiles) {
+      const buffer = selected.sourcePath
+        ? await readFile(selected.sourcePath)
+        : await downloadRamiLevySessionFile(liveSession, selected.fileName, options.networkTimeoutMs);
+      const downloadPath = path.join(options.downloadDir, selected.fileName);
+      await writeFile(downloadPath, buffer);
+      const parsed = parsePriceFullXml(decompressPriceFileBuffer(buffer, selected.fileName).toString("utf8"), selected.fileName);
+      assert(
+        parsed.chainCode === chainCode,
+        `Selected ${selected.fileName} chain mismatch: expected ${chainCode}, got ${parsed.chainCode}.`,
+      );
+      assert(
+        parsed.storeCode === selected.storeId,
+        `Selected ${selected.fileName} store mismatch: expected ${selected.storeId}, got ${parsed.storeCode}.`,
+      );
+      sourceFiles.push({
+        ...parsed,
+        downloadPath,
+        downloadUrl: selected.downloadUrl,
+        sourceHash: sha256(buffer),
+      });
+    }
+  } finally {
+    if (liveSession) {
+      await liveSession.cleanup();
+    }
+  }
+
+  if (options.manifestOutputPath) {
+    await writeFullPortalManifest(options.manifestOutputPath, {
+      chainCode,
+      chainKey: chainConfig.chainKey,
+      inputRef: options.portalListingFixturePath ?? `${RAMI_BASE_URL}/file/json/dir`,
+      listingFiles,
+      selectedFiles,
+    });
+  }
+
+  return sourceFiles;
+}
+
+async function loadRamiPortalListingFixture(filePath) {
+  const fixture = JSON.parse(await readFile(filePath, "utf8"));
+  return normalizeRamiLevyListingRows(fixture);
+}
+
+async function listRamiLevyPortalFiles({ chainCode, maxPages, portalUsername, timeoutMs }) {
+  const session = await createRamiLevyPortalSession(portalUsername, timeoutMs);
+  try {
+    const pageSize = 500;
+    const files = [];
+    for (let page = 0, start = 0; ; page += 1, start += pageSize) {
+      if (page >= maxPages) {
+        throw new Error(
+          `Rami Levy portal listing exceeded --portal-max-pages=${maxPages} for chain ${chainCode}.`,
+        );
+      }
+      const listing = await fetchRamiLevyDirectoryListingPage(session, {
+        search: `PriceFull${chainCode}`,
+        start,
+        length: pageSize,
+        timeoutMs,
+      });
+      const rows = normalizeRamiLevyListingRows(listing);
+      files.push(...rows);
+
+      const total = Number(listing.iTotalDisplayRecords ?? listing.iTotalRecords ?? NaN);
+      if (Number.isFinite(total) && start + pageSize >= total) break;
+      if (rows.length < pageSize) break;
+    }
+    return files;
+  } finally {
+    await session.cleanup();
+  }
+}
+
+function normalizeRamiLevyListingRows(listing) {
+  const rows = Array.isArray(listing)
+    ? listing
+    : Array.isArray(listing?.files)
+      ? listing.files
+      : Array.isArray(listing?.source_files)
+        ? listing.source_files
+        : Array.isArray(listing?.aaData)
+          ? listing.aaData
+          : [];
+  return rows.map(normalizePortalListingFile).filter(Boolean);
+}
+
+function normalizePortalListingFile(file) {
+  if (Array.isArray(file)) {
+    const fileName = file.map(extractListingCellText).find((value) => /(?:PriceFull|PromoFull).+\.gz$/iu.test(value));
+    return fileName ? { fileName, name: fileName } : null;
+  }
+
+  const fileName = stringOrNull(
+    file?.fileName ??
+      file?.name ??
+      file?.Name ??
+      file?.filename ??
+      file?.FileNm ??
+      file?.file_nm,
+  );
+  if (!fileName) return null;
+
+  return {
+    downloadUrl: stringOrNull(file?.downloadUrl ?? file?.url ?? file?.href),
+    fileName,
+    modifiedTime: stringOrNull(file?.modifiedTime ?? file?.mtime ?? file?.updatedAt ?? file?.lastModified),
+    name: fileName,
+    sourcePath: stringOrNull(file?.sourcePath ?? file?.path),
+  };
+}
+
+function extractListingCellText(value) {
+  if (value === null || value === undefined) return "";
+  return String(value)
+    .replace(/<[^>]*>/gu, " ")
+    .replace(/\s+/gu, " ")
+    .trim();
+}
+
+function selectLatestRamiLevyPriceFullFiles(files, chainCode) {
+  const latestByStore = new Map();
+  for (const file of files) {
+    const parsed = parseRamiLevyPriceFullFileName(file.fileName, chainCode);
+    if (!parsed) continue;
+    const candidate = {
+      ...file,
+      sortKey: parsed.sortKey,
+      storeId: parsed.storeId,
+    };
+    const previous = latestByStore.get(parsed.storeId);
+    if (!previous || comparePriceFileNamesDesc(candidate.fileName, previous.fileName) < 0) {
+      latestByStore.set(parsed.storeId, candidate);
+    }
+  }
+
+  return [...latestByStore.values()].sort((left, right) => left.storeId.localeCompare(right.storeId));
+}
+
+function parseRamiLevyPriceFullFileName(fileName, chainCode) {
+  const escapedChainCode = chainCode.replace(/[.*+?^${}()|[\]\\]/gu, "\\$&");
+  const match = fileName.match(new RegExp(`^PriceFull${escapedChainCode}-([0-9]+)-([0-9]{8,14})\\.gz$`, "iu"));
+  if (!match) return null;
+  return {
+    sortKey: match[2],
+    storeId: match[1],
+  };
+}
+
+function storeIdsEquivalent(left, right) {
+  const normalizedLeft = String(left).replace(/^0+/u, "") || "0";
+  const normalizedRight = String(right).replace(/^0+/u, "") || "0";
+  return normalizedLeft === normalizedRight;
+}
+
+async function writeFullPortalManifest(filePath, { chainCode, chainKey, inputRef, listingFiles, selectedFiles }) {
+  const priceFullFiles = listingFiles.filter((file) => parseRamiLevyPriceFullFileName(file.fileName, chainCode));
+  const manifest = {
+    artifactKind: "rami_levy_full_catalog_manifest",
+    artifactVersion: "1.0",
+    chain: {
+      chainCode,
+      chainKey,
+    },
+    counts: {
+      listingFilesSeen: listingFiles.length,
+      selectedPriceFullFiles: selectedFiles.length,
+      skippedNonPriceFullFiles: listingFiles.length - priceFullFiles.length,
+      skippedOlderPriceFullFiles: Math.max(0, priceFullFiles.length - selectedFiles.length),
+    },
+    generatedAt: new Date().toISOString(),
+    inputRef: /^https?:\/\//iu.test(inputRef) ? inputRef : repoRelativeOrSanitized(inputRef),
+    selectedFiles: selectedFiles.map((file) => ({
+      fileName: file.fileName,
+      storeId: file.storeId,
+    })),
+  };
+  await writeFile(filePath, JSON.stringify(manifest, null, 2), "utf8");
+}
+
+async function loadSelectedStorePriceFiles(mappingPath, timeoutMs, portalUsername) {
   const mapping = JSON.parse(await readFile(mappingPath, "utf8"));
   assert(
     Array.isArray(mapping?.chain_store_prerequisites),
@@ -260,8 +540,8 @@ async function loadSelectedStorePriceFiles(mappingPath, timeoutMs) {
     const file =
       CHAIN_CONFIGS[store.chainCode].portalKind === "shufersal"
         ? await downloadShufersalPriceFile(store, timeoutMs)
-        : await downloadRamiLevyPriceFile(store, timeoutMs);
-    const parsed = parsePriceFullXml(gunzipSync(file.buffer).toString("utf8"), file.fileName);
+        : await downloadRamiLevyPriceFile(store, timeoutMs, portalUsername);
+    const parsed = parsePriceFullXml(decompressPriceFileBuffer(file.buffer, file.fileName).toString("utf8"), file.fileName);
     assert(
       parsed.chainCode === store.chainCode,
       `Downloaded ${file.fileName} chain mismatch: expected ${store.chainCode}, got ${parsed.chainCode}.`,
@@ -303,7 +583,40 @@ async function downloadShufersalPriceFile(target, timeoutMs) {
   };
 }
 
-async function downloadRamiLevyPriceFile(target, timeoutMs) {
+async function downloadRamiLevyPriceFile(target, timeoutMs, portalUsername) {
+  const session = await createRamiLevyPortalSession(portalUsername, timeoutMs);
+  try {
+    const listing = await fetchRamiLevyDirectoryListingPage(session, {
+      search: `PriceFull${target.chainCode}-${target.externalStoreId}`,
+      start: 0,
+      length: 20,
+      timeoutMs,
+    });
+    const fileNames = normalizeRamiLevyListingRows(listing)
+      .map((file) => file.fileName)
+      .filter((name) => name.includes(`PriceFull${target.chainCode}-${target.externalStoreId}`))
+      .filter((name) => name.endsWith(".gz"))
+      .sort(comparePriceFileNamesDesc);
+
+    assert(
+      fileNames.length > 0,
+      `No Rami Levy PriceFull file found for store ${target.externalStoreId}.`,
+    );
+
+    const fileName = fileNames[0];
+    const buffer = await downloadRamiLevySessionFile(session, fileName, timeoutMs);
+
+    return {
+      buffer,
+      downloadUrl: `${RAMI_BASE_URL}/file/d/${encodeURIComponent(fileName)}?dm=0`,
+      fileName,
+    };
+  } finally {
+    await session.cleanup();
+  }
+}
+
+async function createRamiLevyPortalSession(portalUsername, timeoutMs) {
   const tempDir = await mkdtemp(path.join(tmpdir(), "rami-levy-price-cookies-"));
   const cookiePath = path.join(tempDir, "cookies.txt");
 
@@ -321,7 +634,7 @@ async function downloadRamiLevyPriceFile(target, timeoutMs) {
         ...cookieArgs,
         "--location",
         "--data-urlencode",
-        `username=${RAMI_USERNAME}`,
+        `username=${portalUsername}`,
         "--data-urlencode",
         "password=",
         "--data-urlencode",
@@ -336,78 +649,110 @@ async function downloadRamiLevyPriceFile(target, timeoutMs) {
       await curlBuffer(`${RAMI_BASE_URL}/file`, cookieArgs, timeoutMs)
     ).toString("utf8");
     const fileToken = extractCsrfToken(filePage);
-    const listing = (
-      await curlBuffer(
-        `${RAMI_BASE_URL}/file/json/dir`,
-        [
-          ...cookieArgs,
-          "--header",
-          "Content-Type: application/x-www-form-urlencoded",
-          "--header",
-          `X-CSRFToken: ${fileToken}`,
-          "--header",
-          "X-Requested-With: XMLHttpRequest",
-          "--referer",
-          `${RAMI_BASE_URL}/file`,
-          "--data-urlencode",
-          "bRegex=false",
-          "--data-urlencode",
-          "cd=/",
-          "--data-urlencode",
-          `csrftoken=${fileToken}`,
-          "--data-urlencode",
-          "iDisplayLength=20",
-          "--data-urlencode",
-          "iDisplayStart=0",
-          "--data-urlencode",
-          "iSortingCols=0",
-          "--data-urlencode",
-          "sEcho=1",
-          "--data-urlencode",
-          `sSearch=PriceFull${target.chainCode}-${target.externalStoreId}`,
-        ],
-        timeoutMs,
-      )
-    ).toString("utf8");
-    const listingJson = JSON.parse(listing);
-    const fileNames = (listingJson.aaData ?? [])
-      .map((row) => row?.name ?? row?.[0])
-      .filter((name) => typeof name === "string")
-      .filter((name) => name.includes(`PriceFull${target.chainCode}-${target.externalStoreId}`))
-      .filter((name) => name.endsWith(".gz"))
-      .sort(comparePriceFileNamesDesc);
-
-    assert(
-      fileNames.length > 0,
-      `No Rami Levy PriceFull file found for store ${target.externalStoreId}.`,
-    );
-
-    const fileName = fileNames[0];
-    const downloadUrl = `${RAMI_BASE_URL}/file/d/${encodeURIComponent(fileName)}?dm=0`;
-    const buffer = await curlBuffer(
-      downloadUrl,
-      [...cookieArgs, "--referer", `${RAMI_BASE_URL}/file`],
-      timeoutMs,
-    );
-
     return {
-      buffer,
-      downloadUrl,
-      fileName,
+      cleanup: () => rm(tempDir, { force: true, recursive: true }),
+      cookieArgs,
+      fileToken,
     };
-  } finally {
+  } catch (error) {
     await rm(tempDir, { force: true, recursive: true });
+    throw error;
   }
+}
+
+async function fetchRamiLevyDirectoryListingPage(session, { search, start, length, timeoutMs }) {
+  const listing = (
+    await curlBuffer(
+      `${RAMI_BASE_URL}/file/json/dir`,
+      [
+        ...session.cookieArgs,
+        "--header",
+        "Content-Type: application/x-www-form-urlencoded",
+        "--header",
+        `X-CSRFToken: ${session.fileToken}`,
+        "--header",
+        "X-Requested-With: XMLHttpRequest",
+        "--referer",
+        `${RAMI_BASE_URL}/file`,
+        "--data-urlencode",
+        "bRegex=false",
+        "--data-urlencode",
+        "cd=/",
+        "--data-urlencode",
+        `csrftoken=${session.fileToken}`,
+        "--data-urlencode",
+        `iDisplayLength=${length}`,
+        "--data-urlencode",
+        `iDisplayStart=${start}`,
+        "--data-urlencode",
+        "iSortingCols=0",
+        "--data-urlencode",
+        `sEcho=${Math.floor(start / length) + 1}`,
+        "--data-urlencode",
+        `sSearch=${search}`,
+      ],
+      timeoutMs,
+    )
+  ).toString("utf8");
+  return JSON.parse(listing);
+}
+
+async function downloadRamiLevySessionFile(session, fileName, timeoutMs) {
+  return curlBuffer(
+    `${RAMI_BASE_URL}/file/d/${encodeURIComponent(fileName)}?dm=0`,
+    [...session.cookieArgs, "--referer", `${RAMI_BASE_URL}/file`],
+    timeoutMs,
+  );
+}
+
+function decompressPriceFileBuffer(buffer, fileName) {
+  if (buffer.length >= 2 && buffer[0] === 0x1f && buffer[1] === 0x8b) {
+    return gunzipSync(buffer);
+  }
+  if (buffer.length >= 4 && buffer.readUInt32LE(0) === 0x04034b50) {
+    return unzipFirstEntry(buffer, fileName);
+  }
+  throw new Error(`Unsupported PriceFull payload format for ${fileName}.`);
+}
+
+function unzipFirstEntry(buffer, fileName) {
+  const generalPurposeFlag = buffer.readUInt16LE(6);
+  const compressionMethod = buffer.readUInt16LE(8);
+  const compressedSize = buffer.readUInt32LE(18);
+  const filenameLength = buffer.readUInt16LE(26);
+  const extraLength = buffer.readUInt16LE(28);
+  const dataOffset = 30 + filenameLength + extraLength;
+
+  assert(
+    (generalPurposeFlag & 0x08) === 0,
+    `Unsupported ZIP data descriptor in ${fileName}.`,
+  );
+  assert(compressedSize > 0, `Missing ZIP compressed size in ${fileName}.`);
+  assert(dataOffset + compressedSize <= buffer.length, `Truncated ZIP payload in ${fileName}.`);
+
+  const compressed = buffer.subarray(dataOffset, dataOffset + compressedSize);
+  if (compressionMethod === 0) return compressed;
+  if (compressionMethod === 8) return inflateRawSync(compressed);
+  throw new Error(`Unsupported ZIP compression method ${compressionMethod} in ${fileName}.`);
 }
 
 function parsePriceFullXml(xmlText, sourceFile) {
   const xml = xmlText.replace(/^\uFEFF/u, "");
   const chainCode = tagValue(xml, "ChainID") ?? tagValue(xml, "ChainId");
-  const storeCode = tagValue(xml, "StoreID") ?? tagValue(xml, "StoreId");
+  const xmlStoreCode = tagValue(xml, "StoreID") ?? tagValue(xml, "StoreId");
   const snapshotDate = snapshotDateFromFilename(sourceFile);
 
   assert(chainCode, `Missing chain code in ${sourceFile}.`);
-  assert(storeCode, `Missing store id in ${sourceFile}.`);
+  assert(xmlStoreCode, `Missing store id in ${sourceFile}.`);
+
+  const ramiFileIdentity = parseRamiLevyPriceFullFileName(sourceFile, chainCode);
+  if (ramiFileIdentity) {
+    assert(
+      storeIdsEquivalent(ramiFileIdentity.storeId, xmlStoreCode),
+      `Store id mismatch in ${sourceFile}: filename=${ramiFileIdentity.storeId}, xml=${xmlStoreCode}.`,
+    );
+  }
+  const storeCode = ramiFileIdentity?.storeId ?? xmlStoreCode;
 
   let rowNumber = 0;
   const rows = [];
@@ -416,15 +761,22 @@ function parsePriceFullXml(xmlText, sourceFile) {
     const block = match[1];
     rows.push({
       itemCode: tagValue(block, "ItemCode"),
-      itemName: tagValue(block, "ItemName"),
+      itemName:
+        tagValue(block, "ItemName") ??
+        tagValue(block, "ItemNm") ??
+        tagValue(block, "ManufacturerItemDescription"),
       itemPrice: tagValue(block, "ItemPrice"),
       manufacturerName: tagValue(block, "ManufacturerName") ?? tagValue(block, "ManufactureName"),
       priceUpdateDate: tagValue(block, "PriceUpdateDate") ?? tagValue(block, "PriceUpdateTime"),
       quantity: tagValue(block, "Quantity"),
       quantityUnit: tagValue(block, "UnitQty"),
       raw: {
+        bIsWeighted: tagValue(block, "bIsWeighted"),
         ItemCode: tagValue(block, "ItemCode"),
-        ItemName: tagValue(block, "ItemName"),
+        ItemName:
+          tagValue(block, "ItemName") ??
+          tagValue(block, "ItemNm") ??
+          tagValue(block, "ManufacturerItemDescription"),
       },
       rowNumber,
       unitOfMeasure: tagValue(block, "UnitOfMeasure"),
@@ -536,7 +888,7 @@ function normalizeSourceRow(sourceFile, row, warnings) {
     warnings.push(rowWarning(sourceFile, row, `invalid_quantity_value:${row.quantity}`, itemCode));
   }
 
-  const codeClassification = classifySourceCode(itemCode);
+  const codeClassification = applyOfficialWeightedFlag(classifySourceCode(itemCode), row);
   const normalizedName = normalizeProductNameLite(itemName);
 
   return {
@@ -556,6 +908,8 @@ function normalizeSourceRow(sourceFile, row, warnings) {
       code_classification: codeClassification,
       normalized_name: normalizedName,
       row_number: row.rowNumber,
+      snapshot_date: sourceFile.snapshotDate,
+      source_file: sourceFile.sourceFile,
     },
     row_number: row.rowNumber,
     snapshot_date: sourceFile.snapshotDate,
@@ -643,10 +997,15 @@ function buildReport({ inputRef, inputType, mode, parsed, reportDetail, writeRes
       ? { stagingRows: parsed.stagingRows }
       : {
           stagingRowsOmitted: parsed.stagingRows.length,
-          stagingRowsSample: parsed.stagingRows.slice(0, 20),
+          stagingRowsSample: parsed.stagingRows.slice(0, SUMMARY_SAMPLE_LIMIT),
         }),
     status: mode === "write-staging" ? "staging_write_completed" : "read_only_valid",
-    warnings: parsed.warnings,
+    ...(fullDetail
+      ? { warnings: parsed.warnings }
+      : {
+          warningsOmitted: parsed.warnings.length,
+          warningsSample: parsed.warnings.slice(0, SUMMARY_SAMPLE_LIMIT),
+        }),
     writeResult,
   };
 }
@@ -865,6 +1224,17 @@ function classifySourceCode(input) {
 
 function codeResult(input, normalizedCode, rest) {
   return { input, normalizedCode, ...rest };
+}
+
+function applyOfficialWeightedFlag(classification, row) {
+  const weightedFlag = stringOrNull(row.raw?.bIsWeighted);
+  if (weightedFlag !== "1" && weightedFlag?.toLowerCase() !== "true") return classification;
+  return {
+    ...classification,
+    barcodeKind: classification.isGlobalBarcode ? classification.barcodeKind : "weighted_internal",
+    isWeighted: true,
+    reason: "official_weighted_flag",
+  };
 }
 
 function ean13CheckDigit(firstTwelveDigits) {
@@ -1105,6 +1475,10 @@ function sanitizeDownloadUrl(value) {
   }
 }
 
+function sha256(buffer) {
+  return createHash("sha256").update(buffer).digest("hex");
+}
+
 function printHelp() {
   console.log(`Usage: pnpm --dir web db:stage:official-catalog -- [options]
 
@@ -1114,6 +1488,13 @@ Default mode is read-only and writes no database rows.
 Options:
   --official-source-evidence FILE   Deterministic JSON with source_files[] rows
   --price-source-dir DIR            Directory containing PriceFull*.gz files
+  --portal-chain rami_levy          Portal chain for full latest-store fetch mode
+  --all-latest-stores               Select the latest PriceFull file for every store
+  --portal-username USER            Rami Levy public portal username (default: env or ramilevi)
+  --portal-listing-fixture FILE     Deterministic Rami portal listing fixture for tests/replays
+  --portal-max-pages N              Maximum Rami portal listing pages to fetch (default: ${DEFAULT_RAMI_PORTAL_MAX_PAGES})
+  --download-dir DIR                Persist selected PriceFull*.gz files in this directory
+  --manifest-output FILE            Write full-catalog selection manifest JSON
   --selected-stores-from-mapping FILE
                                      Fetch PriceFull rows for mapping chain_store_prerequisites[]
   --network-timeout-ms MS            Network timeout for selected-store portal fetch mode

@@ -1,8 +1,8 @@
 import { spawnSync } from "node:child_process";
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
-import { gzipSync } from "node:zlib";
+import { deflateRawSync, gzipSync } from "node:zlib";
 import { afterEach, describe, expect, it } from "vitest";
 
 const scriptPath = path.join(process.cwd(), "scripts/db/stage-official-catalog.mjs");
@@ -200,6 +200,7 @@ describe("official catalog staging CLI", () => {
     expect(result.status).toBe(0);
     const report = JSON.parse(result.stdout);
     expect(report).not.toHaveProperty("stagingRows");
+    expect(report).not.toHaveProperty("warnings");
     expect(report).toMatchObject({
       reportDetail: "summary",
       stagingRowsOmitted: 1,
@@ -209,7 +210,152 @@ describe("official catalog staging CLI", () => {
           item_price: 12.3,
         },
       ],
+      warningsOmitted: 0,
+      warningsSample: [],
     });
+  });
+
+  it("parses Rami Levy PriceFull ZIP payloads that are published with a .gz suffix", () => {
+    const tempRoot = createTempRoot();
+    const sourceDir = path.join(tempRoot, "prices");
+    mkdirSourceDir(sourceDir);
+    writeFileSync(
+      path.join(sourceDir, "pricefull7290058140886-039-202606240531.gz"),
+      zipSingleFile(
+        "pricefull7290058140886-039-202606240531.xml",
+        buildPriceFullXml({
+          chainCode: "7290058140886",
+          itemCode: "3834413",
+          itemName: "טחינה",
+          price: "8.90",
+          storeId: "39",
+        }).replace("<ItemName>טחינה</ItemName>", "<ItemNm>טחינה</ItemNm><bIsWeighted>1</bIsWeighted>"),
+      ),
+    );
+
+    const result = runScript(["--price-source-dir", sourceDir]);
+
+    expect(result.status).toBe(0);
+    const report = JSON.parse(result.stdout);
+    expect(report).toMatchObject({
+      counts: {
+        source_files: 1,
+        source_rows_seen: 1,
+        staging_rows: 1,
+      },
+    });
+    expect(report.counts.code_kind_counts.weighted_internal).toBe(1);
+    expect(report.stagingRows[0]).toMatchObject({
+      chain_key: "rami_levy",
+      item_code: "3834413",
+      store_code: "039",
+    });
+  });
+
+  it("selects the latest Rami Levy PriceFull per store from a portal listing fixture", () => {
+    const tempRoot = createTempRoot();
+    const sourceDir = path.join(tempRoot, "portal-source");
+    const downloadDir = path.join(tempRoot, "downloads");
+    mkdirSourceDir(sourceDir);
+    mkdirSourceDir(downloadDir);
+    const olderStore055 = "PriceFull7290058140886-055-202606181200.gz";
+    const latestStore055 = "PriceFull7290058140886-055-202606181800.gz";
+    const latestStore001 = "PriceFull7290058140886-001-202606181800.gz";
+    writePriceFile(sourceDir, olderStore055, {
+      chainCode: "7290058140886",
+      itemCode: "3834413",
+      itemName: "ישן",
+      price: "9.90",
+      storeId: "055",
+    });
+    writePriceFile(sourceDir, latestStore055, {
+      chainCode: "7290058140886",
+      itemCode: "3834413",
+      itemName: "טחינה",
+      price: "8.90",
+      storeId: "055",
+    });
+    writePriceFile(sourceDir, latestStore001, {
+      chainCode: "7290058140886",
+      itemCode: "7290012345678",
+      itemName: "חלב",
+      price: "6.90",
+      storeId: "001",
+    });
+    const listingPath = writeJson(tempRoot, "rami-listing.json", {
+      files: [
+        portalFixtureFile(sourceDir, olderStore055, "2026-06-18T12:00:00Z"),
+        portalFixtureFile(sourceDir, latestStore055, "2026-06-18T18:00:00Z"),
+        portalFixtureFile(sourceDir, latestStore001, "2026-06-18T18:00:00Z"),
+        portalFixtureFile(sourceDir, "PromoFull7290058140886-055-202606181800.gz", "2026-06-18T18:00:00Z"),
+      ],
+    });
+    const manifestPath = path.join(tempRoot, "manifest.json");
+
+    const result = runScript([
+      "--portal-chain",
+      "rami_levy",
+      "--all-latest-stores",
+      "--portal-listing-fixture",
+      listingPath,
+      "--download-dir",
+      downloadDir,
+      "--manifest-output",
+      manifestPath,
+      "--report-detail",
+      "summary",
+    ]);
+
+    expect(result.status).toBe(0);
+    expect(result.stderr).toBe("");
+    const report = JSON.parse(result.stdout);
+    expect(report).toMatchObject({
+      inputRefs: {
+        input_type: "rami_levy_public_portal_full_listing",
+      },
+      counts: {
+        source_files: 2,
+        source_rows_seen: 2,
+        staging_rows: 2,
+      },
+    });
+    expect(report.counts.chain_counts.rami_levy.stores).toEqual(["001", "055"]);
+    expect(report.sourceFiles.map((file: { source_file: string }) => file.source_file)).toEqual([
+      latestStore001,
+      latestStore055,
+    ]);
+    expect(existsSync(path.join(downloadDir, latestStore001))).toBe(true);
+    expect(existsSync(path.join(downloadDir, latestStore055))).toBe(true);
+    expect(existsSync(path.join(downloadDir, olderStore055))).toBe(false);
+    const manifest = JSON.parse(readFileSync(manifestPath, "utf8"));
+    expect(manifest).toMatchObject({
+      artifactKind: "rami_levy_full_catalog_manifest",
+      chain: {
+        chainCode: "7290058140886",
+        chainKey: "rami_levy",
+      },
+      counts: {
+        listingFilesSeen: 4,
+        selectedPriceFullFiles: 2,
+        skippedNonPriceFullFiles: 1,
+      },
+    });
+    expect(manifest.selectedFiles.map((file: { storeId: string; fileName: string }) => file)).toEqual([
+      { storeId: "001", fileName: latestStore001 },
+      { storeId: "055", fileName: latestStore055 },
+    ]);
+  });
+
+  it("rejects invalid Rami Levy portal pagination caps", () => {
+    const tempRoot = createTempRoot();
+    const sourceDir = path.join(tempRoot, "prices");
+    mkdirSourceDir(sourceDir);
+
+    const result = runScript(["--price-source-dir", sourceDir, "--portal-max-pages", "0"]);
+
+    expect(result.status).toBe(1);
+    expect(result.stdout).toBe("");
+    expect(result.stderr).toContain("Unsupported --portal-max-pages value: 0");
   });
 
   it("requires an explicit database target before staging write mode", () => {
@@ -279,6 +425,74 @@ function writeJson(tempRoot: string, fileName: string, value: unknown) {
 
 function mkdirSourceDir(sourceDir: string) {
   mkdirSync(sourceDir, { recursive: true });
+}
+
+function writePriceFile(sourceDir: string, fileName: string, input: Parameters<typeof buildPriceFullXml>[0]) {
+  writeFileSync(path.join(sourceDir, fileName), gzipSync(buildPriceFullXml(input)));
+}
+
+function zipSingleFile(fileName: string, text: string) {
+  const name = Buffer.from(fileName);
+  const data = Buffer.from(text);
+  const compressed = deflateRawSync(data);
+  const crc = crc32(data);
+  const localHeader = Buffer.alloc(30);
+  localHeader.writeUInt32LE(0x04034b50, 0);
+  localHeader.writeUInt16LE(20, 4);
+  localHeader.writeUInt16LE(0, 6);
+  localHeader.writeUInt16LE(8, 8);
+  localHeader.writeUInt32LE(0, 10);
+  localHeader.writeUInt32LE(crc, 14);
+  localHeader.writeUInt32LE(compressed.length, 18);
+  localHeader.writeUInt32LE(data.length, 22);
+  localHeader.writeUInt16LE(name.length, 26);
+  localHeader.writeUInt16LE(0, 28);
+  const centralHeader = Buffer.alloc(46);
+  centralHeader.writeUInt32LE(0x02014b50, 0);
+  centralHeader.writeUInt16LE(20, 4);
+  centralHeader.writeUInt16LE(20, 6);
+  centralHeader.writeUInt16LE(0, 8);
+  centralHeader.writeUInt16LE(8, 10);
+  centralHeader.writeUInt32LE(0, 12);
+  centralHeader.writeUInt32LE(crc, 16);
+  centralHeader.writeUInt32LE(compressed.length, 20);
+  centralHeader.writeUInt32LE(data.length, 24);
+  centralHeader.writeUInt16LE(name.length, 28);
+  centralHeader.writeUInt16LE(0, 30);
+  centralHeader.writeUInt16LE(0, 32);
+  centralHeader.writeUInt16LE(0, 34);
+  centralHeader.writeUInt16LE(0, 36);
+  centralHeader.writeUInt32LE(0, 38);
+  centralHeader.writeUInt32LE(0, 42);
+  const end = Buffer.alloc(22);
+  end.writeUInt32LE(0x06054b50, 0);
+  end.writeUInt16LE(0, 4);
+  end.writeUInt16LE(0, 6);
+  end.writeUInt16LE(1, 8);
+  end.writeUInt16LE(1, 10);
+  end.writeUInt32LE(centralHeader.length + name.length, 12);
+  end.writeUInt32LE(localHeader.length + name.length + compressed.length, 16);
+  end.writeUInt16LE(0, 20);
+  return Buffer.concat([localHeader, name, compressed, centralHeader, name, end]);
+}
+
+function crc32(buffer: Buffer) {
+  let crc = 0xffffffff;
+  for (const byte of buffer) {
+    crc ^= byte;
+    for (let bit = 0; bit < 8; bit += 1) {
+      crc = (crc >>> 1) ^ (0xedb88320 & -(crc & 1));
+    }
+  }
+  return (crc ^ 0xffffffff) >>> 0;
+}
+
+function portalFixtureFile(sourceDir: string, fileName: string, modifiedTime: string) {
+  return {
+    name: fileName,
+    modifiedTime,
+    sourcePath: path.join(sourceDir, fileName),
+  };
 }
 
 function buildPriceFullXml({

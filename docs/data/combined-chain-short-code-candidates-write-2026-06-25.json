@@ -1,0 +1,13 @@
+{
+  "artifact": "chain_short_code_candidates_materialization",
+  "artifact_version": "1.0",
+  "dry_run": false,
+  "row_count": 122163,
+  "active_runtime": 109112,
+  "needs_review": 0,
+  "blocked_ambiguous": 13051,
+  "chains": [
+    "rami_levy",
+    "shufersal"
+  ]
+}

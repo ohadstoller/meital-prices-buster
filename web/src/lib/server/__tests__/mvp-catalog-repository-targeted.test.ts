@@ -84,6 +84,103 @@ describe("loadTargetedRuntimeCatalog", () => {
     expect(sourceSql).toContain("SELECT NULL::bigint AS id");
     expect(result.catalogRows[0].chainShortCodes).toEqual([]);
   });
+
+  it("allows accepted Rami private source-code rows to use source-bound canonicals without barcode-global aliases", async () => {
+    mockTargetedQueries({
+      chainShortCodeCandidatesPresent: true,
+      sourceRows: [
+        runtimeCatalogRow({
+          barcode_kind: "chain_private",
+          canonical_product_id: "cp_rami_private_3834413",
+          canonical_name: "טחינה גולמית 500 גרם",
+          chain_code: "7290058140886",
+          chain_name: "rami_levy",
+          chain_hebrew_name: "רמי לוי",
+          source_item_code: "3834413",
+          source_item_name: "טחינה גולמית 500 גרם",
+          normalized_source_name: "טחינה גולמית 500 גרם",
+          store_name: "רמי לוי רמת החייל",
+          store_ref: "store_rami_levy_055",
+        }),
+      ],
+    });
+
+    const result = await loadTargetedRuntimeCatalog({
+      receiptLines: [
+        {
+          id: "line_private",
+          rawName: "טחינה",
+          itemCode: "3834413",
+          lineTotal: 10,
+        },
+      ],
+      receiptStore: { name: "רמי לוי", chain: "רמי לוי", city: "תל אביב" },
+      enableChainShortCodeMatching: true,
+      enableActiveAliasMatching: false,
+    });
+
+    const sourceSql = findSourceCatalogSql();
+    expect(sourceSql).toContain("LEFT JOIN product_aliases pa");
+    expect(sourceSql).toContain("COALESCE(pa.canonical_product_id, store_prices.canonical_product_id)");
+    expect(sourceSql).toContain("JOIN canonical_products cp ON cp.id = COALESCE");
+    expect(result.catalogRows[0]).toMatchObject({
+      barcodeKind: "chain_private",
+      canonicalProductId: "cp_rami_private_3834413",
+      sourceItemCode: "3834413",
+    });
+  });
+
+  it("uses latest store prices per source product instead of one global portal snapshot", async () => {
+    mockTargetedQueries({
+      chainShortCodeCandidatesPresent: false,
+      sourceRows: [runtimeCatalogRow()],
+    });
+
+    await loadTargetedRuntimeCatalog({
+      receiptLines: [
+        {
+          id: "line_1",
+          rawName: "ביסלי גריל 70 גרם",
+          itemCode: "7290000066141",
+          lineTotal: 3,
+        },
+      ],
+      receiptStore: { name: "רמי לוי", chain: "רמי לוי", city: "רמת גן" },
+      enableChainShortCodeMatching: true,
+      enableActiveAliasMatching: true,
+    });
+
+    const sourceSql = findSourceCatalogSql();
+    expect(sourceSql).toContain("DISTINCT ON (store_prices.store_id)");
+    expect(sourceSql).not.toContain("store_prices.snapshot_date = (SELECT snapshot_date FROM latest_snapshot)");
+  });
+
+  it("selects one deterministic effective price row per selected store price", async () => {
+    mockTargetedQueries({
+      chainShortCodeCandidatesPresent: false,
+      sourceRows: [runtimeCatalogRow()],
+    });
+
+    await loadTargetedRuntimeCatalog({
+      receiptLines: [
+        {
+          id: "line_1",
+          rawName: "ביסלי גריל 70 גרם",
+          itemCode: "7290000066141",
+          lineTotal: 3,
+        },
+      ],
+      receiptStore: { name: "שופרסל", chain: "שופרסל", city: "רמת גן" },
+      enableChainShortCodeMatching: true,
+      enableActiveAliasMatching: true,
+    });
+
+    const sourceSql = findSourceCatalogSql();
+    expect(sourceSql).toContain("LEFT JOIN LATERAL");
+    expect(sourceSql).toContain("WHERE effective_store_prices.store_price_id = store_prices.id");
+    expect(sourceSql).toContain("LIMIT 1");
+    expect(sourceSql).not.toContain("LEFT JOIN effective_store_prices\n        ON effective_store_prices.store_price_id = store_prices.id");
+  });
 });
 
 function mockTargetedQueries({

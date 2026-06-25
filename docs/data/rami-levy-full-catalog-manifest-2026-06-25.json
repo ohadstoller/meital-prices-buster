@@ -1,0 +1,154 @@
+{
+  "artifactKind": "rami_levy_full_catalog_manifest",
+  "artifactVersion": "1.0",
+  "chain": {
+    "chainCode": "7290058140886",
+    "chainKey": "rami_levy"
+  },
+  "counts": {
+    "listingFilesSeen": 118,
+    "selectedPriceFullFiles": 34,
+    "skippedNonPriceFullFiles": 2,
+    "skippedOlderPriceFullFiles": 82
+  },
+  "generatedAt": "2026-06-24T23:26:30.598Z",
+  "inputRef": "https://url.publishedprices.co.il/file/json/dir",
+  "selectedFiles": [
+    {
+      "fileName": "PriceFull7290058140886-011-202606250010.gz",
+      "storeId": "011"
+    },
+    {
+      "fileName": "PriceFull7290058140886-017-202606250010.gz",
+      "storeId": "017"
+    },
+    {
+      "fileName": "pricefull7290058140886-039-202606240531.gz",
+      "storeId": "039"
+    },
+    {
+      "fileName": "PriceFull7290058140886-043-202606250010.gz",
+      "storeId": "043"
+    },
+    {
+      "fileName": "PriceFull7290058140886-062-202606250110.gz",
+      "storeId": "062"
+    },
+    {
+      "fileName": "PriceFull7290058140886-700-202606250010.gz",
+      "storeId": "700"
+    },
+    {
+      "fileName": "PriceFull7290058140886-708-202606250010.gz",
+      "storeId": "708"
+    },
+    {
+      "fileName": "PriceFull7290058140886-709-202606250010.gz",
+      "storeId": "709"
+    },
+    {
+      "fileName": "PriceFull7290058140886-710-202606250010.gz",
+      "storeId": "710"
+    },
+    {
+      "fileName": "PriceFull7290058140886-711-202606250010.gz",
+      "storeId": "711"
+    },
+    {
+      "fileName": "PriceFull7290058140886-713-202606250010.gz",
+      "storeId": "713"
+    },
+    {
+      "fileName": "PriceFull7290058140886-714-202606250010.gz",
+      "storeId": "714"
+    },
+    {
+      "fileName": "PriceFull7290058140886-715-202606250010.gz",
+      "storeId": "715"
+    },
+    {
+      "fileName": "PriceFull7290058140886-716-202606250010.gz",
+      "storeId": "716"
+    },
+    {
+      "fileName": "PriceFull7290058140886-717-202606250010.gz",
+      "storeId": "717"
+    },
+    {
+      "fileName": "PriceFull7290058140886-718-202606250010.gz",
+      "storeId": "718"
+    },
+    {
+      "fileName": "PriceFull7290058140886-719-202606250010.gz",
+      "storeId": "719"
+    },
+    {
+      "fileName": "PriceFull7290058140886-720-202606250010.gz",
+      "storeId": "720"
+    },
+    {
+      "fileName": "PriceFull7290058140886-721-202606250010.gz",
+      "storeId": "721"
+    },
+    {
+      "fileName": "PriceFull7290058140886-722-202606250010.gz",
+      "storeId": "722"
+    },
+    {
+      "fileName": "PriceFull7290058140886-723-202606250010.gz",
+      "storeId": "723"
+    },
+    {
+      "fileName": "PriceFull7290058140886-724-202606250010.gz",
+      "storeId": "724"
+    },
+    {
+      "fileName": "PriceFull7290058140886-725-202606250010.gz",
+      "storeId": "725"
+    },
+    {
+      "fileName": "PriceFull7290058140886-726-202606250010.gz",
+      "storeId": "726"
+    },
+    {
+      "fileName": "PriceFull7290058140886-727-202606250010.gz",
+      "storeId": "727"
+    },
+    {
+      "fileName": "PriceFull7290058140886-728-202606250010.gz",
+      "storeId": "728"
+    },
+    {
+      "fileName": "PriceFull7290058140886-729-202606250010.gz",
+      "storeId": "729"
+    },
+    {
+      "fileName": "PriceFull7290058140886-730-202606250010.gz",
+      "storeId": "730"
+    },
+    {
+      "fileName": "PriceFull7290058140886-731-202606250010.gz",
+      "storeId": "731"
+    },
+    {
+      "fileName": "PriceFull7290058140886-732-202606250211.gz",
+      "storeId": "732"
+    },
+    {
+      "fileName": "PriceFull7290058140886-733-202606250010.gz",
+      "storeId": "733"
+    },
+    {
+      "fileName": "PriceFull7290058140886-734-202606250010.gz",
+      "storeId": "734"
+    },
+    {
+      "fileName": "PriceFull7290058140886-736-202606250010.gz",
+      "storeId": "736"
+    },
+    {
+      "fileName": "PriceFull7290058140886-737-202606250010.gz",
+      "storeId": "737"
+    }
+  ]
+}

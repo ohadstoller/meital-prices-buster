@@ -25,6 +25,12 @@ meital-raz-petel/
 # Local scratch outputs may contain source-row identifiers or raw diagnostics.
 /tmp/
 
+# Local official catalog source caches. Operational catalog data belongs in the
+# database; durable import evidence belongs in docs/data.
+/data/official-catalogs/**/snapshot-*/
+/data/official-catalogs/**/latest/
+!/data/official-catalogs/README.md
+
 # Loose PDF specs in the repo root (designs live in docs/)
 /*.pdf
 

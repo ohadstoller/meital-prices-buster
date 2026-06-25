@@ -1,0 +1,1810 @@
+{
+  "artifactKind": "rami_levy_full_catalog_import_report",
+  "artifactVersion": "1.0",
+  "capabilityFlags": {
+    "activeAliasesWritten": false,
+    "aliasActivationAllowed": false,
+    "canonicalProductsWritten": true,
+    "fuzzyMatchingAllowed": false,
+    "liveProofPromoted": false,
+    "privateCodesWrittenAsBarcodeGlobalAliases": false,
+    "sourceProductsWritten": true,
+    "storePricesWritten": true
+  },
+  "counts": {
+    "accepted_candidates": 4205,
+    "accepted_chain_private_codes": 276,
+    "accepted_global_codes": 3929,
+    "accepted_source_rows": 8214,
+    "accepted_store_prices": 8214,
+    "blocked_collision_codes": 14122,
+    "rejected_rows": 107245
+  },
+  "databaseCounts": {
+    "global_barcode_aliases": 3929,
+    "private_barcode_global_aliases": 0,
+    "regular_effective_store_prices": 8214,
+    "source_products": 8214,
+    "store_prices": 8214,
+    "write_strategy": "bulk_server_side_upsert"
+  },
+  "generatedAt": "2026-06-25T07:06:42.183Z",
+  "inputRefs": {
+    "collision_report_ref": "docs/data/rami-levy-combined-source-code-collision-report-2026-06-25.json",
+    "input_ref": "postgres_staging_price_rows",
+    "input_type": "postgres"
+  },
+  "mode": "write",
+  "policy": {
+    "chain_key": "rami_levy",
+    "customer_facing_cheaper_claims_enabled": false,
+    "fuzzy_matching_enabled": false,
+    "import_policy": "rami_levy_full_catalog_import_2026_06_25",
+    "private_code_alias_strategy": "source_bound_canonical_no_barcode_global_alias",
+    "promo_status_for_regular_rows": "regular_price"
+  },
+  "rejectedReasonCounts": {
+    "not_accepted_by_collision_report": 102525,
+    "weighted_internal_code": 4720
+  },
+  "reportDetail": "summary",
+  "acceptedCandidatesSample": [
+    {
+      "alias_strategy": "inactive_barcode_global_alias",
+      "barcode_kind": "global_ean13",
+      "canonical_key": "cp_rami_levy_global_1215221512327",
+      "canonical_name": "חולצה מכופתרת S Nautica שחור לגברים",
+      "identity_rule": "rami_levy_accepted_global_barcode",
+      "manufacturer_name": "לא ידוע",
+      "normalized_name": "חולצה מכופתרת s nautica שחור לגברים",
+      "quantity_unit": "יח'",
+      "quantity_value": 1,
+      "source_item_code": "1215221512327",
+      "source_rows": [
+        {
+          "barcode_kind": "global_ean13",
+          "chain_code": "7290058140886",
+          "chain_key": "rami_levy",
+          "item_price": 89.9,
+          "manufacturer_name": "לא ידוע",
+          "normalized_source_item_name": "חולצה מכופתרת s nautica שחור לגברים",
+          "price_update_date": "2026-05-05",
+          "quantity_unit": "יח'",
+          "quantity_value": 1,
+          "source_file": "pricefull7290058140886-039-202606240531.gz",
+          "source_item_code": "1215221512327",
+          "source_item_name": "חולצה מכופתרת S Nautica שחור לגברים",
+          "source_row_ref": "pricefull7290058140886-039-202606240531.gz#039:1215221512327",
+          "snapshot_date": "2026-06-25",
+          "store_code": "039",
+          "store_ref": "store_rami_levy_039",
+          "unit_of_measure": null,
+          "unit_price": 89.9
+        }
+      ],
+      "unit_of_measure": null,
+      "write_barcode_global_alias": true
+    },
+    {
+      "alias_strategy": "inactive_barcode_global_alias",
+      "barcode_kind": "global_ean13",
+      "canonical_key": "cp_rami_levy_global_1215221512334",
+      "canonical_name": "חולצה מכופתרת M Nautica שחור לגברים",
+      "identity_rule": "rami_levy_accepted_global_barcode",
+      "manufacturer_name": "לא ידוע",
+      "normalized_name": "חולצה מכופתרת m nautica שחור לגברים",
+      "quantity_unit": "יח'",
+      "quantity_value": 1,
+      "source_item_code": "1215221512334",
+      "source_rows": [
+        {
+          "barcode_kind": "global_ean13",
+          "chain_code": "7290058140886",
+          "chain_key": "rami_levy",
+          "item_price": 89.9,
+          "manufacturer_name": "לא ידוע",
+          "normalized_source_item_name": "חולצה מכופתרת m nautica שחור לגברים",
+          "price_update_date": "2026-05-05",
+          "quantity_unit": "יח'",
+          "quantity_value": 1,
+          "source_file": "pricefull7290058140886-039-202606240531.gz",
+          "source_item_code": "1215221512334",
+          "source_item_name": "חולצה מכופתרת M Nautica שחור לגברים",
+          "source_row_ref": "pricefull7290058140886-039-202606240531.gz#039:1215221512334",
+          "snapshot_date": "2026-06-25",
+          "store_code": "039",
+          "store_ref": "store_rami_levy_039",
+          "unit_of_measure": null,
+          "unit_price": 89.9
+        }
+      ],
+      "unit_of_measure": null,
+      "write_barcode_global_alias": true
+    },
+    {
+      "alias_strategy": "inactive_barcode_global_alias",
+      "barcode_kind": "global_ean13",
+      "canonical_key": "cp_rami_levy_global_1215221512372",
+      "canonical_name": "חולצה מכופתרת XXLNautica שחור לגברים",
+      "identity_rule": "rami_levy_accepted_global_barcode",
+      "manufacturer_name": "לא ידוע",
+      "normalized_name": "חולצה מכופתרת xxlnautica שחור לגברים",
+      "quantity_unit": "יח'",
+      "quantity_value": 1,
+      "source_item_code": "1215221512372",
+      "source_rows": [
+        {
+          "barcode_kind": "global_ean13",
+          "chain_code": "7290058140886",
+          "chain_key": "rami_levy",
+          "item_price": 89.9,
+          "manufacturer_name": "לא ידוע",
+          "normalized_source_item_name": "חולצה מכופתרת xxlnautica שחור לגברים",
+          "price_update_date": "2026-05-05",
+          "quantity_unit": "יח'",
+          "quantity_value": 1,
+          "source_file": "pricefull7290058140886-039-202606240531.gz",
+          "source_item_code": "1215221512372",
+          "source_item_name": "חולצה מכופתרת XXLNautica שחור לגברים",
+          "source_row_ref": "pricefull7290058140886-039-202606240531.gz#039:1215221512372",
+          "snapshot_date": "2026-06-25",
+          "store_code": "039",
+          "store_ref": "store_rami_levy_039",
+          "unit_of_measure": null,
+          "unit_price": 89.9
+        }
+      ],
+      "unit_of_measure": null,
+      "write_barcode_global_alias": true
+    },
+    {
+      "alias_strategy": "inactive_barcode_global_alias",
+      "barcode_kind": "global_ean13",
+      "canonical_key": "cp_rami_levy_global_1215221512389",
+      "canonical_name": "חולצה מכופתרת 3XL Nautica שחור לגברים",
+      "identity_rule": "rami_levy_accepted_global_barcode",
+      "manufacturer_name": "לא ידוע",
+      "normalized_name": "חולצה מכופתרת 3xl nautica שחור לגברים",
+      "quantity_unit": "יח'",
+      "quantity_value": 1,
+      "source_item_code": "1215221512389",
+      "source_rows": [
+        {
+          "barcode_kind": "global_ean13",
+          "chain_code": "7290058140886",
+          "chain_key": "rami_levy",
+          "item_price": 89.9,
+          "manufacturer_name": "לא ידוע",
+          "normalized_source_item_name": "חולצה מכופתרת 3xl nautica שחור לגברים",
+          "price_update_date": "2026-05-05",
+          "quantity_unit": "יח'",
+          "quantity_value": 1,
+          "source_file": "pricefull7290058140886-039-202606240531.gz",
+          "source_item_code": "1215221512389",
+          "source_item_name": "חולצה מכופתרת 3XL Nautica שחור לגברים",
+          "source_row_ref": "pricefull7290058140886-039-202606240531.gz#039:1215221512389",
+          "snapshot_date": "2026-06-25",
+          "store_code": "039",
+          "store_ref": "store_rami_levy_039",
+          "unit_of_measure": null,
+          "unit_price": 89.9
+        }
+      ],
+      "unit_of_measure": null,
+      "write_barcode_global_alias": true
+    },
+    {
+      "alias_strategy": "inactive_barcode_global_alias",
+      "barcode_kind": "global_ean13",
+      "canonical_key": "cp_rami_levy_global_1215221512396",
+      "canonical_name": "חולצה מכופתרת S Nautica נייבי לגברים",
+      "identity_rule": "rami_levy_accepted_global_barcode",
+      "manufacturer_name": "לא ידוע",
+      "normalized_name": "חולצה מכופתרת s nautica נייבי לגברים",
+      "quantity_unit": "יח'",
+      "quantity_value": 1,
+      "source_item_code": "1215221512396",
+      "source_rows": [
+        {
+          "barcode_kind": "global_ean13",
+          "chain_code": "7290058140886",
+          "chain_key": "rami_levy",
+          "item_price": 89.9,
+          "manufacturer_name": "לא ידוע",
+          "normalized_source_item_name": "חולצה מכופתרת s nautica נייבי לגברים",
+          "price_update_date": "2026-05-05",
+          "quantity_unit": "יח'",
+          "quantity_value": 1,
+          "source_file": "pricefull7290058140886-039-202606240531.gz",
+          "source_item_code": "1215221512396",
+          "source_item_name": "חולצה מכופתרת S Nautica נייבי לגברים",
+          "source_row_ref": "pricefull7290058140886-039-202606240531.gz#039:1215221512396",
+          "snapshot_date": "2026-06-25",
+          "store_code": "039",
+          "store_ref": "store_rami_levy_039",
+          "unit_of_measure": null,
+          "unit_price": 89.9
+        }
+      ],
+      "unit_of_measure": null,
+      "write_barcode_global_alias": true
+    },
+    {
+      "alias_strategy": "inactive_barcode_global_alias",
+      "barcode_kind": "global_ean13",
+      "canonical_key": "cp_rami_levy_global_1215221512457",
+      "canonical_name": "חולצה מכופתרת XXLNautica לבן לגברים",
+      "identity_rule": "rami_levy_accepted_global_barcode",
+      "manufacturer_name": "לא ידוע",
+      "normalized_name": "חולצה מכופתרת xxlnautica לבן לגברים",
+      "quantity_unit": "יח'",
+      "quantity_value": 1,
+      "source_item_code": "1215221512457",
+      "source_rows": [
+        {
+          "barcode_kind": "global_ean13",
+          "chain_code": "7290058140886",
+          "chain_key": "rami_levy",
+          "item_price": 89.9,
+          "manufacturer_name": "לא ידוע",
+          "normalized_source_item_name": "חולצה מכופתרת xxlnautica לבן לגברים",
+          "price_update_date": "2026-05-05",
+          "quantity_unit": "יח'",
+          "quantity_value": 1,
+          "source_file": "pricefull7290058140886-039-202606240531.gz",
+          "source_item_code": "1215221512457",
+          "source_item_name": "חולצה מכופתרת XXLNautica לבן לגברים",
+          "source_row_ref": "pricefull7290058140886-039-202606240531.gz#039:1215221512457",
+          "snapshot_date": "2026-06-25",
+          "store_code": "039",
+          "store_ref": "store_rami_levy_039",
+          "unit_of_measure": null,
+          "unit_price": 89.9
+        }
+      ],
+      "unit_of_measure": null,
+      "write_barcode_global_alias": true
+    },
+    {
+      "alias_strategy": "inactive_barcode_global_alias",
+      "barcode_kind": "global_ean13",
+      "canonical_key": "cp_rami_levy_global_1215221512495",
+      "canonical_name": "חולצה מכופתרת XL Nautica נייבי לגברים",
+      "identity_rule": "rami_levy_accepted_global_barcode",
+      "manufacturer_name": "לא ידוע",
+      "normalized_name": "חולצה מכופתרת xl nautica נייבי לגברים",
+      "quantity_unit": "יח'",
+      "quantity_value": 1,
+      "source_item_code": "1215221512495",
+      "source_rows": [
+        {
+          "barcode_kind": "global_ean13",
+          "chain_code": "7290058140886",
+          "chain_key": "rami_levy",
+          "item_price": 89.9,
+          "manufacturer_name": "לא ידוע",
+          "normalized_source_item_name": "חולצה מכופתרת xl nautica נייבי לגברים",
+          "price_update_date": "2026-05-05",
+          "quantity_unit": "יח'",
+          "quantity_value": 1,
+          "source_file": "pricefull7290058140886-039-202606240531.gz",
+          "source_item_code": "1215221512495",
+          "source_item_name": "חולצה מכופתרת XL Nautica נייבי לגברים",
+          "source_row_ref": "pricefull7290058140886-039-202606240531.gz#039:1215221512495",
+          "snapshot_date": "2026-06-25",
+          "store_code": "039",
+          "store_ref": "store_rami_levy_039",
+          "unit_of_measure": null,
+          "unit_price": 89.9
+        }
+      ],
+      "unit_of_measure": null,
+      "write_barcode_global_alias": true
+    },
+    {
+      "alias_strategy": "inactive_barcode_global_alias",
+      "barcode_kind": "global_ean13",
+      "canonical_key": "cp_rami_levy_global_1215221512563",
+      "canonical_name": "חולצה מכופתרת XXXL Nautica כחול לגברים",
+      "identity_rule": "rami_levy_accepted_global_barcode",
+      "manufacturer_name": "לא ידוע",
+      "normalized_name": "חולצה מכופתרת xxxl nautica כחול לגברים",
+      "quantity_unit": "יח'",
+      "quantity_value": 1,
+      "source_item_code": "1215221512563",
+      "source_rows": [
+        {
+          "barcode_kind": "global_ean13",
+          "chain_code": "7290058140886",
+          "chain_key": "rami_levy",
+          "item_price": 89.9,
+          "manufacturer_name": "לא ידוע",
+          "normalized_source_item_name": "חולצה מכופתרת xxxl nautica כחול לגברים",
+          "price_update_date": "2026-05-05",
+          "quantity_unit": "יח'",
+          "quantity_value": 1,
+          "source_file": "pricefull7290058140886-039-202606240531.gz",
+          "source_item_code": "1215221512563",
+          "source_item_name": "חולצה מכופתרת XXXL Nautica כחול לגברים",
+          "source_row_ref": "pricefull7290058140886-039-202606240531.gz#039:1215221512563",
+          "snapshot_date": "2026-06-25",
+          "store_code": "039",
+          "store_ref": "store_rami_levy_039",
+          "unit_of_measure": null,
+          "unit_price": 89.9
+        }
+      ],
+      "unit_of_measure": null,
+      "write_barcode_global_alias": true
+    },
+    {
+      "alias_strategy": "inactive_barcode_global_alias",
+      "barcode_kind": "global_ean13",
+      "canonical_key": "cp_rami_levy_global_1230000147576",
+      "canonical_name": "נאגטס ביונד מיט 200גר",
+      "identity_rule": "rami_levy_accepted_global_barcode",
+      "manufacturer_name": "לא ידוע",
+      "normalized_name": "נאגטס ביונד מיט 200גר",
+      "quantity_unit": "גרם",
+      "quantity_value": 200,
+      "source_item_code": "1230000147576",
+      "source_rows": [
+        {
+          "barcode_kind": "global_ean13",
+          "chain_code": "7290058140886",
+          "chain_key": "rami_levy",
+          "item_price": 34.9,
+          "manufacturer_name": "לא ידוע",
+          "normalized_source_item_name": "נאגטס ביונד מיט 200גר",
+          "price_update_date": "2026-06-10",
+          "quantity_unit": "גרם",
+          "quantity_value": 200,
+          "source_file": "pricefull7290058140886-039-202606240531.gz",
+          "source_item_code": "1230000147576",
+          "source_item_name": "נאגטס ביונד מיט 200גר",
+          "source_row_ref": "pricefull7290058140886-039-202606240531.gz#039:1230000147576",
+          "snapshot_date": "2026-06-25",
+          "store_code": "039",
+          "store_ref": "store_rami_levy_039",
+          "unit_of_measure": null,
+          "unit_price": 0.35
+        }
+      ],
+      "unit_of_measure": null,
+      "write_barcode_global_alias": true
+    },
+    {
+      "alias_strategy": "inactive_barcode_global_alias",
+      "barcode_kind": "global_ean13",
+      "canonical_key": "cp_rami_levy_global_1230000147880",
+      "canonical_name": "אצבעות שניצל ביונד 200גר",
+      "identity_rule": "rami_levy_accepted_global_barcode",
+      "manufacturer_name": "לא ידוע",
+      "normalized_name": "אצבעות שניצל ביונד 200גר",
+      "quantity_unit": "גרם",
+      "quantity_value": 200,
+      "source_item_code": "1230000147880",
+      "source_rows": [
+        {
+          "barcode_kind": "global_ean13",
+          "chain_code": "7290058140886",
+          "chain_key": "rami_levy",
+          "item_price": 24.7,
+          "manufacturer_name": "לא ידוע",
+          "normalized_source_item_name": "אצבעות שניצל ביונד 200גר",
+          "price_update_date": "2026-06-20",
+          "quantity_unit": "גרם",
+          "quantity_value": 200,
+          "source_file": "pricefull7290058140886-039-202606240531.gz",
+          "source_item_code": "1230000147880",
+          "source_item_name": "אצבעות שניצל ביונד 200גר",
+          "source_row_ref": "pricefull7290058140886-039-202606240531.gz#039:1230000147880",
+          "snapshot_date": "2026-06-25",
+          "store_code": "039",
+          "store_ref": "store_rami_levy_039",
+          "unit_of_measure": null,
+          "unit_price": 0.25
+        }
+      ],
+      "unit_of_measure": null,
+      "write_barcode_global_alias": true
+    },
+    {
+      "alias_strategy": "inactive_barcode_global_alias",
+      "barcode_kind": "global_ean13",
+      "canonical_key": "cp_rami_levy_global_1230000292009",
+      "canonical_name": "אוכמניות 125 גרם",
+      "identity_rule": "rami_levy_accepted_global_barcode",
+      "manufacturer_name": "לא ידוע",
+      "normalized_name": "אוכמניות 125 גרם",
+      "quantity_unit": "גרמים",
+      "quantity_value": 125,
+      "source_item_code": "1230000292009",
+      "source_rows": [
+        {
+          "barcode_kind": "global_ean13",
+          "chain_code": "7290058140886",
+          "chain_key": "rami_levy",
+          "item_price": 19.9,
+          "manufacturer_name": "לא ידוע",
+          "normalized_source_item_name": "אוכמניות 125 גרם",
+          "price_update_date": "2026-06-15",
+          "quantity_unit": "גרמים",
+          "quantity_value": 125,
+          "source_file": "PriceFull7290058140886-711-202606250010.gz",
+          "source_item_code": "1230000292009",
+          "source_item_name": "אוכמניות 125 גרם",
+          "source_row_ref": "PriceFull7290058140886-711-202606250010.gz#711:1230000292009",
+          "snapshot_date": "2026-06-25",
+          "store_code": "711",
+          "store_ref": "store_rami_levy_711",
+          "unit_of_measure": null,
+          "unit_price": 0.16
+        },
+        {
+          "barcode_kind": "global_ean13",
+          "chain_code": "7290058140886",
+          "chain_key": "rami_levy",
+          "item_price": 19.9,
+          "manufacturer_name": "לא ידוע",
+          "normalized_source_item_name": "אוכמניות 125 גרם",
+          "price_update_date": "2026-05-27",
+          "quantity_unit": "גרמים",
+          "quantity_value": 125,
+          "source_file": "PriceFull7290058140886-713-202606250010.gz",
+          "source_item_code": "1230000292009",
+          "source_item_name": "אוכמניות 125 גרם",
+          "source_row_ref": "PriceFull7290058140886-713-202606250010.gz#713:1230000292009",
+          "snapshot_date": "2026-06-25",
+          "store_code": "713",
+          "store_ref": "store_rami_levy_713",
+          "unit_of_measure": null,
+          "unit_price": 0.16
+        },
+        {
+          "barcode_kind": "global_ean13",
+          "chain_code": "7290058140886",
+          "chain_key": "rami_levy",
+          "item_price": 19.9,
+          "manufacturer_name": "לא ידוע",
+          "normalized_source_item_name": "אוכמניות 125 גרם",
+          "price_update_date": "2026-05-26",
+          "quantity_unit": "גרמים",
+          "quantity_value": 125,
+          "source_file": "PriceFull7290058140886-719-202606250010.gz",
+          "source_item_code": "1230000292009",
+          "source_item_name": "אוכמניות 125 גרם",
+          "source_row_ref": "PriceFull7290058140886-719-202606250010.gz#719:1230000292009",
+          "snapshot_date": "2026-06-25",
+          "store_code": "719",
+          "store_ref": "store_rami_levy_719",
+          "unit_of_measure": null,
+          "unit_price": 0.16
+        },
+        {
+          "barcode_kind": "global_ean13",
+          "chain_code": "7290058140886",
+          "chain_key": "rami_levy",
+          "item_price": 19.9,
+          "manufacturer_name": "לא ידוע",
+          "normalized_source_item_name": "אוכמניות 125 גרם",
+          "price_update_date": "2026-05-26",
+          "quantity_unit": "גרמים",
+          "quantity_value": 125,
+          "source_file": "PriceFull7290058140886-720-202606250010.gz",
+          "source_item_code": "1230000292009",
+          "source_item_name": "אוכמניות 125 גרם",
+          "source_row_ref": "PriceFull7290058140886-720-202606250010.gz#720:1230000292009",
+          "snapshot_date": "2026-06-25",
+          "store_code": "720",
+          "store_ref": "store_rami_levy_720",
+          "unit_of_measure": null,
+          "unit_price": 0.16
+        },
+        {
+          "barcode_kind": "global_ean13",
+          "chain_code": "7290058140886",
+          "chain_key": "rami_levy",
+          "item_price": 19.9,
+          "manufacturer_name": "לא ידוע",
+          "normalized_source_item_name": "אוכמניות 125 גרם",
+          "price_update_date": "2026-05-27",
+          "quantity_unit": "גרמים",
+          "quantity_value": 125,
+          "source_file": "PriceFull7290058140886-722-202606250010.gz",
+          "source_item_code": "1230000292009",
+          "source_item_name": "אוכמניות 125 גרם",
+          "source_row_ref": "PriceFull7290058140886-722-202606250010.gz#722:1230000292009",
+          "snapshot_date": "2026-06-25",
+          "store_code": "722",
+          "store_ref": "store_rami_levy_722",
+          "unit_of_measure": null,
+          "unit_price": 0.16
+        },
+        {
+          "barcode_kind": "global_ean13",
+          "chain_code": "7290058140886",
+          "chain_key": "rami_levy",
+          "item_price": 19.9,
+          "manufacturer_name": "לא ידוע",
+          "normalized_source_item_name": "אוכמניות 125 גרם",
+          "price_update_date": "2026-05-26",
+          "quantity_unit": "גרמים",
+          "quantity_value": 125,
+          "source_file": "PriceFull7290058140886-730-202606250010.gz",
+          "source_item_code": "1230000292009",
+          "source_item_name": "אוכמניות 125 גרם",
+          "source_row_ref": "PriceFull7290058140886-730-202606250010.gz#730:1230000292009",
+          "snapshot_date": "2026-06-25",
+          "store_code": "730",
+          "store_ref": "store_rami_levy_730",
+          "unit_of_measure": null,
+          "unit_price": 0.16
+        },
+        {
+          "barcode_kind": "global_ean13",
+          "chain_code": "7290058140886",
+          "chain_key": "rami_levy",
+          "item_price": 19.9,
+          "manufacturer_name": "לא ידוע",
+          "normalized_source_item_name": "אוכמניות 125 גרם",
+          "price_update_date": "2026-05-27",
+          "quantity_unit": "גרמים",
+          "quantity_value": 125,
+          "source_file": "PriceFull7290058140886-733-202606250010.gz",
+          "source_item_code": "1230000292009",
+          "source_item_name": "אוכמניות 125 גרם",
+          "source_row_ref": "PriceFull7290058140886-733-202606250010.gz#733:1230000292009",
+          "snapshot_date": "2026-06-25",
+          "store_code": "733",
+          "store_ref": "store_rami_levy_733",
+          "unit_of_measure": null,
+          "unit_price": 0.16
+        }
+      ],
+      "unit_of_measure": null,
+      "write_barcode_global_alias": true
+    },
+    {
+      "alias_strategy": "inactive_barcode_global_alias",
+      "barcode_kind": "global_upca",
+      "canonical_key": "cp_rami_levy_global_193654798031",
+      "canonical_name": "חום כובע מצחייה נייק",
+      "identity_rule": "rami_levy_accepted_global_barcode",
+      "manufacturer_name": "לא ידוע",
+      "normalized_name": "חום כובע מצחייה נייק",
+      "quantity_unit": "יח'",
+      "quantity_value": 1,
+      "source_item_code": "193654798031",
+      "source_rows": [
+        {
+          "barcode_kind": "global_upca",
+          "chain_code": "7290058140886",
+          "chain_key": "rami_levy",
+          "item_price": 39.9,
+          "manufacturer_name": "לא ידוע",
+          "normalized_source_item_name": "חום כובע מצחייה נייק",
+          "price_update_date": "2026-06-17",
+          "quantity_unit": "יח'",
+          "quantity_value": 1,
+          "source_file": "pricefull7290058140886-039-202606240531.gz",
+          "source_item_code": "193654798031",
+          "source_item_name": "חום כובע מצחייה נייק",
+          "source_row_ref": "pricefull7290058140886-039-202606240531.gz#039:193654798031",
+          "snapshot_date": "2026-06-25",
+          "store_code": "039",
+          "store_ref": "store_rami_levy_039",
+          "unit_of_measure": null,
+          "unit_price": 39.9
+        }
+      ],
+      "unit_of_measure": null,
+      "write_barcode_global_alias": true
+    },
+    {
+      "alias_strategy": "inactive_barcode_global_alias",
+      "barcode_kind": "global_upca",
+      "canonical_key": "cp_rami_levy_global_193654798086",
+      "canonical_name": "בורדו כהה כובע מצחייה נייק",
+      "identity_rule": "rami_levy_accepted_global_barcode",
+      "manufacturer_name": "לא ידוע",
+      "normalized_name": "בורדו כהה כובע מצחייה נייק",
+      "quantity_unit": "יח'",
+      "quantity_value": 1,
+      "source_item_code": "193654798086",
+      "source_rows": [
+        {
+          "barcode_kind": "global_upca",
+          "chain_code": "7290058140886",
+          "chain_key": "rami_levy",
+          "item_price": 39.9,
+          "manufacturer_name": "לא ידוע",
+          "normalized_source_item_name": "בורדו כהה כובע מצחייה נייק",
+          "price_update_date": "2026-06-17",
+          "quantity_unit": "יח'",
+          "quantity_value": 1,
+          "source_file": "pricefull7290058140886-039-202606240531.gz",
+          "source_item_code": "193654798086",
+          "source_item_name": "בורדו כהה כובע מצחייה נייק",
+          "source_row_ref": "pricefull7290058140886-039-202606240531.gz#039:193654798086",
+          "snapshot_date": "2026-06-25",
+          "store_code": "039",
+          "store_ref": "store_rami_levy_039",
+          "unit_of_measure": null,
+          "unit_price": 39.9
+        }
+      ],
+      "unit_of_measure": null,
+      "write_barcode_global_alias": true
+    },
+    {
+      "alias_strategy": "inactive_barcode_global_alias",
+      "barcode_kind": "global_upca",
+      "canonical_key": "cp_rami_levy_global_193654798093",
+      "canonical_name": "צהוב כובע מצחייה נייק",
+      "identity_rule": "rami_levy_accepted_global_barcode",
+      "manufacturer_name": "לא ידוע",
+      "normalized_name": "צהוב כובע מצחייה נייק",
+      "quantity_unit": "יח'",
+      "quantity_value": 1,
+      "source_item_code": "193654798093",
+      "source_rows": [
+        {
+          "barcode_kind": "global_upca",
+          "chain_code": "7290058140886",
+          "chain_key": "rami_levy",
+          "item_price": 39.9,
+          "manufacturer_name": "לא ידוע",
+          "normalized_source_item_name": "צהוב כובע מצחייה נייק",
+          "price_update_date": "2026-06-17",
+          "quantity_unit": "יח'",
+          "quantity_value": 1,
+          "source_file": "pricefull7290058140886-039-202606240531.gz",
+          "source_item_code": "193654798093",
+          "source_item_name": "צהוב כובע מצחייה נייק",
+          "source_row_ref": "pricefull7290058140886-039-202606240531.gz#039:193654798093",
+          "snapshot_date": "2026-06-25",
+          "store_code": "039",
+          "store_ref": "store_rami_levy_039",
+          "unit_of_measure": null,
+          "unit_price": 39.9
+        }
+      ],
+      "unit_of_measure": null,
+      "write_barcode_global_alias": true
+    },
+    {
+      "alias_strategy": "inactive_barcode_global_alias",
+      "barcode_kind": "global_upca",
+      "canonical_key": "cp_rami_levy_global_193654798109",
+      "canonical_name": "בז' כובע מצחייה נייק",
+      "identity_rule": "rami_levy_accepted_global_barcode",
+      "manufacturer_name": "לא ידוע",
+      "normalized_name": "בז כובע מצחייה נייק",
+      "quantity_unit": "יח'",
+      "quantity_value": 1,
+      "source_item_code": "193654798109",
+      "source_rows": [
+        {
+          "barcode_kind": "global_upca",
+          "chain_code": "7290058140886",
+          "chain_key": "rami_levy",
+          "item_price": 39.9,
+          "manufacturer_name": "לא ידוע",
+          "normalized_source_item_name": "בז כובע מצחייה נייק",
+          "price_update_date": "2026-06-17",
+          "quantity_unit": "יח'",
+          "quantity_value": 1,
+          "source_file": "pricefull7290058140886-039-202606240531.gz",
+          "source_item_code": "193654798109",
+          "source_item_name": "בז' כובע מצחייה נייק",
+          "source_row_ref": "pricefull7290058140886-039-202606240531.gz#039:193654798109",
+          "snapshot_date": "2026-06-25",
+          "store_code": "039",
+          "store_ref": "store_rami_levy_039",
+          "unit_of_measure": null,
+          "unit_price": 39.9
+        }
+      ],
+      "unit_of_measure": null,
+      "write_barcode_global_alias": true
+    },
+    {
+      "alias_strategy": "inactive_barcode_global_alias",
+      "barcode_kind": "global_upca",
+      "canonical_key": "cp_rami_levy_global_193656350527",
+      "canonical_name": "כובע מצחייה נייק תכלת L/X",
+      "identity_rule": "rami_levy_accepted_global_barcode",
+      "manufacturer_name": "לא ידוע",
+      "normalized_name": "כובע מצחייה נייק תכלת l x",
+      "quantity_unit": "יח'",
+      "quantity_value": 1,
+      "source_item_code": "193656350527",
+      "source_rows": [
+        {
+          "barcode_kind": "global_upca",
+          "chain_code": "7290058140886",
+          "chain_key": "rami_levy",
+          "item_price": 39.9,
+          "manufacturer_name": "לא ידוע",
+          "normalized_source_item_name": "כובע מצחייה נייק תכלת l x",
+          "price_update_date": "2026-06-11",
+          "quantity_unit": "יח'",
+          "quantity_value": 1,
+          "source_file": "pricefull7290058140886-039-202606240531.gz",
+          "source_item_code": "193656350527",
+          "source_item_name": "כובע מצחייה נייק תכלת L/X",
+          "source_row_ref": "pricefull7290058140886-039-202606240531.gz#039:193656350527",
+          "snapshot_date": "2026-06-25",
+          "store_code": "039",
+          "store_ref": "store_rami_levy_039",
+          "unit_of_measure": null,
+          "unit_price": 39.9
+        }
+      ],
+      "unit_of_measure": null,
+      "write_barcode_global_alias": true
+    },
+    {
+      "alias_strategy": "inactive_barcode_global_alias",
+      "barcode_kind": "global_ean13",
+      "canonical_key": "cp_rami_levy_global_3014260246693",
+      "canonical_name": "סכין ג''ילט ח\"פ וונו",
+      "identity_rule": "rami_levy_accepted_global_barcode",
+      "manufacturer_name": "ג'ילט",
+      "normalized_name": "סכין ג ילט חפ וונו",
+      "quantity_unit": "יחידות",
+      "quantity_value": 1,
+      "source_item_code": "3014260246693",
+      "source_rows": [
+        {
+          "barcode_kind": "global_ean13",
+          "chain_code": "7290058140886",
+          "chain_key": "rami_levy",
+          "item_price": 9.9,
+          "manufacturer_name": "ג'ילט",
+          "normalized_source_item_name": "סכין ג ילט חפ וונו",
+          "price_update_date": "2026-01-20",
+          "quantity_unit": "יחידות",
+          "quantity_value": 1,
+          "source_file": "PriceFull7290058140886-731-202606250010.gz",
+          "source_item_code": "3014260246693",
+          "source_item_name": "סכין ג''ילט ח\"פ וונו",
+          "source_row_ref": "PriceFull7290058140886-731-202606250010.gz#731:3014260246693",
+          "snapshot_date": "2026-06-25",
+          "store_code": "731",
+          "store_ref": "store_rami_levy_731",
+          "unit_of_measure": null,
+          "unit_price": 9.9
+        }
+      ],
+      "unit_of_measure": null,
+      "write_barcode_global_alias": true
+    },
+    {
+      "alias_strategy": "inactive_barcode_global_alias",
+      "barcode_kind": "global_ean13",
+      "canonical_key": "cp_rami_levy_global_3046920023429",
+      "canonical_name": "לינדט קרמי קרמל מלוח",
+      "identity_rule": "rami_levy_accepted_global_barcode",
+      "manufacturer_name": "לא ידוע",
+      "normalized_name": "לינדט קרמי קרמל מלוח",
+      "quantity_unit": "גרמים",
+      "quantity_value": 80,
+      "source_item_code": "3046920023429",
+      "source_rows": [
+        {
+          "barcode_kind": "global_ean13",
+          "chain_code": "7290058140886",
+          "chain_key": "rami_levy",
+          "item_price": 23.9,
+          "manufacturer_name": "לא ידוע",
+          "normalized_source_item_name": "לינדט קרמי קרמל מלוח",
+          "price_update_date": "2026-02-24",
+          "quantity_unit": "גרמים",
+          "quantity_value": 80,
+          "source_file": "PriceFull7290058140886-736-202606250010.gz",
+          "source_item_code": "3046920023429",
+          "source_item_name": "לינדט קרמי קרמל מלוח",
+          "source_row_ref": "PriceFull7290058140886-736-202606250010.gz#736:3046920023429",
+          "snapshot_date": "2026-06-25",
+          "store_code": "736",
+          "store_ref": "store_rami_levy_736",
+          "unit_of_measure": null,
+          "unit_price": 0.3
+        }
+      ],
+      "unit_of_measure": null,
+      "write_barcode_global_alias": true
+    },
+    {
+      "alias_strategy": "inactive_barcode_global_alias",
+      "barcode_kind": "global_upca",
+      "canonical_key": "cp_rami_levy_global_305213079004",
+      "canonical_name": "וזלין תחליב גוף להזנה עמוקה צהוב",
+      "identity_rule": "rami_levy_accepted_global_barcode",
+      "manufacturer_name": "לא ידוע",
+      "normalized_name": "וזלין תחליב גוף להזנה עמוקה צהוב",
+      "quantity_unit": "מ\"ל",
+      "quantity_value": 618,
+      "source_item_code": "305213079004",
+      "source_rows": [
+        {
+          "barcode_kind": "global_upca",
+          "chain_code": "7290058140886",
+          "chain_key": "rami_levy",
+          "item_price": 28.4,
+          "manufacturer_name": "לא ידוע",
+          "normalized_source_item_name": "וזלין תחליב גוף להזנה עמוקה צהוב",
+          "price_update_date": "2026-06-09",
+          "quantity_unit": "מ\"ל",
+          "quantity_value": 618,
+          "source_file": "pricefull7290058140886-039-202606240531.gz",
+          "source_item_code": "305213079004",
+          "source_item_name": "וזלין תחליב גוף להזנה עמוקה צהוב",
+          "source_row_ref": "pricefull7290058140886-039-202606240531.gz#039:305213079004",
+          "snapshot_date": "2026-06-25",
+          "store_code": "039",
+          "store_ref": "store_rami_levy_039",
+          "unit_of_measure": null,
+          "unit_price": 0.28
+        }
+      ],
+      "unit_of_measure": null,
+      "write_barcode_global_alias": true
+    },
+    {
+      "alias_strategy": "inactive_barcode_global_alias",
+      "barcode_kind": "global_ean13",
+      "canonical_key": "cp_rami_levy_global_3067140013113",
+      "canonical_name": "תחליף קפה טבעי לארו 100ג",
+      "identity_rule": "rami_levy_accepted_global_barcode",
+      "manufacturer_name": "לא ידוע",
+      "normalized_name": "תחליף קפה טבעי לארו 100ג",
+      "quantity_unit": "גרם",
+      "quantity_value": 370,
+      "source_item_code": "3067140013113",
+      "source_rows": [
+        {
+          "barcode_kind": "global_ean13",
+          "chain_code": "7290058140886",
+          "chain_key": "rami_levy",
+          "item_price": 30.4,
+          "manufacturer_name": "לא ידוע",
+          "normalized_source_item_name": "תחליף קפה טבעי לארו 100ג",
+          "price_update_date": "2026-06-23",
+          "quantity_unit": "גרם",
+          "quantity_value": 370,
+          "source_file": "pricefull7290058140886-039-202606240531.gz",
+          "source_item_code": "3067140013113",
+          "source_item_name": "תחליף קפה טבעי לארו 100ג",
+          "source_row_ref": "pricefull7290058140886-039-202606240531.gz#039:3067140013113",
+          "snapshot_date": "2026-06-25",
+          "store_code": "039",
+          "store_ref": "store_rami_levy_039",
+          "unit_of_measure": null,
+          "unit_price": 0.3
+        }
+      ],
+      "unit_of_measure": null,
+      "write_barcode_global_alias": true
+    },
+    {
+      "alias_strategy": "inactive_barcode_global_alias",
+      "barcode_kind": "global_ean13",
+      "canonical_key": "cp_rami_levy_global_3067140243114",
+      "canonical_name": "קפה ללא קפאין לרו קרמל",
+      "identity_rule": "rami_levy_accepted_global_barcode",
+      "manufacturer_name": "שסטוביץ",
+      "normalized_name": "קפה ללא קפאין לרו קרמל",
+      "quantity_unit": "גרם",
+      "quantity_value": 100,
+      "source_item_code": "3067140243114",
+      "source_rows": [
+        {
+          "barcode_kind": "global_ean13",
+          "chain_code": "7290058140886",
+          "chain_key": "rami_levy",
+          "item_price": 30.4,
+          "manufacturer_name": "שסטוביץ",
+          "normalized_source_item_name": "קפה ללא קפאין לרו קרמל",
+          "price_update_date": "2026-06-23",
+          "quantity_unit": "גרם",
+          "quantity_value": 100,
+          "source_file": "pricefull7290058140886-039-202606240531.gz",
+          "source_item_code": "3067140243114",
+          "source_item_name": "קפה ללא קפאין לרו קרמל",
+          "source_row_ref": "pricefull7290058140886-039-202606240531.gz#039:3067140243114",
+          "snapshot_date": "2026-06-25",
+          "store_code": "039",
+          "store_ref": "store_rami_levy_039",
+          "unit_of_measure": null,
+          "unit_price": 0.3
+        }
+      ],
+      "unit_of_measure": null,
+      "write_barcode_global_alias": true
+    },
+    {
+      "alias_strategy": "inactive_barcode_global_alias",
+      "barcode_kind": "global_ean13",
+      "canonical_key": "cp_rami_levy_global_3083681142983",
+      "canonical_name": "שעועית עדינה קפואה בונדואל 600 גר",
+      "identity_rule": "rami_levy_accepted_global_barcode",
+      "manufacturer_name": "לא ידוע",
+      "normalized_name": "שעועית עדינה קפואה בונדואל 600 גר",
+      "quantity_unit": "גרם",
+      "quantity_value": 600,
+      "source_item_code": "3083681142983",
+      "source_rows": [
+        {
+          "barcode_kind": "global_ean13",
+          "chain_code": "7290058140886",
+          "chain_key": "rami_levy",
+          "item_price": 9.8,
+          "manufacturer_name": "לא ידוע",
+          "normalized_source_item_name": "שעועית עדינה קפואה בונדואל 600 גר",
+          "price_update_date": "2026-06-09",
+          "quantity_unit": "גרם",
+          "quantity_value": 600,
+          "source_file": "pricefull7290058140886-039-202606240531.gz",
+          "source_item_code": "3083681142983",
+          "source_item_name": "שעועית עדינה קפואה בונדואל 600 גר",
+          "source_row_ref": "pricefull7290058140886-039-202606240531.gz#039:3083681142983",
+          "snapshot_date": "2026-06-25",
+          "store_code": "039",
+          "store_ref": "store_rami_levy_039",
+          "unit_of_measure": null,
+          "unit_price": 0.1
+        }
+      ],
+      "unit_of_measure": null,
+      "write_barcode_global_alias": true
+    },
+    {
+      "alias_strategy": "inactive_barcode_global_alias",
+      "barcode_kind": "global_ean13",
+      "canonical_key": "cp_rami_levy_global_3083681143010",
+      "canonical_name": "אפונת גן קפואה בונדואל 600 ג",
+      "identity_rule": "rami_levy_accepted_global_barcode",
+      "manufacturer_name": "לא ידוע",
+      "normalized_name": "אפונת גן קפואה בונדואל 600 ג",
+      "quantity_unit": "גרם",
+      "quantity_value": 600,
+      "source_item_code": "3083681143010",
+      "source_rows": [
+        {
+          "barcode_kind": "global_ean13",
+          "chain_code": "7290058140886",
+          "chain_key": "rami_levy",
+          "item_price": 14.9,
+          "manufacturer_name": "לא ידוע",
+          "normalized_source_item_name": "אפונת גן קפואה בונדואל 600 ג",
+          "price_update_date": "2025-11-17",
+          "quantity_unit": "גרם",
+          "quantity_value": 600,
+          "source_file": "pricefull7290058140886-039-202606240531.gz",
+          "source_item_code": "3083681143010",
+          "source_item_name": "אפונת גן קפואה בונדואל 600 ג",
+          "source_row_ref": "pricefull7290058140886-039-202606240531.gz#039:3083681143010",
+          "snapshot_date": "2026-06-25",
+          "store_code": "039",
+          "store_ref": "store_rami_levy_039",
+          "unit_of_measure": null,
+          "unit_price": 0.15
+        }
+      ],
+      "unit_of_measure": null,
+      "write_barcode_global_alias": true
+    },
+    {
+      "alias_strategy": "inactive_barcode_global_alias",
+      "barcode_kind": "global_ean13",
+      "canonical_key": "cp_rami_levy_global_3083681143041",
+      "canonical_name": "גרעיני תירס קפואים בונדואל 600 ג",
+      "identity_rule": "rami_levy_accepted_global_barcode",
+      "manufacturer_name": "לא ידוע",
+      "normalized_name": "גרעיני תירס קפואים בונדואל 600 ג",
+      "quantity_unit": "גרם",
+      "quantity_value": 600,
+      "source_item_code": "3083681143041",
+      "source_rows": [
+        {
+          "barcode_kind": "global_ean13",
+          "chain_code": "7290058140886",
+          "chain_key": "rami_levy",
+          "item_price": 16.2,
+          "manufacturer_name": "לא ידוע",
+          "normalized_source_item_name": "גרעיני תירס קפואים בונדואל 600 ג",
+          "price_update_date": "2025-11-17",
+          "quantity_unit": "גרם",
+          "quantity_value": 600,
+          "source_file": "pricefull7290058140886-039-202606240531.gz",
+          "source_item_code": "3083681143041",
+          "source_item_name": "גרעיני תירס קפואים בונדואל 600 ג",
+          "source_row_ref": "pricefull7290058140886-039-202606240531.gz#039:3083681143041",
+          "snapshot_date": "2026-06-25",
+          "store_code": "039",
+          "store_ref": "store_rami_levy_039",
+          "unit_of_measure": null,
+          "unit_price": 0.16
+        }
+      ],
+      "unit_of_measure": null,
+      "write_barcode_global_alias": true
+    },
+    {
+      "alias_strategy": "inactive_barcode_global_alias",
+      "barcode_kind": "global_ean13",
+      "canonical_key": "cp_rami_levy_global_3083681166200",
+      "canonical_name": "שעועית ירוקה רחבה מוקפאת 600 ג' בונדואל",
+      "identity_rule": "rami_levy_accepted_global_barcode",
+      "manufacturer_name": "לא ידוע",
+      "normalized_name": "שעועית ירוקה רחבה מוקפאת 600 ג בונדואל",
+      "quantity_unit": "גרם",
+      "quantity_value": 600,
+      "source_item_code": "3083681166200",
+      "source_rows": [
+        {
+          "barcode_kind": "global_ean13",
+          "chain_code": "7290058140886",
+          "chain_key": "rami_levy",
+          "item_price": 23.6,
+          "manufacturer_name": "לא ידוע",
+          "normalized_source_item_name": "שעועית ירוקה רחבה מוקפאת 600 ג בונדואל",
+          "price_update_date": "2025-11-17",
+          "quantity_unit": "גרם",
+          "quantity_value": 600,
+          "source_file": "pricefull7290058140886-039-202606240531.gz",
+          "source_item_code": "3083681166200",
+          "source_item_name": "שעועית ירוקה רחבה מוקפאת 600 ג' בונדואל",
+          "source_row_ref": "pricefull7290058140886-039-202606240531.gz#039:3083681166200",
+          "snapshot_date": "2026-06-25",
+          "store_code": "039",
+          "store_ref": "store_rami_levy_039",
+          "unit_of_measure": null,
+          "unit_price": 0.24
+        }
+      ],
+      "unit_of_measure": null,
+      "write_barcode_global_alias": true
+    }
+  ],
+  "blockedCollisionCodesSample": [
+    {
+      "itemCode": "1230000068413",
+      "barcodeKind": "global_ean13",
+      "identityHash": "e91f35660e3c30eeab91fad4cc9e3c6b3a397faf39762f1f8fb67dde1d2602ff",
+      "manufacturers": [
+        "לא ידוע"
+      ],
+      "names": [
+        "ביונד מיט בורגר טעם",
+        "ביונד מיט בורגר טעם חלפיניו 200גר"
+      ],
+      "quantityKeys": [
+        "200|גרם|100 גרם",
+        "200|גרמים|100 גרם"
+      ],
+      "rowCount": 5,
+      "stores": [
+        "011",
+        "017",
+        "039",
+        "043",
+        "062"
+      ],
+      "conflicts": [
+        "normalized_name",
+        "quantity"
+      ],
+      "status": "blocked_conflicting_identity"
+    },
+    {
+      "itemCode": "1230000116022",
+      "barcodeKind": "global_ean13",
+      "identityHash": "c9a36162559259868b37e120546415e1a5ea6203faaa8e287ea85c8041b9299a",
+      "manufacturers": [
+        "לא ידוע"
+      ],
+      "names": [
+        "המבורגר ביונד מיט 2*",
+        "המבורגר ביונד מיט 2* 113 גר"
+      ],
+      "quantityKeys": [
+        "226|גרם|100 גרם",
+        "226|גרמים|100 גרם"
+      ],
+      "rowCount": 5,
+      "stores": [
+        "011",
+        "017",
+        "039",
+        "043",
+        "062"
+      ],
+      "conflicts": [
+        "normalized_name",
+        "quantity"
+      ],
+      "status": "blocked_conflicting_identity"
+    },
+    {
+      "itemCode": "1230000116466",
+      "barcodeKind": "global_ean13",
+      "identityHash": "240e47453d1427f2ca00d53e6f6c5cffec1489d970e63491d88f1b4075709256",
+      "manufacturers": [
+        "לא ידוע"
+      ],
+      "names": [
+        "בשר טחון ביונד מיט 2",
+        "בשר טחון ביונד מיט 250 גרם"
+      ],
+      "quantityKeys": [
+        "250|גרם|100 גרם",
+        "250|גרמים|100 גרם"
+      ],
+      "rowCount": 4,
+      "stores": [
+        "011",
+        "017",
+        "039",
+        "043"
+      ],
+      "conflicts": [
+        "normalized_name",
+        "quantity"
+      ],
+      "status": "blocked_conflicting_identity"
+    },
+    {
+      "itemCode": "183837123408",
+      "barcodeKind": "global_upca",
+      "identityHash": "cefc3dd40b5aee12a530391cbe529879795955bf5ec948164f41c24b02c3c8fd",
+      "manufacturers": [
+        "לא ידוע"
+      ],
+      "names": [
+        "טריזרז אורז בסמטי 5",
+        "טריזרז אורז בסמטי 5 קג"
+      ],
+      "quantityKeys": [
+        "5|יח'|1 יח'",
+        "5|יחידות|יחידות"
+      ],
+      "rowCount": 4,
+      "stores": [
+        "011",
+        "017",
+        "039",
+        "062"
+      ],
+      "conflicts": [
+        "normalized_name",
+        "quantity"
+      ],
+      "status": "blocked_conflicting_identity"
+    },
+    {
+      "itemCode": "193150490330",
+      "barcodeKind": "global_upca",
+      "identityHash": "47d3ed776071900f302bbfd104e51821d33efffee5dcb14b6440012973de3988",
+      "manufacturers": [
+        "לא ידוע"
+      ],
+      "names": [
+        "שחור כובע מצחייה דרי",
+        "שחור כובע מצחייה דריי פיט נייק"
+      ],
+      "quantityKeys": [
+        "1|יח'|0000000000",
+        "יחידה|יחידה"
+      ],
+      "rowCount": 2,
+      "stores": [
+        "039",
+        "043"
+      ],
+      "conflicts": [
+        "normalized_name",
+        "quantity"
+      ],
+      "status": "blocked_conflicting_identity"
+    },
+    {
+      "itemCode": "193150490347",
+      "barcodeKind": "global_upca",
+      "identityHash": "cb158cd54322840a0afc89c171065ec757bae8d391a526d892f40dab4a0d899e",
+      "manufacturers": [
+        "לא ידוע"
+      ],
+      "names": [
+        "אפור כובע מצחייה דרי",
+        "אפור כובע מצחייה דריי פיט נייק"
+      ],
+      "quantityKeys": [
+        "1|יח'|0000000000",
+        "יחידה|יחידה"
+      ],
+      "rowCount": 2,
+      "stores": [
+        "039",
+        "043"
+      ],
+      "conflicts": [
+        "normalized_name",
+        "quantity"
+      ],
+      "status": "blocked_conflicting_identity"
+    },
+    {
+      "itemCode": "193150490354",
+      "barcodeKind": "global_upca",
+      "identityHash": "3ceba8fd5c86a9a742e487063f33e999c9bdb545190f28cb08b8c1b1b0ca25f9",
+      "manufacturers": [
+        "לא ידוע"
+      ],
+      "names": [
+        "לבן כובע מצחייה דריי",
+        "לבן כובע מצחייה דריי פיט נייק"
+      ],
+      "quantityKeys": [
+        "1|יח'|0000000000",
+        "יחידה|יחידה"
+      ],
+      "rowCount": 2,
+      "stores": [
+        "039",
+        "043"
+      ],
+      "conflicts": [
+        "normalized_name",
+        "quantity"
+      ],
+      "status": "blocked_conflicting_identity"
+    },
+    {
+      "itemCode": "193150490378",
+      "barcodeKind": "global_upca",
+      "identityHash": "e48b43bfc3f55721fbb2dd068d0e580ded662b9f89d21369509ae6e2e07b56f3",
+      "manufacturers": [
+        "לא ידוע"
+      ],
+      "names": [
+        "כחול נייבי כובע מצחי",
+        "כחול נייבי כובע מצחייה דריי פיט נייק"
+      ],
+      "quantityKeys": [
+        "1|יח'|0000000000",
+        "יחידה|יחידה"
+      ],
+      "rowCount": 2,
+      "stores": [
+        "039",
+        "043"
+      ],
+      "conflicts": [
+        "normalized_name",
+        "quantity"
+      ],
+      "status": "blocked_conflicting_identity"
+    },
+    {
+      "itemCode": "193654798048",
+      "barcodeKind": "global_upca",
+      "identityHash": "49e424a643e9bb045a779e8b926adb97d626b25d445f703c1b71f481d0a0fce8",
+      "manufacturers": [
+        "לא ידוע"
+      ],
+      "names": [
+        "כובע מצחייה נייק"
+      ],
+      "quantityKeys": [
+        "1|יח'|0000000000",
+        "יחידה|יחידה"
+      ],
+      "rowCount": 2,
+      "stores": [
+        "039",
+        "043"
+      ],
+      "conflicts": [
+        "quantity"
+      ],
+      "status": "blocked_conflicting_identity"
+    },
+    {
+      "itemCode": "195480030088",
+      "barcodeKind": "global_upca",
+      "identityHash": "fc4e1ab6e1c4836f6d1483e71c517f3d3d67d0374972a41755c36fd8356f212d",
+      "manufacturers": [
+        "לא ידוע"
+      ],
+      "names": [
+        "צמקאו בטעם שוקלד מרי",
+        "צמקאו בטעם שוקלד מריר 300 גר"
+      ],
+      "quantityKeys": [
+        "300|גרם|100 גרם",
+        "300|גרמים|100 גרם"
+      ],
+      "rowCount": 11,
+      "stores": [
+        "011",
+        "017",
+        "039",
+        "043",
+        "062",
+        "713",
+        "716",
+        "717",
+        "720",
+        "721",
+        "732"
+      ],
+      "conflicts": [
+        "normalized_name",
+        "quantity"
+      ],
+      "status": "blocked_conflicting_identity"
+    },
+    {
+      "itemCode": "3014260220051",
+      "barcodeKind": "global_ean13",
+      "identityHash": "8c8ae9e94472eff8fa8cdc77c387f811926f6185ad040d3afe2bfe037623209f",
+      "manufacturers": [
+        "ג'ילט"
+      ],
+      "names": [
+        "גל גילוח גילט סירי",
+        "גל גילוח גילט סירייס מועשר בלחות 200 מל"
+      ],
+      "quantityKeys": [
+        "200|מ\"ל|100 מ\"ל",
+        "200|מיליליטרים|100 מיליליטר"
+      ],
+      "rowCount": 9,
+      "stores": [
+        "011",
+        "017",
+        "039",
+        "043",
+        "062",
+        "710",
+        "720",
+        "734",
+        "737"
+      ],
+      "conflicts": [
+        "normalized_name",
+        "quantity"
+      ],
+      "status": "blocked_conflicting_identity"
+    },
+    {
+      "itemCode": "3014260289287",
+      "barcodeKind": "global_ean13",
+      "identityHash": "e4d88708fd590236c1e41208766310456eb93c34210d847ffdef532feeea1a39",
+      "manufacturers": [
+        "ג'ילט"
+      ],
+      "names": [
+        "סכין גילוח חד פעמי ג",
+        "סכין גילוח חד פעמי גילט בלו 2 להבים"
+      ],
+      "quantityKeys": [
+        "5|יח'|1 יח'",
+        "5|יחידות|יחידות"
+      ],
+      "rowCount": 2,
+      "stores": [
+        "039",
+        "062"
+      ],
+      "conflicts": [
+        "normalized_name",
+        "quantity"
+      ],
+      "status": "blocked_conflicting_identity"
+    },
+    {
+      "itemCode": "3014409005471",
+      "barcodeKind": "global_ean13",
+      "identityHash": "b1f5a3bb24348738a0b02b12faf85e9dc5ab552dede4116778d04b086b711d3a",
+      "manufacturers": [
+        "לא ידוע"
+      ],
+      "names": [
+        "פסטיס פרדו 1לי"
+      ],
+      "quantityKeys": [
+        "1|ליטר|1 ליטר",
+        "1|ליטרים|ליטר"
+      ],
+      "rowCount": 2,
+      "stores": [
+        "017",
+        "039"
+      ],
+      "conflicts": [
+        "quantity"
+      ],
+      "status": "blocked_conflicting_identity"
+    },
+    {
+      "itemCode": "3034250007813",
+      "barcodeKind": "global_ean13",
+      "identityHash": "02e33d9e51617c2c7328e02d50898a67e375849ee849f761a455209de6208cdd",
+      "manufacturers": [
+        "לא ידוע"
+      ],
+      "names": [
+        "קלינקס ממחטות כיס 12",
+        "קלינקס ממחטות כיס 12יח"
+      ],
+      "quantityKeys": [
+        "1|יח'|1 יח'",
+        "1|יחידות|יחידות"
+      ],
+      "rowCount": 3,
+      "stores": [
+        "017",
+        "039",
+        "043"
+      ],
+      "conflicts": [
+        "normalized_name",
+        "quantity"
+      ],
+      "status": "blocked_conflicting_identity"
+    },
+    {
+      "itemCode": "3045206312257",
+      "barcodeKind": "global_ean13",
+      "identityHash": "4d750f213899ce4d3cd1051c72b020ba29084668cc2aed6ad6e05c4008c47599",
+      "manufacturers": [
+        "יעקבי"
+      ],
+      "names": [
+        "דזיטול מגבונים לכל מ",
+        "דזיטול מגבונים לכל משטח מחטא ומשמיד"
+      ],
+      "quantityKeys": [
+        "1|יח'|1 יח'",
+        "1|יחידות|יחידות"
+      ],
+      "rowCount": 4,
+      "stores": [
+        "039",
+        "043",
+        "062",
+        "736"
+      ],
+      "conflicts": [
+        "normalized_name",
+        "quantity"
+      ],
+      "status": "blocked_conflicting_identity"
+    },
+    {
+      "itemCode": "3045206360807",
+      "barcodeKind": "global_ean13",
+      "identityHash": "e54a9c8c27a9d8973ff192c79bbd4a9b0a6900d9b802a0cc0da0994609d1f39b",
+      "manufacturers": [
+        "לא ידוע"
+      ],
+      "names": [
+        "דזיטול מחטא בגדים 1.",
+        "דזיטול מחטא בגדים 1.5 ליטר יעקובי"
+      ],
+      "quantityKeys": [
+        "1.5|ליטר|1 ליטר",
+        "1.5|ליטרים|ליטר"
+      ],
+      "rowCount": 10,
+      "stores": [
+        "011",
+        "017",
+        "039",
+        "043",
+        "062",
+        "710",
+        "723",
+        "729",
+        "730",
+        "734"
+      ],
+      "conflicts": [
+        "normalized_name",
+        "quantity"
+      ],
+      "status": "blocked_conflicting_identity"
+    },
+    {
+      "itemCode": "3046920016377",
+      "barcodeKind": "global_ean13",
+      "identityHash": "09e6d25360e6f5b2b32bf7e78e34241f9788b7c40dd34f6162fd994787d3a2fb",
+      "manufacturers": [
+        "לא ידוע"
+      ],
+      "names": [
+        "לינדט אקסלנס 100% 50",
+        "לינדט אקסלנס 100% 50 גר"
+      ],
+      "quantityKeys": [
+        "1|יח'|1 יח'",
+        "1|יחידות|יחידות"
+      ],
+      "rowCount": 5,
+      "stores": [
+        "011",
+        "017",
+        "039",
+        "043",
+        "062"
+      ],
+      "conflicts": [
+        "normalized_name",
+        "quantity"
+      ],
+      "status": "blocked_conflicting_identity"
+    },
+    {
+      "itemCode": "3046920023047",
+      "barcodeKind": "global_ean13",
+      "identityHash": "21f9a39679f3a7ca7eb1fb8e2a4772429f78bc6d3fe348a42b65bf89f6fe3777",
+      "manufacturers": [
+        "לא ידוע"
+      ],
+      "names": [
+        "לינדט אקסלנס פיסטוק",
+        "לינדט אקסלנס פיסטוק 100 גר"
+      ],
+      "quantityKeys": [
+        "100|גרם|100 גרם",
+        "100|גרמים|100 גרם"
+      ],
+      "rowCount": 4,
+      "stores": [
+        "017",
+        "039",
+        "713",
+        "733"
+      ],
+      "conflicts": [
+        "normalized_name",
+        "quantity"
+      ],
+      "status": "blocked_conflicting_identity"
+    },
+    {
+      "itemCode": "3046920027281",
+      "barcodeKind": "global_ean13",
+      "identityHash": "d4074c4e75489a7a1e5ec94bbfc45f1b387ef2f071fbdd04c23647fed0860805",
+      "manufacturers": [
+        "לינדט"
+      ],
+      "names": [
+        "לינדט אקסלנס קרמל מל",
+        "לינדט אקסלנס קרמל מלח 100 גרם"
+      ],
+      "quantityKeys": [
+        "100|גרם|100 גרם",
+        "100|גרמים|100 גרם"
+      ],
+      "rowCount": 4,
+      "stores": [
+        "017",
+        "039",
+        "062",
+        "713"
+      ],
+      "conflicts": [
+        "normalized_name",
+        "quantity"
+      ],
+      "status": "blocked_conflicting_identity"
+    },
+    {
+      "itemCode": "3046920028004",
+      "barcodeKind": "global_ean13",
+      "identityHash": "28d93377772dae6b437b63c8dd32822338f86c5a4c12edf68a396911526cb1b4",
+      "manufacturers": [
+        "לינדט"
+      ],
+      "names": [
+        "לינדט אקסלנס 70% מוצ",
+        "לינדט אקסלנס 70% מוצקי קקאו 100 גרם"
+      ],
+      "quantityKeys": [
+        "100|גרם|100 גרם",
+        "100|גרמים|100 גרם"
+      ],
+      "rowCount": 16,
+      "stores": [
+        "011",
+        "017",
+        "039",
+        "043",
+        "062",
+        "715",
+        "716",
+        "718",
+        "723",
+        "727",
+        "729",
+        "730",
+        "733",
+        "734",
+        "736",
+        "737"
+      ],
+      "conflicts": [
+        "normalized_name",
+        "quantity"
+      ],
+      "status": "blocked_conflicting_identity"
+    },
+    {
+      "itemCode": "3046920028363",
+      "barcodeKind": "global_ean13",
+      "identityHash": "a376b0f22b58cbb31179fa44830a4166fd1a71356dc495333b3ec02ec00033e6",
+      "manufacturers": [
+        "לינדט"
+      ],
+      "names": [
+        "לינדט אקסלנס 85% מוצ",
+        "לינדט אקסלנס 85% מוצקי קקאו 100 גרם"
+      ],
+      "quantityKeys": [
+        "100|גרם|100 גרם",
+        "100|גרמים|100 גרם"
+      ],
+      "rowCount": 10,
+      "stores": [
+        "011",
+        "039",
+        "043",
+        "062",
+        "711",
+        "713",
+        "714",
+        "718",
+        "719",
+        "731"
+      ],
+      "conflicts": [
+        "normalized_name",
+        "quantity"
+      ],
+      "status": "blocked_conflicting_identity"
+    },
+    {
+      "itemCode": "3046920028721",
+      "barcodeKind": "global_ean13",
+      "identityHash": "624993b651a13c804cd07265411e05f0cac2c40cc098733f18e398233fdab140",
+      "manufacturers": [
+        "לינדט"
+      ],
+      "names": [
+        "לינדט אקסלנס 99% 50",
+        "לינדט אקסלנס 99% 50 ג"
+      ],
+      "quantityKeys": [
+        "50|גרם|100 גרם",
+        "50|גרמים|100 גרם"
+      ],
+      "rowCount": 5,
+      "stores": [
+        "017",
+        "039",
+        "062",
+        "713",
+        "734"
+      ],
+      "conflicts": [
+        "normalized_name",
+        "quantity"
+      ],
+      "status": "blocked_conflicting_identity"
+    },
+    {
+      "itemCode": "3046920028752",
+      "barcodeKind": "global_ean13",
+      "identityHash": "38b19bc432279bbc9f0b1d7518dd03eb1402259c79af659ed75cb9b6fc28c1e9",
+      "manufacturers": [
+        "לינדט"
+      ],
+      "names": [
+        "לינדט אקסלנס מנטה 10",
+        "לינדט אקסלנס מנטה 100 גרם"
+      ],
+      "quantityKeys": [
+        "100|גרם|100 גרם",
+        "100|גרמים|100 גרם"
+      ],
+      "rowCount": 3,
+      "stores": [
+        "039",
+        "043",
+        "737"
+      ],
+      "conflicts": [
+        "normalized_name",
+        "quantity"
+      ],
+      "status": "blocked_conflicting_identity"
+    },
+    {
+      "itemCode": "3046920029674",
+      "barcodeKind": "global_ean13",
+      "identityHash": "f4a46be5ee0e68715920a1e7dad0dbae4df686bce1e3cfdf03824613c5993497",
+      "manufacturers": [
+        "לינדט"
+      ],
+      "names": [
+        "לינדט אקסלנס שבבי מל",
+        "לינדט אקסלנס שבבי מלח 100 גרם"
+      ],
+      "quantityKeys": [
+        "100|גרם|100 גרם",
+        "100|גרמים|100 גרם"
+      ],
+      "rowCount": 8,
+      "stores": [
+        "011",
+        "017",
+        "039",
+        "043",
+        "062",
+        "711",
+        "714",
+        "737"
+      ],
+      "conflicts": [
+        "normalized_name",
+        "quantity"
+      ],
+      "status": "blocked_conflicting_identity"
+    },
+    {
+      "itemCode": "3046920029759",
+      "barcodeKind": "global_ean13",
+      "identityHash": "5c2fa9743df673d172bfd83a06bc18885f19eee4604e26d2732a83e57ae84d79",
+      "manufacturers": [
+        "לינדט"
+      ],
+      "names": [
+        "לינדט אקסלנס 90% מוצ",
+        "לינדט אקסלנס 90% מוצקי קקאו 100 גרם"
+      ],
+      "quantityKeys": [
+        "100|גרם|100 גרם",
+        "100|גרמים|100 גרם"
+      ],
+      "rowCount": 14,
+      "stores": [
+        "011",
+        "017",
+        "039",
+        "043",
+        "062",
+        "713",
+        "715",
+        "718",
+        "719",
+        "729",
+        "731",
+        "733",
+        "736",
+        "737"
+      ],
+      "conflicts": [
+        "normalized_name",
+        "quantity"
+      ],
+      "status": "blocked_conflicting_identity"
+    }
+  ],
+  "status": "write_completed"
+}

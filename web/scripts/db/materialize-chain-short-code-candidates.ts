@@ -16,6 +16,11 @@ interface Options {
   dryRun: boolean;
 }
 
+interface ParsedOptions {
+  databaseUrl: string | null;
+  dryRun: boolean;
+}
+
 interface PgClientConfig {
   connectionString: string;
 }
@@ -30,12 +35,12 @@ interface PgClient {
   query<Row>(text: string, values?: unknown[]): Promise<QueryResult<Row>>;
 }
 
-const DEFAULT_DATABASE_URL = "postgresql:///meital_shufersal_local_20260624";
+const SUPPORTED_CHAIN_CODES = ["7290027600007", "7290058140886"];
 const INSERT_BATCH_SIZE = 500;
 
 function parseArgs(argv: string[]): Options {
-  const options: Options = {
-    databaseUrl: process.env.DATABASE_URL || DEFAULT_DATABASE_URL,
+  const options: ParsedOptions = {
+    databaseUrl: process.env.DATABASE_URL || null,
     dryRun: false,
   };
 
@@ -67,7 +72,14 @@ function parseArgs(argv: string[]): Options {
     throw new Error(`Unsupported argument: ${arg}`);
   }
 
-  return options;
+  if (!options.databaseUrl) {
+    throw new Error("Set DATABASE_URL or pass --database-url before materializing chain short-code candidates.");
+  }
+
+  return {
+    databaseUrl: options.databaseUrl,
+    dryRun: options.dryRun,
+  };
 }
 
 async function main() {
@@ -129,9 +141,9 @@ async function loadSourceRows(client: PgClient): Promise<ChainShortCodeSourceRow
      AND product_aliases.reasons->>'seed_policy' =
        'inactive_candidate_only_until_evaluator_promotion'
     JOIN canonical_products ON canonical_products.id = product_aliases.canonical_product_id
-    WHERE chains.chain_code = '7290027600007'
+    WHERE chains.chain_code = ANY($1::text[])
       AND source_products.barcode_kind IN ('global_ean13', 'global_upca')
-  `);
+  `, [SUPPORTED_CHAIN_CODES]);
 
   return result.rows;
 }
@@ -216,7 +228,7 @@ function buildReport(
     active_runtime: byStatus.active_runtime ?? 0,
     needs_review: byStatus.needs_review ?? 0,
     blocked_ambiguous: byStatus.blocked_ambiguous ?? 0,
-    chains: ["shufersal"],
+    chains: [...new Set(rows.map((row) => row.chainKey))].sort(),
   };
 }
 
@@ -226,7 +238,7 @@ function printHelp() {
       "Usage: pnpm --dir web tsx scripts/db/materialize-chain-short-code-candidates.ts [options]",
       "",
       "Options:",
-      "  --database-url URL  Postgres URL. Defaults to DATABASE_URL or local Shufersal DB.",
+      "  --database-url URL  Postgres URL. Required unless DATABASE_URL is set.",
       "  --dry-run           Build the report without writing rows.",
     ].join("\n"),
   );

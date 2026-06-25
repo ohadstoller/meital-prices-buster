@@ -1,0 +1,980 @@
+{
+  "artifactKind": "rami_levy_source_code_collision_report",
+  "artifactVersion": "1.0",
+  "status": "blocked_conflicts_present",
+  "counts": {
+    "accepted_chain_private": 276,
+    "accepted_global": 3929,
+    "blocked_conflicting_identity": 12828,
+    "blocked_weighted_internal": 1294
+  },
+  "generatedAt": "2026-06-25T07:03:45.670Z",
+  "inputRefs": {
+    "input_ref": "docs/data/rami-levy-full-catalog-staging-report-2026-06-25.json",
+    "input_type": "official_catalog_staging_report"
+  },
+  "acceptedCodesSample": [
+    {
+      "itemCode": "1215221512327",
+      "barcodeKind": "global_ean13",
+      "identityHash": "0f0408c4442967d1594fda0cb2229d659462f0a9d60229c516a53d91896938aa",
+      "manufacturers": [
+        "לא ידוע"
+      ],
+      "names": [
+        "חולצה מכופתרת s nautica שחור לגברים"
+      ],
+      "quantityKeys": [
+        "1|יח'|0000000000"
+      ],
+      "rowCount": 1,
+      "stores": [
+        "039"
+      ],
+      "status": "accepted_global"
+    },
+    {
+      "itemCode": "1215221512334",
+      "barcodeKind": "global_ean13",
+      "identityHash": "37ef0742a0daacd48c82dce61a84a4f48dbdb89f6bf542d5e7765780e31205e9",
+      "manufacturers": [
+        "לא ידוע"
+      ],
+      "names": [
+        "חולצה מכופתרת m nautica שחור לגברים"
+      ],
+      "quantityKeys": [
+        "1|יח'|0000000000"
+      ],
+      "rowCount": 1,
+      "stores": [
+        "039"
+      ],
+      "status": "accepted_global"
+    },
+    {
+      "itemCode": "1215221512372",
+      "barcodeKind": "global_ean13",
+      "identityHash": "e163b71b8359552dee6bf625a2b714ae8df7ef9c9bbbe2fc01e636bd0e1a3c78",
+      "manufacturers": [
+        "לא ידוע"
+      ],
+      "names": [
+        "חולצה מכופתרת xxlnautica שחור לגברים"
+      ],
+      "quantityKeys": [
+        "1|יח'|0000000000"
+      ],
+      "rowCount": 1,
+      "stores": [
+        "039"
+      ],
+      "status": "accepted_global"
+    },
+    {
+      "itemCode": "1215221512389",
+      "barcodeKind": "global_ean13",
+      "identityHash": "e7982462471dc327f052b5093cc4685a32f4475f1ef22df7384309fcff910151",
+      "manufacturers": [
+        "לא ידוע"
+      ],
+      "names": [
+        "חולצה מכופתרת 3xl nautica שחור לגברים"
+      ],
+      "quantityKeys": [
+        "1|יח'|0000000000"
+      ],
+      "rowCount": 1,
+      "stores": [
+        "039"
+      ],
+      "status": "accepted_global"
+    },
+    {
+      "itemCode": "1215221512396",
+      "barcodeKind": "global_ean13",
+      "identityHash": "7787ce57bae1f2d35c59099eb125d0b9cefd427eab3919e001c89c603a6ae4ee",
+      "manufacturers": [
+        "לא ידוע"
+      ],
+      "names": [
+        "חולצה מכופתרת s nautica נייבי לגברים"
+      ],
+      "quantityKeys": [
+        "1|יח'|0000000000"
+      ],
+      "rowCount": 1,
+      "stores": [
+        "039"
+      ],
+      "status": "accepted_global"
+    },
+    {
+      "itemCode": "1215221512457",
+      "barcodeKind": "global_ean13",
+      "identityHash": "447ce58292e517e8ede215a094a712d0d63a483b232d49482f07f727dffa3ac0",
+      "manufacturers": [
+        "לא ידוע"
+      ],
+      "names": [
+        "חולצה מכופתרת xxlnautica לבן לגברים"
+      ],
+      "quantityKeys": [
+        "1|יח'|0000000000"
+      ],
+      "rowCount": 1,
+      "stores": [
+        "039"
+      ],
+      "status": "accepted_global"
+    },
+    {
+      "itemCode": "1215221512495",
+      "barcodeKind": "global_ean13",
+      "identityHash": "d7512d81f4b482f2e61336ecd88eb622fdd955728ce701a2faa732287e98e545",
+      "manufacturers": [
+        "לא ידוע"
+      ],
+      "names": [
+        "חולצה מכופתרת xl nautica נייבי לגברים"
+      ],
+      "quantityKeys": [
+        "1|יח'|0000000000"
+      ],
+      "rowCount": 1,
+      "stores": [
+        "039"
+      ],
+      "status": "accepted_global"
+    },
+    {
+      "itemCode": "1215221512563",
+      "barcodeKind": "global_ean13",
+      "identityHash": "48e0657b2fd65e62b5ddc1f63952337af86a3f00b4c47c7ac1617b5fd95fe164",
+      "manufacturers": [
+        "לא ידוע"
+      ],
+      "names": [
+        "חולצה מכופתרת xxxl nautica כחול לגברים"
+      ],
+      "quantityKeys": [
+        "1|יח'|0000000000"
+      ],
+      "rowCount": 1,
+      "stores": [
+        "039"
+      ],
+      "status": "accepted_global"
+    },
+    {
+      "itemCode": "1230000147576",
+      "barcodeKind": "global_ean13",
+      "identityHash": "7215c1e730cde94bb8d312184460fab9e4da4cf5f82c74b766364557b085e6b1",
+      "manufacturers": [
+        "לא ידוע"
+      ],
+      "names": [
+        "נאגטס ביונד מיט 200גר"
+      ],
+      "quantityKeys": [
+        "200|גרם|100 גרם"
+      ],
+      "rowCount": 1,
+      "stores": [
+        "039"
+      ],
+      "status": "accepted_global"
+    },
+    {
+      "itemCode": "1230000147880",
+      "barcodeKind": "global_ean13",
+      "identityHash": "985633991411575f98e0c280d53a2a4c67b44bf135f943ead011ade2154124e0",
+      "manufacturers": [
+        "לא ידוע"
+      ],
+      "names": [
+        "אצבעות שניצל ביונד 200גר"
+      ],
+      "quantityKeys": [
+        "200|גרם|100 גרם"
+      ],
+      "rowCount": 1,
+      "stores": [
+        "039"
+      ],
+      "status": "accepted_global"
+    },
+    {
+      "itemCode": "1230000292009",
+      "barcodeKind": "global_ean13",
+      "identityHash": "6c75e16d85e9401786259dc15151fd194b6592a8b6f4381319cdce1f8dc43827",
+      "manufacturers": [
+        "לא ידוע"
+      ],
+      "names": [
+        "אוכמניות 125 גרם"
+      ],
+      "quantityKeys": [
+        "125|גרמים|100 גרם"
+      ],
+      "rowCount": 7,
+      "stores": [
+        "711",
+        "713",
+        "719",
+        "720",
+        "722",
+        "730",
+        "733"
+      ],
+      "status": "accepted_global"
+    },
+    {
+      "itemCode": "193654798031",
+      "barcodeKind": "global_upca",
+      "identityHash": "e0411082c22da94f92f0f5aa48195eb02f8a349b2873a1f08c4061de535a6e03",
+      "manufacturers": [
+        "לא ידוע"
+      ],
+      "names": [
+        "חום כובע מצחייה נייק"
+      ],
+      "quantityKeys": [
+        "1|יח'|0000000000"
+      ],
+      "rowCount": 1,
+      "stores": [
+        "039"
+      ],
+      "status": "accepted_global"
+    },
+    {
+      "itemCode": "193654798086",
+      "barcodeKind": "global_upca",
+      "identityHash": "3873bac678d2ee23c0afd32ebd06ca0fde0a47ae9b35de34713f118444439f2a",
+      "manufacturers": [
+        "לא ידוע"
+      ],
+      "names": [
+        "בורדו כהה כובע מצחייה נייק"
+      ],
+      "quantityKeys": [
+        "1|יח'|0000000000"
+      ],
+      "rowCount": 1,
+      "stores": [
+        "039"
+      ],
+      "status": "accepted_global"
+    },
+    {
+      "itemCode": "193654798093",
+      "barcodeKind": "global_upca",
+      "identityHash": "1c9f88de73272559c2a0b9c3b6720cbe5727a20951d10884dc849b54fe340504",
+      "manufacturers": [
+        "לא ידוע"
+      ],
+      "names": [
+        "צהוב כובע מצחייה נייק"
+      ],
+      "quantityKeys": [
+        "1|יח'|0000000000"
+      ],
+      "rowCount": 1,
+      "stores": [
+        "039"
+      ],
+      "status": "accepted_global"
+    },
+    {
+      "itemCode": "193654798109",
+      "barcodeKind": "global_upca",
+      "identityHash": "698e9c6acce73a25fc7f8893e4548d3e599563e04adc167e0d4019c41a6f308b",
+      "manufacturers": [
+        "לא ידוע"
+      ],
+      "names": [
+        "בז כובע מצחייה נייק"
+      ],
+      "quantityKeys": [
+        "1|יח'|0000000000"
+      ],
+      "rowCount": 1,
+      "stores": [
+        "039"
+      ],
+      "status": "accepted_global"
+    },
+    {
+      "itemCode": "193656350527",
+      "barcodeKind": "global_upca",
+      "identityHash": "22c95032c584e480fac5d5352ff5c1910801c7d83f1269bc43e338424ecebce5",
+      "manufacturers": [
+        "לא ידוע"
+      ],
+      "names": [
+        "כובע מצחייה נייק תכלת l x"
+      ],
+      "quantityKeys": [
+        "1|יח'|0000000000"
+      ],
+      "rowCount": 1,
+      "stores": [
+        "039"
+      ],
+      "status": "accepted_global"
+    },
+    {
+      "itemCode": "3014260246693",
+      "barcodeKind": "global_ean13",
+      "identityHash": "d7cfe337887fb5fb70de3e9094f2d257c7b7be91190fbba136cd40ba82e8ee04",
+      "manufacturers": [
+        "ג'ילט"
+      ],
+      "names": [
+        "סכין ג ילט חפ וונו"
+      ],
+      "quantityKeys": [
+        "1|יחידות|יחידות"
+      ],
+      "rowCount": 1,
+      "stores": [
+        "731"
+      ],
+      "status": "accepted_global"
+    },
+    {
+      "itemCode": "3046920023429",
+      "barcodeKind": "global_ean13",
+      "identityHash": "9516eb00a98073b91ecfd34d0e06dc9ab3d3b6364b2ee93c5c81551a4c5428a1",
+      "manufacturers": [
+        "לא ידוע"
+      ],
+      "names": [
+        "לינדט קרמי קרמל מלוח"
+      ],
+      "quantityKeys": [
+        "80|גרמים|100 גרם"
+      ],
+      "rowCount": 1,
+      "stores": [
+        "736"
+      ],
+      "status": "accepted_global"
+    },
+    {
+      "itemCode": "305213079004",
+      "barcodeKind": "global_upca",
+      "identityHash": "02dbfcdbfc72c21ddfbdc931a3f0416e8e82704b4ae7a5760086e3d9dc37a053",
+      "manufacturers": [
+        "לא ידוע"
+      ],
+      "names": [
+        "וזלין תחליב גוף להזנה עמוקה צהוב"
+      ],
+      "quantityKeys": [
+        "618|מ\"ל|100 מ\"ל"
+      ],
+      "rowCount": 1,
+      "stores": [
+        "039"
+      ],
+      "status": "accepted_global"
+    },
+    {
+      "itemCode": "3067140013113",
+      "barcodeKind": "global_ean13",
+      "identityHash": "6691ea0087ec0590cbe1a7bca80f4db0530b750dfa138b7fa92625a7c111a2d8",
+      "manufacturers": [
+        "לא ידוע"
+      ],
+      "names": [
+        "תחליף קפה טבעי לארו 100ג"
+      ],
+      "quantityKeys": [
+        "370|גרם|100 גרם"
+      ],
+      "rowCount": 1,
+      "stores": [
+        "039"
+      ],
+      "status": "accepted_global"
+    }
+  ],
+  "blockedCodesSample": [
+    {
+      "itemCode": "1230000068413",
+      "barcodeKind": "global_ean13",
+      "identityHash": "e91f35660e3c30eeab91fad4cc9e3c6b3a397faf39762f1f8fb67dde1d2602ff",
+      "manufacturers": [
+        "לא ידוע"
+      ],
+      "names": [
+        "ביונד מיט בורגר טעם",
+        "ביונד מיט בורגר טעם חלפיניו 200גר"
+      ],
+      "quantityKeys": [
+        "200|גרם|100 גרם",
+        "200|גרמים|100 גרם"
+      ],
+      "rowCount": 5,
+      "stores": [
+        "011",
+        "017",
+        "039",
+        "043",
+        "062"
+      ],
+      "conflicts": [
+        "normalized_name",
+        "quantity"
+      ],
+      "status": "blocked_conflicting_identity"
+    },
+    {
+      "itemCode": "1230000116022",
+      "barcodeKind": "global_ean13",
+      "identityHash": "c9a36162559259868b37e120546415e1a5ea6203faaa8e287ea85c8041b9299a",
+      "manufacturers": [
+        "לא ידוע"
+      ],
+      "names": [
+        "המבורגר ביונד מיט 2*",
+        "המבורגר ביונד מיט 2* 113 גר"
+      ],
+      "quantityKeys": [
+        "226|גרם|100 גרם",
+        "226|גרמים|100 גרם"
+      ],
+      "rowCount": 5,
+      "stores": [
+        "011",
+        "017",
+        "039",
+        "043",
+        "062"
+      ],
+      "conflicts": [
+        "normalized_name",
+        "quantity"
+      ],
+      "status": "blocked_conflicting_identity"
+    },
+    {
+      "itemCode": "1230000116466",
+      "barcodeKind": "global_ean13",
+      "identityHash": "240e47453d1427f2ca00d53e6f6c5cffec1489d970e63491d88f1b4075709256",
+      "manufacturers": [
+        "לא ידוע"
+      ],
+      "names": [
+        "בשר טחון ביונד מיט 2",
+        "בשר טחון ביונד מיט 250 גרם"
+      ],
+      "quantityKeys": [
+        "250|גרם|100 גרם",
+        "250|גרמים|100 גרם"
+      ],
+      "rowCount": 4,
+      "stores": [
+        "011",
+        "017",
+        "039",
+        "043"
+      ],
+      "conflicts": [
+        "normalized_name",
+        "quantity"
+      ],
+      "status": "blocked_conflicting_identity"
+    },
+    {
+      "itemCode": "183837123408",
+      "barcodeKind": "global_upca",
+      "identityHash": "cefc3dd40b5aee12a530391cbe529879795955bf5ec948164f41c24b02c3c8fd",
+      "manufacturers": [
+        "לא ידוע"
+      ],
+      "names": [
+        "טריזרז אורז בסמטי 5",
+        "טריזרז אורז בסמטי 5 קג"
+      ],
+      "quantityKeys": [
+        "5|יח'|1 יח'",
+        "5|יחידות|יחידות"
+      ],
+      "rowCount": 4,
+      "stores": [
+        "011",
+        "017",
+        "039",
+        "062"
+      ],
+      "conflicts": [
+        "normalized_name",
+        "quantity"
+      ],
+      "status": "blocked_conflicting_identity"
+    },
+    {
+      "itemCode": "193150490330",
+      "barcodeKind": "global_upca",
+      "identityHash": "47d3ed776071900f302bbfd104e51821d33efffee5dcb14b6440012973de3988",
+      "manufacturers": [
+        "לא ידוע"
+      ],
+      "names": [
+        "שחור כובע מצחייה דרי",
+        "שחור כובע מצחייה דריי פיט נייק"
+      ],
+      "quantityKeys": [
+        "1|יח'|0000000000",
+        "יחידה|יחידה"
+      ],
+      "rowCount": 2,
+      "stores": [
+        "039",
+        "043"
+      ],
+      "conflicts": [
+        "normalized_name",
+        "quantity"
+      ],
+      "status": "blocked_conflicting_identity"
+    },
+    {
+      "itemCode": "193150490347",
+      "barcodeKind": "global_upca",
+      "identityHash": "cb158cd54322840a0afc89c171065ec757bae8d391a526d892f40dab4a0d899e",
+      "manufacturers": [
+        "לא ידוע"
+      ],
+      "names": [
+        "אפור כובע מצחייה דרי",
+        "אפור כובע מצחייה דריי פיט נייק"
+      ],
+      "quantityKeys": [
+        "1|יח'|0000000000",
+        "יחידה|יחידה"
+      ],
+      "rowCount": 2,
+      "stores": [
+        "039",
+        "043"
+      ],
+      "conflicts": [
+        "normalized_name",
+        "quantity"
+      ],
+      "status": "blocked_conflicting_identity"
+    },
+    {
+      "itemCode": "193150490354",
+      "barcodeKind": "global_upca",
+      "identityHash": "3ceba8fd5c86a9a742e487063f33e999c9bdb545190f28cb08b8c1b1b0ca25f9",
+      "manufacturers": [
+        "לא ידוע"
+      ],
+      "names": [
+        "לבן כובע מצחייה דריי",
+        "לבן כובע מצחייה דריי פיט נייק"
+      ],
+      "quantityKeys": [
+        "1|יח'|0000000000",
+        "יחידה|יחידה"
+      ],
+      "rowCount": 2,
+      "stores": [
+        "039",
+        "043"
+      ],
+      "conflicts": [
+        "normalized_name",
+        "quantity"
+      ],
+      "status": "blocked_conflicting_identity"
+    },
+    {
+      "itemCode": "193150490378",
+      "barcodeKind": "global_upca",
+      "identityHash": "e48b43bfc3f55721fbb2dd068d0e580ded662b9f89d21369509ae6e2e07b56f3",
+      "manufacturers": [
+        "לא ידוע"
+      ],
+      "names": [
+        "כחול נייבי כובע מצחי",
+        "כחול נייבי כובע מצחייה דריי פיט נייק"
+      ],
+      "quantityKeys": [
+        "1|יח'|0000000000",
+        "יחידה|יחידה"
+      ],
+      "rowCount": 2,
+      "stores": [
+        "039",
+        "043"
+      ],
+      "conflicts": [
+        "normalized_name",
+        "quantity"
+      ],
+      "status": "blocked_conflicting_identity"
+    },
+    {
+      "itemCode": "193654798048",
+      "barcodeKind": "global_upca",
+      "identityHash": "49e424a643e9bb045a779e8b926adb97d626b25d445f703c1b71f481d0a0fce8",
+      "manufacturers": [
+        "לא ידוע"
+      ],
+      "names": [
+        "כובע מצחייה נייק"
+      ],
+      "quantityKeys": [
+        "1|יח'|0000000000",
+        "יחידה|יחידה"
+      ],
+      "rowCount": 2,
+      "stores": [
+        "039",
+        "043"
+      ],
+      "conflicts": [
+        "quantity"
+      ],
+      "status": "blocked_conflicting_identity"
+    },
+    {
+      "itemCode": "195480030088",
+      "barcodeKind": "global_upca",
+      "identityHash": "fc4e1ab6e1c4836f6d1483e71c517f3d3d67d0374972a41755c36fd8356f212d",
+      "manufacturers": [
+        "לא ידוע"
+      ],
+      "names": [
+        "צמקאו בטעם שוקלד מרי",
+        "צמקאו בטעם שוקלד מריר 300 גר"
+      ],
+      "quantityKeys": [
+        "300|גרם|100 גרם",
+        "300|גרמים|100 גרם"
+      ],
+      "rowCount": 11,
+      "stores": [
+        "011",
+        "017",
+        "039",
+        "043",
+        "062",
+        "713",
+        "716",
+        "717",
+        "720",
+        "721",
+        "732"
+      ],
+      "conflicts": [
+        "normalized_name",
+        "quantity"
+      ],
+      "status": "blocked_conflicting_identity"
+    },
+    {
+      "itemCode": "3014260220051",
+      "barcodeKind": "global_ean13",
+      "identityHash": "8c8ae9e94472eff8fa8cdc77c387f811926f6185ad040d3afe2bfe037623209f",
+      "manufacturers": [
+        "ג'ילט"
+      ],
+      "names": [
+        "גל גילוח גילט סירי",
+        "גל גילוח גילט סירייס מועשר בלחות 200 מל"
+      ],
+      "quantityKeys": [
+        "200|מ\"ל|100 מ\"ל",
+        "200|מיליליטרים|100 מיליליטר"
+      ],
+      "rowCount": 9,
+      "stores": [
+        "011",
+        "017",
+        "039",
+        "043",
+        "062",
+        "710",
+        "720",
+        "734",
+        "737"
+      ],
+      "conflicts": [
+        "normalized_name",
+        "quantity"
+      ],
+      "status": "blocked_conflicting_identity"
+    },
+    {
+      "itemCode": "3014260289287",
+      "barcodeKind": "global_ean13",
+      "identityHash": "e4d88708fd590236c1e41208766310456eb93c34210d847ffdef532feeea1a39",
+      "manufacturers": [
+        "ג'ילט"
+      ],
+      "names": [
+        "סכין גילוח חד פעמי ג",
+        "סכין גילוח חד פעמי גילט בלו 2 להבים"
+      ],
+      "quantityKeys": [
+        "5|יח'|1 יח'",
+        "5|יחידות|יחידות"
+      ],
+      "rowCount": 2,
+      "stores": [
+        "039",
+        "062"
+      ],
+      "conflicts": [
+        "normalized_name",
+        "quantity"
+      ],
+      "status": "blocked_conflicting_identity"
+    },
+    {
+      "itemCode": "3014409005471",
+      "barcodeKind": "global_ean13",
+      "identityHash": "b1f5a3bb24348738a0b02b12faf85e9dc5ab552dede4116778d04b086b711d3a",
+      "manufacturers": [
+        "לא ידוע"
+      ],
+      "names": [
+        "פסטיס פרדו 1לי"
+      ],
+      "quantityKeys": [
+        "1|ליטר|1 ליטר",
+        "1|ליטרים|ליטר"
+      ],
+      "rowCount": 2,
+      "stores": [
+        "017",
+        "039"
+      ],
+      "conflicts": [
+        "quantity"
+      ],
+      "status": "blocked_conflicting_identity"
+    },
+    {
+      "itemCode": "3034250007813",
+      "barcodeKind": "global_ean13",
+      "identityHash": "02e33d9e51617c2c7328e02d50898a67e375849ee849f761a455209de6208cdd",
+      "manufacturers": [
+        "לא ידוע"
+      ],
+      "names": [
+        "קלינקס ממחטות כיס 12",
+        "קלינקס ממחטות כיס 12יח"
+      ],
+      "quantityKeys": [
+        "1|יח'|1 יח'",
+        "1|יחידות|יחידות"
+      ],
+      "rowCount": 3,
+      "stores": [
+        "017",
+        "039",
+        "043"
+      ],
+      "conflicts": [
+        "normalized_name",
+        "quantity"
+      ],
+      "status": "blocked_conflicting_identity"
+    },
+    {
+      "itemCode": "3045206312257",
+      "barcodeKind": "global_ean13",
+      "identityHash": "4d750f213899ce4d3cd1051c72b020ba29084668cc2aed6ad6e05c4008c47599",
+      "manufacturers": [
+        "יעקבי"
+      ],
+      "names": [
+        "דזיטול מגבונים לכל מ",
+        "דזיטול מגבונים לכל משטח מחטא ומשמיד"
+      ],
+      "quantityKeys": [
+        "1|יח'|1 יח'",
+        "1|יחידות|יחידות"
+      ],
+      "rowCount": 4,
+      "stores": [
+        "039",
+        "043",
+        "062",
+        "736"
+      ],
+      "conflicts": [
+        "normalized_name",
+        "quantity"
+      ],
+      "status": "blocked_conflicting_identity"
+    },
+    {
+      "itemCode": "3045206360807",
+      "barcodeKind": "global_ean13",
+      "identityHash": "e54a9c8c27a9d8973ff192c79bbd4a9b0a6900d9b802a0cc0da0994609d1f39b",
+      "manufacturers": [
+        "לא ידוע"
+      ],
+      "names": [
+        "דזיטול מחטא בגדים 1.",
+        "דזיטול מחטא בגדים 1.5 ליטר יעקובי"
+      ],
+      "quantityKeys": [
+        "1.5|ליטר|1 ליטר",
+        "1.5|ליטרים|ליטר"
+      ],
+      "rowCount": 10,
+      "stores": [
+        "011",
+        "017",
+        "039",
+        "043",
+        "062",
+        "710",
+        "723",
+        "729",
+        "730",
+        "734"
+      ],
+      "conflicts": [
+        "normalized_name",
+        "quantity"
+      ],
+      "status": "blocked_conflicting_identity"
+    },
+    {
+      "itemCode": "3046920016377",
+      "barcodeKind": "global_ean13",
+      "identityHash": "09e6d25360e6f5b2b32bf7e78e34241f9788b7c40dd34f6162fd994787d3a2fb",
+      "manufacturers": [
+        "לא ידוע"
+      ],
+      "names": [
+        "לינדט אקסלנס 100% 50",
+        "לינדט אקסלנס 100% 50 גר"
+      ],
+      "quantityKeys": [
+        "1|יח'|1 יח'",
+        "1|יחידות|יחידות"
+      ],
+      "rowCount": 5,
+      "stores": [
+        "011",
+        "017",
+        "039",
+        "043",
+        "062"
+      ],
+      "conflicts": [
+        "normalized_name",
+        "quantity"
+      ],
+      "status": "blocked_conflicting_identity"
+    },
+    {
+      "itemCode": "3046920023047",
+      "barcodeKind": "global_ean13",
+      "identityHash": "21f9a39679f3a7ca7eb1fb8e2a4772429f78bc6d3fe348a42b65bf89f6fe3777",
+      "manufacturers": [
+        "לא ידוע"
+      ],
+      "names": [
+        "לינדט אקסלנס פיסטוק",
+        "לינדט אקסלנס פיסטוק 100 גר"
+      ],
+      "quantityKeys": [
+        "100|גרם|100 גרם",
+        "100|גרמים|100 גרם"
+      ],
+      "rowCount": 4,
+      "stores": [
+        "017",
+        "039",
+        "713",
+        "733"
+      ],
+      "conflicts": [
+        "normalized_name",
+        "quantity"
+      ],
+      "status": "blocked_conflicting_identity"
+    },
+    {
+      "itemCode": "3046920027281",
+      "barcodeKind": "global_ean13",
+      "identityHash": "d4074c4e75489a7a1e5ec94bbfc45f1b387ef2f071fbdd04c23647fed0860805",
+      "manufacturers": [
+        "לינדט"
+      ],
+      "names": [
+        "לינדט אקסלנס קרמל מל",
+        "לינדט אקסלנס קרמל מלח 100 גרם"
+      ],
+      "quantityKeys": [
+        "100|גרם|100 גרם",
+        "100|גרמים|100 גרם"
+      ],
+      "rowCount": 4,
+      "stores": [
+        "017",
+        "039",
+        "062",
+        "713"
+      ],
+      "conflicts": [
+        "normalized_name",
+        "quantity"
+      ],
+      "status": "blocked_conflicting_identity"
+    },
+    {
+      "itemCode": "3046920028004",
+      "barcodeKind": "global_ean13",
+      "identityHash": "28d93377772dae6b437b63c8dd32822338f86c5a4c12edf68a396911526cb1b4",
+      "manufacturers": [
+        "לינדט"
+      ],
+      "names": [
+        "לינדט אקסלנס 70% מוצ",
+        "לינדט אקסלנס 70% מוצקי קקאו 100 גרם"
+      ],
+      "quantityKeys": [
+        "100|גרם|100 גרם",
+        "100|גרמים|100 גרם"
+      ],
+      "rowCount": 16,
+      "stores": [
+        "011",
+        "017",
+        "039",
+        "043",
+        "062",
+        "715",
+        "716",
+        "718",
+        "723",
+        "727",
+        "729",
+        "730",
+        "733",
+        "734",
+        "736",
+        "737"
+      ],
+      "conflicts": [
+        "normalized_name",
+        "quantity"
+      ],
+      "status": "blocked_conflicting_identity"
+    }
+  ]
+}

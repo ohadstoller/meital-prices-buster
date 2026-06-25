@@ -1,0 +1,138 @@
+{
+  "artifactKind": "combined_catalog_runtime_targeted_smoke",
+  "generatedAt": "2026-06-25T07:17:03.872Z",
+  "databaseUrl": "postgresql:///meital_combined_catalog_local_20260625",
+  "results": [
+    {
+      "name": "rami_private_exact",
+      "catalogRows": 33,
+      "activeAliasRows": 0,
+      "chains": [
+        "rami_levy"
+      ],
+      "sample": [
+        {
+          "sourceItemCode": "7290000005998",
+          "chainName": "rami_levy",
+          "barcodeKind": "invalid",
+          "price": 0.1,
+          "storeRef": "store_rami_levy_011",
+          "canonicalProductId": "39655",
+          "chainShortCodes": []
+        },
+        {
+          "sourceItemCode": "7290000005998",
+          "chainName": "rami_levy",
+          "barcodeKind": "invalid",
+          "price": 0.1,
+          "storeRef": "store_rami_levy_017",
+          "canonicalProductId": "39655",
+          "chainShortCodes": []
+        },
+        {
+          "sourceItemCode": "7290000005998",
+          "chainName": "rami_levy",
+          "barcodeKind": "invalid",
+          "price": 0.1,
+          "storeRef": "store_rami_levy_043",
+          "canonicalProductId": "39655",
+          "chainShortCodes": []
+        },
+        {
+          "sourceItemCode": "7290000005998",
+          "chainName": "rami_levy",
+          "barcodeKind": "invalid",
+          "price": 0.1,
+          "storeRef": "store_rami_levy_062",
+          "canonicalProductId": "39655",
+          "chainShortCodes": []
+        },
+        {
+          "sourceItemCode": "7290000005998",
+          "chainName": "rami_levy",
+          "barcodeKind": "invalid",
+          "price": 0.1,
+          "storeRef": "store_rami_levy_700",
+          "canonicalProductId": "39655",
+          "chainShortCodes": []
+        }
+      ]
+    },
+    {
+      "name": "rami_chain_short_code",
+      "catalogRows": 1,
+      "activeAliasRows": 0,
+      "chains": [
+        "rami_levy"
+      ],
+      "sample": [
+        {
+          "sourceItemCode": "7297395000019",
+          "chainName": "rami_levy",
+          "barcodeKind": "global_ean13",
+          "price": 6.9,
+          "storeRef": "store_rami_levy_062",
+          "canonicalProductId": "39136",
+          "chainShortCodes": [
+            "000019"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "shufersal_global_exact",
+      "catalogRows": 421,
+      "activeAliasRows": 0,
+      "chains": [
+        "shufersal"
+      ],
+      "sample": [
+        {
+          "sourceItemCode": "7290016509786",
+          "chainName": "shufersal",
+          "barcodeKind": "global_ean13",
+          "price": 25.43,
+          "storeRef": "store_shufersal_208",
+          "canonicalProductId": "19358",
+          "chainShortCodes": []
+        },
+        {
+          "sourceItemCode": "7290016509786",
+          "chainName": "shufersal",
+          "barcodeKind": "global_ean13",
+          "price": 25.43,
+          "storeRef": "store_shufersal_118",
+          "canonicalProductId": "19358",
+          "chainShortCodes": []
+        },
+        {
+          "sourceItemCode": "7290016509786",
+          "chainName": "shufersal",
+          "barcodeKind": "global_ean13",
+          "price": 25.8,
+          "storeRef": "store_shufersal_737",
+          "canonicalProductId": "19358",
+          "chainShortCodes": []
+        },
+        {
+          "sourceItemCode": "7290016509786",
+          "chainName": "shufersal",
+          "barcodeKind": "global_ean13",
+          "price": 25.8,
+          "storeRef": "store_shufersal_161",
+          "canonicalProductId": "19358",
+          "chainShortCodes": []
+        },
+        {
+          "sourceItemCode": "7290016509786",
+          "chainName": "shufersal",
+          "barcodeKind": "global_ean13",
+          "price": 27.5,
+          "storeRef": "store_shufersal_133",
+          "canonicalProductId": "19358",
+          "chainShortCodes": []
+        }
+      ]
+    }
+  ]
+}
