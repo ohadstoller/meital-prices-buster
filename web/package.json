@@ -46,6 +46,8 @@
     "db:verify:shufersal-store-metadata": "node scripts/db/backfill-shufersal-store-metadata.mjs --verify-only",
     "db:backfill:rami-levy-store-metadata": "node scripts/db/backfill-rami-levy-store-metadata.mjs",
     "db:verify:rami-levy-store-metadata": "node scripts/db/backfill-rami-levy-store-metadata.mjs --verify-only",
+    "db:backfill:published-prices-store-metadata": "node scripts/db/backfill-published-prices-store-metadata.mjs",
+    "db:verify:published-prices-store-metadata": "node scripts/db/backfill-published-prices-store-metadata.mjs --verify-only",
     "db:status": "node scripts/db/migrate.mjs status",
     "db:verify": "node scripts/db/verify-schema.mjs",
     "ocr:live-corpus-smoke": "node scripts/ocr/live-ocr-corpus-smoke.mjs",
