@@ -5,8 +5,8 @@ preserved at [`archive/status-history-2026-06-23.md`](./archive/status-history-2
 For evidence lookup, start with [`data/INDEX.md`](./data/INDEX.md). For active
 planning context, start with [`PLAN_INDEX.md`](./PLAN_INDEX.md).
 
-- **Last edited:** 2026-06-25
-- **Current fact horizon:** cited local evidence through 2026-06-25; no new
+- **Last edited:** 2026-06-27
+- **Current fact horizon:** cited local evidence through 2026-06-27; no new
   Railway deploy or production DB write is implied by this update.
 - **Plan source of truth:** [`architecture/00-overview.md`](./architecture/00-overview.md)
   plus the active plan index above.
@@ -32,6 +32,12 @@ operational-catalog candidate database:
 [`data/combined-catalog-local-materialization-2026-06-25.md`](./data/combined-catalog-local-materialization-2026-06-25.md).
 This is a local Postgres proof only; it does not change Railway production data
 or customer-facing savings eligibility.
+
+The Osher Ad operational import plan was implemented locally on 2026-06-27 in
+`postgresql:///meital_combined_osher_ad_local_20260627`. Evidence starts at
+[`data/osher-ad-local-operational-import-2026-06-27.md`](./data/osher-ad-local-operational-import-2026-06-27.md).
+This is also local-only; it does not change Railway production data or
+customer-facing savings eligibility.
 
 ## Current State
 
@@ -71,6 +77,15 @@ candidates). Rami private source codes remain out of `barcode_global` aliases
 (`0` private barcode-global aliases). The Rami collision gate blocked `14,122`
 codes from runtime truth and kept them staging-only.
 
+The Osher Ad local operational-catalog candidate database,
+`meital_combined_osher_ad_local_20260627`, contains the existing combined local
+catalog plus Osher Ad runtime rows: `24` Osher stores, `3,142` accepted source
+products, `44,631` store-price rows, and `44,631` regular effective-price rows.
+The Osher collision gate blocked `7,071` codes from runtime truth, `427` Osher
+private source codes remain source-bound, and Osher private codes have `0`
+`barcode_global` aliases. PromoFull rows were staged (`69,679` rows) but none
+were materialized as safe effective prices.
+
 ## Active Blockers
 
 1. **Identity/alias safety:** the bounded readiness decision is blocked on
@@ -90,9 +105,14 @@ codes from runtime truth and kept them staging-only.
    approved. Store metadata remains placeholder-only (`34` stores with official
    metadata missing), the collision gate blocked `14,122` codes, and
    customer-facing cheaper claims still require evaluator/smoke evidence.
-6. **Launch hardening:** UAT, production smoke, custom domain, Umami/Sentry,
+6. **Osher Ad production promotion:** Osher Ad now exists in a local combined
+   catalog candidate DB with official store metadata, but production promotion
+   is still not approved. All live PromoFull rows stayed unsafe/ambiguous, and
+   Osher short-code matching remains disabled until real Osher receipt evidence
+   proves it safe.
+7. **Launch hardening:** UAT, production smoke, custom domain, Umami/Sentry,
    spend caps, CSP report-only, and HEIC fallback remain launch-readiness work.
-7. **Destructive test DB:** configure a separate non-production
+8. **Destructive test DB:** configure a separate non-production
    `TEST_DATABASE_URL` before reset-style DB tests or importer reset tests.
 
 ## Next Work Queue
@@ -108,7 +128,10 @@ codes from runtime truth and kept them staging-only.
 4. If continuing Rami Levy coverage, review the blocked collision groups,
    identify an official store metadata source, and run guarded source/price
    decisions against the local full-catalog DB before any production promotion.
-5. For launch readiness, keep infrastructure/docs updates tied to verified
+5. If continuing Osher Ad promotion, run real Osher receipt examples through the
+   scan path, decide whether Osher short-code matching is necessary, and prepare
+   production import/rollback evidence before any Railway DB write.
+6. For launch readiness, keep infrastructure/docs updates tied to verified
    deployment, DB, and smoke evidence.
 
 ## Guardrails

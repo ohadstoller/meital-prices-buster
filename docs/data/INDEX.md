@@ -26,6 +26,7 @@ Start here, then open only the referenced artifact needed for the question.
 | Rami Levy local-only heavy artifacts | [`rami-levy-local-only-heavy-artifacts-2026-06-25.md`](./rami-levy-local-only-heavy-artifacts-2026-06-25.md) | Hashes and replacements for large generated reports kept out of git |
 | Located-not-cheaper import | [`source-backed-located-not-cheaper-import-2026-06-21.md`](./source-backed-located-not-cheaper-import-2026-06-21.md) | Corpus located-row improvement without savings promotion |
 | Carrefour local catalog E2E | [`carrefour-local-receipt-e2e-proof-2026-06-25.json`](./carrefour-local-receipt-e2e-proof-2026-06-25.json) | Local DB counts, guarded short-code candidate, and real Carrefour receipt scan smoke |
+| Osher Ad local operational import | [`osher-ad-local-operational-import-2026-06-27.md`](./osher-ad-local-operational-import-2026-06-27.md) | Local Osher runtime catalog materialization with collision, metadata, promo, and verify gates |
 
 ## Heavy Artifacts
 
@@ -36,6 +37,11 @@ large for routine status context:
 - [`receipt-corpus-broader-source-evidence-variant-refresh-2026-06-21.json`](./receipt-corpus-broader-source-evidence-variant-refresh-2026-06-21.json)
 - `rami-levy-full-catalog-staging-report-2026-06-25.json` was kept as a local-only debug artifact under `tmp/rami-levy-local-evidence-2026-06-25/`; use [`rami-levy-full-catalog-staging-summary-2026-06-25.json`](./rami-levy-full-catalog-staging-summary-2026-06-25.json) first.
 - Detailed Rami source-code collision reports were kept as local-only debug artifacts under `tmp/rami-levy-local-evidence-2026-06-25/`; use the committed `*-collision-summary-2026-06-25.json` files first.
+- [`osher-ad-source-code-collision-summary-2026-06-27.json`](./osher-ad-source-code-collision-summary-2026-06-27.json)
+  keeps accepted/blocked source-code detail because the local import snapshot is
+  bound to its SHA; start with
+  [`osher-ad-local-operational-import-2026-06-27.md`](./osher-ad-local-operational-import-2026-06-27.md)
+  for routine status.
 
 Use the matching `.md` summaries or decision JSON first. Open the heavy JSON
 only when debugging exact official-source coverage.
