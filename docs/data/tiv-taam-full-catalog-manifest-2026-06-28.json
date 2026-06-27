@@ -1,0 +1,560 @@
+{
+  "artifactKind": "tiv_taam_full_catalog_manifest",
+  "artifactVersion": "1.0",
+  "chain": {
+    "chainCode": "7290873255550",
+    "chainKey": "tiv_taam"
+  },
+  "counts": {
+    "listingFilesSeen": 108,
+    "selectedPriceFullFiles": 53,
+    "selectedPromoFullFiles": 53,
+    "selectedStoresFiles": 1,
+    "skippedNonPriceFullFiles": 55,
+    "skippedOlderPriceFullFiles": 0,
+    "skippedOlderPromoFullFiles": 0,
+    "skippedOlderStoresFiles": 1
+  },
+  "generatedAt": "2026-06-27T23:17:26.001Z",
+  "inputRef": "https://url.publishedprices.co.il/file/json/dir",
+  "selectedFiles": [
+    {
+      "fileName": "PriceFull7290873255550-000-002-20260628-004004.gz",
+      "storeId": "002",
+      "subChainId": "000"
+    },
+    {
+      "fileName": "PriceFull7290873255550-000-003-20260628-004004.gz",
+      "storeId": "003",
+      "subChainId": "000"
+    },
+    {
+      "fileName": "PriceFull7290873255550-000-006-20260628-004004.gz",
+      "storeId": "006",
+      "subChainId": "000"
+    },
+    {
+      "fileName": "PriceFull7290873255550-000-007-20260628-004004.gz",
+      "storeId": "007",
+      "subChainId": "000"
+    },
+    {
+      "fileName": "PriceFull7290873255550-000-010-20260628-004004.gz",
+      "storeId": "010",
+      "subChainId": "000"
+    },
+    {
+      "fileName": "PriceFull7290873255550-000-012-20260628-004004.gz",
+      "storeId": "012",
+      "subChainId": "000"
+    },
+    {
+      "fileName": "PriceFull7290873255550-000-014-20260628-004004.gz",
+      "storeId": "014",
+      "subChainId": "000"
+    },
+    {
+      "fileName": "PriceFull7290873255550-000-015-20260628-004004.gz",
+      "storeId": "015",
+      "subChainId": "000"
+    },
+    {
+      "fileName": "PriceFull7290873255550-000-017-20260628-004004.gz",
+      "storeId": "017",
+      "subChainId": "000"
+    },
+    {
+      "fileName": "PriceFull7290873255550-000-018-20260628-004004.gz",
+      "storeId": "018",
+      "subChainId": "000"
+    },
+    {
+      "fileName": "PriceFull7290873255550-000-019-20260628-004004.gz",
+      "storeId": "019",
+      "subChainId": "000"
+    },
+    {
+      "fileName": "PriceFull7290873255550-000-020-20260628-004004.gz",
+      "storeId": "020",
+      "subChainId": "000"
+    },
+    {
+      "fileName": "PriceFull7290873255550-000-021-20260628-004004.gz",
+      "storeId": "021",
+      "subChainId": "000"
+    },
+    {
+      "fileName": "PriceFull7290873255550-000-022-20260628-004004.gz",
+      "storeId": "022",
+      "subChainId": "000"
+    },
+    {
+      "fileName": "PriceFull7290873255550-000-023-20260628-004004.gz",
+      "storeId": "023",
+      "subChainId": "000"
+    },
+    {
+      "fileName": "PriceFull7290873255550-000-024-20260628-004004.gz",
+      "storeId": "024",
+      "subChainId": "000"
+    },
+    {
+      "fileName": "PriceFull7290873255550-000-025-20260628-004004.gz",
+      "storeId": "025",
+      "subChainId": "000"
+    },
+    {
+      "fileName": "PriceFull7290873255550-000-030-20260628-004004.gz",
+      "storeId": "030",
+      "subChainId": "000"
+    },
+    {
+      "fileName": "PriceFull7290873255550-000-051-20260628-004004.gz",
+      "storeId": "051",
+      "subChainId": "000"
+    },
+    {
+      "fileName": "PriceFull7290873255550-000-052-20260628-004004.gz",
+      "storeId": "052",
+      "subChainId": "000"
+    },
+    {
+      "fileName": "PriceFull7290873255550-000-056-20260628-004004.gz",
+      "storeId": "056",
+      "subChainId": "000"
+    },
+    {
+      "fileName": "PriceFull7290873255550-000-057-20260628-004004.gz",
+      "storeId": "057",
+      "subChainId": "000"
+    },
+    {
+      "fileName": "PriceFull7290873255550-000-058-20260628-004004.gz",
+      "storeId": "058",
+      "subChainId": "000"
+    },
+    {
+      "fileName": "PriceFull7290873255550-000-059-20260628-004004.gz",
+      "storeId": "059",
+      "subChainId": "000"
+    },
+    {
+      "fileName": "PriceFull7290873255550-000-061-20260628-004004.gz",
+      "storeId": "061",
+      "subChainId": "000"
+    },
+    {
+      "fileName": "PriceFull7290873255550-000-063-20260628-004004.gz",
+      "storeId": "063",
+      "subChainId": "000"
+    },
+    {
+      "fileName": "PriceFull7290873255550-000-068-20260628-004004.gz",
+      "storeId": "068",
+      "subChainId": "000"
+    },
+    {
+      "fileName": "PriceFull7290873255550-000-070-20260628-004004.gz",
+      "storeId": "070",
+      "subChainId": "000"
+    },
+    {
+      "fileName": "PriceFull7290873255550-000-071-20260628-004004.gz",
+      "storeId": "071",
+      "subChainId": "000"
+    },
+    {
+      "fileName": "PriceFull7290873255550-000-073-20260628-004004.gz",
+      "storeId": "073",
+      "subChainId": "000"
+    },
+    {
+      "fileName": "PriceFull7290873255550-000-074-20260628-004004.gz",
+      "storeId": "074",
+      "subChainId": "000"
+    },
+    {
+      "fileName": "PriceFull7290873255550-000-075-20260628-004004.gz",
+      "storeId": "075",
+      "subChainId": "000"
+    },
+    {
+      "fileName": "PriceFull7290873255550-000-079-20260628-004004.gz",
+      "storeId": "079",
+      "subChainId": "000"
+    },
+    {
+      "fileName": "PriceFull7290873255550-000-080-20260628-004004.gz",
+      "storeId": "080",
+      "subChainId": "000"
+    },
+    {
+      "fileName": "PriceFull7290873255550-000-082-20260628-004004.gz",
+      "storeId": "082",
+      "subChainId": "000"
+    },
+    {
+      "fileName": "PriceFull7290873255550-000-083-20260628-004004.gz",
+      "storeId": "083",
+      "subChainId": "000"
+    },
+    {
+      "fileName": "PriceFull7290873255550-000-084-20260628-004004.gz",
+      "storeId": "084",
+      "subChainId": "000"
+    },
+    {
+      "fileName": "PriceFull7290873255550-000-085-20260628-004004.gz",
+      "storeId": "085",
+      "subChainId": "000"
+    },
+    {
+      "fileName": "PriceFull7290873255550-000-087-20260628-004004.gz",
+      "storeId": "087",
+      "subChainId": "000"
+    },
+    {
+      "fileName": "PriceFull7290873255550-000-088-20260628-004004.gz",
+      "storeId": "088",
+      "subChainId": "000"
+    },
+    {
+      "fileName": "PriceFull7290873255550-000-089-20260628-004004.gz",
+      "storeId": "089",
+      "subChainId": "000"
+    },
+    {
+      "fileName": "PriceFull7290873255550-000-091-20260628-004004.gz",
+      "storeId": "091",
+      "subChainId": "000"
+    },
+    {
+      "fileName": "PriceFull7290873255550-000-092-20260628-004004.gz",
+      "storeId": "092",
+      "subChainId": "000"
+    },
+    {
+      "fileName": "PriceFull7290873255550-000-093-20260628-004004.gz",
+      "storeId": "093",
+      "subChainId": "000"
+    },
+    {
+      "fileName": "PriceFull7290873255550-000-094-20260628-004004.gz",
+      "storeId": "094",
+      "subChainId": "000"
+    },
+    {
+      "fileName": "PriceFull7290873255550-000-156-20260628-004004.gz",
+      "storeId": "156",
+      "subChainId": "000"
+    },
+    {
+      "fileName": "PriceFull7290873255550-000-502-20260628-004004.gz",
+      "storeId": "502",
+      "subChainId": "000"
+    },
+    {
+      "fileName": "PriceFull7290873255550-000-503-20260628-004004.gz",
+      "storeId": "503",
+      "subChainId": "000"
+    },
+    {
+      "fileName": "PriceFull7290873255550-000-512-20260628-004004.gz",
+      "storeId": "512",
+      "subChainId": "000"
+    },
+    {
+      "fileName": "PriceFull7290873255550-000-514-20260628-004004.gz",
+      "storeId": "514",
+      "subChainId": "000"
+    },
+    {
+      "fileName": "PriceFull7290873255550-000-515-20260628-004004.gz",
+      "storeId": "515",
+      "subChainId": "000"
+    },
+    {
+      "fileName": "PriceFull7290873255550-000-519-20260628-004004.gz",
+      "storeId": "519",
+      "subChainId": "000"
+    },
+    {
+      "fileName": "PriceFull7290873255550-000-523-20260628-004004.gz",
+      "storeId": "523",
+      "subChainId": "000"
+    }
+  ],
+  "selectedPromoFiles": [
+    {
+      "fileName": "PromoFull7290873255550-000-002-20260628-004004.gz",
+      "storeId": "002",
+      "subChainId": "000"
+    },
+    {
+      "fileName": "PromoFull7290873255550-000-003-20260628-004004.gz",
+      "storeId": "003",
+      "subChainId": "000"
+    },
+    {
+      "fileName": "PromoFull7290873255550-000-006-20260628-004004.gz",
+      "storeId": "006",
+      "subChainId": "000"
+    },
+    {
+      "fileName": "PromoFull7290873255550-000-007-20260628-004004.gz",
+      "storeId": "007",
+      "subChainId": "000"
+    },
+    {
+      "fileName": "PromoFull7290873255550-000-010-20260628-004004.gz",
+      "storeId": "010",
+      "subChainId": "000"
+    },
+    {
+      "fileName": "PromoFull7290873255550-000-012-20260628-004004.gz",
+      "storeId": "012",
+      "subChainId": "000"
+    },
+    {
+      "fileName": "PromoFull7290873255550-000-014-20260628-004004.gz",
+      "storeId": "014",
+      "subChainId": "000"
+    },
+    {
+      "fileName": "PromoFull7290873255550-000-015-20260628-004004.gz",
+      "storeId": "015",
+      "subChainId": "000"
+    },
+    {
+      "fileName": "PromoFull7290873255550-000-017-20260628-004004.gz",
+      "storeId": "017",
+      "subChainId": "000"
+    },
+    {
+      "fileName": "PromoFull7290873255550-000-018-20260628-004004.gz",
+      "storeId": "018",
+      "subChainId": "000"
+    },
+    {
+      "fileName": "PromoFull7290873255550-000-019-20260628-004004.gz",
+      "storeId": "019",
+      "subChainId": "000"
+    },
+    {
+      "fileName": "PromoFull7290873255550-000-020-20260628-004004.gz",
+      "storeId": "020",
+      "subChainId": "000"
+    },
+    {
+      "fileName": "PromoFull7290873255550-000-021-20260628-004004.gz",
+      "storeId": "021",
+      "subChainId": "000"
+    },
+    {
+      "fileName": "PromoFull7290873255550-000-022-20260628-004004.gz",
+      "storeId": "022",
+      "subChainId": "000"
+    },
+    {
+      "fileName": "PromoFull7290873255550-000-023-20260628-004004.gz",
+      "storeId": "023",
+      "subChainId": "000"
+    },
+    {
+      "fileName": "PromoFull7290873255550-000-024-20260628-004004.gz",
+      "storeId": "024",
+      "subChainId": "000"
+    },
+    {
+      "fileName": "PromoFull7290873255550-000-025-20260628-004004.gz",
+      "storeId": "025",
+      "subChainId": "000"
+    },
+    {
+      "fileName": "PromoFull7290873255550-000-030-20260628-004004.gz",
+      "storeId": "030",
+      "subChainId": "000"
+    },
+    {
+      "fileName": "PromoFull7290873255550-000-051-20260628-004004.gz",
+      "storeId": "051",
+      "subChainId": "000"
+    },
+    {
+      "fileName": "PromoFull7290873255550-000-052-20260628-004004.gz",
+      "storeId": "052",
+      "subChainId": "000"
+    },
+    {
+      "fileName": "PromoFull7290873255550-000-056-20260628-004004.gz",
+      "storeId": "056",
+      "subChainId": "000"
+    },
+    {
+      "fileName": "PromoFull7290873255550-000-057-20260628-004004.gz",
+      "storeId": "057",
+      "subChainId": "000"
+    },
+    {
+      "fileName": "PromoFull7290873255550-000-058-20260628-004004.gz",
+      "storeId": "058",
+      "subChainId": "000"
+    },
+    {
+      "fileName": "PromoFull7290873255550-000-059-20260628-004004.gz",
+      "storeId": "059",
+      "subChainId": "000"
+    },
+    {
+      "fileName": "PromoFull7290873255550-000-061-20260628-004004.gz",
+      "storeId": "061",
+      "subChainId": "000"
+    },
+    {
+      "fileName": "PromoFull7290873255550-000-063-20260628-004004.gz",
+      "storeId": "063",
+      "subChainId": "000"
+    },
+    {
+      "fileName": "PromoFull7290873255550-000-068-20260628-004004.gz",
+      "storeId": "068",
+      "subChainId": "000"
+    },
+    {
+      "fileName": "PromoFull7290873255550-000-070-20260628-004004.gz",
+      "storeId": "070",
+      "subChainId": "000"
+    },
+    {
+      "fileName": "PromoFull7290873255550-000-071-20260628-004004.gz",
+      "storeId": "071",
+      "subChainId": "000"
+    },
+    {
+      "fileName": "PromoFull7290873255550-000-073-20260628-004004.gz",
+      "storeId": "073",
+      "subChainId": "000"
+    },
+    {
+      "fileName": "PromoFull7290873255550-000-074-20260628-004004.gz",
+      "storeId": "074",
+      "subChainId": "000"
+    },
+    {
+      "fileName": "PromoFull7290873255550-000-075-20260628-004004.gz",
+      "storeId": "075",
+      "subChainId": "000"
+    },
+    {
+      "fileName": "PromoFull7290873255550-000-079-20260628-004004.gz",
+      "storeId": "079",
+      "subChainId": "000"
+    },
+    {
+      "fileName": "PromoFull7290873255550-000-080-20260628-004004.gz",
+      "storeId": "080",
+      "subChainId": "000"
+    },
+    {
+      "fileName": "PromoFull7290873255550-000-082-20260628-004004.gz",
+      "storeId": "082",
+      "subChainId": "000"
+    },
+    {
+      "fileName": "PromoFull7290873255550-000-083-20260628-004004.gz",
+      "storeId": "083",
+      "subChainId": "000"
+    },
+    {
+      "fileName": "PromoFull7290873255550-000-084-20260628-004004.gz",
+      "storeId": "084",
+      "subChainId": "000"
+    },
+    {
+      "fileName": "PromoFull7290873255550-000-085-20260628-004004.gz",
+      "storeId": "085",
+      "subChainId": "000"
+    },
+    {
+      "fileName": "PromoFull7290873255550-000-087-20260628-004004.gz",
+      "storeId": "087",
+      "subChainId": "000"
+    },
+    {
+      "fileName": "PromoFull7290873255550-000-088-20260628-004004.gz",
+      "storeId": "088",
+      "subChainId": "000"
+    },
+    {
+      "fileName": "PromoFull7290873255550-000-089-20260628-004004.gz",
+      "storeId": "089",
+      "subChainId": "000"
+    },
+    {
+      "fileName": "PromoFull7290873255550-000-091-20260628-004004.gz",
+      "storeId": "091",
+      "subChainId": "000"
+    },
+    {
+      "fileName": "PromoFull7290873255550-000-092-20260628-004004.gz",
+      "storeId": "092",
+      "subChainId": "000"
+    },
+    {
+      "fileName": "PromoFull7290873255550-000-093-20260628-004004.gz",
+      "storeId": "093",
+      "subChainId": "000"
+    },
+    {
+      "fileName": "PromoFull7290873255550-000-094-20260628-004004.gz",
+      "storeId": "094",
+      "subChainId": "000"
+    },
+    {
+      "fileName": "PromoFull7290873255550-000-156-20260628-004004.gz",
+      "storeId": "156",
+      "subChainId": "000"
+    },
+    {
+      "fileName": "PromoFull7290873255550-000-502-20260628-004004.gz",
+      "storeId": "502",
+      "subChainId": "000"
+    },
+    {
+      "fileName": "PromoFull7290873255550-000-503-20260628-004004.gz",
+      "storeId": "503",
+      "subChainId": "000"
+    },
+    {
+      "fileName": "PromoFull7290873255550-000-512-20260628-004004.gz",
+      "storeId": "512",
+      "subChainId": "000"
+    },
+    {
+      "fileName": "PromoFull7290873255550-000-514-20260628-004004.gz",
+      "storeId": "514",
+      "subChainId": "000"
+    },
+    {
+      "fileName": "PromoFull7290873255550-000-515-20260628-004004.gz",
+      "storeId": "515",
+      "subChainId": "000"
+    },
+    {
+      "fileName": "PromoFull7290873255550-000-519-20260628-004004.gz",
+      "storeId": "519",
+      "subChainId": "000"
+    },
+    {
+      "fileName": "PromoFull7290873255550-000-523-20260628-004004.gz",
+      "storeId": "523",
+      "subChainId": "000"
+    }
+  ],
+  "selectedStoresFiles": [
+    {
+      "fileName": "Stores7290873255550-000-20260627-050502.xml",
+      "subChainId": "000"
+    }
+  ]
+}

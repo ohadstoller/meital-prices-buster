@@ -1,0 +1,91 @@
+{
+    "policy": {
+        "promoGate": "only safe_effective_price promo rows can affect effective prices; current Tiv promo rows are all blocked_ambiguous",
+        "importGate": "rows must pass collision report acceptance and rowRejectReason before source_products/store_prices/effective_store_prices writes",
+        "collisionGate": "invalid and unknown code kinds become blocked_unsupported_code; weighted/internal rows become blocked_weighted_internal"
+    },
+    "chainKey": "tiv_taam",
+    "database": "meital_combined_tiv_taam_local_20260628",
+    "chainCode": "7290873255550",
+    "gateStatus": "phase2_ready_for_collision_analysis",
+    "generatedAt": "2026-06-28T02:26:44.081589+03:00",
+    "artifactKind": "tiv_taam_phase2_staged_row_disposition_gate",
+    "artifactVersion": "1.0",
+    "importSnapshotId": "58",
+    "codeKindDisposition": [
+        {
+            "barcodeKind": "global_ean13",
+            "phase3Disposition": "eligible_for_collision_global_or_existing_canonical_gate"
+        },
+        {
+            "barcodeKind": "global_upca",
+            "phase3Disposition": "eligible_for_collision_global_or_existing_canonical_gate"
+        },
+        {
+            "barcodeKind": "chain_private",
+            "phase3Disposition": "eligible_for_chain_scoped_source_identity_only"
+        },
+        {
+            "barcodeKind": "weighted_internal",
+            "phase3Disposition": "blocked_weighted_internal"
+        },
+        {
+            "barcodeKind": "invalid",
+            "phase3Disposition": "blocked_unsupported_code"
+        },
+        {
+            "barcodeKind": "unknown",
+            "phase3Disposition": "blocked_unsupported_code"
+        }
+    ],
+    "warningReasonCounts": [
+        {
+            "count": 524,
+            "reason": "invalid_quantity_value:0.00"
+        }
+    ],
+    "stagedCodeKindCounts": {
+        "invalid": 1276,
+        "global_upca": 13899,
+        "global_ean13": 517739,
+        "chain_private": 24019,
+        "weighted_internal": 19758
+    },
+    "stagedQuantityPriceChecks": [
+        {
+            "rows": 24019,
+            "barcodeKind": "chain_private",
+            "invalidPriceRows": 0,
+            "nullQuantityRows": 12,
+            "nonPositiveQuantityRows": 0
+        },
+        {
+            "rows": 517739,
+            "barcodeKind": "global_ean13",
+            "invalidPriceRows": 0,
+            "nullQuantityRows": 477,
+            "nonPositiveQuantityRows": 0
+        },
+        {
+            "rows": 13899,
+            "barcodeKind": "global_upca",
+            "invalidPriceRows": 0,
+            "nullQuantityRows": 35,
+            "nonPositiveQuantityRows": 0
+        },
+        {
+            "rows": 1276,
+            "barcodeKind": "invalid",
+            "invalidPriceRows": 0,
+            "nullQuantityRows": 0,
+            "nonPositiveQuantityRows": 0
+        },
+        {
+            "rows": 19758,
+            "barcodeKind": "weighted_internal",
+            "invalidPriceRows": 0,
+            "nullQuantityRows": 0,
+            "nonPositiveQuantityRows": 0
+        }
+    ]
+}

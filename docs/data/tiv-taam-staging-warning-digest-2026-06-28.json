@@ -1,0 +1,250 @@
+{
+    "sample": [
+        {
+            "reason": "invalid_quantity_value:0.00",
+            "item_code": "3550190400670",
+            "row_number": 875,
+            "source_file": "PriceFull7290873255550-000-002-20260628-004004.gz"
+        },
+        {
+            "reason": "invalid_quantity_value:0.00",
+            "item_code": "4802431579003",
+            "row_number": 3278,
+            "source_file": "PriceFull7290873255550-000-002-20260628-004004.gz"
+        },
+        {
+            "reason": "invalid_quantity_value:0.00",
+            "item_code": "4820249751411",
+            "row_number": 3728,
+            "source_file": "PriceFull7290873255550-000-002-20260628-004004.gz"
+        },
+        {
+            "reason": "invalid_quantity_value:0.00",
+            "item_code": "4820249751435",
+            "row_number": 3729,
+            "source_file": "PriceFull7290873255550-000-002-20260628-004004.gz"
+        },
+        {
+            "reason": "invalid_quantity_value:0.00",
+            "item_code": "4820249751459",
+            "row_number": 3730,
+            "source_file": "PriceFull7290873255550-000-002-20260628-004004.gz"
+        },
+        {
+            "reason": "invalid_quantity_value:0.00",
+            "item_code": "4820249751473",
+            "row_number": 3731,
+            "source_file": "PriceFull7290873255550-000-002-20260628-004004.gz"
+        },
+        {
+            "reason": "invalid_quantity_value:0.00",
+            "item_code": "4820249751541",
+            "row_number": 3732,
+            "source_file": "PriceFull7290873255550-000-002-20260628-004004.gz"
+        },
+        {
+            "reason": "invalid_quantity_value:0.00",
+            "item_code": "4820249751565",
+            "row_number": 3733,
+            "source_file": "PriceFull7290873255550-000-002-20260628-004004.gz"
+        },
+        {
+            "reason": "invalid_quantity_value:0.00",
+            "item_code": "693493231831",
+            "row_number": 5973,
+            "source_file": "PriceFull7290873255550-000-002-20260628-004004.gz"
+        },
+        {
+            "reason": "invalid_quantity_value:0.00",
+            "item_code": "7290006362971",
+            "row_number": 8435,
+            "source_file": "PriceFull7290873255550-000-002-20260628-004004.gz"
+        },
+        {
+            "reason": "invalid_quantity_value:0.00",
+            "item_code": "7290014021501",
+            "row_number": 10550,
+            "source_file": "PriceFull7290873255550-000-002-20260628-004004.gz"
+        },
+        {
+            "reason": "invalid_quantity_value:0.00",
+            "item_code": "7290014021518",
+            "row_number": 10551,
+            "source_file": "PriceFull7290873255550-000-002-20260628-004004.gz"
+        },
+        {
+            "reason": "invalid_quantity_value:0.00",
+            "item_code": "7290014021525",
+            "row_number": 10552,
+            "source_file": "PriceFull7290873255550-000-002-20260628-004004.gz"
+        },
+        {
+            "reason": "invalid_quantity_value:0.00",
+            "item_code": "7290014021532",
+            "row_number": 10553,
+            "source_file": "PriceFull7290873255550-000-002-20260628-004004.gz"
+        },
+        {
+            "reason": "invalid_quantity_value:0.00",
+            "item_code": "7290014021549",
+            "row_number": 10554,
+            "source_file": "PriceFull7290873255550-000-002-20260628-004004.gz"
+        },
+        {
+            "reason": "invalid_quantity_value:0.00",
+            "item_code": "7290014546677",
+            "row_number": 10770,
+            "source_file": "PriceFull7290873255550-000-002-20260628-004004.gz"
+        },
+        {
+            "reason": "invalid_quantity_value:0.00",
+            "item_code": "7290014686809",
+            "row_number": 10821,
+            "source_file": "PriceFull7290873255550-000-002-20260628-004004.gz"
+        },
+        {
+            "reason": "invalid_quantity_value:0.00",
+            "item_code": "7290015294591",
+            "row_number": 11167,
+            "source_file": "PriceFull7290873255550-000-002-20260628-004004.gz"
+        },
+        {
+            "reason": "invalid_quantity_value:0.00",
+            "item_code": "7290015459303",
+            "row_number": 11228,
+            "source_file": "PriceFull7290873255550-000-002-20260628-004004.gz"
+        },
+        {
+            "reason": "invalid_quantity_value:0.00",
+            "item_code": "7290015459310",
+            "row_number": 11229,
+            "source_file": "PriceFull7290873255550-000-002-20260628-004004.gz"
+        },
+        {
+            "reason": "invalid_quantity_value:0.00",
+            "item_code": "7290015976312",
+            "row_number": 11441,
+            "source_file": "PriceFull7290873255550-000-002-20260628-004004.gz"
+        },
+        {
+            "reason": "invalid_quantity_value:0.00",
+            "item_code": "7290015976329",
+            "row_number": 11442,
+            "source_file": "PriceFull7290873255550-000-002-20260628-004004.gz"
+        },
+        {
+            "reason": "invalid_quantity_value:0.00",
+            "item_code": "7290017426020",
+            "row_number": 11912,
+            "source_file": "PriceFull7290873255550-000-002-20260628-004004.gz"
+        },
+        {
+            "reason": "invalid_quantity_value:0.00",
+            "item_code": "8015997000911",
+            "row_number": 18987,
+            "source_file": "PriceFull7290873255550-000-002-20260628-004004.gz"
+        },
+        {
+            "reason": "invalid_quantity_value:0.00",
+            "item_code": "837524001370",
+            "row_number": 19508,
+            "source_file": "PriceFull7290873255550-000-002-20260628-004004.gz"
+        }
+    ],
+    "chainKey": "tiv_taam",
+    "database": "meital_combined_tiv_taam_local_20260628",
+    "chainCode": "7290873255550",
+    "generatedAt": "2026-06-28T02:26:00.110486+03:00",
+    "artifactKind": "tiv_taam_staging_warning_digest",
+    "reasonCounts": [
+        {
+            "count": 524,
+            "reason": "invalid_quantity_value:0.00"
+        }
+    ],
+    "totalWarnings": 524,
+    "topSourceFiles": [
+        {
+            "count": 26,
+            "source_file": "PriceFull7290873255550-000-002-20260628-004004.gz"
+        },
+        {
+            "count": 26,
+            "source_file": "PriceFull7290873255550-000-014-20260628-004004.gz"
+        },
+        {
+            "count": 24,
+            "source_file": "PriceFull7290873255550-000-019-20260628-004004.gz"
+        },
+        {
+            "count": 23,
+            "source_file": "PriceFull7290873255550-000-015-20260628-004004.gz"
+        },
+        {
+            "count": 22,
+            "source_file": "PriceFull7290873255550-000-003-20260628-004004.gz"
+        },
+        {
+            "count": 22,
+            "source_file": "PriceFull7290873255550-000-018-20260628-004004.gz"
+        },
+        {
+            "count": 22,
+            "source_file": "PriceFull7290873255550-000-156-20260628-004004.gz"
+        },
+        {
+            "count": 19,
+            "source_file": "PriceFull7290873255550-000-012-20260628-004004.gz"
+        },
+        {
+            "count": 19,
+            "source_file": "PriceFull7290873255550-000-023-20260628-004004.gz"
+        },
+        {
+            "count": 18,
+            "source_file": "PriceFull7290873255550-000-514-20260628-004004.gz"
+        },
+        {
+            "count": 17,
+            "source_file": "PriceFull7290873255550-000-052-20260628-004004.gz"
+        },
+        {
+            "count": 15,
+            "source_file": "PriceFull7290873255550-000-024-20260628-004004.gz"
+        },
+        {
+            "count": 14,
+            "source_file": "PriceFull7290873255550-000-007-20260628-004004.gz"
+        },
+        {
+            "count": 14,
+            "source_file": "PriceFull7290873255550-000-022-20260628-004004.gz"
+        },
+        {
+            "count": 13,
+            "source_file": "PriceFull7290873255550-000-010-20260628-004004.gz"
+        },
+        {
+            "count": 13,
+            "source_file": "PriceFull7290873255550-000-502-20260628-004004.gz"
+        },
+        {
+            "count": 12,
+            "source_file": "PriceFull7290873255550-000-519-20260628-004004.gz"
+        },
+        {
+            "count": 11,
+            "source_file": "PriceFull7290873255550-000-051-20260628-004004.gz"
+        },
+        {
+            "count": 11,
+            "source_file": "PriceFull7290873255550-000-080-20260628-004004.gz"
+        },
+        {
+            "count": 11,
+            "source_file": "PriceFull7290873255550-000-503-20260628-004004.gz"
+        }
+    ],
+    "artifactVersion": "1.0",
+    "importSnapshotId": "58"
+}
