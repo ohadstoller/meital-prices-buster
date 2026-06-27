@@ -177,6 +177,46 @@ describe("official catalog staging CLI", () => {
     });
   });
 
+  it("preserves Osher Ad SubChainID metadata from local PriceFull gzip files", () => {
+    const tempRoot = createTempRoot();
+    const sourceDir = path.join(tempRoot, "prices");
+    rmSync(sourceDir, { force: true, recursive: true });
+    mkdirSourceDir(sourceDir);
+    writeFileSync(
+      path.join(sourceDir, "PriceFull7290103152017-001-001-20260627-140501.gz"),
+      gzipSync(
+        buildPriceFullXml({
+          chainCode: "7290103152017",
+          itemCode: "7290119373048",
+          itemName: "חלב תנובה",
+          price: "8.90",
+          storeId: "001",
+          subChainId: "001",
+        }),
+      ),
+    );
+
+    const result = runScript(["--price-source-dir", sourceDir]);
+
+    expect(result.status).toBe(0);
+    const report = JSON.parse(result.stdout);
+    expect(report.sourceFiles[0]).toMatchObject({
+      chain_key: "osher_ad",
+      external_store_id: "001",
+      source_file: "PriceFull7290103152017-001-001-20260627-140501.gz",
+      sub_chain_id: "001",
+    });
+    expect(report.stagingRows[0]).toMatchObject({
+      chain_key: "osher_ad",
+      item_code: "7290119373048",
+      raw: {
+        sub_chain_id: "001",
+      },
+      store_code: "001",
+      sub_chain_id: "001",
+    });
+  });
+
   it("can emit a compact summary report without embedding every staging row", () => {
     const tempRoot = createTempRoot();
     const sourceDir = path.join(tempRoot, "prices");
@@ -346,6 +386,110 @@ describe("official catalog staging CLI", () => {
     ]);
   });
 
+  it("selects the latest Osher Ad PriceFull per sub-chain store from a portal listing fixture", () => {
+    const tempRoot = createTempRoot();
+    const sourceDir = path.join(tempRoot, "portal-source");
+    const downloadDir = path.join(tempRoot, "downloads");
+    mkdirSourceDir(sourceDir);
+    mkdirSourceDir(downloadDir);
+    const olderStore001 = "PriceFull7290103152017-001-001-20260627-100501.gz";
+    const latestStore001 = "PriceFull7290103152017-001-001-20260627-140501.gz";
+    const latestStore002 = "PriceFull7290103152017-001-002-20260627-140501.gz";
+    writePriceFile(sourceDir, olderStore001, {
+      chainCode: "7290103152017",
+      itemCode: "7290119373048",
+      itemName: "ישן",
+      price: "8.95",
+      storeId: "001",
+      subChainId: "001",
+    });
+    writePriceFile(sourceDir, latestStore001, {
+      chainCode: "7290103152017",
+      itemCode: "7290119373048",
+      itemName: "חלב תנובה",
+      price: "8.90",
+      storeId: "001",
+      subChainId: "001",
+    });
+    writePriceFile(sourceDir, latestStore002, {
+      chainCode: "7290103152017",
+      itemCode: "7290012345678",
+      itemName: "דגני בוקר",
+      price: "12.30",
+      storeId: "002",
+      subChainId: "001",
+    });
+    const listingPath = writeJson(tempRoot, "osher-ad-listing.json", {
+      files: [
+        portalFixtureFile(sourceDir, olderStore001, "2026-06-27T10:05:01Z"),
+        portalFixtureFile(sourceDir, latestStore001, "2026-06-27T14:05:01Z"),
+        portalFixtureFile(sourceDir, latestStore002, "2026-06-27T14:05:01Z"),
+        portalFixtureFile(sourceDir, "PromoFull7290103152017-001-001-20260627-140522.gz", "2026-06-27T14:05:22Z"),
+        portalFixtureFile(sourceDir, "Stores7290103152017-000-20260627-080500.xml", "2026-06-27T08:05:00Z"),
+      ],
+    });
+    const manifestPath = path.join(tempRoot, "manifest.json");
+
+    const result = runScript([
+      "--portal-chain",
+      "osher_ad",
+      "--all-latest-stores",
+      "--portal-listing-fixture",
+      listingPath,
+      "--download-dir",
+      downloadDir,
+      "--manifest-output",
+      manifestPath,
+      "--report-detail",
+      "summary",
+    ]);
+
+    expect(result.status).toBe(0);
+    expect(result.stderr).toBe("");
+    const report = JSON.parse(result.stdout);
+    expect(report).toMatchObject({
+      inputRefs: {
+        input_type: "osher_ad_public_portal_full_listing",
+      },
+      counts: {
+        source_files: 2,
+        source_rows_seen: 2,
+        staging_rows: 2,
+      },
+    });
+    expect(report.counts.chain_counts.osher_ad.stores).toEqual(["001", "002"]);
+    expect(
+      report.sourceFiles.map((file: { source_file: string; sub_chain_id: string }) => ({
+        source_file: file.source_file,
+        sub_chain_id: file.sub_chain_id,
+      })),
+    ).toEqual([
+      { source_file: latestStore001, sub_chain_id: "001" },
+      { source_file: latestStore002, sub_chain_id: "001" },
+    ]);
+    expect(existsSync(path.join(downloadDir, latestStore001))).toBe(true);
+    expect(existsSync(path.join(downloadDir, latestStore002))).toBe(true);
+    expect(existsSync(path.join(downloadDir, olderStore001))).toBe(false);
+    const manifest = JSON.parse(readFileSync(manifestPath, "utf8"));
+    expect(manifest).toMatchObject({
+      artifactKind: "osher_ad_full_catalog_manifest",
+      chain: {
+        chainCode: "7290103152017",
+        chainKey: "osher_ad",
+      },
+      counts: {
+        listingFilesSeen: 5,
+        selectedPriceFullFiles: 2,
+        skippedNonPriceFullFiles: 2,
+        skippedOlderPriceFullFiles: 1,
+      },
+    });
+    expect(manifest.selectedFiles.map((file: { fileName: string; storeId: string; subChainId: string }) => file)).toEqual([
+      { fileName: latestStore001, storeId: "001", subChainId: "001" },
+      { fileName: latestStore002, storeId: "002", subChainId: "001" },
+    ]);
+  });
+
   it("rejects invalid Rami Levy portal pagination caps", () => {
     const tempRoot = createTempRoot();
     const sourceDir = path.join(tempRoot, "prices");
@@ -358,7 +502,7 @@ describe("official catalog staging CLI", () => {
     expect(result.stderr).toContain("Unsupported --portal-max-pages value: 0");
   });
 
-  it("requires an explicit database target before staging write mode", () => {
+  it("requires an explicit database URL before staging write mode", () => {
     const tempRoot = createTempRoot();
     const officialSourceEvidencePath = writeJson(tempRoot, "official-source-evidence.json", {
       source_files: [
@@ -380,15 +524,48 @@ describe("official catalog staging CLI", () => {
     });
 
     const result = runScript(["--official-source-evidence", officialSourceEvidencePath, "--write-staging"], {
-      DATABASE_URL: undefined,
+      DATABASE_URL: "postgresql:///meital_production",
       TEST_DATABASE_URL: undefined,
     });
 
     expect(result.status).toBe(1);
     expect(result.stdout).toBe("");
-    expect(result.stderr).toContain(
-      "Set TEST_DATABASE_URL or DATABASE_URL before running official catalog staging write mode.",
-    );
+    expect(result.stderr).toContain("--write-staging requires --database-url.");
+    expect(result.stderr).not.toContain("meital_production");
+  });
+
+  it("rejects staging writes to non-allowlisted local databases before DB access", () => {
+    const tempRoot = createTempRoot();
+    const officialSourceEvidencePath = writeJson(tempRoot, "official-source-evidence.json", {
+      source_files: [
+        {
+          chain_key: "osher_ad",
+          chain_code: "7290103152017",
+          external_store_id: "001",
+          file_name: "PriceFull7290103152017-001-001-20260627-140501.gz",
+          rows: [
+            {
+              item_code: "7290119373048",
+              item_name: "חלב תנובה",
+              price: 8.9,
+              price_update_date: "2026-06-27",
+            },
+          ],
+        },
+      ],
+    });
+
+    const result = runScript([
+      "--official-source-evidence",
+      officialSourceEvidencePath,
+      "--write-staging",
+      "--database-url",
+      "postgresql:///meital_production",
+    ]);
+
+    expect(result.status).toBe(1);
+    expect(result.stdout).toBe("");
+    expect(result.stderr).toContain('Refusing official catalog staging write to database "meital_production"');
   });
 });
 
@@ -501,16 +678,19 @@ function buildPriceFullXml({
   itemName,
   price,
   storeId,
+  subChainId,
 }: {
   chainCode: string;
   itemCode: string;
   itemName: string;
   price: string;
   storeId: string;
+  subChainId?: string;
 }) {
   return `
     <Root>
       <ChainID>${chainCode}</ChainID>
+      ${subChainId ? `<SubChainID>${subChainId}</SubChainID>` : ""}
       <StoreID>${storeId}</StoreID>
       <Items>
         <Item>
