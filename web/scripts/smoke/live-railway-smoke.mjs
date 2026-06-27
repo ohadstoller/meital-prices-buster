@@ -39,7 +39,14 @@ async function main() {
   assert(scan.response.ok, `POST /api/scan failed with HTTP ${scan.response.status}`);
   assert(typeof scan.body.sessionId === "string" && scan.body.sessionId.length > 0, "Scan must return a session id.");
   assert(Array.isArray(scan.body.products), "Scan must return products array.");
-  assert(scan.body.capabilityFlags?.dbSeedRead === true, "Scan must read the DB seed.");
+  if (options.expectNoDbRead) {
+    assert(
+      scan.body.capabilityFlags?.dbSeedRead === false,
+      "Scan must not read the DB seed for this explicit OCR-only no-match smoke.",
+    );
+  } else {
+    assert(scan.body.capabilityFlags?.dbSeedRead === true, "Scan must read the DB seed.");
+  }
   assert(
     typeof scan.body.capabilityFlags?.livePriceComparisonReady === "boolean",
     "Scan must report live price comparison readiness.",
@@ -191,6 +198,7 @@ function parseArgs(args) {
     expectOcr: false,
     expectLivePriceComparison: false,
     expectFilteredOnly: false,
+    expectNoDbRead: false,
     expectProducts: null,
     expectUnmatched: null,
     expectUnmatchedReasonCounts: new Map(),
@@ -214,6 +222,8 @@ function parseArgs(args) {
       options.expectLivePriceComparison = true;
     } else if (arg === "--expect-filtered-only") {
       options.expectFilteredOnly = true;
+    } else if (arg === "--expect-no-db-read") {
+      options.expectNoDbRead = true;
     } else if (arg === "--expect-products") {
       options.expectProducts = requireNonNegativeInteger(args, index, arg);
       index += 1;
@@ -234,6 +244,13 @@ function parseArgs(args) {
     } else {
       throw new Error(`Unknown argument: ${arg}`);
     }
+  }
+
+  if (options.expectNoDbRead && options.expectLivePriceComparison) {
+    throw new Error("--expect-no-db-read cannot be combined with --expect-live-price-comparison.");
+  }
+  if (options.expectNoDbRead && !options.expectFilteredOnly) {
+    throw new Error("--expect-no-db-read requires --expect-filtered-only.");
   }
 
   return options;
@@ -271,7 +288,7 @@ function parseReasonCount(value, flag) {
 }
 
 function printHelp() {
-  console.log(`Usage: pnpm smoke:live [--base-url URL] [--receipt PATH] [--expect-ocr] [--expect-live-price-comparison] [--expect-filtered-only] [--expect-products N] [--expect-unmatched N] [--expect-unmatched-reason REASON=COUNT] [--include-scan-details] [--browser]
+  console.log(`Usage: pnpm smoke:live [--base-url URL] [--receipt PATH] [--expect-ocr] [--expect-live-price-comparison] [--expect-filtered-only] [--expect-no-db-read] [--expect-products N] [--expect-unmatched N] [--expect-unmatched-reason REASON=COUNT] [--include-scan-details] [--browser]
 
 Runs a live Railway smoke:
   GET /api/health
@@ -287,7 +304,8 @@ price-comparison flag. Pass --expect-products/--expect-unmatched to pin
 controlled proof counts. Pass --expect-filtered-only when the expected result
 is zero customer-facing cheaper products and at least one filtered/unmatched
 row. Pass --expect-unmatched-reason to pin filtered-row reason counts for
-API-level proof smokes. Pass --include-scan-details to include sanitized
+API-level proof smokes. Pass --expect-no-db-read only for explicit OCR-only
+no-match receipts where no runtime catalog rows should be loaded. Pass --include-scan-details to include sanitized
 matched/unmatched row evidence in the JSON report. Pass --browser to launch a headless browser. With
 --receipt, the browser smoke uploads the receipt through the deployed UI and
 verifies upload -> chat -> reveal -> share, except explicit zero-cheaper

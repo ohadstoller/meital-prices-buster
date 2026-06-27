@@ -86,6 +86,15 @@ private source codes remain source-bound, and Osher private codes have `0`
 `barcode_global` aliases. PromoFull rows were staged (`69,679` rows) but none
 were materialized as safe effective prices.
 
+Final local e2e evidence for that DB is split intentionally. The real Osher
+receipt smoke
+[`data/osher-ad-real-receipt-ocr-no-match-local-e2e-2026-06-27.json`](./data/osher-ad-real-receipt-ocr-no-match-local-e2e-2026-06-27.json)
+passed OCR/browser no-match handling with `7` true unmatched rows and `0`
+runtime catalog rows loaded. The combined DB regression smoke
+[`data/osher-ad-combined-db-rami-real-receipt-local-e2e-2026-06-27.json`](./data/osher-ad-combined-db-rami-real-receipt-local-e2e-2026-06-27.json)
+passed the real receipt upload/chat/share path with `2` customer-facing cheaper
+rows, `1` located-not-cheaper row, and browser final path `/share`.
+
 ## Active Blockers
 
 1. **Identity/alias safety:** the bounded readiness decision is blocked on
@@ -108,7 +117,9 @@ were materialized as safe effective prices.
 6. **Osher Ad production promotion:** Osher Ad now exists in a local combined
    catalog candidate DB with official store metadata, but production promotion
    is still not approved. All live PromoFull rows stayed unsafe/ambiguous, and
-   Osher short-code matching remains disabled until real Osher receipt evidence
+   the available real Osher receipt currently proves fail-closed OCR/no-match
+   behavior, not Osher customer-facing savings. Osher short-code or name-based
+   candidate retrieval remains disabled until evaluator and receipt evidence
    proves it safe.
 7. **Launch hardening:** UAT, production smoke, custom domain, Umami/Sentry,
    spend caps, CSP report-only, and HEIC fallback remain launch-readiness work.

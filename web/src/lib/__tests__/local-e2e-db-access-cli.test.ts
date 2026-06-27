@@ -27,6 +27,7 @@ describe("local E2E DB access CLI", () => {
       status: "env_only",
       output_sanitized: true,
       recommended_env: {
+        ENABLE_TEST_ONLY_GOOGLE_VISION_OCR: "true",
         NEXT_PUBLIC_ENABLE_MOCKS: "false",
         OCR_GOOGLE_VISION_TEST_ONLY_ENABLE_EXECUTION: "true",
         RUNTIME_CANDIDATE_GUARDRAIL_ACCEPTED: "true",

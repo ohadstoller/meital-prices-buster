@@ -27,6 +27,8 @@ Start here, then open only the referenced artifact needed for the question.
 | Located-not-cheaper import | [`source-backed-located-not-cheaper-import-2026-06-21.md`](./source-backed-located-not-cheaper-import-2026-06-21.md) | Corpus located-row improvement without savings promotion |
 | Carrefour local catalog E2E | [`carrefour-local-receipt-e2e-proof-2026-06-25.json`](./carrefour-local-receipt-e2e-proof-2026-06-25.json) | Local DB counts, guarded short-code candidate, and real Carrefour receipt scan smoke |
 | Osher Ad local operational import | [`osher-ad-local-operational-import-2026-06-27.md`](./osher-ad-local-operational-import-2026-06-27.md) | Local Osher runtime catalog materialization with collision, metadata, promo, and verify gates |
+| Osher Ad real-receipt OCR boundary | [`osher-ad-real-receipt-ocr-no-match-local-e2e-2026-06-27.json`](./osher-ad-real-receipt-ocr-no-match-local-e2e-2026-06-27.json) | Real Osher receipt browser smoke proving OCR/no-match handling without unsafe catalog fallback |
+| Combined DB real-receipt regression | [`osher-ad-combined-db-rami-real-receipt-local-e2e-2026-06-27.json`](./osher-ad-combined-db-rami-real-receipt-local-e2e-2026-06-27.json) | Real Rami receipt browser/share smoke against the Osher combined local DB |
 
 ## Heavy Artifacts
 

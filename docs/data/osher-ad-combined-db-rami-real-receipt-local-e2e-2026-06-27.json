@@ -1,0 +1,331 @@
+{
+  "artifact": "local_e2e_ocr_browser_smoke",
+  "status": "passed",
+  "base_url": "http://127.0.0.1:3029",
+  "command_report": {
+    "artifact": "local_e2e_ocr_browser_smoke_command",
+    "status": "command_ready",
+    "base_url": "http://127.0.0.1:3029",
+    "database_ref": "postgresql:///meital_combined_osher_ad_local_20260627",
+    "expect_filtered_only": false,
+    "expect_no_db_read": false,
+    "output_sanitized": true,
+    "recommended_env": {
+      "DATABASE_URL": "postgresql:///meital_combined_osher_ad_local_20260627",
+      "ENABLE_TEST_ONLY_GOOGLE_VISION_OCR": "true",
+      "NEXT_PUBLIC_ENABLE_MOCKS": "false",
+      "OCR_GOOGLE_VISION_TEST_ONLY_ENABLE_EXECUTION": "true",
+      "OCR_NAME_ONLY_RUNTIME_FEED_ENABLED": "true",
+      "RUNTIME_CANDIDATE_GUARDRAIL_ACCEPTED": "true",
+      "RUNTIME_CANDIDATE_MATCHING_ENABLED": "true"
+    },
+    "server_command": [
+      "node",
+      "node_modules/next/dist/bin/next",
+      "dev",
+      "-H",
+      "127.0.0.1",
+      "-p",
+      "3029"
+    ],
+    "smoke_command": [
+      "node",
+      "web/scripts/smoke/live-railway-smoke.mjs",
+      "--base-url",
+      "http://127.0.0.1:3029",
+      "--receipt",
+      "local_test_receipt_uploaded",
+      "--expect-ocr",
+      "--expect-live-price-comparison",
+      "--include-scan-details",
+      "--browser"
+    ],
+    "command_redactions": {
+      "receipt_path": "local_test_receipt_uploaded"
+    }
+  },
+  "local_db": {
+    "artifact": "local_e2e_db_access_path",
+    "artifact_version": "1.0",
+    "status": "ready",
+    "database_ref": "postgresql:///meital_combined_osher_ad_local_20260627",
+    "output_sanitized": true,
+    "recommended_env": {
+      "DATABASE_URL": "postgresql:///meital_combined_osher_ad_local_20260627",
+      "ENABLE_TEST_ONLY_GOOGLE_VISION_OCR": "true",
+      "NEXT_PUBLIC_ENABLE_MOCKS": "false",
+      "OCR_GOOGLE_VISION_TEST_ONLY_ENABLE_EXECUTION": "true",
+      "RUNTIME_CANDIDATE_GUARDRAIL_ACCEPTED": "true",
+      "RUNTIME_CANDIDATE_MATCHING_ENABLED": "true",
+      "OCR_NAME_ONLY_RUNTIME_FEED_ENABLED": "true"
+    },
+    "counts": {
+      "chains": 4,
+      "stores": 629,
+      "canonicalProducts": 52549,
+      "sourceProducts": 62823,
+      "storePrices": 3121949
+    },
+    "blockers": []
+  },
+  "smoke": {
+    "artifact": "live_railway_smoke",
+    "baseUrl": "http://127.0.0.1:3029",
+    "receiptInput": "local_test_receipt_uploaded",
+    "proofContext": {
+      "environment": "local",
+      "proofScope": "local_current_branch_diagnostic",
+      "acceptedAsCurrentLocalProof": true,
+      "acceptedAsLatestProof": false,
+      "freshness": "current_local_branch",
+      "deployedCommitSha": null,
+      "deployedBranch": null,
+      "expectedCommitSha": null
+    },
+    "version": {
+      "status": 200,
+      "git": {
+        "commitSha": null,
+        "branch": null
+      },
+      "railway": {
+        "deploymentId": null,
+        "environmentName": null,
+        "projectId": null,
+        "serviceId": null,
+        "serviceName": null
+      }
+    },
+    "health": {
+      "status": 200,
+      "seedCounts": {
+        "chains": 2,
+        "stores": 455,
+        "canonicalProducts": 51257,
+        "sourceProducts": 40997,
+        "inactiveProductAliases": 51257,
+        "storePrices": 2290143
+      }
+    },
+    "scan": {
+      "status": 200,
+      "sessionIdPresent": true,
+      "products": 2,
+      "unmatched": 7,
+      "locatedRows": 3,
+      "locatedButNotCheaper": 1,
+      "trueUnmatched": 6,
+      "unmatchedReasonCounts": {
+        "no_seed_source_match": 6,
+        "matched_source_not_cheaper": 1
+      },
+      "intake": {
+        "mode": "google_vision_ocr_code_name_price_lines",
+        "ocrAttempted": true,
+        "evidenceStatus": "ocr_benchmark_accepted_exact_code_and_name_price_lines",
+        "detectedReceiptTotal": 327,
+        "sanitizedHeaderText": null,
+        "diagnostics": {
+          "ocrLineCount": 37,
+          "normalizedCandidateCount": 2,
+          "rejectedRowCount": 0,
+          "strategyCounts": {
+            "layout_columnar_code_name_row": 2
+          },
+          "layoutCounters": {
+            "pages": 1,
+            "blocks": 20,
+            "tokens": 173
+          },
+          "parsedLineCount": 9
+        },
+        "blockers": [
+          "ocr_output_name_only_rows_runtime_candidate_gated",
+          "broad_ocr_live_proof_blocked_until_source_alias_expansion",
+          "active_alias_matching_unavailable_no_unambiguous_active_aliases",
+          "canonical_identity_diagnostic_lookup_blocked_until_evaluator",
+          "live_price_comparison_first_subset_only_no_live_proof"
+        ]
+      },
+      "capabilityFlags": {
+        "dbSeedRead": true,
+        "sourceCodeExactMatchingEnabled": true,
+        "activeAliasMatchingEnabled": false,
+        "broadFuzzyMatchingEnabled": false,
+        "canonicalIdentityDiagnosticLookupEnabled": false,
+        "fuzzyMatchingEnabled": false,
+        "guardedRuntimeCandidateMatchingEnabled": true,
+        "chainShortCodeMatchingEnabled": false,
+        "matchingMode": "guarded_runtime_candidates",
+        "runtimeCandidateMatchingEnabled": true,
+        "ocrProviderConfigured": true,
+        "ocrProviderExecutionAllowed": true,
+        "storePricesAvailable": true,
+        "livePriceComparisonReady": true,
+        "comparisonScope": {
+          "mode": "approved_evidence_store_set",
+          "chainCount": 2,
+          "storeCount": 504,
+          "includesBroaderProofStores": false,
+          "releaseStatus": "diagnostic_until_live_smoke"
+        }
+      },
+      "details": {
+        "included": true,
+        "schemaVersion": 1,
+        "redactionPolicy": "allowlisted_product_row_fields"
+      },
+      "matchedProducts": [
+        {
+          "id": "mvp_1_7883",
+          "name": "ניקול מגבת רב שימושית",
+          "barcode": "7290000189192",
+          "pricePaid": 15.9,
+          "priceFair": 13.7,
+          "receiptUnitPrice": null,
+          "receiptQuantity": null,
+          "receiptLineTotal": 15.9,
+          "fairUnitPrice": null,
+          "diff": 2.2,
+          "cheapestChain": "קרפור",
+          "cheapestStore": "קרפור מרקט אילת",
+          "cheapestCity": null,
+          "matchType": "barcode",
+          "matchEvidence": {
+            "kind": "global_barcode",
+            "matchedValue": "7290000189192",
+            "sourceName": "ניקול מטלית חכמה יומ",
+            "sourceBacked": true,
+            "runtimeOnly": false,
+            "evaluatorGuarded": false
+          }
+        },
+        {
+          "id": "mvp_2_12",
+          "name": "דגני בוקר קוקו פבלס 311 גרם",
+          "barcode": "884912129512",
+          "pricePaid": 21.6,
+          "priceFair": 20.4,
+          "receiptUnitPrice": null,
+          "receiptQuantity": null,
+          "receiptLineTotal": 21.6,
+          "fairUnitPrice": null,
+          "diff": 1.2,
+          "cheapestChain": "שופרסל",
+          "cheapestStore": "שופרסל דיל",
+          "cheapestCity": "אילת נחל אורה",
+          "matchType": "barcode",
+          "matchEvidence": {
+            "kind": "global_barcode",
+            "matchedValue": "884912129512",
+            "sourceName": "דגני קוקו פבלס 311 גרם",
+            "sourceBacked": true,
+            "runtimeOnly": false,
+            "evaluatorGuarded": false
+          }
+        }
+      ],
+      "unmatchedProducts": [
+        {
+          "id": "ocr_line_1",
+          "name": "מספר אישור אישור שבייא",
+          "nameSource": "columnar",
+          "barcode": "91003508",
+          "pricePaid": 0,
+          "receiptUnitPrice": null,
+          "receiptQuantity": null,
+          "receiptLineTotal": null,
+          "reason": "no_seed_source_match"
+        },
+        {
+          "id": "ocr_line_2",
+          "name": "סון סחסקה מטבע ש\"ח",
+          "nameSource": "columnar",
+          "barcode": "811182",
+          "pricePaid": 0,
+          "receiptUnitPrice": null,
+          "receiptQuantity": null,
+          "receiptLineTotal": null,
+          "reason": "no_seed_source_match"
+        },
+        {
+          "id": "ocr_line_3",
+          "name": "עוגיות שוקולד ציפ",
+          "nameSource": "inline",
+          "barcode": "8410376037883",
+          "pricePaid": 37.2,
+          "receiptUnitPrice": 12.4,
+          "receiptQuantity": 3,
+          "receiptLineTotal": 37.2,
+          "reason": "no_seed_source_match"
+        },
+        {
+          "id": "ocr_line_6",
+          "name": "גולון ללא גלוטן ש",
+          "nameSource": "inline",
+          "barcode": "8410376061772",
+          "pricePaid": 41.8,
+          "receiptUnitPrice": 20.9,
+          "receiptQuantity": 2,
+          "receiptLineTotal": 41.8,
+          "reason": "no_seed_source_match"
+        },
+        {
+          "id": "ocr_line_7",
+          "name": "ביסקוויט עם מילוי",
+          "nameSource": "inline",
+          "barcode": "8410376064353",
+          "pricePaid": 120,
+          "receiptUnitPrice": 20,
+          "receiptQuantity": 6,
+          "receiptLineTotal": 120,
+          "reason": "no_seed_source_match"
+        },
+        {
+          "id": "ocr_line_8",
+          "name": "פסק זמן מילוי וופ",
+          "nameSource": "inline",
+          "barcode": "7290119373048",
+          "pricePaid": 10.7,
+          "receiptUnitPrice": 5.35,
+          "receiptQuantity": 2,
+          "receiptLineTotal": 10.7,
+          "reason": "matched_source_not_cheaper"
+        },
+        {
+          "id": "ocr_line_10",
+          "name": "נייר טואלט רמי לו",
+          "nameSource": "inline",
+          "barcode": "7290016272796",
+          "pricePaid": 29.9,
+          "receiptUnitPrice": null,
+          "receiptQuantity": null,
+          "receiptLineTotal": 29.9,
+          "reason": "no_seed_source_match"
+        }
+      ]
+    },
+    "chatStep": {
+      "status": 200,
+      "products": 2,
+      "totalPages": 1
+    },
+    "share": {
+      "status": 200,
+      "contentType": "image/png",
+      "bytes": 24913
+    },
+    "browser": {
+      "mode": "receipt_upload_to_share",
+      "homeStatus": 200,
+      "uploadEntryVisible": true,
+      "scanStatus": 200,
+      "products": 2,
+      "unmatched": 7,
+      "locatedRows": 3,
+      "locatedButNotCheaper": 1,
+      "trueUnmatched": 6,
+      "finalPath": "/share"
+    }
+  }
+}

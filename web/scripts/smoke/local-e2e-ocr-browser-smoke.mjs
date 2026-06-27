@@ -40,7 +40,7 @@ async function main() {
   try {
     if (!options.useExistingServer) {
       serverProcess = spawn(report.server_command[0], report.server_command.slice(1), {
-        cwd: REPO_ROOT,
+        cwd: WEB_ROOT,
         env,
         stdio: ["ignore", "pipe", "pipe"],
       });
@@ -84,6 +84,7 @@ function parseArgs(args) {
       process.env.DATABASE_URL ||
       DEFAULT_DATABASE_URL,
     expectFilteredOnly: false,
+    expectNoDbRead: false,
     expectProducts: null,
     expectUnmatched: null,
     expectUnmatchedReasonCounts: [],
@@ -113,6 +114,11 @@ function parseArgs(args) {
 
     if (arg === "--expect-filtered-only") {
       options.expectFilteredOnly = true;
+      continue;
+    }
+
+    if (arg === "--expect-no-db-read") {
+      options.expectNoDbRead = true;
       continue;
     }
 
@@ -168,6 +174,10 @@ function parseArgs(args) {
     throw new Error(`Unsupported argument: ${arg}`);
   }
 
+  if (options.expectNoDbRead && !options.expectFilteredOnly) {
+    throw new Error("--expect-no-db-read requires --expect-filtered-only.");
+  }
+
   return options;
 }
 
@@ -175,6 +185,7 @@ function buildEnv(databaseUrl) {
   return {
     ...process.env,
     DATABASE_URL: databaseUrl,
+    ENABLE_TEST_ONLY_GOOGLE_VISION_OCR: "true",
     NEXT_PUBLIC_ENABLE_MOCKS: "false",
     OCR_GOOGLE_VISION_TEST_ONLY_ENABLE_EXECUTION: "true",
     OCR_NAME_ONLY_RUNTIME_FEED_ENABLED: "true",
@@ -198,6 +209,9 @@ function buildCommandReport({ baseUrl, env, options }) {
   } else {
     smokeCommand.push("--expect-filtered-only");
   }
+  if (options.expectNoDbRead) {
+    smokeCommand.push("--expect-no-db-read");
+  }
   if (options.expectProducts !== null) {
     smokeCommand.push("--expect-products", String(options.expectProducts));
   }
@@ -220,9 +234,12 @@ function buildCommandReport({ baseUrl, env, options }) {
     base_url: baseUrl,
     database_ref: sanitizeDatabaseUrl(env.DATABASE_URL),
     expect_filtered_only: options.expectFilteredOnly,
+    expect_no_db_read: options.expectNoDbRead,
     output_sanitized: true,
     recommended_env: {
       DATABASE_URL: sanitizeDatabaseUrl(env.DATABASE_URL),
+      ENABLE_TEST_ONLY_GOOGLE_VISION_OCR:
+        env.ENABLE_TEST_ONLY_GOOGLE_VISION_OCR,
       NEXT_PUBLIC_ENABLE_MOCKS: env.NEXT_PUBLIC_ENABLE_MOCKS,
       OCR_GOOGLE_VISION_TEST_ONLY_ENABLE_EXECUTION:
         env.OCR_GOOGLE_VISION_TEST_ONLY_ENABLE_EXECUTION,
@@ -232,9 +249,8 @@ function buildCommandReport({ baseUrl, env, options }) {
       RUNTIME_CANDIDATE_MATCHING_ENABLED: env.RUNTIME_CANDIDATE_MATCHING_ENABLED,
     },
     server_command: [
-      "pnpm",
-      "--dir",
-      "web",
+      "node",
+      "node_modules/next/dist/bin/next",
       "dev",
       "-H",
       LOCAL_HOST,

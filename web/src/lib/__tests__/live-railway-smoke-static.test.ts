@@ -181,6 +181,82 @@ describe("live Railway smoke harness", () => {
     });
   });
 
+  it("can explicitly record OCR-only no-match smokes without DB seed read", async () => {
+    const api = await startFakeApi({
+      scanResponse: {
+        sessionId: "scan_ocr_no_match",
+        products: [],
+        unmatchedProducts: [
+          {
+            id: "unmatched_1",
+            name: "סרדין מרוקאי בשמן",
+            barcode: "6034931",
+            pricePaid: 0,
+            reason: "no_seed_source_match",
+          },
+        ],
+        intake: {
+          mode: "google_vision_ocr_code_name_price_lines",
+          ocrAttempted: true,
+          evidenceStatus: "ocr_benchmark_accepted_exact_code_and_name_price_lines",
+        },
+        capabilityFlags: {
+          dbSeedRead: false,
+          broadFuzzyMatchingEnabled: false,
+          fuzzyMatchingEnabled: false,
+          guardedRuntimeCandidateMatchingEnabled: true,
+          matchingMode: "guarded_runtime_candidates",
+          runtimeCandidateMatchingEnabled: true,
+          livePriceComparisonReady: false,
+          ocrProviderConfigured: true,
+          ocrProviderExecutionAllowed: true,
+        },
+      },
+    });
+    const receiptPath = await createSmokeReceiptFixture();
+
+    const { stdout } = await execFileAsync(
+      "node",
+      [
+        scriptPath,
+        "--base-url",
+        api.baseUrl,
+        "--receipt",
+        receiptPath,
+        "--expect-ocr",
+        "--expect-filtered-only",
+        "--expect-no-db-read",
+        "--expect-products",
+        "0",
+        "--expect-unmatched",
+        "1",
+        "--expect-unmatched-reason",
+        "no_seed_source_match=1",
+      ],
+      {
+        cwd: repoRoot,
+        encoding: "utf8",
+        timeout: 10_000,
+      },
+    );
+    const report = JSON.parse(stdout);
+
+    expect(report.scan).toMatchObject({
+      products: 0,
+      unmatched: 1,
+      locatedRows: 0,
+      locatedButNotCheaper: 0,
+      trueUnmatched: 1,
+      capabilityFlags: {
+        dbSeedRead: false,
+        livePriceComparisonReady: false,
+      },
+      unmatchedReasonCounts: {
+        no_seed_source_match: 1,
+      },
+    });
+  });
+
   it("can include sanitized matched and unmatched scan row details", async () => {
     const api = await startFakeApi({
       scanResponse: {

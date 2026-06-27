@@ -103,6 +103,7 @@ function buildReport({ counts = null, databaseUrl, status }) {
     output_sanitized: true,
     recommended_env: {
       DATABASE_URL: sanitizeDatabaseUrl(databaseUrl),
+      ENABLE_TEST_ONLY_GOOGLE_VISION_OCR: "true",
       NEXT_PUBLIC_ENABLE_MOCKS: "false",
       OCR_GOOGLE_VISION_TEST_ONLY_ENABLE_EXECUTION: "true",
       RUNTIME_CANDIDATE_GUARDRAIL_ACCEPTED: "true",
