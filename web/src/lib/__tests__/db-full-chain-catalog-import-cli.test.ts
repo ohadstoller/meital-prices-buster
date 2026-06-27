@@ -163,6 +163,143 @@ describe("full-chain catalog import CLI", () => {
     ]);
   });
 
+  it("dry-runs accepted Tiv Taam global and private codes with sub-chain store refs", () => {
+    const tempRoot = createTempRoot();
+    const stagingPath = writeJson(tempRoot, "staging.json", {
+      snapshot: {
+        id: "fixture",
+        snapshot_date: "2026-06-28",
+        source: "fixture",
+      },
+      stagingRows: [
+        tivRow({
+          barcodeKind: "global_ean13",
+          itemCode: "7290119373048",
+          itemName: "חלב תנובה",
+          normalizedName: "חלב תנובה",
+          storeCode: "002",
+        }),
+        tivRow({
+          barcodeKind: "chain_private",
+          itemCode: "12345",
+          itemName: "קוד פרטי טיב",
+          normalizedName: "קוד פרטי טיב",
+          storeCode: "003",
+        }),
+      ],
+    });
+    const collisionPath = writeJson(tempRoot, "collisions.json", {
+      artifactKind: "full_chain_source_code_collision_report",
+      chain: {
+        chainCode: "7290873255550",
+        chainKey: "tiv_taam",
+      },
+      acceptedCodes: [
+        {
+          itemCode: "7290119373048",
+          status: "accepted_global",
+        },
+        {
+          itemCode: "12345",
+          status: "accepted_chain_private",
+        },
+      ],
+      blockedCodes: [],
+    });
+
+    const result = runScript([
+      "--chain",
+      "tiv_taam",
+      "--fixture",
+      stagingPath,
+      "--collision-report",
+      collisionPath,
+      "--report-detail",
+      "full",
+    ]);
+
+    expect(result.status).toBe(0);
+    expect(result.stderr).toBe("");
+    const report = JSON.parse(result.stdout);
+    expect(report).toMatchObject({
+      counts: {
+        accepted_candidates: 2,
+        accepted_chain_private_codes: 1,
+        accepted_global_codes: 1,
+      },
+      policy: {
+        chain_key: "tiv_taam",
+        import_policy: "tiv_taam_full_catalog_import_2026_06_28",
+        store_id_strategy: "store_id",
+      },
+    });
+    expect(report.acceptedCandidates).toEqual([
+      expect.objectContaining({
+        canonical_key: "cp_tiv_taam_global_7290119373048",
+        source_rows: [
+          expect.objectContaining({
+            external_store_id: "002",
+            store_ref: "store_tiv_taam_002",
+          }),
+        ],
+      }),
+      expect.objectContaining({
+        canonical_key: "cp_tiv_taam_private_12345",
+        source_rows: [
+          expect.objectContaining({
+            external_store_id: "003",
+            store_ref: "store_tiv_taam_003",
+          }),
+        ],
+        write_barcode_global_alias: false,
+      }),
+    ]);
+  });
+
+  it("rejects summary collision reports as import input", () => {
+    const tempRoot = createTempRoot();
+    const stagingPath = writeJson(tempRoot, "staging.json", buildStagingFixture());
+    const collisionPath = writeJson(tempRoot, "collisions-summary.json", {
+      artifactKind: "full_chain_source_code_collision_report",
+      chain: {
+        chainCode: "7290103152017",
+        chainKey: "osher_ad",
+      },
+      acceptedCodesOmitted: 2,
+      acceptedCodesSample: [
+        {
+          itemCode: "7290119373048",
+          status: "accepted_global",
+        },
+      ],
+      blockedCodesOmitted: 1,
+      blockedCodesSample: [
+        {
+          itemCode: "2000000000008",
+          status: "blocked_weighted_internal",
+        },
+      ],
+      reportDetail: "summary",
+    });
+
+    const result = runScript([
+      "--chain",
+      "osher_ad",
+      "--fixture",
+      stagingPath,
+      "--collision-report",
+      collisionPath,
+      "--report-detail",
+      "full",
+    ]);
+
+    expect(result.status).toBe(1);
+    expect(result.stdout).toBe("");
+    expect(result.stderr).toContain(
+      "Full collision report required for import; rerun collision report with --report-detail full.",
+    );
+  });
+
   it("plans safe Osher promo rows without materializing ambiguous promo rows", () => {
     const tempRoot = createTempRoot();
     const stagingPath = writeJson(tempRoot, "staging.json", buildStagingFixture({ includePromoRows: true }));
@@ -337,8 +474,10 @@ describe("full-chain catalog import CLI", () => {
     expect(packageJson.scripts).toMatchObject({
       "db:import:full-chain-catalog": "node scripts/db/import-full-chain-catalog.mjs",
       "db:import:osher-ad-full-catalog": "node scripts/db/import-full-chain-catalog.mjs --chain osher_ad",
+      "db:import:tiv-taam-full-catalog": "node scripts/db/import-full-chain-catalog.mjs --chain tiv_taam",
       "db:verify:full-chain-catalog": "node scripts/db/import-full-chain-catalog.mjs --verify-only",
       "db:verify:osher-ad-full-catalog": "node scripts/db/import-full-chain-catalog.mjs --chain osher_ad --verify-only",
+      "db:verify:tiv-taam-full-catalog": "node scripts/db/import-full-chain-catalog.mjs --chain tiv_taam --verify-only",
     });
   });
 });
@@ -569,5 +708,56 @@ function promoRow({
     start_date: "2026-06-27",
     store_code: "001",
     sub_chain_code: "001",
+  };
+}
+
+function tivRow({
+  barcodeKind,
+  isWeighted = false,
+  itemCode,
+  itemName,
+  normalizedName,
+  storeCode,
+}: {
+  barcodeKind: string;
+  isWeighted?: boolean;
+  itemCode: string;
+  itemName: string;
+  normalizedName: string;
+  storeCode: string;
+}) {
+  return {
+    chain_code: "7290873255550",
+    chain_key: "tiv_taam",
+    code_classification: {
+      barcodeKind,
+      isGlobalBarcode: barcodeKind === "global_ean13" || barcodeKind === "global_upca",
+      isWeighted,
+    },
+    item_code: itemCode,
+    item_name: itemName,
+    item_price: 8.9,
+    manufacturer_name: "fixture",
+    normalized_name: normalizedName,
+    price_update_date: "2026-06-28",
+    quantity_unit: "יחידה",
+    quantity_value: 1,
+    raw: {
+      code_classification: {
+        barcodeKind,
+        isGlobalBarcode: barcodeKind === "global_ean13" || barcodeKind === "global_upca",
+        isWeighted,
+      },
+      normalized_name: normalizedName,
+      snapshot_date: "2026-06-28",
+      sub_chain_id: "000",
+    },
+    snapshot_date: "2026-06-28",
+    source_file: `PriceFull7290873255550-000-${storeCode}-20260628-004004.gz`,
+    source_row_ref: `fixture#${itemCode}:${storeCode}`,
+    store_code: storeCode,
+    sub_chain_id: "000",
+    unit_of_measure: "יחידה",
+    unit_price: 8.9,
   };
 }

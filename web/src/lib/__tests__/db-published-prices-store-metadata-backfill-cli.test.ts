@@ -162,6 +162,74 @@ describe("published-prices store metadata backfill CLI", () => {
     });
   });
 
+  it("parses Tiv Taam Stores XML and reports PriceFull coverage without writing", () => {
+    const tempRoot = createTempRoot();
+    const storesPath = writeUtf16Le(tempRoot, "Stores7290873255550-000-20260627-050502.xml", buildTivTaamStoresXml());
+    const manifestPath = writeJson(tempRoot, "manifest.json", {
+      artifactKind: "tiv_taam_full_catalog_manifest",
+      chain: {
+        chainCode: "7290873255550",
+        chainKey: "tiv_taam",
+      },
+      selectedFiles: [
+        {
+          fileName: "PriceFull7290873255550-000-002-20260628-004004.gz",
+          storeId: "002",
+          subChainId: "000",
+        },
+        {
+          fileName: "PriceFull7290873255550-000-003-20260628-004004.gz",
+          storeId: "003",
+          subChainId: "000",
+        },
+      ],
+    });
+
+    const result = runScript([
+      "--chain",
+      "tiv_taam",
+      "--stores-file",
+      storesPath,
+      "--manifest",
+      manifestPath,
+      "--report-detail",
+      "full",
+    ]);
+
+    expect(result.status).toBe(0);
+    expect(result.stderr).toBe("");
+    const report = JSON.parse(result.stdout);
+    expect(report).toMatchObject({
+      artifactKind: "published_prices_store_metadata_backfill_report",
+      chain: {
+        chainCode: "7290873255550",
+        chainKey: "tiv_taam",
+        hebrewName: "טיב טעם",
+      },
+      counts: {
+        extraMetadataStores: 0,
+        missingMetadataStores: 0,
+        parsedPriceFullStores: 2,
+        parsedStoresMetadata: 2,
+      },
+      mode: "dry-run",
+      status: "dry_run_valid",
+      storeIdStrategy: "store_id",
+    });
+    expect(report.portalStores[0]).toMatchObject({
+      address: "רחוב הדוגמה 10",
+      externalStoreId: "002",
+      metadata_status: "official_metadata_available",
+      name: "טיב טעם תל אביב",
+      raw: {
+        StoreID: "002",
+        SubChainID: "000",
+        store_ref: "store_tiv_taam_002",
+      },
+      subChainId: "000",
+    });
+  });
+
   it("requires an explicit database URL before write mode and ignores ambient DATABASE_URL", () => {
     const tempRoot = createTempRoot();
     const storesPath = writeUtf16Le(tempRoot, "Stores7290103152017-000-20260627-080500.xml", buildOsherStoresXml());
@@ -287,6 +355,37 @@ function buildOsherStoresXml({ includeSubChainId = true }: { includeSubChainId?:
           <StoreType>1</StoreType>
           <BikoretNo>13</BikoretNo>
           <ZIPCode>33000</ZIPCode>
+        </Store>
+      </Stores>
+    </Root>
+  `;
+}
+
+function buildTivTaamStoresXml() {
+  return `
+    <Root>
+      <ChainID>7290873255550</ChainID>
+      <ChainName>טיב טעם</ChainName>
+      <Stores>
+        <Store>
+          <SubChainID>000</SubChainID>
+          <StoreID>002</StoreID>
+          <StoreName>טיב טעם תל אביב</StoreName>
+          <Address>רחוב הדוגמה 10</Address>
+          <City>5000</City>
+          <StoreType>1</StoreType>
+          <BikoretNo>21</BikoretNo>
+          <ZIPCode>61000</ZIPCode>
+        </Store>
+        <Store>
+          <SubChainID>000</SubChainID>
+          <StoreID>003</StoreID>
+          <StoreName>טיב טעם ראשון לציון</StoreName>
+          <Address>רחוב הדוגמה 11</Address>
+          <City>6000</City>
+          <StoreType>1</StoreType>
+          <BikoretNo>22</BikoretNo>
+          <ZIPCode>75000</ZIPCode>
         </Store>
       </Stores>
     </Root>

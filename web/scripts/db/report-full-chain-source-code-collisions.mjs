@@ -24,6 +24,11 @@ const CHAIN_CONFIGS = {
     chainKey: "rami_levy",
     hebrewName: "רמי לוי",
   },
+  tiv_taam: {
+    chainCode: "7290873255550",
+    chainKey: "tiv_taam",
+    hebrewName: "טיב טעם",
+  },
 };
 
 const ACCEPTED_GLOBAL_KINDS = new Set(["global_ean13", "global_upca"]);
@@ -31,8 +36,15 @@ const BLOCKED_UNSUPPORTED_KINDS = new Set(["invalid", "unknown"]);
 const ALLOWED_LOCAL_COLLISION_REPORT_DATABASES = new Set([
   "meital_combined_catalog_local_20260625",
   "meital_combined_osher_ad_local_20260627",
+  "meital_combined_tiv_taam_local_20260628",
   "meital_osher_ad_catalog_local_20260627",
   "meital_prices_buster_test",
+]);
+const SUMMARY_SAMPLE_LIMIT = 25;
+const STRUCTURED_CANONICAL_CONFLICT_FIELDS = new Set([
+  "quantity_value",
+  "quantity_unit",
+  "pack_count",
 ]);
 const DISALLOWED_DATABASE_URL_PARAMS = new Set([
   "host",
@@ -56,6 +68,7 @@ async function main() {
     chainConfig: CHAIN_CONFIGS[options.chainKey],
     existingCanonical,
     inputRef: options.fixturePath,
+    reportDetail: options.reportDetail,
     rows,
   });
   console.log(JSON.stringify(report, null, 2));
@@ -67,6 +80,7 @@ function parseArgs(args) {
     chainKey: null,
     existingCanonicalFixturePath: null,
     fixturePath: null,
+    reportDetail: "full",
   };
 
   for (let index = 0; index < args.length; index += 1) {
@@ -95,6 +109,14 @@ function parseArgs(args) {
 
     if (arg === "--database-url") {
       options.databaseUrl = requireNextArg(args, index, arg);
+      index += 1;
+      continue;
+    }
+
+    if (arg === "--report-detail") {
+      const value = requireNextArg(args, index, arg);
+      assert(value === "summary" || value === "full", `Unsupported --report-detail value: ${value}`);
+      options.reportDetail = value;
       index += 1;
       continue;
     }
@@ -251,7 +273,7 @@ function normalizeCanonicalProduct(value) {
   };
 }
 
-function buildCollisionReport({ chainConfig, existingCanonical, inputRef, rows }) {
+function buildCollisionReport({ chainConfig, existingCanonical, inputRef, reportDetail, rows }) {
   const grouped = new Map();
   for (const row of rows) {
     const itemCode = stringOrNull(row.item_code);
@@ -269,6 +291,7 @@ function buildCollisionReport({ chainConfig, existingCanonical, inputRef, rows }
     accepted_global: 0,
     blocked_conflicting_identity: 0,
     blocked_global_barcode_canonical_conflict: 0,
+    blocked_global_barcode_structured_identity_conflict: 0,
     blocked_unsupported_code: 0,
     blocked_weighted_internal: 0,
     needs_review: 0,
@@ -325,6 +348,16 @@ function buildCollisionReport({ chainConfig, existingCanonical, inputRef, rows }
         continue;
       }
 
+      if (canonicalDecision?.status === "blocked_global_barcode_structured_identity_conflict") {
+        counts.blocked_global_barcode_structured_identity_conflict += 1;
+        blockedCodes.push({
+          ...entry,
+          ...canonicalDecision.details,
+          status: "blocked_global_barcode_structured_identity_conflict",
+        });
+        continue;
+      }
+
       if (canonicalDecision?.status === "accepted_existing_global_canonical") {
         counts.accepted_existing_global_canonical += 1;
         acceptedCodes.push({
@@ -350,11 +383,10 @@ function buildCollisionReport({ chainConfig, existingCanonical, inputRef, rows }
     });
   }
 
+  const fullDetail = reportDetail === "full";
   return {
     artifactKind: "full_chain_source_code_collision_report",
     artifactVersion: "1.0",
-    acceptedCodes,
-    blockedCodes,
     chain: {
       chainCode: chainConfig.chainCode,
       chainKey: chainConfig.chainKey,
@@ -370,6 +402,18 @@ function buildCollisionReport({ chainConfig, existingCanonical, inputRef, rows }
       input_ref: repoRelativeOrSanitized(inputRef),
       input_type: "official_catalog_staging_report",
     },
+    reportDetail,
+    ...(fullDetail
+      ? {
+          acceptedCodes,
+          blockedCodes,
+        }
+      : {
+          acceptedCodesOmitted: acceptedCodes.length,
+          acceptedCodesSample: acceptedCodes.slice(0, SUMMARY_SAMPLE_LIMIT),
+          blockedCodesOmitted: blockedCodes.length,
+          blockedCodesSample: blockedCodes.slice(0, SUMMARY_SAMPLE_LIMIT),
+        }),
     status: blockedCodes.length > 0 ? "blocked_conflicts_present" : "accepted_no_conflicts",
   };
 }
@@ -431,6 +475,7 @@ function existingGlobalCanonicalDecision(entry, aliasesByBarcode) {
 
   const existing = aliases[0];
   const metadataDifferences = [];
+  const structuredIdentityConflicts = [];
   for (const field of [
     "normalized_name",
     "manufacturer_name",
@@ -443,7 +488,25 @@ function existingGlobalCanonicalDecision(entry, aliasesByBarcode) {
     const candidateValue = comparableValue(entry.identity[field]);
     const existingValue = comparableValue(existing.canonicalProduct[field]);
     if (candidateValue === null || existingValue === null) continue;
-    if (candidateValue !== existingValue) metadataDifferences.push(field);
+    if (candidateValue !== existingValue) {
+      metadataDifferences.push(field);
+      if (STRUCTURED_CANONICAL_CONFLICT_FIELDS.has(field)) {
+        structuredIdentityConflicts.push(field);
+      }
+    }
+  }
+
+  if (structuredIdentityConflicts.length > 0) {
+    return {
+      details: {
+        conflicts: structuredIdentityConflicts.map((field) => `structured_identity:${field}`),
+        existingCanonicalProductId: existing.canonicalProductId,
+        existingCanonicalProducts: [formatExistingCanonical(existing)],
+        metadataDifferences,
+        structuredIdentityConflicts,
+      },
+      status: "blocked_global_barcode_structured_identity_conflict",
+    };
   }
 
   return {
@@ -451,6 +514,7 @@ function existingGlobalCanonicalDecision(entry, aliasesByBarcode) {
       existingCanonicalProductId: existing.canonicalProductId,
       existingCanonicalProducts: [formatExistingCanonical(existing)],
       metadataDifferences,
+      structuredIdentityConflicts,
     },
     status: "accepted_existing_global_canonical",
   };
@@ -629,10 +693,11 @@ function printHelp() {
 Builds a fail-closed pre-import collision report from full-chain staging rows.
 
 Options:
-  --chain osher_ad|rami_levy
+  --chain osher_ad|rami_levy|tiv_taam
   --fixture FILE                       official_catalog_staging_report JSON
   --existing-canonical-fixture FILE    Fixture with globalBarcodeAliases[] for canonical conflict checks
   --database-url URL                   Explicit local Postgres URL for DB-backed barcode_global checks
+  --report-detail summary|full          Use summary to omit full accepted/blocked code arrays
 `);
 }
 

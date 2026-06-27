@@ -105,13 +105,14 @@ describe("official catalog staging CLI", () => {
       },
       counts: {
         duplicate_rows: 1,
+        duplicate_conflicting_identity_preserved: 1,
         source_files: 1,
         source_rows_seen: 8,
-        staging_rows: 5,
+        staging_rows: 6,
         warnings: 4,
         code_kind_counts: {
           chain_private: 1,
-          global_ean13: 1,
+          global_ean13: 2,
           global_upca: 1,
           invalid: 1,
           weighted_internal: 1,
@@ -125,16 +126,17 @@ describe("official catalog staging CLI", () => {
       source_row_ref:
         "PriceFull7290027600007-007-179-20260618-030000.gz#row=1&ItemCode=7290119373048",
     });
-    expect(report.stagingRows[1]).toMatchObject({
+    expect(report.stagingRows.find((row: { item_code: string }) => row.item_code === "884912129512")).toMatchObject({
       item_code: "884912129512",
       quantity_value: null,
     });
-    expect(report.warnings.map((warning: { reason: string }) => warning.reason)).toEqual([
+    expect(report.warnings.map((warning: { reason: string }) => warning.reason)).toEqual(expect.arrayContaining([
       "invalid_quantity_value:0",
       "duplicate_chain_store_item_source_snapshot",
       "invalid_item_price:not-a-price",
       "invalid_price_update_date:18/06/2026",
-    ]);
+    ]));
+    expect(report.warnings).toHaveLength(4);
   });
 
   it("parses local PriceFull gzip files into staging-shaped rows without database access", () => {
@@ -488,6 +490,197 @@ describe("official catalog staging CLI", () => {
       { fileName: latestStore001, storeId: "001", subChainId: "001" },
       { fileName: latestStore002, storeId: "002", subChainId: "001" },
     ]);
+  });
+
+  it("selects Tiv Taam PriceFull, PromoFull, and latest Stores XML from a portal listing fixture", () => {
+    const tempRoot = createTempRoot();
+    const sourceDir = path.join(tempRoot, "portal-source");
+    const downloadDir = path.join(tempRoot, "downloads");
+    const promoDownloadDir = path.join(tempRoot, "promo-downloads");
+    const storesDownloadDir = path.join(tempRoot, "stores-downloads");
+    mkdirSourceDir(sourceDir);
+    mkdirSourceDir(downloadDir);
+    mkdirSourceDir(promoDownloadDir);
+    mkdirSourceDir(storesDownloadDir);
+    const priceFile = "PriceFull7290873255550-000-002-20260628-004004.gz";
+    const promoFile = "PromoFull7290873255550-000-002-20260628-004004.gz";
+    const olderStoresFile = "Stores7290873255550-000-20260626-050502.xml";
+    const latestStoresFile = "Stores7290873255550-000-20260627-050502.xml";
+    writePriceFile(sourceDir, priceFile, {
+      chainCode: "7290873255550",
+      itemCode: "7290119373048",
+      itemName: "חלב תנובה",
+      price: "8.90",
+      storeId: "002",
+      subChainId: "000",
+    });
+    writePromoFile(sourceDir, promoFile, {
+      chainCode: "7290873255550",
+      storeId: "002",
+      subChainId: "000",
+      promotions: [
+        {
+          promotionId: "safe",
+          itemCodes: ["7290119373048"],
+          minQty: "1",
+          discountedPrice: "7.90",
+        },
+      ],
+    });
+    writeFileSync(path.join(sourceDir, olderStoresFile), Buffer.from("<Root />", "utf8"));
+    writeFileSync(path.join(sourceDir, latestStoresFile), Buffer.from("<Root />", "utf8"));
+    const listingPath = writeJson(tempRoot, "tiv-taam-listing.json", {
+      files: [
+        portalFixtureFile(sourceDir, priceFile, "2026-06-28T00:40:04Z"),
+        portalFixtureFile(sourceDir, promoFile, "2026-06-28T00:40:04Z"),
+        portalFixtureFile(sourceDir, olderStoresFile, "2026-06-26T05:05:02Z"),
+        portalFixtureFile(sourceDir, latestStoresFile, "2026-06-27T05:05:02Z"),
+      ],
+    });
+    const manifestPath = path.join(tempRoot, "manifest.json");
+
+    const result = runScript([
+      "--portal-chain",
+      "tiv_taam",
+      "--all-latest-stores",
+      "--include-promos",
+      "--include-stores",
+      "--portal-listing-fixture",
+      listingPath,
+      "--download-dir",
+      downloadDir,
+      "--promo-download-dir",
+      promoDownloadDir,
+      "--stores-download-dir",
+      storesDownloadDir,
+      "--manifest-output",
+      manifestPath,
+      "--report-detail",
+      "summary",
+    ]);
+
+    expect(result.status).toBe(0);
+    expect(result.stderr).toBe("");
+    const report = JSON.parse(result.stdout);
+    expect(report.counts.chain_counts.tiv_taam).toMatchObject({
+      chain_code: "7290873255550",
+      source_files: 1,
+      staging_rows: 1,
+      stores: ["002"],
+    });
+    expect(report.counts).toMatchObject({
+      promo_source_files: 1,
+      stores_source_files: 1,
+    });
+    expect(existsSync(path.join(downloadDir, priceFile))).toBe(true);
+    expect(existsSync(path.join(promoDownloadDir, promoFile))).toBe(true);
+    expect(existsSync(path.join(storesDownloadDir, latestStoresFile))).toBe(true);
+    expect(existsSync(path.join(storesDownloadDir, olderStoresFile))).toBe(false);
+    const manifest = JSON.parse(readFileSync(manifestPath, "utf8"));
+    expect(manifest).toMatchObject({
+      artifactKind: "tiv_taam_full_catalog_manifest",
+      chain: {
+        chainCode: "7290873255550",
+        chainKey: "tiv_taam",
+      },
+      counts: {
+        selectedPriceFullFiles: 1,
+        selectedPromoFullFiles: 1,
+        selectedStoresFiles: 1,
+        skippedOlderStoresFiles: 1,
+      },
+      selectedStoresFiles: [
+        {
+          fileName: latestStoresFile,
+          subChainId: "000",
+        },
+      ],
+    });
+  });
+
+  it("preserves conflicting duplicate source rows and collapses safe duplicates to the cheaper row", () => {
+    const tempRoot = createTempRoot();
+    const officialSourceEvidencePath = writeJson(tempRoot, "official-source-evidence.json", {
+      source_files: [
+        {
+          chain_key: "tiv_taam",
+          chain_code: "7290873255550",
+          external_store_id: "002",
+          sub_chain_id: "000",
+          file_name: "PriceFull7290873255550-000-002-20260628-004004.gz",
+          snapshot_date: "2026-06-28",
+          rows: [
+            {
+              item_code: "7290119373048",
+              item_name: "חלב תנובה",
+              price: "8.90",
+              price_update_date: "2026-06-28",
+              quantity: "1",
+              quantity_unit: "יחידה",
+            },
+            {
+              item_code: "7290119373048",
+              item_name: "חלב תנובה",
+              price: "8.70",
+              price_update_date: "2026-06-28",
+              quantity: "1",
+              quantity_unit: "יחידה",
+            },
+            {
+              item_code: "12345",
+              item_name: "קוד פרטי א",
+              price: "5.00",
+              price_update_date: "2026-06-28",
+            },
+            {
+              item_code: "12345",
+              item_name: "קוד פרטי ב",
+              price: "4.00",
+              price_update_date: "2026-06-28",
+            },
+          ],
+        },
+      ],
+    });
+
+    const result = runScript(["--official-source-evidence", officialSourceEvidencePath, "--report-detail", "full"]);
+
+    expect(result.status).toBe(0);
+    expect(result.stderr).toBe("");
+    const report = JSON.parse(result.stdout);
+    expect(report.counts).toMatchObject({
+      duplicate_rows: 2,
+      duplicate_safe_cheaper_selected: 1,
+      duplicate_conflicting_identity_preserved: 1,
+      staging_rows: 3,
+    });
+    expect(report.stagingRows).toEqual([
+      expect.objectContaining({
+        item_code: "7290119373048",
+        item_name: "חלב תנובה",
+        item_price: 8.7,
+      }),
+      expect.objectContaining({
+        item_code: "12345",
+        item_name: "קוד פרטי א",
+      }),
+      expect.objectContaining({
+        item_code: "12345",
+        item_name: "קוד פרטי ב",
+      }),
+    ]);
+    expect(report.duplicateGroups).toEqual(expect.arrayContaining([
+      expect.objectContaining({
+        item_code: "7290119373048",
+        selected_item_price: 8.7,
+        status: "safe_equivalent_cheapest_selected",
+      }),
+      expect.objectContaining({
+        conflicts: expect.arrayContaining(["normalized_name"]),
+        item_code: "12345",
+        status: "conflicting_identity_preserved_for_collision",
+      }),
+    ]));
   });
 
   it("parses Osher Ad PromoFull rows conservatively when promo staging is enabled", () => {

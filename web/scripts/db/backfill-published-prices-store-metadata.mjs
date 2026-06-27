@@ -28,11 +28,19 @@ const CHAIN_CONFIGS = {
     importPolicy: "rami_levy_store_metadata_backfill_2026_06_27",
     name: "rami_levy",
   },
+  tiv_taam: {
+    chainCode: "7290873255550",
+    chainKey: "tiv_taam",
+    hebrewName: "טיב טעם",
+    importPolicy: "tiv_taam_store_metadata_backfill_2026_06_28",
+    name: "tiv_taam",
+  },
 };
 
 const ALLOWED_LOCAL_STORE_METADATA_DATABASES = new Set([
   "meital_combined_catalog_local_20260625",
   "meital_combined_osher_ad_local_20260627",
+  "meital_combined_tiv_taam_local_20260628",
   "meital_osher_ad_catalog_local_20260627",
   "meital_prices_buster_test",
 ]);
@@ -696,7 +704,8 @@ function printHelp() {
   console.log(`Usage: node scripts/db/backfill-published-prices-store-metadata.mjs --chain osher_ad --stores-file FILE --manifest FILE [options]
 
 Options:
-  --chain osher_ad|rami_levy  Published-prices chain key.
+  --chain osher_ad|rami_levy|tiv_taam
+                              Published-prices chain key.
   --stores-file FILE          Stores*.xml downloaded from the published-prices portal.
   --manifest FILE             Full-catalog manifest with selected PriceFull files.
   --database-url URL          Explicit local Postgres URL required with write/verify.

@@ -183,6 +183,177 @@ describe("full-chain source-code collision report CLI", () => {
     ]));
   });
 
+  it("blocks Tiv Taam reuse of a single existing canonical when structured identity conflicts", () => {
+    const tempRoot = createTempRoot();
+    const fixturePath = writeJson(tempRoot, "staging.json", {
+      snapshot: { id: "fixture", snapshot_date: "2026-06-28" },
+      stagingRows: [
+        tivRow({
+          barcodeKind: "global_ean13",
+          item_code: "7290119373048",
+          item_name: "חלב תנובה 3%",
+          normalized_name: "חלב תנובה 3%",
+          quantity_unit: "יחידה",
+          quantity_value: 1,
+          store_code: "002",
+        }),
+        tivRow({
+          barcodeKind: "global_ean13",
+          item_code: "7290012345678",
+          item_name: "דגני בוקר טיב טעם",
+          normalized_name: "דגני בוקר טיב טעם",
+          quantity_unit: "גרם",
+          quantity_value: 500,
+          store_code: "002",
+        }),
+      ],
+    });
+    const existingCanonicalPath = writeJson(tempRoot, "existing-canonical.json", {
+      globalBarcodeAliases: [
+        {
+          canonicalProductId: "existing-canonical-advisory",
+          normalizedAlias: "7290119373048",
+          canonicalProduct: {
+            manufacturer_name: "תנובה",
+            normalized_name: "חלב תנובה",
+            quantity_unit: "יחידה",
+            quantity_value: 1,
+          },
+        },
+        {
+          canonicalProductId: "existing-canonical-hard-conflict",
+          normalizedAlias: "7290012345678",
+          canonicalProduct: {
+            manufacturer_name: "fixture",
+            normalized_name: "דגני בוקר",
+            quantity_unit: "גרם",
+            quantity_value: 250,
+          },
+        },
+      ],
+    });
+
+    const result = spawnSync(
+      process.execPath,
+      [
+        scriptPath,
+        "--chain",
+        "tiv_taam",
+        "--fixture",
+        fixturePath,
+        "--existing-canonical-fixture",
+        existingCanonicalPath,
+        "--report-detail",
+        "summary",
+      ],
+      {
+        cwd: process.cwd(),
+        encoding: "utf8",
+        env: sanitizedEnv(),
+      },
+    );
+
+    expect(result.status).toBe(0);
+    expect(result.stderr).toBe("");
+    const report = JSON.parse(result.stdout);
+    expect(report).toMatchObject({
+      chain: {
+        chainCode: "7290873255550",
+        chainKey: "tiv_taam",
+      },
+      counts: {
+        accepted_existing_global_canonical: 1,
+        blocked_global_barcode_structured_identity_conflict: 1,
+      },
+      reportDetail: "summary",
+    });
+    expect(report).not.toHaveProperty("acceptedCodes");
+    expect(report).not.toHaveProperty("blockedCodes");
+    expect(report.acceptedCodesSample).toEqual([
+      expect.objectContaining({
+        itemCode: "7290119373048",
+        metadataDifferences: expect.arrayContaining(["normalized_name", "manufacturer_name"]),
+        status: "accepted_existing_global_canonical",
+        structuredIdentityConflicts: [],
+      }),
+    ]);
+    expect(report.blockedCodesSample).toEqual([
+      expect.objectContaining({
+        itemCode: "7290012345678",
+        status: "blocked_global_barcode_structured_identity_conflict",
+        structuredIdentityConflicts: ["quantity_value"],
+      }),
+    ]);
+  });
+
+  it("keeps schema-unsupported existing-canonical field drift advisory", () => {
+    const tempRoot = createTempRoot();
+    const fixturePath = writeJson(tempRoot, "staging.json", {
+      snapshot: { id: "fixture", snapshot_date: "2026-06-28" },
+      stagingRows: [
+        tivRow({
+          barcodeKind: "global_ean13",
+          item_code: "7290119373048",
+          item_name: "חלב תנובה 3%",
+          normalized_name: "חלב תנובה 3%",
+          quantity_unit: "יחידה",
+          quantity_value: 1,
+          store_code: "002",
+          unit_of_measure: "יחידה",
+        }),
+      ],
+    });
+    const existingCanonicalPath = writeJson(tempRoot, "existing-canonical.json", {
+      globalBarcodeAliases: [
+        {
+          canonicalProductId: "existing-canonical-advisory",
+          normalizedAlias: "7290119373048",
+          canonicalProduct: {
+            manufacturer_name: "fixture",
+            normalized_name: "חלב תנובה 3%",
+            quantity_unit: "יחידה",
+            quantity_value: 1,
+            unit_of_measure: "קג",
+          },
+        },
+      ],
+    });
+
+    const result = spawnSync(
+      process.execPath,
+      [
+        scriptPath,
+        "--chain",
+        "tiv_taam",
+        "--fixture",
+        fixturePath,
+        "--existing-canonical-fixture",
+        existingCanonicalPath,
+      ],
+      {
+        cwd: process.cwd(),
+        encoding: "utf8",
+        env: sanitizedEnv(),
+      },
+    );
+
+    expect(result.status).toBe(0);
+    expect(result.stderr).toBe("");
+    const report = JSON.parse(result.stdout);
+    expect(report.counts).toMatchObject({
+      accepted_existing_global_canonical: 1,
+      blocked_global_barcode_structured_identity_conflict: 0,
+    });
+    expect(report.acceptedCodes).toEqual([
+      expect.objectContaining({
+        itemCode: "7290119373048",
+        metadataDifferences: ["unit_of_measure"],
+        status: "accepted_existing_global_canonical",
+        structuredIdentityConflicts: [],
+      }),
+    ]);
+  });
+
   it("rejects DB-backed canonical checks against non-allowlisted databases before DB access", () => {
     const tempRoot = createTempRoot();
     const fixturePath = writeJson(tempRoot, "staging.json", {
@@ -265,6 +436,45 @@ function row(overrides: Record<string, unknown>) {
     source_row_ref: `fixture#${overrides.item_code}`,
     store_code: overrides.store_code,
     sub_chain_id: "001",
+    unit_of_measure: overrides.unit_of_measure ?? "יחידה",
+    unit_price: 8.9,
+  };
+}
+
+function tivRow(overrides: Record<string, unknown>) {
+  const barcodeKind = String(overrides.barcodeKind ?? "chain_private");
+  const isWeighted = overrides.isWeighted === true;
+  return {
+    chain_code: "7290873255550",
+    chain_key: "tiv_taam",
+    code_classification: {
+      barcodeKind,
+      isGlobalBarcode: barcodeKind === "global_ean13" || barcodeKind === "global_upca",
+      isWeighted,
+    },
+    item_code: overrides.item_code,
+    item_name: overrides.item_name,
+    item_price: 8.9,
+    manufacturer_name: "fixture",
+    normalized_name: overrides.normalized_name,
+    price_update_date: "2026-06-28",
+    quantity_unit: overrides.quantity_unit ?? "יחידה",
+    quantity_value: overrides.quantity_value ?? 1,
+    raw: {
+      code_classification: {
+        barcodeKind,
+        isGlobalBarcode: barcodeKind === "global_ean13" || barcodeKind === "global_upca",
+        isWeighted,
+      },
+      normalized_name: overrides.normalized_name,
+      snapshot_date: "2026-06-28",
+      sub_chain_id: "000",
+    },
+    snapshot_date: "2026-06-28",
+    source_file: `PriceFull7290873255550-000-${overrides.store_code}-20260628-004004.gz`,
+    source_row_ref: `fixture#${overrides.item_code}`,
+    store_code: overrides.store_code,
+    sub_chain_id: "000",
     unit_of_measure: "יחידה",
     unit_price: 8.9,
   };

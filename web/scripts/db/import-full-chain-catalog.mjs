@@ -30,6 +30,14 @@ const CHAIN_CONFIGS = {
     importPolicy: "rami_levy_full_catalog_import_2026_06_25",
     name: "rami_levy",
   },
+  tiv_taam: {
+    chainCode: "7290873255550",
+    chainKey: "tiv_taam",
+    hebrewName: "טיב טעם",
+    importLockKey: 28,
+    importPolicy: "tiv_taam_full_catalog_import_2026_06_28",
+    name: "tiv_taam",
+  },
 };
 
 const IMPORT_LOCK_NAMESPACE = 539062602;
@@ -40,6 +48,7 @@ const PROMO_WRITE_BATCH_SIZE = 500;
 const ALLOWED_LOCAL_IMPORT_DATABASES = new Set([
   "meital_combined_catalog_local_20260625",
   "meital_combined_osher_ad_local_20260627",
+  "meital_combined_tiv_taam_local_20260628",
   "meital_osher_ad_catalog_local_20260627",
   "meital_prices_buster_test",
 ]);
@@ -226,11 +235,15 @@ function buildImportPlan(input) {
       input.collisionReport.chain?.chainKey === input.chainConfig.chainKey,
     "Collision report chain does not match --chain.",
   );
+  assert(
+    Array.isArray(input.collisionReport.acceptedCodes) && Array.isArray(input.collisionReport.blockedCodes),
+    "Full collision report required for import; rerun collision report with --report-detail full.",
+  );
 
   const acceptedCodes = new Map(
-    (input.collisionReport.acceptedCodes ?? []).map((code) => [String(code.itemCode), code]),
+    input.collisionReport.acceptedCodes.map((code) => [String(code.itemCode), code]),
   );
-  const blockedCodes = input.collisionReport.blockedCodes ?? [];
+  const blockedCodes = input.collisionReport.blockedCodes;
   const chainRows = input.stagingRows.filter(
     (row) => row.chain_key === input.chainConfig.chainKey && row.chain_code === input.chainConfig.chainCode,
   );
@@ -242,7 +255,7 @@ function buildImportPlan(input) {
   const acceptedCandidates = [];
   const rejectedReasonCounts = {};
 
-  for (const code of input.collisionReport.acceptedCodes ?? []) {
+  for (const code of input.collisionReport.acceptedCodes) {
     const itemCode = String(code.itemCode);
     const rows = [];
     for (const row of rowsByCode.get(itemCode) ?? []) {
@@ -1629,7 +1642,7 @@ function printHelp() {
   console.log(`Usage: node scripts/db/import-full-chain-catalog.mjs --chain osher_ad --fixture FILE --collision-report FILE [options]
 
 Options:
-  --chain osher_ad|rami_levy
+  --chain osher_ad|rami_levy|tiv_taam
   --fixture FILE             official_catalog_staging_report JSON
   --collision-report FILE    full_chain_source_code_collision_report JSON
   --database-url URL         Explicit local Postgres URL required with write/verify
