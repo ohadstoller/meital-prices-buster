@@ -248,6 +248,52 @@ describe("loadTargetedRuntimeCatalog", () => {
     });
   });
 
+  it("includes Osher Ad exact private codes without enabling short-code candidates", async () => {
+    mockTargetedQueries({
+      chainShortCodeCandidatesPresent: true,
+      sourceRows: [
+        runtimeCatalogRow({
+          barcode_kind: "chain_private",
+          chain_code: "7290103152017",
+          chain_name: "osher_ad",
+          chain_hebrew_name: "אושר עד",
+          source_item_code: "1502",
+          source_item_name: "מלפפון",
+          chain_short_codes: [],
+          store_name: "אושר עד בני ברק",
+        }),
+      ],
+    });
+
+    const result = await loadTargetedRuntimeCatalog({
+      receiptLines: [
+        {
+          id: "line_osher_cucumber",
+          rawName: "מלפפון",
+          itemCode: "1502",
+          lineTotal: 8,
+        },
+      ],
+      receiptStore: { name: "אושר עד", chain: "אושר עד", city: "בני ברק" },
+      enableChainShortCodeMatching: true,
+      enableActiveAliasMatching: true,
+    });
+
+    const sourceSql = findSourceCatalogSql();
+    const sourceParams = findSourceCatalogParams();
+    expect(sourceParams[1]).toContain("7290103152017");
+    expect(sourceParams[2]).toBe("osher_ad");
+    expect(sourceSql).toContain("chains.name = $3::text");
+    expect(sourceSql).toContain("$3::text IN ('shufersal', 'rami_levy', 'carrefour')");
+    expect(sourceSql).not.toContain("osher_ad')");
+    expect(result.catalogRows[0]).toMatchObject({
+      chainCode: "7290103152017",
+      chainName: "osher_ad",
+      sourceItemCode: "1502",
+      chainShortCodes: [],
+    });
+  });
+
   it("queries active Carrefour short-code candidates for four-digit receipt codes", async () => {
     mockTargetedQueries({
       chainShortCodeCandidatesPresent: true,

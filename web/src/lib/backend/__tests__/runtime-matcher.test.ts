@@ -1032,6 +1032,94 @@ describe("buildRuntimeScanResponse", () => {
     expect(report.unmatchedLines).toEqual([]);
   });
 
+  it("matches Osher Ad private source codes with Osher receipt context", () => {
+    const report = buildRuntimeScanResponse({
+      receiptLines: [
+        {
+          id: "line_osher_private",
+          rawName: "מלפפון",
+          itemCode: "1502",
+          lineTotal: 8,
+        },
+      ],
+      catalogRows: [
+        {
+          ...baseRow,
+          sourceProductId: "sp_osher_cucumber",
+          sourceItemCode: "1502",
+          sourceItemName: "מלפפון",
+          normalizedSourceName: "מלפפון",
+          barcodeKind: "chain_private",
+          canonicalProductId: "cp_osher_cucumber",
+          canonicalName: "מלפפון",
+          normalizedCanonicalName: "מלפפון",
+          chainCode: "7290103152017",
+          chainName: "osher_ad",
+          chainHebrewName: "אושר עד",
+          storeName: "אושר עד בני ברק",
+          price: 5.9,
+        },
+      ],
+      receiptStore: { name: "אושר עד", chain: "אושר עד", city: "בני ברק" },
+      snapshotDate: "2026-06-10",
+      enableLivePriceComparison: true,
+    });
+
+    expect(report.scanResponse.products).toHaveLength(1);
+    expect(report.scanResponse.products[0]).toMatchObject({
+      barcode: null,
+      matchType: "source_code",
+      matchEvidence: {
+        kind: "private_source_code",
+        matchedValue: "1502",
+      },
+    });
+    expect(report.unmatchedLines).toEqual([]);
+  });
+
+  it("does not use Osher Ad chain short codes before an evidence gate", () => {
+    const report = buildRuntimeScanResponse({
+      receiptLines: [
+        {
+          id: "line_osher_short_code",
+          rawName: "ביסלי גריל 70 גרם",
+          itemCode: "66141",
+          lineTotal: 3.59,
+        },
+      ],
+      catalogRows: [
+        {
+          ...baseRow,
+          sourceProductId: "sp_osher_bisli_grill",
+          sourceItemCode: "7290000066141",
+          chainShortCodes: ["66141"],
+          sourceItemName: "ביסלי גריל 70 גרם",
+          normalizedSourceName: "ביסלי גריל 70 גרם",
+          canonicalProductId: "cp_bisli_grill",
+          canonicalName: "ביסלי גריל 70 גרם",
+          normalizedCanonicalName: "ביסלי גריל 70 גרם",
+          chainCode: "7290103152017",
+          chainName: "osher_ad",
+          chainHebrewName: "אושר עד",
+          price: 2.9,
+          unitPrice: 2.9,
+        },
+      ],
+      enableLivePriceComparison: true,
+      enableChainShortCodeMatching: true,
+      receiptStore: { name: "אושר עד", chain: "אושר עד", city: "בני ברק" },
+      snapshotDate: "2026-06-10",
+    });
+
+    expect(report.scanResponse.products).toEqual([]);
+    expect(report.unmatchedLines).toEqual([
+      expect.objectContaining({
+        lineId: "line_osher_short_code",
+        reason: "no_seed_source_match",
+      }),
+    ]);
+  });
+
   it("matches Shufersal chain short codes through a guarded global suffix candidate", () => {
     const report = buildRuntimeScanResponse({
       receiptLines: [

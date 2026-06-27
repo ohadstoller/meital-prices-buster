@@ -364,6 +364,13 @@ function resolveRuntimeReceiptStore(
       name: requestStore.name === "MVP proof receipt" ? "קרפור" : requestStore.name,
     };
   }
+  if (headerText.includes("osher_ad")) {
+    return {
+      ...requestStore,
+      chain: "אושר עד",
+      name: requestStore.name === "MVP proof receipt" ? "אושר עד" : requestStore.name,
+    };
+  }
   return requestStore;
 }
 

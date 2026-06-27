@@ -1738,6 +1738,31 @@ describe("extractSanitizedReceiptHeaderText", () => {
       `),
     ).toBeNull();
   });
+
+  it("returns chain-only context for Osher Ad receipt headers", () => {
+    expect(
+      extractSanitizedReceiptHeaderText(`
+        אושר עד
+        סניף בני ברק
+        1502 מלפפון 8.00
+      `),
+    ).toBe("osher_ad chain_only");
+
+    expect(
+      extractSanitizedReceiptHeaderText(`
+        Osher Ad
+        Receipt
+        1502 cucumber 8.00
+      `),
+    ).toBe("osher_ad chain_only");
+
+    expect(
+      extractSanitizedReceiptHeaderText(`
+        אושר עד ושופרסל
+        7290012345678 מוצר בדיקה 9.90
+      `),
+    ).toBeNull();
+  });
 });
 
 function layoutToken(

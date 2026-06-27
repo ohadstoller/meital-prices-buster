@@ -786,7 +786,7 @@ function buildChainShortCodeIndex(catalogRows: RuntimeCatalogRow[]) {
 
   for (const row of catalogRows) {
     const chainKey = classifyChainShortCodeOrigin(row) ?? classifyCatalogRowChain(row);
-    if (!chainKey) continue;
+    if (!chainKey || !isChainShortCodeMatchingChain(chainKey)) continue;
     if (!isGlobalCatalogBarcodeKind(row.barcodeKind)) continue;
     if (!/^[0-9]{8,14}$/.test(row.sourceItemCode)) continue;
 
@@ -893,7 +893,15 @@ function buildActiveAliasIndex(activeAliasRows: RuntimeActiveAliasRow[]) {
   return grouped;
 }
 
-type SupportedChainKey = "shufersal" | "rami_levy" | "carrefour";
+type SupportedChainKey = "shufersal" | "rami_levy" | "carrefour" | "osher_ad";
+
+function isChainShortCodeMatchingChain(chainKey: SupportedChainKey): boolean {
+  return (
+    chainKey === "shufersal" ||
+    chainKey === "rami_levy" ||
+    chainKey === "carrefour"
+  );
+}
 
 function choosePrivateSourceCodeGroup(
   group: CatalogGroup | "ambiguous" | undefined,
@@ -952,6 +960,16 @@ function classifySupportedChain(
     normalized.includes("קרפור")
   ) {
     return "carrefour";
+  }
+
+  if (
+    normalized.includes("7290103152017") ||
+    normalized.includes("osher_ad") ||
+    normalized.includes("osher ad") ||
+    normalized.includes("osherad") ||
+    normalized.includes("אושר עד")
+  ) {
+    return "osher_ad";
   }
 
   return null;

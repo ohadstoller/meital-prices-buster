@@ -11,6 +11,7 @@ const MANUAL_SEED_DEMO_CHAIN_CODES = [
   "7290027600007",
   "7290058140886",
   "7290055700007",
+  "7290103152017",
 ];
 const MANUAL_SEED_DEMO_ALIAS_POLICY =
   "inactive_candidate_only_until_evaluator_promotion";
@@ -409,7 +410,7 @@ export interface TargetedRuntimeCatalogResult {
   activeAliasRows: RuntimeActiveAliasRow[];
 }
 
-type RepositoryChainKey = "shufersal" | "rami_levy" | "carrefour";
+type RepositoryChainKey = "shufersal" | "rami_levy" | "carrefour" | "osher_ad";
 
 export async function loadTargetedRuntimeCatalog(
   input: TargetedRuntimeCatalogInput,
@@ -801,6 +802,15 @@ function classifyReceiptStoreForRepository(store: Store): RepositoryChainKey | n
     normalized.includes("קרפור")
   ) {
     return "carrefour";
+  }
+  if (
+    normalized.includes("7290103152017") ||
+    normalized.includes("osher_ad") ||
+    normalized.includes("osher ad") ||
+    normalized.includes("osherad") ||
+    normalized.includes("אושר עד")
+  ) {
+    return "osher_ad";
   }
   return null;
 }
