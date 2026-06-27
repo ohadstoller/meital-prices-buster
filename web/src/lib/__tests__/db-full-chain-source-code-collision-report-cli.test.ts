@@ -1,5 +1,5 @@
 import { spawnSync } from "node:child_process";
-import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { afterEach, describe, expect, it } from "vitest";
@@ -147,6 +147,43 @@ describe("full-chain source-code collision report CLI", () => {
         status: "blocked_unsupported_code",
       }),
     ]));
+  });
+
+  it("rejects DB-backed canonical checks against non-allowlisted databases before DB access", () => {
+    const tempRoot = createTempRoot();
+    const fixturePath = writeJson(tempRoot, "staging.json", {
+      stagingRows: [
+        row({
+          barcodeKind: "global_ean13",
+          item_code: "7290119373048",
+          item_name: "חלב תנובה 3%",
+          normalized_name: "חלב תנובה 3%",
+          store_code: "001",
+        }),
+      ],
+    });
+
+    const result = spawnSync(
+      process.execPath,
+      [scriptPath, "--chain", "osher_ad", "--fixture", fixturePath, "--database-url", "postgresql:///meital_production"],
+      {
+        cwd: process.cwd(),
+        encoding: "utf8",
+        env: sanitizedEnv(),
+      },
+    );
+
+    expect(result.status).toBe(1);
+    expect(result.stdout).toBe("");
+    expect(result.stderr).toContain('Refusing full-chain collision report DB read from database "meital_production"');
+  });
+
+  it("declares the DB-backed canonical alias query used by local collision reports", () => {
+    const scriptSource = readFileSync(scriptPath, "utf8");
+
+    expect(scriptSource).toContain("FROM product_aliases");
+    expect(scriptSource).toContain("JOIN canonical_products");
+    expect(scriptSource).toContain("alias_creation_method = 'barcode_global'");
   });
 });
 

@@ -4,6 +4,9 @@ import { createHash } from "node:crypto";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import pg from "pg";
+
+const { Client } = pg;
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -25,13 +28,30 @@ const CHAIN_CONFIGS = {
 
 const ACCEPTED_GLOBAL_KINDS = new Set(["global_ean13", "global_upca"]);
 const BLOCKED_UNSUPPORTED_KINDS = new Set(["invalid", "unknown"]);
+const ALLOWED_LOCAL_COLLISION_REPORT_DATABASES = new Set([
+  "meital_combined_catalog_local_20260625",
+  "meital_combined_osher_ad_local_20260627",
+  "meital_osher_ad_catalog_local_20260627",
+  "meital_prices_buster_test",
+]);
+const DISALLOWED_DATABASE_URL_PARAMS = new Set([
+  "host",
+  "hostaddr",
+  "port",
+  "service",
+  "ssl",
+  "sslcert",
+  "sslkey",
+  "sslmode",
+  "sslrootcert",
+]);
 
 async function main() {
   const options = parseArgs(process.argv.slice(2));
-  const [rows, existingCanonical] = await Promise.all([
-    loadFixtureRows(options.fixturePath, options.chainKey),
-    loadExistingCanonical(options.existingCanonicalFixturePath),
-  ]);
+  const rows = await loadFixtureRows(options.fixturePath, options.chainKey);
+  const existingCanonical = options.databaseUrl
+    ? await loadExistingCanonicalFromDatabase(options.databaseUrl, rows)
+    : await loadExistingCanonical(options.existingCanonicalFixturePath);
   const report = buildCollisionReport({
     chainConfig: CHAIN_CONFIGS[options.chainKey],
     existingCanonical,
@@ -43,6 +63,7 @@ async function main() {
 
 function parseArgs(args) {
   const options = {
+    databaseUrl: null,
     chainKey: null,
     existingCanonicalFixturePath: null,
     fixturePath: null,
@@ -72,6 +93,12 @@ function parseArgs(args) {
       continue;
     }
 
+    if (arg === "--database-url") {
+      options.databaseUrl = requireNextArg(args, index, arg);
+      index += 1;
+      continue;
+    }
+
     if (arg === "--help" || arg === "-h") {
       printHelp();
       process.exit(0);
@@ -82,6 +109,9 @@ function parseArgs(args) {
 
   assert(options.chainKey, "Provide --chain.");
   assert(options.fixturePath, "Provide --fixture with an official_catalog_staging_report JSON file.");
+  if (options.databaseUrl) {
+    assertAllowedLocalCollisionReportDatabase(options.databaseUrl);
+  }
   return options;
 }
 
@@ -137,6 +167,75 @@ async function loadExistingCanonical(filePath) {
     aliasesByBarcode,
     inputRef: filePath,
     inputSha256: sha256(text),
+  };
+}
+
+async function loadExistingCanonicalFromDatabase(databaseUrl, rows) {
+  assertAllowedLocalCollisionReportDatabase(databaseUrl);
+  const globalCodes = [
+    ...new Set(
+      rows
+        .filter((row) => dominantClassification([row]).isGlobalBarcode)
+        .map((row) => stringOrNull(row.item_code))
+        .filter(Boolean),
+    ),
+  ].sort();
+
+  if (globalCodes.length === 0) {
+    return {
+      aliasesByBarcode: new Map(),
+      inputRef: "local_postgres",
+    };
+  }
+
+  const client = new Client({
+    connectionString: databaseUrl,
+    ssl: pgSslConfig(),
+  });
+  await client.connect();
+  try {
+    const result = await client.query(
+      `
+        SELECT
+          product_aliases.normalized_alias,
+          product_aliases.canonical_product_id::text,
+          canonical_products.normalized_name,
+          canonical_products.manufacturer_name,
+          canonical_products.quantity_value::float8,
+          canonical_products.quantity_unit,
+          canonical_products.pack_count
+        FROM product_aliases
+        JOIN canonical_products
+          ON canonical_products.id = product_aliases.canonical_product_id
+        WHERE product_aliases.normalized_alias = ANY($1::text[])
+          AND product_aliases.alias_type = 'barcode'
+          AND product_aliases.alias_creation_method = 'barcode_global'
+      `,
+      [globalCodes],
+    );
+    return existingCanonicalFromRows(result.rows, "local_postgres");
+  } finally {
+    await client.end();
+  }
+}
+
+function existingCanonicalFromRows(rows, inputRef) {
+  const aliasesByBarcode = new Map();
+  for (const row of rows) {
+    const normalizedAlias = stringOrNull(row.normalized_alias ?? row.normalizedAlias);
+    const canonicalProductId = stringOrNull(row.canonical_product_id ?? row.canonicalProductId);
+    if (!normalizedAlias || !canonicalProductId) continue;
+    const aliases = aliasesByBarcode.get(normalizedAlias) ?? [];
+    aliases.push({
+      canonicalProduct: normalizeCanonicalProduct(row),
+      canonicalProductId,
+      normalizedAlias,
+    });
+    aliasesByBarcode.set(normalizedAlias, aliases);
+  }
+  return {
+    aliasesByBarcode,
+    inputRef,
   };
 }
 
@@ -415,12 +514,90 @@ function stringOrNull(value) {
 }
 
 function repoRelativeOrSanitized(filePath) {
+  if (filePath === "local_postgres") return filePath;
   const absolutePath = path.resolve(filePath);
   const relativePath = path.relative(REPO_ROOT, absolutePath);
   if (!relativePath.startsWith("..") && !path.isAbsolute(relativePath)) {
     return relativePath;
   }
   return "local_sanitized_input";
+}
+
+function assertAllowedLocalCollisionReportDatabase(databaseUrl) {
+  const target = parsePostgresDatabaseTarget(databaseUrl);
+  if (!ALLOWED_LOCAL_COLLISION_REPORT_DATABASES.has(target.database)) {
+    throw new Error(
+      `Refusing full-chain collision report DB read from database "${target.database}". Allowed local DBs: ${[
+        ...ALLOWED_LOCAL_COLLISION_REPORT_DATABASES,
+      ].join(", ")}.`,
+    );
+  }
+  if (!isLocalPostgresHost(target.host)) {
+    throw new Error(
+      `Refusing full-chain collision report DB read from non-local Postgres host "${target.host}". Use local Postgres only.`,
+    );
+  }
+  return { ...target, localOnlyEnforced: true };
+}
+
+function parsePostgresDatabaseTarget(databaseUrl) {
+  let parsed;
+  try {
+    parsed = new URL(databaseUrl);
+  } catch {
+    throw new Error(
+      `Unsupported database URL for full-chain collision report. Use a postgresql:///local_db URL, got: ${databaseUrl}`,
+    );
+  }
+  if (parsed.protocol !== "postgresql:" && parsed.protocol !== "postgres:") {
+    throw new Error(`Unsupported database protocol for full-chain collision report: ${parsed.protocol}`);
+  }
+  assertNoDatabaseUrlTargetOverrideParams(parsed);
+  const database = decodeURIComponent(parsed.pathname.replace(/^\/+/u, ""));
+  if (!database) {
+    throw new Error("Full-chain collision report database URL must include a database name.");
+  }
+  return {
+    database,
+    host: parsed.hostname || "local-socket",
+  };
+}
+
+function assertNoDatabaseUrlTargetOverrideParams(parsed) {
+  for (const parameter of parsed.searchParams.keys()) {
+    const normalized = parameter.toLowerCase();
+    if (
+      DISALLOWED_DATABASE_URL_PARAMS.has(normalized) ||
+      normalized.startsWith("ssl")
+    ) {
+      throw new Error(
+        `Refusing full-chain collision report database URL target override parameter "${parameter}". Use a plain local Postgres URL.`,
+      );
+    }
+  }
+}
+
+function pgSslConfig() {
+  const sslMode = process.env.PGSSLMODE;
+  const insecure = process.env.DATABASE_SSL_INSECURE === "true";
+  const sslRequested =
+    insecure ||
+    process.env.DATABASE_SSL === "true" ||
+    sslMode === "require" ||
+    sslMode === "verify-ca" ||
+    sslMode === "verify-full";
+
+  if (!sslRequested) return undefined;
+
+  const ca = process.env.DATABASE_SSL_CA?.replace(/\\n/gu, "\n");
+  return {
+    ...(ca ? { ca } : {}),
+    rejectUnauthorized: !insecure,
+  };
+}
+
+function isLocalPostgresHost(host) {
+  return ["local-socket", "localhost", "127.0.0.1", "::1"].includes(host);
 }
 
 function sha256(value) {
@@ -442,6 +619,7 @@ Options:
   --chain osher_ad|rami_levy
   --fixture FILE                       official_catalog_staging_report JSON
   --existing-canonical-fixture FILE    Fixture with globalBarcodeAliases[] for canonical conflict checks
+  --database-url URL                   Explicit local Postgres URL for DB-backed barcode_global checks
 `);
 }
 
