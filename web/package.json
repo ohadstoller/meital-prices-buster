@@ -37,6 +37,8 @@
     "db:local:e2e": "node scripts/db/local-e2e-db.mjs",
     "db:materialize:chain-short-codes": "tsx scripts/db/materialize-chain-short-code-candidates.ts",
     "db:report:rami-levy-source-code-collisions": "node scripts/db/report-rami-levy-source-code-collisions.mjs",
+    "db:report:full-chain-source-code-collisions": "node scripts/db/report-full-chain-source-code-collisions.mjs",
+    "db:report:osher-ad-source-code-collisions": "node scripts/db/report-full-chain-source-code-collisions.mjs --chain osher_ad",
     "db:import:rami-levy-full-catalog": "node scripts/db/import-rami-levy-full-catalog.mjs",
     "db:verify:rami-levy-full-catalog": "node scripts/db/import-rami-levy-full-catalog.mjs --verify-only",
     "db:expand:selected-store-catalog": "node scripts/db/import-selected-store-catalog-expansion.mjs",
