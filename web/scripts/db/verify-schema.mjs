@@ -41,6 +41,7 @@ const REQUIRED_INDEXES = [
   "uniq_active_alias_source",
   "idx_product_aliases_norm",
   "idx_product_aliases_norm_trgm",
+  "idx_product_aliases_inactive_norm_type_method",
   "idx_store_prices_source_snapshot",
   "idx_store_prices_canonical_snapshot",
   "idx_store_prices_store_snapshot",
@@ -76,6 +77,9 @@ const REQUIRED_MIGRATIONS = [
   "002_add_global_upca_barcode_kind",
   "003_chain_short_code_candidates",
   "004_match_keys_promos_effective_prices",
+  "005_inactive_product_alias_lookup",
+  "006_allow_four_digit_chain_short_codes",
+  "007_fix_chain_short_code_suffix_length_check",
 ];
 
 function databaseUrl() {

@@ -375,6 +375,29 @@ describe("parseHebrewReceiptTextToLines", () => {
     ]);
   });
 
+  it("drops a preceding split unit-price fragment when the weighted row repeats the same local code", () => {
+    const lines = parseHebrewReceiptTextToLines(`
+      תפו"א נייני פר ק"ג
+      19064855
+      9.90
+      תפו"א נייני פר 19064855
+      9.90 x 1.015 ק"ג 10.35
+      x 0.012 ק"ג
+      9.90
+    `);
+
+    expect(lines).toEqual([
+      expect.objectContaining({
+        itemCode: "19064855",
+        rawName: 'תפו"א נייני פר',
+        lineTotal: 10.35,
+        quantity: null,
+        unitPrice: null,
+        priceComparisonBasis: "blocked_multiplier",
+      }),
+    ]);
+  });
+
   it("pairs conservative columnar OCR product-code rows with a same-size price column", () => {
     const lines = parseHebrewReceiptTextToLines(`
       שם פריט
@@ -991,6 +1014,39 @@ describe("parseHebrewReceiptTextToLines", () => {
     expect(lines[0]).not.toHaveProperty("priceComparisonBasis");
   });
 
+  it("keeps cashier metadata layout rows out of product candidates", () => {
+    const rows = [
+      "שם פריט קוד",
+      "7290107932080 חלב יטבתה",
+      "9.30",
+      "קופה:002 קופאי/ת:33378 לימור מ פתלית:8978",
+    ];
+    const layout = {
+      pages: [{ pageIndex: 0, width: 1000, height: 1800 }],
+      blocks: [],
+      tokens: [
+        layoutToken("7290107932080", 0.64, 0.2, 0.86, 0.22),
+        layoutToken("חלב", 0.52, 0.2, 0.61, 0.22),
+        layoutToken("יטבתה", 0.42, 0.2, 0.51, 0.22),
+        layoutToken("9.30", 0.08, 0.216, 0.14, 0.236),
+        layoutToken("קופה", 0.72, 0.6, 0.8, 0.62),
+        layoutToken("קופאי", 0.6, 0.6, 0.7, 0.62),
+        layoutToken("33378", 0.48, 0.6, 0.58, 0.62),
+        layoutToken("לימור", 0.36, 0.6, 0.46, 0.62),
+      ],
+    };
+
+    const intake = normalizeHebrewReceiptIntakeRows(rows, { layout });
+    const lines = parseHebrewReceiptTextToLines(rows.join("\n"), {
+      ocrLayout: layout,
+    });
+
+    expect(
+      intake.candidates.some((candidate) => candidate.receiptCode === "33378"),
+    ).toBe(false);
+    expect(lines.some((line) => line.itemCode === "33378")).toBe(false);
+  });
+
   it("preserves sibling Shufersal short-code rows when layout candidates share a first token", () => {
     const rows = [
       "ביסלי בוניקין 167 3.59",
@@ -1399,6 +1455,159 @@ describe("parseHebrewReceiptTextToLines", () => {
     ]);
   });
 
+  it("keeps Carrefour local codes and RTL price fragments from customer receipt OCR", () => {
+    const lines = parseHebrewReceiptTextToLines(`
+      Carrefour (
+      city
+      זרובבל רמהש
+      סוקולוב 33 רמת השרון
+      טלפון *8620
+      520036187 9.1
+      א אאאא מקור אאאאא
+      2000205153853
+      שם פריט קוד פריט לושלום
+      כרטיים פרימיום 879046
+      40,90 x 0.902 ק"ג 36.39
+      40,90 × 0.026 ק"ג ____
+      זיכוי אריזה 1.26-
+      אא יטבחה חלב ב 7290107932080 30 ,9
+      בננה מובחרת
+      סלק אדום
+      1556
+      12.90 x 0.585 ק"ג 7.55
+      1504
+      6.90 x 0.595 ק"ג 4.11
+      פסטה גן חיות א 3560071008666 30 .8
+      טונה במים סטאר 7290005287251 30 ,28
+      שומר
+      1547
+      11.90 x 0.775 ק"ג 9.22
+      תפוח עץ פינק ק 1683
+      19.90 x 0.540 ק"ג 10.75
+      19.90 × 0.020 ק"ג
+      זיכוי אריזה 0.40-
+      קישוא זוקיני 4051
+      11.90 x 0.945 ק"ג 11.25
+      תפו"א נייני פר 19064855
+      9.90 x 1.015 ק"ג 10.35
+      x 0.012 ק"ג
+      9.90
+      זיכוי אריזה
+      -0.12
+      פטרוזיליה
+      מלפפון
+      5.30 7290016334579
+      1502
+      10.90
+      x 0.445 ק"ג 4.35
+      אבוקדו בשל מאר 7290118521679 14.30
+      משמש
+      1567
+      23.90 x 0.560 ק"ג 13.38
+      23.90 × 0.012 ק"ג
+      זיכוי אריזה
+      -0.29
+      174.58
+      174.58
+      0.00
+      סה"כ פריטים 14
+      25/06/25 11:37
+      קופה:002 קופאי/ת:33378לימור מ פתלית:8978
+    `);
+
+    expect(lines).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({
+          itemCode: "879046",
+          lineTotal: 36.39,
+          quantity: null,
+          unitPrice: null,
+          priceComparisonBasis: "blocked_multiplier",
+        }),
+        expect.objectContaining({
+          itemCode: "7290107932080",
+          lineTotal: 9.3,
+        }),
+        expect.objectContaining({
+          itemCode: "1556",
+          lineTotal: 7.55,
+          quantity: 0.585,
+          unitPrice: 12.9,
+          priceComparisonBasis: "unit_price",
+        }),
+        expect.objectContaining({
+          itemCode: "1504",
+          lineTotal: 4.11,
+          quantity: 0.595,
+          unitPrice: 6.9,
+          priceComparisonBasis: "unit_price",
+        }),
+        expect.objectContaining({
+          itemCode: "3560071008666",
+          lineTotal: 8.3,
+        }),
+        expect.objectContaining({
+          itemCode: "7290005287251",
+          lineTotal: 28.3,
+        }),
+        expect.objectContaining({
+          itemCode: "1547",
+          lineTotal: 9.22,
+          quantity: 0.775,
+          unitPrice: 11.9,
+          priceComparisonBasis: "unit_price",
+        }),
+        expect.objectContaining({
+          itemCode: "1683",
+          lineTotal: 10.75,
+          quantity: 0.54,
+          unitPrice: 19.9,
+          priceComparisonBasis: "unit_price",
+        }),
+        expect.objectContaining({
+          itemCode: "4051",
+          lineTotal: 11.25,
+          quantity: 0.945,
+          unitPrice: 11.9,
+          priceComparisonBasis: "unit_price",
+        }),
+        expect.objectContaining({
+          itemCode: "19064855",
+          lineTotal: 10.35,
+          quantity: null,
+          unitPrice: null,
+          priceComparisonBasis: "blocked_multiplier",
+        }),
+        expect.objectContaining({
+          itemCode: "7290016334579",
+          lineTotal: 5.3,
+        }),
+        expect.objectContaining({
+          itemCode: "1502",
+          rawName: "מלפפון",
+          lineTotal: 4.35,
+          quantity: null,
+          unitPrice: null,
+          priceComparisonBasis: "blocked_multiplier",
+        }),
+        expect.objectContaining({
+          itemCode: "7290118521679",
+          lineTotal: 14.3,
+        }),
+        expect.objectContaining({
+          itemCode: "1567",
+          lineTotal: 13.38,
+          quantity: 0.56,
+          unitPrice: 23.9,
+          priceComparisonBasis: "unit_price",
+        }),
+      ]),
+    );
+    expect(lines.some((line) => line.itemCode === "33378")).toBe(false);
+    expect(lines.filter((line) => line.itemCode === "19064855")).toHaveLength(1);
+    expect(lines.filter((line) => line.lineTotal > 0)).toHaveLength(14);
+  });
+
   it("extracts conservative receipt totals only from payment-total rows", () => {
     expect(
       parseHebrewReceiptTotal(`
@@ -1513,6 +1722,21 @@ describe("extractSanitizedReceiptHeaderText", () => {
         7290012345678 מוצר בדיקה 9.90
       `),
     ).toBe("rami_levy chain_only");
+
+    expect(
+      extractSanitizedReceiptHeaderText(`
+        קרפור
+        סניף אשקלון
+        35000458360 קולגייט אופטיק וויט 22.80
+      `),
+    ).toBe("carrefour chain_only");
+
+    expect(
+      extractSanitizedReceiptHeaderText(`
+        קרפור ושופרסל
+        7290012345678 מוצר בדיקה 9.90
+      `),
+    ).toBeNull();
   });
 });
 

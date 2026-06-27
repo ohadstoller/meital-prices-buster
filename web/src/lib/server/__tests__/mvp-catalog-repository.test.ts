@@ -66,9 +66,8 @@ describe("calculateScanSessionTotals", () => {
     );
 
     expect(source).toContain("inactive_candidate_only_until_evaluator_promotion");
-    expect(source).toContain("const LATEST_PORTAL_STAGING_SNAPSHOT_DATE_SQL");
-    expect(source).toContain("import_snapshots.source = 'portal'");
-    expect(source).toContain("row_counts->>'staging_rows'");
+    expect(source).toContain("DISTINCT ON (store_prices.store_id)");
+    expect(source).not.toContain("LATEST_PORTAL_STAGING_SNAPSHOT_DATE_SQL");
     expect(source).toContain("const REGULAR_PRICE_LATERAL_JOIN_SQL");
     expect(source).toContain("const EFFECTIVE_PRICE_LATERAL_JOIN_SQL");
     expect(source).toContain("to_regclass('public.effective_store_prices')");

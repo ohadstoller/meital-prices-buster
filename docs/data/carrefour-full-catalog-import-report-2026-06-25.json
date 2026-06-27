@@ -1,0 +1,97 @@
+{
+  "artifactKind": "carrefour_full_catalog_import_result",
+  "artifactVersion": "1.0",
+  "capabilityFlags": {
+    "aliasActivationAllowed": false,
+    "carrefourShortCodeMatchingEnabled": true,
+    "fuzzyMatchingAllowed": false,
+    "localDatabaseWrite": true,
+    "productionWrite": false,
+    "unsafePromosApplied": false
+  },
+  "databaseTarget": {
+    "database": "meital_combined_carrefour_local_20260625",
+    "host": "local-socket",
+    "localOnlyEnforced": true
+  },
+  "databaseCounts": {
+    "chainId": 40,
+    "effectiveStorePrices": 787175,
+    "safePromoEffectivePrices": 0,
+    "chainShortCodeCandidates": 64,
+    "sourceProducts": 18684,
+    "replacedOperationalPrices": {
+      "effectiveStorePrices": 0,
+      "storePrices": 0
+    },
+    "staleOperationalCleanup": {
+      "chainShortCodeCandidates": 0,
+      "effectiveStorePrices": 0,
+      "identityAliases": 0,
+      "productMatchCandidates": 0,
+      "promotions": 0,
+      "sourceAliases": 0,
+      "sourceProducts": 0,
+      "storePrices": 0
+    },
+    "stagingPriceRows": 825662,
+    "stagingPromoRows": 4490316,
+    "storePrices": 787175,
+    "stores": 150,
+    "importSnapshotId": "42"
+  },
+  "generatedAt": "2026-06-25T20:54:15.358Z",
+  "mode": "write",
+  "paths": {
+    "collision": "docs/data/carrefour-source-code-collision-summary-2026-06-25.json",
+    "manifest": "docs/data/carrefour-full-catalog-manifest-2026-06-25.json",
+    "promoSafety": "docs/data/carrefour-promofull-safety-report-2026-06-25.json",
+    "stagingSummary": "docs/data/carrefour-full-catalog-staging-summary-2026-06-25.json",
+    "storeCoverage": "docs/data/carrefour-store-metadata-coverage-2026-06-25.json"
+  },
+  "status": "completed",
+  "summary": {
+    "acceptedSourceCodes": 18684,
+    "coverage": {
+      "branchCount": 150,
+      "fileCount": 3987,
+      "missingPriceBranches": [
+        "059",
+        "120",
+        "140",
+        "191",
+        "414",
+        "558"
+      ],
+      "missingPriceFullBranches": [
+        "059",
+        "191"
+      ],
+      "missingPromoBranches": [
+        "059",
+        "116",
+        "140",
+        "191",
+        "414",
+        "558",
+        "870"
+      ],
+      "missingPromoFullBranches": [
+        "059",
+        "191",
+        "2750"
+      ],
+      "selectedPriceFullFiles": 148,
+      "selectedPromoFullFiles": 147,
+      "selectedStoreFile": "Stores7290055700007-000-20260625-000100.xml"
+    },
+    "downloadedFiles": 296,
+    "priceDocuments": 148,
+    "priceRows": 825662,
+    "promoDocuments": 147,
+    "promoRows": 4490316,
+    "safePromoRows": 0,
+    "stagingWarnings": 26,
+    "storeRows": 150
+  }
+}

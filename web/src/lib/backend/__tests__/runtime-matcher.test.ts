@@ -987,6 +987,51 @@ describe("buildRuntimeScanResponse", () => {
     });
   });
 
+  it("matches Carrefour four-digit private source codes with Carrefour receipt context", () => {
+    const report = buildRuntimeScanResponse({
+      receiptLines: [
+        {
+          id: "line_carrefour_cucumber",
+          rawName: "מלפפון",
+          itemCode: "1502",
+          lineTotal: 8,
+        },
+      ],
+      catalogRows: [
+        {
+          ...baseRow,
+          sourceProductId: "sp_carrefour_cucumber",
+          sourceItemCode: "1502",
+          sourceItemName: "מלפפון",
+          normalizedSourceName: "מלפפון",
+          barcodeKind: "chain_private",
+          canonicalProductId: "cp_carrefour_cucumber",
+          canonicalName: "מלפפון",
+          normalizedCanonicalName: "מלפפון",
+          chainCode: "7290055700007",
+          chainName: "carrefour",
+          chainHebrewName: "קרפור",
+          storeName: "קרפור סיטי",
+          price: 5.9,
+        },
+      ],
+      receiptStore: { name: "קרפור סיטי", chain: "קרפור", city: "רמת השרון" },
+      snapshotDate: "2026-06-10",
+      enableLivePriceComparison: true,
+    });
+
+    expect(report.scanResponse.products).toHaveLength(1);
+    expect(report.scanResponse.products[0]).toMatchObject({
+      barcode: null,
+      matchType: "source_code",
+      matchEvidence: {
+        kind: "private_source_code",
+        matchedValue: "1502",
+      },
+    });
+    expect(report.unmatchedLines).toEqual([]);
+  });
+
   it("matches Shufersal chain short codes through a guarded global suffix candidate", () => {
     const report = buildRuntimeScanResponse({
       receiptLines: [
@@ -1086,6 +1131,135 @@ describe("buildRuntimeScanResponse", () => {
         kind: "chain_short_code",
         matchedValue: "000019",
         sourceName: "דבש לחיץ 400 גרם",
+        sourceBacked: true,
+        runtimeOnly: true,
+        evaluatorGuarded: true,
+      },
+    });
+    expect(report.unmatchedLines).toEqual([]);
+  });
+
+  it("compares Shufersal short-code matches against cross-chain global peers", () => {
+    const report = buildRuntimeScanResponse({
+      receiptLines: [
+        {
+          id: "line_bisli_short_code",
+          rawName: "ביסלי גריל 70 גרם",
+          itemCode: "66141",
+          lineTotal: 3.59,
+        },
+      ],
+      catalogRows: [
+        {
+          ...baseRow,
+          sourceProductId: "sp_shufersal_bisli_grill",
+          sourceItemCode: "7290000066141",
+          chainShortCodes: ["66141"],
+          chainShortCodeChainKey: "shufersal",
+          sourceItemName: "ביסלי גריל 70 גרם",
+          normalizedSourceName: "ביסלי גריל 70 גרם",
+          canonicalProductId: "cp_bisli_grill",
+          canonicalName: "ביסלי גריל 70 גרם",
+          normalizedCanonicalName: "ביסלי גריל 70 גרם",
+          chainCode: "7290027600007",
+          chainName: "shufersal",
+          chainHebrewName: "שופרסל",
+          price: 2.9,
+          unitPrice: 2.9,
+        },
+        {
+          ...baseRow,
+          sourceProductId: "sp_carrefour_bisli_grill",
+          sourceItemCode: "7290000066141",
+          chainShortCodes: ["66141"],
+          chainShortCodeChainKey: "shufersal",
+          sourceItemName: "ביסלי גריל 70גרם",
+          normalizedSourceName: "ביסלי גריל 70 גרם",
+          canonicalProductId: "cp_bisli_grill",
+          canonicalName: "ביסלי גריל 70 גרם",
+          normalizedCanonicalName: "ביסלי גריל 70 גרם",
+          chainCode: "7290055700007",
+          chainName: "carrefour",
+          chainHebrewName: "קרפור",
+          storeName: "קרפור מרקט",
+          price: 2.4,
+          unitPrice: 2.4,
+        },
+      ],
+      enableLivePriceComparison: true,
+      enableChainShortCodeMatching: true,
+      receiptStore: { name: "שופרסל", chain: "שופרסל", city: "Ramat Gan" },
+      snapshotDate: "2026-06-10",
+    });
+
+    expect(report.scanResponse.products).toHaveLength(1);
+    expect(report.scanResponse.products[0]).toMatchObject({
+      name: "ביסלי גריל 70 גרם",
+      matchType: "chain_short_code",
+      cheapestChain: "קרפור",
+      cheapestStore: "קרפור מרקט",
+      priceFair: 2.4,
+      diff: 1.19,
+      matchEvidence: {
+        kind: "chain_short_code",
+        matchedValue: "66141",
+        sourceName: "ביסלי גריל 70גרם",
+      },
+    });
+  });
+
+  it("matches Carrefour four-digit short codes through a guarded global candidate", () => {
+    const report = buildRuntimeScanResponse({
+      receiptLines: [
+        {
+          id: "line_carrefour_zucchini",
+          rawName: "קישוא זוקיני",
+          itemCode: "4051",
+          lineTotal: 11.25,
+          quantity: 0.945,
+          unitPrice: 11.9,
+          priceComparisonBasis: "unit_price",
+        },
+      ],
+      catalogRows: [
+        {
+          ...baseRow,
+          sourceProductId: "sp_carrefour_zucchini",
+          sourceItemCode: "7290000004051",
+          chainShortCodes: ["4051"],
+          sourceItemName: "קישוא זוקיני",
+          normalizedSourceName: "קישוא זוקיני",
+          barcodeKind: "global_ean13",
+          canonicalProductId: "cp_carrefour_zucchini",
+          canonicalName: "קישוא זוקיני",
+          normalizedCanonicalName: "קישוא זוקיני",
+          chainCode: "7290055700007",
+          chainName: "carrefour",
+          chainHebrewName: "קרפור",
+          storeName: "קרפור סיטי",
+          storeCity: "רמת השרון",
+          price: 8.9,
+          unitPrice: 8.9,
+        },
+      ],
+      enableLivePriceComparison: true,
+      enableChainShortCodeMatching: true,
+      receiptStore: { name: "קרפור סיטי", chain: "קרפור", city: "רמת השרון" },
+      snapshotDate: "2026-06-10",
+    });
+
+    expect(report.scanResponse.products).toHaveLength(1);
+    expect(report.scanResponse.products[0]).toMatchObject({
+      name: "קישוא זוקיני",
+      barcode: null,
+      matchType: "chain_short_code",
+      pricePaid: 11.25,
+      priceFair: 8.41,
+      diff: 2.84,
+      matchEvidence: {
+        kind: "chain_short_code",
+        matchedValue: "4051",
+        sourceName: "קישוא זוקיני",
         sourceBacked: true,
         runtimeOnly: true,
         evaluatorGuarded: true,
@@ -1844,11 +2018,11 @@ describe("buildRuntimeScanResponse", () => {
     ]);
   });
 
-  it("does not compare exact source rows whose price snapshot is stale", () => {
+  it("compares exact source rows from an older chain snapshot when the repository returned latest rows", () => {
     const report = buildRuntimeScanResponse({
       receiptLines: [
         {
-          id: "line_stale",
+          id: "line_mixed_snapshot",
           rawName: "חלב",
           itemCode: "7290004131074",
           lineTotal: 7.5,
@@ -1867,21 +2041,24 @@ describe("buildRuntimeScanResponse", () => {
       snapshotDate: "2026-06-10",
     });
 
-    expect(report.scanResponse.products).toEqual([]);
-    expect(report.unmatchedLines).toEqual([
-      expect.objectContaining({
-        lineId: "line_stale",
-        reason: "matched_source_stale_or_no_comparable_price",
-      }),
-    ]);
+    expect(report.scanResponse.products).toHaveLength(1);
+    expect(report.scanResponse.products[0]).toMatchObject({
+      barcode: "7290004131074",
+      pricePaid: 7.5,
+      priceFair: 5.9,
+      diff: 1.6,
+      matchType: "barcode",
+    });
+    expect(report.unmatchedLines).toEqual([]);
     expect(report.scanResponse.matchDiagnostics).toEqual([
       expect.objectContaining({
-        lineId: "line_stale",
-        status: "found_stale_or_no_comparable_price",
-        reason: "matched_source_stale_or_no_comparable_price",
+        lineId: "line_mixed_snapshot",
+        status: "found_cheaper",
+        reason: "found_strictly_cheaper",
+        selectedPrice: 5.9,
       }),
     ]);
-    expect(report.capabilityFlags.livePriceComparisonReady).toBe(false);
+    expect(report.capabilityFlags.livePriceComparisonReady).toBe(true);
   });
 
   it("keeps only cheaper rows in live comparison evidence for mixed receipts", () => {

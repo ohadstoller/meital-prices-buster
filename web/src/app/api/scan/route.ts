@@ -1,5 +1,4 @@
 import {
-  buildManualSeedDemoReceiptLines,
   buildRuntimeScanResponse,
 } from "@/lib/backend/runtime-matcher";
 import {
@@ -248,26 +247,20 @@ async function resolveReceiptIntake(parsedRequest: ParsedScanRequest) {
   const ocrProviderConfigured = isGoogleVisionConfigured();
   const ocrProviderExecutionAllowed = isGoogleVisionOcrExecutionAllowed();
 
-  if (!parsedRequest.uploadedImage || !ocrProviderExecutionAllowed) {
-    const receiptLines = buildManualSeedDemoReceiptLines();
-    return {
-      blockers: [
-        ocrProviderConfigured
-          ? "test_only_ocr_execution_not_enabled"
-          : "ocr_provider_not_configured_or_not_benchmarked",
-        "manual_seed_demo_not_receipt_evidence",
-      ],
-      evidenceStatus: "demo_only_not_ocr_or_live_proof" as const,
-      mode: "manual_seed_demo_without_ocr" as const,
-      ocrAttempted: false,
-      ocrProviderConfigured,
-      ocrProviderExecutionAllowed,
-      ocrExactCodeRuntimeFeedAccepted: false,
-      detectedReceiptTotal: null,
-      sanitizedHeaderText: null,
-      diagnostics: buildManualIntakeDiagnostics(receiptLines.length),
-      receiptLines,
-    };
+  if (!parsedRequest.uploadedImage) {
+    throw new ScanRequestValidationError(
+      "BAD_PHOTO",
+      "Receipt scan requests must include an uploaded image.",
+    );
+  }
+
+  if (!ocrProviderExecutionAllowed) {
+    throw new ScanRequestValidationError(
+      "OCR_FAILED",
+      ocrProviderConfigured
+        ? "OCR execution is disabled for this local environment."
+        : "OCR is not configured for this local environment.",
+    );
   }
 
   try {
@@ -362,6 +355,13 @@ function resolveRuntimeReceiptStore(
       ...requestStore,
       chain: "רמי לוי",
       name: requestStore.name === "MVP proof receipt" ? "רמי לוי" : requestStore.name,
+    };
+  }
+  if (headerText.includes("carrefour")) {
+    return {
+      ...requestStore,
+      chain: "קרפור",
+      name: requestStore.name === "MVP proof receipt" ? "קרפור" : requestStore.name,
     };
   }
   return requestStore;

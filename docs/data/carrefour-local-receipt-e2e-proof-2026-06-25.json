@@ -1,0 +1,164 @@
+{
+  "artifactKind": "carrefour_local_receipt_e2e_proof",
+  "artifactVersion": "1.0",
+  "generatedAt": "2026-06-25T19:59:16Z",
+  "branch": "codex/carrefour-full-catalog-import",
+  "database": "meital_carrefour_catalog_local_20260625",
+  "receiptImageSource": "local_user_provided_carrefour_receipt_image_not_committed",
+  "runtimeFlags": {
+    "enableChainShortCodeMatching": true,
+    "nextPublicEnableMocks": false,
+    "googleVisionExecutionAllowed": true
+  },
+  "localDatabaseCounts": {
+    "sourceProducts": 18684,
+    "stores": 150,
+    "storePrices": 787173,
+    "effectiveStorePrices": 787173,
+    "activeCarrefourShortCodeCandidates": 64
+  },
+  "candidateEvidence": {
+    "chainKey": "carrefour",
+    "shortCode": "4051",
+    "globalItemCode": "7290000004051",
+    "candidateStatus": "active_runtime",
+    "sourceProductId": "40135",
+    "canonicalProductId": "22585",
+    "suffixLength": 4,
+    "blockers": [],
+    "sourceName": "קישוא זוקיני",
+    "importSnapshotId": "25"
+  },
+  "catalogMissVerification": {
+    "879046": {
+      "presentInCarrefourSourceProducts": false
+    },
+    "7290016334579": {
+      "presentInCarrefourSourceProducts": false,
+      "nearestObservedCarrefourCodePrefixSample": "7290016334562",
+      "decision": "no_fuzzy_or_digit_correction"
+    },
+    "1502": {
+      "presentInCarrefourSourceProducts": true,
+      "sourceName": "מלפפון",
+      "heldOutReason": "receipt_price_math_ambiguous"
+    },
+    "19064855": {
+      "presentInCarrefourSourceProducts": true,
+      "sourceName": "תפו\"א בייבי פרימיום",
+      "heldOutReason": "receipt_price_math_ambiguous"
+    }
+  },
+  "apiScanSmoke": {
+    "status": 200,
+    "productsCount": 10,
+    "unmatchedCount": 4,
+    "receiptLineCount": 14,
+    "matchedValues": [
+      "7290107932080",
+      "3560071008666",
+      "7290005287251",
+      "7290118521679",
+      "1556",
+      "1504",
+      "1547",
+      "1683",
+      "4051",
+      "1567"
+    ],
+    "matchTypes": {
+      "barcode": 4,
+      "source_code": 5,
+      "chain_short_code": 1
+    },
+    "trueCatalogMissRows": [
+      {
+        "itemCode": "879046",
+        "name": "כרטיים פרימיום",
+        "reason": "no_seed_source_match",
+        "priceComparisonBasis": "blocked_multiplier"
+      },
+      {
+        "itemCode": "7290016334579",
+        "name": "OCR line 40",
+        "reason": "no_seed_source_match",
+        "priceComparisonBasis": "line_total"
+      }
+    ],
+    "identityFoundPriceBlockedRows": [
+      {
+        "itemCode": "19064855",
+        "name": "תפו\"א נייני פר",
+        "reason": "ambiguous_receipt_unit_price",
+        "priceComparisonBasis": "blocked_multiplier"
+      },
+      {
+        "itemCode": "1502",
+        "name": "מלפפון",
+        "reason": "ambiguous_receipt_unit_price",
+        "priceComparisonBasis": "blocked_multiplier"
+      }
+    ],
+    "apiHeldOutRows": [
+      {
+        "itemCode": "879046",
+        "name": "כרטיים פרימיום",
+        "reason": "no_seed_source_match",
+        "priceComparisonBasis": "blocked_multiplier"
+      },
+      {
+        "itemCode": "19064855",
+        "name": "תפו\"א נייני פר",
+        "reason": "ambiguous_receipt_unit_price",
+        "priceComparisonBasis": "blocked_multiplier"
+      },
+      {
+        "itemCode": "7290016334579",
+        "name": "OCR line 40",
+        "reason": "no_seed_source_match",
+        "priceComparisonBasis": "line_total"
+      },
+      {
+        "itemCode": "1502",
+        "name": "מלפפון",
+        "reason": "ambiguous_receipt_unit_price",
+        "priceComparisonBasis": "blocked_multiplier"
+      }
+    ]
+  },
+  "browserUploadSmoke": {
+    "entryUrl": "http://127.0.0.1:3000/scan",
+    "finalUrl": "http://127.0.0.1:3000/chat",
+    "status": 200,
+    "productsCount": 10,
+    "unmatchedCount": 4,
+    "receiptLineCount": 14,
+    "matchedValues": [
+      "7290107932080",
+      "3560071008666",
+      "7290005287251",
+      "7290118521679",
+      "1556",
+      "1504",
+      "1547",
+      "1683",
+      "4051",
+      "1567"
+    ],
+    "matchTypes": {
+      "barcode": 4,
+      "source_code": 5,
+      "chain_short_code": 1
+    },
+    "has4051ChainShortCodeMatch": true,
+    "has1502IdentityFoundPriceBlocked": true
+  },
+  "notes": [
+    "The normal upload API path was used with the real Carrefour receipt image; the transcribed /local/carrefour-receipt page was removed.",
+    "The API proof has 14 parsed receipt rows: 10 safe customer-facing product rows, 2 true catalog misses, and 2 identity-found rows held out of cheaper-claim math because receipt price evidence is ambiguous.",
+    "The remaining true misses were checked directly against local Carrefour source_products; no fuzzy or digit-correction match was used.",
+    "A full cached import retry reached the candidate write step and rolled back on the legacy suffix-length constraint; migrations 006 and 007 now fix the local schema.",
+    "The Carrefour candidate table was backfilled locally from already-imported source_products using the shared buildChainShortCodeCandidateRows implementation and latest completed snapshot 25.",
+    "Unsafe promos remain excluded from effective prices."
+  ]
+}

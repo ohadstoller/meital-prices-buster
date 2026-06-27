@@ -8,11 +8,12 @@ describe("Landing copy", () => {
 
     expect(
       screen.getByText(
-        "מניינים? נעשה את זה קצר - אני מיטל מכסחת המחירים ואני מנצלת את הבינה המלאכותית בשביל שכולנו נשלם פחות בסופר. נגיד..."
+        "מניינים? נעשה את זה קצר - אני מיטל מכסחת המחירים ואני מנצלת את הבינה המלאכותית בשביל שכולנו נשלם פחות בסופר."
       )
     ).toBeInTheDocument();
-    expect(screen.getByText("זה יכל בקלות להיות")).toBeInTheDocument();
-    expect(screen.getByText("גנבו אותך ב")).toBeInTheDocument();
+    expect(
+      screen.getByText("התוצאה תיבנה רק מהקבלה שתעלו עכשיו.")
+    ).toBeInTheDocument();
     expect(
       screen.getByText(
         "זה עניין עקרוני אצלי לעזור לחסוך ואשמח גם לעשות את זה לך."
@@ -29,5 +30,10 @@ describe("Landing copy", () => {
     expect(screen.queryByText(/תרצי/)).not.toBeInTheDocument();
     expect(screen.queryByText(/שלחי/)).not.toBeInTheDocument();
     expect(screen.queryByText(/גנבו לך/)).not.toBeInTheDocument();
+    expect(screen.queryByText(/קבלה לדוגמה/)).not.toBeInTheDocument();
+    expect(screen.queryByText(/שופרסל/)).not.toBeInTheDocument();
+    expect(screen.queryByText(/247.80/)).not.toBeInTheDocument();
+    expect(screen.queryByText(/194.20/)).not.toBeInTheDocument();
+    expect(screen.queryByText(/54 שקלים/)).not.toBeInTheDocument();
   });
 });

@@ -134,6 +134,80 @@ describe("buildChainShortCodeCandidateRows", () => {
 
     expect(rows).toEqual([]);
   });
+
+  it("marks a unique Carrefour padded global code as an active four-digit candidate", () => {
+    const rows = buildChainShortCodeCandidateRows([
+      sourceRow({
+        chainCode: "7290055700007",
+        chainName: "carrefour",
+        chainHebrewName: "קרפור",
+        sourceProductId: "40135",
+        sourceItemCode: "7290000004051",
+        sourceItemName: "קישוא זוקיני",
+        canonicalProductId: "22585",
+        canonicalName: "קישוא זוקיני",
+      }),
+      sourceRow({
+        chainCode: "7290055700007",
+        chainName: "carrefour",
+        chainHebrewName: "קרפור",
+        sourceProductId: "47840",
+        sourceItemCode: "7290000244051",
+        sourceItemName: "סבון נוזלי טרופי הוו",
+        canonicalProductId: "25203",
+        canonicalName: "סבון נוזלי טרופי הוו",
+      }),
+    ]);
+
+    expect(rows).toEqual([
+      expect.objectContaining({
+        chainKey: "carrefour",
+        shortCode: "4051",
+        globalItemCode: "7290000004051",
+        sourceProductId: "40135",
+        canonicalProductId: "22585",
+        suffixLength: 4,
+        candidateStatus: "active_runtime",
+        blockers: [],
+      }),
+    ]);
+  });
+
+  it("blocks a Carrefour padded global code when an exact chain-private code exists", () => {
+    const rows = buildChainShortCodeCandidateRows([
+      sourceRow({
+        chainCode: "7290055700007",
+        chainName: "carrefour",
+        chainHebrewName: "קרפור",
+        sourceProductId: "global_4051",
+        sourceItemCode: "7290000004051",
+        sourceItemName: "קישוא זוקיני",
+        canonicalProductId: "canonical_zucchini",
+        canonicalName: "קישוא זוקיני",
+      }),
+      sourceRow({
+        chainCode: "7290055700007",
+        chainName: "carrefour",
+        chainHebrewName: "קרפור",
+        sourceProductId: "private_4051",
+        sourceItemCode: "4051",
+        sourceItemName: "מוצר פרטי אחר",
+        barcodeKind: "chain_private",
+        canonicalProductId: "canonical_private",
+        canonicalName: "מוצר פרטי אחר",
+      }),
+    ]);
+
+    expect(rows).toEqual([
+      expect.objectContaining({
+        chainKey: "carrefour",
+        shortCode: "4051",
+        globalItemCode: "7290000004051",
+        candidateStatus: "blocked_ambiguous",
+        blockers: ["exact_chain_private_code_exists"],
+      }),
+    ]);
+  });
 });
 
 function sourceRow(

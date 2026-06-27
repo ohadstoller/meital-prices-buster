@@ -41,6 +41,7 @@ export interface RuntimeCatalogRow {
   sourceProductId: string;
   sourceItemCode: string;
   chainShortCodes?: string[] | null;
+  chainShortCodeChainKey?: string | null;
   sourceItemName: string;
   normalizedSourceName: string;
   barcodeKind: string;
@@ -184,7 +185,7 @@ const ZERO_FLAGS: RuntimeCapabilityFlags = {
     releaseStatus: "diagnostic_until_live_smoke",
   },
 };
-const RUNTIME_SOURCE_CODE = /^[0-9]{5,14}$/;
+const RUNTIME_SOURCE_CODE = /^[0-9]{4,14}$/;
 
 export function buildRuntimeScanResponse(
   input: RuntimeMatcherInput,
@@ -221,7 +222,7 @@ export function buildRuntimeScanResponse(
     (row) => row.price !== null,
   );
   const currentStorePricesAvailable = [...input.catalogRows, ...activeAliasRows].some(
-    (row) => isComparablePricedCatalogRow(row, input.snapshotDate),
+    isComparablePricedCatalogRow,
   );
   const comparisonScope = buildComparisonScope([
     ...input.catalogRows,
@@ -625,7 +626,7 @@ function matchGroupOrPushUnmatched(
 
   if (
     priceComparisonRequested &&
-    !hasComparablePricedCatalogRow(customerFacingGroup.rows, snapshotDate)
+    !hasComparablePricedCatalogRow(customerFacingGroup.rows)
   ) {
     pushUnmatchedLine(unmatchedLines, line, staleOrNoComparableReason);
     pushMatchDiagnostic(
@@ -784,7 +785,7 @@ function buildChainShortCodeIndex(catalogRows: RuntimeCatalogRow[]) {
   const rowsByShortCode = new Map<string, RuntimeCatalogRow[]>();
 
   for (const row of catalogRows) {
-    const chainKey = classifyCatalogRowChain(row);
+    const chainKey = classifyChainShortCodeOrigin(row) ?? classifyCatalogRowChain(row);
     if (!chainKey) continue;
     if (!isGlobalCatalogBarcodeKind(row.barcodeKind)) continue;
     if (!/^[0-9]{8,14}$/.test(row.sourceItemCode)) continue;
@@ -819,6 +820,14 @@ function buildChainShortCodeIndex(catalogRows: RuntimeCatalogRow[]) {
 
 function chainShortCodeIndexKey(chainKey: SupportedChainKey, shortCode: string) {
   return `${chainKey}:${shortCode}`;
+}
+
+function classifyChainShortCodeOrigin(row: RuntimeCatalogRow): SupportedChainKey | null {
+  return row.chainShortCodeChainKey === "shufersal" ||
+    row.chainShortCodeChainKey === "rami_levy" ||
+    row.chainShortCodeChainKey === "carrefour"
+    ? row.chainShortCodeChainKey
+    : null;
 }
 
 function findExactSourceCodeGroup(
@@ -884,7 +893,7 @@ function buildActiveAliasIndex(activeAliasRows: RuntimeActiveAliasRow[]) {
   return grouped;
 }
 
-type SupportedChainKey = "shufersal" | "rami_levy";
+type SupportedChainKey = "shufersal" | "rami_levy" | "carrefour";
 
 function choosePrivateSourceCodeGroup(
   group: CatalogGroup | "ambiguous" | undefined,
@@ -937,6 +946,14 @@ function classifySupportedChain(
     return "rami_levy";
   }
 
+  if (
+    normalized.includes("7290055700007") ||
+    normalized.includes("carrefour") ||
+    normalized.includes("קרפור")
+  ) {
+    return "carrefour";
+  }
+
   return null;
 }
 
@@ -978,7 +995,8 @@ function chooseChainShortCodeGroup(
   }
 
   const sourceCode = normalizeSourceCode(line.itemCode);
-  if (!sourceCode || sourceCode.length < 5 || sourceCode.length > 7) {
+  const minLength = receiptChainKey === "carrefour" ? 4 : 5;
+  if (!sourceCode || sourceCode.length < minLength || sourceCode.length > 7) {
     return undefined;
   }
 
@@ -1178,12 +1196,15 @@ function hasPricedCatalogRow(rows: RuntimeCatalogRow[]) {
   return rows.some((row) => row.price !== null);
 }
 
-function hasComparablePricedCatalogRow(rows: RuntimeCatalogRow[], snapshotDate: string) {
-  return rows.some((row) => isComparablePricedCatalogRow(row, snapshotDate));
+function hasComparablePricedCatalogRow(rows: RuntimeCatalogRow[]) {
+  return rows.some(isComparablePricedCatalogRow);
 }
 
-function isComparablePricedCatalogRow(row: RuntimeCatalogRow, snapshotDate: string) {
-  return row.price !== null && row.snapshotDate === snapshotDate;
+function isComparablePricedCatalogRow(row: RuntimeCatalogRow) {
+  // The repository already returns the latest price row per source/store. In a
+  // combined multi-chain DB, chains can legitimately have different latest
+  // snapshot dates; a newer Carrefour snapshot must not hide Shufersal/Rami rows.
+  return row.price !== null && row.snapshotDate !== null;
 }
 
 function toMatchedProduct(
@@ -1319,7 +1340,7 @@ function chooseBestCatalogRow(
 ): RuntimeCatalogRow {
   const comparableRows =
     livePriceComparisonReady && snapshotDate
-      ? rows.filter((row) => isComparablePricedCatalogRow(row, snapshotDate))
+      ? rows.filter(isComparablePricedCatalogRow)
       : rows;
   const quantityEligibleRows = comparableRows.filter((row) =>
     isPriceRowEligibleForReceiptQuantity(row, receiptQuantity),

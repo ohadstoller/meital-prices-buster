@@ -15,6 +15,18 @@ const broadMatchingMigrationSql = readFileSync(
   path.join(webRoot, "db/migrations/004_match_keys_promos_effective_prices.sql"),
   "utf8",
 );
+const inactiveAliasLookupMigrationSql = readFileSync(
+  path.join(webRoot, "db/migrations/005_inactive_product_alias_lookup.sql"),
+  "utf8",
+);
+const fourDigitShortCodeMigrationSql = readFileSync(
+  path.join(webRoot, "db/migrations/006_allow_four_digit_chain_short_codes.sql"),
+  "utf8",
+);
+const suffixLengthFixMigrationSql = readFileSync(
+  path.join(webRoot, "db/migrations/007_fix_chain_short_code_suffix_length_check.sql"),
+  "utf8",
+);
 const runnerScript = readFileSync(path.join(webRoot, "scripts/db/migrate.mjs"), "utf8");
 const verifierScript = readFileSync(path.join(webRoot, "scripts/db/verify-schema.mjs"), "utf8");
 
@@ -159,10 +171,14 @@ describe("Phase 1a database migration", () => {
     expect(verifierScript).toContain("verifyConstraints");
     expect(verifierScript).toContain("002_add_global_upca_barcode_kind");
     expect(verifierScript).toContain("004_match_keys_promos_effective_prices");
+    expect(verifierScript).toContain("005_inactive_product_alias_lookup");
+    expect(verifierScript).toContain("006_allow_four_digit_chain_short_codes");
+    expect(verifierScript).toContain("007_fix_chain_short_code_suffix_length_check");
     expect(verifierScript).toContain("884912129512");
     expect(verifierScript).toContain("global_upca");
     expect(verifierScript).toContain("gin_trgm_ops");
     expect(verifierScript).toContain("uniq_active_alias_source");
+    expect(verifierScript).toContain("idx_product_aliases_inactive_norm_type_method");
     expect(runnerScript).toContain("DATABASE_SSL_INSECURE");
     expect(verifierScript).toContain("DATABASE_SSL_INSECURE");
     expect(runnerScript).toContain("rejectUnauthorized: !insecure");
@@ -205,5 +221,36 @@ describe("Phase 1a database migration", () => {
     expect(broadMatchingMigrationSql).toContain("ADD COLUMN IF NOT EXISTS import_snapshot_id");
     expect(broadMatchingMigrationSql).not.toMatch(/\bDROP TABLE\b/iu);
     expect(broadMatchingMigrationSql).not.toMatch(/\bDELETE FROM\b/iu);
+  });
+
+  it("indexes inactive aliases used by safe exact-code import joins", () => {
+    expect(inactiveAliasLookupMigrationSql).toMatch(
+      /CREATE INDEX IF NOT EXISTS idx_product_aliases_inactive_norm_type_method/iu,
+    );
+    expect(inactiveAliasLookupMigrationSql).toMatch(
+      /ON product_aliases\(normalized_alias,\s*alias_type,\s*alias_creation_method\)/iu,
+    );
+    expect(inactiveAliasLookupMigrationSql).toMatch(/WHERE active = false/iu);
+    expect(inactiveAliasLookupMigrationSql).not.toMatch(/\bUPDATE\b|\bDELETE\b|\bDROP\b/iu);
+  });
+
+  it("allows guarded four-digit chain short-code candidates", () => {
+    expect(fourDigitShortCodeMigrationSql).toMatch(
+      /CHECK \(short_code ~ '\^\[0-9\]\{4,7\}\$'\)/iu,
+    );
+    expect(fourDigitShortCodeMigrationSql).toMatch(
+      /CHECK \(suffix_length BETWEEN 4 AND 7 AND suffix_length = length\(short_code\)\)/iu,
+    );
+    expect(fourDigitShortCodeMigrationSql).not.toMatch(/\bDROP TABLE\b/iu);
+    expect(fourDigitShortCodeMigrationSql).not.toMatch(/\bDELETE FROM\b/iu);
+  });
+
+  it("replaces the legacy suffix-length check for four-digit short codes", () => {
+    expect(suffixLengthFixMigrationSql).toMatch(/DROP CONSTRAINT %I/iu);
+    expect(suffixLengthFixMigrationSql).toMatch(
+      /CHECK \(suffix_length BETWEEN 4 AND 7 AND suffix_length = length\(short_code\)\)/iu,
+    );
+    expect(suffixLengthFixMigrationSql).not.toMatch(/\bDROP TABLE\b/iu);
+    expect(suffixLengthFixMigrationSql).not.toMatch(/\bDELETE FROM\b/iu);
   });
 });

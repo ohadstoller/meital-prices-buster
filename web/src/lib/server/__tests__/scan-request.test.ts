@@ -4,6 +4,32 @@ import { describe, expect, it } from "vitest";
 import { parseScanRequest, ScanRequestValidationError } from "../scan-request";
 
 describe("parseScanRequest", () => {
+  it("rejects non-upload requests without supplied receipt lines instead of using seed demo rows", async () => {
+    const request = new Request("http://localhost/api/scan", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({}),
+    });
+
+    await expect(parseScanRequest(request)).rejects.toMatchObject({
+      code: "BAD_PHOTO",
+    } satisfies Partial<ScanRequestValidationError>);
+  });
+
+  it("rejects multipart requests without an image or supplied receipt lines", async () => {
+    const form = new FormData();
+    form.set("debug", "1");
+    const request = new Request("http://localhost/api/scan", {
+      method: "POST",
+      headers: { "content-length": "512" },
+      body: form,
+    });
+
+    await expect(parseScanRequest(request)).rejects.toMatchObject({
+      code: "BAD_PHOTO",
+    } satisfies Partial<ScanRequestValidationError>);
+  });
+
   it("rejects supplied JSON manual lines when none are valid", async () => {
     const request = new Request("http://localhost/api/scan", {
       method: "POST",
