@@ -94,6 +94,74 @@ describe("published-prices store metadata backfill CLI", () => {
     });
   });
 
+  it("infers missing Osher Ad Stores SubChainID from the selected PriceFull manifest", () => {
+    const tempRoot = createTempRoot();
+    const storesPath = writeUtf16Le(
+      tempRoot,
+      "Stores7290103152017-000-20260627-080500.xml",
+      buildOsherStoresXml({ includeSubChainId: false }),
+    );
+    const manifestPath = writeJson(tempRoot, "manifest.json", {
+      artifactKind: "osher_ad_full_catalog_manifest",
+      chain: {
+        chainCode: "7290103152017",
+        chainKey: "osher_ad",
+      },
+      selectedFiles: [
+        {
+          fileName: "PriceFull7290103152017-001-001-20260627-140501.gz",
+          storeId: "001",
+          subChainId: "001",
+        },
+        {
+          fileName: "PriceFull7290103152017-001-002-20260627-140501.gz",
+          storeId: "002",
+          subChainId: "001",
+        },
+      ],
+    });
+
+    const result = runScript([
+      "--chain",
+      "osher_ad",
+      "--stores-file",
+      storesPath,
+      "--manifest",
+      manifestPath,
+      "--report-detail",
+      "full",
+    ]);
+
+    expect(result.status).toBe(0);
+    expect(result.stderr).toBe("");
+    const report = JSON.parse(result.stdout);
+    expect(report).toMatchObject({
+      counts: {
+        extraMetadataStores: 1,
+        missingMetadataStores: 0,
+        parsedPriceFullStores: 2,
+        parsedStoresMetadata: 3,
+      },
+      status: "dry_run_metadata_coverage_gap",
+      storeIdStrategy: "store_id",
+    });
+    expect(report.coverage).toMatchObject({
+      extraMetadataStores: ["003"],
+      missingMetadataStores: [],
+    });
+    expect(report.portalStores[0]).toMatchObject({
+      externalStoreId: "001",
+      raw: {
+        StoreID: "001",
+        SubChainID: null,
+        SubChainIDInferredFromManifest: "001",
+        store_ref: "store_osher_ad_001",
+        sub_chain_id_source: "pricefull_manifest_store_unique_sub_chain",
+      },
+      subChainId: "001",
+    });
+  });
+
   it("requires an explicit database URL before write mode and ignores ambient DATABASE_URL", () => {
     const tempRoot = createTempRoot();
     const storesPath = writeUtf16Le(tempRoot, "Stores7290103152017-000-20260627-080500.xml", buildOsherStoresXml());
@@ -184,14 +252,14 @@ function runScript(args: string[], envOverrides: Record<string, string | undefin
   });
 }
 
-function buildOsherStoresXml() {
+function buildOsherStoresXml({ includeSubChainId = true }: { includeSubChainId?: boolean } = {}) {
   return `
     <Root>
       <ChainID>7290103152017</ChainID>
       <ChainName>אושר עד</ChainName>
       <Stores>
         <Store>
-          <SubChainID>001</SubChainID>
+          ${includeSubChainId ? "<SubChainID>001</SubChainID>" : ""}
           <StoreID>001</StoreID>
           <StoreName>אושר עד בני ברק</StoreName>
           <Address>רחוב הדוגמה 1</Address>
@@ -201,7 +269,7 @@ function buildOsherStoresXml() {
           <ZIPCode>51000</ZIPCode>
         </Store>
         <Store>
-          <SubChainID>001</SubChainID>
+          ${includeSubChainId ? "<SubChainID>001</SubChainID>" : ""}
           <StoreID>002</StoreID>
           <StoreName>אושר עד ירושלים</StoreName>
           <Address>רחוב הדוגמה 2</Address>
@@ -211,7 +279,7 @@ function buildOsherStoresXml() {
           <ZIPCode>91000</ZIPCode>
         </Store>
         <Store>
-          <SubChainID>001</SubChainID>
+          ${includeSubChainId ? "<SubChainID>001</SubChainID>" : ""}
           <StoreID>003</StoreID>
           <StoreName>אושר עד חיפה</StoreName>
           <Address>רחוב הדוגמה 3</Address>

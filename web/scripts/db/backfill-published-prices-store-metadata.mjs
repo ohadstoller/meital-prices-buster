@@ -195,11 +195,13 @@ async function loadInput(options) {
     `Manifest chain key mismatch: expected ${chainConfig.chainKey}, got ${manifest?.chain?.chainKey ?? "missing"}.`,
   );
 
+  const priceFullStoreEntries = priceFullStoreEntriesFromManifest(manifest);
+  const storesWithManifestSubChains = inferMissingStoreSubChains(storesDocument.stores, priceFullStoreEntries);
   const storeIdStrategy = chooseStoreIdStrategy([
-    ...storesDocument.stores,
-    ...priceFullStoreEntriesFromManifest(manifest),
+    ...storesWithManifestSubChains,
+    ...priceFullStoreEntries,
   ]);
-  const portalStores = buildPortalStoreRows(storesDocument.stores, chainConfig, storeIdStrategy);
+  const portalStores = buildPortalStoreRows(storesWithManifestSubChains, chainConfig, storeIdStrategy);
   const priceFullStores = buildPriceFullStoreRows(manifest, chainConfig, storeIdStrategy);
   const coverage = buildCoverage(portalStores, priceFullStores);
 
@@ -298,10 +300,49 @@ function chooseStoreIdStrategy(entries) {
     : "store_id";
 }
 
+function inferMissingStoreSubChains(stores, priceFullEntries) {
+  const subChainsByStoreId = new Map();
+  const allPriceFullSubChains = new Set();
+
+  for (const entry of priceFullEntries) {
+    const storeId = nullableString(entry.storeId);
+    const subChainId = nullableString(entry.subChainId);
+    if (!storeId || !subChainId) continue;
+
+    const subChains = subChainsByStoreId.get(storeId) ?? new Set();
+    subChains.add(subChainId);
+    subChainsByStoreId.set(storeId, subChains);
+    allPriceFullSubChains.add(subChainId);
+  }
+
+  const globalSubChainId = allPriceFullSubChains.size === 1 ? [...allPriceFullSubChains][0] : null;
+
+  return stores.map((store) => {
+    if (nullableString(store.subChainId)) return store;
+
+    const storeSpecificSubChains = subChainsByStoreId.get(nullableString(store.storeId)) ?? new Set();
+    const storeSpecificSubChainId = storeSpecificSubChains.size === 1 ? [...storeSpecificSubChains][0] : null;
+    const inferredSubChainId = storeSpecificSubChainId ?? globalSubChainId;
+
+    if (!inferredSubChainId) return store;
+
+    return {
+      ...store,
+      rawSubChainId: nullableString(store.subChainId),
+      subChainId: inferredSubChainId,
+      subChainIdInferenceSource: storeSpecificSubChainId
+        ? "pricefull_manifest_store_unique_sub_chain"
+        : "pricefull_manifest_chain_unique_sub_chain",
+      subChainIdInferredFromManifest: true,
+    };
+  });
+}
+
 function buildPortalStoreRows(stores, chainConfig, storeIdStrategy) {
   return stores.map((store) => {
     const externalStoreId = externalStoreIdFor(store, storeIdStrategy);
     const storeRef = `store_${chainConfig.chainKey}_${externalStoreId.replace(/[^A-Za-z0-9]+/gu, "_")}`;
+    const rawSubChainId = rawStoreSubChainId(store);
     return {
       address: nullableString(store.address),
       city: null,
@@ -315,9 +356,15 @@ function buildPortalStoreRows(stores, chainConfig, storeIdStrategy) {
         StoreID: nullableString(store.storeId),
         StoreName: nullableString(store.storeName),
         StoreType: nullableString(store.storeType),
-        SubChainID: nullableString(store.subChainId),
+        SubChainID: rawSubChainId,
         ZIPCode: nullableString(store.zipCode),
         city_code: nullableString(store.cityCode),
+        ...(store.subChainIdInferredFromManifest
+          ? {
+              SubChainIDInferredFromManifest: nullableString(store.subChainId),
+              sub_chain_id_source: store.subChainIdInferenceSource,
+            }
+          : {}),
         import_policy: chainConfig.importPolicy,
         metadata_status: "official_metadata_available",
         source_kind: "published_prices_stores_xml",
@@ -329,6 +376,12 @@ function buildPortalStoreRows(stores, chainConfig, storeIdStrategy) {
       subChainId: nullableString(store.subChainId),
     };
   });
+}
+
+function rawStoreSubChainId(store) {
+  return Object.prototype.hasOwnProperty.call(store, "rawSubChainId")
+    ? nullableString(store.rawSubChainId)
+    : nullableString(store.subChainId);
 }
 
 function buildPriceFullStoreRows(manifest, chainConfig, storeIdStrategy) {
@@ -663,5 +716,6 @@ if (import.meta.url === `file://${process.argv[1]}`) {
 export const __testExports = {
   chooseStoreIdStrategy,
   decodePublishedPricesXmlBuffer,
+  inferMissingStoreSubChains,
   parsePublishedPricesStoresXml,
 };
