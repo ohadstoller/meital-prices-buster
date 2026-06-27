@@ -1,0 +1,1202 @@
+#!/usr/bin/env node
+
+import { createHash } from "node:crypto";
+import { readFile } from "node:fs/promises";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import pg from "pg";
+
+const { Client } = pg;
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+const WEB_ROOT = path.resolve(__dirname, "../..");
+const REPO_ROOT = path.resolve(WEB_ROOT, "..");
+
+const CHAIN_CONFIGS = {
+  osher_ad: {
+    chainCode: "7290103152017",
+    chainKey: "osher_ad",
+    hebrewName: "אושר עד",
+    importLockKey: 27,
+    importPolicy: "osher_ad_full_catalog_import_2026_06_27",
+    name: "osher_ad",
+  },
+  rami_levy: {
+    chainCode: "7290058140886",
+    chainKey: "rami_levy",
+    hebrewName: "רמי לוי",
+    importLockKey: 25,
+    importPolicy: "rami_levy_full_catalog_import_2026_06_25",
+    name: "rami_levy",
+  },
+};
+
+const IMPORT_LOCK_NAMESPACE = 539062602;
+const SEED_ALIAS_POLICY = "inactive_candidate_only_until_evaluator_promotion";
+const GLOBAL_CODE_KINDS = new Set(["global_ean13", "global_upca"]);
+const SAMPLE_LIMIT = 25;
+const ALLOWED_LOCAL_IMPORT_DATABASES = new Set([
+  "meital_combined_catalog_local_20260625",
+  "meital_combined_osher_ad_local_20260627",
+  "meital_osher_ad_catalog_local_20260627",
+  "meital_prices_buster_test",
+]);
+const DISALLOWED_WRITE_DATABASE_URL_PARAMS = new Set([
+  "host",
+  "hostaddr",
+  "port",
+  "service",
+  "ssl",
+  "sslcert",
+  "sslkey",
+  "sslmode",
+  "sslrootcert",
+]);
+
+async function main() {
+  const options = parseArgs(process.argv.slice(2));
+  const input = await loadInput(options);
+  const plan = buildImportPlan(input);
+
+  if (options.verifyOnly || options.write) {
+    const client = createClient(options);
+    await client.connect();
+    try {
+      await configureDatabaseSession(client);
+      if (options.verifyOnly) {
+        const databaseCounts = await verifyImport(client, input.chainConfig, plan);
+        process.stdout.write(
+          `${JSON.stringify(buildResult({ databaseCounts, input, mode: "verify-only", options, plan }), null, 2)}\n`,
+        );
+        return;
+      }
+
+      await client.query("BEGIN");
+      try {
+        await acquireImportLock(client, input.chainConfig);
+        const databaseCounts = await runImport(client, input.chainConfig, plan, input);
+        await client.query("COMMIT");
+        process.stdout.write(
+          `${JSON.stringify(buildResult({ databaseCounts, input, mode: "write", options, plan }), null, 2)}\n`,
+        );
+      } catch (error) {
+        await client.query("ROLLBACK");
+        throw error;
+      }
+    } finally {
+      await client.end();
+    }
+    return;
+  }
+
+  process.stdout.write(
+    `${JSON.stringify(buildResult({ databaseCounts: null, input, mode: "dry-run", options, plan }), null, 2)}\n`,
+  );
+}
+
+function parseArgs(args) {
+  const options = {
+    chainKey: null,
+    collisionReportPath: null,
+    databaseUrl: null,
+    fixturePath: null,
+    reportDetail: "summary",
+    verifyOnly: false,
+    write: false,
+  };
+
+  for (let index = 0; index < args.length; index += 1) {
+    const arg = args[index];
+    if (arg === "--") continue;
+
+    if (arg === "--chain") {
+      const value = requireNextArg(args, index, arg);
+      assert(CHAIN_CONFIGS[value], `Unsupported --chain value: ${value}`);
+      options.chainKey = value;
+      index += 1;
+      continue;
+    }
+
+    if (arg === "--fixture") {
+      options.fixturePath = path.resolve(requireNextArg(args, index, arg));
+      index += 1;
+      continue;
+    }
+
+    if (arg === "--collision-report") {
+      options.collisionReportPath = path.resolve(requireNextArg(args, index, arg));
+      index += 1;
+      continue;
+    }
+
+    if (arg === "--database-url") {
+      options.databaseUrl = requireNextArg(args, index, arg);
+      index += 1;
+      continue;
+    }
+
+    if (arg === "--report-detail") {
+      const value = requireNextArg(args, index, arg);
+      assert(value === "summary" || value === "full", `Unsupported --report-detail value: ${value}`);
+      options.reportDetail = value;
+      index += 1;
+      continue;
+    }
+
+    if (arg === "--write") {
+      options.write = true;
+      continue;
+    }
+
+    if (arg === "--verify-only") {
+      options.verifyOnly = true;
+      continue;
+    }
+
+    if (arg === "--help" || arg === "-h") {
+      printHelp();
+      process.exit(0);
+    }
+
+    throw new Error(`Unsupported argument: ${arg}`);
+  }
+
+  assert(options.chainKey, "Provide --chain.");
+  assert(options.fixturePath, "Provide --fixture with an official_catalog_staging_report JSON file.");
+  assert(options.collisionReportPath, "Provide --collision-report before importing full-chain catalog rows.");
+  assert(!(options.write && options.verifyOnly), "Use either --write or --verify-only, not both.");
+  if ((options.write || options.verifyOnly) && !options.databaseUrl) {
+    throw new Error(`${options.write ? "--write" : "--verify-only"} requires --database-url.`);
+  }
+  if (options.write || options.verifyOnly) {
+    assertAllowedLocalImportDatabase(options.databaseUrl);
+  }
+  return options;
+}
+
+function requireNextArg(args, index, flag) {
+  const value = args[index + 1];
+  if (!value || value.startsWith("--")) {
+    throw new Error(`${flag} requires a value.`);
+  }
+  return value;
+}
+
+async function loadInput(options) {
+  const [fixtureFile, collisionFile] = await Promise.all([
+    loadJsonWithText(options.fixturePath),
+    loadJsonWithText(options.collisionReportPath),
+  ]);
+  const chainConfig = CHAIN_CONFIGS[options.chainKey];
+  return {
+    chainConfig,
+    collisionReport: collisionFile.value,
+    collisionReportRef: repoRelativeOrSanitized(options.collisionReportPath),
+    collisionReportSha256: sha256(collisionFile.text),
+    inputRef: repoRelativeOrSanitized(options.fixturePath),
+    inputSha256: sha256(fixtureFile.text),
+    mode: "fixture",
+    snapshot: {
+      id: String(fixtureFile.value.snapshot?.id ?? "fixture"),
+      snapshot_date: nullableString(fixtureFile.value.snapshot?.snapshot_date),
+      source: nullableString(fixtureFile.value.snapshot?.source) ?? "fixture",
+    },
+    stagingRows: normalizeStagingRows(fixtureFile.value.stagingRows ?? fixtureFile.value.staging_rows ?? [], chainConfig),
+  };
+}
+
+async function loadJsonWithText(filePath) {
+  const text = await readFile(filePath, "utf8");
+  return {
+    text,
+    value: JSON.parse(text),
+  };
+}
+
+function buildImportPlan(input) {
+  assert(
+    input.collisionReport?.artifactKind === "full_chain_source_code_collision_report",
+    "Collision report must be a full_chain_source_code_collision_report artifact.",
+  );
+  assert(
+    input.collisionReport.chain?.chainCode === input.chainConfig.chainCode &&
+      input.collisionReport.chain?.chainKey === input.chainConfig.chainKey,
+    "Collision report chain does not match --chain.",
+  );
+
+  const acceptedCodes = new Map(
+    (input.collisionReport.acceptedCodes ?? []).map((code) => [String(code.itemCode), code]),
+  );
+  const blockedCodes = input.collisionReport.blockedCodes ?? [];
+  const chainRows = input.stagingRows.filter(
+    (row) => row.chain_key === input.chainConfig.chainKey && row.chain_code === input.chainConfig.chainCode,
+  );
+  const storeIdStrategy = chooseStoreIdStrategy(chainRows);
+  const rowsByCode = groupBy(
+    chainRows,
+    (row) => row.item_code,
+  );
+  const acceptedCandidates = [];
+  const rejectedReasonCounts = {};
+
+  for (const code of input.collisionReport.acceptedCodes ?? []) {
+    const itemCode = String(code.itemCode);
+    const rows = [];
+    for (const row of rowsByCode.get(itemCode) ?? []) {
+      const reason = rowRejectReason(row);
+      if (reason) {
+        rejectedReasonCounts[reason] = (rejectedReasonCounts[reason] ?? 0) + 1;
+        continue;
+      }
+      rows.push(row);
+    }
+    if (rows.length === 0) {
+      rejectedReasonCounts.accepted_code_missing_importable_staging_rows =
+        (rejectedReasonCounts.accepted_code_missing_importable_staging_rows ?? 0) + 1;
+      continue;
+    }
+    acceptedCandidates.push(buildCandidate(input.chainConfig, itemCode, code.status, rows, storeIdStrategy));
+  }
+
+  for (const [itemCode, rows] of rowsByCode.entries()) {
+    if (acceptedCodes.has(itemCode)) continue;
+    for (const row of rows) {
+      const reason = rowRejectReason(row) ?? "not_accepted_by_collision_report";
+      rejectedReasonCounts[reason] = (rejectedReasonCounts[reason] ?? 0) + 1;
+    }
+  }
+
+  return {
+    acceptedCandidates,
+    blockedCollisionCodes: blockedCodes,
+    blockers: [
+      "active_aliases_still_require_manifest_evaluator_gate",
+      "runtime_fuzzy_matching_disabled",
+      "private_codes_are_chain_scoped_source_identity_only",
+    ],
+    rejectedReasonCounts,
+    storeIdStrategy,
+  };
+}
+
+function buildCandidate(chainConfig, itemCode, acceptedStatus, rows, storeIdStrategy) {
+  const orderedRows = rows
+    .slice()
+    .sort((left, right) => left.store_code.localeCompare(right.store_code) || left.source_row_ref.localeCompare(right.source_row_ref));
+  const preferredRow = orderedRows[0];
+  const isGlobal = acceptedStatus === "accepted_global" || GLOBAL_CODE_KINDS.has(preferredRow.code_classification.barcodeKind);
+  const sourceRows = orderedRows.map((row) => sourceRowForCandidate(chainConfig, row, storeIdStrategy));
+
+  return {
+    alias_strategy: isGlobal ? "inactive_barcode_global_alias" : "source_bound_canonical_only",
+    barcode_kind: preferredRow.code_classification.barcodeKind,
+    canonical_key: isGlobal
+      ? `cp_${chainConfig.chainKey}_global_${itemCode}`
+      : `cp_${chainConfig.chainKey}_private_${itemCode}`,
+    canonical_name: preferredRow.item_name,
+    identity_rule: isGlobal
+      ? `${chainConfig.chainKey}_accepted_global_barcode`
+      : `${chainConfig.chainKey}_accepted_chain_private_source_code`,
+    manufacturer_name: commonValue(orderedRows.map((row) => row.manufacturer_name)),
+    normalized_name: preferredRow.normalized_name,
+    quantity_unit: commonValue(orderedRows.map((row) => row.quantity_unit)),
+    quantity_value: commonValue(orderedRows.map((row) => row.quantity_value)),
+    source_item_code: itemCode,
+    source_rows: sourceRows,
+    unit_of_measure: commonValue(orderedRows.map((row) => row.unit_of_measure)),
+    write_barcode_global_alias: isGlobal,
+  };
+}
+
+function sourceRowForCandidate(chainConfig, row, storeIdStrategy) {
+  const externalStoreId = externalStoreIdFor(row, storeIdStrategy);
+  return {
+    barcode_kind: row.code_classification.barcodeKind,
+    chain_code: row.chain_code,
+    chain_key: row.chain_key,
+    external_store_id: externalStoreId,
+    import_policy: chainConfig.importPolicy,
+    item_price: row.item_price,
+    manufacturer_name: row.manufacturer_name,
+    normalized_source_item_name: row.normalized_name,
+    price_update_date: row.price_update_date,
+    quantity_unit: row.quantity_unit,
+    quantity_value: row.quantity_value,
+    source_file: row.source_file,
+    source_item_code: row.item_code,
+    source_item_name: row.item_name,
+    source_row_ref: row.source_row_ref,
+    snapshot_date: row.snapshot_date,
+    store_code: row.store_code,
+    store_ref: nullableString(row.raw?.store_ref) ?? defaultStoreRef(chainConfig, externalStoreId),
+    sub_chain_id: row.sub_chain_id,
+    unit_of_measure: row.unit_of_measure,
+    unit_price: row.unit_price,
+  };
+}
+
+function rowRejectReason(row) {
+  if (row.code_classification.isWeighted) return "weighted_internal_code";
+  if (!Number.isFinite(Number(row.item_price)) || Number(row.item_price) < 0) return "invalid_item_price";
+  if (!row.item_name || !row.normalized_name) return "missing_name";
+  if (!row.store_code) return "missing_store_code";
+  if (!row.item_code) return "missing_item_code";
+  if (!row.snapshot_date) return "missing_snapshot_date";
+  return null;
+}
+
+async function runImport(client, chainConfig, plan, input) {
+  if (plan.acceptedCandidates.length === 0) {
+    return {
+      ...(await verifyImport(client, chainConfig, plan)),
+      write_strategy: "no_new_candidates_verify_only",
+    };
+  }
+
+  const chainId = await upsertChain(client, chainConfig);
+  const snapshotId = await upsertImportSnapshot(client, chainConfig, plan, input);
+  for (const candidate of plan.acceptedCandidates) {
+    const canonicalId = await resolveCanonicalProduct(client, candidate);
+    for (const sourceRow of candidate.source_rows) {
+      const storeId = await upsertStore(client, chainId, chainConfig, sourceRow);
+      const sourceProductId = await upsertSourceProduct(client, chainId, candidate, sourceRow);
+      const storePriceId = await upsertStorePrice(client, {
+        canonicalId,
+        importSnapshotId: snapshotId,
+        sourceProductId,
+        sourceRow,
+        storeId,
+      });
+      await upsertRegularEffectivePrice(client, {
+        canonicalId,
+        importSnapshotId: snapshotId,
+        sourceProductId,
+        sourceRow,
+        storeId,
+        storePriceId,
+      });
+    }
+  }
+
+  return {
+    ...(await verifyImport(client, chainConfig, plan)),
+    write_strategy: "row_by_row_upsert",
+  };
+}
+
+async function upsertChain(client, chainConfig) {
+  const result = await client.query(
+    `
+      INSERT INTO chains (name, hebrew_name, chain_code)
+      VALUES ($1, $2, $3)
+      ON CONFLICT (chain_code) DO UPDATE SET
+        name = EXCLUDED.name,
+        hebrew_name = EXCLUDED.hebrew_name,
+        updated_at = now()
+      RETURNING id
+    `,
+    [chainConfig.name, chainConfig.hebrewName, chainConfig.chainCode],
+  );
+  return result.rows[0].id;
+}
+
+async function resolveCanonicalProduct(client, candidate) {
+  if (candidate.write_barcode_global_alias) {
+    const existing = await client.query(
+      `
+        SELECT canonical_product_id
+        FROM product_aliases
+        WHERE normalized_alias = $1
+          AND alias_type = 'barcode'
+          AND alias_creation_method = 'barcode_global'
+        ORDER BY id ASC
+      `,
+      [candidate.source_item_code],
+    );
+    assert(existing.rowCount <= 1, `Duplicate barcode alias identity exists for ${candidate.source_item_code}.`);
+    if (existing.rowCount === 1) return existing.rows[0].canonical_product_id;
+  } else {
+    const existing = await client.query(
+      `
+        SELECT store_prices.canonical_product_id
+        FROM source_products
+        JOIN chains ON chains.id = source_products.chain_id
+        JOIN store_prices ON store_prices.source_product_id = source_products.id
+        WHERE chains.chain_code = $1
+          AND source_products.source_item_code = $2
+          AND source_products.raw->>'canonical_key' = $3
+        ORDER BY store_prices.imported_at DESC, store_prices.id DESC
+        LIMIT 1
+      `,
+      [candidate.source_rows[0].chain_code, candidate.source_item_code, candidate.canonical_key],
+    );
+    if (existing.rowCount === 1 && existing.rows[0].canonical_product_id) {
+      return existing.rows[0].canonical_product_id;
+    }
+  }
+
+  const inserted = await client.query(
+    `
+      INSERT INTO canonical_products
+        (canonical_name, normalized_name, brand, manufacturer_name, category, quantity_value, quantity_unit, pack_count, review_status)
+      VALUES ($1, $2, NULL, $3, NULL, $4, $5, NULL, 'needs_review')
+      RETURNING id
+    `,
+    [
+      candidate.canonical_name,
+      candidate.normalized_name,
+      candidate.manufacturer_name,
+      candidate.quantity_value,
+      candidate.quantity_unit,
+    ],
+  );
+  const canonicalId = inserted.rows[0].id;
+
+  if (candidate.write_barcode_global_alias) {
+    await client.query(
+      `
+        INSERT INTO product_aliases
+          (canonical_product_id, source_product_id, alias_name, normalized_alias, alias_type, alias_creation_method, confidence, active, reasons, reviewed_at)
+        VALUES ($1, NULL, $2, $2, 'barcode', 'barcode_global', 0, false, $3::jsonb, NULL)
+      `,
+      [
+        canonicalId,
+        candidate.source_item_code,
+        JSON.stringify({
+          activation_blockers: [
+            "active_aliases_require_manifest_evaluator_gate",
+            "fuzzy_matching_disabled",
+          ],
+          barcode_kind: candidate.barcode_kind,
+          import_policy: candidate.source_rows[0].import_policy,
+          identity_rule: candidate.identity_rule,
+          private_code_alias_strategy: "not_applicable_global_barcode",
+          seed_policy: SEED_ALIAS_POLICY,
+        }),
+      ],
+    );
+  }
+
+  return canonicalId;
+}
+
+async function upsertStore(client, chainId, chainConfig, sourceRow) {
+  const result = await client.query(
+    `
+      INSERT INTO stores
+        (chain_id, external_store_id, name, address, city, store_type, raw)
+      VALUES ($1, $2, NULL, NULL, NULL, NULL, $3::jsonb)
+      ON CONFLICT (chain_id, external_store_id) DO UPDATE SET
+        raw = stores.raw || EXCLUDED.raw,
+        updated_at = now()
+      RETURNING id
+    `,
+    [
+      chainId,
+      sourceRow.external_store_id,
+      JSON.stringify({
+        import_policy: chainConfig.importPolicy,
+        metadata_status: "official_metadata_missing",
+        store_ref: sourceRow.store_ref,
+        sub_chain_id: sourceRow.sub_chain_id,
+      }),
+    ],
+  );
+  return result.rows[0].id;
+}
+
+async function upsertSourceProduct(client, chainId, candidate, sourceRow) {
+  const result = await client.query(
+    `
+      INSERT INTO source_products
+        (
+          chain_id,
+          source_item_code,
+          source_item_name,
+          normalized_name,
+          manufacturer_name,
+          brand,
+          category,
+          quantity_value,
+          quantity_unit,
+          unit_of_measure,
+          pack_count,
+          barcode_kind,
+          is_weighted,
+          first_snapshot_date,
+          last_snapshot_date,
+          raw
+        )
+      VALUES
+        ($1, $2, $3, $4, $5, NULL, NULL, $6, $7, $8, NULL, $9, false, $10, $10, $11::jsonb)
+      ON CONFLICT (chain_id, source_item_code) DO UPDATE SET
+        source_item_name = EXCLUDED.source_item_name,
+        normalized_name = EXCLUDED.normalized_name,
+        manufacturer_name = EXCLUDED.manufacturer_name,
+        quantity_value = EXCLUDED.quantity_value,
+        quantity_unit = EXCLUDED.quantity_unit,
+        unit_of_measure = EXCLUDED.unit_of_measure,
+        barcode_kind = EXCLUDED.barcode_kind,
+        is_weighted = false,
+        first_snapshot_date = LEAST(source_products.first_snapshot_date, EXCLUDED.first_snapshot_date),
+        last_snapshot_date = GREATEST(source_products.last_snapshot_date, EXCLUDED.last_snapshot_date),
+        raw = EXCLUDED.raw,
+        updated_at = now()
+      RETURNING id
+    `,
+    [
+      chainId,
+      sourceRow.source_item_code,
+      sourceRow.source_item_name,
+      sourceRow.normalized_source_item_name,
+      sourceRow.manufacturer_name,
+      sourceRow.quantity_value,
+      sourceRow.quantity_unit,
+      sourceRow.unit_of_measure,
+      sourceRow.barcode_kind,
+      sourceRow.snapshot_date,
+      JSON.stringify({
+        canonical_key: candidate.canonical_key,
+        import_policy: sourceRow.import_policy,
+        identity_rule: candidate.identity_rule,
+        private_code_alias_strategy: candidate.write_barcode_global_alias
+          ? "not_applicable_global_barcode"
+          : "source_bound_canonical_no_barcode_global_alias",
+        price_update_date: sourceRow.price_update_date,
+        source_file: sourceRow.source_file,
+        source_row_ref: sourceRow.source_row_ref,
+        sub_chain_id: sourceRow.sub_chain_id,
+      }),
+    ],
+  );
+  return result.rows[0].id;
+}
+
+async function upsertStorePrice(client, { canonicalId, importSnapshotId, sourceProductId, sourceRow, storeId }) {
+  const result = await client.query(
+    `
+      INSERT INTO store_prices
+        (store_id, source_product_id, canonical_product_id, import_snapshot_id, price, unit_price, price_update_date, snapshot_date, source)
+      VALUES ($1, $2, $3, $4, $5, $6, $7, $8, 'portal')
+      ON CONFLICT (store_id, source_product_id, snapshot_date) DO UPDATE SET
+        canonical_product_id = EXCLUDED.canonical_product_id,
+        import_snapshot_id = EXCLUDED.import_snapshot_id,
+        price = EXCLUDED.price,
+        unit_price = EXCLUDED.unit_price,
+        price_update_date = EXCLUDED.price_update_date,
+        source = 'portal',
+        imported_at = now()
+      RETURNING id
+    `,
+    [
+      storeId,
+      sourceProductId,
+      canonicalId,
+      importSnapshotId,
+      sourceRow.item_price,
+      sourceRow.unit_price,
+      sourceRow.price_update_date,
+      sourceRow.snapshot_date,
+    ],
+  );
+  return result.rows[0].id;
+}
+
+async function upsertRegularEffectivePrice(client, { canonicalId, importSnapshotId, sourceProductId, sourceRow, storeId, storePriceId }) {
+  await client.query(
+    `
+      INSERT INTO effective_store_prices
+        (
+          store_price_id,
+          store_id,
+          source_product_id,
+          canonical_product_id,
+          price_import_snapshot_id,
+          promo_import_snapshot_id,
+          promo_staging_row_id,
+          snapshot_date,
+          regular_price,
+          safe_promo_unit_price,
+          safe_promo_min_qty,
+          effective_price,
+          effective_price_source,
+          promo_status,
+          reasons
+        )
+      VALUES
+        ($1, $2, $3, $4, $5, $5, NULL, $6, $7, NULL, NULL, $7, 'regular_price', 'regular_price', $8::jsonb)
+      ON CONFLICT (store_price_id, promo_import_snapshot_id) DO UPDATE SET
+        store_id = EXCLUDED.store_id,
+        source_product_id = EXCLUDED.source_product_id,
+        canonical_product_id = EXCLUDED.canonical_product_id,
+        price_import_snapshot_id = EXCLUDED.price_import_snapshot_id,
+        snapshot_date = EXCLUDED.snapshot_date,
+        regular_price = EXCLUDED.regular_price,
+        safe_promo_unit_price = NULL,
+        safe_promo_min_qty = NULL,
+        effective_price = EXCLUDED.effective_price,
+        effective_price_source = 'regular_price',
+        promo_status = 'regular_price',
+        reasons = EXCLUDED.reasons,
+        updated_at = now()
+    `,
+    [
+      storePriceId,
+      storeId,
+      sourceProductId,
+      canonicalId,
+      importSnapshotId,
+      sourceRow.snapshot_date,
+      sourceRow.item_price,
+      JSON.stringify({
+        import_policy: sourceRow.import_policy,
+        promo_materialization: "regular_price_only",
+        safe_effective_price: false,
+      }),
+    ],
+  );
+}
+
+async function upsertImportSnapshot(client, chainConfig, plan, input) {
+  const snapshotDate = maxDate(plan.acceptedCandidates.flatMap((candidate) => candidate.source_rows.map((row) => row.snapshot_date)));
+  const importIdentifier = importId(chainConfig, input);
+  const rowCounts = {
+    accepted_candidates: plan.acceptedCandidates.length,
+    accepted_source_rows: sourceRowCount(plan.acceptedCandidates),
+    accepted_store_prices: sourceRowCount(plan.acceptedCandidates),
+    blocked_collision_codes: plan.blockedCollisionCodes.length,
+  };
+  const sourceMetadata = {
+    collision_report_ref: input.collisionReportRef,
+    collision_report_sha256: input.collisionReportSha256,
+    full_chain_catalog_import_id: importIdentifier,
+    import_policy: chainConfig.importPolicy,
+    input_ref: input.inputRef,
+    input_sha256: input.inputSha256,
+  };
+
+  const existing = await client.query(
+    `
+      SELECT id
+      FROM import_snapshots
+      WHERE source = 'portal'
+        AND source_metadata->>'full_chain_catalog_import_id' = $1
+      ORDER BY id ASC
+    `,
+    [importIdentifier],
+  );
+  assert(existing.rowCount <= 1, "Duplicate full-chain catalog import snapshot found.");
+
+  if (existing.rowCount === 0) {
+    const inserted = await client.query(
+      `
+        INSERT INTO import_snapshots
+          (source, snapshot_date, completed_at, status, chains, row_counts, warnings, source_metadata)
+        VALUES ('portal', $1, now(), 'completed', $2, $3::jsonb, $4::jsonb, $5::jsonb)
+        RETURNING id
+      `,
+      [
+        snapshotDate,
+        [chainConfig.chainKey],
+        JSON.stringify(rowCounts),
+        JSON.stringify(plan.blockers),
+        JSON.stringify(sourceMetadata),
+      ],
+    );
+    return inserted.rows[0].id;
+  }
+
+  const id = existing.rows[0].id;
+  await client.query(
+    `
+      UPDATE import_snapshots
+      SET
+        snapshot_date = $1,
+        completed_at = now(),
+        status = 'completed',
+        chains = $2,
+        row_counts = $3::jsonb,
+        warnings = $4::jsonb,
+        source_metadata = $5::jsonb
+      WHERE id = $6
+    `,
+    [
+      snapshotDate,
+      [chainConfig.chainKey],
+      JSON.stringify(rowCounts),
+      JSON.stringify(plan.blockers),
+      JSON.stringify(sourceMetadata),
+      id,
+    ],
+  );
+  return id;
+}
+
+async function verifyImport(client, chainConfig, plan) {
+  const sourceTargets = plan.acceptedCandidates.flatMap((candidate) =>
+    candidate.source_rows.map((row) => ({
+      canonical_key: candidate.canonical_key,
+      external_store_id: row.external_store_id,
+      source_item_code: row.source_item_code,
+      snapshot_date: row.snapshot_date,
+      store_code: row.store_code,
+      store_ref: row.store_ref,
+    })),
+  );
+  if (sourceTargets.length === 0) {
+    return {
+      global_barcode_aliases: 0,
+      private_barcode_global_aliases: 0,
+      regular_effective_store_prices: 0,
+      source_products: 0,
+      store_prices: 0,
+    };
+  }
+
+  const result = await client.query(
+    `
+      WITH source_targets AS (
+        SELECT *
+        FROM jsonb_to_recordset($1::jsonb) AS target(
+          canonical_key text,
+          external_store_id text,
+          source_item_code text,
+          snapshot_date date,
+          store_code text,
+          store_ref text
+        )
+      ),
+      resolved AS (
+        SELECT
+          source_targets.source_item_code,
+          source_targets.store_code,
+          source_products.id AS source_product_id,
+          store_prices.id AS store_price_id,
+          effective_store_prices.id AS effective_store_price_id
+        FROM source_targets
+        JOIN chains ON chains.chain_code = $2
+        LEFT JOIN source_products
+          ON source_products.chain_id = chains.id
+         AND source_products.source_item_code = source_targets.source_item_code
+         AND source_products.raw->>'canonical_key' = source_targets.canonical_key
+        LEFT JOIN stores
+          ON stores.chain_id = chains.id
+         AND stores.external_store_id = source_targets.external_store_id
+         AND stores.raw->>'store_ref' = source_targets.store_ref
+        LEFT JOIN store_prices
+          ON store_prices.source_product_id = source_products.id
+         AND store_prices.store_id = stores.id
+         AND store_prices.snapshot_date = source_targets.snapshot_date
+        LEFT JOIN effective_store_prices
+          ON effective_store_prices.store_price_id = store_prices.id
+         AND effective_store_prices.promo_status = 'regular_price'
+      )
+      SELECT
+        count(source_product_id)::int AS source_products,
+        count(store_price_id)::int AS store_prices,
+        count(effective_store_price_id)::int AS regular_effective_store_prices,
+        coalesce(jsonb_agg(concat(store_ref, ':', snapshot_date::text, ':', source_item_code)) FILTER (WHERE source_product_id IS NULL), '[]'::jsonb) AS missing_sources,
+        coalesce(jsonb_agg(concat(store_ref, ':', snapshot_date::text, ':', source_item_code)) FILTER (WHERE store_price_id IS NULL), '[]'::jsonb) AS missing_prices,
+        coalesce(jsonb_agg(concat(store_ref, ':', snapshot_date::text, ':', source_item_code)) FILTER (WHERE effective_store_price_id IS NULL), '[]'::jsonb) AS missing_effective_prices
+      FROM resolved
+    `,
+    [JSON.stringify(sourceTargets), chainConfig.chainCode],
+  );
+  const counts = result.rows[0];
+  assert((counts.missing_sources ?? []).length === 0, `Missing source rows: ${(counts.missing_sources ?? []).join(", ")}.`);
+  assert((counts.missing_prices ?? []).length === 0, `Missing store prices: ${(counts.missing_prices ?? []).join(", ")}.`);
+  assert(
+    (counts.missing_effective_prices ?? []).length === 0,
+    `Missing regular effective prices: ${(counts.missing_effective_prices ?? []).join(", ")}.`,
+  );
+
+  const aliasTargets = plan.acceptedCandidates
+    .filter((candidate) => candidate.write_barcode_global_alias)
+    .map((candidate) => candidate.source_item_code);
+  const privateAliasTargets = plan.acceptedCandidates
+    .filter((candidate) => !candidate.write_barcode_global_alias)
+    .map((candidate) => candidate.source_item_code);
+  const aliasResult = await client.query(
+    `
+      SELECT
+        count(*) FILTER (WHERE normalized_alias = ANY($1::text[]))::int AS global_aliases,
+        count(*) FILTER (WHERE normalized_alias = ANY($2::text[]))::int AS private_barcode_global_aliases
+      FROM product_aliases
+      WHERE alias_type = 'barcode'
+        AND alias_creation_method = 'barcode_global'
+    `,
+    [aliasTargets, privateAliasTargets],
+  );
+  const aliasCounts = aliasResult.rows[0];
+  assert(
+    aliasCounts.private_barcode_global_aliases === 0,
+    `${chainConfig.chainKey} private source codes must not be written as barcode_global aliases.`,
+  );
+
+  return {
+    global_barcode_aliases: aliasCounts.global_aliases,
+    private_barcode_global_aliases: aliasCounts.private_barcode_global_aliases,
+    regular_effective_store_prices: counts.regular_effective_store_prices,
+    source_products: counts.source_products,
+    store_prices: counts.store_prices,
+  };
+}
+
+function buildResult({ databaseCounts, input, mode, options, plan }) {
+  const fullDetail = options.reportDetail === "full";
+  const wroteTruthRows = mode === "write" && databaseCounts?.write_strategy === "row_by_row_upsert";
+  const acceptedGlobal = plan.acceptedCandidates.filter((candidate) => candidate.write_barcode_global_alias).length;
+  const acceptedPrivate = plan.acceptedCandidates.length - acceptedGlobal;
+
+  return {
+    artifactKind: "full_chain_catalog_import_report",
+    artifactVersion: "1.0",
+    capabilityFlags: {
+      activeAliasesWritten: false,
+      aliasActivationAllowed: false,
+      canonicalProductsWritten: wroteTruthRows,
+      fuzzyMatchingAllowed: false,
+      liveProofPromoted: false,
+      privateCodesWrittenAsBarcodeGlobalAliases: false,
+      sourceProductsWritten: wroteTruthRows,
+      storePricesWritten: wroteTruthRows,
+    },
+    counts: {
+      accepted_candidates: plan.acceptedCandidates.length,
+      accepted_chain_private_codes: acceptedPrivate,
+      accepted_global_codes: acceptedGlobal,
+      accepted_source_rows: sourceRowCount(plan.acceptedCandidates),
+      accepted_store_prices: sourceRowCount(plan.acceptedCandidates),
+      blocked_collision_codes: plan.blockedCollisionCodes.length,
+      rejected_rows: rejectedRowCount(plan.rejectedReasonCounts),
+    },
+    databaseCounts,
+    generatedAt: new Date().toISOString(),
+    inputRefs: {
+      collision_report_ref: input.collisionReportRef,
+      input_ref: input.inputRef,
+      input_type: input.mode,
+    },
+    mode,
+    policy: {
+      chain_key: input.chainConfig.chainKey,
+      customer_facing_cheaper_claims_enabled: false,
+      fuzzy_matching_enabled: false,
+      import_policy: input.chainConfig.importPolicy,
+      private_code_alias_strategy: "source_bound_canonical_no_barcode_global_alias",
+      promo_status_for_regular_rows: "regular_price",
+      store_id_strategy: plan.storeIdStrategy,
+    },
+    rejectedReasonCounts: plan.rejectedReasonCounts,
+    reportDetail: options.reportDetail,
+    ...(fullDetail
+      ? {
+          acceptedCandidates: plan.acceptedCandidates,
+          blockedCollisionCodes: plan.blockedCollisionCodes,
+        }
+      : {
+          acceptedCandidatesSample: plan.acceptedCandidates.slice(0, SAMPLE_LIMIT),
+          blockedCollisionCodesSample: plan.blockedCollisionCodes.slice(0, SAMPLE_LIMIT),
+        }),
+    status:
+      mode === "dry-run"
+        ? "dry_run_valid"
+        : mode === "verify-only"
+          ? "verification_completed"
+          : "write_completed",
+  };
+}
+
+function normalizeStagingRows(rows, chainConfig) {
+  return rows.map((row, index) => {
+    const raw = isRecord(row.raw) ? row.raw : {};
+    const sourceFile = nullableString(row.source_file);
+    const sourceFileSnapshotDate = snapshotDateFromPriceFullFileName(sourceFile);
+    const codeClassification = isRecord(row.code_classification)
+      ? row.code_classification
+      : isRecord(raw.code_classification)
+        ? raw.code_classification
+        : {};
+    return {
+      chain_code: nullableString(row.chain_code) ?? chainConfig.chainCode,
+      chain_key: nullableString(row.chain_key) ?? chainConfig.chainKey,
+      code_classification: {
+        barcodeKind: nullableString(codeClassification.barcodeKind) ?? "unknown",
+        isGlobalBarcode: codeClassification.isGlobalBarcode === true,
+        isWeighted: codeClassification.isWeighted === true,
+      },
+      item_code: nullableString(row.item_code) ?? "",
+      item_name: nullableString(row.item_name) ?? "",
+      item_price: nullableNumber(row.item_price),
+      manufacturer_name: nullableString(row.manufacturer_name),
+      normalized_name: nullableString(row.normalized_name) ?? nullableString(raw.normalized_name) ?? nullableString(row.item_name) ?? "",
+      price_update_date: nullableString(row.price_update_date),
+      quantity_unit: nullableString(row.quantity_unit),
+      quantity_value: nullableNumber(row.quantity_value),
+      raw,
+      snapshot_date:
+        nullableString(row.snapshot_date) ??
+        sourceFileSnapshotDate ??
+        nullableString(raw.snapshot_date) ??
+        null,
+      source_file: sourceFile,
+      source_row_ref:
+        nullableString(row.source_row_ref) ??
+        `${sourceFile ?? "staging_price_rows"}#${nullableString(row.store_code) ?? "unknown"}:${nullableString(row.item_code) ?? index}`,
+      store_code: nullableString(row.store_code) ?? "",
+      sub_chain_id: nullableString(row.sub_chain_id) ?? nullableString(raw.sub_chain_id),
+      unit_of_measure: nullableString(row.unit_of_measure) ?? nullableString(raw.unit_of_measure),
+      unit_price: nullableNumber(row.unit_price),
+    };
+  });
+}
+
+function createClient(options) {
+  return new Client({
+    connectionString: databaseUrl(options),
+    ssl: pgSslConfig(),
+  });
+}
+
+function databaseUrl(options) {
+  assert(options.databaseUrl, `${options.write ? "--write" : "--verify-only"} requires --database-url.`);
+  assertAllowedLocalImportDatabase(options.databaseUrl);
+  return options.databaseUrl;
+}
+
+function assertAllowedLocalImportDatabase(databaseUrl) {
+  const target = parsePostgresDatabaseTarget(databaseUrl);
+  if (!ALLOWED_LOCAL_IMPORT_DATABASES.has(target.database)) {
+    throw new Error(
+      `Refusing full-chain catalog import write to database "${target.database}". Allowed local DBs: ${[
+        ...ALLOWED_LOCAL_IMPORT_DATABASES,
+      ].join(", ")}.`,
+    );
+  }
+  if (!isLocalPostgresHost(target.host)) {
+    throw new Error(
+      `Refusing full-chain catalog import write to non-local Postgres host "${target.host}". Use local Postgres only.`,
+    );
+  }
+  return { ...target, localOnlyEnforced: true };
+}
+
+function parsePostgresDatabaseTarget(databaseUrl) {
+  let parsed;
+  try {
+    parsed = new URL(databaseUrl);
+  } catch {
+    throw new Error(
+      `Unsupported database URL for full-chain catalog import. Use a postgresql:///local_db URL, got: ${databaseUrl}`,
+    );
+  }
+  if (parsed.protocol !== "postgresql:" && parsed.protocol !== "postgres:") {
+    throw new Error(`Unsupported database protocol for full-chain catalog import: ${parsed.protocol}`);
+  }
+  assertNoWriteDatabaseUrlTargetOverrideParams(parsed);
+  const database = decodeURIComponent(parsed.pathname.replace(/^\/+/u, ""));
+  if (!database) {
+    throw new Error("Full-chain catalog import database URL must include a database name.");
+  }
+  return {
+    database,
+    host: parsed.hostname || "local-socket",
+  };
+}
+
+function assertNoWriteDatabaseUrlTargetOverrideParams(parsed) {
+  for (const parameter of parsed.searchParams.keys()) {
+    const normalized = parameter.toLowerCase();
+    if (
+      DISALLOWED_WRITE_DATABASE_URL_PARAMS.has(normalized) ||
+      normalized.startsWith("ssl")
+    ) {
+      throw new Error(
+        `Refusing full-chain catalog import database URL target override parameter "${parameter}". Use a plain local Postgres URL.`,
+      );
+    }
+  }
+}
+
+function pgSslConfig() {
+  const sslMode = process.env.PGSSLMODE;
+  const insecure = process.env.DATABASE_SSL_INSECURE === "true";
+  const sslRequested =
+    insecure ||
+    process.env.DATABASE_SSL === "true" ||
+    sslMode === "require" ||
+    sslMode === "verify-ca" ||
+    sslMode === "verify-full";
+
+  if (!sslRequested) return undefined;
+
+  const ca = process.env.DATABASE_SSL_CA?.replace(/\\n/gu, "\n");
+  return {
+    ...(ca ? { ca } : {}),
+    rejectUnauthorized: !insecure,
+  };
+}
+
+function isLocalPostgresHost(host) {
+  return ["local-socket", "localhost", "127.0.0.1", "::1"].includes(host);
+}
+
+async function configureDatabaseSession(client) {
+  await client.query("SET statement_timeout = '10min'");
+}
+
+async function acquireImportLock(client, chainConfig) {
+  const result = await client.query("SELECT pg_try_advisory_xact_lock($1, $2) AS acquired", [
+    IMPORT_LOCK_NAMESPACE,
+    chainConfig.importLockKey,
+  ]);
+  assert(result.rows[0]?.acquired === true, `Another ${chainConfig.chainKey} full catalog import is already running.`);
+}
+
+function importId(chainConfig, input) {
+  return sha256(
+    JSON.stringify({
+      chain_key: chainConfig.chainKey,
+      collision_report_sha256: input.collisionReportSha256,
+      input_sha256: input.inputSha256,
+      import_policy: chainConfig.importPolicy,
+    }),
+  );
+}
+
+function sourceRowCount(candidates) {
+  return candidates.reduce((sum, candidate) => sum + candidate.source_rows.length, 0);
+}
+
+function rejectedRowCount(reasonCounts) {
+  return Object.entries(reasonCounts)
+    .filter(([reason]) => !reason.startsWith("accepted_code_missing_"))
+    .reduce((sum, [, count]) => sum + count, 0);
+}
+
+function maxDate(values) {
+  const dates = values.filter(Boolean).sort();
+  assert(dates.length > 0, "Cannot import full-chain catalog without accepted snapshot dates.");
+  return dates.at(-1);
+}
+
+function commonValue(values) {
+  const unique = [...new Set(values.filter((value) => value !== null && value !== undefined && value !== ""))];
+  return unique.length === 1 ? unique[0] : null;
+}
+
+function groupBy(values, keyFn) {
+  const groups = new Map();
+  for (const value of values) {
+    const key = keyFn(value);
+    const group = groups.get(key) ?? [];
+    group.push(value);
+    groups.set(key, group);
+  }
+  return groups;
+}
+
+function snapshotDateFromPriceFullFileName(fileName) {
+  const basename = nullableString(fileName) ? path.basename(fileName) : "";
+  const match = basename.match(/(?:^|[-_])([12][0-9]{7})(?:[-_]?[0-9]{0,6})?(?=\.|[-_])/u);
+  if (!match) return null;
+  return compactDateToIso(match[1]);
+}
+
+function chooseStoreIdStrategy(rows) {
+  const subChainsByStoreId = new Map();
+  for (const row of rows) {
+    const storeId = nullableString(row.store_code);
+    if (!storeId) continue;
+    const subChains = subChainsByStoreId.get(storeId) ?? new Set();
+    subChains.add(nullableString(row.sub_chain_id) ?? "");
+    subChainsByStoreId.set(storeId, subChains);
+  }
+  return [...subChainsByStoreId.values()].some((subChains) => subChains.size > 1)
+    ? "sub_chain_store_id"
+    : "store_id";
+}
+
+function externalStoreIdFor(row, storeIdStrategy) {
+  const storeId = nullableString(row.store_code);
+  assert(storeId, "Missing store id.");
+  if (storeIdStrategy === "sub_chain_store_id") {
+    const subChainId = nullableString(row.sub_chain_id) ?? "unknown";
+    return `${subChainId}:${storeId}`;
+  }
+  return storeId;
+}
+
+function defaultStoreRef(chainConfig, externalStoreId) {
+  return `store_${chainConfig.chainKey}_${externalStoreId.replace(/[^A-Za-z0-9]+/gu, "_")}`;
+}
+
+function compactDateToIso(value) {
+  const year = Number(value.slice(0, 4));
+  const month = Number(value.slice(4, 6));
+  const day = Number(value.slice(6, 8));
+  const date = new Date(Date.UTC(year, month - 1, day));
+  if (
+    date.getUTCFullYear() !== year ||
+    date.getUTCMonth() !== month - 1 ||
+    date.getUTCDate() !== day
+  ) {
+    return null;
+  }
+  return `${value.slice(0, 4)}-${value.slice(4, 6)}-${value.slice(6, 8)}`;
+}
+
+function nullableString(value) {
+  if (value === null || value === undefined) return null;
+  const text = String(value).trim();
+  return text.length > 0 ? text : null;
+}
+
+function nullableNumber(value) {
+  if (value === null || value === undefined || value === "") return null;
+  const number = Number(value);
+  return Number.isFinite(number) ? number : null;
+}
+
+function isRecord(value) {
+  return typeof value === "object" && value !== null && !Array.isArray(value);
+}
+
+function repoRelativeOrSanitized(filePath) {
+  const absolutePath = path.resolve(filePath);
+  const relativePath = path.relative(REPO_ROOT, absolutePath);
+  if (!relativePath.startsWith("..") && !path.isAbsolute(relativePath)) {
+    return relativePath;
+  }
+  return "local_sanitized_input";
+}
+
+function sha256(value) {
+  return createHash("sha256").update(value).digest("hex");
+}
+
+function assert(condition, message) {
+  if (!condition) {
+    throw new Error(message);
+  }
+}
+
+function printHelp() {
+  console.log(`Usage: node scripts/db/import-full-chain-catalog.mjs --chain osher_ad --fixture FILE --collision-report FILE [options]
+
+Options:
+  --chain osher_ad|rami_levy
+  --fixture FILE             official_catalog_staging_report JSON
+  --collision-report FILE    full_chain_source_code_collision_report JSON
+  --database-url URL         Explicit local Postgres URL required with write/verify
+  --write                    Upsert runtime catalog rows
+  --verify-only              Verify previously written rows
+  --report-detail full       Include every accepted candidate and blocked code
+`);
+}
+
+main().catch((error) => {
+  console.error(error instanceof Error ? error.message : String(error));
+  process.exit(1);
+});
