@@ -14,7 +14,7 @@ afterEach(() => {
 });
 
 describe("full-chain source-code collision report CLI", () => {
-  it("classifies Osher Ad source codes and blocks existing global canonical conflicts", () => {
+  it("classifies Osher Ad source codes and reuses single existing global canonicals", () => {
     const tempRoot = createTempRoot();
     const fixturePath = writeJson(tempRoot, "staging.json", {
       snapshot: { id: "fixture", snapshot_date: "2026-06-27" },
@@ -69,6 +69,13 @@ describe("full-chain source-code collision report CLI", () => {
           normalized_name: "דגני בוקר",
           store_code: "001",
         }),
+        row({
+          barcodeKind: "global_ean13",
+          item_code: "7290099999999",
+          item_name: "ברקוד קיים כפול",
+          normalized_name: "ברקוד קיים כפול",
+          store_code: "001",
+        }),
       ],
     });
     const existingCanonicalPath = writeJson(tempRoot, "existing-canonical.json", {
@@ -79,6 +86,26 @@ describe("full-chain source-code collision report CLI", () => {
           canonicalProduct: {
             manufacturer_name: "fixture",
             normalized_name: "קפה שחור",
+            quantity_unit: "יחידה",
+            quantity_value: 1,
+          },
+        },
+        {
+          canonicalProductId: "existing-canonical-a",
+          normalizedAlias: "7290099999999",
+          canonicalProduct: {
+            manufacturer_name: "fixture",
+            normalized_name: "ברקוד קיים כפול א",
+            quantity_unit: "יחידה",
+            quantity_value: 1,
+          },
+        },
+        {
+          canonicalProductId: "existing-canonical-b",
+          normalizedAlias: "7290099999999",
+          canonicalProduct: {
+            manufacturer_name: "fixture",
+            normalized_name: "ברקוד קיים כפול ב",
             quantity_unit: "יחידה",
             quantity_value: 1,
           },
@@ -115,6 +142,7 @@ describe("full-chain source-code collision report CLI", () => {
       },
       counts: {
         accepted_chain_private: 1,
+        accepted_existing_global_canonical: 1,
         accepted_global: 1,
         blocked_conflicting_identity: 1,
         blocked_global_barcode_canonical_conflict: 1,
@@ -123,15 +151,21 @@ describe("full-chain source-code collision report CLI", () => {
       },
       status: "blocked_conflicts_present",
     });
-    expect(report.acceptedCodes).toEqual([
-      expect.objectContaining({ itemCode: "7290119373048", status: "accepted_global" }),
-      expect.objectContaining({ itemCode: "12345", status: "accepted_chain_private" }),
-    ]);
-    expect(report.blockedCodes).toEqual(expect.arrayContaining([
+    expect(report.acceptedCodes).toEqual(expect.arrayContaining([
       expect.objectContaining({
         itemCode: "7290012345678",
+        status: "accepted_existing_global_canonical",
+        existingCanonicalProductId: "existing-canonical-1",
+        metadataDifferences: expect.arrayContaining(["normalized_name"]),
+      }),
+      expect.objectContaining({ itemCode: "7290119373048", status: "accepted_global" }),
+      expect.objectContaining({ itemCode: "12345", status: "accepted_chain_private" }),
+    ]));
+    expect(report.blockedCodes).toEqual(expect.arrayContaining([
+      expect.objectContaining({
+        itemCode: "7290099999999",
         status: "blocked_global_barcode_canonical_conflict",
-        conflicts: expect.arrayContaining(["normalized_name"]),
+        conflicts: expect.arrayContaining(["multiple_existing_canonical_products"]),
       }),
       expect.objectContaining({
         itemCode: "77777",

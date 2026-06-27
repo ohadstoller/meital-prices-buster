@@ -258,7 +258,7 @@ function buildImportPlan(input) {
         (rejectedReasonCounts.accepted_code_missing_importable_staging_rows ?? 0) + 1;
       continue;
     }
-    acceptedCandidates.push(buildCandidate(input.chainConfig, itemCode, code.status, rows, storeIdStrategy));
+    acceptedCandidates.push(buildCandidate(input.chainConfig, itemCode, code, rows, storeIdStrategy));
   }
 
   for (const [itemCode, rows] of rowsByCode.entries()) {
@@ -308,32 +308,48 @@ function buildImportPlan(input) {
   };
 }
 
-function buildCandidate(chainConfig, itemCode, acceptedStatus, rows, storeIdStrategy) {
+function buildCandidate(chainConfig, itemCode, acceptedCode, rows, storeIdStrategy) {
   const orderedRows = rows
     .slice()
     .sort((left, right) => left.store_code.localeCompare(right.store_code) || left.source_row_ref.localeCompare(right.source_row_ref));
   const preferredRow = orderedRows[0];
+  const acceptedStatus = String(acceptedCode.status ?? "");
+  const existingCanonicalProductId = nullableString(
+    acceptedCode.existingCanonicalProductId ?? acceptedCode.existing_canonical_product_id,
+  );
   const isGlobal = acceptedStatus === "accepted_global" || GLOBAL_CODE_KINDS.has(preferredRow.code_classification.barcodeKind);
+  assert(!existingCanonicalProductId || isGlobal, `Existing canonical reuse is only supported for global barcode ${itemCode}.`);
   const sourceRows = orderedRows.map((row) => sourceRowForCandidate(chainConfig, row, storeIdStrategy));
 
   return {
-    alias_strategy: isGlobal ? "inactive_barcode_global_alias" : "source_bound_canonical_only",
+    alias_strategy: existingCanonicalProductId
+      ? "existing_barcode_global_alias"
+      : isGlobal
+        ? "inactive_barcode_global_alias"
+        : "source_bound_canonical_only",
     barcode_kind: preferredRow.code_classification.barcodeKind,
-    canonical_key: isGlobal
-      ? `cp_${chainConfig.chainKey}_global_${itemCode}`
-      : `cp_${chainConfig.chainKey}_private_${itemCode}`,
+    canonical_key: existingCanonicalProductId
+      ? `cp_existing_global_${itemCode}`
+      : isGlobal
+        ? `cp_${chainConfig.chainKey}_global_${itemCode}`
+        : `cp_${chainConfig.chainKey}_private_${itemCode}`,
     canonical_name: preferredRow.item_name,
+    existing_canonical_product_id: existingCanonicalProductId,
     identity_rule: isGlobal
-      ? `${chainConfig.chainKey}_accepted_global_barcode`
+      ? existingCanonicalProductId
+        ? `${chainConfig.chainKey}_existing_global_barcode_canonical`
+        : `${chainConfig.chainKey}_accepted_global_barcode`
       : `${chainConfig.chainKey}_accepted_chain_private_source_code`,
+    is_global_barcode: isGlobal,
     manufacturer_name: commonValue(orderedRows.map((row) => row.manufacturer_name)),
+    metadata_differences: Array.isArray(acceptedCode.metadataDifferences) ? acceptedCode.metadataDifferences : [],
     normalized_name: preferredRow.normalized_name,
     quantity_unit: commonValue(orderedRows.map((row) => row.quantity_unit)),
     quantity_value: commonValue(orderedRows.map((row) => row.quantity_value)),
     source_item_code: itemCode,
     source_rows: sourceRows,
     unit_of_measure: commonValue(orderedRows.map((row) => row.unit_of_measure)),
-    write_barcode_global_alias: isGlobal,
+    write_barcode_global_alias: isGlobal && !existingCanonicalProductId,
   };
 }
 
@@ -488,6 +504,26 @@ async function upsertChain(client, chainConfig) {
 }
 
 async function resolveCanonicalProduct(client, candidate) {
+  if (candidate.existing_canonical_product_id) {
+    const existing = await client.query(
+      `
+        SELECT DISTINCT canonical_product_id::text AS canonical_product_id
+        FROM product_aliases
+        WHERE normalized_alias = $1
+          AND alias_type = 'barcode'
+          AND alias_creation_method = 'barcode_global'
+        ORDER BY canonical_product_id ASC
+      `,
+      [candidate.source_item_code],
+    );
+    const canonicalIds = existing.rows.map((row) => row.canonical_product_id);
+    assert(
+      canonicalIds.length === 1 && canonicalIds[0] === candidate.existing_canonical_product_id,
+      `Existing barcode alias identity changed for ${candidate.source_item_code}.`,
+    );
+    return candidate.existing_canonical_product_id;
+  }
+
   if (candidate.write_barcode_global_alias) {
     const existing = await client.query(
       `
@@ -644,9 +680,16 @@ async function upsertSourceProduct(client, chainId, candidate, sourceRow) {
       sourceRow.snapshot_date,
       JSON.stringify({
         canonical_key: candidate.canonical_key,
+        canonical_resolution: candidate.existing_canonical_product_id
+          ? "existing_barcode_global_alias"
+          : candidate.write_barcode_global_alias
+            ? "new_or_reused_inactive_barcode_global_alias"
+            : "source_bound_canonical",
+        existing_canonical_product_id: candidate.existing_canonical_product_id,
         import_policy: sourceRow.import_policy,
         identity_rule: candidate.identity_rule,
-        private_code_alias_strategy: candidate.write_barcode_global_alias
+        metadata_differences: candidate.metadata_differences,
+        private_code_alias_strategy: candidate.is_global_barcode
           ? "not_applicable_global_barcode"
           : "source_bound_canonical_no_barcode_global_alias",
         price_update_date: sourceRow.price_update_date,
@@ -1033,6 +1076,7 @@ async function verifyImport(client, chainConfig, plan) {
   if (sourceTargets.length === 0) {
     return {
       global_barcode_aliases: 0,
+      existing_global_barcode_aliases: 0,
       private_barcode_global_aliases: 0,
       regular_effective_store_prices: 0,
       safe_effective_store_prices: 0,
@@ -1111,29 +1155,38 @@ async function verifyImport(client, chainConfig, plan) {
   const aliasTargets = plan.acceptedCandidates
     .filter((candidate) => candidate.write_barcode_global_alias)
     .map((candidate) => candidate.source_item_code);
+  const existingAliasTargets = plan.acceptedCandidates
+    .filter((candidate) => candidate.existing_canonical_product_id)
+    .map((candidate) => candidate.source_item_code);
   const privateAliasTargets = plan.acceptedCandidates
-    .filter((candidate) => !candidate.write_barcode_global_alias)
+    .filter((candidate) => !candidate.is_global_barcode)
     .map((candidate) => candidate.source_item_code);
   const aliasResult = await client.query(
     `
       SELECT
-        count(*) FILTER (WHERE normalized_alias = ANY($1::text[]))::int AS global_aliases,
-        count(*) FILTER (WHERE normalized_alias = ANY($2::text[]))::int AS private_barcode_global_aliases
+        count(DISTINCT normalized_alias) FILTER (WHERE normalized_alias = ANY($1::text[]))::int AS global_aliases,
+        count(DISTINCT normalized_alias) FILTER (WHERE normalized_alias = ANY($2::text[]))::int AS private_barcode_global_aliases,
+        count(DISTINCT normalized_alias) FILTER (WHERE normalized_alias = ANY($3::text[]))::int AS existing_global_aliases
       FROM product_aliases
       WHERE alias_type = 'barcode'
         AND alias_creation_method = 'barcode_global'
     `,
-    [aliasTargets, privateAliasTargets],
+    [aliasTargets, privateAliasTargets, existingAliasTargets],
   );
   const aliasCounts = aliasResult.rows[0];
   assert(
     aliasCounts.private_barcode_global_aliases === 0,
     `${chainConfig.chainKey} private source codes must not be written as barcode_global aliases.`,
   );
+  assert(
+    aliasCounts.existing_global_aliases === existingAliasTargets.length,
+    `${chainConfig.chainKey} existing global barcode aliases must still point at canonical products.`,
+  );
 
   return {
     effective_store_prices: counts.effective_store_prices,
     distinct_source_products: counts.distinct_source_products,
+    existing_global_barcode_aliases: aliasCounts.existing_global_aliases,
     global_barcode_aliases: aliasCounts.global_aliases,
     private_barcode_global_aliases: aliasCounts.private_barcode_global_aliases,
     regular_effective_store_prices: counts.regular_effective_store_prices,
@@ -1147,7 +1200,8 @@ async function verifyImport(client, chainConfig, plan) {
 function buildResult({ databaseCounts, input, mode, options, plan }) {
   const fullDetail = options.reportDetail === "full";
   const wroteTruthRows = mode === "write" && databaseCounts?.write_strategy === "row_by_row_upsert";
-  const acceptedGlobal = plan.acceptedCandidates.filter((candidate) => candidate.write_barcode_global_alias).length;
+  const acceptedExistingGlobalCanonical = plan.acceptedCandidates.filter((candidate) => candidate.existing_canonical_product_id).length;
+  const acceptedGlobal = plan.acceptedCandidates.filter((candidate) => candidate.is_global_barcode).length;
   const acceptedPrivate = plan.acceptedCandidates.length - acceptedGlobal;
 
   return {
@@ -1166,6 +1220,7 @@ function buildResult({ databaseCounts, input, mode, options, plan }) {
     counts: {
       accepted_candidates: plan.acceptedCandidates.length,
       accepted_chain_private_codes: acceptedPrivate,
+      accepted_existing_global_canonical_codes: acceptedExistingGlobalCanonical,
       accepted_global_codes: acceptedGlobal,
       accepted_source_rows: sourceRowCount(plan.acceptedCandidates),
       accepted_store_prices: sourceRowCount(plan.acceptedCandidates),

@@ -265,6 +265,7 @@ function buildCollisionReport({ chainConfig, existingCanonical, inputRef, rows }
   const blockedCodes = [];
   const counts = {
     accepted_chain_private: 0,
+    accepted_existing_global_canonical: 0,
     accepted_global: 0,
     blocked_conflicting_identity: 0,
     blocked_global_barcode_canonical_conflict: 0,
@@ -313,13 +314,23 @@ function buildCollisionReport({ chainConfig, existingCanonical, inputRef, rows }
     }
 
     if (classification.isGlobalBarcode) {
-      const canonicalConflict = existingGlobalCanonicalConflict(entry, existingCanonical.aliasesByBarcode);
-      if (canonicalConflict) {
+      const canonicalDecision = existingGlobalCanonicalDecision(entry, existingCanonical.aliasesByBarcode);
+      if (canonicalDecision?.status === "blocked_global_barcode_canonical_conflict") {
         counts.blocked_global_barcode_canonical_conflict += 1;
         blockedCodes.push({
           ...entry,
-          ...canonicalConflict,
+          ...canonicalDecision.details,
           status: "blocked_global_barcode_canonical_conflict",
+        });
+        continue;
+      }
+
+      if (canonicalDecision?.status === "accepted_existing_global_canonical") {
+        counts.accepted_existing_global_canonical += 1;
+        acceptedCodes.push({
+          ...entry,
+          ...canonicalDecision.details,
+          status: "accepted_existing_global_canonical",
         });
         continue;
       }
@@ -327,7 +338,6 @@ function buildCollisionReport({ chainConfig, existingCanonical, inputRef, rows }
       counts.accepted_global += 1;
       acceptedCodes.push({
         ...entry,
-        existingCanonicalProductId: canonicalConflict?.existingCanonicalProductId ?? null,
         status: "accepted_global",
       });
       continue;
@@ -404,20 +414,23 @@ function intraGroupIdentityConflicts(entry) {
   return conflicts;
 }
 
-function existingGlobalCanonicalConflict(entry, aliasesByBarcode) {
+function existingGlobalCanonicalDecision(entry, aliasesByBarcode) {
   const aliases = aliasesByBarcode.get(entry.itemCode) ?? [];
   if (aliases.length === 0) return null;
 
   const distinctCanonicalIds = [...new Set(aliases.map((alias) => alias.canonicalProductId))].sort();
   if (distinctCanonicalIds.length > 1) {
     return {
-      conflicts: ["multiple_existing_canonical_products"],
-      existingCanonicalProducts: aliases.map(formatExistingCanonical),
+      details: {
+        conflicts: ["multiple_existing_canonical_products"],
+        existingCanonicalProducts: aliases.map(formatExistingCanonical),
+      },
+      status: "blocked_global_barcode_canonical_conflict",
     };
   }
 
   const existing = aliases[0];
-  const conflicts = [];
+  const metadataDifferences = [];
   for (const field of [
     "normalized_name",
     "manufacturer_name",
@@ -430,16 +443,16 @@ function existingGlobalCanonicalConflict(entry, aliasesByBarcode) {
     const candidateValue = comparableValue(entry.identity[field]);
     const existingValue = comparableValue(existing.canonicalProduct[field]);
     if (candidateValue === null || existingValue === null) continue;
-    if (candidateValue !== existingValue) conflicts.push(field);
-  }
-
-  if (conflicts.length === 0) {
-    return null;
+    if (candidateValue !== existingValue) metadataDifferences.push(field);
   }
 
   return {
-    conflicts,
-    existingCanonicalProducts: [formatExistingCanonical(existing)],
+    details: {
+      existingCanonicalProductId: existing.canonicalProductId,
+      existingCanonicalProducts: [formatExistingCanonical(existing)],
+      metadataDifferences,
+    },
+    status: "accepted_existing_global_canonical",
   };
 }
 

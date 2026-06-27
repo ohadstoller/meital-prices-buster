@@ -96,6 +96,73 @@ describe("full-chain catalog import CLI", () => {
     ]);
   });
 
+  it("plans existing global barcode canonicals without creating new barcode aliases", () => {
+    const tempRoot = createTempRoot();
+    const stagingPath = writeJson(tempRoot, "staging.json", {
+      snapshot: {
+        id: "fixture",
+        snapshot_date: "2026-06-27",
+        source: "fixture",
+      },
+      stagingRows: [
+        row({
+          barcodeKind: "global_ean13",
+          itemCode: "7290012345678",
+          itemName: "דגני בוקר אושר",
+          normalizedName: "דגני בוקר אושר",
+          storeCode: "001",
+        }),
+      ],
+    });
+    const collisionPath = writeJson(tempRoot, "collisions.json", {
+      artifactKind: "full_chain_source_code_collision_report",
+      chain: {
+        chainCode: "7290103152017",
+        chainKey: "osher_ad",
+      },
+      acceptedCodes: [
+        {
+          existingCanonicalProductId: "existing-canonical-1",
+          itemCode: "7290012345678",
+          metadataDifferences: ["normalized_name"],
+          status: "accepted_existing_global_canonical",
+        },
+      ],
+      blockedCodes: [],
+    });
+
+    const result = runScript([
+      "--chain",
+      "osher_ad",
+      "--fixture",
+      stagingPath,
+      "--collision-report",
+      collisionPath,
+      "--report-detail",
+      "full",
+    ]);
+
+    expect(result.status).toBe(0);
+    expect(result.stderr).toBe("");
+    const report = JSON.parse(result.stdout);
+    expect(report.counts).toMatchObject({
+      accepted_candidates: 1,
+      accepted_chain_private_codes: 0,
+      accepted_existing_global_canonical_codes: 1,
+      accepted_global_codes: 1,
+    });
+    expect(report.acceptedCandidates).toEqual([
+      expect.objectContaining({
+        alias_strategy: "existing_barcode_global_alias",
+        canonical_key: "cp_existing_global_7290012345678",
+        existing_canonical_product_id: "existing-canonical-1",
+        is_global_barcode: true,
+        source_item_code: "7290012345678",
+        write_barcode_global_alias: false,
+      }),
+    ]);
+  });
+
   it("plans safe Osher promo rows without materializing ambiguous promo rows", () => {
     const tempRoot = createTempRoot();
     const stagingPath = writeJson(tempRoot, "staging.json", buildStagingFixture({ includePromoRows: true }));
