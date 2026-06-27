@@ -458,12 +458,14 @@ async function runImport(client, chainConfig, plan, input) {
     }
   }
 
-  const promoRowsWritten = await insertStagingPromoRows(client, snapshotId, plan.promoRows);
+  const promoReplacement = await replaceStagingPromoRows(client, snapshotId, plan.promoRows);
   const safePromosApplied = await applySafePromos(client, snapshotId, chainConfig);
 
   return {
     ...(await verifyImport(client, chainConfig, plan)),
-    promo_rows_written: promoRowsWritten,
+    promo_effective_rows_reset_before_write: promoReplacement.resetEffectivePromoRows,
+    promo_rows_deleted_before_write: promoReplacement.deletedPromoRows,
+    promo_rows_written: promoReplacement.writtenPromoRows,
     safe_promos_applied: safePromosApplied,
     write_strategy: "row_by_row_upsert",
   };
@@ -715,6 +717,7 @@ async function upsertRegularEffectivePrice(client, { canonicalId, importSnapshot
         source_product_id = EXCLUDED.source_product_id,
         canonical_product_id = EXCLUDED.canonical_product_id,
         price_import_snapshot_id = EXCLUDED.price_import_snapshot_id,
+        promo_staging_row_id = NULL,
         snapshot_date = EXCLUDED.snapshot_date,
         regular_price = EXCLUDED.regular_price,
         safe_promo_unit_price = NULL,
@@ -740,6 +743,42 @@ async function upsertRegularEffectivePrice(client, { canonicalId, importSnapshot
       }),
     ],
   );
+}
+
+async function replaceStagingPromoRows(client, importSnapshotId, rows) {
+  const resetEffective = await client.query(
+    `
+      UPDATE effective_store_prices
+      SET
+        promo_staging_row_id = NULL,
+        safe_promo_unit_price = NULL,
+        safe_promo_min_qty = NULL,
+        effective_price = regular_price,
+        effective_price_source = 'regular_price',
+        promo_status = 'regular_price',
+        reasons = coalesce(reasons, '{}'::jsonb) || $2::jsonb,
+        updated_at = now()
+      WHERE promo_import_snapshot_id = $1
+        AND promo_staging_row_id IS NOT NULL
+    `,
+    [
+      importSnapshotId,
+      JSON.stringify({
+        promo_materialization: "regular_price_only",
+        safe_effective_price: false,
+        stale_promo_snapshot_replaced: true,
+      }),
+    ],
+  );
+  const deletedPromos = await client.query(
+    "DELETE FROM staging_promo_rows WHERE import_snapshot_id = $1",
+    [importSnapshotId],
+  );
+  return {
+    deletedPromoRows: deletedPromos.rowCount ?? 0,
+    resetEffectivePromoRows: resetEffective.rowCount ?? 0,
+    writtenPromoRows: await insertStagingPromoRows(client, importSnapshotId, rows),
+  };
 }
 
 async function insertStagingPromoRows(client, importSnapshotId, rows) {

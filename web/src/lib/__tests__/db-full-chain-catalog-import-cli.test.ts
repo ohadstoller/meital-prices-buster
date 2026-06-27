@@ -243,6 +243,10 @@ describe("full-chain catalog import CLI", () => {
 
     expect(scriptSource).toContain("effective_store_prices");
     expect(scriptSource).toContain("INSERT INTO staging_promo_rows");
+    expect(scriptSource).toContain("replaceStagingPromoRows");
+    expect(scriptSource).toContain("DELETE FROM staging_promo_rows WHERE import_snapshot_id = $1");
+    expect(scriptSource).toContain("promo_rows_deleted_before_write");
+    expect(scriptSource).toContain("promo_staging_row_id = NULL");
     expect(scriptSource).toContain("applySafePromos");
     expect(scriptSource).toContain("staging_promo_rows.safety_status = 'safe_effective_price'");
     expect(scriptSource).toContain("LEAST(regular_price, safe_promo_unit_price)");
