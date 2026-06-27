@@ -12,8 +12,8 @@ describe(
       delete env.TEST_DATABASE_URL;
 
       const result = spawnSync(
-        "pnpm",
-        ["exec", "tsx", "scripts/db/materialize-chain-short-code-candidates.ts", "--dry-run"],
+        process.execPath,
+        ["node_modules/tsx/dist/cli.mjs", "scripts/db/materialize-chain-short-code-candidates.ts", "--dry-run"],
         {
           cwd: process.cwd(),
           encoding: "utf8",
