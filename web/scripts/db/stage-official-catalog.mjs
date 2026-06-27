@@ -114,6 +114,7 @@ function parseArgs(args) {
     portalListingFixturePath: null,
     portalMaxPages: DEFAULT_PUBLISHED_PRICES_PORTAL_MAX_PAGES,
     portalUsername: null,
+    promoDownloadDir: null,
     priceSourceDir: null,
     reportDetail: "full",
     selectedStoreMappingPath: null,
@@ -170,6 +171,12 @@ function parseArgs(args) {
 
     if (arg === "--download-dir") {
       options.downloadDir = path.resolve(requireNextArg(args, index, arg));
+      index += 1;
+      continue;
+    }
+
+    if (arg === "--promo-download-dir") {
+      options.promoDownloadDir = path.resolve(requireNextArg(args, index, arg));
       index += 1;
       continue;
     }
@@ -257,6 +264,9 @@ function parseArgs(args) {
     options.portalUsername = options.portalChain
       ? chainConfigFromChainKey(options.portalChain)?.portalUsername
       : DEFAULT_RAMI_USERNAME;
+  }
+  if (options.includePromos && !options.promoDownloadDir) {
+    options.promoDownloadDir = options.downloadDir;
   }
 
   return options;
@@ -388,6 +398,9 @@ async function loadFullPortalLatestPriceFiles(options) {
   );
 
   await mkdir(options.downloadDir, { recursive: true });
+  if (options.includePromos) {
+    await mkdir(options.promoDownloadDir, { recursive: true });
+  }
   const listingFiles = options.portalListingFixturePath
     ? await loadPublishedPricesPortalListingFixture(options.portalListingFixturePath)
     : await listPublishedPricesPortalFiles({
@@ -447,7 +460,7 @@ async function loadFullPortalLatestPriceFiles(options) {
       const buffer = selected.sourcePath
         ? await readFile(selected.sourcePath)
         : await downloadPublishedPricesSessionFile(liveSession, selected.fileName, options.networkTimeoutMs);
-      const downloadPath = path.join(options.downloadDir, selected.fileName);
+      const downloadPath = path.join(options.promoDownloadDir, selected.fileName);
       await writeFile(downloadPath, buffer);
       const parsed = parsePromoFullXml(decompressPriceFileBuffer(buffer, selected.fileName).toString("utf8"), selected.fileName);
       assert(
@@ -2133,7 +2146,8 @@ Options:
   --portal-username USER            Published-prices portal username (chain default unless set)
   --portal-listing-fixture FILE     Deterministic published-prices portal listing fixture for tests/replays
   --portal-max-pages N              Maximum published-prices listing pages to fetch (default: ${DEFAULT_PUBLISHED_PRICES_PORTAL_MAX_PAGES})
-  --download-dir DIR                Persist selected PriceFull*.gz/PromoFull*.gz files in this directory
+  --download-dir DIR                Persist selected PriceFull*.gz files in this directory
+  --promo-download-dir DIR          Persist selected PromoFull*.gz files here (defaults to --download-dir)
   --manifest-output FILE            Write full-catalog selection manifest JSON
   --database-url URL                Explicit local Postgres URL required with --write-staging
   --selected-stores-from-mapping FILE

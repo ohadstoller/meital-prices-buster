@@ -494,8 +494,10 @@ describe("official catalog staging CLI", () => {
     const tempRoot = createTempRoot();
     const sourceDir = path.join(tempRoot, "portal-source");
     const downloadDir = path.join(tempRoot, "downloads");
+    const promoDownloadDir = path.join(tempRoot, "promo-downloads");
     mkdirSourceDir(sourceDir);
     mkdirSourceDir(downloadDir);
+    mkdirSourceDir(promoDownloadDir);
     const priceFile = "PriceFull7290103152017-001-001-20260627-140501.gz";
     const olderPromoFile = "PromoFull7290103152017-001-001-20260627-100522.gz";
     const latestPromoFile = "PromoFull7290103152017-001-001-20260627-140522.gz";
@@ -564,6 +566,8 @@ describe("official catalog staging CLI", () => {
       listingPath,
       "--download-dir",
       downloadDir,
+      "--promo-download-dir",
+      promoDownloadDir,
       "--manifest-output",
       manifestPath,
       "--report-detail",
@@ -606,8 +610,10 @@ describe("official catalog staging CLI", () => {
         safety_status: "needs_review",
       }),
     ]);
-    expect(existsSync(path.join(downloadDir, latestPromoFile))).toBe(true);
-    expect(existsSync(path.join(downloadDir, olderPromoFile))).toBe(false);
+    expect(existsSync(path.join(downloadDir, priceFile))).toBe(true);
+    expect(existsSync(path.join(downloadDir, latestPromoFile))).toBe(false);
+    expect(existsSync(path.join(promoDownloadDir, latestPromoFile))).toBe(true);
+    expect(existsSync(path.join(promoDownloadDir, olderPromoFile))).toBe(false);
     const manifest = JSON.parse(readFileSync(manifestPath, "utf8"));
     expect(manifest.counts).toMatchObject({
       selectedPriceFullFiles: 1,
