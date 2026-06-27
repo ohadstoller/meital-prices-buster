@@ -183,7 +183,7 @@ describe("full-chain source-code collision report CLI", () => {
     ]));
   });
 
-  it("blocks Tiv Taam reuse of a single existing canonical when structured identity conflicts", () => {
+  it("accepts Tiv Taam reuse of a single existing canonical with structured identity drift", () => {
     const tempRoot = createTempRoot();
     const fixturePath = writeJson(tempRoot, "staging.json", {
       snapshot: { id: "fixture", snapshot_date: "2026-06-28" },
@@ -202,6 +202,7 @@ describe("full-chain source-code collision report CLI", () => {
           item_code: "7290012345678",
           item_name: "דגני בוקר טיב טעם",
           normalized_name: "דגני בוקר טיב טעם",
+          pack_count: 6,
           quantity_unit: "גרם",
           quantity_value: 500,
           store_code: "002",
@@ -226,6 +227,7 @@ describe("full-chain source-code collision report CLI", () => {
           canonicalProduct: {
             manufacturer_name: "fixture",
             normalized_name: "דגני בוקר",
+            pack_count: 12,
             quantity_unit: "גרם",
             quantity_value: 250,
           },
@@ -262,31 +264,31 @@ describe("full-chain source-code collision report CLI", () => {
         chainKey: "tiv_taam",
       },
       counts: {
-        accepted_existing_global_canonical: 1,
-        blocked_global_barcode_structured_identity_conflict: 1,
+        accepted_existing_global_canonical: 2,
+        blocked_global_barcode_structured_identity_conflict: 0,
       },
       reportDetail: "summary",
     });
     expect(report).not.toHaveProperty("acceptedCodes");
     expect(report).not.toHaveProperty("blockedCodes");
-    expect(report.acceptedCodesSample).toEqual([
+    expect(report.acceptedCodesSample).toEqual(expect.arrayContaining([
       expect.objectContaining({
         itemCode: "7290119373048",
         metadataDifferences: expect.arrayContaining(["normalized_name", "manufacturer_name"]),
         status: "accepted_existing_global_canonical",
         structuredIdentityConflicts: [],
       }),
-    ]);
-    expect(report.blockedCodesSample).toEqual([
       expect.objectContaining({
         itemCode: "7290012345678",
-        status: "blocked_global_barcode_structured_identity_conflict",
-        structuredIdentityConflicts: ["quantity_value"],
+        metadataDifferences: expect.arrayContaining(["normalized_name", "quantity_value", "pack_count"]),
+        status: "accepted_existing_global_canonical",
+        structuredIdentityConflicts: ["quantity_value", "pack_count"],
       }),
-    ]);
+    ]));
+    expect(report.blockedCodesSample).toEqual([]);
   });
 
-  it("keeps schema-unsupported existing-canonical field drift advisory", () => {
+  it("ignores schema-unsupported existing-canonical fields in drift evidence", () => {
     const tempRoot = createTempRoot();
     const fixturePath = writeJson(tempRoot, "staging.json", {
       snapshot: { id: "fixture", snapshot_date: "2026-06-28" },
@@ -347,7 +349,7 @@ describe("full-chain source-code collision report CLI", () => {
     expect(report.acceptedCodes).toEqual([
       expect.objectContaining({
         itemCode: "7290119373048",
-        metadataDifferences: ["unit_of_measure"],
+        metadataDifferences: [],
         status: "accepted_existing_global_canonical",
         structuredIdentityConflicts: [],
       }),
@@ -383,11 +385,54 @@ describe("full-chain source-code collision report CLI", () => {
     expect(result.stderr).toContain('Refusing full-chain collision report DB read from database "meital_production"');
   });
 
+  it("requires a local database URL when reading staged rows from a DB snapshot", () => {
+    const result = spawnSync(
+      process.execPath,
+      [scriptPath, "--chain", "tiv_taam", "--staging-import-snapshot-id", "58"],
+      {
+        cwd: process.cwd(),
+        encoding: "utf8",
+        env: sanitizedEnv(),
+      },
+    );
+
+    expect(result.status).toBe(1);
+    expect(result.stdout).toBe("");
+    expect(result.stderr).toContain("--staging-import-snapshot-id requires --database-url.");
+  });
+
+  it("rejects DB-backed staged-row reads against non-allowlisted databases before DB access", () => {
+    const result = spawnSync(
+      process.execPath,
+      [
+        scriptPath,
+        "--chain",
+        "tiv_taam",
+        "--staging-import-snapshot-id",
+        "58",
+        "--database-url",
+        "postgresql:///meital_production",
+      ],
+      {
+        cwd: process.cwd(),
+        encoding: "utf8",
+        env: sanitizedEnv(),
+      },
+    );
+
+    expect(result.status).toBe(1);
+    expect(result.stdout).toBe("");
+    expect(result.stderr).toContain('Refusing full-chain collision report DB read from database "meital_production"');
+  });
+
   it("declares the DB-backed canonical alias query used by local collision reports", () => {
     const scriptSource = readFileSync(scriptPath, "utf8");
 
     expect(scriptSource).toContain("FROM product_aliases");
     expect(scriptSource).toContain("JOIN canonical_products");
+    expect(scriptSource).toContain("FROM staging_price_rows");
+    expect(scriptSource).toContain("raw->>'pack_count'");
+    expect(scriptSource).toContain("--staging-import-snapshot-id");
     expect(scriptSource).toContain("alias_creation_method = 'barcode_global'");
   });
 });
@@ -457,6 +502,7 @@ function tivRow(overrides: Record<string, unknown>) {
     item_price: 8.9,
     manufacturer_name: "fixture",
     normalized_name: overrides.normalized_name,
+    pack_count: overrides.pack_count,
     price_update_date: "2026-06-28",
     quantity_unit: overrides.quantity_unit ?? "יחידה",
     quantity_value: overrides.quantity_value ?? 1,

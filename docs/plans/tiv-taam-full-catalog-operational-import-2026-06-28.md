@@ -86,10 +86,12 @@ Live probe on 2026-06-28 Israel time found:
 - A global barcode with exactly one existing canonical product is reused so Tiv
   prices can compete cross-chain.
 - A global barcode mapped to multiple existing canonical products is blocked.
-- A single existing canonical is also blocked when structured product identity
-  conflicts on comparable non-null quantity, unit, pack count, unit-of-measure,
-  or weighted/internal status. Name or manufacturer drift is advisory unless a
-  later evaluator proves it unsafe.
+- A single existing canonical is not blocked for source metadata drift. Name,
+  manufacturer, quantity value, quantity unit, and pack-count differences are
+  recorded as advisory evidence when both sides expose comparable values,
+  because the global barcode is the cross-chain identity that lets Tiv prices
+  compete with other chains. Weighted/internal status remains a source-code
+  classification gate, not a canonical metadata drift field.
 - Tiv private codes are source-bound and do not create `barcode_global` aliases.
 - Tiv Taam is added to exact-source runtime chain-code allowlists and chain
   classifiers.
@@ -111,7 +113,8 @@ gaps were closed:
   is extended to download it.
 - Store ID strategy must be reconciled across all artifacts.
 - Duplicate evidence must be preserved or blocked before collision/import.
-- Canonical reuse must separate hard structured conflicts from advisory drift.
+- Canonical reuse must keep exactly-one global barcode reuse separate from
+  advisory source metadata drift.
 - Committed evidence must be compact by contract; full dumps stay local.
 
 ## Implementation Plan
@@ -157,7 +160,10 @@ Add implementation support and tests for:
   - conflicting duplicate identity is blocked, not silently collapsed.
 - Existing-canonical reuse:
   - name/manufacturer drift remains accepted with advisory differences;
-  - quantity/unit/pack/weighted conflicts block reuse.
+  - quantity/unit/pack differences on exactly-one existing global canonical are
+    accepted as advisory source metadata drift when both sides expose
+    comparable values;
+  - multiple existing canonicals for one global barcode still block reuse.
 - Compact collision report mode with sample limits.
 - Negative DB-write tests for non-allowlisted database URLs.
 
@@ -228,7 +234,7 @@ Required classifications:
 - `accepted_existing_global_canonical`
 - `accepted_chain_private`
 - `blocked_global_barcode_canonical_conflict`
-- `blocked_global_barcode_structured_identity_conflict`
+- advisory structured metadata differences on accepted existing canonicals
 - `blocked_conflicting_identity`
 - `blocked_weighted_internal`
 - `blocked_unsupported_code`
@@ -243,7 +249,6 @@ Stop before runtime import if:
 
 - an item code maps to conflicting Tiv identities;
 - one global barcode maps to multiple existing canonical products;
-- a single existing canonical has hard structured conflicts;
 - duplicate groups were collapsed without enough evidence.
 
 Run review, GitHub-comment check if applicable, fix findings, and commit.
@@ -407,4 +412,3 @@ omx team --plan docs/plans/tiv-taam-full-catalog-operational-import-2026-06-28.m
 Verification path: every phase must return test output, code-review findings,
 GitHub-comment status, commit hash, and any known verification gap before the
 next phase starts.
-

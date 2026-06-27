@@ -46,6 +46,13 @@ const STRUCTURED_CANONICAL_CONFLICT_FIELDS = new Set([
   "quantity_unit",
   "pack_count",
 ]);
+const CANONICAL_ADVISORY_FIELDS = [
+  "normalized_name",
+  "manufacturer_name",
+  "quantity_value",
+  "quantity_unit",
+  "pack_count",
+];
 const DISALLOWED_DATABASE_URL_PARAMS = new Set([
   "host",
   "hostaddr",
@@ -60,14 +67,19 @@ const DISALLOWED_DATABASE_URL_PARAMS = new Set([
 
 async function main() {
   const options = parseArgs(process.argv.slice(2));
-  const rows = await loadFixtureRows(options.fixturePath, options.chainKey);
+  const chainConfig = CHAIN_CONFIGS[options.chainKey];
+  const rows = options.stagingImportSnapshotId
+    ? await loadStagedRowsFromDatabase(options.databaseUrl, chainConfig, options.stagingImportSnapshotId)
+    : await loadFixtureRows(options.fixturePath, options.chainKey);
   const existingCanonical = options.databaseUrl
     ? await loadExistingCanonicalFromDatabase(options.databaseUrl, rows)
     : await loadExistingCanonical(options.existingCanonicalFixturePath);
   const report = buildCollisionReport({
-    chainConfig: CHAIN_CONFIGS[options.chainKey],
+    chainConfig,
     existingCanonical,
-    inputRef: options.fixturePath,
+    inputRef: options.stagingImportSnapshotId
+      ? `local_postgres_import_snapshot:${options.stagingImportSnapshotId}`
+      : options.fixturePath,
     reportDetail: options.reportDetail,
     rows,
   });
@@ -81,6 +93,7 @@ function parseArgs(args) {
     existingCanonicalFixturePath: null,
     fixturePath: null,
     reportDetail: "full",
+    stagingImportSnapshotId: null,
   };
 
   for (let index = 0; index < args.length; index += 1) {
@@ -113,6 +126,14 @@ function parseArgs(args) {
       continue;
     }
 
+    if (arg === "--staging-import-snapshot-id") {
+      const value = requireNextArg(args, index, arg);
+      assert(/^[0-9]+$/u.test(value), `Unsupported --staging-import-snapshot-id value: ${value}`);
+      options.stagingImportSnapshotId = value;
+      index += 1;
+      continue;
+    }
+
     if (arg === "--report-detail") {
       const value = requireNextArg(args, index, arg);
       assert(value === "summary" || value === "full", `Unsupported --report-detail value: ${value}`);
@@ -130,7 +151,13 @@ function parseArgs(args) {
   }
 
   assert(options.chainKey, "Provide --chain.");
-  assert(options.fixturePath, "Provide --fixture with an official_catalog_staging_report JSON file.");
+  assert(
+    Boolean(options.fixturePath) !== Boolean(options.stagingImportSnapshotId),
+    "Provide exactly one of --fixture or --staging-import-snapshot-id.",
+  );
+  if (options.stagingImportSnapshotId && !options.databaseUrl) {
+    throw new Error("--staging-import-snapshot-id requires --database-url.");
+  }
   if (options.databaseUrl) {
     assertAllowedLocalCollisionReportDatabase(options.databaseUrl);
   }
@@ -156,6 +183,56 @@ async function loadFixtureRows(filePath, chainKey) {
     throw new Error("Fixture must include stagingRows[] or staging_rows[].");
   }
   return rows.filter((row) => row.chain_key === chainKey);
+}
+
+async function loadStagedRowsFromDatabase(databaseUrl, chainConfig, importSnapshotId) {
+  assertAllowedLocalCollisionReportDatabase(databaseUrl);
+  const client = new Client({
+    connectionString: databaseUrl,
+    ssl: pgSslConfig(),
+  });
+  await client.connect();
+  try {
+    const result = await client.query(
+      `
+        SELECT
+          chain_code,
+          chain_key,
+          raw->'code_classification' AS code_classification,
+          item_code,
+          item_name,
+          item_price::float8,
+          manufacturer_name,
+          raw->>'normalized_name' AS normalized_name,
+          COALESCE(raw->>'pack_count', raw->>'packCount', raw->>'PackCount') AS pack_count,
+          price_update_date::text,
+          quantity_unit,
+          quantity_value::float8,
+          raw,
+          raw->>'snapshot_date' AS snapshot_date,
+          source_file,
+          source_file || '#row=' || COALESCE(raw->>'row_number', '') || '&ItemCode=' || COALESCE(item_code, '') AS source_row_ref,
+          store_code,
+          raw->>'sub_chain_id' AS sub_chain_id,
+          raw->>'unit_of_measure' AS unit_of_measure,
+          unit_price::float8
+        FROM staging_price_rows
+        WHERE import_snapshot_id = $1::bigint
+          AND chain_key = $2
+          AND chain_code = $3
+        ORDER BY item_code NULLS LAST, source_file NULLS LAST, (raw->>'row_number')::int NULLS LAST
+      `,
+      [importSnapshotId, chainConfig.chainKey, chainConfig.chainCode],
+    );
+    if (result.rows.length === 0) {
+      throw new Error(
+        `No staging_price_rows found for ${chainConfig.chainKey} import_snapshot_id ${importSnapshotId}.`,
+      );
+    }
+    return result.rows;
+  } finally {
+    await client.end();
+  }
 }
 
 async function loadExistingCanonical(filePath) {
@@ -348,16 +425,6 @@ function buildCollisionReport({ chainConfig, existingCanonical, inputRef, report
         continue;
       }
 
-      if (canonicalDecision?.status === "blocked_global_barcode_structured_identity_conflict") {
-        counts.blocked_global_barcode_structured_identity_conflict += 1;
-        blockedCodes.push({
-          ...entry,
-          ...canonicalDecision.details,
-          status: "blocked_global_barcode_structured_identity_conflict",
-        });
-        continue;
-      }
-
       if (canonicalDecision?.status === "accepted_existing_global_canonical") {
         counts.accepted_existing_global_canonical += 1;
         acceptedCodes.push({
@@ -476,15 +543,7 @@ function existingGlobalCanonicalDecision(entry, aliasesByBarcode) {
   const existing = aliases[0];
   const metadataDifferences = [];
   const structuredIdentityConflicts = [];
-  for (const field of [
-    "normalized_name",
-    "manufacturer_name",
-    "quantity_value",
-    "quantity_unit",
-    "unit_of_measure",
-    "pack_count",
-    "is_weighted",
-  ]) {
+  for (const field of CANONICAL_ADVISORY_FIELDS) {
     const candidateValue = comparableValue(entry.identity[field]);
     const existingValue = comparableValue(existing.canonicalProduct[field]);
     if (candidateValue === null || existingValue === null) continue;
@@ -494,19 +553,6 @@ function existingGlobalCanonicalDecision(entry, aliasesByBarcode) {
         structuredIdentityConflicts.push(field);
       }
     }
-  }
-
-  if (structuredIdentityConflicts.length > 0) {
-    return {
-      details: {
-        conflicts: structuredIdentityConflicts.map((field) => `structured_identity:${field}`),
-        existingCanonicalProductId: existing.canonicalProductId,
-        existingCanonicalProducts: [formatExistingCanonical(existing)],
-        metadataDifferences,
-        structuredIdentityConflicts,
-      },
-      status: "blocked_global_barcode_structured_identity_conflict",
-    };
   }
 
   return {
@@ -591,7 +637,7 @@ function stringOrNull(value) {
 }
 
 function repoRelativeOrSanitized(filePath) {
-  if (filePath === "local_postgres") return filePath;
+  if (filePath === "local_postgres" || filePath?.startsWith("local_postgres_")) return filePath;
   const absolutePath = path.resolve(filePath);
   const relativePath = path.relative(REPO_ROOT, absolutePath);
   if (!relativePath.startsWith("..") && !path.isAbsolute(relativePath)) {
@@ -695,6 +741,7 @@ Builds a fail-closed pre-import collision report from full-chain staging rows.
 Options:
   --chain osher_ad|rami_levy|tiv_taam
   --fixture FILE                       official_catalog_staging_report JSON
+  --staging-import-snapshot-id ID      Read staging_price_rows from a local DB snapshot instead of a fixture
   --existing-canonical-fixture FILE    Fixture with globalBarcodeAliases[] for canonical conflict checks
   --database-url URL                   Explicit local Postgres URL for DB-backed barcode_global checks
   --report-detail summary|full          Use summary to omit full accepted/blocked code arrays
