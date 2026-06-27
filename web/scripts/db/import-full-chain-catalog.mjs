@@ -998,6 +998,8 @@ async function verifyImport(client, chainConfig, plan) {
       regular_effective_store_prices: 0,
       safe_effective_store_prices: 0,
       effective_store_prices: 0,
+      distinct_source_products: 0,
+      resolved_source_product_rows: 0,
       source_products: 0,
       store_prices: 0,
     };
@@ -1046,6 +1048,8 @@ async function verifyImport(client, chainConfig, plan) {
       )
       SELECT
         count(source_product_id)::int AS source_products,
+        count(source_product_id)::int AS resolved_source_product_rows,
+        count(DISTINCT source_product_id)::int AS distinct_source_products,
         count(store_price_id)::int AS store_prices,
         count(effective_store_price_id)::int AS effective_store_prices,
         count(effective_store_price_id) FILTER (WHERE effective_promo_status = 'regular_price')::int AS regular_effective_store_prices,
@@ -1090,11 +1094,13 @@ async function verifyImport(client, chainConfig, plan) {
 
   return {
     effective_store_prices: counts.effective_store_prices,
+    distinct_source_products: counts.distinct_source_products,
     global_barcode_aliases: aliasCounts.global_aliases,
     private_barcode_global_aliases: aliasCounts.private_barcode_global_aliases,
     regular_effective_store_prices: counts.regular_effective_store_prices,
+    resolved_source_product_rows: counts.resolved_source_product_rows,
     safe_effective_store_prices: counts.safe_effective_store_prices,
-    source_products: counts.source_products,
+    source_products: counts.distinct_source_products,
     store_prices: counts.store_prices,
   };
 }

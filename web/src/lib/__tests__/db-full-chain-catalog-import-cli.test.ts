@@ -254,6 +254,8 @@ describe("full-chain catalog import CLI", () => {
     expect(scriptSource).toContain("stores.external_store_id = source_targets.external_store_id");
     expect(scriptSource).toContain("stores.raw->>'store_ref' = source_targets.store_ref");
     expect(scriptSource).toContain("store_prices.snapshot_date = source_targets.snapshot_date");
+    expect(scriptSource).toContain("count(DISTINCT source_product_id)::int AS distinct_source_products");
+    expect(scriptSource).toContain("resolved_source_product_rows");
     expect(scriptSource).toContain("privateCodesWrittenAsBarcodeGlobalAliases: false");
     expect(scriptSource).toContain("source_bound_canonical_no_barcode_global_alias");
   });
