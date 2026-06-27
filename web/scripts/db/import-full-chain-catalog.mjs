@@ -36,6 +36,7 @@ const IMPORT_LOCK_NAMESPACE = 539062602;
 const SEED_ALIAS_POLICY = "inactive_candidate_only_until_evaluator_promotion";
 const GLOBAL_CODE_KINDS = new Set(["global_ean13", "global_upca"]);
 const SAMPLE_LIMIT = 25;
+const PROMO_WRITE_BATCH_SIZE = 500;
 const ALLOWED_LOCAL_IMPORT_DATABASES = new Set([
   "meital_combined_catalog_local_20260625",
   "meital_combined_osher_ad_local_20260627",
@@ -202,6 +203,7 @@ async function loadInput(options) {
       snapshot_date: nullableString(fixtureFile.value.snapshot?.snapshot_date),
       source: nullableString(fixtureFile.value.snapshot?.source) ?? "fixture",
     },
+    promoRows: normalizePromoRows(fixtureFile.value.promoRows ?? fixtureFile.value.promo_rows ?? [], chainConfig),
     stagingRows: normalizeStagingRows(fixtureFile.value.stagingRows ?? fixtureFile.value.staging_rows ?? [], chainConfig),
   };
 }
@@ -267,6 +269,29 @@ function buildImportPlan(input) {
     }
   }
 
+  const acceptedStoreItemSnapshots = new Map();
+  for (const candidate of acceptedCandidates) {
+    for (const row of candidate.source_rows) {
+      const key = storeItemKey(row.external_store_id, row.source_item_code);
+      const snapshots = acceptedStoreItemSnapshots.get(key) ?? new Set();
+      snapshots.add(row.snapshot_date);
+      acceptedStoreItemSnapshots.set(key, snapshots);
+    }
+  }
+  const chainPromoRows = input.promoRows
+    .filter((row) => row.chain_key === input.chainConfig.chainKey && row.chain_code === input.chainConfig.chainCode)
+    .map((row) => promoRowForImport(input.chainConfig, row, storeIdStrategy));
+  const promoRejectedReasonCounts = {};
+  const safePromoRows = [];
+  for (const row of chainPromoRows) {
+    const reason = promoRowRejectReason(row, acceptedStoreItemSnapshots);
+    if (reason) {
+      promoRejectedReasonCounts[reason] = (promoRejectedReasonCounts[reason] ?? 0) + 1;
+      continue;
+    }
+    safePromoRows.push(row);
+  }
+
   return {
     acceptedCandidates,
     blockedCollisionCodes: blockedCodes,
@@ -275,7 +300,10 @@ function buildImportPlan(input) {
       "runtime_fuzzy_matching_disabled",
       "private_codes_are_chain_scoped_source_identity_only",
     ],
+    promoRejectedReasonCounts,
+    promoRows: chainPromoRows,
     rejectedReasonCounts,
+    safePromoRows,
     storeIdStrategy,
   };
 }
@@ -336,6 +364,33 @@ function sourceRowForCandidate(chainConfig, row, storeIdStrategy) {
   };
 }
 
+function promoRowForImport(chainConfig, row, storeIdStrategy) {
+  const externalStoreId = externalStoreIdFor(
+    {
+      store_code: row.store_code,
+      sub_chain_id: row.sub_chain_id,
+    },
+    storeIdStrategy,
+  );
+  const storeRef = nullableString(row.raw?.store_ref) ?? defaultStoreRef(chainConfig, externalStoreId);
+  return {
+    ...row,
+    external_store_id: externalStoreId,
+    raw: {
+      ...row.raw,
+      external_store_id: externalStoreId,
+      import_policy: chainConfig.importPolicy,
+      store_ref: storeRef,
+    },
+    store_ref: storeRef,
+    sub_chain_code: row.sub_chain_id,
+  };
+}
+
+function storeItemKey(storeId, itemCode) {
+  return `${storeId}\u0000${itemCode}`;
+}
+
 function rowRejectReason(row) {
   if (row.code_classification.isWeighted) return "weighted_internal_code";
   if (!Number.isFinite(Number(row.item_price)) || Number(row.item_price) < 0) return "invalid_item_price";
@@ -344,6 +399,30 @@ function rowRejectReason(row) {
   if (!row.item_code) return "missing_item_code";
   if (!row.snapshot_date) return "missing_snapshot_date";
   return null;
+}
+
+function promoRowRejectReason(row, acceptedStoreItemSnapshots) {
+  if (row.safety_status !== "safe_effective_price") return row.safety_status ?? "unsafe_promo_row";
+  if (!Number.isFinite(Number(row.safe_promo_unit_price))) return "missing_safe_promo_unit_price";
+  if (!Number.isFinite(Number(row.safe_promo_min_qty)) || Number(row.safe_promo_min_qty) <= 0) {
+    return "invalid_safe_promo_min_qty";
+  }
+  if (!row.item_code) return "missing_promo_item_code";
+  const snapshots = acceptedStoreItemSnapshots.get(storeItemKey(row.external_store_id, row.item_code));
+  if (!snapshots) {
+    return "promo_item_not_imported";
+  }
+  if (![...snapshots].some((snapshotDate) => promoActiveForSnapshot(row, snapshotDate))) {
+    return "inactive_for_snapshot_policy";
+  }
+  return null;
+}
+
+function promoActiveForSnapshot(row, snapshotDate) {
+  if (!snapshotDate) return false;
+  if (row.start_date && row.start_date > snapshotDate) return false;
+  if (row.end_date && row.end_date < snapshotDate) return false;
+  return true;
 }
 
 async function runImport(client, chainConfig, plan, input) {
@@ -379,8 +458,13 @@ async function runImport(client, chainConfig, plan, input) {
     }
   }
 
+  const promoRowsWritten = await insertStagingPromoRows(client, snapshotId, plan.promoRows);
+  const safePromosApplied = await applySafePromos(client, snapshotId, chainConfig);
+
   return {
     ...(await verifyImport(client, chainConfig, plan)),
+    promo_rows_written: promoRowsWritten,
+    safe_promos_applied: safePromosApplied,
     write_strategy: "row_by_row_upsert",
   };
 }
@@ -658,6 +742,166 @@ async function upsertRegularEffectivePrice(client, { canonicalId, importSnapshot
   );
 }
 
+async function insertStagingPromoRows(client, importSnapshotId, rows) {
+  if (rows.length === 0) return 0;
+  let written = 0;
+  for (let offset = 0; offset < rows.length; offset += PROMO_WRITE_BATCH_SIZE) {
+    const batch = rows.slice(offset, offset + PROMO_WRITE_BATCH_SIZE);
+    const result = await client.query(
+      `
+        INSERT INTO staging_promo_rows
+          (import_snapshot_id, source_file, chain_key, chain_code, sub_chain_code, store_code,
+           promotion_id, promotion_description, promotion_update_time, start_date, end_date,
+           group_id, item_code, item_type, reward_type, discounted_price, discounted_price_per_mida,
+           min_qty, max_qty, min_no_of_item_offered, club_id, is_coupon, is_weighted,
+           safety_status, safety_reasons, safe_promo_unit_price, safe_promo_min_qty, raw)
+        SELECT
+          $1::bigint,
+          row.source_file,
+          row.chain_key,
+          row.chain_code,
+          row.sub_chain_code,
+          row.store_code,
+          row.promotion_id,
+          row.promotion_description,
+          row.promotion_update_time,
+          row.start_date,
+          row.end_date,
+          row.group_id,
+          row.item_code,
+          row.item_type,
+          row.reward_type,
+          row.discounted_price,
+          row.discounted_price_per_mida,
+          row.min_qty,
+          row.max_qty,
+          row.min_no_of_item_offered,
+          row.club_id,
+          row.is_coupon,
+          row.is_weighted,
+          row.safety_status,
+          row.safety_reasons,
+          row.safe_promo_unit_price,
+          row.safe_promo_min_qty,
+          row.raw
+        FROM jsonb_to_recordset($2::jsonb) AS row(
+          source_file text,
+          chain_key text,
+          chain_code text,
+          sub_chain_code text,
+          store_code text,
+          promotion_id text,
+          promotion_description text,
+          promotion_update_time timestamptz,
+          start_date date,
+          end_date date,
+          group_id text,
+          item_code text,
+          item_type text,
+          reward_type text,
+          discounted_price numeric,
+          discounted_price_per_mida numeric,
+          min_qty numeric,
+          max_qty numeric,
+          min_no_of_item_offered numeric,
+          club_id text,
+          is_coupon boolean,
+          is_weighted boolean,
+          safety_status text,
+          safety_reasons jsonb,
+          safe_promo_unit_price numeric,
+          safe_promo_min_qty numeric,
+          raw jsonb
+        )
+      `,
+      [importSnapshotId, JSON.stringify(batch.map(dbPromoRow))],
+    );
+    written += result.rowCount ?? 0;
+  }
+  return written;
+}
+
+async function applySafePromos(client, importSnapshotId, chainConfig) {
+  const result = await client.query(
+    `
+      WITH safe_promos AS (
+        SELECT DISTINCT ON (store_prices.id)
+          staging_promo_rows.id AS promo_staging_row_id,
+          staging_promo_rows.safe_promo_unit_price,
+          staging_promo_rows.safe_promo_min_qty,
+          store_prices.id AS store_price_id,
+          store_prices.store_id,
+          store_prices.source_product_id,
+          store_prices.canonical_product_id,
+          store_prices.import_snapshot_id,
+          store_prices.snapshot_date,
+          store_prices.price AS regular_price
+        FROM staging_promo_rows
+        JOIN chains ON chains.chain_code = staging_promo_rows.chain_code
+        JOIN stores
+          ON stores.chain_id = chains.id
+         AND stores.external_store_id = COALESCE(staging_promo_rows.raw->>'external_store_id', staging_promo_rows.store_code)
+        JOIN source_products
+          ON source_products.chain_id = chains.id
+         AND source_products.source_item_code = staging_promo_rows.item_code
+        JOIN store_prices
+          ON store_prices.store_id = stores.id
+         AND store_prices.source_product_id = source_products.id
+         AND store_prices.import_snapshot_id = $1
+        WHERE staging_promo_rows.import_snapshot_id = $1
+          AND staging_promo_rows.chain_code = $2
+          AND staging_promo_rows.safety_status = 'safe_effective_price'
+          AND staging_promo_rows.safe_promo_unit_price IS NOT NULL
+          AND staging_promo_rows.safe_promo_min_qty IS NOT NULL
+          AND store_prices.price IS NOT NULL
+          AND (staging_promo_rows.start_date IS NULL OR staging_promo_rows.start_date <= store_prices.snapshot_date)
+          AND (staging_promo_rows.end_date IS NULL OR staging_promo_rows.end_date >= store_prices.snapshot_date)
+        ORDER BY store_prices.id, staging_promo_rows.safe_promo_unit_price ASC, staging_promo_rows.id ASC
+      )
+      INSERT INTO effective_store_prices
+        (store_price_id, store_id, source_product_id, canonical_product_id,
+         price_import_snapshot_id, promo_import_snapshot_id, promo_staging_row_id,
+         snapshot_date, regular_price, safe_promo_unit_price, safe_promo_min_qty,
+         effective_price, effective_price_source, promo_status, reasons)
+      SELECT
+        store_price_id,
+        store_id,
+        source_product_id,
+        canonical_product_id,
+        import_snapshot_id,
+        $1,
+        promo_staging_row_id,
+        snapshot_date,
+        regular_price,
+        safe_promo_unit_price,
+        safe_promo_min_qty,
+        LEAST(regular_price, safe_promo_unit_price),
+        CASE
+          WHEN safe_promo_unit_price < regular_price THEN 'safe_promo'
+          ELSE 'regular_price'
+        END,
+        'safe_effective_price',
+        jsonb_build_object(
+          'import_policy', $3::text,
+          'promo_materialization', 'safe_single_item_promos_only'
+        )
+      FROM safe_promos
+      ON CONFLICT (store_price_id, promo_import_snapshot_id) DO UPDATE SET
+        promo_staging_row_id = EXCLUDED.promo_staging_row_id,
+        regular_price = EXCLUDED.regular_price,
+        safe_promo_unit_price = EXCLUDED.safe_promo_unit_price,
+        safe_promo_min_qty = EXCLUDED.safe_promo_min_qty,
+        effective_price = EXCLUDED.effective_price,
+        effective_price_source = EXCLUDED.effective_price_source,
+        promo_status = EXCLUDED.promo_status,
+        reasons = EXCLUDED.reasons,
+        updated_at = now()
+    `,
+    [importSnapshotId, chainConfig.chainCode, chainConfig.importPolicy],
+  );
+  return result.rowCount ?? 0;
+}
+
 async function upsertImportSnapshot(client, chainConfig, plan, input) {
   const snapshotDate = maxDate(plan.acceptedCandidates.flatMap((candidate) => candidate.source_rows.map((row) => row.snapshot_date)));
   const importIdentifier = importId(chainConfig, input);
@@ -666,6 +910,9 @@ async function upsertImportSnapshot(client, chainConfig, plan, input) {
     accepted_source_rows: sourceRowCount(plan.acceptedCandidates),
     accepted_store_prices: sourceRowCount(plan.acceptedCandidates),
     blocked_collision_codes: plan.blockedCollisionCodes.length,
+    promo_rows_seen: plan.promoRows.length,
+    safe_promo_rows: plan.safePromoRows.length,
+    unsafe_promo_rows: plan.promoRows.length - plan.safePromoRows.length,
   };
   const sourceMetadata = {
     collision_report_ref: input.collisionReportRef,
@@ -749,6 +996,8 @@ async function verifyImport(client, chainConfig, plan) {
       global_barcode_aliases: 0,
       private_barcode_global_aliases: 0,
       regular_effective_store_prices: 0,
+      safe_effective_store_prices: 0,
+      effective_store_prices: 0,
       source_products: 0,
       store_prices: 0,
     };
@@ -769,11 +1018,14 @@ async function verifyImport(client, chainConfig, plan) {
       ),
       resolved AS (
         SELECT
+          source_targets.snapshot_date,
           source_targets.source_item_code,
           source_targets.store_code,
+          source_targets.store_ref,
           source_products.id AS source_product_id,
           store_prices.id AS store_price_id,
-          effective_store_prices.id AS effective_store_price_id
+          effective_store_prices.id AS effective_store_price_id,
+          effective_store_prices.promo_status AS effective_promo_status
         FROM source_targets
         JOIN chains ON chains.chain_code = $2
         LEFT JOIN source_products
@@ -790,12 +1042,14 @@ async function verifyImport(client, chainConfig, plan) {
          AND store_prices.snapshot_date = source_targets.snapshot_date
         LEFT JOIN effective_store_prices
           ON effective_store_prices.store_price_id = store_prices.id
-         AND effective_store_prices.promo_status = 'regular_price'
+         AND effective_store_prices.promo_import_snapshot_id = store_prices.import_snapshot_id
       )
       SELECT
         count(source_product_id)::int AS source_products,
         count(store_price_id)::int AS store_prices,
-        count(effective_store_price_id)::int AS regular_effective_store_prices,
+        count(effective_store_price_id)::int AS effective_store_prices,
+        count(effective_store_price_id) FILTER (WHERE effective_promo_status = 'regular_price')::int AS regular_effective_store_prices,
+        count(effective_store_price_id) FILTER (WHERE effective_promo_status = 'safe_effective_price')::int AS safe_effective_store_prices,
         coalesce(jsonb_agg(concat(store_ref, ':', snapshot_date::text, ':', source_item_code)) FILTER (WHERE source_product_id IS NULL), '[]'::jsonb) AS missing_sources,
         coalesce(jsonb_agg(concat(store_ref, ':', snapshot_date::text, ':', source_item_code)) FILTER (WHERE store_price_id IS NULL), '[]'::jsonb) AS missing_prices,
         coalesce(jsonb_agg(concat(store_ref, ':', snapshot_date::text, ':', source_item_code)) FILTER (WHERE effective_store_price_id IS NULL), '[]'::jsonb) AS missing_effective_prices
@@ -808,7 +1062,7 @@ async function verifyImport(client, chainConfig, plan) {
   assert((counts.missing_prices ?? []).length === 0, `Missing store prices: ${(counts.missing_prices ?? []).join(", ")}.`);
   assert(
     (counts.missing_effective_prices ?? []).length === 0,
-    `Missing regular effective prices: ${(counts.missing_effective_prices ?? []).join(", ")}.`,
+    `Missing effective prices: ${(counts.missing_effective_prices ?? []).join(", ")}.`,
   );
 
   const aliasTargets = plan.acceptedCandidates
@@ -835,9 +1089,11 @@ async function verifyImport(client, chainConfig, plan) {
   );
 
   return {
+    effective_store_prices: counts.effective_store_prices,
     global_barcode_aliases: aliasCounts.global_aliases,
     private_barcode_global_aliases: aliasCounts.private_barcode_global_aliases,
     regular_effective_store_prices: counts.regular_effective_store_prices,
+    safe_effective_store_prices: counts.safe_effective_store_prices,
     source_products: counts.source_products,
     store_prices: counts.store_prices,
   };
@@ -869,6 +1125,9 @@ function buildResult({ databaseCounts, input, mode, options, plan }) {
       accepted_source_rows: sourceRowCount(plan.acceptedCandidates),
       accepted_store_prices: sourceRowCount(plan.acceptedCandidates),
       blocked_collision_codes: plan.blockedCollisionCodes.length,
+      promo_rows_seen: plan.promoRows.length,
+      safe_promo_rows: plan.safePromoRows.length,
+      unsafe_promo_rows: plan.promoRows.length - plan.safePromoRows.length,
       rejected_rows: rejectedRowCount(plan.rejectedReasonCounts),
     },
     databaseCounts,
@@ -885,19 +1144,23 @@ function buildResult({ databaseCounts, input, mode, options, plan }) {
       fuzzy_matching_enabled: false,
       import_policy: input.chainConfig.importPolicy,
       private_code_alias_strategy: "source_bound_canonical_no_barcode_global_alias",
+      promo_effective_price_strategy: "safe_single_item_promos_only",
       promo_status_for_regular_rows: "regular_price",
       store_id_strategy: plan.storeIdStrategy,
     },
+    promoRejectedReasonCounts: plan.promoRejectedReasonCounts,
     rejectedReasonCounts: plan.rejectedReasonCounts,
     reportDetail: options.reportDetail,
     ...(fullDetail
       ? {
           acceptedCandidates: plan.acceptedCandidates,
           blockedCollisionCodes: plan.blockedCollisionCodes,
+          safePromoRows: plan.safePromoRows,
         }
       : {
           acceptedCandidatesSample: plan.acceptedCandidates.slice(0, SAMPLE_LIMIT),
           blockedCollisionCodesSample: plan.blockedCollisionCodes.slice(0, SAMPLE_LIMIT),
+          safePromoRowsSample: plan.safePromoRows.slice(0, SAMPLE_LIMIT),
         }),
     status:
       mode === "dry-run"
@@ -950,6 +1213,76 @@ function normalizeStagingRows(rows, chainConfig) {
       unit_price: nullableNumber(row.unit_price),
     };
   });
+}
+
+function normalizePromoRows(rows, chainConfig) {
+  return rows.map((row) => {
+    const raw = isRecord(row.raw) ? row.raw : {};
+    const sourceFile = nullableString(row.source_file);
+    const subChainId = nullableString(row.sub_chain_id) ?? nullableString(row.sub_chain_code) ?? nullableString(raw.sub_chain_id);
+    return {
+      chain_code: nullableString(row.chain_code) ?? chainConfig.chainCode,
+      chain_key: nullableString(row.chain_key) ?? chainConfig.chainKey,
+      club_id: nullableString(row.club_id),
+      discounted_price: nullableNumber(row.discounted_price),
+      discounted_price_per_mida: nullableNumber(row.discounted_price_per_mida),
+      end_date: nullableString(row.end_date),
+      group_id: nullableString(row.group_id),
+      is_coupon: row.is_coupon === true,
+      is_weighted: row.is_weighted === true,
+      item_code: nullableString(row.item_code),
+      item_type: nullableString(row.item_type),
+      max_qty: nullableNumber(row.max_qty),
+      min_no_of_item_offered: nullableNumber(row.min_no_of_item_offered),
+      min_qty: nullableNumber(row.min_qty),
+      promotion_description: nullableString(row.promotion_description),
+      promotion_id: nullableString(row.promotion_id),
+      promotion_update_time: nullableString(row.promotion_update_time),
+      raw,
+      reward_type: nullableString(row.reward_type),
+      safe_promo_min_qty: nullableNumber(row.safe_promo_min_qty),
+      safe_promo_unit_price: nullableNumber(row.safe_promo_unit_price),
+      safety_reasons: Array.isArray(row.safety_reasons) ? row.safety_reasons.map(String) : [],
+      safety_status: nullableString(row.safety_status) ?? "unclassified",
+      source_file: sourceFile,
+      start_date: nullableString(row.start_date),
+      store_code: nullableString(row.store_code) ?? "",
+      sub_chain_id: subChainId,
+      sub_chain_code: subChainId,
+    };
+  });
+}
+
+function dbPromoRow(row) {
+  return {
+    chain_code: row.chain_code,
+    chain_key: row.chain_key,
+    club_id: row.club_id,
+    discounted_price: nonNegativeNumberOrNull(row.discounted_price),
+    discounted_price_per_mida: nonNegativeNumberOrNull(row.discounted_price_per_mida),
+    end_date: row.end_date,
+    group_id: row.group_id,
+    is_coupon: row.is_coupon,
+    is_weighted: row.is_weighted,
+    item_code: row.item_code,
+    item_type: row.item_type,
+    max_qty: positiveNumberOrNull(row.max_qty),
+    min_no_of_item_offered: nonNegativeNumberOrNull(row.min_no_of_item_offered),
+    min_qty: positiveNumberOrNull(row.min_qty),
+    promotion_description: row.promotion_description,
+    promotion_id: row.promotion_id,
+    promotion_update_time: row.promotion_update_time,
+    raw: row.raw,
+    reward_type: row.reward_type,
+    safe_promo_min_qty: positiveNumberOrNull(row.safe_promo_min_qty),
+    safe_promo_unit_price: nonNegativeNumberOrNull(row.safe_promo_unit_price),
+    safety_reasons: row.safety_reasons,
+    safety_status: row.safety_status,
+    source_file: row.source_file,
+    start_date: row.start_date,
+    store_code: row.store_code,
+    sub_chain_code: row.sub_chain_code,
+  };
 }
 
 function createClient(options) {
@@ -1157,6 +1490,16 @@ function nullableNumber(value) {
   if (value === null || value === undefined || value === "") return null;
   const number = Number(value);
   return Number.isFinite(number) ? number : null;
+}
+
+function positiveNumberOrNull(value) {
+  const number = nullableNumber(value);
+  return number !== null && number > 0 ? number : null;
+}
+
+function nonNegativeNumberOrNull(value) {
+  const number = nullableNumber(value);
+  return number !== null && number >= 0 ? number : null;
 }
 
 function isRecord(value) {

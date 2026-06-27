@@ -96,6 +96,43 @@ describe("full-chain catalog import CLI", () => {
     ]);
   });
 
+  it("plans safe Osher promo rows without materializing ambiguous promo rows", () => {
+    const tempRoot = createTempRoot();
+    const stagingPath = writeJson(tempRoot, "staging.json", buildStagingFixture({ includePromoRows: true }));
+    const collisionPath = writeJson(tempRoot, "collisions.json", buildCollisionReport());
+
+    const result = runScript([
+      "--chain",
+      "osher_ad",
+      "--fixture",
+      stagingPath,
+      "--collision-report",
+      collisionPath,
+      "--report-detail",
+      "full",
+    ]);
+
+    expect(result.status).toBe(0);
+    expect(result.stderr).toBe("");
+    const report = JSON.parse(result.stdout);
+    expect(report.counts).toMatchObject({
+      promo_rows_seen: 3,
+      safe_promo_rows: 1,
+      unsafe_promo_rows: 2,
+    });
+    expect(report.policy).toMatchObject({
+      promo_effective_price_strategy: "safe_single_item_promos_only",
+    });
+    expect(report.safePromoRows).toEqual([
+      expect.objectContaining({
+        item_code: "7290119373048",
+        safe_promo_min_qty: 1,
+        safe_promo_unit_price: 7.9,
+        safety_status: "safe_effective_price",
+      }),
+    ]);
+  });
+
   it("requires an explicit database URL before write mode and ignores ambient DATABASE_URL", () => {
     const tempRoot = createTempRoot();
     const stagingPath = writeJson(tempRoot, "staging.json", buildStagingFixture());
@@ -205,6 +242,12 @@ describe("full-chain catalog import CLI", () => {
     const scriptSource = readFileSync(scriptPath, "utf8");
 
     expect(scriptSource).toContain("effective_store_prices");
+    expect(scriptSource).toContain("INSERT INTO staging_promo_rows");
+    expect(scriptSource).toContain("applySafePromos");
+    expect(scriptSource).toContain("staging_promo_rows.safety_status = 'safe_effective_price'");
+    expect(scriptSource).toContain("LEAST(regular_price, safe_promo_unit_price)");
+    expect(scriptSource).toContain("staging_promo_rows.start_date <= store_prices.snapshot_date");
+    expect(scriptSource).toContain("staging_promo_rows.end_date >= store_prices.snapshot_date");
     expect(scriptSource).toContain("'regular_price'");
     expect(scriptSource).toContain("safe_effective_price");
     expect(scriptSource).toContain("alias_creation_method = 'barcode_global'");
@@ -260,6 +303,7 @@ function runScript(args: string[], envOverrides: Record<string, string | undefin
 
 function buildStagingFixture({
   duplicateStoreIdsAcrossSubchains = true,
+  includePromoRows = false,
   missingGlobalSnapshotDate = false,
 } = {}) {
   return {
@@ -302,6 +346,30 @@ function buildStagingFixture({
         storeCode: "001",
       }),
     ],
+    ...(includePromoRows
+      ? {
+          promoRows: [
+            promoRow({
+              itemCode: "7290119373048",
+              promotionId: "safe",
+              safePromoUnitPrice: 7.9,
+              safetyStatus: "safe_effective_price",
+            }),
+            promoRow({
+              itemCode: "12345",
+              promotionId: "bundle",
+              safetyReasons: ["multi_item_promotion"],
+              safetyStatus: "blocked_ambiguous",
+            }),
+            promoRow({
+              itemCode: "not-imported",
+              promotionId: "not-imported",
+              safePromoUnitPrice: 1.5,
+              safetyStatus: "safe_effective_price",
+            }),
+          ],
+        }
+      : {}),
   };
 }
 
@@ -385,5 +453,48 @@ function row({
     sub_chain_id: subChainId,
     unit_of_measure: "יחידה",
     unit_price: 8.9,
+  };
+}
+
+function promoRow({
+  itemCode,
+  promotionId,
+  safePromoUnitPrice = null,
+  safetyReasons = [],
+  safetyStatus,
+}: {
+  itemCode: string;
+  promotionId: string;
+  safePromoUnitPrice?: number | null;
+  safetyReasons?: string[];
+  safetyStatus: string;
+}) {
+  return {
+    chain_code: "7290103152017",
+    chain_key: "osher_ad",
+    discounted_price: safePromoUnitPrice,
+    discounted_price_per_mida: null,
+    end_date: "2026-06-28",
+    group_id: "1",
+    is_coupon: false,
+    is_weighted: false,
+    item_code: itemCode,
+    item_type: "1",
+    max_qty: null,
+    min_no_of_item_offered: null,
+    min_qty: 1,
+    promotion_description: `מבצע ${promotionId}`,
+    promotion_id: promotionId,
+    promotion_update_time: "2026-06-27T14:05:22.000Z",
+    raw: {},
+    reward_type: "1",
+    safe_promo_min_qty: safePromoUnitPrice === null ? null : 1,
+    safe_promo_unit_price: safePromoUnitPrice,
+    safety_reasons: safetyReasons,
+    safety_status: safetyStatus,
+    source_file: "PromoFull7290103152017-001-001-20260627-140522.gz",
+    start_date: "2026-06-27",
+    store_code: "001",
+    sub_chain_code: "001",
   };
 }

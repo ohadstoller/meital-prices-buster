@@ -490,6 +490,135 @@ describe("official catalog staging CLI", () => {
     ]);
   });
 
+  it("parses Osher Ad PromoFull rows conservatively when promo staging is enabled", () => {
+    const tempRoot = createTempRoot();
+    const sourceDir = path.join(tempRoot, "portal-source");
+    const downloadDir = path.join(tempRoot, "downloads");
+    mkdirSourceDir(sourceDir);
+    mkdirSourceDir(downloadDir);
+    const priceFile = "PriceFull7290103152017-001-001-20260627-140501.gz";
+    const olderPromoFile = "PromoFull7290103152017-001-001-20260627-100522.gz";
+    const latestPromoFile = "PromoFull7290103152017-001-001-20260627-140522.gz";
+    writePriceFile(sourceDir, priceFile, {
+      chainCode: "7290103152017",
+      itemCode: "7290119373048",
+      itemName: "חלב תנובה",
+      price: "8.90",
+      storeId: "001",
+      subChainId: "001",
+    });
+    writePromoFile(sourceDir, olderPromoFile, {
+      chainCode: "7290103152017",
+      storeId: "001",
+      subChainId: "001",
+      promotions: [
+        {
+          promotionId: "old",
+          itemCodes: ["7290119373048"],
+          minQty: "1",
+          discountedPrice: "8.20",
+        },
+      ],
+    });
+    writePromoFile(sourceDir, latestPromoFile, {
+      chainCode: "7290103152017",
+      storeId: "001",
+      subChainId: "001",
+      promotions: [
+        {
+          promotionId: "safe",
+          itemCodes: ["7290119373048"],
+          minQty: "1",
+          discountedPrice: "7.90",
+        },
+        {
+          clubId: "9",
+          promotionId: "club-bundle",
+          itemCodes: ["12345", "67890"],
+          minQty: "2",
+          discountedPrice: "10.00",
+        },
+        {
+          promotionId: "invalid-min",
+          itemCodes: ["7290012345678"],
+          minQty: "0",
+          discountedPrice: "3.00",
+        },
+      ],
+    });
+    const listingPath = writeJson(tempRoot, "osher-ad-listing.json", {
+      files: [
+        portalFixtureFile(sourceDir, priceFile, "2026-06-27T14:05:01Z"),
+        portalFixtureFile(sourceDir, olderPromoFile, "2026-06-27T10:05:22Z"),
+        portalFixtureFile(sourceDir, latestPromoFile, "2026-06-27T14:05:22Z"),
+      ],
+    });
+    const manifestPath = path.join(tempRoot, "manifest.json");
+
+    const result = runScript([
+      "--portal-chain",
+      "osher_ad",
+      "--all-latest-stores",
+      "--include-promos",
+      "--portal-listing-fixture",
+      listingPath,
+      "--download-dir",
+      downloadDir,
+      "--manifest-output",
+      manifestPath,
+      "--report-detail",
+      "full",
+    ]);
+
+    expect(result.status).toBe(0);
+    expect(result.stderr).toBe("");
+    const report = JSON.parse(result.stdout);
+    expect(report.counts).toMatchObject({
+      promo_rows: 4,
+      promo_source_files: 1,
+      safe_promo_rows: 1,
+    });
+    expect(report.promoRows).toEqual([
+      expect.objectContaining({
+        item_code: "7290119373048",
+        min_qty: 1,
+        promotion_id: "safe",
+        safe_promo_min_qty: 1,
+        safe_promo_unit_price: 7.9,
+        safety_status: "safe_effective_price",
+      }),
+      expect.objectContaining({
+        item_code: "12345",
+        promotion_id: "club-bundle",
+        safety_reasons: expect.arrayContaining(["multi_item_promotion", "club_restricted"]),
+        safety_status: "blocked_ambiguous",
+      }),
+      expect.objectContaining({
+        item_code: "67890",
+        promotion_id: "club-bundle",
+        safety_status: "blocked_ambiguous",
+      }),
+      expect.objectContaining({
+        item_code: "7290012345678",
+        min_qty: 0,
+        promotion_id: "invalid-min",
+        safety_reasons: ["invalid_min_qty"],
+        safety_status: "needs_review",
+      }),
+    ]);
+    expect(existsSync(path.join(downloadDir, latestPromoFile))).toBe(true);
+    expect(existsSync(path.join(downloadDir, olderPromoFile))).toBe(false);
+    const manifest = JSON.parse(readFileSync(manifestPath, "utf8"));
+    expect(manifest.counts).toMatchObject({
+      selectedPriceFullFiles: 1,
+      selectedPromoFullFiles: 1,
+      skippedOlderPromoFullFiles: 1,
+    });
+    expect(manifest.selectedPromoFiles).toEqual([
+      { fileName: latestPromoFile, storeId: "001", subChainId: "001" },
+    ]);
+  });
+
   it("rejects invalid Rami Levy portal pagination caps", () => {
     const tempRoot = createTempRoot();
     const sourceDir = path.join(tempRoot, "prices");
@@ -608,6 +737,10 @@ function writePriceFile(sourceDir: string, fileName: string, input: Parameters<t
   writeFileSync(path.join(sourceDir, fileName), gzipSync(buildPriceFullXml(input)));
 }
 
+function writePromoFile(sourceDir: string, fileName: string, input: Parameters<typeof buildPromoFullXml>[0]) {
+  writeFileSync(path.join(sourceDir, fileName), gzipSync(buildPromoFullXml(input)));
+}
+
 function zipSingleFile(fileName: string, text: string) {
   const name = Buffer.from(fileName);
   const data = Buffer.from(text);
@@ -705,6 +838,60 @@ function buildPriceFullXml({
           <UnitOfMeasurePrice>${price}</UnitOfMeasurePrice>
         </Item>
       </Items>
+    </Root>
+  `;
+}
+
+function buildPromoFullXml({
+  chainCode,
+  promotions,
+  storeId,
+  subChainId,
+}: {
+  chainCode: string;
+  promotions: Array<{
+    clubId?: string;
+    discountedPrice: string;
+    itemCodes: string[];
+    minQty: string;
+    promotionId: string;
+  }>;
+  storeId: string;
+  subChainId?: string;
+}) {
+  return `
+    <Root>
+      <ChainID>${chainCode}</ChainID>
+      ${subChainId ? `<SubChainID>${subChainId}</SubChainID>` : ""}
+      <StoreID>${storeId}</StoreID>
+      <Promotions>
+        ${promotions.map((promotion) => `
+          <Promotion>
+            <PromotionID>${promotion.promotionId}</PromotionID>
+            <PromotionDescription>מבצע ${promotion.promotionId}</PromotionDescription>
+            <PromotionStartDate>2026-06-27</PromotionStartDate>
+            <PromotionEndDate>2026-06-28</PromotionEndDate>
+            <RewardType>1</RewardType>
+            <MinQty>${promotion.minQty}</MinQty>
+            <DiscountedPrice>${promotion.discountedPrice}</DiscountedPrice>
+            ${promotion.clubId ? `<Clubs><ClubID>${promotion.clubId}</ClubID></Clubs>` : ""}
+            <Groups>
+              <Group>
+                <GroupID>1</GroupID>
+                <PromotionItems>
+                  ${promotion.itemCodes.map((itemCode) => `
+                    <PromotionItem>
+                      <ItemCode>${itemCode}</ItemCode>
+                      <ItemType>1</ItemType>
+                      <IsGiftItem>0</IsGiftItem>
+                    </PromotionItem>
+                  `).join("")}
+                </PromotionItems>
+              </Group>
+            </Groups>
+          </Promotion>
+        `).join("")}
+      </Promotions>
     </Root>
   `;
 }
