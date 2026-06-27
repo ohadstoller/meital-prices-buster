@@ -145,7 +145,7 @@ describe("loadTargetedRuntimeCatalog", () => {
           lineTotal: 10,
         },
       ],
-      receiptStore: { name: "Unknown market", chain: "Unknown market", city: null },
+      receiptStore: { name: "Unknown market", chain: "Unknown market", city: "" },
       enableChainShortCodeMatching: true,
       enableActiveAliasMatching: false,
     });
