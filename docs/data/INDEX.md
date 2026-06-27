@@ -25,6 +25,7 @@ Start here, then open only the referenced artifact needed for the question.
 | Rami Levy private-code runtime smoke | [`rami-levy-runtime-private-code-smoke-2026-06-25.json`](./rami-levy-runtime-private-code-smoke-2026-06-25.json) | Targeted runtime readback for accepted private code `10115777` |
 | Rami Levy local-only heavy artifacts | [`rami-levy-local-only-heavy-artifacts-2026-06-25.md`](./rami-levy-local-only-heavy-artifacts-2026-06-25.md) | Hashes and replacements for large generated reports kept out of git |
 | Located-not-cheaper import | [`source-backed-located-not-cheaper-import-2026-06-21.md`](./source-backed-located-not-cheaper-import-2026-06-21.md) | Corpus located-row improvement without savings promotion |
+| Carrefour local catalog E2E | [`carrefour-local-receipt-e2e-proof-2026-06-25.json`](./carrefour-local-receipt-e2e-proof-2026-06-25.json) | Local DB counts, guarded short-code candidate, and real Carrefour receipt scan smoke |
 
 ## Heavy Artifacts
 

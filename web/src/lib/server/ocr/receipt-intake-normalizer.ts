@@ -1,5 +1,5 @@
 const SUMMARY_OR_PAYMENT_HINTS =
-  /(?:סה["'״׳]?כ|לתשלום|מע["'״׳]?מ|אשראי|מזומן|עודף|כרטיס|חשבונית|קבלה|טלפון|ת\.פ|ח\.פ)/u;
+  /(?:סה["'״׳]?כ|לתשלום|מע["'״׳]?מ|אשראי|מזומן|עודף|כרטיס|חשבונית|קבלה|טלפון|ת\.פ|ח\.פ|קופה|קופאי|פתלית)/u;
 const NON_PRODUCT_SERVICE_LINE_HINTS =
   /(?:דמי\s*משלוח|משלוח\s*[-–—]|משלוח\s*$|פי?קדון)/u;
 const COLUMN_OR_HEADER_HINTS = /(?:שם\s*פריט|פריט|מחיר|סכום|כמות|קוד|ברקוד)/u;
@@ -9,6 +9,8 @@ const PRODUCT_SECTION_END_HINT =
 const SOURCE_CODE_PATTERN =
   /(?<![\p{L}\p{N}])(?:[A-Za-z]?\d{5,14})(?![\p{L}\p{N}])/gu;
 const PRICE_PATTERN = /(?<!\d)(\d{1,4}[.,]\d{2})(?!\d)/gu;
+const RTL_SPLIT_MONEY_FRAGMENT_PATTERN =
+  /(?<!\d)(?:(\d{2})\s+([,.])\s*(\d{1,3})|(\d{2})\s*([,.])\s+(\d{1,3}))(?!\d)/gu;
 const UNIT_MARKER_PATTERN = /^(?:יח|קג)\s+/u;
 const LEADING_NOISE_NUMBER_PATTERN =
   /^(?:\d{1,4}|[.,]?\d+[.,]\d+)\s+(?=[\p{L}])/u;
@@ -357,6 +359,12 @@ function collectColumnarProducts(productRows: string[], rowOffset: number) {
           rawName,
           sourceRowIndexes: [absoluteRowIndex],
         });
+      } else if (hasPriceEvidence(row)) {
+        candidates.push({
+          receiptCode: inlineCode,
+          rawName: `OCR line ${absoluteRowIndex + 1}`,
+          sourceRowIndexes: [absoluteRowIndex],
+        });
       }
       rowIndex += 1;
       continue;
@@ -436,6 +444,7 @@ function cleanNameOnlyRow(row: string) {
 
 function cleanProductName(value: string) {
   const cleaned = value
+    .replace(PRICE_PATTERN, " ")
     .replace(UNIT_MARKER_PATTERN, "")
     .replace(LEADING_NOISE_NUMBER_PATTERN, "")
     .replace(/[^\p{L}\p{N}%.'"״׳/ -]+/gu, " ")
@@ -445,6 +454,10 @@ function cleanProductName(value: string) {
   if (!/[\u0590-\u05ff]/u.test(cleaned)) return null;
   if (cleaned.length < 2) return null;
   return cleaned;
+}
+
+function hasPriceEvidence(row: string) {
+  return [...row.matchAll(PRICE_PATTERN)].length > 0;
 }
 
 function chooseSourceCode(row: string) {
@@ -850,5 +863,16 @@ function countLayout(
 }
 
 function normalizeOcrLine(line: string) {
-  return line.replace(/\s+/gu, " ").trim();
+  return normalizeRtlSplitMoneyFragments(line.replace(/\s+/gu, " ").trim());
+}
+
+function normalizeRtlSplitMoneyFragments(value: string) {
+  return value.replace(
+    RTL_SPLIT_MONEY_FRAGMENT_PATTERN,
+    (_match, centsA, _separatorA, wholeA, centsB, _separatorB, wholeB) => {
+      const cents = String(centsA ?? centsB);
+      const whole = String(wholeA ?? wholeB).replace(/^0+(?=\d)/u, "");
+      return `${whole}.${cents}`;
+    },
+  );
 }

@@ -1,0 +1,2464 @@
+{
+  "artifactKind": "carrefour_full_catalog_manifest",
+  "artifactVersion": "1.0",
+  "coverage": {
+    "branchCount": 150,
+    "fileCount": 3987,
+    "missingPriceBranches": [
+      "059",
+      "120",
+      "140",
+      "191",
+      "414",
+      "558"
+    ],
+    "missingPriceFullBranches": [
+      "059",
+      "191"
+    ],
+    "missingPromoBranches": [
+      "059",
+      "116",
+      "140",
+      "191",
+      "414",
+      "558",
+      "870"
+    ],
+    "missingPromoFullBranches": [
+      "059",
+      "191",
+      "2750"
+    ],
+    "selectedPriceFullFiles": 148,
+    "selectedPromoFullFiles": 147,
+    "selectedStoreFile": "Stores7290055700007-000-20260625-000100.xml"
+  },
+  "downloaded": [
+    {
+      "bytes": 62678,
+      "cachePath": "data/official-catalogs/carrefour/stores/snapshot-2026-06-25/Stores7290055700007-000-20260625-000100.xml",
+      "family": "Stores",
+      "fileName": "Stores7290055700007-000-20260625-000100.xml",
+      "sha256": "c3c0313a995e63bea7252b5c44d6eecbfdd0b958af03fdffd7bf7cd470865739",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/Stores7290055700007-000-20260625-000100.xml"
+    },
+    {
+      "bytes": 141203,
+      "cachePath": "data/official-catalogs/carrefour/pricefull/snapshot-2026-06-25/PriceFull7290055700007-0002-202606250510.gz",
+      "family": "PriceFull",
+      "fileName": "PriceFull7290055700007-0002-202606250510.gz",
+      "sha256": "57ed69b5feee19019a740a9146af2c2919104b4ff13109ad8a163c5daca6ed3b",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PriceFull7290055700007-0002-202606250510.gz"
+    },
+    {
+      "bytes": 504082,
+      "cachePath": "data/official-catalogs/carrefour/pricefull/snapshot-2026-06-25/PriceFull7290055700007-0004-202606250510.gz",
+      "family": "PriceFull",
+      "fileName": "PriceFull7290055700007-0004-202606250510.gz",
+      "sha256": "6fb173d5174c81767367b11038bf8718ccb6b4e049c2c28848481680e16ae96c",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PriceFull7290055700007-0004-202606250510.gz"
+    },
+    {
+      "bytes": 495993,
+      "cachePath": "data/official-catalogs/carrefour/pricefull/snapshot-2026-06-25/PriceFull7290055700007-0009-202606250510.gz",
+      "family": "PriceFull",
+      "fileName": "PriceFull7290055700007-0009-202606250510.gz",
+      "sha256": "409e815b636dc36e7b26e1b6ec246680ac7d80fae0749ad6b08d70ba3d723c8a",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PriceFull7290055700007-0009-202606250510.gz"
+    },
+    {
+      "bytes": 482039,
+      "cachePath": "data/official-catalogs/carrefour/pricefull/snapshot-2026-06-25/PriceFull7290055700007-0010-202606250510.gz",
+      "family": "PriceFull",
+      "fileName": "PriceFull7290055700007-0010-202606250510.gz",
+      "sha256": "d5bfe691f26426ada1230e06b5c9827f9a184c99fcef3fabea17c96a58c7ea0a",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PriceFull7290055700007-0010-202606250510.gz"
+    },
+    {
+      "bytes": 482008,
+      "cachePath": "data/official-catalogs/carrefour/pricefull/snapshot-2026-06-25/PriceFull7290055700007-001-012-20260625-051011.gz",
+      "family": "PriceFull",
+      "fileName": "PriceFull7290055700007-001-012-20260625-051011.gz",
+      "sha256": "a04a76afa137293eafc86a9c0d51fad097362f36fcc11fd3842bfa700b8840c5",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PriceFull7290055700007-001-012-20260625-051011.gz"
+    },
+    {
+      "bytes": 306514,
+      "cachePath": "data/official-catalogs/carrefour/pricefull/snapshot-2026-06-25/PriceFull7290055700007-0019-202606250510.gz",
+      "family": "PriceFull",
+      "fileName": "PriceFull7290055700007-0019-202606250510.gz",
+      "sha256": "62a0f3e234e0964865f6f11ca2e4e14dcd3dc39556d8ff83f8a309cd2f78f1fc",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PriceFull7290055700007-0019-202606250510.gz"
+    },
+    {
+      "bytes": 387169,
+      "cachePath": "data/official-catalogs/carrefour/pricefull/snapshot-2026-06-25/PriceFull7290055700007-0026-202606250510.gz",
+      "family": "PriceFull",
+      "fileName": "PriceFull7290055700007-0026-202606250510.gz",
+      "sha256": "5e83f37f000f86cd20cb9d982ce668094c2b426d8045718cce84b01fb8c6a425",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PriceFull7290055700007-0026-202606250510.gz"
+    },
+    {
+      "bytes": 304958,
+      "cachePath": "data/official-catalogs/carrefour/pricefull/snapshot-2026-06-25/PriceFull7290055700007-0030-202606250610.gz",
+      "family": "PriceFull",
+      "fileName": "PriceFull7290055700007-0030-202606250610.gz",
+      "sha256": "e9f7f327c5196484a69e7f754c8fdad2912c3787ea66ba839556ca71d6742386",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PriceFull7290055700007-0030-202606250610.gz"
+    },
+    {
+      "bytes": 414569,
+      "cachePath": "data/official-catalogs/carrefour/pricefull/snapshot-2026-06-25/PriceFull7290055700007-0033-202606250510.gz",
+      "family": "PriceFull",
+      "fileName": "PriceFull7290055700007-0033-202606250510.gz",
+      "sha256": "5ee6ea3e8e00eec9173e8186f8bf89a3a9399654a93b0a6760e8a5d97c3bea39",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PriceFull7290055700007-0033-202606250510.gz"
+    },
+    {
+      "bytes": 595852,
+      "cachePath": "data/official-catalogs/carrefour/pricefull/snapshot-2026-06-25/PriceFull7290055700007-001-037-20260625-051007.gz",
+      "family": "PriceFull",
+      "fileName": "PriceFull7290055700007-001-037-20260625-051007.gz",
+      "sha256": "96a8c38a8f3c43c2fc86046d2f615c1218f9172a9d20a24c88e927079c60c05e",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PriceFull7290055700007-001-037-20260625-051007.gz"
+    },
+    {
+      "bytes": 364680,
+      "cachePath": "data/official-catalogs/carrefour/pricefull/snapshot-2026-06-25/PriceFull7290055700007-0041-202606250510.gz",
+      "family": "PriceFull",
+      "fileName": "PriceFull7290055700007-0041-202606250510.gz",
+      "sha256": "929beb9874e0a61459a4718cf75760152bcef94ad9d20aec4616a8f8f2f1cd90",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PriceFull7290055700007-0041-202606250510.gz"
+    },
+    {
+      "bytes": 354651,
+      "cachePath": "data/official-catalogs/carrefour/pricefull/snapshot-2026-06-25/PriceFull7290055700007-0044-202606250510.gz",
+      "family": "PriceFull",
+      "fileName": "PriceFull7290055700007-0044-202606250510.gz",
+      "sha256": "b9ac43768658fdba0a6cc99992cd7c1c7efd68050ed696393bf2e14605f4e094",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PriceFull7290055700007-0044-202606250510.gz"
+    },
+    {
+      "bytes": 312948,
+      "cachePath": "data/official-catalogs/carrefour/pricefull/snapshot-2026-06-25/PriceFull7290055700007-0046-202606250510.gz",
+      "family": "PriceFull",
+      "fileName": "PriceFull7290055700007-0046-202606250510.gz",
+      "sha256": "f284716f39efb8ee0729d9360f46eaa4d71592b4a92e2b3cffc3482ee56d4228",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PriceFull7290055700007-0046-202606250510.gz"
+    },
+    {
+      "bytes": 218540,
+      "cachePath": "data/official-catalogs/carrefour/pricefull/snapshot-2026-06-25/PriceFull7290055700007-0055-202606250510.gz",
+      "family": "PriceFull",
+      "fileName": "PriceFull7290055700007-0055-202606250510.gz",
+      "sha256": "3e925ac50f680ea98dd1e7a7d60d02a554d2993aab76a532dc54ca64b8e110b1",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PriceFull7290055700007-0055-202606250510.gz"
+    },
+    {
+      "bytes": 417576,
+      "cachePath": "data/official-catalogs/carrefour/pricefull/snapshot-2026-06-25/PriceFull7290055700007-0056-202606250510.gz",
+      "family": "PriceFull",
+      "fileName": "PriceFull7290055700007-0056-202606250510.gz",
+      "sha256": "2f91dfda57321c30d6a6da8372582f8f8cbb3cf17d164ce705f5b6bce5c9a8b4",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PriceFull7290055700007-0056-202606250510.gz"
+    },
+    {
+      "bytes": 396895,
+      "cachePath": "data/official-catalogs/carrefour/pricefull/snapshot-2026-06-25/PriceFull7290055700007-0057-202606250510.gz",
+      "family": "PriceFull",
+      "fileName": "PriceFull7290055700007-0057-202606250510.gz",
+      "sha256": "06b1e6ca4e0e1c6e1df86d7970b1b9ab3bc98f42c33848d1da3eee811a90e259",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PriceFull7290055700007-0057-202606250510.gz"
+    },
+    {
+      "bytes": 268565,
+      "cachePath": "data/official-catalogs/carrefour/pricefull/snapshot-2026-06-25/PriceFull7290055700007-0060-202606250510.gz",
+      "family": "PriceFull",
+      "fileName": "PriceFull7290055700007-0060-202606250510.gz",
+      "sha256": "8cab2b42c224279cd9e4b38f3adf5812bb393b95a7aa95505e6d55851cd145cd",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PriceFull7290055700007-0060-202606250510.gz"
+    },
+    {
+      "bytes": 203731,
+      "cachePath": "data/official-catalogs/carrefour/pricefull/snapshot-2026-06-25/PriceFull7290055700007-0061-202606250510.gz",
+      "family": "PriceFull",
+      "fileName": "PriceFull7290055700007-0061-202606250510.gz",
+      "sha256": "09143f87940d24415c7724d6f4d7f2f28d0ee133755997e27b5f8c6f721839cb",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PriceFull7290055700007-0061-202606250510.gz"
+    },
+    {
+      "bytes": 160185,
+      "cachePath": "data/official-catalogs/carrefour/pricefull/snapshot-2026-06-25/PriceFull7290055700007-0062-202606250510.gz",
+      "family": "PriceFull",
+      "fileName": "PriceFull7290055700007-0062-202606250510.gz",
+      "sha256": "a09a85905873c39c788c7fee360aa5bd262e679c982c2201e96377414062c02c",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PriceFull7290055700007-0062-202606250510.gz"
+    },
+    {
+      "bytes": 473723,
+      "cachePath": "data/official-catalogs/carrefour/pricefull/snapshot-2026-06-25/PriceFull7290055700007-001-063-20260625-051009.gz",
+      "family": "PriceFull",
+      "fileName": "PriceFull7290055700007-001-063-20260625-051009.gz",
+      "sha256": "ea4065c316c465cc8d2e04d1ff0e745dfca61dfac661a8fc3f0bdfa36b05cffb",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PriceFull7290055700007-001-063-20260625-051009.gz"
+    },
+    {
+      "bytes": 135787,
+      "cachePath": "data/official-catalogs/carrefour/pricefull/snapshot-2026-06-25/PriceFull7290055700007-0064-202606250510.gz",
+      "family": "PriceFull",
+      "fileName": "PriceFull7290055700007-0064-202606250510.gz",
+      "sha256": "cf5b9a59f24889c0538316bb2d5c84e8b2ee457922fb03d6ed8bc52fbc2e8f7b",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PriceFull7290055700007-0064-202606250510.gz"
+    },
+    {
+      "bytes": 213712,
+      "cachePath": "data/official-catalogs/carrefour/pricefull/snapshot-2026-06-25/PriceFull7290055700007-0065-202606250510.gz",
+      "family": "PriceFull",
+      "fileName": "PriceFull7290055700007-0065-202606250510.gz",
+      "sha256": "b60667db9a9225eda55d7019d54c77394882a3f7077e78ae4c9b4bb821e8bc37",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PriceFull7290055700007-0065-202606250510.gz"
+    },
+    {
+      "bytes": 256932,
+      "cachePath": "data/official-catalogs/carrefour/pricefull/snapshot-2026-06-25/PriceFull7290055700007-0067-202606250510.gz",
+      "family": "PriceFull",
+      "fileName": "PriceFull7290055700007-0067-202606250510.gz",
+      "sha256": "65bc1a5f49f9dbda48e7aef2bf6b99f9995ee8c0c02b1e286d5c62fa6b6e725a",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PriceFull7290055700007-0067-202606250510.gz"
+    },
+    {
+      "bytes": 144087,
+      "cachePath": "data/official-catalogs/carrefour/pricefull/snapshot-2026-06-25/PriceFull7290055700007-0068-202606250510.gz",
+      "family": "PriceFull",
+      "fileName": "PriceFull7290055700007-0068-202606250510.gz",
+      "sha256": "28bf86f32fad7563a1a20da1416fd52921cef1b3ed40910f7e56014adfa8787f",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PriceFull7290055700007-0068-202606250510.gz"
+    },
+    {
+      "bytes": 268838,
+      "cachePath": "data/official-catalogs/carrefour/pricefull/snapshot-2026-06-25/PriceFull7290055700007-0073-202606250510.gz",
+      "family": "PriceFull",
+      "fileName": "PriceFull7290055700007-0073-202606250510.gz",
+      "sha256": "0d082ba1a9291ac58cb59bb202ae3ee576adc0be92a104dc298b1cbdae9777ae",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PriceFull7290055700007-0073-202606250510.gz"
+    },
+    {
+      "bytes": 205990,
+      "cachePath": "data/official-catalogs/carrefour/pricefull/snapshot-2026-06-25/PriceFull7290055700007-0074-202606250510.gz",
+      "family": "PriceFull",
+      "fileName": "PriceFull7290055700007-0074-202606250510.gz",
+      "sha256": "976ddb182b7ac5c680661f440c42cb839e9135472a2bcde53fff3de1300e41bd",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PriceFull7290055700007-0074-202606250510.gz"
+    },
+    {
+      "bytes": 165887,
+      "cachePath": "data/official-catalogs/carrefour/pricefull/snapshot-2026-06-25/PriceFull7290055700007-0080-202606250510.gz",
+      "family": "PriceFull",
+      "fileName": "PriceFull7290055700007-0080-202606250510.gz",
+      "sha256": "03595872e64e782fddfd5aad586e65a43daf7ccc0cf49da380172072a17e8c3a",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PriceFull7290055700007-0080-202606250510.gz"
+    },
+    {
+      "bytes": 170151,
+      "cachePath": "data/official-catalogs/carrefour/pricefull/snapshot-2026-06-25/PriceFull7290055700007-0081-202606250510.gz",
+      "family": "PriceFull",
+      "fileName": "PriceFull7290055700007-0081-202606250510.gz",
+      "sha256": "f9d8e203180724a802acf230dd693dc150657a48ae8b55a7406301154ffeccfb",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PriceFull7290055700007-0081-202606250510.gz"
+    },
+    {
+      "bytes": 212159,
+      "cachePath": "data/official-catalogs/carrefour/pricefull/snapshot-2026-06-25/PriceFull7290055700007-0083-202606250510.gz",
+      "family": "PriceFull",
+      "fileName": "PriceFull7290055700007-0083-202606250510.gz",
+      "sha256": "943881cf90942f0f28220b95aef0592a49a1ac4f841eac022d2853082de9bd1f",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PriceFull7290055700007-0083-202606250510.gz"
+    },
+    {
+      "bytes": 239938,
+      "cachePath": "data/official-catalogs/carrefour/pricefull/snapshot-2026-06-25/PriceFull7290055700007-0084-202606250510.gz",
+      "family": "PriceFull",
+      "fileName": "PriceFull7290055700007-0084-202606250510.gz",
+      "sha256": "4d49a929f51975dfc356070632dfeb0ca4ea84a1cee69c1419f8fd0679a8bc4b",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PriceFull7290055700007-0084-202606250510.gz"
+    },
+    {
+      "bytes": 303008,
+      "cachePath": "data/official-catalogs/carrefour/pricefull/snapshot-2026-06-25/PriceFull7290055700007-001-085-20260625-051001.gz",
+      "family": "PriceFull",
+      "fileName": "PriceFull7290055700007-001-085-20260625-051001.gz",
+      "sha256": "76ae1f85696335513e06b470d7765bcefd6f3cae6e11ed319050c506c6ae8915",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PriceFull7290055700007-001-085-20260625-051001.gz"
+    },
+    {
+      "bytes": 486712,
+      "cachePath": "data/official-catalogs/carrefour/pricefull/snapshot-2026-06-25/PriceFull7290055700007-001-089-20260625-051002.gz",
+      "family": "PriceFull",
+      "fileName": "PriceFull7290055700007-001-089-20260625-051002.gz",
+      "sha256": "12735bfb62e90c43d497a7295f72266c4c91383b3619bfcb4ecc39f2fce2939e",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PriceFull7290055700007-001-089-20260625-051002.gz"
+    },
+    {
+      "bytes": 223572,
+      "cachePath": "data/official-catalogs/carrefour/pricefull/snapshot-2026-06-25/PriceFull7290055700007-0091-202606250510.gz",
+      "family": "PriceFull",
+      "fileName": "PriceFull7290055700007-0091-202606250510.gz",
+      "sha256": "6465b72da0905ad6dbea6d158f2cc7717eb23dc101ec00108862f14f35001815",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PriceFull7290055700007-0091-202606250510.gz"
+    },
+    {
+      "bytes": 629752,
+      "cachePath": "data/official-catalogs/carrefour/pricefull/snapshot-2026-06-25/PriceFull7290055700007-001-108-20260625-051015.gz",
+      "family": "PriceFull",
+      "fileName": "PriceFull7290055700007-001-108-20260625-051015.gz",
+      "sha256": "ea11bfba8f3a680c7af177055e4b5d3b8e24be8ed33828de5de799315aeaec0f",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PriceFull7290055700007-001-108-20260625-051015.gz"
+    },
+    {
+      "bytes": 481824,
+      "cachePath": "data/official-catalogs/carrefour/pricefull/snapshot-2026-06-25/PriceFull7290055700007-001-116-20260625-051013.gz",
+      "family": "PriceFull",
+      "fileName": "PriceFull7290055700007-001-116-20260625-051013.gz",
+      "sha256": "ea81cdf249f65191770a7705ffe083343ac90e4d830de28d658fc802a3a77545",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PriceFull7290055700007-001-116-20260625-051013.gz"
+    },
+    {
+      "bytes": 758978,
+      "cachePath": "data/official-catalogs/carrefour/pricefull/snapshot-2026-06-25/PriceFull7290055700007-001-117-20260625-051017.gz",
+      "family": "PriceFull",
+      "fileName": "PriceFull7290055700007-001-117-20260625-051017.gz",
+      "sha256": "5ce3b513f5412af4c4ff174c89ddcc955391fc0e21263408efeee957954d9062",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PriceFull7290055700007-001-117-20260625-051017.gz"
+    },
+    {
+      "bytes": 545277,
+      "cachePath": "data/official-catalogs/carrefour/pricefull/snapshot-2026-06-25/PriceFull7290055700007-001-119-20260625-051016.gz",
+      "family": "PriceFull",
+      "fileName": "PriceFull7290055700007-001-119-20260625-051016.gz",
+      "sha256": "85d400f624df55fec78f801f5a74adba67ee4db46fad7e565a02a4476c48b85b",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PriceFull7290055700007-001-119-20260625-051016.gz"
+    },
+    {
+      "bytes": 281859,
+      "cachePath": "data/official-catalogs/carrefour/pricefull/snapshot-2026-06-25/PriceFull7290055700007-0120-202606250510.gz",
+      "family": "PriceFull",
+      "fileName": "PriceFull7290055700007-0120-202606250510.gz",
+      "sha256": "aa1370b6d61368c3de22c05cfa7d4b8d52670ac638e5b8736702eb13b5cec3ac",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PriceFull7290055700007-0120-202606250510.gz"
+    },
+    {
+      "bytes": 280893,
+      "cachePath": "data/official-catalogs/carrefour/pricefull/snapshot-2026-06-25/PriceFull7290055700007-001-121-20260625-051019.gz",
+      "family": "PriceFull",
+      "fileName": "PriceFull7290055700007-001-121-20260625-051019.gz",
+      "sha256": "8cc7cd9cb063c4fa54d575e7bbf7dc843ebe50cc0a90a8577070667e8ed6e3f9",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PriceFull7290055700007-001-121-20260625-051019.gz"
+    },
+    {
+      "bytes": 451412,
+      "cachePath": "data/official-catalogs/carrefour/pricefull/snapshot-2026-06-25/PriceFull7290055700007-001-123-20260625-051013.gz",
+      "family": "PriceFull",
+      "fileName": "PriceFull7290055700007-001-123-20260625-051013.gz",
+      "sha256": "5380fb3d4675db4d4a746705eacaf7511d9bc900cfc69f24aff3dcac6ca4d712",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PriceFull7290055700007-001-123-20260625-051013.gz"
+    },
+    {
+      "bytes": 442769,
+      "cachePath": "data/official-catalogs/carrefour/pricefull/snapshot-2026-06-25/PriceFull7290055700007-001-124-20260625-051003.gz",
+      "family": "PriceFull",
+      "fileName": "PriceFull7290055700007-001-124-20260625-051003.gz",
+      "sha256": "c4c49fef2caf72449e83d36703db36db0ab41a60f4fb4af0eda826e5dd4b58ee",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PriceFull7290055700007-001-124-20260625-051003.gz"
+    },
+    {
+      "bytes": 499696,
+      "cachePath": "data/official-catalogs/carrefour/pricefull/snapshot-2026-06-25/PriceFull7290055700007-001-125-20260625-051014.gz",
+      "family": "PriceFull",
+      "fileName": "PriceFull7290055700007-001-125-20260625-051014.gz",
+      "sha256": "01147bfa81fa956bc3ecd8b1e431a7c8fd8156c32229ad7191b2186cfcadb176",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PriceFull7290055700007-001-125-20260625-051014.gz"
+    },
+    {
+      "bytes": 714037,
+      "cachePath": "data/official-catalogs/carrefour/pricefull/snapshot-2026-06-25/PriceFull7290055700007-001-126-20260625-051014.gz",
+      "family": "PriceFull",
+      "fileName": "PriceFull7290055700007-001-126-20260625-051014.gz",
+      "sha256": "63bae1b6e7091a2f3223a83a6ab95c99d4d1ae6546158a148674016fab030e65",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PriceFull7290055700007-001-126-20260625-051014.gz"
+    },
+    {
+      "bytes": 654330,
+      "cachePath": "data/official-catalogs/carrefour/pricefull/snapshot-2026-06-25/PriceFull7290055700007-001-127-20260625-051010.gz",
+      "family": "PriceFull",
+      "fileName": "PriceFull7290055700007-001-127-20260625-051010.gz",
+      "sha256": "dbe6011ad5861ac6e41be4f7e3a01807fac2b1d7f1b603ef854e044710e6c2e9",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PriceFull7290055700007-001-127-20260625-051010.gz"
+    },
+    {
+      "bytes": 736960,
+      "cachePath": "data/official-catalogs/carrefour/pricefull/snapshot-2026-06-25/PriceFull7290055700007-001-128-20260625-051010.gz",
+      "family": "PriceFull",
+      "fileName": "PriceFull7290055700007-001-128-20260625-051010.gz",
+      "sha256": "726dd8bce1dbf4c2f657cdd0048d677e34e63c5107db69ddfebaf99df329db9c",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PriceFull7290055700007-001-128-20260625-051010.gz"
+    },
+    {
+      "bytes": 510646,
+      "cachePath": "data/official-catalogs/carrefour/pricefull/snapshot-2026-06-25/PriceFull7290055700007-001-129-20260625-051018.gz",
+      "family": "PriceFull",
+      "fileName": "PriceFull7290055700007-001-129-20260625-051018.gz",
+      "sha256": "587a6346c4a8bb4a63cc1c6bb72d08a2ef93a80316351a251b66afe45f915876",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PriceFull7290055700007-001-129-20260625-051018.gz"
+    },
+    {
+      "bytes": 451710,
+      "cachePath": "data/official-catalogs/carrefour/pricefull/snapshot-2026-06-25/PriceFull7290055700007-001-132-20260625-051012.gz",
+      "family": "PriceFull",
+      "fileName": "PriceFull7290055700007-001-132-20260625-051012.gz",
+      "sha256": "07a943ef8e1cd30385332fa171c901359bea81c9efa404000ffcde50e1b621d0",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PriceFull7290055700007-001-132-20260625-051012.gz"
+    },
+    {
+      "bytes": 373164,
+      "cachePath": "data/official-catalogs/carrefour/pricefull/snapshot-2026-06-25/PriceFull7290055700007-001-140-20260625-051016.gz",
+      "family": "PriceFull",
+      "fileName": "PriceFull7290055700007-001-140-20260625-051016.gz",
+      "sha256": "7582ae9fc2d3365fef4eb4ca1d85f724a7f871b7fc8f8503a7c384521b21ffa5",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PriceFull7290055700007-001-140-20260625-051016.gz"
+    },
+    {
+      "bytes": 529978,
+      "cachePath": "data/official-catalogs/carrefour/pricefull/snapshot-2026-06-25/PriceFull7290055700007-001-183-20260625-051012.gz",
+      "family": "PriceFull",
+      "fileName": "PriceFull7290055700007-001-183-20260625-051012.gz",
+      "sha256": "ebd3f3868bcceb409acfd1643489975824ec6d421131dd150365b43b01f6dcf1",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PriceFull7290055700007-001-183-20260625-051012.gz"
+    },
+    {
+      "bytes": 350719,
+      "cachePath": "data/official-catalogs/carrefour/pricefull/snapshot-2026-06-25/PriceFull7290055700007-0205-202606250510.gz",
+      "family": "PriceFull",
+      "fileName": "PriceFull7290055700007-0205-202606250510.gz",
+      "sha256": "9bf1080436cc64fdeb5a7e18fae4de98fd38699747e3af93c1afc043ad05e7e5",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PriceFull7290055700007-0205-202606250510.gz"
+    },
+    {
+      "bytes": 669591,
+      "cachePath": "data/official-catalogs/carrefour/pricefull/snapshot-2026-06-25/PriceFull7290055700007-001-213-20260625-051006.gz",
+      "family": "PriceFull",
+      "fileName": "PriceFull7290055700007-001-213-20260625-051006.gz",
+      "sha256": "c3221d1f826d670a90c70d07c7346dd81b5f7d08d8f67f6cc2d46fc5dbdbcac6",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PriceFull7290055700007-001-213-20260625-051006.gz"
+    },
+    {
+      "bytes": 585048,
+      "cachePath": "data/official-catalogs/carrefour/pricefull/snapshot-2026-06-25/PriceFull7290055700007-001-221-20260625-051019.gz",
+      "family": "PriceFull",
+      "fileName": "PriceFull7290055700007-001-221-20260625-051019.gz",
+      "sha256": "b5daad99fa83e238e79ef232214e7f04e361119b2540bfd407c73c14e224dc9b",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PriceFull7290055700007-001-221-20260625-051019.gz"
+    },
+    {
+      "bytes": 384507,
+      "cachePath": "data/official-catalogs/carrefour/pricefull/snapshot-2026-06-25/PriceFull7290055700007-001-256-20260625-051004.gz",
+      "family": "PriceFull",
+      "fileName": "PriceFull7290055700007-001-256-20260625-051004.gz",
+      "sha256": "855faeed81c262342a03c7e258c04b5ce298f2f7ff70e600156d494e7f8dce11",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PriceFull7290055700007-001-256-20260625-051004.gz"
+    },
+    {
+      "bytes": 565072,
+      "cachePath": "data/official-catalogs/carrefour/pricefull/snapshot-2026-06-25/PriceFull7290055700007-001-329-20260625-051008.gz",
+      "family": "PriceFull",
+      "fileName": "PriceFull7290055700007-001-329-20260625-051008.gz",
+      "sha256": "cf819bc24e2ac307275ade2f19a578a7b3093606d0240f8aea5efaf30c465005",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PriceFull7290055700007-001-329-20260625-051008.gz"
+    },
+    {
+      "bytes": 550066,
+      "cachePath": "data/official-catalogs/carrefour/pricefull/snapshot-2026-06-25/PriceFull7290055700007-001-337-20260625-051001.gz",
+      "family": "PriceFull",
+      "fileName": "PriceFull7290055700007-001-337-20260625-051001.gz",
+      "sha256": "350b06820af0c294ea11fb3123731ec269d1f6cf270175697c11af2447b1fc4e",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PriceFull7290055700007-001-337-20260625-051001.gz"
+    },
+    {
+      "bytes": 443042,
+      "cachePath": "data/official-catalogs/carrefour/pricefull/snapshot-2026-06-25/PriceFull7290055700007-001-345-20260625-051010.gz",
+      "family": "PriceFull",
+      "fileName": "PriceFull7290055700007-001-345-20260625-051010.gz",
+      "sha256": "be59b1a8cbeacada269523aaabbab359015ff23cc8025d7c61a33fdee81c349a",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PriceFull7290055700007-001-345-20260625-051010.gz"
+    },
+    {
+      "bytes": 542458,
+      "cachePath": "data/official-catalogs/carrefour/pricefull/snapshot-2026-06-25/PriceFull7290055700007-001-353-20260625-051012.gz",
+      "family": "PriceFull",
+      "fileName": "PriceFull7290055700007-001-353-20260625-051012.gz",
+      "sha256": "b5b2ad674ba75e479760e9c3ebd5fdb493e08ba35393734c1aa277a18095c979",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PriceFull7290055700007-001-353-20260625-051012.gz"
+    },
+    {
+      "bytes": 584823,
+      "cachePath": "data/official-catalogs/carrefour/pricefull/snapshot-2026-06-25/PriceFull7290055700007-001-400-20260625-051007.gz",
+      "family": "PriceFull",
+      "fileName": "PriceFull7290055700007-001-400-20260625-051007.gz",
+      "sha256": "196c7ef74fec46dd1662a83deda984ee604bfaafd02bc964f49360dd1474d2ff",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PriceFull7290055700007-001-400-20260625-051007.gz"
+    },
+    {
+      "bytes": 497451,
+      "cachePath": "data/official-catalogs/carrefour/pricefull/snapshot-2026-06-25/PriceFull7290055700007-001-401-20260625-051018.gz",
+      "family": "PriceFull",
+      "fileName": "PriceFull7290055700007-001-401-20260625-051018.gz",
+      "sha256": "0e10541153e86928eb98f493986a973d42b4b6ca0ec3d545c12a6c6d137b7249",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PriceFull7290055700007-001-401-20260625-051018.gz"
+    },
+    {
+      "bytes": 639254,
+      "cachePath": "data/official-catalogs/carrefour/pricefull/snapshot-2026-06-25/PriceFull7290055700007-001-402-20260625-051018.gz",
+      "family": "PriceFull",
+      "fileName": "PriceFull7290055700007-001-402-20260625-051018.gz",
+      "sha256": "7f85e207dd8c75f34360b45e3aada16c2f8eb328650244f45511a53ad5677cb1",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PriceFull7290055700007-001-402-20260625-051018.gz"
+    },
+    {
+      "bytes": 427255,
+      "cachePath": "data/official-catalogs/carrefour/pricefull/snapshot-2026-06-25/PriceFull7290055700007-001-403-20260625-051013.gz",
+      "family": "PriceFull",
+      "fileName": "PriceFull7290055700007-001-403-20260625-051013.gz",
+      "sha256": "7819660c3aa5a58d47d590c6f0540da79563f7912e7b77246b8837ac72acc671",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PriceFull7290055700007-001-403-20260625-051013.gz"
+    },
+    {
+      "bytes": 539489,
+      "cachePath": "data/official-catalogs/carrefour/pricefull/snapshot-2026-06-25/PriceFull7290055700007-001-405-20260625-051008.gz",
+      "family": "PriceFull",
+      "fileName": "PriceFull7290055700007-001-405-20260625-051008.gz",
+      "sha256": "4a9300153d8bc5f066790c9df505840fb510ef8ff80dfc6d8633df2e0016b61e",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PriceFull7290055700007-001-405-20260625-051008.gz"
+    },
+    {
+      "bytes": 493359,
+      "cachePath": "data/official-catalogs/carrefour/pricefull/snapshot-2026-06-25/PriceFull7290055700007-001-406-20260625-051005.gz",
+      "family": "PriceFull",
+      "fileName": "PriceFull7290055700007-001-406-20260625-051005.gz",
+      "sha256": "d9b9d0f9ae6a965f9e6902b20bfc7647dbb4d7bdfa98faac31a67172ab281d54",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PriceFull7290055700007-001-406-20260625-051005.gz"
+    },
+    {
+      "bytes": 641024,
+      "cachePath": "data/official-catalogs/carrefour/pricefull/snapshot-2026-06-25/PriceFull7290055700007-001-407-20260625-051002.gz",
+      "family": "PriceFull",
+      "fileName": "PriceFull7290055700007-001-407-20260625-051002.gz",
+      "sha256": "f2730d63f9d7d7171bdbac90a28fac55f6034c2f9573f6bc1faf670693f4f511",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PriceFull7290055700007-001-407-20260625-051002.gz"
+    },
+    {
+      "bytes": 623458,
+      "cachePath": "data/official-catalogs/carrefour/pricefull/snapshot-2026-06-25/PriceFull7290055700007-001-408-20260625-051005.gz",
+      "family": "PriceFull",
+      "fileName": "PriceFull7290055700007-001-408-20260625-051005.gz",
+      "sha256": "f5ccbbf624c1d1fade6418a31db894dc3039cb3197011d48d1d59edba0212987",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PriceFull7290055700007-001-408-20260625-051005.gz"
+    },
+    {
+      "bytes": 534118,
+      "cachePath": "data/official-catalogs/carrefour/pricefull/snapshot-2026-06-25/PriceFull7290055700007-001-411-20260625-051013.gz",
+      "family": "PriceFull",
+      "fileName": "PriceFull7290055700007-001-411-20260625-051013.gz",
+      "sha256": "098d5153f514b802f99e31addc3a03aa6494f66550c8a959e6b4373195c96a73",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PriceFull7290055700007-001-411-20260625-051013.gz"
+    },
+    {
+      "bytes": 494893,
+      "cachePath": "data/official-catalogs/carrefour/pricefull/snapshot-2026-06-25/PriceFull7290055700007-001-413-20260625-051009.gz",
+      "family": "PriceFull",
+      "fileName": "PriceFull7290055700007-001-413-20260625-051009.gz",
+      "sha256": "bad8e8a8b1ac1ea38cfa0086dd28d2dde0253b840e6aabdfb5691c389961459d",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PriceFull7290055700007-001-413-20260625-051009.gz"
+    },
+    {
+      "bytes": 375028,
+      "cachePath": "data/official-catalogs/carrefour/pricefull/snapshot-2026-06-25/PriceFull7290055700007-001-414-20260625-051000.gz",
+      "family": "PriceFull",
+      "fileName": "PriceFull7290055700007-001-414-20260625-051000.gz",
+      "sha256": "35eb24207002d4a7305786c34574780ff980d7d0c40440d3cda7d0c2a1beee13",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PriceFull7290055700007-001-414-20260625-051000.gz"
+    },
+    {
+      "bytes": 598063,
+      "cachePath": "data/official-catalogs/carrefour/pricefull/snapshot-2026-06-25/PriceFull7290055700007-001-415-20260625-051007.gz",
+      "family": "PriceFull",
+      "fileName": "PriceFull7290055700007-001-415-20260625-051007.gz",
+      "sha256": "93985ff5ffae79be6bf64656e07860625479a7915fc2345144aa498b1a89b39f",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PriceFull7290055700007-001-415-20260625-051007.gz"
+    },
+    {
+      "bytes": 790234,
+      "cachePath": "data/official-catalogs/carrefour/pricefull/snapshot-2026-06-25/PriceFull7290055700007-001-416-20260625-230011.gz",
+      "family": "PriceFull",
+      "fileName": "PriceFull7290055700007-001-416-20260625-230011.gz",
+      "sha256": "f511e3f9db5207b3f609d9d06df3ae31c078f6d7115a4671e3e13fc1a8255dc7",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PriceFull7290055700007-001-416-20260625-230011.gz"
+    },
+    {
+      "bytes": 328419,
+      "cachePath": "data/official-catalogs/carrefour/pricefull/snapshot-2026-06-25/PriceFull7290055700007-001-470-20260625-051002.gz",
+      "family": "PriceFull",
+      "fileName": "PriceFull7290055700007-001-470-20260625-051002.gz",
+      "sha256": "ed040bd9b8d80e3ae603c64c83a03bec06fc6fd6da97be644360ed59791091d7",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PriceFull7290055700007-001-470-20260625-051002.gz"
+    },
+    {
+      "bytes": 355238,
+      "cachePath": "data/official-catalogs/carrefour/pricefull/snapshot-2026-06-25/PriceFull7290055700007-001-493-20260625-051004.gz",
+      "family": "PriceFull",
+      "fileName": "PriceFull7290055700007-001-493-20260625-051004.gz",
+      "sha256": "6c5567e9db8c19d10dd196666f9f5a2dbc3af988257cf15166e711c73904f173",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PriceFull7290055700007-001-493-20260625-051004.gz"
+    },
+    {
+      "bytes": 469116,
+      "cachePath": "data/official-catalogs/carrefour/pricefull/snapshot-2026-06-25/PriceFull7290055700007-001-515-20260625-051011.gz",
+      "family": "PriceFull",
+      "fileName": "PriceFull7290055700007-001-515-20260625-051011.gz",
+      "sha256": "9ea03b1d6a1ca9d822e69675547d713e9311bd8531eee52ee9ae1587196a5c17",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PriceFull7290055700007-001-515-20260625-051011.gz"
+    },
+    {
+      "bytes": 444815,
+      "cachePath": "data/official-catalogs/carrefour/pricefull/snapshot-2026-06-25/PriceFull7290055700007-001-523-20260625-053014.gz",
+      "family": "PriceFull",
+      "fileName": "PriceFull7290055700007-001-523-20260625-053014.gz",
+      "sha256": "120316bdeaaff6d5bcb4e08be997d5def0c3349fa8a4fb7eab6d9cfa4a3454a5",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PriceFull7290055700007-001-523-20260625-053014.gz"
+    },
+    {
+      "bytes": 410792,
+      "cachePath": "data/official-catalogs/carrefour/pricefull/snapshot-2026-06-25/PriceFull7290055700007-001-558-20260625-134802.gz",
+      "family": "PriceFull",
+      "fileName": "PriceFull7290055700007-001-558-20260625-134802.gz",
+      "sha256": "096460e1b6f2e06dec4fd4c761c09ee8152436784e50e6117f9ecaae03767929",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PriceFull7290055700007-001-558-20260625-134802.gz"
+    },
+    {
+      "bytes": 379600,
+      "cachePath": "data/official-catalogs/carrefour/pricefull/snapshot-2026-06-25/PriceFull7290055700007-001-580-20260625-051004.gz",
+      "family": "PriceFull",
+      "fileName": "PriceFull7290055700007-001-580-20260625-051004.gz",
+      "sha256": "365a36f38ea39684fbae6496127d60161e85abb4039500e0017994288ca57132",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PriceFull7290055700007-001-580-20260625-051004.gz"
+    },
+    {
+      "bytes": 420547,
+      "cachePath": "data/official-catalogs/carrefour/pricefull/snapshot-2026-06-25/PriceFull7290055700007-001-610-20260625-051003.gz",
+      "family": "PriceFull",
+      "fileName": "PriceFull7290055700007-001-610-20260625-051003.gz",
+      "sha256": "9e94a88137f6f717e69e332da48170f442ed6c0d98a29bb2054f566e043174c5",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PriceFull7290055700007-001-610-20260625-051003.gz"
+    },
+    {
+      "bytes": 380384,
+      "cachePath": "data/official-catalogs/carrefour/pricefull/snapshot-2026-06-25/PriceFull7290055700007-001-620-20260625-051010.gz",
+      "family": "PriceFull",
+      "fileName": "PriceFull7290055700007-001-620-20260625-051010.gz",
+      "sha256": "c591a06ed3fa5e9119f919e82d512bd5306f3a4ac1d11e263a0850a002ab0e26",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PriceFull7290055700007-001-620-20260625-051010.gz"
+    },
+    {
+      "bytes": 270603,
+      "cachePath": "data/official-catalogs/carrefour/pricefull/snapshot-2026-06-25/PriceFull7290055700007-001-698-20260625-051016.gz",
+      "family": "PriceFull",
+      "fileName": "PriceFull7290055700007-001-698-20260625-051016.gz",
+      "sha256": "e333fd50f7c30612683fac295862c341eb830023d910f91e0b088f94ab192782",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PriceFull7290055700007-001-698-20260625-051016.gz"
+    },
+    {
+      "bytes": 320447,
+      "cachePath": "data/official-catalogs/carrefour/pricefull/snapshot-2026-06-25/PriceFull7290055700007-001-701-20260625-051010.gz",
+      "family": "PriceFull",
+      "fileName": "PriceFull7290055700007-001-701-20260625-051010.gz",
+      "sha256": "d891971a35ec98536c489296efeb4a68303cb44ce872feaadf5341423b10039f",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PriceFull7290055700007-001-701-20260625-051010.gz"
+    },
+    {
+      "bytes": 490870,
+      "cachePath": "data/official-catalogs/carrefour/pricefull/snapshot-2026-06-25/PriceFull7290055700007-001-752-20260625-051017.gz",
+      "family": "PriceFull",
+      "fileName": "PriceFull7290055700007-001-752-20260625-051017.gz",
+      "sha256": "a84cf4057c600ba1807722895ddd57a5d165ff9a97003673d4fd5ef444fc2228",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PriceFull7290055700007-001-752-20260625-051017.gz"
+    },
+    {
+      "bytes": 380230,
+      "cachePath": "data/official-catalogs/carrefour/pricefull/snapshot-2026-06-25/PriceFull7290055700007-001-820-20260625-051004.gz",
+      "family": "PriceFull",
+      "fileName": "PriceFull7290055700007-001-820-20260625-051004.gz",
+      "sha256": "7c633d9be42da7408b93260734a92200305d04e47b1bb87e6cf47ffc969eed64",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PriceFull7290055700007-001-820-20260625-051004.gz"
+    },
+    {
+      "bytes": 268375,
+      "cachePath": "data/official-catalogs/carrefour/pricefull/snapshot-2026-06-25/PriceFull7290055700007-0830-202606250510.gz",
+      "family": "PriceFull",
+      "fileName": "PriceFull7290055700007-0830-202606250510.gz",
+      "sha256": "e054cf81e95a22b41fd4f012c92ad117169984dc04396b0bfe98f52a3ed6953f",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PriceFull7290055700007-0830-202606250510.gz"
+    },
+    {
+      "bytes": 422185,
+      "cachePath": "data/official-catalogs/carrefour/pricefull/snapshot-2026-06-25/PriceFull7290055700007-001-850-20260625-051010.gz",
+      "family": "PriceFull",
+      "fileName": "PriceFull7290055700007-001-850-20260625-051010.gz",
+      "sha256": "d241b13b445eef03a552b843564e549f85d30e93b938272daac021bd6cca9b73",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PriceFull7290055700007-001-850-20260625-051010.gz"
+    },
+    {
+      "bytes": 371770,
+      "cachePath": "data/official-catalogs/carrefour/pricefull/snapshot-2026-06-25/PriceFull7290055700007-001-870-20260625-051012.gz",
+      "family": "PriceFull",
+      "fileName": "PriceFull7290055700007-001-870-20260625-051012.gz",
+      "sha256": "be2c892b2c77ea0198454b7d3c49b8163b82b3b09b746bc314317ed33f9a6f85",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PriceFull7290055700007-001-870-20260625-051012.gz"
+    },
+    {
+      "bytes": 509902,
+      "cachePath": "data/official-catalogs/carrefour/pricefull/snapshot-2026-06-25/PriceFull7290055700007-001-906-20260625-051013.gz",
+      "family": "PriceFull",
+      "fileName": "PriceFull7290055700007-001-906-20260625-051013.gz",
+      "sha256": "1597b3e6c65a52c63422816b0a783d9599daaf9ac2de1e98301c9ab791d1ced0",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PriceFull7290055700007-001-906-20260625-051013.gz"
+    },
+    {
+      "bytes": 579363,
+      "cachePath": "data/official-catalogs/carrefour/pricefull/snapshot-2026-06-25/PriceFull7290055700007-001-914-20260625-051006.gz",
+      "family": "PriceFull",
+      "fileName": "PriceFull7290055700007-001-914-20260625-051006.gz",
+      "sha256": "f74b693baabc373bce10a8f8a041924a3244fea43971c65e9b1cc874febd4165",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PriceFull7290055700007-001-914-20260625-051006.gz"
+    },
+    {
+      "bytes": 536259,
+      "cachePath": "data/official-catalogs/carrefour/pricefull/snapshot-2026-06-25/PriceFull7290055700007-001-981-20260625-051007.gz",
+      "family": "PriceFull",
+      "fileName": "PriceFull7290055700007-001-981-20260625-051007.gz",
+      "sha256": "ea462463c406924574ba269274172e0955358c82757d551175bf09e08002473d",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PriceFull7290055700007-001-981-20260625-051007.gz"
+    },
+    {
+      "bytes": 585881,
+      "cachePath": "data/official-catalogs/carrefour/pricefull/snapshot-2026-06-25/PriceFull7290055700007-001-1139-20260625-051016.gz",
+      "family": "PriceFull",
+      "fileName": "PriceFull7290055700007-001-1139-20260625-051016.gz",
+      "sha256": "c32738cd4878a76138ea396fb9ff6551a6ce6843f85e2ce3e491d2978de797d7",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PriceFull7290055700007-001-1139-20260625-051016.gz"
+    },
+    {
+      "bytes": 331854,
+      "cachePath": "data/official-catalogs/carrefour/pricefull/snapshot-2026-06-25/PriceFull7290055700007-1201-202606250510.gz",
+      "family": "PriceFull",
+      "fileName": "PriceFull7290055700007-1201-202606250510.gz",
+      "sha256": "731e47d02b4ff9cb36af67ffe98362fdd99b480c2d1aa352d8b0d28e011e6247",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PriceFull7290055700007-1201-202606250510.gz"
+    },
+    {
+      "bytes": 232857,
+      "cachePath": "data/official-catalogs/carrefour/pricefull/snapshot-2026-06-25/PriceFull7290055700007-1228-202606250510.gz",
+      "family": "PriceFull",
+      "fileName": "PriceFull7290055700007-1228-202606250510.gz",
+      "sha256": "afc44d7b135581f8937d42fbd12ea737f850e6d5d8457502016f4ce411f0e2e7",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PriceFull7290055700007-1228-202606250510.gz"
+    },
+    {
+      "bytes": 439777,
+      "cachePath": "data/official-catalogs/carrefour/pricefull/snapshot-2026-06-25/PriceFull7290055700007-1252-202606250510.gz",
+      "family": "PriceFull",
+      "fileName": "PriceFull7290055700007-1252-202606250510.gz",
+      "sha256": "b55e8d8d5f3aa476b42f7fd72e4b3b95308c42ba82496b2afdddc0be00e52904",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PriceFull7290055700007-1252-202606250510.gz"
+    },
+    {
+      "bytes": 296155,
+      "cachePath": "data/official-catalogs/carrefour/pricefull/snapshot-2026-06-25/PriceFull7290055700007-1430-202606250510.gz",
+      "family": "PriceFull",
+      "fileName": "PriceFull7290055700007-1430-202606250510.gz",
+      "sha256": "1b008519a5cf249d858a91e1a5fdb7e2ed4bcfc73c731b00571e2cfcf8fe3417",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PriceFull7290055700007-1430-202606250510.gz"
+    },
+    {
+      "bytes": 188418,
+      "cachePath": "data/official-catalogs/carrefour/pricefull/snapshot-2026-06-25/PriceFull7290055700007-2040-202606250510.gz",
+      "family": "PriceFull",
+      "fileName": "PriceFull7290055700007-2040-202606250510.gz",
+      "sha256": "97e544c72c779b3d254599d3d0d5446f13c0ddf234ed477edb5a59e075f652b8",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PriceFull7290055700007-2040-202606250510.gz"
+    },
+    {
+      "bytes": 299665,
+      "cachePath": "data/official-catalogs/carrefour/pricefull/snapshot-2026-06-25/PriceFull7290055700007-2070-202606250510.gz",
+      "family": "PriceFull",
+      "fileName": "PriceFull7290055700007-2070-202606250510.gz",
+      "sha256": "64265c2ae4488d7d0f478f25ad2c57e15f57b87097665cbd00820356785297f0",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PriceFull7290055700007-2070-202606250510.gz"
+    },
+    {
+      "bytes": 382167,
+      "cachePath": "data/official-catalogs/carrefour/pricefull/snapshot-2026-06-25/PriceFull7290055700007-2150-202606250510.gz",
+      "family": "PriceFull",
+      "fileName": "PriceFull7290055700007-2150-202606250510.gz",
+      "sha256": "3603d5526fb1aa2828c9dea2b4dd2de851ec7cb17b0bbd2170a5fa7564d628cc",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PriceFull7290055700007-2150-202606250510.gz"
+    },
+    {
+      "bytes": 248491,
+      "cachePath": "data/official-catalogs/carrefour/pricefull/snapshot-2026-06-25/PriceFull7290055700007-2180-202606250510.gz",
+      "family": "PriceFull",
+      "fileName": "PriceFull7290055700007-2180-202606250510.gz",
+      "sha256": "83d9db1ba1d0da8c1fc0f6b62642b909cab8ae32f47b15826b717b5a0d99092a",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PriceFull7290055700007-2180-202606250510.gz"
+    },
+    {
+      "bytes": 262332,
+      "cachePath": "data/official-catalogs/carrefour/pricefull/snapshot-2026-06-25/PriceFull7290055700007-2190-202606250510.gz",
+      "family": "PriceFull",
+      "fileName": "PriceFull7290055700007-2190-202606250510.gz",
+      "sha256": "5878a0a363ec47649b7a02a36857bf092b35b0fd7bb2f23008515e7e424085da",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PriceFull7290055700007-2190-202606250510.gz"
+    },
+    {
+      "bytes": 348389,
+      "cachePath": "data/official-catalogs/carrefour/pricefull/snapshot-2026-06-25/PriceFull7290055700007-2230-202606250510.gz",
+      "family": "PriceFull",
+      "fileName": "PriceFull7290055700007-2230-202606250510.gz",
+      "sha256": "a9f1c6560d1c91b21f3466045cb4f6da79be2dca37c215fdd383f22802240cc6",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PriceFull7290055700007-2230-202606250510.gz"
+    },
+    {
+      "bytes": 280312,
+      "cachePath": "data/official-catalogs/carrefour/pricefull/snapshot-2026-06-25/PriceFull7290055700007-2240-202606250510.gz",
+      "family": "PriceFull",
+      "fileName": "PriceFull7290055700007-2240-202606250510.gz",
+      "sha256": "cbe980fdc3643c442ea3d488c1bbc2712935bb61ee8580c4ce77136a4e26fd82",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PriceFull7290055700007-2240-202606250510.gz"
+    },
+    {
+      "bytes": 298065,
+      "cachePath": "data/official-catalogs/carrefour/pricefull/snapshot-2026-06-25/PriceFull7290055700007-2310-202606250510.gz",
+      "family": "PriceFull",
+      "fileName": "PriceFull7290055700007-2310-202606250510.gz",
+      "sha256": "e75bf2d9299a53d73daed22b1717e79d2e474fd9fdbd44186349cdf6315008a4",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PriceFull7290055700007-2310-202606250510.gz"
+    },
+    {
+      "bytes": 413566,
+      "cachePath": "data/official-catalogs/carrefour/pricefull/snapshot-2026-06-25/PriceFull7290055700007-2320-202606250510.gz",
+      "family": "PriceFull",
+      "fileName": "PriceFull7290055700007-2320-202606250510.gz",
+      "sha256": "858ed5015c28fc606ca89642956e368b8bc2dacf356988160332850dc58680af",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PriceFull7290055700007-2320-202606250510.gz"
+    },
+    {
+      "bytes": 310930,
+      "cachePath": "data/official-catalogs/carrefour/pricefull/snapshot-2026-06-25/PriceFull7290055700007-2330-202606250510.gz",
+      "family": "PriceFull",
+      "fileName": "PriceFull7290055700007-2330-202606250510.gz",
+      "sha256": "2cdfe92f4ce8245d9e2c2ae4e918283dcf51bf72c553d2b596620015e4eaff6f",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PriceFull7290055700007-2330-202606250510.gz"
+    },
+    {
+      "bytes": 417982,
+      "cachePath": "data/official-catalogs/carrefour/pricefull/snapshot-2026-06-25/PriceFull7290055700007-2410-202606250510.gz",
+      "family": "PriceFull",
+      "fileName": "PriceFull7290055700007-2410-202606250510.gz",
+      "sha256": "9a9bca269a40a7dfa92e6577be86d2fa54067602711c7fe1a03ca2f72b100300",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PriceFull7290055700007-2410-202606250510.gz"
+    },
+    {
+      "bytes": 314026,
+      "cachePath": "data/official-catalogs/carrefour/pricefull/snapshot-2026-06-25/PriceFull7290055700007-2470-202606250510.gz",
+      "family": "PriceFull",
+      "fileName": "PriceFull7290055700007-2470-202606250510.gz",
+      "sha256": "4c435ee3feda0653a70b2b070d57f25726aa75c8e7ab2f782387c00dea51d365",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PriceFull7290055700007-2470-202606250510.gz"
+    },
+    {
+      "bytes": 215700,
+      "cachePath": "data/official-catalogs/carrefour/pricefull/snapshot-2026-06-25/PriceFull7290055700007-2490-202606250510.gz",
+      "family": "PriceFull",
+      "fileName": "PriceFull7290055700007-2490-202606250510.gz",
+      "sha256": "0333d4690c30bfa3551ded3322bd6f3f82f93782463e2717219e76cd6db01b20",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PriceFull7290055700007-2490-202606250510.gz"
+    },
+    {
+      "bytes": 233954,
+      "cachePath": "data/official-catalogs/carrefour/pricefull/snapshot-2026-06-25/PriceFull7290055700007-2518-202606250510.gz",
+      "family": "PriceFull",
+      "fileName": "PriceFull7290055700007-2518-202606250510.gz",
+      "sha256": "8117acea93946f9eab0764ec1301388bfdd7c95175d884162ef8fe833fc184f9",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PriceFull7290055700007-2518-202606250510.gz"
+    },
+    {
+      "bytes": 249255,
+      "cachePath": "data/official-catalogs/carrefour/pricefull/snapshot-2026-06-25/PriceFull7290055700007-2530-202606250510.gz",
+      "family": "PriceFull",
+      "fileName": "PriceFull7290055700007-2530-202606250510.gz",
+      "sha256": "92013ed665cadee4df1bcdea2c65a68d0a780f9c8be015e27c12e3a7f776bb7b",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PriceFull7290055700007-2530-202606250510.gz"
+    },
+    {
+      "bytes": 405530,
+      "cachePath": "data/official-catalogs/carrefour/pricefull/snapshot-2026-06-25/PriceFull7290055700007-2540-202606250510.gz",
+      "family": "PriceFull",
+      "fileName": "PriceFull7290055700007-2540-202606250510.gz",
+      "sha256": "7268fa8388e69e7ddfe5595e67d6df2a3ba722fb9b4a247a51d59363aed469a2",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PriceFull7290055700007-2540-202606250510.gz"
+    },
+    {
+      "bytes": 267265,
+      "cachePath": "data/official-catalogs/carrefour/pricefull/snapshot-2026-06-25/PriceFull7290055700007-2577-202606250510.gz",
+      "family": "PriceFull",
+      "fileName": "PriceFull7290055700007-2577-202606250510.gz",
+      "sha256": "2ba7006cc598763de598d52733d3f6ecc761fbf4a71e405efc533fde2c1dfd83",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PriceFull7290055700007-2577-202606250510.gz"
+    },
+    {
+      "bytes": 268862,
+      "cachePath": "data/official-catalogs/carrefour/pricefull/snapshot-2026-06-25/PriceFull7290055700007-2730-202606250510.gz",
+      "family": "PriceFull",
+      "fileName": "PriceFull7290055700007-2730-202606250510.gz",
+      "sha256": "0c2e2cacc18686dd4bff0ad5c2bf22f9937f97a55c17dcc8679bab22a7712b72",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PriceFull7290055700007-2730-202606250510.gz"
+    },
+    {
+      "bytes": 342763,
+      "cachePath": "data/official-catalogs/carrefour/pricefull/snapshot-2026-06-25/PriceFull7290055700007-2740-202606250510.gz",
+      "family": "PriceFull",
+      "fileName": "PriceFull7290055700007-2740-202606250510.gz",
+      "sha256": "645eb83f63f7af09f14eb5717855aea4d0134ca0fd93e763e08b15e574dd91a8",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PriceFull7290055700007-2740-202606250510.gz"
+    },
+    {
+      "bytes": 339589,
+      "cachePath": "data/official-catalogs/carrefour/pricefull/snapshot-2026-06-25/PriceFull7290055700007-2750-202606250912.gz",
+      "family": "PriceFull",
+      "fileName": "PriceFull7290055700007-2750-202606250912.gz",
+      "sha256": "d5a9329c96b6e97d30f6e81520b520318243d8bfa4f868027816c50a99e054e4",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PriceFull7290055700007-2750-202606250912.gz"
+    },
+    {
+      "bytes": 300115,
+      "cachePath": "data/official-catalogs/carrefour/pricefull/snapshot-2026-06-25/PriceFull7290055700007-2840-202606250510.gz",
+      "family": "PriceFull",
+      "fileName": "PriceFull7290055700007-2840-202606250510.gz",
+      "sha256": "7a01aaae187893a83e1e0656433a9337b849eb32fcbbf245d9c85ac5b5b9b92b",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PriceFull7290055700007-2840-202606250510.gz"
+    },
+    {
+      "bytes": 285516,
+      "cachePath": "data/official-catalogs/carrefour/pricefull/snapshot-2026-06-25/PriceFull7290055700007-2960-202606250510.gz",
+      "family": "PriceFull",
+      "fileName": "PriceFull7290055700007-2960-202606250510.gz",
+      "sha256": "340b86cd00bde9216ac15b1307404df342ac97c7fcf7504851c1403fbbfded11",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PriceFull7290055700007-2960-202606250510.gz"
+    },
+    {
+      "bytes": 201020,
+      "cachePath": "data/official-catalogs/carrefour/pricefull/snapshot-2026-06-25/PriceFull7290055700007-2976-202606250510.gz",
+      "family": "PriceFull",
+      "fileName": "PriceFull7290055700007-2976-202606250510.gz",
+      "sha256": "817f0ce6156de05d0306cb3f5a9a189d393bca39c6bc43c0756b9ba244cbc38c",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PriceFull7290055700007-2976-202606250510.gz"
+    },
+    {
+      "bytes": 208001,
+      "cachePath": "data/official-catalogs/carrefour/pricefull/snapshot-2026-06-25/PriceFull7290055700007-3020-202606250510.gz",
+      "family": "PriceFull",
+      "fileName": "PriceFull7290055700007-3020-202606250510.gz",
+      "sha256": "e6c3e7e2b23fc4a3d85b4761a2c3b86ca803a91c3a832c9675ba060570414f98",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PriceFull7290055700007-3020-202606250510.gz"
+    },
+    {
+      "bytes": 202816,
+      "cachePath": "data/official-catalogs/carrefour/pricefull/snapshot-2026-06-25/PriceFull7290055700007-3050-202606250510.gz",
+      "family": "PriceFull",
+      "fileName": "PriceFull7290055700007-3050-202606250510.gz",
+      "sha256": "f74a0c75b16f190efa8311fc2b510407aff8bf7d51d41f265675f7a62c7449a5",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PriceFull7290055700007-3050-202606250510.gz"
+    },
+    {
+      "bytes": 170677,
+      "cachePath": "data/official-catalogs/carrefour/pricefull/snapshot-2026-06-25/PriceFull7290055700007-3174-202606250510.gz",
+      "family": "PriceFull",
+      "fileName": "PriceFull7290055700007-3174-202606250510.gz",
+      "sha256": "d1c2dfda6852d278b35bb2d92aa266084b878cd45c1ba9d821cf6ed393dd09f5",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PriceFull7290055700007-3174-202606250510.gz"
+    },
+    {
+      "bytes": 198128,
+      "cachePath": "data/official-catalogs/carrefour/pricefull/snapshot-2026-06-25/PriceFull7290055700007-3180-202606250510.gz",
+      "family": "PriceFull",
+      "fileName": "PriceFull7290055700007-3180-202606250510.gz",
+      "sha256": "1d57d5b93cb451ff243cd9d7d86f61dec96c7e4f9ad0d5ab62b2738f5e467c9b",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PriceFull7290055700007-3180-202606250510.gz"
+    },
+    {
+      "bytes": 241379,
+      "cachePath": "data/official-catalogs/carrefour/pricefull/snapshot-2026-06-25/PriceFull7290055700007-3210-202606250510.gz",
+      "family": "PriceFull",
+      "fileName": "PriceFull7290055700007-3210-202606250510.gz",
+      "sha256": "35a9f9528a88aa90fc628d127291e44c3a87ae33b454a73b0f208c37982fd5f7",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PriceFull7290055700007-3210-202606250510.gz"
+    },
+    {
+      "bytes": 200902,
+      "cachePath": "data/official-catalogs/carrefour/pricefull/snapshot-2026-06-25/PriceFull7290055700007-3280-202606250510.gz",
+      "family": "PriceFull",
+      "fileName": "PriceFull7290055700007-3280-202606250510.gz",
+      "sha256": "575e17f8cac01eab467846bf418ee41028a3e8c031c59f2399b1c32ff7e28a9d",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PriceFull7290055700007-3280-202606250510.gz"
+    },
+    {
+      "bytes": 283647,
+      "cachePath": "data/official-catalogs/carrefour/pricefull/snapshot-2026-06-25/PriceFull7290055700007-3300-202606250510.gz",
+      "family": "PriceFull",
+      "fileName": "PriceFull7290055700007-3300-202606250510.gz",
+      "sha256": "55a8b7ab89cccf19b2537e7728c3eee496849195c974c919bf0a6ae1961c728c",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PriceFull7290055700007-3300-202606250510.gz"
+    },
+    {
+      "bytes": 266686,
+      "cachePath": "data/official-catalogs/carrefour/pricefull/snapshot-2026-06-25/PriceFull7290055700007-3420-202606250916.gz",
+      "family": "PriceFull",
+      "fileName": "PriceFull7290055700007-3420-202606250916.gz",
+      "sha256": "525bf334d05d4d40e9b9340dec8cb79b93b705e5b5796196156b989c298e8bc0",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PriceFull7290055700007-3420-202606250916.gz"
+    },
+    {
+      "bytes": 244384,
+      "cachePath": "data/official-catalogs/carrefour/pricefull/snapshot-2026-06-25/PriceFull7290055700007-3440-202606250510.gz",
+      "family": "PriceFull",
+      "fileName": "PriceFull7290055700007-3440-202606250510.gz",
+      "sha256": "cf4a0685e31201a51ea7e4859cc7f37644d9b73c59c2a1942aa0605026ddb358",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PriceFull7290055700007-3440-202606250510.gz"
+    },
+    {
+      "bytes": 331351,
+      "cachePath": "data/official-catalogs/carrefour/pricefull/snapshot-2026-06-25/PriceFull7290055700007-3506-202606250510.gz",
+      "family": "PriceFull",
+      "fileName": "PriceFull7290055700007-3506-202606250510.gz",
+      "sha256": "7fb2a00895e3d1a41fd87721ef4198c3b837680150c38213c565a8fae40115b1",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PriceFull7290055700007-3506-202606250510.gz"
+    },
+    {
+      "bytes": 263982,
+      "cachePath": "data/official-catalogs/carrefour/pricefull/snapshot-2026-06-25/PriceFull7290055700007-3580-202606250510.gz",
+      "family": "PriceFull",
+      "fileName": "PriceFull7290055700007-3580-202606250510.gz",
+      "sha256": "486bf857f3a04e52b59647a33e40fc3f3eff29373ce2d6dc6bc57cf86d757cba",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PriceFull7290055700007-3580-202606250510.gz"
+    },
+    {
+      "bytes": 220462,
+      "cachePath": "data/official-catalogs/carrefour/pricefull/snapshot-2026-06-25/PriceFull7290055700007-3600-202606250510.gz",
+      "family": "PriceFull",
+      "fileName": "PriceFull7290055700007-3600-202606250510.gz",
+      "sha256": "1a77902f3377e87877c58bf9bf8018ec1c7ddc5bfd107b4d40a30156bbfe617d",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PriceFull7290055700007-3600-202606250510.gz"
+    },
+    {
+      "bytes": 260529,
+      "cachePath": "data/official-catalogs/carrefour/pricefull/snapshot-2026-06-25/PriceFull7290055700007-3610-202606250510.gz",
+      "family": "PriceFull",
+      "fileName": "PriceFull7290055700007-3610-202606250510.gz",
+      "sha256": "e27b307716d86004a6075c5031d3caea7ad3f97d2524c19dd1975675a27d9861",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PriceFull7290055700007-3610-202606250510.gz"
+    },
+    {
+      "bytes": 270140,
+      "cachePath": "data/official-catalogs/carrefour/pricefull/snapshot-2026-06-25/PriceFull7290055700007-3680-202606250510.gz",
+      "family": "PriceFull",
+      "fileName": "PriceFull7290055700007-3680-202606250510.gz",
+      "sha256": "8d7d9f48347771975049d86b9fa985a82f82989b98f3c4c28256fbc5fc03290c",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PriceFull7290055700007-3680-202606250510.gz"
+    },
+    {
+      "bytes": 403579,
+      "cachePath": "data/official-catalogs/carrefour/pricefull/snapshot-2026-06-25/PriceFull7290055700007-3700-202606250510.gz",
+      "family": "PriceFull",
+      "fileName": "PriceFull7290055700007-3700-202606250510.gz",
+      "sha256": "dc2d103198b7d631dc2598381d72707cb18cd6dadc52e3e48922482f6028303b",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PriceFull7290055700007-3700-202606250510.gz"
+    },
+    {
+      "bytes": 241649,
+      "cachePath": "data/official-catalogs/carrefour/pricefull/snapshot-2026-06-25/PriceFull7290055700007-3740-202606250510.gz",
+      "family": "PriceFull",
+      "fileName": "PriceFull7290055700007-3740-202606250510.gz",
+      "sha256": "c44cd0cef05c2c1d6231ef7bf9db469dc3eaa26f17339470d27fe6bace0ed0e6",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PriceFull7290055700007-3740-202606250510.gz"
+    },
+    {
+      "bytes": 381720,
+      "cachePath": "data/official-catalogs/carrefour/pricefull/snapshot-2026-06-25/PriceFull7290055700007-3850-202606250510.gz",
+      "family": "PriceFull",
+      "fileName": "PriceFull7290055700007-3850-202606250510.gz",
+      "sha256": "7405f5eb0bad8e58d103d2313394a4d7eef8382af008ee43f9f6f61459b7e62f",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PriceFull7290055700007-3850-202606250510.gz"
+    },
+    {
+      "bytes": 334971,
+      "cachePath": "data/official-catalogs/carrefour/pricefull/snapshot-2026-06-25/PriceFull7290055700007-3990-202606250510.gz",
+      "family": "PriceFull",
+      "fileName": "PriceFull7290055700007-3990-202606250510.gz",
+      "sha256": "3243cf8ad23fb5651af0cccce08c0dc26e561f22e1c742ed33f3ecefad6fca3d",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PriceFull7290055700007-3990-202606250510.gz"
+    },
+    {
+      "bytes": 356447,
+      "cachePath": "data/official-catalogs/carrefour/pricefull/snapshot-2026-06-25/PriceFull7290055700007-4110-202606250510.gz",
+      "family": "PriceFull",
+      "fileName": "PriceFull7290055700007-4110-202606250510.gz",
+      "sha256": "2d84d358f2dce241e9fa1846bba5c20fad1e9a19c263f5493b2e38e17cd07bd3",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PriceFull7290055700007-4110-202606250510.gz"
+    },
+    {
+      "bytes": 250759,
+      "cachePath": "data/official-catalogs/carrefour/pricefull/snapshot-2026-06-25/PriceFull7290055700007-4120-202606250510.gz",
+      "family": "PriceFull",
+      "fileName": "PriceFull7290055700007-4120-202606250510.gz",
+      "sha256": "3f4fc4f00e4936d4df43812aec67be6a1e28a82a0c5d1e4bce94b269f1c9d1c7",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PriceFull7290055700007-4120-202606250510.gz"
+    },
+    {
+      "bytes": 321551,
+      "cachePath": "data/official-catalogs/carrefour/pricefull/snapshot-2026-06-25/PriceFull7290055700007-4130-202606250510.gz",
+      "family": "PriceFull",
+      "fileName": "PriceFull7290055700007-4130-202606250510.gz",
+      "sha256": "a6604f6b273f563cd18cc35a1d50c9efdaaf1347dee1a64eecd07da0266b7817",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PriceFull7290055700007-4130-202606250510.gz"
+    },
+    {
+      "bytes": 202601,
+      "cachePath": "data/official-catalogs/carrefour/pricefull/snapshot-2026-06-25/PriceFull7290055700007-4150-202606250510.gz",
+      "family": "PriceFull",
+      "fileName": "PriceFull7290055700007-4150-202606250510.gz",
+      "sha256": "f1ae7cfcfedcf3353f638a3e8194ee1241215a0b1000ac64d9a2c26299353008",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PriceFull7290055700007-4150-202606250510.gz"
+    },
+    {
+      "bytes": 147557,
+      "cachePath": "data/official-catalogs/carrefour/pricefull/snapshot-2026-06-25/PriceFull7290055700007-4160-202606250510.gz",
+      "family": "PriceFull",
+      "fileName": "PriceFull7290055700007-4160-202606250510.gz",
+      "sha256": "0c5eb6be26921e328d70db4f5e64aef29ddaec1c8bf52df67e97f787b515cad4",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PriceFull7290055700007-4160-202606250510.gz"
+    },
+    {
+      "bytes": 194483,
+      "cachePath": "data/official-catalogs/carrefour/pricefull/snapshot-2026-06-25/PriceFull7290055700007-4170-202606250510.gz",
+      "family": "PriceFull",
+      "fileName": "PriceFull7290055700007-4170-202606250510.gz",
+      "sha256": "f264a1d03f8a265b2ebaa1b14eb647b77055667db25e3e2588054447c4924227",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PriceFull7290055700007-4170-202606250510.gz"
+    },
+    {
+      "bytes": 204381,
+      "cachePath": "data/official-catalogs/carrefour/pricefull/snapshot-2026-06-25/PriceFull7290055700007-4200-202606250510.gz",
+      "family": "PriceFull",
+      "fileName": "PriceFull7290055700007-4200-202606250510.gz",
+      "sha256": "34065621740c2b7f17d090fbb93fe5643039169a948f787e5e0bba1f012ac801",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PriceFull7290055700007-4200-202606250510.gz"
+    },
+    {
+      "bytes": 302278,
+      "cachePath": "data/official-catalogs/carrefour/pricefull/snapshot-2026-06-25/PriceFull7290055700007-4220-202606250510.gz",
+      "family": "PriceFull",
+      "fileName": "PriceFull7290055700007-4220-202606250510.gz",
+      "sha256": "1a1c3bd842eafa7d05f39602dee06dd7a1727773a6627a73908d239db925695d",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PriceFull7290055700007-4220-202606250510.gz"
+    },
+    {
+      "bytes": 249337,
+      "cachePath": "data/official-catalogs/carrefour/pricefull/snapshot-2026-06-25/PriceFull7290055700007-4270-202606250510.gz",
+      "family": "PriceFull",
+      "fileName": "PriceFull7290055700007-4270-202606250510.gz",
+      "sha256": "72be4650eeab50845a1365e4d8f212af1c5aae90f3569eb9b91b2525f2e42a51",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PriceFull7290055700007-4270-202606250510.gz"
+    },
+    {
+      "bytes": 354364,
+      "cachePath": "data/official-catalogs/carrefour/pricefull/snapshot-2026-06-25/PriceFull7290055700007-4280-202606250510.gz",
+      "family": "PriceFull",
+      "fileName": "PriceFull7290055700007-4280-202606250510.gz",
+      "sha256": "eff781052969a21096a0ab36622e8293ef8bb53e75ed42df4c77f83f00e190d4",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PriceFull7290055700007-4280-202606250510.gz"
+    },
+    {
+      "bytes": 287727,
+      "cachePath": "data/official-catalogs/carrefour/pricefull/snapshot-2026-06-25/PriceFull7290055700007-4420-202606250510.gz",
+      "family": "PriceFull",
+      "fileName": "PriceFull7290055700007-4420-202606250510.gz",
+      "sha256": "07e1ebe88c129d45bb0d79cd653450fd723e8df8b1975b0321c4d1f7877ae70b",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PriceFull7290055700007-4420-202606250510.gz"
+    },
+    {
+      "bytes": 71602,
+      "cachePath": "data/official-catalogs/carrefour/pricefull/snapshot-2026-06-25/PriceFull7290055700007-5204-202606251210.gz",
+      "family": "PriceFull",
+      "fileName": "PriceFull7290055700007-5204-202606251210.gz",
+      "sha256": "ebc9357c991eedf520c9ae17470f17633e2f45d6648147d104f2a2b96dbae549",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PriceFull7290055700007-5204-202606251210.gz"
+    },
+    {
+      "bytes": 308698,
+      "cachePath": "data/official-catalogs/carrefour/pricefull/snapshot-2026-06-25/PriceFull7290055700007-5304-202606251210.gz",
+      "family": "PriceFull",
+      "fileName": "PriceFull7290055700007-5304-202606251210.gz",
+      "sha256": "e18f99b94010ae8e8044dcdea22d9b2b1cc001c623ebd64e69f1e5bdaf8ff535",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PriceFull7290055700007-5304-202606251210.gz"
+    },
+    {
+      "bytes": 305473,
+      "cachePath": "data/official-catalogs/carrefour/pricefull/snapshot-2026-06-25/PriceFull7290055700007-9032-202606251210.gz",
+      "family": "PriceFull",
+      "fileName": "PriceFull7290055700007-9032-202606251210.gz",
+      "sha256": "cd66fde439f8047df3ef1f81066dfe49f22cf62ec01fa0c26910878cc289ed04",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PriceFull7290055700007-9032-202606251210.gz"
+    },
+    {
+      "bytes": 284858,
+      "cachePath": "data/official-catalogs/carrefour/promofull/snapshot-2026-06-25/PromoFull7290055700007-0002-202606250511.gz",
+      "family": "PromoFull",
+      "fileName": "PromoFull7290055700007-0002-202606250511.gz",
+      "sha256": "02b863dd909f17af1536318c8f64aa5379b12f0ccafc8cf922b97aad7aed79bd",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PromoFull7290055700007-0002-202606250511.gz"
+    },
+    {
+      "bytes": 295905,
+      "cachePath": "data/official-catalogs/carrefour/promofull/snapshot-2026-06-25/PromoFull7290055700007-0004-202606250510.gz",
+      "family": "PromoFull",
+      "fileName": "PromoFull7290055700007-0004-202606250510.gz",
+      "sha256": "f61581651d8e4c690e009cf2b5ff484013aa62555c020368d9cd1f8c0c598493",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PromoFull7290055700007-0004-202606250510.gz"
+    },
+    {
+      "bytes": 296169,
+      "cachePath": "data/official-catalogs/carrefour/promofull/snapshot-2026-06-25/PromoFull7290055700007-0009-202606250510.gz",
+      "family": "PromoFull",
+      "fileName": "PromoFull7290055700007-0009-202606250510.gz",
+      "sha256": "01f0d9dca71eb43ccea7adc1dd285e06ef9bc5658e0f725a39ba52bb447a3a2f",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PromoFull7290055700007-0009-202606250510.gz"
+    },
+    {
+      "bytes": 296156,
+      "cachePath": "data/official-catalogs/carrefour/promofull/snapshot-2026-06-25/PromoFull7290055700007-0010-202606250510.gz",
+      "family": "PromoFull",
+      "fileName": "PromoFull7290055700007-0010-202606250510.gz",
+      "sha256": "945569e6dc3c32041f2d0475fb611b92ead4bd6e34f88ceff32935e4283ccec1",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PromoFull7290055700007-0010-202606250510.gz"
+    },
+    {
+      "bytes": 226086,
+      "cachePath": "data/official-catalogs/carrefour/promofull/snapshot-2026-06-25/PromoFull7290055700007-001-012-20260625-051110.gz",
+      "family": "PromoFull",
+      "fileName": "PromoFull7290055700007-001-012-20260625-051110.gz",
+      "sha256": "78e09f7531f27e8d77334347d0543bc5903d1fd698adeda19f25e39f1c2c11b0",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PromoFull7290055700007-001-012-20260625-051110.gz"
+    },
+    {
+      "bytes": 283181,
+      "cachePath": "data/official-catalogs/carrefour/promofull/snapshot-2026-06-25/PromoFull7290055700007-0019-202606250510.gz",
+      "family": "PromoFull",
+      "fileName": "PromoFull7290055700007-0019-202606250510.gz",
+      "sha256": "888e96758dc1c7d26b8ca663fc3cf083a4e40bde581a8ef143ca89e02f44c532",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PromoFull7290055700007-0019-202606250510.gz"
+    },
+    {
+      "bytes": 290671,
+      "cachePath": "data/official-catalogs/carrefour/promofull/snapshot-2026-06-25/PromoFull7290055700007-0026-202606250510.gz",
+      "family": "PromoFull",
+      "fileName": "PromoFull7290055700007-0026-202606250510.gz",
+      "sha256": "494e4591c886678e7abc82526d8aafbfde907141e20fd18ce168438bfe4c5e79",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PromoFull7290055700007-0026-202606250510.gz"
+    },
+    {
+      "bytes": 290816,
+      "cachePath": "data/official-catalogs/carrefour/promofull/snapshot-2026-06-25/PromoFull7290055700007-0030-202606250610.gz",
+      "family": "PromoFull",
+      "fileName": "PromoFull7290055700007-0030-202606250610.gz",
+      "sha256": "22201caea98a5f1518f7c1ade1fd7eb0d58305c6740371e31747283ecd3066a2",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PromoFull7290055700007-0030-202606250610.gz"
+    },
+    {
+      "bytes": 296415,
+      "cachePath": "data/official-catalogs/carrefour/promofull/snapshot-2026-06-25/PromoFull7290055700007-0033-202606250510.gz",
+      "family": "PromoFull",
+      "fileName": "PromoFull7290055700007-0033-202606250510.gz",
+      "sha256": "6e07228a0d22f26848c90875537673ba2914175239c0568e61dd6a0670c0f9cb",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PromoFull7290055700007-0033-202606250510.gz"
+    },
+    {
+      "bytes": 205885,
+      "cachePath": "data/official-catalogs/carrefour/promofull/snapshot-2026-06-25/PromoFull7290055700007-001-037-20260625-051102.gz",
+      "family": "PromoFull",
+      "fileName": "PromoFull7290055700007-001-037-20260625-051102.gz",
+      "sha256": "cab74194d6637d3093d4705f49ca11e6a8d89c9d6d8bf9235b13a90d2487ca24",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PromoFull7290055700007-001-037-20260625-051102.gz"
+    },
+    {
+      "bytes": 296363,
+      "cachePath": "data/official-catalogs/carrefour/promofull/snapshot-2026-06-25/PromoFull7290055700007-0041-202606250510.gz",
+      "family": "PromoFull",
+      "fileName": "PromoFull7290055700007-0041-202606250510.gz",
+      "sha256": "c90b9a9bd87615ce6627c699c3ced27dc417dbbb34acaafbb652eeebec5b1d10",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PromoFull7290055700007-0041-202606250510.gz"
+    },
+    {
+      "bytes": 290672,
+      "cachePath": "data/official-catalogs/carrefour/promofull/snapshot-2026-06-25/PromoFull7290055700007-0044-202606250510.gz",
+      "family": "PromoFull",
+      "fileName": "PromoFull7290055700007-0044-202606250510.gz",
+      "sha256": "f0937c3faa16c3f92ad45a1565ce3fb016f03425cec537f95aa4cab704aebdd1",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PromoFull7290055700007-0044-202606250510.gz"
+    },
+    {
+      "bytes": 289772,
+      "cachePath": "data/official-catalogs/carrefour/promofull/snapshot-2026-06-25/PromoFull7290055700007-0046-202606250511.gz",
+      "family": "PromoFull",
+      "fileName": "PromoFull7290055700007-0046-202606250511.gz",
+      "sha256": "6cc1676f5c4e58c95d09dae9529d59c0c42ee6bd17c781ecab45970bbd1315ce",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PromoFull7290055700007-0046-202606250511.gz"
+    },
+    {
+      "bytes": 315982,
+      "cachePath": "data/official-catalogs/carrefour/promofull/snapshot-2026-06-25/PromoFull7290055700007-0055-202606250510.gz",
+      "family": "PromoFull",
+      "fileName": "PromoFull7290055700007-0055-202606250510.gz",
+      "sha256": "3c7e312e5888843254ee69425c14b1e90686c9fde25b96eb7a44b8b77116066a",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PromoFull7290055700007-0055-202606250510.gz"
+    },
+    {
+      "bytes": 447187,
+      "cachePath": "data/official-catalogs/carrefour/promofull/snapshot-2026-06-25/PromoFull7290055700007-0056-202606250511.gz",
+      "family": "PromoFull",
+      "fileName": "PromoFull7290055700007-0056-202606250511.gz",
+      "sha256": "57a045fe4e6bdd7533fc19154700f3eed156b69d5060622dd6439c854767f652",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PromoFull7290055700007-0056-202606250511.gz"
+    },
+    {
+      "bytes": 295581,
+      "cachePath": "data/official-catalogs/carrefour/promofull/snapshot-2026-06-25/PromoFull7290055700007-0057-202606250510.gz",
+      "family": "PromoFull",
+      "fileName": "PromoFull7290055700007-0057-202606250510.gz",
+      "sha256": "27dc5f296b051b7c6164f8b02cf9aaf41dba3aab3a3669b1a96260db7a585a6b",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PromoFull7290055700007-0057-202606250510.gz"
+    },
+    {
+      "bytes": 284071,
+      "cachePath": "data/official-catalogs/carrefour/promofull/snapshot-2026-06-25/PromoFull7290055700007-0060-202606250510.gz",
+      "family": "PromoFull",
+      "fileName": "PromoFull7290055700007-0060-202606250510.gz",
+      "sha256": "2f11156c0fbcad96b7a69db671e1ab20cf6a5d81d4d78e78fded9af56f0014e6",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PromoFull7290055700007-0060-202606250510.gz"
+    },
+    {
+      "bytes": 291279,
+      "cachePath": "data/official-catalogs/carrefour/promofull/snapshot-2026-06-25/PromoFull7290055700007-0061-202606250510.gz",
+      "family": "PromoFull",
+      "fileName": "PromoFull7290055700007-0061-202606250510.gz",
+      "sha256": "c58c4247422d9a1ce2ae2471a1f24c5aca3ca05ee6e775b7ab7a9d9f76d49f7f",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PromoFull7290055700007-0061-202606250510.gz"
+    },
+    {
+      "bytes": 281890,
+      "cachePath": "data/official-catalogs/carrefour/promofull/snapshot-2026-06-25/PromoFull7290055700007-0062-202606250510.gz",
+      "family": "PromoFull",
+      "fileName": "PromoFull7290055700007-0062-202606250510.gz",
+      "sha256": "05abb8143f6e31bf648829c8061930e700d2080fc9e61611f6f8a9814f9ec8f9",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PromoFull7290055700007-0062-202606250510.gz"
+    },
+    {
+      "bytes": 196277,
+      "cachePath": "data/official-catalogs/carrefour/promofull/snapshot-2026-06-25/PromoFull7290055700007-001-063-20260625-051102.gz",
+      "family": "PromoFull",
+      "fileName": "PromoFull7290055700007-001-063-20260625-051102.gz",
+      "sha256": "9fd1c2287687fd73b9ceca0923cecefde93b89758926a893f33e4b4854467936",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PromoFull7290055700007-001-063-20260625-051102.gz"
+    },
+    {
+      "bytes": 281597,
+      "cachePath": "data/official-catalogs/carrefour/promofull/snapshot-2026-06-25/PromoFull7290055700007-0064-202606250511.gz",
+      "family": "PromoFull",
+      "fileName": "PromoFull7290055700007-0064-202606250511.gz",
+      "sha256": "07b45fc6e049741a998438ce66573ab8370aa91f5e64ff3c7f976a3cc3045dfd",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PromoFull7290055700007-0064-202606250511.gz"
+    },
+    {
+      "bytes": 290579,
+      "cachePath": "data/official-catalogs/carrefour/promofull/snapshot-2026-06-25/PromoFull7290055700007-0065-202606250510.gz",
+      "family": "PromoFull",
+      "fileName": "PromoFull7290055700007-0065-202606250510.gz",
+      "sha256": "10ebf01c05a0245c51a0f2a09e4c96e520508eb018e7b2e13addcb6295316347",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PromoFull7290055700007-0065-202606250510.gz"
+    },
+    {
+      "bytes": 282038,
+      "cachePath": "data/official-catalogs/carrefour/promofull/snapshot-2026-06-25/PromoFull7290055700007-0067-202606250511.gz",
+      "family": "PromoFull",
+      "fileName": "PromoFull7290055700007-0067-202606250511.gz",
+      "sha256": "ccfbf2b65057ee31a2e17ed47f190bd501d2d505c33648d8fbd7b5d32a583f52",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PromoFull7290055700007-0067-202606250511.gz"
+    },
+    {
+      "bytes": 284464,
+      "cachePath": "data/official-catalogs/carrefour/promofull/snapshot-2026-06-25/PromoFull7290055700007-0068-202606250510.gz",
+      "family": "PromoFull",
+      "fileName": "PromoFull7290055700007-0068-202606250510.gz",
+      "sha256": "5547ab9a4b419ec90f4096f5e135e211bbc6aa5385d3eed9f30cabf4734a07c0",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PromoFull7290055700007-0068-202606250510.gz"
+    },
+    {
+      "bytes": 283648,
+      "cachePath": "data/official-catalogs/carrefour/promofull/snapshot-2026-06-25/PromoFull7290055700007-0073-202606250511.gz",
+      "family": "PromoFull",
+      "fileName": "PromoFull7290055700007-0073-202606250511.gz",
+      "sha256": "5c60db823e221ad3123d65fef631cd8acccfbf5015de2690f1626d67cb2fbb7f",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PromoFull7290055700007-0073-202606250511.gz"
+    },
+    {
+      "bytes": 290291,
+      "cachePath": "data/official-catalogs/carrefour/promofull/snapshot-2026-06-25/PromoFull7290055700007-0074-202606250510.gz",
+      "family": "PromoFull",
+      "fileName": "PromoFull7290055700007-0074-202606250510.gz",
+      "sha256": "5501e58a2e478f300f7928a4d65a684f8c8ff15fdd27a0114b99750fec4190d5",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PromoFull7290055700007-0074-202606250510.gz"
+    },
+    {
+      "bytes": 282336,
+      "cachePath": "data/official-catalogs/carrefour/promofull/snapshot-2026-06-25/PromoFull7290055700007-0080-202606250510.gz",
+      "family": "PromoFull",
+      "fileName": "PromoFull7290055700007-0080-202606250510.gz",
+      "sha256": "2b79457a1e85253c5a427c8990ef0938ea38a4f98e41ce11f19c23d12a0a26c3",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PromoFull7290055700007-0080-202606250510.gz"
+    },
+    {
+      "bytes": 289686,
+      "cachePath": "data/official-catalogs/carrefour/promofull/snapshot-2026-06-25/PromoFull7290055700007-0081-202606250510.gz",
+      "family": "PromoFull",
+      "fileName": "PromoFull7290055700007-0081-202606250510.gz",
+      "sha256": "9e396ce3b8e3efb1703c9c25e132b3cd9392dbe18b9efb52c64ea577c9667efd",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PromoFull7290055700007-0081-202606250510.gz"
+    },
+    {
+      "bytes": 282384,
+      "cachePath": "data/official-catalogs/carrefour/promofull/snapshot-2026-06-25/PromoFull7290055700007-0083-202606250510.gz",
+      "family": "PromoFull",
+      "fileName": "PromoFull7290055700007-0083-202606250510.gz",
+      "sha256": "f17e6284f3929342046ef87f18330afb5b9d852b7fe0bb68acb6f23d999b2472",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PromoFull7290055700007-0083-202606250510.gz"
+    },
+    {
+      "bytes": 282619,
+      "cachePath": "data/official-catalogs/carrefour/promofull/snapshot-2026-06-25/PromoFull7290055700007-0084-202606250511.gz",
+      "family": "PromoFull",
+      "fileName": "PromoFull7290055700007-0084-202606250511.gz",
+      "sha256": "ce9964a440742419cc598df5bf31ac1603258d8a0194002991970d8edc8ad3c6",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PromoFull7290055700007-0084-202606250511.gz"
+    },
+    {
+      "bytes": 191331,
+      "cachePath": "data/official-catalogs/carrefour/promofull/snapshot-2026-06-25/PromoFull7290055700007-001-085-20260625-051138.gz",
+      "family": "PromoFull",
+      "fileName": "PromoFull7290055700007-001-085-20260625-051138.gz",
+      "sha256": "f82417b0870cae99216ddbd753cc26d90f11918bc8e50ef2855c973aad281a1e",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PromoFull7290055700007-001-085-20260625-051138.gz"
+    },
+    {
+      "bytes": 215589,
+      "cachePath": "data/official-catalogs/carrefour/promofull/snapshot-2026-06-25/PromoFull7290055700007-001-089-20260625-051058.gz",
+      "family": "PromoFull",
+      "fileName": "PromoFull7290055700007-001-089-20260625-051058.gz",
+      "sha256": "eeb5cb9fb86783a2102fd5f563ec2b4bce3cd84c865f1d9a51ece75d47b22057",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PromoFull7290055700007-001-089-20260625-051058.gz"
+    },
+    {
+      "bytes": 292430,
+      "cachePath": "data/official-catalogs/carrefour/promofull/snapshot-2026-06-25/PromoFull7290055700007-0091-202606250510.gz",
+      "family": "PromoFull",
+      "fileName": "PromoFull7290055700007-0091-202606250510.gz",
+      "sha256": "2efb11ee95d00e5254e91cb8b9392e7bfdd68c7524fc90eed4b2cbadcf5bdeec",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PromoFull7290055700007-0091-202606250510.gz"
+    },
+    {
+      "bytes": 213954,
+      "cachePath": "data/official-catalogs/carrefour/promofull/snapshot-2026-06-25/PromoFull7290055700007-001-108-20260625-051110.gz",
+      "family": "PromoFull",
+      "fileName": "PromoFull7290055700007-001-108-20260625-051110.gz",
+      "sha256": "b9dd290d8fdd7a584be545e34732c8c89893716c8ba4093ba522272a799bbe1b",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PromoFull7290055700007-001-108-20260625-051110.gz"
+    },
+    {
+      "bytes": 190826,
+      "cachePath": "data/official-catalogs/carrefour/promofull/snapshot-2026-06-25/PromoFull7290055700007-001-116-20260625-051122.gz",
+      "family": "PromoFull",
+      "fileName": "PromoFull7290055700007-001-116-20260625-051122.gz",
+      "sha256": "a285f1999b4f3f87c5b086c6986d7c29133cf07f97726301f56d26fc2b2a7c58",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PromoFull7290055700007-001-116-20260625-051122.gz"
+    },
+    {
+      "bytes": 241263,
+      "cachePath": "data/official-catalogs/carrefour/promofull/snapshot-2026-06-25/PromoFull7290055700007-001-117-20260625-051132.gz",
+      "family": "PromoFull",
+      "fileName": "PromoFull7290055700007-001-117-20260625-051132.gz",
+      "sha256": "fc06cbb9cc9dd006406c864d062277e2536e3dd3363a985e9b0d3ae6f41630db",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PromoFull7290055700007-001-117-20260625-051132.gz"
+    },
+    {
+      "bytes": 228265,
+      "cachePath": "data/official-catalogs/carrefour/promofull/snapshot-2026-06-25/PromoFull7290055700007-001-119-20260625-051113.gz",
+      "family": "PromoFull",
+      "fileName": "PromoFull7290055700007-001-119-20260625-051113.gz",
+      "sha256": "87046a6663a95fefa75db9d6b6f5088fe53c0871362fbad4dbc7edfdf2fca58b",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PromoFull7290055700007-001-119-20260625-051113.gz"
+    },
+    {
+      "bytes": 296443,
+      "cachePath": "data/official-catalogs/carrefour/promofull/snapshot-2026-06-25/PromoFull7290055700007-0120-202606250510.gz",
+      "family": "PromoFull",
+      "fileName": "PromoFull7290055700007-0120-202606250510.gz",
+      "sha256": "0870450c791d54c3d2aab9c27712f190a6bf2af1804d828d2bb04ae34f49f867",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PromoFull7290055700007-0120-202606250510.gz"
+    },
+    {
+      "bytes": 208859,
+      "cachePath": "data/official-catalogs/carrefour/promofull/snapshot-2026-06-25/PromoFull7290055700007-001-121-20260625-051117.gz",
+      "family": "PromoFull",
+      "fileName": "PromoFull7290055700007-001-121-20260625-051117.gz",
+      "sha256": "a3dd4ba8ffdd50a5e3c4e90b5f12f8682f745c01697c8f26ead8c84fa7d788dc",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PromoFull7290055700007-001-121-20260625-051117.gz"
+    },
+    {
+      "bytes": 232417,
+      "cachePath": "data/official-catalogs/carrefour/promofull/snapshot-2026-06-25/PromoFull7290055700007-001-123-20260625-051108.gz",
+      "family": "PromoFull",
+      "fileName": "PromoFull7290055700007-001-123-20260625-051108.gz",
+      "sha256": "a5ceb9389126d0e909cd9c04497980d4e4842349be86783df689f7d8004a66b9",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PromoFull7290055700007-001-123-20260625-051108.gz"
+    },
+    {
+      "bytes": 204526,
+      "cachePath": "data/official-catalogs/carrefour/promofull/snapshot-2026-06-25/PromoFull7290055700007-001-124-20260625-051100.gz",
+      "family": "PromoFull",
+      "fileName": "PromoFull7290055700007-001-124-20260625-051100.gz",
+      "sha256": "ecc014fab6a7cfe2498c591e5d59066348eb2ea820cef651b8582fa37a274e70",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PromoFull7290055700007-001-124-20260625-051100.gz"
+    },
+    {
+      "bytes": 233206,
+      "cachePath": "data/official-catalogs/carrefour/promofull/snapshot-2026-06-25/PromoFull7290055700007-001-125-20260625-051112.gz",
+      "family": "PromoFull",
+      "fileName": "PromoFull7290055700007-001-125-20260625-051112.gz",
+      "sha256": "5e72d07b0aa321adf6b48c301752e4857138fb0194329e4a135b5159dfb729b3",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PromoFull7290055700007-001-125-20260625-051112.gz"
+    },
+    {
+      "bytes": 241906,
+      "cachePath": "data/official-catalogs/carrefour/promofull/snapshot-2026-06-25/PromoFull7290055700007-001-126-20260625-051113.gz",
+      "family": "PromoFull",
+      "fileName": "PromoFull7290055700007-001-126-20260625-051113.gz",
+      "sha256": "75165e236313c78afcbaf32f6583b0d124fd097ac40e61bd179a828ee3ed7670",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PromoFull7290055700007-001-126-20260625-051113.gz"
+    },
+    {
+      "bytes": 240886,
+      "cachePath": "data/official-catalogs/carrefour/promofull/snapshot-2026-06-25/PromoFull7290055700007-001-127-20260625-051108.gz",
+      "family": "PromoFull",
+      "fileName": "PromoFull7290055700007-001-127-20260625-051108.gz",
+      "sha256": "281923028479f5fd21d996d11755014db1b574d6afda20173552c53cef7036f3",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PromoFull7290055700007-001-127-20260625-051108.gz"
+    },
+    {
+      "bytes": 241858,
+      "cachePath": "data/official-catalogs/carrefour/promofull/snapshot-2026-06-25/PromoFull7290055700007-001-128-20260625-051110.gz",
+      "family": "PromoFull",
+      "fileName": "PromoFull7290055700007-001-128-20260625-051110.gz",
+      "sha256": "0997558f661edb3a7bd67dfb2a634e00c1c36d6b0bd411176211003992ff25db",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PromoFull7290055700007-001-128-20260625-051110.gz"
+    },
+    {
+      "bytes": 211208,
+      "cachePath": "data/official-catalogs/carrefour/promofull/snapshot-2026-06-25/PromoFull7290055700007-001-129-20260625-051119.gz",
+      "family": "PromoFull",
+      "fileName": "PromoFull7290055700007-001-129-20260625-051119.gz",
+      "sha256": "3d3b89d912d02865dc5e57bbd57872d0e079f37fef0f51c8633e0c97670d21d0",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PromoFull7290055700007-001-129-20260625-051119.gz"
+    },
+    {
+      "bytes": 209393,
+      "cachePath": "data/official-catalogs/carrefour/promofull/snapshot-2026-06-25/PromoFull7290055700007-001-132-20260625-051126.gz",
+      "family": "PromoFull",
+      "fileName": "PromoFull7290055700007-001-132-20260625-051126.gz",
+      "sha256": "ae882e70b9af8787cb32bf52e12435cfa553ed2a23c98e3906e2e7b79d997949",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PromoFull7290055700007-001-132-20260625-051126.gz"
+    },
+    {
+      "bytes": 215877,
+      "cachePath": "data/official-catalogs/carrefour/promofull/snapshot-2026-06-25/PromoFull7290055700007-001-140-20260625-051124.gz",
+      "family": "PromoFull",
+      "fileName": "PromoFull7290055700007-001-140-20260625-051124.gz",
+      "sha256": "fba4eb35c7f91f94e7a7a7e9c2d74395e772885dfe3822fce6952896de314c6b",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PromoFull7290055700007-001-140-20260625-051124.gz"
+    },
+    {
+      "bytes": 202687,
+      "cachePath": "data/official-catalogs/carrefour/promofull/snapshot-2026-06-25/PromoFull7290055700007-001-183-20260625-051120.gz",
+      "family": "PromoFull",
+      "fileName": "PromoFull7290055700007-001-183-20260625-051120.gz",
+      "sha256": "dd808c435d865ceb6df95812eaca74aa2ae2599ae45cb348b414242428bd57eb",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PromoFull7290055700007-001-183-20260625-051120.gz"
+    },
+    {
+      "bytes": 283452,
+      "cachePath": "data/official-catalogs/carrefour/promofull/snapshot-2026-06-25/PromoFull7290055700007-0205-202606250510.gz",
+      "family": "PromoFull",
+      "fileName": "PromoFull7290055700007-0205-202606250510.gz",
+      "sha256": "416b5fded24a9130ff721fd312c9095a76ef809e0ed17a44b5130e2e1a7942bb",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PromoFull7290055700007-0205-202606250510.gz"
+    },
+    {
+      "bytes": 213767,
+      "cachePath": "data/official-catalogs/carrefour/promofull/snapshot-2026-06-25/PromoFull7290055700007-001-213-20260625-051102.gz",
+      "family": "PromoFull",
+      "fileName": "PromoFull7290055700007-001-213-20260625-051102.gz",
+      "sha256": "3fdb246845cb69787d472ded32edcb992d19f34c648201e3536621dc51e42b01",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PromoFull7290055700007-001-213-20260625-051102.gz"
+    },
+    {
+      "bytes": 222173,
+      "cachePath": "data/official-catalogs/carrefour/promofull/snapshot-2026-06-25/PromoFull7290055700007-001-221-20260625-051116.gz",
+      "family": "PromoFull",
+      "fileName": "PromoFull7290055700007-001-221-20260625-051116.gz",
+      "sha256": "2b3bebc61aed905931e33e61c278ea00954ac698ac997ec7ca7909edf5ea6c47",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PromoFull7290055700007-001-221-20260625-051116.gz"
+    },
+    {
+      "bytes": 214629,
+      "cachePath": "data/official-catalogs/carrefour/promofull/snapshot-2026-06-25/PromoFull7290055700007-001-256-20260625-051057.gz",
+      "family": "PromoFull",
+      "fileName": "PromoFull7290055700007-001-256-20260625-051057.gz",
+      "sha256": "2e9ffe60ffe588ee70c0cfe8aa0d5cf15a9634af5d62085b4a6380b5ae38033d",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PromoFull7290055700007-001-256-20260625-051057.gz"
+    },
+    {
+      "bytes": 196288,
+      "cachePath": "data/official-catalogs/carrefour/promofull/snapshot-2026-06-25/PromoFull7290055700007-001-329-20260625-051143.gz",
+      "family": "PromoFull",
+      "fileName": "PromoFull7290055700007-001-329-20260625-051143.gz",
+      "sha256": "4689b329983ea24e409cef43c7cc443d78d6024773a436ade37112d0970795ef",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PromoFull7290055700007-001-329-20260625-051143.gz"
+    },
+    {
+      "bytes": 200622,
+      "cachePath": "data/official-catalogs/carrefour/promofull/snapshot-2026-06-25/PromoFull7290055700007-001-337-20260625-051059.gz",
+      "family": "PromoFull",
+      "fileName": "PromoFull7290055700007-001-337-20260625-051059.gz",
+      "sha256": "2766f7f125a58b814ce5f86f68e3a2f51b83772499c289ede54f320d4f14cd0d",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PromoFull7290055700007-001-337-20260625-051059.gz"
+    },
+    {
+      "bytes": 218560,
+      "cachePath": "data/official-catalogs/carrefour/promofull/snapshot-2026-06-25/PromoFull7290055700007-001-345-20260625-051127.gz",
+      "family": "PromoFull",
+      "fileName": "PromoFull7290055700007-001-345-20260625-051127.gz",
+      "sha256": "92fbbd29bb5ac6cc370baf3d60097bcc05dd7a8f6370852d49cd6e1d4889b759",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PromoFull7290055700007-001-345-20260625-051127.gz"
+    },
+    {
+      "bytes": 215281,
+      "cachePath": "data/official-catalogs/carrefour/promofull/snapshot-2026-06-25/PromoFull7290055700007-001-353-20260625-051105.gz",
+      "family": "PromoFull",
+      "fileName": "PromoFull7290055700007-001-353-20260625-051105.gz",
+      "sha256": "81b559347ff836552ea237dd934c89fad5ad903e364258707a020993a82b75fa",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PromoFull7290055700007-001-353-20260625-051105.gz"
+    },
+    {
+      "bytes": 200123,
+      "cachePath": "data/official-catalogs/carrefour/promofull/snapshot-2026-06-25/PromoFull7290055700007-001-400-20260625-051103.gz",
+      "family": "PromoFull",
+      "fileName": "PromoFull7290055700007-001-400-20260625-051103.gz",
+      "sha256": "73e4c44031f850ced00da7769d0666839448f24fbf1ef1b138680a15d6d8da26",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PromoFull7290055700007-001-400-20260625-051103.gz"
+    },
+    {
+      "bytes": 215518,
+      "cachePath": "data/official-catalogs/carrefour/promofull/snapshot-2026-06-25/PromoFull7290055700007-001-401-20260625-051112.gz",
+      "family": "PromoFull",
+      "fileName": "PromoFull7290055700007-001-401-20260625-051112.gz",
+      "sha256": "426e0f9bb36476a1dd23d2afef7e5274f2cb6aa32eb7668e8b525fdcdd38f749",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PromoFull7290055700007-001-401-20260625-051112.gz"
+    },
+    {
+      "bytes": 222198,
+      "cachePath": "data/official-catalogs/carrefour/promofull/snapshot-2026-06-25/PromoFull7290055700007-001-402-20260625-051111.gz",
+      "family": "PromoFull",
+      "fileName": "PromoFull7290055700007-001-402-20260625-051111.gz",
+      "sha256": "36326b7c1c0285753d0242967c5b7843d7e57f84c495fe448c04b11f74e54bf6",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PromoFull7290055700007-001-402-20260625-051111.gz"
+    },
+    {
+      "bytes": 220819,
+      "cachePath": "data/official-catalogs/carrefour/promofull/snapshot-2026-06-25/PromoFull7290055700007-001-403-20260625-051108.gz",
+      "family": "PromoFull",
+      "fileName": "PromoFull7290055700007-001-403-20260625-051108.gz",
+      "sha256": "cd72adb54a6565441a82d2462b8968155cac5b44c6eff60fc5c1b6c510b3923f",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PromoFull7290055700007-001-403-20260625-051108.gz"
+    },
+    {
+      "bytes": 214485,
+      "cachePath": "data/official-catalogs/carrefour/promofull/snapshot-2026-06-25/PromoFull7290055700007-001-405-20260625-051117.gz",
+      "family": "PromoFull",
+      "fileName": "PromoFull7290055700007-001-405-20260625-051117.gz",
+      "sha256": "aa99923553aef437bacc9933ad2eea3316dbebef72edbc54a3d3f4a53c28f663",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PromoFull7290055700007-001-405-20260625-051117.gz"
+    },
+    {
+      "bytes": 210388,
+      "cachePath": "data/official-catalogs/carrefour/promofull/snapshot-2026-06-25/PromoFull7290055700007-001-406-20260625-051113.gz",
+      "family": "PromoFull",
+      "fileName": "PromoFull7290055700007-001-406-20260625-051113.gz",
+      "sha256": "46764d3e68cdacfc6de8e57bce3a0239dc83f0a0d100a4d1da130fbcec1b0bab",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PromoFull7290055700007-001-406-20260625-051113.gz"
+    },
+    {
+      "bytes": 192667,
+      "cachePath": "data/official-catalogs/carrefour/promofull/snapshot-2026-06-25/PromoFull7290055700007-001-407-20260625-051111.gz",
+      "family": "PromoFull",
+      "fileName": "PromoFull7290055700007-001-407-20260625-051111.gz",
+      "sha256": "224c81d141d7a6ded28182b926db5b63b3d4b8150a88366bb50e473cc2c066a4",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PromoFull7290055700007-001-407-20260625-051111.gz"
+    },
+    {
+      "bytes": 214380,
+      "cachePath": "data/official-catalogs/carrefour/promofull/snapshot-2026-06-25/PromoFull7290055700007-001-408-20260625-051102.gz",
+      "family": "PromoFull",
+      "fileName": "PromoFull7290055700007-001-408-20260625-051102.gz",
+      "sha256": "7cc8dff8fc40702f283f7e9a2efd0deca0798596644693aa79b6b9498e78ce2a",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PromoFull7290055700007-001-408-20260625-051102.gz"
+    },
+    {
+      "bytes": 202694,
+      "cachePath": "data/official-catalogs/carrefour/promofull/snapshot-2026-06-25/PromoFull7290055700007-001-411-20260625-051111.gz",
+      "family": "PromoFull",
+      "fileName": "PromoFull7290055700007-001-411-20260625-051111.gz",
+      "sha256": "4d7042b61af5376e6ebf2173fed018eed32538b0be1bc9e2eb07757fe2085b93",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PromoFull7290055700007-001-411-20260625-051111.gz"
+    },
+    {
+      "bytes": 214196,
+      "cachePath": "data/official-catalogs/carrefour/promofull/snapshot-2026-06-25/PromoFull7290055700007-001-413-20260625-051152.gz",
+      "family": "PromoFull",
+      "fileName": "PromoFull7290055700007-001-413-20260625-051152.gz",
+      "sha256": "f32ef649b62f3104a487d245c0714023824139b9d4b4f9587fda84a0e984de31",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PromoFull7290055700007-001-413-20260625-051152.gz"
+    },
+    {
+      "bytes": 198988,
+      "cachePath": "data/official-catalogs/carrefour/promofull/snapshot-2026-06-25/PromoFull7290055700007-001-414-20260625-051053.gz",
+      "family": "PromoFull",
+      "fileName": "PromoFull7290055700007-001-414-20260625-051053.gz",
+      "sha256": "0dfc4427bd4f58e6b96d92acf92b3104f9b400388e43e44b7dfb7ebf0774e28a",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PromoFull7290055700007-001-414-20260625-051053.gz"
+    },
+    {
+      "bytes": 192423,
+      "cachePath": "data/official-catalogs/carrefour/promofull/snapshot-2026-06-25/PromoFull7290055700007-001-415-20260625-051133.gz",
+      "family": "PromoFull",
+      "fileName": "PromoFull7290055700007-001-415-20260625-051133.gz",
+      "sha256": "bee21ff395e7a46dad375e33ae5d763b842f6b1a1148026a2f7006710dba97be",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PromoFull7290055700007-001-415-20260625-051133.gz"
+    },
+    {
+      "bytes": 215139,
+      "cachePath": "data/official-catalogs/carrefour/promofull/snapshot-2026-06-25/PromoFull7290055700007-001-416-20260625-230047.gz",
+      "family": "PromoFull",
+      "fileName": "PromoFull7290055700007-001-416-20260625-230047.gz",
+      "sha256": "342e2033a031b1f0695365de3eb920203a9f1d9e93c743a71748522538d53888",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PromoFull7290055700007-001-416-20260625-230047.gz"
+    },
+    {
+      "bytes": 213537,
+      "cachePath": "data/official-catalogs/carrefour/promofull/snapshot-2026-06-25/PromoFull7290055700007-001-470-20260625-051054.gz",
+      "family": "PromoFull",
+      "fileName": "PromoFull7290055700007-001-470-20260625-051054.gz",
+      "sha256": "15f6b028ca41be29f9e1818e4bf56159a14cfa1896319f73f238ae285283560e",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PromoFull7290055700007-001-470-20260625-051054.gz"
+    },
+    {
+      "bytes": 222073,
+      "cachePath": "data/official-catalogs/carrefour/promofull/snapshot-2026-06-25/PromoFull7290055700007-001-493-20260625-051101.gz",
+      "family": "PromoFull",
+      "fileName": "PromoFull7290055700007-001-493-20260625-051101.gz",
+      "sha256": "a33021471007fa875b2f05e3d81774415c65da2688cc91289fda029449674a3b",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PromoFull7290055700007-001-493-20260625-051101.gz"
+    },
+    {
+      "bytes": 191183,
+      "cachePath": "data/official-catalogs/carrefour/promofull/snapshot-2026-06-25/PromoFull7290055700007-001-515-20260625-051104.gz",
+      "family": "PromoFull",
+      "fileName": "PromoFull7290055700007-001-515-20260625-051104.gz",
+      "sha256": "a5933fe964afd19b7c378e34584f1bc9478d02cf7976bcdedc6a5e1741e69a77",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PromoFull7290055700007-001-515-20260625-051104.gz"
+    },
+    {
+      "bytes": 211839,
+      "cachePath": "data/official-catalogs/carrefour/promofull/snapshot-2026-06-25/PromoFull7290055700007-001-523-20260625-053111.gz",
+      "family": "PromoFull",
+      "fileName": "PromoFull7290055700007-001-523-20260625-053111.gz",
+      "sha256": "0075776feb32cd969f91cdbb9b89c90cd08c46edc659999294209ddb9885c7b7",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PromoFull7290055700007-001-523-20260625-053111.gz"
+    },
+    {
+      "bytes": 215269,
+      "cachePath": "data/official-catalogs/carrefour/promofull/snapshot-2026-06-25/PromoFull7290055700007-001-558-20260625-134832.gz",
+      "family": "PromoFull",
+      "fileName": "PromoFull7290055700007-001-558-20260625-134832.gz",
+      "sha256": "1fcfec06b5176d57554218dbe893fa67a415c27f22b6237a8f421ba15054e61f",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PromoFull7290055700007-001-558-20260625-134832.gz"
+    },
+    {
+      "bytes": 209807,
+      "cachePath": "data/official-catalogs/carrefour/promofull/snapshot-2026-06-25/PromoFull7290055700007-001-580-20260625-051113.gz",
+      "family": "PromoFull",
+      "fileName": "PromoFull7290055700007-001-580-20260625-051113.gz",
+      "sha256": "300a6b4a98c617d951d48ee234e84881f64e9f422455df899664b76323957788",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PromoFull7290055700007-001-580-20260625-051113.gz"
+    },
+    {
+      "bytes": 215647,
+      "cachePath": "data/official-catalogs/carrefour/promofull/snapshot-2026-06-25/PromoFull7290055700007-001-610-20260625-051055.gz",
+      "family": "PromoFull",
+      "fileName": "PromoFull7290055700007-001-610-20260625-051055.gz",
+      "sha256": "c7c7c0655990ab84173e38c0d19fef1f1ae2fd9b5759364c54050f8054a5e159",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PromoFull7290055700007-001-610-20260625-051055.gz"
+    },
+    {
+      "bytes": 217369,
+      "cachePath": "data/official-catalogs/carrefour/promofull/snapshot-2026-06-25/PromoFull7290055700007-001-620-20260625-051104.gz",
+      "family": "PromoFull",
+      "fileName": "PromoFull7290055700007-001-620-20260625-051104.gz",
+      "sha256": "c93192f6b75ecb8c4c42af7af4917ea04af0006c509e9499b977e2c1985788d4",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PromoFull7290055700007-001-620-20260625-051104.gz"
+    },
+    {
+      "bytes": 214034,
+      "cachePath": "data/official-catalogs/carrefour/promofull/snapshot-2026-06-25/PromoFull7290055700007-001-698-20260625-051133.gz",
+      "family": "PromoFull",
+      "fileName": "PromoFull7290055700007-001-698-20260625-051133.gz",
+      "sha256": "46171822e8faa26a1ec2f9a860e11744a3727cd856a0cca8fa8629617cd80248",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PromoFull7290055700007-001-698-20260625-051133.gz"
+    },
+    {
+      "bytes": 215676,
+      "cachePath": "data/official-catalogs/carrefour/promofull/snapshot-2026-06-25/PromoFull7290055700007-001-701-20260625-051107.gz",
+      "family": "PromoFull",
+      "fileName": "PromoFull7290055700007-001-701-20260625-051107.gz",
+      "sha256": "a01019a4eb09b275bbbacaf10d979f759ff7bd440c5016fa7fac86539b0ccbb6",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PromoFull7290055700007-001-701-20260625-051107.gz"
+    },
+    {
+      "bytes": 213524,
+      "cachePath": "data/official-catalogs/carrefour/promofull/snapshot-2026-06-25/PromoFull7290055700007-001-752-20260625-051114.gz",
+      "family": "PromoFull",
+      "fileName": "PromoFull7290055700007-001-752-20260625-051114.gz",
+      "sha256": "3aed65888ac3ee7dc9e6b2492996bf7c1dd501b982bf1db7485110132f592142",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PromoFull7290055700007-001-752-20260625-051114.gz"
+    },
+    {
+      "bytes": 216378,
+      "cachePath": "data/official-catalogs/carrefour/promofull/snapshot-2026-06-25/PromoFull7290055700007-001-820-20260625-051330.gz",
+      "family": "PromoFull",
+      "fileName": "PromoFull7290055700007-001-820-20260625-051330.gz",
+      "sha256": "a0eaff039e994a9d582f6e18ca9a691c29ab8200f75b03b9358be46c37e83936",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PromoFull7290055700007-001-820-20260625-051330.gz"
+    },
+    {
+      "bytes": 289922,
+      "cachePath": "data/official-catalogs/carrefour/promofull/snapshot-2026-06-25/PromoFull7290055700007-0830-202606250510.gz",
+      "family": "PromoFull",
+      "fileName": "PromoFull7290055700007-0830-202606250510.gz",
+      "sha256": "0a34cdcbbdb6495ee6f7f804ced8a6d8169c07c2cd724b01ed3e60783877ef14",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PromoFull7290055700007-0830-202606250510.gz"
+    },
+    {
+      "bytes": 212171,
+      "cachePath": "data/official-catalogs/carrefour/promofull/snapshot-2026-06-25/PromoFull7290055700007-001-850-20260625-051118.gz",
+      "family": "PromoFull",
+      "fileName": "PromoFull7290055700007-001-850-20260625-051118.gz",
+      "sha256": "4a287d620ee1c2b7d803f6f327680c908c1c40fdcb0c0bf9eb3e155cdc03c593",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PromoFull7290055700007-001-850-20260625-051118.gz"
+    },
+    {
+      "bytes": 191183,
+      "cachePath": "data/official-catalogs/carrefour/promofull/snapshot-2026-06-25/PromoFull7290055700007-001-870-20260625-051105.gz",
+      "family": "PromoFull",
+      "fileName": "PromoFull7290055700007-001-870-20260625-051105.gz",
+      "sha256": "84bbe31e9e02fcbb60ccfff8f8336afd383dda76cd09d31a84d0d659d66f973b",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PromoFull7290055700007-001-870-20260625-051105.gz"
+    },
+    {
+      "bytes": 212457,
+      "cachePath": "data/official-catalogs/carrefour/promofull/snapshot-2026-06-25/PromoFull7290055700007-001-906-20260625-051107.gz",
+      "family": "PromoFull",
+      "fileName": "PromoFull7290055700007-001-906-20260625-051107.gz",
+      "sha256": "74462fa28146d2b3eea38552b992e7d2e5c9d478bb6061f98cceaaf39fa5887a",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PromoFull7290055700007-001-906-20260625-051107.gz"
+    },
+    {
+      "bytes": 216369,
+      "cachePath": "data/official-catalogs/carrefour/promofull/snapshot-2026-06-25/PromoFull7290055700007-001-914-20260625-051103.gz",
+      "family": "PromoFull",
+      "fileName": "PromoFull7290055700007-001-914-20260625-051103.gz",
+      "sha256": "c775eb4866d3368cb2a0c7c8d7f6bca42e1708ab1127998384d5c7c254b91149",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PromoFull7290055700007-001-914-20260625-051103.gz"
+    },
+    {
+      "bytes": 215983,
+      "cachePath": "data/official-catalogs/carrefour/promofull/snapshot-2026-06-25/PromoFull7290055700007-001-981-20260625-051101.gz",
+      "family": "PromoFull",
+      "fileName": "PromoFull7290055700007-001-981-20260625-051101.gz",
+      "sha256": "909b5b94b592e3b659f8f64800d0f615ed58284546364f976f62607eba6e2e6a",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PromoFull7290055700007-001-981-20260625-051101.gz"
+    },
+    {
+      "bytes": 217303,
+      "cachePath": "data/official-catalogs/carrefour/promofull/snapshot-2026-06-25/PromoFull7290055700007-001-1139-20260625-051110.gz",
+      "family": "PromoFull",
+      "fileName": "PromoFull7290055700007-001-1139-20260625-051110.gz",
+      "sha256": "156b2f2db7e4efa88433fbc56d945cfd091b450c694fbdada23cf47f87aaf6ed",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PromoFull7290055700007-001-1139-20260625-051110.gz"
+    },
+    {
+      "bytes": 289065,
+      "cachePath": "data/official-catalogs/carrefour/promofull/snapshot-2026-06-25/PromoFull7290055700007-1201-202606250510.gz",
+      "family": "PromoFull",
+      "fileName": "PromoFull7290055700007-1201-202606250510.gz",
+      "sha256": "9df716751fae5efe474bc8cfbcc5e655ff958a8e0243d27dd019e0eff9f08117",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PromoFull7290055700007-1201-202606250510.gz"
+    },
+    {
+      "bytes": 284347,
+      "cachePath": "data/official-catalogs/carrefour/promofull/snapshot-2026-06-25/PromoFull7290055700007-1228-202606250510.gz",
+      "family": "PromoFull",
+      "fileName": "PromoFull7290055700007-1228-202606250510.gz",
+      "sha256": "92c7c9b26c7611b36154612cff645874d1d276901ce5d6de6a63ec6a00207edf",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PromoFull7290055700007-1228-202606250510.gz"
+    },
+    {
+      "bytes": 284955,
+      "cachePath": "data/official-catalogs/carrefour/promofull/snapshot-2026-06-25/PromoFull7290055700007-1252-202606250510.gz",
+      "family": "PromoFull",
+      "fileName": "PromoFull7290055700007-1252-202606250510.gz",
+      "sha256": "f6a1714dba64cda58f77460d857d05ccf81f34a4fd6768d6aad855a48795e00f",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PromoFull7290055700007-1252-202606250510.gz"
+    },
+    {
+      "bytes": 282095,
+      "cachePath": "data/official-catalogs/carrefour/promofull/snapshot-2026-06-25/PromoFull7290055700007-1430-202606250510.gz",
+      "family": "PromoFull",
+      "fileName": "PromoFull7290055700007-1430-202606250510.gz",
+      "sha256": "ecb48a2b45f21975fac7065c7f902d8bd5402a87eea3ffc06e08c05abb1fd881",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PromoFull7290055700007-1430-202606250510.gz"
+    },
+    {
+      "bytes": 282121,
+      "cachePath": "data/official-catalogs/carrefour/promofull/snapshot-2026-06-25/PromoFull7290055700007-2040-202606250510.gz",
+      "family": "PromoFull",
+      "fileName": "PromoFull7290055700007-2040-202606250510.gz",
+      "sha256": "58bc7609c0cd6ad00df824a8bf2cf1d0cdec6256ecb5201cc63541ed25d1ca86",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PromoFull7290055700007-2040-202606250510.gz"
+    },
+    {
+      "bytes": 282342,
+      "cachePath": "data/official-catalogs/carrefour/promofull/snapshot-2026-06-25/PromoFull7290055700007-2070-202606250510.gz",
+      "family": "PromoFull",
+      "fileName": "PromoFull7290055700007-2070-202606250510.gz",
+      "sha256": "4ab9f5d4e36aebae8815047436bf6d9bf416897ee3903a64f01183121f22fe19",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PromoFull7290055700007-2070-202606250510.gz"
+    },
+    {
+      "bytes": 290656,
+      "cachePath": "data/official-catalogs/carrefour/promofull/snapshot-2026-06-25/PromoFull7290055700007-2150-202606250511.gz",
+      "family": "PromoFull",
+      "fileName": "PromoFull7290055700007-2150-202606250511.gz",
+      "sha256": "322b1083065209b0cf727f873d077d83e73ccc07cef5636636985fc96768a49f",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PromoFull7290055700007-2150-202606250511.gz"
+    },
+    {
+      "bytes": 282434,
+      "cachePath": "data/official-catalogs/carrefour/promofull/snapshot-2026-06-25/PromoFull7290055700007-2180-202606250510.gz",
+      "family": "PromoFull",
+      "fileName": "PromoFull7290055700007-2180-202606250510.gz",
+      "sha256": "cde899600411d90d21f0b26d60aee72754fda6e917b85da71f71536c715e83eb",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PromoFull7290055700007-2180-202606250510.gz"
+    },
+    {
+      "bytes": 282296,
+      "cachePath": "data/official-catalogs/carrefour/promofull/snapshot-2026-06-25/PromoFull7290055700007-2190-202606250510.gz",
+      "family": "PromoFull",
+      "fileName": "PromoFull7290055700007-2190-202606250510.gz",
+      "sha256": "b7c7f9496319bafd8eb42289c3788a89231170dbb52dd83af4d77d48f97fc949",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PromoFull7290055700007-2190-202606250510.gz"
+    },
+    {
+      "bytes": 290522,
+      "cachePath": "data/official-catalogs/carrefour/promofull/snapshot-2026-06-25/PromoFull7290055700007-2230-202606250510.gz",
+      "family": "PromoFull",
+      "fileName": "PromoFull7290055700007-2230-202606250510.gz",
+      "sha256": "df179531e489390fd0b5ed8d16432e4bbb6015ebfa444c8e31b00d106e7c908c",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PromoFull7290055700007-2230-202606250510.gz"
+    },
+    {
+      "bytes": 283468,
+      "cachePath": "data/official-catalogs/carrefour/promofull/snapshot-2026-06-25/PromoFull7290055700007-2240-202606250510.gz",
+      "family": "PromoFull",
+      "fileName": "PromoFull7290055700007-2240-202606250510.gz",
+      "sha256": "9d77277cad95efda4114c22db82231bdee5937ad734d2f818df44a5613066d6e",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PromoFull7290055700007-2240-202606250510.gz"
+    },
+    {
+      "bytes": 290620,
+      "cachePath": "data/official-catalogs/carrefour/promofull/snapshot-2026-06-25/PromoFull7290055700007-2310-202606250510.gz",
+      "family": "PromoFull",
+      "fileName": "PromoFull7290055700007-2310-202606250510.gz",
+      "sha256": "92c1fa503a8fd164d4d7eb7694d2a67fe1210151d9dad648bcf0c4e40580767a",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PromoFull7290055700007-2310-202606250510.gz"
+    },
+    {
+      "bytes": 282876,
+      "cachePath": "data/official-catalogs/carrefour/promofull/snapshot-2026-06-25/PromoFull7290055700007-2320-202606250510.gz",
+      "family": "PromoFull",
+      "fileName": "PromoFull7290055700007-2320-202606250510.gz",
+      "sha256": "32622ffe34ee57501d87075c5cd97709d6e849f389e12d9fcff7dcfe73033902",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PromoFull7290055700007-2320-202606250510.gz"
+    },
+    {
+      "bytes": 281990,
+      "cachePath": "data/official-catalogs/carrefour/promofull/snapshot-2026-06-25/PromoFull7290055700007-2330-202606250510.gz",
+      "family": "PromoFull",
+      "fileName": "PromoFull7290055700007-2330-202606250510.gz",
+      "sha256": "0a0cedcf5c1b45ad66fa195316c656e1a9ab9055da843ca2e4e2cc125fa88255",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PromoFull7290055700007-2330-202606250510.gz"
+    },
+    {
+      "bytes": 283691,
+      "cachePath": "data/official-catalogs/carrefour/promofull/snapshot-2026-06-25/PromoFull7290055700007-2410-202606250510.gz",
+      "family": "PromoFull",
+      "fileName": "PromoFull7290055700007-2410-202606250510.gz",
+      "sha256": "751c49772af855aa7c35860acbca5ec9aaa8bd921171306385d17d8bbcec66b3",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PromoFull7290055700007-2410-202606250510.gz"
+    },
+    {
+      "bytes": 292842,
+      "cachePath": "data/official-catalogs/carrefour/promofull/snapshot-2026-06-25/PromoFull7290055700007-2470-202606250510.gz",
+      "family": "PromoFull",
+      "fileName": "PromoFull7290055700007-2470-202606250510.gz",
+      "sha256": "8a70a75702b5f3cc5f4ec1faba888c38be6729cefd4036919786692170b59c51",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PromoFull7290055700007-2470-202606250510.gz"
+    },
+    {
+      "bytes": 282151,
+      "cachePath": "data/official-catalogs/carrefour/promofull/snapshot-2026-06-25/PromoFull7290055700007-2490-202606250510.gz",
+      "family": "PromoFull",
+      "fileName": "PromoFull7290055700007-2490-202606250510.gz",
+      "sha256": "80aacc971ea86b331927d19574d896112be13149af9baf63e9027c8abd37fbcb",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PromoFull7290055700007-2490-202606250510.gz"
+    },
+    {
+      "bytes": 282503,
+      "cachePath": "data/official-catalogs/carrefour/promofull/snapshot-2026-06-25/PromoFull7290055700007-2518-202606250510.gz",
+      "family": "PromoFull",
+      "fileName": "PromoFull7290055700007-2518-202606250510.gz",
+      "sha256": "ec4d614a0688514b245ed4939316d95e13ea44bbde4d2bbf609f8c5911e4f6da",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PromoFull7290055700007-2518-202606250510.gz"
+    },
+    {
+      "bytes": 282486,
+      "cachePath": "data/official-catalogs/carrefour/promofull/snapshot-2026-06-25/PromoFull7290055700007-2530-202606250510.gz",
+      "family": "PromoFull",
+      "fileName": "PromoFull7290055700007-2530-202606250510.gz",
+      "sha256": "535aa2dce5d9ba5d0a199d440cbc3d7cd1e350ee11df4751cb0ac4089fa81d2a",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PromoFull7290055700007-2530-202606250510.gz"
+    },
+    {
+      "bytes": 289951,
+      "cachePath": "data/official-catalogs/carrefour/promofull/snapshot-2026-06-25/PromoFull7290055700007-2540-202606250511.gz",
+      "family": "PromoFull",
+      "fileName": "PromoFull7290055700007-2540-202606250511.gz",
+      "sha256": "c0f1a6cd9313daf7178aca9fad74e198113c42edb3e09b4590576e177d4c5b07",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PromoFull7290055700007-2540-202606250511.gz"
+    },
+    {
+      "bytes": 282106,
+      "cachePath": "data/official-catalogs/carrefour/promofull/snapshot-2026-06-25/PromoFull7290055700007-2577-202606250510.gz",
+      "family": "PromoFull",
+      "fileName": "PromoFull7290055700007-2577-202606250510.gz",
+      "sha256": "0181e828c5a0f7c54c73c379b6d4d0868b8a4991afabad59044011848a9b7c8d",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PromoFull7290055700007-2577-202606250510.gz"
+    },
+    {
+      "bytes": 291919,
+      "cachePath": "data/official-catalogs/carrefour/promofull/snapshot-2026-06-25/PromoFull7290055700007-2730-202606250510.gz",
+      "family": "PromoFull",
+      "fileName": "PromoFull7290055700007-2730-202606250510.gz",
+      "sha256": "4cee52fc54c277aa4d8f79f85eee86bf6d14482ea2cfbb7e910b7b0294967030",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PromoFull7290055700007-2730-202606250510.gz"
+    },
+    {
+      "bytes": 284582,
+      "cachePath": "data/official-catalogs/carrefour/promofull/snapshot-2026-06-25/PromoFull7290055700007-2740-202606250510.gz",
+      "family": "PromoFull",
+      "fileName": "PromoFull7290055700007-2740-202606250510.gz",
+      "sha256": "993a8a62c74778155091c68034dc99eb4eeadcd523656b627d01f6b5c94d0c1a",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PromoFull7290055700007-2740-202606250510.gz"
+    },
+    {
+      "bytes": 289614,
+      "cachePath": "data/official-catalogs/carrefour/promofull/snapshot-2026-06-25/PromoFull7290055700007-2840-202606250510.gz",
+      "family": "PromoFull",
+      "fileName": "PromoFull7290055700007-2840-202606250510.gz",
+      "sha256": "efabeb9f5e9ad488e8eeba8ad09d496017d8aa5fb633212e524fd1b92795f08e",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PromoFull7290055700007-2840-202606250510.gz"
+    },
+    {
+      "bytes": 282061,
+      "cachePath": "data/official-catalogs/carrefour/promofull/snapshot-2026-06-25/PromoFull7290055700007-2960-202606250510.gz",
+      "family": "PromoFull",
+      "fileName": "PromoFull7290055700007-2960-202606250510.gz",
+      "sha256": "fe1de793948de66452e623e267c5418e8c022007dbde6b814ce792d71141bcf0",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PromoFull7290055700007-2960-202606250510.gz"
+    },
+    {
+      "bytes": 282247,
+      "cachePath": "data/official-catalogs/carrefour/promofull/snapshot-2026-06-25/PromoFull7290055700007-2976-202606250510.gz",
+      "family": "PromoFull",
+      "fileName": "PromoFull7290055700007-2976-202606250510.gz",
+      "sha256": "62bc2e06c0b92bb1ad782e05b5f1b667d57190724b9b2e6001b3048f110ca3db",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PromoFull7290055700007-2976-202606250510.gz"
+    },
+    {
+      "bytes": 291252,
+      "cachePath": "data/official-catalogs/carrefour/promofull/snapshot-2026-06-25/PromoFull7290055700007-3020-202606250510.gz",
+      "family": "PromoFull",
+      "fileName": "PromoFull7290055700007-3020-202606250510.gz",
+      "sha256": "2e9f109a13ae1b76b73037552664ac2e77d475e198958fd9b8361ebdd6e66ca5",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PromoFull7290055700007-3020-202606250510.gz"
+    },
+    {
+      "bytes": 282059,
+      "cachePath": "data/official-catalogs/carrefour/promofull/snapshot-2026-06-25/PromoFull7290055700007-3050-202606250510.gz",
+      "family": "PromoFull",
+      "fileName": "PromoFull7290055700007-3050-202606250510.gz",
+      "sha256": "a62658e5e27a4fcfa840a138d75dc65988bae457af827ef875ba413c3f1c4d7a",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PromoFull7290055700007-3050-202606250510.gz"
+    },
+    {
+      "bytes": 282110,
+      "cachePath": "data/official-catalogs/carrefour/promofull/snapshot-2026-06-25/PromoFull7290055700007-3174-202606250510.gz",
+      "family": "PromoFull",
+      "fileName": "PromoFull7290055700007-3174-202606250510.gz",
+      "sha256": "ab4944d0831fd46ee342936a257343def8365fbb26bf7f1a9b8b34a352ad5631",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PromoFull7290055700007-3174-202606250510.gz"
+    },
+    {
+      "bytes": 289171,
+      "cachePath": "data/official-catalogs/carrefour/promofull/snapshot-2026-06-25/PromoFull7290055700007-3180-202606250510.gz",
+      "family": "PromoFull",
+      "fileName": "PromoFull7290055700007-3180-202606250510.gz",
+      "sha256": "27a04c8a97d7e599e94e2177e74bc956aa3ff3dd831e749002d3143ddc5ba598",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PromoFull7290055700007-3180-202606250510.gz"
+    },
+    {
+      "bytes": 283576,
+      "cachePath": "data/official-catalogs/carrefour/promofull/snapshot-2026-06-25/PromoFull7290055700007-3210-202606250510.gz",
+      "family": "PromoFull",
+      "fileName": "PromoFull7290055700007-3210-202606250510.gz",
+      "sha256": "d08065a7b5e05d70658f3bc4bbf044cdef5dc447b7616147369178a14ebfc67b",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PromoFull7290055700007-3210-202606250510.gz"
+    },
+    {
+      "bytes": 282092,
+      "cachePath": "data/official-catalogs/carrefour/promofull/snapshot-2026-06-25/PromoFull7290055700007-3280-202606250511.gz",
+      "family": "PromoFull",
+      "fileName": "PromoFull7290055700007-3280-202606250511.gz",
+      "sha256": "54217368e9315a08ac3a18c3121200d48774b00e2a7cd2480c274398392de5ab",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PromoFull7290055700007-3280-202606250511.gz"
+    },
+    {
+      "bytes": 289043,
+      "cachePath": "data/official-catalogs/carrefour/promofull/snapshot-2026-06-25/PromoFull7290055700007-3300-202606250510.gz",
+      "family": "PromoFull",
+      "fileName": "PromoFull7290055700007-3300-202606250510.gz",
+      "sha256": "cf495567578065299c9cce0d916895ad4ff74329584654b02c7a7f49b9029885",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PromoFull7290055700007-3300-202606250510.gz"
+    },
+    {
+      "bytes": 288817,
+      "cachePath": "data/official-catalogs/carrefour/promofull/snapshot-2026-06-25/PromoFull7290055700007-3420-202606250916.gz",
+      "family": "PromoFull",
+      "fileName": "PromoFull7290055700007-3420-202606250916.gz",
+      "sha256": "8eb60b712f2a727778a3d11e93542ad51b40094966fc6a9230897c95cd2a9696",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PromoFull7290055700007-3420-202606250916.gz"
+    },
+    {
+      "bytes": 282552,
+      "cachePath": "data/official-catalogs/carrefour/promofull/snapshot-2026-06-25/PromoFull7290055700007-3440-202606250510.gz",
+      "family": "PromoFull",
+      "fileName": "PromoFull7290055700007-3440-202606250510.gz",
+      "sha256": "c4c21181f618e357eea8bd0c4d480966a70beec4968fdad6c9822ee5d94916fc",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PromoFull7290055700007-3440-202606250510.gz"
+    },
+    {
+      "bytes": 282302,
+      "cachePath": "data/official-catalogs/carrefour/promofull/snapshot-2026-06-25/PromoFull7290055700007-3506-202606250511.gz",
+      "family": "PromoFull",
+      "fileName": "PromoFull7290055700007-3506-202606250511.gz",
+      "sha256": "6c6ac0cda2e482989e91604deb4180028ddd5e9ce606b154a52619e3aa872a0e",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PromoFull7290055700007-3506-202606250511.gz"
+    },
+    {
+      "bytes": 282158,
+      "cachePath": "data/official-catalogs/carrefour/promofull/snapshot-2026-06-25/PromoFull7290055700007-3580-202606250510.gz",
+      "family": "PromoFull",
+      "fileName": "PromoFull7290055700007-3580-202606250510.gz",
+      "sha256": "e8dd966734ebbdacfdb39980f6bcbe35c66ef84e2673674ff9eef33967950c30",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PromoFull7290055700007-3580-202606250510.gz"
+    },
+    {
+      "bytes": 289557,
+      "cachePath": "data/official-catalogs/carrefour/promofull/snapshot-2026-06-25/PromoFull7290055700007-3600-202606250510.gz",
+      "family": "PromoFull",
+      "fileName": "PromoFull7290055700007-3600-202606250510.gz",
+      "sha256": "b3fee64a878a1248078907c7ca346fd4d4c330f1031c5879b9646b355ffe8b0a",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PromoFull7290055700007-3600-202606250510.gz"
+    },
+    {
+      "bytes": 292385,
+      "cachePath": "data/official-catalogs/carrefour/promofull/snapshot-2026-06-25/PromoFull7290055700007-3610-202606250510.gz",
+      "family": "PromoFull",
+      "fileName": "PromoFull7290055700007-3610-202606250510.gz",
+      "sha256": "def2f28a1978ce7becec748152118bca775c2bff8ebbb44af275c827f5f2db4b",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PromoFull7290055700007-3610-202606250510.gz"
+    },
+    {
+      "bytes": 293063,
+      "cachePath": "data/official-catalogs/carrefour/promofull/snapshot-2026-06-25/PromoFull7290055700007-3680-202606250510.gz",
+      "family": "PromoFull",
+      "fileName": "PromoFull7290055700007-3680-202606250510.gz",
+      "sha256": "74a22ba1ca6b35d925239d703d0ea07dfa3956c4c2b7a8faccd47637e8f87984",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PromoFull7290055700007-3680-202606250510.gz"
+    },
+    {
+      "bytes": 283416,
+      "cachePath": "data/official-catalogs/carrefour/promofull/snapshot-2026-06-25/PromoFull7290055700007-3700-202606250511.gz",
+      "family": "PromoFull",
+      "fileName": "PromoFull7290055700007-3700-202606250511.gz",
+      "sha256": "ca68096c8f54fecd71c9f45d7f09c969a7c07606c292dbe06221e132e18588c9",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PromoFull7290055700007-3700-202606250511.gz"
+    },
+    {
+      "bytes": 291475,
+      "cachePath": "data/official-catalogs/carrefour/promofull/snapshot-2026-06-25/PromoFull7290055700007-3740-202606250510.gz",
+      "family": "PromoFull",
+      "fileName": "PromoFull7290055700007-3740-202606250510.gz",
+      "sha256": "9b1716ac7b165d7f7f70e7711a23d204314604d2425fa8817637096a91c5777c",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PromoFull7290055700007-3740-202606250510.gz"
+    },
+    {
+      "bytes": 282265,
+      "cachePath": "data/official-catalogs/carrefour/promofull/snapshot-2026-06-25/PromoFull7290055700007-3850-202606250510.gz",
+      "family": "PromoFull",
+      "fileName": "PromoFull7290055700007-3850-202606250510.gz",
+      "sha256": "9d75b466b5562ffc52e84f737194ad03651b08d46157f1644b2a54b00ac1baa3",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PromoFull7290055700007-3850-202606250510.gz"
+    },
+    {
+      "bytes": 282538,
+      "cachePath": "data/official-catalogs/carrefour/promofull/snapshot-2026-06-25/PromoFull7290055700007-3990-202606250510.gz",
+      "family": "PromoFull",
+      "fileName": "PromoFull7290055700007-3990-202606250510.gz",
+      "sha256": "d6043a27782aee05a55fc01536b4fd24df82ad0e4c30f67b231770bcde26d79c",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PromoFull7290055700007-3990-202606250510.gz"
+    },
+    {
+      "bytes": 283711,
+      "cachePath": "data/official-catalogs/carrefour/promofull/snapshot-2026-06-25/PromoFull7290055700007-4110-202606250510.gz",
+      "family": "PromoFull",
+      "fileName": "PromoFull7290055700007-4110-202606250510.gz",
+      "sha256": "8fce4fac909295d02d13afdffd8912b82621d5c9f133ace23ccfb088b1d10b3f",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PromoFull7290055700007-4110-202606250510.gz"
+    },
+    {
+      "bytes": 282079,
+      "cachePath": "data/official-catalogs/carrefour/promofull/snapshot-2026-06-25/PromoFull7290055700007-4120-202606250510.gz",
+      "family": "PromoFull",
+      "fileName": "PromoFull7290055700007-4120-202606250510.gz",
+      "sha256": "c3f119766f6933f4aebcb706eba66c22797a6cf6e9c29f4140f623b3912a9a44",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PromoFull7290055700007-4120-202606250510.gz"
+    },
+    {
+      "bytes": 282161,
+      "cachePath": "data/official-catalogs/carrefour/promofull/snapshot-2026-06-25/PromoFull7290055700007-4130-202606250511.gz",
+      "family": "PromoFull",
+      "fileName": "PromoFull7290055700007-4130-202606250511.gz",
+      "sha256": "95cf252f63384f594e52e39395f05e5b3f028a4104effa0103600de127142059",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PromoFull7290055700007-4130-202606250511.gz"
+    },
+    {
+      "bytes": 282247,
+      "cachePath": "data/official-catalogs/carrefour/promofull/snapshot-2026-06-25/PromoFull7290055700007-4150-202606250510.gz",
+      "family": "PromoFull",
+      "fileName": "PromoFull7290055700007-4150-202606250510.gz",
+      "sha256": "b14cd9ad184ebdd818c3e83e88f042678994f39b8149e3cfccdd25b5944ef8be",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PromoFull7290055700007-4150-202606250510.gz"
+    },
+    {
+      "bytes": 282400,
+      "cachePath": "data/official-catalogs/carrefour/promofull/snapshot-2026-06-25/PromoFull7290055700007-4160-202606250510.gz",
+      "family": "PromoFull",
+      "fileName": "PromoFull7290055700007-4160-202606250510.gz",
+      "sha256": "646840a69cf975b1a6083c9d4d9e69a6d5af75ee575fcddbfdc17c9e87f3861c",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PromoFull7290055700007-4160-202606250510.gz"
+    },
+    {
+      "bytes": 282028,
+      "cachePath": "data/official-catalogs/carrefour/promofull/snapshot-2026-06-25/PromoFull7290055700007-4170-202606250510.gz",
+      "family": "PromoFull",
+      "fileName": "PromoFull7290055700007-4170-202606250510.gz",
+      "sha256": "05277ecdb25f53651ca39b47502613e608b0e573671991342e86ef7713abd79d",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PromoFull7290055700007-4170-202606250510.gz"
+    },
+    {
+      "bytes": 282586,
+      "cachePath": "data/official-catalogs/carrefour/promofull/snapshot-2026-06-25/PromoFull7290055700007-4200-202606250511.gz",
+      "family": "PromoFull",
+      "fileName": "PromoFull7290055700007-4200-202606250511.gz",
+      "sha256": "4dfb4cce92f5f60a2602dc00748a62470fc4c9d39f57d0dd559fbaa17f317520",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PromoFull7290055700007-4200-202606250511.gz"
+    },
+    {
+      "bytes": 282072,
+      "cachePath": "data/official-catalogs/carrefour/promofull/snapshot-2026-06-25/PromoFull7290055700007-4220-202606250510.gz",
+      "family": "PromoFull",
+      "fileName": "PromoFull7290055700007-4220-202606250510.gz",
+      "sha256": "890e9e37e7fa9781d890e13c79517331e7314a792cd0b542477064c16336c422",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PromoFull7290055700007-4220-202606250510.gz"
+    },
+    {
+      "bytes": 292426,
+      "cachePath": "data/official-catalogs/carrefour/promofull/snapshot-2026-06-25/PromoFull7290055700007-4270-202606250511.gz",
+      "family": "PromoFull",
+      "fileName": "PromoFull7290055700007-4270-202606250511.gz",
+      "sha256": "4ccdf1bd9438b16c412e14e9559a8443008fc9b1dfb09e0a5c7f90577b34e5e3",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PromoFull7290055700007-4270-202606250511.gz"
+    },
+    {
+      "bytes": 288983,
+      "cachePath": "data/official-catalogs/carrefour/promofull/snapshot-2026-06-25/PromoFull7290055700007-4280-202606250510.gz",
+      "family": "PromoFull",
+      "fileName": "PromoFull7290055700007-4280-202606250510.gz",
+      "sha256": "d9f4bbd8d1477b748b3f2a2d654e162335a991afcdb60eb1dfc509fc42279299",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PromoFull7290055700007-4280-202606250510.gz"
+    },
+    {
+      "bytes": 283605,
+      "cachePath": "data/official-catalogs/carrefour/promofull/snapshot-2026-06-25/PromoFull7290055700007-4420-202606250510.gz",
+      "family": "PromoFull",
+      "fileName": "PromoFull7290055700007-4420-202606250510.gz",
+      "sha256": "d3a59289eb58b9733aacccf0fa4d55c38ad17c9596e9d7dc63f58c2462eee9de",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PromoFull7290055700007-4420-202606250510.gz"
+    },
+    {
+      "bytes": 2759716,
+      "cachePath": "data/official-catalogs/carrefour/promofull/snapshot-2026-06-25/PromoFull7290055700007-5204-202606251211.gz",
+      "family": "PromoFull",
+      "fileName": "PromoFull7290055700007-5204-202606251211.gz",
+      "sha256": "65732aa170c462838aa086fe0356580983a6b4b571f41d546776d6aa434f2ce9",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PromoFull7290055700007-5204-202606251211.gz"
+    },
+    {
+      "bytes": 2775995,
+      "cachePath": "data/official-catalogs/carrefour/promofull/snapshot-2026-06-25/PromoFull7290055700007-5304-202606251211.gz",
+      "family": "PromoFull",
+      "fileName": "PromoFull7290055700007-5304-202606251211.gz",
+      "sha256": "679e0e127d8d9b382984ab01bcdf9402720c6d1b0682f372028f357933a53b36",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PromoFull7290055700007-5304-202606251211.gz"
+    },
+    {
+      "bytes": 71769,
+      "cachePath": "data/official-catalogs/carrefour/promofull/snapshot-2026-06-25/PromoFull7290055700007-9032-202606251210.gz",
+      "family": "PromoFull",
+      "fileName": "PromoFull7290055700007-9032-202606251210.gz",
+      "sha256": "25c5817f2ba5d22d78b8bb78bcc1a387406256004a789a6415a68ff4dac930b9",
+      "sourceUrl": "https://prices.carrefour.co.il/20260625/PromoFull7290055700007-9032-202606251210.gz"
+    }
+  ],
+  "generatedAt": "2026-06-25T20:42:06.059Z",
+  "page": {
+    "branchCount": 150,
+    "fileCount": 3987,
+    "path": "20260625",
+    "siteUrl": "https://prices.carrefour.co.il/"
+  },
+  "skippedFiles": [
+    {
+      "fileName": "NULLPromo7290055700007-0120-202606250700.gz",
+      "reason": "unsupported_file_family_or_name"
+    },
+    {
+      "fileName": "NULLPromo7290055700007-0120-202606250800.gz",
+      "reason": "unsupported_file_family_or_name"
+    },
+    {
+      "fileName": "NULLPromo7290055700007-0120-202606250900.gz",
+      "reason": "unsupported_file_family_or_name"
+    },
+    {
+      "fileName": "NULLPromo7290055700007-0120-202606251100.gz",
+      "reason": "unsupported_file_family_or_name"
+    },
+    {
+      "fileName": "NULLPromo7290055700007-0120-202606251400.gz",
+      "reason": "unsupported_file_family_or_name"
+    },
+    {
+      "fileName": "NULLPromo7290055700007-0120-202606251600.gz",
+      "reason": "unsupported_file_family_or_name"
+    },
+    {
+      "fileName": "NULLPromo7290055700007-0120-202606251700.gz",
+      "reason": "unsupported_file_family_or_name"
+    },
+    {
+      "fileName": "NULLPromo7290055700007-0120-202606251800.gz",
+      "reason": "unsupported_file_family_or_name"
+    },
+    {
+      "fileName": "NULLPromo7290055700007-0120-202606252000.gz",
+      "reason": "unsupported_file_family_or_name"
+    },
+    {
+      "fileName": "NULLPromo7290055700007-0120-202606252100.gz",
+      "reason": "unsupported_file_family_or_name"
+    },
+    {
+      "fileName": "NULLPromo7290055700007-0120-202606252200.gz",
+      "reason": "unsupported_file_family_or_name"
+    },
+    {
+      "fileName": "NULLPromo7290055700007-0120-202606252300.gz",
+      "reason": "unsupported_file_family_or_name"
+    }
+  ]
+}

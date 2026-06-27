@@ -9,14 +9,14 @@ import {
 
 const MAX_OCR_LINES = 80;
 const SUMMARY_OR_PAYMENT_HINTS =
-  /(?:סה["'״׳]?כ|לתשלום|מע["'״׳]?מ|אשראי|מזומן|עודף|כרטיס|חשבונית|קבלה|טלפון|ת\.פ|ח\.פ|לקוח\/?ה\s*יקר\/?ה|בקניה\s+זו|חסכת\s+ש["'״׳]?ח|עיגול\s+חשבון)/u;
+  /(?:סה["'״׳]?כ|לתשלום|מע["'״׳]?מ|אשראי|מזומן|עודף|כרטיס|חשבונית|קבלה|טלפון|ת\.פ|ח\.פ|קופה|קופאי|פתלית|לקוח\/?ה\s*יקר\/?ה|בקניה\s+זו|חסכת\s+ש["'״׳]?ח|עיגול\s+חשבון)/u;
 const NON_PRODUCT_SERVICE_LINE_HINTS =
   /(?:דמי\s*משלוח|משלוח\s*[-–—]|משלוח\s*$|פי?קדון)/u;
 const RECEIPT_TOTAL_HINT = /(?:לתשלום|ל\s*ת\s*ש\s*ל\s*ו\s*ם)/u;
 const COLUMN_OR_HEADER_HINTS = /(?:שם\s*פריט|פריט|מחיר|סכום|כמות|קוד|ברקוד)/u;
 const ADJACENT_NON_PRODUCT_NAME_HINTS = /(?:מועדון|לקוחות|מצטרפים|קופון|תודה|סניף)/u;
 const NAME_ONLY_NON_PRODUCT_HINTS =
-  /(?:ישראכרט|ישרכארט|שלום|ליחידה|ליחידת|לק["'״׳]?ג|ק["'״׳]?ג\s*[×xX]|[×xX]\s*ק["'״׳]?ג|^\s*\d+(?:[.,]\d+)?\s*(?:x|X|×)\s*יחידות?\s*$|^\s*(?:x|X|×)\s*\d+(?:[.,]\d+)?\s*יחידות?\s*$)/u;
+  /(?:ישראכרט|ישרכארט|שלום|ליחידה|ליחידת|לק["'״׳]?ג|^\s*ק["'״׳]?ג\s*$|ק["'״׳]?ג\s*[×xX]|[×xX]\s*ק["'״׳]?ג|^\s*\d+(?:[.,]\d+)?\s*(?:x|X|×)\s*יחידות?\s*$|^\s*(?:x|X|×)\s*\d+(?:[.,]\d+)?\s*יחידות?\s*$)/u;
 const NAME_ONLY_HEBREW_TOKEN_PATTERN = /[\u0590-\u05ff]{2,}/gu;
 const MIN_NAME_ONLY_LINE_TOTAL = 3;
 const TOTAL_NEARBY_ROWS = 6;
@@ -25,13 +25,18 @@ const ITEM_CODE_PATTERN = /\b\d{7,14}\b/gu;
 const INLINE_SOURCE_CODE_PATTERN =
   /(?<![\p{L}\p{N}])(?:[A-Za-z]?\d{5,14})(?![\p{L}\p{N}])/gu;
 const COLUMNAR_SOURCE_CODE_PATTERN =
-  /(?<![\p{L}\p{N}])(?:[A-Za-z]?\d{5,14})(?![\p{L}\p{N}])/gu;
+  /(?<![\p{L}\p{N}])(?:[A-Za-z]?\d{4,14})(?![\p{L}\p{N}])/gu;
 const PRICE_PATTERN = /(?<!\d)(\d{1,4}[.,]\d{2})(?!\d)/gu;
+const RTL_SPLIT_MONEY_FRAGMENT_PATTERN =
+  /(?<!\d)(?:(\d{2})\s+([,.])\s*(\d{1,3})|(\d{2})\s*([,.])\s+(\d{1,3}))(?!\d)/gu;
 const NEGATIVE_AMOUNT_ROW_PATTERN = /^\s*-\s*\d{1,4}[.,]\d{2}\s*$/u;
 const UNIT_PRICE_MULTIPLIER_PATTERN = /^\s*(?:x|X|×|\*)\s*(\d+(?:[.,]\d+)?)(?:\b|$)/u;
-const UNIT_PRICE_MULTIPLIER_CLEANUP_PATTERN = /(?:\b(?:x|X|×)|\*)\s*\d+\b/gu;
+const UNIT_PRICE_MULTIPLIER_CLEANUP_PATTERN =
+  /(?:\b(?:x|X|×)|\*)\s*\d+(?:[.,]\d+)?\b/gu;
 const STANDALONE_UNIT_PRICE_MULTIPLIER_PATTERN =
   /^\s*(\d{1,4}[.,]\d{2})\s*(?:x|X|×|\*)\s*(\d+(?:[.,]\d+)?)\s*$/u;
+const SPLIT_QUANTITY_WITH_TOTAL_PATTERN =
+  /^\s*(?:x|X|×|\*)\s*(\d+(?:[.,]\d+)?)(?:\s*ק["'״׳]?ג)?(?:\s+\d{1,4}[.,]\d{2})?\s*$/u;
 const MONEY_TOLERANCE = 0.02;
 const STANDALONE_MULTIPLIER_LOOKBACK_ROWS = 4;
 const DUPLICATE_UNIT_PRICE_FRAGMENT_LOOKBACK_ROWS = 4;
@@ -46,6 +51,7 @@ const TRAILING_NAME_ONLY_PRIVATE_CODE_FRAGMENT_PATTERN = /\s+\d{4,6}$/u;
 const HEADER_SOURCE_CONTEXT_SCAN_LINES = 24;
 const RAMI_LEVY_HEADER_PATTERN = /(?:רמי\s*לוי|rami\s*[_\s-]*levy)/iu;
 const SHUFERSAL_HEADER_PATTERN = /(?:שופרסל|shufersal)/iu;
+const CARREFOUR_HEADER_PATTERN = /(?:קרפור|carrefour)/iu;
 const RAMI_LEVY_SELECTED_STORE_PATTERN =
   /(?:רמת\s*החייל|דבורה\s*הנביאה\s*127|selected[_\s-]*store[_\s-]*id\s*0?55|(?:StoreID|StoreId|store\s*id|סניף|חנות|מספר\s*חנות)\D{0,12}0?55\b)/iu;
 const SHUFERSAL_SELECTED_STORE_PATTERN =
@@ -231,7 +237,10 @@ function recoverBlockedColumnarCandidatePrices(
     if (
       !candidate.receiptCode ||
       !candidate.rawName ||
-      candidate.extractionStrategy !== "layout_columnar_code_name_row" ||
+      !(
+        candidate.extractionStrategy === "layout_columnar_code_name_row" ||
+        candidate.extractionStrategy === "columnar_code_name_block"
+      ) ||
       !hasBlockedColumnarPriceWarning(candidate.warnings)
     ) {
       continue;
@@ -249,7 +258,8 @@ function recoverBlockedColumnarCandidatePrices(
     const priceEvidence = recoverBlockedColumnarPriceEvidence(
       candidate,
       rows,
-      !hasImmediatelyPreviousBlockedLayoutCandidate(candidate, candidates),
+      candidate.extractionStrategy === "layout_columnar_code_name_row" &&
+        !hasImmediatelyPreviousBlockedLayoutCandidate(candidate, candidates),
     );
     if (!priceEvidence) continue;
 
@@ -497,7 +507,9 @@ export function extractSanitizedReceiptHeaderText(text: string): string | null {
 
   const hasRamiLevy = RAMI_LEVY_HEADER_PATTERN.test(headerText);
   const hasShufersal = SHUFERSAL_HEADER_PATTERN.test(headerText);
-  if (hasRamiLevy === hasShufersal) return null;
+  const hasCarrefour = CARREFOUR_HEADER_PATTERN.test(headerText);
+  const detectedChains = [hasRamiLevy, hasShufersal, hasCarrefour].filter(Boolean);
+  if (detectedChains.length !== 1) return null;
 
   if (hasRamiLevy) {
     return RAMI_LEVY_SELECTED_STORE_PATTERN.test(headerText)
@@ -505,9 +517,13 @@ export function extractSanitizedReceiptHeaderText(text: string): string | null {
       : "rami_levy chain_only";
   }
 
-  return SHUFERSAL_SELECTED_STORE_PATTERN.test(headerText)
-    ? "shufersal selected_store_id 179"
-    : "shufersal chain_only";
+  if (hasShufersal) {
+    return SHUFERSAL_SELECTED_STORE_PATTERN.test(headerText)
+      ? "shufersal selected_store_id 179"
+      : "shufersal chain_only";
+  }
+
+  return "carrefour chain_only";
 }
 
 function parseReceiptRow(
@@ -616,6 +632,7 @@ interface SplitPriceEvidence {
   lineTotal: number;
   multiplier: UnitPriceMultiplier | null;
   rawName: string | null;
+  nextIndex: number;
 }
 
 function parseSplitCodePriceRows(
@@ -627,22 +644,37 @@ function parseSplitCodePriceRows(
   if (!product) return null;
   if (hasPreviousUnpricedSplitProductCandidate(rows, startIndex)) return null;
 
-  const priceRow = rows[product.nextIndex];
-  if (!priceRow) return null;
-
-  const priceEvidence = parseSplitPriceEvidenceRow(priceRow, {
+  const priceEvidence = parseSplitPriceEvidenceRows(rows, product.nextIndex, {
     allowProductName: product.rawName === null,
   });
   if (!priceEvidence) return null;
 
-  const rawName = product.rawName ?? priceEvidence.rawName;
+  if (
+    product.rawName === null &&
+    priceEvidence.rawName === null &&
+    priceEvidence.multiplier === null
+  ) {
+    return null;
+  }
+
+  const inferredRawName =
+    product.rawName ??
+    priceEvidence.rawName ??
+    inferPreviousSplitProductName(rows, startIndex);
+  const rawName = inferredRawName ?? `OCR line ${startingParsedIndex + 1}`;
   if (!rawName) return null;
   if (shouldDropUnsafeCompositeReceiptRow(rawName, product.itemCode)) return null;
+  const rawNameSource =
+    product.rawName !== null
+      ? product.rawNameSource
+      : priceEvidence.rawName !== null || inferredRawName !== null
+        ? ("adjacent" as const)
+        : ("fallback" as const);
 
   const line: ReceiptLineInput = {
     id: `ocr_line_${startingParsedIndex + 1}`,
     rawName,
-    rawNameSource: product.rawNameSource,
+    rawNameSource,
     itemCode: product.itemCode,
     lineTotal: priceEvidence.lineTotal,
     quantity: null,
@@ -654,7 +686,7 @@ function parseSplitCodePriceRows(
     line: priceEvidence.multiplier
       ? attachMultiplierToLine(line, priceEvidence.multiplier)
       : line,
-    nextIndex: product.nextIndex + 1,
+    nextIndex: priceEvidence.nextIndex,
   };
 }
 
@@ -663,7 +695,11 @@ function hasPreviousUnpricedSplitProductCandidate(
   rowIndex: number,
 ) {
   const previous = rows[rowIndex - 1];
-  return Boolean(previous && isSplitProductCandidateRow(previous));
+  if (!previous || !isSplitProductCandidateRow(previous)) return false;
+
+  const row = rows[rowIndex];
+  const rowCode = row ? chooseColumnarSourceCode(row) : null;
+  return !(rowCode && isColumnarCodeOnlyRow(row, rowCode));
 }
 
 function readSplitProductCandidate(
@@ -712,6 +748,15 @@ function readSplitProductCandidate(
     : null;
 }
 
+function inferPreviousSplitProductName(rows: string[], rowIndex: number) {
+  for (let index = rowIndex - 1; index >= Math.max(0, rowIndex - 3); index -= 1) {
+    const rawName = cleanStandaloneNameCandidate(rows[index]);
+    if (rawName) return rawName;
+  }
+
+  return null;
+}
+
 function isSplitProductCandidateRow(row: string) {
   return (
     !SUMMARY_OR_PAYMENT_HINTS.test(row) &&
@@ -722,10 +767,16 @@ function isSplitProductCandidateRow(row: string) {
   );
 }
 
-function parseSplitPriceEvidenceRow(
-  row: string,
+function parseSplitPriceEvidenceRows(
+  rows: string[],
+  rowIndex: number,
   options: { allowProductName: boolean },
 ): SplitPriceEvidence | null {
+  const separatedEvidence = parseSeparatedSplitUnitPriceEvidenceRows(rows, rowIndex);
+  if (separatedEvidence) return separatedEvidence;
+
+  const row = rows[rowIndex];
+  if (!row) return null;
   if (
     SUMMARY_OR_PAYMENT_HINTS.test(row) ||
     NON_PRODUCT_SERVICE_LINE_HINTS.test(row) ||
@@ -741,7 +792,6 @@ function parseSplitPriceEvidenceRow(
   if (priceCandidates.length === 0) return null;
 
   const rawName = cleanStandaloneNameCandidate(row);
-  if (options.allowProductName && !rawName) return null;
   if (!options.allowProductName && rawName) return null;
   const multiplier = chooseMultiplier(priceCandidates);
 
@@ -749,6 +799,50 @@ function parseSplitPriceEvidenceRow(
     lineTotal: chooseSplitLineTotal(priceCandidates, multiplier),
     multiplier,
     rawName,
+    nextIndex: rowIndex + 1,
+  };
+}
+
+function parseSeparatedSplitUnitPriceEvidenceRows(
+  rows: string[],
+  rowIndex: number,
+): SplitPriceEvidence | null {
+  const unitPriceRow = rows[rowIndex];
+  const quantityRow = rows[rowIndex + 1];
+  if (!unitPriceRow || !quantityRow) return null;
+  if (!isStandaloneAmountRow(unitPriceRow)) return null;
+  if (
+    SUMMARY_OR_PAYMENT_HINTS.test(quantityRow) ||
+    NON_PRODUCT_SERVICE_LINE_HINTS.test(quantityRow) ||
+    COLUMN_OR_HEADER_HINTS.test(quantityRow) ||
+    NEGATIVE_AMOUNT_ROW_PATTERN.test(quantityRow) ||
+    chooseColumnarSourceCode(quantityRow)
+  ) {
+    return null;
+  }
+
+  const [unitPriceCandidate] = collectPriceCandidates(unitPriceRow);
+  const lineTotalCandidates = collectPriceCandidates(quantityRow);
+  const quantityMatch = quantityRow.match(SPLIT_QUANTITY_WITH_TOTAL_PATTERN);
+  if (
+    !unitPriceCandidate ||
+    lineTotalCandidates.length !== 1 ||
+    !quantityMatch
+  ) {
+    return null;
+  }
+
+  const quantity = parseQuantity(quantityMatch[1]);
+  if (quantity === null) return null;
+
+  return {
+    lineTotal: lineTotalCandidates[0].value,
+    multiplier: {
+      unitPrice: unitPriceCandidate.value,
+      quantity,
+    },
+    rawName: null,
+    nextIndex: rowIndex + 2,
   };
 }
 
@@ -1039,6 +1133,7 @@ function cleanStandaloneNameCandidate(row: string) {
   const cleaned = stripTrailingNameOnlyPrivateCodeFragment(
     cleanProductNameNoise(withoutPrices),
   );
+  if (NAME_ONLY_NON_PRODUCT_HINTS.test(cleaned)) return null;
   if (!/[\p{L}]/u.test(cleaned)) return null;
   if (FALLBACK_OCR_LINE_NAME.test(cleaned)) return null;
   return cleaned;
@@ -1179,6 +1274,14 @@ function dropDuplicateUnitPriceFragments(lines: ReceiptLineInput[]) {
   const keptLines: ReceiptLineInput[] = [];
 
   for (const line of lines) {
+    const supersededFragmentIndex = findRecentSupersededUnitPriceFragmentIndex(
+      line,
+      keptLines,
+    );
+    if (supersededFragmentIndex >= 0) {
+      keptLines.splice(supersededFragmentIndex, 1);
+    }
+
     if (hasRecentDuplicateUnitPriceFragmentSource(line, keptLines)) {
       continue;
     }
@@ -1187,6 +1290,24 @@ function dropDuplicateUnitPriceFragments(lines: ReceiptLineInput[]) {
   }
 
   return keptLines;
+}
+
+function findRecentSupersededUnitPriceFragmentIndex(
+  line: ReceiptLineInput,
+  previousLines: ReceiptLineInput[],
+) {
+  const startIndex = Math.max(
+    0,
+    previousLines.length - DUPLICATE_UNIT_PRICE_FRAGMENT_LOOKBACK_ROWS,
+  );
+
+  for (let index = previousLines.length - 1; index >= startIndex; index -= 1) {
+    if (isSupersededUnitPriceFragment(line, previousLines[index])) {
+      return index;
+    }
+  }
+
+  return -1;
 }
 
 function hasRecentDuplicateUnitPriceFragmentSource(
@@ -1224,6 +1345,44 @@ function isDuplicateUnitPriceFragment(
   return Math.abs(roundMoney(line.lineTotal) - roundMoney(previousLine.unitPrice)) <= MONEY_TOLERANCE;
 }
 
+function isSupersededUnitPriceFragment(
+  line: ReceiptLineInput,
+  previousLine: ReceiptLineInput,
+) {
+  if (!line.itemCode || line.itemCode !== previousLine.itemCode) return false;
+  if (previousLine.quantity !== null && previousLine.quantity !== undefined) return false;
+  if (previousLine.unitPrice !== null && previousLine.unitPrice !== undefined) return false;
+  if (
+    line.priceComparisonBasis !== "unit_price" &&
+    line.priceComparisonBasis !== "blocked_multiplier"
+  ) {
+    return false;
+  }
+  if (roundMoney(previousLine.lineTotal) >= roundMoney(line.lineTotal)) return false;
+
+  if (typeof line.unitPrice === "number") {
+    return Math.abs(roundMoney(previousLine.lineTotal) - roundMoney(line.unitPrice)) <= MONEY_TOLERANCE;
+  }
+
+  return (
+    hasWeightUnitSignal(previousLine.rawName) &&
+    normalizeDuplicateReceiptName(previousLine.rawName) ===
+      normalizeDuplicateReceiptName(line.rawName)
+  );
+}
+
+function hasWeightUnitSignal(value: string) {
+  return /ק["'״׳]?ג/u.test(value);
+}
+
+function normalizeDuplicateReceiptName(value: string) {
+  return value
+    .replace(/ק["'״׳]?ג/gu, " ")
+    .replace(/[^\p{L}\p{N}]+/gu, " ")
+    .replace(/\s+/gu, " ")
+    .trim();
+}
+
 function doesMultiplierReconcile(
   line: ReceiptLineInput,
   multiplier: UnitPriceMultiplier,
@@ -1247,9 +1406,21 @@ function roundMoney(value: number) {
 }
 
 function normalizeOcrLine(value: string) {
-  return value
+  const normalized = value
     .replace(/\u200f|\u200e/gu, "")
     .replace(/[|]/gu, " ")
     .replace(/\s+/gu, " ")
     .trim();
+  return normalizeRtlSplitMoneyFragments(normalized);
+}
+
+function normalizeRtlSplitMoneyFragments(value: string) {
+  return value.replace(
+    RTL_SPLIT_MONEY_FRAGMENT_PATTERN,
+    (_match, centsA, _separatorA, wholeA, centsB, _separatorB, wholeB) => {
+      const cents = String(centsA ?? centsB);
+      const whole = String(wholeA ?? wholeB).replace(/^0+(?=\d)/u, "");
+      return `${whole}.${cents}`;
+    },
+  );
 }

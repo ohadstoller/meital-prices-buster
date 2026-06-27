@@ -1,0 +1,2860 @@
+{
+  "artifactKind": "carrefour_store_metadata_coverage",
+  "artifactVersion": "1.0",
+  "branchLabels": {
+    "108": "קרפור סיטי  פנקס",
+    "116": "קרפור סיטי  כיכר דיזינגוף",
+    "117": "סינמה סיטי",
+    "119": "קרפור כרכור",
+    "120": "היפר אופקים",
+    "121": "קרפור טמרה",
+    "123": "מרקט בית שמש האמוראי",
+    "124": "מרקט יבנה דואני",
+    "125": "קרפור יבנה נאות שמיר",
+    "126": "היפר עפולה",
+    "127": "היפר נתיבות מרכז",
+    "128": "היפר ירושלים תלפיות",
+    "129": "קרפור קרית שמונה",
+    "132": "קרפור סיטי  ויצמן תל אביב",
+    "140": "קרפור סיטי  גרינברג חיפה",
+    "183": "קרפור סיטי עוזיאל בת ים",
+    "191": "בעיר ויצמן חולון",
+    "205": "קרפור מרקט  לה גרדיה",
+    "213": "קרפור סיטי  אבן גבירול",
+    "221": "קרפור מרקט  מגדל נחום",
+    "256": "קרפור סיטי רמת יוסף",
+    "329": "קרפור סיטי  נאות רחל",
+    "337": "קרפור סיטי  נאות אפקה",
+    "345": "קרפור סיטי  נאות שושנים",
+    "353": "קרפור סיטי  הצרכנייה אשדוד ד",
+    "400": "קרפור סיטי  קניון כפר סבא (1030)",
+    "401": "קרפור סיטי  הוד השרון (1040)",
+    "402": "קרפור סיטי  לב דיזנגוף (1090)",
+    "403": "קרפור סיטי  הצרכנייה רמלה (1112)",
+    "405": "קרפור סיטי  נווה כרמית (1147)",
+    "406": "קרפור סיטי  מכבים (1150)",
+    "407": "בעיר חפץ חיים (1171)",
+    "408": "קרפור סיטי  צמרות (1190)",
+    "411": "קרפור סיטי  מגדלי דוד (1236)",
+    "413": "קרפור סיטי  בילינסון פ\"ת (1279)",
+    "414": "קרפור סיטי  מאוז אביב (1295)",
+    "415": "קרפור סיטי  רמת אביב ג (1309)",
+    "416": "בעיר שדרות B (1340)",
+    "470": "קרפור מגדלי כרמל (4640)",
+    "493": "קרפור הרואה רמת גן",
+    "515": "קרפור רווה רמת גן",
+    "523": "קרפור סיטי דימונה",
+    "558": "קרפור סיטי  רמת החייל",
+    "580": "קרפור סיטי  עמק ברכה",
+    "610": "קרפור סיטי  הצרכניה רובע ט ב'ש",
+    "620": "קרפור סיטי  ירושלים נתניה",
+    "698": "קרפור סיטי  בית אבות",
+    "701": "קרפור סיטי  קרית אונו",
+    "752": "קרפור סיטי  רמת אפעל",
+    "820": "קרפור מרכז רעננה",
+    "830": "קרפור גולן רעננה",
+    "850": "קרפור סיטי  קרית שרת",
+    "870": "קרפור סיטי  ותיקים רעננה",
+    "906": "קרפור סיטי  מרכז נתניה",
+    "914": "קרפור סיטי  נווה אביבים",
+    "981": "קרפור סיטי אזורים נתניה",
+    "1139": "קרפור סיטי  רון כפר סבא (1139)",
+    "1201": "קרפור מרקט  יהלומים (1201)",
+    "1228": "קרפור מרקט  תל כביר (1228)",
+    "1252": "קרפור מעלה אילת (1252)",
+    "1430": "קרפור סיטי  קיראון (1430)",
+    "2040": "קרפור כרמליה (2040)",
+    "2070": "קרפור סיטי  כפר יונה דרום (2070)",
+    "2150": "קרפור מרקט   אילת (2150)",
+    "2180": "קרפור סיטי  אבן יהודה (2180)",
+    "2190": "קרפור סיטי  גני העיר רחובות (2190)",
+    "2230": "קרפור מרקט  גני אביב לוד (2230)",
+    "2240": "קרפור מרקט  בית וגן ק.אתא (2240)",
+    "2310": "קרפור מרקט  גן יבנה (2310)",
+    "2320": "קרפור סיטי  קניון גבעתיים (2320)",
+    "2330": "קרפור סיטי  אשדוד י\"ב (2330)",
+    "2410": "קרפור מרקט  עיר ימים נתניה (2410)",
+    "2470": "קרפור מרקט  נאות חן חדרה (2470)",
+    "2490": "קרפור סיטי  כפר שלם (2490)",
+    "2518": "בעיר פארק הירקון (2518)",
+    "2530": "בעיר בת גלים (2530)",
+    "2540": "קרפור מרקט  מודיעין שמשוני (2540)",
+    "2577": "קרפור סיטי לב נתניה (2577)",
+    "2730": "קרפור מרקט מגדל העמק (2730)",
+    "2740": "קרפור מרקט  שרונה רחובות (2740)",
+    "2750": "קרפור  עמישב פ\"ת (2750)",
+    "2840": "קרפור מרקט  אשדוד ח (2840)",
+    "2960": "קרפור סיטי  נוף זכרון (2960)",
+    "2976": "קרפור סיטי  צפון באר-שבע (2976)",
+    "3020": "קרפור מרקט בית אליעזר (3020)",
+    "3050": "קרפור סיטי  כפר יונה (3050)",
+    "3174": "קרפור סיטי  בר אילן (3174)",
+    "3180": "קרפור סיטי  רמות צהלה (3180)",
+    "3210": "קרפור סיטי לב אשקלון (3210)",
+    "3280": "קרפור סיטי  אלוני השרון נתניה (3280)",
+    "3300": "קרפור מרקט  קניון אביה (3300)",
+    "3420": "קרפור מרקט  אלנבי ירושלים (3420)",
+    "3440": "קרפור סיטי  מזכרת בתיה (3440)",
+    "3506": "קרפור סיטי  גבעת סביון (3506)",
+    "3580": "קרפור סיטי  רמות אלון (3580)",
+    "3600": "קרפור מרקט  שטמפפר פ\"ת (3600)",
+    "3610": "שוק מהדרין הרצל חיפה (3610)",
+    "3680": "קרפור מרקט בית שמש (3680)",
+    "3700": "קרפור מרקט  נווה זאב (3700)",
+    "3740": "קרפור מרקט  אפרידר אשקלון (3740)",
+    "3850": "קרפור סיטי  בית הכרם (3850)",
+    "3990": "קרפור סיטי  תל ברוך (3990)",
+    "4110": "קרפור מרקט לב הרצלה (4110)",
+    "4120": "קרפור הדר הרצליה (4120)",
+    "4130": "קרפור סיטי  נווה אמירים (4130)",
+    "4150": "קרפור סיטי  הרצליה פיתוח (4150)",
+    "4160": "קרפור סיטי  נוף ים (4160)",
+    "4170": "בעיר נווה עמל (4170)",
+    "4200": "קרפור סיטי  זרובבל רמה\"ש (4200)",
+    "4220": "קרפור סיטי  נצר סירני (4220)",
+    "4270": "אלעד קרפור מרקט (4270)",
+    "4280": "קרפור מרקט  אודיטוריום חיפה (4280)",
+    "4420": "קרפור מרקט  אואזיס רמת גן  (4420) (4420)",
+    "5204": "כפר סבא @ קוויק",
+    "5304": "קרפור אונליין   כפר סבא @ קרפור (5304)",
+    "9032": "@ יהלומים ביתן (9032)",
+    "002": "קרפור מרקט  אשקלון חאן",
+    "004": "קרפור היפר   אשקלון צפוני",
+    "009": "קרפור היפר   רעננה",
+    "010": "קרפור היפר   כפר סבא",
+    "012": "פתח תקוה בר כוכבא",
+    "019": "קרפור מרקט  תל מונד",
+    "026": "קרפור מרקט    ראש העין",
+    "030": "קרפור מרקט אילת",
+    "033": "קרפור היפר   בית שמש",
+    "037": "קרפור מרקט  אור יהודה",
+    "041": "קרפור היפר אור עקיבא",
+    "044": "קרפור מרקט  מעלות",
+    "046": "קרפור מרקט  רמלה",
+    "055": "קרפור היפר דליית אל כרמל",
+    "056": "קרפור מרקט  ערד",
+    "057": "קרפור מרקט  בית שאן",
+    "059": "קרפור מרקט  קרית גת",
+    "060": "קרפור מרקט  אשדוד בסיטי ש.ש.ה",
+    "061": "קרפור מרקט נתניה בסיטי",
+    "062": "קרפור סיטי  מודיעין בסיטי",
+    "063": "קרפור מרקט ראשלצ בסיטי",
+    "064": "קרפור סיטי  הרצליה ליד הבית",
+    "065": "קרפור מרקט אשקלון",
+    "067": "קרפור סיטי  חולון בסיטי",
+    "068": "קרפור מרקט  אשקלון סיטי ברנע",
+    "073": "קרפור מרקט  עתלית",
+    "074": "קרפור רמלה לוין",
+    "080": "יינות ביתן טבעון",
+    "081": "קרפור סיטי  ראשון מערב",
+    "083": "קרפור סיטי  צור יצחק",
+    "084": "קרפור סיטי  מתן",
+    "085": "קרפור סיטי  מנחם בגין 152 תא",
+    "089": "קרפור סיטי TLV  תל אביב",
+    "091": "קרפור מרקט ריינס"
+  },
+  "generatedAt": "2026-06-25T20:42:06.131Z",
+  "storeRows": [
+    {
+      "address": "הרצל 33",
+      "city": null,
+      "externalStoreId": "002",
+      "name": "קרפור מרקט  אשקלון חאן",
+      "raw": {
+        "Address": "הרצל 33",
+        "City": "7100",
+        "StoreID": "002",
+        "StoreName": "קרפור מרקט  אשקלון חאן",
+        "StoreType": "1",
+        "picker_label": "קרפור מרקט  אשקלון חאן",
+        "city_code": "7100",
+        "normalized_store_id": "2",
+        "official_store_id": "002"
+      },
+      "storeType": "1"
+    },
+    {
+      "address": "הפנינים 28",
+      "city": null,
+      "externalStoreId": "004",
+      "name": "קרפור היפר   אשקלון צפוני",
+      "raw": {
+        "Address": "הפנינים 28",
+        "City": "7100",
+        "StoreID": "004",
+        "StoreName": "קרפור היפר   אשקלון צפוני",
+        "StoreType": "1",
+        "picker_label": "קרפור היפר   אשקלון צפוני",
+        "city_code": "7100",
+        "normalized_store_id": "4",
+        "official_store_id": "004"
+      },
+      "storeType": "1"
+    },
+    {
+      "address": "זרחין 12",
+      "city": null,
+      "externalStoreId": "009",
+      "name": "קרפור היפר   רעננה",
+      "raw": {
+        "Address": "זרחין 12",
+        "City": "8700",
+        "StoreID": "009",
+        "StoreName": "קרפור היפר   רעננה",
+        "StoreType": "1",
+        "picker_label": "קרפור היפר   רעננה",
+        "city_code": "8700",
+        "normalized_store_id": "9",
+        "official_store_id": "009"
+      },
+      "storeType": "1"
+    },
+    {
+      "address": "השקמה 21",
+      "city": null,
+      "externalStoreId": "010",
+      "name": "קרפור היפר   כפר סבא",
+      "raw": {
+        "Address": "השקמה 21",
+        "City": "6900",
+        "StoreID": "010",
+        "StoreName": "קרפור היפר   כפר סבא",
+        "StoreType": "1",
+        "picker_label": "קרפור היפר   כפר סבא",
+        "city_code": "6900",
+        "normalized_store_id": "10",
+        "official_store_id": "010"
+      },
+      "storeType": "1"
+    },
+    {
+      "address": "בר כוכבא 63 ,פתח תקווה",
+      "city": null,
+      "externalStoreId": "012",
+      "name": "פתח תקוה בר כוכבא",
+      "raw": {
+        "Address": "בר כוכבא 63 ,פתח תקווה",
+        "City": "7900",
+        "StoreID": "012",
+        "StoreName": "פתח תקוה בר כוכבא",
+        "StoreType": "1",
+        "picker_label": "פתח תקוה בר כוכבא",
+        "city_code": "7900",
+        "normalized_store_id": "12",
+        "official_store_id": "012"
+      },
+      "storeType": "1"
+    },
+    {
+      "address": "בני דרור 8",
+      "city": null,
+      "externalStoreId": "019",
+      "name": "קרפור מרקט  תל מונד",
+      "raw": {
+        "Address": "בני דרור 8",
+        "City": "154",
+        "StoreID": "019",
+        "StoreName": "קרפור מרקט  תל מונד",
+        "StoreType": "1",
+        "picker_label": "קרפור מרקט  תל מונד",
+        "city_code": "154",
+        "normalized_store_id": "19",
+        "official_store_id": "019"
+      },
+      "storeType": "1"
+    },
+    {
+      "address": "יהושע בן נון 77",
+      "city": null,
+      "externalStoreId": "026",
+      "name": "קרפור מרקט    ראש העין",
+      "raw": {
+        "Address": "יהושע בן נון 77",
+        "City": "2640",
+        "StoreID": "026",
+        "StoreName": "קרפור מרקט    ראש העין",
+        "StoreType": "1",
+        "picker_label": "קרפור מרקט    ראש העין",
+        "city_code": "2640",
+        "normalized_store_id": "26",
+        "official_store_id": "026"
+      },
+      "storeType": "1"
+    },
+    {
+      "address": "חטיבת גולני 41",
+      "city": null,
+      "externalStoreId": "030",
+      "name": "קרפור מרקט אילת",
+      "raw": {
+        "Address": "חטיבת גולני 41",
+        "City": "2600",
+        "StoreID": "030",
+        "StoreName": "קרפור מרקט אילת",
+        "StoreType": "1",
+        "picker_label": "קרפור מרקט אילת",
+        "city_code": "2600",
+        "normalized_store_id": "30",
+        "official_store_id": "030"
+      },
+      "storeType": "1"
+    },
+    {
+      "address": "שדרות יגאל אלון ,מרכז ביג",
+      "city": null,
+      "externalStoreId": "033",
+      "name": "קרפור היפר   בית שמש",
+      "raw": {
+        "Address": "שדרות יגאל אלון ,מרכז ביג",
+        "City": "2610",
+        "StoreID": "033",
+        "StoreName": "קרפור היפר   בית שמש",
+        "StoreType": "1",
+        "picker_label": "קרפור היפר   בית שמש",
+        "city_code": "2610",
+        "normalized_store_id": "33",
+        "official_store_id": "033"
+      },
+      "storeType": "1"
+    },
+    {
+      "address": "המפעל 13",
+      "city": null,
+      "externalStoreId": "037",
+      "name": "קרפור מרקט  אור יהודה",
+      "raw": {
+        "Address": "המפעל 13",
+        "City": "2400",
+        "StoreID": "037",
+        "StoreName": "קרפור מרקט  אור יהודה",
+        "StoreType": "1",
+        "picker_label": "קרפור מרקט  אור יהודה",
+        "city_code": "2400",
+        "normalized_store_id": "37",
+        "official_store_id": "037"
+      },
+      "storeType": "1"
+    },
+    {
+      "address": "האילן 2 א.ת צפוני אור עקיבא",
+      "city": null,
+      "externalStoreId": "041",
+      "name": "קרפור היפר אור עקיבא",
+      "raw": {
+        "Address": "האילן 2 א.ת צפוני אור עקיבא",
+        "City": "1020",
+        "StoreID": "041",
+        "StoreName": "קרפור היפר אור עקיבא",
+        "StoreType": "1",
+        "picker_label": "קרפור היפר אור עקיבא",
+        "city_code": "1020",
+        "normalized_store_id": "41",
+        "official_store_id": "041"
+      },
+      "storeType": "1"
+    },
+    {
+      "address": "שלמה שרירא 3 מעלות תרשיחא",
+      "city": null,
+      "externalStoreId": "044",
+      "name": "קרפור מרקט  מעלות",
+      "raw": {
+        "Address": "שלמה שרירא 3 מעלות תרשיחא",
+        "City": "1063",
+        "StoreID": "044",
+        "StoreName": "קרפור מרקט  מעלות",
+        "StoreType": "1",
+        "picker_label": "קרפור מרקט  מעלות",
+        "city_code": "1063",
+        "normalized_store_id": "44",
+        "official_store_id": "044"
+      },
+      "storeType": "1"
+    },
+    {
+      "address": "קלאוזנר 10",
+      "city": null,
+      "externalStoreId": "046",
+      "name": "קרפור מרקט  רמלה",
+      "raw": {
+        "Address": "קלאוזנר 10",
+        "City": "8500",
+        "StoreID": "046",
+        "StoreName": "קרפור מרקט  רמלה",
+        "StoreType": "1",
+        "picker_label": "קרפור מרקט  רמלה",
+        "city_code": "8500",
+        "normalized_store_id": "46",
+        "official_store_id": "046"
+      },
+      "storeType": "1"
+    },
+    {
+      "address": "דרך ראשית 672 כיכר חמוד אל-קארה",
+      "city": null,
+      "externalStoreId": "055",
+      "name": "קרפור היפר דליית אל כרמל",
+      "raw": {
+        "Address": "דרך ראשית 672 כיכר חמוד אל-קארה",
+        "City": "494",
+        "StoreID": "055",
+        "StoreName": "קרפור היפר דליית אל כרמל",
+        "StoreType": "1",
+        "picker_label": "קרפור היפר דליית אל כרמל",
+        "city_code": "494",
+        "normalized_store_id": "55",
+        "official_store_id": "055"
+      },
+      "storeType": "1"
+    },
+    {
+      "address": "התעשיה 60",
+      "city": null,
+      "externalStoreId": "056",
+      "name": "קרפור מרקט  ערד",
+      "raw": {
+        "Address": "התעשיה 60",
+        "City": "2560",
+        "StoreID": "056",
+        "StoreName": "קרפור מרקט  ערד",
+        "StoreType": "1",
+        "picker_label": "קרפור מרקט  ערד",
+        "city_code": "2560",
+        "normalized_store_id": "56",
+        "official_store_id": "056"
+      },
+      "storeType": "1"
+    },
+    {
+      "address": "א.ת צפוני בית שאן",
+      "city": null,
+      "externalStoreId": "057",
+      "name": "קרפור מרקט  בית שאן",
+      "raw": {
+        "Address": "א.ת צפוני בית שאן",
+        "City": "9200",
+        "StoreID": "057",
+        "StoreName": "קרפור מרקט  בית שאן",
+        "StoreType": "1",
+        "picker_label": "קרפור מרקט  בית שאן",
+        "city_code": "9200",
+        "normalized_store_id": "57",
+        "official_store_id": "057"
+      },
+      "storeType": "1"
+    },
+    {
+      "address": "אסתר המלכה 19",
+      "city": null,
+      "externalStoreId": "059",
+      "name": "קרפור מרקט  קרית גת",
+      "raw": {
+        "Address": "אסתר המלכה 19",
+        "City": "2630",
+        "StoreID": "059",
+        "StoreName": "קרפור מרקט  קרית גת",
+        "StoreType": "1",
+        "picker_label": "קרפור מרקט  קרית גת",
+        "city_code": "2630",
+        "normalized_store_id": "59",
+        "official_store_id": "059"
+      },
+      "storeType": "1"
+    },
+    {
+      "address": "השייטים 9",
+      "city": null,
+      "externalStoreId": "060",
+      "name": "קרפור מרקט  אשדוד בסיטי ש.ש.ה",
+      "raw": {
+        "Address": "השייטים 9",
+        "City": "70",
+        "StoreID": "060",
+        "StoreName": "קרפור מרקט  אשדוד בסיטי ש.ש.ה",
+        "StoreType": "1",
+        "picker_label": "קרפור מרקט  אשדוד בסיטי ש.ש.ה",
+        "city_code": "70",
+        "normalized_store_id": "60",
+        "official_store_id": "060"
+      },
+      "storeType": "1"
+    },
+    {
+      "address": "האר\"י 12",
+      "city": null,
+      "externalStoreId": "061",
+      "name": "קרפור מרקט נתניה בסיטי",
+      "raw": {
+        "Address": "האר\"י 12",
+        "City": "7400",
+        "StoreID": "061",
+        "StoreName": "קרפור מרקט נתניה בסיטי",
+        "StoreType": "1",
+        "picker_label": "קרפור מרקט נתניה בסיטי",
+        "city_code": "7400",
+        "normalized_store_id": "61",
+        "official_store_id": "061"
+      },
+      "storeType": "1"
+    },
+    {
+      "address": "עמק החולה 76",
+      "city": null,
+      "externalStoreId": "062",
+      "name": "קרפור סיטי  מודיעין בסיטי",
+      "raw": {
+        "Address": "עמק החולה 76",
+        "City": "1200",
+        "StoreID": "062",
+        "StoreName": "קרפור סיטי  מודיעין בסיטי",
+        "StoreType": "1",
+        "picker_label": "קרפור סיטי  מודיעין בסיטי",
+        "city_code": "1200",
+        "normalized_store_id": "62",
+        "official_store_id": "062"
+      },
+      "storeType": "1"
+    },
+    {
+      "address": "החלמונית 29",
+      "city": null,
+      "externalStoreId": "063",
+      "name": "קרפור מרקט ראשלצ בסיטי",
+      "raw": {
+        "Address": "החלמונית 29",
+        "City": "8300",
+        "StoreID": "063",
+        "StoreName": "קרפור מרקט ראשלצ בסיטי",
+        "StoreType": "1",
+        "picker_label": "קרפור מרקט ראשלצ בסיטי",
+        "city_code": "8300",
+        "normalized_store_id": "63",
+        "official_store_id": "063"
+      },
+      "storeType": "1"
+    },
+    {
+      "address": "רבי עקיבא 50",
+      "city": null,
+      "externalStoreId": "064",
+      "name": "קרפור סיטי  הרצליה ליד הבית",
+      "raw": {
+        "Address": "רבי עקיבא 50",
+        "City": "6400",
+        "StoreID": "064",
+        "StoreName": "קרפור סיטי  הרצליה ליד הבית",
+        "StoreType": "1",
+        "picker_label": "קרפור סיטי  הרצליה ליד הבית",
+        "city_code": "6400",
+        "normalized_store_id": "64",
+        "official_store_id": "064"
+      },
+      "storeType": "1"
+    },
+    {
+      "address": "קיבוץ גלויות 5",
+      "city": null,
+      "externalStoreId": "065",
+      "name": "קרפור מרקט אשקלון",
+      "raw": {
+        "Address": "קיבוץ גלויות 5",
+        "City": "7100",
+        "StoreID": "065",
+        "StoreName": "קרפור מרקט אשקלון",
+        "StoreType": "1",
+        "picker_label": "קרפור מרקט אשקלון",
+        "city_code": "7100",
+        "normalized_store_id": "65",
+        "official_store_id": "065"
+      },
+      "storeType": "1"
+    },
+    {
+      "address": "המרגנית 2",
+      "city": null,
+      "externalStoreId": "067",
+      "name": "קרפור סיטי  חולון בסיטי",
+      "raw": {
+        "Address": "המרגנית 2",
+        "City": "6600",
+        "StoreID": "067",
+        "StoreName": "קרפור סיטי  חולון בסיטי",
+        "StoreType": "1",
+        "picker_label": "קרפור סיטי  חולון בסיטי",
+        "city_code": "6600",
+        "normalized_store_id": "67",
+        "official_store_id": "067"
+      },
+      "storeType": "1"
+    },
+    {
+      "address": "הודית לייפר מילר 6",
+      "city": null,
+      "externalStoreId": "068",
+      "name": "קרפור מרקט  אשקלון סיטי ברנע",
+      "raw": {
+        "Address": "הודית לייפר מילר 6",
+        "City": "7100",
+        "StoreID": "068",
+        "StoreName": "קרפור מרקט  אשקלון סיטי ברנע",
+        "StoreType": "1",
+        "picker_label": "קרפור מרקט  אשקלון סיטי ברנע",
+        "city_code": "7100",
+        "normalized_store_id": "68",
+        "official_store_id": "068"
+      },
+      "storeType": "1"
+    },
+    {
+      "address": "רחוב הרדוף מרכז מסחרי",
+      "city": null,
+      "externalStoreId": "073",
+      "name": "קרפור מרקט  עתלית",
+      "raw": {
+        "Address": "רחוב הרדוף מרכז מסחרי",
+        "City": "53",
+        "StoreID": "073",
+        "StoreName": "קרפור מרקט  עתלית",
+        "StoreType": "1",
+        "picker_label": "קרפור מרקט  עתלית",
+        "city_code": "53",
+        "normalized_store_id": "73",
+        "official_store_id": "073"
+      },
+      "storeType": "1"
+    },
+    {
+      "address": "אבא אחימאיר 1 קרית מנחם",
+      "city": null,
+      "externalStoreId": "074",
+      "name": "קרפור רמלה לוין",
+      "raw": {
+        "Address": "אבא אחימאיר 1 קרית מנחם",
+        "City": "8500",
+        "StoreID": "074",
+        "StoreName": "קרפור רמלה לוין",
+        "StoreType": "1",
+        "picker_label": "קרפור רמלה לוין",
+        "city_code": "8500",
+        "normalized_store_id": "74",
+        "official_store_id": "074"
+      },
+      "storeType": "1"
+    },
+    {
+      "address": "קק\"ל 16 קרית טבעון",
+      "city": null,
+      "externalStoreId": "080",
+      "name": "יינות ביתן טבעון",
+      "raw": {
+        "Address": "קק\"ל 16 קרית טבעון",
+        "City": "2300",
+        "StoreID": "080",
+        "StoreName": "יינות ביתן טבעון",
+        "StoreType": "1",
+        "picker_label": "יינות ביתן טבעון",
+        "city_code": "2300",
+        "normalized_store_id": "80",
+        "official_store_id": "080"
+      },
+      "storeType": "1"
+    },
+    {
+      "address": "השירה העברית 10",
+      "city": null,
+      "externalStoreId": "081",
+      "name": "קרפור סיטי  ראשון מערב",
+      "raw": {
+        "Address": "השירה העברית 10",
+        "City": "8300",
+        "StoreID": "081",
+        "StoreName": "קרפור סיטי  ראשון מערב",
+        "StoreType": "1",
+        "picker_label": "קרפור סיטי  ראשון מערב",
+        "city_code": "8300",
+        "normalized_store_id": "81",
+        "official_store_id": "081"
+      },
+      "storeType": "1"
+    },
+    {
+      "address": "א.ת מסחרי צור יצחק",
+      "city": null,
+      "externalStoreId": "083",
+      "name": "קרפור סיטי  צור יצחק",
+      "raw": {
+        "Address": "א.ת מסחרי צור יצחק",
+        "City": "1345",
+        "StoreID": "083",
+        "StoreName": "קרפור סיטי  צור יצחק",
+        "StoreType": "1",
+        "picker_label": "קרפור סיטי  צור יצחק",
+        "city_code": "1345",
+        "normalized_store_id": "83",
+        "official_store_id": "083"
+      },
+      "storeType": "1"
+    },
+    {
+      "address": "הדר 84",
+      "city": null,
+      "externalStoreId": "084",
+      "name": "קרפור סיטי  מתן",
+      "raw": {
+        "Address": "הדר 84",
+        "City": "1315",
+        "StoreID": "084",
+        "StoreName": "קרפור סיטי  מתן",
+        "StoreType": "1",
+        "picker_label": "קרפור סיטי  מתן",
+        "city_code": "1315",
+        "normalized_store_id": "84",
+        "official_store_id": "084"
+      },
+      "storeType": "1"
+    },
+    {
+      "address": "מנחם בגין 152",
+      "city": null,
+      "externalStoreId": "085",
+      "name": "קרפור סיטי  מנחם בגין 152 תא",
+      "raw": {
+        "Address": "מנחם בגין 152",
+        "City": "5000",
+        "StoreID": "085",
+        "StoreName": "קרפור סיטי  מנחם בגין 152 תא",
+        "StoreType": "1",
+        "picker_label": "קרפור סיטי  מנחם בגין 152 תא",
+        "city_code": "5000",
+        "normalized_store_id": "85",
+        "official_store_id": "085"
+      },
+      "storeType": "1"
+    },
+    {
+      "address": "קניון גינדי - רחוב קרליבך תל אביב",
+      "city": null,
+      "externalStoreId": "089",
+      "name": "קרפור סיטי TLV  תל אביב",
+      "raw": {
+        "Address": "קניון גינדי - רחוב קרליבך תל אביב",
+        "City": "5000",
+        "StoreID": "089",
+        "StoreName": "קרפור סיטי TLV  תל אביב",
+        "StoreType": "1",
+        "picker_label": "קרפור סיטי TLV  תל אביב",
+        "city_code": "5000",
+        "normalized_store_id": "89",
+        "official_store_id": "089"
+      },
+      "storeType": "1"
+    },
+    {
+      "address": "ריינס 6 שכונת קרית משה",
+      "city": null,
+      "externalStoreId": "091",
+      "name": "קרפור מרקט ריינס",
+      "raw": {
+        "Address": "ריינס 6 שכונת קרית משה",
+        "City": "3000",
+        "StoreID": "091",
+        "StoreName": "קרפור מרקט ריינס",
+        "StoreType": "1",
+        "picker_label": "קרפור מרקט ריינס",
+        "city_code": "3000",
+        "normalized_store_id": "91",
+        "official_store_id": "091"
+      },
+      "storeType": "1"
+    },
+    {
+      "address": "46-50 פנקס",
+      "city": null,
+      "externalStoreId": "108",
+      "name": "קרפור סיטי  פנקס",
+      "raw": {
+        "Address": "46-50 פנקס",
+        "City": "5000",
+        "StoreID": "108",
+        "StoreName": "קרפור סיטי  פנקס",
+        "StoreType": "1",
+        "picker_label": "קרפור סיטי  פנקס",
+        "city_code": "5000",
+        "normalized_store_id": "108",
+        "official_store_id": "108"
+      },
+      "storeType": "1"
+    },
+    {
+      "address": "9 ככר דיזנגוף",
+      "city": null,
+      "externalStoreId": "116",
+      "name": "קרפור סיטי  כיכר דיזינגוף",
+      "raw": {
+        "Address": "9 ככר דיזנגוף",
+        "City": "5000",
+        "StoreID": "116",
+        "StoreName": "קרפור סיטי  כיכר דיזינגוף",
+        "StoreType": "1",
+        "picker_label": "קרפור סיטי  כיכר דיזינגוף",
+        "city_code": "5000",
+        "normalized_store_id": "116",
+        "official_store_id": "116"
+      },
+      "storeType": "1"
+    },
+    {
+      "address": "סינמה סיטי",
+      "city": null,
+      "externalStoreId": "117",
+      "name": "סינמה סיטי",
+      "raw": {
+        "Address": "סינמה סיטי",
+        "City": "9000",
+        "StoreID": "117",
+        "StoreName": "סינמה סיטי",
+        "StoreType": "1",
+        "picker_label": "סינמה סיטי",
+        "city_code": "9000",
+        "normalized_store_id": "117",
+        "official_store_id": "117"
+      },
+      "storeType": "1"
+    },
+    {
+      "address": "שדרות מחנה שמונים 4&#x0D;",
+      "city": null,
+      "externalStoreId": "119",
+      "name": "קרפור כרכור",
+      "raw": {
+        "Address": "שדרות מחנה שמונים 4&#x0D;",
+        "City": "7800",
+        "StoreID": "119",
+        "StoreName": "קרפור כרכור",
+        "StoreType": "1",
+        "picker_label": "קרפור כרכור",
+        "city_code": "7800",
+        "normalized_store_id": "119",
+        "official_store_id": "119"
+      },
+      "storeType": "1"
+    },
+    {
+      "address": "אופקים",
+      "city": null,
+      "externalStoreId": "120",
+      "name": "היפר אופקים",
+      "raw": {
+        "Address": "אופקים",
+        "City": "31",
+        "StoreID": "120",
+        "StoreName": "היפר אופקים",
+        "StoreType": "1",
+        "picker_label": "היפר אופקים",
+        "city_code": "31",
+        "normalized_store_id": "120",
+        "official_store_id": "120"
+      },
+      "storeType": "1"
+    },
+    {
+      "address": "טמרה",
+      "city": null,
+      "externalStoreId": "121",
+      "name": "קרפור טמרה",
+      "raw": {
+        "Address": "טמרה",
+        "City": "8900",
+        "StoreID": "121",
+        "StoreName": "קרפור טמרה",
+        "StoreType": "1",
+        "picker_label": "קרפור טמרה",
+        "city_code": "8900",
+        "normalized_store_id": "121",
+        "official_store_id": "121"
+      },
+      "storeType": "1"
+    },
+    {
+      "address": "שד' האמרואים 28",
+      "city": null,
+      "externalStoreId": "123",
+      "name": "מרקט בית שמש האמוראי",
+      "raw": {
+        "Address": "שד' האמרואים 28",
+        "City": "2610",
+        "StoreID": "123",
+        "StoreName": "מרקט בית שמש האמוראי",
+        "StoreType": "1",
+        "picker_label": "מרקט בית שמש האמוראי",
+        "city_code": "2610",
+        "normalized_store_id": "123",
+        "official_store_id": "123"
+      },
+      "storeType": "1"
+    },
+    {
+      "address": "דואני 42",
+      "city": null,
+      "externalStoreId": "124",
+      "name": "מרקט יבנה דואני",
+      "raw": {
+        "Address": "דואני 42",
+        "City": "2660",
+        "StoreID": "124",
+        "StoreName": "מרקט יבנה דואני",
+        "StoreType": "1",
+        "picker_label": "מרקט יבנה דואני",
+        "city_code": "2660",
+        "normalized_store_id": "124",
+        "official_store_id": "124"
+      },
+      "storeType": "1"
+    },
+    {
+      "address": "הרצל 19",
+      "city": null,
+      "externalStoreId": "125",
+      "name": "קרפור יבנה נאות שמיר",
+      "raw": {
+        "Address": "הרצל 19",
+        "City": "2660",
+        "StoreID": "125",
+        "StoreName": "קרפור יבנה נאות שמיר",
+        "StoreType": "1",
+        "picker_label": "קרפור יבנה נאות שמיר",
+        "city_code": "2660",
+        "normalized_store_id": "125",
+        "official_store_id": "125"
+      },
+      "storeType": "1"
+    },
+    {
+      "address": "שדרות מנחם בגין 53 , עפולה",
+      "city": null,
+      "externalStoreId": "126",
+      "name": "היפר עפולה",
+      "raw": {
+        "Address": "שדרות מנחם בגין 53 , עפולה",
+        "City": "7700",
+        "StoreID": "126",
+        "StoreName": "היפר עפולה",
+        "StoreType": "1",
+        "picker_label": "היפר עפולה",
+        "city_code": "7700",
+        "normalized_store_id": "126",
+        "official_store_id": "126"
+      },
+      "storeType": "1"
+    },
+    {
+      "address": "בעלי המלאכה 3 , נתיבות",
+      "city": null,
+      "externalStoreId": "127",
+      "name": "היפר נתיבות מרכז",
+      "raw": {
+        "Address": "בעלי המלאכה 3 , נתיבות",
+        "City": "246",
+        "StoreID": "127",
+        "StoreName": "היפר נתיבות מרכז",
+        "StoreType": "1",
+        "picker_label": "היפר נתיבות מרכז",
+        "city_code": "246",
+        "normalized_store_id": "127",
+        "official_store_id": "127"
+      },
+      "storeType": "1"
+    },
+    {
+      "address": "האומן 14, ירושלים",
+      "city": null,
+      "externalStoreId": "128",
+      "name": "היפר ירושלים תלפיות",
+      "raw": {
+        "Address": "האומן 14, ירושלים",
+        "City": "3000",
+        "StoreID": "128",
+        "StoreName": "היפר ירושלים תלפיות",
+        "StoreType": "1",
+        "picker_label": "היפר ירושלים תלפיות",
+        "city_code": "3000",
+        "normalized_store_id": "128",
+        "official_store_id": "128"
+      },
+      "storeType": "1"
+    },
+    {
+      "address": "טשרניחובסקי 4, קרית שמונה",
+      "city": null,
+      "externalStoreId": "129",
+      "name": "קרפור קרית שמונה",
+      "raw": {
+        "Address": "טשרניחובסקי 4, קרית שמונה",
+        "City": "2800",
+        "StoreID": "129",
+        "StoreName": "קרפור קרית שמונה",
+        "StoreType": "1",
+        "picker_label": "קרפור קרית שמונה",
+        "city_code": "2800",
+        "normalized_store_id": "129",
+        "official_store_id": "129"
+      },
+      "storeType": "1"
+    },
+    {
+      "address": "20 ויצמן",
+      "city": null,
+      "externalStoreId": "132",
+      "name": "קרפור סיטי  ויצמן תל אביב",
+      "raw": {
+        "Address": "20 ויצמן",
+        "City": "5000",
+        "StoreID": "132",
+        "StoreName": "קרפור סיטי  ויצמן תל אביב",
+        "StoreType": "1",
+        "picker_label": "קרפור סיטי  ויצמן תל אביב",
+        "city_code": "5000",
+        "normalized_store_id": "132",
+        "official_store_id": "132"
+      },
+      "storeType": "1"
+    },
+    {
+      "address": "20 א.צ גרינברג",
+      "city": null,
+      "externalStoreId": "140",
+      "name": "קרפור סיטי  גרינברג חיפה",
+      "raw": {
+        "Address": "20 א.צ גרינברג",
+        "City": "4000",
+        "StoreID": "140",
+        "StoreName": "קרפור סיטי  גרינברג חיפה",
+        "StoreType": "1",
+        "picker_label": "קרפור סיטי  גרינברג חיפה",
+        "city_code": "4000",
+        "normalized_store_id": "140",
+        "official_store_id": "140"
+      },
+      "storeType": "1"
+    },
+    {
+      "address": "5 עוזיאל",
+      "city": null,
+      "externalStoreId": "183",
+      "name": "קרפור סיטי עוזיאל בת ים",
+      "raw": {
+        "Address": "5 עוזיאל",
+        "City": "6200",
+        "StoreID": "183",
+        "StoreName": "קרפור סיטי עוזיאל בת ים",
+        "StoreType": "1",
+        "picker_label": "קרפור סיטי עוזיאל בת ים",
+        "city_code": "6200",
+        "normalized_store_id": "183",
+        "official_store_id": "183"
+      },
+      "storeType": "1"
+    },
+    {
+      "address": "48 סוקולוב",
+      "city": null,
+      "externalStoreId": "191",
+      "name": "בעיר ויצמן חולון",
+      "raw": {
+        "Address": "48 סוקולוב",
+        "City": "6600",
+        "StoreID": "191",
+        "StoreName": "בעיר ויצמן חולון",
+        "StoreType": "1",
+        "picker_label": "בעיר ויצמן חולון",
+        "city_code": "6600",
+        "normalized_store_id": "191",
+        "official_store_id": "191"
+      },
+      "storeType": "1"
+    },
+    {
+      "address": "לה גרדיה 78",
+      "city": null,
+      "externalStoreId": "205",
+      "name": "קרפור מרקט  לה גרדיה",
+      "raw": {
+        "Address": "לה גרדיה 78",
+        "City": "5000",
+        "StoreID": "205",
+        "StoreName": "קרפור מרקט  לה גרדיה",
+        "StoreType": "1",
+        "picker_label": "קרפור מרקט  לה גרדיה",
+        "city_code": "5000",
+        "normalized_store_id": "205",
+        "official_store_id": "205"
+      },
+      "storeType": "1"
+    },
+    {
+      "address": "30 אבן גבירול",
+      "city": null,
+      "externalStoreId": "213",
+      "name": "קרפור סיטי  אבן גבירול",
+      "raw": {
+        "Address": "30 אבן גבירול",
+        "City": "5000",
+        "StoreID": "213",
+        "StoreName": "קרפור סיטי  אבן גבירול",
+        "StoreType": "1",
+        "picker_label": "קרפור סיטי  אבן גבירול",
+        "city_code": "5000",
+        "normalized_store_id": "213",
+        "official_store_id": "213"
+      },
+      "storeType": "1"
+    },
+    {
+      "address": "65 שדרות העצמאות",
+      "city": null,
+      "externalStoreId": "221",
+      "name": "קרפור מרקט  מגדל נחום",
+      "raw": {
+        "Address": "65 שדרות העצמאות",
+        "City": "6200",
+        "StoreID": "221",
+        "StoreName": "קרפור מרקט  מגדל נחום",
+        "StoreType": "1",
+        "picker_label": "קרפור מרקט  מגדל נחום",
+        "city_code": "6200",
+        "normalized_store_id": "221",
+        "official_store_id": "221"
+      },
+      "storeType": "1"
+    },
+    {
+      "address": "20 מבצע סיני",
+      "city": null,
+      "externalStoreId": "256",
+      "name": "קרפור סיטי רמת יוסף",
+      "raw": {
+        "Address": "20 מבצע סיני",
+        "City": "6200",
+        "StoreID": "256",
+        "StoreName": "קרפור סיטי רמת יוסף",
+        "StoreType": "1",
+        "picker_label": "קרפור סיטי רמת יוסף",
+        "city_code": "6200",
+        "normalized_store_id": "256",
+        "official_store_id": "256"
+      },
+      "storeType": "1"
+    },
+    {
+      "address": "אילת 36",
+      "city": null,
+      "externalStoreId": "329",
+      "name": "קרפור סיטי  נאות רחל",
+      "raw": {
+        "Address": "אילת 36",
+        "City": "6600",
+        "StoreID": "329",
+        "StoreName": "קרפור סיטי  נאות רחל",
+        "StoreType": "1",
+        "picker_label": "קרפור סיטי  נאות רחל",
+        "city_code": "6600",
+        "normalized_store_id": "329",
+        "official_store_id": "329"
+      },
+      "storeType": "1"
+    },
+    {
+      "address": "15 לאה",
+      "city": null,
+      "externalStoreId": "337",
+      "name": "קרפור סיטי  נאות אפקה",
+      "raw": {
+        "Address": "15 לאה",
+        "City": "5000",
+        "StoreID": "337",
+        "StoreName": "קרפור סיטי  נאות אפקה",
+        "StoreType": "1",
+        "picker_label": "קרפור סיטי  נאות אפקה",
+        "city_code": "5000",
+        "normalized_store_id": "337",
+        "official_store_id": "337"
+      },
+      "storeType": "1"
+    },
+    {
+      "address": "הסתדרות 104",
+      "city": null,
+      "externalStoreId": "345",
+      "name": "קרפור סיטי  נאות שושנים",
+      "raw": {
+        "Address": "הסתדרות 104",
+        "City": "6600",
+        "StoreID": "345",
+        "StoreName": "קרפור סיטי  נאות שושנים",
+        "StoreType": "1",
+        "picker_label": "קרפור סיטי  נאות שושנים",
+        "city_code": "6600",
+        "normalized_store_id": "345",
+        "official_store_id": "345"
+      },
+      "storeType": "1"
+    },
+    {
+      "address": "25 רוגוזין",
+      "city": null,
+      "externalStoreId": "353",
+      "name": "קרפור סיטי  הצרכנייה אשדוד ד",
+      "raw": {
+        "Address": "25 רוגוזין",
+        "City": "70",
+        "StoreID": "353",
+        "StoreName": "קרפור סיטי  הצרכנייה אשדוד ד",
+        "StoreType": "1",
+        "picker_label": "קרפור סיטי  הצרכנייה אשדוד ד",
+        "city_code": "70",
+        "normalized_store_id": "353",
+        "official_store_id": "353"
+      },
+      "storeType": "1"
+    },
+    {
+      "address": "20 כצנלסון",
+      "city": null,
+      "externalStoreId": "400",
+      "name": "קרפור סיטי  קניון כפר סבא (1030)",
+      "raw": {
+        "Address": "20 כצנלסון",
+        "City": "6900",
+        "StoreID": "400",
+        "StoreName": "קרפור סיטי  קניון כפר סבא (1030)",
+        "StoreType": "1",
+        "picker_label": "קרפור סיטי  קניון כפר סבא (1030)",
+        "city_code": "6900",
+        "normalized_store_id": "400",
+        "official_store_id": "400"
+      },
+      "storeType": "1"
+    },
+    {
+      "address": "1 שלום עליכם",
+      "city": null,
+      "externalStoreId": "401",
+      "name": "קרפור סיטי  הוד השרון (1040)",
+      "raw": {
+        "Address": "1 שלום עליכם",
+        "City": "9700",
+        "StoreID": "401",
+        "StoreName": "קרפור סיטי  הוד השרון (1040)",
+        "StoreType": "1",
+        "picker_label": "קרפור סיטי  הוד השרון (1040)",
+        "city_code": "9700",
+        "normalized_store_id": "401",
+        "official_store_id": "401"
+      },
+      "storeType": "1"
+    },
+    {
+      "address": "65  דיזנגוף",
+      "city": null,
+      "externalStoreId": "402",
+      "name": "קרפור סיטי  לב דיזנגוף (1090)",
+      "raw": {
+        "Address": "65  דיזנגוף",
+        "City": "5000",
+        "StoreID": "402",
+        "StoreName": "קרפור סיטי  לב דיזנגוף (1090)",
+        "StoreType": "1",
+        "picker_label": "קרפור סיטי  לב דיזנגוף (1090)",
+        "city_code": "5000",
+        "normalized_store_id": "402",
+        "official_store_id": "402"
+      },
+      "storeType": "1"
+    },
+    {
+      "address": "45 שדרות הרצל",
+      "city": null,
+      "externalStoreId": "403",
+      "name": "קרפור סיטי  הצרכנייה רמלה (1112)",
+      "raw": {
+        "Address": "45 שדרות הרצל",
+        "City": "8500",
+        "StoreID": "403",
+        "StoreName": "קרפור סיטי  הצרכנייה רמלה (1112)",
+        "StoreType": "1",
+        "picker_label": "קרפור סיטי  הצרכנייה רמלה (1112)",
+        "city_code": "8500",
+        "normalized_store_id": "403",
+        "official_store_id": "403"
+      },
+      "storeType": "1"
+    },
+    {
+      "address": "65 זבוטינסקי",
+      "city": null,
+      "externalStoreId": "405",
+      "name": "קרפור סיטי  נווה כרמית (1147)",
+      "raw": {
+        "Address": "65 זבוטינסקי",
+        "City": "8300",
+        "StoreID": "405",
+        "StoreName": "קרפור סיטי  נווה כרמית (1147)",
+        "StoreType": "1",
+        "picker_label": "קרפור סיטי  נווה כרמית (1147)",
+        "city_code": "8300",
+        "normalized_store_id": "405",
+        "official_store_id": "405"
+      },
+      "storeType": "1"
+    },
+    {
+      "address": "מ.מסחרי רננים מכבים",
+      "city": null,
+      "externalStoreId": "406",
+      "name": "קרפור סיטי  מכבים (1150)",
+      "raw": {
+        "Address": "מ.מסחרי רננים מכבים",
+        "City": "1200",
+        "StoreID": "406",
+        "StoreName": "קרפור סיטי  מכבים (1150)",
+        "StoreType": "1",
+        "picker_label": "קרפור סיטי  מכבים (1150)",
+        "city_code": "1200",
+        "normalized_store_id": "406",
+        "official_store_id": "406"
+      },
+      "storeType": "1"
+    },
+    {
+      "address": "הרצל 28",
+      "city": null,
+      "externalStoreId": "407",
+      "name": "בעיר חפץ חיים (1171)",
+      "raw": {
+        "Address": "הרצל 28",
+        "City": "7900",
+        "StoreID": "407",
+        "StoreName": "בעיר חפץ חיים (1171)",
+        "StoreType": "1",
+        "picker_label": "בעיר חפץ חיים (1171)",
+        "city_code": "7900",
+        "normalized_store_id": "407",
+        "official_store_id": "407"
+      },
+      "storeType": "1"
+    },
+    {
+      "address": "ניסים אלוני",
+      "city": null,
+      "externalStoreId": "408",
+      "name": "קרפור סיטי  צמרות (1190)",
+      "raw": {
+        "Address": "ניסים אלוני",
+        "City": "5000",
+        "StoreID": "408",
+        "StoreName": "קרפור סיטי  צמרות (1190)",
+        "StoreType": "1",
+        "picker_label": "קרפור סיטי  צמרות (1190)",
+        "city_code": "5000",
+        "normalized_store_id": "408",
+        "official_store_id": "408"
+      },
+      "storeType": "1"
+    },
+    {
+      "address": "אורי 12",
+      "city": null,
+      "externalStoreId": "411",
+      "name": "קרפור סיטי  מגדלי דוד (1236)",
+      "raw": {
+        "Address": "אורי 12",
+        "City": "5000",
+        "StoreID": "411",
+        "StoreName": "קרפור סיטי  מגדלי דוד (1236)",
+        "StoreType": "1",
+        "picker_label": "קרפור סיטי  מגדלי דוד (1236)",
+        "city_code": "5000",
+        "normalized_store_id": "411",
+        "official_store_id": "411"
+      },
+      "storeType": "1"
+    },
+    {
+      "address": "קפלן 13",
+      "city": null,
+      "externalStoreId": "413",
+      "name": "קרפור סיטי  בילינסון פ\"ת (1279)",
+      "raw": {
+        "Address": "קפלן 13",
+        "City": "7900",
+        "StoreID": "413",
+        "StoreName": "קרפור סיטי  בילינסון פ\"ת (1279)",
+        "StoreType": "1",
+        "picker_label": "קרפור סיטי  בילינסון פ\"ת (1279)",
+        "city_code": "7900",
+        "normalized_store_id": "413",
+        "official_store_id": "413"
+      },
+      "storeType": "1"
+    },
+    {
+      "address": "209 בני אפרים",
+      "city": null,
+      "externalStoreId": "414",
+      "name": "קרפור סיטי  מאוז אביב (1295)",
+      "raw": {
+        "Address": "209 בני אפרים",
+        "City": "5000",
+        "StoreID": "414",
+        "StoreName": "קרפור סיטי  מאוז אביב (1295)",
+        "StoreType": "1",
+        "picker_label": "קרפור סיטי  מאוז אביב (1295)",
+        "city_code": "5000",
+        "normalized_store_id": "414",
+        "official_store_id": "414"
+      },
+      "storeType": "1"
+    },
+    {
+      "address": "35 אבא אחימאיר",
+      "city": null,
+      "externalStoreId": "415",
+      "name": "קרפור סיטי  רמת אביב ג (1309)",
+      "raw": {
+        "Address": "35 אבא אחימאיר",
+        "City": "5000",
+        "StoreID": "415",
+        "StoreName": "קרפור סיטי  רמת אביב ג (1309)",
+        "StoreType": "1",
+        "picker_label": "קרפור סיטי  רמת אביב ג (1309)",
+        "city_code": "5000",
+        "normalized_store_id": "415",
+        "official_store_id": "415"
+      },
+      "storeType": "1"
+    },
+    {
+      "address": "קנין פנינת הנגב א.ת דרומי",
+      "city": null,
+      "externalStoreId": "416",
+      "name": "בעיר שדרות B (1340)",
+      "raw": {
+        "Address": "קנין פנינת הנגב א.ת דרומי",
+        "City": "1031",
+        "StoreID": "416",
+        "StoreName": "בעיר שדרות B (1340)",
+        "StoreType": "1",
+        "picker_label": "בעיר שדרות B (1340)",
+        "city_code": "1031",
+        "normalized_store_id": "416",
+        "official_store_id": "416"
+      },
+      "storeType": "1"
+    },
+    {
+      "address": "20 חנה סנש",
+      "city": null,
+      "externalStoreId": "470",
+      "name": "קרפור מגדלי כרמל (4640)",
+      "raw": {
+        "Address": "20 חנה סנש",
+        "City": "4000",
+        "StoreID": "470",
+        "StoreName": "קרפור מגדלי כרמל (4640)",
+        "StoreType": "1",
+        "picker_label": "קרפור מגדלי כרמל (4640)",
+        "city_code": "4000",
+        "normalized_store_id": "470",
+        "official_store_id": "470"
+      },
+      "storeType": "1"
+    },
+    {
+      "address": "2 הרוא\"ה",
+      "city": null,
+      "externalStoreId": "493",
+      "name": "קרפור הרואה רמת גן",
+      "raw": {
+        "Address": "2 הרוא\"ה",
+        "City": "8600",
+        "StoreID": "493",
+        "StoreName": "קרפור הרואה רמת גן",
+        "StoreType": "1",
+        "picker_label": "קרפור הרואה רמת גן",
+        "city_code": "8600",
+        "normalized_store_id": "493",
+        "official_store_id": "493"
+      },
+      "storeType": "1"
+    },
+    {
+      "address": "113 עוזיאל",
+      "city": null,
+      "externalStoreId": "515",
+      "name": "קרפור רווה רמת גן",
+      "raw": {
+        "Address": "113 עוזיאל",
+        "City": "8600",
+        "StoreID": "515",
+        "StoreName": "קרפור רווה רמת גן",
+        "StoreType": "1",
+        "picker_label": "קרפור רווה רמת גן",
+        "city_code": "8600",
+        "normalized_store_id": "515",
+        "official_store_id": "515"
+      },
+      "storeType": "1"
+    },
+    {
+      "address": "1 הנשיא",
+      "city": null,
+      "externalStoreId": "523",
+      "name": "קרפור סיטי דימונה",
+      "raw": {
+        "Address": "1 הנשיא",
+        "City": "2200",
+        "StoreID": "523",
+        "StoreName": "קרפור סיטי דימונה",
+        "StoreType": "1",
+        "picker_label": "קרפור סיטי דימונה",
+        "city_code": "2200",
+        "normalized_store_id": "523",
+        "official_store_id": "523"
+      },
+      "storeType": "1"
+    },
+    {
+      "address": "7 ד.מ. מרכוס",
+      "city": null,
+      "externalStoreId": "558",
+      "name": "קרפור סיטי  רמת החייל",
+      "raw": {
+        "Address": "7 ד.מ. מרכוס",
+        "City": "5000",
+        "StoreID": "558",
+        "StoreName": "קרפור סיטי  רמת החייל",
+        "StoreType": "1",
+        "picker_label": "קרפור סיטי  רמת החייל",
+        "city_code": "5000",
+        "normalized_store_id": "558",
+        "official_store_id": "558"
+      },
+      "storeType": "1"
+    },
+    {
+      "address": "עמק הברכה",
+      "city": null,
+      "externalStoreId": "580",
+      "name": "קרפור סיטי  עמק ברכה",
+      "raw": {
+        "Address": "עמק הברכה",
+        "City": "5000",
+        "StoreID": "580",
+        "StoreName": "קרפור סיטי  עמק ברכה",
+        "StoreType": "1",
+        "picker_label": "קרפור סיטי  עמק ברכה",
+        "city_code": "5000",
+        "normalized_store_id": "580",
+        "official_store_id": "580"
+      },
+      "storeType": "1"
+    },
+    {
+      "address": "42 שדרות י-ם",
+      "city": null,
+      "externalStoreId": "610",
+      "name": "קרפור סיטי  הצרכניה רובע ט ב'ש",
+      "raw": {
+        "Address": "42 שדרות י-ם",
+        "City": "9000",
+        "StoreID": "610",
+        "StoreName": "קרפור סיטי  הצרכניה רובע ט ב'ש",
+        "StoreType": "1",
+        "picker_label": "קרפור סיטי  הצרכניה רובע ט ב'ש",
+        "city_code": "9000",
+        "normalized_store_id": "610",
+        "official_store_id": "610"
+      },
+      "storeType": "1"
+    },
+    {
+      "address": "29 ירושלים",
+      "city": null,
+      "externalStoreId": "620",
+      "name": "קרפור סיטי  ירושלים נתניה",
+      "raw": {
+        "Address": "29 ירושלים",
+        "City": "7400",
+        "StoreID": "620",
+        "StoreName": "קרפור סיטי  ירושלים נתניה",
+        "StoreType": "1",
+        "picker_label": "קרפור סיטי  ירושלים נתניה",
+        "city_code": "7400",
+        "normalized_store_id": "620",
+        "official_store_id": "620"
+      },
+      "storeType": "1"
+    },
+    {
+      "address": "2 שד.הארזים",
+      "city": null,
+      "externalStoreId": "698",
+      "name": "קרפור סיטי  בית אבות",
+      "raw": {
+        "Address": "2 שד.הארזים",
+        "City": "5000",
+        "StoreID": "698",
+        "StoreName": "קרפור סיטי  בית אבות",
+        "StoreType": "1",
+        "picker_label": "קרפור סיטי  בית אבות",
+        "city_code": "5000",
+        "normalized_store_id": "698",
+        "official_store_id": "698"
+      },
+      "storeType": "1"
+    },
+    {
+      "address": "57  הנשיא",
+      "city": null,
+      "externalStoreId": "701",
+      "name": "קרפור סיטי  קרית אונו",
+      "raw": {
+        "Address": "57  הנשיא",
+        "City": "2620",
+        "StoreID": "701",
+        "StoreName": "קרפור סיטי  קרית אונו",
+        "StoreType": "1",
+        "picker_label": "קרפור סיטי  קרית אונו",
+        "city_code": "2620",
+        "normalized_store_id": "701",
+        "official_store_id": "701"
+      },
+      "storeType": "1"
+    },
+    {
+      "address": "16 שד.האורנים",
+      "city": null,
+      "externalStoreId": "752",
+      "name": "קרפור סיטי  רמת אפעל",
+      "raw": {
+        "Address": "16 שד.האורנים",
+        "City": "5000",
+        "StoreID": "752",
+        "StoreName": "קרפור סיטי  רמת אפעל",
+        "StoreType": "1",
+        "picker_label": "קרפור סיטי  רמת אפעל",
+        "city_code": "5000",
+        "normalized_store_id": "752",
+        "official_store_id": "752"
+      },
+      "storeType": "1"
+    },
+    {
+      "address": "114 אחוזה",
+      "city": null,
+      "externalStoreId": "820",
+      "name": "קרפור מרכז רעננה",
+      "raw": {
+        "Address": "114 אחוזה",
+        "City": "8700",
+        "StoreID": "820",
+        "StoreName": "קרפור מרכז רעננה",
+        "StoreType": "1",
+        "picker_label": "קרפור מרכז רעננה",
+        "city_code": "8700",
+        "normalized_store_id": "820",
+        "official_store_id": "820"
+      },
+      "storeType": "1"
+    },
+    {
+      "address": "אחוזה 198",
+      "city": null,
+      "externalStoreId": "830",
+      "name": "קרפור גולן רעננה",
+      "raw": {
+        "Address": "אחוזה 198",
+        "City": "8700",
+        "StoreID": "830",
+        "StoreName": "קרפור גולן רעננה",
+        "StoreType": "1",
+        "picker_label": "קרפור גולן רעננה",
+        "city_code": "8700",
+        "normalized_store_id": "830",
+        "official_store_id": "830"
+      },
+      "storeType": "1"
+    },
+    {
+      "address": "1 התקומה",
+      "city": null,
+      "externalStoreId": "850",
+      "name": "קרפור סיטי  קרית שרת",
+      "raw": {
+        "Address": "1 התקומה",
+        "City": "8700",
+        "StoreID": "850",
+        "StoreName": "קרפור סיטי  קרית שרת",
+        "StoreType": "1",
+        "picker_label": "קרפור סיטי  קרית שרת",
+        "city_code": "8700",
+        "normalized_store_id": "850",
+        "official_store_id": "850"
+      },
+      "storeType": "1"
+    },
+    {
+      "address": "11 ההסתדרות",
+      "city": null,
+      "externalStoreId": "870",
+      "name": "קרפור סיטי  ותיקים רעננה",
+      "raw": {
+        "Address": "11 ההסתדרות",
+        "City": "8700",
+        "StoreID": "870",
+        "StoreName": "קרפור סיטי  ותיקים רעננה",
+        "StoreType": "1",
+        "picker_label": "קרפור סיטי  ותיקים רעננה",
+        "city_code": "8700",
+        "normalized_store_id": "870",
+        "official_store_id": "870"
+      },
+      "storeType": "1"
+    },
+    {
+      "address": "שטמפר",
+      "city": null,
+      "externalStoreId": "906",
+      "name": "קרפור סיטי  מרכז נתניה",
+      "raw": {
+        "Address": "שטמפר",
+        "City": "7400",
+        "StoreID": "906",
+        "StoreName": "קרפור סיטי  מרכז נתניה",
+        "StoreType": "1",
+        "picker_label": "קרפור סיטי  מרכז נתניה",
+        "city_code": "7400",
+        "normalized_store_id": "906",
+        "official_store_id": "906"
+      },
+      "storeType": "1"
+    },
+    {
+      "address": "13 אופנהיימר",
+      "city": null,
+      "externalStoreId": "914",
+      "name": "קרפור סיטי  נווה אביבים",
+      "raw": {
+        "Address": "13 אופנהיימר",
+        "City": "5000",
+        "StoreID": "914",
+        "StoreName": "קרפור סיטי  נווה אביבים",
+        "StoreType": "1",
+        "picker_label": "קרפור סיטי  נווה אביבים",
+        "city_code": "5000",
+        "normalized_store_id": "914",
+        "official_store_id": "914"
+      },
+      "storeType": "1"
+    },
+    {
+      "address": "14 גרינבאום יצחק",
+      "city": null,
+      "externalStoreId": "981",
+      "name": "קרפור סיטי אזורים נתניה",
+      "raw": {
+        "Address": "14 גרינבאום יצחק",
+        "City": "7400",
+        "StoreID": "981",
+        "StoreName": "קרפור סיטי אזורים נתניה",
+        "StoreType": "1",
+        "picker_label": "קרפור סיטי אזורים נתניה",
+        "city_code": "7400",
+        "normalized_store_id": "981",
+        "official_store_id": "981"
+      },
+      "storeType": "1"
+    },
+    {
+      "address": "2 יעקב כהן",
+      "city": null,
+      "externalStoreId": "1139",
+      "name": "קרפור סיטי  רון כפר סבא (1139)",
+      "raw": {
+        "Address": "2 יעקב כהן",
+        "City": "6900",
+        "StoreID": "1139",
+        "StoreName": "קרפור סיטי  רון כפר סבא (1139)",
+        "StoreType": "1",
+        "picker_label": "קרפור סיטי  רון כפר סבא (1139)",
+        "city_code": "6900",
+        "normalized_store_id": "1139",
+        "official_store_id": "1139"
+      },
+      "storeType": "1"
+    },
+    {
+      "address": "1 כורזין",
+      "city": null,
+      "externalStoreId": "1201",
+      "name": "קרפור מרקט  יהלומים (1201)",
+      "raw": {
+        "Address": "1 כורזין",
+        "City": "6300",
+        "StoreID": "1201",
+        "StoreName": "קרפור מרקט  יהלומים (1201)",
+        "StoreType": "1",
+        "picker_label": "קרפור מרקט  יהלומים (1201)",
+        "city_code": "6300",
+        "normalized_store_id": "1201",
+        "official_store_id": "1201"
+      },
+      "storeType": "1"
+    },
+    {
+      "address": "גרינבאום 45 תל כביר",
+      "city": null,
+      "externalStoreId": "1228",
+      "name": "קרפור מרקט  תל כביר (1228)",
+      "raw": {
+        "Address": "גרינבאום 45 תל כביר",
+        "City": "5000",
+        "StoreID": "1228",
+        "StoreName": "קרפור מרקט  תל כביר (1228)",
+        "StoreType": "1",
+        "picker_label": "קרפור מרקט  תל כביר (1228)",
+        "city_code": "5000",
+        "normalized_store_id": "1228",
+        "official_store_id": "1228"
+      },
+      "storeType": "1"
+    },
+    {
+      "address": "דרך יותם פינת רח ארגמן",
+      "city": null,
+      "externalStoreId": "1252",
+      "name": "קרפור מעלה אילת (1252)",
+      "raw": {
+        "Address": "דרך יותם פינת רח ארגמן",
+        "City": "2600",
+        "StoreID": "1252",
+        "StoreName": "קרפור מעלה אילת (1252)",
+        "StoreType": "1",
+        "picker_label": "קרפור מעלה אילת (1252)",
+        "city_code": "2600",
+        "normalized_store_id": "1252",
+        "official_store_id": "1252"
+      },
+      "storeType": "1"
+    },
+    {
+      "address": "שלמה המלך",
+      "city": null,
+      "externalStoreId": "1430",
+      "name": "קרפור סיטי  קיראון (1430)",
+      "raw": {
+        "Address": "שלמה המלך",
+        "City": "2620",
+        "StoreID": "1430",
+        "StoreName": "קרפור סיטי  קיראון (1430)",
+        "StoreType": "1",
+        "picker_label": "קרפור סיטי  קיראון (1430)",
+        "city_code": "2620",
+        "normalized_store_id": "1430",
+        "official_store_id": "1430"
+      },
+      "storeType": "1"
+    },
+    {
+      "address": "אלכסנדר ינאי 3  חיפה",
+      "city": null,
+      "externalStoreId": "2040",
+      "name": "קרפור כרמליה (2040)",
+      "raw": {
+        "Address": "אלכסנדר ינאי 3  חיפה",
+        "City": "4000",
+        "StoreID": "2040",
+        "StoreName": "קרפור כרמליה (2040)",
+        "StoreType": "1",
+        "picker_label": "קרפור כרמליה (2040)",
+        "city_code": "4000",
+        "normalized_store_id": "2040",
+        "official_store_id": "2040"
+      },
+      "storeType": "1"
+    },
+    {
+      "address": "40 מנחם בגין",
+      "city": null,
+      "externalStoreId": "2070",
+      "name": "קרפור סיטי  כפר יונה דרום (2070)",
+      "raw": {
+        "Address": "40 מנחם בגין",
+        "City": "168",
+        "StoreID": "2070",
+        "StoreName": "קרפור סיטי  כפר יונה דרום (2070)",
+        "StoreType": "1",
+        "picker_label": "קרפור סיטי  כפר יונה דרום (2070)",
+        "city_code": "168",
+        "normalized_store_id": "2070",
+        "official_store_id": "2070"
+      },
+      "storeType": "1"
+    },
+    {
+      "address": "חטיבת גולני 43",
+      "city": null,
+      "externalStoreId": "2150",
+      "name": "קרפור מרקט   אילת (2150)",
+      "raw": {
+        "Address": "חטיבת גולני 43",
+        "City": "2600",
+        "StoreID": "2150",
+        "StoreName": "קרפור מרקט   אילת (2150)",
+        "StoreType": "1",
+        "picker_label": "קרפור מרקט   אילת (2150)",
+        "city_code": "2600",
+        "normalized_store_id": "2150",
+        "official_store_id": "2150"
+      },
+      "storeType": "1"
+    },
+    {
+      "address": "הדרים פינת המיסדים",
+      "city": null,
+      "externalStoreId": "2180",
+      "name": "קרפור סיטי  אבן יהודה (2180)",
+      "raw": {
+        "Address": "הדרים פינת המיסדים",
+        "City": "182",
+        "StoreID": "2180",
+        "StoreName": "קרפור סיטי  אבן יהודה (2180)",
+        "StoreType": "1",
+        "picker_label": "קרפור סיטי  אבן יהודה (2180)",
+        "city_code": "182",
+        "normalized_store_id": "2180",
+        "official_store_id": "2180"
+      },
+      "storeType": "1"
+    },
+    {
+      "address": "15 דרך ירושלים",
+      "city": null,
+      "externalStoreId": "2190",
+      "name": "קרפור סיטי  גני העיר רחובות (2190)",
+      "raw": {
+        "Address": "15 דרך ירושלים",
+        "City": "8400",
+        "StoreID": "2190",
+        "StoreName": "קרפור סיטי  גני העיר רחובות (2190)",
+        "StoreType": "1",
+        "picker_label": "קרפור סיטי  גני העיר רחובות (2190)",
+        "city_code": "8400",
+        "normalized_store_id": "2190",
+        "official_store_id": "2190"
+      },
+      "storeType": "1"
+    },
+    {
+      "address": "ארבע עונות 14",
+      "city": null,
+      "externalStoreId": "2230",
+      "name": "קרפור מרקט  גני אביב לוד (2230)",
+      "raw": {
+        "Address": "ארבע עונות 14",
+        "City": "7000",
+        "StoreID": "2230",
+        "StoreName": "קרפור מרקט  גני אביב לוד (2230)",
+        "StoreType": "1",
+        "picker_label": "קרפור מרקט  גני אביב לוד (2230)",
+        "city_code": "7000",
+        "normalized_store_id": "2230",
+        "official_store_id": "2230"
+      },
+      "storeType": "1"
+    },
+    {
+      "address": "10 העצמאות",
+      "city": null,
+      "externalStoreId": "2240",
+      "name": "קרפור מרקט  בית וגן ק.אתא (2240)",
+      "raw": {
+        "Address": "10 העצמאות",
+        "City": "6800",
+        "StoreID": "2240",
+        "StoreName": "קרפור מרקט  בית וגן ק.אתא (2240)",
+        "StoreType": "1",
+        "picker_label": "קרפור מרקט  בית וגן ק.אתא (2240)",
+        "city_code": "6800",
+        "normalized_store_id": "2240",
+        "official_store_id": "2240"
+      },
+      "storeType": "1"
+    },
+    {
+      "address": "הרצל פ.קיבוץ גלויות",
+      "city": null,
+      "externalStoreId": "2310",
+      "name": "קרפור מרקט  גן יבנה (2310)",
+      "raw": {
+        "Address": "הרצל פ.קיבוץ גלויות",
+        "City": "166",
+        "StoreID": "2310",
+        "StoreName": "קרפור מרקט  גן יבנה (2310)",
+        "StoreType": "1",
+        "picker_label": "קרפור מרקט  גן יבנה (2310)",
+        "city_code": "166",
+        "normalized_store_id": "2310",
+        "official_store_id": "2310"
+      },
+      "storeType": "1"
+    },
+    {
+      "address": "ויצמן פינת יצחק רבין",
+      "city": null,
+      "externalStoreId": "2320",
+      "name": "קרפור סיטי  קניון גבעתיים (2320)",
+      "raw": {
+        "Address": "ויצמן פינת יצחק רבין",
+        "City": "6300",
+        "StoreID": "2320",
+        "StoreName": "קרפור סיטי  קניון גבעתיים (2320)",
+        "StoreType": "1",
+        "picker_label": "קרפור סיטי  קניון גבעתיים (2320)",
+        "city_code": "6300",
+        "normalized_store_id": "2320",
+        "official_store_id": "2320"
+      },
+      "storeType": "1"
+    },
+    {
+      "address": "תמוז 14 מרכז מסחרי",
+      "city": null,
+      "externalStoreId": "2330",
+      "name": "קרפור סיטי  אשדוד י\"ב (2330)",
+      "raw": {
+        "Address": "תמוז 14 מרכז מסחרי",
+        "City": "70",
+        "StoreID": "2330",
+        "StoreName": "קרפור סיטי  אשדוד י\"ב (2330)",
+        "StoreType": "1",
+        "picker_label": "קרפור סיטי  אשדוד י\"ב (2330)",
+        "city_code": "70",
+        "normalized_store_id": "2330",
+        "official_store_id": "2330"
+      },
+      "storeType": "1"
+    },
+    {
+      "address": "שדרות בן גוריון",
+      "city": null,
+      "externalStoreId": "2410",
+      "name": "קרפור מרקט  עיר ימים נתניה (2410)",
+      "raw": {
+        "Address": "שדרות בן גוריון",
+        "City": "7400",
+        "StoreID": "2410",
+        "StoreName": "קרפור מרקט  עיר ימים נתניה (2410)",
+        "StoreType": "1",
+        "picker_label": "קרפור מרקט  עיר ימים נתניה (2410)",
+        "city_code": "7400",
+        "normalized_store_id": "2410",
+        "official_store_id": "2410"
+      },
+      "storeType": "1"
+    },
+    {
+      "address": "הלל יפה 5 פינת סמילנסקי",
+      "city": null,
+      "externalStoreId": "2470",
+      "name": "קרפור מרקט  נאות חן חדרה (2470)",
+      "raw": {
+        "Address": "הלל יפה 5 פינת סמילנסקי",
+        "City": "6500",
+        "StoreID": "2470",
+        "StoreName": "קרפור מרקט  נאות חן חדרה (2470)",
+        "StoreType": "1",
+        "picker_label": "קרפור מרקט  נאות חן חדרה (2470)",
+        "city_code": "6500",
+        "normalized_store_id": "2470",
+        "official_store_id": "2470"
+      },
+      "storeType": "1"
+    },
+    {
+      "address": "10 סנפיר",
+      "city": null,
+      "externalStoreId": "2490",
+      "name": "קרפור סיטי  כפר שלם (2490)",
+      "raw": {
+        "Address": "10 סנפיר",
+        "City": "5000",
+        "StoreID": "2490",
+        "StoreName": "קרפור סיטי  כפר שלם (2490)",
+        "StoreType": "1",
+        "picker_label": "קרפור סיטי  כפר שלם (2490)",
+        "city_code": "5000",
+        "normalized_store_id": "2490",
+        "official_store_id": "2490"
+      },
+      "storeType": "1"
+    },
+    {
+      "address": "1 שלום אש",
+      "city": null,
+      "externalStoreId": "2518",
+      "name": "בעיר פארק הירקון (2518)",
+      "raw": {
+        "Address": "1 שלום אש",
+        "City": "5000",
+        "StoreID": "2518",
+        "StoreName": "בעיר פארק הירקון (2518)",
+        "StoreType": "1",
+        "picker_label": "בעיר פארק הירקון (2518)",
+        "city_code": "5000",
+        "normalized_store_id": "2518",
+        "official_store_id": "2518"
+      },
+      "storeType": "1"
+    },
+    {
+      "address": "37 העליה השניה",
+      "city": null,
+      "externalStoreId": "2530",
+      "name": "בעיר בת גלים (2530)",
+      "raw": {
+        "Address": "37 העליה השניה",
+        "City": "4000",
+        "StoreID": "2530",
+        "StoreName": "בעיר בת גלים (2530)",
+        "StoreType": "1",
+        "picker_label": "בעיר בת גלים (2530)",
+        "city_code": "4000",
+        "normalized_store_id": "2530",
+        "official_store_id": "2530"
+      },
+      "storeType": "1"
+    },
+    {
+      "address": "עמק בית שאן פינת יחזקאל הנביא",
+      "city": null,
+      "externalStoreId": "2540",
+      "name": "קרפור מרקט  מודיעין שמשוני (2540)",
+      "raw": {
+        "Address": "עמק בית שאן פינת יחזקאל הנביא",
+        "City": "1200",
+        "StoreID": "2540",
+        "StoreName": "קרפור מרקט  מודיעין שמשוני (2540)",
+        "StoreType": "1",
+        "picker_label": "קרפור מרקט  מודיעין שמשוני (2540)",
+        "city_code": "1200",
+        "normalized_store_id": "2540",
+        "official_store_id": "2540"
+      },
+      "storeType": "1"
+    },
+    {
+      "address": "32 הרב קוק",
+      "city": null,
+      "externalStoreId": "2577",
+      "name": "קרפור סיטי לב נתניה (2577)",
+      "raw": {
+        "Address": "32 הרב קוק",
+        "City": "7400",
+        "StoreID": "2577",
+        "StoreName": "קרפור סיטי לב נתניה (2577)",
+        "StoreType": "1",
+        "picker_label": "קרפור סיטי לב נתניה (2577)",
+        "city_code": "7400",
+        "normalized_store_id": "2577",
+        "official_store_id": "2577"
+      },
+      "storeType": "1"
+    },
+    {
+      "address": "ניצנים 39",
+      "city": null,
+      "externalStoreId": "2730",
+      "name": "קרפור מרקט מגדל העמק (2730)",
+      "raw": {
+        "Address": "ניצנים 39",
+        "City": "874",
+        "StoreID": "2730",
+        "StoreName": "קרפור מרקט מגדל העמק (2730)",
+        "StoreType": "1",
+        "picker_label": "קרפור מרקט מגדל העמק (2730)",
+        "city_code": "874",
+        "normalized_store_id": "2730",
+        "official_store_id": "2730"
+      },
+      "storeType": "1"
+    },
+    {
+      "address": "מדר פינת דרך ירושלים",
+      "city": null,
+      "externalStoreId": "2740",
+      "name": "קרפור מרקט  שרונה רחובות (2740)",
+      "raw": {
+        "Address": "מדר פינת דרך ירושלים",
+        "City": "8400",
+        "StoreID": "2740",
+        "StoreName": "קרפור מרקט  שרונה רחובות (2740)",
+        "StoreType": "1",
+        "picker_label": "קרפור מרקט  שרונה רחובות (2740)",
+        "city_code": "8400",
+        "normalized_store_id": "2740",
+        "official_store_id": "2740"
+      },
+      "storeType": "1"
+    },
+    {
+      "address": "דרך מנחם בגין 96",
+      "city": null,
+      "externalStoreId": "2750",
+      "name": "קרפור  עמישב פ\"ת (2750)",
+      "raw": {
+        "Address": "דרך מנחם בגין 96",
+        "City": "7900",
+        "StoreID": "2750",
+        "StoreName": "קרפור  עמישב פ\"ת (2750)",
+        "StoreType": "1",
+        "picker_label": "קרפור  עמישב פ\"ת (2750)",
+        "city_code": "7900",
+        "normalized_store_id": "2750",
+        "official_store_id": "2750"
+      },
+      "storeType": "1"
+    },
+    {
+      "address": "הרב לוין מ.מסחרי",
+      "city": null,
+      "externalStoreId": "2840",
+      "name": "קרפור מרקט  אשדוד ח (2840)",
+      "raw": {
+        "Address": "הרב לוין מ.מסחרי",
+        "City": "70",
+        "StoreID": "2840",
+        "StoreName": "קרפור מרקט  אשדוד ח (2840)",
+        "StoreType": "1",
+        "picker_label": "קרפור מרקט  אשדוד ח (2840)",
+        "city_code": "70",
+        "normalized_store_id": "2840",
+        "official_store_id": "2840"
+      },
+      "storeType": "1"
+    },
+    {
+      "address": ".10 חברה חשבונאית",
+      "city": null,
+      "externalStoreId": "2960",
+      "name": "קרפור סיטי  נוף זכרון (2960)",
+      "raw": {
+        "Address": ".10 חברה חשבונאית",
+        "City": "9300",
+        "StoreID": "2960",
+        "StoreName": "קרפור סיטי  נוף זכרון (2960)",
+        "StoreType": "1",
+        "picker_label": "קרפור סיטי  נוף זכרון (2960)",
+        "city_code": "9300",
+        "normalized_store_id": "2960",
+        "official_store_id": "2960"
+      },
+      "storeType": "1"
+    },
+    {
+      "address": "101 אברהם אבינו",
+      "city": null,
+      "externalStoreId": "2976",
+      "name": "קרפור סיטי  צפון באר-שבע (2976)",
+      "raw": {
+        "Address": "101 אברהם אבינו",
+        "City": "9000",
+        "StoreID": "2976",
+        "StoreName": "קרפור סיטי  צפון באר-שבע (2976)",
+        "StoreType": "1",
+        "picker_label": "קרפור סיטי  צפון באר-שבע (2976)",
+        "city_code": "9000",
+        "normalized_store_id": "2976",
+        "official_store_id": "2976"
+      },
+      "storeType": "1"
+    },
+    {
+      "address": "חדרה",
+      "city": null,
+      "externalStoreId": "3020",
+      "name": "קרפור מרקט בית אליעזר (3020)",
+      "raw": {
+        "Address": "חדרה",
+        "City": "6500",
+        "StoreID": "3020",
+        "StoreName": "קרפור מרקט בית אליעזר (3020)",
+        "StoreType": "1",
+        "picker_label": "קרפור מרקט בית אליעזר (3020)",
+        "city_code": "6500",
+        "normalized_store_id": "3020",
+        "official_store_id": "3020"
+      },
+      "storeType": "1"
+    },
+    {
+      "address": "6 שרת",
+      "city": null,
+      "externalStoreId": "3050",
+      "name": "קרפור סיטי  כפר יונה (3050)",
+      "raw": {
+        "Address": "6 שרת",
+        "City": "168",
+        "StoreID": "3050",
+        "StoreName": "קרפור סיטי  כפר יונה (3050)",
+        "StoreType": "1",
+        "picker_label": "קרפור סיטי  כפר יונה (3050)",
+        "city_code": "168",
+        "normalized_store_id": "3050",
+        "official_store_id": "3050"
+      },
+      "storeType": "1"
+    },
+    {
+      "address": "האורנים 1 מ.מסחרי",
+      "city": null,
+      "externalStoreId": "3174",
+      "name": "קרפור סיטי  בר אילן (3174)",
+      "raw": {
+        "Address": "האורנים 1 מ.מסחרי",
+        "City": "681",
+        "StoreID": "3174",
+        "StoreName": "קרפור סיטי  בר אילן (3174)",
+        "StoreType": "1",
+        "picker_label": "קרפור סיטי  בר אילן (3174)",
+        "city_code": "681",
+        "normalized_store_id": "3174",
+        "official_store_id": "3174"
+      },
+      "storeType": "1"
+    },
+    {
+      "address": "4-6 גרפית",
+      "city": null,
+      "externalStoreId": "3180",
+      "name": "קרפור סיטי  רמות צהלה (3180)",
+      "raw": {
+        "Address": "4-6 גרפית",
+        "City": "5000",
+        "StoreID": "3180",
+        "StoreName": "קרפור סיטי  רמות צהלה (3180)",
+        "StoreType": "1",
+        "picker_label": "קרפור סיטי  רמות צהלה (3180)",
+        "city_code": "5000",
+        "normalized_store_id": "3180",
+        "official_store_id": "3180"
+      },
+      "storeType": "1"
+    },
+    {
+      "address": "שכונת שמשון",
+      "city": null,
+      "externalStoreId": "3210",
+      "name": "קרפור סיטי לב אשקלון (3210)",
+      "raw": {
+        "Address": "שכונת שמשון",
+        "City": "7100",
+        "StoreID": "3210",
+        "StoreName": "קרפור סיטי לב אשקלון (3210)",
+        "StoreType": "1",
+        "picker_label": "קרפור סיטי לב אשקלון (3210)",
+        "city_code": "7100",
+        "normalized_store_id": "3210",
+        "official_store_id": "3210"
+      },
+      "storeType": "1"
+    },
+    {
+      "address": "תום לנטוס 26 ק.השרון",
+      "city": null,
+      "externalStoreId": "3280",
+      "name": "קרפור סיטי  אלוני השרון נתניה (3280)",
+      "raw": {
+        "Address": "תום לנטוס 26 ק.השרון",
+        "City": "7400",
+        "StoreID": "3280",
+        "StoreName": "קרפור סיטי  אלוני השרון נתניה (3280)",
+        "StoreType": "1",
+        "picker_label": "קרפור סיטי  אלוני השרון נתניה (3280)",
+        "city_code": "7400",
+        "normalized_store_id": "3280",
+        "official_store_id": "3280"
+      },
+      "storeType": "1"
+    },
+    {
+      "address": "קנ.אביה שד.שאול המלך",
+      "city": null,
+      "externalStoreId": "3300",
+      "name": "קרפור מרקט  קניון אביה (3300)",
+      "raw": {
+        "Address": "קנ.אביה שד.שאול המלך",
+        "City": "9000",
+        "StoreID": "3300",
+        "StoreName": "קרפור מרקט  קניון אביה (3300)",
+        "StoreType": "1",
+        "picker_label": "קרפור מרקט  קניון אביה (3300)",
+        "city_code": "9000",
+        "normalized_store_id": "3300",
+        "official_store_id": "3300"
+      },
+      "storeType": "1"
+    },
+    {
+      "address": "בית\"ר פינת ינובסקי",
+      "city": null,
+      "externalStoreId": "3420",
+      "name": "קרפור מרקט  אלנבי ירושלים (3420)",
+      "raw": {
+        "Address": "בית\"ר פינת ינובסקי",
+        "City": "3000",
+        "StoreID": "3420",
+        "StoreName": "קרפור מרקט  אלנבי ירושלים (3420)",
+        "StoreType": "1",
+        "picker_label": "קרפור מרקט  אלנבי ירושלים (3420)",
+        "city_code": "3000",
+        "normalized_store_id": "3420",
+        "official_store_id": "3420"
+      },
+      "storeType": "1"
+    },
+    {
+      "address": "8 שדרות אליהו",
+      "city": null,
+      "externalStoreId": "3440",
+      "name": "קרפור סיטי  מזכרת בתיה (3440)",
+      "raw": {
+        "Address": "8 שדרות אליהו",
+        "City": "28",
+        "StoreID": "3440",
+        "StoreName": "קרפור סיטי  מזכרת בתיה (3440)",
+        "StoreType": "1",
+        "picker_label": "קרפור סיטי  מזכרת בתיה (3440)",
+        "city_code": "28",
+        "normalized_store_id": "3440",
+        "official_store_id": "3440"
+      },
+      "storeType": "1"
+    },
+    {
+      "address": "78 הגליל",
+      "city": null,
+      "externalStoreId": "3506",
+      "name": "קרפור סיטי  גבעת סביון (3506)",
+      "raw": {
+        "Address": "78 הגליל",
+        "City": "229",
+        "StoreID": "3506",
+        "StoreName": "קרפור סיטי  גבעת סביון (3506)",
+        "StoreType": "1",
+        "picker_label": "קרפור סיטי  גבעת סביון (3506)",
+        "city_code": "229",
+        "normalized_store_id": "3506",
+        "official_store_id": "3506"
+      },
+      "storeType": "1"
+    },
+    {
+      "address": "29 יגאל אלון",
+      "city": null,
+      "externalStoreId": "3580",
+      "name": "קרפור סיטי  רמות אלון (3580)",
+      "raw": {
+        "Address": "29 יגאל אלון",
+        "City": "4000",
+        "StoreID": "3580",
+        "StoreName": "קרפור סיטי  רמות אלון (3580)",
+        "StoreType": "1",
+        "picker_label": "קרפור סיטי  רמות אלון (3580)",
+        "city_code": "4000",
+        "normalized_store_id": "3580",
+        "official_store_id": "3580"
+      },
+      "storeType": "1"
+    },
+    {
+      "address": "שטמפפר 73, פינת אבניאל פ\"ת",
+      "city": null,
+      "externalStoreId": "3600",
+      "name": "קרפור מרקט  שטמפפר פ\"ת (3600)",
+      "raw": {
+        "Address": "שטמפפר 73, פינת אבניאל פ\"ת",
+        "City": "7900",
+        "StoreID": "3600",
+        "StoreName": "קרפור מרקט  שטמפפר פ\"ת (3600)",
+        "StoreType": "1",
+        "picker_label": "קרפור מרקט  שטמפפר פ\"ת (3600)",
+        "city_code": "7900",
+        "normalized_store_id": "3600",
+        "official_store_id": "3600"
+      },
+      "storeType": "1"
+    },
+    {
+      "address": "הרצל 97",
+      "city": null,
+      "externalStoreId": "3610",
+      "name": "שוק מהדרין הרצל חיפה (3610)",
+      "raw": {
+        "Address": "הרצל 97",
+        "City": "4000",
+        "StoreID": "3610",
+        "StoreName": "שוק מהדרין הרצל חיפה (3610)",
+        "StoreType": "1",
+        "picker_label": "שוק מהדרין הרצל חיפה (3610)",
+        "city_code": "4000",
+        "normalized_store_id": "3610",
+        "official_store_id": "3610"
+      },
+      "storeType": "1"
+    },
+    {
+      "address": "נחל השורק 23",
+      "city": null,
+      "externalStoreId": "3680",
+      "name": "קרפור מרקט בית שמש (3680)",
+      "raw": {
+        "Address": "נחל השורק 23",
+        "City": "2610",
+        "StoreID": "3680",
+        "StoreName": "קרפור מרקט בית שמש (3680)",
+        "StoreType": "1",
+        "picker_label": "קרפור מרקט בית שמש (3680)",
+        "city_code": "2610",
+        "normalized_store_id": "3680",
+        "official_store_id": "3680"
+      },
+      "storeType": "1"
+    },
+    {
+      "address": "64 יוהנה זבוטינסקי",
+      "city": null,
+      "externalStoreId": "3700",
+      "name": "קרפור מרקט  נווה זאב (3700)",
+      "raw": {
+        "Address": "64 יוהנה זבוטינסקי",
+        "City": "9000",
+        "StoreID": "3700",
+        "StoreName": "קרפור מרקט  נווה זאב (3700)",
+        "StoreType": "1",
+        "picker_label": "קרפור מרקט  נווה זאב (3700)",
+        "city_code": "9000",
+        "normalized_store_id": "3700",
+        "official_store_id": "3700"
+      },
+      "storeType": "1"
+    },
+    {
+      "address": "5 שדרות ירושלים",
+      "city": null,
+      "externalStoreId": "3740",
+      "name": "קרפור מרקט  אפרידר אשקלון (3740)",
+      "raw": {
+        "Address": "5 שדרות ירושלים",
+        "City": "7100",
+        "StoreID": "3740",
+        "StoreName": "קרפור מרקט  אפרידר אשקלון (3740)",
+        "StoreType": "1",
+        "picker_label": "קרפור מרקט  אפרידר אשקלון (3740)",
+        "city_code": "7100",
+        "normalized_store_id": "3740",
+        "official_store_id": "3740"
+      },
+      "storeType": "1"
+    },
+    {
+      "address": "אבי זהר",
+      "city": null,
+      "externalStoreId": "3850",
+      "name": "קרפור סיטי  בית הכרם (3850)",
+      "raw": {
+        "Address": "אבי זהר",
+        "City": "3000",
+        "StoreID": "3850",
+        "StoreName": "קרפור סיטי  בית הכרם (3850)",
+        "StoreType": "1",
+        "picker_label": "קרפור סיטי  בית הכרם (3850)",
+        "city_code": "3000",
+        "normalized_store_id": "3850",
+        "official_store_id": "3850"
+      },
+      "storeType": "1"
+    },
+    {
+      "address": "8 בקר",
+      "city": null,
+      "externalStoreId": "3990",
+      "name": "קרפור סיטי  תל ברוך (3990)",
+      "raw": {
+        "Address": "8 בקר",
+        "City": "5000",
+        "StoreID": "3990",
+        "StoreName": "קרפור סיטי  תל ברוך (3990)",
+        "StoreType": "1",
+        "picker_label": "קרפור סיטי  תל ברוך (3990)",
+        "city_code": "5000",
+        "normalized_store_id": "3990",
+        "official_store_id": "3990"
+      },
+      "storeType": "1"
+    },
+    {
+      "address": "בן גוריון 2",
+      "city": null,
+      "externalStoreId": "4110",
+      "name": "קרפור מרקט לב הרצלה (4110)",
+      "raw": {
+        "Address": "בן גוריון 2",
+        "City": "6400",
+        "StoreID": "4110",
+        "StoreName": "קרפור מרקט לב הרצלה (4110)",
+        "StoreType": "1",
+        "picker_label": "קרפור מרקט לב הרצלה (4110)",
+        "city_code": "6400",
+        "normalized_store_id": "4110",
+        "official_store_id": "4110"
+      },
+      "storeType": "1"
+    },
+    {
+      "address": "2 הדר",
+      "city": null,
+      "externalStoreId": "4120",
+      "name": "קרפור הדר הרצליה (4120)",
+      "raw": {
+        "Address": "2 הדר",
+        "City": "6400",
+        "StoreID": "4120",
+        "StoreName": "קרפור הדר הרצליה (4120)",
+        "StoreType": "1",
+        "picker_label": "קרפור הדר הרצליה (4120)",
+        "city_code": "6400",
+        "normalized_store_id": "4120",
+        "official_store_id": "4120"
+      },
+      "storeType": "1"
+    },
+    {
+      "address": "82 בן גוריון",
+      "city": null,
+      "externalStoreId": "4130",
+      "name": "קרפור סיטי  נווה אמירים (4130)",
+      "raw": {
+        "Address": "82 בן גוריון",
+        "City": "6400",
+        "StoreID": "4130",
+        "StoreName": "קרפור סיטי  נווה אמירים (4130)",
+        "StoreType": "1",
+        "picker_label": "קרפור סיטי  נווה אמירים (4130)",
+        "city_code": "6400",
+        "normalized_store_id": "4130",
+        "official_store_id": "4130"
+      },
+      "storeType": "1"
+    },
+    {
+      "address": "34 זהר טל",
+      "city": null,
+      "externalStoreId": "4150",
+      "name": "קרפור סיטי  הרצליה פיתוח (4150)",
+      "raw": {
+        "Address": "34 זהר טל",
+        "City": "6400",
+        "StoreID": "4150",
+        "StoreName": "קרפור סיטי  הרצליה פיתוח (4150)",
+        "StoreType": "1",
+        "picker_label": "קרפור סיטי  הרצליה פיתוח (4150)",
+        "city_code": "6400",
+        "normalized_store_id": "4150",
+        "official_store_id": "4150"
+      },
+      "storeType": "1"
+    },
+    {
+      "address": "10 שער הים",
+      "city": null,
+      "externalStoreId": "4160",
+      "name": "קרפור סיטי  נוף ים (4160)",
+      "raw": {
+        "Address": "10 שער הים",
+        "City": "6400",
+        "StoreID": "4160",
+        "StoreName": "קרפור סיטי  נוף ים (4160)",
+        "StoreType": "1",
+        "picker_label": "קרפור סיטי  נוף ים (4160)",
+        "city_code": "6400",
+        "normalized_store_id": "4160",
+        "official_store_id": "4160"
+      },
+      "storeType": "1"
+    },
+    {
+      "address": "19 כצנלסון",
+      "city": null,
+      "externalStoreId": "4170",
+      "name": "בעיר נווה עמל (4170)",
+      "raw": {
+        "Address": "19 כצנלסון",
+        "City": "6400",
+        "StoreID": "4170",
+        "StoreName": "בעיר נווה עמל (4170)",
+        "StoreType": "1",
+        "picker_label": "בעיר נווה עמל (4170)",
+        "city_code": "6400",
+        "normalized_store_id": "4170",
+        "official_store_id": "4170"
+      },
+      "storeType": "1"
+    },
+    {
+      "address": "33 סוקולוב",
+      "city": null,
+      "externalStoreId": "4200",
+      "name": "קרפור סיטי  זרובבל רמה\"ש (4200)",
+      "raw": {
+        "Address": "33 סוקולוב",
+        "City": "2650",
+        "StoreID": "4200",
+        "StoreName": "קרפור סיטי  זרובבל רמה\"ש (4200)",
+        "StoreType": "1",
+        "picker_label": "קרפור סיטי  זרובבל רמה\"ש (4200)",
+        "city_code": "2650",
+        "normalized_store_id": "4200",
+        "official_store_id": "4200"
+      },
+      "storeType": "1"
+    },
+    {
+      "address": "1 אבנר בן נר",
+      "city": null,
+      "externalStoreId": "4220",
+      "name": "קרפור סיטי  נצר סירני (4220)",
+      "raw": {
+        "Address": "1 אבנר בן נר",
+        "City": "7200",
+        "StoreID": "4220",
+        "StoreName": "קרפור סיטי  נצר סירני (4220)",
+        "StoreType": "1",
+        "picker_label": "קרפור סיטי  נצר סירני (4220)",
+        "city_code": "7200",
+        "normalized_store_id": "4220",
+        "official_store_id": "4220"
+      },
+      "storeType": "1"
+    },
+    {
+      "address": "בן זכאי 32",
+      "city": null,
+      "externalStoreId": "4270",
+      "name": "אלעד קרפור מרקט (4270)",
+      "raw": {
+        "Address": "בן זכאי 32",
+        "City": "1309",
+        "StoreID": "4270",
+        "StoreName": "אלעד קרפור מרקט (4270)",
+        "StoreType": "1",
+        "picker_label": "אלעד קרפור מרקט (4270)",
+        "city_code": "1309",
+        "normalized_store_id": "4270",
+        "official_store_id": "4270"
+      },
+      "storeType": "1"
+    },
+    {
+      "address": "134 שדרות הנשיא",
+      "city": null,
+      "externalStoreId": "4280",
+      "name": "קרפור מרקט  אודיטוריום חיפה (4280)",
+      "raw": {
+        "Address": "134 שדרות הנשיא",
+        "City": "4000",
+        "StoreID": "4280",
+        "StoreName": "קרפור מרקט  אודיטוריום חיפה (4280)",
+        "StoreType": "1",
+        "picker_label": "קרפור מרקט  אודיטוריום חיפה (4280)",
+        "city_code": "4000",
+        "normalized_store_id": "4280",
+        "official_store_id": "4280"
+      },
+      "storeType": "1"
+    },
+    {
+      "address": "87 הרצל",
+      "city": null,
+      "externalStoreId": "4420",
+      "name": "קרפור מרקט  אואזיס רמת גן  (4420) (4420)",
+      "raw": {
+        "Address": "87 הרצל",
+        "City": "8600",
+        "StoreID": "4420",
+        "StoreName": "קרפור מרקט  אואזיס רמת גן  (4420) (4420)",
+        "StoreType": "1",
+        "picker_label": "קרפור מרקט  אואזיס רמת גן  (4420) (4420)",
+        "city_code": "8600",
+        "normalized_store_id": "4420",
+        "official_store_id": "4420"
+      },
+      "storeType": "1"
+    },
+    {
+      "address": "https://www.quik.co.il",
+      "city": null,
+      "externalStoreId": "5204",
+      "name": "כפר סבא @ קוויק",
+      "raw": {
+        "Address": "https://www.quik.co.il",
+        "City": "6900",
+        "StoreID": "5204",
+        "StoreName": "כפר סבא @ קוויק",
+        "StoreType": "2",
+        "picker_label": "כפר סבא @ קוויק",
+        "city_code": "6900",
+        "normalized_store_id": "5204",
+        "official_store_id": "5204"
+      },
+      "storeType": "2"
+    },
+    {
+      "address": "https://www.carrefour.co.il",
+      "city": null,
+      "externalStoreId": "5304",
+      "name": "קרפור אונליין   כפר סבא @ קרפור (5304)",
+      "raw": {
+        "Address": "https://www.carrefour.co.il",
+        "City": "6900",
+        "StoreID": "5304",
+        "StoreName": "קרפור אונליין   כפר סבא @ קרפור (5304)",
+        "StoreType": "2",
+        "picker_label": "קרפור אונליין   כפר סבא @ קרפור (5304)",
+        "city_code": "6900",
+        "normalized_store_id": "5304",
+        "official_store_id": "5304"
+      },
+      "storeType": "2"
+    },
+    {
+      "address": "https://www.ybitan.co.il",
+      "city": null,
+      "externalStoreId": "9032",
+      "name": "@ יהלומים ביתן (9032)",
+      "raw": {
+        "Address": "https://www.ybitan.co.il",
+        "City": "6300",
+        "StoreID": "9032",
+        "StoreName": "@ יהלומים ביתן (9032)",
+        "StoreType": "2",
+        "picker_label": "@ יהלומים ביתן (9032)",
+        "city_code": "6300",
+        "normalized_store_id": "9032",
+        "official_store_id": "9032"
+      },
+      "storeType": "2"
+    }
+  ],
+  "storesDocumentCount": 150
+}

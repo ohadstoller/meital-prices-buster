@@ -33,6 +33,7 @@
     "db:import:selected-store-catalog-search": "node scripts/db/import-selected-store-catalog-search.mjs",
     "db:verify:selected-store-catalog-search": "node scripts/db/import-selected-store-catalog-search.mjs --verify-only",
     "db:report:expanded-catalog-readiness": "node scripts/db/report-expanded-catalog-readiness.mjs",
+    "db:import:carrefour-full-catalog": "tsx scripts/db/import-carrefour-full-catalog.ts",
     "db:local:e2e": "node scripts/db/local-e2e-db.mjs",
     "db:materialize:chain-short-codes": "tsx scripts/db/materialize-chain-short-code-candidates.ts",
     "db:report:rami-levy-source-code-collisions": "node scripts/db/report-rami-levy-source-code-collisions.mjs",

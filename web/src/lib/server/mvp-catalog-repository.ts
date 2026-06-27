@@ -7,18 +7,13 @@ import type {
 import { normalizeProductName } from "@/lib/product-identity/normalize-product-name";
 import { queryDatabase } from "./db";
 
-const MANUAL_SEED_DEMO_CHAIN_CODES = ["7290027600007", "7290058140886"];
+const MANUAL_SEED_DEMO_CHAIN_CODES = [
+  "7290027600007",
+  "7290058140886",
+  "7290055700007",
+];
 const MANUAL_SEED_DEMO_ALIAS_POLICY =
   "inactive_candidate_only_until_evaluator_promotion";
-const LATEST_PORTAL_STAGING_SNAPSHOT_DATE_SQL = `
-          SELECT import_snapshots.snapshot_date::date
-          FROM import_snapshots
-          WHERE import_snapshots.source = 'portal'
-            AND import_snapshots.status = 'completed'
-            AND COALESCE((import_snapshots.row_counts->>'staging_rows')::int, 0) > 0
-          ORDER BY import_snapshots.id DESC
-          LIMIT 1
-        `;
 const REGULAR_PRICE_LATERAL_JOIN_SQL = `
       LEFT JOIN LATERAL (
         SELECT
@@ -29,7 +24,6 @@ const REGULAR_PRICE_LATERAL_JOIN_SQL = `
         FROM store_prices
         WHERE store_prices.source_product_id = sp.id
           AND (stores.id IS NULL OR store_prices.store_id = stores.id)
-          AND store_prices.snapshot_date = (${LATEST_PORTAL_STAGING_SNAPSHOT_DATE_SQL})
         ORDER BY store_prices.snapshot_date DESC, store_prices.imported_at DESC
         LIMIT 1
       ) latest_price ON true
@@ -50,7 +44,6 @@ const EFFECTIVE_PRICE_LATERAL_JOIN_SQL = `
           ON effective_store_prices.store_price_id = store_prices.id
         WHERE store_prices.source_product_id = sp.id
           AND (stores.id IS NULL OR store_prices.store_id = stores.id)
-          AND store_prices.snapshot_date = (${LATEST_PORTAL_STAGING_SNAPSHOT_DATE_SQL})
         ORDER BY
           store_prices.snapshot_date DESC,
           CASE
@@ -66,19 +59,23 @@ const SHORT_CODE_SOURCE_PRODUCTS_WITH_TABLE_SQL = `
       short_code_source_products AS (
         SELECT
           chain_short_code_candidates.source_product_id AS id,
-          chain_short_code_candidates.short_code AS chain_short_code
+          chain_short_code_candidates.short_code AS chain_short_code,
+          chain_short_code_candidates.chain_key AS chain_short_code_chain_key
         FROM receipt_codes
         JOIN chain_short_code_candidates
           ON chain_short_code_candidates.short_code = receipt_codes.code
          AND chain_short_code_candidates.chain_key = $3::text
          AND chain_short_code_candidates.candidate_status = 'active_runtime'
-        WHERE $3::text IN ('shufersal', 'rami_levy')
+        WHERE $3::text IN ('shufersal', 'rami_levy', 'carrefour')
           AND $4::boolean = true
       ),
 `;
 const SHORT_CODE_SOURCE_PRODUCTS_DISABLED_SQL = `
       short_code_source_products AS (
-        SELECT NULL::bigint AS id, NULL::text AS chain_short_code
+        SELECT
+          NULL::bigint AS id,
+          NULL::text AS chain_short_code,
+          NULL::text AS chain_short_code_chain_key
         WHERE false
           AND $3::text IS NOT NULL
           AND $4::boolean IS NOT NULL
@@ -95,7 +92,10 @@ function targetedSourceCandidatesCteSql({
         SELECT DISTINCT unnest($1::text[])
       ),
       exact_source_products AS (
-        SELECT sp.id, NULL::text AS chain_short_code
+        SELECT
+          sp.id,
+          NULL::text AS chain_short_code,
+          NULL::text AS chain_short_code_chain_key
         FROM receipt_codes
         JOIN source_products sp ON sp.source_item_code = receipt_codes.code
         JOIN chains ON chains.id = sp.chain_id
@@ -110,14 +110,42 @@ function targetedSourceCandidatesCteSql({
           ? SHORT_CODE_SOURCE_PRODUCTS_WITH_TABLE_SQL
           : SHORT_CODE_SOURCE_PRODUCTS_DISABLED_SQL
       }
+      short_code_global_peers AS (
+        SELECT
+          peer_sp.id,
+          short_code_source_products.chain_short_code,
+          short_code_source_products.chain_short_code_chain_key
+        FROM short_code_source_products
+        JOIN source_products origin_sp
+          ON origin_sp.id = short_code_source_products.id
+        JOIN source_products peer_sp
+          ON peer_sp.source_item_code = origin_sp.source_item_code
+        JOIN chains peer_chains ON peer_chains.id = peer_sp.chain_id
+        WHERE peer_chains.chain_code = ANY($2::text[])
+          AND origin_sp.barcode_kind IN ('global_ean13', 'global_upca')
+          AND peer_sp.barcode_kind IN ('global_ean13', 'global_upca')
+          AND origin_sp.source_item_code ~ '^[0-9]{8,14}$'
+      ),
       candidate_source_products AS (
         SELECT
           id,
-          array_remove(array_agg(DISTINCT chain_short_code), NULL) AS chain_short_codes
+          array_remove(array_agg(DISTINCT chain_short_code), NULL) AS chain_short_codes,
+          CASE
+            WHEN count(DISTINCT chain_short_code_chain_key)
+              FILTER (WHERE chain_short_code_chain_key IS NOT NULL) = 1
+              THEN min(chain_short_code_chain_key)
+                FILTER (WHERE chain_short_code_chain_key IS NOT NULL)
+            ELSE NULL
+          END AS chain_short_code_chain_key
         FROM (
-          SELECT id, chain_short_code FROM exact_source_products
+          SELECT id, chain_short_code, chain_short_code_chain_key
+          FROM exact_source_products
           UNION ALL
-          SELECT id, chain_short_code FROM short_code_source_products
+          SELECT id, chain_short_code, chain_short_code_chain_key
+          FROM short_code_source_products
+          UNION ALL
+          SELECT id, chain_short_code, chain_short_code_chain_key
+          FROM short_code_global_peers
         ) candidates
         GROUP BY id
       )
@@ -128,6 +156,7 @@ const TARGETED_SOURCE_CATALOG_SELECT_SQL = `
         sp.id::text AS source_product_id,
         sp.source_item_code,
         candidate_source_products.chain_short_codes,
+        candidate_source_products.chain_short_code_chain_key,
         sp.source_item_name,
         sp.normalized_name AS normalized_source_name,
         sp.barcode_kind,
@@ -151,7 +180,11 @@ const TARGETED_SOURCE_CATALOG_FROM_SQL = `
         sp.quantity_unit,
         sp.unit_of_measure,
         sp.pack_count,
-        COALESCE((pa.reasons->>'customer_facing_cheaper_eligible')::boolean, true)
+        COALESCE(
+          (pa.reasons->>'customer_facing_cheaper_eligible')::boolean,
+          (sp.raw->>'customer_facing_cheaper_eligible')::boolean,
+          true
+        )
           AS customer_facing_cheaper_eligible
       FROM candidate_source_products
       JOIN source_products sp ON sp.id = candidate_source_products.id
@@ -168,13 +201,18 @@ const TARGETED_SOURCE_CATALOG_FROM_SQL = `
           store_prices.id DESC
       ) store_prices ON true
       LEFT JOIN stores ON stores.id = store_prices.store_id
-      LEFT JOIN product_aliases pa
-        ON pa.normalized_alias = sp.source_item_code
-       AND pa.alias_type = 'barcode'
-       AND pa.alias_creation_method = 'barcode_global'
-       AND pa.active = false
-       AND pa.source_product_id IS NULL
-       AND pa.reasons->>'seed_policy' = $5
+      LEFT JOIN LATERAL (
+        SELECT canonical_product_id, reasons
+        FROM product_aliases
+        WHERE normalized_alias = sp.source_item_code
+          AND alias_type = 'barcode'
+          AND alias_creation_method = 'barcode_global'
+          AND active = false
+          AND source_product_id IS NULL
+          AND reasons->>'seed_policy' = $5
+        ORDER BY id ASC
+        LIMIT 1
+      ) pa ON true
       JOIN canonical_products cp ON cp.id = COALESCE(pa.canonical_product_id, store_prices.canonical_product_id)
     `;
 const TARGETED_EFFECTIVE_PRICE_LATERAL_JOIN_SQL = `
@@ -224,6 +262,7 @@ function targetedRegularSourceCatalogSql(includeChainShortCodeCandidates: boolea
         NULL::text AS promo_status,
         NULL::text AS safe_promo_min_qty,
       ${TARGETED_SOURCE_CATALOG_FROM_SQL}
+      WHERE cp.id IS NOT NULL
       ORDER BY sp.source_item_code ASC, store_prices.price ASC NULLS LAST, store_prices.id ASC
     `;
 }
@@ -320,6 +359,7 @@ interface RuntimeCatalogDbRow {
   source_product_id: string;
   source_item_code: string;
   chain_short_codes?: string[] | null;
+  chain_short_code_chain_key?: string | null;
   source_item_name: string;
   normalized_source_name: string;
   barcode_kind: string;
@@ -369,7 +409,7 @@ export interface TargetedRuntimeCatalogResult {
   activeAliasRows: RuntimeActiveAliasRow[];
 }
 
-type RepositoryChainKey = "shufersal" | "rami_levy";
+type RepositoryChainKey = "shufersal" | "rami_levy" | "carrefour";
 
 export async function loadTargetedRuntimeCatalog(
   input: TargetedRuntimeCatalogInput,
@@ -689,6 +729,7 @@ function mapRuntimeCatalogDbRow(row: RuntimeCatalogDbRow): RuntimeCatalogRow {
     sourceProductId: row.source_product_id,
     sourceItemCode: row.source_item_code,
     chainShortCodes: row.chain_short_codes ?? [],
+    chainShortCodeChainKey: row.chain_short_code_chain_key ?? null,
     sourceItemName: row.source_item_name,
     normalizedSourceName: row.normalized_source_name,
     barcodeKind: row.barcode_kind,
@@ -723,7 +764,7 @@ function extractReceiptCodes(lines: ReceiptLineInput[]) {
     ...new Set(
       lines
         .map((line) => String(line.itemCode ?? "").replace(/\D/g, ""))
-        .filter((code) => code.length >= 5),
+        .filter((code) => code.length >= 4),
     ),
   ];
 }
@@ -753,6 +794,13 @@ function classifyReceiptStoreForRepository(store: Store): RepositoryChainKey | n
     normalized.includes("רמי לוי")
   ) {
     return "rami_levy";
+  }
+  if (
+    normalized.includes("7290055700007") ||
+    normalized.includes("carrefour") ||
+    normalized.includes("קרפור")
+  ) {
+    return "carrefour";
   }
   return null;
 }

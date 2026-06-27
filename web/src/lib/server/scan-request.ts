@@ -1,8 +1,5 @@
 import type { ErrorCode, Store } from "@/types/api";
-import {
-  buildManualSeedDemoReceiptLines,
-  type ReceiptLineInput,
-} from "@/lib/backend/runtime-matcher";
+import type { ReceiptLineInput } from "@/lib/backend/runtime-matcher";
 
 export interface ParsedScanRequest {
   debugRequested: boolean;
@@ -108,24 +105,16 @@ export async function parseScanRequest(request: Request): Promise<ParsedScanRequ
       };
     }
 
-    return {
-      debugRequested: normalizeDebugFlag(form.get("debug")),
-      receiptLines: buildManualSeedDemoReceiptLines(),
-      receiptStore: normalizeStoreFromForm(form),
-      intakeMode: "manual_seed_demo_without_ocr",
-      uploadedImage: null,
-      uploadedImagePresent: isUploadedFile(uploadedImage),
-    };
+    throw new ScanRequestValidationError(
+      "BAD_PHOTO",
+      "Receipt upload must include an image or explicit receipt lines.",
+    );
   }
 
-  return {
-    debugRequested: false,
-    receiptLines: buildManualSeedDemoReceiptLines(),
-    receiptStore: DEFAULT_STORE,
-    intakeMode: "manual_seed_demo_without_ocr",
-    uploadedImage: null,
-    uploadedImagePresent: false,
-  };
+  throw new ScanRequestValidationError(
+    "BAD_PHOTO",
+    "Receipt scan requests must include an image or explicit receipt lines.",
+  );
 }
 
 function normalizeDebugFlag(value: unknown): boolean {

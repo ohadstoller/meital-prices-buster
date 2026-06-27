@@ -59,6 +59,8 @@ describe("POST /api/scan OCR intake", () => {
     delete process.env.OCR_NAME_ONLY_RUNTIME_FEED_ENABLED;
     delete process.env.CANONICAL_IDENTITY_DIAGNOSTIC_LOOKUP_ENABLED;
     delete process.env.CANONICAL_IDENTITY_DIAGNOSTIC_LOOKUP_ACCEPTED;
+    vi.mocked(loadTargetedRuntimeCatalog).mockReset();
+    vi.mocked(saveScanSession).mockReset();
     mockTargetedRuntimeCatalog(catalogRows);
     vi.mocked(saveScanSession).mockResolvedValue("scan_session_1");
     vi.mocked(extractTextWithGoogleVision).mockReset();
@@ -66,24 +68,21 @@ describe("POST /api/scan OCR intake", () => {
     vi.mocked(isGoogleVisionOcrExecutionAllowed).mockReset();
   });
 
-  it("falls back to the manual seed demo when an image is uploaded without OCR configuration", async () => {
+  it("rejects uploaded images when OCR is not configured instead of scanning seed demo rows", async () => {
     vi.mocked(isGoogleVisionConfigured).mockReturnValue(false);
     vi.mocked(isGoogleVisionOcrExecutionAllowed).mockReturnValue(false);
 
     const response = await POST(buildImageRequest());
-    const body = (await response.json()) as ScanResponse;
+    const body = await response.json();
 
-    expect(response.status).toBe(200);
-    expect(body.sessionId).toBe("scan_session_1");
-    expect(body.intake).toMatchObject({
-      mode: "manual_seed_demo_without_ocr",
-      ocrAttempted: false,
-      evidenceStatus: "demo_only_not_ocr_or_live_proof",
+    expect(response.status).toBe(422);
+    expect(body).toMatchObject({
+      error: {
+        code: "OCR_FAILED",
+      },
     });
-    expect(body.capabilityFlags).toMatchObject({
-      ocrProviderConfigured: false,
-      ocrProviderExecutionAllowed: false,
-    });
+    expect(loadTargetedRuntimeCatalog).not.toHaveBeenCalled();
+    expect(saveScanSession).not.toHaveBeenCalled();
     expect(extractTextWithGoogleVision).not.toHaveBeenCalled();
   });
 
@@ -164,26 +163,21 @@ describe("POST /api/scan OCR intake", () => {
     );
   });
 
-  it("does not call Google Vision when the key exists but test-only execution is disabled", async () => {
+  it("rejects uploaded images when OCR execution is disabled instead of scanning seed demo rows", async () => {
     vi.mocked(isGoogleVisionConfigured).mockReturnValue(true);
     vi.mocked(isGoogleVisionOcrExecutionAllowed).mockReturnValue(false);
 
     const response = await POST(buildImageRequest());
-    const body = (await response.json()) as ScanResponse;
+    const body = await response.json();
 
-    expect(response.status).toBe(200);
-    expect(body.intake).toMatchObject({
-      mode: "manual_seed_demo_without_ocr",
-      ocrAttempted: false,
-      evidenceStatus: "demo_only_not_ocr_or_live_proof",
+    expect(response.status).toBe(422);
+    expect(body).toMatchObject({
+      error: {
+        code: "OCR_FAILED",
+      },
     });
-    expect(body.intake?.blockers).toContain("test_only_ocr_execution_not_enabled");
-    expect(body.capabilityFlags).toMatchObject({
-      ocrProviderConfigured: true,
-      ocrProviderExecutionAllowed: false,
-      storePricesAvailable: true,
-      livePriceComparisonReady: true,
-    });
+    expect(loadTargetedRuntimeCatalog).not.toHaveBeenCalled();
+    expect(saveScanSession).not.toHaveBeenCalled();
     expect(extractTextWithGoogleVision).not.toHaveBeenCalled();
   });
 
@@ -283,6 +277,65 @@ describe("POST /api/scan OCR intake", () => {
         enableChainShortCodeMatching: true,
       }),
     );
+  });
+
+  it("passes Carrefour OCR chain context into targeted runtime matching", async () => {
+    vi.mocked(isGoogleVisionConfigured).mockReturnValue(true);
+    vi.mocked(isGoogleVisionOcrExecutionAllowed).mockReturnValue(true);
+    mockTargetedRuntimeCatalog([
+      {
+        ...catalogRows[0],
+        sourceProductId: "sp_colgate_carrefour",
+        sourceItemCode: "35000458360",
+        sourceItemName: "קולגייט אופטיק וויט",
+        normalizedSourceName: "קולגייט אופטיק וויט",
+        barcodeKind: "chain_private",
+        canonicalProductId: "cp_colgate_optic_white",
+        canonicalName: "קולגייט אופטיק וויט",
+        normalizedCanonicalName: "קולגייט אופטיק וויט",
+        chainCode: "7290055700007",
+        chainName: "carrefour",
+        chainHebrewName: "קרפור",
+        storeName: "קרפור מרקט אילת",
+        storeRef: "002",
+        storeCity: null,
+        snapshotDate: "2026-06-25",
+        price: 22.8,
+        unitPrice: null,
+        priceUpdateDate: "2026-06-25",
+      },
+    ]);
+    vi.mocked(extractTextWithGoogleVision).mockResolvedValue({
+      provider: "google_vision",
+      text: "קרפור\nקולגייט אופטיק וויט 35000458360 29.90\nלתשלום: 29.90",
+    });
+
+    const response = await POST(buildImageRequest());
+    const body = (await response.json()) as ScanResponse;
+
+    expect(response.status).toBe(200);
+    expect(loadTargetedRuntimeCatalog).toHaveBeenCalledWith(
+      expect.objectContaining({
+        receiptLines: expect.arrayContaining([
+          expect.objectContaining({ itemCode: "35000458360" }),
+        ]),
+        receiptStore: expect.objectContaining({ chain: "קרפור", name: "קרפור" }),
+      }),
+    );
+    expect(body.intake).toMatchObject({
+      sanitizedHeaderText: "carrefour chain_only",
+    });
+    expect(body.products).toEqual([
+      expect.objectContaining({
+        barcode: null,
+        cheapestChain: "קרפור",
+        matchEvidence: expect.objectContaining({
+          kind: "private_source_code",
+          matchedValue: "35000458360",
+        }),
+        matchType: "source_code",
+      }),
+    ]);
   });
 
   it("returns a sanitized response-only debug trace when requested", async () => {
@@ -477,7 +530,7 @@ describe("POST /api/scan OCR intake", () => {
     });
   });
 
-  it("reports exact-code hits with stale prices as non-comparable API evidence", async () => {
+  it("does not let a newer unrelated snapshot hide older priced exact-code hits", async () => {
     vi.mocked(isGoogleVisionConfigured).mockReturnValue(true);
     vi.mocked(isGoogleVisionOcrExecutionAllowed).mockReturnValue(true);
     mockTargetedRuntimeCatalog([
@@ -509,18 +562,21 @@ describe("POST /api/scan OCR intake", () => {
     const body = (await response.json()) as ScanResponse;
 
     expect(response.status).toBe(200);
-    expect(body.products).toEqual([]);
-    expect(body.unmatchedProducts).toEqual([
+    expect(body.products).toEqual([
       expect.objectContaining({
         barcode: "7290004131074",
-        reason: "matched_source_stale_or_no_comparable_price",
+        pricePaid: 7.35,
+        priceFair: 5.9,
+        matchType: "barcode",
       }),
     ]);
+    expect(body.unmatchedProducts).toEqual([]);
     expect(body.matchDiagnostics).toEqual([
       expect.objectContaining({
         barcode: "7290004131074",
-        status: "found_stale_or_no_comparable_price",
-        reason: "matched_source_stale_or_no_comparable_price",
+        status: "found_cheaper",
+        reason: "found_strictly_cheaper",
+        selectedPrice: 5.9,
       }),
     ]);
   });

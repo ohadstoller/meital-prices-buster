@@ -1,0 +1,1060 @@
+{
+  "artifactKind": "carrefour_full_catalog_staging_summary",
+  "artifactVersion": "1.0",
+  "codeKindCounts": {
+    "global_ean13": 756235,
+    "invalid": 23167,
+    "chain_private": 38594,
+    "global_upca": 7666
+  },
+  "generatedAt": "2026-06-25T20:42:06.129Z",
+  "priceFiles": [
+    {
+      "rawStoreCode": "0002",
+      "rows": 2060,
+      "sourceFile": "PriceFull7290055700007-0002-202606250510.gz",
+      "storeCode": "002"
+    },
+    {
+      "rawStoreCode": "0004",
+      "rows": 7307,
+      "sourceFile": "PriceFull7290055700007-0004-202606250510.gz",
+      "storeCode": "004"
+    },
+    {
+      "rawStoreCode": "0009",
+      "rows": 7753,
+      "sourceFile": "PriceFull7290055700007-0009-202606250510.gz",
+      "storeCode": "009"
+    },
+    {
+      "rawStoreCode": "0010",
+      "rows": 7217,
+      "sourceFile": "PriceFull7290055700007-0010-202606250510.gz",
+      "storeCode": "010"
+    },
+    {
+      "rawStoreCode": "012",
+      "rows": 7380,
+      "sourceFile": "PriceFull7290055700007-001-012-20260625-051011.gz",
+      "storeCode": "012"
+    },
+    {
+      "rawStoreCode": "0019",
+      "rows": 4517,
+      "sourceFile": "PriceFull7290055700007-0019-202606250510.gz",
+      "storeCode": "019"
+    },
+    {
+      "rawStoreCode": "0026",
+      "rows": 6176,
+      "sourceFile": "PriceFull7290055700007-0026-202606250510.gz",
+      "storeCode": "026"
+    },
+    {
+      "rawStoreCode": "0030",
+      "rows": 4971,
+      "sourceFile": "PriceFull7290055700007-0030-202606250610.gz",
+      "storeCode": "030"
+    },
+    {
+      "rawStoreCode": "0033",
+      "rows": 7203,
+      "sourceFile": "PriceFull7290055700007-0033-202606250510.gz",
+      "storeCode": "033"
+    },
+    {
+      "rawStoreCode": "037",
+      "rows": 9258,
+      "sourceFile": "PriceFull7290055700007-001-037-20260625-051007.gz",
+      "storeCode": "037"
+    },
+    {
+      "rawStoreCode": "0041",
+      "rows": 5956,
+      "sourceFile": "PriceFull7290055700007-0041-202606250510.gz",
+      "storeCode": "041"
+    },
+    {
+      "rawStoreCode": "0044",
+      "rows": 5810,
+      "sourceFile": "PriceFull7290055700007-0044-202606250510.gz",
+      "storeCode": "044"
+    },
+    {
+      "rawStoreCode": "0046",
+      "rows": 5024,
+      "sourceFile": "PriceFull7290055700007-0046-202606250510.gz",
+      "storeCode": "046"
+    },
+    {
+      "rawStoreCode": "0055",
+      "rows": 3216,
+      "sourceFile": "PriceFull7290055700007-0055-202606250510.gz",
+      "storeCode": "055"
+    },
+    {
+      "rawStoreCode": "0056",
+      "rows": 6097,
+      "sourceFile": "PriceFull7290055700007-0056-202606250510.gz",
+      "storeCode": "056"
+    },
+    {
+      "rawStoreCode": "0057",
+      "rows": 6183,
+      "sourceFile": "PriceFull7290055700007-0057-202606250510.gz",
+      "storeCode": "057"
+    },
+    {
+      "rawStoreCode": "0060",
+      "rows": 3999,
+      "sourceFile": "PriceFull7290055700007-0060-202606250510.gz",
+      "storeCode": "060"
+    },
+    {
+      "rawStoreCode": "0061",
+      "rows": 3166,
+      "sourceFile": "PriceFull7290055700007-0061-202606250510.gz",
+      "storeCode": "061"
+    },
+    {
+      "rawStoreCode": "0062",
+      "rows": 2700,
+      "sourceFile": "PriceFull7290055700007-0062-202606250510.gz",
+      "storeCode": "062"
+    },
+    {
+      "rawStoreCode": "063",
+      "rows": 7391,
+      "sourceFile": "PriceFull7290055700007-001-063-20260625-051009.gz",
+      "storeCode": "063"
+    },
+    {
+      "rawStoreCode": "0064",
+      "rows": 1984,
+      "sourceFile": "PriceFull7290055700007-0064-202606250510.gz",
+      "storeCode": "064"
+    },
+    {
+      "rawStoreCode": "0065",
+      "rows": 3101,
+      "sourceFile": "PriceFull7290055700007-0065-202606250510.gz",
+      "storeCode": "065"
+    },
+    {
+      "rawStoreCode": "0067",
+      "rows": 3832,
+      "sourceFile": "PriceFull7290055700007-0067-202606250510.gz",
+      "storeCode": "067"
+    },
+    {
+      "rawStoreCode": "0068",
+      "rows": 2066,
+      "sourceFile": "PriceFull7290055700007-0068-202606250510.gz",
+      "storeCode": "068"
+    },
+    {
+      "rawStoreCode": "0073",
+      "rows": 3858,
+      "sourceFile": "PriceFull7290055700007-0073-202606250510.gz",
+      "storeCode": "073"
+    },
+    {
+      "rawStoreCode": "0074",
+      "rows": 3024,
+      "sourceFile": "PriceFull7290055700007-0074-202606250510.gz",
+      "storeCode": "074"
+    },
+    {
+      "rawStoreCode": "0080",
+      "rows": 2433,
+      "sourceFile": "PriceFull7290055700007-0080-202606250510.gz",
+      "storeCode": "080"
+    },
+    {
+      "rawStoreCode": "0081",
+      "rows": 2480,
+      "sourceFile": "PriceFull7290055700007-0081-202606250510.gz",
+      "storeCode": "081"
+    },
+    {
+      "rawStoreCode": "0083",
+      "rows": 3097,
+      "sourceFile": "PriceFull7290055700007-0083-202606250510.gz",
+      "storeCode": "083"
+    },
+    {
+      "rawStoreCode": "0084",
+      "rows": 3591,
+      "sourceFile": "PriceFull7290055700007-0084-202606250510.gz",
+      "storeCode": "084"
+    },
+    {
+      "rawStoreCode": "085",
+      "rows": 4600,
+      "sourceFile": "PriceFull7290055700007-001-085-20260625-051001.gz",
+      "storeCode": "085"
+    },
+    {
+      "rawStoreCode": "089",
+      "rows": 6849,
+      "sourceFile": "PriceFull7290055700007-001-089-20260625-051002.gz",
+      "storeCode": "089"
+    },
+    {
+      "rawStoreCode": "0091",
+      "rows": 3358,
+      "sourceFile": "PriceFull7290055700007-0091-202606250510.gz",
+      "storeCode": "091"
+    },
+    {
+      "rawStoreCode": "108",
+      "rows": 9683,
+      "sourceFile": "PriceFull7290055700007-001-108-20260625-051015.gz",
+      "storeCode": "108"
+    },
+    {
+      "rawStoreCode": "116",
+      "rows": 7083,
+      "sourceFile": "PriceFull7290055700007-001-116-20260625-051013.gz",
+      "storeCode": "116"
+    },
+    {
+      "rawStoreCode": "117",
+      "rows": 11626,
+      "sourceFile": "PriceFull7290055700007-001-117-20260625-051017.gz",
+      "storeCode": "117"
+    },
+    {
+      "rawStoreCode": "119",
+      "rows": 7622,
+      "sourceFile": "PriceFull7290055700007-001-119-20260625-051016.gz",
+      "storeCode": "119"
+    },
+    {
+      "rawStoreCode": "0120",
+      "rows": 5773,
+      "sourceFile": "PriceFull7290055700007-0120-202606250510.gz",
+      "storeCode": "120"
+    },
+    {
+      "rawStoreCode": "121",
+      "rows": 3938,
+      "sourceFile": "PriceFull7290055700007-001-121-20260625-051019.gz",
+      "storeCode": "121"
+    },
+    {
+      "rawStoreCode": "123",
+      "rows": 6467,
+      "sourceFile": "PriceFull7290055700007-001-123-20260625-051013.gz",
+      "storeCode": "123"
+    },
+    {
+      "rawStoreCode": "124",
+      "rows": 6304,
+      "sourceFile": "PriceFull7290055700007-001-124-20260625-051003.gz",
+      "storeCode": "124"
+    },
+    {
+      "rawStoreCode": "125",
+      "rows": 7939,
+      "sourceFile": "PriceFull7290055700007-001-125-20260625-051014.gz",
+      "storeCode": "125"
+    },
+    {
+      "rawStoreCode": "126",
+      "rows": 11258,
+      "sourceFile": "PriceFull7290055700007-001-126-20260625-051014.gz",
+      "storeCode": "126"
+    },
+    {
+      "rawStoreCode": "127",
+      "rows": 10327,
+      "sourceFile": "PriceFull7290055700007-001-127-20260625-051010.gz",
+      "storeCode": "127"
+    },
+    {
+      "rawStoreCode": "128",
+      "rows": 11018,
+      "sourceFile": "PriceFull7290055700007-001-128-20260625-051010.gz",
+      "storeCode": "128"
+    },
+    {
+      "rawStoreCode": "129",
+      "rows": 8998,
+      "sourceFile": "PriceFull7290055700007-001-129-20260625-051018.gz",
+      "storeCode": "129"
+    },
+    {
+      "rawStoreCode": "132",
+      "rows": 6855,
+      "sourceFile": "PriceFull7290055700007-001-132-20260625-051012.gz",
+      "storeCode": "132"
+    },
+    {
+      "rawStoreCode": "140",
+      "rows": 5263,
+      "sourceFile": "PriceFull7290055700007-001-140-20260625-051016.gz",
+      "storeCode": "140"
+    },
+    {
+      "rawStoreCode": "183",
+      "rows": 7909,
+      "sourceFile": "PriceFull7290055700007-001-183-20260625-051012.gz",
+      "storeCode": "183"
+    },
+    {
+      "rawStoreCode": "0205",
+      "rows": 5774,
+      "sourceFile": "PriceFull7290055700007-0205-202606250510.gz",
+      "storeCode": "205"
+    },
+    {
+      "rawStoreCode": "213",
+      "rows": 9424,
+      "sourceFile": "PriceFull7290055700007-001-213-20260625-051006.gz",
+      "storeCode": "213"
+    },
+    {
+      "rawStoreCode": "221",
+      "rows": 8976,
+      "sourceFile": "PriceFull7290055700007-001-221-20260625-051019.gz",
+      "storeCode": "221"
+    },
+    {
+      "rawStoreCode": "256",
+      "rows": 5549,
+      "sourceFile": "PriceFull7290055700007-001-256-20260625-051004.gz",
+      "storeCode": "256"
+    },
+    {
+      "rawStoreCode": "329",
+      "rows": 8825,
+      "sourceFile": "PriceFull7290055700007-001-329-20260625-051008.gz",
+      "storeCode": "329"
+    },
+    {
+      "rawStoreCode": "337",
+      "rows": 7891,
+      "sourceFile": "PriceFull7290055700007-001-337-20260625-051001.gz",
+      "storeCode": "337"
+    },
+    {
+      "rawStoreCode": "345",
+      "rows": 6786,
+      "sourceFile": "PriceFull7290055700007-001-345-20260625-051010.gz",
+      "storeCode": "345"
+    },
+    {
+      "rawStoreCode": "353",
+      "rows": 7887,
+      "sourceFile": "PriceFull7290055700007-001-353-20260625-051012.gz",
+      "storeCode": "353"
+    },
+    {
+      "rawStoreCode": "103",
+      "rows": 8643,
+      "sourceFile": "PriceFull7290055700007-001-400-20260625-051007.gz",
+      "storeCode": "400"
+    },
+    {
+      "rawStoreCode": "104",
+      "rows": 7376,
+      "sourceFile": "PriceFull7290055700007-001-401-20260625-051018.gz",
+      "storeCode": "401"
+    },
+    {
+      "rawStoreCode": "109",
+      "rows": 10029,
+      "sourceFile": "PriceFull7290055700007-001-402-20260625-051018.gz",
+      "storeCode": "402"
+    },
+    {
+      "rawStoreCode": "111",
+      "rows": 6444,
+      "sourceFile": "PriceFull7290055700007-001-403-20260625-051013.gz",
+      "storeCode": "403"
+    },
+    {
+      "rawStoreCode": "114",
+      "rows": 8210,
+      "sourceFile": "PriceFull7290055700007-001-405-20260625-051008.gz",
+      "storeCode": "405"
+    },
+    {
+      "rawStoreCode": "115",
+      "rows": 7463,
+      "sourceFile": "PriceFull7290055700007-001-406-20260625-051005.gz",
+      "storeCode": "406"
+    },
+    {
+      "rawStoreCode": "117",
+      "rows": 8785,
+      "sourceFile": "PriceFull7290055700007-001-407-20260625-051002.gz",
+      "storeCode": "407"
+    },
+    {
+      "rawStoreCode": "119",
+      "rows": 9389,
+      "sourceFile": "PriceFull7290055700007-001-408-20260625-051005.gz",
+      "storeCode": "408"
+    },
+    {
+      "rawStoreCode": "123",
+      "rows": 8249,
+      "sourceFile": "PriceFull7290055700007-001-411-20260625-051013.gz",
+      "storeCode": "411"
+    },
+    {
+      "rawStoreCode": "127",
+      "rows": 7434,
+      "sourceFile": "PriceFull7290055700007-001-413-20260625-051009.gz",
+      "storeCode": "413"
+    },
+    {
+      "rawStoreCode": "129",
+      "rows": 5381,
+      "sourceFile": "PriceFull7290055700007-001-414-20260625-051000.gz",
+      "storeCode": "414"
+    },
+    {
+      "rawStoreCode": "130",
+      "rows": 9265,
+      "sourceFile": "PriceFull7290055700007-001-415-20260625-051007.gz",
+      "storeCode": "415"
+    },
+    {
+      "rawStoreCode": "134",
+      "rows": 11345,
+      "sourceFile": "PriceFull7290055700007-001-416-20260625-230011.gz",
+      "storeCode": "416"
+    },
+    {
+      "rawStoreCode": "464",
+      "rows": 5039,
+      "sourceFile": "PriceFull7290055700007-001-470-20260625-051002.gz",
+      "storeCode": "470"
+    },
+    {
+      "rawStoreCode": "493",
+      "rows": 5600,
+      "sourceFile": "PriceFull7290055700007-001-493-20260625-051004.gz",
+      "storeCode": "493"
+    },
+    {
+      "rawStoreCode": "515",
+      "rows": 7083,
+      "sourceFile": "PriceFull7290055700007-001-515-20260625-051011.gz",
+      "storeCode": "515"
+    },
+    {
+      "rawStoreCode": "523",
+      "rows": 6762,
+      "sourceFile": "PriceFull7290055700007-001-523-20260625-053014.gz",
+      "storeCode": "523"
+    },
+    {
+      "rawStoreCode": "558",
+      "rows": 6309,
+      "sourceFile": "PriceFull7290055700007-001-558-20260625-134802.gz",
+      "storeCode": "558"
+    },
+    {
+      "rawStoreCode": "580",
+      "rows": 5816,
+      "sourceFile": "PriceFull7290055700007-001-580-20260625-051004.gz",
+      "storeCode": "580"
+    },
+    {
+      "rawStoreCode": "610",
+      "rows": 5799,
+      "sourceFile": "PriceFull7290055700007-001-610-20260625-051003.gz",
+      "storeCode": "610"
+    },
+    {
+      "rawStoreCode": "620",
+      "rows": 5535,
+      "sourceFile": "PriceFull7290055700007-001-620-20260625-051010.gz",
+      "storeCode": "620"
+    },
+    {
+      "rawStoreCode": "698",
+      "rows": 3531,
+      "sourceFile": "PriceFull7290055700007-001-698-20260625-051016.gz",
+      "storeCode": "698"
+    },
+    {
+      "rawStoreCode": "701",
+      "rows": 4793,
+      "sourceFile": "PriceFull7290055700007-001-701-20260625-051010.gz",
+      "storeCode": "701"
+    },
+    {
+      "rawStoreCode": "752",
+      "rows": 7527,
+      "sourceFile": "PriceFull7290055700007-001-752-20260625-051017.gz",
+      "storeCode": "752"
+    },
+    {
+      "rawStoreCode": "820",
+      "rows": 5815,
+      "sourceFile": "PriceFull7290055700007-001-820-20260625-051004.gz",
+      "storeCode": "820"
+    },
+    {
+      "rawStoreCode": "0830",
+      "rows": 4097,
+      "sourceFile": "PriceFull7290055700007-0830-202606250510.gz",
+      "storeCode": "830"
+    },
+    {
+      "rawStoreCode": "850",
+      "rows": 6539,
+      "sourceFile": "PriceFull7290055700007-001-850-20260625-051010.gz",
+      "storeCode": "850"
+    },
+    {
+      "rawStoreCode": "870",
+      "rows": 5206,
+      "sourceFile": "PriceFull7290055700007-001-870-20260625-051012.gz",
+      "storeCode": "870"
+    },
+    {
+      "rawStoreCode": "906",
+      "rows": 7427,
+      "sourceFile": "PriceFull7290055700007-001-906-20260625-051013.gz",
+      "storeCode": "906"
+    },
+    {
+      "rawStoreCode": "914",
+      "rows": 8931,
+      "sourceFile": "PriceFull7290055700007-001-914-20260625-051006.gz",
+      "storeCode": "914"
+    },
+    {
+      "rawStoreCode": "981",
+      "rows": 7693,
+      "sourceFile": "PriceFull7290055700007-001-981-20260625-051007.gz",
+      "storeCode": "981"
+    },
+    {
+      "rawStoreCode": "1139",
+      "rows": 8889,
+      "sourceFile": "PriceFull7290055700007-001-1139-20260625-051016.gz",
+      "storeCode": "1139"
+    },
+    {
+      "rawStoreCode": "1201",
+      "rows": 5249,
+      "sourceFile": "PriceFull7290055700007-1201-202606250510.gz",
+      "storeCode": "1201"
+    },
+    {
+      "rawStoreCode": "1228",
+      "rows": 3941,
+      "sourceFile": "PriceFull7290055700007-1228-202606250510.gz",
+      "storeCode": "1228"
+    },
+    {
+      "rawStoreCode": "1252",
+      "rows": 6375,
+      "sourceFile": "PriceFull7290055700007-1252-202606250510.gz",
+      "storeCode": "1252"
+    },
+    {
+      "rawStoreCode": "1430",
+      "rows": 4957,
+      "sourceFile": "PriceFull7290055700007-1430-202606250510.gz",
+      "storeCode": "1430"
+    },
+    {
+      "rawStoreCode": "2040",
+      "rows": 2720,
+      "sourceFile": "PriceFull7290055700007-2040-202606250510.gz",
+      "storeCode": "2040"
+    },
+    {
+      "rawStoreCode": "2070",
+      "rows": 4374,
+      "sourceFile": "PriceFull7290055700007-2070-202606250510.gz",
+      "storeCode": "2070"
+    },
+    {
+      "rawStoreCode": "2150",
+      "rows": 5566,
+      "sourceFile": "PriceFull7290055700007-2150-202606250510.gz",
+      "storeCode": "2150"
+    },
+    {
+      "rawStoreCode": "2180",
+      "rows": 4177,
+      "sourceFile": "PriceFull7290055700007-2180-202606250510.gz",
+      "storeCode": "2180"
+    },
+    {
+      "rawStoreCode": "2190",
+      "rows": 3752,
+      "sourceFile": "PriceFull7290055700007-2190-202606250510.gz",
+      "storeCode": "2190"
+    },
+    {
+      "rawStoreCode": "2230",
+      "rows": 5843,
+      "sourceFile": "PriceFull7290055700007-2230-202606250510.gz",
+      "storeCode": "2230"
+    },
+    {
+      "rawStoreCode": "2240",
+      "rows": 4370,
+      "sourceFile": "PriceFull7290055700007-2240-202606250510.gz",
+      "storeCode": "2240"
+    },
+    {
+      "rawStoreCode": "2310",
+      "rows": 4225,
+      "sourceFile": "PriceFull7290055700007-2310-202606250510.gz",
+      "storeCode": "2310"
+    },
+    {
+      "rawStoreCode": "2320",
+      "rows": 6754,
+      "sourceFile": "PriceFull7290055700007-2320-202606250510.gz",
+      "storeCode": "2320"
+    },
+    {
+      "rawStoreCode": "2330",
+      "rows": 4495,
+      "sourceFile": "PriceFull7290055700007-2330-202606250510.gz",
+      "storeCode": "2330"
+    },
+    {
+      "rawStoreCode": "2410",
+      "rows": 5982,
+      "sourceFile": "PriceFull7290055700007-2410-202606250510.gz",
+      "storeCode": "2410"
+    },
+    {
+      "rawStoreCode": "2470",
+      "rows": 4732,
+      "sourceFile": "PriceFull7290055700007-2470-202606250510.gz",
+      "storeCode": "2470"
+    },
+    {
+      "rawStoreCode": "2490",
+      "rows": 3684,
+      "sourceFile": "PriceFull7290055700007-2490-202606250510.gz",
+      "storeCode": "2490"
+    },
+    {
+      "rawStoreCode": "2518",
+      "rows": 3367,
+      "sourceFile": "PriceFull7290055700007-2518-202606250510.gz",
+      "storeCode": "2518"
+    },
+    {
+      "rawStoreCode": "2530",
+      "rows": 3585,
+      "sourceFile": "PriceFull7290055700007-2530-202606250510.gz",
+      "storeCode": "2530"
+    },
+    {
+      "rawStoreCode": "2540",
+      "rows": 5948,
+      "sourceFile": "PriceFull7290055700007-2540-202606250510.gz",
+      "storeCode": "2540"
+    },
+    {
+      "rawStoreCode": "2577",
+      "rows": 4460,
+      "sourceFile": "PriceFull7290055700007-2577-202606250510.gz",
+      "storeCode": "2577"
+    },
+    {
+      "rawStoreCode": "2730",
+      "rows": 3986,
+      "sourceFile": "PriceFull7290055700007-2730-202606250510.gz",
+      "storeCode": "2730"
+    },
+    {
+      "rawStoreCode": "2740",
+      "rows": 5865,
+      "sourceFile": "PriceFull7290055700007-2740-202606250510.gz",
+      "storeCode": "2740"
+    },
+    {
+      "rawStoreCode": "2750",
+      "rows": 4986,
+      "sourceFile": "PriceFull7290055700007-2750-202606250912.gz",
+      "storeCode": "2750"
+    },
+    {
+      "rawStoreCode": "2840",
+      "rows": 4293,
+      "sourceFile": "PriceFull7290055700007-2840-202606250510.gz",
+      "storeCode": "2840"
+    },
+    {
+      "rawStoreCode": "2960",
+      "rows": 4779,
+      "sourceFile": "PriceFull7290055700007-2960-202606250510.gz",
+      "storeCode": "2960"
+    },
+    {
+      "rawStoreCode": "2976",
+      "rows": 2887,
+      "sourceFile": "PriceFull7290055700007-2976-202606250510.gz",
+      "storeCode": "2976"
+    },
+    {
+      "rawStoreCode": "3020",
+      "rows": 2969,
+      "sourceFile": "PriceFull7290055700007-3020-202606250510.gz",
+      "storeCode": "3020"
+    },
+    {
+      "rawStoreCode": "3050",
+      "rows": 3358,
+      "sourceFile": "PriceFull7290055700007-3050-202606250510.gz",
+      "storeCode": "3050"
+    },
+    {
+      "rawStoreCode": "3174",
+      "rows": 2857,
+      "sourceFile": "PriceFull7290055700007-3174-202606250510.gz",
+      "storeCode": "3174"
+    },
+    {
+      "rawStoreCode": "3180",
+      "rows": 2901,
+      "sourceFile": "PriceFull7290055700007-3180-202606250510.gz",
+      "storeCode": "3180"
+    },
+    {
+      "rawStoreCode": "3210",
+      "rows": 3589,
+      "sourceFile": "PriceFull7290055700007-3210-202606250510.gz",
+      "storeCode": "3210"
+    },
+    {
+      "rawStoreCode": "3280",
+      "rows": 3374,
+      "sourceFile": "PriceFull7290055700007-3280-202606250510.gz",
+      "storeCode": "3280"
+    },
+    {
+      "rawStoreCode": "3300",
+      "rows": 4324,
+      "sourceFile": "PriceFull7290055700007-3300-202606250510.gz",
+      "storeCode": "3300"
+    },
+    {
+      "rawStoreCode": "3420",
+      "rows": 4230,
+      "sourceFile": "PriceFull7290055700007-3420-202606250916.gz",
+      "storeCode": "3420"
+    },
+    {
+      "rawStoreCode": "3440",
+      "rows": 3641,
+      "sourceFile": "PriceFull7290055700007-3440-202606250510.gz",
+      "storeCode": "3440"
+    },
+    {
+      "rawStoreCode": "3506",
+      "rows": 4734,
+      "sourceFile": "PriceFull7290055700007-3506-202606250510.gz",
+      "storeCode": "3506"
+    },
+    {
+      "rawStoreCode": "3580",
+      "rows": 4185,
+      "sourceFile": "PriceFull7290055700007-3580-202606250510.gz",
+      "storeCode": "3580"
+    },
+    {
+      "rawStoreCode": "3600",
+      "rows": 3427,
+      "sourceFile": "PriceFull7290055700007-3600-202606250510.gz",
+      "storeCode": "3600"
+    },
+    {
+      "rawStoreCode": "3610",
+      "rows": 4005,
+      "sourceFile": "PriceFull7290055700007-3610-202606250510.gz",
+      "storeCode": "3610"
+    },
+    {
+      "rawStoreCode": "3680",
+      "rows": 4752,
+      "sourceFile": "PriceFull7290055700007-3680-202606250510.gz",
+      "storeCode": "3680"
+    },
+    {
+      "rawStoreCode": "3700",
+      "rows": 6080,
+      "sourceFile": "PriceFull7290055700007-3700-202606250510.gz",
+      "storeCode": "3700"
+    },
+    {
+      "rawStoreCode": "3740",
+      "rows": 3730,
+      "sourceFile": "PriceFull7290055700007-3740-202606250510.gz",
+      "storeCode": "3740"
+    },
+    {
+      "rawStoreCode": "3850",
+      "rows": 5562,
+      "sourceFile": "PriceFull7290055700007-3850-202606250510.gz",
+      "storeCode": "3850"
+    },
+    {
+      "rawStoreCode": "3990",
+      "rows": 4882,
+      "sourceFile": "PriceFull7290055700007-3990-202606250510.gz",
+      "storeCode": "3990"
+    },
+    {
+      "rawStoreCode": "4110",
+      "rows": 5254,
+      "sourceFile": "PriceFull7290055700007-4110-202606250510.gz",
+      "storeCode": "4110"
+    },
+    {
+      "rawStoreCode": "4120",
+      "rows": 4057,
+      "sourceFile": "PriceFull7290055700007-4120-202606250510.gz",
+      "storeCode": "4120"
+    },
+    {
+      "rawStoreCode": "4130",
+      "rows": 5300,
+      "sourceFile": "PriceFull7290055700007-4130-202606250510.gz",
+      "storeCode": "4130"
+    },
+    {
+      "rawStoreCode": "4150",
+      "rows": 2973,
+      "sourceFile": "PriceFull7290055700007-4150-202606250510.gz",
+      "storeCode": "4150"
+    },
+    {
+      "rawStoreCode": "4160",
+      "rows": 2221,
+      "sourceFile": "PriceFull7290055700007-4160-202606250510.gz",
+      "storeCode": "4160"
+    },
+    {
+      "rawStoreCode": "4170",
+      "rows": 2850,
+      "sourceFile": "PriceFull7290055700007-4170-202606250510.gz",
+      "storeCode": "4170"
+    },
+    {
+      "rawStoreCode": "4200",
+      "rows": 3202,
+      "sourceFile": "PriceFull7290055700007-4200-202606250510.gz",
+      "storeCode": "4200"
+    },
+    {
+      "rawStoreCode": "4220",
+      "rows": 4417,
+      "sourceFile": "PriceFull7290055700007-4220-202606250510.gz",
+      "storeCode": "4220"
+    },
+    {
+      "rawStoreCode": "4270",
+      "rows": 3735,
+      "sourceFile": "PriceFull7290055700007-4270-202606250510.gz",
+      "storeCode": "4270"
+    },
+    {
+      "rawStoreCode": "4280",
+      "rows": 5131,
+      "sourceFile": "PriceFull7290055700007-4280-202606250510.gz",
+      "storeCode": "4280"
+    },
+    {
+      "rawStoreCode": "4420",
+      "rows": 4168,
+      "sourceFile": "PriceFull7290055700007-4420-202606250510.gz",
+      "storeCode": "4420"
+    },
+    {
+      "rawStoreCode": "5204",
+      "rows": 1015,
+      "sourceFile": "PriceFull7290055700007-5204-202606251210.gz",
+      "storeCode": "5204"
+    },
+    {
+      "rawStoreCode": "5304",
+      "rows": 4929,
+      "sourceFile": "PriceFull7290055700007-5304-202606251210.gz",
+      "storeCode": "5304"
+    },
+    {
+      "rawStoreCode": "9032",
+      "rows": 5248,
+      "sourceFile": "PriceFull7290055700007-9032-202606251210.gz",
+      "storeCode": "9032"
+    }
+  ],
+  "rowCount": 825662,
+  "warnings": [
+    {
+      "item_code": "7290014762800",
+      "reason": "duplicate_chain_store_item_source_snapshot",
+      "row_number": 4726,
+      "source_file": "PriceFull7290055700007-001-221-20260625-051019.gz"
+    },
+    {
+      "item_code": "7290011131050",
+      "reason": "duplicate_chain_store_item_source_snapshot",
+      "row_number": 5130,
+      "source_file": "PriceFull7290055700007-001-221-20260625-051019.gz"
+    },
+    {
+      "item_code": "7290002507604",
+      "reason": "duplicate_chain_store_item_source_snapshot",
+      "row_number": 5147,
+      "source_file": "PriceFull7290055700007-001-221-20260625-051019.gz"
+    },
+    {
+      "item_code": "7290002787884",
+      "reason": "duplicate_chain_store_item_source_snapshot",
+      "row_number": 5149,
+      "source_file": "PriceFull7290055700007-001-221-20260625-051019.gz"
+    },
+    {
+      "item_code": "7290002787891",
+      "reason": "duplicate_chain_store_item_source_snapshot",
+      "row_number": 5151,
+      "source_file": "PriceFull7290055700007-001-221-20260625-051019.gz"
+    },
+    {
+      "item_code": "7290004230364",
+      "reason": "duplicate_chain_store_item_source_snapshot",
+      "row_number": 5154,
+      "source_file": "PriceFull7290055700007-001-221-20260625-051019.gz"
+    },
+    {
+      "item_code": "7290004230944",
+      "reason": "duplicate_chain_store_item_source_snapshot",
+      "row_number": 5156,
+      "source_file": "PriceFull7290055700007-001-221-20260625-051019.gz"
+    },
+    {
+      "item_code": "7290006567048",
+      "reason": "duplicate_chain_store_item_source_snapshot",
+      "row_number": 5173,
+      "source_file": "PriceFull7290055700007-001-221-20260625-051019.gz"
+    },
+    {
+      "item_code": "7290111566226",
+      "reason": "duplicate_chain_store_item_source_snapshot",
+      "row_number": 5186,
+      "source_file": "PriceFull7290055700007-001-221-20260625-051019.gz"
+    },
+    {
+      "item_code": "7290106654099",
+      "reason": "duplicate_chain_store_item_source_snapshot",
+      "row_number": 5241,
+      "source_file": "PriceFull7290055700007-001-221-20260625-051019.gz"
+    },
+    {
+      "item_code": "70177077563",
+      "reason": "duplicate_chain_store_item_source_snapshot",
+      "row_number": 5430,
+      "source_file": "PriceFull7290055700007-001-221-20260625-051019.gz"
+    },
+    {
+      "item_code": "70177077693",
+      "reason": "duplicate_chain_store_item_source_snapshot",
+      "row_number": 5432,
+      "source_file": "PriceFull7290055700007-001-221-20260625-051019.gz"
+    },
+    {
+      "item_code": "70177078775",
+      "reason": "duplicate_chain_store_item_source_snapshot",
+      "row_number": 5434,
+      "source_file": "PriceFull7290055700007-001-221-20260625-051019.gz"
+    },
+    {
+      "item_code": "4005900513045",
+      "reason": "duplicate_chain_store_item_source_snapshot",
+      "row_number": 5455,
+      "source_file": "PriceFull7290055700007-001-221-20260625-051019.gz"
+    },
+    {
+      "item_code": "4005900513069",
+      "reason": "duplicate_chain_store_item_source_snapshot",
+      "row_number": 5457,
+      "source_file": "PriceFull7290055700007-001-221-20260625-051019.gz"
+    },
+    {
+      "item_code": "7290110322946",
+      "reason": "duplicate_chain_store_item_source_snapshot",
+      "row_number": 5508,
+      "source_file": "PriceFull7290055700007-001-221-20260625-051019.gz"
+    },
+    {
+      "item_code": "1984",
+      "reason": "duplicate_chain_store_item_source_snapshot",
+      "row_number": 5565,
+      "source_file": "PriceFull7290055700007-001-221-20260625-051019.gz"
+    },
+    {
+      "item_code": "7290111936647",
+      "reason": "duplicate_chain_store_item_source_snapshot",
+      "row_number": 5591,
+      "source_file": "PriceFull7290055700007-001-221-20260625-051019.gz"
+    },
+    {
+      "item_code": "7290005423055",
+      "reason": "duplicate_chain_store_item_source_snapshot",
+      "row_number": 5605,
+      "source_file": "PriceFull7290055700007-001-221-20260625-051019.gz"
+    },
+    {
+      "item_code": "1674",
+      "reason": "duplicate_chain_store_item_source_snapshot",
+      "row_number": 5741,
+      "source_file": "PriceFull7290055700007-001-221-20260625-051019.gz"
+    },
+    {
+      "item_code": "7290101113157",
+      "reason": "duplicate_chain_store_item_source_snapshot",
+      "row_number": 5755,
+      "source_file": "PriceFull7290055700007-001-221-20260625-051019.gz"
+    },
+    {
+      "item_code": "7290000106526",
+      "reason": "duplicate_chain_store_item_source_snapshot",
+      "row_number": 5763,
+      "source_file": "PriceFull7290055700007-001-221-20260625-051019.gz"
+    },
+    {
+      "item_code": "0",
+      "reason": "duplicate_chain_store_item_source_snapshot",
+      "row_number": 2938,
+      "source_file": "PriceFull7290055700007-3020-202606250510.gz"
+    },
+    {
+      "item_code": "0",
+      "reason": "duplicate_chain_store_item_source_snapshot",
+      "row_number": 2939,
+      "source_file": "PriceFull7290055700007-3020-202606250510.gz"
+    },
+    {
+      "item_code": "0",
+      "reason": "duplicate_chain_store_item_source_snapshot",
+      "row_number": 2941,
+      "source_file": "PriceFull7290055700007-3020-202606250510.gz"
+    },
+    {
+      "item_code": "0",
+      "reason": "duplicate_chain_store_item_source_snapshot",
+      "row_number": 2966,
+      "source_file": "PriceFull7290055700007-3020-202606250510.gz"
+    }
+  ]
+}
