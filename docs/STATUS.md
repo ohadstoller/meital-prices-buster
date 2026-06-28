@@ -116,9 +116,16 @@ The Tiv local runtime replay
 passed three real-receipt-derived scan/chat/share replays against the Tiv
 combined local DB: `23` input rows, `21` customer-facing cheaper products, `2`
 located-not-cheaper rows, and `0` true unmatched rows. No Tiv cheapest products
-were found in those receipts. Fresh image OCR e2e was blocked in this worktree
-because no Google Vision API key was available, and no Tiv receipt sample was
-available.
+were found in those receipts. A follow-up fresh Google Vision OCR/browser smoke
+of the attached Carrefour receipt
+[`data/tiv-taam-carrefour-fresh-ocr-local-e2e-2026-06-28.json`](./data/tiv-taam-carrefour-fresh-ocr-local-e2e-2026-06-28.json)
+also passed against the Tiv combined local DB: OCR mode
+`google_vision_ocr_code_name_price_lines`, detected total `174.58`, `14`
+parsed rows, `11` customer-facing cheaper products, `0` located-not-cheaper
+rows, and `3` true unmatched rows. The exact global barcode peer readback
+[`data/tiv-taam-carrefour-fresh-ocr-global-peer-readback-2026-06-28.json`](./data/tiv-taam-carrefour-fresh-ocr-global-peer-readback-2026-06-28.json)
+found Tiv candidates for `2` of the `5` exact global barcode rows, but Tiv was
+cheapest for `0` rows. No Tiv receipt sample was available.
 
 ## Active Blockers
 
@@ -148,10 +155,10 @@ available.
    proves it safe.
 7. **Tiv Taam production promotion:** Tiv Taam now exists in a local combined
    catalog candidate DB with official store metadata, but production promotion
-   is still not approved. Fresh image OCR e2e was blocked here by missing
-   Google Vision credentials, no Tiv receipt sample was available, all live
-   PromoFull rows stayed unsafe/ambiguous, and Tiv short-code matching remains
-   disabled until evaluator and receipt evidence proves it safe.
+   is still not approved. Fresh Carrefour image OCR passed locally against the
+   Tiv combined DB, but no Tiv receipt sample was available, all live PromoFull
+   rows stayed unsafe/ambiguous, and Tiv short-code matching remains disabled
+   until evaluator and receipt evidence proves it safe.
 8. **Launch hardening:** UAT, production smoke, custom domain, Umami/Sentry,
    spend caps, CSP report-only, and HEIC fallback remain launch-readiness work.
 9. **Destructive test DB:** configure a separate non-production

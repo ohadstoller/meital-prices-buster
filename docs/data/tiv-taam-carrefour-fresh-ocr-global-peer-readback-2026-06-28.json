@@ -1,0 +1,121 @@
+{
+    "codes": [
+        {
+            "code": "3560071008666",
+            "hasTivPeer": false,
+            "peerPrices": [
+                {
+                    "chainKey": "carrefour",
+                    "minPrice": 7.90,
+                    "hebrewName": "קרפור",
+                    "storeCount": 49
+                }
+            ],
+            "receiptName": "פסטה גן חיות אורגני",
+            "tivMinPrice": null,
+            "bestMinPrice": 7.90
+        },
+        {
+            "code": "7290005287251",
+            "hasTivPeer": true,
+            "peerPrices": [
+                {
+                    "chainKey": "carrefour",
+                    "minPrice": 22.00,
+                    "hebrewName": "קרפור",
+                    "storeCount": 111
+                },
+                {
+                    "chainKey": "shufersal",
+                    "minPrice": 22.10,
+                    "hebrewName": "שופרסל",
+                    "storeCount": 278
+                },
+                {
+                    "chainKey": "tiv_taam",
+                    "minPrice": 25.90,
+                    "hebrewName": "טיב טעם",
+                    "storeCount": 52
+                }
+            ],
+            "receiptName": "טונה סטארקיסט במים4*160ג",
+            "tivMinPrice": 25.90,
+            "bestMinPrice": 22.00
+        },
+        {
+            "code": "7290016334579",
+            "hasTivPeer": false,
+            "peerPrices": [
+                {
+                    "chainKey": "osher_ad",
+                    "minPrice": 3.90,
+                    "hebrewName": "אושר עד",
+                    "storeCount": 21
+                },
+                {
+                    "chainKey": "shufersal",
+                    "minPrice": 3.90,
+                    "hebrewName": "שופרסל",
+                    "storeCount": 73
+                }
+            ],
+            "receiptName": "פטרוזיליה ארוזה (ק)",
+            "tivMinPrice": null,
+            "bestMinPrice": 3.90
+        },
+        {
+            "code": "7290107932080",
+            "hasTivPeer": true,
+            "peerPrices": [
+                {
+                    "chainKey": "carrefour",
+                    "minPrice": 7.60,
+                    "hebrewName": "קרפור",
+                    "storeCount": 146
+                },
+                {
+                    "chainKey": "shufersal",
+                    "minPrice": 7.80,
+                    "hebrewName": "שופרסל",
+                    "storeCount": 318
+                },
+                {
+                    "chainKey": "tiv_taam",
+                    "minPrice": 9.20,
+                    "hebrewName": "טיב טעם",
+                    "storeCount": 52
+                }
+            ],
+            "receiptName": "חלב מועשר3%בקבוק1ל יטבתה",
+            "tivMinPrice": 9.20,
+            "bestMinPrice": 7.60
+        },
+        {
+            "code": "7290118521679",
+            "hasTivPeer": false,
+            "peerPrices": [
+                {
+                    "chainKey": "carrefour",
+                    "minPrice": 11.90,
+                    "hebrewName": "קרפור",
+                    "storeCount": 138
+                }
+            ],
+            "receiptName": "אבוקדו בשל מארז קרפו",
+            "tivMinPrice": null,
+            "bestMinPrice": 11.90
+        }
+    ],
+    "status": "verified_local_readback",
+    "summary": {
+        "rowsWithTivPeer": 2,
+        "rowsWhereTivBest": 0,
+        "globalBarcodeRows": 5
+    },
+    "receiptRef": "attached_carrefour_receipt",
+    "writeScope": "read_only",
+    "databaseRef": "postgresql:///meital_combined_tiv_taam_local_20260628",
+    "generatedAt": "2026-06-28T08:57:40.67513+03:00",
+    "artifactKind": "tiv_taam_carrefour_fresh_ocr_global_peer_readback",
+    "artifactVersion": "1.0"
+}

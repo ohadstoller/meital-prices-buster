@@ -39,6 +39,10 @@ production deploy.
   [`tiv-taam-runtime-readback-2026-06-28.json`](./tiv-taam-runtime-readback-2026-06-28.json)
 - Real-receipt runtime replay:
   [`tiv-taam-real-receipt-runtime-replay-local-e2e-2026-06-28.json`](./tiv-taam-real-receipt-runtime-replay-local-e2e-2026-06-28.json)
+- Fresh Carrefour receipt OCR e2e:
+  [`tiv-taam-carrefour-fresh-ocr-local-e2e-2026-06-28.json`](./tiv-taam-carrefour-fresh-ocr-local-e2e-2026-06-28.json)
+- Fresh Carrefour receipt Tiv peer readback:
+  [`tiv-taam-carrefour-fresh-ocr-global-peer-readback-2026-06-28.json`](./tiv-taam-carrefour-fresh-ocr-global-peer-readback-2026-06-28.json)
 
 ## Operational Counts
 
@@ -74,10 +78,34 @@ until a separate Tiv receipt/evaluator gate proves it safe.
 
 ## E2E Boundary
 
-Fresh image OCR e2e was blocked in this worktree because no Google Vision API
-key is available. The next-best local proof replayed three prior successful
-real-receipt OCR artifacts through `/api/scan`, `/api/chat-step`, and
-`/api/share` against the Tiv combined local DB:
+The first feature-worktree image OCR attempt was blocked because that worktree
+does not carry Google Vision credentials. A follow-up run used the Google
+Vision key from the main worktree environment, without copying or printing the
+secret, and passed a fresh upload of the attached Carrefour receipt through
+`/api/scan`, `/api/chat-step`, `/api/share`, and the browser upload path
+against the Tiv combined local DB:
+
+- OCR mode: `google_vision_ocr_code_name_price_lines`
+- Receipt header: `carrefour chain_only`
+- Detected receipt total: `174.58`
+- Parsed receipt rows: `14`
+- Customer-facing cheaper products: `11`
+- Located-but-not-cheaper rows: `0`
+- True unmatched rows: `3`
+- Unmatched reasons: `no_seed_source_match` (`1`),
+  `ambiguous_receipt_unit_price` (`2`)
+- Browser final path: `/share`
+- Exact global barcode rows checked for Tiv peers: `5`
+- Rows with a Tiv global peer: `2`
+- Rows where Tiv was the cheapest chain: `0`
+
+The two Tiv peer rows were present but not cheaper: Tiv milk minimum price
+`9.20` versus best price `7.60`, and Tiv tuna minimum price `25.90` versus best
+price `22.00`.
+
+The broader regression proof also replayed three prior successful real-receipt
+OCR artifacts through `/api/scan`, `/api/chat-step`, and `/api/share` against
+the Tiv combined local DB:
 
 - Receipts replayed: `3`
 - Input rows: `23`
@@ -86,10 +114,10 @@ real-receipt OCR artifacts through `/api/scan`, `/api/chat-step`, and
 - True unmatched rows: `0`
 - Tiv Taam cheapest products found: `0`
 
-This proves the Tiv-augmented local DB does not break the existing Shufersal,
-Rami Levy, and Carrefour receipt flows. It does not prove a fresh Tiv receipt
-scan, because no Tiv receipt sample was available and image OCR could not run
-without the provider key.
+Together, this proves the Tiv-augmented local DB does not break the existing
+Shufersal, Rami Levy, and Carrefour receipt flows, and that the attached
+Carrefour receipt can pass the fresh Google Vision OCR/browser path. It does
+not prove a fresh Tiv receipt scan, because no Tiv receipt sample was available.
 
 ## Gates Preserved
 

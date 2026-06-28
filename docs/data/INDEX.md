@@ -31,6 +31,8 @@ Start here, then open only the referenced artifact needed for the question.
 | Combined DB real-receipt regression | [`osher-ad-combined-db-rami-real-receipt-local-e2e-2026-06-27.json`](./osher-ad-combined-db-rami-real-receipt-local-e2e-2026-06-27.json) | Real Rami receipt browser/share smoke against the Osher combined local DB |
 | Tiv Taam local operational import | [`tiv-taam-local-operational-import-2026-06-28.md`](./tiv-taam-local-operational-import-2026-06-28.md) | Local Tiv runtime catalog materialization with collision, metadata, promo, runtime, and replay gates |
 | Tiv Taam real-receipt runtime replay | [`tiv-taam-real-receipt-runtime-replay-local-e2e-2026-06-28.json`](./tiv-taam-real-receipt-runtime-replay-local-e2e-2026-06-28.json) | Three real-receipt-derived replays through scan/chat/share against the Tiv combined local DB |
+| Tiv Taam Carrefour fresh OCR e2e | [`tiv-taam-carrefour-fresh-ocr-local-e2e-2026-06-28.json`](./tiv-taam-carrefour-fresh-ocr-local-e2e-2026-06-28.json) | Fresh Google Vision OCR/browser upload of the attached Carrefour receipt against the Tiv combined local DB |
+| Tiv Taam Carrefour peer readback | [`tiv-taam-carrefour-fresh-ocr-global-peer-readback-2026-06-28.json`](./tiv-taam-carrefour-fresh-ocr-global-peer-readback-2026-06-28.json) | Exact global barcode peer readback showing Tiv candidates existed for two rows but were not cheapest |
 
 ## Heavy Artifacts
 
