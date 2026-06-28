@@ -294,6 +294,52 @@ describe("loadTargetedRuntimeCatalog", () => {
     });
   });
 
+  it("includes Tiv Taam exact private codes without enabling short-code candidates", async () => {
+    mockTargetedQueries({
+      chainShortCodeCandidatesPresent: true,
+      sourceRows: [
+        runtimeCatalogRow({
+          barcode_kind: "chain_private",
+          chain_code: "7290873255550",
+          chain_name: "tiv_taam",
+          chain_hebrew_name: "טיב טעם",
+          source_item_code: "12345678",
+          source_item_name: "מוצר פרטי טיב",
+          chain_short_codes: [],
+          store_name: "טיב טעם רמת החייל",
+        }),
+      ],
+    });
+
+    const result = await loadTargetedRuntimeCatalog({
+      receiptLines: [
+        {
+          id: "line_tiv_private",
+          rawName: "מוצר פרטי טיב",
+          itemCode: "12345678",
+          lineTotal: 8,
+        },
+      ],
+      receiptStore: { name: "טיב טעם", chain: "טיב טעם", city: "תל אביב" },
+      enableChainShortCodeMatching: true,
+      enableActiveAliasMatching: true,
+    });
+
+    const sourceSql = findSourceCatalogSql();
+    const sourceParams = findSourceCatalogParams();
+    expect(sourceParams[1]).toContain("7290873255550");
+    expect(sourceParams[2]).toBe("tiv_taam");
+    expect(sourceSql).toContain("chains.name = $3::text");
+    expect(sourceSql).toContain("$3::text IN ('shufersal', 'rami_levy', 'carrefour')");
+    expect(sourceSql).not.toContain("tiv_taam')");
+    expect(result.catalogRows[0]).toMatchObject({
+      chainCode: "7290873255550",
+      chainName: "tiv_taam",
+      sourceItemCode: "12345678",
+      chainShortCodes: [],
+    });
+  });
+
   it("queries active Carrefour short-code candidates for four-digit receipt codes", async () => {
     mockTargetedQueries({
       chainShortCodeCandidatesPresent: true,

@@ -301,6 +301,93 @@ describe("buildRuntimeScanResponse", () => {
     );
   });
 
+  it("does not active-alias match Tiv Taam private aliases without Tiv receipt context", () => {
+    const report = buildRuntimeScanResponse({
+      receiptLines: [
+        {
+          id: "line_tiv_private_alias_no_context",
+          rawName: "מוצר פרטי טיב",
+          itemCode: null,
+          lineTotal: 8,
+        },
+      ],
+      catalogRows: [],
+      activeAliasRows: [
+        {
+          ...activeAliasRow,
+          aliasName: "מוצר פרטי טיב",
+          normalizedAlias: "מוצר פרטי טיב",
+          sourceItemCode: "12345678",
+          sourceItemName: "מוצר פרטי טיב",
+          normalizedSourceName: "מוצר פרטי טיב",
+          barcodeKind: "chain_private",
+          canonicalProductId: "cp_tiv_private",
+          canonicalName: "מוצר פרטי טיב",
+          normalizedCanonicalName: "מוצר פרטי טיב",
+          chainCode: "7290873255550",
+          chainName: "tiv_taam",
+          chainHebrewName: "טיב טעם",
+        },
+      ],
+      enableLivePriceComparison: true,
+      receiptStore: { name: "demo", chain: "manual", city: "Ramat Gan" },
+      snapshotDate: "2026-06-10",
+    });
+
+    expect(report.scanResponse.products).toEqual([]);
+    expect(report.unmatchedLines).toEqual([
+      expect.objectContaining({
+        lineId: "line_tiv_private_alias_no_context",
+        reason: "missing_code",
+      }),
+    ]);
+  });
+
+  it("active-alias matches Tiv Taam private aliases with Tiv receipt context", () => {
+    const report = buildRuntimeScanResponse({
+      receiptLines: [
+        {
+          id: "line_tiv_private_alias",
+          rawName: "מוצר פרטי טיב",
+          itemCode: null,
+          lineTotal: 8,
+        },
+      ],
+      catalogRows: [],
+      activeAliasRows: [
+        {
+          ...activeAliasRow,
+          aliasName: "מוצר פרטי טיב",
+          normalizedAlias: "מוצר פרטי טיב",
+          sourceItemCode: "12345678",
+          sourceItemName: "מוצר פרטי טיב",
+          normalizedSourceName: "מוצר פרטי טיב",
+          barcodeKind: "chain_private",
+          canonicalProductId: "cp_tiv_private",
+          canonicalName: "מוצר פרטי טיב",
+          normalizedCanonicalName: "מוצר פרטי טיב",
+          chainCode: "7290873255550",
+          chainName: "tiv_taam",
+          chainHebrewName: "טיב טעם",
+        },
+      ],
+      enableLivePriceComparison: true,
+      receiptStore: { name: "טיב טעם", chain: "טיב טעם", city: "תל אביב" },
+      snapshotDate: "2026-06-10",
+    });
+
+    expect(report.scanResponse.products).toHaveLength(1);
+    expect(report.scanResponse.products[0]).toMatchObject({
+      name: "מוצר פרטי טיב",
+      matchType: "active_alias",
+      matchEvidence: {
+        kind: "active_alias",
+        evaluatorGuarded: true,
+      },
+    });
+    expect(report.unmatchedLines).toEqual([]);
+  });
+
   it("keeps runtime catalog candidate matching off unless both explicit gates are enabled", () => {
     const report = buildRuntimeScanResponse({
       receiptLines: [
@@ -1115,6 +1202,94 @@ describe("buildRuntimeScanResponse", () => {
     expect(report.unmatchedLines).toEqual([
       expect.objectContaining({
         lineId: "line_osher_short_code",
+        reason: "no_seed_source_match",
+      }),
+    ]);
+  });
+
+  it("matches Tiv Taam private source codes with Tiv receipt context", () => {
+    const report = buildRuntimeScanResponse({
+      receiptLines: [
+        {
+          id: "line_tiv_private",
+          rawName: "מוצר פרטי טיב",
+          itemCode: "12345678",
+          lineTotal: 8,
+        },
+      ],
+      catalogRows: [
+        {
+          ...baseRow,
+          sourceProductId: "sp_tiv_private",
+          sourceItemCode: "12345678",
+          sourceItemName: "מוצר פרטי טיב",
+          normalizedSourceName: "מוצר פרטי טיב",
+          barcodeKind: "chain_private",
+          canonicalProductId: "cp_tiv_private",
+          canonicalName: "מוצר פרטי טיב",
+          normalizedCanonicalName: "מוצר פרטי טיב",
+          chainCode: "7290873255550",
+          chainName: "tiv_taam",
+          chainHebrewName: "טיב טעם",
+          storeName: "טיב טעם רמת החייל",
+          price: 5.9,
+        },
+      ],
+      receiptStore: { name: "טיב טעם", chain: "טיב טעם", city: "תל אביב" },
+      snapshotDate: "2026-06-28",
+      enableLivePriceComparison: true,
+    });
+
+    expect(report.scanResponse.products).toHaveLength(1);
+    expect(report.scanResponse.products[0]).toMatchObject({
+      barcode: null,
+      matchType: "source_code",
+      matchEvidence: {
+        kind: "private_source_code",
+        matchedValue: "12345678",
+      },
+    });
+    expect(report.unmatchedLines).toEqual([]);
+  });
+
+  it("does not use Tiv Taam chain short codes before an evidence gate", () => {
+    const report = buildRuntimeScanResponse({
+      receiptLines: [
+        {
+          id: "line_tiv_short_code",
+          rawName: "ביסלי גריל 70 גרם",
+          itemCode: "66141",
+          lineTotal: 3.59,
+        },
+      ],
+      catalogRows: [
+        {
+          ...baseRow,
+          sourceProductId: "sp_tiv_bisli_grill",
+          sourceItemCode: "7290000066141",
+          chainShortCodes: ["66141"],
+          sourceItemName: "ביסלי גריל 70 גרם",
+          normalizedSourceName: "ביסלי גריל 70 גרם",
+          canonicalProductId: "cp_bisli_grill",
+          canonicalName: "ביסלי גריל 70 גרם",
+          normalizedCanonicalName: "ביסלי גריל 70 גרם",
+          chainCode: "7290873255550",
+          chainName: "tiv_taam",
+          chainHebrewName: "טיב טעם",
+          price: 2.9,
+          unitPrice: 2.9,
+        },
+      ],
+      enableLivePriceComparison: true,
+      enableChainShortCodeMatching: true,
+      receiptStore: { name: "טיב טעם", chain: "טיב טעם", city: "תל אביב" },
+      snapshotDate: "2026-06-28",
+    });
+
+    expect(report.scanResponse.products).toEqual([]);
+    expect(report.unmatchedLines).toEqual([
+      expect.objectContaining({
+        lineId: "line_tiv_short_code",
         reason: "no_seed_source_match",
       }),
     ]);

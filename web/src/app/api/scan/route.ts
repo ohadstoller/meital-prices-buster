@@ -371,6 +371,13 @@ function resolveRuntimeReceiptStore(
       name: requestStore.name === "MVP proof receipt" ? "אושר עד" : requestStore.name,
     };
   }
+  if (headerText.includes("tiv_taam")) {
+    return {
+      ...requestStore,
+      chain: "טיב טעם",
+      name: requestStore.name === "MVP proof receipt" ? "טיב טעם" : requestStore.name,
+    };
+  }
   return requestStore;
 }
 

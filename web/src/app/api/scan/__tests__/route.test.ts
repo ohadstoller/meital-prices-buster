@@ -397,6 +397,65 @@ describe("POST /api/scan OCR intake", () => {
     ]);
   });
 
+  it("passes Tiv Taam OCR chain context into targeted runtime matching", async () => {
+    vi.mocked(isGoogleVisionConfigured).mockReturnValue(true);
+    vi.mocked(isGoogleVisionOcrExecutionAllowed).mockReturnValue(true);
+    mockTargetedRuntimeCatalog([
+      {
+        ...catalogRows[0],
+        sourceProductId: "sp_private_tiv",
+        sourceItemCode: "12345678",
+        sourceItemName: "מוצר פרטי טיב",
+        normalizedSourceName: "מוצר פרטי טיב",
+        barcodeKind: "chain_private",
+        canonicalProductId: "cp_private_tiv",
+        canonicalName: "מוצר פרטי טיב",
+        normalizedCanonicalName: "מוצר פרטי טיב",
+        chainCode: "7290873255550",
+        chainName: "tiv_taam",
+        chainHebrewName: "טיב טעם",
+        storeName: "טיב טעם רמת החייל",
+        storeRef: "002",
+        storeCity: null,
+        snapshotDate: "2026-06-28",
+        price: 5.9,
+        unitPrice: null,
+        priceUpdateDate: "2026-06-28",
+      },
+    ]);
+    vi.mocked(extractTextWithGoogleVision).mockResolvedValue({
+      provider: "google_vision",
+      text: "טיב טעם\nמוצר פרטי טיב 12345678 8.00\nלתשלום: 8.00",
+    });
+
+    const response = await POST(buildImageRequest());
+    const body = (await response.json()) as ScanResponse;
+
+    expect(response.status).toBe(200);
+    expect(loadTargetedRuntimeCatalog).toHaveBeenCalledWith(
+      expect.objectContaining({
+        receiptLines: expect.arrayContaining([
+          expect.objectContaining({ itemCode: "12345678" }),
+        ]),
+        receiptStore: expect.objectContaining({ chain: "טיב טעם", name: "טיב טעם" }),
+      }),
+    );
+    expect(body.intake).toMatchObject({
+      sanitizedHeaderText: "tiv_taam chain_only",
+    });
+    expect(body.products).toEqual([
+      expect.objectContaining({
+        barcode: null,
+        cheapestChain: "טיב טעם",
+        matchEvidence: expect.objectContaining({
+          kind: "private_source_code",
+          matchedValue: "12345678",
+        }),
+        matchType: "source_code",
+      }),
+    ]);
+  });
+
   it("returns a sanitized response-only debug trace when requested", async () => {
     vi.mocked(isGoogleVisionConfigured).mockReturnValue(true);
     vi.mocked(isGoogleVisionOcrExecutionAllowed).mockReturnValue(true);

@@ -53,6 +53,7 @@ const RAMI_LEVY_HEADER_PATTERN = /(?:רמי\s*לוי|rami\s*[_\s-]*levy)/iu;
 const SHUFERSAL_HEADER_PATTERN = /(?:שופרסל|shufersal)/iu;
 const CARREFOUR_HEADER_PATTERN = /(?:קרפור|carrefour)/iu;
 const OSHER_AD_HEADER_PATTERN = /(?:אושר\s*עד|osher\s*[_\s-]*ad|osherad)/iu;
+const TIV_TAAM_HEADER_PATTERN = /(?:טיב\s*טעם|tiv\s*[_\s-]*taam|tivtaam)/iu;
 const RAMI_LEVY_SELECTED_STORE_PATTERN =
   /(?:רמת\s*החייל|דבורה\s*הנביאה\s*127|selected[_\s-]*store[_\s-]*id\s*0?55|(?:StoreID|StoreId|store\s*id|סניף|חנות|מספר\s*חנות)\D{0,12}0?55\b)/iu;
 const SHUFERSAL_SELECTED_STORE_PATTERN =
@@ -510,11 +511,13 @@ export function extractSanitizedReceiptHeaderText(text: string): string | null {
   const hasShufersal = SHUFERSAL_HEADER_PATTERN.test(headerText);
   const hasCarrefour = CARREFOUR_HEADER_PATTERN.test(headerText);
   const hasOsherAd = OSHER_AD_HEADER_PATTERN.test(headerText);
+  const hasTivTaam = TIV_TAAM_HEADER_PATTERN.test(headerText);
   const detectedChains = [
     hasRamiLevy,
     hasShufersal,
     hasCarrefour,
     hasOsherAd,
+    hasTivTaam,
   ].filter(Boolean);
   if (detectedChains.length !== 1) return null;
 
@@ -536,6 +539,10 @@ export function extractSanitizedReceiptHeaderText(text: string): string | null {
 
   if (hasOsherAd) {
     return "osher_ad chain_only";
+  }
+
+  if (hasTivTaam) {
+    return "tiv_taam chain_only";
   }
 
   return null;
