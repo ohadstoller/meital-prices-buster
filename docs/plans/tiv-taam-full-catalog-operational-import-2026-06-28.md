@@ -260,8 +260,13 @@ Run import dry-run, write, and verify-only for `--chain tiv_taam`.
 Required outputs:
 
 - `docs/data/tiv-taam-full-catalog-import-dry-run-2026-06-28.json`
-- `docs/data/tiv-taam-full-catalog-import-report-2026-06-28.json`
+- `docs/data/tiv-taam-full-catalog-import-db-state-2026-06-28.json`
 - `docs/data/tiv-taam-full-catalog-import-verify-2026-06-28.json`
+
+The DB-state artifact is the durable post-write evidence: it must be generated
+from direct local SQL counts after the write and must prove store prices,
+effective prices, promo audit rows, inactive new global aliases, and zero
+private `barcode_global` aliases.
 
 Required behavior:
 

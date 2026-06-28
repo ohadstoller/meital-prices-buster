@@ -1,0 +1,26 @@
+{
+    "chain": {
+        "chainKey": "tiv_taam",
+        "chainCode": "7290873255550"
+    },
+    "counts": {
+        "store_prices": 546617,
+        "private_codes": 1240,
+        "source_products": 29248,
+        "new_global_codes": 15592,
+        "staging_promo_rows": 1298023,
+        "existing_global_codes": 12416,
+        "effective_store_prices": 546617,
+        "new_global_barcode_aliases": 15592,
+        "safe_effective_store_prices": 0,
+        "private_barcode_global_aliases": 0,
+        "regular_effective_store_prices": 546617,
+        "active_new_global_barcode_aliases": 0
+    },
+    "status": "verified_local_operational_import",
+    "database": "meital_combined_tiv_taam_local_20260628",
+    "generatedAt": "2026-06-28T03:20:39.246931+03:00",
+    "artifactKind": "tiv_taam_local_operational_import_state",
+    "artifactVersion": "1.0",
+    "importSnapshotId": 60
+}

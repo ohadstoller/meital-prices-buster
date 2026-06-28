@@ -353,6 +353,44 @@ describe("full-chain catalog import CLI", () => {
     expect(result.stderr).not.toContain("meital_production");
   });
 
+  it("requires a local database URL when importing from a staged DB snapshot", () => {
+    const tempRoot = createTempRoot();
+    const collisionPath = writeJson(tempRoot, "collisions.json", buildCollisionReport());
+
+    const result = runScript([
+      "--chain",
+      "tiv_taam",
+      "--staging-import-snapshot-id",
+      "58",
+      "--collision-report",
+      collisionPath,
+    ]);
+
+    expect(result.status).toBe(1);
+    expect(result.stdout).toBe("");
+    expect(result.stderr).toContain("--staging-import-snapshot-id requires --database-url.");
+  });
+
+  it("rejects staged DB snapshot reads against non-allowlisted databases before DB access", () => {
+    const tempRoot = createTempRoot();
+    const collisionPath = writeJson(tempRoot, "collisions.json", buildCollisionReport());
+
+    const result = runScript([
+      "--chain",
+      "tiv_taam",
+      "--staging-import-snapshot-id",
+      "58",
+      "--collision-report",
+      collisionPath,
+      "--database-url",
+      "postgresql:///meital_production",
+    ]);
+
+    expect(result.status).toBe(1);
+    expect(result.stdout).toBe("");
+    expect(result.stderr).toContain('Refusing full-chain catalog import DB access to database "meital_production"');
+  });
+
   it("uses plain store IDs when staged Osher store IDs do not collide across subchains", () => {
     const tempRoot = createTempRoot();
     const stagingPath = writeJson(tempRoot, "staging.json", buildStagingFixture({ duplicateStoreIdsAcrossSubchains: false }));
@@ -439,19 +477,25 @@ describe("full-chain catalog import CLI", () => {
 
     expect(result.status).toBe(1);
     expect(result.stdout).toBe("");
-    expect(result.stderr).toContain('Refusing full-chain catalog import write to database "meital_production"');
+    expect(result.stderr).toContain('Refusing full-chain catalog import DB access to database "meital_production"');
   });
 
   it("contains the regular-price materialization and private-code alias safety path", () => {
     const scriptSource = readFileSync(scriptPath, "utf8");
 
     expect(scriptSource).toContain("effective_store_prices");
+    expect(scriptSource).toContain("--staging-import-snapshot-id");
+    expect(scriptSource).toContain("FROM staging_price_rows");
+    expect(scriptSource).toContain("FROM staging_promo_rows");
+    expect(scriptSource).toContain("local_staging_snapshot");
     expect(scriptSource).toContain("INSERT INTO staging_promo_rows");
     expect(scriptSource).toContain("replaceStagingPromoRows");
     expect(scriptSource).toContain("DELETE FROM staging_promo_rows WHERE import_snapshot_id = $1");
     expect(scriptSource).toContain("promo_rows_deleted_before_write");
     expect(scriptSource).toContain("promo_staging_row_id = NULL");
     expect(scriptSource).toContain("applySafePromos");
+    expect(scriptSource).toContain("loadBarcodeGlobalAliasMap");
+    expect(scriptSource).toContain("normalized_alias = ANY($1::text[])");
     expect(scriptSource).toContain("staging_promo_rows.safety_status = 'safe_effective_price'");
     expect(scriptSource).toContain("LEAST(regular_price, safe_promo_unit_price)");
     expect(scriptSource).toContain("staging_promo_rows.start_date <= store_prices.snapshot_date");

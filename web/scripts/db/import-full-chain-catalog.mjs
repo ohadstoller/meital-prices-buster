@@ -44,7 +44,8 @@ const IMPORT_LOCK_NAMESPACE = 539062602;
 const SEED_ALIAS_POLICY = "inactive_candidate_only_until_evaluator_promotion";
 const GLOBAL_CODE_KINDS = new Set(["global_ean13", "global_upca"]);
 const SAMPLE_LIMIT = 25;
-const PROMO_WRITE_BATCH_SIZE = 500;
+const STORE_PRICE_WRITE_BATCH_SIZE = 5000;
+const PROMO_WRITE_BATCH_SIZE = 5000;
 const ALLOWED_LOCAL_IMPORT_DATABASES = new Set([
   "meital_combined_catalog_local_20260625",
   "meital_combined_osher_ad_local_20260627",
@@ -112,6 +113,7 @@ function parseArgs(args) {
     databaseUrl: null,
     fixturePath: null,
     reportDetail: "summary",
+    stagingImportSnapshotId: null,
     verifyOnly: false,
     write: false,
   };
@@ -130,6 +132,14 @@ function parseArgs(args) {
 
     if (arg === "--fixture") {
       options.fixturePath = path.resolve(requireNextArg(args, index, arg));
+      index += 1;
+      continue;
+    }
+
+    if (arg === "--staging-import-snapshot-id") {
+      const value = requireNextArg(args, index, arg);
+      assert(/^[0-9]+$/u.test(value), `Unsupported --staging-import-snapshot-id value: ${value}`);
+      options.stagingImportSnapshotId = value;
       index += 1;
       continue;
     }
@@ -173,13 +183,19 @@ function parseArgs(args) {
   }
 
   assert(options.chainKey, "Provide --chain.");
-  assert(options.fixturePath, "Provide --fixture with an official_catalog_staging_report JSON file.");
+  assert(
+    Boolean(options.fixturePath) !== Boolean(options.stagingImportSnapshotId),
+    "Provide exactly one of --fixture or --staging-import-snapshot-id.",
+  );
   assert(options.collisionReportPath, "Provide --collision-report before importing full-chain catalog rows.");
   assert(!(options.write && options.verifyOnly), "Use either --write or --verify-only, not both.");
+  if (options.stagingImportSnapshotId && !options.databaseUrl) {
+    throw new Error("--staging-import-snapshot-id requires --database-url.");
+  }
   if ((options.write || options.verifyOnly) && !options.databaseUrl) {
     throw new Error(`${options.write ? "--write" : "--verify-only"} requires --database-url.`);
   }
-  if (options.write || options.verifyOnly) {
+  if (options.write || options.verifyOnly || options.stagingImportSnapshotId) {
     assertAllowedLocalImportDatabase(options.databaseUrl);
   }
   return options;
@@ -194,11 +210,38 @@ function requireNextArg(args, index, flag) {
 }
 
 async function loadInput(options) {
-  const [fixtureFile, collisionFile] = await Promise.all([
-    loadJsonWithText(options.fixturePath),
-    loadJsonWithText(options.collisionReportPath),
-  ]);
+  const collisionFile = await loadJsonWithText(options.collisionReportPath);
   const chainConfig = CHAIN_CONFIGS[options.chainKey];
+
+  if (options.stagingImportSnapshotId) {
+    const staged = await loadStagedInputFromDatabase(
+      options.databaseUrl,
+      chainConfig,
+      options.stagingImportSnapshotId,
+    );
+    const stagingRows = normalizeStagingRows(staged.stagingRows, chainConfig);
+    const promoRows = normalizePromoRows(staged.promoRows, chainConfig);
+    return {
+      chainConfig,
+      collisionReport: collisionFile.value,
+      collisionReportRef: repoRelativeOrSanitized(options.collisionReportPath),
+      collisionReportSha256: sha256(collisionFile.text),
+      inputRef: `local_postgres_import_snapshot:${options.stagingImportSnapshotId}`,
+      inputSha256: hashLocalStagingInput({
+        chainConfig,
+        importSnapshotId: options.stagingImportSnapshotId,
+        promoRows,
+        snapshot: staged.snapshot,
+        stagingRows,
+      }),
+      mode: "local_staging_snapshot",
+      snapshot: staged.snapshot,
+      promoRows,
+      stagingRows,
+    };
+  }
+
+  const fixtureFile = await loadJsonWithText(options.fixturePath);
   return {
     chainConfig,
     collisionReport: collisionFile.value,
@@ -215,6 +258,117 @@ async function loadInput(options) {
     promoRows: normalizePromoRows(fixtureFile.value.promoRows ?? fixtureFile.value.promo_rows ?? [], chainConfig),
     stagingRows: normalizeStagingRows(fixtureFile.value.stagingRows ?? fixtureFile.value.staging_rows ?? [], chainConfig),
   };
+}
+
+async function loadStagedInputFromDatabase(databaseUrl, chainConfig, importSnapshotId) {
+  assertAllowedLocalImportDatabase(databaseUrl);
+  const client = new Client({
+    connectionString: databaseUrl,
+    ssl: pgSslConfig(),
+  });
+  await client.connect();
+  try {
+    await configureDatabaseSession(client);
+    const snapshotResult = await client.query(
+      `
+        SELECT
+          id::text,
+          snapshot_date::text,
+          source
+        FROM import_snapshots
+        WHERE id = $1::bigint
+      `,
+      [importSnapshotId],
+    );
+    assert(snapshotResult.rowCount === 1, `No import_snapshots row found for id ${importSnapshotId}.`);
+
+    const stagingRowsResult = await client.query(
+      `
+        SELECT
+          chain_code,
+          chain_key,
+          raw->'code_classification' AS code_classification,
+          item_code,
+          item_name,
+          item_price::float8,
+          manufacturer_name,
+          raw->>'normalized_name' AS normalized_name,
+          price_update_date::text,
+          quantity_unit,
+          quantity_value::float8,
+          raw,
+          raw->>'snapshot_date' AS snapshot_date,
+          source_file,
+          source_file || '#row=' || COALESCE(raw->>'row_number', '') || '&ItemCode=' || COALESCE(item_code, '') AS source_row_ref,
+          store_code,
+          raw->>'sub_chain_id' AS sub_chain_id,
+          raw->>'unit_of_measure' AS unit_of_measure,
+          unit_price::float8
+        FROM staging_price_rows
+        WHERE import_snapshot_id = $1::bigint
+          AND chain_key = $2
+          AND chain_code = $3
+        ORDER BY id ASC
+      `,
+      [importSnapshotId, chainConfig.chainKey, chainConfig.chainCode],
+    );
+    assert(
+      stagingRowsResult.rowCount > 0,
+      `No staging_price_rows found for ${chainConfig.chainKey} import_snapshot_id ${importSnapshotId}.`,
+    );
+
+    const promoRowsResult = await client.query(
+      `
+        SELECT
+          source_file,
+          chain_key,
+          chain_code,
+          sub_chain_code,
+          sub_chain_code AS sub_chain_id,
+          store_code,
+          promotion_id,
+          promotion_description,
+          promotion_update_time::text,
+          start_date::text,
+          end_date::text,
+          group_id,
+          item_code,
+          item_type,
+          reward_type,
+          discounted_price::float8,
+          discounted_price_per_mida::float8,
+          min_qty::float8,
+          max_qty::float8,
+          min_no_of_item_offered::float8,
+          club_id,
+          is_coupon,
+          is_weighted,
+          safety_status,
+          safety_reasons,
+          safe_promo_unit_price::float8,
+          safe_promo_min_qty::float8,
+          raw
+        FROM staging_promo_rows
+        WHERE import_snapshot_id = $1::bigint
+          AND chain_key = $2
+          AND chain_code = $3
+        ORDER BY id ASC
+      `,
+      [importSnapshotId, chainConfig.chainKey, chainConfig.chainCode],
+    );
+
+    return {
+      promoRows: promoRowsResult.rows,
+      snapshot: {
+        id: String(snapshotResult.rows[0].id),
+        snapshot_date: nullableString(snapshotResult.rows[0].snapshot_date),
+        source: nullableString(snapshotResult.rows[0].source) ?? "local_postgres",
+      },
+      stagingRows: stagingRowsResult.rows,
+    };
+  } finally {
+    await client.end();
+  }
 }
 
 async function loadJsonWithText(filePath) {
@@ -464,29 +618,34 @@ async function runImport(client, chainConfig, plan, input) {
 
   const chainId = await upsertChain(client, chainConfig);
   const snapshotId = await upsertImportSnapshot(client, chainConfig, plan, input);
+  const barcodeGlobalAliases = await loadBarcodeGlobalAliasMap(
+    client,
+    plan.acceptedCandidates
+      .filter((candidate) => candidate.is_global_barcode)
+      .map((candidate) => candidate.source_item_code),
+  );
+  const storeIds = new Map();
+  const storePriceRows = [];
   for (const candidate of plan.acceptedCandidates) {
-    const canonicalId = await resolveCanonicalProduct(client, candidate);
+    const canonicalId = await resolveCanonicalProduct(client, candidate, barcodeGlobalAliases);
+    const sourceProductId = await upsertSourceProduct(client, chainId, candidate);
     for (const sourceRow of candidate.source_rows) {
-      const storeId = await upsertStore(client, chainId, chainConfig, sourceRow);
-      const sourceProductId = await upsertSourceProduct(client, chainId, candidate, sourceRow);
-      const storePriceId = await upsertStorePrice(client, {
+      const storeId = await upsertStoreCached(client, storeIds, chainId, chainConfig, sourceRow);
+      storePriceRows.push({
         canonicalId,
         importSnapshotId: snapshotId,
         sourceProductId,
         sourceRow,
         storeId,
-      });
-      await upsertRegularEffectivePrice(client, {
-        canonicalId,
-        importSnapshotId: snapshotId,
-        sourceProductId,
-        sourceRow,
-        storeId,
-        storePriceId,
       });
     }
   }
 
+  const regularEffectiveRows = await upsertStorePricesAndRegularEffectivePrices(
+    client,
+    chainConfig,
+    storePriceRows,
+  );
   const promoReplacement = await replaceStagingPromoRows(client, snapshotId, plan.promoRows);
   const safePromosApplied = await applySafePromos(client, snapshotId, chainConfig);
 
@@ -495,8 +654,9 @@ async function runImport(client, chainConfig, plan, input) {
     promo_effective_rows_reset_before_write: promoReplacement.resetEffectivePromoRows,
     promo_rows_deleted_before_write: promoReplacement.deletedPromoRows,
     promo_rows_written: promoReplacement.writtenPromoRows,
+    regular_effective_rows_written: regularEffectiveRows,
     safe_promos_applied: safePromosApplied,
-    write_strategy: "row_by_row_upsert",
+    write_strategy: "batched_store_price_upsert",
   };
 }
 
@@ -516,41 +676,51 @@ async function upsertChain(client, chainConfig) {
   return result.rows[0].id;
 }
 
-async function resolveCanonicalProduct(client, candidate) {
+async function loadBarcodeGlobalAliasMap(client, itemCodes) {
+  const uniqueCodes = [...new Set(itemCodes.filter(Boolean))].sort();
+  if (uniqueCodes.length === 0) return new Map();
+  const result = await client.query(
+    `
+      SELECT
+        normalized_alias,
+        canonical_product_id::text AS canonical_product_id
+      FROM product_aliases
+      WHERE normalized_alias = ANY($1::text[])
+        AND alias_type = 'barcode'
+        AND alias_creation_method = 'barcode_global'
+      ORDER BY normalized_alias ASC, canonical_product_id ASC
+    `,
+    [uniqueCodes],
+  );
+  const aliases = new Map();
+  for (const row of result.rows) {
+    const normalizedAlias = nullableString(row.normalized_alias);
+    const canonicalProductId = nullableString(row.canonical_product_id);
+    if (!normalizedAlias || !canonicalProductId) continue;
+    const ids = aliases.get(normalizedAlias) ?? [];
+    if (!ids.includes(canonicalProductId)) ids.push(canonicalProductId);
+    aliases.set(normalizedAlias, ids);
+  }
+  return aliases;
+}
+
+async function resolveCanonicalProduct(client, candidate, barcodeGlobalAliases) {
+  const existingBarcodeCanonicalIds = barcodeGlobalAliases.get(candidate.source_item_code) ?? [];
   if (candidate.existing_canonical_product_id) {
-    const existing = await client.query(
-      `
-        SELECT DISTINCT canonical_product_id::text AS canonical_product_id
-        FROM product_aliases
-        WHERE normalized_alias = $1
-          AND alias_type = 'barcode'
-          AND alias_creation_method = 'barcode_global'
-        ORDER BY canonical_product_id ASC
-      `,
-      [candidate.source_item_code],
-    );
-    const canonicalIds = existing.rows.map((row) => row.canonical_product_id);
     assert(
-      canonicalIds.length === 1 && canonicalIds[0] === candidate.existing_canonical_product_id,
+      existingBarcodeCanonicalIds.length === 1 &&
+        existingBarcodeCanonicalIds[0] === candidate.existing_canonical_product_id,
       `Existing barcode alias identity changed for ${candidate.source_item_code}.`,
     );
     return candidate.existing_canonical_product_id;
   }
 
   if (candidate.write_barcode_global_alias) {
-    const existing = await client.query(
-      `
-        SELECT canonical_product_id
-        FROM product_aliases
-        WHERE normalized_alias = $1
-          AND alias_type = 'barcode'
-          AND alias_creation_method = 'barcode_global'
-        ORDER BY id ASC
-      `,
-      [candidate.source_item_code],
+    assert(
+      existingBarcodeCanonicalIds.length <= 1,
+      `Duplicate barcode alias identity exists for ${candidate.source_item_code}.`,
     );
-    assert(existing.rowCount <= 1, `Duplicate barcode alias identity exists for ${candidate.source_item_code}.`);
-    if (existing.rowCount === 1) return existing.rows[0].canonical_product_id;
+    if (existingBarcodeCanonicalIds.length === 1) return existingBarcodeCanonicalIds[0];
   } else {
     const existing = await client.query(
       `
@@ -611,6 +781,7 @@ async function resolveCanonicalProduct(client, candidate) {
         }),
       ],
     );
+    barcodeGlobalAliases.set(candidate.source_item_code, [String(canonicalId)]);
   }
 
   return canonicalId;
@@ -641,7 +812,20 @@ async function upsertStore(client, chainId, chainConfig, sourceRow) {
   return result.rows[0].id;
 }
 
-async function upsertSourceProduct(client, chainId, candidate, sourceRow) {
+async function upsertStoreCached(client, cache, chainId, chainConfig, sourceRow) {
+  const key = sourceRow.external_store_id;
+  const cached = cache.get(key);
+  if (cached) return cached;
+  const storeId = await upsertStore(client, chainId, chainConfig, sourceRow);
+  cache.set(key, storeId);
+  return storeId;
+}
+
+async function upsertSourceProduct(client, chainId, candidate) {
+  const sourceRow = candidate.source_rows[0];
+  const snapshotDates = candidate.source_rows.map((row) => row.snapshot_date).filter(Boolean).sort();
+  const firstSnapshotDate = snapshotDates[0] ?? sourceRow.snapshot_date;
+  const lastSnapshotDate = snapshotDates.at(-1) ?? sourceRow.snapshot_date;
   const result = await client.query(
     `
       INSERT INTO source_products
@@ -664,7 +848,7 @@ async function upsertSourceProduct(client, chainId, candidate, sourceRow) {
           raw
         )
       VALUES
-        ($1, $2, $3, $4, $5, NULL, NULL, $6, $7, $8, NULL, $9, false, $10, $10, $11::jsonb)
+        ($1, $2, $3, $4, $5, NULL, NULL, $6, $7, $8, NULL, $9, false, $10, $11, $12::jsonb)
       ON CONFLICT (chain_id, source_item_code) DO UPDATE SET
         source_item_name = EXCLUDED.source_item_name,
         normalized_name = EXCLUDED.normalized_name,
@@ -690,7 +874,8 @@ async function upsertSourceProduct(client, chainId, candidate, sourceRow) {
       sourceRow.quantity_unit,
       sourceRow.unit_of_measure,
       sourceRow.barcode_kind,
-      sourceRow.snapshot_date,
+      firstSnapshotDate,
+      lastSnapshotDate,
       JSON.stringify({
         canonical_key: candidate.canonical_key,
         canonical_resolution: candidate.existing_canonical_product_id
@@ -715,90 +900,129 @@ async function upsertSourceProduct(client, chainId, candidate, sourceRow) {
   return result.rows[0].id;
 }
 
-async function upsertStorePrice(client, { canonicalId, importSnapshotId, sourceProductId, sourceRow, storeId }) {
-  const result = await client.query(
-    `
-      INSERT INTO store_prices
-        (store_id, source_product_id, canonical_product_id, import_snapshot_id, price, unit_price, price_update_date, snapshot_date, source)
-      VALUES ($1, $2, $3, $4, $5, $6, $7, $8, 'portal')
-      ON CONFLICT (store_id, source_product_id, snapshot_date) DO UPDATE SET
-        canonical_product_id = EXCLUDED.canonical_product_id,
-        import_snapshot_id = EXCLUDED.import_snapshot_id,
-        price = EXCLUDED.price,
-        unit_price = EXCLUDED.unit_price,
-        price_update_date = EXCLUDED.price_update_date,
-        source = 'portal',
-        imported_at = now()
-      RETURNING id
-    `,
-    [
-      storeId,
-      sourceProductId,
-      canonicalId,
-      importSnapshotId,
-      sourceRow.item_price,
-      sourceRow.unit_price,
-      sourceRow.price_update_date,
-      sourceRow.snapshot_date,
-    ],
-  );
-  return result.rows[0].id;
-}
-
-async function upsertRegularEffectivePrice(client, { canonicalId, importSnapshotId, sourceProductId, sourceRow, storeId, storePriceId }) {
-  await client.query(
-    `
-      INSERT INTO effective_store_prices
-        (
-          store_price_id,
+async function upsertStorePricesAndRegularEffectivePrices(client, chainConfig, rows) {
+  let written = 0;
+  for (let offset = 0; offset < rows.length; offset += STORE_PRICE_WRITE_BATCH_SIZE) {
+    const batch = rows.slice(offset, offset + STORE_PRICE_WRITE_BATCH_SIZE).map(dbStorePriceRow);
+    const result = await client.query(
+      `
+        WITH input_rows AS (
+          SELECT *
+          FROM jsonb_to_recordset($1::jsonb) AS row(
+            store_id int,
+            source_product_id bigint,
+            canonical_product_id bigint,
+            import_snapshot_id bigint,
+            price numeric,
+            unit_price numeric,
+            price_update_date date,
+            snapshot_date date
+          )
+        ),
+        upserted_prices AS (
+          INSERT INTO store_prices
+            (store_id, source_product_id, canonical_product_id, import_snapshot_id, price, unit_price, price_update_date, snapshot_date, source)
+          SELECT
+            store_id,
+            source_product_id,
+            canonical_product_id,
+            import_snapshot_id,
+            price,
+            unit_price,
+            price_update_date,
+            snapshot_date,
+            'portal'
+          FROM input_rows
+          ON CONFLICT (store_id, source_product_id, snapshot_date) DO UPDATE SET
+            canonical_product_id = EXCLUDED.canonical_product_id,
+            import_snapshot_id = EXCLUDED.import_snapshot_id,
+            price = EXCLUDED.price,
+            unit_price = EXCLUDED.unit_price,
+            price_update_date = EXCLUDED.price_update_date,
+            source = 'portal',
+            imported_at = now()
+          RETURNING
+            id,
+            store_id,
+            source_product_id,
+            canonical_product_id,
+            import_snapshot_id,
+            price,
+            snapshot_date
+        )
+        INSERT INTO effective_store_prices
+          (
+            store_price_id,
+            store_id,
+            source_product_id,
+            canonical_product_id,
+            price_import_snapshot_id,
+            promo_import_snapshot_id,
+            promo_staging_row_id,
+            snapshot_date,
+            regular_price,
+            safe_promo_unit_price,
+            safe_promo_min_qty,
+            effective_price,
+            effective_price_source,
+            promo_status,
+            reasons
+          )
+        SELECT
+          id,
           store_id,
           source_product_id,
           canonical_product_id,
-          price_import_snapshot_id,
-          promo_import_snapshot_id,
-          promo_staging_row_id,
+          import_snapshot_id,
+          import_snapshot_id,
+          NULL,
           snapshot_date,
-          regular_price,
-          safe_promo_unit_price,
-          safe_promo_min_qty,
-          effective_price,
-          effective_price_source,
-          promo_status,
-          reasons
-        )
-      VALUES
-        ($1, $2, $3, $4, $5, $5, NULL, $6, $7, NULL, NULL, $7, 'regular_price', 'regular_price', $8::jsonb)
-      ON CONFLICT (store_price_id, promo_import_snapshot_id) DO UPDATE SET
-        store_id = EXCLUDED.store_id,
-        source_product_id = EXCLUDED.source_product_id,
-        canonical_product_id = EXCLUDED.canonical_product_id,
-        price_import_snapshot_id = EXCLUDED.price_import_snapshot_id,
-        promo_staging_row_id = NULL,
-        snapshot_date = EXCLUDED.snapshot_date,
-        regular_price = EXCLUDED.regular_price,
-        safe_promo_unit_price = NULL,
-        safe_promo_min_qty = NULL,
-        effective_price = EXCLUDED.effective_price,
-        effective_price_source = 'regular_price',
-        promo_status = 'regular_price',
-        reasons = EXCLUDED.reasons,
-        updated_at = now()
-    `,
-    [
-      storePriceId,
-      storeId,
-      sourceProductId,
-      canonicalId,
-      importSnapshotId,
-      sourceRow.snapshot_date,
-      sourceRow.item_price,
-      JSON.stringify({
-        import_policy: sourceRow.import_policy,
-        promo_materialization: "regular_price_only",
-        safe_effective_price: false,
-      }),
-    ],
-  );
+          price,
+          NULL,
+          NULL,
+          price,
+          'regular_price',
+          'regular_price',
+          jsonb_build_object(
+            'import_policy', $2::text,
+            'promo_materialization', 'regular_price_only',
+            'safe_effective_price', false
+          )
+        FROM upserted_prices
+        ON CONFLICT (store_price_id, promo_import_snapshot_id) DO UPDATE SET
+          store_id = EXCLUDED.store_id,
+          source_product_id = EXCLUDED.source_product_id,
+          canonical_product_id = EXCLUDED.canonical_product_id,
+          price_import_snapshot_id = EXCLUDED.price_import_snapshot_id,
+          promo_staging_row_id = NULL,
+          snapshot_date = EXCLUDED.snapshot_date,
+          regular_price = EXCLUDED.regular_price,
+          safe_promo_unit_price = NULL,
+          safe_promo_min_qty = NULL,
+          effective_price = EXCLUDED.effective_price,
+          effective_price_source = 'regular_price',
+          promo_status = 'regular_price',
+          reasons = EXCLUDED.reasons,
+          updated_at = now()
+      `,
+      [JSON.stringify(batch), chainConfig.importPolicy],
+    );
+    written += result.rowCount ?? 0;
+  }
+  return written;
+}
+
+function dbStorePriceRow(row) {
+  return {
+    canonical_product_id: row.canonicalId,
+    import_snapshot_id: row.importSnapshotId,
+    price: nonNegativeNumberOrNull(row.sourceRow.item_price),
+    price_update_date: row.sourceRow.price_update_date,
+    snapshot_date: row.sourceRow.snapshot_date,
+    source_product_id: row.sourceProductId,
+    store_id: row.storeId,
+    unit_price: nonNegativeNumberOrNull(row.sourceRow.unit_price),
+  };
 }
 
 async function replaceStagingPromoRows(client, importSnapshotId, rows) {
@@ -1177,6 +1401,7 @@ async function verifyImport(client, chainConfig, plan) {
   const aliasResult = await client.query(
     `
       SELECT
+        count(DISTINCT normalized_alias) FILTER (WHERE normalized_alias = ANY($1::text[]) AND active = true)::int AS active_new_global_aliases,
         count(DISTINCT normalized_alias) FILTER (WHERE normalized_alias = ANY($1::text[]))::int AS global_aliases,
         count(DISTINCT normalized_alias) FILTER (WHERE normalized_alias = ANY($2::text[]))::int AS private_barcode_global_aliases,
         count(DISTINCT normalized_alias) FILTER (WHERE normalized_alias = ANY($3::text[]))::int AS existing_global_aliases
@@ -1195,8 +1420,13 @@ async function verifyImport(client, chainConfig, plan) {
     aliasCounts.existing_global_aliases === existingAliasTargets.length,
     `${chainConfig.chainKey} existing global barcode aliases must still point at canonical products.`,
   );
+  assert(
+    aliasCounts.active_new_global_aliases === 0,
+    `${chainConfig.chainKey} import must not activate new barcode_global aliases.`,
+  );
 
   return {
+    active_new_global_barcode_aliases: aliasCounts.active_new_global_aliases,
     effective_store_prices: counts.effective_store_prices,
     distinct_source_products: counts.distinct_source_products,
     existing_global_barcode_aliases: aliasCounts.existing_global_aliases,
@@ -1212,7 +1442,9 @@ async function verifyImport(client, chainConfig, plan) {
 
 function buildResult({ databaseCounts, input, mode, options, plan }) {
   const fullDetail = options.reportDetail === "full";
-  const wroteTruthRows = mode === "write" && databaseCounts?.write_strategy === "row_by_row_upsert";
+  const wroteTruthRows =
+    mode === "write" &&
+    ["batched_store_price_upsert", "row_by_row_upsert"].includes(databaseCounts?.write_strategy);
   const acceptedExistingGlobalCanonical = plan.acceptedCandidates.filter((candidate) => candidate.existing_canonical_product_id).length;
   const acceptedGlobal = plan.acceptedCandidates.filter((candidate) => candidate.is_global_barcode).length;
   const acceptedPrivate = plan.acceptedCandidates.length - acceptedGlobal;
@@ -1415,14 +1647,14 @@ function assertAllowedLocalImportDatabase(databaseUrl) {
   const target = parsePostgresDatabaseTarget(databaseUrl);
   if (!ALLOWED_LOCAL_IMPORT_DATABASES.has(target.database)) {
     throw new Error(
-      `Refusing full-chain catalog import write to database "${target.database}". Allowed local DBs: ${[
+      `Refusing full-chain catalog import DB access to database "${target.database}". Allowed local DBs: ${[
         ...ALLOWED_LOCAL_IMPORT_DATABASES,
       ].join(", ")}.`,
     );
   }
   if (!isLocalPostgresHost(target.host)) {
     throw new Error(
-      `Refusing full-chain catalog import write to non-local Postgres host "${target.host}". Use local Postgres only.`,
+      `Refusing full-chain catalog import DB access to non-local Postgres host "${target.host}". Use local Postgres only.`,
     );
   }
   return { ...target, localOnlyEnforced: true };
@@ -1509,6 +1741,21 @@ function importId(chainConfig, input) {
       import_policy: chainConfig.importPolicy,
     }),
   );
+}
+
+function hashLocalStagingInput({ chainConfig, importSnapshotId, promoRows, snapshot, stagingRows }) {
+  const hash = createHash("sha256");
+  hash.update(`${chainConfig.chainKey}\n${chainConfig.chainCode}\n${importSnapshotId}\n`);
+  hash.update(`${JSON.stringify(snapshot)}\n`);
+  hash.update(`staging_rows:${stagingRows.length}\n`);
+  for (const row of stagingRows) {
+    hash.update(`${JSON.stringify(row)}\n`);
+  }
+  hash.update(`promo_rows:${promoRows.length}\n`);
+  for (const row of promoRows) {
+    hash.update(`${JSON.stringify(row)}\n`);
+  }
+  return hash.digest("hex");
 }
 
 function sourceRowCount(candidates) {
@@ -1620,6 +1867,7 @@ function isRecord(value) {
 }
 
 function repoRelativeOrSanitized(filePath) {
+  if (filePath === "local_postgres" || filePath?.startsWith("local_postgres_")) return filePath;
   const absolutePath = path.resolve(filePath);
   const relativePath = path.relative(REPO_ROOT, absolutePath);
   if (!relativePath.startsWith("..") && !path.isAbsolute(relativePath)) {
@@ -1639,11 +1887,13 @@ function assert(condition, message) {
 }
 
 function printHelp() {
-  console.log(`Usage: node scripts/db/import-full-chain-catalog.mjs --chain osher_ad --fixture FILE --collision-report FILE [options]
+  console.log(`Usage: node scripts/db/import-full-chain-catalog.mjs --chain osher_ad (--fixture FILE | --staging-import-snapshot-id ID) --collision-report FILE [options]
 
 Options:
   --chain osher_ad|rami_levy|tiv_taam
   --fixture FILE             official_catalog_staging_report JSON
+  --staging-import-snapshot-id ID
+                             Read staging_price_rows and staging_promo_rows from a local DB snapshot
   --collision-report FILE    full_chain_source_code_collision_report JSON
   --database-url URL         Explicit local Postgres URL required with write/verify
   --write                    Upsert runtime catalog rows
