@@ -1,0 +1,504 @@
+{
+  "artifact": "local_e2e_ocr_browser_smoke",
+  "status": "passed",
+  "base_url": "http://127.0.0.1:3036",
+  "command_report": {
+    "artifact": "local_e2e_ocr_browser_smoke_command",
+    "status": "command_ready",
+    "base_url": "http://127.0.0.1:3036",
+    "database_ref": "postgresql:///meital_combined_tiv_taam_local_20260628",
+    "expect_filtered_only": false,
+    "expect_no_db_read": false,
+    "output_sanitized": true,
+    "recommended_env": {
+      "DATABASE_URL": "postgresql:///meital_combined_tiv_taam_local_20260628",
+      "ENABLE_TEST_ONLY_GOOGLE_VISION_OCR": "true",
+      "NEXT_PUBLIC_ENABLE_MOCKS": "false",
+      "OCR_GOOGLE_VISION_TEST_ONLY_ENABLE_EXECUTION": "true",
+      "OCR_NAME_ONLY_RUNTIME_FEED_ENABLED": "true",
+      "RUNTIME_CANDIDATE_GUARDRAIL_ACCEPTED": "true",
+      "RUNTIME_CANDIDATE_MATCHING_ENABLED": "true"
+    },
+    "server_command": [
+      "node",
+      "node_modules/next/dist/bin/next",
+      "dev",
+      "-H",
+      "127.0.0.1",
+      "-p",
+      "3036"
+    ],
+    "smoke_command": [
+      "node",
+      "web/scripts/smoke/live-railway-smoke.mjs",
+      "--base-url",
+      "http://127.0.0.1:3036",
+      "--receipt",
+      "local_test_receipt_uploaded",
+      "--expect-ocr",
+      "--expect-live-price-comparison",
+      "--include-scan-details",
+      "--browser"
+    ],
+    "command_redactions": {
+      "receipt_path": "local_test_receipt_uploaded"
+    }
+  },
+  "local_db": {
+    "artifact": "local_e2e_db_access_path",
+    "artifact_version": "1.0",
+    "status": "ready",
+    "database_ref": "postgresql:///meital_combined_tiv_taam_local_20260628",
+    "output_sanitized": true,
+    "recommended_env": {
+      "DATABASE_URL": "postgresql:///meital_combined_tiv_taam_local_20260628",
+      "ENABLE_TEST_ONLY_GOOGLE_VISION_OCR": "true",
+      "NEXT_PUBLIC_ENABLE_MOCKS": "false",
+      "OCR_GOOGLE_VISION_TEST_ONLY_ENABLE_EXECUTION": "true",
+      "RUNTIME_CANDIDATE_GUARDRAIL_ACCEPTED": "true",
+      "RUNTIME_CANDIDATE_MATCHING_ENABLED": "true",
+      "OCR_NAME_ONLY_RUNTIME_FEED_ENABLED": "true"
+    },
+    "counts": {
+      "chains": 5,
+      "stores": 682,
+      "canonicalProducts": 69381,
+      "sourceProducts": 97301,
+      "storePrices": 3758332
+    },
+    "blockers": []
+  },
+  "smoke": {
+    "artifact": "live_railway_smoke",
+    "baseUrl": "http://127.0.0.1:3036",
+    "receiptInput": "local_test_receipt_uploaded",
+    "proofContext": {
+      "environment": "local",
+      "proofScope": "local_current_branch_diagnostic",
+      "acceptedAsCurrentLocalProof": true,
+      "acceptedAsLatestProof": false,
+      "freshness": "current_local_branch",
+      "deployedCommitSha": null,
+      "deployedBranch": null,
+      "expectedCommitSha": null
+    },
+    "version": {
+      "status": 200,
+      "git": {
+        "commitSha": null,
+        "branch": null
+      },
+      "railway": {
+        "deploymentId": null,
+        "environmentName": null,
+        "projectId": null,
+        "serviceId": null,
+        "serviceName": null
+      }
+    },
+    "health": {
+      "status": 200,
+      "seedCounts": {
+        "chains": 2,
+        "stores": 455,
+        "canonicalProducts": 66849,
+        "sourceProducts": 40997,
+        "inactiveProductAliases": 66849,
+        "storePrices": 2290143
+      }
+    },
+    "scan": {
+      "status": 200,
+      "sessionIdPresent": true,
+      "products": 11,
+      "unmatched": 3,
+      "locatedRows": 11,
+      "locatedButNotCheaper": 0,
+      "trueUnmatched": 3,
+      "unmatchedReasonCounts": {
+        "no_seed_source_match": 1,
+        "ambiguous_receipt_unit_price": 2
+      },
+      "intake": {
+        "mode": "google_vision_ocr_code_name_price_lines",
+        "ocrAttempted": true,
+        "evidenceStatus": "ocr_benchmark_accepted_exact_code_and_name_price_lines",
+        "detectedReceiptTotal": 174.58,
+        "sanitizedHeaderText": "carrefour chain_only",
+        "diagnostics": {
+          "ocrLineCount": 72,
+          "normalizedCandidateCount": 8,
+          "rejectedRowCount": 8,
+          "strategyCounts": {
+            "layout_columnar_code_name_row": 2,
+            "columnar_code_name_block": 6
+          },
+          "layoutCounters": {
+            "pages": 1,
+            "blocks": 46,
+            "tokens": 261
+          },
+          "parsedLineCount": 14
+        },
+        "blockers": [
+          "ocr_output_name_only_rows_runtime_candidate_gated",
+          "broad_ocr_live_proof_blocked_until_source_alias_expansion",
+          "active_alias_matching_unavailable_no_unambiguous_active_aliases",
+          "canonical_identity_diagnostic_lookup_blocked_until_evaluator",
+          "live_price_comparison_first_subset_only_no_live_proof"
+        ]
+      },
+      "capabilityFlags": {
+        "dbSeedRead": true,
+        "sourceCodeExactMatchingEnabled": true,
+        "activeAliasMatchingEnabled": false,
+        "broadFuzzyMatchingEnabled": false,
+        "canonicalIdentityDiagnosticLookupEnabled": false,
+        "fuzzyMatchingEnabled": false,
+        "guardedRuntimeCandidateMatchingEnabled": true,
+        "chainShortCodeMatchingEnabled": true,
+        "matchingMode": "guarded_runtime_candidates",
+        "runtimeCandidateMatchingEnabled": true,
+        "ocrProviderConfigured": true,
+        "ocrProviderExecutionAllowed": true,
+        "storePricesAvailable": true,
+        "livePriceComparisonReady": true,
+        "comparisonScope": {
+          "mode": "approved_evidence_store_set",
+          "chainCount": 4,
+          "storeCount": 541,
+          "includesBroaderProofStores": false,
+          "releaseStatus": "diagnostic_until_live_smoke"
+        }
+      },
+      "details": {
+        "included": true,
+        "schemaVersion": 1,
+        "redactionPolicy": "allowlisted_product_row_fields"
+      },
+      "matchedProducts": [
+        {
+          "id": "mvp_1_24640",
+          "name": "חלב מועשר3%בקבוק1ל יטבתה",
+          "barcode": "7290107932080",
+          "pricePaid": 9.3,
+          "priceFair": 7.6,
+          "receiptUnitPrice": null,
+          "receiptQuantity": null,
+          "receiptLineTotal": 9.3,
+          "fairUnitPrice": null,
+          "diff": 1.7,
+          "cheapestChain": "קרפור",
+          "cheapestStore": "קרפור מרקט אילת",
+          "cheapestCity": null,
+          "matchType": "barcode",
+          "matchEvidence": {
+            "kind": "global_barcode",
+            "matchedValue": "7290107932080",
+            "sourceName": "** יטבתה חלב בבקבוק",
+            "sourceBacked": true,
+            "runtimeOnly": false,
+            "evaluatorGuarded": false
+          }
+        },
+        {
+          "id": "mvp_2_43386",
+          "name": "פסטה גן חיות אורגני",
+          "barcode": "3560071008666",
+          "pricePaid": 8.3,
+          "priceFair": 7.9,
+          "receiptUnitPrice": null,
+          "receiptQuantity": null,
+          "receiptLineTotal": 8.3,
+          "fairUnitPrice": null,
+          "diff": 0.4,
+          "cheapestChain": "קרפור",
+          "cheapestStore": "קרפור היפר   רעננה",
+          "cheapestCity": null,
+          "matchType": "barcode",
+          "matchEvidence": {
+            "kind": "global_barcode",
+            "matchedValue": "3560071008666",
+            "sourceName": "פסטה גן חיות אורגני",
+            "sourceBacked": true,
+            "runtimeOnly": false,
+            "evaluatorGuarded": false
+          }
+        },
+        {
+          "id": "mvp_3_13349",
+          "name": "טונה סטארקיסט במים4*160ג",
+          "barcode": "7290005287251",
+          "pricePaid": 28.3,
+          "priceFair": 22,
+          "receiptUnitPrice": null,
+          "receiptQuantity": null,
+          "receiptLineTotal": 28.3,
+          "fairUnitPrice": null,
+          "diff": 6.3,
+          "cheapestChain": "קרפור",
+          "cheapestStore": "קרפור מרקט אילת",
+          "cheapestCity": null,
+          "matchType": "barcode",
+          "matchEvidence": {
+            "kind": "global_barcode",
+            "matchedValue": "7290005287251",
+            "sourceName": "טונה במים סטארקיסט ר",
+            "sourceBacked": true,
+            "runtimeOnly": false,
+            "evaluatorGuarded": false
+          }
+        },
+        {
+          "id": "mvp_4_19240",
+          "name": "פטרוזיליה ארוזה (ק)",
+          "barcode": "7290016334579",
+          "pricePaid": 5.3,
+          "priceFair": 3.9,
+          "receiptUnitPrice": null,
+          "receiptQuantity": null,
+          "receiptLineTotal": 5.3,
+          "fairUnitPrice": null,
+          "diff": 1.4,
+          "cheapestChain": "שופרסל",
+          "cheapestStore": "שופרסל דיל ברוש דרך הים",
+          "cheapestCity": "יבנה",
+          "matchType": "barcode",
+          "matchEvidence": {
+            "kind": "global_barcode",
+            "matchedValue": "7290016334579",
+            "sourceName": "פטרוזיליה ארוזה (ק)",
+            "sourceBacked": true,
+            "runtimeOnly": false,
+            "evaluatorGuarded": false
+          }
+        },
+        {
+          "id": "mvp_5_39852",
+          "name": "אבוקדו בשל מארז קרפו",
+          "barcode": "7290118521679",
+          "pricePaid": 14.3,
+          "priceFair": 11.9,
+          "receiptUnitPrice": null,
+          "receiptQuantity": null,
+          "receiptLineTotal": 14.3,
+          "fairUnitPrice": null,
+          "diff": 2.4,
+          "cheapestChain": "קרפור",
+          "cheapestStore": "קרפור קרית שמונה",
+          "cheapestCity": null,
+          "matchType": "barcode",
+          "matchEvidence": {
+            "kind": "global_barcode",
+            "matchedValue": "7290118521679",
+            "sourceName": "אבוקדו בשל מארז קרפו",
+            "sourceBacked": true,
+            "runtimeOnly": false,
+            "evaluatorGuarded": false
+          }
+        },
+        {
+          "id": "mvp_6_40219",
+          "name": "בננה מובחרת",
+          "barcode": null,
+          "pricePaid": 7.55,
+          "priceFair": 4.04,
+          "receiptUnitPrice": 12.9,
+          "receiptQuantity": 0.585,
+          "receiptLineTotal": 7.55,
+          "fairUnitPrice": 6.9,
+          "diff": 3.51,
+          "cheapestChain": "קרפור",
+          "cheapestStore": "קרפור קרית שמונה",
+          "cheapestCity": null,
+          "matchType": "source_code",
+          "matchEvidence": {
+            "kind": "private_source_code",
+            "matchedValue": "1556",
+            "sourceName": "בננה מובחרת",
+            "sourceBacked": true,
+            "runtimeOnly": false,
+            "evaluatorGuarded": false
+          }
+        },
+        {
+          "id": "mvp_7_40197",
+          "name": "סלק אדום",
+          "barcode": null,
+          "pricePaid": 4.11,
+          "priceFair": 2.92,
+          "receiptUnitPrice": 6.9,
+          "receiptQuantity": 0.595,
+          "receiptLineTotal": 4.11,
+          "fairUnitPrice": 4.9,
+          "diff": 1.19,
+          "cheapestChain": "קרפור",
+          "cheapestStore": "קרפור היפר   אשקלון צפוני",
+          "cheapestCity": null,
+          "matchType": "source_code",
+          "matchEvidence": {
+            "kind": "private_source_code",
+            "matchedValue": "1504",
+            "sourceName": "סלק אדום",
+            "sourceBacked": true,
+            "runtimeOnly": false,
+            "evaluatorGuarded": false
+          }
+        },
+        {
+          "id": "mvp_8_40213",
+          "name": "שומר",
+          "barcode": null,
+          "pricePaid": 9.22,
+          "priceFair": 6.12,
+          "receiptUnitPrice": 11.9,
+          "receiptQuantity": 0.775,
+          "receiptLineTotal": 9.22,
+          "fairUnitPrice": 7.9,
+          "diff": 3.1,
+          "cheapestChain": "קרפור",
+          "cheapestStore": "קרפור היפר   אשקלון צפוני",
+          "cheapestCity": null,
+          "matchType": "source_code",
+          "matchEvidence": {
+            "kind": "private_source_code",
+            "matchedValue": "1547",
+            "sourceName": "שומר",
+            "sourceBacked": true,
+            "runtimeOnly": false,
+            "evaluatorGuarded": false
+          }
+        },
+        {
+          "id": "mvp_9_40239",
+          "name": "תפוח עץ פינק קריפס",
+          "barcode": null,
+          "pricePaid": 10.75,
+          "priceFair": 8.05,
+          "receiptUnitPrice": 19.9,
+          "receiptQuantity": 0.54,
+          "receiptLineTotal": 10.75,
+          "fairUnitPrice": 14.9,
+          "diff": 2.7,
+          "cheapestChain": "קרפור",
+          "cheapestStore": "קרפור היפר   אשקלון צפוני",
+          "cheapestCity": null,
+          "matchType": "source_code",
+          "matchEvidence": {
+            "kind": "private_source_code",
+            "matchedValue": "1683",
+            "sourceName": "תפוח עץ פינק קריפס",
+            "sourceBacked": true,
+            "runtimeOnly": false,
+            "evaluatorGuarded": false
+          }
+        },
+        {
+          "id": "mvp_10_45983",
+          "name": "קישוא זוקיני",
+          "barcode": null,
+          "pricePaid": 11.25,
+          "priceFair": 8.41,
+          "receiptUnitPrice": 11.9,
+          "receiptQuantity": 0.945,
+          "receiptLineTotal": 11.25,
+          "fairUnitPrice": 8.9,
+          "diff": 2.84,
+          "cheapestChain": "קרפור",
+          "cheapestStore": "היפר נתיבות מרכז",
+          "cheapestCity": null,
+          "matchType": "chain_short_code",
+          "matchEvidence": {
+            "kind": "chain_short_code",
+            "matchedValue": "4051",
+            "sourceName": "קישוא זוקיני",
+            "sourceBacked": true,
+            "runtimeOnly": true,
+            "evaluatorGuarded": true
+          }
+        },
+        {
+          "id": "mvp_11_40225",
+          "name": "משמש",
+          "barcode": null,
+          "pricePaid": 13.38,
+          "priceFair": 7.22,
+          "receiptUnitPrice": 23.9,
+          "receiptQuantity": 0.56,
+          "receiptLineTotal": 13.38,
+          "fairUnitPrice": 12.9,
+          "diff": 6.16,
+          "cheapestChain": "קרפור",
+          "cheapestStore": "קרפור היפר   אשקלון צפוני",
+          "cheapestCity": null,
+          "matchType": "source_code",
+          "matchEvidence": {
+            "kind": "private_source_code",
+            "matchedValue": "1567",
+            "sourceName": "משמש",
+            "sourceBacked": true,
+            "runtimeOnly": false,
+            "evaluatorGuarded": false
+          }
+        }
+      ],
+      "unmatchedProducts": [
+        {
+          "id": "ocr_line_1",
+          "name": "כרטיים פרימיום",
+          "nameSource": "columnar",
+          "barcode": "879046",
+          "pricePaid": 36.39,
+          "receiptUnitPrice": null,
+          "receiptQuantity": null,
+          "receiptLineTotal": 36.39,
+          "reason": "no_seed_source_match"
+        },
+        {
+          "id": "ocr_line_6",
+          "name": "תפו\"א נייני פר",
+          "nameSource": "inline",
+          "barcode": "19064855",
+          "pricePaid": 10.35,
+          "receiptUnitPrice": null,
+          "receiptQuantity": null,
+          "receiptLineTotal": 10.35,
+          "reason": "ambiguous_receipt_unit_price"
+        },
+        {
+          "id": "ocr_line_14",
+          "name": "מלפפון",
+          "nameSource": "adjacent",
+          "barcode": "1502",
+          "pricePaid": 4.35,
+          "receiptUnitPrice": null,
+          "receiptQuantity": null,
+          "receiptLineTotal": 4.35,
+          "reason": "ambiguous_receipt_unit_price"
+        }
+      ]
+    },
+    "chatStep": {
+      "status": 200,
+      "products": 2,
+      "totalPages": 6
+    },
+    "share": {
+      "status": 200,
+      "contentType": "image/png",
+      "bytes": 25939
+    },
+    "browser": {
+      "mode": "receipt_upload_to_share",
+      "homeStatus": 200,
+      "uploadEntryVisible": true,
+      "scanStatus": 200,
+      "products": 11,
+      "unmatched": 3,
+      "locatedRows": 11,
+      "locatedButNotCheaper": 0,
+      "trueUnmatched": 3,
+      "finalPath": "/share"
+    }
+  }
+}

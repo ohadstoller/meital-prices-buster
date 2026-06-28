@@ -23,9 +23,31 @@ const SHUFERSAL_LISTING_URL =
   "https://prices.shufersal.co.il/FileObject/UpdateCategory?catID=2";
 const RAMI_BASE_URL = "https://url.publishedprices.co.il";
 const DEFAULT_RAMI_USERNAME = process.env.RAMI_LEVY_PORTAL_USERNAME ?? "ramilevi";
-const DEFAULT_RAMI_PORTAL_MAX_PAGES = 100;
+const DEFAULT_OSHER_AD_USERNAME = process.env.OSHER_AD_PORTAL_USERNAME ?? "osherad";
+const DEFAULT_TIV_TAAM_USERNAME = process.env.TIV_TAAM_PORTAL_USERNAME ?? "TivTaam";
+const DEFAULT_PUBLISHED_PRICES_PORTAL_MAX_PAGES = 100;
 const STAGING_WRITE_BATCH_SIZE = 500;
 const SUMMARY_SAMPLE_LIMIT = 20;
+const ALLOWED_LOCAL_STAGING_DATABASES = new Set([
+  "meital_carrefour_catalog_local_20260625",
+  "meital_combined_carrefour_local_20260625",
+  "meital_combined_catalog_local_20260625",
+  "meital_combined_osher_ad_local_20260627",
+  "meital_combined_tiv_taam_local_20260628",
+  "meital_osher_ad_catalog_local_20260627",
+  "meital_prices_buster_test",
+]);
+const DISALLOWED_WRITE_DATABASE_URL_PARAMS = new Set([
+  "host",
+  "hostaddr",
+  "port",
+  "service",
+  "ssl",
+  "sslcert",
+  "sslkey",
+  "sslmode",
+  "sslrootcert",
+]);
 
 const DIGIT_CODE_WITH_SEPARATORS = /^[0-9\s-]+$/u;
 const CODE_LIKE_ASCII = /^[A-Za-z0-9_.-]+$/u;
@@ -39,28 +61,29 @@ const CHAIN_CONFIGS = {
   },
   "7290058140886": {
     chainKey: "rami_levy",
-    portalKind: "rami_levy",
+    portalKind: "published_prices",
+    portalUsername: DEFAULT_RAMI_USERNAME,
+  },
+  "7290103152017": {
+    chainKey: "osher_ad",
+    portalKind: "published_prices",
+    portalUsername: DEFAULT_OSHER_AD_USERNAME,
+  },
+  "7290873255550": {
+    chainKey: "tiv_taam",
+    portalKind: "published_prices",
+    portalUsername: DEFAULT_TIV_TAAM_USERNAME,
   },
 };
 
 async function main() {
   const options = parseArgs(process.argv.slice(2));
-  const sourceFiles = options.officialSourceEvidencePath
-    ? await loadSourceEvidenceFixture(options.officialSourceEvidencePath)
-    : options.allLatestStores
-      ? await loadFullPortalLatestPriceFiles(options)
-    : options.selectedStoreMappingPath
-      ? await loadSelectedStorePriceFiles(
-          options.selectedStoreMappingPath,
-          options.networkTimeoutMs,
-          options.portalUsername,
-        )
-      : await loadPriceSourceDir(options.priceSourceDir);
-  const parsed = buildStagingRows(sourceFiles);
+  const inputs = await loadOfficialCatalogInputs(options);
+  const parsed = buildStagingRows(inputs.sourceFiles, inputs.promoSourceFiles, inputs.storesSourceFiles);
   let writeResult = null;
 
   if (options.writeStaging) {
-    writeResult = await writeStagingRows(parsed);
+    writeResult = await writeStagingRows(parsed, options);
   }
 
   const report = buildReport({
@@ -88,17 +111,22 @@ async function main() {
 function parseArgs(args) {
   const options = {
     allLatestStores: false,
+    databaseUrl: null,
     downloadDir: null,
+    includePromos: false,
+    includeStores: false,
     officialSourceEvidencePath: null,
     manifestOutputPath: null,
     networkTimeoutMs: DEFAULT_NETWORK_TIMEOUT_MS,
     portalChain: null,
     portalListingFixturePath: null,
-    portalMaxPages: DEFAULT_RAMI_PORTAL_MAX_PAGES,
-    portalUsername: DEFAULT_RAMI_USERNAME,
+    portalMaxPages: DEFAULT_PUBLISHED_PRICES_PORTAL_MAX_PAGES,
+    portalUsername: null,
+    promoDownloadDir: null,
     priceSourceDir: null,
     reportDetail: "full",
     selectedStoreMappingPath: null,
+    storesDownloadDir: null,
     writeStaging: false,
   };
 
@@ -114,7 +142,7 @@ function parseArgs(args) {
 
     if (arg === "--portal-chain") {
       const value = requireNextArg(args, index, arg);
-      if (value !== "rami_levy") {
+      if (!chainConfigFromChainKey(value)) {
         throw new Error(`Unsupported --portal-chain value: ${value}`);
       }
       options.portalChain = value;
@@ -124,6 +152,16 @@ function parseArgs(args) {
 
     if (arg === "--all-latest-stores") {
       options.allLatestStores = true;
+      continue;
+    }
+
+    if (arg === "--include-promos") {
+      options.includePromos = true;
+      continue;
+    }
+
+    if (arg === "--include-stores") {
+      options.includeStores = true;
       continue;
     }
 
@@ -151,8 +189,26 @@ function parseArgs(args) {
       continue;
     }
 
+    if (arg === "--promo-download-dir") {
+      options.promoDownloadDir = path.resolve(requireNextArg(args, index, arg));
+      index += 1;
+      continue;
+    }
+
+    if (arg === "--stores-download-dir") {
+      options.storesDownloadDir = path.resolve(requireNextArg(args, index, arg));
+      index += 1;
+      continue;
+    }
+
     if (arg === "--manifest-output") {
       options.manifestOutputPath = path.resolve(requireNextArg(args, index, arg));
+      index += 1;
+      continue;
+    }
+
+    if (arg === "--database-url") {
+      options.databaseUrl = requireNextArg(args, index, arg);
       index += 1;
       continue;
     }
@@ -209,11 +265,31 @@ function parseArgs(args) {
       "Provide exactly one of --official-source-evidence, --price-source-dir, --selected-stores-from-mapping, or --all-latest-stores.",
     );
   }
-  if (options.allLatestStores && options.portalChain !== "rami_levy") {
-    throw new Error("--all-latest-stores currently requires --portal-chain rami_levy.");
+  if (options.allLatestStores && !chainConfigFromChainKey(options.portalChain)) {
+    throw new Error("--all-latest-stores requires --portal-chain.");
+  }
+  if (options.allLatestStores && chainConfigFromChainKey(options.portalChain)?.portalKind !== "published_prices") {
+    throw new Error("--all-latest-stores currently requires a published-prices portal chain.");
   }
   if (options.allLatestStores && !options.downloadDir) {
     throw new Error("--all-latest-stores requires --download-dir.");
+  }
+  if (options.writeStaging && !options.databaseUrl) {
+    throw new Error("--write-staging requires --database-url.");
+  }
+  if (options.writeStaging) {
+    assertAllowedLocalStagingWriteDatabase(options.databaseUrl);
+  }
+  if (!options.portalUsername) {
+    options.portalUsername = options.portalChain
+      ? chainConfigFromChainKey(options.portalChain)?.portalUsername
+      : DEFAULT_RAMI_USERNAME;
+  }
+  if (options.includePromos && !options.promoDownloadDir) {
+    options.promoDownloadDir = options.downloadDir;
+  }
+  if (options.includeStores && !options.storesDownloadDir) {
+    options.storesDownloadDir = options.downloadDir;
   }
 
   return options;
@@ -235,6 +311,23 @@ function parsePositiveInteger(value, flag) {
   return parsed;
 }
 
+async function loadOfficialCatalogInputs(options) {
+  if (options.officialSourceEvidencePath) {
+    return loadSourceEvidenceFixture(options.officialSourceEvidencePath);
+  }
+  if (options.allLatestStores) {
+    return loadFullPortalLatestPriceFiles(options);
+  }
+  if (options.selectedStoreMappingPath) {
+    return loadSelectedStorePriceFiles(
+      options.selectedStoreMappingPath,
+      options.networkTimeoutMs,
+      options.portalUsername,
+    );
+  }
+  return loadPriceSourceDir(options.priceSourceDir, options.includePromos);
+}
+
 async function loadSourceEvidenceFixture(filePath) {
   const fixture = JSON.parse(await readFile(filePath, "utf8"));
   assert(
@@ -242,10 +335,11 @@ async function loadSourceEvidenceFixture(filePath) {
     "Official source evidence fixture must include source_files[].",
   );
 
-  return fixture.source_files.map((file) => {
+  const sourceFiles = fixture.source_files.map((file) => {
     const chainCode = stringOrNull(file.chain_code);
     const chainKey = stringOrNull(file.chain_key) ?? chainKeyFromChainCode(chainCode);
     const storeCode = stringOrNull(file.external_store_id ?? file.store_id);
+    const subChainId = stringOrNull(file.sub_chain_id ?? file.subChainId);
     const sourceFile = stringOrNull(file.file_name) ?? `${chainKey}-fixture.xml.gz`;
     const snapshotDate = stringOrNull(file.snapshot_date) ?? snapshotDateFromFilename(sourceFile);
     const rows = Array.isArray(file.rows) ? file.rows : [];
@@ -273,11 +367,17 @@ async function loadSourceEvidenceFixture(filePath) {
       snapshotDate,
       sourceFile,
       storeCode,
+      subChainId,
     };
   });
+  return {
+    promoSourceFiles: [],
+    sourceFiles,
+    storesSourceFiles: [],
+  };
 }
 
-async function loadPriceSourceDir(sourceDir) {
+async function loadPriceSourceDir(sourceDir, includePromos = false) {
   const entries = await readdir(sourceDir, { withFileTypes: true });
   const files = entries
     .filter((entry) => entry.isFile())
@@ -292,7 +392,23 @@ async function loadPriceSourceDir(sourceDir) {
     const buffer = await readFile(path.join(sourceDir, fileName));
     sourceFiles.push(parsePriceFullXml(decompressPriceFileBuffer(buffer, fileName).toString("utf8"), fileName));
   }
-  return sourceFiles;
+  const promoSourceFiles = [];
+  if (includePromos) {
+    const promoFiles = entries
+      .filter((entry) => entry.isFile())
+      .map((entry) => entry.name)
+      .filter((fileName) => /^PromoFull.+\.gz$/iu.test(fileName))
+      .sort((left, right) => left.localeCompare(right));
+    for (const fileName of promoFiles) {
+      const buffer = await readFile(path.join(sourceDir, fileName));
+      promoSourceFiles.push(parsePromoFullXml(decompressPriceFileBuffer(buffer, fileName).toString("utf8"), fileName));
+    }
+  }
+  return {
+    promoSourceFiles,
+    sourceFiles,
+    storesSourceFiles: [],
+  };
 }
 
 async function loadFullPortalLatestPriceFiles(options) {
@@ -301,30 +417,53 @@ async function loadFullPortalLatestPriceFiles(options) {
   );
   assert(config, `Unsupported portal chain: ${options.portalChain}.`);
   const [chainCode, chainConfig] = config;
-  assert(chainConfig.portalKind === "rami_levy", "Full portal latest-store mode currently supports Rami Levy only.");
+  assert(
+    chainConfig.portalKind === "published_prices",
+    "Full portal latest-store mode currently supports published-prices portal chains only.",
+  );
 
   await mkdir(options.downloadDir, { recursive: true });
+  if (options.includePromos) {
+    await mkdir(options.promoDownloadDir, { recursive: true });
+  }
+  if (options.includeStores) {
+    await mkdir(options.storesDownloadDir, { recursive: true });
+  }
   const listingFiles = options.portalListingFixturePath
-    ? await loadRamiPortalListingFixture(options.portalListingFixturePath)
-    : await listRamiLevyPortalFiles({
+    ? await loadPublishedPricesPortalListingFixture(options.portalListingFixturePath)
+    : await listPublishedPricesPortalFiles({
         chainCode,
+        chainKey: chainConfig.chainKey,
+        includePromos: options.includePromos,
+        includeStores: options.includeStores,
         maxPages: options.portalMaxPages,
-        portalUsername: options.portalUsername,
+        portalUsername: options.portalUsername ?? chainConfig.portalUsername,
         timeoutMs: options.networkTimeoutMs,
       });
-  const selectedFiles = selectLatestRamiLevyPriceFullFiles(listingFiles, chainCode);
-  assert(selectedFiles.length > 0, `No Rami Levy PriceFull files found for chain ${chainCode}.`);
+  const selectedFiles = selectLatestPublishedPricesPriceFullFiles(listingFiles, chainCode);
+  const selectedPromoFiles = options.includePromos
+    ? selectLatestPublishedPricesPromoFullFiles(listingFiles, chainCode)
+    : [];
+  const selectedStoresFiles = options.includeStores
+    ? selectLatestPublishedPricesStoresFiles(listingFiles, chainCode)
+    : [];
+  assert(selectedFiles.length > 0, `No PriceFull files found for ${chainConfig.chainKey} chain ${chainCode}.`);
 
   const sourceFiles = [];
+  const promoSourceFiles = [];
+  const storesSourceFiles = [];
   const liveSession = options.portalListingFixturePath
     ? null
-    : await createRamiLevyPortalSession(options.portalUsername, options.networkTimeoutMs);
+    : await createPublishedPricesPortalSession(
+        options.portalUsername ?? chainConfig.portalUsername,
+        options.networkTimeoutMs,
+      );
 
   try {
     for (const selected of selectedFiles) {
       const buffer = selected.sourcePath
         ? await readFile(selected.sourcePath)
-        : await downloadRamiLevySessionFile(liveSession, selected.fileName, options.networkTimeoutMs);
+        : await downloadPublishedPricesSessionFile(liveSession, selected.fileName, options.networkTimeoutMs);
       const downloadPath = path.join(options.downloadDir, selected.fileName);
       await writeFile(downloadPath, buffer);
       const parsed = parsePriceFullXml(decompressPriceFileBuffer(buffer, selected.fileName).toString("utf8"), selected.fileName);
@@ -336,11 +475,64 @@ async function loadFullPortalLatestPriceFiles(options) {
         parsed.storeCode === selected.storeId,
         `Selected ${selected.fileName} store mismatch: expected ${selected.storeId}, got ${parsed.storeCode}.`,
       );
+      if (selected.subChainId) {
+        assert(
+          parsed.subChainId === selected.subChainId,
+          `Selected ${selected.fileName} sub-chain mismatch: expected ${selected.subChainId}, got ${parsed.subChainId}.`,
+        );
+      }
       sourceFiles.push({
         ...parsed,
         downloadPath,
         downloadUrl: selected.downloadUrl,
         sourceHash: sha256(buffer),
+      });
+    }
+
+    for (const selected of selectedPromoFiles) {
+      const buffer = selected.sourcePath
+        ? await readFile(selected.sourcePath)
+        : await downloadPublishedPricesSessionFile(liveSession, selected.fileName, options.networkTimeoutMs);
+      const downloadPath = path.join(options.promoDownloadDir, selected.fileName);
+      await writeFile(downloadPath, buffer);
+      const parsed = parsePromoFullXml(decompressPriceFileBuffer(buffer, selected.fileName).toString("utf8"), selected.fileName);
+      assert(
+        parsed.chainCode === chainCode,
+        `Selected ${selected.fileName} chain mismatch: expected ${chainCode}, got ${parsed.chainCode}.`,
+      );
+      assert(
+        parsed.storeCode === selected.storeId,
+        `Selected ${selected.fileName} store mismatch: expected ${selected.storeId}, got ${parsed.storeCode}.`,
+      );
+      if (selected.subChainId) {
+        assert(
+          parsed.subChainId === selected.subChainId,
+          `Selected ${selected.fileName} sub-chain mismatch: expected ${selected.subChainId}, got ${parsed.subChainId}.`,
+        );
+      }
+      promoSourceFiles.push({
+        ...parsed,
+        downloadPath,
+        downloadUrl: selected.downloadUrl,
+        sourceHash: sha256(buffer),
+      });
+    }
+
+    for (const selected of selectedStoresFiles) {
+      const buffer = selected.sourcePath
+        ? await readFile(selected.sourcePath)
+        : await downloadPublishedPricesSessionFile(liveSession, selected.fileName, options.networkTimeoutMs);
+      const downloadPath = path.join(options.storesDownloadDir, selected.fileName);
+      await writeFile(downloadPath, buffer);
+      storesSourceFiles.push({
+        chainCode,
+        chainKey: chainConfig.chainKey,
+        downloadPath,
+        downloadUrl: selected.downloadUrl,
+        fileName: selected.fileName,
+        modifiedTime: selected.modifiedTime ?? null,
+        sourceHash: sha256(buffer),
+        subChainId: selected.subChainId ?? null,
       });
     }
   } finally {
@@ -355,49 +547,62 @@ async function loadFullPortalLatestPriceFiles(options) {
       chainKey: chainConfig.chainKey,
       inputRef: options.portalListingFixturePath ?? `${RAMI_BASE_URL}/file/json/dir`,
       listingFiles,
+      selectedPromoFiles,
       selectedFiles,
+      selectedStoresFiles,
     });
   }
 
-  return sourceFiles;
+  return {
+    promoSourceFiles,
+    sourceFiles,
+    storesSourceFiles,
+  };
 }
 
-async function loadRamiPortalListingFixture(filePath) {
+async function loadPublishedPricesPortalListingFixture(filePath) {
   const fixture = JSON.parse(await readFile(filePath, "utf8"));
-  return normalizeRamiLevyListingRows(fixture);
+  return normalizePublishedPricesListingRows(fixture);
 }
 
-async function listRamiLevyPortalFiles({ chainCode, maxPages, portalUsername, timeoutMs }) {
-  const session = await createRamiLevyPortalSession(portalUsername, timeoutMs);
+async function listPublishedPricesPortalFiles({ chainCode, chainKey, includePromos, includeStores, maxPages, portalUsername, timeoutMs }) {
+  const session = await createPublishedPricesPortalSession(portalUsername, timeoutMs);
   try {
     const pageSize = 500;
-    const files = [];
-    for (let page = 0, start = 0; ; page += 1, start += pageSize) {
-      if (page >= maxPages) {
-        throw new Error(
-          `Rami Levy portal listing exceeded --portal-max-pages=${maxPages} for chain ${chainCode}.`,
-        );
-      }
-      const listing = await fetchRamiLevyDirectoryListingPage(session, {
-        search: `PriceFull${chainCode}`,
-        start,
-        length: pageSize,
-        timeoutMs,
-      });
-      const rows = normalizeRamiLevyListingRows(listing);
-      files.push(...rows);
+    const filesByName = new Map();
+    const families = ["PriceFull"];
+    if (includePromos) families.push("PromoFull");
+    if (includeStores) families.push("Stores");
+    for (const family of families) {
+      for (let page = 0, start = 0; ; page += 1, start += pageSize) {
+        if (page >= maxPages) {
+          throw new Error(
+            `${chainKey} portal listing exceeded --portal-max-pages=${maxPages} for chain ${chainCode}.`,
+          );
+        }
+        const listing = await fetchPublishedPricesDirectoryListingPage(session, {
+          search: `${family}${chainCode}`,
+          start,
+          length: pageSize,
+          timeoutMs,
+        });
+        const rows = normalizePublishedPricesListingRows(listing);
+        for (const row of rows) {
+          filesByName.set(row.fileName, row);
+        }
 
-      const total = Number(listing.iTotalDisplayRecords ?? listing.iTotalRecords ?? NaN);
-      if (Number.isFinite(total) && start + pageSize >= total) break;
-      if (rows.length < pageSize) break;
+        const total = Number(listing.iTotalDisplayRecords ?? listing.iTotalRecords ?? NaN);
+        if (Number.isFinite(total) && start + pageSize >= total) break;
+        if (rows.length < pageSize) break;
+      }
     }
-    return files;
+    return [...filesByName.values()];
   } finally {
     await session.cleanup();
   }
 }
 
-function normalizeRamiLevyListingRows(listing) {
+function normalizePublishedPricesListingRows(listing) {
   const rows = Array.isArray(listing)
     ? listing
     : Array.isArray(listing?.files)
@@ -412,7 +617,7 @@ function normalizeRamiLevyListingRows(listing) {
 
 function normalizePortalListingFile(file) {
   if (Array.isArray(file)) {
-    const fileName = file.map(extractListingCellText).find((value) => /(?:PriceFull|PromoFull).+\.gz$/iu.test(value));
+    const fileName = file.map(extractListingCellText).find((value) => /(?:PriceFull|PromoFull).+\.gz$|Stores.+\.xml$/iu.test(value));
     return fileName ? { fileName, name: fileName } : null;
   }
 
@@ -443,32 +648,107 @@ function extractListingCellText(value) {
     .trim();
 }
 
-function selectLatestRamiLevyPriceFullFiles(files, chainCode) {
+function selectLatestPublishedPricesPriceFullFiles(files, chainCode) {
+  return selectLatestPublishedPricesFullFiles(files, chainCode, "PriceFull");
+}
+
+function selectLatestPublishedPricesPromoFullFiles(files, chainCode) {
+  return selectLatestPublishedPricesFullFiles(files, chainCode, "PromoFull");
+}
+
+function selectLatestPublishedPricesStoresFiles(files, chainCode) {
+  const latestBySubChain = new Map();
+  for (const file of files) {
+    const parsed = parsePublishedPricesStoresFileName(file.fileName, chainCode);
+    if (!parsed) continue;
+    const candidate = {
+      ...file,
+      sortKey: parsed.sortKey,
+      subChainId: parsed.subChainId,
+    };
+    const previous = latestBySubChain.get(parsed.subChainId);
+    if (
+      !previous ||
+      candidate.sortKey > previous.sortKey ||
+      (candidate.sortKey === previous.sortKey &&
+        comparePriceFileNamesDesc(candidate.fileName, previous.fileName) < 0)
+    ) {
+      latestBySubChain.set(parsed.subChainId, candidate);
+    }
+  }
+  return [...latestBySubChain.values()].sort((left, right) =>
+    `${left.subChainId ?? ""}`.localeCompare(`${right.subChainId ?? ""}`),
+  );
+}
+
+function selectLatestPublishedPricesFullFiles(files, chainCode, family) {
   const latestByStore = new Map();
   for (const file of files) {
-    const parsed = parseRamiLevyPriceFullFileName(file.fileName, chainCode);
+    const parsed = parsePublishedPricesFullFileName(file.fileName, chainCode, family);
     if (!parsed) continue;
     const candidate = {
       ...file,
       sortKey: parsed.sortKey,
       storeId: parsed.storeId,
+      subChainId: parsed.subChainId,
     };
-    const previous = latestByStore.get(parsed.storeId);
-    if (!previous || comparePriceFileNamesDesc(candidate.fileName, previous.fileName) < 0) {
-      latestByStore.set(parsed.storeId, candidate);
+    const storeKey = [parsed.subChainId ?? "", parsed.storeId].join(":");
+    const previous = latestByStore.get(storeKey);
+    if (
+      !previous ||
+      candidate.sortKey > previous.sortKey ||
+      (candidate.sortKey === previous.sortKey &&
+        comparePriceFileNamesDesc(candidate.fileName, previous.fileName) < 0)
+    ) {
+      latestByStore.set(storeKey, candidate);
     }
   }
 
-  return [...latestByStore.values()].sort((left, right) => left.storeId.localeCompare(right.storeId));
+  return [...latestByStore.values()].sort((left, right) =>
+    `${left.subChainId ?? ""}:${left.storeId}`.localeCompare(`${right.subChainId ?? ""}:${right.storeId}`),
+  );
 }
 
-function parseRamiLevyPriceFullFileName(fileName, chainCode) {
+function parsePublishedPricesPriceFullFileName(fileName, chainCode) {
+  return parsePublishedPricesFullFileName(fileName, chainCode, "PriceFull");
+}
+
+function parsePublishedPricesPromoFullFileName(fileName, chainCode) {
+  return parsePublishedPricesFullFileName(fileName, chainCode, "PromoFull");
+}
+
+function parsePublishedPricesStoresFileName(fileName, chainCode) {
   const escapedChainCode = chainCode.replace(/[.*+?^${}()|[\]\\]/gu, "\\$&");
-  const match = fileName.match(new RegExp(`^PriceFull${escapedChainCode}-([0-9]+)-([0-9]{8,14})\\.gz$`, "iu"));
+  const match = fileName.match(
+    new RegExp(`^Stores${escapedChainCode}-([0-9]+)-([0-9]{8})-([0-9]{4,6})\\.xml$`, "iu"),
+  );
   if (!match) return null;
   return {
-    sortKey: match[2],
-    storeId: match[1],
+    sortKey: `${match[2]}${match[3]}`,
+    subChainId: match[1],
+  };
+}
+
+function parsePublishedPricesFullFileName(fileName, chainCode, family) {
+  const escapedChainCode = chainCode.replace(/[.*+?^${}()|[\]\\]/gu, "\\$&");
+  const escapedFamily = family.replace(/[.*+?^${}()|[\]\\]/gu, "\\$&");
+  const subChainStoreMatch = fileName.match(
+    new RegExp(`^${escapedFamily}${escapedChainCode}-([0-9]+)-([0-9]+)-([0-9]{8})-([0-9]{4,6})\\.gz$`, "iu"),
+  );
+  if (subChainStoreMatch) {
+    return {
+      sortKey: `${subChainStoreMatch[3]}${subChainStoreMatch[4]}`,
+      storeId: subChainStoreMatch[2],
+      subChainId: subChainStoreMatch[1],
+    };
+  }
+
+  const storeMatch = fileName.match(new RegExp(`^${escapedFamily}${escapedChainCode}-([0-9]+)-([0-9]{8,14})\\.gz$`, "iu"));
+  if (!storeMatch) return null;
+  return {
+    sortKey: storeMatch[2],
+    storeId: storeMatch[1],
+    subChainId: null,
   };
 }
 
@@ -478,10 +758,12 @@ function storeIdsEquivalent(left, right) {
   return normalizedLeft === normalizedRight;
 }
 
-async function writeFullPortalManifest(filePath, { chainCode, chainKey, inputRef, listingFiles, selectedFiles }) {
-  const priceFullFiles = listingFiles.filter((file) => parseRamiLevyPriceFullFileName(file.fileName, chainCode));
+async function writeFullPortalManifest(filePath, { chainCode, chainKey, inputRef, listingFiles, selectedFiles, selectedPromoFiles = [], selectedStoresFiles = [] }) {
+  const priceFullFiles = listingFiles.filter((file) => parsePublishedPricesPriceFullFileName(file.fileName, chainCode));
+  const promoFullFiles = listingFiles.filter((file) => parsePublishedPricesPromoFullFileName(file.fileName, chainCode));
+  const storesFiles = listingFiles.filter((file) => parsePublishedPricesStoresFileName(file.fileName, chainCode));
   const manifest = {
-    artifactKind: "rami_levy_full_catalog_manifest",
+    artifactKind: `${chainKey}_full_catalog_manifest`,
     artifactVersion: "1.0",
     chain: {
       chainCode,
@@ -490,14 +772,28 @@ async function writeFullPortalManifest(filePath, { chainCode, chainKey, inputRef
     counts: {
       listingFilesSeen: listingFiles.length,
       selectedPriceFullFiles: selectedFiles.length,
+      selectedPromoFullFiles: selectedPromoFiles.length,
+      selectedStoresFiles: selectedStoresFiles.length,
       skippedNonPriceFullFiles: listingFiles.length - priceFullFiles.length,
       skippedOlderPriceFullFiles: Math.max(0, priceFullFiles.length - selectedFiles.length),
+      skippedOlderPromoFullFiles: Math.max(0, promoFullFiles.length - selectedPromoFiles.length),
+      skippedOlderStoresFiles: Math.max(0, storesFiles.length - selectedStoresFiles.length),
     },
     generatedAt: new Date().toISOString(),
     inputRef: /^https?:\/\//iu.test(inputRef) ? inputRef : repoRelativeOrSanitized(inputRef),
     selectedFiles: selectedFiles.map((file) => ({
       fileName: file.fileName,
       storeId: file.storeId,
+      ...(file.subChainId ? { subChainId: file.subChainId } : {}),
+    })),
+    selectedPromoFiles: selectedPromoFiles.map((file) => ({
+      fileName: file.fileName,
+      storeId: file.storeId,
+      ...(file.subChainId ? { subChainId: file.subChainId } : {}),
+    })),
+    selectedStoresFiles: selectedStoresFiles.map((file) => ({
+      fileName: file.fileName,
+      ...(file.subChainId ? { subChainId: file.subChainId } : {}),
     })),
   };
   await writeFile(filePath, JSON.stringify(manifest, null, 2), "utf8");
@@ -537,10 +833,15 @@ async function loadSelectedStorePriceFiles(mappingPath, timeoutMs, portalUsernam
 
   const sourceFiles = [];
   for (const store of selectedStores) {
+    const chainConfig = CHAIN_CONFIGS[store.chainCode];
     const file =
-      CHAIN_CONFIGS[store.chainCode].portalKind === "shufersal"
+      chainConfig.portalKind === "shufersal"
         ? await downloadShufersalPriceFile(store, timeoutMs)
-        : await downloadRamiLevyPriceFile(store, timeoutMs, portalUsername);
+        : await downloadPublishedPricesPriceFile(
+            store,
+            timeoutMs,
+            portalUsername ?? chainConfig.portalUsername,
+          );
     const parsed = parsePriceFullXml(decompressPriceFileBuffer(file.buffer, file.fileName).toString("utf8"), file.fileName);
     assert(
       parsed.chainCode === store.chainCode,
@@ -557,7 +858,11 @@ async function loadSelectedStorePriceFiles(mappingPath, timeoutMs, portalUsernam
     });
   }
 
-  return sourceFiles;
+  return {
+    promoSourceFiles: [],
+    sourceFiles,
+    storesSourceFiles: [],
+  };
 }
 
 async function downloadShufersalPriceFile(target, timeoutMs) {
@@ -583,28 +888,30 @@ async function downloadShufersalPriceFile(target, timeoutMs) {
   };
 }
 
-async function downloadRamiLevyPriceFile(target, timeoutMs, portalUsername) {
-  const session = await createRamiLevyPortalSession(portalUsername, timeoutMs);
+async function downloadPublishedPricesPriceFile(target, timeoutMs, portalUsername) {
+  const session = await createPublishedPricesPortalSession(portalUsername, timeoutMs);
   try {
-    const listing = await fetchRamiLevyDirectoryListingPage(session, {
-      search: `PriceFull${target.chainCode}-${target.externalStoreId}`,
+    const listing = await fetchPublishedPricesDirectoryListingPage(session, {
+      search: `PriceFull${target.chainCode}`,
       start: 0,
-      length: 20,
+      length: 500,
       timeoutMs,
     });
-    const fileNames = normalizeRamiLevyListingRows(listing)
+    const fileNames = normalizePublishedPricesListingRows(listing)
       .map((file) => file.fileName)
-      .filter((name) => name.includes(`PriceFull${target.chainCode}-${target.externalStoreId}`))
-      .filter((name) => name.endsWith(".gz"))
+      .filter((name) => {
+        const parsed = parsePublishedPricesPriceFullFileName(name, target.chainCode);
+        return parsed && storeIdsEquivalent(parsed.storeId, target.externalStoreId);
+      })
       .sort(comparePriceFileNamesDesc);
 
     assert(
       fileNames.length > 0,
-      `No Rami Levy PriceFull file found for store ${target.externalStoreId}.`,
+      `No published-prices PriceFull file found for store ${target.externalStoreId}.`,
     );
 
     const fileName = fileNames[0];
-    const buffer = await downloadRamiLevySessionFile(session, fileName, timeoutMs);
+    const buffer = await downloadPublishedPricesSessionFile(session, fileName, timeoutMs);
 
     return {
       buffer,
@@ -616,8 +923,8 @@ async function downloadRamiLevyPriceFile(target, timeoutMs, portalUsername) {
   }
 }
 
-async function createRamiLevyPortalSession(portalUsername, timeoutMs) {
-  const tempDir = await mkdtemp(path.join(tmpdir(), "rami-levy-price-cookies-"));
+async function createPublishedPricesPortalSession(portalUsername, timeoutMs) {
+  const tempDir = await mkdtemp(path.join(tmpdir(), "published-prices-cookies-"));
   const cookiePath = path.join(tempDir, "cookies.txt");
 
   try {
@@ -660,7 +967,7 @@ async function createRamiLevyPortalSession(portalUsername, timeoutMs) {
   }
 }
 
-async function fetchRamiLevyDirectoryListingPage(session, { search, start, length, timeoutMs }) {
+async function fetchPublishedPricesDirectoryListingPage(session, { search, start, length, timeoutMs }) {
   const listing = (
     await curlBuffer(
       `${RAMI_BASE_URL}/file/json/dir`,
@@ -697,7 +1004,7 @@ async function fetchRamiLevyDirectoryListingPage(session, { search, start, lengt
   return JSON.parse(listing);
 }
 
-async function downloadRamiLevySessionFile(session, fileName, timeoutMs) {
+async function downloadPublishedPricesSessionFile(session, fileName, timeoutMs) {
   return curlBuffer(
     `${RAMI_BASE_URL}/file/d/${encodeURIComponent(fileName)}?dm=0`,
     [...session.cookieArgs, "--referer", `${RAMI_BASE_URL}/file`],
@@ -739,20 +1046,32 @@ function unzipFirstEntry(buffer, fileName) {
 function parsePriceFullXml(xmlText, sourceFile) {
   const xml = xmlText.replace(/^\uFEFF/u, "");
   const chainCode = tagValue(xml, "ChainID") ?? tagValue(xml, "ChainId");
+  const xmlSubChainId = tagValue(xml, "SubChainID") ?? tagValue(xml, "SubChainId");
   const xmlStoreCode = tagValue(xml, "StoreID") ?? tagValue(xml, "StoreId");
   const snapshotDate = snapshotDateFromFilename(sourceFile);
 
   assert(chainCode, `Missing chain code in ${sourceFile}.`);
   assert(xmlStoreCode, `Missing store id in ${sourceFile}.`);
 
-  const ramiFileIdentity = parseRamiLevyPriceFullFileName(sourceFile, chainCode);
-  if (ramiFileIdentity) {
+  const fileIdentity =
+    CHAIN_CONFIGS[chainCode]?.portalKind === "published_prices"
+      ? parsePublishedPricesPriceFullFileName(sourceFile, chainCode)
+      : null;
+  if (fileIdentity) {
     assert(
-      storeIdsEquivalent(ramiFileIdentity.storeId, xmlStoreCode),
-      `Store id mismatch in ${sourceFile}: filename=${ramiFileIdentity.storeId}, xml=${xmlStoreCode}.`,
+      storeIdsEquivalent(fileIdentity.storeId, xmlStoreCode),
+      `Store id mismatch in ${sourceFile}: filename=${fileIdentity.storeId}, xml=${xmlStoreCode}.`,
     );
+    if (fileIdentity.subChainId) {
+      assert(xmlSubChainId, `Missing sub-chain id in ${sourceFile}.`);
+      assert(
+        storeIdsEquivalent(fileIdentity.subChainId, xmlSubChainId),
+        `Sub-chain id mismatch in ${sourceFile}: filename=${fileIdentity.subChainId}, xml=${xmlSubChainId}.`,
+      );
+    }
   }
-  const storeCode = ramiFileIdentity?.storeId ?? xmlStoreCode;
+  const storeCode = fileIdentity?.storeId ?? xmlStoreCode;
+  const subChainId = fileIdentity?.subChainId ?? xmlSubChainId;
 
   let rowNumber = 0;
   const rows = [];
@@ -777,6 +1096,7 @@ function parsePriceFullXml(xmlText, sourceFile) {
           tagValue(block, "ItemName") ??
           tagValue(block, "ItemNm") ??
           tagValue(block, "ManufacturerItemDescription"),
+        ...(subChainId ? { SubChainID: subChainId } : {}),
       },
       rowNumber,
       unitOfMeasure: tagValue(block, "UnitOfMeasure"),
@@ -791,12 +1111,173 @@ function parsePriceFullXml(xmlText, sourceFile) {
     snapshotDate,
     sourceFile,
     storeCode,
+    subChainId,
   };
 }
 
-function buildStagingRows(sourceFiles) {
-  const dedupeKeys = new Set();
+function parsePromoFullXml(xmlText, sourceFile) {
+  const xml = xmlText.replace(/^\uFEFF/u, "");
+  const chainCode = tagValue(xml, "ChainID") ?? tagValue(xml, "ChainId");
+  const xmlSubChainId = tagValue(xml, "SubChainID") ?? tagValue(xml, "SubChainId");
+  const xmlStoreCode = tagValue(xml, "StoreID") ?? tagValue(xml, "StoreId");
+  const snapshotDate = snapshotDateFromFilename(sourceFile);
+
+  assert(chainCode, `Missing chain code in ${sourceFile}.`);
+  assert(xmlStoreCode, `Missing store id in ${sourceFile}.`);
+
+  const fileIdentity =
+    CHAIN_CONFIGS[chainCode]?.portalKind === "published_prices"
+      ? parsePublishedPricesPromoFullFileName(sourceFile, chainCode)
+      : null;
+  if (fileIdentity) {
+    assert(
+      storeIdsEquivalent(fileIdentity.storeId, xmlStoreCode),
+      `Store id mismatch in ${sourceFile}: filename=${fileIdentity.storeId}, xml=${xmlStoreCode}.`,
+    );
+    if (fileIdentity.subChainId) {
+      assert(xmlSubChainId, `Missing sub-chain id in ${sourceFile}.`);
+      assert(
+        storeIdsEquivalent(fileIdentity.subChainId, xmlSubChainId),
+        `Sub-chain id mismatch in ${sourceFile}: filename=${fileIdentity.subChainId}, xml=${xmlSubChainId}.`,
+      );
+    }
+  }
+
+  const storeCode = fileIdentity?.storeId ?? xmlStoreCode;
+  const subChainId = fileIdentity?.subChainId ?? xmlSubChainId;
+  const rows = [];
+  let rowNumber = 0;
+
+  for (const match of xml.matchAll(/<Promotion\b[^>]*>([\s\S]*?)<\/Promotion>/giu)) {
+    const block = match[1];
+    const promotionTags = readTags(block, [
+      "AdditionalRestrictions",
+      "AllowMultipleDiscounts",
+      "DiscountedPrice",
+      "DiscountedPricePerMida",
+      "IsCoupon",
+      "IsWeightedPromo",
+      "bIsWeighted",
+      "MaxQty",
+      "MinNoOfItemOfered",
+      "MinNoOfItemOffered",
+      "MinQty",
+      "PromotionDescription",
+      "PromotionEndDate",
+      "PromotionID",
+      "PromotionId",
+      "PromotionStartDate",
+      "PromotionUpdateDate",
+      "PromotionUpdateTime",
+      "RewardType",
+    ]);
+    const clubId = tagValue(block, "ClubID") ?? tagValue(block, "ClubId");
+    const groupBlocks = nestedBlocks(block, "Group");
+    const groups = groupBlocks.length > 0 ? groupBlocks : [""];
+    const allItemBlocks = groups.flatMap((groupBlock) => promoItemBlocks(groupBlock || block));
+    const itemCount = allItemBlocks.length;
+
+    for (const groupBlock of groups) {
+      const groupTags = groupBlock
+        ? readTags(groupBlock, ["GroupID", "GroupId", "MaxQty", "MinQty"])
+        : {};
+      const itemBlocks = promoItemBlocks(groupBlock || block);
+      for (const itemBlock of itemBlocks.length > 0 ? itemBlocks : [null]) {
+        rowNumber += 1;
+        const itemTags = itemBlock
+          ? readTags(itemBlock, ["IsGiftItem", "ItemCode", "ItemType"])
+          : {};
+        const minQty =
+          parseOptionalNumber(groupTags.MinQty) ??
+          parseOptionalNumber(promotionTags.MinQty);
+        const maxQty =
+          parseOptionalNumber(groupTags.MaxQty) ??
+          parseOptionalNumber(promotionTags.MaxQty);
+        const discountedPrice = parseOptionalNumber(promotionTags.DiscountedPrice);
+        const safety = classifyPromoSafety({
+          additionalRestrictions: stringOrNull(promotionTags.AdditionalRestrictions),
+          clubId,
+          discountedPrice,
+          isCoupon: booleanTag(promotionTags.IsCoupon),
+          isGiftItem: booleanTag(itemTags.IsGiftItem),
+          isWeighted:
+            booleanTag(promotionTags.IsWeightedPromo) ||
+            booleanTag(promotionTags.bIsWeighted),
+          itemCode: stringOrNull(itemTags.ItemCode),
+          itemCount,
+          minQty,
+        });
+
+        rows.push({
+          chain_code: chainCode,
+          chain_key: chainKeyFromChainCode(chainCode),
+          club_id: clubId,
+          discounted_price: discountedPrice,
+          discounted_price_per_mida: parseOptionalNumber(promotionTags.DiscountedPricePerMida),
+          end_date: parseDatePart(promotionTags.PromotionEndDate),
+          group_id: stringOrNull(groupTags.GroupID) ?? stringOrNull(groupTags.GroupId),
+          is_coupon: booleanTag(promotionTags.IsCoupon),
+          is_weighted:
+            booleanTag(promotionTags.IsWeightedPromo) ||
+            booleanTag(promotionTags.bIsWeighted),
+          item_code: stringOrNull(itemTags.ItemCode),
+          item_type: stringOrNull(itemTags.ItemType),
+          max_qty: maxQty,
+          min_no_of_item_offered:
+            parseOptionalNumber(promotionTags.MinNoOfItemOffered) ??
+            parseOptionalNumber(promotionTags.MinNoOfItemOfered),
+          min_qty: minQty,
+          promotion_description: stringOrNull(promotionTags.PromotionDescription),
+          promotion_id:
+            stringOrNull(promotionTags.PromotionID) ??
+            stringOrNull(promotionTags.PromotionId),
+          promotion_update_time:
+            parseDateTimeOrDate(promotionTags.PromotionUpdateTime) ??
+            parseDateTimeOrDate(promotionTags.PromotionUpdateDate),
+          raw: {
+            ...promotionTags,
+            ...groupTags,
+            ...itemTags,
+            item_count: itemCount,
+            row_number: rowNumber,
+            snapshot_date: snapshotDate,
+            source_file: sourceFile,
+            source_store_id: xmlStoreCode,
+            ...(subChainId ? { sub_chain_id: subChainId } : {}),
+          },
+          reward_type: stringOrNull(promotionTags.RewardType),
+          row_number: rowNumber,
+          safe_promo_min_qty: safety.safePromoMinQty,
+          safe_promo_unit_price: safety.safePromoUnitPrice,
+          safety_reasons: safety.safetyReasons,
+          safety_status: safety.safetyStatus,
+          snapshot_date: snapshotDate,
+          source_file: sourceFile,
+          start_date: parseDatePart(promotionTags.PromotionStartDate),
+          store_code: storeCode,
+          sub_chain_code: subChainId ?? null,
+        });
+      }
+    }
+  }
+
+  return {
+    chainCode,
+    chainKey: chainKeyFromChainCode(chainCode),
+    rows,
+    snapshotDate,
+    sourceFile,
+    storeCode,
+    subChainId,
+  };
+}
+
+function buildStagingRows(sourceFiles, promoSourceFiles = [], storesSourceFiles = []) {
+  const duplicateGroups = [];
   const warnings = [];
+  const promoRows = [];
+  const promoSafetyCounts = {};
+  const promoSourceFileSummaries = [];
   const stagingRows = [];
   const sourceFileSummaries = [];
   const codeKindCounts = {};
@@ -805,6 +1286,7 @@ function buildStagingRows(sourceFiles) {
     const fileWarningsBefore = warnings.length;
     const fileRowCountBefore = stagingRows.length;
     let duplicateRows = 0;
+    const rowsByDedupeKey = new Map();
 
     for (const row of sourceFile.rows) {
       const parsedRow = normalizeSourceRow(sourceFile, row, warnings);
@@ -812,26 +1294,44 @@ function buildStagingRows(sourceFiles) {
 
       const dedupeKey = [
         parsedRow.chain_key,
+        parsedRow.sub_chain_id ?? "",
         parsedRow.store_code,
         parsedRow.item_code,
         parsedRow.source_file,
         parsedRow.snapshot_date,
       ].join(":");
-      if (dedupeKeys.has(dedupeKey)) {
-        duplicateRows += 1;
-        warnings.push({
-          reason: "duplicate_chain_store_item_source_snapshot",
-          row_number: row.rowNumber,
-          source_file: sourceFile.sourceFile,
-          item_code: parsedRow.item_code,
-        });
+      const group = rowsByDedupeKey.get(dedupeKey) ?? [];
+      group.push(parsedRow);
+      rowsByDedupeKey.set(dedupeKey, group);
+    }
+
+    for (const group of rowsByDedupeKey.values()) {
+      if (group.length === 1) {
+        addStagingRow(group[0], stagingRows, codeKindCounts);
         continue;
       }
 
-      dedupeKeys.add(dedupeKey);
-      stagingRows.push(parsedRow);
-      codeKindCounts[parsedRow.code_classification.barcodeKind] =
-        (codeKindCounts[parsedRow.code_classification.barcodeKind] ?? 0) + 1;
+      duplicateRows += group.length - 1;
+      const duplicateDecision = duplicateGroupDecision(group);
+      duplicateGroups.push(duplicateDecision);
+      for (const duplicateRow of group.slice(1)) {
+        warnings.push({
+          reason: "duplicate_chain_store_item_source_snapshot",
+          duplicate_status: duplicateDecision.status,
+          row_number: duplicateRow.row_number,
+          source_file: duplicateRow.source_file,
+          item_code: duplicateRow.item_code,
+        });
+      }
+
+      if (duplicateDecision.status === "safe_equivalent_cheapest_selected") {
+        addStagingRow(duplicateDecision.selectedRow, stagingRows, codeKindCounts);
+        continue;
+      }
+
+      for (const row of group) {
+        addStagingRow(row, stagingRows, codeKindCounts);
+      }
     }
 
     sourceFileSummaries.push({
@@ -844,16 +1344,125 @@ function buildStagingRows(sourceFiles) {
       snapshot_date: sourceFile.snapshotDate,
       source_row_count: sourceFile.rows.length,
       staging_row_count: stagingRows.length - fileRowCountBefore,
+      sub_chain_id: sourceFile.subChainId ?? null,
       warning_count: warnings.length - fileWarningsBefore,
+    });
+  }
+
+  for (const sourceFile of promoSourceFiles) {
+    for (const row of sourceFile.rows) {
+      promoRows.push(row);
+      promoSafetyCounts[row.safety_status] = (promoSafetyCounts[row.safety_status] ?? 0) + 1;
+    }
+    promoSourceFileSummaries.push({
+      chain_code: sourceFile.chainCode,
+      chain_key: sourceFile.chainKey,
+      download_url: sanitizeDownloadUrl(sourceFile.downloadUrl),
+      external_store_id: sourceFile.storeCode,
+      safe_promo_row_count: sourceFile.rows.filter((row) => row.safety_status === "safe_effective_price").length,
+      source_file: sourceFile.sourceFile,
+      snapshot_date: sourceFile.snapshotDate,
+      source_row_count: sourceFile.rows.length,
+      sub_chain_id: sourceFile.subChainId ?? null,
     });
   }
 
   return {
     codeKindCounts,
+    duplicateGroups,
+    promoRows,
+    promoSafetyCounts,
+    promoSourceFileSummaries,
     sourceFileSummaries,
     stagingRows,
+    storesSourceFileSummaries: storesSourceFiles.map((file) => ({
+      chain_code: file.chainCode,
+      chain_key: file.chainKey,
+      download_url: sanitizeDownloadUrl(file.downloadUrl),
+      source_file: file.fileName,
+      source_hash: file.sourceHash,
+      sub_chain_id: file.subChainId ?? null,
+    })),
     warnings,
   };
+}
+
+function addStagingRow(row, stagingRows, codeKindCounts) {
+  stagingRows.push(row);
+  codeKindCounts[row.code_classification.barcodeKind] =
+    (codeKindCounts[row.code_classification.barcodeKind] ?? 0) + 1;
+}
+
+function duplicateGroupDecision(rows) {
+  const conflicts = duplicateIdentityConflicts(rows);
+  const selectedRow = rows
+    .slice()
+    .sort((left, right) =>
+      left.item_price - right.item_price ||
+      left.row_number - right.row_number,
+    )[0];
+  const summary = {
+    chain_key: selectedRow.chain_key,
+    conflicts,
+    item_code: selectedRow.item_code,
+    row_count: rows.length,
+    rows: rows.map((row) => ({
+      item_name: row.item_name,
+      item_price: row.item_price,
+      manufacturer_name: row.manufacturer_name,
+      normalized_name: row.normalized_name,
+      quantity_unit: row.quantity_unit,
+      quantity_value: row.quantity_value,
+      row_number: row.row_number,
+      source_row_ref: row.source_row_ref,
+      unit_of_measure: row.unit_of_measure,
+    })),
+    selected_item_price: selectedRow.item_price,
+    source_file: selectedRow.source_file,
+    store_code: selectedRow.store_code,
+    sub_chain_id: selectedRow.sub_chain_id,
+  };
+
+  if (conflicts.length === 0) {
+    const decision = {
+      ...summary,
+      status: "safe_equivalent_cheapest_selected",
+    };
+    Object.defineProperty(decision, "selectedRow", { enumerable: false, value: selectedRow });
+    return decision;
+  }
+
+  const decision = {
+    ...summary,
+    status: "conflicting_identity_preserved_for_collision",
+  };
+  Object.defineProperty(decision, "selectedRow", { enumerable: false, value: null });
+  return decision;
+}
+
+function duplicateIdentityConflicts(rows) {
+  const conflicts = [];
+  for (const field of [
+    "normalized_name",
+    "manufacturer_name",
+    "quantity_value",
+    "quantity_unit",
+    "unit_of_measure",
+  ]) {
+    const values = new Set(rows.map((row) => comparableDuplicateValue(row[field])).filter(Boolean));
+    if (values.size > 1) conflicts.push(field);
+  }
+  const barcodeKinds = new Set(rows.map((row) => row.code_classification?.barcodeKind).filter(Boolean));
+  if (barcodeKinds.size > 1) conflicts.push("barcode_kind");
+  const weightedValues = new Set(rows.map((row) => row.code_classification?.isWeighted === true ? "true" : "false"));
+  if (weightedValues.size > 1) conflicts.push("is_weighted");
+  return conflicts;
+}
+
+function comparableDuplicateValue(value) {
+  if (value === null || value === undefined || value === "") return null;
+  if (typeof value === "number") return Number.isFinite(value) ? String(value) : null;
+  return String(value).trim();
 }
 
 function normalizeSourceRow(sourceFile, row, warnings) {
@@ -910,12 +1519,14 @@ function normalizeSourceRow(sourceFile, row, warnings) {
       row_number: row.rowNumber,
       snapshot_date: sourceFile.snapshotDate,
       source_file: sourceFile.sourceFile,
+      ...(sourceFile.subChainId ? { sub_chain_id: sourceFile.subChainId } : {}),
     },
     row_number: row.rowNumber,
     snapshot_date: sourceFile.snapshotDate,
     source_file: sourceFile.sourceFile,
     source_row_ref: `${sourceFile.sourceFile}#row=${row.rowNumber}&ItemCode=${itemCode}`,
     store_code: sourceFile.storeCode,
+    sub_chain_id: sourceFile.subChainId ?? null,
     unit_of_measure: stringOrNull(row.unitOfMeasure),
     unit_price: unitPrice.value,
   };
@@ -968,6 +1579,7 @@ function buildReport({ inputRef, inputType, mode, parsed, reportDetail, writeRes
       productAliasesWritten: false,
       sourceProductsWritten: false,
       sourceTruthWritesAllowed: false,
+      promoStagingRowsWritten: writeResult?.promoRowsWritten > 0,
       stagingRowsWritten: writeResult?.stagingRowsWritten > 0,
       storePricesWritten: false,
     },
@@ -977,11 +1589,22 @@ function buildReport({ inputRef, inputType, mode, parsed, reportDetail, writeRes
       duplicate_rows: parsed.warnings.filter(
         (warning) => warning.reason === "duplicate_chain_store_item_source_snapshot",
       ).length,
+      duplicate_conflicting_identity_preserved: parsed.duplicateGroups.filter(
+        (group) => group.status === "conflicting_identity_preserved_for_collision",
+      ).length,
+      duplicate_safe_cheaper_selected: parsed.duplicateGroups.filter(
+        (group) => group.status === "safe_equivalent_cheapest_selected",
+      ).length,
       source_files: parsed.sourceFileSummaries.length,
       source_rows_seen: parsed.sourceFileSummaries.reduce(
         (sum, summary) => sum + summary.source_row_count,
         0,
       ),
+      promo_rows: parsed.promoRows.length,
+      promo_safety_counts: parsed.promoSafetyCounts,
+      promo_source_files: parsed.promoSourceFileSummaries.length,
+      stores_source_files: parsed.storesSourceFileSummaries.length,
+      safe_promo_rows: parsed.promoRows.filter((row) => row.safety_status === "safe_effective_price").length,
       staging_rows: parsed.stagingRows.length,
       warnings: parsed.warnings.length,
     },
@@ -991,11 +1614,21 @@ function buildReport({ inputRef, inputType, mode, parsed, reportDetail, writeRes
       input_type: inputType,
     },
     mode,
+    storesSourceFiles: parsed.storesSourceFileSummaries,
+    promoSourceFiles: parsed.promoSourceFileSummaries,
     sourceFiles: parsed.sourceFileSummaries,
     reportDetail,
     ...(fullDetail
-      ? { stagingRows: parsed.stagingRows }
+      ? {
+          duplicateGroups: parsed.duplicateGroups,
+          promoRows: parsed.promoRows,
+          stagingRows: parsed.stagingRows,
+        }
       : {
+          duplicateGroupsOmitted: parsed.duplicateGroups.length,
+          duplicateGroupsSample: parsed.duplicateGroups.slice(0, SUMMARY_SAMPLE_LIMIT),
+          promoRowsOmitted: parsed.promoRows.length,
+          promoRowsSample: parsed.promoRows.slice(0, SUMMARY_SAMPLE_LIMIT),
           stagingRowsOmitted: parsed.stagingRows.length,
           stagingRowsSample: parsed.stagingRows.slice(0, SUMMARY_SAMPLE_LIMIT),
         }),
@@ -1010,17 +1643,25 @@ function buildReport({ inputRef, inputType, mode, parsed, reportDetail, writeRes
   };
 }
 
-async function writeStagingRows(parsed) {
-  const url = databaseUrl();
+async function writeStagingRows(parsed, options) {
+  const url = databaseUrl(options);
   const client = new Client({
     connectionString: url,
     ssl: pgSslConfig(),
   });
-  const snapshotDate = latestSnapshotDate(parsed.stagingRows);
-  const chains = [...new Set(parsed.stagingRows.map((row) => row.chain_key))].sort();
+  const snapshotDate = latestSnapshotDate([...parsed.stagingRows, ...parsed.promoRows]);
+  const chains = [
+    ...new Set([
+      ...parsed.stagingRows.map((row) => row.chain_key),
+      ...parsed.promoRows.map((row) => row.chain_key),
+    ]),
+  ].sort();
   const rowCounts = {
+    promo_rows: parsed.promoRows.length,
+    promo_source_files: parsed.promoSourceFileSummaries.length,
     source_files: parsed.sourceFileSummaries.length,
     staging_rows: parsed.stagingRows.length,
+    stores_source_files: parsed.storesSourceFileSummaries.length,
   };
 
   await client.connect();
@@ -1036,7 +1677,11 @@ async function writeStagingRows(parsed) {
         chains,
         JSON.stringify(rowCounts),
         JSON.stringify(parsed.warnings),
-        JSON.stringify({ source_files: parsed.sourceFileSummaries }),
+        JSON.stringify({
+          duplicate_groups: parsed.duplicateGroups,
+          source_files: parsed.sourceFileSummaries,
+          stores_source_files: parsed.storesSourceFileSummaries,
+        }),
       ],
     );
     const importSnapshotId = snapshot.rows[0].id;
@@ -1047,11 +1692,19 @@ async function writeStagingRows(parsed) {
       await client.query(buildStagingRowsInsertQuery(importSnapshotId, batch));
       batchesWritten += 1;
     }
+    let promoBatchesWritten = 0;
+    for (let offset = 0; offset < parsed.promoRows.length; offset += STAGING_WRITE_BATCH_SIZE) {
+      const batch = parsed.promoRows.slice(offset, offset + STAGING_WRITE_BATCH_SIZE);
+      await client.query(buildStagingPromoRowsInsertQuery(importSnapshotId, batch));
+      promoBatchesWritten += 1;
+    }
 
     await client.query("COMMIT");
     return {
       batchesWritten,
       importSnapshotId: String(importSnapshotId),
+      promoBatchesWritten,
+      promoRowsWritten: parsed.promoRows.length,
       stagingRowsWritten: parsed.stagingRows.length,
     };
   } catch (error) {
@@ -1096,14 +1749,118 @@ function buildStagingRowsInsertQuery(importSnapshotId, rows) {
   };
 }
 
-function databaseUrl() {
-  const url = process.env.TEST_DATABASE_URL ?? process.env.DATABASE_URL;
-  if (!url) {
+function buildStagingPromoRowsInsertQuery(importSnapshotId, rows) {
+  const values = [];
+  const placeholders = rows.map((row, rowIndex) => {
+    const base = rowIndex * 28;
+    values.push(
+      importSnapshotId,
+      row.source_file,
+      row.chain_key,
+      row.chain_code,
+      row.sub_chain_code,
+      row.store_code,
+      row.promotion_id,
+      row.promotion_description,
+      row.promotion_update_time,
+      row.start_date,
+      row.end_date,
+      row.group_id,
+      row.item_code,
+      row.item_type,
+      row.reward_type,
+      nonNegativeNumberOrNull(row.discounted_price),
+      nonNegativeNumberOrNull(row.discounted_price_per_mida),
+      positiveNumberOrNull(row.min_qty),
+      positiveNumberOrNull(row.max_qty),
+      nonNegativeNumberOrNull(row.min_no_of_item_offered),
+      row.club_id,
+      row.is_coupon === true,
+      row.is_weighted === true,
+      row.safety_status,
+      JSON.stringify(row.safety_reasons ?? []),
+      nonNegativeNumberOrNull(row.safe_promo_unit_price),
+      positiveNumberOrNull(row.safe_promo_min_qty),
+      JSON.stringify(row.raw ?? {}),
+    );
+
+    return `($${base + 1}, $${base + 2}, $${base + 3}, $${base + 4}, $${base + 5}, $${base + 6}, $${base + 7}, $${base + 8}, $${base + 9}::timestamptz, $${base + 10}::date, $${base + 11}::date, $${base + 12}, $${base + 13}, $${base + 14}, $${base + 15}, $${base + 16}::numeric, $${base + 17}::numeric, $${base + 18}::numeric, $${base + 19}::numeric, $${base + 20}::numeric, $${base + 21}, $${base + 22}::boolean, $${base + 23}::boolean, $${base + 24}, $${base + 25}::jsonb, $${base + 26}::numeric, $${base + 27}::numeric, $${base + 28}::jsonb)`;
+  });
+
+  return {
+    text: `INSERT INTO staging_promo_rows
+      (import_snapshot_id, source_file, chain_key, chain_code, sub_chain_code, store_code,
+       promotion_id, promotion_description, promotion_update_time, start_date, end_date,
+       group_id, item_code, item_type, reward_type, discounted_price, discounted_price_per_mida,
+       min_qty, max_qty, min_no_of_item_offered, club_id, is_coupon, is_weighted,
+       safety_status, safety_reasons, safe_promo_unit_price, safe_promo_min_qty, raw)
+     VALUES ${placeholders.join(", ")}`,
+    values,
+  };
+}
+
+function databaseUrl(options) {
+  assert(options.databaseUrl, "--write-staging requires --database-url.");
+  assertAllowedLocalStagingWriteDatabase(options.databaseUrl);
+  return options.databaseUrl;
+}
+
+function assertAllowedLocalStagingWriteDatabase(databaseUrl) {
+  const target = parsePostgresDatabaseTarget(databaseUrl);
+  if (!ALLOWED_LOCAL_STAGING_DATABASES.has(target.database)) {
     throw new Error(
-      "Set TEST_DATABASE_URL or DATABASE_URL before running official catalog staging write mode.",
+      `Refusing official catalog staging write to database "${target.database}". Allowed local DBs: ${[
+        ...ALLOWED_LOCAL_STAGING_DATABASES,
+      ].join(", ")}.`,
     );
   }
-  return url;
+  if (!isLocalPostgresHost(target.host)) {
+    throw new Error(
+      `Refusing official catalog staging write to non-local Postgres host "${target.host}". Use local Postgres only.`,
+    );
+  }
+  return { ...target, localOnlyEnforced: true };
+}
+
+function parsePostgresDatabaseTarget(databaseUrl) {
+  let parsed;
+  try {
+    parsed = new URL(databaseUrl);
+  } catch {
+    throw new Error(
+      `Unsupported database URL for official catalog staging. Use a postgresql:///local_db URL, got: ${databaseUrl}`,
+    );
+  }
+  if (parsed.protocol !== "postgresql:" && parsed.protocol !== "postgres:") {
+    throw new Error(`Unsupported database protocol for official catalog staging: ${parsed.protocol}`);
+  }
+  assertNoWriteDatabaseUrlTargetOverrideParams(parsed);
+  const database = decodeURIComponent(parsed.pathname.replace(/^\/+/u, ""));
+  if (!database) {
+    throw new Error("Official catalog staging database URL must include a database name.");
+  }
+  return {
+    database,
+    host: parsed.hostname || "local-socket",
+  };
+}
+
+function assertNoWriteDatabaseUrlTargetOverrideParams(parsed) {
+  for (const parameter of parsed.searchParams.keys()) {
+    const normalized = parameter.toLowerCase();
+    if (
+      DISALLOWED_WRITE_DATABASE_URL_PARAMS.has(normalized) ||
+      normalized.startsWith("ssl")
+    ) {
+      throw new Error(
+        `Refusing official catalog staging write database URL target override parameter "${parameter}". Use a plain local Postgres URL.`,
+      );
+    }
+  }
+}
+
+function isLocalPostgresHost(host) {
+  return ["local-socket", "localhost", "127.0.0.1", "::1"].includes(host);
 }
 
 function pgSslConfig() {
@@ -1306,6 +2063,24 @@ function parseNullablePositiveNumber(value) {
   return { ok: true, value: parsed };
 }
 
+function parseOptionalNumber(value) {
+  if (value === null || value === undefined || value === "") return null;
+  const parsed = Number(value);
+  return Number.isFinite(parsed) ? parsed : null;
+}
+
+function positiveNumberOrNull(value) {
+  return value !== null && value !== undefined && Number.isFinite(Number(value)) && Number(value) > 0
+    ? Number(value)
+    : null;
+}
+
+function nonNegativeNumberOrNull(value) {
+  return value !== null && value !== undefined && Number.isFinite(Number(value)) && Number(value) >= 0
+    ? Number(value)
+    : null;
+}
+
 function parseDatePart(value) {
   if (value === null || value === undefined || value === "") return null;
   const text = String(value);
@@ -1314,6 +2089,15 @@ function parseDatePart(value) {
   const compact = text.match(/^(\d{4})(\d{2})(\d{2})/u);
   if (compact) return `${compact[1]}-${compact[2]}-${compact[3]}`;
   return null;
+}
+
+function parseDateTimeOrDate(value) {
+  const text = stringOrNull(value);
+  if (!text) return null;
+  const date = new Date(text);
+  if (!Number.isNaN(date.getTime())) return date.toISOString();
+  const datePart = parseDatePart(text);
+  return datePart ? `${datePart}T00:00:00.000Z` : null;
 }
 
 function snapshotDateFromFilename(filename) {
@@ -1327,6 +2111,91 @@ function tagValue(xml, tagName) {
   const match = xml.match(new RegExp(`<${tagName}\\b[^>]*>([\\s\\S]*?)<\\/${tagName}>`, "iu"));
   if (!match) return null;
   return decodeXmlEntities(match[1].trim());
+}
+
+function readTags(xml, tagNames) {
+  return Object.fromEntries(tagNames.map((tagName) => [tagName, tagValue(xml, tagName)]));
+}
+
+function nestedBlocks(xml, tagName) {
+  const expression = new RegExp(`<${tagName}\\b[^>]*>([\\s\\S]*?)<\\/${tagName}>`, "giu");
+  return [...xml.matchAll(expression)].map((match) => match[1]);
+}
+
+function promoItemBlocks(block) {
+  const containers = nestedBlocks(block, "PromotionItems");
+  const searchBlocks = containers.length > 0 ? containers : [block];
+  return searchBlocks.flatMap((container) => [
+    ...nestedBlocks(container, "PromotionItem"),
+    ...nestedBlocks(container, "Item"),
+  ]);
+}
+
+function booleanTag(value) {
+  const text = stringOrNull(value)?.toLowerCase();
+  return text === "1" || text === "true" || text === "yes";
+}
+
+function classifyPromoSafety({
+  additionalRestrictions,
+  clubId,
+  discountedPrice,
+  isCoupon,
+  isGiftItem,
+  isWeighted,
+  itemCode,
+  itemCount,
+  minQty,
+}) {
+  const safetyReasons = [];
+  if (itemCount !== 1) safetyReasons.push("multi_item_promotion");
+  if (clubId) safetyReasons.push("club_restricted");
+  if (isCoupon) safetyReasons.push("coupon_restricted");
+  if (isWeighted) safetyReasons.push("weighted_promotion");
+  if (isGiftItem) safetyReasons.push("gift_item");
+  if (additionalRestrictions) safetyReasons.push("additional_restrictions");
+  if (!itemCode) safetyReasons.push("missing_item_code");
+  if (discountedPrice === null || discountedPrice <= 0) {
+    safetyReasons.push("missing_discounted_price");
+  }
+  if (minQty !== null && minQty <= 0) {
+    safetyReasons.push("invalid_min_qty");
+  } else if ((minQty ?? 1) > 1) {
+    safetyReasons.push("min_qty_requires_review");
+  }
+
+  const blockingReasons = safetyReasons.filter((reason) =>
+    [
+      "additional_restrictions",
+      "club_restricted",
+      "coupon_restricted",
+      "gift_item",
+      "multi_item_promotion",
+      "weighted_promotion",
+    ].includes(reason),
+  );
+  if (blockingReasons.length > 0) {
+    return {
+      safePromoMinQty: null,
+      safePromoUnitPrice: null,
+      safetyReasons,
+      safetyStatus: "blocked_ambiguous",
+    };
+  }
+  if (safetyReasons.length > 0) {
+    return {
+      safePromoMinQty: null,
+      safePromoUnitPrice: null,
+      safetyReasons,
+      safetyStatus: "needs_review",
+    };
+  }
+  return {
+    safePromoMinQty: minQty ?? 1,
+    safePromoUnitPrice: discountedPrice,
+    safetyReasons,
+    safetyStatus: "safe_effective_price",
+  };
 }
 
 function decodeXmlEntities(value) {
@@ -1453,6 +2322,11 @@ function chainKeyFromChainCode(chainCode) {
   return CHAIN_CONFIGS[chainCode]?.chainKey ?? "unknown";
 }
 
+function chainConfigFromChainKey(chainKey) {
+  if (!chainKey) return null;
+  return Object.values(CHAIN_CONFIGS).find((candidate) => candidate.chainKey === chainKey) ?? null;
+}
+
 function repoRelativeOrSanitized(filePath) {
   if (!filePath) return null;
   const absolutePath = path.resolve(filePath);
@@ -1482,19 +2356,25 @@ function sha256(buffer) {
 function printHelp() {
   console.log(`Usage: pnpm --dir web db:stage:official-catalog -- [options]
 
-Builds a staging-shaped report from official Shufersal/Rami Levy PriceFull rows.
+Builds a staging-shaped report from official Shufersal/Rami Levy/Osher Ad/Tiv Taam PriceFull rows.
 Default mode is read-only and writes no database rows.
 
 Options:
   --official-source-evidence FILE   Deterministic JSON with source_files[] rows
   --price-source-dir DIR            Directory containing PriceFull*.gz files
-  --portal-chain rami_levy          Portal chain for full latest-store fetch mode
+  --portal-chain rami_levy|osher_ad|tiv_taam
+                                     Portal chain for full latest-store fetch mode
   --all-latest-stores               Select the latest PriceFull file for every store
-  --portal-username USER            Rami Levy public portal username (default: env or ramilevi)
-  --portal-listing-fixture FILE     Deterministic Rami portal listing fixture for tests/replays
-  --portal-max-pages N              Maximum Rami portal listing pages to fetch (default: ${DEFAULT_RAMI_PORTAL_MAX_PAGES})
+  --include-promos                  Also stage latest PromoFull rows conservatively
+  --include-stores                  Also download selected Stores XML files as evidence
+  --portal-username USER            Published-prices portal username (chain default unless set)
+  --portal-listing-fixture FILE     Deterministic published-prices portal listing fixture for tests/replays
+  --portal-max-pages N              Maximum published-prices listing pages to fetch (default: ${DEFAULT_PUBLISHED_PRICES_PORTAL_MAX_PAGES})
   --download-dir DIR                Persist selected PriceFull*.gz files in this directory
+  --promo-download-dir DIR          Persist selected PromoFull*.gz files here (defaults to --download-dir)
+  --stores-download-dir DIR         Persist selected Stores*.xml files here (defaults to --download-dir)
   --manifest-output FILE            Write full-catalog selection manifest JSON
+  --database-url URL                Explicit local Postgres URL required with --write-staging
   --selected-stores-from-mapping FILE
                                      Fetch PriceFull rows for mapping chain_store_prerequisites[]
   --network-timeout-ms MS            Network timeout for selected-store portal fetch mode

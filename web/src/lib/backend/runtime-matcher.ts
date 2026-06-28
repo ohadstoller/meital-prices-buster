@@ -786,7 +786,7 @@ function buildChainShortCodeIndex(catalogRows: RuntimeCatalogRow[]) {
 
   for (const row of catalogRows) {
     const chainKey = classifyChainShortCodeOrigin(row) ?? classifyCatalogRowChain(row);
-    if (!chainKey) continue;
+    if (!chainKey || !isChainShortCodeMatchingChain(chainKey)) continue;
     if (!isGlobalCatalogBarcodeKind(row.barcodeKind)) continue;
     if (!/^[0-9]{8,14}$/.test(row.sourceItemCode)) continue;
 
@@ -893,7 +893,15 @@ function buildActiveAliasIndex(activeAliasRows: RuntimeActiveAliasRow[]) {
   return grouped;
 }
 
-type SupportedChainKey = "shufersal" | "rami_levy" | "carrefour";
+type SupportedChainKey = "shufersal" | "rami_levy" | "carrefour" | "osher_ad" | "tiv_taam";
+
+function isChainShortCodeMatchingChain(chainKey: SupportedChainKey): boolean {
+  return (
+    chainKey === "shufersal" ||
+    chainKey === "rami_levy" ||
+    chainKey === "carrefour"
+  );
+}
 
 function choosePrivateSourceCodeGroup(
   group: CatalogGroup | "ambiguous" | undefined,
@@ -954,6 +962,26 @@ function classifySupportedChain(
     return "carrefour";
   }
 
+  if (
+    normalized.includes("7290103152017") ||
+    normalized.includes("osher_ad") ||
+    normalized.includes("osher ad") ||
+    normalized.includes("osherad") ||
+    normalized.includes("אושר עד")
+  ) {
+    return "osher_ad";
+  }
+
+  if (
+    normalized.includes("7290873255550") ||
+    normalized.includes("tiv_taam") ||
+    normalized.includes("tiv taam") ||
+    normalized.includes("tivtaam") ||
+    normalized.includes("טיב טעם")
+  ) {
+    return "tiv_taam";
+  }
+
   return null;
 }
 
@@ -969,18 +997,23 @@ function chooseActiveAliasGroup(
   }
 
   const group = activeAliasIndex.get(normalizedAlias);
-  if (!group || group === "ambiguous" || !sourceCode) return group;
+  if (!group || group === "ambiguous") return group;
 
-  const codeCompatibleRows = group.rows.filter((row) => {
-    if (!sourceCodesEquivalent(row.sourceItemCode, sourceCode)) return false;
-    if (sourceCodeKind !== "chain_private") return true;
-    return classifyCatalogRowChain(row) === receiptChainKey;
-  });
-  if (codeCompatibleRows.length === 0) return undefined;
+  const compatibleRows = sourceCode
+    ? group.rows.filter((row) => {
+        if (!sourceCodesEquivalent(row.sourceItemCode, sourceCode)) return false;
+        if (sourceCodeKind !== "chain_private") return true;
+        return classifyCatalogRowChain(row) === receiptChainKey;
+      })
+    : group.rows.filter((row) => {
+        if (row.barcodeKind !== "chain_private") return true;
+        return classifyCatalogRowChain(row) === receiptChainKey;
+      });
+  if (compatibleRows.length === 0) return undefined;
 
   return {
     ...group,
-    rows: codeCompatibleRows,
+    rows: compatibleRows,
   };
 }
 

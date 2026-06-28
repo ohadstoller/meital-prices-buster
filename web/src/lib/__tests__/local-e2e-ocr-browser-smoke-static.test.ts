@@ -38,8 +38,10 @@ describe("local E2E OCR/browser smoke wrapper", () => {
       status: "command_ready",
       base_url: "http://127.0.0.1:4011",
       database_ref: "postgresql://local_user:***@localhost:5432/meital_local",
+      expect_no_db_read: false,
       output_sanitized: true,
       recommended_env: {
+        ENABLE_TEST_ONLY_GOOGLE_VISION_OCR: "true",
         NEXT_PUBLIC_ENABLE_MOCKS: "false",
         OCR_GOOGLE_VISION_TEST_ONLY_ENABLE_EXECUTION: "true",
         RUNTIME_CANDIDATE_GUARDRAIL_ACCEPTED: "true",
@@ -47,9 +49,8 @@ describe("local E2E OCR/browser smoke wrapper", () => {
         OCR_NAME_ONLY_RUNTIME_FEED_ENABLED: "true",
       },
       server_command: [
-        "pnpm",
-        "--dir",
-        "web",
+        "node",
+        "node_modules/next/dist/bin/next",
         "dev",
         "-H",
         "127.0.0.1",
@@ -125,6 +126,39 @@ describe("local E2E OCR/browser smoke wrapper", () => {
     expect(report.smoke_command).toContain("--expect-filtered-only");
     expect(report.smoke_command).not.toContain("--browser");
     expect(output).not.toContain("receipt-online-grocery-20260614-03-shufersal-85900812314-page1-redacted.jpg");
+  });
+
+  it("can pass through explicit OCR-only no-match expectations", () => {
+    const output = execFileSync(
+      process.execPath,
+      [
+        SCRIPT_PATH,
+        "--print-command",
+        "--port",
+        "4015",
+        "--receipt",
+        "receipts/receipt-online-grocery-20260614-15-osher-ad-20240112-page1-redacted.jpg",
+        "--expect-products",
+        "0",
+        "--expect-unmatched",
+        "7",
+        "--expect-unmatched-reason",
+        "no_seed_source_match=7",
+        "--expect-filtered-only",
+        "--expect-no-db-read",
+      ],
+      {
+        cwd: REPO_ROOT,
+        encoding: "utf8",
+      },
+    );
+    const report = JSON.parse(output);
+
+    expect(report.expect_filtered_only).toBe(true);
+    expect(report.expect_no_db_read).toBe(true);
+    expect(report.smoke_command).toContain("--expect-no-db-read");
+    expect(report.smoke_command).not.toContain("--expect-live-price-comparison");
+    expect(output).not.toContain("receipt-online-grocery-20260614-15-osher-ad-20240112-page1-redacted.jpg");
   });
 
   it("can opt filtered-only smokes into the browser zero-cheaper UI proof", () => {

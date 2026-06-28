@@ -1,0 +1,39 @@
+{
+  "artifactKind": "tiv_taam_full_catalog_import_db_state",
+  "artifactVersion": "1.0",
+  "chain": {
+    "chainCode": "7290873255550",
+    "chainKey": "tiv_taam",
+    "hebrewName": "טיב טעם"
+  },
+  "counts": {
+    "source_products": 24499,
+    "private_codes": 1240,
+    "existing_global_codes": 7667,
+    "new_global_codes": 15592,
+    "store_prices": 428315,
+    "effective_store_prices": 428315,
+    "regular_effective_store_prices": 428315,
+    "safe_effective_store_prices": 0,
+    "staging_promo_rows": 1298023,
+    "active_new_global_barcode_aliases": 0,
+    "new_global_barcode_aliases": 15592,
+    "private_barcode_global_aliases": 0
+  },
+  "database": "meital_combined_tiv_taam_local_20260628",
+  "generatedAt": "2026-06-28T07:05:10.980Z",
+  "importSnapshot": {
+    "id": "58",
+    "source": "portal",
+    "snapshot_date": "2026-06-27T21:00:00.000Z",
+    "row_counts": {
+      "promo_rows": 1298023,
+      "source_files": 53,
+      "staging_rows": 576691,
+      "promo_source_files": 53,
+      "stores_source_files": 1
+    }
+  },
+  "importSnapshotId": 58,
+  "status": "verified_local_runtime_rows_written"
+}

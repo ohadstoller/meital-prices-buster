@@ -1,0 +1,33 @@
+{
+    "chainKey": "tiv_taam",
+    "database": "meital_combined_tiv_taam_local_20260628",
+    "chainCode": "7290873255550",
+    "capturedAt": "2026-06-28T02:15:05.165951+03:00",
+    "tableCounts": {
+        "chains": 4,
+        "stores": 629,
+        "store_prices": 3211715,
+        "product_aliases": 51846,
+        "source_products": 68053,
+        "import_snapshots": 10,
+        "canonical_products": 52549,
+        "staging_price_rows": 3479086,
+        "staging_promo_rows": 16409691,
+        "effective_store_prices": 3256346,
+        "chain_short_code_candidates": 122227
+    },
+    "artifactKind": "tiv_taam_local_db_baseline",
+    "tivTaamCounts": {
+        "chains": 0,
+        "stores": 0,
+        "store_prices": 0,
+        "source_products": 0,
+        "staging_price_rows": 0,
+        "staging_promo_rows": 0,
+        "effective_store_prices": 0,
+        "chain_short_code_candidates": 0,
+        "product_aliases_with_source_products": 0
+    },
+    "artifactVersion": "1.0",
+    "template_database": "meital_combined_osher_ad_local_20260627"
+}

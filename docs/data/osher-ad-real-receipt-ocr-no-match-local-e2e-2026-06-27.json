@@ -1,0 +1,290 @@
+{
+  "artifact": "local_e2e_ocr_browser_smoke",
+  "status": "passed",
+  "base_url": "http://127.0.0.1:3027",
+  "command_report": {
+    "artifact": "local_e2e_ocr_browser_smoke_command",
+    "status": "command_ready",
+    "base_url": "http://127.0.0.1:3027",
+    "database_ref": "postgresql:///meital_combined_osher_ad_local_20260627",
+    "expect_filtered_only": true,
+    "expect_no_db_read": true,
+    "output_sanitized": true,
+    "recommended_env": {
+      "DATABASE_URL": "postgresql:///meital_combined_osher_ad_local_20260627",
+      "ENABLE_TEST_ONLY_GOOGLE_VISION_OCR": "true",
+      "NEXT_PUBLIC_ENABLE_MOCKS": "false",
+      "OCR_GOOGLE_VISION_TEST_ONLY_ENABLE_EXECUTION": "true",
+      "OCR_NAME_ONLY_RUNTIME_FEED_ENABLED": "true",
+      "RUNTIME_CANDIDATE_GUARDRAIL_ACCEPTED": "true",
+      "RUNTIME_CANDIDATE_MATCHING_ENABLED": "true"
+    },
+    "server_command": [
+      "node",
+      "node_modules/next/dist/bin/next",
+      "dev",
+      "-H",
+      "127.0.0.1",
+      "-p",
+      "3027"
+    ],
+    "smoke_command": [
+      "node",
+      "web/scripts/smoke/live-railway-smoke.mjs",
+      "--base-url",
+      "http://127.0.0.1:3027",
+      "--receipt",
+      "local_test_receipt_uploaded",
+      "--expect-ocr",
+      "--expect-filtered-only",
+      "--expect-no-db-read",
+      "--expect-products",
+      "0",
+      "--expect-unmatched",
+      "7",
+      "--expect-unmatched-reason",
+      "no_seed_source_match=7",
+      "--include-scan-details",
+      "--browser"
+    ],
+    "command_redactions": {
+      "receipt_path": "local_test_receipt_uploaded"
+    }
+  },
+  "local_db": {
+    "artifact": "local_e2e_db_access_path",
+    "artifact_version": "1.0",
+    "status": "ready",
+    "database_ref": "postgresql:///meital_combined_osher_ad_local_20260627",
+    "output_sanitized": true,
+    "recommended_env": {
+      "DATABASE_URL": "postgresql:///meital_combined_osher_ad_local_20260627",
+      "ENABLE_TEST_ONLY_GOOGLE_VISION_OCR": "true",
+      "NEXT_PUBLIC_ENABLE_MOCKS": "false",
+      "OCR_GOOGLE_VISION_TEST_ONLY_ENABLE_EXECUTION": "true",
+      "RUNTIME_CANDIDATE_GUARDRAIL_ACCEPTED": "true",
+      "RUNTIME_CANDIDATE_MATCHING_ENABLED": "true",
+      "OCR_NAME_ONLY_RUNTIME_FEED_ENABLED": "true"
+    },
+    "counts": {
+      "chains": 4,
+      "stores": 629,
+      "canonicalProducts": 52549,
+      "sourceProducts": 62823,
+      "storePrices": 3121949
+    },
+    "blockers": []
+  },
+  "smoke": {
+    "artifact": "live_railway_smoke",
+    "baseUrl": "http://127.0.0.1:3027",
+    "receiptInput": "local_test_receipt_uploaded",
+    "proofContext": {
+      "environment": "local",
+      "proofScope": "local_current_branch_diagnostic",
+      "acceptedAsCurrentLocalProof": true,
+      "acceptedAsLatestProof": false,
+      "freshness": "current_local_branch",
+      "deployedCommitSha": null,
+      "deployedBranch": null,
+      "expectedCommitSha": null
+    },
+    "version": {
+      "status": 200,
+      "git": {
+        "commitSha": null,
+        "branch": null
+      },
+      "railway": {
+        "deploymentId": null,
+        "environmentName": null,
+        "projectId": null,
+        "serviceId": null,
+        "serviceName": null
+      }
+    },
+    "health": {
+      "status": 200,
+      "seedCounts": {
+        "chains": 2,
+        "stores": 455,
+        "canonicalProducts": 51257,
+        "sourceProducts": 40997,
+        "inactiveProductAliases": 51257,
+        "storePrices": 2290143
+      }
+    },
+    "scan": {
+      "status": 200,
+      "sessionIdPresent": true,
+      "products": 0,
+      "unmatched": 7,
+      "locatedRows": 0,
+      "locatedButNotCheaper": 0,
+      "trueUnmatched": 7,
+      "unmatchedReasonCounts": {
+        "no_seed_source_match": 7
+      },
+      "intake": {
+        "mode": "google_vision_ocr_code_name_price_lines",
+        "ocrAttempted": true,
+        "evidenceStatus": "ocr_benchmark_accepted_exact_code_and_name_price_lines",
+        "detectedReceiptTotal": null,
+        "sanitizedHeaderText": null,
+        "diagnostics": {
+          "ocrLineCount": 80,
+          "normalizedCandidateCount": 7,
+          "rejectedRowCount": 0,
+          "strategyCounts": {
+            "layout_columnar_code_name_row": 7
+          },
+          "layoutCounters": {
+            "pages": 1,
+            "blocks": 67,
+            "tokens": 172
+          },
+          "parsedLineCount": 7
+        },
+        "blockers": [
+          "ocr_output_name_only_rows_runtime_candidate_gated",
+          "broad_ocr_live_proof_blocked_until_source_alias_expansion",
+          "active_alias_matching_unavailable_no_unambiguous_active_aliases",
+          "canonical_identity_diagnostic_lookup_blocked_until_evaluator",
+          "price_comparison_evaluator_gate_blocked",
+          "source_code_exact_matching_unavailable",
+          "store_prices_missing_price_comparison_blocked"
+        ]
+      },
+      "capabilityFlags": {
+        "dbSeedRead": false,
+        "sourceCodeExactMatchingEnabled": false,
+        "activeAliasMatchingEnabled": false,
+        "broadFuzzyMatchingEnabled": false,
+        "canonicalIdentityDiagnosticLookupEnabled": false,
+        "fuzzyMatchingEnabled": false,
+        "guardedRuntimeCandidateMatchingEnabled": true,
+        "chainShortCodeMatchingEnabled": false,
+        "matchingMode": "guarded_runtime_candidates",
+        "runtimeCandidateMatchingEnabled": true,
+        "ocrProviderConfigured": true,
+        "ocrProviderExecutionAllowed": true,
+        "storePricesAvailable": false,
+        "livePriceComparisonReady": false,
+        "comparisonScope": {
+          "mode": "approved_evidence_store_set",
+          "chainCount": 0,
+          "storeCount": 0,
+          "includesBroaderProofStores": false,
+          "releaseStatus": "diagnostic_until_live_smoke"
+        }
+      },
+      "details": {
+        "included": true,
+        "schemaVersion": 1,
+        "redactionPolicy": "allowlisted_product_row_fields"
+      },
+      "matchedProducts": [],
+      "unmatchedProducts": [
+        {
+          "id": "ocr_line_1",
+          "name": "מרוקאי בשמן סו",
+          "nameSource": "columnar",
+          "barcode": "6034931",
+          "pricePaid": 0,
+          "receiptUnitPrice": null,
+          "receiptQuantity": null,
+          "receiptLineTotal": null,
+          "reason": "no_seed_source_match"
+        },
+        {
+          "id": "ocr_line_2",
+          "name": "נמר נבכים 0205548 מבתולו סינים",
+          "nameSource": "columnar",
+          "barcode": "720001820880",
+          "pricePaid": 0,
+          "receiptUnitPrice": null,
+          "receiptQuantity": null,
+          "receiptLineTotal": null,
+          "reason": "no_seed_source_match"
+        },
+        {
+          "id": "ocr_line_3",
+          "name": "נוברים - מן הטבע",
+          "nameSource": "columnar",
+          "barcode": "720011310686",
+          "pricePaid": 9.9,
+          "receiptUnitPrice": null,
+          "receiptQuantity": null,
+          "receiptLineTotal": 9.9,
+          "reason": "no_seed_source_match"
+        },
+        {
+          "id": "ocr_line_4",
+          "name": "ר עגל טחון טרי עטר ק",
+          "nameSource": "columnar",
+          "barcode": "90220",
+          "pricePaid": 0,
+          "receiptUnitPrice": null,
+          "receiptQuantity": null,
+          "receiptLineTotal": null,
+          "reason": "no_seed_source_match"
+        },
+        {
+          "id": "ocr_line_5",
+          "name": "קד טבעי ענק במשקל",
+          "nameSource": "columnar",
+          "barcode": "000014",
+          "pricePaid": 0,
+          "receiptUnitPrice": null,
+          "receiptQuantity": null,
+          "receiptLineTotal": null,
+          "reason": "no_seed_source_match"
+        },
+        {
+          "id": "ocr_line_6",
+          "name": "רמונים קלויים 577",
+          "nameSource": "columnar",
+          "barcode": "720001820804",
+          "pricePaid": 6.66,
+          "receiptUnitPrice": null,
+          "receiptQuantity": null,
+          "receiptLineTotal": 6.66,
+          "reason": "no_seed_source_match"
+        },
+        {
+          "id": "ocr_line_7",
+          "name": "רמונים קלויים 37",
+          "nameSource": "columnar",
+          "barcode": "72000182080",
+          "pricePaid": 0,
+          "receiptUnitPrice": null,
+          "receiptQuantity": null,
+          "receiptLineTotal": null,
+          "reason": "no_seed_source_match"
+        }
+      ]
+    },
+    "chatStep": {
+      "status": 200,
+      "products": 0,
+      "totalPages": 1
+    },
+    "share": {
+      "status": 200,
+      "contentType": "image/png",
+      "bytes": 23325
+    },
+    "browser": {
+      "mode": "receipt_upload_filtered_only_zero_cheaper",
+      "homeStatus": 200,
+      "uploadEntryVisible": true,
+      "scanStatus": 200,
+      "products": 0,
+      "unmatched": 7,
+      "locatedRows": 0,
+      "locatedButNotCheaper": 0,
+      "trueUnmatched": 7,
+      "finalPath": "/chat"
+    }
+  }
+}

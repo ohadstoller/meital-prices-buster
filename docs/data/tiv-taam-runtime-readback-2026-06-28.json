@@ -1,0 +1,152 @@
+{
+    "chain": {
+        "chainKey": "tiv_taam",
+        "chainCode": "7290873255550",
+        "hebrewName": "טיב טעם"
+    },
+    "counts": {
+        "chains": 5,
+        "tivStores": 53,
+        "tivStorePrices": 546617,
+        "tivSourceProducts": 29248,
+        "tivEffectiveStorePrices": 546617,
+        "tivGlobalSourceProducts": 28008,
+        "tivPrivateSourceProducts": 1240,
+        "tivOfficialMetadataStores": 53,
+        "tivSafePromoEffectivePrices": 0,
+        "tivPrivateBarcodeGlobalAliases": 0,
+        "tivGlobalCodesWithOtherChainPeers": 12416
+    },
+    "writeScope": "local_db_only",
+    "databaseRef": "postgresql:///meital_combined_tiv_taam_local_20260628",
+    "generatedAt": "2026-06-28T03:45:36.495456+03:00",
+    "artifactKind": "tiv_taam_runtime_readback",
+    "artifactVersion": "1.0",
+    "runtimeBoundary": {
+        "tivShortCodeMatchingEnabled": false,
+        "privateBarcodeGlobalAliasesExpected": 0,
+        "privateCodesRequireTivReceiptContext": true,
+        "exactGlobalBarcodesCompareAcrossChains": true
+    },
+    "sampleGlobalExactRows": [
+        {
+            "price": "89.90",
+            "storeName": "אשדוד",
+            "barcodeKind": "global_ean13",
+            "snapshotDate": "2026-06-28",
+            "canonicalName": "ליקר סאוטרן קומפורט 700 מ\"ל",
+            "sourceItemCode": "1210000100351",
+            "sourceItemName": "ליקר סאוטרן קומפורט 700 מ\"ל"
+        },
+        {
+            "price": "89.90",
+            "storeName": "בת ים",
+            "barcodeKind": "global_ean13",
+            "snapshotDate": "2026-06-28",
+            "canonicalName": "ליקר סאוטרן קומפורט 700 מ\"ל",
+            "sourceItemCode": "1210000100351",
+            "sourceItemName": "ליקר סאוטרן קומפורט 700 מ\"ל"
+        },
+        {
+            "price": "89.90",
+            "storeName": "אשקלון",
+            "barcodeKind": "global_ean13",
+            "snapshotDate": "2026-06-28",
+            "canonicalName": "ליקר סאוטרן קומפורט 700 מ\"ל",
+            "sourceItemCode": "1210000100351",
+            "sourceItemName": "ליקר סאוטרן קומפורט 700 מ\"ל"
+        },
+        {
+            "price": "89.90",
+            "storeName": "ראשון מזרח",
+            "barcodeKind": "global_ean13",
+            "snapshotDate": "2026-06-28",
+            "canonicalName": "ליקר סאוטרן קומפורט 700 מ\"ל",
+            "sourceItemCode": "1210000100351",
+            "sourceItemName": "ליקר סאוטרן קומפורט 700 מ\"ל"
+        },
+        {
+            "price": "89.90",
+            "storeName": "נתניה",
+            "barcodeKind": "global_ean13",
+            "snapshotDate": "2026-06-28",
+            "canonicalName": "ליקר סאוטרן קומפורט 700 מ\"ל",
+            "sourceItemCode": "1210000100351",
+            "sourceItemName": "ליקר סאוטרן קומפורט 700 מ\"ל"
+        }
+    ],
+    "samplePrivateSourceRows": [
+        {
+            "price": "19.90",
+            "storeName": "חוצות המפרץ (קריות)",
+            "barcodeKind": "chain_private",
+            "snapshotDate": "2026-06-28",
+            "sourceItemCode": "10900035187",
+            "sourceItemName": "דיימונד שקיות זיפר למזון מדיום 25 יח"
+        },
+        {
+            "price": "19.90",
+            "storeName": "ראשון מזרח",
+            "barcodeKind": "chain_private",
+            "snapshotDate": "2026-06-28",
+            "sourceItemCode": "10900035187",
+            "sourceItemName": "דיימונד שקיות זיפר למזון מדיום 25 יח"
+        },
+        {
+            "price": "19.90",
+            "storeName": "באר שבע חדש",
+            "barcodeKind": "chain_private",
+            "snapshotDate": "2026-06-28",
+            "sourceItemCode": "10900035187",
+            "sourceItemName": "דיימונד שקיות זיפר למזון מדיום 25 יח"
+        },
+        {
+            "price": "19.90",
+            "storeName": "קרית מוצקין",
+            "barcodeKind": "chain_private",
+            "snapshotDate": "2026-06-28",
+            "sourceItemCode": "10900035187",
+            "sourceItemName": "דיימונד שקיות זיפר למזון מדיום 25 יח"
+        },
+        {
+            "price": "19.90",
+            "storeName": "ליקוט טיב טעם קריות",
+            "barcodeKind": "chain_private",
+            "snapshotDate": "2026-06-28",
+            "sourceItemCode": "10900035187",
+            "sourceItemName": "דיימונד שקיות זיפר למזון מדיום 25 יח"
+        }
+    ],
+    "sampleCrossChainGlobalPeers": [
+        {
+            "tivName": "נאגטס ביונד מיט 200 גרם",
+            "peerName": "נאגטס ביונד מיט 200גר",
+            "peerChain": "rami_levy",
+            "sourceItemCode": "1230000147576"
+        },
+        {
+            "tivName": "אצבעות שניצל ביונד מיט 200 גרם",
+            "peerName": "אצבעות שניצל ביונד 200גר",
+            "peerChain": "rami_levy",
+            "sourceItemCode": "1230000147880"
+        },
+        {
+            "tivName": "חטיף חלבון חמאת בוטנים ללת\"ס  4*50 גרם",
+            "peerName": "חטיף חלבון חמאת בוטנ",
+            "peerChain": "osher_ad",
+            "sourceItemCode": "142486201820"
+        },
+        {
+            "tivName": "חטיף חלבון קרמל קראנץ ללת\"ס  4*47 גרם",
+            "peerName": "חטיף חלבון קרנץ' קרמ",
+            "peerChain": "osher_ad",
+            "sourceItemCode": "142486201844"
+        },
+        {
+            "tivName": "בלוק צימקאו שוולד מריר אופנהיימר 300 גר",
+            "peerName": "צימקאו שוקולד מריר ל",
+            "peerChain": "osher_ad",
+            "sourceItemCode": "195480030088"
+        }
+    ]
+}

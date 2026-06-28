@@ -5,8 +5,8 @@ preserved at [`archive/status-history-2026-06-23.md`](./archive/status-history-2
 For evidence lookup, start with [`data/INDEX.md`](./data/INDEX.md). For active
 planning context, start with [`PLAN_INDEX.md`](./PLAN_INDEX.md).
 
-- **Last edited:** 2026-06-25
-- **Current fact horizon:** cited local evidence through 2026-06-25; no new
+- **Last edited:** 2026-06-28
+- **Current fact horizon:** cited local evidence through 2026-06-28; no new
   Railway deploy or production DB write is implied by this update.
 - **Plan source of truth:** [`architecture/00-overview.md`](./architecture/00-overview.md)
   plus the active plan index above.
@@ -32,6 +32,18 @@ operational-catalog candidate database:
 [`data/combined-catalog-local-materialization-2026-06-25.md`](./data/combined-catalog-local-materialization-2026-06-25.md).
 This is a local Postgres proof only; it does not change Railway production data
 or customer-facing savings eligibility.
+
+The Osher Ad operational import plan was implemented locally on 2026-06-27 in
+`postgresql:///meital_combined_osher_ad_local_20260627`. Evidence starts at
+[`data/osher-ad-local-operational-import-2026-06-27.md`](./data/osher-ad-local-operational-import-2026-06-27.md).
+This is also local-only; it does not change Railway production data or
+customer-facing savings eligibility.
+
+The Tiv Taam operational import plan was implemented locally on 2026-06-28 in
+`postgresql:///meital_combined_tiv_taam_local_20260628`. Evidence starts at
+[`data/tiv-taam-local-operational-import-2026-06-28.md`](./data/tiv-taam-local-operational-import-2026-06-28.md).
+This is local-only; it does not change Railway production data or
+customer-facing savings eligibility.
 
 ## Current State
 
@@ -71,6 +83,51 @@ candidates). Rami private source codes remain out of `barcode_global` aliases
 (`0` private barcode-global aliases). The Rami collision gate blocked `14,122`
 codes from runtime truth and kept them staging-only.
 
+The Osher Ad local operational-catalog candidate database,
+`meital_combined_osher_ad_local_20260627`, contains the existing combined local
+catalog plus Osher Ad runtime rows: `24` Osher stores, `3,142` accepted source
+products, `44,631` store-price rows, and `44,631` regular effective-price rows.
+The Osher collision gate blocked `7,071` codes from runtime truth, `427` Osher
+private source codes remain source-bound, and Osher private codes have `0`
+`barcode_global` aliases. PromoFull rows were staged (`69,679` rows) but none
+were materialized as safe effective prices.
+
+Final local e2e evidence for that DB is split intentionally. The real Osher
+receipt smoke
+[`data/osher-ad-real-receipt-ocr-no-match-local-e2e-2026-06-27.json`](./data/osher-ad-real-receipt-ocr-no-match-local-e2e-2026-06-27.json)
+passed OCR/browser no-match handling with `7` true unmatched rows and `0`
+runtime catalog rows loaded. The combined DB regression smoke
+[`data/osher-ad-combined-db-rami-real-receipt-local-e2e-2026-06-27.json`](./data/osher-ad-combined-db-rami-real-receipt-local-e2e-2026-06-27.json)
+passed the real receipt upload/chat/share path with `2` customer-facing cheaper
+rows, `1` located-not-cheaper row, and browser final path `/share`.
+
+The Tiv Taam local operational-catalog candidate database,
+`meital_combined_tiv_taam_local_20260628`, contains the existing combined local
+catalog plus Tiv runtime rows: `53` Tiv stores with official metadata, `24,499`
+accepted source products, `428,315` store-price rows, and `428,315` regular
+effective-price rows. The Tiv collision gate blocked `6,693` codes from runtime
+truth, including `4,749` existing-global structured-identity conflicts; `1,240`
+Tiv private source codes remain source-bound, and Tiv private codes have `0`
+`barcode_global` aliases. `7,667` Tiv global barcodes reuse an existing
+cross-chain canonical product. PromoFull rows were staged (`1,298,023` rows)
+but none were materialized as safe effective prices.
+
+The Tiv local runtime replay
+[`data/tiv-taam-real-receipt-runtime-replay-local-e2e-2026-06-28.json`](./data/tiv-taam-real-receipt-runtime-replay-local-e2e-2026-06-28.json)
+passed three real-receipt-derived scan/chat/share replays against the Tiv
+combined local DB: `23` input rows, `21` customer-facing cheaper products, `2`
+located-not-cheaper rows, and `0` true unmatched rows. No Tiv cheapest products
+were found in those receipts. A follow-up fresh Google Vision OCR/browser smoke
+of the attached Carrefour receipt
+[`data/tiv-taam-carrefour-fresh-ocr-local-e2e-2026-06-28.json`](./data/tiv-taam-carrefour-fresh-ocr-local-e2e-2026-06-28.json)
+also passed against the Tiv combined local DB: OCR mode
+`google_vision_ocr_code_name_price_lines`, detected total `174.58`, `14`
+parsed rows, `11` customer-facing cheaper products, `0` located-not-cheaper
+rows, and `3` true unmatched rows. The exact global barcode peer readback
+[`data/tiv-taam-carrefour-fresh-ocr-global-peer-readback-2026-06-28.json`](./data/tiv-taam-carrefour-fresh-ocr-global-peer-readback-2026-06-28.json)
+found Tiv candidates for `2` of the `5` exact global barcode rows, but Tiv was
+cheapest for `0` rows. No Tiv receipt sample was available.
+
 ## Active Blockers
 
 1. **Identity/alias safety:** the bounded readiness decision is blocked on
@@ -90,9 +147,22 @@ codes from runtime truth and kept them staging-only.
    approved. Store metadata remains placeholder-only (`34` stores with official
    metadata missing), the collision gate blocked `14,122` codes, and
    customer-facing cheaper claims still require evaluator/smoke evidence.
-6. **Launch hardening:** UAT, production smoke, custom domain, Umami/Sentry,
+6. **Osher Ad production promotion:** Osher Ad now exists in a local combined
+   catalog candidate DB with official store metadata, but production promotion
+   is still not approved. All live PromoFull rows stayed unsafe/ambiguous, and
+   the available real Osher receipt currently proves fail-closed OCR/no-match
+   behavior, not Osher customer-facing savings. Osher short-code or name-based
+   candidate retrieval remains disabled until evaluator and receipt evidence
+   proves it safe.
+7. **Tiv Taam production promotion:** Tiv Taam now exists in a local combined
+   catalog candidate DB with official store metadata, but production promotion
+   is still not approved. Fresh Carrefour image OCR passed locally against the
+   Tiv combined DB, but no Tiv receipt sample was available, all live PromoFull
+   rows stayed unsafe/ambiguous, and Tiv short-code matching remains disabled
+   until evaluator and receipt evidence proves it safe.
+8. **Launch hardening:** UAT, production smoke, custom domain, Umami/Sentry,
    spend caps, CSP report-only, and HEIC fallback remain launch-readiness work.
-7. **Destructive test DB:** configure a separate non-production
+9. **Destructive test DB:** configure a separate non-production
    `TEST_DATABASE_URL` before reset-style DB tests or importer reset tests.
 
 ## Next Work Queue
@@ -108,7 +178,13 @@ codes from runtime truth and kept them staging-only.
 4. If continuing Rami Levy coverage, review the blocked collision groups,
    identify an official store metadata source, and run guarded source/price
    decisions against the local full-catalog DB before any production promotion.
-5. For launch readiness, keep infrastructure/docs updates tied to verified
+5. If continuing Osher Ad promotion, run real Osher receipt examples through the
+   scan path, decide whether Osher short-code matching is necessary, and prepare
+   production import/rollback evidence before any Railway DB write.
+6. If continuing Tiv Taam promotion, run a fresh Tiv receipt through image OCR,
+   decide whether Tiv short-code matching is necessary, and prepare production
+   import/rollback evidence before any Railway DB write.
+7. For launch readiness, keep infrastructure/docs updates tied to verified
    deployment, DB, and smoke evidence.
 
 ## Guardrails
