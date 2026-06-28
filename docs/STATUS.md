@@ -103,13 +103,14 @@ rows, `1` located-not-cheaper row, and browser final path `/share`.
 
 The Tiv Taam local operational-catalog candidate database,
 `meital_combined_tiv_taam_local_20260628`, contains the existing combined local
-catalog plus Tiv runtime rows: `53` Tiv stores with official metadata, `29,248`
-accepted source products, `546,617` store-price rows, and `546,617` regular
-effective-price rows. The Tiv collision gate blocked `1,944` codes from runtime
-truth, `1,240` Tiv private source codes remain source-bound, and Tiv private
-codes have `0` `barcode_global` aliases. `12,416` Tiv global barcodes reuse an
-existing cross-chain canonical product. PromoFull rows were staged (`1,298,023`
-rows) but none were materialized as safe effective prices.
+catalog plus Tiv runtime rows: `53` Tiv stores with official metadata, `24,499`
+accepted source products, `428,315` store-price rows, and `428,315` regular
+effective-price rows. The Tiv collision gate blocked `6,693` codes from runtime
+truth, including `4,749` existing-global structured-identity conflicts; `1,240`
+Tiv private source codes remain source-bound, and Tiv private codes have `0`
+`barcode_global` aliases. `7,667` Tiv global barcodes reuse an existing
+cross-chain canonical product. PromoFull rows were staged (`1,298,023` rows)
+but none were materialized as safe effective prices.
 
 The Tiv local runtime replay
 [`data/tiv-taam-real-receipt-runtime-replay-local-e2e-2026-06-28.json`](./data/tiv-taam-real-receipt-runtime-replay-local-e2e-2026-06-28.json)

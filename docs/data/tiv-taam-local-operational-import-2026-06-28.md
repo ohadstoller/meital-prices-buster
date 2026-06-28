@@ -2,8 +2,7 @@
 
 This is a local Postgres proof for adding Tiv Taam (`tiv_taam`,
 `7290873255550`, `טיב טעם`) to the operational catalog path. It does not imply
-Railway production data changes, customer-facing savings eligibility, or a
-production deploy.
+Railway production data changes or a production deploy.
 
 ## Local Target
 
@@ -31,6 +30,8 @@ production deploy.
   [`tiv-taam-source-code-collision-summary-2026-06-28.json`](./tiv-taam-source-code-collision-summary-2026-06-28.json)
 - Import dry run:
   [`tiv-taam-full-catalog-import-dry-run-2026-06-28.json`](./tiv-taam-full-catalog-import-dry-run-2026-06-28.json)
+- Import write:
+  [`tiv-taam-full-catalog-import-report-2026-06-28.json`](./tiv-taam-full-catalog-import-report-2026-06-28.json)
 - Import verify:
   [`tiv-taam-full-catalog-import-verify-2026-06-28.json`](./tiv-taam-full-catalog-import-verify-2026-06-28.json)
 - DB state readback:
@@ -49,18 +50,19 @@ production deploy.
 - Selected PriceFull files: `53`
 - Selected PromoFull files: `53`
 - Official store metadata rows: `53`; verified `53`
-- Accepted source-code candidates: `29,248`
+- Accepted source-code candidates: `24,499`
   - New global barcode candidates: `15,592`
-  - Global barcodes reused from an existing canonical product: `12,416`
+  - Global barcodes reused from an existing canonical product: `7,667`
   - Tiv private candidates: `1,240`
-- Blocked collision/unsupported/weighted candidates: `1,944`
+- Blocked collision/unsupported/weighted candidates: `6,693`
+  - Existing global barcode structured-identity conflicts: `4,749`
   - Unsupported codes: `73`
   - Weighted/internal codes: `1,871`
   - Conflicting identity rows: `0`
   - Existing global barcode canonical conflicts: `0`
-- Accepted store-price rows: `546,617`
-- Runtime distinct source products: `29,248`
-- Runtime regular effective prices: `546,617`
+- Accepted store-price rows: `428,315`
+- Runtime distinct source products: `24,499`
+- Runtime regular effective prices: `428,315`
 - Private source codes written as `barcode_global` aliases: `0`
 - Promo rows staged: `1,298,023`
 - Safe promo rows applied to runtime: `0`
@@ -68,9 +70,10 @@ production deploy.
 ## Cross-Chain Reuse
 
 Tiv global barcodes that already had exactly one canonical barcode identity in
-the combined local catalog were kept and attached to that existing product.
-That preserves cross-chain price comparison for identical global barcodes
-instead of removing useful Tiv rows.
+the combined local catalog were kept and attached to that existing product when
+structured identity fields did not conflict. That preserves cross-chain price
+comparison for identical global barcodes while blocking rows whose pack,
+quantity, or unit evidence disagrees with the existing canonical product.
 
 Tiv private codes remain source-bound. The runtime can use them only with a
 compatible Tiv receipt/store context, and Tiv remains out of short-code matching
@@ -124,7 +127,7 @@ not prove a fresh Tiv receipt scan, because no Tiv receipt sample was available.
 - Intra-chain conflicting identities, unsupported rows, and weighted/internal
   rows stayed out of runtime truth.
 - Single existing global barcode canonicals are reused for cross-chain price
-  comparison.
+  comparison only when structured identity fields are compatible.
 - Tiv private codes are source-bound and require Tiv receipt context.
 - Tiv remains out of short-code runtime matching.
 - PromoFull rows are retained as staging evidence, but no promo price was

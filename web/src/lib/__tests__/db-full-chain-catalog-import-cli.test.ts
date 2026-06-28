@@ -41,6 +41,7 @@ describe("full-chain catalog import CLI", () => {
         aliasActivationAllowed: false,
         canonicalProductsWritten: false,
         privateCodesWrittenAsBarcodeGlobalAliases: false,
+        runtimePriceComparisonEligibleRows: false,
         sourceProductsWritten: false,
         storePricesWritten: false,
       },
@@ -55,6 +56,9 @@ describe("full-chain catalog import CLI", () => {
       mode: "dry-run",
       policy: {
         chain_key: "osher_ad",
+        customer_facing_cheaper_claims_enabled: true,
+        customer_facing_cheaper_claims_policy:
+          "accepted_exact_source_rows_are_runtime_price_comparison_eligible",
         import_policy: "osher_ad_full_catalog_import_2026_06_27",
         private_code_alias_strategy: "source_bound_canonical_no_barcode_global_alias",
         promo_status_for_regular_rows: "regular_price",
@@ -229,6 +233,9 @@ describe("full-chain catalog import CLI", () => {
       },
       policy: {
         chain_key: "tiv_taam",
+        customer_facing_cheaper_claims_enabled: true,
+        customer_facing_cheaper_claims_policy:
+          "accepted_exact_source_rows_are_runtime_price_comparison_eligible",
         import_policy: "tiv_taam_full_catalog_import_2026_06_28",
         store_id_strategy: "store_id",
       },

@@ -1459,6 +1459,7 @@ function buildResult({ databaseCounts, input, mode, options, plan }) {
       fuzzyMatchingAllowed: false,
       liveProofPromoted: false,
       privateCodesWrittenAsBarcodeGlobalAliases: false,
+      runtimePriceComparisonEligibleRows: wroteTruthRows,
       sourceProductsWritten: wroteTruthRows,
       storePricesWritten: wroteTruthRows,
     },
@@ -1485,7 +1486,9 @@ function buildResult({ databaseCounts, input, mode, options, plan }) {
     mode,
     policy: {
       chain_key: input.chainConfig.chainKey,
-      customer_facing_cheaper_claims_enabled: false,
+      customer_facing_cheaper_claims_enabled: true,
+      customer_facing_cheaper_claims_policy:
+        "accepted_exact_source_rows_are_runtime_price_comparison_eligible",
       fuzzy_matching_enabled: false,
       import_policy: input.chainConfig.importPolicy,
       private_code_alias_strategy: "source_bound_canonical_no_barcode_global_alias",

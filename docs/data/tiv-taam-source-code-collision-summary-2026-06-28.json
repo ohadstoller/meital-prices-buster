@@ -8,16 +8,16 @@
   },
   "counts": {
     "accepted_chain_private": 1240,
-    "accepted_existing_global_canonical": 12416,
+    "accepted_existing_global_canonical": 7667,
     "accepted_global": 15592,
     "blocked_conflicting_identity": 0,
     "blocked_global_barcode_canonical_conflict": 0,
-    "blocked_global_barcode_structured_identity_conflict": 0,
+    "blocked_global_barcode_structured_identity_conflict": 4749,
     "blocked_unsupported_code": 73,
     "blocked_weighted_internal": 1871,
     "needs_review": 0
   },
-  "generatedAt": "2026-06-27T23:40:36.050Z",
+  "generatedAt": "2026-06-28T06:47:36.822Z",
   "inputRefs": {
     "existing_canonical_ref": "local_postgres",
     "existing_canonical_sha256": null,
@@ -25,7 +25,7 @@
     "input_type": "official_catalog_staging_report"
   },
   "reportDetail": "summary",
-  "acceptedCodesOmitted": 29248,
+  "acceptedCodesOmitted": 24499,
   "acceptedCodesSample": [
     {
       "barcodeKind": "global_ean13",
@@ -624,63 +624,6 @@
       "barcodeKind": "global_upca",
       "identity": {
         "manufacturer_name": "לא ידוע",
-        "normalized_name": "חטיף חלבון חמאת בוטנים ללתס 4*50 גרם",
-        "pack_count": null,
-        "quantity_unit": "גרם",
-        "quantity_value": 200,
-        "unit_of_measure": null,
-        "is_weighted": false
-      },
-      "identityHash": "f82878865554105a1946d46268072a71668807b64dcde57ff7fc2bceceb1424f",
-      "itemCode": "142486201820",
-      "manufacturers": [
-        "לא ידוע"
-      ],
-      "names": [
-        "חטיף חלבון חמאת בוטנים ללתס 4*50 גרם"
-      ],
-      "quantityKeys": [
-        "200|גרם"
-      ],
-      "rowCount": 3,
-      "stores": [
-        "012",
-        "024",
-        "512"
-      ],
-      "subChains": [
-        "000"
-      ],
-      "existingCanonicalProductId": "23",
-      "existingCanonicalProducts": [
-        {
-          "canonicalProduct": {
-            "manufacturer_name": "בריוט ל.ל.ס",
-            "normalized_name": "גראב 1 חטיף חלבון ללתס",
-            "pack_count": null,
-            "quantity_unit": "גרם",
-            "quantity_value": 188,
-            "unit_of_measure": null,
-            "is_weighted": null
-          },
-          "canonicalProductId": "23",
-          "normalizedAlias": "142486201820"
-        }
-      ],
-      "metadataDifferences": [
-        "normalized_name",
-        "manufacturer_name",
-        "quantity_value"
-      ],
-      "structuredIdentityConflicts": [
-        "quantity_value"
-      ],
-      "status": "accepted_existing_global_canonical"
-    },
-    {
-      "barcodeKind": "global_upca",
-      "identity": {
-        "manufacturer_name": "לא ידוע",
         "normalized_name": "חטיף חלבון קרמל קראנץ ללתס 4*47 גרם",
         "pack_count": null,
         "quantity_unit": "גרם",
@@ -1256,137 +1199,199 @@
         "000"
       ],
       "status": "accepted_global"
-    }
-  ],
-  "blockedCodesOmitted": 1944,
-  "blockedCodesSample": [
-    {
-      "barcodeKind": "global_ean13",
-      "identity": {
-        "manufacturer_name": "לא ידוע",
-        "normalized_name": "סוכריות מוסקובסקיי קבוצת 1 במשקל",
-        "pack_count": null,
-        "quantity_unit": "קילוגרם",
-        "quantity_value": 1,
-        "unit_of_measure": null,
-        "is_weighted": true
-      },
-      "identityHash": "e2490871022d08c92c86945ee7f005cc897992b75b948cd7ac62c2298e69620e",
-      "itemCode": "4660013949381",
-      "manufacturers": [
-        "לא ידוע"
-      ],
-      "names": [
-        "סוכריות מוסקובסקיי קבוצת 1 במשקל"
-      ],
-      "quantityKeys": [
-        "1|קילוגרם"
-      ],
-      "rowCount": 7,
-      "stores": [
-        "002",
-        "003",
-        "014",
-        "018",
-        "068",
-        "503",
-        "514"
-      ],
-      "subChains": [
-        "000"
-      ],
-      "status": "blocked_weighted_internal"
     },
     {
       "barcodeKind": "global_ean13",
       "identity": {
         "manufacturer_name": "לא ידוע",
-        "normalized_name": "סוכריות מסקה במשקל",
+        "normalized_name": "מברשת שיניים אורל בי פולסר להלבנה סופט",
         "pack_count": null,
-        "quantity_unit": "קילוגרם",
+        "quantity_unit": "יחידות",
         "quantity_value": 1,
         "unit_of_measure": null,
-        "is_weighted": true
+        "is_weighted": false
       },
-      "identityHash": "cd290384dbb994d5a70c8cf9cb67c132d7347686be0819de0cf8e3f317e9d136",
-      "itemCode": "4660013949961",
+      "identityHash": "e20f12533f2ba671136d3b42be3e21bc25f510ed8ad3f21440936c975cf8e03d",
+      "itemCode": "3014260097103",
       "manufacturers": [
         "לא ידוע"
       ],
       "names": [
-        "סוכריות מסקה במשקל"
+        "מברשת שיניים אורל בי פולסר להלבנה סופט"
       ],
       "quantityKeys": [
-        "1|קילוגרם"
+        "1|יחידות"
       ],
-      "rowCount": 3,
+      "rowCount": 1,
       "stores": [
-        "002",
-        "003",
         "014"
       ],
       "subChains": [
         "000"
       ],
-      "status": "blocked_weighted_internal"
-    },
+      "status": "accepted_global"
+    }
+  ],
+  "blockedCodesOmitted": 6693,
+  "blockedCodesSample": [
     {
-      "barcodeKind": "global_ean13",
+      "barcodeKind": "global_upca",
       "identity": {
         "manufacturer_name": "לא ידוע",
-        "normalized_name": "סוכריות מוסקובסקייה קבוצה 3 במשקל",
+        "normalized_name": "חטיף חלבון חמאת בוטנים ללתס 4*50 גרם",
         "pack_count": null,
-        "quantity_unit": "קילוגרם",
-        "quantity_value": 1,
+        "quantity_unit": "גרם",
+        "quantity_value": 200,
         "unit_of_measure": null,
-        "is_weighted": true
+        "is_weighted": false
       },
-      "identityHash": "10c898eb6fc3a0fc7ccd95ffe61b638fdf7f1d9a70d73451eb39cc807769e8d6",
-      "itemCode": "4751033540532",
+      "identityHash": "f82878865554105a1946d46268072a71668807b64dcde57ff7fc2bceceb1424f",
+      "itemCode": "142486201820",
       "manufacturers": [
         "לא ידוע"
       ],
       "names": [
-        "סוכריות מוסקובסקייה קבוצה 3 במשקל"
+        "חטיף חלבון חמאת בוטנים ללתס 4*50 גרם"
       ],
       "quantityKeys": [
-        "1|קילוגרם"
+        "200|גרם"
       ],
-      "rowCount": 4,
+      "rowCount": 3,
       "stores": [
-        "002",
-        "003",
-        "014",
-        "018"
+        "012",
+        "024",
+        "512"
       ],
       "subChains": [
         "000"
       ],
-      "status": "blocked_weighted_internal"
+      "existingCanonicalProductId": "23",
+      "existingCanonicalProducts": [
+        {
+          "canonicalProduct": {
+            "manufacturer_name": "בריוט ל.ל.ס",
+            "normalized_name": "גראב 1 חטיף חלבון ללתס",
+            "pack_count": null,
+            "quantity_unit": "גרם",
+            "quantity_value": 188,
+            "unit_of_measure": null,
+            "is_weighted": null
+          },
+          "canonicalProductId": "23",
+          "normalizedAlias": "142486201820"
+        }
+      ],
+      "metadataDifferences": [
+        "normalized_name",
+        "manufacturer_name",
+        "quantity_value"
+      ],
+      "structuredIdentityConflicts": [
+        "quantity_value"
+      ],
+      "conflicts": [
+        "quantity_value"
+      ],
+      "status": "blocked_global_barcode_structured_identity_conflict"
     },
     {
       "barcodeKind": "global_ean13",
       "identity": {
         "manufacturer_name": "לא ידוע",
-        "normalized_name": "סוכריות מול קישינב מטאוריט פרגלה במשקל",
+        "normalized_name": "קצף גילוח גילט רגיל 200 מל",
         "pack_count": null,
-        "quantity_unit": "קילוגרם",
-        "quantity_value": 1,
+        "quantity_unit": "מיליליטר",
+        "quantity_value": 200,
         "unit_of_measure": null,
-        "is_weighted": true
+        "is_weighted": false
       },
-      "identityHash": "0c1fcc4dcc4dc5ff7141c79680d9c01d6b46d3dfc23b669601007d45f8e75e41",
-      "itemCode": "4760129301483",
+      "identityHash": "116fb20c9927ef9850dbaaf0f9f8981399c99799652bd60f3075124deb1f4577",
+      "itemCode": "3014260228668",
       "manufacturers": [
         "לא ידוע"
       ],
       "names": [
-        "סוכריות מול קישינב מטאוריט פרגלה במשקל"
+        "קצף גילוח גילט רגיל 200 מל"
       ],
       "quantityKeys": [
-        "1|קילוגרם"
+        "200|מיליליטר"
       ],
-      "rowCount": 8,
+      "rowCount": 19,
+      "stores": [
+        "002",
+        "003",
+        "006",
+        "007",
+        "012",
+        "014",
+        "015",
+        "018",
+        "019",
+        "021",
+        "022",
+        "024",
+        "052",
+        "093",
+        "502",
+        "503",
+        "512",
+        "514",
+        "519"
+      ],
+      "subChains": [
+        "000"
+      ],
+      "existingCanonicalProductId": "42496",
+      "existingCanonicalProducts": [
+        {
+          "canonicalProduct": {
+            "manufacturer_name": "לא ידוע",
+            "normalized_name": "גילט קצף גילוח לעור",
+            "pack_count": null,
+            "quantity_unit": "מיליליטרים",
+            "quantity_value": 200,
+            "unit_of_measure": null,
+            "is_weighted": null
+          },
+          "canonicalProductId": "42496",
+          "normalizedAlias": "3014260228668"
+        }
+      ],
+      "metadataDifferences": [
+        "normalized_name",
+        "quantity_unit"
+      ],
+      "structuredIdentityConflicts": [
+        "quantity_unit"
+      ],
+      "conflicts": [
+        "quantity_unit"
+      ],
+      "status": "blocked_global_barcode_structured_identity_conflict"
+    },
+    {
+      "barcodeKind": "global_ean13",
+      "identity": {
+        "manufacturer_name": "לא ידוע",
+        "normalized_name": "פסטיס פרדו 1 ליטר",
+        "pack_count": null,
+        "quantity_unit": "מיליליטר",
+        "quantity_value": 1000,
+        "unit_of_measure": null,
+        "is_weighted": false
+      },
+      "identityHash": "36545c5b741c5249163773a0cbd39ffe8b6f9bf6fa58e9b8fd7520077bf0080b",
+      "itemCode": "3014409005471",
+      "manufacturers": [
+        "לא ידוע"
+      ],
+      "names": [
+        "פסטיס פרדו 1 ליטר"
+      ],
+      "quantityKeys": [
+        "1000|מיליליטר"
+      ],
+      "rowCount": 14,
       "stores": [
         "002",
         "003",
@@ -1395,397 +1400,250 @@
         "015",
         "018",
         "019",
-        "156"
-      ],
-      "subChains": [
-        "000"
-      ],
-      "status": "blocked_weighted_internal"
-    },
-    {
-      "barcodeKind": "global_ean13",
-      "identity": {
-        "manufacturer_name": "לא ידוע",
-        "normalized_name": "סוכריות מוסקבה במשקל",
-        "pack_count": null,
-        "quantity_unit": "קילוגרם",
-        "quantity_value": 1,
-        "unit_of_measure": null,
-        "is_weighted": true
-      },
-      "identityHash": "46c0f750d7fdddc00dfe6f5d80b9390393443ea86680f247a66cdad2e8d2443d",
-      "itemCode": "4760129301582",
-      "manufacturers": [
-        "לא ידוע"
-      ],
-      "names": [
-        "סוכריות מוסקבה במשקל"
-      ],
-      "quantityKeys": [
-        "1|קילוגרם"
-      ],
-      "rowCount": 3,
-      "stores": [
-        "002",
-        "003",
-        "014"
-      ],
-      "subChains": [
-        "000"
-      ],
-      "status": "blocked_weighted_internal"
-    },
-    {
-      "barcodeKind": "global_ean13",
-      "identity": {
-        "manufacturer_name": "לא ידוע",
-        "normalized_name": "סוכריות כיפה אדומה בלוצקה במשקל",
-        "pack_count": null,
-        "quantity_unit": "קילוגרם",
-        "quantity_value": 1,
-        "unit_of_measure": null,
-        "is_weighted": true
-      },
-      "identityHash": "7902084f394c95726df5a29d9231c0e8668f1afbe8ad475560f3d71b7433c251",
-      "itemCode": "4770179113011",
-      "manufacturers": [
-        "לא ידוע"
-      ],
-      "names": [
-        "סוכריות כיפה אדומה בלוצקה במשקל"
-      ],
-      "quantityKeys": [
-        "1|קילוגרם"
-      ],
-      "rowCount": 4,
-      "stores": [
-        "002",
-        "003",
-        "014",
-        "018"
-      ],
-      "subChains": [
-        "000"
-      ],
-      "status": "blocked_weighted_internal"
-    },
-    {
-      "barcodeKind": "global_ean13",
-      "identity": {
-        "manufacturer_name": "לא ידוע",
-        "normalized_name": "סוכירות טרופל גריליאז בשוקולד",
-        "pack_count": null,
-        "quantity_unit": "קילוגרם",
-        "quantity_value": 1,
-        "unit_of_measure": null,
-        "is_weighted": true
-      },
-      "identityHash": "309b3221772531b72c8107a1f994d5dc5d044e1770d04837e5811aa943ee4351",
-      "itemCode": "4770179183069",
-      "manufacturers": [
-        "לא ידוע"
-      ],
-      "names": [
-        "סוכירות טרופל גריליאז בשוקולד"
-      ],
-      "quantityKeys": [
-        "1|קילוגרם"
-      ],
-      "rowCount": 5,
-      "stores": [
-        "002",
-        "003",
-        "007",
-        "014",
-        "502"
-      ],
-      "subChains": [
-        "000"
-      ],
-      "status": "blocked_weighted_internal"
-    },
-    {
-      "barcodeKind": "global_ean13",
-      "identity": {
-        "manufacturer_name": "לא ידוע",
-        "normalized_name": "דג וולבה מיובש במשקל",
-        "pack_count": null,
-        "quantity_unit": "קילוגרם",
-        "quantity_value": 1,
-        "unit_of_measure": null,
-        "is_weighted": true
-      },
-      "identityHash": "0b0d31eb6b5d49a502fbee53a004318779d789d434931027a43c7d2226faf89d",
-      "itemCode": "4870001870034",
-      "manufacturers": [
-        "לא ידוע"
-      ],
-      "names": [
-        "דג וולבה מיובש במשקל"
-      ],
-      "quantityKeys": [
-        "1|קילוגרם"
-      ],
-      "rowCount": 10,
-      "stores": [
-        "002",
-        "003",
-        "006",
-        "007",
-        "014",
-        "018",
-        "019",
+        "021",
         "023",
-        "051",
-        "052"
-      ],
-      "subChains": [
-        "000"
-      ],
-      "status": "blocked_weighted_internal"
-    },
-    {
-      "barcodeKind": "global_ean13",
-      "identity": {
-        "manufacturer_name": "לא ידוע",
-        "normalized_name": "סאלקה מעושן במשקל",
-        "pack_count": null,
-        "quantity_unit": "קילוגרם",
-        "quantity_value": 1,
-        "unit_of_measure": null,
-        "is_weighted": true
-      },
-      "identityHash": "f47f8fb605ea774fa52604c71cf4b4f049fc59588746fff0ef5d70223e84ce3f",
-      "itemCode": "4870001870102",
-      "manufacturers": [
-        "לא ידוע"
-      ],
-      "names": [
-        "סאלקה מעושן במשקל"
-      ],
-      "quantityKeys": [
-        "1|קילוגרם"
-      ],
-      "rowCount": 3,
-      "stores": [
-        "003",
-        "018",
-        "051"
-      ],
-      "subChains": [
-        "000"
-      ],
-      "status": "blocked_weighted_internal"
-    },
-    {
-      "barcodeKind": "global_ean13",
-      "identity": {
-        "manufacturer_name": "לא ידוע",
-        "normalized_name": "דג סודאק מיובש במשקל",
-        "pack_count": null,
-        "quantity_unit": "קילוגרם",
-        "quantity_value": 1,
-        "unit_of_measure": null,
-        "is_weighted": true
-      },
-      "identityHash": "8b13a7f7dfd58f0b17b94d347a175b006850ec85c52117b87196949396c6ff2d",
-      "itemCode": "4870001870300",
-      "manufacturers": [
-        "לא ידוע"
-      ],
-      "names": [
-        "דג סודאק מיובש במשקל"
-      ],
-      "quantityKeys": [
-        "1|קילוגרם"
-      ],
-      "rowCount": 9,
-      "stores": [
-        "002",
-        "003",
-        "006",
-        "007",
-        "014",
-        "023",
+        "024",
+        "025",
         "051",
         "052",
-        "094"
-      ],
-      "subChains": [
-        "000"
-      ],
-      "status": "blocked_weighted_internal"
-    },
-    {
-      "barcodeKind": "global_ean13",
-      "identity": {
-        "manufacturer_name": "לא ידוע",
-        "normalized_name": "קוריושקה מעושן במשקל",
-        "pack_count": null,
-        "quantity_unit": "קילוגרם",
-        "quantity_value": 1,
-        "unit_of_measure": null,
-        "is_weighted": true
-      },
-      "identityHash": "4ec8f3beb15c925559cb31f3b6a4667ab1497fce99f8f7691394fe7675a1ad85",
-      "itemCode": "4870001870409",
-      "manufacturers": [
-        "לא ידוע"
-      ],
-      "names": [
-        "קוריושקה מעושן במשקל"
-      ],
-      "quantityKeys": [
-        "1|קילוגרם"
-      ],
-      "rowCount": 11,
-      "stores": [
-        "002",
-        "003",
-        "006",
-        "007",
-        "014",
-        "018",
-        "019",
-        "023",
-        "051",
-        "052",
-        "502"
-      ],
-      "subChains": [
-        "000"
-      ],
-      "status": "blocked_weighted_internal"
-    },
-    {
-      "barcodeKind": "global_ean13",
-      "identity": {
-        "manufacturer_name": "לא ידוע",
-        "normalized_name": "דג לש מעושן במשקל",
-        "pack_count": null,
-        "quantity_unit": "קילוגרם",
-        "quantity_value": 1,
-        "unit_of_measure": null,
-        "is_weighted": true
-      },
-      "identityHash": "3efa91f3d247477cbff1a99d686ba81b6426882e1fe3159c32442a9a19f78513",
-      "itemCode": "4870001870522",
-      "manufacturers": [
-        "לא ידוע"
-      ],
-      "names": [
-        "דג לש מעושן במשקל"
-      ],
-      "quantityKeys": [
-        "1|קילוגרם"
-      ],
-      "rowCount": 8,
-      "stores": [
-        "002",
-        "003",
-        "006",
-        "007",
-        "014",
-        "018",
-        "019",
-        "051"
-      ],
-      "subChains": [
-        "000"
-      ],
-      "status": "blocked_weighted_internal"
-    },
-    {
-      "barcodeKind": "global_ean13",
-      "identity": {
-        "manufacturer_name": "לא ידוע",
-        "normalized_name": "סוכריות חלבה בשוקולד רוט פרונט במשקל",
-        "pack_count": null,
-        "quantity_unit": "קילוגרם",
-        "quantity_value": 1,
-        "unit_of_measure": null,
-        "is_weighted": true
-      },
-      "identityHash": "1d11b3932bcdcd1e580ad0d2f46941a8f18301808ddfbb749c1bd1a6d0184c92",
-      "itemCode": "4870208431816",
-      "manufacturers": [
-        "לא ידוע"
-      ],
-      "names": [
-        "סוכריות חלבה בשוקולד רוט פרונט במשקל"
-      ],
-      "quantityKeys": [
-        "1|קילוגרם"
-      ],
-      "rowCount": 2,
-      "stores": [
-        "002",
-        "003"
-      ],
-      "subChains": [
-        "000"
-      ],
-      "status": "blocked_weighted_internal"
-    },
-    {
-      "barcodeKind": "global_ean13",
-      "identity": {
-        "manufacturer_name": "לא ידוע",
-        "normalized_name": "סוכריות מוסקובסקיי קבוצת 2 במשקל",
-        "pack_count": null,
-        "quantity_unit": "קילוגרם",
-        "quantity_value": 1,
-        "unit_of_measure": null,
-        "is_weighted": true
-      },
-      "identityHash": "6c4564f07ea90370a8e8b0d31736c3ec7f616139c5ebbef1a266d9d22a445281",
-      "itemCode": "4870208438273",
-      "manufacturers": [
-        "לא ידוע"
-      ],
-      "names": [
-        "סוכריות מוסקובסקיי קבוצת 2 במשקל"
-      ],
-      "quantityKeys": [
-        "1|קילוגרם"
-      ],
-      "rowCount": 6,
-      "stores": [
-        "002",
-        "003",
-        "014",
-        "018",
-        "503",
         "514"
       ],
       "subChains": [
         "000"
       ],
-      "status": "blocked_weighted_internal"
+      "existingCanonicalProductId": "234",
+      "existingCanonicalProducts": [
+        {
+          "canonicalProduct": {
+            "manufacturer_name": "---",
+            "normalized_name": "פסטיס פראדו אניס 1ל",
+            "pack_count": null,
+            "quantity_unit": "ליטר",
+            "quantity_value": 1,
+            "unit_of_measure": null,
+            "is_weighted": null
+          },
+          "canonicalProductId": "234",
+          "normalizedAlias": "3014409005471"
+        }
+      ],
+      "metadataDifferences": [
+        "normalized_name",
+        "manufacturer_name",
+        "quantity_value",
+        "quantity_unit"
+      ],
+      "structuredIdentityConflicts": [
+        "quantity_value",
+        "quantity_unit"
+      ],
+      "conflicts": [
+        "quantity_value",
+        "quantity_unit"
+      ],
+      "status": "blocked_global_barcode_structured_identity_conflict"
     },
     {
       "barcodeKind": "global_ean13",
       "identity": {
         "manufacturer_name": "לא ידוע",
-        "normalized_name": "גבינה מעושנת dorset red במשקל",
+        "normalized_name": "מחית פרי תפוח עץ 90 גרם",
         "pack_count": null,
-        "quantity_unit": "קילוגרם",
-        "quantity_value": 1,
+        "quantity_unit": "גרם",
+        "quantity_value": 90,
         "unit_of_measure": null,
-        "is_weighted": true
+        "is_weighted": false
       },
-      "identityHash": "8e5f2b7303dafe6fcb3e4f4e1de94ef6aae6678abbe33dc13253abd98865a695",
-      "itemCode": "5030544902121",
+      "identityHash": "f002b80b0697f7288082b43615db3f8476eadad1f973ebd67b33d346233bad0c",
+      "itemCode": "3021760403273",
       "manufacturers": [
         "לא ידוע"
       ],
       "names": [
-        "גבינה מעושנת dorset red במשקל"
+        "מחית פרי תפוח עץ 90 גרם"
       ],
       "quantityKeys": [
-        "1|קילוגרם"
+        "90|גרם"
       ],
-      "rowCount": 47,
+      "rowCount": 4,
+      "stores": [
+        "010",
+        "017",
+        "020",
+        "025"
+      ],
+      "subChains": [
+        "000"
+      ],
+      "existingCanonicalProductId": "46723",
+      "existingCanonicalProducts": [
+        {
+          "canonicalProduct": {
+            "manufacturer_name": null,
+            "normalized_name": "מחית תפוח עץ 90 גרם",
+            "pack_count": null,
+            "quantity_unit": "גרם",
+            "quantity_value": 0.9,
+            "unit_of_measure": null,
+            "is_weighted": null
+          },
+          "canonicalProductId": "46723",
+          "normalizedAlias": "3021760403273"
+        }
+      ],
+      "metadataDifferences": [
+        "normalized_name",
+        "quantity_value"
+      ],
+      "structuredIdentityConflicts": [
+        "quantity_value"
+      ],
+      "conflicts": [
+        "quantity_value"
+      ],
+      "status": "blocked_global_barcode_structured_identity_conflict"
+    },
+    {
+      "barcodeKind": "global_ean13",
+      "identity": {
+        "manufacturer_name": "לא ידוע",
+        "normalized_name": "מחית פרי תפוח עץ משמש תפוז ובננה 90 גר",
+        "pack_count": null,
+        "quantity_unit": "גרם",
+        "quantity_value": 90,
+        "unit_of_measure": null,
+        "is_weighted": false
+      },
+      "identityHash": "e522f5222d422288b19e2800fef5b54bab569cc5a3f284b3f3194d53c537af99",
+      "itemCode": "3021760406601",
+      "manufacturers": [
+        "לא ידוע"
+      ],
+      "names": [
+        "מחית פרי תפוח עץ משמש תפוז ובננה 90 גר"
+      ],
+      "quantityKeys": [
+        "90|גרם"
+      ],
+      "rowCount": 4,
+      "stores": [
+        "010",
+        "018",
+        "020",
+        "024"
+      ],
+      "subChains": [
+        "000"
+      ],
+      "existingCanonicalProductId": "47085",
+      "existingCanonicalProducts": [
+        {
+          "canonicalProduct": {
+            "manufacturer_name": null,
+            "normalized_name": "מחית תפוח עץ משמש",
+            "pack_count": null,
+            "quantity_unit": "גרם",
+            "quantity_value": 0.9,
+            "unit_of_measure": null,
+            "is_weighted": null
+          },
+          "canonicalProductId": "47085",
+          "normalizedAlias": "3021760406601"
+        }
+      ],
+      "metadataDifferences": [
+        "normalized_name",
+        "quantity_value"
+      ],
+      "structuredIdentityConflicts": [
+        "quantity_value"
+      ],
+      "conflicts": [
+        "quantity_value"
+      ],
+      "status": "blocked_global_barcode_structured_identity_conflict"
+    },
+    {
+      "barcodeKind": "global_ean13",
+      "identity": {
+        "manufacturer_name": "לא ידוע",
+        "normalized_name": "מחית פרי תפוח עץ ובננה 90 גרם",
+        "pack_count": null,
+        "quantity_unit": "גרם",
+        "quantity_value": 90,
+        "unit_of_measure": null,
+        "is_weighted": false
+      },
+      "identityHash": "ff6794fb641c09aac9d237fe18db1488f3dc49dc7880bc4d5df8c532b82a25d5",
+      "itemCode": "3021760407127",
+      "manufacturers": [
+        "לא ידוע"
+      ],
+      "names": [
+        "מחית פרי תפוח עץ ובננה 90 גרם"
+      ],
+      "quantityKeys": [
+        "90|גרם"
+      ],
+      "rowCount": 2,
+      "stores": [
+        "020",
+        "030"
+      ],
+      "subChains": [
+        "000"
+      ],
+      "existingCanonicalProductId": "45398",
+      "existingCanonicalProducts": [
+        {
+          "canonicalProduct": {
+            "manufacturer_name": null,
+            "normalized_name": "מחית תפוח עץ ובננה 9",
+            "pack_count": null,
+            "quantity_unit": "גרם",
+            "quantity_value": 0.9,
+            "unit_of_measure": null,
+            "is_weighted": null
+          },
+          "canonicalProductId": "45398",
+          "normalizedAlias": "3021760407127"
+        }
+      ],
+      "metadataDifferences": [
+        "normalized_name",
+        "quantity_value"
+      ],
+      "structuredIdentityConflicts": [
+        "quantity_value"
+      ],
+      "conflicts": [
+        "quantity_value"
+      ],
+      "status": "blocked_global_barcode_structured_identity_conflict"
+    },
+    {
+      "barcodeKind": "global_ean13",
+      "identity": {
+        "manufacturer_name": "לא ידוע",
+        "normalized_name": "לינדט שוקולד אקסלנס לימון גינגיר 100 גר",
+        "pack_count": null,
+        "quantity_unit": "גרם",
+        "quantity_value": 100,
+        "unit_of_measure": null,
+        "is_weighted": false
+      },
+      "identityHash": "154ee33ffee3a0f7a61ad6321b310bedcd037f46a136bd064022a556e6051c34",
+      "itemCode": "3046920010856",
+      "manufacturers": [
+        "לא ידוע"
+      ],
+      "names": [
+        "לינדט שוקולד אקסלנס לימון גינגיר 100 גר"
+      ],
+      "quantityKeys": [
+        "100|גרם"
+      ],
+      "rowCount": 44,
       "stores": [
         "002",
         "003",
@@ -1799,29 +1657,123 @@
         "018",
         "019",
         "020",
-        "021",
         "022",
         "023",
         "024",
         "025",
+        "030",
         "051",
         "052",
-        "057",
         "061",
         "063",
         "068",
         "070",
         "071",
         "073",
-        "074",
         "075",
+        "079",
+        "080",
+        "083",
+        "084",
+        "085",
+        "087",
+        "088",
+        "089",
+        "091",
+        "092",
+        "093",
+        "094",
+        "156",
+        "502",
+        "503",
+        "514",
+        "515",
+        "519"
+      ],
+      "subChains": [
+        "000"
+      ],
+      "existingCanonicalProductId": "41125",
+      "existingCanonicalProducts": [
+        {
+          "canonicalProduct": {
+            "manufacturer_name": "לא ידוע",
+            "normalized_name": "לינדט אקסלנס לימון ג",
+            "pack_count": null,
+            "quantity_unit": "גרמים",
+            "quantity_value": 100,
+            "unit_of_measure": null,
+            "is_weighted": null
+          },
+          "canonicalProductId": "41125",
+          "normalizedAlias": "3046920010856"
+        }
+      ],
+      "metadataDifferences": [
+        "normalized_name",
+        "quantity_unit"
+      ],
+      "structuredIdentityConflicts": [
+        "quantity_unit"
+      ],
+      "conflicts": [
+        "quantity_unit"
+      ],
+      "status": "blocked_global_barcode_structured_identity_conflict"
+    },
+    {
+      "barcodeKind": "global_ean13",
+      "identity": {
+        "manufacturer_name": "לא ידוע",
+        "normalized_name": "לינדט שוקולד אקסלנס מריר 100% קקאו 50 גר",
+        "pack_count": null,
+        "quantity_unit": "גרם",
+        "quantity_value": 50,
+        "unit_of_measure": null,
+        "is_weighted": false
+      },
+      "identityHash": "02aac7c4d7e3baa84e582ef131bb729235a6bbb504b37e3d6e5f5b8d09db057e",
+      "itemCode": "3046920016377",
+      "manufacturers": [
+        "לא ידוע"
+      ],
+      "names": [
+        "לינדט שוקולד אקסלנס מריר 100% קקאו 50 גר"
+      ],
+      "quantityKeys": [
+        "50|גרם"
+      ],
+      "rowCount": 41,
+      "stores": [
+        "002",
+        "003",
+        "006",
+        "010",
+        "012",
+        "014",
+        "015",
+        "017",
+        "018",
+        "019",
+        "020",
+        "022",
+        "023",
+        "024",
+        "025",
+        "030",
+        "051",
+        "052",
+        "058",
+        "061",
+        "063",
+        "068",
+        "070",
+        "071",
         "079",
         "080",
         "082",
         "083",
-        "085",
         "087",
-        "088",
         "089",
         "091",
         "092",
@@ -1838,222 +1790,133 @@
       "subChains": [
         "000"
       ],
-      "status": "blocked_weighted_internal"
+      "existingCanonicalProductId": "41963",
+      "existingCanonicalProducts": [
+        {
+          "canonicalProduct": {
+            "manufacturer_name": "לא ידוע",
+            "normalized_name": "לינדט אקסלנס 100% קק",
+            "pack_count": null,
+            "quantity_unit": "גרמים",
+            "quantity_value": 50,
+            "unit_of_measure": null,
+            "is_weighted": null
+          },
+          "canonicalProductId": "41963",
+          "normalizedAlias": "3046920016377"
+        }
+      ],
+      "metadataDifferences": [
+        "normalized_name",
+        "quantity_unit"
+      ],
+      "structuredIdentityConflicts": [
+        "quantity_unit"
+      ],
+      "conflicts": [
+        "quantity_unit"
+      ],
+      "status": "blocked_global_barcode_structured_identity_conflict"
     },
     {
-      "barcodeKind": "global_upca",
+      "barcodeKind": "global_ean13",
       "identity": {
         "manufacturer_name": "לא ידוע",
-        "normalized_name": "תפוחי אדמה",
+        "normalized_name": "הרפיק גל לאסלה אוריגינל 750 מל",
         "pack_count": null,
-        "quantity_unit": "קילוגרם",
-        "quantity_value": 1,
+        "quantity_unit": "מיליליטר",
+        "quantity_value": 750,
         "unit_of_measure": null,
-        "is_weighted": true
+        "is_weighted": false
       },
-      "identityHash": "53ad981e6d9a985edbbfd325b0155e276b66638d271a3f9c8ac5e5645b1170d0",
-      "itemCode": "693493158657",
+      "identityHash": "bfabc1f5ce65695b263b5ba966820b267bb512dd8767fdf8f0e9275f881a3865",
+      "itemCode": "3059941006388",
       "manufacturers": [
         "לא ידוע"
       ],
       "names": [
-        "תפוחי אדמה"
+        "הרפיק גל לאסלה אוריגינל 750 מל"
       ],
       "quantityKeys": [
-        "1|קילוגרם"
+        "750|מיליליטר"
       ],
-      "rowCount": 29,
+      "rowCount": 21,
       "stores": [
         "002",
         "003",
         "006",
-        "007",
-        "010",
-        "012",
-        "014",
-        "017",
-        "018",
-        "019",
-        "020",
-        "022",
-        "023",
-        "024",
-        "025",
-        "030",
-        "051",
-        "052",
-        "079",
-        "085",
-        "088",
-        "092",
-        "093",
-        "094",
-        "502",
-        "503",
-        "512",
-        "514",
-        "519"
-      ],
-      "subChains": [
-        "000"
-      ],
-      "status": "blocked_weighted_internal"
-    },
-    {
-      "barcodeKind": "global_upca",
-      "identity": {
-        "manufacturer_name": "לא ידוע",
-        "normalized_name": "עגבניה סופי",
-        "pack_count": null,
-        "quantity_unit": "קילוגרם",
-        "quantity_value": 1,
-        "unit_of_measure": null,
-        "is_weighted": true
-      },
-      "identityHash": "097d81789b632ed958cc465051ddbbef2458af3aa98e5136893a1f9d06ee1140",
-      "itemCode": "693493262378",
-      "manufacturers": [
-        "לא ידוע"
-      ],
-      "names": [
-        "עגבניה סופי"
-      ],
-      "quantityKeys": [
-        "1|קילוגרם"
-      ],
-      "rowCount": 7,
-      "stores": [
-        "018",
-        "021",
-        "061",
-        "063",
-        "068",
-        "071",
-        "092"
-      ],
-      "subChains": [
-        "000"
-      ],
-      "status": "blocked_weighted_internal"
-    },
-    {
-      "barcodeKind": "global_ean13",
-      "identity": {
-        "manufacturer_name": "לא ידוע",
-        "normalized_name": "סלמון טראוט מעושן פורל ים במשקל מקפוא",
-        "pack_count": null,
-        "quantity_unit": "קילוגרם",
-        "quantity_value": 1,
-        "unit_of_measure": null,
-        "is_weighted": true
-      },
-      "identityHash": "136e510877573210a1fc93c841f1755c3f6ba2e046775be2a1cf908d6d38c66a",
-      "itemCode": "7033352328686",
-      "manufacturers": [
-        "לא ידוע"
-      ],
-      "names": [
-        "סלמון טראוט מעושן פורל ים במשקל מקפוא"
-      ],
-      "quantityKeys": [
-        "1|קילוגרם"
-      ],
-      "rowCount": 26,
-      "stores": [
-        "002",
-        "003",
-        "007",
         "010",
         "012",
         "014",
         "015",
+        "018",
         "019",
-        "021",
-        "023",
+        "020",
         "025",
-        "030",
         "052",
-        "063",
-        "068",
-        "070",
-        "071",
-        "073",
-        "074",
-        "075",
-        "089",
-        "092",
+        "061",
+        "093",
+        "156",
         "502",
         "503",
         "512",
+        "514",
+        "515",
         "519"
       ],
       "subChains": [
         "000"
       ],
-      "status": "blocked_weighted_internal"
+      "existingCanonicalProductId": "278",
+      "existingCanonicalProducts": [
+        {
+          "canonicalProduct": {
+            "manufacturer_name": "רקיט בנקיזר",
+            "normalized_name": "גל לאסלה הרפיק750מ",
+            "pack_count": null,
+            "quantity_unit": "גרם",
+            "quantity_value": 750,
+            "unit_of_measure": null,
+            "is_weighted": null
+          },
+          "canonicalProductId": "278",
+          "normalizedAlias": "3059941006388"
+        }
+      ],
+      "metadataDifferences": [
+        "normalized_name",
+        "manufacturer_name",
+        "quantity_unit"
+      ],
+      "structuredIdentityConflicts": [
+        "quantity_unit"
+      ],
+      "conflicts": [
+        "quantity_unit"
+      ],
+      "status": "blocked_global_barcode_structured_identity_conflict"
     },
     {
       "barcodeKind": "global_ean13",
       "identity": {
         "manufacturer_name": "לא ידוע",
-        "normalized_name": "צנון שחור",
+        "normalized_name": "מים מינרלים אוויאן 750 מל",
         "pack_count": null,
-        "quantity_unit": "קילוגרם",
-        "quantity_value": 1,
+        "quantity_unit": "מיליליטר",
+        "quantity_value": 1000,
         "unit_of_measure": null,
-        "is_weighted": true
+        "is_weighted": false
       },
-      "identityHash": "cae92216f2bca547c5a2e74c22d01b8e3b8836334116ba0865aa3587544af866",
-      "itemCode": "7290000000732",
+      "identityHash": "c87aef36e92afb08b3df54b530f55dab9b5436a1c3b760c869fae7905102a02c",
+      "itemCode": "3068320014067",
       "manufacturers": [
         "לא ידוע"
       ],
       "names": [
-        "צנון שחור"
+        "מים מינרלים אוויאן 750 מל"
       ],
       "quantityKeys": [
-        "1|קילוגרם"
-      ],
-      "rowCount": 11,
-      "stores": [
-        "003",
-        "012",
-        "025",
-        "051",
-        "052",
-        "056",
-        "063",
-        "080",
-        "082",
-        "085",
-        "093"
-      ],
-      "subChains": [
-        "000"
-      ],
-      "status": "blocked_weighted_internal"
-    },
-    {
-      "barcodeKind": "global_ean13",
-      "identity": {
-        "manufacturer_name": "לא ידוע",
-        "normalized_name": "גבינה צהובה חריץ עמק 28% במשקל",
-        "pack_count": null,
-        "quantity_unit": "קילוגרם",
-        "quantity_value": 1,
-        "unit_of_measure": null,
-        "is_weighted": true
-      },
-      "identityHash": "f26beeebe3baa6314779422270ca3f2c5d97ae982f31880daa5fc41fff222daa",
-      "itemCode": "7290000055350",
-      "manufacturers": [
-        "לא ידוע"
-      ],
-      "names": [
-        "גבינה צהובה חריץ עמק 28% במשקל"
-      ],
-      "quantityKeys": [
-        "1|קילוגרם"
+        "1000|מיליליטר"
       ],
       "rowCount": 52,
       "stores": [
@@ -2113,179 +1976,58 @@
       "subChains": [
         "000"
       ],
-      "status": "blocked_weighted_internal"
+      "existingCanonicalProductId": "43055",
+      "existingCanonicalProducts": [
+        {
+          "canonicalProduct": {
+            "manufacturer_name": "לא ידוע",
+            "normalized_name": "מים מינרלים טבעיים מ",
+            "pack_count": null,
+            "quantity_unit": "מיליליטרים",
+            "quantity_value": 750,
+            "unit_of_measure": null,
+            "is_weighted": null
+          },
+          "canonicalProductId": "43055",
+          "normalizedAlias": "3068320014067"
+        }
+      ],
+      "metadataDifferences": [
+        "normalized_name",
+        "quantity_value",
+        "quantity_unit"
+      ],
+      "structuredIdentityConflicts": [
+        "quantity_value",
+        "quantity_unit"
+      ],
+      "conflicts": [
+        "quantity_value",
+        "quantity_unit"
+      ],
+      "status": "blocked_global_barcode_structured_identity_conflict"
     },
     {
       "barcodeKind": "global_ean13",
       "identity": {
         "manufacturer_name": "לא ידוע",
-        "normalized_name": "סלמי קוניאק מובחר טירת צבי במשקל",
+        "normalized_name": "מים מינרלים אוויאן 1 ליטר",
         "pack_count": null,
-        "quantity_unit": "קילוגרם",
-        "quantity_value": 1,
+        "quantity_unit": "מיליליטר",
+        "quantity_value": 1000,
         "unit_of_measure": null,
-        "is_weighted": true
+        "is_weighted": false
       },
-      "identityHash": "fcadeff094dd6ff457b428c0a39e5899e8cf09ab3f2be8b39c88bc4de500c1b6",
-      "itemCode": "7290000363011",
+      "identityHash": "ea35cc865ff035cb512f5c93dc4e6753ba75b77913dca5b38f8ba08afd06e171",
+      "itemCode": "3068320017846",
       "manufacturers": [
         "לא ידוע"
       ],
       "names": [
-        "סלמי קוניאק מובחר טירת צבי במשקל"
+        "מים מינרלים אוויאן 1 ליטר"
       ],
       "quantityKeys": [
-        "1|קילוגרם"
-      ],
-      "rowCount": 20,
-      "stores": [
-        "002",
-        "003",
-        "012",
-        "014",
-        "015",
-        "018",
-        "019",
-        "020",
-        "022",
-        "025",
-        "030",
-        "051",
-        "052",
-        "092",
-        "094",
-        "503",
-        "512",
-        "514",
-        "515",
-        "519"
-      ],
-      "subChains": [
-        "000"
-      ],
-      "status": "blocked_weighted_internal"
-    },
-    {
-      "barcodeKind": "global_ean13",
-      "identity": {
-        "manufacturer_name": "לא ידוע",
-        "normalized_name": "נקניק סרוולט טירת צבי",
-        "pack_count": null,
-        "quantity_unit": "קילוגרם",
-        "quantity_value": 1,
-        "unit_of_measure": null,
-        "is_weighted": true
-      },
-      "identityHash": "b1f3d88beca5d979d34a0b8a45f49f2f3545ec5f2fcd03e3dcf6ac4ca1f61ba2",
-      "itemCode": "7290000363189",
-      "manufacturers": [
-        "לא ידוע"
-      ],
-      "names": [
-        "נקניק סרוולט טירת צבי"
-      ],
-      "quantityKeys": [
-        "1|קילוגרם"
-      ],
-      "rowCount": 16,
-      "stores": [
-        "003",
-        "007",
-        "014",
-        "015",
-        "018",
-        "019",
-        "020",
-        "021",
-        "022",
-        "024",
-        "051",
-        "052",
-        "503",
-        "514",
-        "515",
-        "519"
-      ],
-      "subChains": [
-        "000"
-      ],
-      "status": "blocked_weighted_internal"
-    },
-    {
-      "barcodeKind": "global_ean13",
-      "identity": {
-        "manufacturer_name": "לא ידוע",
-        "normalized_name": "סלמי מעושן איטלקי טירת צבי במשקל",
-        "pack_count": null,
-        "quantity_unit": "קילוגרם",
-        "quantity_value": 1,
-        "unit_of_measure": null,
-        "is_weighted": true
-      },
-      "identityHash": "c6052a8898817aa60dd5f3ac26e7770e37ec41ecabfd2cd87533801b7228c139",
-      "itemCode": "7290000363462",
-      "manufacturers": [
-        "לא ידוע"
-      ],
-      "names": [
-        "סלמי מעושן איטלקי טירת צבי במשקל"
-      ],
-      "quantityKeys": [
-        "1|קילוגרם"
-      ],
-      "rowCount": 24,
-      "stores": [
-        "002",
-        "003",
-        "006",
-        "007",
-        "010",
-        "012",
-        "014",
-        "015",
-        "018",
-        "019",
-        "020",
-        "022",
-        "023",
-        "024",
-        "030",
-        "051",
-        "052",
-        "094",
-        "502",
-        "503",
-        "512",
-        "514",
-        "515",
-        "519"
-      ],
-      "subChains": [
-        "000"
-      ],
-      "status": "blocked_weighted_internal"
-    },
-    {
-      "barcodeKind": "global_ean13",
-      "identity": {
-        "manufacturer_name": "לא ידוע",
-        "normalized_name": "נקניק תה טירת צבי במשקל",
-        "pack_count": null,
-        "quantity_unit": "קילוגרם",
-        "quantity_value": 1,
-        "unit_of_measure": null,
-        "is_weighted": true
-      },
-      "identityHash": "abf834f8191f5cc2c9348da646a742e1c4423c24930fe539f4b2e61e003f47c7",
-      "itemCode": "7290000363486",
-      "manufacturers": [
-        "לא ידוע"
-      ],
-      "names": [
-        "נקניק תה טירת צבי במשקל"
-      ],
-      "quantityKeys": [
-        "1|קילוגרם"
+        "1000|מיליליטר"
       ],
       "rowCount": 51,
       "stores": [
@@ -2310,8 +2052,117 @@
         "051",
         "052",
         "056",
-        "057",
         "058",
+        "059",
+        "061",
+        "063",
+        "068",
+        "070",
+        "071",
+        "073",
+        "074",
+        "075",
+        "079",
+        "080",
+        "082",
+        "083",
+        "084",
+        "085",
+        "087",
+        "088",
+        "089",
+        "091",
+        "092",
+        "093",
+        "094",
+        "156",
+        "502",
+        "503",
+        "512",
+        "514",
+        "515",
+        "519"
+      ],
+      "subChains": [
+        "000"
+      ],
+      "existingCanonicalProductId": "43154",
+      "existingCanonicalProducts": [
+        {
+          "canonicalProduct": {
+            "manufacturer_name": "לא ידוע",
+            "normalized_name": "מים מינרלים טבעיים מ",
+            "pack_count": null,
+            "quantity_unit": "ארגז",
+            "quantity_value": 1,
+            "unit_of_measure": null,
+            "is_weighted": null
+          },
+          "canonicalProductId": "43154",
+          "normalizedAlias": "3068320017846"
+        }
+      ],
+      "metadataDifferences": [
+        "normalized_name",
+        "quantity_value",
+        "quantity_unit"
+      ],
+      "structuredIdentityConflicts": [
+        "quantity_value",
+        "quantity_unit"
+      ],
+      "conflicts": [
+        "quantity_value",
+        "quantity_unit"
+      ],
+      "status": "blocked_global_barcode_structured_identity_conflict"
+    },
+    {
+      "barcodeKind": "global_ean13",
+      "identity": {
+        "manufacturer_name": "לא ידוע",
+        "normalized_name": "מים מינרלים אוויאן 330 מל",
+        "pack_count": null,
+        "quantity_unit": "מיליליטר",
+        "quantity_value": 330,
+        "unit_of_measure": null,
+        "is_weighted": false
+      },
+      "identityHash": "99012b8cf8bb0604f9c7bd28e35f01ae4a557a2da733b8c18a791f1a145a8553",
+      "itemCode": "3068320063003",
+      "manufacturers": [
+        "לא ידוע"
+      ],
+      "names": [
+        "מים מינרלים אוויאן 330 מל"
+      ],
+      "quantityKeys": [
+        "330|מיליליטר"
+      ],
+      "rowCount": 50,
+      "stores": [
+        "002",
+        "003",
+        "006",
+        "007",
+        "010",
+        "012",
+        "014",
+        "015",
+        "017",
+        "018",
+        "019",
+        "020",
+        "021",
+        "022",
+        "023",
+        "024",
+        "025",
+        "030",
+        "051",
+        "052",
+        "056",
+        "057",
         "059",
         "061",
         "063",
@@ -2344,47 +2195,1137 @@
       "subChains": [
         "000"
       ],
-      "status": "blocked_weighted_internal"
+      "existingCanonicalProductId": "43047",
+      "existingCanonicalProducts": [
+        {
+          "canonicalProduct": {
+            "manufacturer_name": "לא ידוע",
+            "normalized_name": "מים מינרלים טבעיים מ",
+            "pack_count": null,
+            "quantity_unit": "מיליליטרים",
+            "quantity_value": 330,
+            "unit_of_measure": null,
+            "is_weighted": null
+          },
+          "canonicalProductId": "43047",
+          "normalizedAlias": "3068320063003"
+        }
+      ],
+      "metadataDifferences": [
+        "normalized_name",
+        "quantity_unit"
+      ],
+      "structuredIdentityConflicts": [
+        "quantity_unit"
+      ],
+      "conflicts": [
+        "quantity_unit"
+      ],
+      "status": "blocked_global_barcode_structured_identity_conflict"
     },
     {
       "barcodeKind": "global_ean13",
       "identity": {
         "manufacturer_name": "לא ידוע",
-        "normalized_name": "מורטדלה בסגנון איטלקי עם זיתים בקג",
+        "normalized_name": "מים מינרלים אוויאן 500 מל",
         "pack_count": null,
-        "quantity_unit": "קילוגרם",
-        "quantity_value": 1,
+        "quantity_unit": "מיליליטר",
+        "quantity_value": 500,
         "unit_of_measure": null,
-        "is_weighted": true
+        "is_weighted": false
       },
-      "identityHash": "d2a4f67476d4fb4017dc1f19687aecc5a2368d56bd281c3de6ab814aa1739cf9",
-      "itemCode": "7290000364032",
+      "identityHash": "1471ca40b8e2c1f835458a0c2dadec2f68eff7ba4c9ed744ab240bd907c4478a",
+      "itemCode": "3068320128801",
       "manufacturers": [
         "לא ידוע"
       ],
       "names": [
-        "מורטדלה בסגנון איטלקי עם זיתים בקג"
+        "מים מינרלים אוויאן 500 מל"
       ],
       "quantityKeys": [
-        "1|קילוגרם"
+        "500|מיליליטר"
       ],
-      "rowCount": 10,
+      "rowCount": 41,
       "stores": [
+        "002",
+        "003",
         "006",
+        "007",
         "010",
+        "012",
+        "014",
+        "015",
+        "018",
+        "019",
+        "020",
+        "021",
+        "022",
         "023",
-        "025",
+        "024",
         "051",
         "052",
+        "056",
+        "057",
+        "058",
         "059",
+        "061",
+        "063",
+        "070",
         "071",
+        "073",
+        "074",
+        "079",
+        "080",
+        "082",
+        "083",
         "085",
-        "092"
+        "089",
+        "091",
+        "093",
+        "502",
+        "503",
+        "512",
+        "514",
+        "515",
+        "519"
       ],
       "subChains": [
         "000"
       ],
-      "status": "blocked_weighted_internal"
+      "existingCanonicalProductId": "42602",
+      "existingCanonicalProducts": [
+        {
+          "canonicalProduct": {
+            "manufacturer_name": "לא ידוע",
+            "normalized_name": "מים מינרלים טבעיים מ",
+            "pack_count": null,
+            "quantity_unit": "מיליליטרים",
+            "quantity_value": 500,
+            "unit_of_measure": null,
+            "is_weighted": null
+          },
+          "canonicalProductId": "42602",
+          "normalizedAlias": "3068320128801"
+        }
+      ],
+      "metadataDifferences": [
+        "normalized_name",
+        "quantity_unit"
+      ],
+      "structuredIdentityConflicts": [
+        "quantity_unit"
+      ],
+      "conflicts": [
+        "quantity_unit"
+      ],
+      "status": "blocked_global_barcode_structured_identity_conflict"
+    },
+    {
+      "barcodeKind": "global_upca",
+      "identity": {
+        "manufacturer_name": "לא ידוע",
+        "normalized_name": "אטריות אורז דקות 454 גרם",
+        "pack_count": null,
+        "quantity_unit": "גרם",
+        "quantity_value": 454,
+        "unit_of_measure": null,
+        "is_weighted": false
+      },
+      "identityHash": "858c860b3debcf9e1d5c4bb3d8149afa68e2cad1eb3bd7d826c0ca1cfc1007f3",
+      "itemCode": "308910525744",
+      "manufacturers": [
+        "לא ידוע"
+      ],
+      "names": [
+        "אטריות אורז דקות 454 גרם"
+      ],
+      "quantityKeys": [
+        "454|גרם"
+      ],
+      "rowCount": 48,
+      "stores": [
+        "002",
+        "006",
+        "007",
+        "010",
+        "012",
+        "014",
+        "015",
+        "018",
+        "019",
+        "020",
+        "021",
+        "022",
+        "023",
+        "024",
+        "025",
+        "030",
+        "051",
+        "052",
+        "056",
+        "057",
+        "058",
+        "059",
+        "061",
+        "063",
+        "070",
+        "071",
+        "073",
+        "074",
+        "075",
+        "079",
+        "080",
+        "082",
+        "083",
+        "084",
+        "085",
+        "087",
+        "088",
+        "089",
+        "091",
+        "092",
+        "093",
+        "094",
+        "156",
+        "502",
+        "512",
+        "514",
+        "515",
+        "519"
+      ],
+      "subChains": [
+        "000"
+      ],
+      "existingCanonicalProductId": "42170",
+      "existingCanonicalProducts": [
+        {
+          "canonicalProduct": {
+            "manufacturer_name": "לא ידוע",
+            "normalized_name": "אטריות אורז דקות 454",
+            "pack_count": null,
+            "quantity_unit": "גרמים",
+            "quantity_value": 454,
+            "unit_of_measure": null,
+            "is_weighted": null
+          },
+          "canonicalProductId": "42170",
+          "normalizedAlias": "308910525744"
+        }
+      ],
+      "metadataDifferences": [
+        "normalized_name",
+        "quantity_unit"
+      ],
+      "structuredIdentityConflicts": [
+        "quantity_unit"
+      ],
+      "conflicts": [
+        "quantity_unit"
+      ],
+      "status": "blocked_global_barcode_structured_identity_conflict"
+    },
+    {
+      "barcodeKind": "global_ean13",
+      "identity": {
+        "manufacturer_name": "לא ידוע",
+        "normalized_name": "מפיץ ריח למדיח בניחוח לימון פיניש",
+        "pack_count": null,
+        "quantity_unit": "יחידות",
+        "quantity_value": 1,
+        "unit_of_measure": null,
+        "is_weighted": false
+      },
+      "identityHash": "d1adeec2340f4a78210330173b5bca90726a9dd7f1bb54cc3158588ac1c16fa5",
+      "itemCode": "3141360054405",
+      "manufacturers": [
+        "לא ידוע"
+      ],
+      "names": [
+        "מפיץ ריח למדיח בניחוח לימון פיניש"
+      ],
+      "quantityKeys": [
+        "1|יחידות"
+      ],
+      "rowCount": 31,
+      "stores": [
+        "002",
+        "003",
+        "006",
+        "007",
+        "010",
+        "012",
+        "014",
+        "015",
+        "018",
+        "019",
+        "021",
+        "022",
+        "023",
+        "024",
+        "025",
+        "030",
+        "052",
+        "057",
+        "061",
+        "082",
+        "085",
+        "088",
+        "089",
+        "093",
+        "156",
+        "502",
+        "503",
+        "512",
+        "514",
+        "515",
+        "519"
+      ],
+      "subChains": [
+        "000"
+      ],
+      "existingCanonicalProductId": "474",
+      "existingCanonicalProducts": [
+        {
+          "canonicalProduct": {
+            "manufacturer_name": "רקיט בנקיזר",
+            "normalized_name": "מ ריח למדיח לימון4 פיניש",
+            "pack_count": null,
+            "quantity_unit": "מיליליטר",
+            "quantity_value": 4,
+            "unit_of_measure": null,
+            "is_weighted": null
+          },
+          "canonicalProductId": "474",
+          "normalizedAlias": "3141360054405"
+        }
+      ],
+      "metadataDifferences": [
+        "normalized_name",
+        "manufacturer_name",
+        "quantity_value",
+        "quantity_unit"
+      ],
+      "structuredIdentityConflicts": [
+        "quantity_value",
+        "quantity_unit"
+      ],
+      "conflicts": [
+        "quantity_value",
+        "quantity_unit"
+      ],
+      "status": "blocked_global_barcode_structured_identity_conflict"
+    },
+    {
+      "barcodeKind": "global_ean13",
+      "identity": {
+        "manufacturer_name": "לא ידוע",
+        "normalized_name": "אלוויר חמאה נורמנדי מלוחה 200 גרם",
+        "pack_count": null,
+        "quantity_unit": "גרם",
+        "quantity_value": 200,
+        "unit_of_measure": null,
+        "is_weighted": false
+      },
+      "identityHash": "a391be8077b6c45f9fc6e11d3e038d4ec48f2dedcdcea5b6c4942641b284251c",
+      "itemCode": "3161911393210",
+      "manufacturers": [
+        "לא ידוע"
+      ],
+      "names": [
+        "אלוויר חמאה נורמנדי מלוחה 200 גרם"
+      ],
+      "quantityKeys": [
+        "200|גרם"
+      ],
+      "rowCount": 17,
+      "stores": [
+        "002",
+        "003",
+        "006",
+        "007",
+        "010",
+        "014",
+        "018",
+        "019",
+        "023",
+        "024",
+        "025",
+        "051",
+        "052",
+        "502",
+        "503",
+        "514",
+        "519"
+      ],
+      "subChains": [
+        "000"
+      ],
+      "existingCanonicalProductId": "42658",
+      "existingCanonicalProducts": [
+        {
+          "canonicalProduct": {
+            "manufacturer_name": "לא ידוע",
+            "normalized_name": "חמאת נורמנדי מלוחה 2",
+            "pack_count": null,
+            "quantity_unit": "גרמים",
+            "quantity_value": 200,
+            "unit_of_measure": null,
+            "is_weighted": null
+          },
+          "canonicalProductId": "42658",
+          "normalizedAlias": "3161911393210"
+        }
+      ],
+      "metadataDifferences": [
+        "normalized_name",
+        "quantity_unit"
+      ],
+      "structuredIdentityConflicts": [
+        "quantity_unit"
+      ],
+      "conflicts": [
+        "quantity_unit"
+      ],
+      "status": "blocked_global_barcode_structured_identity_conflict"
+    },
+    {
+      "barcodeKind": "global_ean13",
+      "identity": {
+        "manufacturer_name": "לא ידוע",
+        "normalized_name": "מיני מדליינס סאן מישל 175 גרם",
+        "pack_count": null,
+        "quantity_unit": "גרם",
+        "quantity_value": 175,
+        "unit_of_measure": null,
+        "is_weighted": false
+      },
+      "identityHash": "abfa03dd65c1334beb434256a1cb48ad3677eef7baea83aa9c1cb7e5c6247a55",
+      "itemCode": "3178530402353",
+      "manufacturers": [
+        "לא ידוע"
+      ],
+      "names": [
+        "מיני מדליינס סאן מישל 175 גרם"
+      ],
+      "quantityKeys": [
+        "175|גרם"
+      ],
+      "rowCount": 51,
+      "stores": [
+        "002",
+        "003",
+        "006",
+        "007",
+        "010",
+        "012",
+        "014",
+        "015",
+        "017",
+        "018",
+        "019",
+        "020",
+        "021",
+        "022",
+        "023",
+        "024",
+        "025",
+        "030",
+        "051",
+        "052",
+        "056",
+        "058",
+        "059",
+        "061",
+        "063",
+        "068",
+        "070",
+        "071",
+        "073",
+        "074",
+        "075",
+        "079",
+        "080",
+        "082",
+        "083",
+        "084",
+        "085",
+        "087",
+        "088",
+        "089",
+        "091",
+        "092",
+        "093",
+        "094",
+        "156",
+        "502",
+        "503",
+        "512",
+        "514",
+        "515",
+        "519"
+      ],
+      "subChains": [
+        "000"
+      ],
+      "existingCanonicalProductId": "41215",
+      "existingCanonicalProducts": [
+        {
+          "canonicalProduct": {
+            "manufacturer_name": "לא ידוע",
+            "normalized_name": "עוגיות רכות מיני מדל",
+            "pack_count": null,
+            "quantity_unit": "גרמים",
+            "quantity_value": 175,
+            "unit_of_measure": null,
+            "is_weighted": null
+          },
+          "canonicalProductId": "41215",
+          "normalizedAlias": "3178530402353"
+        }
+      ],
+      "metadataDifferences": [
+        "normalized_name",
+        "quantity_unit"
+      ],
+      "structuredIdentityConflicts": [
+        "quantity_unit"
+      ],
+      "conflicts": [
+        "quantity_unit"
+      ],
+      "status": "blocked_global_barcode_structured_identity_conflict"
+    },
+    {
+      "barcodeKind": "global_ean13",
+      "identity": {
+        "manufacturer_name": "לא ידוע",
+        "normalized_name": "מיני מדליינס לימון סאן מישל 175 גרם",
+        "pack_count": null,
+        "quantity_unit": "גרם",
+        "quantity_value": 175,
+        "unit_of_measure": null,
+        "is_weighted": false
+      },
+      "identityHash": "78bbfce0c32b74feacda846428e920f7c84a7db55e6a8039da0f03f447bfee76",
+      "itemCode": "3178530423662",
+      "manufacturers": [
+        "לא ידוע"
+      ],
+      "names": [
+        "מיני מדליינס לימון סאן מישל 175 גרם"
+      ],
+      "quantityKeys": [
+        "175|גרם"
+      ],
+      "rowCount": 16,
+      "stores": [
+        "002",
+        "003",
+        "014",
+        "018",
+        "020",
+        "024",
+        "068",
+        "070",
+        "087",
+        "091",
+        "093",
+        "156",
+        "502",
+        "503",
+        "512",
+        "514"
+      ],
+      "subChains": [
+        "000"
+      ],
+      "existingCanonicalProductId": "43880",
+      "existingCanonicalProducts": [
+        {
+          "canonicalProduct": {
+            "manufacturer_name": "לא ידוע",
+            "normalized_name": "עוגיות מיני מדלן רכו",
+            "pack_count": null,
+            "quantity_unit": "גרמים",
+            "quantity_value": 175,
+            "unit_of_measure": null,
+            "is_weighted": null
+          },
+          "canonicalProductId": "43880",
+          "normalizedAlias": "3178530423662"
+        }
+      ],
+      "metadataDifferences": [
+        "normalized_name",
+        "quantity_unit"
+      ],
+      "structuredIdentityConflicts": [
+        "quantity_unit"
+      ],
+      "conflicts": [
+        "quantity_unit"
+      ],
+      "status": "blocked_global_barcode_structured_identity_conflict"
+    },
+    {
+      "barcodeKind": "global_ean13",
+      "identity": {
+        "manufacturer_name": "לא ידוע",
+        "normalized_name": "מים מינרלים פרייה 1 ליטר",
+        "pack_count": null,
+        "quantity_unit": "מיליליטר",
+        "quantity_value": 1000,
+        "unit_of_measure": null,
+        "is_weighted": false
+      },
+      "identityHash": "1ea887c67637c5d08dc751480b3ad0ad00932ed95da195e616f770e82246ec34",
+      "itemCode": "3179732348913",
+      "manufacturers": [
+        "לא ידוע"
+      ],
+      "names": [
+        "מים מינרלים פרייה 1 ליטר"
+      ],
+      "quantityKeys": [
+        "1000|מיליליטר"
+      ],
+      "rowCount": 43,
+      "stores": [
+        "002",
+        "003",
+        "006",
+        "007",
+        "010",
+        "012",
+        "014",
+        "015",
+        "018",
+        "020",
+        "021",
+        "022",
+        "023",
+        "024",
+        "025",
+        "030",
+        "051",
+        "056",
+        "057",
+        "058",
+        "061",
+        "063",
+        "068",
+        "071",
+        "073",
+        "074",
+        "075",
+        "079",
+        "080",
+        "083",
+        "084",
+        "085",
+        "089",
+        "092",
+        "093",
+        "094",
+        "156",
+        "502",
+        "503",
+        "512",
+        "514",
+        "515",
+        "519"
+      ],
+      "subChains": [
+        "000"
+      ],
+      "existingCanonicalProductId": "564",
+      "existingCanonicalProducts": [
+        {
+          "canonicalProduct": {
+            "manufacturer_name": "נסטלה ווטרס ספלאי",
+            "normalized_name": "מים מינרלים מוגז פרייה1ל",
+            "pack_count": null,
+            "quantity_unit": "ליטר",
+            "quantity_value": 1,
+            "unit_of_measure": null,
+            "is_weighted": null
+          },
+          "canonicalProductId": "564",
+          "normalizedAlias": "3179732348913"
+        }
+      ],
+      "metadataDifferences": [
+        "normalized_name",
+        "manufacturer_name",
+        "quantity_value",
+        "quantity_unit"
+      ],
+      "structuredIdentityConflicts": [
+        "quantity_value",
+        "quantity_unit"
+      ],
+      "conflicts": [
+        "quantity_value",
+        "quantity_unit"
+      ],
+      "status": "blocked_global_barcode_structured_identity_conflict"
+    },
+    {
+      "barcodeKind": "global_ean13",
+      "identity": {
+        "manufacturer_name": "לא ידוע",
+        "normalized_name": "קממבר 250 גר",
+        "pack_count": null,
+        "quantity_unit": "גרם",
+        "quantity_value": 250,
+        "unit_of_measure": null,
+        "is_weighted": false
+      },
+      "identityHash": "915635a0ffb8f140b8def94c32e43fdfc77a0578404d7ea4c17d8574c5c5863b",
+      "itemCode": "3254550033279",
+      "manufacturers": [
+        "לא ידוע"
+      ],
+      "names": [
+        "קממבר 250 גר"
+      ],
+      "quantityKeys": [
+        "250|גרם"
+      ],
+      "rowCount": 19,
+      "stores": [
+        "002",
+        "003",
+        "007",
+        "014",
+        "015",
+        "017",
+        "018",
+        "019",
+        "022",
+        "024",
+        "025",
+        "051",
+        "052",
+        "092",
+        "502",
+        "503",
+        "514",
+        "515",
+        "519"
+      ],
+      "subChains": [
+        "000"
+      ],
+      "existingCanonicalProductId": "41216",
+      "existingCanonicalProducts": [
+        {
+          "canonicalProduct": {
+            "manufacturer_name": "לא ידוע",
+            "normalized_name": "גבינת קממבר 250 גרם",
+            "pack_count": null,
+            "quantity_unit": "גרמים",
+            "quantity_value": 250,
+            "unit_of_measure": null,
+            "is_weighted": null
+          },
+          "canonicalProductId": "41216",
+          "normalizedAlias": "3254550033279"
+        }
+      ],
+      "metadataDifferences": [
+        "normalized_name",
+        "quantity_unit"
+      ],
+      "structuredIdentityConflicts": [
+        "quantity_unit"
+      ],
+      "conflicts": [
+        "quantity_unit"
+      ],
+      "status": "blocked_global_barcode_structured_identity_conflict"
+    },
+    {
+      "barcodeKind": "global_ean13",
+      "identity": {
+        "manufacturer_name": "לא ידוע",
+        "normalized_name": "ויסקי היילנד קווין בלנדד 1 ליטר",
+        "pack_count": null,
+        "quantity_unit": "מיליליטר",
+        "quantity_value": 1000,
+        "unit_of_measure": null,
+        "is_weighted": false
+      },
+      "identityHash": "6ac371a8b5774f347cd3d4e3981b23de0ce6df08923679d296bb3cf4da7ef298",
+      "itemCode": "3267682136176",
+      "manufacturers": [
+        "לא ידוע"
+      ],
+      "names": [
+        "ויסקי היילנד קווין בלנדד 1 ליטר"
+      ],
+      "quantityKeys": [
+        "1000|מיליליטר"
+      ],
+      "rowCount": 43,
+      "stores": [
+        "002",
+        "003",
+        "006",
+        "007",
+        "010",
+        "012",
+        "014",
+        "015",
+        "017",
+        "018",
+        "019",
+        "020",
+        "021",
+        "022",
+        "023",
+        "024",
+        "025",
+        "030",
+        "051",
+        "052",
+        "057",
+        "058",
+        "061",
+        "063",
+        "070",
+        "074",
+        "075",
+        "079",
+        "080",
+        "082",
+        "084",
+        "088",
+        "089",
+        "091",
+        "092",
+        "093",
+        "094",
+        "502",
+        "503",
+        "512",
+        "514",
+        "515",
+        "519"
+      ],
+      "subChains": [
+        "000"
+      ],
+      "existingCanonicalProductId": "49023",
+      "existingCanonicalProducts": [
+        {
+          "canonicalProduct": {
+            "manufacturer_name": null,
+            "normalized_name": "ויסקי היילנד קווין ב",
+            "pack_count": null,
+            "quantity_unit": "ליטר",
+            "quantity_value": 1,
+            "unit_of_measure": null,
+            "is_weighted": null
+          },
+          "canonicalProductId": "49023",
+          "normalizedAlias": "3267682136176"
+        }
+      ],
+      "metadataDifferences": [
+        "normalized_name",
+        "quantity_value",
+        "quantity_unit"
+      ],
+      "structuredIdentityConflicts": [
+        "quantity_value",
+        "quantity_unit"
+      ],
+      "conflicts": [
+        "quantity_value",
+        "quantity_unit"
+      ],
+      "status": "blocked_global_barcode_structured_identity_conflict"
+    },
+    {
+      "barcodeKind": "global_ean13",
+      "identity": {
+        "manufacturer_name": "לא ידוע",
+        "normalized_name": "וניה תחבושות מקסי לאחר יום 14 יחידות",
+        "pack_count": null,
+        "quantity_unit": "גרם",
+        "quantity_value": 160,
+        "unit_of_measure": null,
+        "is_weighted": false
+      },
+      "identityHash": "a4be76285fd3d113499764e42597e175aaeb8f01db93c48b451b75e8ba8244f6",
+      "itemCode": "3278940918823",
+      "manufacturers": [
+        "לא ידוע"
+      ],
+      "names": [
+        "וניה תחבושות מקסי לאחר יום 14 יחידות"
+      ],
+      "quantityKeys": [
+        "160|גרם"
+      ],
+      "rowCount": 7,
+      "stores": [
+        "003",
+        "006",
+        "014",
+        "015",
+        "018",
+        "019",
+        "503"
+      ],
+      "subChains": [
+        "000"
+      ],
+      "existingCanonicalProductId": "645",
+      "existingCanonicalProducts": [
+        {
+          "canonicalProduct": {
+            "manufacturer_name": "JOHNSON&JOHNSON",
+            "normalized_name": "תחבושות מקסי סופר 14 יח",
+            "pack_count": null,
+            "quantity_unit": "יחידות",
+            "quantity_value": 1,
+            "unit_of_measure": null,
+            "is_weighted": null
+          },
+          "canonicalProductId": "645",
+          "normalizedAlias": "3278940918823"
+        }
+      ],
+      "metadataDifferences": [
+        "normalized_name",
+        "manufacturer_name",
+        "quantity_value",
+        "quantity_unit"
+      ],
+      "structuredIdentityConflicts": [
+        "quantity_value",
+        "quantity_unit"
+      ],
+      "conflicts": [
+        "quantity_value",
+        "quantity_unit"
+      ],
+      "status": "blocked_global_barcode_structured_identity_conflict"
+    },
+    {
+      "barcodeKind": "global_ean13",
+      "identity": {
+        "manufacturer_name": "לא ידוע",
+        "normalized_name": "מלח ים קלטי גרונד 1 קג",
+        "pack_count": null,
+        "quantity_unit": "גרם",
+        "quantity_value": 1000,
+        "unit_of_measure": null,
+        "is_weighted": false
+      },
+      "identityHash": "c9832bee466a5dbb9999d0142b49624d9b384f687d3d0780d48352fc67c769f8",
+      "itemCode": "3445850070778",
+      "manufacturers": [
+        "לא ידוע"
+      ],
+      "names": [
+        "מלח ים קלטי גרונד 1 קג"
+      ],
+      "quantityKeys": [
+        "1000|גרם"
+      ],
+      "rowCount": 10,
+      "stores": [
+        "003",
+        "007",
+        "015",
+        "018",
+        "019",
+        "020",
+        "025",
+        "503",
+        "515",
+        "519"
+      ],
+      "subChains": [
+        "000"
+      ],
+      "existingCanonicalProductId": "1049",
+      "existingCanonicalProducts": [
+        {
+          "canonicalProduct": {
+            "manufacturer_name": "לס סלינס דה גרנד",
+            "normalized_name": "מלח ים אטלנטי 1 קג",
+            "pack_count": null,
+            "quantity_unit": "קילוגרם",
+            "quantity_value": 1,
+            "unit_of_measure": null,
+            "is_weighted": null
+          },
+          "canonicalProductId": "1049",
+          "normalizedAlias": "3445850070778"
+        }
+      ],
+      "metadataDifferences": [
+        "normalized_name",
+        "manufacturer_name",
+        "quantity_value",
+        "quantity_unit"
+      ],
+      "structuredIdentityConflicts": [
+        "quantity_value",
+        "quantity_unit"
+      ],
+      "conflicts": [
+        "quantity_value",
+        "quantity_unit"
+      ],
+      "status": "blocked_global_barcode_structured_identity_conflict"
+    },
+    {
+      "barcodeKind": "global_ean13",
+      "identity": {
+        "manufacturer_name": "לא ידוע",
+        "normalized_name": "שמן גונסונס בייבי 5",
+        "pack_count": null,
+        "quantity_unit": "יחידות",
+        "quantity_value": 1,
+        "unit_of_measure": null,
+        "is_weighted": false
+      },
+      "identityHash": "46176977ebbaf7f4521a17864e5194a17d6a386dc96cedf72f19cbe9f4ef6b30",
+      "itemCode": "3574660058857",
+      "manufacturers": [
+        "לא ידוע"
+      ],
+      "names": [
+        "שמן גונסונס בייבי 5"
+      ],
+      "quantityKeys": [
+        "1|יחידות"
+      ],
+      "rowCount": 17,
+      "stores": [
+        "002",
+        "003",
+        "014",
+        "015",
+        "018",
+        "019",
+        "022",
+        "023",
+        "025",
+        "051",
+        "052",
+        "080",
+        "502",
+        "503",
+        "514",
+        "515",
+        "519"
+      ],
+      "subChains": [
+        "000"
+      ],
+      "existingCanonicalProductId": "1176",
+      "existingCanonicalProducts": [
+        {
+          "canonicalProduct": {
+            "manufacturer_name": "CILAG GMBH INTERNATIONAL",
+            "normalized_name": "גונסון בייבי שמן 500 מל",
+            "pack_count": null,
+            "quantity_unit": "מיליליטר",
+            "quantity_value": 500,
+            "unit_of_measure": null,
+            "is_weighted": null
+          },
+          "canonicalProductId": "1176",
+          "normalizedAlias": "3574660058857"
+        }
+      ],
+      "metadataDifferences": [
+        "normalized_name",
+        "manufacturer_name",
+        "quantity_value",
+        "quantity_unit"
+      ],
+      "structuredIdentityConflicts": [
+        "quantity_value",
+        "quantity_unit"
+      ],
+      "conflicts": [
+        "quantity_value",
+        "quantity_unit"
+      ],
+      "status": "blocked_global_barcode_structured_identity_conflict"
+    },
+    {
+      "barcodeKind": "global_ean13",
+      "identity": {
+        "manufacturer_name": "לא ידוע",
+        "normalized_name": "קרם ידיים קל סדרה נורבגית נוטרוגינה 50 מ",
+        "pack_count": null,
+        "quantity_unit": "מיליליטר",
+        "quantity_value": 50,
+        "unit_of_measure": null,
+        "is_weighted": false
+      },
+      "identityHash": "0799364c270e9a543c458a82afb223a7d6ec46d401794e21ebe00d0280afafe7",
+      "itemCode": "3574660239829",
+      "manufacturers": [
+        "לא ידוע"
+      ],
+      "names": [
+        "קרם ידיים קל סדרה נורבגית נוטרוגינה 50 מ"
+      ],
+      "quantityKeys": [
+        "50|מיליליטר"
+      ],
+      "rowCount": 9,
+      "stores": [
+        "002",
+        "014",
+        "015",
+        "019",
+        "023",
+        "502",
+        "503",
+        "515",
+        "519"
+      ],
+      "subChains": [
+        "000"
+      ],
+      "existingCanonicalProductId": "1181",
+      "existingCanonicalProducts": [
+        {
+          "canonicalProduct": {
+            "manufacturer_name": "JOHNSON&JOHNSON",
+            "normalized_name": "קרם ידיים ניוטרוגינה 75",
+            "pack_count": null,
+            "quantity_unit": "מיליליטר",
+            "quantity_value": 75,
+            "unit_of_measure": null,
+            "is_weighted": null
+          },
+          "canonicalProductId": "1181",
+          "normalizedAlias": "3574660239829"
+        }
+      ],
+      "metadataDifferences": [
+        "normalized_name",
+        "manufacturer_name",
+        "quantity_value"
+      ],
+      "structuredIdentityConflicts": [
+        "quantity_value"
+      ],
+      "conflicts": [
+        "quantity_value"
+      ],
+      "status": "blocked_global_barcode_structured_identity_conflict"
     }
   ],
   "status": "blocked_conflicts_present"

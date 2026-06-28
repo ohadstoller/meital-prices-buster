@@ -161,8 +161,7 @@ Add implementation support and tests for:
 - Existing-canonical reuse:
   - name/manufacturer drift remains accepted with advisory differences;
   - quantity/unit/pack differences on exactly-one existing global canonical are
-    accepted as advisory source metadata drift when both sides expose
-    comparable values;
+    blocked when both sides expose comparable values;
   - multiple existing canonicals for one global barcode still block reuse.
 - Compact collision report mode with sample limits.
 - Negative DB-write tests for non-allowlisted database URLs.

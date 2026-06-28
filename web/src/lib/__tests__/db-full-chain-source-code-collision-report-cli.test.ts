@@ -183,7 +183,7 @@ describe("full-chain source-code collision report CLI", () => {
     ]));
   });
 
-  it("accepts Tiv Taam reuse of a single existing canonical with structured identity drift", () => {
+  it("blocks Tiv Taam reuse of an existing canonical when structured identity drifts", () => {
     const tempRoot = createTempRoot();
     const fixturePath = writeJson(tempRoot, "staging.json", {
       snapshot: { id: "fixture", snapshot_date: "2026-06-28" },
@@ -264,8 +264,8 @@ describe("full-chain source-code collision report CLI", () => {
         chainKey: "tiv_taam",
       },
       counts: {
-        accepted_existing_global_canonical: 2,
-        blocked_global_barcode_structured_identity_conflict: 0,
+        accepted_existing_global_canonical: 1,
+        blocked_global_barcode_structured_identity_conflict: 1,
       },
       reportDetail: "summary",
     });
@@ -278,14 +278,16 @@ describe("full-chain source-code collision report CLI", () => {
         status: "accepted_existing_global_canonical",
         structuredIdentityConflicts: [],
       }),
+    ]));
+    expect(report.blockedCodesSample).toEqual([
       expect.objectContaining({
+        conflicts: ["quantity_value", "pack_count"],
         itemCode: "7290012345678",
         metadataDifferences: expect.arrayContaining(["normalized_name", "quantity_value", "pack_count"]),
-        status: "accepted_existing_global_canonical",
+        status: "blocked_global_barcode_structured_identity_conflict",
         structuredIdentityConflicts: ["quantity_value", "pack_count"],
       }),
-    ]));
-    expect(report.blockedCodesSample).toEqual([]);
+    ]);
   });
 
   it("ignores schema-unsupported existing-canonical fields in drift evidence", () => {
