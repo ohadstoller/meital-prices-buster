@@ -537,6 +537,7 @@ function buildReport({ databaseResult, input, mode, options }) {
     },
     coverage: input.coverage,
     databaseResult,
+    executionScope: buildExecutionScope(options, mode),
     generatedAt: new Date().toISOString(),
     inputRefs: {
       ...input.inputRefs,
@@ -562,6 +563,23 @@ function buildReport({ databaseResult, input, mode, options }) {
             ? "dry_run_metadata_coverage_gap"
             : "dry_run_valid",
     storeIdStrategy: input.storeIdStrategy,
+  };
+}
+
+function buildExecutionScope(options, mode) {
+  if (!options.databaseUrl) {
+    return {
+      targetDatabase: null,
+      targetHost: null,
+      writeScope: "no_database_write",
+    };
+  }
+
+  const target = parsePostgresDatabaseTarget(options.databaseUrl);
+  return {
+    targetDatabase: target.database,
+    targetHost: target.host,
+    writeScope: mode === "dry-run" ? "no_database_write" : "local_db_only",
   };
 }
 

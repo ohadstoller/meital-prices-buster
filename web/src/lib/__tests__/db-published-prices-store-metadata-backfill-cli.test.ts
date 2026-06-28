@@ -212,6 +212,11 @@ describe("published-prices store metadata backfill CLI", () => {
         parsedPriceFullStores: 2,
         parsedStoresMetadata: 2,
       },
+      executionScope: {
+        targetDatabase: null,
+        targetHost: null,
+        writeScope: "no_database_write",
+      },
       mode: "dry-run",
       status: "dry_run_valid",
       storeIdStrategy: "store_id",
