@@ -29,6 +29,8 @@ Start here, then open only the referenced artifact needed for the question.
 | Osher Ad local operational import | [`osher-ad-local-operational-import-2026-06-27.md`](./osher-ad-local-operational-import-2026-06-27.md) | Local Osher runtime catalog materialization with collision, metadata, promo, and verify gates |
 | Osher Ad real-receipt OCR boundary | [`osher-ad-real-receipt-ocr-no-match-local-e2e-2026-06-27.json`](./osher-ad-real-receipt-ocr-no-match-local-e2e-2026-06-27.json) | Real Osher receipt browser smoke proving OCR/no-match handling without unsafe catalog fallback |
 | Combined DB real-receipt regression | [`osher-ad-combined-db-rami-real-receipt-local-e2e-2026-06-27.json`](./osher-ad-combined-db-rami-real-receipt-local-e2e-2026-06-27.json) | Real Rami receipt browser/share smoke against the Osher combined local DB |
+| Tiv Taam local operational import | [`tiv-taam-local-operational-import-2026-06-28.md`](./tiv-taam-local-operational-import-2026-06-28.md) | Local Tiv runtime catalog materialization with collision, metadata, promo, runtime, and replay gates |
+| Tiv Taam real-receipt runtime replay | [`tiv-taam-real-receipt-runtime-replay-local-e2e-2026-06-28.json`](./tiv-taam-real-receipt-runtime-replay-local-e2e-2026-06-28.json) | Three real-receipt-derived replays through scan/chat/share against the Tiv combined local DB |
 
 ## Heavy Artifacts
 
@@ -43,6 +45,11 @@ large for routine status context:
   keeps accepted/blocked source-code detail because the local import snapshot is
   bound to its SHA; start with
   [`osher-ad-local-operational-import-2026-06-27.md`](./osher-ad-local-operational-import-2026-06-27.md)
+  for routine status.
+- [`tiv-taam-source-code-collision-summary-2026-06-28.json`](./tiv-taam-source-code-collision-summary-2026-06-28.json)
+  keeps accepted/blocked source-code detail because the local import snapshot is
+  bound to its SHA; start with
+  [`tiv-taam-local-operational-import-2026-06-28.md`](./tiv-taam-local-operational-import-2026-06-28.md)
   for routine status.
 
 Use the matching `.md` summaries or decision JSON first. Open the heavy JSON

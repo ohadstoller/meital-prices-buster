@@ -1,0 +1,660 @@
+{
+  "artifact": "tiv_taam_real_receipt_runtime_replay_local_e2e",
+  "artifactVersion": "1.0",
+  "generatedAt": "2026-06-28T00:49:39.819Z",
+  "baseUrl": "http://127.0.0.1:3035",
+  "databaseRef": "postgresql:///meital_combined_tiv_taam_local_20260628",
+  "writeScope": "local_db_only",
+  "source": "prior successful OCR smoke artifacts, replayed as manual receipt lines because Google Vision key is not available in this worktree",
+  "ocrImageE2eStatus": "blocked_google_vision_api_key_not_available_in_worktree",
+  "results": [
+    {
+      "id": "shufersal_jpeg",
+      "receipt": "shufersal.jpeg",
+      "sourceArtifact": "tmp/osher-ad-cross-receipt-smoke-2026-06-27/user-three-receipt-osher-cheaper-scan.json",
+      "status": 200,
+      "sessionIdPresent": true,
+      "inputRows": 3,
+      "scan": {
+        "products": 3,
+        "unmatched": 0,
+        "locatedRows": 3,
+        "locatedButNotCheaper": 0,
+        "trueUnmatched": 0,
+        "unmatchedReasonCounts": {},
+        "cheapestChainCounts": {
+          "שופרסל": 3
+        },
+        "matchTypeCounts": {
+          "barcode": 1,
+          "chain_short_code": 2
+        },
+        "tivTaamCheaperProducts": 0,
+        "capabilityFlags": {
+          "dbSeedRead": true,
+          "sourceCodeExactMatchingEnabled": true,
+          "activeAliasMatchingEnabled": false,
+          "broadFuzzyMatchingEnabled": false,
+          "canonicalIdentityDiagnosticLookupEnabled": false,
+          "fuzzyMatchingEnabled": false,
+          "guardedRuntimeCandidateMatchingEnabled": true,
+          "chainShortCodeMatchingEnabled": true,
+          "matchingMode": "guarded_runtime_candidates",
+          "runtimeCandidateMatchingEnabled": true,
+          "ocrProviderConfigured": false,
+          "ocrProviderExecutionAllowed": false,
+          "storePricesAvailable": true,
+          "livePriceComparisonReady": true,
+          "comparisonScope": {
+            "mode": "approved_evidence_store_set",
+            "chainCount": 4,
+            "storeCount": 629,
+            "includesBroaderProofStores": false,
+            "releaseStatus": "diagnostic_until_live_smoke"
+          }
+        },
+        "debugSummary": {
+          "parsedRows": 3,
+          "normalizedRows": 3,
+          "barcodeMatches": 1,
+          "barcodeMisses": 0,
+          "aliasMatches": 0,
+          "aliasAttempts": 0,
+          "runtimeCandidateMatches": 0,
+          "cheaperRows": 3,
+          "locatedButNotCheaperRows": 0,
+          "unmatchedRows": 0
+        }
+      },
+      "chatStep": {
+        "status": 200,
+        "products": 2,
+        "totalPages": 2
+      },
+      "share": {
+        "status": 200,
+        "contentType": "image/png",
+        "bytes": 25859,
+        "pngSignatureValid": true
+      },
+      "matchedProducts": [
+        {
+          "id": "mvp_1_16306",
+          "name": "ביסבול 700 גרם תפוגן",
+          "barcode": "7290011860271",
+          "pricePaid": 15.79,
+          "priceFair": 12.9,
+          "diff": 2.89,
+          "cheapestChain": "שופרסל",
+          "cheapestStore": "שופרסל שערי רווחה",
+          "matchType": "barcode",
+          "matchEvidence": {
+            "kind": "global_barcode",
+            "matchedValue": "7290011860271",
+            "sourceName": "ביסבול 700 גרם תפוגן",
+            "sourceBacked": true,
+            "runtimeOnly": false,
+            "evaluatorGuarded": false
+          }
+        },
+        {
+          "id": "mvp_2_7470",
+          "name": "ביסלי פיצה 70 גרם",
+          "barcode": null,
+          "pricePaid": 3.59,
+          "priceFair": 2.9,
+          "diff": 0.69,
+          "cheapestChain": "שופרסל",
+          "cheapestStore": "שופרסל יש חסד הר\"ן",
+          "matchType": "chain_short_code",
+          "matchEvidence": {
+            "kind": "chain_short_code",
+            "matchedValue": "66172",
+            "sourceName": "ביסלי פיצה 70 גרם",
+            "sourceBacked": true,
+            "runtimeOnly": true,
+            "evaluatorGuarded": true
+          }
+        },
+        {
+          "id": "mvp_3_7469",
+          "name": "ביסלי גריל 70 גרם",
+          "barcode": null,
+          "pricePaid": 3.59,
+          "priceFair": 2.9,
+          "diff": 0.69,
+          "cheapestChain": "שופרסל",
+          "cheapestStore": "שופרסל יש חסד הר\"ן",
+          "matchType": "chain_short_code",
+          "matchEvidence": {
+            "kind": "chain_short_code",
+            "matchedValue": "66141",
+            "sourceName": "ביסלי גריל 70 גרם",
+            "sourceBacked": true,
+            "runtimeOnly": true,
+            "evaluatorGuarded": true
+          }
+        }
+      ],
+      "unmatchedProducts": []
+    },
+    {
+      "id": "rami_levy_2",
+      "receipt": "רמי-לוי-2.jpg",
+      "sourceArtifact": "tmp/osher-ad-cross-receipt-smoke-2026-06-27/user-three-receipt-osher-cheaper-scan.json",
+      "status": 200,
+      "sessionIdPresent": true,
+      "inputRows": 9,
+      "scan": {
+        "products": 9,
+        "unmatched": 0,
+        "locatedRows": 9,
+        "locatedButNotCheaper": 0,
+        "trueUnmatched": 0,
+        "unmatchedReasonCounts": {},
+        "cheapestChainCounts": {
+          "שופרסל": 6,
+          "קרפור": 3
+        },
+        "matchTypeCounts": {
+          "barcode": 9
+        },
+        "tivTaamCheaperProducts": 0,
+        "capabilityFlags": {
+          "dbSeedRead": true,
+          "sourceCodeExactMatchingEnabled": true,
+          "activeAliasMatchingEnabled": false,
+          "broadFuzzyMatchingEnabled": false,
+          "canonicalIdentityDiagnosticLookupEnabled": false,
+          "fuzzyMatchingEnabled": false,
+          "guardedRuntimeCandidateMatchingEnabled": true,
+          "chainShortCodeMatchingEnabled": false,
+          "matchingMode": "guarded_runtime_candidates",
+          "runtimeCandidateMatchingEnabled": true,
+          "ocrProviderConfigured": false,
+          "ocrProviderExecutionAllowed": false,
+          "storePricesAvailable": true,
+          "livePriceComparisonReady": true,
+          "comparisonScope": {
+            "mode": "approved_evidence_store_set",
+            "chainCount": 3,
+            "storeCount": 507,
+            "includesBroaderProofStores": false,
+            "releaseStatus": "diagnostic_until_live_smoke"
+          }
+        },
+        "debugSummary": {
+          "parsedRows": 9,
+          "normalizedRows": 9,
+          "barcodeMatches": 9,
+          "barcodeMisses": 0,
+          "aliasMatches": 0,
+          "aliasAttempts": 0,
+          "runtimeCandidateMatches": 0,
+          "cheaperRows": 9,
+          "locatedButNotCheaperRows": 0,
+          "unmatchedRows": 0
+        }
+      },
+      "chatStep": {
+        "status": 200,
+        "products": 2,
+        "totalPages": 5
+      },
+      "share": {
+        "status": 200,
+        "contentType": "image/png",
+        "bytes": 26159,
+        "pngSignatureValid": true
+      },
+      "matchedProducts": [
+        {
+          "id": "mvp_1_7697",
+          "name": "שעועית עדינה שלמה 600גרם",
+          "barcode": "7290000104836",
+          "pricePaid": 21.9,
+          "priceFair": 15.9,
+          "diff": 6,
+          "cheapestChain": "שופרסל",
+          "cheapestStore": "שופרסל המפיץ סיטונאות",
+          "matchType": "barcode",
+          "matchEvidence": {
+            "kind": "global_barcode",
+            "matchedValue": "7290000104836",
+            "sourceName": "שעועית עדינה שלמה 600גרם",
+            "sourceBacked": true,
+            "runtimeOnly": false,
+            "evaluatorGuarded": false
+          }
+        },
+        {
+          "id": "mvp_2_7697",
+          "name": "שעועית עדינה שלמה 600גרם",
+          "barcode": "7290000104836",
+          "pricePaid": 21.9,
+          "priceFair": 15.9,
+          "diff": 6,
+          "cheapestChain": "שופרסל",
+          "cheapestStore": "שופרסל המפיץ סיטונאות",
+          "matchType": "barcode",
+          "matchEvidence": {
+            "kind": "global_barcode",
+            "matchedValue": "7290000104836",
+            "sourceName": "שעועית עדינה שלמה 600גרם",
+            "sourceBacked": true,
+            "runtimeOnly": false,
+            "evaluatorGuarded": false
+          }
+        },
+        {
+          "id": "mvp_3_7697",
+          "name": "שעועית עדינה שלמה 600גרם",
+          "barcode": "7290000104836",
+          "pricePaid": 21.9,
+          "priceFair": 15.9,
+          "diff": 6,
+          "cheapestChain": "שופרסל",
+          "cheapestStore": "שופרסל המפיץ סיטונאות",
+          "matchType": "barcode",
+          "matchEvidence": {
+            "kind": "global_barcode",
+            "matchedValue": "7290000104836",
+            "sourceName": "שעועית עדינה שלמה 600גרם",
+            "sourceBacked": true,
+            "runtimeOnly": false,
+            "evaluatorGuarded": false
+          }
+        },
+        {
+          "id": "mvp_4_12745",
+          "name": "בולגרית 5% 250ג פיראוס",
+          "barcode": "7290004120634",
+          "pricePaid": 18.9,
+          "priceFair": 17.7,
+          "diff": 1.2,
+          "cheapestChain": "שופרסל",
+          "cheapestStore": "שופרסל שערי רווחה",
+          "matchType": "barcode",
+          "matchEvidence": {
+            "kind": "global_barcode",
+            "matchedValue": "7290004120634",
+            "sourceName": "בולגרית 5% 250ג פיראוס",
+            "sourceBacked": true,
+            "runtimeOnly": false,
+            "evaluatorGuarded": false
+          }
+        },
+        {
+          "id": "mvp_5_12745",
+          "name": "בולגרית 5% 250ג פיראוס",
+          "barcode": "7290004120634",
+          "pricePaid": 18.9,
+          "priceFair": 17.7,
+          "diff": 1.2,
+          "cheapestChain": "שופרסל",
+          "cheapestStore": "שופרסל שערי רווחה",
+          "matchType": "barcode",
+          "matchEvidence": {
+            "kind": "global_barcode",
+            "matchedValue": "7290004120634",
+            "sourceName": "בולגרית 5% 250ג פיראוס",
+            "sourceBacked": true,
+            "runtimeOnly": false,
+            "evaluatorGuarded": false
+          }
+        },
+        {
+          "id": "mvp_6_12745",
+          "name": "בולגרית 5% 250ג פיראוס",
+          "barcode": "7290004120634",
+          "pricePaid": 18.9,
+          "priceFair": 17.7,
+          "diff": 1.2,
+          "cheapestChain": "שופרסל",
+          "cheapestStore": "שופרסל שערי רווחה",
+          "matchType": "barcode",
+          "matchEvidence": {
+            "kind": "global_barcode",
+            "matchedValue": "7290004120634",
+            "sourceName": "בולגרית 5% 250ג פיראוס",
+            "sourceBacked": true,
+            "runtimeOnly": false,
+            "evaluatorGuarded": false
+          }
+        },
+        {
+          "id": "mvp_7_10921",
+          "name": "דבש טהור יד מרדכי 350גרם",
+          "barcode": "7290002130567",
+          "pricePaid": 19.8,
+          "priceFair": 14.4,
+          "diff": 5.4,
+          "cheapestChain": "קרפור",
+          "cheapestStore": "קרפור מרקט   אילת (2150)",
+          "matchType": "barcode",
+          "matchEvidence": {
+            "kind": "global_barcode",
+            "matchedValue": "7290002130567",
+            "sourceName": "דבש טהור מפרחי בר בצ",
+            "sourceBacked": true,
+            "runtimeOnly": false,
+            "evaluatorGuarded": false
+          }
+        },
+        {
+          "id": "mvp_8_10921",
+          "name": "דבש טהור יד מרדכי 350גרם",
+          "barcode": "7290002130567",
+          "pricePaid": 19.8,
+          "priceFair": 14.4,
+          "diff": 5.4,
+          "cheapestChain": "קרפור",
+          "cheapestStore": "קרפור מרקט   אילת (2150)",
+          "matchType": "barcode",
+          "matchEvidence": {
+            "kind": "global_barcode",
+            "matchedValue": "7290002130567",
+            "sourceName": "דבש טהור מפרחי בר בצ",
+            "sourceBacked": true,
+            "runtimeOnly": false,
+            "evaluatorGuarded": false
+          }
+        },
+        {
+          "id": "mvp_9_10921",
+          "name": "דבש טהור יד מרדכי 350גרם",
+          "barcode": "7290002130567",
+          "pricePaid": 19.8,
+          "priceFair": 14.4,
+          "diff": 5.4,
+          "cheapestChain": "קרפור",
+          "cheapestStore": "קרפור מרקט   אילת (2150)",
+          "matchType": "barcode",
+          "matchEvidence": {
+            "kind": "global_barcode",
+            "matchedValue": "7290002130567",
+            "sourceName": "דבש טהור מפרחי בר בצ",
+            "sourceBacked": true,
+            "runtimeOnly": false,
+            "evaluatorGuarded": false
+          }
+        }
+      ],
+      "unmatchedProducts": []
+    },
+    {
+      "id": "carrefour_download",
+      "receipt": "carrefour.jpeg",
+      "sourceArtifact": "tmp/osher-ad-cross-receipt-smoke-2026-06-27/carrefour-download-osher-cheaper-scan.json",
+      "status": 200,
+      "sessionIdPresent": true,
+      "inputRows": 11,
+      "scan": {
+        "products": 9,
+        "unmatched": 2,
+        "locatedRows": 11,
+        "locatedButNotCheaper": 2,
+        "trueUnmatched": 0,
+        "unmatchedReasonCounts": {
+          "matched_source_not_cheaper": 2
+        },
+        "cheapestChainCounts": {
+          "קרפור": 8,
+          "שופרסל": 1
+        },
+        "matchTypeCounts": {
+          "barcode": 5,
+          "source_code": 3,
+          "chain_short_code": 1
+        },
+        "tivTaamCheaperProducts": 0,
+        "capabilityFlags": {
+          "dbSeedRead": true,
+          "sourceCodeExactMatchingEnabled": true,
+          "activeAliasMatchingEnabled": false,
+          "broadFuzzyMatchingEnabled": false,
+          "canonicalIdentityDiagnosticLookupEnabled": false,
+          "fuzzyMatchingEnabled": false,
+          "guardedRuntimeCandidateMatchingEnabled": true,
+          "chainShortCodeMatchingEnabled": true,
+          "matchingMode": "guarded_runtime_candidates",
+          "runtimeCandidateMatchingEnabled": true,
+          "ocrProviderConfigured": false,
+          "ocrProviderExecutionAllowed": false,
+          "storePricesAvailable": true,
+          "livePriceComparisonReady": true,
+          "comparisonScope": {
+            "mode": "approved_evidence_store_set",
+            "chainCount": 4,
+            "storeCount": 541,
+            "includesBroaderProofStores": false,
+            "releaseStatus": "diagnostic_until_live_smoke"
+          }
+        },
+        "debugSummary": {
+          "parsedRows": 11,
+          "normalizedRows": 11,
+          "barcodeMatches": 10,
+          "barcodeMisses": 0,
+          "aliasMatches": 0,
+          "aliasAttempts": 0,
+          "runtimeCandidateMatches": 0,
+          "cheaperRows": 9,
+          "locatedButNotCheaperRows": 2,
+          "unmatchedRows": 0
+        }
+      },
+      "chatStep": {
+        "status": 200,
+        "products": 2,
+        "totalPages": 5
+      },
+      "share": {
+        "status": 200,
+        "contentType": "image/png",
+        "bytes": 26264,
+        "pngSignatureValid": true
+      },
+      "matchedProducts": [
+        {
+          "id": "mvp_1_24640",
+          "name": "חלב מועשר3%בקבוק1ל יטבתה",
+          "barcode": "7290107932080",
+          "pricePaid": 9.3,
+          "priceFair": 7.6,
+          "diff": 1.7,
+          "cheapestChain": "קרפור",
+          "cheapestStore": "קרפור מרקט אילת",
+          "matchType": "barcode",
+          "matchEvidence": {
+            "kind": "global_barcode",
+            "matchedValue": "7290107932080",
+            "sourceName": "** יטבתה חלב בבקבוק",
+            "sourceBacked": true,
+            "runtimeOnly": false,
+            "evaluatorGuarded": false
+          }
+        },
+        {
+          "id": "mvp_2_43386",
+          "name": "פסטה גן חיות אורגני",
+          "barcode": "3560071008666",
+          "pricePaid": 8.3,
+          "priceFair": 7.9,
+          "diff": 0.4,
+          "cheapestChain": "קרפור",
+          "cheapestStore": "קרפור היפר   רעננה",
+          "matchType": "barcode",
+          "matchEvidence": {
+            "kind": "global_barcode",
+            "matchedValue": "3560071008666",
+            "sourceName": "פסטה גן חיות אורגני",
+            "sourceBacked": true,
+            "runtimeOnly": false,
+            "evaluatorGuarded": false
+          }
+        },
+        {
+          "id": "mvp_3_13349",
+          "name": "טונה סטארקיסט במים4*160ג",
+          "barcode": "7290005287251",
+          "pricePaid": 28.3,
+          "priceFair": 22,
+          "diff": 6.3,
+          "cheapestChain": "קרפור",
+          "cheapestStore": "קרפור מרקט אילת",
+          "matchType": "barcode",
+          "matchEvidence": {
+            "kind": "global_barcode",
+            "matchedValue": "7290005287251",
+            "sourceName": "טונה במים סטארקיסט ר",
+            "sourceBacked": true,
+            "runtimeOnly": false,
+            "evaluatorGuarded": false
+          }
+        },
+        {
+          "id": "mvp_4_19240",
+          "name": "פטרוזיליה ארוזה (ק)",
+          "barcode": "7290016334579",
+          "pricePaid": 5.3,
+          "priceFair": 3.9,
+          "diff": 1.4,
+          "cheapestChain": "שופרסל",
+          "cheapestStore": "שופרסל דיל ברוש דרך הים",
+          "matchType": "barcode",
+          "matchEvidence": {
+            "kind": "global_barcode",
+            "matchedValue": "7290016334579",
+            "sourceName": "פטרוזיליה ארוזה (ק)",
+            "sourceBacked": true,
+            "runtimeOnly": false,
+            "evaluatorGuarded": false
+          }
+        },
+        {
+          "id": "mvp_5_39852",
+          "name": "אבוקדו בשל מארז קרפו",
+          "barcode": "7290118521679",
+          "pricePaid": 14.3,
+          "priceFair": 11.9,
+          "diff": 2.4,
+          "cheapestChain": "קרפור",
+          "cheapestStore": "קרפור קרית שמונה",
+          "matchType": "barcode",
+          "matchEvidence": {
+            "kind": "global_barcode",
+            "matchedValue": "7290118521679",
+            "sourceName": "אבוקדו בשל מארז קרפו",
+            "sourceBacked": true,
+            "runtimeOnly": false,
+            "evaluatorGuarded": false
+          }
+        },
+        {
+          "id": "mvp_6_40219",
+          "name": "בננה מובחרת",
+          "barcode": null,
+          "pricePaid": 7.55,
+          "priceFair": 6.9,
+          "diff": 0.65,
+          "cheapestChain": "קרפור",
+          "cheapestStore": "קרפור קרית שמונה",
+          "matchType": "source_code",
+          "matchEvidence": {
+            "kind": "private_source_code",
+            "matchedValue": "1556",
+            "sourceName": "בננה מובחרת",
+            "sourceBacked": true,
+            "runtimeOnly": false,
+            "evaluatorGuarded": false
+          }
+        },
+        {
+          "id": "mvp_7_40213",
+          "name": "שומר",
+          "barcode": null,
+          "pricePaid": 9.22,
+          "priceFair": 7.9,
+          "diff": 1.32,
+          "cheapestChain": "קרפור",
+          "cheapestStore": "קרפור היפר   אשקלון צפוני",
+          "matchType": "source_code",
+          "matchEvidence": {
+            "kind": "private_source_code",
+            "matchedValue": "1547",
+            "sourceName": "שומר",
+            "sourceBacked": true,
+            "runtimeOnly": false,
+            "evaluatorGuarded": false
+          }
+        },
+        {
+          "id": "mvp_8_45983",
+          "name": "קישוא זוקיני",
+          "barcode": null,
+          "pricePaid": 11.25,
+          "priceFair": 8.9,
+          "diff": 2.35,
+          "cheapestChain": "קרפור",
+          "cheapestStore": "היפר נתיבות מרכז",
+          "matchType": "chain_short_code",
+          "matchEvidence": {
+            "kind": "chain_short_code",
+            "matchedValue": "4051",
+            "sourceName": "קישוא זוקיני",
+            "sourceBacked": true,
+            "runtimeOnly": true,
+            "evaluatorGuarded": true
+          }
+        },
+        {
+          "id": "mvp_9_40225",
+          "name": "משמש",
+          "barcode": null,
+          "pricePaid": 13.38,
+          "priceFair": 12.9,
+          "diff": 0.48,
+          "cheapestChain": "קרפור",
+          "cheapestStore": "קרפור היפר   אשקלון צפוני",
+          "matchType": "source_code",
+          "matchEvidence": {
+            "kind": "private_source_code",
+            "matchedValue": "1567",
+            "sourceName": "משמש",
+            "sourceBacked": true,
+            "runtimeOnly": false,
+            "evaluatorGuarded": false
+          }
+        }
+      ],
+      "unmatchedProducts": [
+        {
+          "id": "line_7",
+          "name": "סלק אדום",
+          "barcode": "1504",
+          "pricePaid": 4.11,
+          "reason": "matched_source_not_cheaper"
+        },
+        {
+          "id": "line_9",
+          "name": "תפוח עץ פינק קריפס",
+          "barcode": "1683",
+          "pricePaid": 10.75,
+          "reason": "matched_source_not_cheaper"
+        }
+      ]
+    }
+  ],
+  "totals": {
+    "receipts": 3,
+    "failed": 0,
+    "inputRows": 23,
+    "products": 21,
+    "unmatched": 2,
+    "locatedRows": 23,
+    "locatedButNotCheaper": 2,
+    "trueUnmatched": 0,
+    "tivTaamCheaperProducts": 0
+  }
+}
