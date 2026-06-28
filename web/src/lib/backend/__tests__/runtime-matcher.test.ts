@@ -579,7 +579,7 @@ describe("buildRuntimeScanResponse", () => {
     ]);
   });
 
-  it("falls back to guarded runtime candidate matching for private receipt codes after exact lookup misses", () => {
+  it("does not fall back to runtime name matching for private receipt codes after exact lookup misses", () => {
     const report = buildRuntimeScanResponse({
       receiptLines: [
         {
@@ -616,24 +616,26 @@ describe("buildRuntimeScanResponse", () => {
       snapshotDate: "2026-06-10",
     });
 
-    expect(report.scanResponse.products).toHaveLength(1);
-    expect(report.scanResponse.products[0]).toMatchObject({
-      name: "חלב תנובה 3% 1 ליטר",
-      barcode: null,
-      matchType: "runtime_candidate",
-      matchEvidence: {
-        kind: "runtime_candidate",
-        label: "התאמת שם מבוקרת",
-        matchedValue: "חלב תנובה 3% 1 ליטר",
-        sourceBacked: true,
-        runtimeOnly: true,
-        evaluatorGuarded: true,
-      },
-      pricePaid: 7.5,
-      priceFair: 5.9,
-      diff: 1.6,
+    expect(report.scanResponse.products).toEqual([]);
+    expect(report.unmatchedLines).toEqual([
+      expect.objectContaining({
+        lineId: "line_private_runtime_candidate",
+        itemCode: "12345",
+        reason: "no_seed_source_match",
+      }),
+    ]);
+    expect(report.scanResponse.matchDiagnostics).toEqual([
+      expect.objectContaining({
+        lineId: "line_private_runtime_candidate",
+        status: "no_safe_match",
+        reason: "no_seed_source_match",
+      }),
+    ]);
+    expect(report.capabilityFlags).toMatchObject({
+      broadFuzzyMatchingEnabled: false,
+      fuzzyMatchingEnabled: false,
+      runtimeCandidateMatchingEnabled: true,
     });
-    expect(report.unmatchedLines).toEqual([]);
   });
 
   it("can surface evaluator-passed identity-index rows as diagnostic-only located evidence", () => {
@@ -1760,7 +1762,7 @@ describe("buildRuntimeScanResponse", () => {
     });
   });
 
-  it("can ignore an unsupported private receipt code and use guarded runtime candidate evidence", () => {
+  it("does not ignore unsupported private receipt codes for runtime candidate evidence", () => {
     const report = buildRuntimeScanResponse({
       receiptLines: [
         {
@@ -1788,18 +1790,21 @@ describe("buildRuntimeScanResponse", () => {
       snapshotDate: "2026-06-10",
     });
 
-    expect(report.scanResponse.products).toHaveLength(1);
-    expect(report.scanResponse.products[0]).toMatchObject({
-      barcode: null,
-      matchType: "runtime_candidate",
-      matchEvidence: {
-        kind: "runtime_candidate",
-        runtimeOnly: true,
-        evaluatorGuarded: true,
-      },
-      priceFair: 5.9,
-    });
-    expect(report.unmatchedLines).toEqual([]);
+    expect(report.scanResponse.products).toEqual([]);
+    expect(report.unmatchedLines).toEqual([
+      expect.objectContaining({
+        lineId: "line_private_guarded_candidate",
+        itemCode: "12345678",
+        reason: "no_seed_source_match",
+      }),
+    ]);
+    expect(report.scanResponse.matchDiagnostics).toEqual([
+      expect.objectContaining({
+        lineId: "line_private_guarded_candidate",
+        status: "no_safe_match",
+        reason: "no_seed_source_match",
+      }),
+    ]);
   });
 
   it("does not use composite slash-delimited receipt names as runtime candidate evidence after private-code exact lookup misses", () => {

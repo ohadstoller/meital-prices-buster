@@ -1085,7 +1085,7 @@ function chooseRuntimeCandidateGroup(
     },
     catalogRows.map(toRuntimeCandidateCatalogRow),
     {
-      allowNameFallbackWhenReceiptCodePresent: true,
+      allowNameFallbackWhenReceiptCodePresent: false,
     },
   );
 
