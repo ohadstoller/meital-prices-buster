@@ -20,6 +20,23 @@ const MANUAL_SEED_DEMO_ALIAS_POLICY =
 const STORE_COMPARISON_EXCLUSION_REASON = "tax_free_eilat";
 const STORE_COMPARISON_EXCLUSION_FILTER_MARKER =
   "/* store_comparison_exclusion_filter */";
+const INSIGHT_SHEET_SOURCE_URL =
+  "https://docs.google.com/spreadsheets/d/1yhM3kNsH3lff49xxgHwI9SoDwLhyMTv32aBhNkOF0Gs/export?format=csv&gid=0";
+const INSIGHT_SHEET_CACHE_MS = 5 * 60 * 1000;
+const INSIGHT_SHEET_REQUIRED_HEADERS = [
+  "מוצר",
+  "טקסט",
+  "המחיר הזול",
+  "ברקוד גלובלי",
+  "סטטוס התאמה",
+  "מקור / מוצר שנמצא",
+  "סטטוס DB לפי ברקוד",
+  "רשתות DB",
+  "שם מוצר ב-DB",
+  "מחיר אפקטיבי מינ'",
+  "סנאפשוט אחרון",
+  "הערת בדיקה",
+];
 const STORE_COMPARISON_EXCLUSION_FILTER_SQL = `
           AND NOT EXISTS (
             SELECT 1
@@ -72,6 +89,9 @@ const EFFECTIVE_PRICE_LATERAL_JOIN_SQL = `
         LIMIT 1
       ) latest_price ON true
     `;
+let runtimeInsightSheetCache:
+  | { loadedAt: number; rows: RuntimeInsightRow[] }
+  | null = null;
 const SHORT_CODE_SOURCE_PRODUCTS_WITH_TABLE_SQL = `
       short_code_source_products AS (
         SELECT
@@ -838,6 +858,20 @@ function mapRuntimeCatalogDbRow(row: RuntimeCatalogDbRow): RuntimeCatalogRow {
 }
 
 export async function loadRuntimeInsights(): Promise<RuntimeInsightRow[]> {
+  try {
+    const dbRows = await loadRuntimeInsightRowsFromDatabase();
+    if (dbRows.length > 0) return dbRows;
+  } catch (error) {
+    console.warn(
+      "[mvp-catalog-repository] failed to load DB insights; falling back to insight sheet",
+      error,
+    );
+  }
+
+  return loadRuntimeInsightsFromSheet();
+}
+
+async function loadRuntimeInsightRowsFromDatabase(): Promise<RuntimeInsightRow[]> {
   const columns = await loadInsightColumnNames();
   const normalizedProductNameSelect = columns.has("normalized_product_name")
     ? "normalized_product_name"
@@ -890,6 +924,140 @@ export async function loadRuntimeInsights(): Promise<RuntimeInsightRow[]> {
     active: row.active,
     matchScope: row.match_scope,
   }));
+}
+
+async function loadRuntimeInsightsFromSheet(): Promise<RuntimeInsightRow[]> {
+  const cached = runtimeInsightSheetCache;
+  const now = Date.now();
+  if (cached && now - cached.loadedAt < INSIGHT_SHEET_CACHE_MS) {
+    return cached.rows;
+  }
+
+  const response = await fetch(INSIGHT_SHEET_SOURCE_URL);
+  if (!response.ok) {
+    throw new Error(
+      `Failed to fetch runtime insight sheet: ${response.status} ${response.statusText}`,
+    );
+  }
+
+  const rows = parseRuntimeInsightSheetCsv(await response.text());
+  runtimeInsightSheetCache = { loadedAt: now, rows };
+  return rows;
+}
+
+function parseRuntimeInsightSheetCsv(csvText: string): RuntimeInsightRow[] {
+  const rows = parseCsvRows(csvText).filter((row) =>
+    row.some((cell) => cell.trim()),
+  );
+  const [headers, ...dataRows] = rows;
+  verifyRuntimeInsightSheetHeaders(headers ?? []);
+
+  const insights: RuntimeInsightRow[] = [];
+  const seenInsightIds = new Set<string>();
+
+  for (let rowIndex = 0; rowIndex < dataRows.length; rowIndex += 1) {
+    const row = padCsvRow(dataRows[rowIndex], INSIGHT_SHEET_REQUIRED_HEADERS.length);
+    const productName = cleanCsvCell(row[0]);
+    const insightText = cleanCsvCell(row[1]);
+    if (!productName || !insightText) continue;
+
+    const productBarcode = normalizeInsightBarcode(row[3]);
+    const normalizedProductName = normalizeProductName(productName);
+    const id = productBarcode
+      ? `sheet1:barcode:${productBarcode}`
+      : `sheet1:broad:${slugInsightId(normalizedProductName)}`;
+    if (seenInsightIds.has(id)) continue;
+    seenInsightIds.add(id);
+
+    insights.push({
+      id,
+      canonicalProductId: null,
+      productBarcode,
+      productName,
+      normalizedProductName,
+      category: "למה זה יקר",
+      insightText,
+      reasonCategory: "government_or_regulation",
+      active: true,
+      matchScope: "exact_or_broad",
+    });
+  }
+
+  return insights;
+}
+
+function verifyRuntimeInsightSheetHeaders(headers: string[]) {
+  const normalizedHeaders = padCsvRow(
+    headers,
+    INSIGHT_SHEET_REQUIRED_HEADERS.length,
+  ).map(cleanCsvCell);
+  const mismatch = INSIGHT_SHEET_REQUIRED_HEADERS.findIndex(
+    (header, index) => normalizedHeaders[index] !== header,
+  );
+  if (mismatch === -1) return;
+
+  throw new Error(
+    `Unexpected insight sheet header at column ${mismatch + 1}: expected ${INSIGHT_SHEET_REQUIRED_HEADERS[mismatch]}, got ${normalizedHeaders[mismatch] || "(blank)"}`,
+  );
+}
+
+function parseCsvRows(text: string) {
+  const rows: string[][] = [];
+  let row: string[] = [];
+  let cell = "";
+  let inQuotes = false;
+
+  for (let index = 0; index < text.length; index += 1) {
+    const char = text[index];
+    const next = text[index + 1];
+
+    if (inQuotes) {
+      if (char === "\"" && next === "\"") {
+        cell += "\"";
+        index += 1;
+      } else if (char === "\"") {
+        inQuotes = false;
+      } else {
+        cell += char;
+      }
+      continue;
+    }
+
+    if (char === "\"") {
+      inQuotes = true;
+    } else if (char === ",") {
+      row.push(cell);
+      cell = "";
+    } else if (char === "\n") {
+      row.push(cell);
+      rows.push(row);
+      row = [];
+      cell = "";
+    } else if (char !== "\r") {
+      cell += char;
+    }
+  }
+
+  row.push(cell);
+  rows.push(row);
+  return rows;
+}
+
+function padCsvRow(row: string[], length: number) {
+  return Array.from({ length }, (_, index) => row[index] ?? "");
+}
+
+function cleanCsvCell(value: unknown) {
+  return String(value ?? "").trim().replace(/\s+/gu, " ");
+}
+
+function normalizeInsightBarcode(value: unknown) {
+  const digits = String(value ?? "").replace(/\D/gu, "");
+  return digits.length >= 8 && digits.length <= 14 ? digits : null;
+}
+
+function slugInsightId(value: string) {
+  return normalizeProductName(value).replace(/\s+/gu, "-");
 }
 
 async function loadInsightColumnNames() {
