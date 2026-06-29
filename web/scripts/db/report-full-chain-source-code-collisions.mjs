@@ -19,6 +19,11 @@ const CHAIN_CONFIGS = {
     chainKey: "osher_ad",
     hebrewName: "אושר עד",
   },
+  mahsani_hashuk: {
+    chainCode: "7290661400001",
+    chainKey: "mahsani_hashuk",
+    hebrewName: "מחסני השוק",
+  },
   rami_levy: {
     chainCode: "7290058140886",
     chainKey: "rami_levy",
@@ -29,6 +34,21 @@ const CHAIN_CONFIGS = {
     chainKey: "tiv_taam",
     hebrewName: "טיב טעם",
   },
+  victory: {
+    chainCode: "7290696200003",
+    chainKey: "victory",
+    hebrewName: "ויקטורי",
+  },
+  yohananof: {
+    chainCode: "7290803800003",
+    chainKey: "yohananof",
+    hebrewName: "יוחננוף",
+  },
+  zol_vebegadol: {
+    chainCode: "7290058173198",
+    chainKey: "zol_vebegadol",
+    hebrewName: "זול ובגדול",
+  },
 };
 
 const ACCEPTED_GLOBAL_KINDS = new Set(["global_ean13", "global_upca"]);
@@ -36,6 +56,7 @@ const BLOCKED_UNSUPPORTED_KINDS = new Set(["invalid", "unknown"]);
 const ALLOWED_LOCAL_COLLISION_REPORT_DATABASES = new Set([
   "meital_combined_catalog_local_20260625",
   "meital_combined_osher_ad_local_20260627",
+  "meital_combined_top10_local_20260629",
   "meital_combined_tiv_taam_local_20260628",
   "meital_osher_ad_catalog_local_20260627",
   "meital_prices_buster_test",
@@ -754,7 +775,7 @@ function printHelp() {
 Builds a fail-closed pre-import collision report from full-chain staging rows.
 
 Options:
-  --chain osher_ad|rami_levy|tiv_taam
+  --chain osher_ad|rami_levy|tiv_taam|yohananof|mahsani_hashuk|victory|zol_vebegadol
   --fixture FILE                       official_catalog_staging_report JSON
   --staging-import-snapshot-id ID      Read staging_price_rows from a local DB snapshot instead of a fixture
   --existing-canonical-fixture FILE    Fixture with globalBarcodeAliases[] for canonical conflict checks

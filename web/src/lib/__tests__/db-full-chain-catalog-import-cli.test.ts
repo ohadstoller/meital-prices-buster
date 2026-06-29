@@ -344,6 +344,101 @@ describe("full-chain catalog import CLI", () => {
     ]);
   });
 
+  it("dry-runs accepted Yohananof global and private codes with local-only policy", () => {
+    const tempRoot = createTempRoot();
+    const stagingPath = writeJson(tempRoot, "yohananof-staging.json", {
+      snapshot: {
+        id: "fixture",
+        snapshot_date: "2026-06-29",
+        source: "kaggle",
+      },
+      stagingRows: [
+        chainRow({
+          barcodeKind: "global_ean13",
+          chainCode: "7290803800003",
+          chainKey: "yohananof",
+          itemCode: "7290119373048",
+          itemName: "חלב תנובה",
+          normalizedName: "חלב תנובה",
+          storeCode: "095",
+        }),
+        chainRow({
+          barcodeKind: "chain_private",
+          chainCode: "7290803800003",
+          chainKey: "yohananof",
+          itemCode: "1502",
+          itemName: "מלפפון",
+          normalizedName: "מלפפון",
+          storeCode: "095",
+        }),
+      ],
+    });
+    const collisionPath = writeJson(tempRoot, "yohananof-collisions.json", {
+      artifactKind: "full_chain_source_code_collision_report",
+      chain: {
+        chainCode: "7290803800003",
+        chainKey: "yohananof",
+      },
+      acceptedCodes: [
+        {
+          itemCode: "7290119373048",
+          status: "accepted_global",
+        },
+        {
+          itemCode: "1502",
+          status: "accepted_chain_private",
+        },
+      ],
+      blockedCodes: [],
+    });
+
+    const result = runScript([
+      "--chain",
+      "yohananof",
+      "--fixture",
+      stagingPath,
+      "--collision-report",
+      collisionPath,
+      "--report-detail",
+      "full",
+    ]);
+
+    expect(result.status).toBe(0);
+    expect(result.stderr).toBe("");
+    const report = JSON.parse(result.stdout);
+    expect(report).toMatchObject({
+      counts: {
+        accepted_candidates: 2,
+        accepted_chain_private_codes: 1,
+        accepted_global_codes: 1,
+      },
+      policy: {
+        chain_key: "yohananof",
+        import_policy: "yohananof_full_catalog_import_2026_06_29",
+        private_code_alias_strategy: "source_bound_canonical_no_barcode_global_alias",
+        store_id_strategy: "store_id",
+      },
+    });
+    expect(report.acceptedCandidates).toEqual([
+      expect.objectContaining({
+        canonical_key: "cp_yohananof_global_7290119373048",
+        source_rows: [
+          expect.objectContaining({
+            external_store_id: "095",
+            import_policy: "yohananof_full_catalog_import_2026_06_29",
+            store_ref: "store_yohananof_095",
+          }),
+        ],
+      }),
+      expect.objectContaining({
+        alias_strategy: "source_bound_canonical_only",
+        canonical_key: "cp_yohananof_private_1502",
+        source_item_code: "1502",
+        write_barcode_global_alias: false,
+      }),
+    ]);
+  });
+
   it("requires an explicit database URL before write mode and ignores ambient DATABASE_URL", () => {
     const tempRoot = createTempRoot();
     const stagingPath = writeJson(tempRoot, "staging.json", buildStagingFixture());
@@ -524,11 +619,20 @@ describe("full-chain catalog import CLI", () => {
 
     expect(packageJson.scripts).toMatchObject({
       "db:import:full-chain-catalog": "node scripts/db/import-full-chain-catalog.mjs",
+      "db:import:kaggle-supermarket-snapshot": "node scripts/db/stage-kaggle-supermarket-snapshot.mjs",
+      "db:import:mahsani-hashuk-full-catalog": "node scripts/db/import-full-chain-catalog.mjs --chain mahsani_hashuk",
       "db:import:osher-ad-full-catalog": "node scripts/db/import-full-chain-catalog.mjs --chain osher_ad",
       "db:import:tiv-taam-full-catalog": "node scripts/db/import-full-chain-catalog.mjs --chain tiv_taam",
+      "db:import:victory-full-catalog": "node scripts/db/import-full-chain-catalog.mjs --chain victory",
+      "db:import:yohananof-full-catalog": "node scripts/db/import-full-chain-catalog.mjs --chain yohananof",
+      "db:import:zol-vebegadol-full-catalog": "node scripts/db/import-full-chain-catalog.mjs --chain zol_vebegadol",
       "db:verify:full-chain-catalog": "node scripts/db/import-full-chain-catalog.mjs --verify-only",
+      "db:verify:mahsani-hashuk-full-catalog": "node scripts/db/import-full-chain-catalog.mjs --chain mahsani_hashuk --verify-only",
       "db:verify:osher-ad-full-catalog": "node scripts/db/import-full-chain-catalog.mjs --chain osher_ad --verify-only",
       "db:verify:tiv-taam-full-catalog": "node scripts/db/import-full-chain-catalog.mjs --chain tiv_taam --verify-only",
+      "db:verify:victory-full-catalog": "node scripts/db/import-full-chain-catalog.mjs --chain victory --verify-only",
+      "db:verify:yohananof-full-catalog": "node scripts/db/import-full-chain-catalog.mjs --chain yohananof --verify-only",
+      "db:verify:zol-vebegadol-full-catalog": "node scripts/db/import-full-chain-catalog.mjs --chain zol_vebegadol --verify-only",
     });
   });
 });
@@ -714,6 +818,57 @@ function row({
     source_row_ref: `fixture#${itemCode}:${storeCode}`,
     store_code: storeCode,
     sub_chain_id: subChainId,
+    unit_of_measure: "יחידה",
+    unit_price: 8.9,
+  };
+}
+
+function chainRow({
+  barcodeKind,
+  chainCode,
+  chainKey,
+  itemCode,
+  itemName,
+  normalizedName,
+  storeCode,
+}: {
+  barcodeKind: string;
+  chainCode: string;
+  chainKey: string;
+  itemCode: string;
+  itemName: string;
+  normalizedName: string;
+  storeCode: string;
+}) {
+  return {
+    chain_code: chainCode,
+    chain_key: chainKey,
+    code_classification: {
+      barcodeKind,
+      isGlobalBarcode: barcodeKind === "global_ean13" || barcodeKind === "global_upca",
+      isWeighted: false,
+    },
+    item_code: itemCode,
+    item_name: itemName,
+    item_price: 8.9,
+    manufacturer_name: "fixture",
+    normalized_name: normalizedName,
+    price_update_date: "2026-06-29",
+    quantity_unit: "יחידה",
+    quantity_value: 1,
+    raw: {
+      code_classification: {
+        barcodeKind,
+        isGlobalBarcode: barcodeKind === "global_ean13" || barcodeKind === "global_upca",
+        isWeighted: false,
+      },
+      snapshot_date: "2026-06-29",
+    },
+    snapshot_date: "2026-06-29",
+    source_file: `price_full_file_${chainKey}.csv`,
+    source_row_ref: `fixture#${itemCode}:${storeCode}`,
+    store_code: storeCode,
+    sub_chain_id: "001",
     unit_of_measure: "יחידה",
     unit_price: 8.9,
   };

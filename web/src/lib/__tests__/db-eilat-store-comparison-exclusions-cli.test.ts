@@ -5,7 +5,7 @@ import { describe, expect, it } from "vitest";
 const scriptPath = path.join(process.cwd(), "scripts/db/apply-eilat-store-comparison-exclusions.mjs");
 
 describe("Eilat store comparison exclusions CLI", () => {
-  it("lists only reviewed Carrefour and Shufersal Eilat store targets without DB access", () => {
+  it("lists only reviewed Carrefour, Shufersal, and Mahsanei Hashuk Eilat store targets without DB access", () => {
     const result = runScript(["--reviewed-targets-only"]);
 
     expect(result.status).toBe(0);
@@ -15,8 +15,8 @@ describe("Eilat store comparison exclusions CLI", () => {
       artifactKind: "eilat_store_comparison_exclusion_reviewed_targets",
       reason: "tax_free_eilat",
       counts: {
-        reviewedTargets: 10,
-        rejectedCandidates: 2,
+        reviewedTargets: 12,
+        rejectedCandidates: 3,
       },
     });
     expect(report.reviewedTargets).toEqual(
@@ -29,12 +29,21 @@ describe("Eilat store comparison exclusions CLI", () => {
           chainKey: "shufersal",
           externalStoreId: "118",
         }),
+        expect.objectContaining({
+          chainKey: "mahsani_hashuk",
+          externalStoreId: "098",
+        }),
+        expect.objectContaining({
+          chainKey: "mahsani_hashuk",
+          externalStoreId: "274",
+        }),
       ]),
     );
     expect(report.reviewedTargets).not.toEqual(
       expect.arrayContaining([
         expect.objectContaining({ chainKey: "carrefour", externalStoreId: "329" }),
         expect.objectContaining({ chainKey: "shufersal", externalStoreId: "313" }),
+        expect.objectContaining({ chainKey: "mahsani_hashuk", externalStoreId: "096" }),
       ]),
     );
     expect(report.rejectedCandidates).toEqual(
@@ -48,6 +57,11 @@ describe("Eilat store comparison exclusions CLI", () => {
           chainKey: "shufersal",
           externalStoreId: "313",
           rejectionReason: "street_or_address_mentions_eilat_not_eilat_city_store",
+        }),
+        expect.objectContaining({
+          chainKey: "mahsani_hashuk",
+          externalStoreId: "096",
+          rejectionReason: "ambiguous_online_eilat_label_blank_city_review_only",
         }),
       ]),
     );

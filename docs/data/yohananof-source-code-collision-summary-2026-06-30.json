@@ -1,0 +1,30 @@
+{
+  "artifactKind": "full_chain_source_code_collision_report",
+  "artifactVersion": "1.0",
+  "chain": {
+    "chainCode": "7290803800003",
+    "chainKey": "yohananof",
+    "hebrewName": "יוחננוף"
+  },
+  "counts": {
+    "accepted_chain_private": 1062,
+    "accepted_existing_global_canonical": 5467,
+    "accepted_global": 3622,
+    "blocked_conflicting_identity": 4167,
+    "blocked_global_barcode_canonical_conflict": 0,
+    "blocked_global_barcode_structured_identity_conflict": 1343,
+    "blocked_unsupported_code": 0,
+    "blocked_weighted_internal": 872,
+    "needs_review": 0
+  },
+  "generatedAt": "2026-06-29T21:26:01.465Z",
+  "inputRefs": {
+    "existing_canonical_ref": "local_postgres",
+    "existing_canonical_sha256": null,
+    "input_ref": "local_postgres_import_snapshot:76",
+    "input_type": "official_catalog_staging_report"
+  },
+  "reportDetail": "full",
+  "status": "blocked_conflicts_present",
+  "full_report_local_path": "tmp/top10-import-2026-06-30/yohananof-source-code-collision-full-2026-06-30.json"
+}

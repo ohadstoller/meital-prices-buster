@@ -22,6 +22,14 @@ const CHAIN_CONFIGS = {
     importPolicy: "osher_ad_full_catalog_import_2026_06_27",
     name: "osher_ad",
   },
+  mahsani_hashuk: {
+    chainCode: "7290661400001",
+    chainKey: "mahsani_hashuk",
+    hebrewName: "מחסני השוק",
+    importLockKey: 29_066_140,
+    importPolicy: "mahsani_hashuk_full_catalog_import_2026_06_29",
+    name: "mahsani_hashuk",
+  },
   rami_levy: {
     chainCode: "7290058140886",
     chainKey: "rami_levy",
@@ -38,6 +46,30 @@ const CHAIN_CONFIGS = {
     importPolicy: "tiv_taam_full_catalog_import_2026_06_28",
     name: "tiv_taam",
   },
+  victory: {
+    chainCode: "7290696200003",
+    chainKey: "victory",
+    hebrewName: "ויקטורי",
+    importLockKey: 29_069_620,
+    importPolicy: "victory_full_catalog_import_2026_06_29",
+    name: "victory",
+  },
+  yohananof: {
+    chainCode: "7290803800003",
+    chainKey: "yohananof",
+    hebrewName: "יוחננוף",
+    importLockKey: 29_080_380,
+    importPolicy: "yohananof_full_catalog_import_2026_06_29",
+    name: "yohananof",
+  },
+  zol_vebegadol: {
+    chainCode: "7290058173198",
+    chainKey: "zol_vebegadol",
+    hebrewName: "זול ובגדול",
+    importLockKey: 29_005_817,
+    importPolicy: "zol_vebegadol_full_catalog_import_2026_06_29",
+    name: "zol_vebegadol",
+  },
 };
 
 const IMPORT_LOCK_NAMESPACE = 539062602;
@@ -49,6 +81,7 @@ const PROMO_WRITE_BATCH_SIZE = 5000;
 const ALLOWED_LOCAL_IMPORT_DATABASES = new Set([
   "meital_combined_catalog_local_20260625",
   "meital_combined_osher_ad_local_20260627",
+  "meital_combined_top10_local_20260629",
   "meital_combined_tiv_taam_local_20260628",
   "meital_osher_ad_catalog_local_20260627",
   "meital_prices_buster_test",
@@ -538,6 +571,7 @@ function sourceRowForCandidate(chainConfig, row, storeIdStrategy) {
     source_item_code: row.item_code,
     source_item_name: row.item_name,
     source_row_ref: row.source_row_ref,
+    store_metadata: row.raw?.store_metadata ?? null,
     snapshot_date: row.snapshot_date,
     store_code: row.store_code,
     store_ref: nullableString(row.raw?.store_ref) ?? defaultStoreRef(chainConfig, externalStoreId),
@@ -788,12 +822,17 @@ async function resolveCanonicalProduct(client, candidate, barcodeGlobalAliases) 
 }
 
 async function upsertStore(client, chainId, chainConfig, sourceRow) {
+  const storeMetadata = normalizeStoreMetadataForWrite(sourceRow.store_metadata);
   const result = await client.query(
     `
       INSERT INTO stores
         (chain_id, external_store_id, name, address, city, store_type, raw)
-      VALUES ($1, $2, NULL, NULL, NULL, NULL, $3::jsonb)
+      VALUES ($1, $2, $3, $4, $5, $6, $7::jsonb)
       ON CONFLICT (chain_id, external_store_id) DO UPDATE SET
+        name = COALESCE(EXCLUDED.name, stores.name),
+        address = COALESCE(EXCLUDED.address, stores.address),
+        city = COALESCE(EXCLUDED.city, stores.city),
+        store_type = COALESCE(EXCLUDED.store_type, stores.store_type),
         raw = stores.raw || EXCLUDED.raw,
         updated_at = now()
       RETURNING id
@@ -801,15 +840,34 @@ async function upsertStore(client, chainId, chainConfig, sourceRow) {
     [
       chainId,
       sourceRow.external_store_id,
+      storeMetadata.storeName,
+      storeMetadata.address,
+      storeMetadata.city,
+      storeMetadata.storeType,
       JSON.stringify({
         import_policy: chainConfig.importPolicy,
-        metadata_status: "official_metadata_missing",
+        metadata_status: storeMetadata.present ? "official_metadata_present" : "official_metadata_missing",
         store_ref: sourceRow.store_ref,
+        store_metadata: storeMetadata.raw,
         sub_chain_id: sourceRow.sub_chain_id,
       }),
     ],
   );
   return result.rows[0].id;
+}
+
+function normalizeStoreMetadataForWrite(value) {
+  const metadata = value && typeof value === "object" ? value : null;
+  const raw = metadata?.raw && typeof metadata.raw === "object" ? metadata.raw : metadata;
+  return {
+    address: nullableString(metadata?.address),
+    city: nullableString(metadata?.city),
+    present: Boolean(metadata),
+    raw: metadata ?? null,
+    storeName: nullableString(metadata?.store_name ?? metadata?.storeName),
+    storeType: nullableString(metadata?.store_type ?? metadata?.storeType),
+    rawFields: raw ?? null,
+  };
 }
 
 async function upsertStoreCached(client, cache, chainId, chainConfig, sourceRow) {
@@ -1893,7 +1951,7 @@ function printHelp() {
   console.log(`Usage: node scripts/db/import-full-chain-catalog.mjs --chain osher_ad (--fixture FILE | --staging-import-snapshot-id ID) --collision-report FILE [options]
 
 Options:
-  --chain osher_ad|rami_levy|tiv_taam
+  --chain osher_ad|rami_levy|tiv_taam|yohananof|mahsani_hashuk|victory|zol_vebegadol
   --fixture FILE             official_catalog_staging_report JSON
   --staging-import-snapshot-id ID
                              Read staging_price_rows and staging_promo_rows from a local DB snapshot

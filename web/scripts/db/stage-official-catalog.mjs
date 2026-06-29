@@ -33,6 +33,7 @@ const ALLOWED_LOCAL_STAGING_DATABASES = new Set([
   "meital_combined_carrefour_local_20260625",
   "meital_combined_catalog_local_20260625",
   "meital_combined_osher_ad_local_20260627",
+  "meital_combined_top10_local_20260629",
   "meital_combined_tiv_taam_local_20260628",
   "meital_osher_ad_catalog_local_20260627",
   "meital_prices_buster_test",

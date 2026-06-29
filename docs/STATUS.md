@@ -5,8 +5,8 @@ preserved at [`archive/status-history-2026-06-23.md`](./archive/status-history-2
 For evidence lookup, start with [`data/INDEX.md`](./data/INDEX.md). For active
 planning context, start with [`PLAN_INDEX.md`](./PLAN_INDEX.md).
 
-- **Last edited:** 2026-06-28
-- **Current fact horizon:** cited local evidence through 2026-06-28; no new
+- **Last edited:** 2026-06-29
+- **Current fact horizon:** cited local evidence through 2026-06-29; no new
   Railway deploy or production DB write is implied by this update.
 - **Plan source of truth:** [`architecture/00-overview.md`](./architecture/00-overview.md)
   plus the active plan index above.
@@ -43,6 +43,15 @@ The Tiv Taam operational import plan was implemented locally on 2026-06-28 in
 `postgresql:///meital_combined_tiv_taam_local_20260628`. Evidence starts at
 [`data/tiv-taam-local-operational-import-2026-06-28.md`](./data/tiv-taam-local-operational-import-2026-06-28.md).
 This is local-only; it does not change Railway production data or
+customer-facing savings eligibility.
+
+The Kaggle full-supermarket top-10 import work was implemented locally on
+2026-06-30 in `postgresql:///meital_combined_top10_local_20260629`, after
+cleaning superseded local Postgres DBs and generated `tmp/` artifacts. Evidence
+starts at
+[`data/kaggle-top10-local-operational-import-2026-06-30.md`](./data/kaggle-top10-local-operational-import-2026-06-30.md).
+This adds Yohananof, Mahsanei Hashuk, Victory, and Zol VeGadol to the local
+operational DB. It is local-only; it does not change Railway production data or
 customer-facing savings eligibility.
 
 ## Current State
@@ -160,9 +169,15 @@ cheapest for `0` rows. No Tiv receipt sample was available.
    Tiv combined DB, but no Tiv receipt sample was available, all live PromoFull
    rows stayed unsafe/ambiguous, and Tiv short-code matching remains disabled
    until evaluator and receipt evidence proves it safe.
-8. **Launch hardening:** UAT, production smoke, custom domain, Umami/Sentry,
+8. **Kaggle top-10 production promotion:** Yohananof, Mahsanei Hashuk, Victory,
+   and Zol VeGadol now exist in a local combined top-10 candidate DB, but
+   production promotion is still not approved. The four new chains have no
+   short-code candidates and no private barcode-global aliases. Mahsanei
+   Hashuk Eilat stores `098` and `274` are excluded locally; `096` remains
+   review-only.
+9. **Launch hardening:** UAT, production smoke, custom domain, Umami/Sentry,
    spend caps, CSP report-only, and HEIC fallback remain launch-readiness work.
-9. **Destructive test DB:** configure a separate non-production
+10. **Destructive test DB:** configure a separate non-production
    `TEST_DATABASE_URL` before reset-style DB tests or importer reset tests.
 
 ## Next Work Queue
@@ -184,7 +199,11 @@ cheapest for `0` rows. No Tiv receipt sample was available.
 6. If continuing Tiv Taam promotion, run a fresh Tiv receipt through image OCR,
    decide whether Tiv short-code matching is necessary, and prepare production
    import/rollback evidence before any Railway DB write.
-7. For launch readiness, keep infrastructure/docs updates tied to verified
+7. If continuing the Kaggle top-10 work, run real-receipt/browser smokes
+   against `meital_combined_top10_local_20260629`, then prepare a separate
+   production-promotion plan with backup, rollback, Railway readback, and live
+   smoke. Do not promote directly from the local proof.
+8. For launch readiness, keep infrastructure/docs updates tied to verified
    deployment, DB, and smoke evidence.
 
 ## Guardrails

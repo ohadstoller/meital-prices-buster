@@ -340,6 +340,81 @@ describe("loadTargetedRuntimeCatalog", () => {
     });
   });
 
+  it.each([
+    {
+      chainCode: "7290803800003",
+      chainHebrewName: "יוחננוף",
+      chainName: "yohananof",
+      receiptStore: { name: "יוחננוף", chain: "יוחננוף", city: "ראשון לציון" },
+      storeName: "יוחננוף ראשון לציון",
+    },
+    {
+      chainCode: "7290661400001",
+      chainHebrewName: "מחסני השוק",
+      chainName: "mahsani_hashuk",
+      receiptStore: { name: "מחסני השוק", chain: "מחסני השוק", city: "באר שבע" },
+      storeName: "מחסני השוק באר שבע",
+    },
+    {
+      chainCode: "7290696200003",
+      chainHebrewName: "ויקטורי",
+      chainName: "victory",
+      receiptStore: { name: "ויקטורי", chain: "ויקטורי", city: "חולון" },
+      storeName: "ויקטורי חולון",
+    },
+    {
+      chainCode: "7290058173198",
+      chainHebrewName: "זול ובגדול",
+      chainName: "zol_vebegadol",
+      receiptStore: { name: "זול ובגדול", chain: "זול ובגדול", city: "ירושלים" },
+      storeName: "זול ובגדול ירושלים",
+    },
+  ])("includes $chainName exact private codes without enabling short-code candidates", async (input) => {
+    mockTargetedQueries({
+      chainShortCodeCandidatesPresent: true,
+      sourceRows: [
+        runtimeCatalogRow({
+          barcode_kind: "chain_private",
+          chain_code: input.chainCode,
+          chain_name: input.chainName,
+          chain_hebrew_name: input.chainHebrewName,
+          source_item_code: "1502",
+          source_item_name: "מלפפון",
+          chain_short_codes: [],
+          store_name: input.storeName,
+        }),
+      ],
+    });
+
+    const result = await loadTargetedRuntimeCatalog({
+      receiptLines: [
+        {
+          id: `line_${input.chainName}_private`,
+          rawName: "מלפפון",
+          itemCode: "1502",
+          lineTotal: 8,
+        },
+      ],
+      receiptStore: input.receiptStore,
+      enableChainShortCodeMatching: true,
+      enableActiveAliasMatching: true,
+    });
+
+    const sourceSql = findSourceCatalogSql();
+    const sourceParams = findSourceCatalogParams();
+    expect(sourceParams[1]).toContain(input.chainCode);
+    expect(sourceParams[2]).toBe(input.chainName);
+    expect(sourceSql).toContain("chains.name = $3::text");
+    expect(sourceSql).toContain("$3::text IN ('shufersal', 'rami_levy', 'carrefour')");
+    expect(sourceSql).not.toContain(`${input.chainName}')`);
+    expect(result.catalogRows[0]).toMatchObject({
+      chainCode: input.chainCode,
+      chainName: input.chainName,
+      sourceItemCode: "1502",
+      chainShortCodes: [],
+    });
+  });
+
   it("queries active Carrefour short-code candidates for four-digit receipt codes", async () => {
     mockTargetedQueries({
       chainShortCodeCandidatesPresent: true,

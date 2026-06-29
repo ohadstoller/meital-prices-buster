@@ -290,6 +290,69 @@ describe("full-chain source-code collision report CLI", () => {
     ]);
   });
 
+  it("classifies Yohananof source codes through the generic full-chain collision path", () => {
+    const tempRoot = createTempRoot();
+    const fixturePath = writeJson(tempRoot, "staging.json", {
+      snapshot: { id: "fixture", snapshot_date: "2026-06-29" },
+      stagingRows: [
+        chainRow({
+          barcodeKind: "global_ean13",
+          chainCode: "7290803800003",
+          chainKey: "yohananof",
+          item_code: "7290119373048",
+          item_name: "חלב תנובה",
+          normalized_name: "חלב תנובה",
+          store_code: "095",
+        }),
+        chainRow({
+          barcodeKind: "chain_private",
+          chainCode: "7290803800003",
+          chainKey: "yohananof",
+          item_code: "1502",
+          item_name: "מלפפון",
+          normalized_name: "מלפפון",
+          store_code: "095",
+        }),
+        chainRow({
+          barcodeKind: "weighted_internal",
+          chainCode: "7290803800003",
+          chainKey: "yohananof",
+          isWeighted: true,
+          item_code: "2000000000008",
+          item_name: "עגבניה במשקל",
+          normalized_name: "עגבניה במשקל",
+          store_code: "095",
+        }),
+      ],
+    });
+
+    const result = spawnSync(
+      process.execPath,
+      [scriptPath, "--chain", "yohananof", "--fixture", fixturePath],
+      {
+        cwd: process.cwd(),
+        encoding: "utf8",
+        env: sanitizedEnv(),
+      },
+    );
+
+    expect(result.status).toBe(0);
+    expect(result.stderr).toBe("");
+    const report = JSON.parse(result.stdout);
+    expect(report).toMatchObject({
+      chain: {
+        chainCode: "7290803800003",
+        chainKey: "yohananof",
+      },
+      counts: {
+        accepted_chain_private: 1,
+        accepted_global: 1,
+        blocked_weighted_internal: 1,
+      },
+      status: "blocked_conflicts_present",
+    });
+  });
+
   it("ignores schema-unsupported existing-canonical fields in drift evidence", () => {
     const tempRoot = createTempRoot();
     const fixturePath = writeJson(tempRoot, "staging.json", {
@@ -523,6 +586,46 @@ function tivRow(overrides: Record<string, unknown>) {
     source_row_ref: `fixture#${overrides.item_code}`,
     store_code: overrides.store_code,
     sub_chain_id: "000",
+    unit_of_measure: "יחידה",
+    unit_price: 8.9,
+  };
+}
+
+function chainRow(overrides: Record<string, unknown>) {
+  const barcodeKind = String(overrides.barcodeKind ?? "chain_private");
+  const isWeighted = overrides.isWeighted === true;
+  const chainKey = String(overrides.chainKey);
+  const chainCode = String(overrides.chainCode);
+  const storeCode = String(overrides.store_code);
+  return {
+    chain_code: chainCode,
+    chain_key: chainKey,
+    code_classification: {
+      barcodeKind,
+      isGlobalBarcode: barcodeKind === "global_ean13" || barcodeKind === "global_upca",
+      isWeighted,
+    },
+    item_code: overrides.item_code,
+    item_name: overrides.item_name,
+    item_price: 8.9,
+    manufacturer_name: "fixture",
+    normalized_name: overrides.normalized_name,
+    price_update_date: "2026-06-29",
+    quantity_unit: "יחידה",
+    quantity_value: 1,
+    raw: {
+      code_classification: {
+        barcodeKind,
+        isGlobalBarcode: barcodeKind === "global_ean13" || barcodeKind === "global_upca",
+        isWeighted,
+      },
+      snapshot_date: "2026-06-29",
+    },
+    snapshot_date: "2026-06-29",
+    source_file: `price_full_file_${chainKey}.csv`,
+    source_row_ref: `fixture#${overrides.item_code}`,
+    store_code: storeCode,
+    sub_chain_id: "001",
     unit_of_measure: "יחידה",
     unit_price: 8.9,
   };

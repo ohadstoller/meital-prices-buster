@@ -908,7 +908,16 @@ function buildActiveAliasIndex(activeAliasRows: RuntimeActiveAliasRow[]) {
   return grouped;
 }
 
-type SupportedChainKey = "shufersal" | "rami_levy" | "carrefour" | "osher_ad" | "tiv_taam";
+type SupportedChainKey =
+  | "shufersal"
+  | "rami_levy"
+  | "carrefour"
+  | "osher_ad"
+  | "tiv_taam"
+  | "yohananof"
+  | "mahsani_hashuk"
+  | "victory"
+  | "zol_vebegadol";
 
 function isChainShortCodeMatchingChain(chainKey: SupportedChainKey): boolean {
   return (
@@ -995,6 +1004,44 @@ function classifySupportedChain(
     normalized.includes("טיב טעם")
   ) {
     return "tiv_taam";
+  }
+
+  if (
+    normalized.includes("7290803800003") ||
+    normalized.includes("yohananof") ||
+    normalized.includes("yochananof") ||
+    normalized.includes("יוחננוף")
+  ) {
+    return "yohananof";
+  }
+
+  if (
+    normalized.includes("7290661400001") ||
+    normalized.includes("mahsani_hashuk") ||
+    normalized.includes("mahsanei_hashuk") ||
+    normalized.includes("mahsanei hashuk") ||
+    normalized.includes("מחסני השוק")
+  ) {
+    return "mahsani_hashuk";
+  }
+
+  if (
+    normalized.includes("7290696200003") ||
+    normalized.includes("victory") ||
+    normalized.includes("ויקטורי")
+  ) {
+    return "victory";
+  }
+
+  if (
+    normalized.includes("7290058173198") ||
+    normalized.includes("zol_vebegadol") ||
+    normalized.includes("zol vebegadol") ||
+    normalized.includes("zol vegadol") ||
+    normalized.includes("זול ובגדול") ||
+    normalized.includes("זול בגדול")
+  ) {
+    return "zol_vebegadol";
   }
 
   return null;
@@ -1299,7 +1346,7 @@ function toMatchedProduct(
         : null,
     diff,
     cheapestChain: best.chainHebrewName ?? best.chainName,
-    cheapestStore: best.storeName ?? best.chainHebrewName ?? best.chainName,
+    cheapestStore: formatCheapestStoreLabel(best),
     cheapestCity: best.storeCity ?? "",
     matchType: group.barcode
       ? "barcode"
@@ -1325,6 +1372,27 @@ function toMatchedProduct(
         }
       : {}),
   };
+}
+
+function formatCheapestStoreLabel(row: RuntimeCatalogRow): string {
+  const chainLabel = normalizeDisplayLabel(row.chainHebrewName ?? row.chainName);
+  const storeLabel = normalizeDisplayLabel(row.storeName);
+
+  if (!storeLabel) return chainLabel;
+  if (!chainLabel) return storeLabel;
+  if (displayLabelIncludes(storeLabel, chainLabel)) return storeLabel;
+
+  return `${chainLabel} ${storeLabel}`;
+}
+
+function displayLabelIncludes(value: string, fragment: string): boolean {
+  const normalizedValue = normalizeDisplayLabel(value).toLocaleLowerCase("he-IL");
+  const normalizedFragment = normalizeDisplayLabel(fragment).toLocaleLowerCase("he-IL");
+  return normalizedValue.includes(normalizedFragment);
+}
+
+function normalizeDisplayLabel(value: string | null | undefined): string {
+  return (value ?? "").replace(/\s+/g, " ").trim();
 }
 
 function toInsightMatchProduct(

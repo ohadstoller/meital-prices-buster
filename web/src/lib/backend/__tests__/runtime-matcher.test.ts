@@ -158,6 +158,82 @@ describe("buildRuntimeScanResponse", () => {
     expect(report.unmatchedLines).toEqual([]);
   });
 
+  it("prefixes branch-only cheapest store labels with the chain name", () => {
+    const report = buildRuntimeScanResponse({
+      receiptLines: [
+        {
+          id: "line_yohananof_branch",
+          rawName: "חלב יטבתה",
+          itemCode: "7290004131074",
+          lineTotal: 12,
+        },
+      ],
+      catalogRows: [
+        {
+          ...baseRow,
+          sourceProductId: "sp_yohananof_milk",
+          chainCode: "7290803800003",
+          chainName: "yohananof",
+          chainHebrewName: "יוחננוף",
+          storeName: "חולון המרכבה",
+          storeCity: "",
+          storeRef: "store_yohananof_073",
+          price: 9.9,
+          unitPrice: 9.9,
+        },
+      ],
+      enableLivePriceComparison: true,
+      receiptStore: { name: "קרפור", chain: "קרפור", city: "תל אביב" },
+      snapshotDate: "2026-06-10",
+    });
+
+    expect(report.scanResponse.products).toHaveLength(1);
+    expect(report.scanResponse.products[0]).toMatchObject({
+      cheapestChain: "יוחננוף",
+      cheapestStore: "יוחננוף חולון המרכבה",
+      cheapestCity: "",
+      priceFair: 9.9,
+      diff: 2.1,
+    });
+  });
+
+  it("keeps cheapest store labels that already include the chain name", () => {
+    const report = buildRuntimeScanResponse({
+      receiptLines: [
+        {
+          id: "line_rami_store",
+          rawName: "חלב תנובה",
+          itemCode: "7290004131074",
+          lineTotal: 12,
+        },
+      ],
+      catalogRows: [
+        {
+          ...baseRow,
+          sourceProductId: "sp_rami_milk",
+          chainCode: "7290058140886",
+          chainName: "rami_levy",
+          chainHebrewName: "רמי לוי",
+          storeName: "רמי לוי רמת החייל",
+          storeCity: "תל אביב",
+          storeRef: "store_rami_001",
+          price: 9.9,
+          unitPrice: 9.9,
+        },
+      ],
+      enableLivePriceComparison: true,
+      receiptStore: { name: "קרפור", chain: "קרפור", city: "תל אביב" },
+      snapshotDate: "2026-06-10",
+    });
+
+    expect(report.scanResponse.products).toHaveLength(1);
+    expect(report.scanResponse.products[0]).toMatchObject({
+      cheapestChain: "רמי לוי",
+      cheapestStore: "רמי לוי רמת החייל",
+      cheapestCity: "תל אביב",
+    });
+  });
+
   it("decorates accepted matched products with broad insight copy without changing price evidence", () => {
     const report = buildRuntimeScanResponse({
       receiptLines: [
@@ -1366,6 +1442,152 @@ describe("buildRuntimeScanResponse", () => {
     expect(report.unmatchedLines).toEqual([
       expect.objectContaining({
         lineId: "line_tiv_short_code",
+        reason: "no_seed_source_match",
+      }),
+    ]);
+  });
+
+  it.each([
+    {
+      chainCode: "7290803800003",
+      chainHebrewName: "יוחננוף",
+      chainName: "yohananof",
+      itemCode: "1502",
+      receiptStore: { name: "יוחננוף", chain: "יוחננוף", city: "ראשון לציון" },
+      sourceProductId: "sp_yohananof_private",
+    },
+    {
+      chainCode: "7290661400001",
+      chainHebrewName: "מחסני השוק",
+      chainName: "mahsani_hashuk",
+      itemCode: "1502",
+      receiptStore: { name: "מחסני השוק", chain: "מחסני השוק", city: "באר שבע" },
+      sourceProductId: "sp_mahsani_hashuk_private",
+    },
+    {
+      chainCode: "7290696200003",
+      chainHebrewName: "ויקטורי",
+      chainName: "victory",
+      itemCode: "1502",
+      receiptStore: { name: "ויקטורי", chain: "ויקטורי", city: "חולון" },
+      sourceProductId: "sp_victory_private",
+    },
+    {
+      chainCode: "7290058173198",
+      chainHebrewName: "זול ובגדול",
+      chainName: "zol_vebegadol",
+      itemCode: "1502",
+      receiptStore: { name: "זול ובגדול", chain: "זול ובגדול", city: "ירושלים" },
+      sourceProductId: "sp_zol_vebegadol_private",
+    },
+  ])("matches $chainName private source codes with matching receipt context", (input) => {
+    const report = buildRuntimeScanResponse({
+      receiptLines: [
+        {
+          id: `line_${input.chainName}_private`,
+          rawName: "מלפפון",
+          itemCode: input.itemCode,
+          lineTotal: 8,
+        },
+      ],
+      catalogRows: [
+        {
+          ...baseRow,
+          sourceProductId: input.sourceProductId,
+          sourceItemCode: input.itemCode,
+          sourceItemName: "מלפפון",
+          normalizedSourceName: "מלפפון",
+          barcodeKind: "chain_private",
+          canonicalProductId: `cp_${input.chainName}_private`,
+          canonicalName: "מלפפון",
+          normalizedCanonicalName: "מלפפון",
+          chainCode: input.chainCode,
+          chainName: input.chainName,
+          chainHebrewName: input.chainHebrewName,
+          storeName: input.receiptStore.name,
+          price: 5.9,
+        },
+      ],
+      receiptStore: input.receiptStore,
+      snapshotDate: "2026-06-29",
+      enableLivePriceComparison: true,
+    });
+
+    expect(report.scanResponse.products).toHaveLength(1);
+    expect(report.scanResponse.products[0]).toMatchObject({
+      barcode: null,
+      matchType: "source_code",
+      matchEvidence: {
+        kind: "private_source_code",
+        matchedValue: input.itemCode,
+      },
+    });
+    expect(report.unmatchedLines).toEqual([]);
+  });
+
+  it.each([
+    {
+      chainCode: "7290803800003",
+      chainHebrewName: "יוחננוף",
+      chainName: "yohananof",
+      receiptStore: { name: "יוחננוף", chain: "יוחננוף", city: "ראשון לציון" },
+    },
+    {
+      chainCode: "7290661400001",
+      chainHebrewName: "מחסני השוק",
+      chainName: "mahsani_hashuk",
+      receiptStore: { name: "מחסני השוק", chain: "מחסני השוק", city: "באר שבע" },
+    },
+    {
+      chainCode: "7290696200003",
+      chainHebrewName: "ויקטורי",
+      chainName: "victory",
+      receiptStore: { name: "ויקטורי", chain: "ויקטורי", city: "חולון" },
+    },
+    {
+      chainCode: "7290058173198",
+      chainHebrewName: "זול ובגדול",
+      chainName: "zol_vebegadol",
+      receiptStore: { name: "זול ובגדול", chain: "זול ובגדול", city: "ירושלים" },
+    },
+  ])("does not use $chainName chain short codes before an evidence gate", (input) => {
+    const report = buildRuntimeScanResponse({
+      receiptLines: [
+        {
+          id: `line_${input.chainName}_short_code`,
+          rawName: "ביסלי גריל 70 גרם",
+          itemCode: "66141",
+          lineTotal: 3.59,
+        },
+      ],
+      catalogRows: [
+        {
+          ...baseRow,
+          sourceProductId: `sp_${input.chainName}_bisli_grill`,
+          sourceItemCode: "7290000066141",
+          chainShortCodes: ["66141"],
+          sourceItemName: "ביסלי גריל 70 גרם",
+          normalizedSourceName: "ביסלי גריל 70 גרם",
+          canonicalProductId: "cp_bisli_grill",
+          canonicalName: "ביסלי גריל 70 גרם",
+          normalizedCanonicalName: "ביסלי גריל 70 גרם",
+          chainCode: input.chainCode,
+          chainName: input.chainName,
+          chainHebrewName: input.chainHebrewName,
+          price: 2.9,
+          unitPrice: 2.9,
+        },
+      ],
+      enableLivePriceComparison: true,
+      enableChainShortCodeMatching: true,
+      receiptStore: input.receiptStore,
+      snapshotDate: "2026-06-29",
+    });
+
+    expect(report.scanResponse.products).toEqual([]);
+    expect(report.unmatchedLines).toEqual([
+      expect.objectContaining({
+        lineId: `line_${input.chainName}_short_code`,
         reason: "no_seed_source_match",
       }),
     ]);

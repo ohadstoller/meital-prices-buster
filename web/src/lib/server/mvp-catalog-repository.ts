@@ -14,6 +14,10 @@ const MANUAL_SEED_DEMO_CHAIN_CODES = [
   "7290055700007",
   "7290103152017",
   "7290873255550",
+  "7290803800003",
+  "7290661400001",
+  "7290696200003",
+  "7290058173198",
 ];
 const MANUAL_SEED_DEMO_ALIAS_POLICY =
   "inactive_candidate_only_until_evaluator_promotion";
@@ -484,7 +488,16 @@ export interface TargetedRuntimeCatalogResult {
   activeAliasRows: RuntimeActiveAliasRow[];
 }
 
-type RepositoryChainKey = "shufersal" | "rami_levy" | "carrefour" | "osher_ad" | "tiv_taam";
+type RepositoryChainKey =
+  | "shufersal"
+  | "rami_levy"
+  | "carrefour"
+  | "osher_ad"
+  | "tiv_taam"
+  | "yohananof"
+  | "mahsani_hashuk"
+  | "victory"
+  | "zol_vebegadol";
 
 export async function loadTargetedRuntimeCatalog(
   input: TargetedRuntimeCatalogInput,
@@ -1132,6 +1145,40 @@ function classifyReceiptStoreForRepository(store: Store): RepositoryChainKey | n
     normalized.includes("טיב טעם")
   ) {
     return "tiv_taam";
+  }
+  if (
+    normalized.includes("7290803800003") ||
+    normalized.includes("yohananof") ||
+    normalized.includes("yochananof") ||
+    normalized.includes("יוחננוף")
+  ) {
+    return "yohananof";
+  }
+  if (
+    normalized.includes("7290661400001") ||
+    normalized.includes("mahsani_hashuk") ||
+    normalized.includes("mahsanei_hashuk") ||
+    normalized.includes("mahsanei hashuk") ||
+    normalized.includes("מחסני השוק")
+  ) {
+    return "mahsani_hashuk";
+  }
+  if (
+    normalized.includes("7290696200003") ||
+    normalized.includes("victory") ||
+    normalized.includes("ויקטורי")
+  ) {
+    return "victory";
+  }
+  if (
+    normalized.includes("7290058173198") ||
+    normalized.includes("zol_vebegadol") ||
+    normalized.includes("zol vebegadol") ||
+    normalized.includes("zol vegadol") ||
+    normalized.includes("זול ובגדול") ||
+    normalized.includes("זול בגדול")
+  ) {
+    return "zol_vebegadol";
   }
   return null;
 }

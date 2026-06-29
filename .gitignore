@@ -31,6 +31,14 @@ meital-raz-petel/
 /data/official-catalogs/**/latest/
 !/data/official-catalogs/README.md
 
+# Local full-dataset downloads for offline analysis.
+/data-full-temp/
+
+# Local-only generated Kaggle top-10 import evidence. Keep committed docs compact.
+/docs/data/*-kaggle-staging-write-*.json
+/docs/data/*-full-catalog-import-write-*.json
+/docs/data/*-full-catalog-import-verify-*.json
+
 # Loose PDF specs in the repo root (designs live in docs/)
 /*.pdf
 

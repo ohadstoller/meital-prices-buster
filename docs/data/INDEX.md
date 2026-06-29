@@ -33,6 +33,8 @@ Start here, then open only the referenced artifact needed for the question.
 | Tiv Taam real-receipt runtime replay | [`tiv-taam-real-receipt-runtime-replay-local-e2e-2026-06-28.json`](./tiv-taam-real-receipt-runtime-replay-local-e2e-2026-06-28.json) | Three real-receipt-derived replays through scan/chat/share against the Tiv combined local DB |
 | Tiv Taam Carrefour fresh OCR e2e | [`tiv-taam-carrefour-fresh-ocr-local-e2e-2026-06-28.json`](./tiv-taam-carrefour-fresh-ocr-local-e2e-2026-06-28.json) | Fresh Google Vision OCR/browser upload of the attached Carrefour receipt against the Tiv combined local DB |
 | Tiv Taam Carrefour peer readback | [`tiv-taam-carrefour-fresh-ocr-global-peer-readback-2026-06-28.json`](./tiv-taam-carrefour-fresh-ocr-global-peer-readback-2026-06-28.json) | Exact global barcode peer readback showing Tiv candidates existed for two rows but were not cheapest |
+| Kaggle top-10 local import readiness | [`kaggle-top10-local-import-readiness-2026-06-29.md`](./kaggle-top10-local-import-readiness-2026-06-29.md) | Streaming zip adapter, selected-chain row counts, Eilat candidates, and blocked local DB clone/import gate |
+| Kaggle top-10 local operational import | [`kaggle-top10-local-operational-import-2026-06-30.md`](./kaggle-top10-local-operational-import-2026-06-30.md) | Local top-10 candidate DB materialization with four new Kaggle chains, collision gates, Eilat exclusions, and verify counts |
 
 ## Heavy Artifacts
 
@@ -53,6 +55,10 @@ large for routine status context:
   bound to its SHA; start with
   [`tiv-taam-local-operational-import-2026-06-28.md`](./tiv-taam-local-operational-import-2026-06-28.md)
   for routine status.
+- Kaggle top-10 detailed full-row reports should stay local-only under
+  `tmp/top10-import-2026-06-30/`. Commit only compact per-chain summaries and
+  the operational/readiness evidence above unless debugging requires exact
+  row-level evidence.
 
 Use the matching `.md` summaries or decision JSON first. Open the heavy JSON
 only when debugging exact official-source coverage.

@@ -1,0 +1,493 @@
+{
+  "artifactKind": "eilat_store_comparison_exclusion_report",
+  "artifactVersion": "1.0",
+  "generatedAt": "2026-06-29T21:51:43.354Z",
+  "mode": "apply",
+  "reason": "tax_free_eilat",
+  "status": "applied",
+  "counts": {
+    "rejectedCandidates": 3,
+    "reviewedTargets": 12,
+    "readyTargets": 12,
+    "missingTargets": 0,
+    "effectiveStorePrices": 67474,
+    "sourceProducts": 63976,
+    "storePrices": 67474
+  },
+  "capabilityFlags": {
+    "customerFacingComparisonExclusionsWritten": true,
+    "rawStorePricesDeleted": false,
+    "reviewedTargetsOnly": true
+  },
+  "reviewedTargets": [
+    {
+      "chainCode": "7290055700007",
+      "chainHebrewName": "קרפור",
+      "chainKey": "carrefour",
+      "chainName": "carrefour",
+      "evidence": {
+        "source": "carrefour_stores_xml_and_branch_picker",
+        "cityCode": "2600",
+        "storeName": "קרפור מרקט אילת"
+      },
+      "externalStoreId": "030",
+      "effectiveStorePrices": 4705,
+      "sourceProducts": 4705,
+      "status": "ready",
+      "storeAddress": "חטיבת גולני 41",
+      "storeCity": null,
+      "storeId": 8696,
+      "storeName": "קרפור מרקט אילת",
+      "storePrices": 4705,
+      "storeRaw": {
+        "City": "2600",
+        "Address": "חטיבת גולני 41",
+        "StoreID": "030",
+        "StoreName": "קרפור מרקט אילת",
+        "StoreType": "1",
+        "city_code": "2600",
+        "picker_label": "קרפור מרקט אילת",
+        "official_store_id": "030",
+        "normalized_store_id": "30"
+      }
+    },
+    {
+      "chainCode": "7290055700007",
+      "chainHebrewName": "קרפור",
+      "chainKey": "carrefour",
+      "chainName": "carrefour",
+      "evidence": {
+        "source": "carrefour_stores_xml_and_branch_picker",
+        "cityCode": "2600",
+        "storeName": "קרפור מעלה אילת (1252)"
+      },
+      "externalStoreId": "1252",
+      "effectiveStorePrices": 5988,
+      "sourceProducts": 5988,
+      "status": "ready",
+      "storeAddress": "דרך יותם פינת רח ארגמן",
+      "storeCity": null,
+      "storeId": 8782,
+      "storeName": "קרפור מעלה אילת (1252)",
+      "storePrices": 5988,
+      "storeRaw": {
+        "City": "2600",
+        "Address": "דרך יותם פינת רח ארגמן",
+        "StoreID": "1252",
+        "StoreName": "קרפור מעלה אילת (1252)",
+        "StoreType": "1",
+        "city_code": "2600",
+        "picker_label": "קרפור מעלה אילת (1252)",
+        "official_store_id": "1252",
+        "normalized_store_id": "1252"
+      }
+    },
+    {
+      "chainCode": "7290055700007",
+      "chainHebrewName": "קרפור",
+      "chainKey": "carrefour",
+      "chainName": "carrefour",
+      "evidence": {
+        "source": "carrefour_stores_xml_and_branch_picker",
+        "cityCode": "2600",
+        "storeName": "קרפור מרקט אילת (2150)"
+      },
+      "externalStoreId": "2150",
+      "effectiveStorePrices": 5249,
+      "sourceProducts": 5249,
+      "status": "ready",
+      "storeAddress": "חטיבת גולני 43",
+      "storeCity": null,
+      "storeId": 8786,
+      "storeName": "קרפור מרקט   אילת (2150)",
+      "storePrices": 5249,
+      "storeRaw": {
+        "City": "2600",
+        "Address": "חטיבת גולני 43",
+        "StoreID": "2150",
+        "StoreName": "קרפור מרקט   אילת (2150)",
+        "StoreType": "1",
+        "city_code": "2600",
+        "picker_label": "קרפור מרקט   אילת (2150)",
+        "official_store_id": "2150",
+        "normalized_store_id": "2150"
+      }
+    },
+    {
+      "chainCode": "7290661400001",
+      "chainHebrewName": "מחסני השוק",
+      "chainKey": "mahsani_hashuk",
+      "chainName": "mahsani_hashuk",
+      "evidence": {
+        "city": "אילת",
+        "source": "kaggle_store_file_mahsani_ashuk_new_source",
+        "address": "הספן 1",
+        "storeName": "98 אילת"
+      },
+      "externalStoreId": "098",
+      "effectiveStorePrices": 4214,
+      "sourceProducts": 2109,
+      "status": "ready",
+      "storeAddress": "הספן 1",
+      "storeCity": "אילת",
+      "storeId": 232766,
+      "storeName": "98 אילת",
+      "storePrices": 4214,
+      "storeRaw": {
+        "store_ref": "store_mahsani_hashuk_098",
+        "sub_chain_id": "001",
+        "import_policy": "mahsani_hashuk_full_catalog_import_2026_06_29",
+        "store_metadata": {
+          "raw": {
+            "city": "אילת",
+            "address": "הספן 1",
+            "chainid": "7290661400001",
+            "storeid": "098",
+            "zipcode": "8850419",
+            "bikoretno": "",
+            "chainname": "מחסני השוק",
+            "file_name": "Stores7290661400001-000-20260629060100-060100.xml",
+            "storename": "98 אילת",
+            "storetype": "1",
+            "row_number": 161,
+            "subchainid": "001",
+            "found_folder": "app_data/dumps/MahsaniAShukNewSource",
+            "subchainname": "מחסני השוק",
+            "lastupdatedate": "2026-03-10",
+            "lastupdatetime": "15:37:40.000"
+          },
+          "city": "אילת",
+          "address": "הספן 1",
+          "raw_city": "אילת",
+          "store_id": "098",
+          "zip_code": "8850419",
+          "chain_name": "מחסני השוק",
+          "store_name": "98 אילת",
+          "store_type": "1",
+          "source_file": "store_file_mahsani_ashuk_new_source.csv",
+          "sub_chain_id": "001",
+          "sub_chain_name": "מחסני השוק"
+        },
+        "metadata_status": "official_metadata_present"
+      }
+    },
+    {
+      "chainCode": "7290661400001",
+      "chainHebrewName": "מחסני השוק",
+      "chainKey": "mahsani_hashuk",
+      "chainName": "mahsani_hashuk",
+      "evidence": {
+        "city": "אילת",
+        "source": "kaggle_store_file_mahsani_ashuk_new_source",
+        "address": "ברקת 13",
+        "storeName": "274 ברקת אילת מחסני השוק"
+      },
+      "externalStoreId": "274",
+      "effectiveStorePrices": 2799,
+      "sourceProducts": 1406,
+      "status": "ready",
+      "storeAddress": "ברקת 13",
+      "storeCity": "אילת",
+      "storeId": 232749,
+      "storeName": "274 ברקת אילת מחסני השוק",
+      "storePrices": 2799,
+      "storeRaw": {
+        "store_ref": "store_mahsani_hashuk_274",
+        "sub_chain_id": "002",
+        "import_policy": "mahsani_hashuk_full_catalog_import_2026_06_29",
+        "store_metadata": {
+          "raw": {
+            "city": "אילת",
+            "address": "ברקת 13",
+            "chainid": "7290661400001",
+            "storeid": "274",
+            "zipcode": "8854038",
+            "bikoretno": "",
+            "chainname": "מחסני השוק",
+            "file_name": "Stores7290661400001-000-20260629060100-060100.xml",
+            "storename": "274 ברקת אילת מחסני השוק",
+            "storetype": "",
+            "row_number": 183,
+            "subchainid": "002",
+            "found_folder": "app_data/dumps/MahsaniAShukNewSource",
+            "subchainname": "מחסני השוק בסיטי",
+            "lastupdatedate": "2026-03-10",
+            "lastupdatetime": "15:37:40.000"
+          },
+          "city": "אילת",
+          "address": "ברקת 13",
+          "raw_city": "אילת",
+          "store_id": "274",
+          "zip_code": "8854038",
+          "chain_name": "מחסני השוק",
+          "store_name": "274 ברקת אילת מחסני השוק",
+          "store_type": null,
+          "source_file": "store_file_mahsani_ashuk_new_source.csv",
+          "sub_chain_id": "002",
+          "sub_chain_name": "מחסני השוק בסיטי"
+        },
+        "metadata_status": "official_metadata_present"
+      }
+    },
+    {
+      "chainCode": "7290027600007",
+      "chainHebrewName": "שופרסל",
+      "chainKey": "shufersal",
+      "chainName": "shufersal",
+      "evidence": {
+        "source": "shufersal_pricefull_listing",
+        "branchLabel": "דיל אילת הסתת"
+      },
+      "externalStoreId": "118",
+      "effectiveStorePrices": 8717,
+      "sourceProducts": 8717,
+      "status": "ready",
+      "storeAddress": null,
+      "storeCity": "אילת הסתת",
+      "storeId": 227,
+      "storeName": "שופרסל דיל",
+      "storePrices": 8717,
+      "storeRaw": {
+        "chain_key": "shufersal",
+        "store_ref": "store_shufersal_118",
+        "import_policy": "shufersal_local_product_matching_poc_2026_06_24",
+        "shufersal_store_metadata": {
+          "source": "https://prices.shufersal.co.il/FileObject/UpdateCategory?catID=2",
+          "file_name": "PriceFull7290027600007-002-118-20260624-030000",
+          "branch_label": "דיל אילת הסתת",
+          "sub_chain_name": "דיל",
+          "backfill_policy": "shufersal_store_metadata_backfill_2026_06_25",
+          "portal_updated_at": "6/24/2026 3:00:00 AM"
+        }
+      }
+    },
+    {
+      "chainCode": "7290027600007",
+      "chainHebrewName": "שופרסל",
+      "chainKey": "shufersal",
+      "chainName": "shufersal",
+      "evidence": {
+        "source": "shufersal_pricefull_listing",
+        "branchLabel": "דיל אילת נחל אורה"
+      },
+      "externalStoreId": "208",
+      "effectiveStorePrices": 6199,
+      "sourceProducts": 6199,
+      "status": "ready",
+      "storeAddress": null,
+      "storeCity": "אילת נחל אורה",
+      "storeId": 189,
+      "storeName": "שופרסל דיל",
+      "storePrices": 6199,
+      "storeRaw": {
+        "chain_key": "shufersal",
+        "store_ref": "store_shufersal_208",
+        "import_policy": "shufersal_local_product_matching_poc_2026_06_24",
+        "shufersal_store_metadata": {
+          "source": "https://prices.shufersal.co.il/FileObject/UpdateCategory?catID=2",
+          "file_name": "PriceFull7290027600007-002-208-20260624-030000",
+          "branch_label": "דיל אילת נחל אורה",
+          "sub_chain_name": "דיל",
+          "backfill_policy": "shufersal_store_metadata_backfill_2026_06_25",
+          "portal_updated_at": "6/24/2026 3:00:00 AM"
+        }
+      }
+    },
+    {
+      "chainCode": "7290027600007",
+      "chainHebrewName": "שופרסל",
+      "chainKey": "shufersal",
+      "chainName": "shufersal",
+      "evidence": {
+        "source": "shufersal_pricefull_listing",
+        "branchLabel": "אקספרס אילת שחמון"
+      },
+      "externalStoreId": "236",
+      "effectiveStorePrices": 4963,
+      "sourceProducts": 4963,
+      "status": "ready",
+      "storeAddress": null,
+      "storeCity": "אילת שחמון",
+      "storeId": 15,
+      "storeName": "שופרסל אקספרס",
+      "storePrices": 4963,
+      "storeRaw": {
+        "chain_key": "shufersal",
+        "store_ref": "store_shufersal_236",
+        "import_policy": "shufersal_local_product_matching_poc_2026_06_24",
+        "shufersal_store_metadata": {
+          "source": "https://prices.shufersal.co.il/FileObject/UpdateCategory?catID=2",
+          "file_name": "PriceFull7290027600007-007-236-20260624-030000",
+          "branch_label": "אקספרס אילת שחמון",
+          "sub_chain_name": "אקספרס",
+          "backfill_policy": "shufersal_store_metadata_backfill_2026_06_25",
+          "portal_updated_at": "6/24/2026 3:00:00 AM"
+        }
+      }
+    },
+    {
+      "chainCode": "7290027600007",
+      "chainHebrewName": "שופרסל",
+      "chainKey": "shufersal",
+      "chainName": "shufersal",
+      "evidence": {
+        "source": "shufersal_pricefull_listing",
+        "branchLabel": "שלי רזין אילת"
+      },
+      "externalStoreId": "266",
+      "effectiveStorePrices": 6453,
+      "sourceProducts": 6453,
+      "status": "ready",
+      "storeAddress": null,
+      "storeCity": "רזין אילת",
+      "storeId": 146,
+      "storeName": "שופרסל שלי",
+      "storePrices": 6453,
+      "storeRaw": {
+        "chain_key": "shufersal",
+        "store_ref": "store_shufersal_266",
+        "import_policy": "shufersal_local_product_matching_poc_2026_06_24",
+        "shufersal_store_metadata": {
+          "source": "https://prices.shufersal.co.il/FileObject/UpdateCategory?catID=2",
+          "file_name": "PriceFull7290027600007-001-266-20260624-030000",
+          "branch_label": "שלי רזין אילת",
+          "sub_chain_name": "שלי",
+          "backfill_policy": "shufersal_store_metadata_backfill_2026_06_25",
+          "portal_updated_at": "6/24/2026 3:00:00 AM"
+        }
+      }
+    },
+    {
+      "chainCode": "7290027600007",
+      "chainHebrewName": "שופרסל",
+      "chainKey": "shufersal",
+      "chainName": "shufersal",
+      "evidence": {
+        "source": "shufersal_pricefull_listing",
+        "branchLabel": "BE אייס מול אילת"
+      },
+      "externalStoreId": "437",
+      "effectiveStorePrices": 7390,
+      "sourceProducts": 7390,
+      "status": "ready",
+      "storeAddress": null,
+      "storeCity": null,
+      "storeId": 214,
+      "storeName": "שופרסל BE אייס מול אילת",
+      "storePrices": 7390,
+      "storeRaw": {
+        "chain_key": "shufersal",
+        "store_ref": "store_shufersal_437",
+        "import_policy": "shufersal_local_product_matching_poc_2026_06_24",
+        "shufersal_store_metadata": {
+          "source": "https://prices.shufersal.co.il/FileObject/UpdateCategory?catID=2",
+          "file_name": "PriceFull7290027600007-005-437-20260624-030000",
+          "branch_label": "BE אייס מול אילת",
+          "sub_chain_name": null,
+          "backfill_policy": "shufersal_store_metadata_backfill_2026_06_25",
+          "portal_updated_at": "6/24/2026 3:00:00 AM"
+        }
+      }
+    },
+    {
+      "chainCode": "7290027600007",
+      "chainHebrewName": "שופרסל",
+      "chainKey": "shufersal",
+      "chainName": "shufersal",
+      "evidence": {
+        "source": "shufersal_pricefull_listing",
+        "branchLabel": "BE מלכת שבא אילת"
+      },
+      "externalStoreId": "620",
+      "effectiveStorePrices": 6478,
+      "sourceProducts": 6478,
+      "status": "ready",
+      "storeAddress": null,
+      "storeCity": null,
+      "storeId": 204,
+      "storeName": "שופרסל BE מלכת שבא אילת",
+      "storePrices": 6478,
+      "storeRaw": {
+        "chain_key": "shufersal",
+        "store_ref": "store_shufersal_620",
+        "import_policy": "shufersal_local_product_matching_poc_2026_06_24",
+        "shufersal_store_metadata": {
+          "source": "https://prices.shufersal.co.il/FileObject/UpdateCategory?catID=2",
+          "file_name": "PriceFull7290027600007-005-620-20260624-030000",
+          "branch_label": "BE מלכת שבא אילת",
+          "sub_chain_name": null,
+          "backfill_policy": "shufersal_store_metadata_backfill_2026_06_25",
+          "portal_updated_at": "6/24/2026 3:00:00 AM"
+        }
+      }
+    },
+    {
+      "chainCode": "7290027600007",
+      "chainHebrewName": "שופרסל",
+      "chainKey": "shufersal",
+      "chainName": "shufersal",
+      "evidence": {
+        "source": "shufersal_pricefull_listing",
+        "branchLabel": "BE שבעת הכוכבים אילת"
+      },
+      "externalStoreId": "748",
+      "effectiveStorePrices": 4319,
+      "sourceProducts": 4319,
+      "status": "ready",
+      "storeAddress": null,
+      "storeCity": null,
+      "storeId": 398,
+      "storeName": "שופרסל BE שבעת הכוכבים אילת",
+      "storePrices": 4319,
+      "storeRaw": {
+        "chain_key": "shufersal",
+        "store_ref": "store_shufersal_748",
+        "import_policy": "shufersal_local_product_matching_poc_2026_06_24",
+        "shufersal_store_metadata": {
+          "source": "https://prices.shufersal.co.il/FileObject/UpdateCategory?catID=2",
+          "file_name": "PriceFull7290027600007-005-748-20260624-030000",
+          "branch_label": "BE שבעת הכוכבים אילת",
+          "sub_chain_name": null,
+          "backfill_policy": "shufersal_store_metadata_backfill_2026_06_25",
+          "portal_updated_at": "6/24/2026 3:00:00 AM"
+        }
+      }
+    }
+  ],
+  "rejectedCandidates": [
+    {
+      "chainCode": "7290055700007",
+      "chainKey": "carrefour",
+      "externalStoreId": "329",
+      "rejectionReason": "street_or_address_mentions_eilat_not_eilat_city_store",
+      "evidence": {
+        "address": "אילת 36",
+        "cityCode": "6600",
+        "storeName": "קרפור סיטי נאות רחל"
+      }
+    },
+    {
+      "chainCode": "7290027600007",
+      "chainKey": "shufersal",
+      "externalStoreId": "313",
+      "rejectionReason": "street_or_address_mentions_eilat_not_eilat_city_store",
+      "evidence": {
+        "address": "אח\"י אילת",
+        "branchLabel": "שלי קרית חיים-אח\"י אילת",
+        "city": "קרית חיים"
+      }
+    },
+    {
+      "chainCode": "7290661400001",
+      "chainKey": "mahsani_hashuk",
+      "externalStoreId": "096",
+      "rejectionReason": "ambiguous_online_eilat_label_blank_city_review_only",
+      "evidence": {
+        "address": "",
+        "city": "",
+        "source": "kaggle_store_file_mahsani_ashuk_new_source",
+        "storeName": "96 אינטרנט אילת"
+      }
+    }
+  ]
+}

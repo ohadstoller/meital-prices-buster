@@ -100,6 +100,28 @@ const REVIEWED_TARGETS = [
       source: "shufersal_pricefull_listing",
     },
   },
+  {
+    chainCode: "7290661400001",
+    chainKey: "mahsani_hashuk",
+    externalStoreId: "098",
+    evidence: {
+      address: "הספן 1",
+      city: "אילת",
+      source: "kaggle_store_file_mahsani_ashuk_new_source",
+      storeName: "98 אילת",
+    },
+  },
+  {
+    chainCode: "7290661400001",
+    chainKey: "mahsani_hashuk",
+    externalStoreId: "274",
+    evidence: {
+      address: "ברקת 13",
+      city: "אילת",
+      source: "kaggle_store_file_mahsani_ashuk_new_source",
+      storeName: "274 ברקת אילת מחסני השוק",
+    },
+  },
 ];
 
 const REJECTED_CANDIDATES = [
@@ -123,6 +145,18 @@ const REJECTED_CANDIDATES = [
       address: "אח\"י אילת",
       branchLabel: "שלי קרית חיים-אח\"י אילת",
       city: "קרית חיים",
+    },
+  },
+  {
+    chainCode: "7290661400001",
+    chainKey: "mahsani_hashuk",
+    externalStoreId: "096",
+    rejectionReason: "ambiguous_online_eilat_label_blank_city_review_only",
+    evidence: {
+      address: "",
+      city: "",
+      source: "kaggle_store_file_mahsani_ashuk_new_source",
+      storeName: "96 אינטרנט אילת",
     },
   },
 ];
@@ -398,7 +432,7 @@ async function main() {
     process.stdout.write(`Usage: node scripts/db/apply-eilat-store-comparison-exclusions.mjs [options]
 
 Options:
-  --reviewed-targets-only       Print the reviewed Carrefour/Shufersal target list without DB access
+  --reviewed-targets-only       Print the reviewed Carrefour/Shufersal/Mahsanei Hashuk target list without DB access
   --apply                       Upsert active store_comparison_exclusions rows
   --report-detail summary|full  Include all reviewed DB rows in reports (default: summary)
 `);
