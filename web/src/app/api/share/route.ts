@@ -1,4 +1,5 @@
 import { loadScanSession } from "@/lib/server/mvp-catalog-repository";
+import { checkRateLimit, rateLimitedResponse } from "@/lib/server/rate-limit";
 import { renderSharePng } from "@/lib/server/share-png";
 import type { ApiError, ShareRequest } from "@/types/api";
 
@@ -6,6 +7,11 @@ export const runtime = "nodejs";
 
 export async function POST(request: Request) {
   try {
+    const rateLimit = checkRateLimit(request, "share");
+    if (!rateLimit.allowed) {
+      return rateLimitedResponse(rateLimit.retryAfterSeconds);
+    }
+
     const body = (await request.json()) as Partial<ShareRequest>;
     const sessionId = typeof body.sessionId === "string" ? body.sessionId.trim() : "";
     if (!sessionId) return sessionLost();

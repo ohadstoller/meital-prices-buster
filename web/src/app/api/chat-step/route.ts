@@ -1,11 +1,17 @@
 import { loadScanSession } from "@/lib/server/mvp-catalog-repository";
 import { paginateChatRevealProducts } from "@/lib/chat-reveal-pagination";
+import { checkRateLimit, rateLimitedResponse } from "@/lib/server/rate-limit";
 import type { ApiError, ChatStepRequest, ChatStepResponse } from "@/types/api";
 
 export const runtime = "nodejs";
 
 export async function POST(request: Request) {
   try {
+    const rateLimit = checkRateLimit(request, "chat");
+    if (!rateLimit.allowed) {
+      return rateLimitedResponse(rateLimit.retryAfterSeconds);
+    }
+
     const body = (await request.json()) as Partial<ChatStepRequest>;
     const sessionId = typeof body.sessionId === "string" ? body.sessionId.trim() : "";
     if (!sessionId) return sessionLost();

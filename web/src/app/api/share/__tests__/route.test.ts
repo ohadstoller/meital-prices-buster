@@ -1,6 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { POST } from "../route";
 import { loadScanSession } from "@/lib/server/mvp-catalog-repository";
+import { resetRateLimitForTests } from "@/lib/server/rate-limit";
 import type { ApiError, ScanResponse } from "@/types/api";
 
 vi.mock("@/lib/server/mvp-catalog-repository", () => ({
@@ -78,7 +79,29 @@ const session: ScanResponse = {
 
 describe("POST /api/share", () => {
   beforeEach(() => {
+    delete process.env.RATE_LIMIT_SHARE_BURST;
+    delete process.env.RATE_LIMIT_SHARE_REFILL_PER_MINUTE;
+    resetRateLimitForTests();
     vi.mocked(loadScanSession).mockReset();
+  });
+
+  it("rate limits share rendering before loading another session", async () => {
+    process.env.RATE_LIMIT_SHARE_BURST = "1";
+    process.env.RATE_LIMIT_SHARE_REFILL_PER_MINUTE = "0";
+    resetRateLimitForTests();
+    vi.mocked(loadScanSession).mockResolvedValue(session);
+
+    const firstResponse = await POST(buildRequest("scan_session_1"));
+    expect(firstResponse.status).toBe(200);
+
+    vi.mocked(loadScanSession).mockClear();
+    const response = await POST(buildRequest("scan_session_1"));
+    const body = (await response.json()) as ApiError;
+
+    expect(response.status).toBe(429);
+    expect(response.headers.get("retry-after")).toBe("60");
+    expect(body.error.code).toBe("RATE_LIMITED");
+    expect(loadScanSession).not.toHaveBeenCalled();
   });
 
   it("renders a PNG from the persisted scan-session facts", async () => {

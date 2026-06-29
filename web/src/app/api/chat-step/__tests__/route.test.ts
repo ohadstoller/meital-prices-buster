@@ -1,6 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { POST } from "../route";
 import { loadScanSession } from "@/lib/server/mvp-catalog-repository";
+import { resetRateLimitForTests } from "@/lib/server/rate-limit";
 import type { ApiError, ChatStepResponse, ScanResponse } from "@/types/api";
 
 vi.mock("@/lib/server/mvp-catalog-repository", () => ({
@@ -36,7 +37,29 @@ const session: ScanResponse = {
 
 describe("POST /api/chat-step", () => {
   beforeEach(() => {
+    delete process.env.RATE_LIMIT_CHAT_BURST;
+    delete process.env.RATE_LIMIT_CHAT_REFILL_PER_MINUTE;
+    resetRateLimitForTests();
     vi.mocked(loadScanSession).mockReset();
+  });
+
+  it("rate limits chat pagination before loading another session", async () => {
+    process.env.RATE_LIMIT_CHAT_BURST = "1";
+    process.env.RATE_LIMIT_CHAT_REFILL_PER_MINUTE = "0";
+    resetRateLimitForTests();
+    vi.mocked(loadScanSession).mockResolvedValue(session);
+
+    const firstResponse = await POST(buildRequest({ sessionId: "scan_session_1", page: 0 }));
+    expect(firstResponse.status).toBe(200);
+
+    vi.mocked(loadScanSession).mockClear();
+    const response = await POST(buildRequest({ sessionId: "scan_session_1", page: 1 }));
+    const body = (await response.json()) as ApiError;
+
+    expect(response.status).toBe(429);
+    expect(response.headers.get("retry-after")).toBe("60");
+    expect(body.error.code).toBe("RATE_LIMITED");
+    expect(loadScanSession).not.toHaveBeenCalled();
   });
 
   it("pages through products from a persisted session", async () => {

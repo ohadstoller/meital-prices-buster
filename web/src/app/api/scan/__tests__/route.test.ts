@@ -16,6 +16,7 @@ import {
   isGoogleVisionConfigured,
   isGoogleVisionOcrExecutionAllowed,
 } from "@/lib/server/ocr/google-vision";
+import { resetRateLimitForTests } from "@/lib/server/rate-limit";
 import type { ScanResponse } from "@/types/api";
 
 vi.mock("@/lib/server/mvp-catalog-repository", () => ({
@@ -53,14 +54,20 @@ const catalogRows: RuntimeCatalogRow[] = [
     priceUpdateDate: "2026-06-13",
   },
 ];
+const JPEG_BYTES = new Uint8Array([
+  0xff, 0xd8, 0xff, 0xe0, 0x00, 0x10, 0x4a, 0x46, 0x49, 0x46, 0x00, 0x01,
+]);
 
 describe("POST /api/scan OCR intake", () => {
   beforeEach(() => {
+    delete process.env.RATE_LIMIT_SCAN_BURST;
+    delete process.env.RATE_LIMIT_SCAN_REFILL_PER_MINUTE;
     delete process.env.RUNTIME_CANDIDATE_MATCHING_ENABLED;
     delete process.env.RUNTIME_CANDIDATE_GUARDRAIL_ACCEPTED;
     delete process.env.OCR_NAME_ONLY_RUNTIME_FEED_ENABLED;
     delete process.env.CANONICAL_IDENTITY_DIAGNOSTIC_LOOKUP_ENABLED;
     delete process.env.CANONICAL_IDENTITY_DIAGNOSTIC_LOOKUP_ACCEPTED;
+    resetRateLimitForTests();
     vi.mocked(loadTargetedRuntimeCatalog).mockReset();
     vi.mocked(loadRuntimeInsights).mockReset();
     vi.mocked(saveScanSession).mockReset();
@@ -70,6 +77,48 @@ describe("POST /api/scan OCR intake", () => {
     vi.mocked(extractTextWithGoogleVision).mockReset();
     vi.mocked(isGoogleVisionConfigured).mockReset();
     vi.mocked(isGoogleVisionOcrExecutionAllowed).mockReset();
+  });
+
+  it("rate limits scan attempts before parsing another upload or calling OCR/catalog dependencies", async () => {
+    process.env.RATE_LIMIT_SCAN_BURST = "1";
+    process.env.RATE_LIMIT_SCAN_REFILL_PER_MINUTE = "0";
+    resetRateLimitForTests();
+    vi.mocked(isGoogleVisionConfigured).mockReturnValue(false);
+    vi.mocked(isGoogleVisionOcrExecutionAllowed).mockReturnValue(false);
+
+    const firstResponse = await POST(
+      buildJsonRequest({
+        lines: [
+          {
+            id: "manual_1",
+            rawName: "חלב תנובה 3% 1 ליטר",
+            itemCode: "7290004131074",
+            lineTotal: 7.5,
+          },
+        ],
+      }),
+    );
+    expect(firstResponse.status).toBe(200);
+
+    vi.mocked(loadTargetedRuntimeCatalog).mockClear();
+    vi.mocked(loadRuntimeInsights).mockClear();
+    vi.mocked(saveScanSession).mockClear();
+    vi.mocked(extractTextWithGoogleVision).mockClear();
+
+    const response = await POST(buildImageRequest());
+    const body = await response.json();
+
+    expect(response.status).toBe(429);
+    expect(response.headers.get("retry-after")).toBe("60");
+    expect(body).toMatchObject({
+      error: {
+        code: "RATE_LIMITED",
+      },
+    });
+    expect(loadTargetedRuntimeCatalog).not.toHaveBeenCalled();
+    expect(loadRuntimeInsights).not.toHaveBeenCalled();
+    expect(saveScanSession).not.toHaveBeenCalled();
+    expect(extractTextWithGoogleVision).not.toHaveBeenCalled();
   });
 
   it("rejects uploaded images when OCR is not configured instead of scanning seed demo rows", async () => {
@@ -1158,7 +1207,7 @@ function buildImageRequest(options: { debug?: boolean } = {}) {
   }
   form.append(
     "receiptImage",
-    new Blob(["receipt-image"], { type: "image/jpeg" }),
+    new Blob([JPEG_BYTES], { type: "image/jpeg" }),
     "receipt.jpg",
   );
 

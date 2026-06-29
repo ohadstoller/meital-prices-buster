@@ -22,6 +22,7 @@ import {
   type ParsedScanRequest,
   ScanRequestValidationError,
 } from "@/lib/server/scan-request";
+import { checkRateLimit, rateLimitedResponse } from "@/lib/server/rate-limit";
 import type { ApiError, MatchDiagnostic, ScanDebugTrace, ScanResponse, Store } from "@/types/api";
 
 export const runtime = "nodejs";
@@ -36,6 +37,11 @@ export const runtime = "nodejs";
  */
 export async function POST(request: Request) {
   try {
+    const rateLimit = checkRateLimit(request, "scan");
+    if (!rateLimit.allowed) {
+      return rateLimitedResponse(rateLimit.retryAfterSeconds);
+    }
+
     const parsedRequest = await parseScanRequest(request);
     const intake = await resolveReceiptIntake(parsedRequest);
     const runtimeReceiptStore = resolveRuntimeReceiptStore(

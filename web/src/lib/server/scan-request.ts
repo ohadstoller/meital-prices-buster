@@ -122,12 +122,49 @@ function normalizeDebugFlag(value: unknown): boolean {
 }
 
 async function readUploadedImage(file: UploadedFormFile): Promise<UploadedReceiptImage> {
+  const bytes = Buffer.from(await file.arrayBuffer());
+  if (!hasAcceptedImageSignature(bytes)) {
+    throw new ScanRequestValidationError("BAD_PHOTO", "Unsupported receipt image content.");
+  }
+
   return {
-    bytes: Buffer.from(await file.arrayBuffer()),
+    bytes,
     fileName: file.name ?? "receipt-image",
     mimeType: file.type,
     size: file.size,
   };
+}
+
+function hasAcceptedImageSignature(bytes: Buffer) {
+  return hasJpegSignature(bytes) || hasPngSignature(bytes) || hasHeifSignature(bytes);
+}
+
+function hasJpegSignature(bytes: Buffer) {
+  return bytes.length >= 3 && bytes[0] === 0xff && bytes[1] === 0xd8 && bytes[2] === 0xff;
+}
+
+function hasPngSignature(bytes: Buffer) {
+  return (
+    bytes.length >= 8 &&
+    bytes[0] === 0x89 &&
+    bytes[1] === 0x50 &&
+    bytes[2] === 0x4e &&
+    bytes[3] === 0x47 &&
+    bytes[4] === 0x0d &&
+    bytes[5] === 0x0a &&
+    bytes[6] === 0x1a &&
+    bytes[7] === 0x0a
+  );
+}
+
+function hasHeifSignature(bytes: Buffer) {
+  if (bytes.length < 12 || bytes.toString("ascii", 4, 8) !== "ftyp") return false;
+
+  const acceptedBrands = new Set(["heic", "heix", "hevc", "hevx", "mif1", "msf1"]);
+  for (let offset = 8; offset + 4 <= Math.min(bytes.length, 40); offset += 4) {
+    if (acceptedBrands.has(bytes.toString("ascii", offset, offset + 4))) return true;
+  }
+  return false;
 }
 
 function parseLinesJson(linesJson: string): Array<Partial<ReceiptLineInput>> {

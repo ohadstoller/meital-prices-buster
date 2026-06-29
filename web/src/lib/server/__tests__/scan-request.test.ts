@@ -3,6 +3,10 @@
 import { describe, expect, it } from "vitest";
 import { parseScanRequest, ScanRequestValidationError } from "../scan-request";
 
+const JPEG_BYTES = new Uint8Array([
+  0xff, 0xd8, 0xff, 0xe0, 0x00, 0x10, 0x4a, 0x46, 0x49, 0x46, 0x00, 0x01,
+]);
+
 describe("parseScanRequest", () => {
   it("rejects non-upload requests without supplied receipt lines instead of using seed demo rows", async () => {
     const request = new Request("http://localhost/api/scan", {
@@ -98,7 +102,7 @@ describe("parseScanRequest", () => {
     const form = new FormData();
     form.append(
       "receiptImage",
-      new Blob(["receipt-bytes"], { type: "image/jpeg" }),
+      new Blob([JPEG_BYTES], { type: "image/jpeg" }),
       "receipt.jpg",
     );
     const request = new Request("http://localhost/api/scan", {
@@ -122,12 +126,30 @@ describe("parseScanRequest", () => {
     expect(parsed.uploadedImage?.bytes.byteLength).toBeGreaterThan(0);
   });
 
+  it("rejects multipart image uploads whose bytes do not match an accepted image signature", async () => {
+    const form = new FormData();
+    form.append(
+      "receiptImage",
+      new Blob(["not an image"], { type: "image/jpeg" }),
+      "receipt.jpg",
+    );
+    const request = new Request("http://localhost/api/scan", {
+      method: "POST",
+      headers: { "content-length": "512" },
+      body: form,
+    });
+
+    await expect(parseScanRequest(request)).rejects.toMatchObject({
+      code: "BAD_PHOTO",
+    } satisfies Partial<ScanRequestValidationError>);
+  });
+
   it("accepts a multipart debug flag without storing scan data in browser storage", async () => {
     const form = new FormData();
     form.set("debug", "1");
     form.append(
       "receiptImage",
-      new Blob(["receipt-bytes"], { type: "image/jpeg" }),
+      new Blob([JPEG_BYTES], { type: "image/jpeg" }),
       "receipt.jpg",
     );
     const request = new Request("http://localhost/api/scan", {
