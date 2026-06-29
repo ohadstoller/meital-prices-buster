@@ -24,6 +24,7 @@ describe("Chat copy", () => {
 
   afterEach(() => {
     vi.runOnlyPendingTimers();
+    vi.unstubAllGlobals();
     vi.useRealTimers();
     useScanSession.getState().reset();
   });
@@ -37,7 +38,7 @@ describe("Chat copy", () => {
 
     expect(
       screen.getByText(
-        "טוב, עברתי על הקבלה שהעלאת. אני מציגה רק שורות שבהן מצאתי ראיה בטוחה למחיר זול יותר."
+        "טוב, עברתי על הקבלה שלך. יש לנו על מה לדבר…"
       )
     ).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "ספרי לי עוד" })).toBeInTheDocument();
@@ -87,13 +88,49 @@ describe("Chat copy", () => {
 
     expect(
       screen.getByText(
-        "טוב, עברתי על הקבלה שהעלאת. אני מציגה רק שורות שבהן מצאתי ראיה בטוחה למחיר זול יותר."
+        "טוב, עברתי על הקבלה שלך. יש לנו על מה לדבר…"
       )
     ).toBeInTheDocument();
     expect(
       screen.getByText("שורה אחת זוהתה, אבל לא היתה זולה יותר. שורה אחת נשארה בלי התאמה בטוחה.")
     ).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "ספרי לי עוד" })).toBeInTheDocument();
+  });
+
+  it("reveals one cheaper evidence product per follow-up click", async () => {
+    const firstProduct = fixture.products[0]!;
+    const secondProduct = fixture.products[1]!;
+    vi.stubGlobal(
+      "fetch",
+      vi.fn().mockResolvedValue(
+        new Response(
+          JSON.stringify({
+            page: 0,
+            totalPages: fixture.products.length,
+            products: [firstProduct],
+            isFinalPage: false,
+          }),
+          { status: 200, headers: { "content-type": "application/json" } }
+        )
+      )
+    );
+
+    render(<ChatPage />);
+
+    act(() => {
+      vi.advanceTimersByTime(25_000);
+    });
+    await act(async () => {
+      fireEvent.click(screen.getByRole("button", { name: "ספרי לי עוד" }));
+    });
+    act(() => {
+      vi.advanceTimersByTime(25_000);
+    });
+
+    expect(screen.getByText(firstProduct.name)).toBeInTheDocument();
+    expect(screen.queryByText(secondProduct.name)).not.toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "ראיה אחת" })).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "עוד 2 ראיות" })).not.toBeInTheDocument();
   });
 
   it("frames zero-product OCR results with located-but-not-cheaper rows", () => {
@@ -140,7 +177,7 @@ describe("Chat copy", () => {
 
     expect(
       screen.getByText(
-        "טוב, עברתי על הקבלה שהעלאת. זיהיתי שורה אחת, אבל לא מצאתי מחיר זול יותר, אז אני לא מציגה חיסכון."
+        "טוב, עברתי על הקבלה שלך. יש לנו על מה לדבר…"
       )
     ).toBeInTheDocument();
     expect(screen.getByText("לא מצאתי חיסכון בטוח")).toBeInTheDocument();

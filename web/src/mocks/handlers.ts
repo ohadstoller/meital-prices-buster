@@ -17,12 +17,10 @@ import type {
   HealthResponse,
   ScanResponse,
 } from "@/types/api";
+import { paginateChatRevealProducts } from "@/lib/chat-reveal-pagination";
 import scanHappy from "./fixtures/scan-happy.json";
 
 const happy = scanHappy as ScanResponse;
-
-/** Page through `happy.products` in chunks of 2-3 for the chat reveal. */
-const PAGE_SIZE = 2;
 
 /** Build a tiny placeholder PNG (1x1 transparent) so /api/share returns binary. */
 function placeholderPng(): Uint8Array {
@@ -105,15 +103,10 @@ export const handlers = [
   http.post("/api/chat-step", async ({ request }) => {
     await delay(400);
     const body = (await request.json()) as ChatStepRequest;
-    const start = body.page * PAGE_SIZE;
-    const slice = happy.products.slice(start, start + PAGE_SIZE);
-    const totalPages = Math.ceil(happy.products.length / PAGE_SIZE);
-    const response: ChatStepResponse = {
-      page: body.page,
-      totalPages,
-      products: slice,
-      isFinalPage: start + PAGE_SIZE >= happy.products.length,
-    };
+    const response: ChatStepResponse = paginateChatRevealProducts(
+      happy.products,
+      body.page
+    );
     return HttpResponse.json(response);
   }),
 

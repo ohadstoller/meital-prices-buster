@@ -19,6 +19,7 @@ describe("mvp catalog effective price loading", () => {
   it("uses materialized effective store prices when the local promo table exists", async () => {
     mockedQueryDatabase
       .mockResolvedValueOnce({ rows: [{ present: true }], rowCount: 1 })
+      .mockResolvedValueOnce({ rows: [{ present: false }], rowCount: 1 })
       .mockResolvedValueOnce({
         rows: [catalogRow({ price: "2.82" })],
         rowCount: 1,
@@ -29,7 +30,7 @@ describe("mvp catalog effective price loading", () => {
     expect(String(mockedQueryDatabase.mock.calls[0][0])).toContain(
       "to_regclass('public.effective_store_prices')",
     );
-    expect(String(mockedQueryDatabase.mock.calls[1][0])).toContain(
+    expect(String(mockedQueryDatabase.mock.calls[2][0])).toContain(
       "effective_store_prices",
     );
     expect(rows[0].price).toBe(2.82);
@@ -38,6 +39,7 @@ describe("mvp catalog effective price loading", () => {
   it("falls back to regular store prices when effective prices are unavailable", async () => {
     mockedQueryDatabase
       .mockResolvedValueOnce({ rows: [{ present: false }], rowCount: 1 })
+      .mockResolvedValueOnce({ rows: [{ present: false }], rowCount: 1 })
       .mockResolvedValueOnce({
         rows: [catalogRow({ price: "3.59" })],
         rowCount: 1,
@@ -45,7 +47,7 @@ describe("mvp catalog effective price loading", () => {
 
     const rows = await loadActiveAliasCatalog();
 
-    expect(String(mockedQueryDatabase.mock.calls[1][0])).not.toContain(
+    expect(String(mockedQueryDatabase.mock.calls[2][0])).not.toContain(
       "effective_store_prices",
     );
     expect(rows[0].price).toBe(3.59);

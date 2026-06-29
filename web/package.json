@@ -51,6 +51,8 @@
     "db:expand:selected-store-catalog": "node scripts/db/import-selected-store-catalog-expansion.mjs",
     "db:refresh:runtime-matched-store-prices": "node scripts/db/refresh-runtime-matched-store-prices.mjs",
     "db:refresh:selected-store-prices": "node scripts/db/refresh-selected-store-prices.mjs",
+    "db:apply:eilat-store-exclusions": "node scripts/db/apply-eilat-store-comparison-exclusions.mjs --apply",
+    "db:report:eilat-store-exclusions": "node scripts/db/apply-eilat-store-comparison-exclusions.mjs",
     "db:backfill:shufersal-store-metadata": "node scripts/db/backfill-shufersal-store-metadata.mjs",
     "db:verify:shufersal-store-metadata": "node scripts/db/backfill-shufersal-store-metadata.mjs --verify-only",
     "db:backfill:rami-levy-store-metadata": "node scripts/db/backfill-rami-levy-store-metadata.mjs",

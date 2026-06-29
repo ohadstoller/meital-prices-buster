@@ -315,7 +315,7 @@ export interface ChatStepRequest {
 export interface ChatStepResponse {
   page: number;
   totalPages: number;
-  /** Products to reveal on this page (typically 2-3). */
+  /** Single cheaper-evidence product to reveal on this page. */
   products: MatchedProduct[];
   /** True when this is the last reveal page. */
   isFinalPage: boolean;

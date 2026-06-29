@@ -16,7 +16,6 @@ import { DayDivider } from "@/components/fin";
 import { useScanSession } from "@/store/scan-session";
 import {
   countLocatedNotCheaperRows,
-  formatReceiptRows,
   locatedNotCheaperSentence,
   trueUnmatchedSentence,
 } from "@/lib/receipt-display";
@@ -48,15 +47,10 @@ export default function ChatPage() {
 
   const introItems = useMemo<SequenceItem[]>(() => {
     if (!session.sessionId) return [];
-    const hasCheaperEvidence = session.products.length > 0;
     const locatedNotCheaperCount = countLocatedNotCheaperRows(session.unmatchedProducts);
     const parsedLineCount =
       session.intakeDiagnostics?.parsedLineCount ?? session.receiptLineCount;
-    const intro = hasCheaperEvidence
-      ? "טוב, עברתי על הקבלה שהעלאת. אני מציגה רק שורות שבהן מצאתי ראיה בטוחה למחיר זול יותר."
-      : locatedNotCheaperCount > 0
-        ? `טוב, עברתי על הקבלה שהעלאת. זיהיתי ${formatReceiptRows(locatedNotCheaperCount)}, אבל לא מצאתי מחיר זול יותר, אז אני לא מציגה חיסכון.`
-      : "טוב, עברתי על הקבלה שהעלאת. לא מצאתי ראיה בטוחה למחיר זול יותר, אז אני לא מציגה חיסכון.";
+    const intro = "טוב, עברתי על הקבלה שלך. יש לנו על מה לדבר…";
     return [
       {
         key: "intro-message",
@@ -93,7 +87,6 @@ export default function ChatPage() {
     session.intakeDiagnostics?.parsedLineCount,
     session.outlierCount,
     session.paidTotal,
-    session.products.length,
     session.receiptLineCount,
     session.sessionId,
     session.unmatchedCount,
@@ -273,7 +266,7 @@ export default function ChatPage() {
             ? "סיכום הקבלה"
             : phase === "progressive"
               ? `${session.currentPage} מתוך ${session.totalPages}`
-              : "חושפת בזמן אמת"
+              : "אונליין"
         }
         onClose={() => router.push("/")}
         compact={phase === "summary"}
@@ -407,6 +400,5 @@ function openerFor(products: MatchedProduct[]): string {
 
 function remainingLabel(remaining: number) {
   if (remaining <= 0) return "לסיכום";
-  if (remaining === 1) return "ראיה אחת";
-  return `עוד ${Math.min(remaining, 2)} ראיות`;
+  return "ראיה אחת";
 }

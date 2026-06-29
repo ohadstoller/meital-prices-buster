@@ -508,19 +508,61 @@ describe("loadTargetedRuntimeCatalog", () => {
       "LEFT JOIN effective_store_prices\n        ON effective_store_prices.store_price_id = store_prices.id",
     );
   });
+
+  it("marks active store comparison exclusions as not customer-facing cheaper eligible", async () => {
+    mockTargetedQueries({
+      chainShortCodeCandidatesPresent: false,
+      storeComparisonExclusionsPresent: true,
+      sourceRows: [
+        runtimeCatalogRow({
+          store_name: "קרפור מרקט אילת",
+          customer_facing_cheaper_eligible: false,
+        }),
+      ],
+    });
+
+    const result = await loadTargetedRuntimeCatalog({
+      receiptLines: [
+        {
+          id: "line_carrefour_eilat",
+          rawName: "ביסלי גריל 70 גרם",
+          itemCode: "7290000066141",
+          lineTotal: 3,
+        },
+      ],
+      receiptStore: { name: "קרפור", chain: "קרפור", city: "אילת" },
+      enableChainShortCodeMatching: true,
+      enableActiveAliasMatching: false,
+    });
+
+    const sourceSql = findSourceCatalogSql();
+    expect(sourceSql).toContain("store_comparison_exclusions");
+    expect(sourceSql).toContain("store_comparison_exclusions.reason = 'tax_free_eilat'");
+    expect(sourceSql).toContain("store_comparison_exclusions.active = true");
+    expect(sourceSql).toContain("store_comparison_exclusions.store_id IS NULL");
+    expect(result.catalogRows[0].customerFacingCheaperEligible).toBe(false);
+  });
 });
 
 function mockTargetedQueries({
   chainShortCodeCandidatesPresent,
+  storeComparisonExclusionsPresent = false,
   sourceRows,
 }: {
   chainShortCodeCandidatesPresent: boolean;
+  storeComparisonExclusionsPresent?: boolean;
   sourceRows: ReturnType<typeof runtimeCatalogRow>[];
 }) {
   mockedQueryDatabase.mockImplementation(async (sql) => {
     const text = String(sql);
     if (text.includes("to_regclass('public.effective_store_prices')")) {
       return { rows: [{ present: true }], rowCount: 1 };
+    }
+    if (text.includes("to_regclass('public.store_comparison_exclusions')")) {
+      return {
+        rows: [{ present: storeComparisonExclusionsPresent }],
+        rowCount: 1,
+      };
     }
     if (text.includes("to_regclass('public.chain_short_code_candidates')")) {
       return {

@@ -27,6 +27,10 @@ const suffixLengthFixMigrationSql = readFileSync(
   path.join(webRoot, "db/migrations/007_fix_chain_short_code_suffix_length_check.sql"),
   "utf8",
 );
+const storeComparisonExclusionsMigrationSql = readFileSync(
+  path.join(webRoot, "db/migrations/008_store_comparison_exclusions.sql"),
+  "utf8",
+);
 const runnerScript = readFileSync(path.join(webRoot, "scripts/db/migrate.mjs"), "utf8");
 const verifierScript = readFileSync(path.join(webRoot, "scripts/db/verify-schema.mjs"), "utf8");
 
@@ -174,6 +178,7 @@ describe("Phase 1a database migration", () => {
     expect(verifierScript).toContain("005_inactive_product_alias_lookup");
     expect(verifierScript).toContain("006_allow_four_digit_chain_short_codes");
     expect(verifierScript).toContain("007_fix_chain_short_code_suffix_length_check");
+    expect(verifierScript).toContain("008_store_comparison_exclusions");
     expect(verifierScript).toContain("884912129512");
     expect(verifierScript).toContain("global_upca");
     expect(verifierScript).toContain("gin_trgm_ops");
@@ -252,5 +257,31 @@ describe("Phase 1a database migration", () => {
     );
     expect(suffixLengthFixMigrationSql).not.toMatch(/\bDROP TABLE\b/iu);
     expect(suffixLengthFixMigrationSql).not.toMatch(/\bDELETE FROM\b/iu);
+  });
+
+  it("keeps store comparison exclusions additive and auditable", () => {
+    expect(storeComparisonExclusionsMigrationSql).toMatch(
+      /CREATE TABLE IF NOT EXISTS store_comparison_exclusions/iu,
+    );
+    expect(storeComparisonExclusionsMigrationSql).toMatch(
+      /store_id\s+INTEGER NOT NULL REFERENCES stores\(id\) ON DELETE CASCADE/iu,
+    );
+    expect(storeComparisonExclusionsMigrationSql).toMatch(
+      /reason\s+VARCHAR\(80\) NOT NULL CHECK \(reason IN \('tax_free_eilat'\)\)/iu,
+    );
+    expect(storeComparisonExclusionsMigrationSql).toMatch(
+      /evidence\s+JSONB NOT NULL DEFAULT '\{\}'::jsonb/iu,
+    );
+    expect(storeComparisonExclusionsMigrationSql).toMatch(
+      /UNIQUE\(store_id,\s*reason\)/iu,
+    );
+    expect(storeComparisonExclusionsMigrationSql).toContain(
+      "idx_store_comparison_exclusions_store_active",
+    );
+    expect(storeComparisonExclusionsMigrationSql).toContain(
+      "idx_store_comparison_exclusions_reason_active",
+    );
+    expect(storeComparisonExclusionsMigrationSql).not.toMatch(/\bDROP TABLE\b/iu);
+    expect(storeComparisonExclusionsMigrationSql).not.toMatch(/\bDELETE FROM\b/iu);
   });
 });

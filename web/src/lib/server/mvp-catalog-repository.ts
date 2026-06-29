@@ -16,6 +16,18 @@ const MANUAL_SEED_DEMO_CHAIN_CODES = [
 ];
 const MANUAL_SEED_DEMO_ALIAS_POLICY =
   "inactive_candidate_only_until_evaluator_promotion";
+const STORE_COMPARISON_EXCLUSION_REASON = "tax_free_eilat";
+const STORE_COMPARISON_EXCLUSION_FILTER_MARKER =
+  "/* store_comparison_exclusion_filter */";
+const STORE_COMPARISON_EXCLUSION_FILTER_SQL = `
+          AND NOT EXISTS (
+            SELECT 1
+            FROM store_comparison_exclusions
+            WHERE store_comparison_exclusions.store_id = store_prices.store_id
+              AND store_comparison_exclusions.reason = '${STORE_COMPARISON_EXCLUSION_REASON}'
+              AND store_comparison_exclusions.active = true
+          )
+`;
 const REGULAR_PRICE_LATERAL_JOIN_SQL = `
       LEFT JOIN LATERAL (
         SELECT
@@ -25,6 +37,7 @@ const REGULAR_PRICE_LATERAL_JOIN_SQL = `
           store_prices.price_update_date
         FROM store_prices
         WHERE store_prices.source_product_id = sp.id
+          ${STORE_COMPARISON_EXCLUSION_FILTER_MARKER}
           AND (stores.id IS NULL OR store_prices.store_id = stores.id)
         ORDER BY store_prices.snapshot_date DESC, store_prices.imported_at DESC
         LIMIT 1
@@ -45,6 +58,7 @@ const EFFECTIVE_PRICE_LATERAL_JOIN_SQL = `
         LEFT JOIN effective_store_prices
           ON effective_store_prices.store_price_id = store_prices.id
         WHERE store_prices.source_product_id = sp.id
+          ${STORE_COMPARISON_EXCLUSION_FILTER_MARKER}
           AND (stores.id IS NULL OR store_prices.store_id = stores.id)
         ORDER BY
           store_prices.snapshot_date DESC,
@@ -173,7 +187,19 @@ const TARGETED_SOURCE_CATALOG_SELECT_SQL = `
         stores.city AS store_city,
         store_prices.snapshot_date::text AS snapshot_date,
     `;
-const TARGETED_SOURCE_CATALOG_FROM_SQL = `
+function storeComparisonExclusionJoinSql(storeComparisonExclusionsAvailable: boolean) {
+  return storeComparisonExclusionsAvailable
+    ? `
+      LEFT JOIN store_comparison_exclusions
+        ON store_comparison_exclusions.store_id = store_prices.store_id
+       AND store_comparison_exclusions.reason = '${STORE_COMPARISON_EXCLUSION_REASON}'
+       AND store_comparison_exclusions.active = true
+    `
+    : "";
+}
+
+function targetedSourceCatalogFromSql(storeComparisonExclusionsAvailable: boolean) {
+  return `
         store_prices.unit_price::text AS unit_price,
         store_prices.price_update_date::text AS price_update_date,
         sp.brand,
@@ -182,10 +208,13 @@ const TARGETED_SOURCE_CATALOG_FROM_SQL = `
         sp.quantity_unit,
         sp.unit_of_measure,
         sp.pack_count,
-        COALESCE(
-          (pa.reasons->>'customer_facing_cheaper_eligible')::boolean,
-          (sp.raw->>'customer_facing_cheaper_eligible')::boolean,
-          true
+        (
+          COALESCE(
+            (pa.reasons->>'customer_facing_cheaper_eligible')::boolean,
+            (sp.raw->>'customer_facing_cheaper_eligible')::boolean,
+            true
+          )
+          ${storeComparisonExclusionsAvailable ? "AND store_comparison_exclusions.store_id IS NULL" : ""}
         )
           AS customer_facing_cheaper_eligible
       FROM candidate_source_products
@@ -203,6 +232,7 @@ const TARGETED_SOURCE_CATALOG_FROM_SQL = `
           store_prices.id DESC
       ) store_prices ON true
       LEFT JOIN stores ON stores.id = store_prices.store_id
+      ${storeComparisonExclusionJoinSql(storeComparisonExclusionsAvailable)}
       LEFT JOIN LATERAL (
         SELECT canonical_product_id, reasons
         FROM product_aliases
@@ -217,6 +247,7 @@ const TARGETED_SOURCE_CATALOG_FROM_SQL = `
       ) pa ON true
       JOIN canonical_products cp ON cp.id = COALESCE(pa.canonical_product_id, store_prices.canonical_product_id)
     `;
+}
 const TARGETED_EFFECTIVE_PRICE_LATERAL_JOIN_SQL = `
       LEFT JOIN LATERAL (
         SELECT effective_store_prices.*
@@ -230,7 +261,10 @@ const TARGETED_EFFECTIVE_PRICE_LATERAL_JOIN_SQL = `
         LIMIT 1
       ) effective_store_prices ON true
     `;
-function targetedEffectiveSourceCatalogSql(includeChainShortCodeCandidates: boolean) {
+function targetedEffectiveSourceCatalogSql(
+  includeChainShortCodeCandidates: boolean,
+  storeComparisonExclusionsAvailable: boolean,
+) {
   return `
       ${targetedSourceCandidatesCteSql({ includeChainShortCodeCandidates })}
       ${TARGETED_SOURCE_CATALOG_SELECT_SQL}
@@ -242,7 +276,7 @@ function targetedEffectiveSourceCatalogSql(includeChainShortCodeCandidates: bool
         effective_store_prices.effective_price_source::text AS effective_price_source,
         effective_store_prices.promo_status::text AS promo_status,
         effective_store_prices.safe_promo_min_qty::text AS safe_promo_min_qty,
-      ${TARGETED_SOURCE_CATALOG_FROM_SQL}
+      ${targetedSourceCatalogFromSql(storeComparisonExclusionsAvailable)}
       ${TARGETED_EFFECTIVE_PRICE_LATERAL_JOIN_SQL}
       ORDER BY
         sp.source_item_code ASC,
@@ -255,7 +289,10 @@ function targetedEffectiveSourceCatalogSql(includeChainShortCodeCandidates: bool
     `;
 }
 
-function targetedRegularSourceCatalogSql(includeChainShortCodeCandidates: boolean) {
+function targetedRegularSourceCatalogSql(
+  includeChainShortCodeCandidates: boolean,
+  storeComparisonExclusionsAvailable: boolean,
+) {
   return `
       ${targetedSourceCandidatesCteSql({ includeChainShortCodeCandidates })}
       ${TARGETED_SOURCE_CATALOG_SELECT_SQL}
@@ -263,7 +300,7 @@ function targetedRegularSourceCatalogSql(includeChainShortCodeCandidates: boolea
         NULL::text AS effective_price_source,
         NULL::text AS promo_status,
         NULL::text AS safe_promo_min_qty,
-      ${TARGETED_SOURCE_CATALOG_FROM_SQL}
+      ${targetedSourceCatalogFromSql(storeComparisonExclusionsAvailable)}
       WHERE cp.id IS NOT NULL
       ORDER BY sp.source_item_code ASC, store_prices.price ASC NULLS LAST, store_prices.id ASC
     `;
@@ -297,7 +334,8 @@ const TARGETED_ACTIVE_ALIAS_SELECT_SQL = `
         stores.city AS store_city,
         store_prices.snapshot_date::text AS snapshot_date,
     `;
-const TARGETED_ACTIVE_ALIAS_FROM_SQL = `
+function targetedActiveAliasFromSql(storeComparisonExclusionsAvailable: boolean) {
+  return `
         store_prices.unit_price::text AS unit_price,
         store_prices.price_update_date::text AS price_update_date,
         sp.brand,
@@ -306,7 +344,10 @@ const TARGETED_ACTIVE_ALIAS_FROM_SQL = `
         sp.quantity_unit,
         sp.unit_of_measure,
         sp.pack_count,
-        COALESCE((pa.reasons->>'customer_facing_cheaper_eligible')::boolean, true)
+        (
+          COALESCE((pa.reasons->>'customer_facing_cheaper_eligible')::boolean, true)
+          ${storeComparisonExclusionsAvailable ? "AND store_comparison_exclusions.store_id IS NULL" : ""}
+        )
           AS customer_facing_cheaper_eligible
       FROM receipt_names
       JOIN product_aliases pa
@@ -328,8 +369,12 @@ const TARGETED_ACTIVE_ALIAS_FROM_SQL = `
           store_prices.id DESC
       ) store_prices ON true
       LEFT JOIN stores ON stores.id = store_prices.store_id
+      ${storeComparisonExclusionJoinSql(storeComparisonExclusionsAvailable)}
     `;
-const TARGETED_EFFECTIVE_ACTIVE_ALIAS_SQL = `
+}
+
+function targetedEffectiveActiveAliasSql(storeComparisonExclusionsAvailable: boolean) {
+  return `
       ${TARGETED_ACTIVE_ALIAS_CANDIDATES_CTE_SQL}
       ${TARGETED_ACTIVE_ALIAS_SELECT_SQL}
         CASE
@@ -340,22 +385,26 @@ const TARGETED_EFFECTIVE_ACTIVE_ALIAS_SQL = `
         effective_store_prices.effective_price_source::text AS effective_price_source,
         effective_store_prices.promo_status::text AS promo_status,
         effective_store_prices.safe_promo_min_qty::text AS safe_promo_min_qty,
-      ${TARGETED_ACTIVE_ALIAS_FROM_SQL}
+      ${targetedActiveAliasFromSql(storeComparisonExclusionsAvailable)}
       ${TARGETED_EFFECTIVE_PRICE_LATERAL_JOIN_SQL}
       WHERE chains.chain_code = ANY($2::text[])
       ORDER BY pa.normalized_alias ASC, price ASC NULLS LAST, store_prices.id ASC
     `;
-const TARGETED_REGULAR_ACTIVE_ALIAS_SQL = `
+}
+
+function targetedRegularActiveAliasSql(storeComparisonExclusionsAvailable: boolean) {
+  return `
       ${TARGETED_ACTIVE_ALIAS_CANDIDATES_CTE_SQL}
       ${TARGETED_ACTIVE_ALIAS_SELECT_SQL}
         store_prices.price::text AS price,
         NULL::text AS effective_price_source,
         NULL::text AS promo_status,
         NULL::text AS safe_promo_min_qty,
-      ${TARGETED_ACTIVE_ALIAS_FROM_SQL}
+      ${targetedActiveAliasFromSql(storeComparisonExclusionsAvailable)}
       WHERE chains.chain_code = ANY($2::text[])
       ORDER BY pa.normalized_alias ASC, store_prices.price ASC NULLS LAST, store_prices.id ASC
     `;
+}
 
 interface RuntimeCatalogDbRow {
   source_product_id: string;
@@ -419,18 +468,24 @@ export async function loadTargetedRuntimeCatalog(
   const receiptCodes = extractReceiptCodes(input.receiptLines);
   const receiptNames = extractReceiptNames(input.receiptLines);
   const receiptChainKey = classifyReceiptStoreForRepository(input.receiptStore);
-  const effectivePricesAvailable = await hasEffectiveStorePricesTable();
+  const [effectivePricesAvailable, storeComparisonExclusionsAvailable] =
+    await Promise.all([
+      hasEffectiveStorePricesTable(),
+      hasStoreComparisonExclusionsTable(),
+    ]);
   const [catalogRows, activeAliasRows] = await Promise.all([
     loadTargetedSourceCatalogRows({
       receiptCodes,
       receiptChainKey,
       effectivePricesAvailable,
+      storeComparisonExclusionsAvailable,
       enableChainShortCodeMatching: input.enableChainShortCodeMatching,
     }),
     input.enableActiveAliasMatching
       ? loadTargetedActiveAliasRows({
           normalizedReceiptNames: receiptNames,
           effectivePricesAvailable,
+          storeComparisonExclusionsAvailable,
         })
       : Promise.resolve([]),
   ]);
@@ -670,11 +725,13 @@ async function loadTargetedSourceCatalogRows({
   receiptCodes,
   receiptChainKey,
   effectivePricesAvailable,
+  storeComparisonExclusionsAvailable,
   enableChainShortCodeMatching,
 }: {
   receiptCodes: string[];
   receiptChainKey: RepositoryChainKey | null;
   effectivePricesAvailable: boolean;
+  storeComparisonExclusionsAvailable: boolean;
   enableChainShortCodeMatching: boolean;
 }): Promise<RuntimeCatalogRow[]> {
   if (receiptCodes.length === 0) return [];
@@ -685,8 +742,14 @@ async function loadTargetedSourceCatalogRows({
 
   const result = await queryDatabase<RuntimeCatalogDbRow>(
     effectivePricesAvailable
-      ? targetedEffectiveSourceCatalogSql(includeChainShortCodeCandidates)
-      : targetedRegularSourceCatalogSql(includeChainShortCodeCandidates),
+      ? targetedEffectiveSourceCatalogSql(
+          includeChainShortCodeCandidates,
+          storeComparisonExclusionsAvailable,
+        )
+      : targetedRegularSourceCatalogSql(
+          includeChainShortCodeCandidates,
+          storeComparisonExclusionsAvailable,
+        ),
     [
       receiptCodes,
       MANUAL_SEED_DEMO_CHAIN_CODES,
@@ -702,16 +765,18 @@ async function loadTargetedSourceCatalogRows({
 async function loadTargetedActiveAliasRows({
   normalizedReceiptNames,
   effectivePricesAvailable,
+  storeComparisonExclusionsAvailable,
 }: {
   normalizedReceiptNames: string[];
   effectivePricesAvailable: boolean;
+  storeComparisonExclusionsAvailable: boolean;
 }): Promise<RuntimeActiveAliasRow[]> {
   if (normalizedReceiptNames.length === 0) return [];
 
   const result = await queryDatabase<RuntimeActiveAliasDbRow>(
     effectivePricesAvailable
-      ? TARGETED_EFFECTIVE_ACTIVE_ALIAS_SQL
-      : TARGETED_REGULAR_ACTIVE_ALIAS_SQL,
+      ? targetedEffectiveActiveAliasSql(storeComparisonExclusionsAvailable)
+      : targetedRegularActiveAliasSql(storeComparisonExclusionsAvailable),
     [normalizedReceiptNames, MANUAL_SEED_DEMO_CHAIN_CODES],
   );
 
@@ -826,9 +891,18 @@ function classifyReceiptStoreForRepository(store: Store): RepositoryChainKey | n
 }
 
 async function loadLatestPriceLateralJoinSql() {
-  return (await hasEffectiveStorePricesTable())
+  const [effectivePricesAvailable, storeComparisonExclusionsAvailable] =
+    await Promise.all([
+      hasEffectiveStorePricesTable(),
+      hasStoreComparisonExclusionsTable(),
+    ]);
+  const sql = effectivePricesAvailable
     ? EFFECTIVE_PRICE_LATERAL_JOIN_SQL
     : REGULAR_PRICE_LATERAL_JOIN_SQL;
+  return sql.replace(
+    STORE_COMPARISON_EXCLUSION_FILTER_MARKER,
+    storeComparisonExclusionsAvailable ? STORE_COMPARISON_EXCLUSION_FILTER_SQL : "",
+  );
 }
 
 async function hasEffectiveStorePricesTable() {
@@ -836,6 +910,19 @@ async function hasEffectiveStorePricesTable() {
     const result = await queryDatabase<{ present: boolean }>(
       `
         SELECT to_regclass('public.effective_store_prices') IS NOT NULL AS present
+      `,
+    );
+    return result.rows[0]?.present === true;
+  } catch {
+    return false;
+  }
+}
+
+async function hasStoreComparisonExclusionsTable() {
+  try {
+    const result = await queryDatabase<{ present: boolean }>(
+      `
+        SELECT to_regclass('public.store_comparison_exclusions') IS NOT NULL AS present
       `,
     );
     return result.rows[0]?.present === true;

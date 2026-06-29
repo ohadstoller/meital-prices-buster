@@ -29,7 +29,7 @@ export function formatHebrewDate(iso: string): string {
  *
  *   typingFor("כדאי לשבת רגע.")  ≈  1100ms (floor)
  *   typingFor("הא, מצאתי משהו שכואב.")  ≈ ~1100ms
- *   typingFor("טוב, אז עברתי על הקבלה שהעלאת. יש לך מה לעשות.") ≈ ~2900ms
+ *   typingFor("טוב, עברתי על הקבלה שלך. יש לנו על מה לדבר…") ≈ ~2600ms
  *
  * Caller can pass a multiplier (eg 1.4 for heavier composing) — used by
  * evidence cards and the summary block so they read as "Meital working".

@@ -218,16 +218,16 @@ export function buildRuntimeScanResponse(
     input.receiptStore.chain,
     input.receiptStore.name,
   );
-  const storePricesAvailable = [...input.catalogRows, ...activeAliasRows].some(
+  const customerFacingPriceRows = [...input.catalogRows, ...activeAliasRows].filter(
+    isCustomerFacingCheaperEligibleRow,
+  );
+  const storePricesAvailable = customerFacingPriceRows.some(
     (row) => row.price !== null,
   );
-  const currentStorePricesAvailable = [...input.catalogRows, ...activeAliasRows].some(
+  const currentStorePricesAvailable = customerFacingPriceRows.some(
     isComparablePricedCatalogRow,
   );
-  const comparisonScope = buildComparisonScope([
-    ...input.catalogRows,
-    ...activeAliasRows,
-  ]);
+  const comparisonScope = buildComparisonScope(customerFacingPriceRows);
   const priceComparisonRequested = input.enableLivePriceComparison === true;
   const canUseLivePriceComparison =
     priceComparisonRequested &&

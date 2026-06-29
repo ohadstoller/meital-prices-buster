@@ -48,9 +48,18 @@ describe("POST /api/chat-step", () => {
     expect(loadScanSession).toHaveBeenCalledWith("scan_session_1");
     expect(response.status).toBe(200);
     expect(body.page).toBe(1);
-    expect(body.totalPages).toBe(2);
-    expect(body.products.map((product) => product.id)).toEqual(["matched_3"]);
-    expect(body.isFinalPage).toBe(true);
+    expect(body.totalPages).toBe(3);
+    expect(body.products.map((product) => product.id)).toEqual(["matched_2"]);
+    expect(body.isFinalPage).toBe(false);
+
+    const finalResponse = await POST(buildRequest({ sessionId: "scan_session_1", page: 2 }));
+    const finalBody = (await finalResponse.json()) as ChatStepResponse;
+
+    expect(finalResponse.status).toBe(200);
+    expect(finalBody.page).toBe(2);
+    expect(finalBody.totalPages).toBe(3);
+    expect(finalBody.products.map((product) => product.id)).toEqual(["matched_3"]);
+    expect(finalBody.isFinalPage).toBe(true);
   });
 
   it("returns SESSION_LOST when the persisted session is missing or expired", async () => {

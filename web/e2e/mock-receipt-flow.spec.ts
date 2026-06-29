@@ -86,12 +86,12 @@ test.describe("mocked receipt browser flow", () => {
     await expect(page).toHaveURL(/\/chat$/, { timeout: 20_000 });
     await expect(
       page.getByText(
-        "טוב, אז עברתי על הקבלה שהעלאת. החדשות הרעות גנבו אותך די בגדול. החדשות הטובות, יש לך מה לעשות."
+        "טוב, עברתי על הקבלה שלך. יש לנו על מה לדבר…"
       )
     ).toBeVisible({
       timeout: 30_000,
     });
-    await expect(page.getByText("14 מוצרים")).toBeVisible();
+    await expect(page.getByText(/14 ראיות זולות/u)).toBeVisible();
     await expect(page.getByText("₪53.60")).toBeVisible();
 
     const revealButton = page.getByRole("button", { name: "ספרי לי עוד" });

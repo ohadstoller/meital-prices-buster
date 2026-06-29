@@ -5,6 +5,7 @@ const { Client } = pg;
 const APPLICATION_TABLES = [
   "chains",
   "stores",
+  "store_comparison_exclusions",
   "import_snapshots",
   "staging_price_rows",
   "staging_promo_rows",
@@ -24,6 +25,8 @@ const APPLICATION_TABLES = [
 const REQUIRED_INDEXES = [
   "idx_stores_chain",
   "idx_stores_city",
+  "idx_store_comparison_exclusions_store_active",
+  "idx_store_comparison_exclusions_reason_active",
   "idx_import_snapshots_date",
   "idx_import_snapshots_status",
   "idx_staging_import",
@@ -80,6 +83,7 @@ const REQUIRED_MIGRATIONS = [
   "005_inactive_product_alias_lookup",
   "006_allow_four_digit_chain_short_codes",
   "007_fix_chain_short_code_suffix_length_check",
+  "008_store_comparison_exclusions",
 ];
 
 function databaseUrl() {

@@ -2073,6 +2073,35 @@ describe("buildRuntimeScanResponse", () => {
     expect(report.blockerCodes).toContain("price_comparison_evaluator_gate_blocked");
   });
 
+  it("does not count excluded store prices as customer-facing comparison availability", () => {
+    const report = buildRuntimeScanResponse({
+      receiptLines: [
+        {
+          id: "line_1",
+          rawName: "חלב",
+          itemCode: "7290004131074",
+          lineTotal: 7.5,
+        },
+      ],
+      catalogRows: [
+        {
+          ...baseRow,
+          price: 5.5,
+          storeName: "קרפור מרקט אילת",
+          customerFacingCheaperEligible: false,
+        },
+      ],
+      enableLivePriceComparison: true,
+      receiptStore: { name: "demo", chain: "manual", city: "Ramat Gan" },
+      snapshotDate: "2026-06-10",
+    });
+
+    expect(report.scanResponse.products).toEqual([]);
+    expect(report.capabilityFlags.storePricesAvailable).toBe(false);
+    expect(report.capabilityFlags.livePriceComparisonReady).toBe(false);
+    expect(report.blockerCodes).toContain("store_prices_missing_price_comparison_blocked");
+  });
+
   it("uses the cheapest verified store price when live price comparison is enabled", () => {
     const report = buildRuntimeScanResponse({
       receiptLines: [
