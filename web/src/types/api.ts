@@ -98,6 +98,7 @@ export interface MatchedProduct {
   insight?: {
     category: string;
     text: string;
+    reasonCategory?: string | null;
   };
 }
 

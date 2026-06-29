@@ -7,6 +7,7 @@ import type {
   RuntimeCatalogRow,
 } from "@/lib/backend/runtime-matcher";
 import {
+  loadRuntimeInsights,
   loadTargetedRuntimeCatalog,
   saveScanSession,
 } from "@/lib/server/mvp-catalog-repository";
@@ -18,6 +19,7 @@ import {
 import type { ScanResponse } from "@/types/api";
 
 vi.mock("@/lib/server/mvp-catalog-repository", () => ({
+  loadRuntimeInsights: vi.fn(),
   loadTargetedRuntimeCatalog: vi.fn(),
   saveScanSession: vi.fn(),
 }));
@@ -60,8 +62,10 @@ describe("POST /api/scan OCR intake", () => {
     delete process.env.CANONICAL_IDENTITY_DIAGNOSTIC_LOOKUP_ENABLED;
     delete process.env.CANONICAL_IDENTITY_DIAGNOSTIC_LOOKUP_ACCEPTED;
     vi.mocked(loadTargetedRuntimeCatalog).mockReset();
+    vi.mocked(loadRuntimeInsights).mockReset();
     vi.mocked(saveScanSession).mockReset();
     mockTargetedRuntimeCatalog(catalogRows);
+    vi.mocked(loadRuntimeInsights).mockResolvedValue([]);
     vi.mocked(saveScanSession).mockResolvedValue("scan_session_1");
     vi.mocked(extractTextWithGoogleVision).mockReset();
     vi.mocked(isGoogleVisionConfigured).mockReset();
@@ -160,6 +164,82 @@ describe("POST /api/scan OCR intake", () => {
     );
     expect(body.intake?.blockers).not.toContain(
       "fuzzy_matching_blocked_until_false_positive_evaluator",
+    );
+  });
+
+  it("loads runtime insights and persists enriched matched products", async () => {
+    vi.mocked(isGoogleVisionConfigured).mockReturnValue(false);
+    vi.mocked(isGoogleVisionOcrExecutionAllowed).mockReturnValue(false);
+    mockTargetedRuntimeCatalog([
+      {
+        ...catalogRows[0],
+        sourceProductId: "sp_tuna_variant",
+        sourceItemCode: "7290005287992",
+        sourceItemName: "טונה סטארקיסט במים 12*160 גרם",
+        normalizedSourceName: "טונה סטארקיסט במים 12 160 גרם",
+        barcodeKind: "global_ean13",
+        canonicalProductId: "cp_starkist_tuna_water_12_pack",
+        canonicalName: "טונה סטארקיסט במים 12*160 גרם",
+        normalizedCanonicalName: "טונה סטארקיסט במים 12 160 גרם",
+        brand: "סטארקיסט",
+        category: "pantry",
+        price: 22.1,
+        unitPrice: 22.1,
+      },
+    ]);
+    vi.mocked(loadRuntimeInsights).mockResolvedValue([
+      {
+        id: "insight_tuna_tax",
+        canonicalProductId: null,
+        productBarcode: "7290005287206",
+        productName: "שימורי טונה סטארקיסט",
+        normalizedProductName: "שימורי טונה סטארקיסט",
+        category: "מכס יבוא",
+        insightText: "מס היבוא על טונה מייקר את המדף.",
+        reasonCategory: "import_tax",
+      },
+    ]);
+
+    const response = await POST(
+      buildJsonRequest({
+        lines: [
+          {
+            id: "manual_tuna",
+            rawName: "טונה סטארקיסט במים 12*160 גרם",
+            itemCode: "7290005287992",
+            lineTotal: 28.9,
+          },
+        ],
+      }),
+    );
+    const body = (await response.json()) as ScanResponse;
+
+    expect(response.status).toBe(200);
+    expect(loadRuntimeInsights).toHaveBeenCalledOnce();
+    expect(body.products).toHaveLength(1);
+    expect(body.products[0]).toMatchObject({
+      matchType: "barcode",
+      pricePaid: 28.9,
+      priceFair: 22.1,
+      diff: 6.8,
+      hasInsight: true,
+      insight: {
+        category: "מכס יבוא",
+        text: "מס היבוא על טונה מייקר את המדף.",
+        reasonCategory: "import_tax",
+      },
+    });
+    expect(saveScanSession).toHaveBeenCalledWith(
+      expect.objectContaining({
+        products: [
+          expect.objectContaining({
+            hasInsight: true,
+            insight: expect.objectContaining({
+              category: "מכס יבוא",
+            }),
+          }),
+        ],
+      }),
     );
   });
 

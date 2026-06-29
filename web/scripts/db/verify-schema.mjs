@@ -70,6 +70,9 @@ const REQUIRED_INDEXES = [
   "idx_insights_canonical",
   "idx_insights_barcode",
   "idx_insights_category",
+  "uniq_insights_source_key",
+  "idx_insights_active",
+  "idx_insights_normalized_product_name",
   "idx_scan_sessions_expires",
   "idx_analytics_events_name",
   "idx_analytics_events_created",
@@ -84,6 +87,7 @@ const REQUIRED_MIGRATIONS = [
   "006_allow_four_digit_chain_short_codes",
   "007_fix_chain_short_code_suffix_length_check",
   "008_store_comparison_exclusions",
+  "009_insight_import_metadata",
 ];
 
 function databaseUrl() {
@@ -165,6 +169,7 @@ async function verifyIndexes(client) {
     "idx_source_products_norm_trgm",
     "idx_product_aliases_norm_trgm",
     "idx_canonical_products_norm_trgm",
+    "idx_insights_normalized_product_name",
   ]) {
     const indexDefinition = String(indexes.get(index) ?? "").toLowerCase();
     assert(

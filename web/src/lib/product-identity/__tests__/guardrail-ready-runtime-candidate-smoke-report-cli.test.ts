@@ -23,7 +23,7 @@ describe(
   "guardrail ready runtime candidate smoke report CLI",
   { timeout: REPORT_CLI_TEST_TIMEOUT_MS },
   () => {
-    it("smokes guardrail-passed unsupported-code name candidates without enabling broad runtime matching", () => {
+    it("smokes guardrail-passed missing-code name candidates without enabling broad runtime matching", () => {
       const tempRoot = createTempRoot();
       const evaluatorPath = writeJson(
         tempRoot,
@@ -31,8 +31,8 @@ describe(
         evaluatorReport({
           evaluatedRows: [
             evaluatedRow({
-              receiptCode: "3834413",
-              rowKey: "ignored_local_receipt_003:parsed_row_01:3834413",
+              receiptCode: null,
+              rowKey: "ignored_local_receipt_003:parsed_row_01:missing_code",
             }),
           ],
         }),
@@ -72,8 +72,8 @@ describe(
       });
       expect(report.rows).toEqual([
         expect.objectContaining({
-          offline_row_key: "ignored_local_receipt_003:parsed_row_01:3834413",
-          receipt_code: "3834413",
+          offline_row_key: "ignored_local_receipt_003:parsed_row_01:missing_code",
+          receipt_code: null,
           smoke_status: "matched_runtime_candidate",
           match_type: "runtime_candidate",
           diagnostic: expect.objectContaining({
@@ -89,6 +89,54 @@ describe(
           "corpus_majority_gate_requires_separate_match_rate_rerun",
         ]),
       );
+    });
+
+    it("fails closed for private-code rows that still require exact source evidence", () => {
+      const tempRoot = createTempRoot();
+      const evaluatorPath = writeJson(
+        tempRoot,
+        "unsupported-code-name-evaluator.json",
+        evaluatorReport({
+          evaluatedRows: [
+            evaluatedRow({
+              receiptCode: "3834413",
+              rowKey: "ignored_local_receipt_003:parsed_row_01:3834413",
+            }),
+          ],
+        }),
+      );
+
+      const result = runCli([
+        "--unsupported-name-candidate-evaluator-report",
+        evaluatorPath,
+        "--format=json",
+      ]);
+
+      expect(result.status).toBe(0);
+      expect(result.stderr).toBe("");
+      const report = JSON.parse(result.stdout);
+      expect(report).toMatchObject({
+        artifact: "guardrail_ready_runtime_candidate_smoke_report",
+        status: "failed_runtime_candidate_smoke",
+        counts: {
+          evaluator_rows: 1,
+          runtime_candidate_matches: 0,
+          runtime_candidate_unmatched_rows: 1,
+          customer_facing_cheaper_rows: 0,
+        },
+      });
+      expect(report.rows).toEqual([
+        expect.objectContaining({
+          offline_row_key: "ignored_local_receipt_003:parsed_row_01:3834413",
+          receipt_code: "3834413",
+          smoke_status: "runtime_candidate_not_matched",
+          match_type: null,
+          diagnostic: expect.objectContaining({
+            status: "no_safe_match",
+            reason: "no_seed_source_match",
+          }),
+        }),
+      ]);
     });
 
     it("fails closed when evaluator guardrail evidence is not clean", () => {

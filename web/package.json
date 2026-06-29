@@ -46,6 +46,8 @@
     "db:verify:osher-ad-full-catalog": "node scripts/db/import-full-chain-catalog.mjs --chain osher_ad --verify-only",
     "db:import:tiv-taam-full-catalog": "node scripts/db/import-full-chain-catalog.mjs --chain tiv_taam",
     "db:verify:tiv-taam-full-catalog": "node scripts/db/import-full-chain-catalog.mjs --chain tiv_taam --verify-only",
+    "db:import:insights": "node scripts/db/import-insights.mjs --write",
+    "db:verify:insights": "node scripts/db/import-insights.mjs --verify-only",
     "db:import:rami-levy-full-catalog": "node scripts/db/import-rami-levy-full-catalog.mjs",
     "db:verify:rami-levy-full-catalog": "node scripts/db/import-rami-levy-full-catalog.mjs --verify-only",
     "db:expand:selected-store-catalog": "node scripts/db/import-selected-store-catalog-expansion.mjs",

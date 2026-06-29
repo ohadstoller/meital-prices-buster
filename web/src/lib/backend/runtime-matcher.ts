@@ -13,6 +13,11 @@ import {
   selectRuntimeCatalogCandidate,
   type RuntimeCandidateCatalogRow,
 } from "@/lib/product-identity/runtime-candidate-scorer";
+import {
+  matchInsightForProduct,
+  type InsightMatchProduct,
+  type RuntimeInsightRow,
+} from "@/lib/product-insights/insight-matcher";
 import type {
   ComparisonScope,
   MatchDiagnostic,
@@ -60,6 +65,7 @@ export interface RuntimeCatalogRow {
   priceUpdateDate: string | null;
   brand?: string | null;
   manufacturerName?: string | null;
+  category?: string | null;
   quantityValue?: number | null;
   quantityUnit?: string | null;
   unitOfMeasure?: string | null;
@@ -92,6 +98,7 @@ export interface RuntimeMatcherInput {
   enableCanonicalIdentityDiagnosticLookup?: boolean;
   canonicalIdentityDiagnosticAccepted?: boolean;
   ocrExactCodeRuntimeFeedAccepted?: boolean;
+  insightRows?: RuntimeInsightRow[];
 }
 
 export interface RuntimeMatcherResult {
@@ -191,6 +198,7 @@ export function buildRuntimeScanResponse(
   input: RuntimeMatcherInput,
 ): RuntimeMatcherResult {
   const activeAliasRows = input.activeAliasRows ?? [];
+  const insightRows = input.insightRows ?? [];
   const exactSourceIndex = buildExactSourceCodeIndex(input.catalogRows);
   const chainShortCodeIndex = buildChainShortCodeIndex(input.catalogRows);
   const activeAliasIndex = buildActiveAliasIndex(activeAliasRows);
@@ -282,6 +290,7 @@ export function buildRuntimeScanResponse(
             priceComparisonRequested,
             canUseLivePriceComparison,
             input.snapshotDate,
+            insightRows,
           );
           continue;
         }
@@ -317,6 +326,7 @@ export function buildRuntimeScanResponse(
             priceComparisonRequested,
             canUseLivePriceComparison,
             input.snapshotDate,
+            insightRows,
           );
           continue;
         }
@@ -336,6 +346,7 @@ export function buildRuntimeScanResponse(
           priceComparisonRequested,
           canUseLivePriceComparison,
           input.snapshotDate,
+          insightRows,
         );
         continue;
       }
@@ -378,6 +389,7 @@ export function buildRuntimeScanResponse(
         priceComparisonRequested,
         canUseLivePriceComparison,
         input.snapshotDate,
+        insightRows,
       );
       continue;
     }
@@ -406,6 +418,7 @@ export function buildRuntimeScanResponse(
         priceComparisonRequested,
         canUseLivePriceComparison,
         input.snapshotDate,
+        insightRows,
       );
       continue;
     }
@@ -565,6 +578,7 @@ function matchGroupOrPushUnmatched(
   priceComparisonRequested: boolean,
   canUseLivePriceComparison: boolean,
   snapshotDate: string,
+  insightRows: RuntimeInsightRow[],
 ): void {
   const priceMissingReason =
     group.matchKind === "active_alias"
@@ -681,6 +695,7 @@ function matchGroupOrPushUnmatched(
       products.length,
       canUseLivePriceComparison,
       selectedRow,
+      insightRows,
     ),
   );
   pushMatchDiagnostic(
@@ -1246,6 +1261,7 @@ function toMatchedProduct(
   index: number,
   livePriceComparisonReady: boolean,
   selectedRow?: RuntimeCatalogRow,
+  insightRows: RuntimeInsightRow[] = [],
 ): MatchedProduct {
   const receiptPrice = normalizeReceiptPriceEvidence(line);
   const best =
@@ -1262,6 +1278,10 @@ function toMatchedProduct(
       : line.lineTotal;
   const diff = roundMoney(Math.max(0, line.lineTotal - fairPrice));
   const usesUnitPrice = receiptPrice.basis === "unit_price";
+  const insightMatch = matchInsightForProduct(
+    toInsightMatchProduct(group, best),
+    insightRows,
+  );
 
   return {
     id: `mvp_${index + 1}_${group.canonicalProductId}`,
@@ -1291,7 +1311,43 @@ function toMatchedProduct(
           ? "runtime_candidate"
           : "source_code",
     matchEvidence: buildMatchEvidence(line, group, best),
-    hasInsight: false,
+    hasInsight: insightMatch !== null,
+    ...(insightMatch
+      ? {
+          insight: {
+            category: insightMatch.insight.category,
+            text: insightMatch.insight.insightText,
+            ...(insightMatch.insight.reasonCategory !== null &&
+            insightMatch.insight.reasonCategory !== undefined
+              ? { reasonCategory: insightMatch.insight.reasonCategory }
+              : {}),
+          },
+        }
+      : {}),
+  };
+}
+
+function toInsightMatchProduct(
+  group: CatalogGroup,
+  selectedRow: RuntimeCatalogRow,
+): InsightMatchProduct {
+  const rowForEditorialContext = group.rows.find((row) =>
+    row.brand ||
+    row.manufacturerName ||
+    row.category ||
+    row.normalizedCanonicalName,
+  ) ?? selectedRow;
+
+  return {
+    canonicalProductId: group.canonicalProductId,
+    barcode: group.barcode,
+    productName: group.canonicalName,
+    normalizedProductName:
+      rowForEditorialContext.normalizedCanonicalName || group.canonicalName,
+    brand: selectedRow.brand ?? rowForEditorialContext.brand ?? null,
+    manufacturerName:
+      selectedRow.manufacturerName ?? rowForEditorialContext.manufacturerName ?? null,
+    category: selectedRow.category ?? rowForEditorialContext.category ?? null,
   };
 }
 

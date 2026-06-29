@@ -2,6 +2,7 @@ import {
   buildRuntimeScanResponse,
 } from "@/lib/backend/runtime-matcher";
 import {
+  loadRuntimeInsights,
   loadTargetedRuntimeCatalog,
   saveScanSession,
 } from "@/lib/server/mvp-catalog-repository";
@@ -41,12 +42,15 @@ export async function POST(request: Request) {
       parsedRequest.receiptStore,
       intake.sanitizedHeaderText,
     );
-    const { catalogRows, activeAliasRows } = await loadTargetedRuntimeCatalog({
-      receiptLines: intake.receiptLines,
-      receiptStore: runtimeReceiptStore,
-      enableChainShortCodeMatching: isChainShortCodeMatchingEnabled(),
-      enableActiveAliasMatching: true,
-    });
+    const [{ catalogRows, activeAliasRows }, insightRows] = await Promise.all([
+      loadTargetedRuntimeCatalog({
+        receiptLines: intake.receiptLines,
+        receiptStore: runtimeReceiptStore,
+        enableChainShortCodeMatching: isChainShortCodeMatchingEnabled(),
+        enableActiveAliasMatching: true,
+      }),
+      loadRuntimeInsights(),
+    ]);
     const snapshotDate =
       latestSnapshotDate([...catalogRows, ...activeAliasRows]) ?? currentDate();
     const result = buildRuntimeScanResponse({
@@ -64,6 +68,7 @@ export async function POST(request: Request) {
       ocrExactCodeRuntimeFeedAccepted: intake.ocrExactCodeRuntimeFeedAccepted,
       receiptStore: runtimeReceiptStore,
       snapshotDate,
+      insightRows,
     });
 
     const response: ScanResponse = {

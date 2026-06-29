@@ -158,6 +158,80 @@ describe("buildRuntimeScanResponse", () => {
     expect(report.unmatchedLines).toEqual([]);
   });
 
+  it("decorates accepted matched products with broad insight copy without changing price evidence", () => {
+    const report = buildRuntimeScanResponse({
+      receiptLines: [
+        {
+          id: "line_tuna",
+          rawName: "טונה סטארקיסט במים 12*160 גרם",
+          itemCode: "7290005287992",
+          lineTotal: 28.9,
+        },
+      ],
+      catalogRows: [
+        {
+          ...baseRow,
+          sourceProductId: "sp_tuna_variant",
+          sourceItemCode: "7290005287992",
+          sourceItemName: "טונה סטארקיסט במים 12*160 גרם",
+          normalizedSourceName: "טונה סטארקיסט במים 12 160 גרם",
+          barcodeKind: "global_ean13",
+          canonicalProductId: "cp_starkist_tuna_water_12_pack",
+          canonicalName: "טונה סטארקיסט במים 12*160 גרם",
+          normalizedCanonicalName: "טונה סטארקיסט במים 12 160 גרם",
+          brand: "סטארקיסט",
+          category: "pantry",
+          price: 22.1,
+          unitPrice: 22.1,
+        },
+      ],
+      insightRows: [
+        {
+          id: "insight_tuna_tax",
+          canonicalProductId: null,
+          productBarcode: "7290005287206",
+          productName: "שימורי טונה סטארקיסט",
+          normalizedProductName: "שימורי טונה סטארקיסט",
+          category: "מכס יבוא",
+          insightText: "מס היבוא על טונה מייקר את המדף.",
+          reasonCategory: "import_tax",
+        },
+      ],
+      enableLivePriceComparison: true,
+      receiptStore: { name: "demo", chain: "manual", city: "Ramat Gan" },
+      snapshotDate: "2026-06-10",
+    });
+
+    expect(report.scanResponse.products).toHaveLength(1);
+    expect(report.scanResponse.products[0]).toMatchObject({
+      name: "טונה סטארקיסט במים 12*160 גרם",
+      barcode: "7290005287992",
+      pricePaid: 28.9,
+      priceFair: 22.1,
+      diff: 6.8,
+      matchType: "barcode",
+      hasInsight: true,
+      insight: {
+        category: "מכס יבוא",
+        text: "מס היבוא על טונה מייקר את המדף.",
+        reasonCategory: "import_tax",
+      },
+    });
+    expect(report.scanResponse.summary).toMatchObject({
+      paidTotal: 28.9,
+      fairTotal: 22.1,
+      frayerTax: 6.8,
+      matchedCount: 1,
+      unmatchedCount: 0,
+    });
+    expect(report.scanResponse.capabilityFlags).toMatchObject({
+      broadFuzzyMatchingEnabled: false,
+      fuzzyMatchingEnabled: false,
+      sourceCodeExactMatchingEnabled: true,
+    });
+    expect(report.unmatchedLines).toEqual([]);
+  });
+
   it("fails closed when UPC-A and leading-zero EAN-13 variants point to different canonicals", () => {
     const report = buildRuntimeScanResponse({
       receiptLines: [

@@ -5,6 +5,7 @@ import type {
   RuntimeCatalogRow,
 } from "@/lib/backend/runtime-matcher";
 import { normalizeProductName } from "@/lib/product-identity/normalize-product-name";
+import type { RuntimeInsightRow } from "@/lib/product-insights/insight-matcher";
 import { queryDatabase } from "./db";
 
 const MANUAL_SEED_DEMO_CHAIN_CODES = [
@@ -204,6 +205,7 @@ function targetedSourceCatalogFromSql(storeComparisonExclusionsAvailable: boolea
         store_prices.price_update_date::text AS price_update_date,
         sp.brand,
         sp.manufacturer_name,
+        cp.category,
         sp.quantity_value::text AS quantity_value,
         sp.quantity_unit,
         sp.unit_of_measure,
@@ -340,6 +342,7 @@ function targetedActiveAliasFromSql(storeComparisonExclusionsAvailable: boolean)
         store_prices.price_update_date::text AS price_update_date,
         sp.brand,
         sp.manufacturer_name,
+        cp.category,
         sp.quantity_value::text AS quantity_value,
         sp.quantity_unit,
         sp.unit_of_measure,
@@ -429,6 +432,7 @@ interface RuntimeCatalogDbRow {
   price_update_date: string | null;
   brand: string | null;
   manufacturer_name: string | null;
+  category?: string | null;
   quantity_value: string | null;
   quantity_unit: string | null;
   unit_of_measure: string | null;
@@ -518,6 +522,7 @@ export async function loadManualSeedDemoCatalog(): Promise<RuntimeCatalogRow[]> 
     price_update_date: string | null;
     brand: string | null;
     manufacturer_name: string | null;
+    category: string | null;
     quantity_value: string | null;
     quantity_unit: string | null;
     unit_of_measure: string | null;
@@ -546,6 +551,7 @@ export async function loadManualSeedDemoCatalog(): Promise<RuntimeCatalogRow[]> 
         latest_price.price_update_date::text AS price_update_date,
         sp.brand,
         sp.manufacturer_name,
+        cp.category,
         sp.quantity_value::text AS quantity_value,
         sp.quantity_unit,
         sp.unit_of_measure,
@@ -593,6 +599,7 @@ export async function loadManualSeedDemoCatalog(): Promise<RuntimeCatalogRow[]> 
     priceUpdateDate: row.price_update_date,
     brand: row.brand,
     manufacturerName: row.manufacturer_name,
+    category: row.category,
     quantityValue: parseNullableNumber(row.quantity_value),
     quantityUnit: row.quantity_unit,
     unitOfMeasure: row.unit_of_measure,
@@ -630,6 +637,7 @@ export async function loadActiveAliasCatalog(): Promise<RuntimeActiveAliasRow[]>
     price_update_date: string | null;
     brand: string | null;
     manufacturer_name: string | null;
+    category: string | null;
     quantity_value: string | null;
     quantity_unit: string | null;
     unit_of_measure: string | null;
@@ -664,6 +672,7 @@ export async function loadActiveAliasCatalog(): Promise<RuntimeActiveAliasRow[]>
         latest_price.price_update_date::text AS price_update_date,
         sp.brand,
         sp.manufacturer_name,
+        cp.category,
         sp.quantity_value::text AS quantity_value,
         sp.quantity_unit,
         sp.unit_of_measure,
@@ -713,6 +722,7 @@ export async function loadActiveAliasCatalog(): Promise<RuntimeActiveAliasRow[]>
     priceUpdateDate: row.price_update_date,
     brand: row.brand,
     manufacturerName: row.manufacturer_name,
+    category: row.category,
     quantityValue: parseNullableNumber(row.quantity_value),
     quantityUnit: row.quantity_unit,
     unitOfMeasure: row.unit_of_measure,
@@ -815,6 +825,7 @@ function mapRuntimeCatalogDbRow(row: RuntimeCatalogDbRow): RuntimeCatalogRow {
     priceUpdateDate: row.price_update_date,
     brand: row.brand,
     manufacturerName: row.manufacturer_name,
+    category: row.category ?? null,
     quantityValue: parseNullableNumber(row.quantity_value),
     quantityUnit: row.quantity_unit,
     unitOfMeasure: row.unit_of_measure,
@@ -824,6 +835,51 @@ function mapRuntimeCatalogDbRow(row: RuntimeCatalogDbRow): RuntimeCatalogRow {
     promoStatus: row.promo_status ?? null,
     safePromoMinQty: parseNullableNumber(row.safe_promo_min_qty ?? null),
   };
+}
+
+export async function loadRuntimeInsights(): Promise<RuntimeInsightRow[]> {
+  const result = await queryDatabase<{
+    id: string;
+    canonical_product_id: string | null;
+    product_barcode: string | null;
+    product_name: string | null;
+    normalized_product_name: string | null;
+    category: string;
+    insight_text: string;
+    reason_category: string | null;
+    active: boolean | null;
+    match_scope: "exact_only" | "exact_or_broad" | null;
+  }>(
+    `
+      SELECT
+        id::text,
+        canonical_product_id::text,
+        product_barcode,
+        product_name,
+        normalized_product_name,
+        category,
+        insight_text,
+        reason_category,
+        active,
+        match_scope
+      FROM insights
+      WHERE active = true
+      ORDER BY id ASC
+    `,
+  );
+
+  return result.rows.map((row) => ({
+    id: row.id,
+    canonicalProductId: row.canonical_product_id,
+    productBarcode: row.product_barcode,
+    productName: row.product_name,
+    normalizedProductName: row.normalized_product_name,
+    category: row.category,
+    insightText: row.insight_text,
+    reasonCategory: row.reason_category,
+    active: row.active,
+    matchScope: row.match_scope,
+  }));
 }
 
 function extractReceiptCodes(lines: ReceiptLineInput[]) {
