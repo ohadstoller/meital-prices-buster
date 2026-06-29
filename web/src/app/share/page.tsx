@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
 import { motion } from "motion/react";
@@ -8,79 +8,88 @@ import { ChatHeader } from "@/components/ChatHeader";
 import { ChatScrollPad } from "@/components/ChatScrollPad";
 import { ChatInputBar } from "@/components/ChatInputBar";
 import { MessageRow } from "@/components/MessageRow";
-import { SharePNGPreview } from "@/components/SharePNGPreview";
 import { ShareSheet } from "@/components/ShareSheet";
 import { useScanSession } from "@/store/scan-session";
-import type { ShareRequest } from "@/types/api";
+
+const SHARE_FILENAME = "meital-receipt-check.png";
+const SHARE_CARD_WIDTH = 1080;
+const SHARE_CARD_HEIGHT = 1350;
 
 export default function SharePage() {
   const router = useRouter();
   const session = useScanSession();
   const [pngUrl, setPngUrl] = useState<string | null>(null);
+  const [pngBlob, setPngBlob] = useState<Blob | null>(null);
   const [pending, setPending] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [sheetOpen, setSheetOpen] = useState(false);
   const [copied, setCopied] = useState(false);
+  const offenders = useMemo(
+    () => session.topOutliers.slice(0, 3).map((o) => ({ name: o.name, diff: o.diff })),
+    [session.topOutliers],
+  );
+  const offenderKey = offenders.map((o) => `${o.name}:${o.diff}`).join("|");
 
   useEffect(() => {
     if (!session.sessionId) {
       router.replace("/");
       return;
     }
-    let revoked = false;
+    let active = true;
+    let objectUrl: string | null = null;
     (async () => {
       try {
-        const body: ShareRequest = { sessionId: session.sessionId! };
-        const res = await fetch("/api/share", {
-          method: "POST",
-          headers: { "content-type": "application/json" },
-          body: JSON.stringify(body),
+        const blob = await renderShareCardBlob({
+          storeName: session.store?.chain ?? "שופרסל",
+          amount: session.frayerTax ?? 0,
+          pct: session.frayerTaxPct ?? 0,
+          offenders,
         });
-        if (!res.ok) throw new Error(`share failed: ${res.status}`);
-        const blob = await res.blob();
-        const url = URL.createObjectURL(blob);
-        if (!revoked) {
-          setPngUrl(url);
-          setPending(false);
+        objectUrl = URL.createObjectURL(blob);
+        if (!active) {
+          URL.revokeObjectURL(objectUrl);
+          return;
         }
+        setPngBlob(blob);
+        setPngUrl(objectUrl);
+        setPending(false);
       } catch (e) {
         console.error(e);
+        if (!active) return;
         setError(e instanceof Error ? e.message : "unknown");
         setPending(false);
       }
     })();
     return () => {
-      revoked = true;
-      if (pngUrl) URL.revokeObjectURL(pngUrl);
+      active = false;
+      if (objectUrl) URL.revokeObjectURL(objectUrl);
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [session.sessionId]);
+  }, [session.sessionId, session.store?.chain, session.frayerTax, session.frayerTaxPct, offenderKey]);
 
   function handleDownload() {
     if (!pngUrl) return;
     const a = document.createElement("a");
     a.href = pngUrl;
-    a.download = "meital-receipt-check.png";
+    a.download = SHARE_FILENAME;
     a.click();
   }
 
   function handleWhatsApp() {
-    if (!pngUrl) return;
+    if (!pngBlob) return;
+    const file = new File([pngBlob], SHARE_FILENAME, {
+      type: "image/png",
+    });
+    const shareData: ShareData = { files: [file] };
     if (typeof navigator !== "undefined" && "share" in navigator) {
-      fetch(pngUrl)
-        .then((r) => r.blob())
-        .then((blob) => {
-          const file = new File([blob], "meital-receipt-check.png", {
-            type: "image/png",
-          });
-          navigator
-            .share({ files: [file], text: "כמה כסף הלך מיותר בקבלה אחת" })
-            .catch(() => handleDownload());
-        });
-    } else {
-      const text = encodeURIComponent("כמה כסף הלך מיותר בקבלה אחת");
-      window.open(`https://wa.me/?text=${text}`, "_blank");
+      const canShareFiles =
+        !("canShare" in navigator) || navigator.canShare?.(shareData) === true;
+      if (canShareFiles) {
+        navigator.share(shareData).catch(() => handleDownload());
+        return;
+      }
     }
+    handleDownload();
   }
 
   async function handleCopy() {
@@ -93,8 +102,6 @@ export default function SharePage() {
       /* clipboard not available */
     }
   }
-
-  const offenders = session.topOutliers.slice(0, 3);
 
   return (
     <div className="relative flex min-h-0 flex-1 flex-col overflow-hidden bg-cream">
@@ -116,22 +123,14 @@ export default function SharePage() {
                 מייצרת תמונה...
               </div>
             ) : pngUrl ? (
-              <div className="relative">
-                <SharePNGPreview
-                  small
-                  storeName={session.store?.chain ?? "שופרסל"}
-                  amount={session.frayerTax ?? 0}
-                  pct={session.frayerTaxPct ?? 0}
-                  offenders={offenders.map((o) => ({ name: o.name, diff: o.diff }))}
-                />
-                {/* Hidden real PNG for download */}
+              <div className="relative overflow-hidden rounded-lg border-2 border-ink">
                 <Image
                   src={pngUrl}
-                  alt=""
-                  width={1}
-                  height={1}
+                  alt="תמונת השיתוף"
+                  width={540}
+                  height={675}
                   unoptimized
-                  className="sr-only"
+                  className="h-auto w-full"
                 />
               </div>
             ) : (
@@ -207,8 +206,177 @@ export default function SharePage() {
         storeName={session.store?.chain}
         amount={session.frayerTax ?? 0}
         pct={session.frayerTaxPct ?? 0}
-        offenders={offenders.map((o) => ({ name: o.name, diff: o.diff }))}
+        offenders={offenders}
+        imageUrl={pngUrl}
       />
     </div>
   );
+}
+
+interface ShareCardInput {
+  storeName: string;
+  amount: number;
+  pct: number;
+  offenders: Array<{ name: string; diff: number }>;
+}
+
+async function renderShareCardBlob(input: ShareCardInput) {
+  const canvas = document.createElement("canvas");
+  canvas.width = SHARE_CARD_WIDTH;
+  canvas.height = SHARE_CARD_HEIGHT;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) throw new Error("canvas unavailable");
+
+  drawShareCard(ctx, input);
+
+  return new Promise<Blob>((resolve, reject) => {
+    canvas.toBlob((blob) => {
+      if (blob) {
+        resolve(blob);
+      } else {
+        reject(new Error("png render failed"));
+      }
+    }, "image/png");
+  });
+}
+
+function drawShareCard(ctx: CanvasRenderingContext2D, input: ShareCardInput) {
+  const colors = {
+    cream: "#f5eede",
+    paper: "#fffbf2",
+    ink: "#242420",
+    ink70: "#5f554b",
+    mustard: "#e0b83f",
+    red: "#b84230",
+    line: "#d2c6b2",
+  };
+
+  ctx.fillStyle = colors.cream;
+  ctx.fillRect(0, 0, SHARE_CARD_WIDTH, SHARE_CARD_HEIGHT);
+  roundedRect(ctx, 54, 54, 972, 1242, 26, colors.paper, colors.ink, 5);
+
+  ctx.direction = "rtl";
+  ctx.textAlign = "right";
+  ctx.textBaseline = "alphabetic";
+
+  ctx.fillStyle = colors.ink;
+  ctx.beginPath();
+  ctx.arc(928, 132, 34, 0, Math.PI * 2);
+  ctx.fill();
+  drawText(ctx, "מ", 928, 146, 40, 800, colors.paper, "center");
+  drawText(ctx, "מיטל מכסחת המחירים", 872, 142, 42, 800, colors.ink);
+
+  drawText(ctx, `סרקתי קבלה מ־${input.storeName || "הסופר"}`, 930, 226, 31, 700, colors.ink70);
+
+  roundedRect(ctx, 118, 278, 844, 320, 16, colors.paper, colors.ink, 4);
+  drawText(ctx, "גנבו ממני", 540, 350, 34, 800, colors.ink70, "center");
+  drawHighlight(ctx, 282, 382, 516, 100, colors.mustard);
+  drawText(ctx, `₪${formatShareMoney(input.amount)}`, 540, 466, 84, 900, colors.ink, "center");
+  drawText(
+    ctx,
+    `${input.pct.toFixed(1)}% מעל הראיה הזולה שמצאתי`,
+    540,
+    540,
+    31,
+    600,
+    colors.ink70,
+    "center",
+  );
+
+  drawText(ctx, "השערוריות הבולטות", 930, 690, 35, 800, colors.ink);
+  ctx.fillStyle = colors.line;
+  ctx.fillRect(118, 722, 844, 3);
+
+  input.offenders.slice(0, 3).forEach((offender, index) => {
+    const y = 796 + index * 104;
+    const name = fitCanvasText(ctx, offender.name, 580, 31, 700);
+    drawText(ctx, name, 930, y, 31, 700, colors.ink);
+    drawText(ctx, `+₪${formatShareMoney(offender.diff)}`, 152, y, 34, 900, colors.red, "left");
+  });
+
+  ctx.fillStyle = colors.line;
+  ctx.fillRect(118, 1128, 844, 3);
+  drawText(ctx, "לבדיקת קבלה -> meital.app", 540, 1212, 32, 800, colors.ink, "center");
+}
+
+function drawHighlight(
+  ctx: CanvasRenderingContext2D,
+  x: number,
+  y: number,
+  width: number,
+  height: number,
+  color: string,
+) {
+  ctx.save();
+  ctx.globalAlpha = 0.9;
+  roundedRect(ctx, x, y, width, height, 10, color);
+  ctx.restore();
+}
+
+function roundedRect(
+  ctx: CanvasRenderingContext2D,
+  x: number,
+  y: number,
+  width: number,
+  height: number,
+  radius: number,
+  fill: string,
+  stroke?: string,
+  strokeWidth = 0,
+) {
+  ctx.beginPath();
+  ctx.moveTo(x + radius, y);
+  ctx.lineTo(x + width - radius, y);
+  ctx.quadraticCurveTo(x + width, y, x + width, y + radius);
+  ctx.lineTo(x + width, y + height - radius);
+  ctx.quadraticCurveTo(x + width, y + height, x + width - radius, y + height);
+  ctx.lineTo(x + radius, y + height);
+  ctx.quadraticCurveTo(x, y + height, x, y + height - radius);
+  ctx.lineTo(x, y + radius);
+  ctx.quadraticCurveTo(x, y, x + radius, y);
+  ctx.closePath();
+  ctx.fillStyle = fill;
+  ctx.fill();
+  if (stroke && strokeWidth > 0) {
+    ctx.lineWidth = strokeWidth;
+    ctx.strokeStyle = stroke;
+    ctx.stroke();
+  }
+}
+
+function drawText(
+  ctx: CanvasRenderingContext2D,
+  text: string,
+  x: number,
+  y: number,
+  size: number,
+  weight: number,
+  color: string,
+  align: CanvasTextAlign = "right",
+) {
+  ctx.fillStyle = color;
+  ctx.font = `${weight} ${size}px Arial, "Helvetica Neue", sans-serif`;
+  ctx.textAlign = align;
+  ctx.fillText(text, x, y);
+}
+
+function fitCanvasText(
+  ctx: CanvasRenderingContext2D,
+  text: string,
+  maxWidth: number,
+  size: number,
+  weight: number,
+) {
+  ctx.font = `${weight} ${size}px Arial, "Helvetica Neue", sans-serif`;
+  if (ctx.measureText(text).width <= maxWidth) return text;
+
+  let fitted = text;
+  while (fitted.length > 4 && ctx.measureText(`${fitted}…`).width > maxWidth) {
+    fitted = fitted.slice(0, -1);
+  }
+  return `${fitted.trimEnd()}…`;
+}
+
+function formatShareMoney(value: number) {
+  return value.toFixed(2);
 }

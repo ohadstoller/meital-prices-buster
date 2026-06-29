@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { AnimatePresence, motion } from "motion/react";
 import { Kicker } from "@/components/fin";
 import { SharePNGPreview } from "./SharePNGPreview";
@@ -14,6 +15,7 @@ interface Props {
   amount?: number;
   pct?: number;
   offenders?: Array<{ name: string; diff: number }>;
+  imageUrl?: string | null;
 }
 
 /** Bottom-sheet share modal with WhatsApp / Download / Copy targets. */
@@ -27,6 +29,7 @@ export function ShareSheet({
   amount,
   pct,
   offenders,
+  imageUrl,
 }: Props) {
   return (
     <AnimatePresence>
@@ -63,13 +66,24 @@ export function ShareSheet({
             </div>
 
             <div className="mt-3">
-              <SharePNGPreview
-                small
-                storeName={storeName}
-                amount={amount}
-                pct={pct}
-                offenders={offenders}
-              />
+              {imageUrl ? (
+                <Image
+                  src={imageUrl}
+                  alt="תמונת השיתוף"
+                  width={540}
+                  height={675}
+                  unoptimized
+                  className="h-auto w-full rounded-lg border-2 border-ink"
+                />
+              ) : (
+                <SharePNGPreview
+                  small
+                  storeName={storeName}
+                  amount={amount}
+                  pct={pct}
+                  offenders={offenders}
+                />
+              )}
             </div>
 
             <div className="mt-3 flex gap-1.5">
