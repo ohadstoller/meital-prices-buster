@@ -243,6 +243,58 @@ describe("POST /api/scan OCR intake", () => {
     );
   });
 
+  it("continues scanning when optional runtime insights fail to load", async () => {
+    const warnSpy = vi.spyOn(console, "warn").mockImplementation(() => undefined);
+    vi.mocked(isGoogleVisionConfigured).mockReturnValue(false);
+    vi.mocked(isGoogleVisionOcrExecutionAllowed).mockReturnValue(false);
+    vi.mocked(loadRuntimeInsights).mockRejectedValue(
+      new Error('column "active" does not exist'),
+    );
+
+    try {
+      const response = await POST(
+        buildJsonRequest({
+          lines: [
+            {
+              id: "manual_milk",
+              rawName: "חלב תנובה 3% 1 ליטר",
+              itemCode: "7290004131074",
+              lineTotal: 7.35,
+            },
+          ],
+        }),
+      );
+      const body = (await response.json()) as ScanResponse;
+
+      expect(response.status).toBe(200);
+      expect(loadRuntimeInsights).toHaveBeenCalledOnce();
+      expect(body.products).toHaveLength(1);
+      expect(body.products[0]).toMatchObject({
+        matchType: "barcode",
+        pricePaid: 7.35,
+        priceFair: 6.2,
+        diff: 1.15,
+        hasInsight: false,
+      });
+      expect(body.products[0].insight).toBeUndefined();
+      expect(saveScanSession).toHaveBeenCalledWith(
+        expect.objectContaining({
+          products: [
+            expect.objectContaining({
+              hasInsight: false,
+            }),
+          ],
+        }),
+      );
+      expect(warnSpy).toHaveBeenCalledWith(
+        "[api/scan] failed to load runtime insights; continuing without editorial insights",
+        expect.any(Error),
+      );
+    } finally {
+      warnSpy.mockRestore();
+    }
+  });
+
   it("rejects uploaded images when OCR execution is disabled instead of scanning seed demo rows", async () => {
     vi.mocked(isGoogleVisionConfigured).mockReturnValue(true);
     vi.mocked(isGoogleVisionOcrExecutionAllowed).mockReturnValue(false);

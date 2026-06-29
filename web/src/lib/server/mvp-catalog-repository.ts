@@ -838,6 +838,16 @@ function mapRuntimeCatalogDbRow(row: RuntimeCatalogDbRow): RuntimeCatalogRow {
 }
 
 export async function loadRuntimeInsights(): Promise<RuntimeInsightRow[]> {
+  const columns = await loadInsightColumnNames();
+  const normalizedProductNameSelect = columns.has("normalized_product_name")
+    ? "normalized_product_name"
+    : "NULL::text AS normalized_product_name";
+  const activeSelect = columns.has("active") ? "active" : "true AS active";
+  const matchScopeSelect = columns.has("match_scope")
+    ? "match_scope"
+    : "'exact_or_broad'::text AS match_scope";
+  const activeWhere = columns.has("active") ? "WHERE active = true" : "";
+
   const result = await queryDatabase<{
     id: string;
     canonical_product_id: string | null;
@@ -856,14 +866,14 @@ export async function loadRuntimeInsights(): Promise<RuntimeInsightRow[]> {
         canonical_product_id::text,
         product_barcode,
         product_name,
-        normalized_product_name,
+        ${normalizedProductNameSelect},
         category,
         insight_text,
         reason_category,
-        active,
-        match_scope
+        ${activeSelect},
+        ${matchScopeSelect}
       FROM insights
-      WHERE active = true
+      ${activeWhere}
       ORDER BY id ASC
     `,
   );
@@ -880,6 +890,18 @@ export async function loadRuntimeInsights(): Promise<RuntimeInsightRow[]> {
     active: row.active,
     matchScope: row.match_scope,
   }));
+}
+
+async function loadInsightColumnNames() {
+  const result = await queryDatabase<{ column_name: string }>(
+    `
+      SELECT column_name
+      FROM information_schema.columns
+      WHERE table_schema = 'public' AND table_name = 'insights'
+    `,
+  );
+
+  return new Set(result.rows.map((row) => row.column_name));
 }
 
 function extractReceiptCodes(lines: ReceiptLineInput[]) {

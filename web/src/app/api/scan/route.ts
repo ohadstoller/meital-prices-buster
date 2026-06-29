@@ -49,7 +49,7 @@ export async function POST(request: Request) {
         enableChainShortCodeMatching: isChainShortCodeMatchingEnabled(),
         enableActiveAliasMatching: true,
       }),
-      loadRuntimeInsights(),
+      loadRuntimeInsightsForScan(),
     ]);
     const snapshotDate =
       latestSnapshotDate([...catalogRows, ...activeAliasRows]) ?? currentDate();
@@ -128,6 +128,18 @@ export async function POST(request: Request) {
       },
     };
     return Response.json(body, { status: 503 });
+  }
+}
+
+async function loadRuntimeInsightsForScan() {
+  try {
+    return await loadRuntimeInsights();
+  } catch (error) {
+    console.warn(
+      "[api/scan] failed to load runtime insights; continuing without editorial insights",
+      error,
+    );
+    return [];
   }
 }
 
