@@ -5,15 +5,14 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { motion } from "motion/react";
 import { MeitalAvatar } from "@/components/MeitalAvatar";
 import { ChatHeader } from "@/components/ChatHeader";
-import { Kicker } from "@/components/fin";
 import { useScanSession } from "@/store/scan-session";
 import type { ApiError, ScanResponse, ErrorCode } from "@/types/api";
 
 const STEPS = [
   "מעלה את הקבלה",
-  "בודקת את מסלול ה־MVP",
-  "טוענת נתוני מקור",
-  "מכינה תוצאה",
+  "קוראת את הפריטים",
+  "משווה מחירים",
+  "מכינה לך תשובה",
 ];
 
 export default function Processing() {
@@ -122,17 +121,15 @@ function ProcessingContent() {
         </div>
 
         <div className="text-center">
-          <Kicker color="var(--color-ink-50)">סבלנות</Kicker>
+          <div className="text-[13px] font-bold text-ink-50">רק רגע</div>
           <h1
             className="mt-1.5 font-display text-[22px] font-extrabold text-ink"
-            style={{ letterSpacing: "-0.5px" }}
+            style={{ letterSpacing: 0 }}
           >
-            רגע, אני בודקת...
+            רגע, אני בודקת את הקבלה...
           </h1>
           <p className="mt-2 text-[12px] font-medium leading-relaxed text-ink-70">
-            בודקת את הקלט מול נתוני המקור
-            <br />
-            משווה רק התאמות בטוחות, והשאר נשאר פתוח
+            אני קוראת את הפריטים ומשווה למחירים עדכניים. זה לוקח כמה שניות.
           </p>
         </div>
 
@@ -155,18 +152,18 @@ function ProcessingContent() {
                   {label}
                 </span>
                 {state === "active" && (
-                  <Kicker size={9} color="var(--color-ink-70)">
-                    פועלת
-                  </Kicker>
+                  <span className="shrink-0 text-[11px] font-semibold text-ink-70">
+                    עובדת על זה
+                  </span>
                 )}
               </li>
             );
           })}
         </ol>
 
-        <Kicker color="var(--color-ink-50)" size={10}>
-          ~ 5–20 שניות
-        </Kicker>
+        <div className="text-[12px] font-semibold text-ink-50">
+          בערך 5–20 שניות
+        </div>
       </main>
     </div>
   );

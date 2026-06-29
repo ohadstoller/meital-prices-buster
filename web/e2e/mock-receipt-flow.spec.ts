@@ -81,7 +81,7 @@ test.describe("mocked receipt browser flow", () => {
 
     await page.getByRole("button", { name: "ניתוח" }).click();
     await expect(page).toHaveURL(/\/scan\/processing$/);
-    await expect(page.getByText("רגע, אני בודקת...")).toBeVisible();
+    await expect(page.getByText("רגע, אני בודקת את הקבלה...")).toBeVisible();
 
     await expect(page).toHaveURL(/\/chat$/, { timeout: 20_000 });
     await expect(
