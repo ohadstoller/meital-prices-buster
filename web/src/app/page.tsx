@@ -16,7 +16,7 @@ export default function Landing() {
     >
       {/* Brand bar */}
       <header className="flex shrink-0 items-center gap-2.5 px-5 pt-3 pb-1.5">
-        <MeitalAvatar size={32} />
+        <MeitalAvatar size={40} />
         <div className="flex-1">
           <div className="font-display text-[14px] font-bold text-ink">מיטל</div>
           <div className="text-[10px] font-medium text-ink-70">

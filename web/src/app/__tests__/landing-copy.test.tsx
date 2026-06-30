@@ -3,6 +3,15 @@ import { render, screen } from "@testing-library/react";
 import Landing from "../page";
 
 describe("Landing copy", () => {
+  it("renders a larger Meital avatar in the brand bar", () => {
+    const { container } = render(<Landing />);
+
+    const avatarImage = container.querySelector('img[alt="מיטל"]');
+    const avatarFrame = avatarImage?.closest("div");
+
+    expect(avatarFrame).toHaveStyle({ width: "40px", height: "40px" });
+  });
+
   it("uses the client-approved neutral intro copy", () => {
     render(<Landing />);
 
