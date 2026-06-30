@@ -18,7 +18,7 @@ describe("Next.js security headers", () => {
         { key: "X-Content-Type-Options", value: "nosniff" },
         { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
         expect.objectContaining({ key: "Permissions-Policy" }),
-        expect.objectContaining({ key: "Content-Security-Policy-Report-Only" }),
+        expect.objectContaining({ key: "Content-Security-Policy" }),
       ]),
     );
     expect(
@@ -26,7 +26,7 @@ describe("Next.js security headers", () => {
     ).toContain("camera=(self)");
     expect(
       globalRoute?.headers.find(
-        (header) => header.key === "Content-Security-Policy-Report-Only",
+        (header) => header.key === "Content-Security-Policy",
       )?.value,
     ).toEqual(expect.stringContaining("frame-ancestors 'none'"));
   });
