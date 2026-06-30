@@ -37,7 +37,7 @@ export const runtime = "nodejs";
  */
 export async function POST(request: Request) {
   try {
-    const rateLimit = checkRateLimit(request, "scan");
+    const rateLimit = await checkRateLimit(request, "scan");
     if (!rateLimit.allowed) {
       return rateLimitedResponse(rateLimit.retryAfterSeconds);
     }

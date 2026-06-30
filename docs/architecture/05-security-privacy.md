@@ -106,7 +106,10 @@ Kaggle/OpenIsraeli/portal data is public retail data, but import integrity still
 
 ## Rate Limiting
 
-Use an in-memory token bucket for v1. It protects provider spend and accidental misuse; it is not a full abuse-prevention system.
+Production uses a Redis-backed token bucket shared by all Railway web
+instances. Local/test runs without `REDIS_URL` fall back to the in-memory token
+bucket. This protects provider spend and accidental or low-volume automated
+misuse; it is not a full volumetric DDoS prevention system.
 
 | Endpoint | Default limit |
 |---|---|
@@ -116,11 +119,13 @@ Use an in-memory token bucket for v1. It protects provider spend and accidental 
 
 Known limitations:
 
-- resets on deploy,
-- per-instance only,
 - IP-based and NAT-sensitive.
+- Redis outages fail closed with `429 RATE_LIMITED`.
+- Generated Railway domains do not provide a configurable edge/WAF layer.
 
-Upgrade to Redis-backed limiting if abuse appears or if the app scales beyond one Railway instance.
+For volumetric DDoS protection, add a custom domain behind a CDN/WAF or another
+edge provider and enforce coarse request limits before traffic reaches Railway.
+Do not run destructive high-volume stress tests against production.
 
 ## Provider Spend Caps
 
@@ -133,6 +138,11 @@ Spend caps are mandatory before enabling real OCR/LLM traffic.
 | Railway | Hosting/Postgres/Umami | Usage alerts |
 
 The app should also fail closed: if OCR or LLM quota is exhausted, return `OCR_FAILED` or a graceful chat formatting fallback rather than retrying in a loop.
+
+Codex can verify app code and Railway configuration, but it cannot currently
+read Google Cloud, Anthropic, or external billing-console spend-cap settings
+from this repository. Capture provider-console evidence before launch and keep
+it linked from `docs/data/`.
 
 ## Logs
 
@@ -194,7 +204,8 @@ real traffic.
 
 | Threat | Likelihood | Impact | Mitigation |
 |---|---|---|---|
-| Upload abuse drains OCR credits | Medium | High | Rate limit, spend caps, file validation |
+| Upload abuse drains OCR credits | Medium | High | Redis app rate limit, spend caps, file validation |
+| Volumetric HTTP flood reaches Railway | Medium | High | Custom domain plus CDN/WAF edge limits; do not rely on app code alone |
 | Malicious image exploits parser | Low | High | Magic bytes, `sharp`, dependency updates |
 | Sentry/log leak of receipt data | Medium | Medium | Redaction hooks, no request bodies |
 | Session ID guessing | Very low | Medium | UUID v4, 30-minute TTL |
@@ -203,7 +214,7 @@ real traffic.
 
 ## Security Headers
 
-Set these headers before production:
+The app sets these headers in `web/next.config.ts`:
 
 ```text
 Strict-Transport-Security: max-age=31536000; includeSubDomains
@@ -218,8 +229,10 @@ Move CSP from report-only to enforcing after the happy path has no violations.
 ## Acceptance Criteria
 
 - Non-image uploads are rejected by magic-byte checks.
+- Production `web` has `REDIS_URL=${{Redis.REDIS_URL}}` and `RATE_LIMIT_BACKEND=redis`.
 - `exiftool` confirms uploaded test images lose GPS and device metadata.
 - Receipt images are never present in Postgres, logs, Sentry, or temp files.
 - `scan_sessions` expire after 30 minutes, expired reads return `SESSION_LOST`, and expired rows are purged.
 - Production logs show count-level match metrics, not full receipt text.
-- OCR provider privacy and spend-cap decisions are documented before real traffic.
+- OCR/LLM provider privacy and spend-cap decisions are documented before real traffic.
+- Custom-domain edge/WAF limits are documented before broad public traffic.

@@ -7,7 +7,7 @@ export const runtime = "nodejs";
 
 export async function POST(request: Request) {
   try {
-    const rateLimit = checkRateLimit(request, "chat");
+    const rateLimit = await checkRateLimit(request, "chat");
     if (!rateLimit.allowed) {
       return rateLimitedResponse(rateLimit.retryAfterSeconds);
     }

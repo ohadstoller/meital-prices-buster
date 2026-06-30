@@ -5,14 +5,15 @@ preserved at [`archive/status-history-2026-06-23.md`](./archive/status-history-2
 For evidence lookup, start with [`data/INDEX.md`](./data/INDEX.md). For active
 planning context, start with [`PLAN_INDEX.md`](./PLAN_INDEX.md).
 
-- **Last edited:** 2026-06-29
-- **Current fact horizon:** cited local evidence through 2026-06-29; no new
-  Railway deploy or production DB write is implied by this update.
+- **Last edited:** 2026-06-30
+- **Current fact horizon:** cited local evidence and Railway service/config
+  readback through 2026-06-30; no production catalog DB write is implied by
+  this update.
 - **Plan source of truth:** [`architecture/00-overview.md`](./architecture/00-overview.md)
   plus the active plan index above.
 - **Live URL:** https://web-production-f564a.up.railway.app
 - **Railway model:** client-owned `Meital` project, `web` service rooted at
-  `/web`, source target `main`, managed Postgres.
+  `/web`, source target `main`, managed Postgres, managed Redis.
 
 ## Current Planning Note
 
@@ -175,8 +176,10 @@ cheapest for `0` rows. No Tiv receipt sample was available.
    short-code candidates and no private barcode-global aliases. Mahsanei
    Hashuk Eilat stores `098` and `274` are excluded locally; `096` remains
    review-only.
-9. **Launch hardening:** UAT, production smoke, custom domain, Umami/Sentry,
-   spend caps, CSP report-only, and HEIC fallback remain launch-readiness work.
+9. **Launch hardening:** Redis app-level rate limiting and baseline security
+   headers are implemented. UAT, custom domain/edge WAF, Umami/Sentry,
+   provider spend-cap console evidence, CSP enforcement, and HEIC fallback
+   remain launch-readiness work.
 10. **Destructive test DB:** configure a separate non-production
    `TEST_DATABASE_URL` before reset-style DB tests or importer reset tests.
 

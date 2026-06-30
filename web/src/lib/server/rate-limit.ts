@@ -1,3 +1,4 @@
+import { createClient } from "redis";
 import type { ApiError } from "@/types/api";
 
 type RateLimitScope = "scan" | "chat" | "share";
@@ -17,6 +18,21 @@ interface RateLimitResult {
   retryAfterSeconds: number;
 }
 
+interface RedisRateLimitClient {
+  eval(
+    script: string,
+    options: {
+      keys: string[];
+      arguments: string[];
+    },
+  ): Promise<unknown>;
+}
+
+interface ConnectableRedisRateLimitClient extends RedisRateLimitClient {
+  connect(): Promise<unknown>;
+  on(event: "error", listener: (error: Error) => void): unknown;
+}
+
 const DEFAULT_CONFIGS: Record<RateLimitScope, RateLimitConfig> = {
   scan: { burst: 10, refillPerMinute: 2 },
   chat: { burst: 60, refillPerMinute: 30 },
@@ -27,17 +43,76 @@ const DEFAULT_RETRY_AFTER_SECONDS = 60;
 const DEFAULT_MAX_BUCKETS = 10_000;
 const DEFAULT_BUCKET_TTL_MS = 60 * 60 * 1000;
 const MAX_CLIENT_IP_LENGTH = 128;
+const REDIS_KEY_PREFIX = "rate-limit";
+const REDIS_TOKEN_BUCKET_SCRIPT = `
+local key = KEYS[1]
+local burst = tonumber(ARGV[1])
+local refill_per_minute = tonumber(ARGV[2])
+local now_ms = tonumber(ARGV[3])
+local ttl_ms = tonumber(ARGV[4])
+local min_retry_after_seconds = tonumber(ARGV[5])
+local default_retry_after_seconds = tonumber(ARGV[6])
+
+local tokens = tonumber(redis.call("HGET", key, "tokens"))
+local updated_at_ms = tonumber(redis.call("HGET", key, "updatedAtMs"))
+
+if tokens == nil or updated_at_ms == nil then
+  tokens = burst
+  updated_at_ms = now_ms
+end
+
+if refill_per_minute > 0 then
+  local elapsed_ms = math.max(0, now_ms - updated_at_ms)
+  local refill_tokens = (elapsed_ms / 60000) * refill_per_minute
+  tokens = math.min(burst, tokens + refill_tokens)
+end
+
+if tokens >= 1 then
+  tokens = tokens - 1
+  redis.call("HSET", key, "tokens", tokens, "updatedAtMs", now_ms)
+  redis.call("PEXPIRE", key, ttl_ms)
+  return { 1, 0 }
+end
+
+redis.call("HSET", key, "tokens", tokens, "updatedAtMs", now_ms)
+redis.call("PEXPIRE", key, ttl_ms)
+
+if refill_per_minute <= 0 then
+  return { 0, default_retry_after_seconds }
+end
+
+local tokens_needed = math.max(0, 1 - tokens)
+local retry_after_seconds = math.ceil((tokens_needed / refill_per_minute) * 60)
+return { 0, math.max(min_retry_after_seconds, retry_after_seconds) }
+`;
 const globalBuckets = globalThis as typeof globalThis & {
   __meitalRateLimitBuckets?: Map<string, Bucket>;
 };
+let redisClientPromise: Promise<RedisRateLimitClient> | null = null;
+let redisClientForTests: RedisRateLimitClient | null = null;
 
-export function checkRateLimit(
+export async function checkRateLimit(
   request: Request,
   scope: RateLimitScope,
   nowMs = Date.now(),
-): RateLimitResult {
+): Promise<RateLimitResult> {
   const config = readConfig(scope);
-  const key = `${scope}:${clientIp(request)}`;
+  const clientAddress = clientIp(request);
+
+  if (usesRedisRateLimit()) {
+    return checkRedisRateLimit(scope, clientAddress, config, nowMs);
+  }
+
+  return checkMemoryRateLimit(scope, clientAddress, config, nowMs);
+}
+
+function checkMemoryRateLimit(
+  scope: RateLimitScope,
+  clientAddress: string,
+  config: RateLimitConfig,
+  nowMs: number,
+): RateLimitResult {
+  const key = `${scope}:${clientAddress}`;
   const buckets = rateLimitBuckets();
   pruneBuckets(buckets, key, nowMs);
   const existing = buckets.get(key);
@@ -60,6 +135,32 @@ export function checkRateLimit(
   };
 }
 
+async function checkRedisRateLimit(
+  scope: RateLimitScope,
+  clientAddress: string,
+  config: RateLimitConfig,
+  nowMs: number,
+): Promise<RateLimitResult> {
+  try {
+    const client = await redisRateLimitClient();
+    const result = await client.eval(REDIS_TOKEN_BUCKET_SCRIPT, {
+      keys: [`${REDIS_KEY_PREFIX}:${scope}:${clientAddress}`],
+      arguments: [
+        String(config.burst),
+        String(config.refillPerMinute),
+        String(nowMs),
+        String(bucketTtlMs()),
+        String(MIN_RETRY_AFTER_SECONDS),
+        String(DEFAULT_RETRY_AFTER_SECONDS),
+      ],
+    });
+    return parseRedisRateLimitResult(result);
+  } catch (error) {
+    console.warn("[rate-limit] Redis limiter failed; blocking request", error);
+    return { allowed: false, retryAfterSeconds: DEFAULT_RETRY_AFTER_SECONDS };
+  }
+}
+
 export function rateLimitedResponse(retryAfterSeconds: number) {
   const body: ApiError = {
     error: {
@@ -79,10 +180,16 @@ export function rateLimitedResponse(retryAfterSeconds: number) {
 
 export function resetRateLimitForTests() {
   rateLimitBuckets().clear();
+  redisClientForTests = null;
+  redisClientPromise = null;
 }
 
 export function rateLimitBucketCountForTests() {
   return rateLimitBuckets().size;
+}
+
+export function setRedisRateLimitClientForTests(client: RedisRateLimitClient) {
+  redisClientForTests = client;
 }
 
 function rateLimitBuckets() {
@@ -113,6 +220,56 @@ function retryAfterSeconds(bucket: Bucket, config: RateLimitConfig) {
   );
 }
 
+function parseRedisRateLimitResult(result: unknown): RateLimitResult {
+  if (!Array.isArray(result) || result.length < 2) {
+    throw new Error("Unexpected Redis rate-limit result");
+  }
+
+  const allowed = Number(result[0]);
+  const retryAfterSeconds = Number(result[1]);
+  if (!Number.isFinite(allowed) || !Number.isFinite(retryAfterSeconds)) {
+    throw new Error("Invalid Redis rate-limit result");
+  }
+
+  return {
+    allowed: allowed === 1,
+    retryAfterSeconds: Math.max(0, Math.ceil(retryAfterSeconds)),
+  };
+}
+
+async function redisRateLimitClient(): Promise<RedisRateLimitClient> {
+  if (redisClientForTests) return redisClientForTests;
+
+  const url = process.env.REDIS_URL;
+  if (!url) {
+    throw new Error("REDIS_URL is required for Redis rate limiting");
+  }
+
+  if (!redisClientPromise) {
+    const client = createClient({ url }) as unknown as ConnectableRedisRateLimitClient;
+    client.on("error", (error) => {
+      console.warn("[rate-limit] Redis client error", error);
+    });
+    redisClientPromise = client.connect().then(() => client).catch((error) => {
+      redisClientPromise = null;
+      throw error;
+    });
+  }
+
+  return redisClientPromise;
+}
+
+function usesRedisRateLimit() {
+  const backend = process.env.RATE_LIMIT_BACKEND?.trim().toLowerCase();
+  if (backend === "memory") return false;
+  if (backend === "redis") return true;
+  return Boolean(process.env.REDIS_URL);
+}
+
+function bucketTtlMs() {
+  return parsePositiveNumber(process.env.RATE_LIMIT_BUCKET_TTL_MS) ?? DEFAULT_BUCKET_TTL_MS;
+}
+
 function readConfig(scope: RateLimitScope): RateLimitConfig {
   const defaults = DEFAULT_CONFIGS[scope];
   const legacyBurst =
@@ -140,9 +297,7 @@ function readConfig(scope: RateLimitScope): RateLimitConfig {
 
 function pruneBuckets(buckets: Map<string, Bucket>, key: string, nowMs: number) {
   const maxBuckets = readPositiveInteger(process.env.RATE_LIMIT_MAX_BUCKETS) ?? DEFAULT_MAX_BUCKETS;
-  const bucketTtlMs =
-    parsePositiveNumber(process.env.RATE_LIMIT_BUCKET_TTL_MS) ?? DEFAULT_BUCKET_TTL_MS;
-  const staleBeforeMs = nowMs - bucketTtlMs;
+  const staleBeforeMs = nowMs - bucketTtlMs();
 
   for (const [bucketKey, bucket] of buckets) {
     if (bucket.updatedAtMs < staleBeforeMs) {

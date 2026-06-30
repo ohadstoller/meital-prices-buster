@@ -12,6 +12,7 @@ Start here, then open only the referenced artifact needed for the question.
 | Live app smoke | [`live-guarded-unknown-market-main-merge-smoke-2026-06-21.md`](./live-guarded-unknown-market-main-merge-smoke-2026-06-21.md) | Latest cited guarded unknown-market live smoke |
 | Railway source/readback | [`railway-auth-deploy-readback-current-2026-06-20.md`](./railway-auth-deploy-readback-current-2026-06-20.md) | Authenticated deploy metadata and source binding |
 | Production catalog materialization | [`selected-store-catalog-search-production-materialization-2026-06-21.md`](./selected-store-catalog-search-production-materialization-2026-06-21.md) | Expanded selected-store runtime rows in Railway Postgres |
+| Security hardening / Redis rate limiting | [`security-redis-rate-limit-hardening-2026-06-30.md`](./security-redis-rate-limit-hardening-2026-06-30.md) | Redis app-level rate-limit code, Railway service/config readback, and DDoS boundary |
 | MVP readiness | [`mvp-readiness-decision-2026-06-21.json`](./mvp-readiness-decision-2026-06-21.json) | Current bounded decision: blocked by identity/alias |
 | VLM diagnostic intake | [`vlm-structured-intake-replay-shufersal-online-2026-06-21.md`](./vlm-structured-intake-replay-shufersal-online-2026-06-21.md) | Cached structured VLM replay, no provider call or DB write |
 | Canonical identity diagnostic | [`canonical-identity-index-vlm-shufersal-online-2026-06-21.md`](./canonical-identity-index-vlm-shufersal-online-2026-06-21.md) | Source-backed identity-index diagnostic counts |
