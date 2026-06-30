@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Heebo, Sora, DM_Mono } from "next/font/google";
 import "./globals.css";
 import { MswProvider } from "@/components/MswProvider";
+import { siteMetadata } from "./site-metadata";
 
 const heebo = Heebo({
   subsets: ["hebrew", "latin"],
@@ -24,11 +25,7 @@ const dmMono = DM_Mono({
   display: "swap",
 });
 
-export const metadata: Metadata = {
-  title: "מיטל מכסחת המחירים",
-  description:
-    "העלאת קבלה, ומיטל תחשוף כמה שולם מעבר למה שצריך, ואיפה היה זול יותר.",
-};
+export const metadata: Metadata = siteMetadata;
 
 export const viewport: Viewport = {
   width: "device-width",
