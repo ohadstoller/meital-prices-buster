@@ -11,7 +11,8 @@ planning context, start with [`PLAN_INDEX.md`](./PLAN_INDEX.md).
   this update.
 - **Plan source of truth:** [`architecture/00-overview.md`](./architecture/00-overview.md)
   plus the active plan index above.
-- **Live URL:** https://web-production-f564a.up.railway.app
+- **Live URL:** https://fuckda.store
+- **Railway fallback URL:** https://web-production-f564a.up.railway.app
 - **Railway model:** client-owned `Meital` project, `web` service rooted at
   `/web`, source target `main`, managed Postgres, managed Redis.
 
@@ -177,9 +178,15 @@ cheapest for `0` rows. No Tiv receipt sample was available.
    Hashuk Eilat stores `098` and `274` are excluded locally; `096` remains
    review-only.
 9. **Launch hardening:** Redis app-level rate limiting and baseline security
-   headers are implemented. `fuckda.store` is added to Railway but pending
-   registration/DNS/CDN-WAF setup. UAT, Umami/Sentry, provider spend-cap console
-   evidence, CSP enforcement, and HEIC fallback remain launch-readiness work.
+   headers are implemented. `fuckda.store` is registered in Cloudflare,
+   routed through the proxied apex CNAME/TXT Railway verification records, and
+   verified with `https://fuckda.store/api/version` returning the Railway
+   production deployment. Cloudflare DDoS protection is active, and a free
+   rate-limit rule blocks `/api/scan`, `/api/chat-step`, and `/api/share` after
+   `10` requests per `10` seconds per IP. Google Cloud Vision budget evidence
+   is captured for the Gmail-owned Meital project. ICANN email verification,
+   optional `www` handling, UAT, Umami/Sentry, CSP enforcement, and HEIC
+   fallback remain launch-readiness work.
 10. **Destructive test DB:** configure a separate non-production
    `TEST_DATABASE_URL` before reset-style DB tests or importer reset tests.
 
