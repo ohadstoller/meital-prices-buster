@@ -16,7 +16,7 @@
 | Project | `Meital` (`428884af-5dee-475e-ad1b-a258aa3add80`) |
 | Environment | `production` (`fafab17d-556b-4e30-9fae-2afccc140c1a`) |
 | Live URL | https://web-production-f564a.up.railway.app |
-| Custom domain | _none yet_ (the live URL is a Railway-managed generated service domain) |
+| Custom domain | `fuckda.store` is added in Railway but pending domain registration, DNS, and ownership validation |
 | Services deployed | `web` (`ba0564ce-d5dd-4055-9fa6-b746003fabe5`), `Postgres` (`dc03b052-9a18-4865-ae96-71a15e528029`), and `Redis` (`9e7d097c-56bd-4ef9-ad2d-ff7dd45f299c`) |
 | Builder | **Railpack** (Railway has migrated away from Nixpacks; auto-detected for Next.js) |
 | Region | `sfo` (single replica) — revisit EU region before production traffic if required |
@@ -41,7 +41,8 @@ Verified in the current evidence set:
 Remaining ownership/deploy follow-up:
 
 1. Decide whether to keep, transfer, or decommission the older Ohad-owned Railway project/URL.
-2. Add a custom/client domain when ready.
+2. Register `fuckda.store`, put it behind Cloudflare or an equivalent CDN/WAF,
+   and complete the required DNS records for the pending Railway custom domain.
 3. Revisit region selection before production traffic if data-residency or latency requires EU hosting.
 4. Keep authenticated Railway CLI/API readback healthy enough to verify deploy metadata after source deploys.
 

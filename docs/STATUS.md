@@ -177,9 +177,9 @@ cheapest for `0` rows. No Tiv receipt sample was available.
    Hashuk Eilat stores `098` and `274` are excluded locally; `096` remains
    review-only.
 9. **Launch hardening:** Redis app-level rate limiting and baseline security
-   headers are implemented. UAT, custom domain/edge WAF, Umami/Sentry,
-   provider spend-cap console evidence, CSP enforcement, and HEIC fallback
-   remain launch-readiness work.
+   headers are implemented. `fuckda.store` is added to Railway but pending
+   registration/DNS/CDN-WAF setup. UAT, Umami/Sentry, provider spend-cap console
+   evidence, CSP enforcement, and HEIC fallback remain launch-readiness work.
 10. **Destructive test DB:** configure a separate non-production
    `TEST_DATABASE_URL` before reset-style DB tests or importer reset tests.
 
