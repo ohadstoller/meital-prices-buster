@@ -88,7 +88,7 @@ export default function SharePage() {
     });
     const shareData: ShareData = {
       title: SHARE_TITLE,
-      text: buildShareText(session.frayerTax ?? 0),
+      text: buildShareCaption(session.frayerTax ?? 0),
       url: SHARE_URL,
       files: [file],
     };
@@ -455,5 +455,9 @@ function formatShareMoney(value: number) {
 }
 
 function buildShareText(amount: number) {
-  return `בקבלה הזאת הלכו ₪${formatShareMoney(amount)} מיותר. ${SHARE_TITLE} → ${SHARE_URL}`;
+  return `${buildShareCaption(amount)} → ${SHARE_URL}`;
+}
+
+function buildShareCaption(amount: number) {
+  return `בקבלה הזאת הלכו ₪${formatShareMoney(amount)} מיותר. ${SHARE_TITLE}`;
 }

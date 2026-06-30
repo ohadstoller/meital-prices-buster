@@ -147,7 +147,8 @@ describe("SharePage image sharing", () => {
     });
 
     const payload = shareMock.mock.calls[0]?.[0] as ShareData;
-    expect(payload.text).toContain("fuckda.store");
+    expect(payload.text).not.toContain("fuckda.store");
+    expect(payload.text).not.toContain("https://");
     expect(payload.url).toBe("https://fuckda.store/");
     expect(payload.files).toHaveLength(1);
     expect(payload.files?.[0]).toMatchObject({
@@ -155,7 +156,7 @@ describe("SharePage image sharing", () => {
       type: "image/png",
     });
     expect(canShareMock).toHaveBeenCalledWith({
-      text: expect.stringContaining("fuckda.store"),
+      text: expect.not.stringContaining("fuckda.store"),
       title: "מיטל מכסחת המחירים",
       url: "https://fuckda.store/",
       files: [expect.any(File)],
