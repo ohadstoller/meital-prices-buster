@@ -18,11 +18,32 @@ describe("SharePage image sharing", () => {
   let fetchMock: ReturnType<typeof vi.fn>;
   let shareMock: ReturnType<typeof vi.fn>;
   let canShareMock: ReturnType<typeof vi.fn>;
+  let clipboardWriteTextMock: ReturnType<typeof vi.fn>;
+  let canvasContext: {
+    beginPath: ReturnType<typeof vi.fn>;
+    arc: ReturnType<typeof vi.fn>;
+    clip: ReturnType<typeof vi.fn>;
+    closePath: ReturnType<typeof vi.fn>;
+    drawImage: ReturnType<typeof vi.fn>;
+    fill: ReturnType<typeof vi.fn>;
+    fillRect: ReturnType<typeof vi.fn>;
+    fillText: ReturnType<typeof vi.fn>;
+    lineTo: ReturnType<typeof vi.fn>;
+    measureText: ReturnType<typeof vi.fn>;
+    moveTo: ReturnType<typeof vi.fn>;
+    quadraticCurveTo: ReturnType<typeof vi.fn>;
+    rect: ReturnType<typeof vi.fn>;
+    restore: ReturnType<typeof vi.fn>;
+    save: ReturnType<typeof vi.fn>;
+    stroke: ReturnType<typeof vi.fn>;
+  };
+  const loadedImages: Array<{ src: string }> = [];
 
   beforeEach(() => {
     HTMLElement.prototype.scrollTo = vi.fn();
     useScanSession.getState().reset();
     useScanSession.getState().setScanResult(fixture);
+    loadedImages.length = 0;
 
     fetchMock = vi.fn().mockResolvedValue(
       new Response("server-ascii-template", {
@@ -40,10 +61,12 @@ describe("SharePage image sharing", () => {
       value: vi.fn(),
     });
 
-    const canvasContext = {
+    canvasContext = {
       beginPath: vi.fn(),
       arc: vi.fn(),
+      clip: vi.fn(),
       closePath: vi.fn(),
+      drawImage: vi.fn(),
       fill: vi.fn(),
       fillRect: vi.fn(),
       fillText: vi.fn(),
@@ -62,9 +85,28 @@ describe("SharePage image sharing", () => {
     vi.spyOn(HTMLCanvasElement.prototype, "toBlob").mockImplementation((callback) => {
       callback(new Blob(["client-hebrew-card"], { type: "image/png" }));
     });
+    vi.stubGlobal(
+      "Image",
+      class {
+        onload: (() => void) | null = null;
+        onerror: (() => void) | null = null;
+        private imageSrc = "";
+
+        set src(value: string) {
+          this.imageSrc = value;
+          loadedImages.push(this);
+          queueMicrotask(() => this.onload?.());
+        }
+
+        get src() {
+          return this.imageSrc;
+        }
+      },
+    );
 
     shareMock = vi.fn().mockResolvedValue(undefined);
     canShareMock = vi.fn().mockReturnValue(true);
+    clipboardWriteTextMock = vi.fn().mockResolvedValue(undefined);
     Object.defineProperty(navigator, "share", {
       configurable: true,
       value: shareMock,
@@ -72,6 +114,10 @@ describe("SharePage image sharing", () => {
     Object.defineProperty(navigator, "canShare", {
       configurable: true,
       value: canShareMock,
+    });
+    Object.defineProperty(navigator, "clipboard", {
+      configurable: true,
+      value: { writeText: clipboardWriteTextMock },
     });
   });
 
@@ -101,14 +147,58 @@ describe("SharePage image sharing", () => {
     });
 
     const payload = shareMock.mock.calls[0]?.[0] as ShareData;
-    expect(payload.text).toBeUndefined();
+    expect(payload.text).toContain("fuckda.store");
+    expect(payload.url).toBe("https://fuckda.store/");
     expect(payload.files).toHaveLength(1);
     expect(payload.files?.[0]).toMatchObject({
       name: "meital-receipt-check.png",
       type: "image/png",
     });
     expect(canShareMock).toHaveBeenCalledWith({
+      text: expect.stringContaining("fuckda.store"),
+      title: "מיטל מכסחת המחירים",
+      url: "https://fuckda.store/",
       files: [expect.any(File)],
     });
+  });
+
+  it("draws the Meital avatar and fuckda.store footer into the generated card", async () => {
+    render(<SharePage />);
+
+    await waitFor(() => {
+      expect(screen.getByRole("button", { name: "וואטסאפ ←" })).toBeEnabled();
+    });
+
+    expect(loadedImages.map((image) => image.src)).toContain("/meital-avatar-192.webp");
+    expect(canvasContext.drawImage).toHaveBeenCalledWith(
+      expect.objectContaining({ src: "/meital-avatar-192.webp" }),
+      894,
+      98,
+      68,
+      68,
+    );
+
+    const renderedText = canvasContext.fillText.mock.calls.map(([text]) => text);
+    expect(renderedText).toContain("לבדיקת קבלה -> fuckda.store");
+    expect(renderedText).not.toContain("לבדיקת קבלה -> meital.app");
+    expect(renderedText).not.toContain("מ");
+  });
+
+  it("copies the new production domain with the share text", async () => {
+    render(<SharePage />);
+
+    await waitFor(() => {
+      expect(screen.getByRole("button", { name: "וואטסאפ ←" })).toBeEnabled();
+    });
+
+    fireEvent.click(screen.getByRole("button", { name: "וואטסאפ ←" }));
+    fireEvent.click(screen.getByRole("button", { name: "העתקה" }));
+
+    await waitFor(() => {
+      expect(clipboardWriteTextMock).toHaveBeenCalledOnce();
+    });
+
+    expect(clipboardWriteTextMock.mock.calls[0]?.[0]).toContain("https://fuckda.store/");
+    expect(clipboardWriteTextMock.mock.calls[0]?.[0]).not.toContain("meital.app");
   });
 });

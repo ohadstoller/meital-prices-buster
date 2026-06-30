@@ -2,6 +2,7 @@
 
 import { MeitalAvatar } from "@/components/MeitalAvatar";
 import { Display, Kicker, MustardHighlight } from "@/components/fin";
+import { SHARE_DOMAIN, SHARE_URL } from "@/lib/share-branding";
 
 interface Props {
   small?: boolean;
@@ -96,7 +97,16 @@ export function SharePNGPreview({
         className="border-t border-ink pt-1.5 text-center font-mono font-semibold text-ink"
         style={{ fontSize: small ? 8 : 11, letterSpacing: "0.08em" }}
       >
-        לבדיקת קבלה → meital.app
+        <span>לבדיקת קבלה → </span>
+        <a
+          href={SHARE_URL}
+          target="_blank"
+          rel="noreferrer"
+          dir="ltr"
+          className="underline decoration-ink/35 underline-offset-2"
+        >
+          {SHARE_DOMAIN}
+        </a>
       </div>
     </div>
   );

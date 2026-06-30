@@ -9,6 +9,12 @@ import { ChatScrollPad } from "@/components/ChatScrollPad";
 import { ChatInputBar } from "@/components/ChatInputBar";
 import { MessageRow } from "@/components/MessageRow";
 import { ShareSheet } from "@/components/ShareSheet";
+import {
+  MEITAL_SHARE_AVATAR_SRC,
+  SHARE_DOMAIN,
+  SHARE_TITLE,
+  SHARE_URL,
+} from "@/lib/share-branding";
 import { useScanSession } from "@/store/scan-session";
 
 const SHARE_FILENAME = "meital-receipt-check.png";
@@ -80,7 +86,12 @@ export default function SharePage() {
     const file = new File([pngBlob], SHARE_FILENAME, {
       type: "image/png",
     });
-    const shareData: ShareData = { files: [file] };
+    const shareData: ShareData = {
+      title: SHARE_TITLE,
+      text: buildShareText(session.frayerTax ?? 0),
+      url: SHARE_URL,
+      files: [file],
+    };
     if (typeof navigator !== "undefined" && "share" in navigator) {
       const canShareFiles =
         !("canShare" in navigator) || navigator.canShare?.(shareData) === true;
@@ -88,12 +99,19 @@ export default function SharePage() {
         navigator.share(shareData).catch(() => handleDownload());
         return;
       }
+
+      const fileOnlyShareData: ShareData = { files: [file] };
+      const canShareFileOnly = navigator.canShare?.(fileOnlyShareData) === true;
+      if (canShareFileOnly) {
+        navigator.share(fileOnlyShareData).catch(() => handleDownload());
+        return;
+      }
     }
     handleDownload();
   }
 
   async function handleCopy() {
-    const text = `בקבלה הזאת הלכו ₪${session.frayerTax?.toFixed(2)} מיותר. מיטל מכסחת המחירים → meital.app`;
+    const text = buildShareText(session.frayerTax ?? 0);
     try {
       await navigator.clipboard.writeText(text);
       setCopied(true);
@@ -227,7 +245,8 @@ async function renderShareCardBlob(input: ShareCardInput) {
   const ctx = canvas.getContext("2d");
   if (!ctx) throw new Error("canvas unavailable");
 
-  drawShareCard(ctx, input);
+  const avatar = await loadCanvasImage(MEITAL_SHARE_AVATAR_SRC);
+  drawShareCard(ctx, input, avatar);
 
   return new Promise<Blob>((resolve, reject) => {
     canvas.toBlob((blob) => {
@@ -240,7 +259,11 @@ async function renderShareCardBlob(input: ShareCardInput) {
   });
 }
 
-function drawShareCard(ctx: CanvasRenderingContext2D, input: ShareCardInput) {
+function drawShareCard(
+  ctx: CanvasRenderingContext2D,
+  input: ShareCardInput,
+  avatar: HTMLImageElement | null,
+) {
   const colors = {
     cream: "#f5eede",
     paper: "#fffbf2",
@@ -259,11 +282,11 @@ function drawShareCard(ctx: CanvasRenderingContext2D, input: ShareCardInput) {
   ctx.textAlign = "right";
   ctx.textBaseline = "alphabetic";
 
-  ctx.fillStyle = colors.ink;
-  ctx.beginPath();
-  ctx.arc(928, 132, 34, 0, Math.PI * 2);
-  ctx.fill();
-  drawText(ctx, "מ", 928, 146, 40, 800, colors.paper, "center");
+  if (avatar) {
+    drawCircularImage(ctx, avatar, 928, 132, 34, colors.ink);
+  } else {
+    drawMonogramBadge(ctx, 928, 132, 34, colors);
+  }
   drawText(ctx, "מיטל מכסחת המחירים", 872, 142, 42, 800, colors.ink);
 
   drawText(ctx, `סרקתי קבלה מ־${input.storeName || "הסופר"}`, 930, 226, 31, 700, colors.ink70);
@@ -296,7 +319,57 @@ function drawShareCard(ctx: CanvasRenderingContext2D, input: ShareCardInput) {
 
   ctx.fillStyle = colors.line;
   ctx.fillRect(118, 1128, 844, 3);
-  drawText(ctx, "לבדיקת קבלה -> meital.app", 540, 1212, 32, 800, colors.ink, "center");
+  drawText(ctx, `לבדיקת קבלה -> ${SHARE_DOMAIN}`, 540, 1212, 32, 800, colors.ink, "center");
+}
+
+function loadCanvasImage(src: string) {
+  return new Promise<HTMLImageElement | null>((resolve) => {
+    if (typeof globalThis.Image === "undefined") {
+      resolve(null);
+      return;
+    }
+
+    const image = new globalThis.Image();
+    image.onload = () => resolve(image);
+    image.onerror = () => resolve(null);
+    image.src = src;
+  });
+}
+
+function drawCircularImage(
+  ctx: CanvasRenderingContext2D,
+  image: CanvasImageSource,
+  centerX: number,
+  centerY: number,
+  radius: number,
+  stroke: string,
+) {
+  ctx.save();
+  ctx.beginPath();
+  ctx.arc(centerX, centerY, radius, 0, Math.PI * 2);
+  ctx.clip();
+  ctx.drawImage(image, centerX - radius, centerY - radius, radius * 2, radius * 2);
+  ctx.restore();
+
+  ctx.beginPath();
+  ctx.arc(centerX, centerY, radius, 0, Math.PI * 2);
+  ctx.lineWidth = 3;
+  ctx.strokeStyle = stroke;
+  ctx.stroke();
+}
+
+function drawMonogramBadge(
+  ctx: CanvasRenderingContext2D,
+  centerX: number,
+  centerY: number,
+  radius: number,
+  colors: { ink: string; paper: string },
+) {
+  ctx.fillStyle = colors.ink;
+  ctx.beginPath();
+  ctx.arc(centerX, centerY, radius, 0, Math.PI * 2);
+  ctx.fill();
+  drawText(ctx, "מ", centerX, centerY + 14, 40, 800, colors.paper, "center");
 }
 
 function drawHighlight(
@@ -379,4 +452,8 @@ function fitCanvasText(
 
 function formatShareMoney(value: number) {
   return value.toFixed(2);
+}
+
+function buildShareText(amount: number) {
+  return `בקבלה הזאת הלכו ₪${formatShareMoney(amount)} מיותר. ${SHARE_TITLE} → ${SHARE_URL}`;
 }
