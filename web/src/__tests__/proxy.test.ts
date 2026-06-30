@@ -46,6 +46,35 @@ describe("host enforcement proxy", () => {
     await expect(response.text()).resolves.toBe("Forbidden host");
   });
 
+  it("requires the private edge secret when enforcement is enabled", async () => {
+    vi.stubEnv("ALLOWED_PUBLIC_HOSTS", "fuckda.store");
+    vi.stubEnv("EDGE_REQUEST_SECRET", "secret-value");
+    const request = new Request("https://fuckda.store/api/version", {
+      headers: { host: "fuckda.store" },
+    }) as NextRequest;
+
+    const response = proxy(request);
+
+    expect(response.status).toBe(403);
+    await expect(response.text()).resolves.toBe("Forbidden edge");
+  });
+
+  it("lets approved hosts continue when Cloudflare supplies the private edge secret", () => {
+    vi.stubEnv("ALLOWED_PUBLIC_HOSTS", "fuckda.store");
+    vi.stubEnv("EDGE_REQUEST_SECRET", "secret-value");
+    const request = new Request("https://fuckda.store/api/version", {
+      headers: {
+        host: "fuckda.store",
+        "x-meital-edge-secret": "secret-value",
+      },
+    }) as NextRequest;
+
+    const response = proxy(request);
+
+    expect(response.status).toBe(200);
+    expect(response.headers.get("x-middleware-next")).toBe("1");
+  });
+
   it("lets approved hosts continue to the app", () => {
     vi.stubEnv("ALLOWED_PUBLIC_HOSTS", "fuckda.store");
     const request = new Request("https://fuckda.store/api/version", {

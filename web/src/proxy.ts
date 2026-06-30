@@ -1,16 +1,22 @@
 import { NextResponse, type NextRequest } from "next/server";
 
 const DEFAULT_PUBLIC_HOSTS = ["fuckda.store"];
+const EDGE_SECRET_HEADER = "x-meital-edge-secret";
 const LOCAL_HOSTS = new Set(["localhost", "127.0.0.1", "[::1]", "::1"]);
 
 export function proxy(request: NextRequest) {
   const host = normalizeHost(request.headers.get("host") ?? request.nextUrl.host);
 
-  if (isAllowedRequestHost(host)) {
-    return NextResponse.next();
+  if (!isAllowedRequestHost(host)) return forbiddenResponse("Forbidden host");
+  if (!isLocalHost(host) && !hasValidEdgeSecret(request.headers)) {
+    return forbiddenResponse("Forbidden edge");
   }
 
-  return new Response("Forbidden host", {
+  return NextResponse.next();
+}
+
+function forbiddenResponse(message: string) {
+  return new Response(message, {
     status: 403,
     headers: {
       "Cache-Control": "no-store",
@@ -25,10 +31,17 @@ export const config = {
 };
 
 export function isAllowedRequestHost(host: string) {
-  if (LOCAL_HOSTS.has(host)) return true;
+  if (isLocalHost(host)) return true;
 
   const allowedHosts = publicHostAllowlist();
   return allowedHosts.has(host);
+}
+
+export function hasValidEdgeSecret(headers: Headers) {
+  const expectedSecret = process.env.EDGE_REQUEST_SECRET?.trim();
+  if (!expectedSecret) return true;
+
+  return headers.get(EDGE_SECRET_HEADER) === expectedSecret;
 }
 
 export function normalizeHost(value: string | null | undefined) {
@@ -40,6 +53,10 @@ export function normalizeHost(value: string | null | undefined) {
     : rawHost.split(":")[0] ?? "";
 
   return host.endsWith(".") ? host.slice(0, -1) : host;
+}
+
+function isLocalHost(host: string) {
+  return LOCAL_HOSTS.has(host);
 }
 
 function publicHostAllowlist() {
