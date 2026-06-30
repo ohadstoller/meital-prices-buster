@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Heebo, Sora, DM_Mono } from "next/font/google";
 import "./globals.css";
+import { MetaPixel } from "@/components/MetaPixel";
 import { MswProvider } from "@/components/MswProvider";
 import { siteMetadata } from "./site-metadata";
 
@@ -51,6 +52,7 @@ export default function RootLayout({
             </div>
           </div>
         </MswProvider>
+        <MetaPixel />
       </body>
     </html>
   );

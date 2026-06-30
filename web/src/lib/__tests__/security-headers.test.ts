@@ -24,10 +24,24 @@ describe("Next.js security headers", () => {
     expect(
       globalRoute?.headers.find((header) => header.key === "Permissions-Policy")?.value,
     ).toContain("camera=(self)");
-    expect(
-      globalRoute?.headers.find(
-        (header) => header.key === "Content-Security-Policy",
-      )?.value,
-    ).toEqual(expect.stringContaining("frame-ancestors 'none'"));
+
+    const csp = globalRoute?.headers.find(
+      (header) => header.key === "Content-Security-Policy",
+    )?.value;
+    expect(csp).toEqual(expect.stringContaining("frame-ancestors 'none'"));
+    expect(cspDirective(csp, "script-src")).toContain("https://connect.facebook.net");
+    expect(cspDirective(csp, "img-src")).toContain("https://www.facebook.com");
+    expect(cspDirective(csp, "connect-src")).toContain("https://www.facebook.com");
+    expect(cspDirective(csp, "connect-src")).toContain("https://connect.facebook.net");
+    expect(csp).not.toContain("*");
   });
 });
+
+function cspDirective(csp: string | undefined, directive: string) {
+  return (
+    csp
+      ?.split(";")
+      .map((part) => part.trim())
+      .find((part) => part.startsWith(`${directive} `)) ?? ""
+  );
+}
