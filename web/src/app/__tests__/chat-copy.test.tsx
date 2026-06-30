@@ -98,7 +98,11 @@ describe("Chat copy", () => {
   });
 
   it("reveals one cheaper evidence product per follow-up click", async () => {
-    const firstProduct = fixture.products[0]!;
+    const firstProduct = {
+      ...fixture.products[0]!,
+      hasInsight: false,
+      insight: undefined,
+    };
     const secondProduct = fixture.products[1]!;
     vi.stubGlobal(
       "fetch",
@@ -127,6 +131,7 @@ describe("Chat copy", () => {
       vi.advanceTimersByTime(25_000);
     });
 
+    expect(screen.getByText("הנה עוד משהו זול שמצאתי")).toBeInTheDocument();
     expect(screen.getByText(firstProduct.name)).toBeInTheDocument();
     expect(screen.queryByText(secondProduct.name)).not.toBeInTheDocument();
     expect(screen.getByRole("button", { name: "ראיה אחת" })).toBeInTheDocument();

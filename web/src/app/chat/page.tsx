@@ -394,7 +394,7 @@ function openerFor(products: MatchedProduct[]): string {
   if (products.length === 0) return "אין עוד ראיה זולה בטוחה להציג.";
   const hasInsight = products.some((p) => p.hasInsight);
   if (hasInsight) return "הא, מצאתי משהו שכואב.";
-  if (products.length === 1) return "הנה עוד ראיה זולה שמצאתי.";
+  if (products.length === 1) return "הנה עוד משהו זול שמצאתי";
   return `הנה ${products.length} ראיות זולות נוספות.`;
 }
 
