@@ -5,14 +5,18 @@ import { useScanSession } from "@/store/scan-session";
 import type { ScanResponse } from "@/types/api";
 import scanHappy from "@/mocks/fixtures/scan-happy.json";
 
+const routerMock = vi.hoisted(() => ({
+  push: vi.fn(),
+  replace: vi.fn(),
+}));
+
 vi.mock("next/navigation", () => ({
-  useRouter: () => ({
-    push: vi.fn(),
-    replace: vi.fn(),
-  }),
+  useRouter: () => routerMock,
 }));
 
 const fixture = scanHappy as ScanResponse;
+const expectedShareCaption =
+  "הכשלון של הממשלה עלה לי ₪53.60 עכשיו בסופר. זמן לבדוק כמה זה עלה לך. ובעיקר למה.";
 
 describe("SharePage image sharing", () => {
   let fetchMock: ReturnType<typeof vi.fn>;
@@ -41,6 +45,8 @@ describe("SharePage image sharing", () => {
 
   beforeEach(() => {
     HTMLElement.prototype.scrollTo = vi.fn();
+    routerMock.push.mockClear();
+    routerMock.replace.mockClear();
     useScanSession.getState().reset();
     useScanSession.getState().setScanResult(fixture);
     loadedImages.length = 0;
@@ -147,6 +153,7 @@ describe("SharePage image sharing", () => {
     });
 
     const payload = shareMock.mock.calls[0]?.[0] as ShareData;
+    expect(payload.text).toBe(expectedShareCaption);
     expect(payload.text).not.toContain("fuckda.store");
     expect(payload.text).not.toContain("https://");
     expect(payload.url).toBe("https://fuckda.store/");
@@ -156,7 +163,7 @@ describe("SharePage image sharing", () => {
       type: "image/png",
     });
     expect(canShareMock).toHaveBeenCalledWith({
-      text: expect.not.stringContaining("fuckda.store"),
+      text: expectedShareCaption,
       title: "מיטל מכסחת המחירים",
       url: "https://fuckda.store/",
       files: [expect.any(File)],
@@ -180,6 +187,8 @@ describe("SharePage image sharing", () => {
     );
 
     const renderedText = canvasContext.fillText.mock.calls.map(([text]) => text);
+    expect(renderedText).toContain("איפה שילמת יותר");
+    expect(renderedText).not.toContain("השערוריות הבולטות");
     expect(renderedText).toContain("לבדיקת קבלה -> fuckda.store");
     expect(renderedText).not.toContain("לבדיקת קבלה -> meital.app");
     expect(renderedText).not.toContain("מ");
@@ -199,7 +208,40 @@ describe("SharePage image sharing", () => {
       expect(clipboardWriteTextMock).toHaveBeenCalledOnce();
     });
 
-    expect(clipboardWriteTextMock.mock.calls[0]?.[0]).toContain("https://fuckda.store/");
+    expect(clipboardWriteTextMock.mock.calls[0]?.[0]).toBe(
+      `${expectedShareCaption} → https://fuckda.store/`,
+    );
     expect(clipboardWriteTextMock.mock.calls[0]?.[0]).not.toContain("meital.app");
+  });
+
+  it("returns to the receipt summary without clearing the active session", async () => {
+    const sessionId = useScanSession.getState().sessionId;
+
+    render(<SharePage />);
+
+    await waitFor(() => {
+      expect(screen.getByRole("button", { name: "חזרה לסיכום" })).toBeEnabled();
+    });
+
+    fireEvent.click(screen.getByRole("button", { name: "חזרה לסיכום" }));
+
+    expect(routerMock.push).toHaveBeenCalledWith("/chat");
+    expect(useScanSession.getState().sessionId).toBe(sessionId);
+    expect(useScanSession.getState().products).toHaveLength(fixture.products.length);
+    expect(screen.queryByRole("button", { name: "סיימתי" })).not.toBeInTheDocument();
+  });
+
+  it("starts a new receipt from the share screen by clearing the active session", async () => {
+    render(<SharePage />);
+
+    await waitFor(() => {
+      expect(screen.getByRole("button", { name: "קבלה חדשה" })).toBeEnabled();
+    });
+
+    fireEvent.click(screen.getByRole("button", { name: "קבלה חדשה" }));
+
+    expect(useScanSession.getState().sessionId).toBeNull();
+    expect(useScanSession.getState().products).toEqual([]);
+    expect(routerMock.push).toHaveBeenCalledWith("/scan");
   });
 });

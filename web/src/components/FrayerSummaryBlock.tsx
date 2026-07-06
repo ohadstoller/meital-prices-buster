@@ -1,32 +1,22 @@
 "use client";
 
 import { motion } from "motion/react";
-import {
-  Display,
-  EvidenceBubble,
-  Kicker,
-  MustardHighlight,
-  Stamp,
-} from "@/components/fin";
+import { Display, EvidenceBubble, Kicker } from "@/components/fin";
 
 interface Props {
   /** ₪ amount on the current receipt (e.g. 53.6). */
   frayerTax: number;
-  /** Top 5 offenders by ₪ overcharge. */
+  /** Top 5 products by ₪ overcharge on the current receipt. */
   topOutliers: Array<{ id: string; name: string; diff: number }>;
-  /** Yearly projection in ₪ (e.g. 2860). */
-  annualProjection: number;
 }
 
 /**
- * Final-summary block — yearly projection EvidenceBubble (with stamp + mustard
- * highlight) and the "5 השערוריות" offenders card with mustard-soft severity
- * bars. Inlined into the chat surface at the end of the reveal.
+ * Final-summary block focused on the current receipt: total unnecessary spend
+ * and the products that drove it.
  */
 export function FrayerSummaryBlock({
   frayerTax,
   topOutliers,
-  annualProjection,
 }: Props) {
   const top = topOutliers.slice(0, 5);
   const maxDiff = Math.max(...top.map((o) => o.diff), 1);
@@ -38,32 +28,29 @@ export function FrayerSummaryBlock({
       transition={{ duration: 0.3, ease: "easeOut" }}
       className="flex w-full flex-col gap-2"
     >
-      {/* Yearly projection */}
-      <EvidenceBubble animate={false} className="px-4 py-3.5">
-        <Kicker>תחזית שנתית</Kicker>
-        <div className="mt-1 text-[13px] font-semibold leading-snug text-ink-70">
-          בקצב הזה נעלם מהכיס
+      <div className="self-start" dir="rtl">
+        <div
+          className="bg-ink px-3.5 py-2.5 text-cream"
+          style={{ borderRadius: 18, borderTopRightRadius: 4 }}
+        >
+          <Kicker size={9} color="rgba(251,248,241,0.6)" className="!text-cream/60">
+            בקבלה הזו לבד
+          </Kicker>
+          <div className="mt-1">
+            <Display size={22} color="var(--color-cream)">
+              +₪{frayerTax.toFixed(2)}
+            </Display>
+          </div>
         </div>
-        <div className="mt-2 flex items-baseline gap-2">
-          <MustardHighlight>
-            <Display size={42}>₪{Math.round(annualProjection).toLocaleString("en-US")}</Display>
-          </MustardHighlight>
-          <span className="text-[13px] font-medium text-ink-70">בשנה</span>
-        </div>
+      </div>
 
-        <div className="pointer-events-none absolute -left-2.5 -top-3">
-          <Stamp rotate={-8} size={10}>בכל שנה</Stamp>
-        </div>
-      </EvidenceBubble>
-
-      {/* Top offenders */}
       <EvidenceBubble animate={false} flush className="!max-w-[96%] overflow-hidden">
         <div
           className="flex items-center justify-between bg-ink px-3 py-1.5 font-mono text-[10px] font-semibold uppercase text-cream"
           style={{ letterSpacing: "0.1em", borderTopLeftRadius: 14 }}
         >
-          <span>5 השערוריות</span>
-          <span className="text-mustard">לפי חומרה</span>
+          <span>איפה שילמת יותר</span>
+          <span className="text-mustard">בקבלה הזו</span>
         </div>
         <ul>
           {top.map((p, i) => {
@@ -98,23 +85,6 @@ export function FrayerSummaryBlock({
           })}
         </ul>
       </EvidenceBubble>
-
-      {/* Per-receipt total (small caption MBubble look) */}
-      <div className="self-start" dir="rtl">
-        <div
-          className="bg-ink px-3.5 py-2.5 text-cream"
-          style={{ borderRadius: 18, borderTopRightRadius: 4 }}
-        >
-          <Kicker size={9} color="rgba(251,248,241,0.6)" className="!text-cream/60">
-            בקבלה הזו לבד
-          </Kicker>
-          <div className="mt-1">
-            <Display size={22} color="var(--color-cream)">
-              +₪{frayerTax.toFixed(2)}
-            </Display>
-          </div>
-        </div>
-      </div>
     </motion.div>
   );
 }

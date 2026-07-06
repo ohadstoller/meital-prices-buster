@@ -91,7 +91,8 @@ test.describe("mocked receipt browser flow", () => {
     ).toBeVisible({
       timeout: 30_000,
     });
-    await expect(page.getByText(/14 ראיות זולות/u)).toBeVisible();
+    await expect(page.getByText("מצאתי חיסכון")).toBeVisible();
+    await expect(page.getByText(/מצאתי 14 דברים זולים בקבלה/u)).not.toBeVisible();
     await expect(page.getByText("₪53.60")).toBeVisible();
 
     const revealButton = page.getByRole("button", { name: "ספרי לי עוד" });

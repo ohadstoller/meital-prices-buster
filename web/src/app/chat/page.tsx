@@ -10,19 +10,17 @@ import { SummaryCard } from "@/components/SummaryCard";
 import { ProductCard } from "@/components/ProductCard";
 import { InsightCard } from "@/components/InsightCard";
 import { FrayerSummaryBlock } from "@/components/FrayerSummaryBlock";
-import { PageIndicator } from "@/components/PageIndicator";
 import { ChatSequence, type SequenceItem } from "@/components/ChatSequence";
 import { DayDivider } from "@/components/fin";
 import { useScanSession } from "@/store/scan-session";
+import { revealOpenerFor } from "./reveal-copy";
 import {
   countLocatedNotCheaperRows,
   locatedNotCheaperSentence,
   trueUnmatchedSentence,
 } from "@/lib/receipt-display";
 import { typingFor } from "@/lib/utils";
-import type { ChatStepRequest, ChatStepResponse, MatchedProduct } from "@/types/api";
-
-type Phase = "intro" | "progressive" | "summary";
+import type { ChatStepRequest, ChatStepResponse } from "@/types/api";
 
 interface RevealedPage {
   pageNum: number;
@@ -32,14 +30,11 @@ interface RevealedPage {
 export default function ChatPage() {
   const router = useRouter();
   const session = useScanSession();
-  const [phase, setPhase] = useState<Phase>("intro");
   const [pending, setPending] = useState(false);
-  const [introDone, setIntroDone] = useState(false);
-  const [summaryDone, setSummaryDone] = useState(false);
-  const [pages, setPages] = useState<RevealedPage[]>([]);
-  const [pageDones, setPageDones] = useState<Record<number, boolean>>({});
-  /** Cumulative evidence counter across pages so each card gets a unique #. */
-  const [revealedCount, setRevealedCount] = useState(0);
+  const phase = session.chatPhase;
+  const introDone = session.chatIntroDone;
+  const summaryDone = session.chatSummaryDone;
+  const pageDones = session.chatPageDones;
 
   useEffect(() => {
     if (!session.sessionId) router.replace("/");
@@ -93,6 +88,24 @@ export default function ChatPage() {
     session.unmatchedProducts,
   ]);
 
+  const pages = useMemo<RevealedPage[]>(() => {
+    return session.chatPages.map((page, index) => {
+      const startingCount = session.chatPages
+        .slice(0, index)
+        .reduce((total, previousPage) => total + previousPage.products.length, 0);
+      const { items } = buildPageItems(
+        {
+          page: page.pageNum,
+          totalPages: page.totalPages,
+          products: page.products,
+          isFinalPage: page.isFinalPage,
+        },
+        startingCount
+      );
+      return { pageNum: page.pageNum, items };
+    });
+  }, [session.chatPages]);
+
   const summaryItems = useMemo<SequenceItem[]>(() => {
     if (phase !== "summary" || !session.sessionId) return [];
     const hasCheaperEvidence = session.products.length > 0;
@@ -103,7 +116,7 @@ export default function ChatPage() {
         0
       );
       const done = "סיימתי לעבור על הקבלה.";
-      const noSavings = "לא מצאתי ראיה בטוחה למחיר זול יותר.";
+      const noSavings = "לא מצאתי משהו זול יותר.";
       const located =
         locatedNotCheaperCount > 0
           ? locatedNotCheaperSentence(locatedNotCheaperCount)
@@ -112,7 +125,7 @@ export default function ChatPage() {
         trueUnmatchedCount > 0
           ? trueUnmatchedSentence(trueUnmatchedCount)
           : null;
-      const safety = "אני מעדיפה לפספס חיסכון מאשר להציג השוואה לא בטוחה.";
+      const safety = "אני לא מנחשת חיסכון.";
       const share = "אפשר לשתף את הבדיקה או לבדוק קבלה אחרת.";
       const items: SequenceItem[] = [
         {
@@ -161,8 +174,8 @@ export default function ChatPage() {
 
     const done = "סיימתי לעבור על הכל.";
     const sit = "כדאי לשבת רגע.";
-    const tail = "זה חופשה ביוון. או ביטוח רכב. או חודשיים של ארנונה 😮‍💨";
-    const share = "נשתף את זה? אולי עוד אנשים צריכים לדעת 💛";
+    const tail = "זה קרה בקבלה אחת.";
+    const share = "עוד אנשים צריכים לדעת.";
     return [
       {
         key: "summary-msg",
@@ -177,16 +190,14 @@ export default function ChatPage() {
       },
       {
         key: "summary-block",
-        // The block has yearly projection + 5 offenders — biggest single
-        // reveal of the chat. Compose slowly, then hold so the ₪2,860
-        // verdict lands before the closing lines start.
+        // Biggest single reveal of the chat: compose slowly, then hold so the
+        // current-receipt total lands before the closing lines start.
         typingMs: 3600,
         holdMs: 2200,
         node: (
           <FrayerSummaryBlock
             frayerTax={session.frayerTax!}
             topOutliers={session.topOutliers}
-            annualProjection={session.annualProjection!}
           />
         ),
       },
@@ -204,7 +215,6 @@ export default function ChatPage() {
     ];
   }, [
     phase,
-    session.annualProjection,
     session.frayerTax,
     session.products.length,
     session.sessionId,
@@ -231,12 +241,19 @@ export default function ChatPage() {
       if (!res.ok) throw new Error(`chat-step failed: ${res.status}`);
       const data = (await res.json()) as ChatStepResponse;
 
-      const { items, nextCount } = buildPageItems(data, revealedCount);
-      setRevealedCount(nextCount);
-      setPages((p) => [...p, { pageNum: data.page, items }]);
+      const { nextCount } = buildPageItems(data, session.chatRevealedCount);
+      session.appendChatPage(
+        {
+          pageNum: data.page,
+          totalPages: data.totalPages,
+          products: data.products,
+          isFinalPage: data.isFinalPage,
+        },
+        nextCount
+      );
       session.appendRevealedProducts(data.products);
       session.setPagination(data.page + 1, data.totalPages);
-      if (phase === "intro") setPhase("progressive");
+      if (phase === "intro") session.setChatPhase("progressive");
     } catch (err) {
       console.error(err);
       router.push("/error?code=OCR_FAILED");
@@ -272,38 +289,51 @@ export default function ChatPage() {
         compact={phase === "summary"}
       />
 
-      <ChatScrollPad>
+      <ChatScrollPad showScrollHint>
         <DayDivider>זה עתה</DayDivider>
 
-        <ChatSequence items={introItems} onComplete={() => setIntroDone(true)} />
+        {introDone ? (
+          <StaticSequence items={introItems} />
+        ) : (
+          <ChatSequence
+            items={introItems}
+            onComplete={() => session.setChatIntroDone(true)}
+          />
+        )}
 
         {pages.map((page) => (
           <Fragment key={page.pageNum}>
-            <PageIndicator
-              page={page.pageNum + 1}
-              total={session.totalPages || 1}
-            />
-            <ChatSequence
-              items={page.items}
-              onComplete={() =>
-                setPageDones((d) => ({ ...d, [page.pageNum]: true }))
-              }
-            />
+            {pageDones[page.pageNum] ? (
+              <StaticSequence items={page.items} />
+            ) : (
+              <ChatSequence
+                items={page.items}
+                onComplete={() => session.setChatPageDone(page.pageNum, true)}
+              />
+            )}
           </Fragment>
         ))}
 
         {phase === "summary" && (
-          <ChatSequence
-            items={summaryItems}
-            onComplete={() => setSummaryDone(true)}
-          />
+          summaryDone ? (
+            <StaticSequence items={summaryItems} />
+          ) : (
+            <ChatSequence
+              items={summaryItems}
+              onComplete={() => session.setChatSummaryDone(true)}
+            />
+          )
         )}
       </ChatScrollPad>
 
       {phase === "intro" && (
         <ChatInputBar
           ctaText={hasCheaperEvidence ? "ספרי לי עוד" : "לסיכום"}
-          onCta={hasCheaperEvidence ? fetchNextPage : () => setPhase("summary")}
+          onCta={
+            hasCheaperEvidence
+              ? fetchNextPage
+              : () => session.setChatPhase("summary")
+          }
           disabled={pending || sequenceBusy}
         />
       )}
@@ -312,14 +342,14 @@ export default function ChatPage() {
           ctaText={remainingLabel(remaining)}
           onCta={fetchNextPage}
           secondaryText="לדילוג לסיכום"
-          onSecondary={() => setPhase("summary")}
+          onSecondary={() => session.setChatPhase("summary")}
           disabled={pending || sequenceBusy}
         />
       )}
       {phase === "progressive" && isFinalRevealed && (
         <ChatInputBar
           ctaText="לסיכום"
-          onCta={() => setPhase("summary")}
+          onCta={() => session.setChatPhase("summary")}
           disabled={pending || sequenceBusy}
         />
       )}
@@ -341,6 +371,16 @@ export default function ChatPage() {
 
 /* ─── Helpers ────────────────────────────────────────────────────────────── */
 
+function StaticSequence({ items }: { items: SequenceItem[] }) {
+  return (
+    <>
+      {items.map((item) => (
+        <Fragment key={item.key}>{item.node}</Fragment>
+      ))}
+    </>
+  );
+}
+
 function buildPageItems(
   data: ChatStepResponse,
   startingCount: number
@@ -348,7 +388,7 @@ function buildPageItems(
   const items: SequenceItem[] = [];
   let count = startingCount;
 
-  const intro = openerFor(data.products);
+  const intro = revealOpenerFor(data.products, data.page);
   items.push({
     key: `p${data.page}-msg`,
     typingMs: typingFor(intro),
@@ -390,15 +430,7 @@ function buildPageItems(
   return { items, nextCount: count };
 }
 
-function openerFor(products: MatchedProduct[]): string {
-  if (products.length === 0) return "אין עוד ראיה זולה בטוחה להציג.";
-  const hasInsight = products.some((p) => p.hasInsight);
-  if (hasInsight) return "הא, מצאתי משהו שכואב.";
-  if (products.length === 1) return "הנה עוד משהו זול שמצאתי";
-  return `הנה ${products.length} ראיות זולות נוספות.`;
-}
-
 function remainingLabel(remaining: number) {
   if (remaining <= 0) return "לסיכום";
-  return "ראיה אחת";
+  return "עוד משהו";
 }
