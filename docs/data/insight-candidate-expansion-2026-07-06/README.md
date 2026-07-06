@@ -25,6 +25,7 @@ Source seed CSV:
 | `candidates.csv` | 1,001 including header | `0f408958833ea430c50f3c29d99780e6ebb72fae3018378b081d81f8b6b14767` |
 | `candidates.jsonl` | 1,000 candidates | `b048caca789ba90c5bd3bef46148314a07261e2c43515238219ec41f7e1fb935` |
 | `summary.json` | Full report | `f1a30eacfcd5406b6478a5b50987caa12dfb1a5fbbfe838dfab844c64daa19bc` |
+| `import-dry-run-summary.json` | Gate and replay summary | `84b7a582c9606e8ff911632d80c0b52b3b9e107f63b4361f9548256f6a51bc39` |
 
 ## Summary
 
@@ -48,6 +49,23 @@ Reason-category distribution:
 | `price_control_gap` | 140 |
 | `import_quota` | 33 |
 | `import_tax` | 6 |
+
+## Import Gate Dry Run
+
+Command:
+
+```bash
+pnpm --dir web insights:review:candidates -- --source-summary docs/data/insight-candidate-expansion-2026-07-06/summary.json --output docs/data/insight-candidate-expansion-2026-07-06/import-dry-run-summary.json --format json
+```
+
+- Importable rows: 0.
+- Blocked rows: 1,000.
+- Block reasons: all rows are still `candidate`, `needs_fact_check`, and
+  missing reviewed copy.
+- Matcher replay: 996 of 1,000 candidate anchors matched at least one catalog
+  evidence row; 1,109 of 1,117 evidence rows matched.
+- Capability flags remain false for customer-facing price claims, fuzzy price
+  matching, and store-price writes.
 
 ## Safety Notes
 
