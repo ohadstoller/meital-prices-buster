@@ -82,7 +82,8 @@ describe("ProductCard", () => {
     expect(pricePair).toHaveTextContent("₪5.50");
     expect(pricePair).toHaveTextContent("רמי לוי גבעת שמואל");
 
-    const verdictPct = screen.getByText("+44%");
+    const verdictPct = screen.getByText("44%");
+    expect(screen.queryByText("+44%")).not.toBeInTheDocument();
     expect(screen.getByText("מעל המחיר הזול שמצאתי")).toBeInTheDocument();
     expect(screen.queryByText("מחיר הוגן")).not.toBeInTheDocument();
     expect(screen.queryByText("מעל המחיר ההוגן")).not.toBeInTheDocument();

@@ -136,7 +136,7 @@ export function EvidenceProductCard({
           {showVerdict && pct != null && (
             <div className="mt-2 flex items-baseline gap-1.5 text-red">
               <Display size={18} color="var(--color-red)">
-                +{pct}%
+                {pct}%
               </Display>
               <div className="text-[11px] font-semibold leading-snug">
                 מעל המחיר הזול שמצאתי
