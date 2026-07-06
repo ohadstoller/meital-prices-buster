@@ -6,6 +6,15 @@ import type { MatchedProduct, ScanResponse, Store } from "@/types/api";
 type UnmatchedProduct = NonNullable<ScanResponse["unmatchedProducts"]>[number];
 type IntakeDiagnostics = NonNullable<NonNullable<ScanResponse["intake"]>["diagnostics"]>;
 
+export type ChatPhase = "intro" | "progressive" | "summary";
+
+interface ChatRevealPage {
+  pageNum: number;
+  totalPages: number;
+  products: MatchedProduct[];
+  isFinalPage: boolean;
+}
+
 interface ScanSessionState {
   // Set after OCR
   sessionId: string | null;
@@ -30,6 +39,12 @@ interface ScanSessionState {
   currentPage: number;
   totalPages: number;
   revealedProducts: MatchedProduct[];
+  chatPhase: ChatPhase;
+  chatIntroDone: boolean;
+  chatSummaryDone: boolean;
+  chatPages: ChatRevealPage[];
+  chatPageDones: Record<number, boolean>;
+  chatRevealedCount: number;
 
   // Upload preview (in-memory only — never persisted)
   uploadPreviewUrl: string | null;
@@ -40,6 +55,11 @@ interface ScanSessionState {
   setScanResult: (result: ScanResponse) => void;
   appendRevealedProducts: (products: MatchedProduct[]) => void;
   setPagination: (page: number, totalPages: number) => void;
+  setChatPhase: (phase: ChatPhase) => void;
+  setChatIntroDone: (done: boolean) => void;
+  setChatSummaryDone: (done: boolean) => void;
+  appendChatPage: (page: ChatRevealPage, revealedCount: number) => void;
+  setChatPageDone: (pageNum: number, done: boolean) => void;
   reset: () => void;
 }
 
@@ -64,6 +84,12 @@ const initialState = {
   currentPage: 0,
   totalPages: 0,
   revealedProducts: [],
+  chatPhase: "intro",
+  chatIntroDone: false,
+  chatSummaryDone: false,
+  chatPages: [],
+  chatPageDones: {},
+  chatRevealedCount: 0,
   uploadPreviewUrl: null,
   uploadFile: null,
 } satisfies Omit<
@@ -72,6 +98,11 @@ const initialState = {
   | "setScanResult"
   | "appendRevealedProducts"
   | "setPagination"
+  | "setChatPhase"
+  | "setChatIntroDone"
+  | "setChatSummaryDone"
+  | "appendChatPage"
+  | "setChatPageDone"
   | "reset"
 >;
 
@@ -112,6 +143,12 @@ export const useScanSession = create<ScanSessionState>((set, get) => ({
       currentPage: 0,
       totalPages: 0,
       revealedProducts: [],
+      chatPhase: "intro",
+      chatIntroDone: false,
+      chatSummaryDone: false,
+      chatPages: [],
+      chatPageDones: {},
+      chatRevealedCount: 0,
     }),
 
   appendRevealedProducts: (products) =>
@@ -120,6 +157,23 @@ export const useScanSession = create<ScanSessionState>((set, get) => ({
     })),
 
   setPagination: (page, totalPages) => set({ currentPage: page, totalPages }),
+
+  setChatPhase: (phase) => set({ chatPhase: phase }),
+
+  setChatIntroDone: (done) => set({ chatIntroDone: done }),
+
+  setChatSummaryDone: (done) => set({ chatSummaryDone: done }),
+
+  appendChatPage: (page, revealedCount) =>
+    set((s) => ({
+      chatPages: [...s.chatPages, page],
+      chatRevealedCount: revealedCount,
+    })),
+
+  setChatPageDone: (pageNum, done) =>
+    set((s) => ({
+      chatPageDones: { ...s.chatPageDones, [pageNum]: done },
+    })),
 
   reset: () => {
     const prev = get().uploadPreviewUrl;

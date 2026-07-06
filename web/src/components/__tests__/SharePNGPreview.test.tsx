@@ -7,7 +7,7 @@ describe("SharePNGPreview", () => {
     render(<SharePNGPreview storeName="שופרסל" amount={53.6} pct={21.6} />);
 
     expect(screen.getByText("גנבו ממני")).toBeInTheDocument();
-    expect(screen.getByText(/מעל הראיה הזולה שמצאתי/)).toBeInTheDocument();
+    expect(screen.getByText(/מעל הדבר הזול שמצאתי/)).toBeInTheDocument();
     expect(screen.getByText(/fuckda\.store/)).toBeInTheDocument();
     expect(screen.queryByText(/meital\.app/)).not.toBeInTheDocument();
     expect(screen.queryByText(/יותר ממה שצריך/)).not.toBeInTheDocument();

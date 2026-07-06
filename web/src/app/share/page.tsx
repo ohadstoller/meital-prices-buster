@@ -181,7 +181,7 @@ export default function SharePage() {
         </div>
 
         <MessageRow animate={false}>
-          אפשר להמשיך עם עוד קבלה 👀
+          אפשר לחזור לסיכום או לבדוק קבלה חדשה.
         </MessageRow>
 
         {copied && (
@@ -197,13 +197,13 @@ export default function SharePage() {
       </ChatScrollPad>
 
       <ChatInputBar
-        ctaText="קבלה חדשה"
-        onCta={() => {
+        ctaText="חזרה לסיכום"
+        onCta={() => router.push("/chat")}
+        secondaryText="קבלה חדשה"
+        onSecondary={() => {
           session.reset();
           router.push("/scan");
         }}
-        secondaryText="סיימתי"
-        onSecondary={() => router.push("/")}
       />
 
       <ShareSheet
@@ -297,7 +297,7 @@ function drawShareCard(
   drawText(ctx, `₪${formatShareMoney(input.amount)}`, 540, 466, 84, 900, colors.ink, "center");
   drawText(
     ctx,
-    `${input.pct.toFixed(1)}% מעל הראיה הזולה שמצאתי`,
+    `${input.pct.toFixed(1)}% מעל הדבר הזול שמצאתי`,
     540,
     540,
     31,
@@ -306,7 +306,7 @@ function drawShareCard(
     "center",
   );
 
-  drawText(ctx, "השערוריות הבולטות", 930, 690, 35, 800, colors.ink);
+  drawText(ctx, "איפה שילמת יותר", 930, 690, 35, 800, colors.ink);
   ctx.fillStyle = colors.line;
   ctx.fillRect(118, 722, 844, 3);
 
@@ -459,5 +459,5 @@ function buildShareText(amount: number) {
 }
 
 function buildShareCaption(amount: number) {
-  return `בקבלה הזאת הלכו ₪${formatShareMoney(amount)} מיותר. ${SHARE_TITLE}`;
+  return `הכשלון של הממשלה עלה לי ₪${formatShareMoney(amount)} עכשיו בסופר. זמן לבדוק כמה זה עלה לך. ובעיקר למה.`;
 }

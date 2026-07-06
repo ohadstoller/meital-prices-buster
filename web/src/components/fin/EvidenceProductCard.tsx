@@ -116,7 +116,7 @@ export function EvidenceProductCard({
               {fair != null && (
                 <div>
                   <Kicker size={9} color="var(--color-ink-50)">
-                    מחיר הוגן
+                    מחיר זול שמצאתי
                   </Kicker>
                   <div className="mt-1">
                     <Display size={28} color="var(--color-ink)">
@@ -139,7 +139,7 @@ export function EvidenceProductCard({
                 +{pct}%
               </Display>
               <div className="text-[11px] font-semibold leading-snug">
-                מעל המחיר ההוגן
+                מעל המחיר הזול שמצאתי
               </div>
             </div>
           )}
@@ -168,7 +168,7 @@ export function EvidenceProductCard({
               {fair != null && (
                 <div className="text-start">
                   <Kicker size={9} color="var(--color-ink-50)">
-                    מחיר הוגן
+                    מחיר זול שמצאתי
                   </Kicker>
                   <div className="mt-0.5">
                     <Display size={17}>₪{fair}</Display>

@@ -17,13 +17,13 @@ export function formatReceiptRows(count: number) {
 export function locatedNotCheaperSentence(count: number) {
   if (count <= 0) return "";
   return count === 1
-    ? "שורה אחת זוהתה, אבל לא היתה זולה יותר."
-    : `${count} שורות זוהו, אבל לא היו זולות יותר.`;
+    ? "דבר אחד נמצא, אבל לא היה זול יותר."
+    : "כמה דברים נמצאו, אבל לא היו זולים יותר.";
 }
 
 export function trueUnmatchedSentence(count: number) {
   if (count <= 0) return "";
   return count === 1
-    ? "שורה אחת נשארה בלי התאמה בטוחה."
-    : `${count} שורות נשארו בלי התאמה בטוחה.`;
+    ? "דבר אחד בקבלה לא היה מספיק ברור."
+    : "כמה דברים בקבלה לא היו מספיק ברורים.";
 }

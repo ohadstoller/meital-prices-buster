@@ -3,7 +3,7 @@ import { render, screen } from "@testing-library/react";
 import { SummaryCard } from "../SummaryCard";
 
 describe("SummaryCard", () => {
-  it("renders the three totals and the meta line", () => {
+  it("renders the three totals without lower meta text", () => {
     render(
       <SummaryCard
         paidTotal={247.8}
@@ -24,12 +24,10 @@ describe("SummaryCard", () => {
     expect(screen.getByText("מצאתי חיסכון")).toBeInTheDocument();
     expect(screen.getByText(/₪53\.60/)).toBeInTheDocument();
 
-    expect(
-      screen.getByText(
-        /14\s*ראיות זולות מתוך 14 שורות שנקראו\s*·\s*5\s*חיסכונות בולטים/,
-      )
-    ).toBeInTheDocument();
     expect(screen.getByText("סיכום הקבלה · קבלה זו")).toBeInTheDocument();
+    expect(screen.queryByText(/מצאתי 14 דברים זולים בקבלה/)).not.toBeInTheDocument();
+    expect(screen.queryByText(/חיסכונות בולטים/)).not.toBeInTheDocument();
+    expect(screen.queryByText(/מעל הדבר הזול שמצאתי/)).not.toBeInTheDocument();
     expect(screen.queryByText(/מס הפראייר/)).not.toBeInTheDocument();
     expect(screen.queryByText("שוד יום")).not.toBeInTheDocument();
   });
@@ -48,11 +46,9 @@ describe("SummaryCard", () => {
       />
     );
 
-    expect(screen.getByText("סיכום הקבלה · ראיות זולות בלבד")).toBeInTheDocument();
-    expect(screen.getByText("שילמת בשורות עם ראיה")).toBeInTheDocument();
-    expect(
-      screen.getByText("7 שורות שלא נמצאה להן ראיה זולה בטוחה לא נכנסו לחישוב.")
-    ).toBeInTheDocument();
+    expect(screen.getByText("סיכום הקבלה · דברים זולים בלבד")).toBeInTheDocument();
+    expect(screen.getByText("שילמת על הדברים שמצאתי")).toBeInTheDocument();
+    expect(screen.queryByText("כמה דברים בקבלה לא היו מספיק ברורים.")).not.toBeInTheDocument();
   });
 
   it("derives the unmatched count from receipt line count when needed", () => {
@@ -68,9 +64,7 @@ describe("SummaryCard", () => {
       />
     );
 
-    expect(
-      screen.getByText("3 שורות שלא נמצאה להן ראיה זולה בטוחה לא נכנסו לחישוב.")
-    ).toBeInTheDocument();
+    expect(screen.queryByText("כמה דברים בקבלה לא היו מספיק ברורים.")).not.toBeInTheDocument();
   });
 
   it("renders a zero-cheaper-evidence state without savings claims", () => {
@@ -87,9 +81,10 @@ describe("SummaryCard", () => {
       />
     );
 
-    expect(screen.getByText("סיכום הקבלה · אין ראיה זולה בטוחה")).toBeInTheDocument();
-    expect(screen.getByText("לא מצאתי חיסכון בטוח")).toBeInTheDocument();
-    expect(screen.getByText("2 שורות נקראו, אבל אף שורה לא הוכיחה מחיר זול יותר.")).toBeInTheDocument();
+    expect(screen.getByText("סיכום הקבלה · לא מצאתי משהו זול יותר")).toBeInTheDocument();
+    expect(screen.getByText("לא מצאתי משהו זול יותר")).toBeInTheDocument();
+    expect(screen.queryByText("כמה דברים בקבלה לא היו מספיק ברורים.")).not.toBeInTheDocument();
+    expect(screen.queryByText("אני לא מנחשת חיסכון.")).not.toBeInTheDocument();
     expect(screen.queryByText("מצאתי חיסכון")).not.toBeInTheDocument();
     expect(screen.queryByText("מחיר זול שמצאתי")).not.toBeInTheDocument();
   });

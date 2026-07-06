@@ -14,6 +14,45 @@ vi.mock("next/navigation", () => ({
 
 const fixture = scanHappy as ScanResponse;
 
+function mockElementScrollMetrics({
+  clientHeight,
+  scrollHeight,
+}: {
+  clientHeight: number;
+  scrollHeight: number;
+}) {
+  const scrollHeightDescriptor = Object.getOwnPropertyDescriptor(
+    HTMLElement.prototype,
+    "scrollHeight",
+  );
+  const clientHeightDescriptor = Object.getOwnPropertyDescriptor(
+    HTMLElement.prototype,
+    "clientHeight",
+  );
+
+  Object.defineProperty(HTMLElement.prototype, "scrollHeight", {
+    configurable: true,
+    get: () => scrollHeight,
+  });
+  Object.defineProperty(HTMLElement.prototype, "clientHeight", {
+    configurable: true,
+    get: () => clientHeight,
+  });
+
+  return () => {
+    if (scrollHeightDescriptor) {
+      Object.defineProperty(HTMLElement.prototype, "scrollHeight", scrollHeightDescriptor);
+    } else {
+      delete (HTMLElement.prototype as { scrollHeight?: number }).scrollHeight;
+    }
+    if (clientHeightDescriptor) {
+      Object.defineProperty(HTMLElement.prototype, "clientHeight", clientHeightDescriptor);
+    } else {
+      delete (HTMLElement.prototype as { clientHeight?: number }).clientHeight;
+    }
+  };
+}
+
 describe("Chat copy", () => {
   beforeEach(() => {
     vi.useFakeTimers();
@@ -44,6 +83,22 @@ describe("Chat copy", () => {
     expect(screen.getByRole("button", { name: "ספרי לי עוד" })).toBeInTheDocument();
     expect(screen.queryByText(/שלום, בדקתי/)).not.toBeInTheDocument();
     expect(screen.queryByText("לגלות הכל")).not.toBeInTheDocument();
+  });
+
+  it("shows a subtle scroll hint on the chat surface", async () => {
+    const restoreMetrics = mockElementScrollMetrics({
+      clientHeight: 320,
+      scrollHeight: 1_200,
+    });
+
+    try {
+      render(<ChatPage />);
+
+      expect(screen.getByTestId("chat-scroll-hint-thumb")).toBeInTheDocument();
+      expect(screen.queryByText(/עמוד\s+\d+\s*\/\s*\d+/u)).not.toBeInTheDocument();
+    } finally {
+      restoreMetrics();
+    }
   });
 
   it("separates cheaper evidence from located-but-not-cheaper rows", () => {
@@ -92,8 +147,10 @@ describe("Chat copy", () => {
       )
     ).toBeInTheDocument();
     expect(
-      screen.getByText("שורה אחת זוהתה, אבל לא היתה זולה יותר. שורה אחת נשארה בלי התאמה בטוחה.")
-    ).toBeInTheDocument();
+      screen.queryByText(
+        "דבר אחד נמצא, אבל לא היה זול יותר. דבר אחד בקבלה לא היה מספיק ברור."
+      )
+    ).not.toBeInTheDocument();
     expect(screen.getByRole("button", { name: "ספרי לי עוד" })).toBeInTheDocument();
   });
 
@@ -134,8 +191,139 @@ describe("Chat copy", () => {
     expect(screen.getByText("הנה עוד משהו זול שמצאתי")).toBeInTheDocument();
     expect(screen.getByText(firstProduct.name)).toBeInTheDocument();
     expect(screen.queryByText(secondProduct.name)).not.toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "ראיה אחת" })).toBeInTheDocument();
+    expect(screen.queryByText(/עמוד\s+\d+\s*\/\s*\d+/u)).not.toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "עוד משהו" })).toBeInTheDocument();
     expect(screen.queryByRole("button", { name: "עוד 2 ראיות" })).not.toBeInTheDocument();
+  });
+
+  it("keeps positive final summary focused on this receipt and public sharing", async () => {
+    const firstProduct = {
+      ...fixture.products[0]!,
+      hasInsight: false,
+      insight: undefined,
+    };
+    useScanSession.getState().setScanResult({
+      ...fixture,
+      summary: {
+        ...fixture.summary,
+        itemCount: 1,
+        matchedCount: 1,
+        receiptLineCount: 1,
+        unmatchedCount: 0,
+        outlierCount: 1,
+        topOutliers: fixture.summary.topOutliers.slice(0, 1),
+      },
+      products: [firstProduct],
+      unmatchedProducts: [],
+    });
+    vi.stubGlobal(
+      "fetch",
+      vi.fn().mockResolvedValue(
+        new Response(
+          JSON.stringify({
+            page: 0,
+            totalPages: 1,
+            products: [firstProduct],
+            isFinalPage: true,
+          }),
+          { status: 200, headers: { "content-type": "application/json" } }
+        )
+      )
+    );
+
+    render(<ChatPage />);
+
+    act(() => {
+      vi.advanceTimersByTime(25_000);
+    });
+    await act(async () => {
+      fireEvent.click(screen.getByRole("button", { name: "ספרי לי עוד" }));
+    });
+    act(() => {
+      vi.advanceTimersByTime(25_000);
+    });
+    await act(async () => {
+      fireEvent.click(screen.getByRole("button", { name: "לסיכום" }));
+    });
+    act(() => {
+      vi.advanceTimersByTime(25_000);
+    });
+
+    expect(screen.getByText("סיימתי לעבור על הכל.")).toBeInTheDocument();
+    expect(screen.getByText("זה קרה בקבלה אחת.")).toBeInTheDocument();
+    expect(screen.getByText("עוד אנשים צריכים לדעת.")).toBeInTheDocument();
+    expect(screen.getByText("איפה שילמת יותר")).toBeInTheDocument();
+    expect(screen.queryByText(/חופשה ביוון/)).not.toBeInTheDocument();
+    expect(screen.queryByText(/תחזית שנתית/)).not.toBeInTheDocument();
+    expect(screen.queryByText("5 השערוריות")).not.toBeInTheDocument();
+    expect(
+      screen.queryByText("נשתף את זה? אולי עוד אנשים צריכים לדעת 💛")
+    ).not.toBeInTheDocument();
+  });
+
+  it("restores the completed summary when returning from the share screen", async () => {
+    const firstProduct = {
+      ...fixture.products[0]!,
+      hasInsight: false,
+      insight: undefined,
+    };
+    useScanSession.getState().setScanResult({
+      ...fixture,
+      summary: {
+        ...fixture.summary,
+        itemCount: 1,
+        matchedCount: 1,
+        receiptLineCount: 1,
+        unmatchedCount: 0,
+        outlierCount: 1,
+        topOutliers: fixture.summary.topOutliers.slice(0, 1),
+      },
+      products: [firstProduct],
+      unmatchedProducts: [],
+    });
+    vi.stubGlobal(
+      "fetch",
+      vi.fn().mockResolvedValue(
+        new Response(
+          JSON.stringify({
+            page: 0,
+            totalPages: 1,
+            products: [firstProduct],
+            isFinalPage: true,
+          }),
+          { status: 200, headers: { "content-type": "application/json" } }
+        )
+      )
+    );
+
+    const { unmount } = render(<ChatPage />);
+
+    act(() => {
+      vi.advanceTimersByTime(25_000);
+    });
+    await act(async () => {
+      fireEvent.click(screen.getByRole("button", { name: "ספרי לי עוד" }));
+    });
+    act(() => {
+      vi.advanceTimersByTime(25_000);
+    });
+    await act(async () => {
+      fireEvent.click(screen.getByRole("button", { name: "לסיכום" }));
+    });
+    act(() => {
+      vi.advanceTimersByTime(25_000);
+    });
+
+    expect(screen.getByText("סיימתי לעבור על הכל.")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "שיתוף" })).toBeInTheDocument();
+
+    unmount();
+    render(<ChatPage />);
+
+    expect(screen.getByText("סיימתי לעבור על הכל.")).toBeInTheDocument();
+    expect(screen.getByText("עוד אנשים צריכים לדעת.")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "שיתוף" })).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "ספרי לי עוד" })).not.toBeInTheDocument();
   });
 
   it("frames zero-product OCR results with located-but-not-cheaper rows", () => {
@@ -185,10 +373,12 @@ describe("Chat copy", () => {
         "טוב, עברתי על הקבלה שלך. יש לנו על מה לדבר…"
       )
     ).toBeInTheDocument();
-    expect(screen.getByText("לא מצאתי חיסכון בטוח")).toBeInTheDocument();
+    expect(screen.getByText("לא מצאתי משהו זול יותר")).toBeInTheDocument();
     expect(
-      screen.getByText("שורה אחת זוהתה, אבל לא היתה זולה יותר. שורה אחת נשארה בלי התאמה בטוחה.")
-    ).toBeInTheDocument();
+      screen.queryByText(
+        "דבר אחד נמצא, אבל לא היה זול יותר. דבר אחד בקבלה לא היה מספיק ברור."
+      )
+    ).not.toBeInTheDocument();
     expect(screen.getByRole("button", { name: "לסיכום" })).toBeInTheDocument();
     expect(screen.queryByText("ספרי לי עוד")).not.toBeInTheDocument();
   });
@@ -240,12 +430,10 @@ describe("Chat copy", () => {
     });
 
     expect(screen.getByText("סיימתי לעבור על הקבלה.")).toBeInTheDocument();
-    expect(screen.getByText("לא מצאתי ראיה בטוחה למחיר זול יותר.")).toBeInTheDocument();
-    expect(screen.getByText("שורה אחת זוהתה, אבל לא היתה זולה יותר.")).toBeInTheDocument();
-    expect(screen.getByText("שורה אחת נשארה בלי התאמה בטוחה.")).toBeInTheDocument();
-    expect(
-      screen.getByText("אני מעדיפה לפספס חיסכון מאשר להציג השוואה לא בטוחה.")
-    ).toBeInTheDocument();
+    expect(screen.getByText("לא מצאתי משהו זול יותר.")).toBeInTheDocument();
+    expect(screen.getByText("דבר אחד נמצא, אבל לא היה זול יותר.")).toBeInTheDocument();
+    expect(screen.getByText("דבר אחד בקבלה לא היה מספיק ברור.")).toBeInTheDocument();
+    expect(screen.getByText("אני לא מנחשת חיסכון.")).toBeInTheDocument();
     expect(screen.queryByText("כדאי לשבת רגע.")).not.toBeInTheDocument();
     expect(screen.queryByText(/חופשה ביוון/)).not.toBeInTheDocument();
     expect(screen.queryByText(/תחזית שנתית/)).not.toBeInTheDocument();
