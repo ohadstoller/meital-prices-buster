@@ -5,6 +5,9 @@
 Workbook:
 [`probable_top_supermarket_products_israel_2026-07-06.xlsx`](./probable_top_supermarket_products_israel_2026-07-06.xlsx)
 
+Generator CSV snapshot:
+[`probable_top_supermarket_products_israel_product_list_2026-07-06.csv`](./probable_top_supermarket_products_israel_product_list_2026-07-06.csv)
+
 Source:
 user-provided workbook received on 2026-07-06 and copied into `docs/data/`.
 
@@ -13,6 +16,14 @@ Committed copy:
 - Size: 40,948 bytes.
 - SHA-256:
   `e92ffffd1b87d530ba9026d916d587989578ec025af98dc03c3a335573802301`.
+
+CSV snapshot:
+
+- Sheet: `Product List`.
+- Rows: 429 including the header row.
+- Size: 147,865 bytes.
+- SHA-256:
+  `0caaefe68b0a23787a57f54f324573a612cb389cd2c7f2898f7508628d1a1459`.
 
 ## Purpose
 

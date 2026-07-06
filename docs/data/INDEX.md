@@ -38,6 +38,7 @@ Start here, then open only the referenced artifact needed for the question.
 | Kaggle top-10 local import readiness | [`kaggle-top10-local-import-readiness-2026-06-29.md`](./kaggle-top10-local-import-readiness-2026-06-29.md) | Streaming zip adapter, selected-chain row counts, Eilat candidates, and blocked local DB clone/import gate |
 | Kaggle top-10 local operational import | [`kaggle-top10-local-operational-import-2026-06-30.md`](./kaggle-top10-local-operational-import-2026-06-30.md) | Local top-10 candidate DB materialization with four new Kaggle chains, collision gates, Eilat exclusions, and verify counts |
 | Insight bank expansion product seeds | [`probable-top-supermarket-products-israel-2026-07-06.md`](./probable-top-supermarket-products-israel-2026-07-06.md) | User-provided 428-row popularity proxy workbook used as the demand-priority seed list for review-gated insight-family expansion |
+| Insight candidate expansion bank | [`insight-candidate-expansion-2026-07-06/README.md`](./insight-candidate-expansion-2026-07-06/README.md) | Read-only local DB generation of 1,000 review candidates, all inactive and marked `needs_fact_check` |
 
 ## Heavy Artifacts
 

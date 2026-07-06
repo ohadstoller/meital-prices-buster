@@ -149,7 +149,6 @@ const PACKAGE_AND_VARIANT_TOKENS = new Set([
   "מל",
   "מיליליטר",
   "מיליליטרים",
-  "מים",
   "משקל",
   "קג",
   "קילו",
@@ -157,7 +156,6 @@ const PACKAGE_AND_VARIANT_TOKENS = new Set([
   "רביעייה",
   "שישיה",
   "שישייה",
-  "שמן",
 ]);
 
 const FAMILY_DESCRIPTOR_TOKENS = new Set([
@@ -173,6 +171,7 @@ const FAMILY_DESCRIPTOR_TOKENS = new Set([
   "שימורי",
   "שימורים",
 ]);
+const PREFIXED_VARIANT_BASE_TOKENS = new Set(["מים", "שמן"]);
 
 export function buildInsightFamilyKey(
   input: InsightFamilyKeyInput,
@@ -389,7 +388,11 @@ function recordRemovedToken(token: string, removedTokens: Set<string>) {
   }
 
   const unprefixed = token.startsWith("ב") ? token.slice(1) : "";
-  if (unprefixed && PACKAGE_AND_VARIANT_TOKENS.has(unprefixed)) {
+  if (
+    unprefixed &&
+    (PACKAGE_AND_VARIANT_TOKENS.has(unprefixed) ||
+      PREFIXED_VARIANT_BASE_TOKENS.has(unprefixed))
+  ) {
     removedTokens.add(unprefixed);
   }
 }
