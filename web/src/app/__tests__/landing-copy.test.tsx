@@ -1,8 +1,12 @@
-import { describe, expect, it } from "vitest";
-import { render, screen } from "@testing-library/react";
+import { afterEach, describe, expect, it } from "vitest";
+import { fireEvent, render, screen } from "@testing-library/react";
 import Landing from "../page";
 
 describe("Landing copy", () => {
+  afterEach(() => {
+    window.history.pushState({}, "", "/");
+  });
+
   it("renders a larger Meital avatar in the brand bar", () => {
     const { container } = render(<Landing />);
 
@@ -44,5 +48,41 @@ describe("Landing copy", () => {
     expect(screen.queryByText(/247.80/)).not.toBeInTheDocument();
     expect(screen.queryByText(/194.20/)).not.toBeInTheDocument();
     expect(screen.queryByText(/54 שקלים/)).not.toBeInTheDocument();
+  });
+
+  it("opens and closes a concise how-it-works sheet from the header", () => {
+    render(<Landing />);
+
+    expect(
+      screen.queryByRole("dialog", { name: "איך זה עובד" })
+    ).not.toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole("button", { name: "איך זה עובד" }));
+
+    const sheet = screen.getByRole("dialog", { name: "איך זה עובד" });
+
+    expect(window.location.hash).toBe("#how");
+    expect(sheet).toHaveTextContent(
+      "איך זה עובד? מעלים קבלה, ואני עוברת עליה עם בינה מלאכותית שמחוברת לנתוני מחירים אמיתיים. אני מחפשת התאמות בטוחות וזולות יותר, ואז מראה לך כמה שילמת מעל מה שמצאתי ולמה זה יקר."
+    );
+
+    fireEvent.click(screen.getByRole("button", { name: "הבנתי" }));
+
+    expect(
+      screen.queryByRole("dialog", { name: "איך זה עובד" })
+    ).not.toBeInTheDocument();
+    expect(window.location.hash).toBe("");
+  });
+
+  it("opens the how-it-works sheet when landing on the #how URL", () => {
+    window.history.pushState({}, "", "/#how");
+
+    render(<Landing />);
+
+    expect(
+      screen.getByRole("dialog", { name: "איך זה עובד" })
+    ).toHaveTextContent(
+      "איך זה עובד? מעלים קבלה, ואני עוברת עליה עם בינה מלאכותית שמחוברת לנתוני מחירים אמיתיים. אני מחפשת התאמות בטוחות וזולות יותר, ואז מראה לך כמה שילמת מעל מה שמצאתי ולמה זה יקר."
+    );
   });
 });
