@@ -30,9 +30,11 @@ describe("Next.js security headers", () => {
     )?.value;
     expect(csp).toEqual(expect.stringContaining("frame-ancestors 'none'"));
     expect(cspDirective(csp, "script-src")).toContain("https://connect.facebook.net");
+    expect(cspDirective(csp, "script-src")).toContain("https://static.cloudflareinsights.com");
     expect(cspDirective(csp, "img-src")).toContain("https://www.facebook.com");
     expect(cspDirective(csp, "connect-src")).toContain("https://www.facebook.com");
     expect(cspDirective(csp, "connect-src")).toContain("https://connect.facebook.net");
+    expect(cspDirective(csp, "connect-src")).toContain("https://cloudflareinsights.com");
     expect(csp).not.toContain("*");
   });
 });
