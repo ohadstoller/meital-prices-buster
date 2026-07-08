@@ -1,7 +1,7 @@
 "use client";
 
 import { Fragment, useEffect, useMemo, useState } from "react";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { ChatHeader } from "@/components/ChatHeader";
 import { ChatScrollPad } from "@/components/ChatScrollPad";
 import { ChatInputBar } from "@/components/ChatInputBar";
@@ -21,6 +21,7 @@ import {
 } from "@/lib/receipt-display";
 import { typingFor } from "@/lib/utils";
 import type { ChatStepRequest, ChatStepResponse } from "@/types/api";
+import type { ScanResponse } from "@/types/api";
 
 interface RevealedPage {
   pageNum: number;
@@ -29,16 +30,51 @@ interface RevealedPage {
 
 export default function ChatPage() {
   const router = useRouter();
+  const search = useSearchParams();
   const session = useScanSession();
+  const [hydrationDone, setHydrationDone] = useState(false);
   const [pending, setPending] = useState(false);
   const phase = session.chatPhase;
   const introDone = session.chatIntroDone;
   const summaryDone = session.chatSummaryDone;
   const pageDones = session.chatPageDones;
+  const sessionIdFromUrl = search.get("sessionId")?.trim() ?? "";
+  const setScanResult = session.setScanResult;
 
   useEffect(() => {
-    if (!session.sessionId) router.replace("/");
-  }, [session.sessionId, router]);
+    if (session.sessionId || !sessionIdFromUrl) return;
+
+    let cancelled = false;
+
+    void fetch("/api/scan-session", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ sessionId: sessionIdFromUrl }),
+    })
+      .then(async (res) => {
+        if (!res.ok) throw new Error(`scan-session failed: ${res.status}`);
+        return (await res.json()) as ScanResponse;
+      })
+      .then((result) => {
+        if (!cancelled) setScanResult(result);
+      })
+      .catch(() => {
+        if (!cancelled) router.replace("/");
+      })
+      .finally(() => {
+        if (!cancelled) setHydrationDone(true);
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [router, session.sessionId, sessionIdFromUrl, setScanResult]);
+
+  useEffect(() => {
+    if (session.sessionId) return;
+    if (sessionIdFromUrl && !hydrationDone) return;
+    router.replace("/");
+  }, [hydrationDone, router, session.sessionId, sessionIdFromUrl]);
 
   const introItems = useMemo<SequenceItem[]>(() => {
     if (!session.sessionId) return [];

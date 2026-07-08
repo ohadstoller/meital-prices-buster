@@ -35,6 +35,57 @@ example, a meat category issue or a brand concentration issue can produce many
 specific reviewed product-family anchors, but v1 will not add runtime
 category-only or brand-only matching.
 
+## Pointer Proof Canonical Follow-Up
+
+The five reviewed Hebrew pointer families (`דגני בוקר`, `גבינה`, `קפה`,
+`חיתולים`, `טונה`) now have a separate read-only proof artifact at
+[`docs/data/insight-pointer-proof-2026-07-06/README.md`](../data/insight-pointer-proof-2026-07-06/README.md).
+That proof emits two review-only anchor types:
+
+- `product_family_anchor` rows built from matched source-product families, with
+  `match_scope = exact_or_broad`.
+- `exact_product` rows built from matched canonical products, with
+  `match_scope = exact_only` and `canonical_product_id` populated.
+
+The extended local run used `--per-pointer-limit 2000`, not the earlier 40-row
+proof cap. It emitted `5,209` review-only anchors: `2,994` source-family anchors
+and `2,215` pointer-specific canonical anchors, representing `3,599` unique
+matched source products and `2,214` unique matched canonical products. The
+original proof rows remain `review_status = candidate`,
+`claim_level = needs_fact_check`, and without copy, so the proof import dry run
+still blocks every row.
+
+On 2026-07-08 the five pointer texts were supplied for `דגני בוקר`, `גבינה`,
+`קפה`, `חיתולים`, and `טונה`. The generator now also emits an approved
+canonical activation packet from the exact canonical-product anchors only. That
+packet dedupes to one insight per canonical product, skips source-family anchors,
+and dry-runs as `2,214` importable `exact_product` / `exact_only` rows with
+`0` blocked rows. No runtime matching code or database rows were changed by the
+proof run; a later explicit import into `insights` is required before customers
+see the supplied copy.
+
+On 2026-07-08 this pointer approach was expanded from the five reviewed proof
+families to the five proof families plus the 30 pasted Hebrew categories. The
+current expansion artifact is
+[`docs/data/insight-pointer-expanded-2026-07-08/README.md`](../data/insight-pointer-expanded-2026-07-08/README.md).
+The generator no longer uses a small proof cap for anchor emission: `null` /
+`--no-anchor-limit` emits every anchor found in the operational catalog read.
+The query reads priced source products from `effective_store_prices`, attaches
+the strongest canonical-product vote, and the classifier checks both source
+names and canonical names before creating source-family and exact-canonical
+anchors.
+
+The expanded run scanned `131,110` priced operational source rows, matched
+`31,323` unique source products, produced `49,171` total anchors, and generated
+`20,318` exact canonical anchors. After canonical dedupe, `19,205` exact
+canonical pointer insight rows were importable and were written locally to
+`postgresql:///meital_combined_top10_local_20260629` with `match_scope =
+exact_only`. The import verifier reports `19,205` active generated pointer
+rows, `0` missing active rows, `0` stale active rows, and `0` mismatched rows.
+The write also deactivated `54` stale generated pointer rows from the earlier
+five-pointer import. This is a local operational DB activation only; no Railway
+production DB write is implied.
+
 ## Hard Runtime Boundary
 
 - No LLM call during `/api/scan`.

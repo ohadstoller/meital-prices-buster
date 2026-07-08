@@ -5,9 +5,9 @@ preserved at [`archive/status-history-2026-06-23.md`](./archive/status-history-2
 For evidence lookup, start with [`data/INDEX.md`](./data/INDEX.md). For active
 planning context, start with [`PLAN_INDEX.md`](./PLAN_INDEX.md).
 
-- **Last edited:** 2026-06-30
+- **Last edited:** 2026-07-08
 - **Current fact horizon:** cited local evidence and Railway service/config
-  readback through 2026-06-30; no production catalog DB write is implied by
+  readback through 2026-07-08; no production catalog DB write is implied by
   this update.
 - **Plan source of truth:** [`architecture/00-overview.md`](./architecture/00-overview.md)
   plus the active plan index above.
@@ -55,6 +55,14 @@ starts at
 This adds Yohananof, Mahsanei Hashuk, Victory, and Zol VeGadol to the local
 operational DB. It is local-only; it does not change Railway production data or
 customer-facing savings eligibility.
+
+The insight pointer expansion was implemented locally on 2026-07-08 in
+`postgresql:///meital_combined_top10_local_20260629`. Evidence starts at
+[`data/insight-pointer-expanded-2026-07-08/README.md`](./data/insight-pointer-expanded-2026-07-08/README.md).
+The local DB now has `19,205` active generated exact-canonical pointer insight
+rows across the five proof families plus 30 pasted categories, with `54` stale
+generated pointer rows deactivated. This is local-only; it does not change
+Railway production data or product/price matching gates.
 
 ## Current State
 
