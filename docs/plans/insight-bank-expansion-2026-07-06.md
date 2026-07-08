@@ -86,6 +86,15 @@ The write also deactivated `54` stale generated pointer rows from the earlier
 five-pointer import. This is a local operational DB activation only; no Railway
 production DB write is implied.
 
+On 2026-07-09 the 35-category exact-canonical packet was regenerated inside the
+Railway `web` container against Railway production Postgres and imported there.
+The production promotion did not reuse local canonical IDs. The production
+verifier reports `19,205` active generated pointer rows, `0` missing active
+rows, `0` stale active rows, and `0` mismatched rows. Railway runtime and scan
+smokes both passed `35 / 35`, and a public HTTPS `/api/scan` smoke for barcode
+`7290112005045` returned the `אבקת כביסה` insight. Evidence:
+[`docs/data/insight-pointer-railway-production-import-2026-07-09.md`](../data/insight-pointer-railway-production-import-2026-07-09.md).
+
 ## Hard Runtime Boundary
 
 - No LLM call during `/api/scan`.

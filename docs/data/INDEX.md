@@ -41,6 +41,7 @@ Start here, then open only the referenced artifact needed for the question.
 | Insight candidate expansion bank | [`insight-candidate-expansion-2026-07-06/README.md`](./insight-candidate-expansion-2026-07-06/README.md) | Read-only local DB generation of 1,000 review candidates, all inactive and marked `needs_fact_check` |
 | Insight pointer proof | [`insight-pointer-proof-2026-07-06/README.md`](./insight-pointer-proof-2026-07-06/README.md) | Read-only five-pointer proof with 5,209 blocked proof anchors plus 2,214 approved exact canonical-product rows that dry-run as importable, pending a separate explicit DB import |
 | Insight pointer 35-category expansion | [`insight-pointer-expanded-2026-07-08/README.md`](./insight-pointer-expanded-2026-07-08/README.md) | Local operational 35-pointer expansion: 31,323 matched source products, 19,205 active exact canonical insight rows imported into `meital_combined_top10_local_20260629`, and 54 stale generated pointer rows deactivated |
+| Insight pointer Railway production import | [`insight-pointer-railway-production-import-2026-07-09.md`](./insight-pointer-railway-production-import-2026-07-09.md) | Railway production regeneration/import of the 35-category exact-canonical pointer packet: 19,205 rows written, 0 missing/stale/mismatched, and live `/api/scan` smoke with `אבקת כביסה` insight |
 
 ## Heavy Artifacts
 

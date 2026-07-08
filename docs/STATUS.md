@@ -5,10 +5,9 @@ preserved at [`archive/status-history-2026-06-23.md`](./archive/status-history-2
 For evidence lookup, start with [`data/INDEX.md`](./data/INDEX.md). For active
 planning context, start with [`PLAN_INDEX.md`](./PLAN_INDEX.md).
 
-- **Last edited:** 2026-07-08
+- **Last edited:** 2026-07-09
 - **Current fact horizon:** cited local evidence and Railway service/config
-  readback through 2026-07-08; no production catalog DB write is implied by
-  this update.
+  readback through 2026-07-09.
 - **Plan source of truth:** [`architecture/00-overview.md`](./architecture/00-overview.md)
   plus the active plan index above.
 - **Live URL:** https://fuckda.store
@@ -63,6 +62,12 @@ The local DB now has `19,205` active generated exact-canonical pointer insight
 rows across the five proof families plus 30 pasted categories, with `54` stale
 generated pointer rows deactivated. This is local-only; it does not change
 Railway production data or product/price matching gates.
+
+The same 35-category pointer packet was then regenerated against Railway
+production Postgres and imported on 2026-07-09. Production now has `19,205`
+active generated exact-canonical pointer insight rows with `0` missing, stale,
+or mismatched rows in the post-write verifier. Evidence:
+[`data/insight-pointer-railway-production-import-2026-07-09.md`](./data/insight-pointer-railway-production-import-2026-07-09.md).
 
 ## Current State
 
