@@ -8,6 +8,10 @@ const importerPath = path.join(
   process.cwd(),
   "scripts/product-insights/import-generated-pointer-insights.ts",
 );
+const generatorPath = path.join(
+  process.cwd(),
+  "scripts/product-insights/generate-insight-pointer-proof.ts",
+);
 const runtimeSmokePath = path.join(
   process.cwd(),
   "scripts/product-insights/runtime-pointer-insight-smoke.ts",
@@ -100,6 +104,14 @@ describe("generated pointer insight importer CLI", () => {
     expect(scanSmoke).toContain("databaseUrlRedacted");
     expect(runtimeSmoke).not.toMatch(/^\s*databaseUrl:/mu);
     expect(scanSmoke).not.toMatch(/^\s*databaseUrl:/mu);
+  });
+
+  it("redacts database URLs from generated proof command metadata", () => {
+    const generator = readFileSync(generatorPath, "utf8");
+
+    expect(generator).toContain("commandArgs: redactCommandArgs");
+    expect(generator).toContain("function redactCommandArgs");
+    expect(generator).toContain('args[index - 1] === "--database-url"');
   });
 });
 

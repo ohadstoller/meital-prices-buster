@@ -510,7 +510,7 @@ function buildArtifactMetadata(
   commandArgs: string[],
 ): InsightPointerProofArtifactMetadata {
   return {
-    commandArgs: commandArgs.filter((arg) => arg !== "--"),
+    commandArgs: redactCommandArgs(commandArgs.filter((arg) => arg !== "--")),
     databaseName: databaseNameFromUrl(options.databaseUrl),
     databaseUrlRedacted: redactDatabaseUrl(options.databaseUrl),
     databaseUrlSource: options.databaseUrlSource,
@@ -518,6 +518,17 @@ function buildArtifactMetadata(
     mode: "read_only_pointer_proof",
     readOnlyGuard: READ_ONLY_GUARD,
   };
+}
+
+function redactCommandArgs(args: string[]): string[] {
+  return args.map((arg, index) => {
+    if (arg === "--database-url") return arg;
+    if (args[index - 1] === "--database-url") return redactDatabaseUrl(arg);
+    if (arg.startsWith("--database-url=")) {
+      return `--database-url=${redactDatabaseUrl(arg.slice("--database-url=".length))}`;
+    }
+    return arg;
+  });
 }
 
 function resolveRepoPath(value: string): string {
