@@ -109,6 +109,8 @@ describe("generated pointer insight importer CLI", () => {
   it("redacts database URLs from generated proof command metadata", () => {
     const generator = readFileSync(generatorPath, "utf8");
 
+    expect(generator).toContain("databaseUrl: process.env.DATABASE_URL");
+    expect(generator).toContain('databaseUrlSource: process.env.DATABASE_URL ? "env" : "default"');
     expect(generator).toContain("commandArgs: redactCommandArgs");
     expect(generator).toContain("function redactCommandArgs");
     expect(generator).toContain('args[index - 1] === "--database-url"');

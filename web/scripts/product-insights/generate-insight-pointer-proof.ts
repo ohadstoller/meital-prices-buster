@@ -57,7 +57,7 @@ interface PgClient {
 
 interface CliOptions {
   databaseUrl: string;
-  databaseUrlSource: "default" | "cli";
+  databaseUrlSource: "default" | "cli" | "env";
   exampleLimit: number;
   format: "json";
   outputDir: string;
@@ -68,7 +68,7 @@ interface InsightPointerProofArtifactMetadata {
   commandArgs: string[];
   databaseName: string | null;
   databaseUrlRedacted: string;
-  databaseUrlSource: "default" | "cli";
+  databaseUrlSource: "default" | "cli" | "env";
   generatedAt: string;
   mode: "read_only_pointer_proof";
   readOnlyGuard: typeof READ_ONLY_GUARD;
@@ -460,8 +460,8 @@ function serializeJsonl(values: unknown[]): string {
 
 function parseArgs(argv: string[]): CliOptions {
   const options: CliOptions = {
-    databaseUrl: DEFAULT_DATABASE_URL,
-    databaseUrlSource: "default",
+    databaseUrl: process.env.DATABASE_URL ?? DEFAULT_DATABASE_URL,
+    databaseUrlSource: process.env.DATABASE_URL ? "env" : "default",
     exampleLimit: 12,
     format: "json",
     outputDir: DEFAULT_OUTPUT_DIR,
@@ -614,7 +614,7 @@ Usage:
   pnpm insights:proof:pointers -- --database-url postgresql:///meital_combined_top10_local_20260629
 
 Options:
-  --database-url <url>      Read-only catalog database URL.
+  --database-url <url>      Read-only catalog database URL. Defaults to DATABASE_URL, then the local proof DB.
   --output-dir <path>       Directory for README.md, pointer-specs.json, anchors.jsonl, examples.jsonl, summary.json, import-dry-run-summary.json.
   --per-pointer-limit <n>   Candidate anchors to emit per pointer.
   --no-anchor-limit         Emit every matching anchor found in the candidate query.
