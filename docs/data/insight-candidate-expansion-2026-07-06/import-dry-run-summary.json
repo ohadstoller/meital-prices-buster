@@ -1,0 +1,33 @@
+{
+  "artifactKind": "generated_insight_candidate_import_dry_run",
+  "blockedRows": [],
+  "capabilityFlags": {
+    "customerFacingPriceClaimsWritten": false,
+    "fuzzyPriceMatchingEnabled": false,
+    "storePricesWritten": false
+  },
+  "counts": {
+    "blockedRows": 1000,
+    "directScopeBlockedRows": 0,
+    "importableRows": 0,
+    "missingCopyBlockedRows": 1000,
+    "needsFactCheckBlockedRows": 1000,
+    "reviewOnlyBlockedRows": 1000,
+    "schemaBlockedRows": 0,
+    "sourceCandidates": 1000
+  },
+  "importableRows": [],
+  "mode": "dry-run",
+  "replay": {
+    "catalogEvidenceRows": 1117,
+    "matchedEvidenceRows": 1109,
+    "noMatchEvidenceRows": 8,
+    "replayedCandidates": 1000,
+    "replayedMatchedCandidates": 996,
+    "replayedNoMatchCandidates": 4
+  },
+  "replayRows": [],
+  "source": {
+    "sourcePath": "/Users/ohadstoller/Development/meital-prices-buster/docs/data/insight-candidate-expansion-2026-07-06/summary.json"
+  }
+}

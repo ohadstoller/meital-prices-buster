@@ -15,6 +15,7 @@ Open these first for current backend/OCR direction:
 | Osher Ad full operational catalog import | [`docs/plans/osher-ad-full-catalog-operational-import-2026-06-27.md`](./plans/osher-ad-full-catalog-operational-import-2026-06-27.md) |
 | Tiv Taam full operational catalog import | [`docs/plans/tiv-taam-full-catalog-operational-import-2026-06-28.md`](./plans/tiv-taam-full-catalog-operational-import-2026-06-28.md) |
 | Kaggle top-10 local operational import | [`docs/data/kaggle-top10-local-operational-import-2026-06-30.md`](./data/kaggle-top10-local-operational-import-2026-06-30.md) |
+| Insight bank expansion | [`docs/plans/insight-bank-expansion-2026-07-06.md`](./plans/insight-bank-expansion-2026-07-06.md) |
 | VLM structured intake and identity-index pivot | `.omx/plans/prd-vlm-structured-intake-identity-index-pivot-20260621T210000Z.md`, `.omx/plans/test-spec-vlm-structured-intake-identity-index-pivot-20260621T210000Z.md` |
 | Generic receipt intake normalization | `.omx/plans/prd-receipt-intake-normalization-pivot-20260621T135357Z.md`, `.omx/plans/adr-receipt-intake-normalization-pivot-20260621T135357Z.md`, `.omx/plans/test-spec-receipt-intake-normalization-pivot-20260621T135357Z.md` |
 | Full selected-store runtime source/search catalog | `.omx/plans/prd-full-selected-store-runtime-source-search-pivot-20260620T022554Z.md`, `.omx/plans/test-spec-full-selected-store-runtime-source-search-pivot-20260620T022554Z.md` |

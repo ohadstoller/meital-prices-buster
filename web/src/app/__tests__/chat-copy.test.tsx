@@ -5,11 +5,18 @@ import { useScanSession } from "@/store/scan-session";
 import type { ScanResponse } from "@/types/api";
 import scanHappy from "@/mocks/fixtures/scan-happy.json";
 
+const navigationMocks = vi.hoisted(() => ({
+  push: vi.fn(),
+  replace: vi.fn(),
+  search: "",
+}));
+
 vi.mock("next/navigation", () => ({
   useRouter: () => ({
-    push: vi.fn(),
-    replace: vi.fn(),
+    push: navigationMocks.push,
+    replace: navigationMocks.replace,
   }),
+  useSearchParams: () => new URLSearchParams(navigationMocks.search),
 }));
 
 const fixture = scanHappy as ScanResponse;
@@ -56,6 +63,9 @@ function mockElementScrollMetrics({
 describe("Chat copy", () => {
   beforeEach(() => {
     vi.useFakeTimers();
+    navigationMocks.push.mockClear();
+    navigationMocks.replace.mockClear();
+    navigationMocks.search = "";
     HTMLElement.prototype.scrollTo = vi.fn();
     useScanSession.getState().reset();
     useScanSession.getState().setScanResult(fixture);
@@ -83,6 +93,35 @@ describe("Chat copy", () => {
     expect(screen.getByRole("button", { name: "ספרי לי עוד" })).toBeInTheDocument();
     expect(screen.queryByText(/שלום, בדקתי/)).not.toBeInTheDocument();
     expect(screen.queryByText("לגלות הכל")).not.toBeInTheDocument();
+  });
+
+  it("hydrates a persisted scan session from the URL before redirecting", async () => {
+    useScanSession.getState().reset();
+    navigationMocks.search = "sessionId=sess_happy_2026-05-06_001";
+    const fetchMock = vi.fn().mockResolvedValue(
+      new Response(JSON.stringify(fixture), {
+        status: 200,
+        headers: { "content-type": "application/json" },
+      }),
+    );
+    vi.stubGlobal("fetch", fetchMock);
+
+    render(<ChatPage />);
+
+    await act(async () => {
+      await Promise.resolve();
+      await Promise.resolve();
+    });
+
+    expect(fetchMock).toHaveBeenCalledWith(
+      "/api/scan-session",
+      expect.objectContaining({
+        body: JSON.stringify({ sessionId: "sess_happy_2026-05-06_001" }),
+        method: "POST",
+      }),
+    );
+    expect(useScanSession.getState().sessionId).toBe(fixture.sessionId);
+    expect(navigationMocks.replace).not.toHaveBeenCalledWith("/");
   });
 
   it("shows a subtle scroll hint on the chat surface", async () => {

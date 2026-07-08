@@ -37,6 +37,10 @@ Start here, then open only the referenced artifact needed for the question.
 | Tiv Taam Carrefour peer readback | [`tiv-taam-carrefour-fresh-ocr-global-peer-readback-2026-06-28.json`](./tiv-taam-carrefour-fresh-ocr-global-peer-readback-2026-06-28.json) | Exact global barcode peer readback showing Tiv candidates existed for two rows but were not cheapest |
 | Kaggle top-10 local import readiness | [`kaggle-top10-local-import-readiness-2026-06-29.md`](./kaggle-top10-local-import-readiness-2026-06-29.md) | Streaming zip adapter, selected-chain row counts, Eilat candidates, and blocked local DB clone/import gate |
 | Kaggle top-10 local operational import | [`kaggle-top10-local-operational-import-2026-06-30.md`](./kaggle-top10-local-operational-import-2026-06-30.md) | Local top-10 candidate DB materialization with four new Kaggle chains, collision gates, Eilat exclusions, and verify counts |
+| Insight bank expansion product seeds | [`probable-top-supermarket-products-israel-2026-07-06.md`](./probable-top-supermarket-products-israel-2026-07-06.md) | User-provided 428-row popularity proxy workbook used as the demand-priority seed list for review-gated insight-family expansion |
+| Insight candidate expansion bank | [`insight-candidate-expansion-2026-07-06/README.md`](./insight-candidate-expansion-2026-07-06/README.md) | Read-only local DB generation of 1,000 review candidates, all inactive and marked `needs_fact_check` |
+| Insight pointer proof | [`insight-pointer-proof-2026-07-06/README.md`](./insight-pointer-proof-2026-07-06/README.md) | Read-only five-pointer proof with 5,209 blocked proof anchors plus 2,214 approved exact canonical-product rows that dry-run as importable, pending a separate explicit DB import |
+| Insight pointer 35-category expansion | [`insight-pointer-expanded-2026-07-08/README.md`](./insight-pointer-expanded-2026-07-08/README.md) | Local operational 35-pointer expansion: 31,323 matched source products, 19,205 active exact canonical insight rows imported into `meital_combined_top10_local_20260629`, and 54 stale generated pointer rows deactivated |
 
 ## Heavy Artifacts
 
@@ -61,6 +65,10 @@ large for routine status context:
   `tmp/top10-import-2026-06-30/`. Commit only compact per-chain summaries and
   the operational/readiness evidence above unless debugging requires exact
   row-level evidence.
+- The expanded pointer packet under
+  `insight-pointer-expanded-2026-07-08/` includes very large generated JSON/JSONL
+  files. Start from its `README.md` and only open the full packet when auditing
+  exact generated source keys or canonical-product evidence.
 
 Use the matching `.md` summaries or decision JSON first. Open the heavy JSON
 only when debugging exact official-source coverage.

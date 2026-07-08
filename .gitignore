@@ -44,6 +44,17 @@ meital-raz-petel/
 
 # Local receipt images for OCR smoke tests — never commit raw receipts
 /receipts/
+/receipt/
+
+# Local row-level pointer proof packets can be regenerated from the operational
+# catalog DB. Keep compact README evidence in Git; keep the large JSON/JSONL
+# dumps local.
+/docs/data/insight-pointer-proof-2026-07-06/*.json
+/docs/data/insight-pointer-proof-2026-07-06/*.jsonl
+!/docs/data/insight-pointer-proof-2026-07-06/README.md
+/docs/data/insight-pointer-expanded-2026-07-08/*.json
+/docs/data/insight-pointer-expanded-2026-07-08/*.jsonl
+!/docs/data/insight-pointer-expanded-2026-07-08/README.md
 
 # Local VLM/OCR experiment media/provider outputs may contain raw receipts or image refs
 /web/experiments/**/output/*.jpg
