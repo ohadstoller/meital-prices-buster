@@ -41,7 +41,7 @@ describe("MetaPixel", () => {
     expect(window.fbq).toBeUndefined();
   });
 
-  it("renders a PageView-only Meta Pixel bootstrap when configured", async () => {
+  it("renders a PageView-only Meta Pixel bootstrap with automatic events disabled", async () => {
     vi.stubEnv("NEXT_PUBLIC_META_PIXEL_ID", " 1735552180780313 ");
     const { MetaPixel, buildMetaPixelNoscriptUrl } = await import("../MetaPixel");
 
@@ -49,6 +49,7 @@ describe("MetaPixel", () => {
 
     const bootstrap = screen.getByTestId("meta-pixel-bootstrap");
     expect(bootstrap.innerHTML).toContain("https://connect.facebook.net/en_US/fbevents.js");
+    expect(bootstrap.innerHTML).toContain("fbq('set', 'autoConfig', false, '1735552180780313');");
     expect(bootstrap.innerHTML).toContain("fbq('init', '1735552180780313');");
     expect(bootstrap.innerHTML).toContain("fbq('track', 'PageView');");
     expect(bootstrap.innerHTML).not.toContain("trackCustom");
