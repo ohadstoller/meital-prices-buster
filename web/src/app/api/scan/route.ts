@@ -22,6 +22,7 @@ import {
   type ParsedScanRequest,
   ScanRequestValidationError,
 } from "@/lib/server/scan-request";
+import { prioritizeProductsWithInsights } from "@/lib/product-result-ordering";
 import { checkRateLimit, rateLimitedResponse } from "@/lib/server/rate-limit";
 import type { ApiError, MatchDiagnostic, ScanDebugTrace, ScanResponse, Store } from "@/types/api";
 
@@ -77,8 +78,12 @@ export async function POST(request: Request) {
       insightRows,
     });
 
-    const response: ScanResponse = {
+    const orderedScanResponse: ScanResponse = {
       ...result.scanResponse,
+      products: prioritizeProductsWithInsights(result.scanResponse.products),
+    };
+    const response: ScanResponse = {
+      ...orderedScanResponse,
       intake: {
         mode: intake.mode,
         ocrAttempted: intake.ocrAttempted,

@@ -68,6 +68,40 @@ describe("scan session repository expiration behavior", () => {
     expect(mockedQueryDatabase).toHaveBeenCalledTimes(1);
   });
 
+  it("loads persisted sessions with insight products first", async () => {
+    mockedQueryDatabase.mockResolvedValueOnce({
+      rows: [
+        {
+          id: "scan_session_1",
+          chain_name: "manual-demo",
+          store_name: "MVP proof store",
+          snapshot_date: "2026-06-16",
+          receipt_paid_total: "20.00",
+          matched_paid_total: "20.00",
+          fair_total: "14.00",
+          frayer_tax: "6.00",
+          matched_products: [
+            persistedProduct("without_insight", false),
+            persistedProduct("with_insight", true),
+            persistedProduct("without_insight_2", false),
+          ],
+          unmatched_summary: {
+            unmatchedProducts: [],
+          },
+        },
+      ],
+      rowCount: 1,
+    });
+
+    const session = await loadScanSession("scan_session_1");
+
+    expect(session?.products.map((product) => product.id)).toEqual([
+      "with_insight",
+      "without_insight",
+      "without_insight_2",
+    ]);
+  });
+
   it("purges the requested expired scan session when active loading misses", async () => {
     mockedQueryDatabase
       .mockResolvedValueOnce({ rows: [], rowCount: 0 })
@@ -104,3 +138,28 @@ describe("scan session repository expiration behavior", () => {
     expect(String(mockedQueryDatabase.mock.calls[0][0])).toContain("expires_at <= now()");
   });
 });
+
+function persistedProduct(id: string, withInsight: boolean) {
+  return {
+    id,
+    name: id,
+    barcode: null,
+    pricePaid: 10,
+    priceFair: 8,
+    diff: 2,
+    cheapestChain: "MVP chain",
+    cheapestStore: "MVP store",
+    cheapestCity: "Ramat Gan",
+    matchType: "source_code",
+    hasInsight: withInsight,
+    ...(withInsight
+      ? {
+          insight: {
+            category: "market_concentration",
+            text: "תובנה",
+            reasonCategory: "market_concentration",
+          },
+        }
+      : {}),
+  };
+}

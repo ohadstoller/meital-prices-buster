@@ -4,6 +4,7 @@ import type {
   RuntimeActiveAliasRow,
   RuntimeCatalogRow,
 } from "@/lib/backend/runtime-matcher";
+import { prioritizeProductsWithInsights } from "@/lib/product-result-ordering";
 import { normalizeProductName } from "@/lib/product-identity/normalize-product-name";
 import type { RuntimeInsightRow } from "@/lib/product-insights/insight-matcher";
 import { queryDatabase } from "./db";
@@ -1318,9 +1319,11 @@ export async function loadScanSession(sessionId: string): Promise<ScanResponse |
     return null;
   }
 
-  const products = Array.isArray(row.matched_products)
-    ? (row.matched_products as ScanResponse["products"])
-    : [];
+  const products = prioritizeProductsWithInsights(
+    Array.isArray(row.matched_products)
+      ? (row.matched_products as ScanResponse["products"])
+      : [],
+  );
   const unmatchedSummary =
     row.unmatched_summary &&
     typeof row.unmatched_summary === "object" &&

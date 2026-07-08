@@ -6,6 +6,7 @@ import type {
   RuntimeActiveAliasRow,
   RuntimeCatalogRow,
 } from "@/lib/backend/runtime-matcher";
+import type { RuntimeInsightRow } from "@/lib/product-insights/insight-matcher";
 import {
   loadRuntimeInsights,
   loadTargetedRuntimeCatalog,
@@ -287,6 +288,74 @@ describe("POST /api/scan OCR intake", () => {
               category: "מכס יבוא",
             }),
           }),
+        ],
+      }),
+    );
+  });
+
+  it("returns and persists matched products with insights before matched products without insights", async () => {
+    vi.mocked(isGoogleVisionConfigured).mockReturnValue(false);
+    vi.mocked(isGoogleVisionOcrExecutionAllowed).mockReturnValue(false);
+    mockTargetedRuntimeCatalog([
+      catalogRow({
+        sourceProductId: "sp_milk",
+        sourceItemCode: "7290004131074",
+        sourceItemName: "חלב תנובה 3% 1 ליטר",
+        canonicalProductId: "cp_milk",
+        canonicalName: "חלב תנובה 3% 1 ליטר",
+        price: 6.2,
+      }),
+      catalogRow({
+        sourceProductId: "sp_tuna",
+        sourceItemCode: "7290005287992",
+        sourceItemName: "טונה סטארקיסט במים 160 גרם",
+        canonicalProductId: "cp_tuna",
+        canonicalName: "טונה סטארקיסט במים 160 גרם",
+        price: 22.1,
+      }),
+    ]);
+    vi.mocked(loadRuntimeInsights).mockResolvedValue([
+      insightRow({
+        id: "insight_tuna",
+        canonicalProductId: "cp_tuna",
+        insightText: "הטונה הזאת כנראה לא שחתה אפילו קרוב לישראל.",
+      }),
+    ]);
+
+    const response = await POST(
+      buildJsonRequest({
+        lines: [
+          {
+            id: "manual_milk",
+            rawName: "חלב תנובה 3% 1 ליטר",
+            itemCode: "7290004131074",
+            lineTotal: 8.5,
+          },
+          {
+            id: "manual_tuna",
+            rawName: "טונה סטארקיסט במים 160 גרם",
+            itemCode: "7290005287992",
+            lineTotal: 28.9,
+          },
+        ],
+      }),
+    );
+    const body = (await response.json()) as ScanResponse;
+
+    expect(response.status).toBe(200);
+    expect(body.products.map((product) => product.id)).toEqual([
+      "mvp_2_cp_tuna",
+      "mvp_1_cp_milk",
+    ]);
+    expect(body.products.map((product) => product.hasInsight)).toEqual([
+      true,
+      false,
+    ]);
+    expect(saveScanSession).toHaveBeenCalledWith(
+      expect.objectContaining({
+        products: [
+          expect.objectContaining({ id: "mvp_2_cp_tuna", hasInsight: true }),
+          expect.objectContaining({ id: "mvp_1_cp_milk", hasInsight: false }),
         ],
       }),
     );
@@ -1224,6 +1293,54 @@ function buildJsonRequest(body: unknown) {
     headers: { "content-type": "application/json" },
     body: JSON.stringify(body),
   });
+}
+
+function catalogRow(
+  overrides: Pick<
+    RuntimeCatalogRow,
+    | "sourceProductId"
+    | "sourceItemCode"
+    | "sourceItemName"
+    | "canonicalProductId"
+    | "canonicalName"
+    | "price"
+  >,
+): RuntimeCatalogRow {
+  return {
+    sourceProductId: overrides.sourceProductId,
+    sourceItemCode: overrides.sourceItemCode,
+    sourceItemName: overrides.sourceItemName,
+    normalizedSourceName: overrides.sourceItemName,
+    barcodeKind: "global_ean13",
+    canonicalProductId: overrides.canonicalProductId,
+    canonicalName: overrides.canonicalName,
+    normalizedCanonicalName: overrides.canonicalName,
+    chainCode: "7290027600007",
+    chainName: "shufersal",
+    chainHebrewName: "שופרסל",
+    storeName: "אבן גבירול",
+    storeRef: "store_shufersal_selected_179",
+    storeCity: "תל אביב",
+    snapshotDate: "2026-06-16",
+    price: overrides.price,
+    unitPrice: null,
+    priceUpdateDate: "2026-06-13",
+  };
+}
+
+function insightRow(
+  overrides: Pick<RuntimeInsightRow, "id" | "canonicalProductId" | "insightText">,
+): RuntimeInsightRow {
+  return {
+    id: overrides.id,
+    canonicalProductId: overrides.canonicalProductId,
+    productBarcode: null,
+    productName: null,
+    normalizedProductName: null,
+    category: "market_concentration",
+    insightText: overrides.insightText,
+    reasonCategory: "market_concentration",
+  };
 }
 
 function mockTargetedRuntimeCatalog(
