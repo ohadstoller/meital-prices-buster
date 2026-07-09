@@ -134,13 +134,11 @@ export function EvidenceProductCard({
           )}
 
           {showVerdict && pct != null && (
-            <div className="mt-2 flex items-baseline gap-1.5 text-red">
-              <Display size={18} color="var(--color-red)">
-                {pct}%
-              </Display>
-              <div className="text-[11px] font-semibold leading-snug">
-                מעל המחיר הזול שמצאתי
-              </div>
+            <div
+              className="mt-2 text-[14px] font-bold leading-snug"
+              style={{ color: "var(--color-red)" }}
+            >
+              שורה תחתונה - שילמת {pct}% יותר
             </div>
           )}
 

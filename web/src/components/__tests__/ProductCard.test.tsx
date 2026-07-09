@@ -67,7 +67,7 @@ describe("ProductCard", () => {
     expect(screen.queryByText(/\+₪2\.40/)).not.toBeInTheDocument();
   });
 
-  it("puts paid and cheaper-found prices above the red verdict percentage", () => {
+  it("puts paid and cheaper-found prices above the red verdict sentence", () => {
     render(
       <ProductCard
         product={{ ...baseProduct, hasInsight: true }}
@@ -82,9 +82,9 @@ describe("ProductCard", () => {
     expect(pricePair).toHaveTextContent("₪5.50");
     expect(pricePair).toHaveTextContent("רמי לוי גבעת שמואל");
 
-    const verdictPct = screen.getByText("44%");
+    const verdictPct = screen.getByText("שורה תחתונה - שילמת 44% יותר");
     expect(screen.queryByText("+44%")).not.toBeInTheDocument();
-    expect(screen.getByText("מעל המחיר הזול שמצאתי")).toBeInTheDocument();
+    expect(screen.queryByText("מעל המחיר הזול שמצאתי")).not.toBeInTheDocument();
     expect(screen.queryByText("מחיר הוגן")).not.toBeInTheDocument();
     expect(screen.queryByText("מעל המחיר ההוגן")).not.toBeInTheDocument();
     expect(verdictPct).toHaveStyle({ color: "var(--color-red)" });
