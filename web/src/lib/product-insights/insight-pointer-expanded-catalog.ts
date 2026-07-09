@@ -325,6 +325,7 @@ export const INSIGHT_POINTER_EXPANDED_SPECS: InsightPointerSpec[] = [
   }),
   spec({
     ambiguousTokenGroups: [
+      group("רסק"),
       group("קפוא", ["קפוא", "קפואה", "קפואים", "קפואות"]),
       group("טרי", ["טרי", "טריה"]),
       group("חטיף", ["חטיף", "חטיפים"]),
@@ -550,6 +551,228 @@ export const INSIGHT_POINTER_EXPANDED_SPECS: InsightPointerSpec[] = [
     reasonCategory: "agricultural_policy",
     requiredTokenGroups: [group("ענבים", ["ענב", "ענבים"])],
   }),
+  spec({
+    displayTerm: "קוטג'",
+    notes: "Cottage cheese cups and packs by common Hebrew spellings.",
+    pointerId: "cottage_cheese",
+    reasonCategory: "government_or_regulation",
+    requiredTokenGroups: [group("קוטג", ["קוטג", "קוטג׳", "קוטג'"])],
+  }),
+  spec({
+    ambiguousTokenGroups: [
+      group("פטריות", ["פטריה", "פטריות"]),
+      group("רוטב", ["רוטב", "רטבים"]),
+      group("מרק", ["מרק", "מרקים"]),
+      group("בטעם"),
+    ],
+    displayTerm: "שמנת",
+    notes: "Dairy cream products; flavored sauces and soups stay reviewable.",
+    pointerId: "cream",
+    reasonCategory: "government_or_regulation",
+    requiredTokenGroups: [group("שמנת")],
+  }),
+  spec({
+    ambiguousTokenGroups: [
+      group("אבקה", ["אבקה", "אבקת"]),
+      group("עוגה", ["עוגה", "עוגת", "עוגות"]),
+      group("עוגיות", ["עוגיה", "עוגיות"]),
+      group("שוקולד"),
+    ],
+    displayTerm: "שוקו",
+    notes: "Ready-to-drink chocolate milk products; cocoa powder and baked goods stay reviewable.",
+    pointerId: "chocolate_milk",
+    reasonCategory: "government_or_regulation",
+    requiredTokenGroups: [group("שוקו")],
+  }),
+  spec({
+    ambiguousTokenGroups: [
+      group("דייסה"),
+      group("קוואקר"),
+      group("גרנולה"),
+      group("עוגיות", ["עוגיה", "עוגיות"]),
+      group("חטיף", ["חטיף", "חטיפים"]),
+    ],
+    displayTerm: "משקה שיבולת שועל",
+    notes: "Oat drinks only; oats as cereals, snacks, and baked goods stay reviewable.",
+    pointerId: "oat_drink",
+    reasonCategory: "market_concentration",
+    requiredTokenGroups: [group("שיבולת"), group("שועל")],
+  }),
+  spec({
+    ambiguousTokenGroups: [
+      group("רוטב", ["רוטב", "רטבים"]),
+      group("טופו"),
+      group("שניצל", ["שניצל", "שניצלים"]),
+      group("חטיף", ["חטיף", "חטיפים"]),
+      group("מעדן", ["מעדן", "מעדנים"]),
+    ],
+    displayTerm: "משקה סויה",
+    notes: "Soy milk/drink cartons; soy sauces, tofu, prepared foods, and desserts stay reviewable.",
+    pointerId: "soy_drink",
+    reasonCategory: "market_concentration",
+    requiredTokenGroups: [
+      group("סויה"),
+      group("משקה", ["משקה", "משקאות", "חלב"]),
+    ],
+  }),
+  spec({
+    ambiguousTokenGroups: [
+      group("פסטרמה"),
+      group("נקניק", ["נקניק", "נקניקיות"]),
+      group("שניצל", ["שניצל", "שניצלים"]),
+      group("סלט", ["סלט", "סלטים"]),
+      group("בטעם"),
+    ],
+    displayTerm: "חזה עוף",
+    notes: "Raw chicken breast products; prepared slices, schnitzels, salads, and flavors stay reviewable.",
+    pointerId: "chicken_breast",
+    reasonCategory: "agricultural_policy",
+    requiredTokenGroups: [group("חזה"), group("עוף")],
+  }),
+  spec({
+    ambiguousTokenGroups: [
+      group("צמחוני", ["צמחוני", "צמחונית"]),
+      group("טבעוני", ["טבעוני", "טבעונית"]),
+      group("סויה"),
+      group("המבורגר", ["המבורגר", "המבורגרים"]),
+      group("קבב"),
+    ],
+    displayTerm: "בשר טחון",
+    notes: "Ground meat by common beef/veal/lamb terms; plant-based and prepared patties stay reviewable.",
+    pointerId: "ground_meat",
+    reasonCategory: "market_concentration",
+    requiredTokenGroups: [
+      group("בשר", ["בשר", "בקר", "עגל", "טלה"]),
+      group("טחון", ["טחון", "טחונה"]),
+    ],
+  }),
+  spec({
+    ambiguousTokenGroups: [
+      group("הודו"),
+      group("שווארמה"),
+      group("סלט", ["סלט", "סלטים"]),
+    ],
+    displayTerm: "כרעיים",
+    notes: "Chicken legs, thighs, and drumsticks; turkey and prepared dishes stay reviewable.",
+    pointerId: "chicken_legs",
+    reasonCategory: "agricultural_policy",
+    requiredTokenGroups: [
+      group("עוף"),
+      group("כרעיים", ["כרעיים", "כרע", "ירכיים", "ירך", "שוקיים", "שוק"]),
+    ],
+  }),
+  spec({
+    ambiguousTokenGroups: [
+      group("בצק"),
+      group("פיצה"),
+      group("טבעוני", ["טבעוני", "טבעונית"]),
+      group("צמחוני", ["צמחוני", "צמחונית"]),
+    ],
+    displayTerm: "נקניקיות",
+    notes: "Meat sausage products; pastries, pizzas, and plant-based variants stay reviewable.",
+    pointerId: "sausages",
+    reasonCategory: "market_concentration",
+    requiredTokenGroups: [group("נקניקיות", ["נקניקיה", "נקניקיות"])],
+  }),
+  spec({
+    displayTerm: "פסטרמה",
+    notes: "Pastrami and sliced pastrami products.",
+    pointerId: "pastrami",
+    reasonCategory: "market_concentration",
+    requiredTokenGroups: [group("פסטרמה")],
+  }),
+  spec({
+    displayTerm: "בורקס",
+    notes: "Burekas and borekitas products.",
+    pointerId: "burekas",
+    reasonCategory: "market_concentration",
+    requiredTokenGroups: [group("בורקס", ["בורקס", "בורקיטס"])],
+  }),
+  spec({
+    ambiguousTokenGroups: [group("לחמניה", ["לחמניה", "לחמניות"])],
+    displayTerm: "בייגלה",
+    notes: "Pretzel snacks and bagel-shaped snack products; bakery rolls stay reviewable.",
+    pointerId: "pretzels",
+    reasonCategory: "market_concentration",
+    requiredTokenGroups: [group("בייגלה", ["בייגלה", "ביגלה", "בייגל", "בייגלים"])],
+  }),
+  spec({
+    ambiguousTokenGroups: [
+      group("רצפה"),
+      group("מטבח"),
+      group("אמבטיה"),
+      group("שירותים"),
+      group("משקפיים"),
+      group("מסיר"),
+    ],
+    displayTerm: "מגבונים לחים",
+    notes: "Wet wipes for personal/baby use; cleaning and specialist wipes stay reviewable.",
+    pointerId: "wet_wipes",
+    reasonCategory: "market_concentration",
+    requiredTokenGroups: [group("מגבונים", ["מגבון", "מגבונים"])],
+  }),
+  spec({
+    ambiguousTokenGroups: [
+      group("קטשופ"),
+      group("רוטב", ["רוטב", "רטבים"]),
+      group("מרק", ["מרק", "מרקים"]),
+    ],
+    displayTerm: "רסק עגבניות",
+    notes: "Tomato paste products; ketchup, sauces, and soups stay reviewable.",
+    pointerId: "tomato_paste",
+    reasonCategory: "market_concentration",
+    requiredTokenGroups: [
+      group("רסק"),
+      group("עגבניות", ["עגבניה", "עגבנייה", "עגבניות"]),
+    ],
+  }),
+  spec({
+    ambiguousTokenGroups: [
+      group("מברשת", ["מברשת", "מברשות"]),
+      group("חוט"),
+      group("מי", ["מי", "מים"]),
+    ],
+    displayTerm: "משחת שיניים",
+    notes: "Toothpaste products; brushes, floss, and mouthwash stay reviewable.",
+    pointerId: "toothpaste",
+    reasonCategory: "regulatory_standard",
+    requiredTokenGroups: [
+      group("משחת", ["משחת", "משחה"]),
+      group("שיניים", ["שיניים", "שן"]),
+    ],
+  }),
+  spec({
+    ambiguousTokenGroups: [
+      group("ידיים", ["יד", "ידיים"]),
+      group("פנים"),
+      group("שמפו"),
+      group("כלים"),
+      group("כביסה"),
+      group("קרם"),
+    ],
+    displayTerm: "תחליב רחצה",
+    notes: "Body wash/shower soap products; hand, face, hair, laundry, and dish products stay reviewable.",
+    pointerId: "body_wash",
+    reasonCategory: "regulatory_standard",
+    requiredTokenGroups: [
+      group("רחצה", ["רחצה", "מקלחת"]),
+      group("תחליב", ["תחליב", "סבון", "אלסבון", "ג'ל", "ג׳ל"]),
+    ],
+  }),
+  spec({
+    ambiguousTokenGroups: [
+      group("תערובת", ["תערובת", "תערובות"]),
+      group("עוגה", ["עוגה", "עוגת", "עוגות"]),
+      group("פנקייק"),
+      group("בלילה"),
+      group("פירורי", ["פירורי", "פירורים"]),
+    ],
+    displayTerm: "קמח",
+    notes: "Flour bags and flour products; baking mixes and crumbs stay reviewable.",
+    pointerId: "flour",
+    reasonCategory: "market_concentration",
+    requiredTokenGroups: [group("קמח", ["קמח", "קמחים"])],
+  }),
 ];
 
 export const INSIGHT_POINTER_EXPANDED_APPROVED_COPY: InsightPointerApprovedCopy[] = [
@@ -732,5 +955,107 @@ export const INSIGHT_POINTER_EXPANDED_APPROVED_COPY: InsightPointerApprovedCopy[
     insightText:
       "בישראל אשכול קטן יודע להגיע לקופה כאילו כל ענב נקטף בפינצטה ונעטף רגשית. הבעיה היא לא רק החקלאי ולא רק מזג האוויר: זה פרי עונתי ועדין, עם פחת, קירור, עובדים שחסרים, יבוא שנפתח רק כשכבר כואב, ורשתות שיודעות להפוך “ענבים בלי גרעינים” לתכשיט במשקל. הממשלה נכשלה כי היא לא בנתה שוק שקוף שבו רואים כמה קיבל המגדל, כמה נגזר בדרך, ומתי באמת צריך לפתוח יבוא כדי לשבור מחיר.",
     pointerId: "grapes",
+  },
+  {
+    displayTerm: "קוטג'",
+    insightText:
+      "למרות השם - קוטג׳ זה חלב שהתגבן, לא נכס נדל״ן; בבריטניה גביע 300 גרם עולה סביב פאונד וחצי, ואצלנו פי 2 ויותר. אם בכלל יש. העיוות הוא משק חלב סגור: מחיר מטרה, מכסות ייצור, יבוא מוגבל, מעט מחלבות גדולות ומקרר שהצרכן חוזר אליו מתוך הרגל. הממשלה נכשלה כי אחרי מחאת הקוטג׳ היא השאירה את אותה פרה באותו רפת - ואנחנו ממשיכים לשלם על גביע קטן כאילו הוא בא עם מרפסת.",
+    pointerId: "cottage_cheese",
+  },
+  {
+    displayTerm: "שמנת",
+    insightText:
+      "שמנת זה חלב עם יותר שומן, לא טיפול ספא לפרה; בבריטניה מיכל שמנת עולה סביב פאונד וחצי, ואצלנו גביע קטן יודע להתנפח פי שניים ויותר. העיוות הוא אותו משק חלב סגור: מחיר מטרה, מכסות, יבוא חלבי שחי על טפטפות, מעט מחלבות גדולות ורשתות שמוכרות “לבישול” כאילו זו התמחות בפריז. הממשלה נכשלה כי היא מפחדת לפתוח את המקרר באמת - ואנחנו ממשיכים להקציף את החשבון עד שהוא עומד יציב.",
+    pointerId: "cream",
+  },
+  {
+    displayTerm: "שוקו",
+    insightText:
+      "שוקו זה חלב עם קקאו וסוכר, לא קינוח עם שומר ראש; בגרמניה ליטר משקה קקאו יעלה פחות משני אירו, ואצלנו בקבוק קטן לילד יעלה כפול. העיוות הוא משק חלב סגור: מחיר מטרה, מכסות, יבוא חלבי מצונן שכמעט לא מאיים, ומקרר שנשלט בידי מעט שחקנים שמוכרים נוסטלגיה מתוקה. הממשלה נכשלה כי היא נתנה לשוקו להישאר מוצר חלב מוגן בתחפושת של פינוק - ואנחנו ממשיכים לשלם על קקאו כאילו הפרה למדה שיווק.",
+    pointerId: "chocolate_milk",
+  },
+  {
+    displayTerm: "משקה שיבולת שועל",
+    insightText:
+      "משקה שיבולת שועל זה מים עם דגן שהתרכך, לא סטארט־אפ נורדי בבקבוק; העיוות הוא מיתוג בריאותי שמנפח מוצר פשוט, יבוא ותוויות שמסבכים תחרות, ומדף שמוכר לך “בריסטה” כאילו כל קפה בבית הוא סניף קטן של קופנהגן. הממשלה נכשלה כי היא לא פירקה את הבלוף של מחיר למרכיב ומחיר לליטר - ואנחנו משלמים על מים לבנים כאילו הם עברו חליבה אישית של השועל.",
+    pointerId: "oat_drink",
+  },
+  {
+    displayTerm: "משקה סויה",
+    insightText:
+      "סויה הייתה פעם הפתרון הזול של מי שלא רוצה חלב; באלדי בגרמניה ליטר יכול לרדת לאזור אירו אחד, וכאן אותו קרטון מקבל הילה של מוצר בריאות עם חשבון נפוח. אין פה פרה, אין רפת, אין מחיר מטרה — רק מים, פולים, מיתוג “חלבון”, מדף טבעוני יקר ורשתות שהבינו שרגישות ללקטוז היא גם רגישות בארנק. הממשלה נכשלה כי היא פתחה את השוק לאט מדי ולא הכריחה מחיר תחרותי למוצר בסיסי - אז במקום לחלוב פרה, חולבים את מי שכבר ויתר עליה.",
+    pointerId: "soy_drink",
+  },
+  {
+    displayTerm: "חזה עוף",
+    insightText:
+      "חזה עוף זה לא איבר פרימיום, זה החלק שהילדים מסכימים לאכול; איך המחיר קפץ כאילו התרנגולת גדלה על שיעורים פרטיים. העיוות הוא שוק עוף מקומי מוגן מדי: שחיטה וכשרות, משחטות חזקות, יבוא שלא באמת מאיים כל השנה, ורשתות שיודעות שחזה עוף הוא ברירת המחדל של כל משפחה עייפה. הממשלה נכשלה כי היא פותחת קצת כשיש משבר וסוגרת מהר כשיש לחץ - ואנחנו ממשיכים לשלם על שניצל עתידי כאילו קנינו מניה בלול.",
+    pointerId: "chicken_breast",
+  },
+  {
+    displayTerm: "בשר טחון",
+    insightText:
+      "בשר טחון זה לא סטייק שעבר משבר זהות אז איך המחיר לבשר טחון מרגיש כאילו הפרה למדה משפטים. העיוות הוא שאתה לא תמיד משלם על “בשר” אלא על שומן, טחינה, כשרות, מקרר, קצבייה ממותגת ושרשרת שיווק שלא אוהבת שקיפות. הממשלה נכשלה כי היא לא פתחה מספיק תחרות ולא הכריחה מחיר ברור לפי איכות ואחוז שומן - אז במקום לטחון בשר, טוחנים לנו את הארנק.",
+    pointerId: "ground_meat",
+  },
+  {
+    displayTerm: "כרעיים",
+    insightText:
+      "החלק הזה אמור להיות זול יותר מחזה; בבריטניה קילו ירכיים ירד לאחרונה ל־3.20 פאונד, ואצלנו גם החלק ה״עממי״ של התרנגולת יודע לעמוד בקופה עם ביטחון עצמי של אנטרקוט. העיוות הוא שוק עוף מקומי מוגן: שחיטה, כשרות, משחטות חזקות, יבוא שבא בטפטופים ורשתות שיודעות שביום שישי אף אחד לא יתחיל מרד בגלל מגש כרעיים. הממשלה נכשלה כי היא פתחה את הלול רק כשנוח לה - ואנחנו ממשיכים לשלם על עוף בתנור כאילו התרנגולת גדלה בפנימייה פרטית.",
+    pointerId: "chicken_legs",
+  },
+  {
+    displayTerm: "נקניקיות",
+    insightText:
+      "אוהבים נקניקיות? שלמו. ובואו נהיה כנים - העיוות הוא לא רק מחיר העוף או הבקר, אלא כמה בשר באמת יש בפנים לעומת מים, שומן, עמילן, ציפוי שיווקי ושתי מילים: “הזנחה הורית”. לא שופטים. כולנו באותה סירה פה. הממשלה נכשלה כי היא לא הכריחה שקיפות אכזרית של מחיר לפי אחוז בשר - אז במקום לחסוך בארוחת ערב, אנחנו משלמים פרימיום על משהו שאפילו הוא לא בטוח ממה הוא עשוי.",
+    pointerId: "sausages",
+  },
+  {
+    displayTerm: "פסטרמה",
+    insightText:
+      "נכון שאומרים לא להסתכל איך עושים את הנקניק, אבל בואו…יש פה עיוות שוק רציני. אנחנו משלמים על מים, מלח, עיבוד, כשרות, אריזה דקה ומדף שמוכר “חלבון לבית הספר” במקום בשר פשוט שעיבדו לו את האמא. הממשלה נכשלה כי היא לא מכריחה שקיפות אכזרית של מחיר לקילו ואחוז בשר - אז אנחנו שמים פרוסה בלחמנייה ומגלים ששוב פרסו אותנו דק.",
+    pointerId: "pastrami",
+  },
+  {
+    displayTerm: "בורקס",
+    insightText:
+      "בורקס זה בצק, שומן וקצת מילוי, אז למה היא עולה כמו כרית אוויר עם תעודת כשרות? העיוות הוא שאנחנו משלמים על נפח, אוויר, פירורים, מעט מילוי ברמות משתנות, מוצרי חלב יקרים ומקפיא שנשלט בידי מעט מותגים חזקים. הממשלה נכשלה כי היא לא הכריחה סימון ברור של כמה מילוי יש וכמה עולה קילו אוכל אמיתי - אז במקום לאכול בורקס, שוב קיפלו אותנו למשולש.",
+    pointerId: "burekas",
+  },
+  {
+    displayTerm: "בייגלה",
+    insightText:
+      "בייגלה זה קמח, מים, שמן ומלח — אחד המוצרים הכי זולים לייצור בסופר. העיוות הוא שהפכו אותו מחומר גלם אפוי לחטיף ממותג: שתי־שלוש חברות חזקות מחזיקות את המדף, האריזות מתכווצות, המבצעים מבלבלים, והמחיר האמיתי לקילו מתחבא מאחורי שקית אוויר עם מלח. הממשלה נכשלה כי היא לא שוברת את כוח הספקים הגדולים מול הרשתות ולא מכריחה שקיפות מחירים שאי אפשר לפספס — אז אנחנו קונים קמח מלוח ומשלמים כאילו מישהו קלַע אותו ביד.",
+    pointerId: "pretzels",
+  },
+  {
+    displayTerm: "מגבונים לחים",
+    insightText:
+      "מגבונים לחים זה מים על בד חד־פעמי, לא מטפלת צמודה באריזה; העיוות הוא שהמחיר האמיתי מתחבא במספר המגבונים, בגודל, בלחות, במארזי “מבצע” ובפחד של הורים שלא יחסכו על תינוק. הממשלה נכשלה כי היא לא הכריחה מחיר ברור למגבון ולא פירקה את מדף הפארם היקר - אז אנחנו מנגבים לילד, ובדרך מנגבים גם אותנו.",
+    pointerId: "wet_wipes",
+  },
+  {
+    displayTerm: "רסק עגבניות",
+    insightText:
+      "בכל העולם המערבי זה מוצר מדף בסיסי וזול, וזה לא נדמה - המחיר עלה מאוד. העיוות הוא שמוצר תעשייתי פשוט נמכר באריזות קטנות, מותגים חזקים ומחיר לקילו שאף אחד לא מחשב בזמן שהוא זורק “רק רסק” לעגלה. הממשלה נכשלה כי היא לא שוברת את כוח הספקים במדף השימורים ולא מכריחה שקיפות של מחיר חומר גלם אמיתי - אז אנחנו פותחים קופסה קטנה ומגלים ששוב סחטו אותנו יותר מהעגבנייה.",
+    pointerId: "tomato_paste",
+  },
+  {
+    displayTerm: "משחת שיניים",
+    insightText:
+      "באירופה מותגי בית נמכרים כמו מוצר היגיינה בסיסי, ואצלנו כל שפופרת מתנהגת כאילו היא רופא שיניים פרטי. שלא לדבר על המבצעי פארם שאין דרך לחשב בהם כמה באמת עולה 100 מ״ל של משחה. הממשלה נכשלה כי היא נותנת למדף לדבר ברפואית ולמכור בלבול במקום מחיר ברור - אז אנחנו מצחצחים שיניים ומגלים ששוב עשו לנו חור בכיס.",
+    pointerId: "toothpaste",
+  },
+  {
+    displayTerm: "תחליב רחצה",
+    insightText:
+      "תחליב רחצה זה סבון נוזלי עם ריח, לא חוויה ספא שנחתה עליך במקלחת; באירופה מותגי בית מתייחסים לזה כמו מוצר בסיסי, ואצלנו בקבוק עם וניל, קוקוס ו״לחות מפנקת״ מתומחר כאילו הוא מחבק אותך רגשית. הממשלה נכשלה כי היא לא פתחה מספיק את שוק התמרוקים ולא הכריחה שקיפות פשוטה - בכל זאת, לא כל מה שמתאים לאירופה, מתאים לעור הישראלי.",
+    pointerId: "body_wash",
+  },
+  {
+    displayTerm: "קמח",
+    insightText:
+      "כולה קמח אבל…העיוות הוא לא החיטה - אלא טחנות מעטות, אריזות קטנות, כשרות, מותגים חזקים ורשתות שמרוויחות יפה ממוצר שאף אחד לא משווה בו מחיר לקילו כמו שצריך. הממשלה נכשלה כי היא מטפלת בלחם בפיקוח אבל משאירה את חומר הגלם להתנפח בשקט - ואז אנחנו אופים בבית וחוטפים חשבון שתפח יותר מהבצק.",
+    pointerId: "flour",
   },
 ];

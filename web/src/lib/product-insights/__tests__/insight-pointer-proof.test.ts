@@ -12,7 +12,7 @@ import {
 import { matchInsightForProduct } from "../insight-matcher";
 
 describe("INSIGHT_POINTER_PROOF_SPECS", () => {
-  it("defines the five reviewed starter pointers plus the expanded 30-category catalog", () => {
+  it("defines the five reviewed starter pointers plus the expanded 47-category catalog", () => {
     expect(INSIGHT_POINTER_PROOF_SPECS.map((spec) => spec.pointerId)).toEqual([
       "breakfast_cereal",
       "cheese",
@@ -49,6 +49,23 @@ describe("INSIGHT_POINTER_PROOF_SPECS", () => {
       "vegetables",
       "fruits",
       "grapes",
+      "cottage_cheese",
+      "cream",
+      "chocolate_milk",
+      "oat_drink",
+      "soy_drink",
+      "chicken_breast",
+      "ground_meat",
+      "chicken_legs",
+      "sausages",
+      "pastrami",
+      "burekas",
+      "pretzels",
+      "wet_wipes",
+      "tomato_paste",
+      "toothpaste",
+      "body_wash",
+      "flour",
     ]);
     expect(INSIGHT_POINTER_PROOF_SPECS.map((spec) => spec.displayTerm)).toEqual([
       "דגני בוקר",
@@ -86,6 +103,23 @@ describe("INSIGHT_POINTER_PROOF_SPECS", () => {
       "ירקות",
       "פירות",
       "ענבים",
+      "קוטג'",
+      "שמנת",
+      "שוקו",
+      "משקה שיבולת שועל",
+      "משקה סויה",
+      "חזה עוף",
+      "בשר טחון",
+      "כרעיים",
+      "נקניקיות",
+      "פסטרמה",
+      "בורקס",
+      "בייגלה",
+      "מגבונים לחים",
+      "רסק עגבניות",
+      "משחת שיניים",
+      "תחליב רחצה",
+      "קמח",
     ]);
   });
 
@@ -128,6 +162,23 @@ describe("INSIGHT_POINTER_PROOF_SPECS", () => {
       "vegetables",
       "fruits",
       "grapes",
+      "cottage_cheese",
+      "cream",
+      "chocolate_milk",
+      "oat_drink",
+      "soy_drink",
+      "chicken_breast",
+      "ground_meat",
+      "chicken_legs",
+      "sausages",
+      "pastrami",
+      "burekas",
+      "pretzels",
+      "wet_wipes",
+      "tomato_paste",
+      "toothpaste",
+      "body_wash",
+      "flour",
     ]);
     expect(
       INSIGHT_POINTER_APPROVED_COPY.find((copy) => copy.pointerId === "coffee")
@@ -146,6 +197,10 @@ describe("INSIGHT_POINTER_PROOF_SPECS", () => {
       INSIGHT_POINTER_APPROVED_COPY.find((copy) => copy.pointerId === "grapes")
         ?.insightText,
     ).toContain("אשכול קטן");
+    expect(
+      INSIGHT_POINTER_APPROVED_COPY.find((copy) => copy.pointerId === "flour")
+        ?.insightText,
+    ).toContain("כולה קמח");
   });
 });
 
@@ -194,6 +249,10 @@ describe("classifyCatalogEvidenceForPointer", () => {
     const canola = pointerSpec("canola_oil");
     const cannedFood = pointerSpec("canned_food");
     const grapes = pointerSpec("grapes");
+    const tomatoPaste = pointerSpec("tomato_paste");
+    const oatDrink = pointerSpec("oat_drink");
+    const chickenBreast = pointerSpec("chicken_breast");
+    const flour = pointerSpec("flour");
 
     expect(
       classifyCatalogEvidenceForPointer(rowFixture("מים מינרליים נביעות שישייה"), water),
@@ -241,6 +300,54 @@ describe("classifyCatalogEvidenceForPointer", () => {
     ).toMatchObject({
       status: "ambiguous",
       reasons: expect.arrayContaining(["contains_ambiguous_token:משקה"]),
+    });
+
+    expect(
+      classifyCatalogEvidenceForPointer(rowFixture("רסק עגבניות מוטי 700 גרם"), tomatoPaste),
+    ).toMatchObject({
+      status: "matched",
+    });
+    expect(
+      classifyCatalogEvidenceForPointer(rowFixture("קופסת שימורים רסק עגבניות"), cannedFood),
+    ).toMatchObject({
+      status: "ambiguous",
+      reasons: expect.arrayContaining(["contains_ambiguous_token:רסק"]),
+    });
+
+    expect(
+      classifyCatalogEvidenceForPointer(rowFixture("משקה שיבולת שועל בריסטה"), oatDrink),
+    ).toMatchObject({
+      status: "matched",
+    });
+    expect(
+      classifyCatalogEvidenceForPointer(rowFixture("גרנולה שיבולת שועל"), oatDrink),
+    ).toMatchObject({
+      status: "ambiguous",
+      reasons: expect.arrayContaining(["contains_ambiguous_token:גרנולה"]),
+    });
+
+    expect(
+      classifyCatalogEvidenceForPointer(rowFixture("חזה עוף טרי"), chickenBreast),
+    ).toMatchObject({
+      status: "matched",
+    });
+    expect(
+      classifyCatalogEvidenceForPointer(rowFixture("פסטרמה חזה עוף"), chickenBreast),
+    ).toMatchObject({
+      status: "ambiguous",
+      reasons: expect.arrayContaining(["contains_ambiguous_token:פסטרמה"]),
+    });
+
+    expect(
+      classifyCatalogEvidenceForPointer(rowFixture("קמח לבן 1 קג"), flour),
+    ).toMatchObject({
+      status: "matched",
+    });
+    expect(
+      classifyCatalogEvidenceForPointer(rowFixture("תערובת קמח להכנת פנקייק"), flour),
+    ).toMatchObject({
+      status: "ambiguous",
+      reasons: expect.arrayContaining(["contains_ambiguous_token:תערובת"]),
     });
   });
 

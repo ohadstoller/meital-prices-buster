@@ -27,12 +27,12 @@ const REPO_ROOT = path.resolve(WEB_ROOT, "..");
 const DEFAULT_DATABASE_URL = "postgresql:///meital_combined_top10_local_20260629";
 const DEFAULT_OUTPUT_DIR = path.join(
   REPO_ROOT,
-  "docs/data/insight-pointer-expanded-2026-07-08",
+  "docs/data/insight-pointer-expanded-2026-07-09",
 );
 const READ_ONLY_GUARD = "BEGIN READ ONLY";
 const POINTER_COPY_REVIEWER = "user_supplied_pointer_copy";
 const DEFAULT_COMMAND_ARGS =
-  "--database-url postgresql:///meital_combined_top10_local_20260629 --output-dir docs/data/insight-pointer-expanded-2026-07-08 --no-anchor-limit --example-limit 12 --format json";
+  "--database-url postgresql:///meital_combined_top10_local_20260629 --output-dir docs/data/insight-pointer-expanded-2026-07-09 --no-anchor-limit --example-limit 12 --format json";
 
 interface PgClientConfig {
   connectionString: string;
@@ -369,7 +369,8 @@ insights, activate insight rows in a database, write store prices, change
 runtime matching, or call an LLM during scan.
 
 The source-family anchors remain review-only. The exact canonical-product
-activation packet uses the approved copy supplied on 2026-07-08 and is
+activation packet uses the approved pointer copy in the catalog at generation
+time (${metadata.generatedAt.slice(0, 10)}) and is
 importable through the existing generated-insight dry-run contract, but still
 requires a separate explicit DB import before any customer sees it.
 
@@ -403,6 +404,10 @@ pnpm --dir web insights:proof:pointers -- ${metadata.commandArgs.length > 0 ? me
   approved canonical rows are importable and replay against catalog evidence.
 - \`fake-receipt-e2e-summary.json\`: local fake-receipt scan smoke plus full
   local catalog pointer coverage counts, when generated separately.
+
+Git tracking note: this directory commits only \`README.md\` and \`.gitignore\`.
+The JSON/JSONL files are local operational import artifacts; regenerate them
+with the command above when a fresh import packet is needed.
 
 ## Counts
 
