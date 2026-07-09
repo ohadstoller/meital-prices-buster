@@ -101,9 +101,16 @@ interface ImportReport {
     activePointerRows: number;
     missingActiveSourceKeyCount: number;
     staleActiveSourceKeyCount: number;
+    activeOverlappingCanonicalRowCount: number;
     mismatchedRowCount: number;
     missingActiveSourceKeys: string[];
     staleActiveSourceKeys: string[];
+    activeOverlappingCanonicalRows: Array<{
+      id: string;
+      source_key: string | null;
+      canonical_product_id: string | null;
+      product_name: string | null;
+    }>;
     mismatchedRows: Array<{ source_key: string; fields: string[] }>;
   };
   source: {
@@ -368,28 +375,62 @@ async function verifyPersistedRows(
   expectedRows: GeneratedInsightImportableRow[],
 ): Promise<NonNullable<ImportReport["persisted"]>> {
   const expectedSourceKeys = expectedRows.map((row) => row.source_key);
-  const expectedSourceKeySet = new Set(expectedSourceKeys);
-  const persisted = await client.query<PersistedInsightRow>(
-    `
-      SELECT
-        source_key,
-        canonical_product_id::text AS canonical_product_id,
-        product_barcode,
-        product_name,
-        normalized_product_name,
-        category,
-        insight_text,
-        reason_category,
-        active,
-        match_scope,
-        metadata
-      FROM insights
-      WHERE source_key LIKE 'generated:v1:exact_product:%'
-        AND source_key LIKE '%' || $1::text
-      ORDER BY source_key ASC
-    `,
-    [POINTER_COPY_TEMPLATE_HASH],
+  const expectedCanonicalProductIds = Array.from(
+    new Set(
+      expectedRows
+        .map((row) => row.canonical_product_id)
+        .filter(isNonEmptyText),
+    ),
   );
+  const expectedSourceKeySet = new Set(expectedSourceKeys);
+  const [persisted, overlappingRows] = await Promise.all([
+    client.query<PersistedInsightRow>(
+      `
+        SELECT
+          source_key,
+          canonical_product_id::text AS canonical_product_id,
+          product_barcode,
+          product_name,
+          normalized_product_name,
+          category,
+          insight_text,
+          reason_category,
+          active,
+          match_scope,
+          metadata
+        FROM insights
+        WHERE source_key LIKE 'generated:v1:exact_product:%'
+          AND source_key LIKE '%' || $1::text
+        ORDER BY source_key ASC
+      `,
+      [POINTER_COPY_TEMPLATE_HASH],
+    ),
+    expectedCanonicalProductIds.length > 0
+      ? client.query<{
+          id: string;
+          source_key: string | null;
+          canonical_product_id: string | null;
+          product_name: string | null;
+        }>(
+            `
+              SELECT
+                id::text,
+                source_key,
+                canonical_product_id::text,
+                product_name
+              FROM insights
+              WHERE active = true
+                AND canonical_product_id = ANY($1::bigint[])
+                AND NOT (
+                  COALESCE(source_key, '') LIKE 'generated:v1:exact_product:%'
+                  AND COALESCE(source_key, '') LIKE '%' || $2::text
+                )
+              ORDER BY canonical_product_id::text, source_key NULLS LAST, id
+            `,
+            [expectedCanonicalProductIds, POINTER_COPY_TEMPLATE_HASH],
+          )
+      : Promise.resolve({ rowCount: 0, rows: [] }),
+  ]);
   const persistedRows = persisted.rows.filter(
     (row) => typeof row.source_key === "string",
   );
@@ -412,6 +453,8 @@ async function verifyPersistedRows(
 
   return {
     activePointerRows: activeRows.length,
+    activeOverlappingCanonicalRowCount: overlappingRows.rows.length,
+    activeOverlappingCanonicalRows: overlappingRows.rows,
     mismatchedRowCount: mismatchedRows.length,
     mismatchedRows,
     missingActiveSourceKeyCount: missingActiveSourceKeys.length,

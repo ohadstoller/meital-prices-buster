@@ -82,6 +82,39 @@ describe("matchInsightForProduct", () => {
     });
   });
 
+  it("uses barcode-specific copy before generated canonical family copy for the same product", () => {
+    const generatedCanonicalInsight: RuntimeInsightRow = {
+      ...tunaInsight,
+      id: "generated:v1:exact_product:cp_starkist_tuna_water_12_pack:pointer_approved_copy_v1",
+      canonicalProductId: "cp_starkist_tuna_water_12_pack",
+      productBarcode: null,
+      productName: "טונה סטארקיסט במים 12*160 גרם",
+      normalizedProductName: "טונה סטארקיסט במים 12 160 גרם",
+      insightText: "תובנת משפחת מוצר רחבה.",
+      matchScope: "exact_only",
+    };
+    const barcodeSpecificInsight: RuntimeInsightRow = {
+      ...tunaInsight,
+      id: "sheet1:barcode:7290005287992",
+      canonicalProductId: "cp_starkist_tuna_water_12_pack",
+      productBarcode: "7290005287992",
+      insightText: "תובנה ספציפית לברקוד.",
+    };
+
+    const match = matchInsightForProduct(tunaProduct, [
+      generatedCanonicalInsight,
+      barcodeSpecificInsight,
+    ]);
+
+    expect(match).toMatchObject({
+      method: "barcode",
+      insight: {
+        id: "sheet1:barcode:7290005287992",
+        insightText: "תובנה ספציפית לברקוד.",
+      },
+    });
+  });
+
   it("blocks broad insight matches when the candidate brand conflicts", () => {
     const villigerProduct: InsightMatchProduct = {
       ...tunaProduct,

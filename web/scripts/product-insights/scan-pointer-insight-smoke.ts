@@ -31,6 +31,24 @@ interface PointerScanSampleRow {
   product_name: string;
 }
 
+interface ScanSmokeProduct {
+  barcode?: string | null;
+  insight?: unknown;
+  name?: string;
+}
+
+interface ScanSmokeResponseBody {
+  products?: ScanSmokeProduct[];
+  sessionId?: string;
+  debugTrace?: {
+    summary?: {
+      barcodeMatches?: number;
+      unmatchedRows?: number;
+    };
+  };
+  unmatchedProducts?: unknown[];
+}
+
 async function main() {
   const databaseUrl = process.env.DATABASE_URL;
   if (!databaseUrl) {
@@ -74,36 +92,37 @@ async function main() {
       rawName: row.product_name,
       unitPrice: 999,
     }));
-    const request = new Request("http://localhost/api/scan", {
-      body: JSON.stringify({
-        debug: true,
-        lines,
-        store: {
-          chain: "manual-demo",
-          city: "Ramat Gan",
-          name: "Pointer smoke",
-        },
-      }),
-      headers: { "content-type": "application/json" },
-      method: "POST",
-    });
-    const response = await POST(request);
-    const body = (await response.json()) as {
-      products?: Array<{ insight?: unknown; name?: string }>;
-      sessionId?: string;
-      debugTrace?: {
-        summary?: {
-          barcodeMatches?: number;
-          unmatchedRows?: number;
-        };
-      };
-      unmatchedProducts?: unknown[];
+    const scanRequestBody = {
+      debug: true,
+      lines,
+      store: {
+        chain: "manual-demo",
+        city: "Ramat Gan",
+        name: "Pointer smoke",
+      },
     };
+    const liveScanUrl = resolveLiveScanUrl();
+    const { body, status } = liveScanUrl
+      ? await postLiveScan(liveScanUrl, scanRequestBody)
+      : await postInProcessScan(scanRequestBody);
     const products = body.products ?? [];
     const productsWithInsights = products.filter((product) => product.insight);
+    const productsByBarcode = new Map(
+      products.map((product) => [product.barcode ?? null, product]),
+    );
+    const pointerResults = sampleRows.rows.map((row) => {
+      const product = productsByBarcode.get(row.item_code);
+      return {
+        itemCode: row.item_code,
+        matched: Boolean(product),
+        pointerTerm: row.pointer_term,
+        productName: row.product_name,
+        hasInsight: Boolean(product?.insight),
+      };
+    });
 
     const passed =
-      response.status === 200 &&
+      status === 200 &&
       products.length === lines.length &&
       productsWithInsights.length === lines.length;
 
@@ -112,13 +131,22 @@ async function main() {
         {
           artifactKind: "scan_pointer_insight_smoke",
           databaseUrlRedacted: redactDatabaseUrl(databaseUrl),
-          httpStatus: response.status,
+          scanMode: liveScanUrl ? "live_http" : "in_process",
+          scanUrl: liveScanUrl ?? null,
+          httpStatus: status,
           inputLines: lines.length,
           matchedProducts: products.length,
           productsWithInsights: productsWithInsights.length,
           sampledPointers: sampleRows.rows.length,
           sessionId: body.sessionId ?? null,
           debugSummary: body.debugTrace?.summary ?? null,
+          missingInsightPointers: pointerResults
+            .filter((row) => row.matched && !row.hasInsight)
+            .map((row) => row.pointerTerm),
+          unmatchedPointers: pointerResults
+            .filter((row) => !row.matched)
+            .map((row) => row.pointerTerm),
+          pointerResults,
           unmatchedProducts: body.unmatchedProducts ?? [],
           passed,
         },
@@ -130,6 +158,42 @@ async function main() {
   } finally {
     await client.end();
   }
+}
+
+async function postInProcessScan(body: unknown) {
+  const request = new Request("http://localhost/api/scan", {
+    body: JSON.stringify(body),
+    headers: { "content-type": "application/json" },
+    method: "POST",
+  });
+  const response = await POST(request);
+  return {
+    body: (await response.json()) as ScanSmokeResponseBody,
+    status: response.status,
+  };
+}
+
+async function postLiveScan(scanUrl: string, body: unknown) {
+  const response = await fetch(scanUrl, {
+    body: JSON.stringify(body),
+    headers: { "content-type": "application/json" },
+    method: "POST",
+  });
+  return {
+    body: (await response.json()) as ScanSmokeResponseBody,
+    status: response.status,
+  };
+}
+
+function resolveLiveScanUrl() {
+  const raw = process.env.SCAN_POINTER_SMOKE_API_URL?.trim();
+  if (!raw) return null;
+
+  const url = new URL(raw);
+  if (!url.pathname || url.pathname === "/") {
+    url.pathname = "/api/scan";
+  }
+  return url.toString();
 }
 
 main()

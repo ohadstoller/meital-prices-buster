@@ -160,15 +160,6 @@ function scoreInsight(
   product: InsightMatchProduct,
   insight: RuntimeInsightRow,
 ): CandidateMatch | null {
-  if (insight.canonicalProductId === product.canonicalProductId) {
-    return {
-      insight,
-      method: "canonical",
-      priority: 3,
-      score: 1,
-    };
-  }
-
   if (
     insight.productBarcode &&
     product.barcode &&
@@ -177,7 +168,16 @@ function scoreInsight(
     return {
       insight,
       method: "barcode",
-      priority: 2,
+      priority: 4,
+      score: 1,
+    };
+  }
+
+  if (insight.canonicalProductId === product.canonicalProductId) {
+    return {
+      insight,
+      method: "canonical",
+      priority: 3,
       score: 1,
     };
   }
