@@ -18,11 +18,12 @@ const REPO_ROOT = path.resolve(WEB_ROOT, "..");
 
 const DEFAULT_SOURCE_JSONL = path.join(
   REPO_ROOT,
-  "docs/data/insight-pointer-expanded-2026-07-08/approved-canonical-importable-rows.jsonl",
+  "docs/data/insight-pointer-expanded-2026-07-09/approved-canonical-importable-rows.jsonl",
 );
 const POINTER_SOURCE_KEY_PREFIX = "generated:v1:exact_product:";
 const POINTER_COPY_TEMPLATE_HASH = "pointer_approved_copy_v1";
-const BACKUP_TABLE_NAME = "insights_backup_before_pointer_35_import_20260709";
+const BACKUP_TABLE_NAME = "insights_backup_before_pointer_52_import_20260709";
+const UPSERT_BATCH_SIZE = 500;
 
 interface PgClientConfig {
   connectionString: string;
@@ -261,9 +262,25 @@ async function upsertInsights(
   client: PgClient,
   rows: GeneratedInsightImportableRow[],
 ) {
-  for (const row of rows) {
+  for (const batch of chunkRows(rows, UPSERT_BATCH_SIZE)) {
     await client.query(
       `
+        WITH source_rows AS (
+          SELECT *
+          FROM jsonb_to_recordset($1::jsonb) AS row(
+            source_key text,
+            canonical_product_id bigint,
+            product_barcode text,
+            product_name text,
+            normalized_product_name text,
+            category text,
+            insight_text text,
+            reason_category text,
+            active boolean,
+            match_scope text,
+            metadata jsonb
+          )
+        )
         INSERT INTO insights
           (
             source_key,
@@ -279,8 +296,20 @@ async function upsertInsights(
             metadata,
             updated_at
           )
-        VALUES
-          ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11::jsonb, now())
+        SELECT
+          source_key,
+          canonical_product_id,
+          product_barcode,
+          product_name,
+          normalized_product_name,
+          category,
+          insight_text,
+          reason_category,
+          active,
+          match_scope,
+          metadata,
+          now()
+        FROM source_rows
         ON CONFLICT (source_key) WHERE source_key IS NOT NULL
         DO UPDATE SET
           canonical_product_id = EXCLUDED.canonical_product_id,
@@ -295,21 +324,17 @@ async function upsertInsights(
           metadata = EXCLUDED.metadata,
           updated_at = now()
       `,
-      [
-        row.source_key,
-        row.canonical_product_id,
-        row.product_barcode,
-        row.product_name,
-        row.normalized_product_name,
-        row.category,
-        row.insight_text,
-        row.reason_category,
-        row.active,
-        row.match_scope,
-        JSON.stringify(row.metadata),
-      ],
+      [JSON.stringify(batch)],
     );
   }
+}
+
+function chunkRows<T>(rows: T[], size: number): T[][] {
+  const chunks: T[][] = [];
+  for (let index = 0; index < rows.length; index += size) {
+    chunks.push(rows.slice(index, index + size));
+  }
+  return chunks;
 }
 
 async function deactivateStaleRows(
