@@ -15,10 +15,6 @@ const ACCEPTED_GOOGLE_VISION_OCR_MODES = new Set([
   "google_vision_ocr_code_price_lines",
   "google_vision_ocr_code_name_price_lines",
 ]);
-const LOCATED_NOT_CHEAPER_REASONS = new Set([
-  "matched_runtime_candidate_not_cheaper",
-  "matched_source_not_cheaper",
-]);
 
 async function main() {
   const options = parseArgs(process.argv.slice(2));
@@ -323,8 +319,24 @@ function countUnmatchedReasons(unmatchedProducts) {
 
 function countLocatedNotCheaperRows(unmatchedReasonCounts) {
   return Object.entries(unmatchedReasonCounts).reduce((total, [reason, count]) => {
-    return LOCATED_NOT_CHEAPER_REASONS.has(reason) ? total + count : total;
+    return isLocatedNotCheaperReason(reason) ? total + count : total;
   }, 0);
+}
+
+function isLocatedNotCheaperReason(reason) {
+  return reason.startsWith("matched_") && reason.endsWith("_not_cheaper");
+}
+
+function locatedNotCheaperSentence(count) {
+  return count === 1
+    ? "דבר אחד נמצא, אבל לא היה זול יותר."
+    : "כמה דברים נמצאו, אבל לא היו זולים יותר.";
+}
+
+function trueUnmatchedSentence(count) {
+  return count === 1
+    ? "דבר אחד בקבלה לא היה מספיק ברור."
+    : "כמה דברים בקבלה לא היו מספיק ברורים.";
 }
 
 function sanitizeMatchedProducts(products) {
@@ -526,39 +538,12 @@ async function runBrowserUploadFlow(page, homeStatus, receiptPath, expectedCount
       allowsZeroCheaperBrowserPath(expectedCounts),
       "Browser upload flow produced zero matched products without an explicit zero-cheaper expectation. Pass --expect-filtered-only or --expect-products 0.",
     );
-    await page.getByText(/לא מצאתי חיסכון בטוח/u).waitFor({
-      state: "visible",
-      timeout: 45_000,
-    });
-    if (locatedNotCheaperCount > 0) {
-      await page
-        .getByText(
-          locatedNotCheaperCount === 1
-            ? /שורה אחת זוהתה/u
-            : new RegExp(`${locatedNotCheaperCount} שורות זוה`, "u"),
-        )
-        .waitFor({
-          state: "visible",
-          timeout: 45_000,
-        });
-      if (trueUnmatchedCount > 0) {
-        await page
-          .getByText(
-            trueUnmatchedCount === 1
-              ? /שורה אחת נשארה/u
-              : new RegExp(`${trueUnmatchedCount} שורות נשארו`, "u"),
-          )
-          .waitFor({
-            state: "visible",
-            timeout: 45_000,
-          });
-      }
-    } else if (unmatchedCount > 0) {
-      await page.getByText(new RegExp(`${unmatchedCount} שורות נקראו`, "u")).waitFor({
+    await page
+      .getByText("סיכום הקבלה · לא מצאתי משהו זול יותר", { exact: true })
+      .waitFor({
         state: "visible",
         timeout: 45_000,
       });
-    }
     await page.getByRole("button", { name: "לסיכום" }).waitFor({
       state: "visible",
       timeout: 45_000,
@@ -571,6 +556,23 @@ async function runBrowserUploadFlow(page, homeStatus, receiptPath, expectedCount
       !revealButtonVisible,
       "Zero-cheaper browser smoke must not expose the matched-product reveal CTA.",
     );
+    await page.getByRole("button", { name: "לסיכום" }).click();
+    if (locatedNotCheaperCount > 0) {
+      await page
+        .getByText(locatedNotCheaperSentence(locatedNotCheaperCount), {
+          exact: true,
+        })
+        .waitFor({ state: "visible", timeout: 45_000 });
+    }
+    if (trueUnmatchedCount > 0) {
+      await page
+        .getByText(trueUnmatchedSentence(trueUnmatchedCount), { exact: true })
+        .waitFor({ state: "visible", timeout: 45_000 });
+    }
+    await page.getByText("אני לא מנחשת חיסכון.", { exact: true }).waitFor({
+      state: "visible",
+      timeout: 45_000,
+    });
     return {
       mode: "receipt_upload_filtered_only_zero_cheaper",
       homeStatus,
@@ -585,43 +587,24 @@ async function runBrowserUploadFlow(page, homeStatus, receiptPath, expectedCount
     };
   }
 
-  await page.getByText(/אני מציגה רק שורות שבהן מצאתי ראיה בטוחה למחיר זול יותר/u).waitFor({
-    state: "visible",
-    timeout: 45_000,
-  });
-  await page.getByText(/שילמת בשורות עם ראיה/u).waitFor({
-    state: "visible",
-    timeout: 45_000,
-  });
-  if (locatedNotCheaperCount > 0) {
-    await page
-      .getByText(
-        locatedNotCheaperCount === 1
-          ? /שורה אחת זוהתה/u
-          : new RegExp(`${locatedNotCheaperCount} שורות זוה`, "u"),
-      )
-      .waitFor({
-        state: "visible",
-        timeout: 45_000,
-      });
-    if (trueUnmatchedCount > 0) {
-      await page
-        .getByText(
-          trueUnmatchedCount === 1
-            ? /שורה אחת נשארה/u
-            : new RegExp(`${trueUnmatchedCount} שורות נשארו`, "u"),
-        )
-        .waitFor({
-          state: "visible",
-          timeout: 45_000,
-        });
-    }
-  } else if (unmatchedCount > 0) {
-    await page.getByText(`${unmatchedCount} שורות שלא נמצאה להן ראיה זולה בטוחה לא נכנסו לחישוב.`).waitFor({
+  await page
+    .getByText(
+      unmatchedCount > 0 ? "סיכום הקבלה · דברים זולים בלבד" : "סיכום הקבלה · קבלה זו",
+      { exact: true },
+    )
+    .waitFor({
       state: "visible",
       timeout: 45_000,
     });
-  }
+  await page
+    .getByText(unmatchedCount > 0 ? "שילמת על הדברים שמצאתי" : "שילמת בפועל", {
+      exact: true,
+    })
+    .waitFor({ state: "visible", timeout: 45_000 });
+  await page.getByText("מחיר זול שמצאתי", { exact: true }).waitFor({
+    state: "visible",
+    timeout: 45_000,
+  });
 
   const revealButton = page.getByRole("button", { name: "ספרי לי עוד" });
   await revealButton.waitFor({ state: "visible", timeout: 45_000 });
@@ -633,9 +616,21 @@ async function runBrowserUploadFlow(page, homeStatus, receiptPath, expectedCount
     });
   }
 
+  const skipToSummaryButton = page.getByRole("button", { name: "לדילוג לסיכום" });
   const summaryButton = page.getByRole("button", { name: "לסיכום" });
-  await summaryButton.waitFor({ state: "visible", timeout: 45_000 });
-  await summaryButton.click();
+  const summaryAction = await Promise.any([
+    skipToSummaryButton
+      .waitFor({ state: "visible", timeout: 45_000 })
+      .then(() => "skip"),
+    summaryButton
+      .waitFor({ state: "visible", timeout: 45_000 })
+      .then(() => "summary"),
+  ]);
+  if (summaryAction === "skip") {
+    await skipToSummaryButton.click();
+  } else {
+    await summaryButton.click();
+  }
 
   const shareButton = page.getByRole("button", { name: /^(?:שיתוף|שתפי את זה)$/u });
   await shareButton.waitFor({ state: "visible", timeout: 45_000 });

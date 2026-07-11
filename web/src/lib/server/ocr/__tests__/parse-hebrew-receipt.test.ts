@@ -688,6 +688,742 @@ describe("parseHebrewReceiptTextToLines", () => {
     ).not.toHaveProperty("priceComparisonBasis", "blocked_columnar_price");
   });
 
+  it("reconstructs Weezmo packaged rows whose barcode is stacked below the priced product row", () => {
+    const rows = [
+      "receipts.weezmo.com",
+      "124.50",
+      "5",
+      "29.90",
+      "1",
+      "57.90",
+      "1",
+      "12.90",
+      "פילה פורל ורוד יחידה",
+      "501208",
+      "נייר טואלט דו שכבתי",
+      "7290103705633",
+      "לה קט גריל 2.85 ק\"ג",
+      "7290000805917",
+      "שוופס סודה רביעייה 1",
+      "7290019056164",
+    ];
+    const layout = {
+      pages: [{ pageIndex: 0, width: 1000, height: 1800 }],
+      blocks: [],
+      tokens: [
+        layoutToken("124.50", 0.08, 0.2, 0.16, 0.22),
+        layoutToken("5", 0.35, 0.2, 0.37, 0.22),
+        layoutToken("פילה", 0.84, 0.2, 0.91, 0.22),
+        layoutToken("פורל", 0.76, 0.2, 0.83, 0.22),
+        layoutToken("ורוד", 0.68, 0.2, 0.75, 0.22),
+        layoutToken("יחידה", 0.58, 0.2, 0.67, 0.22),
+        layoutToken("501208", 0.82, 0.225, 0.91, 0.235),
+        layoutToken("29.90", 0.08, 0.27, 0.15, 0.29),
+        layoutToken("1", 0.35, 0.27, 0.37, 0.29),
+        layoutToken("נייר", 0.85, 0.27, 0.91, 0.29),
+        layoutToken("טואלט", 0.76, 0.27, 0.84, 0.29),
+        layoutToken("דו", 0.71, 0.27, 0.75, 0.29),
+        layoutToken("שכבתי", 0.61, 0.27, 0.7, 0.29),
+        layoutToken("7290103705633", 0.73, 0.295, 0.91, 0.305),
+        layoutToken("57.90", 0.08, 0.34, 0.15, 0.36),
+        layoutToken("1", 0.35, 0.34, 0.37, 0.36),
+        layoutToken("לה", 0.87, 0.34, 0.91, 0.36),
+        layoutToken("קט", 0.82, 0.34, 0.86, 0.36),
+        layoutToken("גריל", 0.74, 0.34, 0.81, 0.36),
+        layoutToken("2.85", 0.65, 0.34, 0.72, 0.36),
+        layoutToken("ק\"ג", 0.58, 0.34, 0.64, 0.36),
+        layoutToken("7290000805917", 0.73, 0.365, 0.91, 0.375),
+        layoutToken("12.90", 0.08, 0.41, 0.15, 0.43),
+        layoutToken("שוופס", 0.82, 0.41, 0.91, 0.43),
+        layoutToken("סודה", 0.75, 0.41, 0.81, 0.43),
+        layoutToken("רביעייה", 0.63, 0.41, 0.74, 0.43),
+        layoutToken("1", 0.6, 0.41, 0.62, 0.43),
+        layoutToken("7290019056164", 0.73, 0.435, 0.91, 0.445),
+      ],
+    };
+
+    const intake = normalizeHebrewReceiptIntakeRows(rows, { layout });
+    const lines = parseHebrewReceiptTextToLines(rows.join("\n"), {
+      ocrLayout: layout,
+    });
+
+    expect(intake.strategyCounts).toMatchObject({
+      layout_stacked_code_product_row: 4,
+    });
+    expect(lines).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({
+          itemCode: "501208",
+          rawName: "פילה פורל ורוד יחידה",
+          lineTotal: 0,
+          priceComparisonBasis: "blocked_columnar_price",
+        }),
+        expect.objectContaining({
+          itemCode: "7290103705633",
+          rawName: "נייר טואלט דו שכבתי",
+          lineTotal: 29.9,
+        }),
+        expect.objectContaining({
+          itemCode: "7290000805917",
+          rawName: "לה קט גריל 2.85 ק\"ג",
+          lineTotal: 57.9,
+        }),
+        expect.objectContaining({
+          itemCode: "7290019056164",
+          rawName: "שוופס סודה רביעייה 1",
+          lineTotal: 0,
+          priceComparisonBasis: "blocked_columnar_price",
+        }),
+      ]),
+    );
+    expect(lines).toHaveLength(4);
+  });
+
+  it("blocks stacked aggregate totals unless the quantity column explicitly says one", () => {
+    const rows = [
+      "receipts.weezmo.com",
+      "20.00",
+      "2.00",
+      "חלב תנובה",
+      "7290004131074",
+    ];
+    const layout = {
+      pages: [{ pageIndex: 0, width: 1000, height: 1800 }],
+      blocks: [],
+      tokens: [
+        layoutToken("20.00", 0.08, 0.2, 0.15, 0.22),
+        layoutToken("2.00", 0.35, 0.2, 0.4, 0.22),
+        layoutToken("חלב", 0.84, 0.2, 0.91, 0.22),
+        layoutToken("תנובה", 0.74, 0.2, 0.83, 0.22),
+        layoutToken("7290004131074", 0.73, 0.225, 0.91, 0.235),
+      ],
+    };
+
+    expect(
+      parseHebrewReceiptTextToLines(rows.join("\n"), { ocrLayout: layout }),
+    ).toEqual([
+      expect.objectContaining({
+        itemCode: "7290004131074",
+        rawName: "חלב תנובה",
+        lineTotal: 0,
+        priceComparisonBasis: "blocked_columnar_price",
+      }),
+    ]);
+  });
+
+  it("does not infer a code-above stacked direction without trusted template evidence", () => {
+    const rows = [
+      "7290004131074",
+      "חלב תנובה",
+      "7290002868996",
+      "קוטג טרה",
+    ];
+    const layout = {
+      pages: [{ pageIndex: 0, width: 1000, height: 1800 }],
+      blocks: [],
+      tokens: [
+        layoutToken("7290004131074", 0.73, 0.19, 0.91, 0.21),
+        layoutToken("10.00", 0.08, 0.22, 0.15, 0.24),
+        layoutToken("1", 0.35, 0.22, 0.37, 0.24),
+        layoutToken("חלב", 0.84, 0.22, 0.91, 0.24),
+        layoutToken("תנובה", 0.74, 0.22, 0.83, 0.24),
+        layoutToken("7290002868996", 0.73, 0.255, 0.91, 0.265),
+        layoutToken("20.00", 0.08, 0.27, 0.15, 0.29),
+        layoutToken("1", 0.35, 0.27, 0.37, 0.29),
+        layoutToken("קוטג", 0.84, 0.27, 0.91, 0.29),
+        layoutToken("טרה", 0.76, 0.27, 0.83, 0.29),
+      ],
+    };
+
+    const intake = normalizeHebrewReceiptIntakeRows(rows, { layout });
+
+    expect(intake.strategyCounts).not.toHaveProperty(
+      "layout_stacked_code_product_row",
+    );
+    expect(intake.candidates).toEqual([]);
+    expect(
+      parseHebrewReceiptTextToLines(rows.join("\n"), { ocrLayout: layout }),
+    ).toEqual([]);
+  });
+
+  it("preserves safe product-before-code split parsing when untrusted layout metadata is present", () => {
+    const rows = ["מוצר רגיל", "7290004131074", "10.00"];
+    const layout = {
+      pages: [{ pageIndex: 0, width: 1000, height: 1800 }],
+      blocks: [],
+      tokens: [
+        layoutToken("מוצר", 0.84, 0.2, 0.91, 0.22),
+        layoutToken("רגיל", 0.77, 0.2, 0.83, 0.22),
+        layoutToken("7290004131074", 0.73, 0.225, 0.91, 0.235),
+        layoutToken("10.00", 0.08, 0.25, 0.15, 0.27),
+      ],
+    };
+    const textOnlyLines = parseHebrewReceiptTextToLines(rows.join("\n"));
+
+    expect(textOnlyLines).toEqual([
+      expect.objectContaining({
+        itemCode: "7290004131074",
+        rawName: "מוצר רגיל",
+        lineTotal: 10,
+      }),
+    ]);
+    expect(
+      parseHebrewReceiptTextToLines(rows.join("\n"), { ocrLayout: layout }),
+    ).toEqual(textOnlyLines);
+  });
+
+  it("uses the trusted Weezmo direction when the next product is closer to the previous barcode", () => {
+    const rows = [
+      "receipts.weezmo.com",
+      "מוצר ראשון",
+      "7290004131074",
+      "מוצר שני",
+      "7290002868996",
+    ];
+    const layout = {
+      pages: [{ pageIndex: 0, width: 1000, height: 1800 }],
+      blocks: [],
+      tokens: [
+        layoutToken("10.00", 0.08, 0.19, 0.15, 0.21),
+        layoutToken("1", 0.35, 0.19, 0.37, 0.21),
+        layoutToken("מוצר", 0.84, 0.19, 0.91, 0.21),
+        layoutToken("ראשון", 0.75, 0.19, 0.83, 0.21),
+        layoutToken("7290004131074", 0.73, 0.225, 0.91, 0.235),
+        layoutToken("20.00", 0.08, 0.24, 0.15, 0.26),
+        layoutToken("1", 0.35, 0.24, 0.37, 0.26),
+        layoutToken("מוצר", 0.84, 0.24, 0.91, 0.26),
+        layoutToken("שני", 0.78, 0.24, 0.83, 0.26),
+        layoutToken("7290002868996", 0.73, 0.275, 0.91, 0.285),
+      ],
+    };
+
+    expect(
+      parseHebrewReceiptTextToLines(rows.join("\n"), { ocrLayout: layout }),
+    ).toEqual([
+      expect.objectContaining({
+        itemCode: "7290004131074",
+        rawName: "מוצר ראשון",
+        lineTotal: 10,
+      }),
+      expect.objectContaining({
+        itemCode: "7290002868996",
+        rawName: "מוצר שני",
+        lineTotal: 20,
+      }),
+    ]);
+  });
+
+  it("does not shift Weezmo barcodes when a screenshot crop starts and ends mid-product", () => {
+    const rows = [
+      "receipts.weezmo.com",
+      "9999999999999",
+      "מוצר ראשון",
+      "7290004131074",
+      "מוצר שני",
+    ];
+    const layout = {
+      pages: [{ pageIndex: 0, width: 1000, height: 1800 }],
+      blocks: [],
+      tokens: [
+        layoutToken("9999999999999", 0.73, 0.18, 0.91, 0.19),
+        layoutToken("10.00", 0.08, 0.22, 0.15, 0.24),
+        layoutToken("1", 0.35, 0.22, 0.37, 0.24),
+        layoutToken("מוצר", 0.84, 0.22, 0.91, 0.24),
+        layoutToken("ראשון", 0.75, 0.22, 0.83, 0.24),
+        layoutToken("7290004131074", 0.73, 0.25, 0.91, 0.26),
+        layoutToken("20.00", 0.08, 0.28, 0.15, 0.3),
+        layoutToken("1", 0.35, 0.28, 0.37, 0.3),
+        layoutToken("מוצר", 0.84, 0.28, 0.91, 0.3),
+        layoutToken("שני", 0.78, 0.28, 0.83, 0.3),
+      ],
+    };
+
+    expect(
+      parseHebrewReceiptTextToLines(rows.join("\n"), { ocrLayout: layout }),
+    ).toEqual([
+      expect.objectContaining({
+        itemCode: "7290004131074",
+        rawName: "מוצר ראשון",
+        lineTotal: 10,
+      }),
+    ]);
+  });
+
+  it("does not let a footer code claim an inline product row that already owns a barcode", () => {
+    const rows = [
+      "מוצר רגיל 7290004131074 10.00",
+      "9999999999999",
+    ];
+    const layout = {
+      pages: [{ pageIndex: 0, width: 1000, height: 1800 }],
+      blocks: [],
+      tokens: [
+        layoutToken("10.00", 0.08, 0.2, 0.15, 0.22),
+        layoutToken("1", 0.35, 0.2, 0.37, 0.22),
+        layoutToken("מוצר", 0.84, 0.2, 0.91, 0.22),
+        layoutToken("רגיל", 0.77, 0.2, 0.83, 0.22),
+        layoutToken("7290004131074", 0.55, 0.2, 0.75, 0.22),
+        layoutToken("9999999999999", 0.73, 0.225, 0.91, 0.235),
+      ],
+    };
+
+    expect(
+      parseHebrewReceiptTextToLines(rows.join("\n"), { ocrLayout: layout }),
+    ).toEqual([
+      expect.objectContaining({
+        itemCode: "7290004131074",
+        rawName: "מוצר רגיל",
+        lineTotal: 10,
+      }),
+    ]);
+  });
+
+  it("does not let a footer barcode claim a Weezmo product row containing a short source code", () => {
+    const rows = [
+      "receipts.weezmo.com",
+      "10.00",
+      "1",
+      "אבטיח שלם 601",
+      "7290004131074",
+      "20.00",
+    ];
+    const layout = {
+      pages: [{ pageIndex: 0, width: 1000, height: 1800 }],
+      blocks: [],
+      tokens: [
+        layoutToken("10.00", 0.08, 0.2, 0.15, 0.22),
+        layoutToken("1", 0.35, 0.2, 0.37, 0.22),
+        layoutToken("אבטיח", 0.82, 0.2, 0.91, 0.22),
+        layoutToken("שלם", 0.75, 0.2, 0.81, 0.22),
+        layoutToken("601", 0.69, 0.2, 0.74, 0.22),
+        layoutToken("7290004131074", 0.73, 0.225, 0.91, 0.235),
+        layoutToken("20.00", 0.08, 0.25, 0.15, 0.27),
+      ],
+    };
+
+    expect(
+      parseHebrewReceiptTextToLines(rows.join("\n"), { ocrLayout: layout }),
+    ).toEqual([]);
+  });
+
+  it("blocks the same embedded-short-code fallback when the stacked template is unknown", () => {
+    const rows = ["אבטיח שלם 601", "7290004131074", "20.00"];
+    const layout = {
+      pages: [{ pageIndex: 0, width: 1000, height: 1800 }],
+      blocks: [],
+      tokens: [
+        layoutToken("אבטיח", 0.82, 0.2, 0.91, 0.22),
+        layoutToken("שלם", 0.75, 0.2, 0.81, 0.22),
+        layoutToken("601", 0.69, 0.2, 0.74, 0.22),
+        layoutToken("7290004131074", 0.73, 0.225, 0.91, 0.235),
+        layoutToken("20.00", 0.08, 0.25, 0.15, 0.27),
+      ],
+    };
+
+    expect(
+      parseHebrewReceiptTextToLines(rows.join("\n"), { ocrLayout: layout }),
+    ).toEqual([]);
+  });
+
+  it("treats protected stacked sections as multiplier barriers regardless of flattened OCR order", () => {
+    const layout = {
+      pages: [{ pageIndex: 0, width: 1000, height: 1800 }],
+      blocks: [],
+      tokens: [
+        layoutToken("אבטיח", 0.82, 0.2, 0.91, 0.22),
+        layoutToken("שלם", 0.75, 0.2, 0.81, 0.22),
+        layoutToken("601", 0.69, 0.2, 0.74, 0.22),
+        layoutToken("7290002868996", 0.73, 0.225, 0.91, 0.235),
+        layoutToken("5.00", 0.36, 0.25, 0.43, 0.27),
+        layoutToken("X", 0.32, 0.25, 0.34, 0.27),
+        layoutToken("2", 0.28, 0.25, 0.3, 0.27),
+      ],
+    };
+    const rowOrders = [
+      [
+        "receipts.weezmo.com",
+        "חלב תנובה 7290004131074 10.00",
+        "אבטיח שלם 601",
+        "7290002868996",
+        "5.00 * 2",
+      ],
+      [
+        "receipts.weezmo.com",
+        "חלב תנובה 7290004131074 10.00",
+        "5.00 X 2",
+        "אבטיח שלם 601",
+        "7290002868996",
+      ],
+    ];
+
+    for (const rows of rowOrders) {
+      const lines = parseHebrewReceiptTextToLines(rows.join("\n"), {
+        ocrLayout: layout,
+      });
+
+      expect(lines).toEqual([
+        expect.objectContaining({
+          itemCode: "7290004131074",
+          rawName: "חלב תנובה",
+          lineTotal: 10,
+          quantity: null,
+          unitPrice: null,
+        }),
+      ]);
+      expect(lines[0]?.priceComparisonBasis).toBeUndefined();
+    }
+  });
+
+  it("fails closed when repeated multiplier evidence has different visual and flattened orders", () => {
+    const rows = [
+      "receipts.weezmo.com",
+      "חלב תנובה 7290004131074 10.00",
+      "5.00 * 2",
+      "אבטיח שלם 601",
+      "7290002868996",
+      "5.00 X 2",
+    ];
+    const layout = {
+      pages: [{ pageIndex: 0, width: 1000, height: 1800 }],
+      blocks: [],
+      tokens: [
+        layoutToken("5.00", 0.36, 0.1, 0.43, 0.12),
+        layoutToken("X", 0.32, 0.1, 0.34, 0.12),
+        layoutToken("2", 0.28, 0.1, 0.3, 0.12),
+        layoutToken("אבטיח", 0.82, 0.2, 0.91, 0.22),
+        layoutToken("שלם", 0.75, 0.2, 0.81, 0.22),
+        layoutToken("601", 0.69, 0.2, 0.74, 0.22),
+        layoutToken("7290002868996", 0.73, 0.225, 0.91, 0.235),
+        layoutToken("5.00", 0.36, 0.25, 0.43, 0.27),
+        layoutToken("*", 0.32, 0.25, 0.34, 0.27),
+        layoutToken("2", 0.28, 0.25, 0.3, 0.27),
+      ],
+    };
+
+    const lines = parseHebrewReceiptTextToLines(rows.join("\n"), {
+      ocrLayout: layout,
+    });
+
+    expect(lines).toEqual([
+      expect.objectContaining({
+        itemCode: "7290004131074",
+        rawName: "חלב תנובה",
+        lineTotal: 10,
+        quantity: null,
+        unitPrice: null,
+      }),
+    ]);
+    expect(lines[0]?.priceComparisonBasis).toBeUndefined();
+  });
+
+  it("keeps package-size numbers next to units in trusted Weezmo product names", () => {
+    const rows = [
+      "receipts.weezmo.com",
+      "11.90",
+      "1",
+      "צלפים 350 גרם",
+      "7290003781652",
+    ];
+    const layout = {
+      pages: [{ pageIndex: 0, width: 1000, height: 1800 }],
+      blocks: [],
+      tokens: [
+        layoutToken("11.90", 0.08, 0.2, 0.15, 0.22),
+        layoutToken("1", 0.35, 0.2, 0.37, 0.22),
+        layoutToken("צלפים", 0.82, 0.2, 0.91, 0.22),
+        layoutToken("350", 0.75, 0.2, 0.81, 0.22),
+        layoutToken("גרם", 0.68, 0.2, 0.74, 0.22),
+        layoutToken("7290003781652", 0.73, 0.225, 0.91, 0.235),
+      ],
+    };
+
+    expect(
+      parseHebrewReceiptTextToLines(rows.join("\n"), { ocrLayout: layout }),
+    ).toEqual([
+      expect.objectContaining({
+        itemCode: "7290003781652",
+        rawName: "צלפים 350 גרם",
+        lineTotal: 11.9,
+      }),
+    ]);
+  });
+
+  it("keeps a Weezmo package-size number without an adjacent unit", () => {
+    const rows = [
+      "receipts.weezmo.com",
+      "32.90",
+      "1",
+      "פלטיניום סטורונג 200",
+      "7290110579302",
+    ];
+    const layout = {
+      pages: [{ pageIndex: 0, width: 1000, height: 1800 }],
+      blocks: [],
+      tokens: [
+        layoutToken("32.90", 0.08, 0.2, 0.15, 0.22),
+        layoutToken("1", 0.35, 0.2, 0.37, 0.22),
+        layoutToken("פלטיניום", 0.8, 0.2, 0.91, 0.22),
+        layoutToken("סטורונג", 0.69, 0.2, 0.79, 0.22),
+        layoutToken("200", 0.63, 0.2, 0.68, 0.22),
+        layoutToken("7290110579302", 0.73, 0.225, 0.91, 0.235),
+      ],
+    };
+
+    expect(
+      parseHebrewReceiptTextToLines(rows.join("\n"), { ocrLayout: layout }),
+    ).toEqual([
+      expect.objectContaining({
+        itemCode: "7290110579302",
+        rawName: "פלטיניום סטורונג 200",
+        lineTotal: 32.9,
+      }),
+    ]);
+  });
+
+  it("keeps promotion identity blocked when its quantity is missing", () => {
+    const rows = [
+      "receipts.weezmo.com",
+      "7.90",
+      "מבצע רוטב צ'ילי",
+      "7290108500547",
+      "-4.00",
+      "רטבים 50% הנחה",
+    ];
+    const layout = {
+      pages: [{ pageIndex: 0, width: 1000, height: 1800 }],
+      blocks: [],
+      tokens: [
+        layoutToken("7.90", 0.08, 0.2, 0.15, 0.22),
+        layoutToken("מבצע", 0.82, 0.2, 0.91, 0.22),
+        layoutToken("רוטב", 0.75, 0.2, 0.81, 0.22),
+        layoutToken("צ'ילי", 0.66, 0.2, 0.74, 0.22),
+        layoutToken("7290108500547", 0.73, 0.225, 0.91, 0.235),
+        layoutToken("-4.00", 0.08, 0.25, 0.15, 0.27),
+        layoutToken("רטבים", 0.82, 0.25, 0.91, 0.27),
+        layoutToken("50%", 0.73, 0.25, 0.81, 0.27),
+        layoutToken("הנחה", 0.64, 0.25, 0.72, 0.27),
+      ],
+    };
+
+    expect(
+      parseHebrewReceiptTextToLines(rows.join("\n"), { ocrLayout: layout }),
+    ).toEqual([
+      expect.objectContaining({
+        itemCode: "7290108500547",
+        rawName: "מבצע רוטב צ'ילי",
+        lineTotal: 0,
+        priceComparisonBasis: "blocked_columnar_price",
+      }),
+    ]);
+  });
+
+  it("protects a Weezmo promotion whose displayed price is on a separate visual row", () => {
+    const rows = [
+      "receipts.weezmo.com",
+      "מבצע רוטב צ'ילי",
+      "7290108500547",
+      "7.90",
+    ];
+    const layout = {
+      pages: [{ pageIndex: 0, width: 1000, height: 1800 }],
+      blocks: [],
+      tokens: [
+        layoutToken("מבצע", 0.82, 0.2, 0.91, 0.22),
+        layoutToken("רוטב", 0.75, 0.2, 0.81, 0.22),
+        layoutToken("צ'ילי", 0.66, 0.2, 0.74, 0.22),
+        layoutToken("7290108500547", 0.73, 0.225, 0.91, 0.235),
+        layoutToken("7.90", 0.08, 0.25, 0.15, 0.27),
+      ],
+    };
+
+    expect(
+      parseHebrewReceiptTextToLines(rows.join("\n"), { ocrLayout: layout }),
+    ).toEqual([
+      expect.objectContaining({
+        itemCode: "7290108500547",
+        rawName: "מבצע רוטב צ'ילי",
+        lineTotal: 0,
+        priceComparisonBasis: "blocked_columnar_price",
+      }),
+    ]);
+  });
+
+  it("rejects a Diners payment footer followed by a numeric receipt barcode", () => {
+    const rows = [
+      "receipts.weezmo.com",
+      "172.47",
+      "דיינרס",
+      "7290004131074",
+    ];
+    const layout = {
+      pages: [{ pageIndex: 0, width: 1000, height: 1800 }],
+      blocks: [],
+      tokens: [
+        layoutToken("172.47", 0.08, 0.8, 0.16, 0.82),
+        layoutToken("דיינרס", 0.79, 0.8, 0.91, 0.82),
+        layoutToken("7290004131074", 0.73, 0.825, 0.91, 0.835),
+      ],
+    };
+
+    expect(
+      parseHebrewReceiptTextToLines(rows.join("\n"), { ocrLayout: layout }),
+    ).toEqual([]);
+  });
+
+  it("preserves repeated Weezmo rows instead of collapsing legitimate duplicate purchases", () => {
+    const rows = [
+      "receipts.weezmo.com",
+      "5.90",
+      "1",
+      "5.90",
+      "1",
+      "דנונה פרו 21 גר 0% ש",
+      "7290112336712",
+      "דנונה פרו 21 גר 0% ש",
+      "7290112336712",
+    ];
+    const layout = {
+      pages: [{ pageIndex: 0, width: 1000, height: 1800 }],
+      blocks: [],
+      tokens: [
+        layoutToken("5.90", 0.08, 0.2, 0.15, 0.22),
+        layoutToken("1", 0.35, 0.2, 0.37, 0.22),
+        layoutToken("דנונה", 0.83, 0.2, 0.91, 0.22),
+        layoutToken("פרו", 0.77, 0.2, 0.82, 0.22),
+        layoutToken("21", 0.73, 0.2, 0.76, 0.22),
+        layoutToken("גר", 0.69, 0.2, 0.72, 0.22),
+        layoutToken("0%", 0.64, 0.2, 0.68, 0.22),
+        layoutToken("ש", 0.61, 0.2, 0.63, 0.22),
+        layoutToken("7290112336712", 0.73, 0.225, 0.91, 0.235),
+        layoutToken("5.90", 0.08, 0.27, 0.15, 0.29),
+        layoutToken("1", 0.35, 0.27, 0.37, 0.29),
+        layoutToken("דנונה", 0.83, 0.27, 0.91, 0.29),
+        layoutToken("פרו", 0.77, 0.27, 0.82, 0.29),
+        layoutToken("21", 0.73, 0.27, 0.76, 0.29),
+        layoutToken("גר", 0.69, 0.27, 0.72, 0.29),
+        layoutToken("0%", 0.64, 0.27, 0.68, 0.29),
+        layoutToken("ש", 0.61, 0.27, 0.63, 0.29),
+        layoutToken("7290112336712", 0.73, 0.295, 0.91, 0.305),
+      ],
+    };
+
+    const lines = parseHebrewReceiptTextToLines(rows.join("\n"), {
+      ocrLayout: layout,
+    });
+
+    expect(lines.filter((line) => line.itemCode === "7290112336712")).toEqual([
+      expect.objectContaining({ lineTotal: 5.9 }),
+      expect.objectContaining({ lineTotal: 5.9 }),
+    ]);
+  });
+
+  it("keeps promotion-labeled Weezmo product identity but blocks its unallocated discount price", () => {
+    const rows = [
+      "receipts.weezmo.com",
+      "7.90",
+      "1",
+      "* מבצע * רוטב צ'ילי מ",
+      "7290108500547",
+      "-4.00",
+      "רטבים מנת השף 50% הנחה",
+    ];
+    const layout = {
+      pages: [{ pageIndex: 0, width: 1000, height: 1800 }],
+      blocks: [],
+      tokens: [
+        layoutToken("7.90", 0.08, 0.2, 0.15, 0.22),
+        layoutToken("1", 0.35, 0.2, 0.37, 0.22),
+        layoutToken("*", 0.89, 0.2, 0.91, 0.22),
+        layoutToken("מבצע", 0.82, 0.2, 0.88, 0.22),
+        layoutToken("*", 0.79, 0.2, 0.81, 0.22),
+        layoutToken("רוטב", 0.72, 0.2, 0.78, 0.22),
+        layoutToken("צ'ילי", 0.64, 0.2, 0.71, 0.22),
+        layoutToken("מ", 0.61, 0.2, 0.63, 0.22),
+        layoutToken("7290108500547", 0.73, 0.225, 0.91, 0.235),
+        layoutToken("-4.00", 0.08, 0.26, 0.15, 0.28),
+        layoutToken("רטבים", 0.82, 0.26, 0.91, 0.28),
+        layoutToken("מנת", 0.75, 0.26, 0.81, 0.28),
+        layoutToken("השף", 0.69, 0.26, 0.74, 0.28),
+        layoutToken("50%", 0.62, 0.26, 0.68, 0.28),
+        layoutToken("הנחה", 0.54, 0.26, 0.61, 0.28),
+      ],
+    };
+
+    expect(
+      parseHebrewReceiptTextToLines(rows.join("\n"), { ocrLayout: layout }),
+    ).toEqual([
+      expect.objectContaining({
+        itemCode: "7290108500547",
+        rawName: "מבצע רוטב צ'ילי מ",
+        lineTotal: 7.9,
+        priceComparisonBasis: "blocked_columnar_price",
+      }),
+    ]);
+  });
+
+  it("uses Weezmo weighted-row geometry to keep unit price and weight in their semantic roles", () => {
+    const rows = [
+      "receipts.weezmo.com",
+      "5.56",
+      "16.95",
+      "דלעת ארוזה במשקל",
+      "7290015855303",
+      "ליחידה 10.9",
+      "ק\"ג 0.51 X 10.9",
+      "תפוח עץ חרמון",
+      "787",
+      "ליחידה 10.9",
+      "ק\"ג 1.55 X 10.9",
+    ];
+    const layout = {
+      pages: [{ pageIndex: 0, width: 1000, height: 1800 }],
+      blocks: [],
+      tokens: [
+        layoutToken("דלעת", 0.84, 0.2, 0.91, 0.22),
+        layoutToken("ארוזה", 0.75, 0.2, 0.83, 0.22),
+        layoutToken("במשקל", 0.64, 0.2, 0.74, 0.22),
+        layoutToken("7290015855303", 0.73, 0.225, 0.91, 0.235),
+        layoutToken("5.56", 0.08, 0.25, 0.15, 0.27),
+        layoutToken("10.9", 0.24, 0.25, 0.3, 0.27),
+        layoutToken("X", 0.32, 0.25, 0.34, 0.27),
+        layoutToken("0.51", 0.35, 0.25, 0.4, 0.27),
+        layoutToken("ק\"ג", 0.41, 0.25, 0.46, 0.27),
+        layoutToken("10.9", 0.61, 0.25, 0.67, 0.27),
+        layoutToken("ליחידה", 0.69, 0.25, 0.79, 0.27),
+        layoutToken("תפוח", 0.84, 0.32, 0.91, 0.34),
+        layoutToken("עץ", 0.79, 0.32, 0.83, 0.34),
+        layoutToken("חרמון", 0.69, 0.32, 0.78, 0.34),
+        layoutToken("787", 0.86, 0.345, 0.91, 0.355),
+        layoutToken("16.95", 0.08, 0.37, 0.15, 0.39),
+        layoutToken("10.9", 0.24, 0.37, 0.3, 0.39),
+        layoutToken("X", 0.32, 0.37, 0.34, 0.39),
+        layoutToken("1.55", 0.35, 0.37, 0.4, 0.39),
+        layoutToken("ק\"ג", 0.41, 0.37, 0.46, 0.39),
+        layoutToken("10.9", 0.61, 0.37, 0.67, 0.39),
+        layoutToken("ליחידה", 0.69, 0.37, 0.79, 0.39),
+      ],
+    };
+
+    const lines = parseHebrewReceiptTextToLines(rows.join("\n"), {
+      ocrLayout: layout,
+    });
+
+    expect(lines.find((line) => line.itemCode === "7290015855303")).toMatchObject({
+      rawName: "דלעת ארוזה במשקל",
+      lineTotal: 5.56,
+      quantity: 0.51,
+      unitPrice: 10.9,
+      priceComparisonBasis: "unit_price",
+    });
+    expect(lines.find((line) => line.itemCode === "787")).toMatchObject({
+      rawName: "תפוח עץ חרמון",
+      lineTotal: 16.95,
+      quantity: null,
+      unitPrice: null,
+      priceComparisonBasis: "blocked_multiplier",
+    });
+  });
+
   it("uses reconciled layout unit-price multiplier evidence for same-row visual columns", () => {
     const rows = [
       "שם פריט קוד",
@@ -785,6 +1521,51 @@ describe("parseHebrewReceiptTextToLines", () => {
     expect(
       lines.find((line) => line.itemCode === "7290113193017"),
     ).not.toHaveProperty("priceComparisonBasis", "blocked_columnar_price");
+  });
+
+  it("supports X and * in nearby standalone layout multiplier rows", () => {
+    for (const operator of ["X", "*"]) {
+      const rows = [
+        "שם פריט קוד",
+        "8410376037883 עוגיות שוקולד ציפס",
+        "7290000189192 סופר מטלית מטליות",
+        "37.20",
+        `12.40 ${operator} 3`,
+        "15.90",
+      ];
+      const layout = {
+        pages: [{ pageIndex: 0, width: 1000, height: 1800 }],
+        blocks: [],
+        tokens: [
+          layoutToken("37.20", 0.08, 0.216, 0.14, 0.236),
+          layoutToken("12.40", 0.16, 0.216, 0.22, 0.236),
+          layoutToken(operator, 0.24, 0.216, 0.25, 0.236),
+          layoutToken("3", 0.27, 0.216, 0.28, 0.236),
+          layoutToken("8410376037883", 0.64, 0.2, 0.86, 0.22),
+          layoutToken("עוגיות", 0.52, 0.2, 0.61, 0.22),
+          layoutToken("שוקולד", 0.42, 0.2, 0.51, 0.22),
+          layoutToken("ציפס", 0.34, 0.2, 0.41, 0.22),
+          layoutToken("15.90", 0.08, 0.296, 0.14, 0.316),
+          layoutToken("7290000189192", 0.64, 0.28, 0.86, 0.3),
+          layoutToken("סופר", 0.5, 0.28, 0.58, 0.3),
+          layoutToken("מטלית", 0.4, 0.28, 0.48, 0.3),
+          layoutToken("מטליות", 0.3, 0.28, 0.38, 0.3),
+        ],
+      };
+
+      const lines = parseHebrewReceiptTextToLines(rows.join("\n"), {
+        ocrLayout: layout,
+      });
+
+      expect(
+        lines.find((line) => line.itemCode === "8410376037883"),
+      ).toMatchObject({
+        lineTotal: 37.2,
+        quantity: 3,
+        unitPrice: 12.4,
+        priceComparisonBasis: "unit_price",
+      });
+    }
   });
 
   it("blocks nearby layout price pairing when two price rows are equally plausible", () => {

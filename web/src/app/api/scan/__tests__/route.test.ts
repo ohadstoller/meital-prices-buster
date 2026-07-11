@@ -507,6 +507,114 @@ describe("POST /api/scan OCR intake", () => {
     });
   });
 
+  it("matches Weezmo rows whose barcode is stacked below the priced product row", async () => {
+    vi.mocked(isGoogleVisionConfigured).mockReturnValue(true);
+    vi.mocked(isGoogleVisionOcrExecutionAllowed).mockReturnValue(true);
+    mockTargetedRuntimeCatalog([
+      catalogRow({
+        sourceProductId: "sp_weezmo_paper",
+        sourceItemCode: "7290103705633",
+        sourceItemName: "נייר טואלט דו שכבתי",
+        canonicalProductId: "cp_weezmo_paper",
+        canonicalName: "נייר טואלט דו שכבתי",
+        price: 24.9,
+      }),
+      catalogRow({
+        sourceProductId: "sp_weezmo_cat_litter",
+        sourceItemCode: "7290000805917",
+        sourceItemName: "לה קט גריל 2.85 ק\"ג",
+        canonicalProductId: "cp_weezmo_cat_litter",
+        canonicalName: "לה קט גריל 2.85 ק\"ג",
+        price: 50.9,
+      }),
+    ]);
+    vi.mocked(extractTextWithGoogleVision).mockResolvedValue({
+      provider: "google_vision",
+      text: [
+        "receipts.weezmo.com",
+        "29.90",
+        "1",
+        "57.90",
+        "1",
+        "נייר טואלט דו שכבתי",
+        "7290103705633",
+        "לה קט גריל 2.85 ק\"ג",
+        "7290000805917",
+      ].join("\n"),
+      layout: {
+        pages: [{ pageIndex: 0, width: 1000, height: 1800 }],
+        blocks: [],
+        tokens: [
+          visionLayoutToken("29.90", 0.08, 0.2, 0.15, 0.22, 0),
+          visionLayoutToken("1", 0.35, 0.2, 0.37, 0.22, 1),
+          visionLayoutToken("נייר", 0.85, 0.2, 0.91, 0.22, 2),
+          visionLayoutToken("טואלט", 0.76, 0.2, 0.84, 0.22, 3),
+          visionLayoutToken("דו", 0.71, 0.2, 0.75, 0.22, 4),
+          visionLayoutToken("שכבתי", 0.61, 0.2, 0.7, 0.22, 5),
+          visionLayoutToken("7290103705633", 0.73, 0.225, 0.91, 0.235, 6),
+          visionLayoutToken("57.90", 0.08, 0.27, 0.15, 0.29, 7),
+          visionLayoutToken("1", 0.35, 0.27, 0.37, 0.29, 8),
+          visionLayoutToken("לה", 0.87, 0.27, 0.91, 0.29, 9),
+          visionLayoutToken("קט", 0.82, 0.27, 0.86, 0.29, 10),
+          visionLayoutToken("גריל", 0.74, 0.27, 0.81, 0.29, 11),
+          visionLayoutToken("2.85", 0.65, 0.27, 0.72, 0.29, 12),
+          visionLayoutToken("ק\"ג", 0.58, 0.27, 0.64, 0.29, 13),
+          visionLayoutToken("7290000805917", 0.73, 0.295, 0.91, 0.305, 14),
+        ],
+      },
+    });
+
+    const response = await POST(buildImageRequest());
+    const body = (await response.json()) as ScanResponse;
+
+    expect(response.status).toBe(200);
+    expect(loadTargetedRuntimeCatalog).toHaveBeenCalledWith(
+      expect.objectContaining({
+        receiptLines: [
+          expect.objectContaining({
+            itemCode: "7290103705633",
+            rawName: "נייר טואלט דו שכבתי",
+            lineTotal: 29.9,
+          }),
+          expect.objectContaining({
+            itemCode: "7290000805917",
+            rawName: "לה קט גריל 2.85 ק\"ג",
+            lineTotal: 57.9,
+          }),
+        ],
+      }),
+    );
+    expect(body.products).toEqual([
+      expect.objectContaining({
+        barcode: "7290103705633",
+        pricePaid: 29.9,
+        priceFair: 24.9,
+      }),
+      expect.objectContaining({
+        barcode: "7290000805917",
+        pricePaid: 57.9,
+        priceFair: 50.9,
+      }),
+    ]);
+    expect(body.products).not.toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({
+          barcode: "7290103705633",
+          pricePaid: 2.85,
+        }),
+      ]),
+    );
+    expect(body.intake).toMatchObject({
+      diagnostics: {
+        normalizedCandidateCount: 2,
+        strategyCounts: {
+          layout_stacked_code_product_row: 2,
+        },
+        parsedLineCount: 2,
+      },
+    });
+  });
+
   it("loads only receipt-scoped runtime catalog rows after OCR intake", async () => {
     vi.mocked(isGoogleVisionConfigured).mockReturnValue(true);
     vi.mocked(isGoogleVisionOcrExecutionAllowed).mockReturnValue(true);
@@ -1293,6 +1401,28 @@ function buildJsonRequest(body: unknown) {
     headers: { "content-type": "application/json" },
     body: JSON.stringify(body),
   });
+}
+
+function visionLayoutToken(
+  text: string,
+  left: number,
+  top: number,
+  right: number,
+  bottom: number,
+  wordIndex: number,
+) {
+  return {
+    text,
+    confidence: 0.99,
+    pageIndex: 0,
+    blockIndex: 0,
+    paragraphIndex: 0,
+    wordIndex,
+    boundingBox: {
+      vertices: [],
+      pageRelative: { left, top, right, bottom },
+    },
+  };
 }
 
 function catalogRow(

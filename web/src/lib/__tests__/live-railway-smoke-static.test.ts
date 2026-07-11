@@ -120,6 +120,13 @@ describe("live Railway smoke harness", () => {
             pricePaid: 4,
             reason: "missing_code",
           },
+          {
+            id: "unmatched_3",
+            name: "חלב תנובה",
+            barcode: "7290004131074",
+            pricePaid: 7.5,
+            reason: "matched_alias_not_cheaper",
+          },
         ],
         intake: {
           mode: "google_vision_ocr_code_name_price_lines",
@@ -154,11 +161,13 @@ describe("live Railway smoke harness", () => {
         "--expect-products",
         "0",
         "--expect-unmatched",
-        "2",
+        "3",
         "--expect-unmatched-reason",
         "matched_runtime_candidate_not_cheaper=1",
         "--expect-unmatched-reason",
         "missing_code=1",
+        "--expect-unmatched-reason",
+        "matched_alias_not_cheaper=1",
       ],
       {
         cwd: repoRoot,
@@ -170,13 +179,14 @@ describe("live Railway smoke harness", () => {
 
     expect(report.scan).toMatchObject({
       products: 0,
-      unmatched: 2,
-      locatedRows: 1,
-      locatedButNotCheaper: 1,
+      unmatched: 3,
+      locatedRows: 2,
+      locatedButNotCheaper: 2,
       trueUnmatched: 1,
       unmatchedReasonCounts: {
         matched_runtime_candidate_not_cheaper: 1,
         missing_code: 1,
+        matched_alias_not_cheaper: 1,
       },
     });
   });

@@ -1,5 +1,5 @@
 const SUMMARY_OR_PAYMENT_HINTS =
-  /(?:סה["'״׳]?כ|לתשלום|מע["'״׳]?מ|אשראי|מזומן|עודף|כרטיס|חשבונית|קבלה|טלפון|ת\.פ|ח\.פ|קופה|קופאי|פתלית)/u;
+  /(?:סה["'״׳]?כ|לתשלום|מע["'״׳]?מ|אשראי|מזומן|עודף|כרטיס|חשבונית|קבלה|טלפון|ת\.פ|ח\.פ|קופה|קופאי|פתלית|דיינרס|ויזה|ישראכרט|מאסטרקארד|אמריקן\s*אקספרס)/u;
 const NON_PRODUCT_SERVICE_LINE_HINTS =
   /(?:דמי\s*משלוח|משלוח\s*[-–—]|משלוח\s*$|פי?קדון)/u;
 const COLUMN_OR_HEADER_HINTS = /(?:שם\s*פריט|פריט|מחיר|סכום|כמות|קוד|ברקוד)/u;
@@ -23,6 +23,7 @@ export type ReceiptExtractionStrategy =
   | "split"
   | "columnar_code_name_block"
   | "layout_columnar_code_name_row"
+  | "layout_stacked_code_product_row"
   | "name_only"
   | "weighted_quantity";
 
@@ -38,6 +39,8 @@ export interface NormalizedReceiptRowCandidate {
   confidence: number;
   warnings: string[];
   sourceRowIndexes: number[];
+  layoutPageIndex?: number;
+  layoutCenterY?: number;
 }
 
 export interface RejectedReceiptIntakeRow {
@@ -54,6 +57,7 @@ export interface RejectedReceiptIntakeRow {
 export interface ReceiptIntakeNormalizationResult {
   candidates: NormalizedReceiptRowCandidate[];
   consumedRowIndexes: Set<number>;
+  protectedStackedRowIndexes: Set<number>;
   rejectedRows: RejectedReceiptIntakeRow[];
   strategyCounts: Record<string, number>;
   layoutCounters: ReceiptIntakeLayoutCounters;
@@ -128,9 +132,25 @@ interface LayoutProductEvidenceRow {
 const MIN_LAYOUT_PRODUCT_CANDIDATES = 2;
 const LAYOUT_ROW_Y_TOLERANCE = 0.012;
 const LAYOUT_PRICE_ROW_Y_TOLERANCE = 0.024;
+const LAYOUT_STACKED_ROW_Y_TOLERANCE = 0.04;
+const LAYOUT_STACKED_PRODUCT_COLUMN_MIN_X = 0.5;
+const LAYOUT_STACKED_CODE_COLUMN_MIN_X = 0.55;
+const LAYOUT_STACKED_TOTAL_COLUMN_MAX_X = 0.2;
+const LAYOUT_STACKED_QUANTITY_COLUMN_MIN_X = 0.2;
+const LAYOUT_STACKED_QUANTITY_COLUMN_MAX_X = 0.5;
+const STACKED_SOURCE_CODE_PATTERN = /^\d{3,14}$/u;
+const STACKED_SHORT_SOURCE_CODE_PATTERN = /^(?:[6-9]\d{2}|\d{4})$/u;
+const STACKED_PACKAGE_UNIT_PATTERN =
+  /^(?:גרם?|ק["'״׳]?ג|מ["'״׳]?ל|מל|ליטר|יח(?:ידה)?|מארז)$/u;
+const WEEZMO_RECEIPT_SIGNATURE =
+  /(?:^|\b)receipts?\s*[.]?\s*weezmo\s*[.]?\s*com(?:\b|$)/iu;
+const STACKED_UNIT_PRICE_LABEL_PATTERN = /^ליחידה$/u;
+const STACKED_WEIGHT_LABEL_PATTERN = /^ק["'״׳]?ג$/u;
 const MONEY_TOLERANCE = 0.02;
 const UNIT_MULTIPLIER_PATTERN =
-  /(?<!\d)(\d{1,4}[.,]\d{2})\s*(?:x|X|×)\s*(\d+(?:[.,]\d+)?)(?!\d)/u;
+  /(?<!\d)(\d{1,4}[.,]\d{2})\s*(?:x|X|×|\*)\s*(\d+(?:[.,]\d+)?)(?!\d)/u;
+const STANDALONE_UNIT_MULTIPLIER_PATTERN =
+  /^\s*(\d{1,4}[.,]\d{2})\s*(?:x|X|×|\*)\s*(\d+(?:[.,]\d+)?)\s*$/u;
 
 export function normalizeHebrewReceiptIntakeText(
   text: string,
@@ -162,6 +182,7 @@ export function normalizeHebrewReceiptIntakeRows(
   return {
     candidates,
     consumedRowIndexes,
+    protectedStackedRowIndexes: layoutBlock.protectedStackedRowIndexes,
     rejectedRows: [...layoutBlock.rejectedRows, ...columnarBlock.rejectedRows],
     strategyCounts: countStrategies(candidates),
     layoutCounters: countLayout(options.layout),
@@ -177,6 +198,7 @@ function parseLayoutColumnarCodeNameRows(
     return {
       candidates: [],
       consumedRowIndexes: new Set<number>(),
+      protectedStackedRowIndexes: new Set<number>(),
       rejectedRows: [],
     };
   }
@@ -205,7 +227,7 @@ function parseLayoutColumnarCodeNameRows(
     });
   }
 
-  const candidates: NormalizedReceiptRowCandidate[] = [];
+  const sameRowCandidates: NormalizedReceiptRowCandidate[] = [];
   const productVisualRows = productRows.map(({ visualRow }) => visualRow);
   for (const productRow of productRows) {
     const nearbyPriceTokens = findNearbyLayoutPriceEvidenceTokens(
@@ -217,8 +239,8 @@ function parseLayoutColumnarCodeNameRows(
       ? extractNearbyLayoutRowPriceEvidence(productRow.visualRow.tokens, nearbyPriceTokens)
       : extractLayoutRowPriceEvidence(productRow.visualRow.tokens);
 
-    candidates.push({
-      receiptRowId: `receipt_layout_row_${candidates.length + 1}`,
+    sameRowCandidates.push({
+      receiptRowId: `receipt_layout_row_${sameRowCandidates.length + 1}`,
       rawName: productRow.rawName,
       receiptCode: productRow.receiptCode,
       quantity: priceEvidence.quantity,
@@ -228,6 +250,8 @@ function parseLayoutColumnarCodeNameRows(
       extractionStrategy: "layout_columnar_code_name_row",
       confidence: averageLayoutConfidence(productRow.productTokens),
       warnings: priceEvidence.warnings,
+      layoutPageIndex: productRow.visualRow.pageIndex,
+      layoutCenterY: productRow.visualRow.centerY,
       sourceRowIndexes: findSourceRowIndexes(
         rows,
         productRow.receiptCode,
@@ -236,10 +260,27 @@ function parseLayoutColumnarCodeNameRows(
     });
   }
 
-  if (candidates.length < MIN_LAYOUT_PRODUCT_CANDIDATES) {
+  const acceptedSameRowCandidates =
+    sameRowCandidates.length >= MIN_LAYOUT_PRODUCT_CANDIDATES
+      ? sameRowCandidates
+      : [];
+  const stackedDirection = detectTrustedStackedDirection(rows);
+  const stacked = stackedDirection
+    ? parseLayoutStackedCodeProductRows(rows, visualRows, stackedDirection)
+    : {
+        candidates: [],
+        protectedRowIndexes: protectUntrustedStackedRows(rows, visualRows),
+      };
+  const candidates = assignLayoutSourceOccurrences(
+    [...acceptedSameRowCandidates, ...stacked.candidates],
+    rows,
+  );
+
+  if (candidates.length === 0) {
     return {
       candidates: [],
-      consumedRowIndexes: new Set<number>(),
+      consumedRowIndexes: stacked.protectedRowIndexes,
+      protectedStackedRowIndexes: stacked.protectedRowIndexes,
       rejectedRows: [],
     };
   }
@@ -247,10 +288,433 @@ function parseLayoutColumnarCodeNameRows(
   return {
     candidates,
     consumedRowIndexes: new Set(
-      candidates.flatMap((candidate) => candidate.sourceRowIndexes),
+      [
+        ...candidates.flatMap((candidate) => candidate.sourceRowIndexes),
+        ...stacked.protectedRowIndexes,
+      ],
     ),
+    protectedStackedRowIndexes: stacked.protectedRowIndexes,
     rejectedRows: [],
   };
+}
+
+function parseLayoutStackedCodeProductRows(
+  rows: string[],
+  visualRows: LayoutVisualRow[],
+  direction: "product_before_code" | "code_before_product",
+): {
+  candidates: NormalizedReceiptRowCandidate[];
+  protectedRowIndexes: Set<number>;
+} {
+  const candidates: NormalizedReceiptRowCandidate[] = [];
+  const protectedRowIndexes = new Set<number>();
+  const multiplierOccurrences = indexLayoutMultiplierOccurrences(visualRows);
+  for (let codeRowIndex = 0; codeRowIndex < visualRows.length; codeRowIndex += 1) {
+    const codeRow = visualRows[codeRowIndex];
+    const receiptCode = readStackedSourceCode(codeRow);
+    if (!receiptCode) continue;
+    for (const sourceRowIndex of findReceiptCodeRowIndexes(rows, receiptCode)) {
+      protectedRowIndexes.add(sourceRowIndex);
+    }
+    protectFollowingStackedMultiplierSourceRow(
+      rows,
+      codeRow,
+      visualRows[codeRowIndex + 1],
+      multiplierOccurrences,
+      protectedRowIndexes,
+    );
+    const productRowIndex =
+      direction === "product_before_code" ? codeRowIndex - 1 : codeRowIndex + 1;
+    const productRow = visualRows[productRowIndex];
+    const product = readStackedProductRow(productRow);
+    if (!product || !productRow || stackedRowDistance(productRow, codeRow) === null) {
+      continue;
+    }
+    const sourceRowIndexes = findSourceRowIndexes(
+      rows,
+      receiptCode,
+      product.rawName,
+    );
+    for (const sourceRowIndex of sourceRowIndexes) {
+      protectedRowIndexes.add(sourceRowIndex);
+    }
+    const packagedPriceEvidence = extractStackedPackagedPriceEvidence(productRow);
+    const weightedPriceEvidence = packagedPriceEvidence
+      ? null
+      : direction === "product_before_code"
+        ? extractFollowingStackedWeightedPriceEvidence(
+            codeRow,
+            visualRows[codeRowIndex + 1],
+          )
+        : null;
+    const priceEvidence =
+      product.rejectionReason === "promo_or_discount" && packagedPriceEvidence
+        ? {
+            ...packagedPriceEvidence,
+            warnings: [
+              ...packagedPriceEvidence.warnings,
+              "layout_price_pairing_unverified",
+            ],
+          }
+        : packagedPriceEvidence ??
+          weightedPriceEvidence ??
+          blockedLayoutPriceEvidence();
+
+    candidates.push({
+      receiptRowId: `receipt_layout_stacked_row_${candidates.length + 1}`,
+      rawName: product.rawName,
+      receiptCode,
+      quantity: priceEvidence.quantity,
+      unitPrice: priceEvidence.unitPrice,
+      lineTotal: priceEvidence.lineTotal,
+      discount: null,
+      extractionStrategy: "layout_stacked_code_product_row",
+      confidence: averageLayoutConfidence([
+        ...product.productTokens,
+        ...codeRow.tokens,
+      ]),
+      warnings: priceEvidence.warnings,
+      layoutPageIndex: productRow.pageIndex,
+      layoutCenterY: productRow.centerY,
+      sourceRowIndexes,
+    });
+  }
+
+  return { candidates, protectedRowIndexes };
+}
+
+function detectTrustedStackedDirection(
+  rows: string[],
+): "product_before_code" | "code_before_product" | null {
+  return WEEZMO_RECEIPT_SIGNATURE.test(rows.join("\n"))
+    ? "product_before_code"
+    : null;
+}
+
+function protectUntrustedStackedRows(
+  rows: string[],
+  visualRows: LayoutVisualRow[],
+) {
+  const protectedRowIndexes = new Set<number>();
+  const multiplierOccurrences = indexLayoutMultiplierOccurrences(visualRows);
+  for (let codeRowIndex = 0; codeRowIndex < visualRows.length; codeRowIndex += 1) {
+    const codeRow = visualRows[codeRowIndex];
+    const receiptCode = readStackedSourceCode(codeRow);
+    if (!receiptCode) continue;
+
+    const precedingProduct = toUntrustedStackedProductAssociation(
+      visualRows[codeRowIndex - 1],
+      codeRow,
+    );
+    const followingProduct = toUntrustedStackedProductAssociation(
+      visualRows[codeRowIndex + 1],
+      codeRow,
+    );
+    const unsafeAssociations = [
+      followingProduct,
+      precedingProduct &&
+      (!precedingProduct.product || precedingProduct.product.rejectionReason)
+        ? precedingProduct
+        : null,
+    ].filter(
+      (association): association is NonNullable<typeof association> =>
+        association !== null,
+    );
+    if (unsafeAssociations.length === 0) continue;
+
+    for (const sourceRowIndex of findReceiptCodeRowIndexes(rows, receiptCode)) {
+      protectedRowIndexes.add(sourceRowIndex);
+    }
+    protectFollowingStackedMultiplierSourceRow(
+      rows,
+      codeRow,
+      visualRows[codeRowIndex + 1],
+      multiplierOccurrences,
+      protectedRowIndexes,
+    );
+    for (const { product } of unsafeAssociations) {
+      if (!product) continue;
+      for (const sourceRowIndex of findSourceRowIndexes(
+        rows,
+        receiptCode,
+        product.rawName,
+      )) {
+        protectedRowIndexes.add(sourceRowIndex);
+      }
+    }
+  }
+  return protectedRowIndexes;
+}
+
+function toUntrustedStackedProductAssociation(
+  productRow: LayoutVisualRow | undefined,
+  codeRow: LayoutVisualRow,
+) {
+  if (
+    !productRow ||
+    !isPotentialStackedProductRowForProtection(productRow) ||
+    stackedRowDistance(productRow, codeRow) === null
+  ) {
+    return null;
+  }
+
+  return {
+    productRow,
+    product: readStackedProductRow(productRow),
+  };
+}
+
+function isPotentialStackedProductRowForProtection(
+  productRow: LayoutVisualRow | undefined,
+) {
+  if (!productRow) return false;
+  const productTokens = productRow.tokens.filter(
+    (token) => token.centerX >= LAYOUT_STACKED_PRODUCT_COLUMN_MIN_X,
+  );
+  if (
+    productTokens.length === 0 ||
+    productTokens.some((token) => STACKED_UNIT_PRICE_LABEL_PATTERN.test(token.text))
+  ) {
+    return false;
+  }
+
+  const productText = sortTokensRightToLeft(productTokens)
+    .map((token) => token.text)
+    .join(" ");
+  const rejectionReason = classifyRejectedProductSectionRow(productText);
+  return (
+    (!rejectionReason || rejectionReason === "promo_or_discount") &&
+    cleanStackedProductName(productText) !== null
+  );
+}
+
+function readStackedProductRow(productRow: LayoutVisualRow | undefined) {
+  if (!productRow) return null;
+  const productTokens = productRow.tokens.filter(
+    (token) => token.centerX >= LAYOUT_STACKED_PRODUCT_COLUMN_MIN_X,
+  );
+  if (
+    productTokens.length === 0 ||
+    productTokens.some((token) => STACKED_UNIT_PRICE_LABEL_PATTERN.test(token.text))
+  ) {
+    return null;
+  }
+
+  const productText = sortTokensRightToLeft(productTokens)
+    .map((token) => token.text)
+    .join(" ");
+  if (chooseSourceCode(productText) || hasEmbeddedShortStackedSourceCode(productTokens)) {
+    return null;
+  }
+  const rejectionReason = classifyRejectedProductSectionRow(productText);
+  if (rejectionReason && rejectionReason !== "promo_or_discount") return null;
+
+  const rawName = cleanStackedProductName(productText);
+  return rawName ? { productTokens, rawName, rejectionReason } : null;
+}
+
+function hasEmbeddedShortStackedSourceCode(productTokens: LayoutTokenModel[]) {
+  const sortedTokens = sortTokensRightToLeft(productTokens);
+  return sortedTokens.some((token, index) => {
+    if (
+      token.centerX < LAYOUT_STACKED_CODE_COLUMN_MIN_X ||
+      !STACKED_SHORT_SOURCE_CODE_PATTERN.test(token.text)
+    ) {
+      return false;
+    }
+
+    const neighbors = [sortedTokens[index - 1], sortedTokens[index + 1]].filter(
+      (neighbor): neighbor is LayoutTokenModel => Boolean(neighbor),
+    );
+    return !neighbors.some((neighbor) =>
+      STACKED_PACKAGE_UNIT_PATTERN.test(neighbor.text),
+    );
+  });
+}
+
+function stackedRowDistance(left: LayoutVisualRow, right: LayoutVisualRow) {
+  if (left.pageIndex !== right.pageIndex) return null;
+  const distanceY = Math.abs(right.centerY - left.centerY);
+  return distanceY > LAYOUT_ROW_Y_TOLERANCE &&
+    distanceY <= LAYOUT_STACKED_ROW_Y_TOLERANCE
+    ? distanceY
+    : null;
+}
+
+function readStackedSourceCode(row: LayoutVisualRow) {
+  if (row.tokens.length !== 1) return null;
+  const [token] = row.tokens;
+  if (token.centerX < LAYOUT_STACKED_CODE_COLUMN_MIN_X) return null;
+  return STACKED_SOURCE_CODE_PATTERN.test(token.text) ? token.text : null;
+}
+
+function areAdjacentStackedRows(
+  precedingRow: LayoutVisualRow,
+  followingRow: LayoutVisualRow,
+) {
+  return (
+    followingRow.centerY > precedingRow.centerY &&
+    stackedRowDistance(precedingRow, followingRow) !== null
+  );
+}
+
+function indexLayoutMultiplierOccurrences(visualRows: LayoutVisualRow[]) {
+  const occurrences = new Map<LayoutVisualRow, string>();
+  for (const visualRow of visualRows) {
+    const multiplier = parseUnitMultiplier(
+      sortTokensRightToLeft(visualRow.tokens)
+        .map((token) => token.text)
+        .join(" "),
+    );
+    if (!multiplier) continue;
+    occurrences.set(visualRow, multiplierEvidenceKey(multiplier));
+  }
+  return occurrences;
+}
+
+function protectFollowingStackedMultiplierSourceRow(
+  rows: string[],
+  codeRow: LayoutVisualRow,
+  followingRow: LayoutVisualRow | undefined,
+  multiplierOccurrences: Map<LayoutVisualRow, string>,
+  protectedRowIndexes: Set<number>,
+) {
+  if (!followingRow || !areAdjacentStackedRows(codeRow, followingRow)) return;
+  const targetEvidenceKey = multiplierOccurrences.get(followingRow);
+  if (!targetEvidenceKey) return;
+
+  for (let rowIndex = 0; rowIndex < rows.length; rowIndex += 1) {
+    const multiplier = parseStandaloneUnitMultiplier(rows[rowIndex]);
+    if (multiplier && multiplierEvidenceKey(multiplier) === targetEvidenceKey) {
+      protectedRowIndexes.add(rowIndex);
+    }
+  }
+}
+
+function parseStandaloneUnitMultiplier(value: string) {
+  if (!STANDALONE_UNIT_MULTIPLIER_PATTERN.test(value)) return null;
+  return parseUnitMultiplier(value);
+}
+
+function multiplierEvidenceKey(multiplier: {
+  unitPrice: number;
+  quantity: number;
+}) {
+  return `${multiplier.unitPrice}:${multiplier.quantity}`;
+}
+
+function cleanStackedProductName(value: string) {
+  const cleaned = value
+    .replace(UNIT_MARKER_PATTERN, "")
+    .replace(LEADING_NOISE_NUMBER_PATTERN, "")
+    .replace(/[^\p{L}\p{N}%.'"״׳/ -]+/gu, " ")
+    .replace(/\s+/gu, " ")
+    .trim();
+
+  if (!/[\u0590-\u05ff]/u.test(cleaned)) return null;
+  if (cleaned.length < 2) return null;
+  return cleaned;
+}
+
+function extractStackedPackagedPriceEvidence(
+  productRow: LayoutVisualRow,
+) {
+  const lineTotalTokens = productRow.tokens.filter(
+    (token) =>
+      token.centerX < LAYOUT_STACKED_TOTAL_COLUMN_MAX_X &&
+      parsePriceToken(token.text) !== null,
+  );
+  const quantityTokens = productRow.tokens.filter(
+    (token) =>
+      token.centerX >= LAYOUT_STACKED_QUANTITY_COLUMN_MIN_X &&
+      token.centerX < LAYOUT_STACKED_QUANTITY_COLUMN_MAX_X &&
+      parseQuantity(token.text) !== null,
+  );
+  if (lineTotalTokens.length !== 1 || quantityTokens.length !== 1) return null;
+  const lineTotal = parsePriceToken(lineTotalTokens[0].text);
+  const quantity = parseQuantity(quantityTokens[0].text);
+  if (lineTotal === null || quantity !== 1) return null;
+
+  return {
+    lineTotal,
+    quantity: 1,
+    unitPrice: lineTotal,
+    warnings: [] as string[],
+  };
+}
+
+function extractFollowingStackedWeightedPriceEvidence(
+  codeRow: LayoutVisualRow,
+  priceRow: LayoutVisualRow | undefined,
+) {
+  if (!priceRow || !areAdjacentStackedRows(codeRow, priceRow)) return null;
+  if (priceRow.tokens.some((token) => token.text.includes("-"))) return null;
+
+  const unitLabel = priceRow.tokens.find((token) =>
+    STACKED_UNIT_PRICE_LABEL_PATTERN.test(token.text),
+  );
+  const weightLabel = priceRow.tokens.find((token) =>
+    STACKED_WEIGHT_LABEL_PATTERN.test(token.text),
+  );
+  if (!unitLabel || !weightLabel || weightLabel.centerX >= unitLabel.centerX) {
+    return null;
+  }
+
+  const unitPriceCandidate = priceRow.tokens
+    .filter(
+      (token) =>
+        token.centerX > weightLabel.centerX &&
+        token.centerX < unitLabel.centerX,
+    )
+    .map((token) => ({ token, value: parseFlexiblePositiveNumber(token.text) }))
+    .filter(
+      (candidate): candidate is { token: LayoutTokenModel; value: number } =>
+        candidate.value !== null,
+    )
+    .sort((left, right) => right.token.centerX - left.token.centerX)[0];
+  const quantityCandidate = priceRow.tokens
+    .filter((token) => token.centerX < weightLabel.centerX)
+    .map((token) => ({ token, value: parseFlexiblePositiveNumber(token.text) }))
+    .filter(
+      (candidate): candidate is { token: LayoutTokenModel; value: number } =>
+        candidate.value !== null,
+    )
+    .sort((left, right) => right.token.centerX - left.token.centerX)[0];
+  const lineTotalCandidate = priceRow.tokens
+    .map((token) => ({ token, value: parsePriceToken(token.text) }))
+    .filter(
+      (candidate): candidate is { token: LayoutTokenModel; value: number } =>
+        candidate.value !== null,
+    )
+    .sort((left, right) => left.token.centerX - right.token.centerX)[0];
+  if (!unitPriceCandidate || !quantityCandidate || !lineTotalCandidate) return null;
+
+  const expectedLineTotal = roundMoney(
+    unitPriceCandidate.value * quantityCandidate.value,
+  );
+  if (
+    Math.abs(expectedLineTotal - roundMoney(lineTotalCandidate.value)) <=
+    MONEY_TOLERANCE
+  ) {
+    return {
+      lineTotal: roundMoney(lineTotalCandidate.value),
+      quantity: quantityCandidate.value,
+      unitPrice: unitPriceCandidate.value,
+      warnings: [] as string[],
+    };
+  }
+
+  return {
+    lineTotal: roundMoney(lineTotalCandidate.value),
+    quantity: null,
+    unitPrice: null,
+    warnings: ["layout_multiplier_unreconciled"],
+  };
+}
+
+function parseFlexiblePositiveNumber(value: string) {
+  if (!/^\d{1,4}(?:[.,]\d{1,3})?$/u.test(value)) return null;
+  return parseQuantity(value);
 }
 
 function parseGenericColumnarCodeNameBlock(
@@ -259,6 +723,7 @@ function parseGenericColumnarCodeNameBlock(
   const emptyResult = {
     candidates: [],
     consumedRowIndexes: new Set<number>(),
+    protectedStackedRowIndexes: new Set<number>(),
     rejectedRows: [],
   };
 
@@ -303,6 +768,7 @@ function parseGenericColumnarCodeNameBlock(
         (_, index) => productStartIndex + index,
       ),
     ),
+    protectedStackedRowIndexes: new Set<number>(),
     rejectedRows: collected.rejectedRows,
   };
 }
@@ -578,7 +1044,7 @@ function isLayoutPriceEvidenceToken(token: LayoutTokenModel) {
   return (
     parsePriceToken(token.text) !== null ||
     parseQuantity(token.text) !== null ||
-    /^(?:x|X|×)$/u.test(token.text)
+    /^(?:x|X|×|\*)$/u.test(token.text)
   );
 }
 
@@ -684,18 +1150,85 @@ function dedupeProductCandidates(candidates: ProductCandidate[]) {
 }
 
 function dedupeNormalizedCandidates(candidates: NormalizedReceiptRowCandidate[]) {
-  const seen = new Set<string>();
+  const candidatesByProduct = new Map<string, NormalizedReceiptRowCandidate[]>();
   const deduped: NormalizedReceiptRowCandidate[] = [];
   for (const candidate of candidates) {
     const key = `${candidate.receiptCode ?? ""}\u0000${candidate.rawName}`;
-    if (seen.has(key)) continue;
-    seen.add(key);
-    deduped.push({
+    const priorCandidates = candidatesByProduct.get(key) ?? [];
+    if (priorCandidates.some((prior) => isSameCandidateOccurrence(prior, candidate))) {
+      continue;
+    }
+    const normalizedCandidate = {
       ...candidate,
       receiptRowId: `receipt_row_${deduped.length + 1}`,
-    });
+    };
+    priorCandidates.push(normalizedCandidate);
+    candidatesByProduct.set(key, priorCandidates);
+    deduped.push(normalizedCandidate);
   }
   return deduped;
+}
+
+function isSameCandidateOccurrence(
+  left: NormalizedReceiptRowCandidate,
+  right: NormalizedReceiptRowCandidate,
+) {
+  if (
+    left.layoutPageIndex !== undefined &&
+    left.layoutCenterY !== undefined &&
+    right.layoutPageIndex !== undefined &&
+    right.layoutCenterY !== undefined
+  ) {
+    return (
+      left.layoutPageIndex === right.layoutPageIndex &&
+      Math.abs(left.layoutCenterY - right.layoutCenterY) <= LAYOUT_ROW_Y_TOLERANCE
+    );
+  }
+
+  const leftRows = new Set(left.sourceRowIndexes);
+  if (right.sourceRowIndexes.some((rowIndex) => leftRows.has(rowIndex))) return true;
+  return left.sourceRowIndexes.length === 0 || right.sourceRowIndexes.length === 0;
+}
+
+function assignLayoutSourceOccurrences(
+  candidates: NormalizedReceiptRowCandidate[],
+  rows: string[],
+) {
+  const occurrenceByCandidate = new Map<NormalizedReceiptRowCandidate, number>();
+  const occurrenceCounts = new Map<string, number>();
+  const positionedCandidates = candidates
+    .filter(
+      (candidate) =>
+        candidate.receiptCode &&
+        candidate.layoutPageIndex !== undefined &&
+        candidate.layoutCenterY !== undefined,
+    )
+    .sort(
+      (left, right) =>
+        (left.layoutPageIndex ?? 0) - (right.layoutPageIndex ?? 0) ||
+        (left.layoutCenterY ?? 0) - (right.layoutCenterY ?? 0),
+    );
+
+  for (const candidate of positionedCandidates) {
+    const key = `${candidate.receiptCode ?? ""}\u0000${candidate.rawName}`;
+    const occurrenceIndex = occurrenceCounts.get(key) ?? 0;
+    occurrenceByCandidate.set(candidate, occurrenceIndex);
+    occurrenceCounts.set(key, occurrenceIndex + 1);
+  }
+
+  return candidates.map((candidate) => {
+    const occurrenceIndex = occurrenceByCandidate.get(candidate);
+    if (occurrenceIndex === undefined || !candidate.receiptCode) return candidate;
+    const sourceRowIndexes = findSourceRowIndexes(
+      rows,
+      candidate.receiptCode,
+      candidate.rawName,
+      occurrenceIndex,
+    );
+    return sourceRowIndexes.length > 0
+      ? { ...candidate, sourceRowIndexes }
+      : candidate;
+  });
 }
 
 function groupLayoutTokensIntoRows(
@@ -802,22 +1335,46 @@ function averageLayoutConfidence(tokens: LayoutTokenModel[]) {
   );
 }
 
-function findSourceRowIndexes(rows: string[], receiptCode: string, rawName: string) {
+function findSourceRowIndexes(
+  rows: string[],
+  receiptCode: string,
+  rawName: string,
+  occurrenceIndex?: number,
+) {
   const requiredNameTokens = extractSourceRowNameTokens(rawName);
-  return rows.reduce<number[]>((indexes, row, rowIndex) => {
-    if (row.includes(receiptCode)) {
-      indexes.push(rowIndex);
-      return indexes;
-    }
-
+  const codeIndexes = findReceiptCodeRowIndexes(rows, receiptCode);
+  const nameIndexes: number[] = [];
+  rows.forEach((row, rowIndex) => {
     if (
       !rowContainsDifferentSourceCode(row, receiptCode) &&
       rowContainsRequiredNameEvidence(row, requiredNameTokens)
     ) {
-      indexes.push(rowIndex);
+      nameIndexes.push(rowIndex);
     }
+  });
+
+  if (occurrenceIndex === undefined) {
+    return [...new Set([...codeIndexes, ...nameIndexes])].sort((left, right) => left - right);
+  }
+
+  return [codeIndexes[occurrenceIndex], nameIndexes[occurrenceIndex]]
+    .filter((rowIndex): rowIndex is number => rowIndex !== undefined)
+    .filter((rowIndex, index, indexes) => indexes.indexOf(rowIndex) === index)
+    .sort((left, right) => left - right);
+}
+
+function findReceiptCodeRowIndexes(rows: string[], receiptCode: string) {
+  return rows.reduce<number[]>((indexes, row, rowIndex) => {
+    if (rowContainsExactReceiptCode(row, receiptCode)) indexes.push(rowIndex);
     return indexes;
   }, []);
+}
+
+function rowContainsExactReceiptCode(row: string, receiptCode: string) {
+  return row
+    .split(/[^\p{L}\p{N}]+/u)
+    .filter(Boolean)
+    .includes(receiptCode);
 }
 
 function rowContainsDifferentSourceCode(row: string, receiptCode: string) {
@@ -840,7 +1397,9 @@ function rowContainsRequiredNameEvidence(row: string, requiredNameTokens: string
 
 function hasInlinePriceEvidence(rows: string[], receiptCode: string) {
   return rows.some(
-    (row) => row.includes(receiptCode) && [...row.matchAll(PRICE_PATTERN)].length > 0,
+    (row) =>
+      rowContainsExactReceiptCode(row, receiptCode) &&
+      [...row.matchAll(PRICE_PATTERN)].length > 0,
   );
 }
 

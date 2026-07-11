@@ -9,7 +9,7 @@ import {
 
 const MAX_OCR_LINES = 80;
 const SUMMARY_OR_PAYMENT_HINTS =
-  /(?:סה["'״׳]?כ|לתשלום|מע["'״׳]?מ|אשראי|מזומן|עודף|כרטיס|חשבונית|קבלה|טלפון|ת\.פ|ח\.פ|קופה|קופאי|פתלית|לקוח\/?ה\s*יקר\/?ה|בקניה\s+זו|חסכת\s+ש["'״׳]?ח|עיגול\s+חשבון)/u;
+  /(?:סה["'״׳]?כ|לתשלום|מע["'״׳]?מ|אשראי|מזומן|עודף|כרטיס|חשבונית|קבלה|טלפון|ת\.פ|ח\.פ|קופה|קופאי|פתלית|דיינרס|ויזה|ישראכרט|מאסטרקארד|אמריקן\s*אקספרס|לקוח\/?ה\s*יקר\/?ה|בקניה\s+זו|חסכת\s+ש["'״׳]?ח|עיגול\s+חשבון)/u;
 const NON_PRODUCT_SERVICE_LINE_HINTS =
   /(?:דמי\s*משלוח|משלוח\s*[-–—]|משלוח\s*$|פי?קדון)/u;
 const RECEIPT_TOTAL_HINT = /(?:לתשלום|ל\s*ת\s*ש\s*ל\s*ו\s*ם)/u;
@@ -99,6 +99,8 @@ export function parseHebrewReceiptTextWithDiagnostics(
 ): HebrewReceiptParseResult {
   const parsedLines: ReceiptLineInput[] = [];
   const pendingStandaloneMultipliers: UnitPriceMultiplier[] = [];
+  let standaloneMultiplierLookbackFloor = 0;
+  let protectedMultiplierAssociationOpen = false;
   const rows = text
     .split(/\r?\n/u)
     .map((line) => normalizeOcrLine(line))
@@ -107,6 +109,17 @@ export function parseHebrewReceiptTextWithDiagnostics(
     layout: options.ocrLayout,
   });
   const consumedIntakeRows = normalizedIntake.consumedRowIndexes;
+  const protectedStackedIntakeRows = new Set(
+    [
+      ...normalizedIntake.protectedStackedRowIndexes,
+      ...normalizedIntake.candidates
+        .filter(
+          (candidate) =>
+            candidate.extractionStrategy === "layout_stacked_code_product_row",
+        )
+        .flatMap((candidate) => candidate.sourceRowIndexes),
+    ],
+  );
   for (const intakeLine of toReceiptLines(normalizedIntake.candidates)) {
     if (parsedLines.length >= MAX_OCR_LINES) break;
     parsedLines.push({
@@ -122,13 +135,31 @@ export function parseHebrewReceiptTextWithDiagnostics(
 
   for (let rowIndex = 0; rowIndex < rows.length; rowIndex += 1) {
     if (parsedLines.length >= MAX_OCR_LINES) break;
+    if (protectedStackedIntakeRows.has(rowIndex)) {
+      pendingStandaloneMultipliers.length = 0;
+      standaloneMultiplierLookbackFloor = parsedLines.length;
+      protectedMultiplierAssociationOpen = true;
+      continue;
+    }
     const splitRow = parseSplitCodePriceRows(
       rows,
       rowIndex,
       parsedLines.length,
     );
     if (splitRow) {
+      if (
+        rangeContainsProtectedIntakeRow(
+          rowIndex,
+          splitRow.nextIndex,
+          protectedStackedIntakeRows,
+        )
+      ) {
+        continue;
+      }
       upsertSplitReceiptLine(parsedLines, splitRow.line);
+      if (parsedLines.length > standaloneMultiplierLookbackFloor) {
+        protectedMultiplierAssociationOpen = false;
+      }
       rowIndex = splitRow.nextIndex - 1;
       continue;
     }
@@ -140,10 +171,22 @@ export function parseHebrewReceiptTextWithDiagnostics(
       parsedLines.length,
     );
     if (columnarBlock) {
+      if (
+        rangeContainsProtectedIntakeRow(
+          rowIndex,
+          columnarBlock.nextIndex,
+          protectedStackedIntakeRows,
+        )
+      ) {
+        continue;
+      }
       for (const columnarLine of columnarBlock.lines) {
         if (parsedLines.length >= MAX_OCR_LINES) break;
         if (hasEquivalentReceiptLine(columnarLine, parsedLines)) continue;
         parsedLines.push(columnarLine);
+      }
+      if (parsedLines.length > standaloneMultiplierLookbackFloor) {
+        protectedMultiplierAssociationOpen = false;
       }
       rowIndex = columnarBlock.nextIndex - 1;
       continue;
@@ -163,13 +206,17 @@ export function parseHebrewReceiptTextWithDiagnostics(
         const attachedToPreviousLine = attachStandaloneMultiplierToPreviousLines(
           parsedLines,
           multiplier,
+          standaloneMultiplierLookbackFloor,
         );
-        if (!attachedToPreviousLine) pendingStandaloneMultipliers.push(multiplier);
+        if (!attachedToPreviousLine && !protectedMultiplierAssociationOpen) {
+          pendingStandaloneMultipliers.push(multiplier);
+        }
       }
       continue;
     }
 
     parsedLines.push(attachPendingMultiplierIfPresent(parsed, pendingStandaloneMultipliers));
+    protectedMultiplierAssociationOpen = false;
   }
 
   const lines = dropDuplicateUnitPriceFragments(parsedLines);
@@ -186,6 +233,17 @@ export function parseHebrewReceiptTextWithDiagnostics(
   };
 }
 
+function rangeContainsProtectedIntakeRow(
+  startIndex: number,
+  endIndex: number,
+  protectedRowIndexes: Set<number>,
+) {
+  for (let rowIndex = startIndex; rowIndex < endIndex; rowIndex += 1) {
+    if (protectedRowIndexes.has(rowIndex)) return true;
+  }
+  return false;
+}
+
 function toReceiptLines(
   candidates: ReturnType<typeof normalizeHebrewReceiptIntakeRows>["candidates"],
 ): ReceiptLineInput[] {
@@ -196,7 +254,8 @@ function toReceiptLines(
       rawName: candidate.rawName,
       rawNameSource:
         candidate.extractionStrategy === "columnar_code_name_block" ||
-        candidate.extractionStrategy === "layout_columnar_code_name_row"
+        candidate.extractionStrategy === "layout_columnar_code_name_row" ||
+        candidate.extractionStrategy === "layout_stacked_code_product_row"
           ? "columnar"
           : "inline",
       itemCode: candidate.receiptCode ?? null,
@@ -218,6 +277,9 @@ function hasBlockedColumnarPriceWarning(warnings: string[]) {
 function normalizedCandidatePriceComparisonBasis(
   candidate: ReturnType<typeof normalizeHebrewReceiptIntakeRows>["candidates"][number],
 ): ReceiptLineInput["priceComparisonBasis"] {
+  if (candidate.warnings.includes("layout_multiplier_unreconciled")) {
+    return "blocked_multiplier";
+  }
   if (hasBlockedColumnarPriceWarning(candidate.warnings)) {
     return "blocked_columnar_price";
   }
@@ -1243,12 +1305,13 @@ function attachMultiplierToLine(
 function attachStandaloneMultiplierToPreviousLines(
   parsedLines: ReceiptLineInput[],
   multiplier: UnitPriceMultiplier,
+  minimumLineIndex = 0,
 ) {
   if (parsedLines.length === 0) return false;
 
   const matchIndexes: number[] = [];
   const startIndex = Math.max(
-    0,
+    minimumLineIndex,
     parsedLines.length - STANDALONE_MULTIPLIER_LOOKBACK_ROWS,
   );
 
