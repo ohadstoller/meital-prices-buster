@@ -1,5 +1,5 @@
 #!/usr/bin/env tsx
-import { mkdir, writeFile } from "node:fs/promises";
+import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { createRequire } from "node:module";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -13,6 +13,16 @@ import {
   type InsightPointerCanonicalActivationReport,
   type InsightPointerProofReport,
 } from "../../src/lib/product-insights/insight-pointer-proof";
+import {
+  buildSemanticPointerQuarantineIndex,
+  isSemanticPointerPairQuarantined,
+  type SemanticPointerQuarantineIndex,
+} from "../../src/lib/product-insights/semantic-pointer-quarantine";
+import {
+  readSemanticPointerCorpusEvidence,
+  sha256FileContents,
+  type SemanticPointerCorpusEvidence,
+} from "../../src/lib/product-insights/semantic-pointer-promotion";
 
 const require = createRequire(import.meta.url);
 const { Client } = require("pg") as {
@@ -27,12 +37,20 @@ const REPO_ROOT = path.resolve(WEB_ROOT, "..");
 const DEFAULT_DATABASE_URL = "postgresql:///meital_combined_top10_local_20260629";
 const DEFAULT_OUTPUT_DIR = path.join(
   REPO_ROOT,
-  "docs/data/insight-pointer-expanded-2026-07-09",
+  "docs/data/insight-pointer-semantic-v2-2026-07-12/generated",
+);
+const DEFAULT_QUARANTINE_MANIFEST_PATH = path.join(
+  REPO_ROOT,
+  "docs/data/insight-pointer-semantic-v2-2026-07-12/quarantine-manifest.json",
+);
+const DEFAULT_CORPUS_MANIFEST_PATH = path.join(
+  REPO_ROOT,
+  "docs/data/insight-pointer-semantic-v2-2026-07-12/corpus/manifest.json",
 );
 const READ_ONLY_GUARD = "BEGIN READ ONLY";
 const POINTER_COPY_REVIEWER = "user_supplied_pointer_copy";
 const DEFAULT_COMMAND_ARGS =
-  "--database-url postgresql:///meital_combined_top10_local_20260629 --output-dir docs/data/insight-pointer-expanded-2026-07-09 --no-anchor-limit --example-limit 12 --format json";
+  "--database-url postgresql:///meital_combined_top10_local_20260629 --output-dir docs/data/insight-pointer-semantic-v2-2026-07-12/generated --quarantine-manifest docs/data/insight-pointer-semantic-v2-2026-07-12/quarantine-manifest.json --no-anchor-limit --example-limit 12 --format json";
 
 interface PgClientConfig {
   connectionString: string;
@@ -55,28 +73,44 @@ interface PgClient {
   ): Promise<QueryResult<Row>>;
 }
 
-interface CliOptions {
+export interface InsightPointerProofCliOptions {
+  allowNonLocalDb: boolean;
+  corpusManifestPath: string;
+  databaseEnv: "DATABASE_URL" | "DATABASE_PUBLIC_URL" | null;
   databaseUrl: string;
-  databaseUrlSource: "default" | "cli" | "env";
+  databaseUrlSource:
+    | "default"
+    | "cli"
+    | "env:DATABASE_URL"
+    | "env:DATABASE_PUBLIC_URL";
   exampleLimit: number;
   format: "json";
   outputDir: string;
   perPointerLimit: number | null;
+  quarantineManifestPath: string;
 }
 
 interface InsightPointerProofArtifactMetadata {
   commandArgs: string[];
+  corpusHash: string;
+  corpusManifestFileHash: string;
+  corpusManifestPath: string;
   databaseName: string | null;
   databaseUrlRedacted: string;
-  databaseUrlSource: "default" | "cli" | "env";
+  databaseUrlSource: InsightPointerProofCliOptions["databaseUrlSource"];
   generatedAt: string;
+  hostileCorpusHash: string;
   mode: "read_only_pointer_proof";
+  quarantineManifestHash: string;
+  quarantineManifestPath: string;
+  quarantineRevision: number;
   readOnlyGuard: typeof READ_ONLY_GUARD;
 }
 
 interface CatalogEvidenceDbRow {
   barcode_kind: string | null;
   brand: string | null;
+  canonical_assignment_count: string | number | null;
   canonical_name: string | null;
   canonical_product_id: string | null;
   category: string | null;
@@ -89,14 +123,30 @@ interface CatalogEvidenceDbRow {
   price_row_count: string | number | null;
   source_item_code: string | null;
   source_item_name: string | null;
+  source_chain_id: string | null;
   source_product_id: string;
   store_count: string | number | null;
 }
 
+interface ActiveGeneratedPointerClaimDbRow {
+  anchor_family_key: string | null;
+  canonical_product_id: string;
+  source_key: string | null;
+}
+
 async function main() {
   const args = process.argv.slice(2);
-  const options = parseArgs(args);
-  const metadata = buildArtifactMetadata(options, args);
+  const options = parseInsightPointerProofArgs(args);
+  const quarantineIndex = await loadQuarantineIndex(
+    options.quarantineManifestPath,
+  );
+  const corpusEvidence = await loadCorpusEvidence(options.corpusManifestPath);
+  const metadata = buildArtifactMetadata(
+    options,
+    args,
+    quarantineIndex,
+    corpusEvidence,
+  );
   const client = new Client({
     connectionString: options.databaseUrl,
     ssl: pgSslConfig(),
@@ -109,6 +159,7 @@ async function main() {
     readOnlyTransactionOpen = true;
 
     const catalogEvidence = await queryOperationalCatalogEvidence(client);
+    const activePointerClaims = await queryActiveGeneratedPointerClaims(client);
     await client.query("COMMIT");
     readOnlyTransactionOpen = false;
 
@@ -118,6 +169,21 @@ async function main() {
       generatedAt: metadata.generatedAt,
       perPointerLimit: options.perPointerLimit,
       pointerSpecs: INSIGHT_POINTER_PROOF_SPECS,
+      semanticSafetyContext: {
+        hostileCorpusHash: corpusEvidence.hostileCorpusHash,
+        hasUnresolvedConflict: (pointerId, canonicalProductId) =>
+          Array.from(activePointerClaims.get(canonicalProductId) ?? []).some(
+            (claimedPointerId) => claimedPointerId !== pointerId,
+          ),
+        isQuarantined: (pointerId, canonicalProductId, currentEvidenceHashes) =>
+          isSemanticPointerPairQuarantined(
+            quarantineIndex,
+            pointerId,
+            canonicalProductId,
+            currentEvidenceHashes,
+          ),
+        quarantineRevision: `${quarantineIndex.revision}:${quarantineIndex.manifestHash}`,
+      },
       source: {
         databaseName: metadata.databaseName,
         databaseUrlRedacted: metadata.databaseUrlRedacted,
@@ -177,7 +243,51 @@ async function main() {
   }
 }
 
-async function queryOperationalCatalogEvidence(
+async function queryActiveGeneratedPointerClaims(
+  client: PgClient,
+): Promise<ReadonlyMap<string, ReadonlySet<string>>> {
+  const result = await client.query<ActiveGeneratedPointerClaimDbRow>(
+    `
+      SELECT
+        canonical_product_id::text AS canonical_product_id,
+        source_key,
+        metadata->>'anchorFamilyKey' AS anchor_family_key
+      FROM insights
+      WHERE active = true
+        AND canonical_product_id IS NOT NULL
+        AND COALESCE(source_key, '') LIKE 'generated:v%:exact_product:%'
+      ORDER BY canonical_product_id, source_key, id
+    `,
+  );
+  const claims = new Map<string, Set<string>>();
+  for (const row of result.rows) {
+    const pointerId = pointerIdFromGeneratedClaim(row);
+    const pointerIds = claims.get(row.canonical_product_id) ?? new Set<string>();
+    pointerIds.add(pointerId ?? "__invalid_generated_pointer_claim__");
+    claims.set(row.canonical_product_id, pointerIds);
+  }
+  return claims;
+}
+
+function pointerIdFromGeneratedClaim(
+  row: ActiveGeneratedPointerClaimDbRow,
+): string | null {
+  const sourceAnchor = row.source_key?.split(":")[3] ?? null;
+  const anchors = [sourceAnchor, row.anchor_family_key].filter(
+    (value): value is string => Boolean(value),
+  );
+  const pointerIds = new Set(
+    anchors.flatMap((anchor) => {
+      const suffix = `_${row.canonical_product_id}`;
+      if (!anchor.startsWith("cp_") || !anchor.endsWith(suffix)) return [];
+      const pointerId = anchor.slice(3, -suffix.length);
+      return /^[a-z0-9][a-z0-9_-]*$/u.test(pointerId) ? [pointerId] : [];
+    }),
+  );
+  return pointerIds.size === 1 ? Array.from(pointerIds)[0] ?? null : null;
+}
+
+export async function queryOperationalCatalogEvidence(
   client: PgClient,
 ): Promise<InsightCatalogEvidenceRow[]> {
   const result = await client.query<CatalogEvidenceDbRow>(
@@ -195,11 +305,12 @@ async function queryOperationalCatalogEvidence(
         JOIN stores ON stores.id = effective_store_prices.store_id
         GROUP BY effective_store_prices.source_product_id
       ),
-      canonical_votes AS (
-        SELECT DISTINCT ON (effective_store_prices.source_product_id)
+      canonical_vote_counts AS (
+        SELECT
           effective_store_prices.source_product_id,
           effective_store_prices.canonical_product_id::text AS canonical_product_id,
-          canonical_products.canonical_name
+          canonical_products.canonical_name,
+          COUNT(*) AS vote_count
         FROM effective_store_prices
         JOIN canonical_products
           ON canonical_products.id = effective_store_prices.canonical_product_id
@@ -209,10 +320,33 @@ async function queryOperationalCatalogEvidence(
           effective_store_prices.source_product_id,
           effective_store_prices.canonical_product_id,
           canonical_products.canonical_name
-        ORDER BY effective_store_prices.source_product_id, COUNT(*) DESC
+      ),
+      canonical_ranked AS (
+        SELECT
+          canonical_vote_counts.*,
+          COUNT(*) OVER (
+            PARTITION BY canonical_vote_counts.source_product_id
+          ) AS canonical_assignment_count,
+          ROW_NUMBER() OVER (
+            PARTITION BY canonical_vote_counts.source_product_id
+            ORDER BY
+              canonical_vote_counts.vote_count DESC,
+              canonical_vote_counts.canonical_product_id ASC
+          ) AS canonical_rank
+        FROM canonical_vote_counts
+      ),
+      canonical_votes AS (
+        SELECT
+          source_product_id,
+          canonical_product_id,
+          canonical_name,
+          canonical_assignment_count
+        FROM canonical_ranked
+        WHERE canonical_rank = 1
       )
       SELECT
         source_products.id::text AS source_product_id,
+        source_products.chain_id::text AS source_chain_id,
         source_products.source_item_code,
         source_products.source_item_name,
         source_products.normalized_name,
@@ -222,6 +356,7 @@ async function queryOperationalCatalogEvidence(
         source_products.barcode_kind,
         canonical_votes.canonical_product_id,
         canonical_votes.canonical_name,
+        canonical_votes.canonical_assignment_count::text AS canonical_assignment_count,
         price_stats.chain_count::text AS chain_count,
         price_stats.store_count::text AS store_count,
         price_stats.price_row_count::text AS price_row_count,
@@ -252,6 +387,8 @@ async function queryOperationalCatalogEvidence(
     return {
       barcodeKind: row.barcode_kind ?? "unknown",
       brand: row.brand,
+      canonicalAssignmentConflict:
+        numberValue(row.canonical_assignment_count) > 1,
       canonicalName: row.canonical_name,
       canonicalProductId: row.canonical_product_id,
       category: row.category,
@@ -263,6 +400,7 @@ async function queryOperationalCatalogEvidence(
       normalizedName,
       priceRowCount: numberValue(row.price_row_count),
       seedRank: 0,
+      sourceChainId: row.source_chain_id ?? "",
       sourceItemCode,
       sourceItemName,
       sourceProductId: row.source_product_id,
@@ -305,6 +443,11 @@ async function writeReportArtifacts(
     writeFile(
       path.join(outputDir, "examples.jsonl"),
       serializeJsonl(report.examples),
+      "utf8",
+    ),
+    writeFile(
+      path.join(outputDir, "semantic-decisions.jsonl"),
+      serializeJsonl(report.semanticDecisions),
       "utf8",
     ),
     writeFile(
@@ -368,11 +511,12 @@ ${report.pointerSpecs.length} Hebrew product-name pointers. It does not import
 insights, activate insight rows in a database, write store prices, change
 runtime matching, or call an LLM during scan.
 
-The source-family anchors remain review-only. The exact canonical-product
-activation packet uses the approved pointer copy in the catalog at generation
-time (${metadata.generatedAt.slice(0, 10)}) and is
-importable through the existing generated-insight dry-run contract, but still
-requires a separate explicit DB import before any customer sees it.
+The source-family anchors remain review-only. Legacy v1 exact-canonical rows may
+still satisfy the existing generated-insight dry-run contract. Semantic-v2 rows
+are audit candidates only: they remain blocked unless a complete, current
+promotion packet proves inventory, hostile-corpus, conflict, and quarantine
+gates. The existing importer accepts only v1 rows and cannot write semantic-v2
+rows.
 
 ## Command
 
@@ -387,21 +531,29 @@ pnpm --dir web insights:proof:pointers -- ${metadata.commandArgs.length > 0 ? me
 - Database: \`${metadata.databaseName ?? "(unknown)"}\`
 - Read-only guard: \`${metadata.readOnlyGuard}\`
 
+## Semantic safety
+
+- Quarantine revision: \`${metadata.quarantineRevision}\`
+- Quarantine manifest hash: \`${metadata.quarantineManifestHash}\`
+
 ## Files
 
 - \`pointer-specs.json\`: reviewed pointer definitions and token gates.
 - \`anchors.jsonl\`: review-only generated candidate anchors, including
   source-product-family anchors and exact canonical-product anchors.
 - \`examples.jsonl\`: matched, ambiguous, and rejected catalog examples.
+- \`semantic-decisions.jsonl\`: field-aware semantic decisions, including
+  blocked and review-required canonical groups that never become activation rows.
 - \`summary.json\`: full proof report with metadata and safety flags.
 - \`import-dry-run-summary.json\`: existing generated-insight import dry run.
 - \`approved-pointer-copy.json\`: the approved Hebrew pointer texts.
 - \`approved-canonical-candidates.jsonl\`: approved exact canonical-product
   generated candidates, deduped to one row per canonical product.
-- \`approved-canonical-importable-rows.jsonl\`: rows that a later importer can
-  write to \`insights\`.
-- \`approved-canonical-import-dry-run-summary.json\`: dry run proving the
-  approved canonical rows are importable and replay against catalog evidence.
+- \`approved-canonical-importable-rows.jsonl\`: legacy v1 rows accepted by the
+  current dry-run contract. Semantic-v2 rows are excluded until a future scoped
+  importer validates the full promotion packet.
+- \`approved-canonical-import-dry-run-summary.json\`: dry run separating legacy
+  importable rows from semantic-v2 rows that still lack complete promotion gates.
 - \`fake-receipt-e2e-summary.json\`: local fake-receipt scan smoke plus full
   local catalog pointer coverage counts, when generated separately.
 
@@ -435,7 +587,7 @@ The original proof anchors in \`anchors.jsonl\` are intentionally
 
 ## Approved Canonical Activation Dry Run
 
-- Reviewer: \`${approvedCanonicalActivation.reviewer}\`
+- Copy reviewer: \`${approvedCanonicalActivation.reviewer}\`
 - Approved at: \`${approvedCanonicalActivation.approvedAt}\`
 - Approved canonical candidates: ${approvedCanonicalActivation.summary.approvedCanonicalCandidateCount}
 - Source canonical anchors: ${approvedCanonicalActivation.summary.sourceCanonicalAnchorCount}
@@ -446,10 +598,11 @@ The original proof anchors in \`anchors.jsonl\` are intentionally
 - Replay no-match candidates: ${approvedCanonicalDryRun.replay.replayedNoMatchCandidates}
 
 The approved canonical rows use \`scopeType=exact_product\`,
-\`matchScope=exact_only\`, and a populated \`canonicalProductId\`. If those rows
-are later imported into the \`insights\` table, the existing runtime matcher's
-canonical exact-match path will return the approved pointer text for safely
-matched receipt products. No raw OCR substring pointer matching is introduced.
+\`matchScope=exact_only\`, and a populated \`canonicalProductId\`. Legacy v1 rows
+retain their existing review contract. Semantic-v2 rows remain blocked from the
+importable output until complete inventory, hostile-corpus, conflict, and
+quarantine promotion evidence is attached. No raw OCR substring pointer matching
+is introduced.
 
 ## Fake Receipt E2E
 
@@ -463,14 +616,26 @@ function serializeJsonl(values: unknown[]): string {
   return `${values.map((value) => JSON.stringify(value)).join("\n")}\n`;
 }
 
-function parseArgs(argv: string[]): CliOptions {
-  const options: CliOptions = {
-    databaseUrl: process.env.DATABASE_URL ?? DEFAULT_DATABASE_URL,
-    databaseUrlSource: process.env.DATABASE_URL ? "env" : "default",
+const ALLOWED_DATABASE_ENV_NAMES = new Set([
+  "DATABASE_URL",
+  "DATABASE_PUBLIC_URL",
+]);
+
+export function parseInsightPointerProofArgs(
+  argv: string[],
+  env: Readonly<Record<string, string | undefined>> = process.env,
+): InsightPointerProofCliOptions {
+  const options: InsightPointerProofCliOptions = {
+    allowNonLocalDb: false,
+    corpusManifestPath: DEFAULT_CORPUS_MANIFEST_PATH,
+    databaseEnv: null,
+    databaseUrl: DEFAULT_DATABASE_URL,
+    databaseUrlSource: "default",
     exampleLimit: 12,
     format: "json",
     outputDir: DEFAULT_OUTPUT_DIR,
     perPointerLimit: null,
+    quarantineManifestPath: DEFAULT_QUARANTINE_MANIFEST_PATH,
   };
 
   for (let index = 0; index < argv.length; index += 1) {
@@ -478,11 +643,45 @@ function parseArgs(argv: string[]): CliOptions {
     if (arg === "--") {
       continue;
     } else if (arg === "--database-url") {
+      if (options.databaseEnv) {
+        throw new Error("--database-url and --database-env are mutually exclusive.");
+      }
       options.databaseUrl = requireNextArg(argv, index, arg);
       options.databaseUrlSource = "cli";
       index += 1;
+    } else if (arg === "--database-env") {
+      if (options.databaseUrlSource === "cli") {
+        throw new Error("--database-url and --database-env are mutually exclusive.");
+      }
+      const envName = requireNextArg(argv, index, arg);
+      if (!ALLOWED_DATABASE_ENV_NAMES.has(envName)) {
+        throw new Error(
+          "--database-env must be DATABASE_URL or DATABASE_PUBLIC_URL.",
+        );
+      }
+      const databaseUrl = env[envName];
+      if (!databaseUrl) {
+        throw new Error(`Selected database environment variable is unset: ${envName}`);
+      }
+      options.databaseEnv = envName as InsightPointerProofCliOptions["databaseEnv"];
+      options.databaseUrl = databaseUrl;
+      options.databaseUrlSource = `env:${envName}` as
+        InsightPointerProofCliOptions["databaseUrlSource"];
+      index += 1;
+    } else if (arg === "--allow-non-local-db") {
+      options.allowNonLocalDb = true;
+    } else if (arg === "--corpus-manifest") {
+      options.corpusManifestPath = resolveRepoPath(
+        requireNextArg(argv, index, arg),
+      );
+      index += 1;
     } else if (arg === "--output-dir") {
       options.outputDir = resolveRepoPath(requireNextArg(argv, index, arg));
+      index += 1;
+    } else if (arg === "--quarantine-manifest") {
+      options.quarantineManifestPath = resolveRepoPath(
+        requireNextArg(argv, index, arg),
+      );
       index += 1;
     } else if (arg === "--per-pointer-limit") {
       options.perPointerLimit = positiveInteger(
@@ -507,22 +706,92 @@ function parseArgs(argv: string[]): CliOptions {
     }
   }
 
+  assertProofDatabaseTarget(options.databaseUrl, options.allowNonLocalDb);
+
   return options;
 }
 
+export function assertProofDatabaseTarget(
+  value: string,
+  allowNonLocalDb: boolean,
+): void {
+  const parsed = parsePostgresUrl(value);
+  if (allowNonLocalDb || isLocalProofDatabase(parsed)) return;
+  throw new Error(
+    "Non-local proof databases require explicit --allow-non-local-db.",
+  );
+}
+
+function parsePostgresUrl(value: string): URL {
+  let parsed: URL;
+  try {
+    parsed = new URL(value);
+  } catch {
+    throw new Error("Database URL must be a valid PostgreSQL URL.");
+  }
+  if (parsed.protocol !== "postgres:" && parsed.protocol !== "postgresql:") {
+    throw new Error("Database URL must use postgres:// or postgresql://.");
+  }
+  return parsed;
+}
+
+function isLocalProofDatabase(parsed: URL): boolean {
+  const host = parsed.hostname.toLowerCase();
+  const localHost = host === "" || host === "localhost" || host === "127.0.0.1" || host === "::1";
+  const database = decodeURIComponent(parsed.pathname.replace(/^\//u, ""));
+  return localHost && /(?:^|_)(?:local|test)(?:_|$)/iu.test(database);
+}
+
 function buildArtifactMetadata(
-  options: CliOptions,
+  options: InsightPointerProofCliOptions,
   commandArgs: string[],
+  quarantineIndex: SemanticPointerQuarantineIndex,
+  corpusEvidence: SemanticPointerCorpusEvidence,
 ): InsightPointerProofArtifactMetadata {
   return {
     commandArgs: redactCommandArgs(commandArgs.filter((arg) => arg !== "--")),
+    corpusHash: corpusEvidence.corpusHash,
+    corpusManifestFileHash: corpusEvidence.manifestFileHash,
+    corpusManifestPath: path.relative(REPO_ROOT, options.corpusManifestPath),
     databaseName: databaseNameFromUrl(options.databaseUrl),
     databaseUrlRedacted: redactDatabaseUrl(options.databaseUrl),
     databaseUrlSource: options.databaseUrlSource,
     generatedAt: new Date().toISOString(),
+    hostileCorpusHash: corpusEvidence.hostileCorpusHash,
     mode: "read_only_pointer_proof",
+    quarantineManifestHash: quarantineIndex.manifestHash,
+    quarantineManifestPath: path.relative(
+      REPO_ROOT,
+      options.quarantineManifestPath,
+    ),
+    quarantineRevision: quarantineIndex.revision,
     readOnlyGuard: READ_ONLY_GUARD,
   };
+}
+
+async function loadCorpusEvidence(
+  manifestPath: string,
+): Promise<SemanticPointerCorpusEvidence> {
+  const raw = await readFile(manifestPath, "utf8");
+  return readSemanticPointerCorpusEvidence(
+    JSON.parse(raw) as unknown,
+    sha256FileContents(raw),
+  );
+}
+
+async function loadQuarantineIndex(
+  manifestPath: string,
+): Promise<SemanticPointerQuarantineIndex> {
+  const rawManifest = await readFile(manifestPath, "utf8");
+  let parsedManifest: unknown;
+  try {
+    parsedManifest = JSON.parse(rawManifest) as unknown;
+  } catch {
+    throw new Error(
+      `Invalid semantic pointer quarantine manifest JSON: ${manifestPath}`,
+    );
+  }
+  return buildSemanticPointerQuarantineIndex(parsedManifest);
 }
 
 function redactCommandArgs(args: string[]): string[] {
@@ -620,7 +889,11 @@ Usage:
 
 Options:
   --database-url <url>      Read-only catalog database URL. Defaults to DATABASE_URL, then the local proof DB.
+  --database-env <name>     Read the URL without printing/passing it. Allowlist: DATABASE_URL or DATABASE_PUBLIC_URL.
+  --allow-non-local-db      Required when the selected target is not an explicitly local/test database.
+  --corpus-manifest <path>  Frozen corpus manifest supplying separately scoped corpus and hostile-corpus hashes.
   --output-dir <path>       Directory for README.md, pointer-specs.json, anchors.jsonl, examples.jsonl, summary.json, import-dry-run-summary.json.
+  --quarantine-manifest <path>  Exact-pair quarantine manifest. Defaults to the committed semantic-v2 manifest.
   --per-pointer-limit <n>   Candidate anchors to emit per pointer.
   --no-anchor-limit         Emit every matching anchor found in the candidate query.
   --example-limit <n>       Examples to emit per pointer/status.
@@ -632,11 +905,13 @@ an LLM.
 `);
 }
 
-main().catch((error: unknown) => {
-  process.stderr.write(
-    error instanceof Error
-      ? `${process.env.DEBUG_STACK ? (error.stack ?? error.message) : error.message}\n`
-      : `${error}\n`,
-  );
-  process.exitCode = 1;
-});
+if (path.resolve(process.argv[1] ?? "") === __filename) {
+  main().catch((error: unknown) => {
+    process.stderr.write(
+      error instanceof Error
+        ? `${process.env.DEBUG_STACK ? (error.stack ?? error.message) : error.message}\n`
+        : `${error}\n`,
+    );
+    process.exitCode = 1;
+  });
+}

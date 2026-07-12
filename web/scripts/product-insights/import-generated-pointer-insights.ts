@@ -5,6 +5,14 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 import type { GeneratedInsightImportableRow } from "../../src/lib/product-insights/insight-candidate-review";
+import {
+  buildSemanticPointerPairKey,
+  buildSemanticPointerQuarantineIndex,
+  isSemanticPointerPairQuarantined,
+  validateSemanticPointerQuarantineManifest,
+  type SemanticPointerQuarantineIndex,
+  type SemanticPointerQuarantineManifest,
+} from "../../src/lib/product-insights/semantic-pointer-quarantine";
 
 const require = createRequire(import.meta.url);
 const { Client } = require("pg") as {
@@ -20,10 +28,19 @@ const DEFAULT_SOURCE_JSONL = path.join(
   REPO_ROOT,
   "docs/data/insight-pointer-expanded-2026-07-09/approved-canonical-importable-rows.jsonl",
 );
+const DEFAULT_QUARANTINE_MANIFEST = path.join(
+  REPO_ROOT,
+  "docs/data/insight-pointer-semantic-v2-2026-07-12/quarantine-manifest.json",
+);
 const POINTER_SOURCE_KEY_PREFIX = "generated:v1:exact_product:";
 const POINTER_COPY_TEMPLATE_HASH = "pointer_approved_copy_v1";
-const BACKUP_TABLE_NAME = "insights_backup_before_pointer_52_import_20260709";
-const UPSERT_BATCH_SIZE = 500;
+const QUARANTINE_BLOCK_REASON = "quarantined_pointer_canonical_pair";
+const POINTER_WRITE_FREEZE_REASON =
+  "Generated pointer insight writes are frozen while semantic pointer v2 is audit-only. Use dry-run or --verify-only; a dedicated migration must add a fresh backup, one global transaction lock, and post-write quarantine readback before writes can resume.";
+const POINTER_ID_PATTERN = /^[a-z0-9][a-z0-9_-]*$/u;
+const POINTER_EVIDENCE_REF_PATTERN = /^pointer:([a-z0-9][a-z0-9_-]*)$/u;
+const CANONICAL_PRODUCT_ID_PATTERN = /^[1-9]\d*$/u;
+const CANONICAL_EVIDENCE_REF_PATTERN = /^canonical_product:(\d+)$/u;
 
 interface PgClientConfig {
   connectionString: string;
@@ -52,10 +69,22 @@ interface CliOptions {
   databaseUrl: string | null;
   deactivateStale: boolean;
   format: "json";
+  quarantineManifest: string;
   reportDetail: "summary" | "full";
   sourceJsonl: string;
   verifyOnly: boolean;
   write: boolean;
+}
+
+interface QuarantineContext {
+  index: SemanticPointerQuarantineIndex;
+  manifest: SemanticPointerQuarantineManifest;
+  manifestPath: string;
+}
+
+interface QuarantinedExactPair {
+  pointerId: string;
+  canonicalProductId: string;
 }
 
 interface BlockedPointerImportRow {
@@ -93,7 +122,9 @@ interface ImportReport {
     blockedRows: number;
     exactCanonicalRows: number;
     sourceRows: number;
+    deactivatedQuarantinedRows: number;
     deactivatedStaleRows: number;
+    quarantineBlockedRows: number;
     writtenRows: number;
   };
   mode: "dry-run" | "write" | "verify-only";
@@ -111,7 +142,25 @@ interface ImportReport {
       canonical_product_id: string | null;
       product_name: string | null;
     }>;
+    activeQuarantinedPairCount: number;
+    activeQuarantinedRows: Array<{
+      id: string;
+      source_key: string | null;
+      canonical_product_id: string | null;
+      product_name: string | null;
+      pointer_id: string;
+    }>;
     mismatchedRows: Array<{ source_key: string; fields: string[] }>;
+  };
+  quarantine: {
+    blockedSourceRowCount: number;
+    exactPairCount: number;
+    manifestHash: string;
+    manifestPath: string;
+    releaseRecordCount: number;
+    revision: number;
+    stillQuarantinedExactPairCount: number;
+    stillQuarantinedExactPairs: QuarantinedExactPair[];
   };
   source: {
     sourceJsonl: string;
@@ -121,32 +170,12 @@ interface ImportReport {
 
 async function main() {
   const options = parseArgs(process.argv.slice(2));
+  const quarantine = await readQuarantineContext(options.quarantineManifest);
   const sourceRows = await readImportRows(options.sourceJsonl);
-  const report = buildReport(sourceRows, options);
+  const report = buildReport(sourceRows, options, quarantine);
 
   if (options.write) {
-    assertSafeWrite(report, options);
-    const client = createClient(options);
-    await client.connect();
-    try {
-      await client.query("BEGIN");
-      await createBackupTable(client);
-      await upsertInsights(client, report.acceptedRows);
-      if (options.deactivateStale) {
-        report.counts.deactivatedStaleRows = await deactivateStaleRows(
-          client,
-          report.acceptedRows,
-        );
-      }
-      await client.query("COMMIT");
-      report.mode = "write";
-      report.counts.writtenRows = report.acceptedRows.length;
-    } catch (error) {
-      await client.query("ROLLBACK").catch(() => undefined);
-      throw error;
-    } finally {
-      await client.end();
-    }
+    assertGeneratedPointerWriteIsFrozen(options);
   }
 
   if (options.verifyOnly) {
@@ -154,7 +183,12 @@ async function main() {
     await client.connect();
     try {
       report.mode = "verify-only";
-      report.persisted = await verifyPersistedRows(client, report.acceptedRows);
+      report.persisted = await verifyPersistedRows(
+        client,
+        report.acceptedRows,
+        quarantine,
+      );
+      assertPersistedVerificationPassed(report.persisted);
     } finally {
       await client.end();
     }
@@ -177,16 +211,43 @@ async function readImportRows(
     }));
 }
 
+async function readQuarantineContext(
+  manifestPath: string,
+): Promise<QuarantineContext> {
+  let manifest: unknown;
+  try {
+    manifest = JSON.parse(await readFile(manifestPath, "utf8")) as unknown;
+  } catch (error) {
+    throw new Error(
+      `Unable to read semantic pointer quarantine manifest ${manifestPath}: ${errorMessage(error)}`,
+    );
+  }
+
+  const validation = validateSemanticPointerQuarantineManifest(manifest);
+  if (!validation.valid || !validation.manifest) {
+    throw new Error(
+      `Invalid semantic pointer quarantine manifest ${manifestPath}: ${validation.errors.join("; ")}`,
+    );
+  }
+
+  return {
+    index: buildSemanticPointerQuarantineIndex(validation.manifest),
+    manifest: validation.manifest,
+    manifestPath,
+  };
+}
+
 function buildReport(
   sourceRows: Array<{ lineNumber: number; row: GeneratedInsightImportableRow }>,
   options: CliOptions,
+  quarantine: QuarantineContext,
 ): ImportReport {
   const acceptedRows: GeneratedInsightImportableRow[] = [];
   const blockedRows: BlockedPointerImportRow[] = [];
   const seenSourceKeys = new Set<string>();
 
   for (const { lineNumber, row } of sourceRows) {
-    const reasons = pointerImportBlockReasons(row);
+    const reasons = pointerImportBlockReasons(row, quarantine.index);
     if (row.source_key && seenSourceKeys.has(row.source_key)) {
       reasons.push("duplicate_source_key");
     }
@@ -205,6 +266,12 @@ function buildReport(
     acceptedRows.push(row);
   }
 
+  const stillQuarantinedExactPairs =
+    determineStillQuarantinedExactPairs(quarantine);
+  const quarantineBlockedRows = blockedRows.filter((row) =>
+    row.reasons.includes(QUARANTINE_BLOCK_REASON),
+  ).length;
+
   return {
     acceptedRows,
     artifactKind: "generated_pointer_insight_import_report",
@@ -219,10 +286,22 @@ function buildReport(
       blockedRows: blockedRows.length,
       exactCanonicalRows: acceptedRows.filter((row) => row.canonical_product_id).length,
       sourceRows: sourceRows.length,
+      deactivatedQuarantinedRows: 0,
       deactivatedStaleRows: 0,
+      quarantineBlockedRows,
       writtenRows: 0,
     },
     mode: options.write ? "write" : options.verifyOnly ? "verify-only" : "dry-run",
+    quarantine: {
+      blockedSourceRowCount: quarantineBlockedRows,
+      exactPairCount: quarantine.manifest.entries.length,
+      manifestHash: quarantine.manifest.manifestHash,
+      manifestPath: quarantine.manifestPath,
+      releaseRecordCount: quarantine.manifest.releaseRecords.length,
+      revision: quarantine.manifest.revision,
+      stillQuarantinedExactPairCount: stillQuarantinedExactPairs.length,
+      stillQuarantinedExactPairs,
+    },
     source: {
       sourceJsonl: options.sourceJsonl,
       sourceKeyPrefix: POINTER_SOURCE_KEY_PREFIX,
@@ -230,7 +309,10 @@ function buildReport(
   };
 }
 
-function pointerImportBlockReasons(row: GeneratedInsightImportableRow): string[] {
+function pointerImportBlockReasons(
+  row: GeneratedInsightImportableRow,
+  quarantineIndex: SemanticPointerQuarantineIndex,
+): string[] {
   const reasons: string[] = [];
   if (!isNonEmptyText(row.source_key)) reasons.push("missing_source_key");
   if (!String(row.source_key ?? "").startsWith(POINTER_SOURCE_KEY_PREFIX)) {
@@ -256,131 +338,302 @@ function pointerImportBlockReasons(row: GeneratedInsightImportableRow): string[]
   if ((row.metadata as Record<string, unknown> | undefined)?.scopeType !== "exact_product") {
     reasons.push("non_exact_product_scope");
   }
+  const provenance = derivePointerProvenance(row);
+  reasons.push(...provenance.reasons);
+  if (
+    provenance.canonicalProductId &&
+    provenance.claimedPointerIds.some((pointerId) =>
+      isSemanticPointerPairQuarantined(
+        quarantineIndex,
+        pointerId,
+        provenance.canonicalProductId ?? "",
+      ),
+    )
+  ) {
+    reasons.push(QUARANTINE_BLOCK_REASON);
+  }
   return reasons;
 }
 
-async function createBackupTable(client: PgClient) {
-  await client.query(
-    `CREATE TABLE IF NOT EXISTS ${quoteIdentifier(BACKUP_TABLE_NAME)} AS TABLE insights WITH DATA`,
+function derivePointerProvenance(row: GeneratedInsightImportableRow): {
+  canonicalProductId: string | null;
+  claimedCanonicalProductIds: string[];
+  claimedPointerIds: string[];
+  pointerId: string | null;
+  reasons: string[];
+} {
+  const canonicalProductIds = new Set<string>();
+  const metadataCanonicalProductIds = new Set<string>();
+  const pointerIds = new Set<string>();
+  const metadataPointerIds = new Set<string>();
+  const reasons: string[] = [];
+  const metadata = isPlainRecord(row.metadata) ? row.metadata : null;
+  addCanonicalProductId(
+    row.canonical_product_id,
+    canonicalProductIds,
+    reasons,
   );
-}
+  const sourceKey = provenanceFromSourceKey(row, reasons);
+  if (sourceKey) {
+    pointerIds.add(sourceKey.pointerId);
+    canonicalProductIds.add(sourceKey.canonicalProductId);
+  }
 
-async function upsertInsights(
-  client: PgClient,
-  rows: GeneratedInsightImportableRow[],
-) {
-  for (const batch of chunkRows(rows, UPSERT_BATCH_SIZE)) {
-    await client.query(
-      `
-        WITH source_rows AS (
-          SELECT *
-          FROM jsonb_to_recordset($1::jsonb) AS row(
-            source_key text,
-            canonical_product_id bigint,
-            product_barcode text,
-            product_name text,
-            normalized_product_name text,
-            category text,
-            insight_text text,
-            reason_category text,
-            active boolean,
-            match_scope text,
-            metadata jsonb
-          )
-        )
-        INSERT INTO insights
-          (
-            source_key,
-            canonical_product_id,
-            product_barcode,
-            product_name,
-            normalized_product_name,
-            category,
-            insight_text,
-            reason_category,
-            active,
-            match_scope,
-            metadata,
-            updated_at
-          )
-        SELECT
-          source_key,
-          canonical_product_id,
-          product_barcode,
-          product_name,
-          normalized_product_name,
-          category,
-          insight_text,
-          reason_category,
-          active,
-          match_scope,
-          metadata,
-          now()
-        FROM source_rows
-        ON CONFLICT (source_key) WHERE source_key IS NOT NULL
-        DO UPDATE SET
-          canonical_product_id = EXCLUDED.canonical_product_id,
-          product_barcode = EXCLUDED.product_barcode,
-          product_name = EXCLUDED.product_name,
-          normalized_product_name = EXCLUDED.normalized_product_name,
-          category = EXCLUDED.category,
-          insight_text = EXCLUDED.insight_text,
-          reason_category = EXCLUDED.reason_category,
-          active = EXCLUDED.active,
-          match_scope = EXCLUDED.match_scope,
-          metadata = EXCLUDED.metadata,
-          updated_at = now()
-      `,
-      [JSON.stringify(batch)],
+  if (metadata && "pointerId" in metadata) {
+    addPointerId(metadata.pointerId, metadataPointerIds, reasons);
+  }
+
+  const semanticPointer =
+    metadata && isPlainRecord(metadata.semanticPointer)
+      ? metadata.semanticPointer
+      : null;
+  if (semanticPointer && "pointerId" in semanticPointer) {
+    addPointerId(semanticPointer.pointerId, metadataPointerIds, reasons);
+  }
+
+  if (metadata && "anchorFamilyKey" in metadata) {
+    const anchorFamily = provenanceFromFamilyKey(
+      metadata.anchorFamilyKey,
+      "invalid_anchor_family_key",
+      reasons,
     );
+    if (anchorFamily) {
+      metadataPointerIds.add(anchorFamily.pointerId);
+      metadataCanonicalProductIds.add(anchorFamily.canonicalProductId);
+    }
+  } else {
+    reasons.push("missing_anchor_family_key");
   }
+
+  if (metadata && Array.isArray(metadata.evidenceRefs)) {
+    for (const evidenceRef of metadata.evidenceRefs) {
+      if (typeof evidenceRef !== "string") {
+        continue;
+      }
+      if (evidenceRef.startsWith("pointer:")) {
+        const pointerMatch = POINTER_EVIDENCE_REF_PATTERN.exec(evidenceRef);
+        if (pointerMatch?.[1]) {
+          metadataPointerIds.add(pointerMatch[1]);
+        } else {
+          reasons.push("invalid_pointer_provenance");
+        }
+      }
+      if (evidenceRef.startsWith("canonical_product:")) {
+        const canonicalMatch = CANONICAL_EVIDENCE_REF_PATTERN.exec(evidenceRef);
+        if (canonicalMatch?.[1]) {
+          addCanonicalProductId(
+            canonicalMatch[1],
+            metadataCanonicalProductIds,
+            reasons,
+          );
+        } else {
+          reasons.push("invalid_canonical_product_provenance");
+        }
+      }
+    }
+  }
+
+  if (metadataPointerIds.size === 0) {
+    reasons.push("missing_pointer_provenance");
+  }
+  for (const pointerId of metadataPointerIds) pointerIds.add(pointerId);
+  if (metadataCanonicalProductIds.size === 0) {
+    reasons.push("missing_canonical_product_provenance");
+  }
+  for (const canonicalProductId of metadataCanonicalProductIds) {
+    canonicalProductIds.add(canonicalProductId);
+  }
+  if (canonicalProductIds.size > 1) {
+    reasons.push("canonical_product_provenance_mismatch");
+  }
+
+  if (pointerIds.size === 0) {
+    return {
+      canonicalProductId:
+        canonicalProductIds.size === 1
+          ? Array.from(canonicalProductIds)[0] ?? null
+          : null,
+      claimedCanonicalProductIds: Array.from(canonicalProductIds).sort(compareText),
+      claimedPointerIds: [],
+      pointerId: null,
+      reasons: Array.from(new Set(reasons)),
+    };
+  }
+  if (pointerIds.size > 1) {
+    reasons.push("ambiguous_pointer_provenance");
+    reasons.push("pointer_provenance_mismatch");
+    return {
+      canonicalProductId:
+        canonicalProductIds.size === 1
+          ? Array.from(canonicalProductIds)[0] ?? null
+          : null,
+      claimedCanonicalProductIds: Array.from(canonicalProductIds).sort(compareText),
+      claimedPointerIds: Array.from(pointerIds).sort(compareText),
+      pointerId: null,
+      reasons: Array.from(new Set(reasons)),
+    };
+  }
+
+  return {
+    canonicalProductId:
+      canonicalProductIds.size === 1
+        ? Array.from(canonicalProductIds)[0] ?? null
+        : null,
+    claimedCanonicalProductIds: Array.from(canonicalProductIds).sort(compareText),
+    claimedPointerIds: Array.from(pointerIds),
+    pointerId: Array.from(pointerIds)[0] ?? null,
+    reasons: Array.from(new Set(reasons)),
+  };
 }
 
-function chunkRows<T>(rows: T[], size: number): T[][] {
-  const chunks: T[][] = [];
-  for (let index = 0; index < rows.length; index += size) {
-    chunks.push(rows.slice(index, index + size));
+function provenanceFromSourceKey(
+  row: GeneratedInsightImportableRow,
+  reasons: string[],
+): { canonicalProductId: string; pointerId: string } | null {
+  if (!isNonEmptyText(row.source_key)) return null;
+  const segments = row.source_key.split(":");
+  if (
+    segments.length !== 6 ||
+    segments[0] !== "generated" ||
+    !/^v\d+$/u.test(segments[1] ?? "") ||
+    segments[2] !== "exact_product"
+  ) {
+    reasons.push("invalid_source_key_provenance");
+    return null;
   }
-  return chunks;
-}
 
-async function deactivateStaleRows(
-  client: PgClient,
-  rows: GeneratedInsightImportableRow[],
-): Promise<number> {
-  const sourceKeys = rows.map((row) => row.source_key);
-  const result = await client.query(
-    `
-      UPDATE insights
-      SET
-        active = false,
-        metadata = metadata || jsonb_build_object(
-          'deactivatedBy', 'import-generated-pointer-insights',
-          'deactivatedReason', 'missing_from_current_generated_pointer_packet',
-          'deactivatedAt', now()::text
-        ),
-        updated_at = now()
-      WHERE source_key LIKE 'generated:v1:exact_product:%'
-        AND source_key LIKE '%' || $2::text
-        AND active = true
-        AND NOT (source_key = ANY($1::text[]))
-    `,
-    [sourceKeys, POINTER_COPY_TEMPLATE_HASH],
+  const provenance = provenanceFromFamilyKey(
+    segments[3],
+    "invalid_source_key_provenance",
+    reasons,
   );
-  return result.rowCount ?? 0;
+  if (!provenance) return null;
+  if (
+    canonicalizeCanonicalProductId(row.canonical_product_id) !==
+    provenance.canonicalProductId
+  ) {
+    reasons.push("source_key_canonical_product_id_mismatch");
+  }
+  if (
+    !isNonEmptyText(row.reason_category) ||
+    (segments[4] ?? "") !== row.reason_category
+  ) {
+    reasons.push("source_key_reason_category_mismatch");
+  }
+  if ((segments[5] ?? "") !== POINTER_COPY_TEMPLATE_HASH) {
+    reasons.push("source_key_copy_template_mismatch");
+  }
+  return provenance;
+}
+
+function provenanceFromFamilyKey(
+  value: unknown,
+  invalidReason: string,
+  reasons: string[],
+): { canonicalProductId: string; pointerId: string } | null {
+  if (typeof value !== "string") {
+    reasons.push(invalidReason);
+    return null;
+  }
+  const lastSeparator = value.lastIndexOf("_");
+  if (!value.startsWith("cp_") || lastSeparator <= 2) {
+    reasons.push(invalidReason);
+    return null;
+  }
+  const pointerId = value.slice(3, lastSeparator);
+  const rawCanonicalProductId = value.slice(lastSeparator + 1);
+  const canonicalProductId = canonicalizeCanonicalProductId(
+    rawCanonicalProductId,
+  );
+  if (!POINTER_ID_PATTERN.test(pointerId) || !canonicalProductId) {
+    reasons.push(invalidReason);
+    return null;
+  }
+  if (rawCanonicalProductId !== canonicalProductId) {
+    reasons.push("non_canonical_canonical_product_id");
+  }
+  return { canonicalProductId, pointerId };
+}
+
+function addCanonicalProductId(
+  value: unknown,
+  canonicalProductIds: Set<string>,
+  reasons: string[],
+): void {
+  const canonicalProductId = canonicalizeCanonicalProductId(value);
+  if (!canonicalProductId) {
+    reasons.push("invalid_canonical_product_provenance");
+    return;
+  }
+  if (value !== canonicalProductId) {
+    reasons.push("non_canonical_canonical_product_id");
+  }
+  canonicalProductIds.add(canonicalProductId);
+}
+
+function canonicalizeCanonicalProductId(value: unknown): string | null {
+  if (typeof value !== "string" || !/^\d+$/u.test(value)) return null;
+  try {
+    const canonicalProductId = BigInt(value).toString();
+    return CANONICAL_PRODUCT_ID_PATTERN.test(canonicalProductId)
+      ? canonicalProductId
+      : null;
+  } catch {
+    return null;
+  }
+}
+
+function addPointerId(
+  value: unknown,
+  pointerIds: Set<string>,
+  reasons: string[],
+): void {
+  if (typeof value === "string" && POINTER_ID_PATTERN.test(value)) {
+    pointerIds.add(value);
+  } else {
+    reasons.push("invalid_pointer_provenance");
+  }
+}
+
+function determineStillQuarantinedExactPairs(
+  quarantine: QuarantineContext,
+): QuarantinedExactPair[] {
+  return Array.from(quarantine.index.entriesByPairKey.entries())
+    .map(([, entry]) => ({
+      canonicalProductId: entry.canonicalProductId,
+      pointerId: entry.pointerId,
+    }))
+    .sort((left, right) =>
+      compareText(
+        buildSemanticPointerPairKey(left.pointerId, left.canonicalProductId),
+        buildSemanticPointerPairKey(right.pointerId, right.canonicalProductId),
+      ),
+    );
 }
 
 async function verifyPersistedRows(
   client: PgClient,
   expectedRows: GeneratedInsightImportableRow[],
+  quarantine: QuarantineContext,
 ): Promise<NonNullable<ImportReport["persisted"]>> {
   const expectedSourceKeys = expectedRows.map((row) => row.source_key);
-  const expectedCanonicalProductIds = Array.from(
-    new Set(
-      expectedRows
-        .map((row) => row.canonical_product_id)
-        .filter(isNonEmptyText),
-    ),
+  const expectedPairs = Array.from(
+    new Map(
+      expectedRows.flatMap((row) => {
+        const provenance = derivePointerProvenance(row);
+        if (!provenance.pointerId || !provenance.canonicalProductId) return [];
+        const pair = {
+          anchor_family_key:
+            `cp_${provenance.pointerId}_${provenance.canonicalProductId}`,
+          canonical_product_id: provenance.canonicalProductId,
+          pointer_id: provenance.pointerId,
+        };
+        return [[buildSemanticPointerPairKey(
+          provenance.pointerId,
+          provenance.canonicalProductId,
+        ), pair] as const];
+      }),
+    ).values(),
   );
   const expectedSourceKeySet = new Set(expectedSourceKeys);
   const [persisted, overlappingRows] = await Promise.all([
@@ -405,7 +658,7 @@ async function verifyPersistedRows(
       `,
       [POINTER_COPY_TEMPLATE_HASH],
     ),
-    expectedCanonicalProductIds.length > 0
+    expectedPairs.length > 0
       ? client.query<{
           id: string;
           source_key: string | null;
@@ -413,24 +666,51 @@ async function verifyPersistedRows(
           product_name: string | null;
         }>(
             `
-              SELECT
-                id::text,
-                source_key,
-                canonical_product_id::text,
-                product_name
-              FROM insights
-              WHERE active = true
-                AND canonical_product_id = ANY($1::bigint[])
-                AND NOT (
-                  COALESCE(source_key, '') LIKE 'generated:v1:exact_product:%'
-                  AND COALESCE(source_key, '') LIKE '%' || $2::text
+              WITH expected_pairs AS (
+                SELECT
+                  pair.pointer_id,
+                  pair.canonical_product_id,
+                  pair.anchor_family_key
+                FROM jsonb_to_recordset($1::jsonb) AS pair(
+                  pointer_id text,
+                  canonical_product_id text,
+                  anchor_family_key text
                 )
-              ORDER BY canonical_product_id::text, source_key NULLS LAST, id
+              )
+              SELECT
+                insight.id::text,
+                insight.source_key,
+                insight.canonical_product_id::text,
+                insight.product_name
+              FROM insights AS insight
+              JOIN expected_pairs AS pair
+                ON insight.canonical_product_id =
+                  pair.canonical_product_id::bigint
+               AND (
+                 COALESCE(insight.source_key, '') LIKE
+                   '%' || pair.anchor_family_key || '%'
+                 OR COALESCE(
+                   insight.metadata->>'anchorFamilyKey',
+                   ''
+                 ) = pair.anchor_family_key
+               )
+              WHERE insight.active = true
+                AND NOT (
+                  COALESCE(insight.source_key, '') = ANY($2::text[])
+                )
+              ORDER BY
+                insight.canonical_product_id::text,
+                insight.source_key NULLS LAST,
+                insight.id
             `,
-            [expectedCanonicalProductIds, POINTER_COPY_TEMPLATE_HASH],
+            [JSON.stringify(expectedPairs), expectedSourceKeys],
           )
       : Promise.resolve({ rowCount: 0, rows: [] }),
   ]);
+  const activeQuarantinedRows = await findActiveQuarantinedRows(
+    client,
+    quarantine.manifest,
+  );
   const persistedRows = persisted.rows.filter(
     (row) => typeof row.source_key === "string",
   );
@@ -455,6 +735,8 @@ async function verifyPersistedRows(
     activePointerRows: activeRows.length,
     activeOverlappingCanonicalRowCount: overlappingRows.rows.length,
     activeOverlappingCanonicalRows: overlappingRows.rows,
+    activeQuarantinedPairCount: activeQuarantinedRows.length,
+    activeQuarantinedRows,
     mismatchedRowCount: mismatchedRows.length,
     mismatchedRows,
     missingActiveSourceKeyCount: missingActiveSourceKeys.length,
@@ -462,6 +744,122 @@ async function verifyPersistedRows(
     staleActiveSourceKeyCount: staleActiveSourceKeys.length,
     staleActiveSourceKeys,
   };
+}
+
+export async function findActiveQuarantinedRows(
+  client: PgClient,
+  manifest: SemanticPointerQuarantineManifest,
+): Promise<
+  Array<{
+    id: string;
+    source_key: string | null;
+    canonical_product_id: string | null;
+    product_name: string | null;
+    pointer_id: string;
+  }>
+> {
+  const result = await client.query<ActiveQuarantineVerificationRow>(
+    `
+      SELECT
+        id::text,
+        source_key,
+        canonical_product_id::text,
+        product_name,
+        metadata
+      FROM insights
+      WHERE active = true
+      ORDER BY id
+    `,
+  );
+  const rows = new Map<
+    string,
+    {
+      id: string;
+      source_key: string | null;
+      canonical_product_id: string | null;
+      product_name: string | null;
+      pointer_id: string;
+    }
+  >();
+
+  for (const entry of manifest.entries) {
+    for (const row of result.rows) {
+      if (!rowClaimsSemanticQuarantineEntry(row, entry)) continue;
+      rows.set(row.id, { ...row, pointer_id: entry.pointerId });
+    }
+  }
+
+  return Array.from(rows.values()).sort((left, right) =>
+    compareText(`${left.pointer_id}:${left.id}`, `${right.pointer_id}:${right.id}`),
+  );
+}
+
+export interface ActiveQuarantineVerificationRow {
+  id: string;
+  source_key: string | null;
+  canonical_product_id: string | null;
+  product_name: string | null;
+  metadata: Record<string, unknown> | null;
+}
+
+export function rowClaimsSemanticQuarantineEntry(
+  row: ActiveQuarantineVerificationRow,
+  entry: SemanticPointerQuarantineManifest["entries"][number],
+): boolean {
+  const anchorFamilyKey = `cp_${entry.pointerId}_${entry.canonicalProductId}`;
+  const sourceKey = row.source_key ?? "";
+  const sourceProvenance = provenanceFromFamilyKey(
+    sourceKey.split(":")[3],
+    "invalid_source_key_provenance",
+    [],
+  );
+  const metadata = isJsonObject(row.metadata) ? row.metadata : null;
+  const semanticPointer = isJsonObject(metadata?.semanticPointer)
+    ? metadata.semanticPointer
+    : null;
+  const evidenceRefs = Array.isArray(metadata?.evidenceRefs)
+    ? metadata.evidenceRefs.filter(
+        (value): value is string => typeof value === "string",
+      )
+    : [];
+  const canonicalMatches =
+    row.canonical_product_id === entry.canonicalProductId;
+  const pointerEvidence = `pointer:${entry.pointerId}`;
+  const canonicalEvidence =
+    `canonical_product:${entry.canonicalProductId}`;
+  const sourceClaimsExactPair =
+    sourceProvenance?.pointerId === entry.pointerId &&
+    sourceProvenance.canonicalProductId === entry.canonicalProductId;
+  const sourceClaimsPointer = sourceProvenance?.pointerId === entry.pointerId;
+
+  return (
+    sourceClaimsExactPair ||
+    metadata?.anchorFamilyKey === anchorFamilyKey ||
+    (canonicalMatches &&
+      (sourceClaimsPointer ||
+        metadata?.pointerId === entry.pointerId ||
+        semanticPointer?.pointerId === entry.pointerId ||
+        evidenceRefs.includes(pointerEvidence))) ||
+    (evidenceRefs.includes(pointerEvidence) &&
+      evidenceRefs.includes(canonicalEvidence))
+  );
+}
+
+function assertPersistedVerificationPassed(
+  persisted: NonNullable<ImportReport["persisted"]>,
+): void {
+  const failures = {
+    activeOverlappingCanonicalRowCount:
+      persisted.activeOverlappingCanonicalRowCount,
+    activeQuarantinedPairCount: persisted.activeQuarantinedPairCount,
+    mismatchedRowCount: persisted.mismatchedRowCount,
+    missingActiveSourceKeyCount: persisted.missingActiveSourceKeyCount,
+    staleActiveSourceKeyCount: persisted.staleActiveSourceKeyCount,
+  };
+  if (Object.values(failures).every((count) => count === 0)) return;
+  throw new Error(
+    `Persisted generated-pointer verification failed: ${JSON.stringify(failures)}`,
+  );
 }
 
 function comparePersistedRows(
@@ -526,17 +924,9 @@ function outputReport(report: ImportReport, options: CliOptions): ImportReport {
   };
 }
 
-function assertSafeWrite(report: ImportReport, options: CliOptions) {
-  if (!options.write) return;
+function assertGeneratedPointerWriteIsFrozen(options: CliOptions): never {
   databaseUrl(options);
-  if (report.blockedRows.length > 0) {
-    throw new Error(
-      `Refusing to write generated pointer insights with ${report.blockedRows.length} blocked rows.`,
-    );
-  }
-  if (report.acceptedRows.length === 0) {
-    throw new Error("Refusing to write an empty generated pointer insight import.");
-  }
+  throw new Error(POINTER_WRITE_FREEZE_REASON);
 }
 
 function createClient(options: CliOptions): PgClient {
@@ -616,6 +1006,7 @@ function parseArgs(argv: string[]): CliOptions {
     databaseUrl: process.env.DATABASE_URL ?? null,
     deactivateStale: false,
     format: "json",
+    quarantineManifest: DEFAULT_QUARANTINE_MANIFEST,
     reportDetail: "summary",
     sourceJsonl: DEFAULT_SOURCE_JSONL,
     verifyOnly: false,
@@ -633,6 +1024,11 @@ function parseArgs(argv: string[]): CliOptions {
       index += 1;
     } else if (arg === "--source-jsonl") {
       options.sourceJsonl = resolveRepoPath(requireValue(argv, index, arg));
+      index += 1;
+    } else if (arg === "--quarantine-manifest") {
+      options.quarantineManifest = resolveRepoPath(
+        requireValue(argv, index, arg),
+      );
       index += 1;
     } else if (arg === "--report-detail") {
       const reportDetail = requireValue(argv, index, arg);
@@ -686,8 +1082,17 @@ function isNonEmptyText(value: unknown): value is string {
   return typeof value === "string" && value.trim().length > 0;
 }
 
-function quoteIdentifier(value: string): string {
-  return `"${value.replace(/"/gu, '""')}"`;
+function isPlainRecord(value: unknown): value is Record<string, unknown> {
+  return Boolean(value) && typeof value === "object" && !Array.isArray(value);
+}
+
+function errorMessage(error: unknown): string {
+  return error instanceof Error ? error.message : String(error);
+}
+
+function compareText(left: string, right: string): number {
+  if (left === right) return 0;
+  return left < right ? -1 : 1;
 }
 
 function sameComparableValue(left: unknown, right: unknown): boolean {
@@ -718,13 +1123,15 @@ function printHelp() {
   process.stdout.write(`Generated pointer insight importer
 
 Usage:
-  pnpm insights:import:pointers -- --database-url postgresql:///meital_combined_top10_local_20260629 --source-jsonl docs/data/insight-pointer-expanded-2026-07-08/approved-canonical-importable-rows.jsonl --write
+  pnpm insights:import:pointers -- --source-jsonl docs/data/insight-pointer-expanded-2026-07-09/approved-canonical-importable-rows.jsonl
 
 Options:
   --database-url <url>      Operational catalog database URL. Defaults to DATABASE_URL.
   --source-jsonl <path>     Approved canonical importable rows JSONL.
-  --write                   Upsert generated exact canonical pointer insights.
-  --deactivate-stale        Deactivate generated pointer rows missing from the JSONL source.
+  --quarantine-manifest <path>
+                           Exact-pair semantic quarantine manifest.
+  --write                   Disabled while semantic pointer v2 remains audit-only.
+  --deactivate-stale        Disabled with --write until the scoped migration is implemented.
   --verify-only             Verify persisted rows against the JSONL source.
   --allow-non-local-db      Allow an intentional Railway/production DB write or verify.
   --report-detail <mode>    summary or full.
@@ -732,11 +1139,13 @@ Options:
 `);
 }
 
-main().catch((error: unknown) => {
-  process.stderr.write(
-    error instanceof Error
-      ? `${process.env.DEBUG_STACK ? (error.stack ?? error.message) : error.message}\n`
-      : `${error}\n`,
-  );
-  process.exitCode = 1;
-});
+if (path.resolve(process.argv[1] ?? "") === __filename) {
+  main().catch((error: unknown) => {
+    process.stderr.write(
+      error instanceof Error
+        ? `${process.env.DEBUG_STACK ? (error.stack ?? error.message) : error.message}\n`
+        : `${error}\n`,
+    );
+    process.exitCode = 1;
+  });
+}

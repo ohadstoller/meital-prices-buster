@@ -98,6 +98,20 @@ describe("buildInsightFamilyKey", () => {
       "generated:v1:product_family_anchor:pf_123abc:import_tax:copy_789def",
     );
   });
+
+  it("uses an explicit v2 namespace without changing the implicit v1 default", () => {
+    expect(
+      buildGeneratedInsightSourceKey({
+        anchorFamilyKey: "cp_frozen_fish_123",
+        copyTemplateHash: "pointer_approved_copy_v1",
+        reasonCategory: "government_or_regulation",
+        scopeType: "exact_product",
+        version: "v2",
+      }),
+    ).toBe(
+      "generated:v2:exact_product:cp_frozen_fish_123:government_or_regulation:pointer_approved_copy_v1",
+    );
+  });
 });
 
 describe("validateGeneratedInsightCandidate", () => {
@@ -223,5 +237,49 @@ describe("validateGeneratedInsightCandidate", () => {
         expect.stringContaining("reason_category must be one of:"),
       ]),
     );
+  });
+
+  it("requires source-key namespace and declared candidate version to agree", () => {
+    const v2Candidate: GeneratedInsightCandidate = {
+      ...baseCandidate,
+      sourceKey:
+        "generated:v2:product_family_anchor:pf_test_anchor:import_tax:copy_abcd1234",
+      sourceKeyVersion: "v2",
+    };
+    expect(validateGeneratedInsightCandidate(v2Candidate).errors).toEqual([]);
+
+    expect(
+      validateGeneratedInsightCandidate({
+        ...v2Candidate,
+        sourceKey:
+          "generated:v1:product_family_anchor:pf_test_anchor:import_tax:copy_abcd1234",
+      }).errors,
+    ).toEqual(
+      expect.arrayContaining([
+        expect.stringContaining("source_key must equal generated:v2:"),
+      ]),
+    );
+    expect(
+      validateGeneratedInsightCandidate({
+        ...baseCandidate,
+        sourceKey:
+          "generated:v2:product_family_anchor:pf_test_anchor:import_tax:copy_abcd1234",
+      }).errors,
+    ).toEqual(
+      expect.arrayContaining([
+        expect.stringContaining("source_key must equal generated:v1:"),
+      ]),
+    );
+  });
+
+  it("rejects source-key versions outside the runtime v1/v2 contract", () => {
+    const result = validateGeneratedInsightCandidate({
+      ...baseCandidate,
+      sourceKey:
+        "generated:v3:product_family_anchor:pf_test_anchor:import_tax:copy_abcd1234",
+      sourceKeyVersion: "v3" as GeneratedInsightCandidate["sourceKeyVersion"],
+    });
+
+    expect(result.errors).toContain("unsupported source_key_version: v3");
   });
 });

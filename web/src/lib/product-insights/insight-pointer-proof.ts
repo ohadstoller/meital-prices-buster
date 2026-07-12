@@ -1,8 +1,17 @@
 import { tokenizeProductNameForCandidateScoring } from "@/lib/product-identity/hebrew-token-variants";
 import { normalizeProductName } from "@/lib/product-identity/normalize-product-name";
 
-import type { GeneratedInsightReviewCandidate } from "./insight-candidate-review";
+import type {
+  GeneratedInsightReviewCandidate,
+  GeneratedInsightSemanticReview,
+} from "./insight-candidate-review";
 import type { InsightCatalogEvidenceRow } from "./insight-candidate-generator";
+import {
+  classifySemanticPointerField,
+  classifySemanticPointerEvidence,
+  type SemanticPointerEligibilityDecision,
+  type SemanticPointerV2Spec,
+} from "./semantic-pointer-classifier";
 import {
   INSIGHT_POINTER_EXPANDED_APPROVED_COPY,
   INSIGHT_POINTER_EXPANDED_SPECS,
@@ -15,6 +24,7 @@ import {
   type GeneratedInsightReasonCategory,
   type InsightFamilyKeyResult,
 } from "./insight-family-key";
+import type { SemanticPointerReleaseEvidenceHashes } from "./semantic-pointer-quarantine";
 
 export type InsightPointerClassificationStatus =
   | "matched"
@@ -33,6 +43,7 @@ export interface InsightPointerSpec {
   requiredTokenGroups: InsightPointerTokenGroup[];
   ambiguousTokenGroups: InsightPointerTokenGroup[];
   reasonCategory: GeneratedInsightReasonCategory;
+  semanticV2?: SemanticPointerV2Spec;
   notes: string;
 }
 
@@ -96,6 +107,20 @@ export interface InsightPointerProofPointerSummary {
   anchorCount: number;
   sourceFamilyAnchorCount: number;
   canonicalProductAnchorCount: number;
+  semanticBlockedCount: number;
+  semanticDecisionCount: number;
+  semanticEligibleCount: number;
+  semanticReviewRequiredCount: number;
+}
+
+export interface InsightPointerSemanticProofDecision {
+  canonicalName: string | null;
+  canonicalNameVariants: string[];
+  canonicalProductId: string | null;
+  decision: SemanticPointerEligibilityDecision;
+  displayTerm: string;
+  pointerId: string;
+  sourceProductIds: string[];
 }
 
 export interface InsightPointerProofSummary {
@@ -115,6 +140,10 @@ export interface InsightPointerProofSummary {
   runtimeMatchingChanged: false;
   sourceFamilyAnchorCount: number;
   storePricesWritten: false;
+  semanticBlockedCount: number;
+  semanticDecisionCount: number;
+  semanticEligibleCount: number;
+  semanticReviewRequiredCount: number;
 }
 
 export interface InsightPointerProofReport {
@@ -125,6 +154,7 @@ export interface InsightPointerProofReport {
   pointerSummaries: InsightPointerProofPointerSummary[];
   anchors: InsightPointerProofAnchor[];
   examples: InsightPointerProofExample[];
+  semanticDecisions: InsightPointerSemanticProofDecision[];
   summary: InsightPointerProofSummary;
 }
 
@@ -134,7 +164,22 @@ export interface BuildInsightPointerProofInput {
   generatedAt: string;
   perPointerLimit: number | null;
   pointerSpecs: InsightPointerSpec[];
+  semanticSafetyContext?: InsightPointerSemanticSafetyContext;
   source: InsightPointerProofSource;
+}
+
+export interface InsightPointerSemanticSafetyContext {
+  hasUnresolvedConflict(
+    pointerId: string,
+    canonicalProductId: string,
+  ): boolean;
+  hostileCorpusHash?: string;
+  isQuarantined(
+    pointerId: string,
+    canonicalProductId: string,
+    currentEvidenceHashes?: SemanticPointerReleaseEvidenceHashes,
+  ): boolean;
+  quarantineRevision: string;
 }
 
 interface CachedInsightPointerEvidenceRow {
@@ -166,6 +211,7 @@ export interface InsightPointerCanonicalActivationPointerSummary {
   pointerId: string;
   displayTerm: string;
   approvedCanonicalCandidateCount: number;
+  conflictBlockedAnchorCount: number;
   duplicateCanonicalAnchorCount: number;
   missingCopyAnchorCount: number;
   validationBlockedAnchorCount: number;
@@ -173,6 +219,8 @@ export interface InsightPointerCanonicalActivationPointerSummary {
 
 export interface InsightPointerCanonicalActivationSummary {
   approvedCanonicalCandidateCount: number;
+  conflictBlockedAnchorCount: number;
+  conflictCanonicalProductCount: number;
   duplicateCanonicalAnchorCount: number;
   missingCopyAnchorCount: number;
   pointerCount: number;
@@ -422,11 +470,31 @@ export function buildInsightPointerProof(
   const anchors: InsightPointerProofAnchor[] = [];
   const examples: InsightPointerProofExample[] = [];
   const pointerSummaries: InsightPointerProofPointerSummary[] = [];
+  const semanticDecisions: InsightPointerSemanticProofDecision[] = [];
   const cachedCatalogEvidence = input.catalogEvidence.map(cacheCatalogEvidenceRow);
   const compiledPointerSpecs = input.pointerSpecs.map(compilePointerSpec);
+  const candidatePointerClaims = buildCandidatePointerClaimIndex(
+    cachedCatalogEvidence,
+    compiledPointerSpecs,
+  );
 
   for (const compiledSpec of compiledPointerSpecs) {
     const { spec } = compiledSpec;
+    if (spec.semanticV2) {
+      const semanticEvaluation = buildSemanticPointerEvaluation(
+        compiledSpec,
+        input.catalogEvidence,
+        input.perPointerLimit,
+        input.semanticSafetyContext,
+        candidatePointerClaims,
+      );
+      anchors.push(...semanticEvaluation.anchors);
+      examples.push(...semanticEvaluation.examples.slice(0, input.exampleLimit * 3));
+      semanticDecisions.push(...semanticEvaluation.decisions);
+      pointerSummaries.push(semanticEvaluation.summary);
+      continue;
+    }
+
     const matchedRows: Array<{
       classification: InsightPointerClassification;
       row: InsightCatalogEvidenceRow;
@@ -498,6 +566,10 @@ export function buildInsightPointerProof(
       ).length,
       pointerId: spec.pointerId,
       rejectedRows: rejectedRowCount,
+      semanticBlockedCount: 0,
+      semanticDecisionCount: 0,
+      semanticEligibleCount: 0,
+      semanticReviewRequiredCount: 0,
       sourceFamilyAnchorCount: sourceFamilyAnchors.length,
     });
   }
@@ -518,6 +590,7 @@ export function buildInsightPointerProof(
     generatedAt: input.generatedAt,
     pointerSpecs: input.pointerSpecs,
     pointerSummaries,
+    semanticDecisions,
     source: input.source,
     summary: {
       ambiguousExampleCount: examples.filter(
@@ -546,6 +619,16 @@ export function buildInsightPointerProof(
         (anchor) => anchor.anchorScope === "source_product_family",
       ).length,
       storePricesWritten: false,
+      semanticBlockedCount: semanticDecisions.filter(
+        ({ decision }) => decision.aggregateStatus === "blocked",
+      ).length,
+      semanticDecisionCount: semanticDecisions.length,
+      semanticEligibleCount: semanticDecisions.filter(
+        ({ decision }) => decision.aggregateStatus === "eligible",
+      ).length,
+      semanticReviewRequiredCount: semanticDecisions.filter(
+        ({ decision }) => decision.aggregateStatus === "review_required",
+      ).length,
     },
   };
 }
@@ -566,10 +649,26 @@ export function buildApprovedCanonicalPointerInsightCandidates(
     InsightPointerCanonicalActivationPointerSummary
   >();
   const candidatesByCanonicalProductId = new Map<string, InsightPointerProofAnchor>();
+  const pointerIdsByCanonicalProductId = new Map<string, Set<string>>();
+  for (const anchor of input.anchors) {
+    if (anchor.anchorScope !== "canonical_product") continue;
+    const canonicalProductId = anchor.candidate.canonicalProductId;
+    if (!canonicalProductId) continue;
+    const pointerIds =
+      pointerIdsByCanonicalProductId.get(canonicalProductId) ?? new Set<string>();
+    pointerIds.add(anchor.pointerId);
+    pointerIdsByCanonicalProductId.set(canonicalProductId, pointerIds);
+  }
+  const conflictedCanonicalProductIds = new Set(
+    Array.from(pointerIdsByCanonicalProductId.entries())
+      .filter(([, pointerIds]) => pointerIds.size > 1)
+      .map(([canonicalProductId]) => canonicalProductId),
+  );
 
   let skippedNonCanonicalAnchorCount = 0;
   let missingCopyAnchorCount = 0;
   let duplicateCanonicalAnchorCount = 0;
+  let conflictBlockedAnchorCount = 0;
   let validationBlockedAnchorCount = 0;
 
   for (const anchor of [...input.anchors].sort(compareAnchors)) {
@@ -607,6 +706,11 @@ export function buildApprovedCanonicalPointerInsightCandidates(
       pointerSummary.validationBlockedAnchorCount += 1;
       continue;
     }
+    if (conflictedCanonicalProductIds.has(canonicalProductId)) {
+      conflictBlockedAnchorCount += 1;
+      pointerSummary.conflictBlockedAnchorCount += 1;
+      continue;
+    }
     if (candidatesByCanonicalProductId.has(canonicalProductId)) {
       duplicateCanonicalAnchorCount += 1;
       pointerSummary.duplicateCanonicalAnchorCount += 1;
@@ -633,6 +737,8 @@ export function buildApprovedCanonicalPointerInsightCandidates(
     reviewer: input.reviewer,
     summary: {
       approvedCanonicalCandidateCount: candidates.length,
+      conflictBlockedAnchorCount,
+      conflictCanonicalProductCount: conflictedCanonicalProductIds.size,
       duplicateCanonicalAnchorCount,
       missingCopyAnchorCount,
       pointerCount: uniqueText(candidates.map((anchor) => anchor.pointerId)).length,
@@ -641,6 +747,411 @@ export function buildApprovedCanonicalPointerInsightCandidates(
       skippedNonCanonicalAnchorCount,
       validationBlockedAnchorCount,
     },
+  };
+}
+
+interface SemanticPointerEvidenceGroup {
+  canonicalProductId: string | null;
+  groupKey: string;
+  rows: InsightCatalogEvidenceRow[];
+}
+
+interface SemanticPointerEvaluation {
+  anchors: InsightPointerProofAnchor[];
+  decisions: InsightPointerSemanticProofDecision[];
+  examples: InsightPointerProofExample[];
+  summary: InsightPointerProofPointerSummary;
+}
+
+function buildSemanticPointerEvaluation(
+  compiledSpec: CompiledInsightPointerSpec,
+  catalogEvidence: InsightCatalogEvidenceRow[],
+  limit: number | null,
+  safetyContext: InsightPointerSemanticSafetyContext | undefined,
+  candidatePointerClaims: ReadonlyMap<string, ReadonlySet<string>>,
+): SemanticPointerEvaluation {
+  const { spec } = compiledSpec;
+  if (!spec.semanticV2) {
+    throw new Error(`Pointer ${spec.pointerId} does not define semanticV2.`);
+  }
+  const semanticV2 = spec.semanticV2;
+
+  const discoveryKeys = new Set(
+    catalogEvidence
+      .filter(
+        (row) =>
+          semanticDiscoveryMatches(row, compiledSpec) ||
+          Boolean(
+            row.canonicalProductId &&
+              safetyContext?.isQuarantined(
+                spec.pointerId,
+                row.canonicalProductId,
+              ),
+          ),
+      )
+      .map(semanticEvidenceGroupKey),
+  );
+  const grouped = new Map<string, SemanticPointerEvidenceGroup>();
+  for (const row of catalogEvidence) {
+    const groupKey = semanticEvidenceGroupKey(row);
+    if (!discoveryKeys.has(groupKey)) continue;
+    const group = grouped.get(groupKey) ?? {
+      canonicalProductId: row.canonicalProductId,
+      groupKey,
+      rows: [],
+    };
+    group.rows.push(row);
+    grouped.set(groupKey, group);
+  }
+
+  const decisions: InsightPointerSemanticProofDecision[] = [];
+  const examples: InsightPointerProofExample[] = [];
+  const allEligibleAnchors: InsightPointerProofAnchor[] = [];
+  let matchedRows = 0;
+  let ambiguousRows = 0;
+  let rejectedRows = 0;
+
+  for (const group of Array.from(grouped.values()).sort((left, right) =>
+    compareCodePoints(left.groupKey, right.groupKey),
+  )) {
+    const rows = [...group.rows].sort(compareEvidenceRows);
+    const canonicalNameVariants = stableUniqueText(
+      rows.map((row) => row.canonicalName ?? "").filter(Boolean),
+    );
+    const canonicalName = canonicalNameVariants[0] ?? null;
+    const decisionCanonicalProductId =
+      group.canonicalProductId ?? `source_only:${group.groupKey}`;
+    const classify = (quarantined: boolean) => classifySemanticPointerEvidence({
+      canonicalName,
+      canonicalNameConflict:
+        canonicalNameVariants.length > 1 ||
+        rows.some((row) => row.canonicalAssignmentConflict === true),
+      canonicalProductId: decisionCanonicalProductId,
+      pointerId: spec.pointerId,
+      quarantineGateLoaded: Boolean(safetyContext),
+      quarantined,
+      sourceAliases: rows.map((row) => ({
+        normalizedName: row.normalizedName,
+        sourceChainId: row.sourceChainId,
+        sourceFamilyKey: semanticSourceFamilyKey(row),
+        sourceItemCode: row.sourceItemCode,
+        sourceItemName: row.sourceItemName,
+        sourceProductId: row.sourceProductId,
+      })),
+      spec: semanticV2,
+      unresolvedPointerConflict:
+        Boolean(
+          group.canonicalProductId &&
+            Array.from(
+              candidatePointerClaims.get(group.canonicalProductId) ?? [],
+            ).some((pointerId) => pointerId !== spec.pointerId),
+        ) ||
+        Boolean(
+          group.canonicalProductId &&
+            safetyContext?.hasUnresolvedConflict(
+              spec.pointerId,
+              group.canonicalProductId,
+            ),
+        ),
+    });
+    const preliminaryDecision = classify(false);
+    const quarantined = Boolean(
+      group.canonicalProductId &&
+        safetyContext?.isQuarantined(
+          spec.pointerId,
+          group.canonicalProductId,
+          safetyContext.hostileCorpusHash
+            ? {
+                canonicalNameHash: preliminaryDecision.canonicalNameHash,
+                hostileCorpusHash: safetyContext.hostileCorpusHash,
+                sourceSetHash: preliminaryDecision.sourceSetHash,
+                specHash: preliminaryDecision.specHash,
+              }
+            : undefined,
+        ),
+    );
+    const decision = quarantined ? classify(true) : preliminaryDecision;
+    const proofDecision: InsightPointerSemanticProofDecision = {
+      canonicalName,
+      canonicalNameVariants,
+      canonicalProductId: group.canonicalProductId,
+      decision,
+      displayTerm: spec.displayTerm,
+      pointerId: spec.pointerId,
+      sourceProductIds: uniqueText(rows.map((row) => row.sourceProductId)),
+    };
+    decisions.push(proofDecision);
+
+    if (decision.aggregateStatus === "eligible") matchedRows += rows.length;
+    if (decision.aggregateStatus === "review_required") {
+      ambiguousRows += rows.length;
+    }
+    if (decision.aggregateStatus === "blocked") rejectedRows += rows.length;
+
+    const representative = rows[0];
+    if (representative) {
+      examples.push(
+        semanticProofExample(
+          spec,
+          representative,
+          decision,
+          semanticLegacyStatus(decision.aggregateStatus),
+        ),
+      );
+    }
+
+    if (decision.aggregateStatus !== "eligible" || !group.canonicalProductId) {
+      continue;
+    }
+    const anchor = buildSemanticCanonicalProductAnchor(
+      spec,
+      group.canonicalProductId,
+      canonicalName,
+      rows,
+      decision,
+      safetyContext?.quarantineRevision ?? null,
+    );
+    if (anchor) allEligibleAnchors.push(anchor);
+  }
+
+  const anchors = allEligibleAnchors
+    .sort(compareAnchors)
+    .filter((_, index) => isWithinOptionalLimit(index, limit));
+  const eligibleDecisions = decisions.filter(
+    ({ decision }) => decision.aggregateStatus === "eligible",
+  );
+
+  return {
+    anchors,
+    decisions,
+    examples: examples.sort((left, right) =>
+      compareCodePoints(
+        `${left.pointerId}:${left.sourceProductId}`,
+        `${right.pointerId}:${right.sourceProductId}`,
+      ),
+    ),
+    summary: {
+      ambiguousRows,
+      anchorCount: anchors.length,
+      canonicalProductAnchorCount: anchors.length,
+      displayTerm: spec.displayTerm,
+      matchedCanonicalProductCount: eligibleDecisions.filter(
+        ({ canonicalProductId }) => Boolean(canonicalProductId),
+      ).length,
+      matchedRows,
+      matchedSourceProductCount: uniqueText(
+        eligibleDecisions.flatMap(({ sourceProductIds }) => sourceProductIds),
+      ).length,
+      pointerId: spec.pointerId,
+      rejectedRows,
+      semanticBlockedCount: decisions.filter(
+        ({ decision }) => decision.aggregateStatus === "blocked",
+      ).length,
+      semanticDecisionCount: decisions.length,
+      semanticEligibleCount: eligibleDecisions.length,
+      semanticReviewRequiredCount: decisions.filter(
+        ({ decision }) => decision.aggregateStatus === "review_required",
+      ).length,
+      sourceFamilyAnchorCount: 0,
+    },
+  };
+}
+
+function buildCandidatePointerClaimIndex(
+  catalogEvidence: CachedInsightPointerEvidenceRow[],
+  compiledSpecs: CompiledInsightPointerSpec[],
+): ReadonlyMap<string, ReadonlySet<string>> {
+  const claims = new Map<string, Set<string>>();
+  for (const compiledSpec of compiledSpecs) {
+    for (const cached of catalogEvidence) {
+      const canonicalProductId = cached.row.canonicalProductId;
+      if (!canonicalProductId) continue;
+      const claimsCanonical = compiledSpec.spec.semanticV2
+        ? semanticDiscoveryMatches(cached.row, compiledSpec)
+        : classifyCachedCatalogEvidenceForPointer(cached, compiledSpec).status ===
+          "matched";
+      if (!claimsCanonical) continue;
+      const pointerIds = claims.get(canonicalProductId) ?? new Set<string>();
+      pointerIds.add(compiledSpec.spec.pointerId);
+      claims.set(canonicalProductId, pointerIds);
+    }
+  }
+  return claims;
+}
+
+export function buildInsightPointerCandidateClaimIndex(
+  catalogEvidence: InsightCatalogEvidenceRow[],
+  pointerSpecs: InsightPointerSpec[],
+): ReadonlyMap<string, ReadonlySet<string>> {
+  return buildCandidatePointerClaimIndex(
+    catalogEvidence.map(cacheCatalogEvidenceRow),
+    pointerSpecs.map(compilePointerSpec),
+  );
+}
+
+function buildSemanticCanonicalProductAnchor(
+  spec: InsightPointerSpec,
+  canonicalProductId: string,
+  canonicalName: string | null,
+  rows: InsightCatalogEvidenceRow[],
+  decision: SemanticPointerEligibilityDecision,
+  quarantineRevision: string | null,
+): InsightPointerProofAnchor | null {
+  if (!canonicalName || decision.aggregateStatus !== "eligible") return null;
+  const family = buildInsightFamilyKey({
+    normalizedProductName: canonicalName,
+    productName: canonicalName,
+  });
+  const anchorFamilyKey = canonicalProductAnchorKey(
+    spec.pointerId,
+    canonicalProductId,
+  );
+  const sourceKey = buildGeneratedInsightSourceKey({
+    anchorFamilyKey,
+    copyTemplateHash: COPY_TEMPLATE_HASH,
+    reasonCategory: spec.reasonCategory,
+    scopeType: "exact_product",
+    version: "v2",
+  });
+  const candidate: GeneratedInsightCandidate = {
+    anchorFamilyKey,
+    approvedAt: null,
+    candidateId: [
+      "pointer_semantic_v2",
+      spec.pointerId,
+      anchorFamilyKey,
+      spec.reasonCategory,
+    ].join("_"),
+    canonicalProductId,
+    claimLevel: "needs_fact_check",
+    copyTemplateHash: COPY_TEMPLATE_HASH,
+    evidenceRefs: uniqueText([
+      `pointer:${spec.pointerId}`,
+      `canonical_product:${canonicalProductId}`,
+      `semantic_spec:${decision.specHash}`,
+      `semantic_source_set:${decision.sourceSetHash}`,
+      ...rows.map((row) => `source_product:${row.sourceProductId}`),
+    ]),
+    insightText: null,
+    matchScope: "exact_only",
+    normalizedProductName: normalizeProductName(canonicalName),
+    parentScopeKey: family.anchorFamilyKey,
+    productBarcode: null,
+    productName: canonicalName,
+    reasonCategory: spec.reasonCategory,
+    representativeCodes: representativeCodes(rows),
+    reviewStatus: "candidate",
+    reviewer: null,
+    scopeType: "exact_product",
+    sourceKey,
+    sourceKeyVersion: "v2",
+  };
+  const validation = validateGeneratedInsightCandidate(candidate);
+  if (validation.errors.length > 0) return null;
+
+  const semanticReview: GeneratedInsightSemanticReview = {
+    approvalStatus: "approved_by_rule",
+    decision,
+    pointerId: spec.pointerId,
+    quarantineRevision,
+    semanticApprovedAt: null,
+    semanticReviewer: `deterministic_rule:${decision.classifierVersion}`,
+  };
+
+  return {
+    anchorScope: "canonical_product",
+    anchorFamilyKey,
+    anchorFamilyText: canonicalName,
+    candidate,
+    catalogEvidence: rows,
+    classificationReasons: uniqueText([
+      ...decision.reasons,
+      ...decision.canonical.reasons,
+    ]),
+    displayTerm: spec.displayTerm,
+    family,
+    matchedSourceProductIds: uniqueText(
+      rows.map((row) => row.sourceProductId),
+    ),
+    pointerId: spec.pointerId,
+    score: scoreAnchor(rows),
+    seedNames: [spec.displayTerm],
+    seedRanks: [],
+    semanticReview,
+  };
+}
+
+function semanticDiscoveryMatches(
+  row: InsightCatalogEvidenceRow,
+  compiledSpec: CompiledInsightPointerSpec,
+): boolean {
+  const semanticSpec = compiledSpec.spec.semanticV2;
+  return [row.canonicalName, row.sourceItemName, row.normalizedName].some(
+    (value) => {
+      if (
+        semanticSpec &&
+        classifySemanticPointerField(value, semanticSpec)
+          .matchedIdentityClauseIds.length > 0
+      ) {
+        return true;
+      }
+      const tokens = new Set(
+        tokenizeProductNameForCandidateScoring(
+          normalizeProductName(value ?? ""),
+        ),
+      );
+      return compiledSpec.requiredTokenGroups.every((group) =>
+        compiledTokenGroupMatches(group, tokens),
+      );
+    },
+  );
+}
+
+function semanticEvidenceGroupKey(row: InsightCatalogEvidenceRow): string {
+  return row.canonicalProductId
+    ? `canonical:${row.canonicalProductId}`
+    : `source:${row.sourceProductId}`;
+}
+
+function semanticSourceFamilyKey(row: InsightCatalogEvidenceRow): string {
+  return buildInsightFamilyKey({
+    brand: row.brand,
+    category: row.category,
+    manufacturerName: row.manufacturerName,
+    normalizedProductName: row.normalizedName,
+    productName: row.sourceItemName,
+  }).anchorFamilyKey;
+}
+
+function semanticLegacyStatus(
+  status: SemanticPointerEligibilityDecision["aggregateStatus"],
+): InsightPointerClassificationStatus {
+  if (status === "eligible") return "matched";
+  if (status === "review_required") return "ambiguous";
+  return "rejected";
+}
+
+function semanticProofExample(
+  spec: InsightPointerSpec,
+  row: InsightCatalogEvidenceRow,
+  decision: SemanticPointerEligibilityDecision,
+  status: InsightPointerClassificationStatus,
+): InsightPointerProofExample {
+  return {
+    brand: row.brand,
+    category: row.category,
+    chainCount: row.chainCount,
+    displayTerm: spec.displayTerm,
+    manufacturerName: row.manufacturerName,
+    normalizedName: row.normalizedName,
+    pointerId: spec.pointerId,
+    priceRowCount: row.priceRowCount,
+    reasons: uniqueText([...decision.reasons, ...decision.canonical.reasons]),
+    sourceItemCode: row.sourceItemCode,
+    sourceItemName: row.sourceItemName,
+    sourceProductId: row.sourceProductId,
+    status,
+    storeCount: row.storeCount,
   };
 }
 
@@ -910,6 +1421,7 @@ function approveCanonicalAnchor({
     copyTemplateHash,
     reasonCategory: anchor.candidate.reasonCategory,
     scopeType: "exact_product",
+    version: anchor.candidate.sourceKeyVersion ?? "v1",
   });
   const candidate: GeneratedInsightCandidate = {
     ...anchor.candidate,
@@ -951,6 +1463,7 @@ function activationPointerSummary(
 
   const summary: InsightPointerCanonicalActivationPointerSummary = {
     approvedCanonicalCandidateCount: 0,
+    conflictBlockedAnchorCount: 0,
     displayTerm: anchor.displayTerm,
     duplicateCanonicalAnchorCount: 0,
     missingCopyAnchorCount: 0,
@@ -1071,6 +1584,15 @@ function uniqueText(values: string[]): string[] {
   return Array.from(new Set(values.filter(Boolean))).sort((left, right) =>
     left.localeCompare(right, "he"),
   );
+}
+
+function stableUniqueText(values: string[]): string[] {
+  return Array.from(new Set(values.filter(Boolean))).sort(compareCodePoints);
+}
+
+function compareCodePoints(left: string, right: string): number {
+  if (left === right) return 0;
+  return left < right ? -1 : 1;
 }
 
 function canonicalProductAnchorKey(

@@ -34,6 +34,8 @@ export interface InsightSeedSearchInput {
 
 export interface InsightCatalogEvidenceRow {
   seedRank: number;
+  canonicalAssignmentConflict?: boolean;
+  sourceChainId: string;
   sourceProductId: string;
   sourceItemCode: string;
   sourceItemName: string;

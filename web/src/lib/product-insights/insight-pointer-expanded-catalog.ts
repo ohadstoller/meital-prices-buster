@@ -5,6 +5,11 @@ import type {
 } from "./insight-pointer-proof";
 
 import type { GeneratedInsightReasonCategory } from "./insight-family-key";
+import type {
+  SemanticPointerClause,
+  SemanticPointerTermMatcher,
+  SemanticPointerV2Spec,
+} from "./semantic-pointer-classifier";
 
 type ExpandedSpecInput = {
   pointerId: string;
@@ -12,6 +17,7 @@ type ExpandedSpecInput = {
   reasonCategory: GeneratedInsightReasonCategory;
   requiredTokenGroups: InsightPointerTokenGroup[];
   ambiguousTokenGroups?: InsightPointerTokenGroup[];
+  semanticV2?: SemanticPointerV2Spec;
   notes: string;
 };
 
@@ -28,7 +34,29 @@ function spec(input: ExpandedSpecInput): InsightPointerSpec {
     reasonCategory: input.reasonCategory,
     requiredTokenGroups: input.requiredTokenGroups,
     requiredTokens: input.requiredTokenGroups.map((tokenGroup) => tokenGroup.token),
+    ...(input.semanticV2 ? { semanticV2: input.semanticV2 } : {}),
   };
+}
+
+function semanticClause(
+  clauseId: string,
+  ...matchers: SemanticPointerTermMatcher[]
+): SemanticPointerClause {
+  return {
+    clauseId,
+    anyOf: matchers.map((matcher) => ({ allOf: [matcher] })),
+  };
+}
+
+function explicitVariants(...variants: string[]): SemanticPointerTermMatcher {
+  return { operator: "explicit_variants", variants };
+}
+
+function negativeHebrewPrefixes(
+  baseToken: string,
+  ...prefixes: string[]
+): SemanticPointerTermMatcher {
+  return { baseToken, operator: "hebrew_prefixed_token", prefixes };
 }
 
 export const INSIGHT_POINTER_EXPANDED_SPECS: InsightPointerSpec[] = [
@@ -452,6 +480,131 @@ export const INSIGHT_POINTER_EXPANDED_SPECS: InsightPointerSpec[] = [
         "הליבוט",
       ]),
     ],
+    semanticV2: {
+      classifierVersion: "semantic_v2",
+      identityClauses: [
+        semanticClause(
+          "fish_identity",
+          explicitVariants(
+            "דג",
+            "דגים",
+            "דגי",
+            "סלמון",
+            "סלומון",
+            "אמנון",
+            "מושט",
+            "בקלה",
+            "נסיכת הנילוס",
+            "הליבוט",
+            "לברק",
+            "אלתית",
+            "סול",
+            "פורל",
+          ),
+        ),
+      ],
+      requiredContextClauses: [
+        semanticClause(
+          "frozen_state",
+          explicitVariants("קפוא", "קפואה", "קפואים", "קפואות"),
+        ),
+      ],
+      negativeContextClauses: [
+        semanticClause(
+          "cereal_or_grain",
+          explicitVariants("דגנים", "דגני", "דגני בוקר"),
+        ),
+        semanticClause(
+          "poultry",
+          explicitVariants("עוף", "עופות", "הודו"),
+        ),
+        semanticClause(
+          "pet_food",
+          explicitVariants(
+            "חתול",
+            "חתולים",
+            "כלב",
+            "כלבים",
+            "מזון לחיות",
+            "מזון לבעלי חיים",
+            "בעלי חיים",
+            "חיות מחמד",
+          ),
+          negativeHebrewPrefixes("חתול", "ל", "ול"),
+          negativeHebrewPrefixes("חתולים", "ל", "ול"),
+          negativeHebrewPrefixes("כלב", "ל", "ול"),
+          negativeHebrewPrefixes("כלבים", "ל", "ול"),
+        ),
+        semanticClause(
+          "sauce_or_soup",
+          explicitVariants("רוטב", "רטבים", "מרק", "תיבול", "תבלין"),
+          negativeHebrewPrefixes("רוטב", "ב", "וב"),
+        ),
+        semanticClause(
+          "prepared_fish",
+          explicitVariants(
+            "קציצה",
+            "קציצות",
+            "גפילטע",
+            "ממרח",
+            "קוויאר",
+            "ביצי דגים",
+            "ביצי דג",
+            "אצבעות דג",
+            "שניצל דג",
+            "נאגטס דג",
+            "טחון",
+            "טחונה",
+            "טחונים",
+            "טחונות",
+            "מעובד",
+            "מעובדת",
+            "מעובדים",
+            "מעובדות",
+            "מצופה",
+            "ציפוי",
+            "טמפורה",
+            "צמחי",
+            "טבעוני",
+          ),
+        ),
+        semanticClause(
+          "tuna_or_canned",
+          explicitVariants("טונה", "שימורים", "שימורי"),
+        ),
+        semanticClause(
+          "fresh_smoked_or_preserved",
+          explicitVariants(
+            "טרי",
+            "טרייה",
+            "טריים",
+            "טריות",
+            "מעושן",
+            "מעושנת",
+            "כבוש",
+            "כבושה",
+            "מלוח",
+            "מלוחה",
+            "מומלח",
+            "מומלחת",
+            "מומלחים",
+            "מומלחות",
+            "מופשר",
+            "מופשרת",
+            "מופשרים",
+            "מופשרות",
+            "מצונן",
+            "מצוננת",
+            "מצוננים",
+            "מצוננות",
+          ),
+        ),
+        semanticClause(
+          "flavor_only",
+          explicitVariants("טעם", "בטעם", "חטיף", "חטיפים", "בניחוח"),
+        ),
+      ],
+    },
   }),
   spec({
     ambiguousTokenGroups: [

@@ -10,6 +10,7 @@ Open these first for current backend/OCR direction:
 
 | Area | Current artifact |
 | --- | --- |
+| Inside Category semantic matcher remediation (`frozen_fish` pilot) | `.omx/plans/prd-insight-pointer-semantic-v2-remediation-20260712.md`, `.omx/plans/test-spec-insight-pointer-semantic-v2-remediation-20260712.md`, and [`docs/data/insight-pointer-semantic-v2-2026-07-12/README.md`](./data/insight-pointer-semantic-v2-2026-07-12/README.md) |
 | Combined Shufersal plus Rami Levy local catalog DB | [`docs/data/combined-catalog-local-materialization-2026-06-25.md`](./data/combined-catalog-local-materialization-2026-06-25.md) |
 | Rami Levy full local catalog import | [`docs/plans/rami-levy-full-catalog-local-import-2026-06-25.md`](./plans/rami-levy-full-catalog-local-import-2026-06-25.md) |
 | Osher Ad full operational catalog import | [`docs/plans/osher-ad-full-catalog-operational-import-2026-06-27.md`](./plans/osher-ad-full-catalog-operational-import-2026-06-27.md) |

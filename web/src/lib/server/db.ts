@@ -2,19 +2,38 @@ import pg from "pg";
 
 const { Pool } = pg;
 
-type QueryValue = string | number | boolean | null | Date | Record<string, unknown> | unknown[];
+export type DatabaseQueryValue =
+  | string
+  | number
+  | boolean
+  | null
+  | Date
+  | Record<string, unknown>
+  | unknown[];
 
 interface QueryResult<Row> {
   rows: Row[];
   rowCount: number | null;
 }
 
-interface PoolLike {
+export interface DatabaseQueryExecutor {
   query<Row = Record<string, unknown>>(
     text: string,
-    values?: QueryValue[],
+    values?: DatabaseQueryValue[],
   ): Promise<QueryResult<Row>>;
+}
+
+interface PoolClientLike extends DatabaseQueryExecutor {
+  release(): void;
+}
+
+interface PoolLike extends DatabaseQueryExecutor {
+  connect(): Promise<PoolClientLike>;
   end(): Promise<void>;
+}
+
+export interface DatabaseTransactionOptions {
+  isolationLevel?: "READ COMMITTED" | "REPEATABLE READ" | "SERIALIZABLE";
 }
 
 declare global {
@@ -48,9 +67,39 @@ const MVP_MINIMUM_SEED_COUNTS = {
 
 export async function queryDatabase<Row = Record<string, unknown>>(
   text: string,
-  values: QueryValue[] = [],
+  values: DatabaseQueryValue[] = [],
 ) {
   return getPool().query<Row>(text, values);
+}
+
+export async function withDatabaseTransaction<Value>(
+  operation: (client: DatabaseQueryExecutor) => Promise<Value>,
+  options: DatabaseTransactionOptions = {},
+): Promise<Value> {
+  const client = await getPool().connect();
+  let transactionOpen = false;
+  try {
+    const beginStatement = options.isolationLevel
+      ? `BEGIN ISOLATION LEVEL ${options.isolationLevel}`
+      : "BEGIN";
+    await client.query(beginStatement);
+    transactionOpen = true;
+    const value = await operation(client);
+    await client.query("COMMIT");
+    transactionOpen = false;
+    return value;
+  } catch (error) {
+    if (transactionOpen) {
+      try {
+        await client.query("ROLLBACK");
+      } catch {
+        // Preserve the operation or commit error.
+      }
+    }
+    throw error;
+  } finally {
+    client.release();
+  }
 }
 
 export async function checkDatabaseReadiness() {

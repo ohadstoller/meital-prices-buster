@@ -2,10 +2,12 @@ import {
   buildRuntimeScanResponse,
 } from "@/lib/backend/runtime-matcher";
 import {
-  loadRuntimeInsights,
+  loadRuntimeInsightsForScanEpoch,
   loadTargetedRuntimeCatalog,
   saveScanSession,
+  withRuntimeInsightScanEpoch,
 } from "@/lib/server/mvp-catalog-repository";
+import type { DatabaseQueryExecutor } from "@/lib/server/db";
 import {
   extractTextWithGoogleVision,
   GoogleVisionOcrError,
@@ -49,60 +51,71 @@ export async function POST(request: Request) {
       parsedRequest.receiptStore,
       intake.sanitizedHeaderText,
     );
-    const [{ catalogRows, activeAliasRows }, insightRows] = await Promise.all([
-      loadTargetedRuntimeCatalog({
-        receiptLines: intake.receiptLines,
-        receiptStore: runtimeReceiptStore,
-        enableChainShortCodeMatching: isChainShortCodeMatchingEnabled(),
-        enableActiveAliasMatching: true,
-      }),
-      loadRuntimeInsightsForScan(),
-    ]);
+    const { catalogRows, activeAliasRows } = await loadTargetedRuntimeCatalog({
+      receiptLines: intake.receiptLines,
+      receiptStore: runtimeReceiptStore,
+      enableChainShortCodeMatching: isChainShortCodeMatchingEnabled(),
+      enableActiveAliasMatching: true,
+    });
     const snapshotDate =
       latestSnapshotDate([...catalogRows, ...activeAliasRows]) ?? currentDate();
-    const result = buildRuntimeScanResponse({
-      receiptLines: intake.receiptLines,
-      catalogRows,
-      activeAliasRows,
-      enableLivePriceComparison: true,
-      enableRuntimeCandidateMatching: isRuntimeCandidateMatchingEnabled(),
-      runtimeCandidateGuardrailAccepted: isRuntimeCandidateGuardrailAccepted(),
-      enableChainShortCodeMatching: isChainShortCodeMatchingEnabled(),
-      enableCanonicalIdentityDiagnosticLookup:
-        isCanonicalIdentityDiagnosticLookupEnabled(),
-      canonicalIdentityDiagnosticAccepted:
-        isCanonicalIdentityDiagnosticLookupAccepted(),
-      ocrExactCodeRuntimeFeedAccepted: intake.ocrExactCodeRuntimeFeedAccepted,
-      receiptStore: runtimeReceiptStore,
-      snapshotDate,
-      insightRows,
-    });
+    const { response, sessionId } = await withRuntimeInsightScanEpoch(
+      async (epochClient) => {
+        const insightRows = await loadRuntimeInsightsForScan(epochClient);
+        const result = buildRuntimeScanResponse({
+          receiptLines: intake.receiptLines,
+          catalogRows,
+          activeAliasRows,
+          enableLivePriceComparison: true,
+          enableRuntimeCandidateMatching: isRuntimeCandidateMatchingEnabled(),
+          runtimeCandidateGuardrailAccepted:
+            isRuntimeCandidateGuardrailAccepted(),
+          enableChainShortCodeMatching: isChainShortCodeMatchingEnabled(),
+          enableCanonicalIdentityDiagnosticLookup:
+            isCanonicalIdentityDiagnosticLookupEnabled(),
+          canonicalIdentityDiagnosticAccepted:
+            isCanonicalIdentityDiagnosticLookupAccepted(),
+          ocrExactCodeRuntimeFeedAccepted:
+            intake.ocrExactCodeRuntimeFeedAccepted,
+          receiptStore: runtimeReceiptStore,
+          snapshotDate,
+          insightRows,
+        });
 
-    const orderedScanResponse: ScanResponse = {
-      ...result.scanResponse,
-      products: prioritizeProductsWithInsights(result.scanResponse.products),
-    };
-    const response: ScanResponse = {
-      ...orderedScanResponse,
-      intake: {
-        mode: intake.mode,
-        ocrAttempted: intake.ocrAttempted,
-        evidenceStatus: intake.evidenceStatus,
-        detectedReceiptTotal: intake.detectedReceiptTotal,
-        sanitizedHeaderText: intake.sanitizedHeaderText,
-        diagnostics: intake.diagnostics,
-        blockers: [
-          ...intake.blockers,
-          ...result.blockerCodes,
-        ],
+        const orderedScanResponse: ScanResponse = {
+          ...result.scanResponse,
+          products: prioritizeProductsWithInsights(
+            result.scanResponse.products,
+          ),
+        };
+        const epochResponse: ScanResponse = {
+          ...orderedScanResponse,
+          intake: {
+            mode: intake.mode,
+            ocrAttempted: intake.ocrAttempted,
+            evidenceStatus: intake.evidenceStatus,
+            detectedReceiptTotal: intake.detectedReceiptTotal,
+            sanitizedHeaderText: intake.sanitizedHeaderText,
+            diagnostics: intake.diagnostics,
+            blockers: [...intake.blockers, ...result.blockerCodes],
+          },
+          capabilityFlags: {
+            ...result.capabilityFlags,
+            ocrProviderConfigured: intake.ocrProviderConfigured,
+            ocrProviderExecutionAllowed:
+              intake.ocrProviderExecutionAllowed,
+          },
+        };
+        const persistedSessionId = await saveScanSession(
+          epochResponse,
+          epochClient,
+        );
+        return {
+          response: epochResponse,
+          sessionId: persistedSessionId,
+        };
       },
-      capabilityFlags: {
-        ...result.capabilityFlags,
-        ocrProviderConfigured: intake.ocrProviderConfigured,
-        ocrProviderExecutionAllowed: intake.ocrProviderExecutionAllowed,
-      },
-    };
-    const sessionId = await saveScanSession(response);
+    );
     const debugTrace = parsedRequest.debugRequested
       ? buildScanDebugTrace({
           intake,
@@ -142,9 +155,11 @@ export async function POST(request: Request) {
   }
 }
 
-async function loadRuntimeInsightsForScan() {
+async function loadRuntimeInsightsForScan(
+  epochClient: DatabaseQueryExecutor,
+) {
   try {
-    return await loadRuntimeInsights();
+    return await loadRuntimeInsightsForScanEpoch(epochClient);
   } catch (error) {
     console.warn(
       "[api/scan] failed to load runtime insights; continuing without editorial insights",

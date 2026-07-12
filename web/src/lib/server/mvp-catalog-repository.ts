@@ -7,7 +7,13 @@ import type {
 import { prioritizeProductsWithInsights } from "@/lib/product-result-ordering";
 import { normalizeProductName } from "@/lib/product-identity/normalize-product-name";
 import type { RuntimeInsightRow } from "@/lib/product-insights/insight-matcher";
-import { queryDatabase } from "./db";
+import { acquireGeneratedInsightScanEpoch } from "@/lib/product-insights/generated-insight-epoch";
+import {
+  queryDatabase,
+  withDatabaseTransaction,
+  type DatabaseQueryExecutor,
+  type DatabaseQueryValue,
+} from "./db";
 
 const MANUAL_SEED_DEMO_CHAIN_CODES = [
   "7290027600007",
@@ -871,6 +877,18 @@ function mapRuntimeCatalogDbRow(row: RuntimeCatalogDbRow): RuntimeCatalogRow {
   };
 }
 
+export async function withRuntimeInsightScanEpoch<Value>(
+  operation: (client: DatabaseQueryExecutor) => Promise<Value>,
+): Promise<Value> {
+  return withDatabaseTransaction(
+    async (client) => {
+      await acquireGeneratedInsightScanEpoch(client);
+      return operation(client);
+    },
+    { isolationLevel: "READ COMMITTED" },
+  );
+}
+
 export async function loadRuntimeInsights(): Promise<RuntimeInsightRow[]> {
   try {
     const dbRows = await loadRuntimeInsightRowsFromDatabase();
@@ -885,8 +903,47 @@ export async function loadRuntimeInsights(): Promise<RuntimeInsightRow[]> {
   return loadRuntimeInsightsFromSheet();
 }
 
-async function loadRuntimeInsightRowsFromDatabase(): Promise<RuntimeInsightRow[]> {
-  const columns = await loadInsightColumnNames();
+export async function loadRuntimeInsightsForScanEpoch(
+  executor: DatabaseQueryExecutor,
+): Promise<RuntimeInsightRow[]> {
+  const dbRead = await loadRuntimeInsightsWithinSavepoint(executor);
+  if (dbRead.ok) return dbRead.rows;
+  console.warn(
+    "[mvp-catalog-repository] failed to load DB insights inside the scan epoch; continuing without editorial insights",
+    dbRead.error,
+  );
+  return [];
+}
+
+async function loadRuntimeInsightsWithinSavepoint(
+  executor: DatabaseQueryExecutor,
+): Promise<
+  | { ok: true; rows: RuntimeInsightRow[] }
+  | { error: unknown; ok: false }
+> {
+  await executor.query("SAVEPOINT runtime_insight_load");
+  try {
+    const rows = await loadRuntimeInsightRowsFromDatabase(executor);
+    await executor.query("RELEASE SAVEPOINT runtime_insight_load");
+    return { ok: true, rows };
+  } catch (error) {
+    try {
+      await executor.query("ROLLBACK TO SAVEPOINT runtime_insight_load");
+      await executor.query("RELEASE SAVEPOINT runtime_insight_load");
+    } catch (recoveryError) {
+      throw new AggregateError(
+        [error, recoveryError],
+        "Transactional insight read failed and its savepoint could not be recovered.",
+      );
+    }
+    return { error, ok: false };
+  }
+}
+
+async function loadRuntimeInsightRowsFromDatabase(
+  executor?: DatabaseQueryExecutor,
+): Promise<RuntimeInsightRow[]> {
+  const columns = await loadInsightColumnNames(executor);
   const normalizedProductNameSelect = columns.has("normalized_product_name")
     ? "normalized_product_name"
     : "NULL::text AS normalized_product_name";
@@ -896,7 +953,7 @@ async function loadRuntimeInsightRowsFromDatabase(): Promise<RuntimeInsightRow[]
     : "'exact_or_broad'::text AS match_scope";
   const activeWhere = columns.has("active") ? "WHERE active = true" : "";
 
-  const result = await queryDatabase<{
+  const result = await repositoryQuery<{
     id: string;
     canonical_product_id: string | null;
     product_barcode: string | null;
@@ -908,6 +965,7 @@ async function loadRuntimeInsightRowsFromDatabase(): Promise<RuntimeInsightRow[]
     active: boolean | null;
     match_scope: "exact_only" | "exact_or_broad" | null;
   }>(
+    executor,
     `
       SELECT
         id::text,
@@ -1074,8 +1132,9 @@ function slugInsightId(value: string) {
   return normalizeProductName(value).replace(/\s+/gu, "-");
 }
 
-async function loadInsightColumnNames() {
-  const result = await queryDatabase<{ column_name: string }>(
+async function loadInsightColumnNames(executor?: DatabaseQueryExecutor) {
+  const result = await repositoryQuery<{ column_name: string }>(
+    executor,
     `
       SELECT column_name
       FROM information_schema.columns
@@ -1238,9 +1297,13 @@ async function hasChainShortCodeCandidatesTable() {
   }
 }
 
-export async function saveScanSession(response: ScanResponse): Promise<string> {
+export async function saveScanSession(
+  response: ScanResponse,
+  executor?: DatabaseQueryExecutor,
+): Promise<string> {
   const totals = calculateScanSessionTotals(response);
-  const result = await queryDatabase<{ id: string }>(
+  const result = await repositoryQuery<{ id: string }>(
+    executor,
     `
       INSERT INTO scan_sessions
         (
@@ -1278,6 +1341,16 @@ export async function saveScanSession(response: ScanResponse): Promise<string> {
   );
 
   return result.rows[0].id;
+}
+
+async function repositoryQuery<Row>(
+  executor: DatabaseQueryExecutor | undefined,
+  text: string,
+  values: DatabaseQueryValue[] = [],
+) {
+  return executor
+    ? executor.query<Row>(text, values)
+    : queryDatabase<Row>(text, values);
 }
 
 export async function loadScanSession(sessionId: string): Promise<ScanResponse | null> {

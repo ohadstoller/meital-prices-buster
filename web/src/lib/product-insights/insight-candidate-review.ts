@@ -8,6 +8,31 @@ import {
   validateGeneratedInsightCandidate,
   type GeneratedInsightCandidate,
 } from "./insight-family-key";
+import type { SemanticPointerEligibilityDecision } from "./semantic-pointer-classifier";
+import { isStructuredHumanReviewerIdentity } from "./semantic-pointer-quarantine";
+
+export type SemanticPointerApprovalStatus =
+  | "approved_by_rule"
+  | "approved_by_human"
+  | "review_required"
+  | "blocked";
+
+export interface GeneratedInsightSemanticReview {
+  approvalStatus: SemanticPointerApprovalStatus;
+  decision: SemanticPointerEligibilityDecision;
+  pointerId: string;
+  quarantineRevision: string | null;
+  semanticApprovedAt: string | null;
+  semanticReviewer: string | null;
+  promotionGate?: {
+    conflictChecked: true;
+    conflictIndexHash: string;
+    hostileCorpusHash: string;
+    inventoryHash: string;
+    quarantineChecked: true;
+    quarantineRevision: string;
+  };
+}
 
 export interface GeneratedInsightReviewCandidate {
   candidate: GeneratedInsightCandidate;
@@ -15,6 +40,7 @@ export interface GeneratedInsightReviewCandidate {
   score?: number;
   seedNames?: string[];
   seedRanks?: number[];
+  semanticReview?: GeneratedInsightSemanticReview;
 }
 
 export interface GeneratedInsightImportDryRunInput {
@@ -64,6 +90,7 @@ export interface GeneratedInsightImportDryRunReport {
     needsFactCheckBlockedRows: number;
     reviewOnlyBlockedRows: number;
     schemaBlockedRows: number;
+    semanticBlockedRows: number;
     sourceCandidates: number;
   };
   capabilityFlags: {
@@ -87,6 +114,11 @@ export interface GeneratedInsightImportDryRunReport {
 const APPROVED_STATUSES = new Set(["approved", "approved_soft_claim"]);
 const DIRECT_RUNTIME_SCOPE_TYPES = new Set(["brand_family", "category_family"]);
 const IMPORT_CATEGORY = "למה זה יקר";
+const SEMANTIC_PROMOTION_HASH_PATTERN = /^sha256:[a-f0-9]{64}$/u;
+const SEMANTIC_QUARANTINE_REVISION_PATTERN =
+  /^[1-9]\d*:sha256:[a-f0-9]{64}$/u;
+const DETERMINISTIC_RULE_REVIEWER_PREFIX = "deterministic_rule:";
+const POINTER_COPY_REVIEWER = "user_supplied_pointer_copy";
 
 export function buildGeneratedInsightImportDryRun(
   input: GeneratedInsightImportDryRunInput,
@@ -98,7 +130,7 @@ export function buildGeneratedInsightImportDryRun(
 
   for (const reviewCandidate of input.candidates) {
     const { candidate } = reviewCandidate;
-    const { reasons, schemaErrors } = importBlockReasons(candidate);
+    const { reasons, schemaErrors } = importBlockReasons(reviewCandidate);
     if (reasons.length > 0) {
       if (schemaErrors.length > 0) schemaBlockedRows += 1;
       blockedRows.push({
@@ -148,6 +180,9 @@ export function buildGeneratedInsightImportDryRun(
         "review_status_not_approved",
       ),
       schemaBlockedRows,
+      semanticBlockedRows: blockedRows.filter((row) =>
+        row.reasons.some((reason) => reason.startsWith("semantic_")),
+      ).length,
       sourceCandidates: input.candidates.length,
     },
     importableRows,
@@ -167,10 +202,13 @@ export function buildGeneratedInsightImportDryRun(
   };
 }
 
-function importBlockReasons(candidate: GeneratedInsightCandidate): {
+function importBlockReasons(
+  reviewCandidate: GeneratedInsightReviewCandidate,
+): {
   reasons: string[];
   schemaErrors: string[];
 } {
+  const { candidate, semanticReview } = reviewCandidate;
   const validation = validateGeneratedInsightCandidate(candidate);
   const reasons = [...validation.errors];
 
@@ -190,10 +228,144 @@ function importBlockReasons(candidate: GeneratedInsightCandidate): {
     reasons.push("exact_only_missing_exact_anchor");
   }
 
+  const sourceKeyVersion = candidate.sourceKeyVersion ?? "v1";
+  if (sourceKeyVersion === "v2") {
+    if (!semanticReview) {
+      reasons.push("semantic_decision_missing");
+    } else {
+      if (semanticReview.pointerId.trim() === "") {
+        reasons.push("semantic_pointer_id_missing");
+      }
+      if (semanticReview.pointerId !== semanticReview.decision.pointerId) {
+        reasons.push("semantic_pointer_mismatch");
+      }
+      if (
+        semanticReview.approvalStatus !== "approved_by_rule" &&
+        semanticReview.approvalStatus !== "approved_by_human"
+      ) {
+        reasons.push("semantic_review_not_approved");
+      }
+      validateSemanticApprovalProvenance(candidate, semanticReview, reasons);
+      if (
+        semanticReview.decision.aggregateStatus !== "eligible" ||
+        !semanticReview.decision.importable
+      ) {
+        reasons.push("semantic_decision_not_eligible");
+      }
+      if (semanticReview.decision.quarantined) {
+        reasons.push("semantic_pair_quarantined");
+      }
+      if (semanticReview.decision.unresolvedPointerConflict) {
+        reasons.push("semantic_conflict_unresolved");
+      }
+      if (
+        candidate.canonicalProductId !==
+        semanticReview.decision.canonicalProductId
+      ) {
+        reasons.push("semantic_canonical_product_mismatch");
+      }
+      const quarantineRevision = semanticReview.quarantineRevision;
+      if (!isNonBlankText(quarantineRevision)) {
+        reasons.push("semantic_quarantine_revision_missing");
+      }
+      const promotionGate = semanticReview.promotionGate;
+      if (!promotionGate) {
+        reasons.push("semantic_promotion_gate_missing");
+      } else {
+        if (!promotionGate.quarantineChecked) {
+          reasons.push("semantic_quarantine_gate_not_checked");
+        }
+        if (!promotionGate.conflictChecked) {
+          reasons.push("semantic_conflict_gate_not_checked");
+        }
+        if (
+          isNonBlankText(quarantineRevision) &&
+          quarantineRevision !== promotionGate.quarantineRevision
+        ) {
+          reasons.push("semantic_quarantine_revision_mismatch");
+        }
+        if (!isNonBlankText(promotionGate.quarantineRevision)) {
+          reasons.push("semantic_quarantine_revision_missing");
+        } else if (
+          !SEMANTIC_QUARANTINE_REVISION_PATTERN.test(
+            promotionGate.quarantineRevision,
+          )
+        ) {
+          reasons.push("semantic_quarantine_revision_invalid");
+        }
+        for (const [field, value] of Object.entries({
+          conflict_index_hash: promotionGate.conflictIndexHash,
+          hostile_corpus_hash: promotionGate.hostileCorpusHash,
+          inventory_hash: promotionGate.inventoryHash,
+        })) {
+          if (!isNonBlankText(value)) {
+            reasons.push(`semantic_${field}_missing`);
+          } else if (!SEMANTIC_PROMOTION_HASH_PATTERN.test(value)) {
+            reasons.push(`semantic_${field}_invalid`);
+          }
+        }
+      }
+    }
+  } else if (semanticReview) {
+    reasons.push("semantic_review_requires_v2_source_key");
+  }
+
   return {
     reasons: Array.from(new Set(reasons)),
     schemaErrors: validation.errors,
   };
+}
+
+function validateSemanticApprovalProvenance(
+  candidate: GeneratedInsightCandidate,
+  semanticReview: GeneratedInsightSemanticReview,
+  reasons: string[],
+): void {
+  if (semanticReview.approvalStatus === "approved_by_rule") {
+    const expectedReviewer = `${DETERMINISTIC_RULE_REVIEWER_PREFIX}${semanticReview.decision.classifierVersion}`;
+    if (semanticReview.semanticReviewer !== expectedReviewer) {
+      reasons.push("semantic_rule_reviewer_mismatch");
+    }
+    if (semanticReview.semanticApprovedAt !== null) {
+      reasons.push("semantic_rule_approval_timestamp_not_allowed");
+    }
+    return;
+  }
+
+  if (semanticReview.approvalStatus !== "approved_by_human") return;
+
+  if (!isNonBlankText(semanticReview.semanticReviewer)) {
+    reasons.push("semantic_human_reviewer_missing");
+  } else {
+    if (
+      semanticReview.semanticReviewer === candidate.reviewer ||
+      semanticReview.semanticReviewer === POINTER_COPY_REVIEWER ||
+      semanticReview.semanticReviewer.startsWith(
+        DETERMINISTIC_RULE_REVIEWER_PREFIX,
+      )
+    ) {
+      reasons.push("semantic_human_reviewer_not_independent");
+    }
+    if (!isStructuredHumanReviewerIdentity(semanticReview.semanticReviewer)) {
+      reasons.push("semantic_human_reviewer_invalid");
+    }
+  }
+  if (!isIsoUtcTimestamp(semanticReview.semanticApprovedAt)) {
+    reasons.push("semantic_human_approval_timestamp_invalid");
+  }
+}
+
+function isNonBlankText(value: string | null | undefined): value is string {
+  return typeof value === "string" && value.trim().length > 0;
+}
+
+function isIsoUtcTimestamp(value: string | null): value is string {
+  if (!value) return false;
+  try {
+    return new Date(value).toISOString() === value;
+  } catch {
+    return false;
+  }
 }
 
 function replayCandidate(
@@ -238,6 +410,10 @@ function toImportableRow(
       scopeType: candidate.scopeType,
       seedNames: reviewCandidate.seedNames ?? [],
       seedRanks: reviewCandidate.seedRanks ?? [],
+      sourceKeyVersion: candidate.sourceKeyVersion ?? "v1",
+      ...(reviewCandidate.semanticReview
+        ? { semanticPointer: reviewCandidate.semanticReview }
+        : {}),
     },
     normalized_product_name: candidate.normalizedProductName,
     product_barcode: candidate.productBarcode,

@@ -23,6 +23,8 @@ export type GeneratedInsightReviewStatus =
   | "rejected"
   | "duplicate";
 
+export type GeneratedInsightSourceKeyVersion = "v1" | "v2";
+
 export const GENERATED_INSIGHT_REASON_CATEGORIES = [
   "agricultural_policy",
   "government_or_regulation",
@@ -61,6 +63,7 @@ export interface InsightFamilyKeyResult {
 export interface GeneratedInsightCandidate {
   candidateId: string;
   sourceKey: string;
+  sourceKeyVersion?: GeneratedInsightSourceKeyVersion;
   scopeType: GeneratedInsightScopeType;
   anchorFamilyKey: string;
   parentScopeKey: string | null;
@@ -85,7 +88,7 @@ export interface GeneratedInsightSourceKeyInput {
   anchorFamilyKey: string;
   reasonCategory: string;
   copyTemplateHash: string;
-  version?: string;
+  version?: GeneratedInsightSourceKeyVersion;
 }
 
 export interface GeneratedInsightValidationResult {
@@ -101,6 +104,7 @@ const ALLOWED_SCOPE_TYPES = new Set<string>([
 ]);
 const DIRECT_RUNTIME_SCOPE_TYPES = new Set(["brand_family", "category_family"]);
 const ALLOWED_MATCH_SCOPES = new Set<string>(["exact_only", "exact_or_broad"]);
+const ALLOWED_SOURCE_KEY_VERSIONS = new Set<string>(["v1", "v2"]);
 const ALLOWED_CLAIM_LEVELS = new Set<string>([
   "specific_evidence",
   "category_pattern",
@@ -125,7 +129,7 @@ const MATERIALIZED_SCOPE_TYPES = new Set<string>([
   "brand_family_materialized",
   "category_family_materialized",
 ]);
-const GENERATED_SOURCE_KEY_VERSION = "v1";
+const GENERATED_SOURCE_KEY_VERSION: GeneratedInsightSourceKeyVersion = "v1";
 const FAMILY_KEY_HASH_PREFIX = "pf";
 const SOURCE_KEY_COMPONENT_PATTERN = /^[a-z0-9_][a-z0-9_-]*$/u;
 
@@ -242,6 +246,7 @@ export function validateGeneratedInsightCandidate(
   const matchScope = candidate.matchScope as string;
   const reviewStatus = candidate.reviewStatus as string;
   const claimLevel = candidate.claimLevel as string;
+  const sourceKeyVersion = candidate.sourceKeyVersion ?? GENERATED_SOURCE_KEY_VERSION;
 
   requireText(candidate.candidateId, "candidate_id", errors);
   requireText(candidate.sourceKey, "source_key", errors);
@@ -256,6 +261,10 @@ export function validateGeneratedInsightCandidate(
     "anchor_family_key",
     errors,
   );
+  validateSourceKeyComponent(sourceKeyVersion, "source_key_version", errors);
+  if (!ALLOWED_SOURCE_KEY_VERSIONS.has(sourceKeyVersion)) {
+    errors.push(`unsupported source_key_version: ${sourceKeyVersion}`);
+  }
   validateSourceKeyComponent(
     candidate.reasonCategory,
     "reason_category",
@@ -334,7 +343,10 @@ export function validateGeneratedInsightCandidate(
     );
   }
 
-  const expectedSourceKey = buildGeneratedInsightSourceKey(candidate);
+  const expectedSourceKey = buildGeneratedInsightSourceKey({
+    ...candidate,
+    version: sourceKeyVersion,
+  });
   if (candidate.sourceKey && candidate.sourceKey !== expectedSourceKey) {
     errors.push(`source_key must equal ${expectedSourceKey}`);
   }

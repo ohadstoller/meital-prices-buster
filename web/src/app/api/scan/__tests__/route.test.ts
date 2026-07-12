@@ -8,9 +8,10 @@ import type {
 } from "@/lib/backend/runtime-matcher";
 import type { RuntimeInsightRow } from "@/lib/product-insights/insight-matcher";
 import {
-  loadRuntimeInsights,
+  loadRuntimeInsightsForScanEpoch,
   loadTargetedRuntimeCatalog,
   saveScanSession,
+  withRuntimeInsightScanEpoch,
 } from "@/lib/server/mvp-catalog-repository";
 import {
   extractTextWithGoogleVision,
@@ -21,9 +22,10 @@ import { resetRateLimitForTests } from "@/lib/server/rate-limit";
 import type { ScanResponse } from "@/types/api";
 
 vi.mock("@/lib/server/mvp-catalog-repository", () => ({
-  loadRuntimeInsights: vi.fn(),
+  loadRuntimeInsightsForScanEpoch: vi.fn(),
   loadTargetedRuntimeCatalog: vi.fn(),
   saveScanSession: vi.fn(),
+  withRuntimeInsightScanEpoch: vi.fn(),
 }));
 
 vi.mock("@/lib/server/ocr/google-vision", () => ({
@@ -58,6 +60,7 @@ const catalogRows: RuntimeCatalogRow[] = [
 const JPEG_BYTES = new Uint8Array([
   0xff, 0xd8, 0xff, 0xe0, 0x00, 0x10, 0x4a, 0x46, 0x49, 0x46, 0x00, 0x01,
 ]);
+const epochClient = { query: vi.fn() };
 
 describe("POST /api/scan OCR intake", () => {
   beforeEach(() => {
@@ -70,14 +73,63 @@ describe("POST /api/scan OCR intake", () => {
     delete process.env.CANONICAL_IDENTITY_DIAGNOSTIC_LOOKUP_ACCEPTED;
     resetRateLimitForTests();
     vi.mocked(loadTargetedRuntimeCatalog).mockReset();
-    vi.mocked(loadRuntimeInsights).mockReset();
+    vi.mocked(loadRuntimeInsightsForScanEpoch).mockReset();
     vi.mocked(saveScanSession).mockReset();
+    vi.mocked(withRuntimeInsightScanEpoch).mockReset();
     mockTargetedRuntimeCatalog(catalogRows);
-    vi.mocked(loadRuntimeInsights).mockResolvedValue([]);
+    vi.mocked(loadRuntimeInsightsForScanEpoch).mockResolvedValue([]);
     vi.mocked(saveScanSession).mockResolvedValue("scan_session_1");
+    vi.mocked(withRuntimeInsightScanEpoch).mockImplementation(
+      async (operation) => operation(epochClient),
+    );
     vi.mocked(extractTextWithGoogleVision).mockReset();
     vi.mocked(isGoogleVisionConfigured).mockReset();
     vi.mocked(isGoogleVisionOcrExecutionAllowed).mockReset();
+  });
+
+  it("holds one scan epoch from the insight read through session persistence", async () => {
+    const events: string[] = [];
+    vi.mocked(isGoogleVisionConfigured).mockReturnValue(false);
+    vi.mocked(isGoogleVisionOcrExecutionAllowed).mockReturnValue(false);
+    vi.mocked(withRuntimeInsightScanEpoch).mockImplementation(
+      async (operation) => {
+        events.push("epoch:acquired");
+        const value = await operation(epochClient);
+        events.push("epoch:committed");
+        return value;
+      },
+    );
+    vi.mocked(loadRuntimeInsightsForScanEpoch).mockImplementation(async (client) => {
+      expect(client).toBe(epochClient);
+      events.push("insights:read");
+      return [];
+    });
+    vi.mocked(saveScanSession).mockImplementation(async (_response, client) => {
+      expect(client).toBe(epochClient);
+      events.push("session:persisted");
+      return "scan_session_epoch";
+    });
+
+    const response = await POST(
+      buildJsonRequest({
+        lines: [
+          {
+            id: "manual_epoch_1",
+            rawName: "חלב תנובה 3% 1 ליטר",
+            itemCode: "7290004131074",
+            lineTotal: 7.5,
+          },
+        ],
+      }),
+    );
+
+    expect(response.status).toBe(200);
+    expect(events).toEqual([
+      "epoch:acquired",
+      "insights:read",
+      "session:persisted",
+      "epoch:committed",
+    ]);
   });
 
   it("rate limits scan attempts before parsing another upload or calling OCR/catalog dependencies", async () => {
@@ -102,7 +154,7 @@ describe("POST /api/scan OCR intake", () => {
     expect(firstResponse.status).toBe(200);
 
     vi.mocked(loadTargetedRuntimeCatalog).mockClear();
-    vi.mocked(loadRuntimeInsights).mockClear();
+    vi.mocked(loadRuntimeInsightsForScanEpoch).mockClear();
     vi.mocked(saveScanSession).mockClear();
     vi.mocked(extractTextWithGoogleVision).mockClear();
 
@@ -117,7 +169,7 @@ describe("POST /api/scan OCR intake", () => {
       },
     });
     expect(loadTargetedRuntimeCatalog).not.toHaveBeenCalled();
-    expect(loadRuntimeInsights).not.toHaveBeenCalled();
+    expect(loadRuntimeInsightsForScanEpoch).not.toHaveBeenCalled();
     expect(saveScanSession).not.toHaveBeenCalled();
     expect(extractTextWithGoogleVision).not.toHaveBeenCalled();
   });
@@ -237,7 +289,7 @@ describe("POST /api/scan OCR intake", () => {
         unitPrice: 22.1,
       },
     ]);
-    vi.mocked(loadRuntimeInsights).mockResolvedValue([
+    vi.mocked(loadRuntimeInsightsForScanEpoch).mockResolvedValue([
       {
         id: "insight_tuna_tax",
         canonicalProductId: null,
@@ -265,7 +317,7 @@ describe("POST /api/scan OCR intake", () => {
     const body = (await response.json()) as ScanResponse;
 
     expect(response.status).toBe(200);
-    expect(loadRuntimeInsights).toHaveBeenCalledOnce();
+    expect(loadRuntimeInsightsForScanEpoch).toHaveBeenCalledOnce();
     expect(body.products).toHaveLength(1);
     expect(body.products[0]).toMatchObject({
       matchType: "barcode",
@@ -290,6 +342,7 @@ describe("POST /api/scan OCR intake", () => {
           }),
         ],
       }),
+      epochClient,
     );
   });
 
@@ -314,7 +367,7 @@ describe("POST /api/scan OCR intake", () => {
         price: 22.1,
       }),
     ]);
-    vi.mocked(loadRuntimeInsights).mockResolvedValue([
+    vi.mocked(loadRuntimeInsightsForScanEpoch).mockResolvedValue([
       insightRow({
         id: "insight_tuna",
         canonicalProductId: "cp_tuna",
@@ -358,6 +411,7 @@ describe("POST /api/scan OCR intake", () => {
           expect.objectContaining({ id: "mvp_1_cp_milk", hasInsight: false }),
         ],
       }),
+      epochClient,
     );
   });
 
@@ -365,7 +419,7 @@ describe("POST /api/scan OCR intake", () => {
     const warnSpy = vi.spyOn(console, "warn").mockImplementation(() => undefined);
     vi.mocked(isGoogleVisionConfigured).mockReturnValue(false);
     vi.mocked(isGoogleVisionOcrExecutionAllowed).mockReturnValue(false);
-    vi.mocked(loadRuntimeInsights).mockRejectedValue(
+    vi.mocked(loadRuntimeInsightsForScanEpoch).mockRejectedValue(
       new Error('column "active" does not exist'),
     );
 
@@ -385,7 +439,7 @@ describe("POST /api/scan OCR intake", () => {
       const body = (await response.json()) as ScanResponse;
 
       expect(response.status).toBe(200);
-      expect(loadRuntimeInsights).toHaveBeenCalledOnce();
+      expect(loadRuntimeInsightsForScanEpoch).toHaveBeenCalledOnce();
       expect(body.products).toHaveLength(1);
       expect(body.products[0]).toMatchObject({
         matchType: "barcode",
@@ -403,6 +457,7 @@ describe("POST /api/scan OCR intake", () => {
             }),
           ],
         }),
+        epochClient,
       );
       expect(warnSpy).toHaveBeenCalledWith(
         "[api/scan] failed to load runtime insights; continuing without editorial insights",
@@ -867,6 +922,7 @@ describe("POST /api/scan OCR intake", () => {
       expect.not.objectContaining({
         debugTrace: expect.anything(),
       }),
+      epochClient,
     );
   });
 

@@ -641,7 +641,7 @@ describe("buildInsightPointerProof", () => {
     ).toBeNull();
   });
 
-  it("dedupes approved canonical rows so one product never imports two exact pointer insights", () => {
+  it("blocks every competing pointer instead of silently choosing the first canonical claim", () => {
     const report = buildInsightPointerProof({
       catalogEvidence: [
         rowFixture("קפה גבינה", {
@@ -676,14 +676,404 @@ describe("buildInsightPointerProof", () => {
     });
 
     expect(activation.summary).toMatchObject({
-      approvedCanonicalCandidateCount: 1,
-      duplicateCanonicalAnchorCount: 1,
+      approvedCanonicalCandidateCount: 0,
+      conflictBlockedAnchorCount: 2,
+      conflictCanonicalProductCount: 1,
+      duplicateCanonicalAnchorCount: 0,
     });
     expect(
       activation.candidates.filter(
         ({ candidate }) => candidate.canonicalProductId === "cp_dual_pointer",
       ),
-    ).toHaveLength(1);
+    ).toHaveLength(0);
+  });
+
+  it("uses canonical semantics for frozen fish and preserves the client cereal mismatch as blocked audit evidence", () => {
+    const report = buildInsightPointerProof({
+      catalogEvidence: [
+        rowFixture("פריכיות הטעימות 3 דג", {
+          canonicalName: "פריכיות טעימות 3דגנים135",
+          canonicalProductId: "25989",
+          sourceItemCode: "7290000000259",
+          sourceItemName: "פריכיות הטעימות 3 דג",
+          sourceProductId: "sp_cereal_25989",
+        }),
+        rowFixture("פילה סלמון קפוא", {
+          canonicalName: "פילה סלמון קפוא",
+          canonicalProductId: "cp_true_frozen_fish",
+          sourceItemCode: "7290000000266",
+          sourceProductId: "sp_true_frozen_fish",
+        }),
+      ],
+      exampleLimit: 10,
+      generatedAt: "2026-07-12T12:00:00.000Z",
+      perPointerLimit: null,
+      pointerSpecs: [pointerSpec("frozen_fish")],
+      semanticSafetyContext: semanticSafetyContext(),
+      source: {
+        databaseName: "fixture",
+        databaseUrlRedacted: "postgresql:///fixture",
+        readOnlyGuard: "BEGIN READ ONLY",
+      },
+    });
+
+    expect(report.summary).toMatchObject({
+      semanticBlockedCount: 1,
+      semanticDecisionCount: 2,
+      semanticEligibleCount: 1,
+      semanticReviewRequiredCount: 0,
+    });
+    expect(
+      report.semanticDecisions.find(
+        ({ canonicalProductId }) => canonicalProductId === "25989",
+      ),
+    ).toMatchObject({
+      decision: {
+        aggregateStatus: "blocked",
+        canonical: {
+          matchedNegativeClauseIds: ["cereal_or_grain"],
+          result: "contradiction",
+        },
+        importable: false,
+      },
+    });
+    expect(report.anchors).toHaveLength(1);
+    expect(report.anchors[0]).toMatchObject({
+      candidate: {
+        canonicalProductId: "cp_true_frozen_fish",
+        sourceKeyVersion: "v2",
+        sourceKey: expect.stringMatching(/^generated:v2:exact_product:/u),
+      },
+      pointerId: "frozen_fish",
+      semanticReview: {
+        approvalStatus: "approved_by_rule",
+        pointerId: "frozen_fish",
+      },
+    });
+
+    const activation = buildApprovedCanonicalPointerInsightCandidates({
+      approvedAt: "2026-07-12T12:00:00.000Z",
+      anchors: report.anchors,
+      reviewer: "copy-reviewer",
+    });
+    expect(activation.candidates[0]).toMatchObject({
+      candidate: {
+        canonicalProductId: "cp_true_frozen_fish",
+        reviewer: "copy-reviewer",
+        sourceKeyVersion: "v2",
+        sourceKey: expect.stringMatching(/^generated:v2:exact_product:/u),
+      },
+      semanticReview: {
+        semanticReviewer: "deterministic_rule:semantic_v2",
+      },
+    });
+
+    const dryRun = buildGeneratedInsightImportDryRun({
+      candidates: activation.candidates,
+      sourcePath: "semantic-v2-without-promotion-gates.jsonl",
+    });
+    expect(dryRun.counts).toMatchObject({
+      blockedRows: 1,
+      importableRows: 0,
+      semanticBlockedRows: 1,
+    });
+    expect(dryRun.blockedRows[0]?.reasons).toContain(
+      "semantic_promotion_gate_missing",
+    );
+  });
+
+  it("discovers reviewed semantic-v2 fish identities that are absent from the legacy token list", () => {
+    const report = buildInsightPointerProof({
+      catalogEvidence: [
+        rowFixture("אלתית כסופה קפואה", {
+          canonicalName: "אלתית כסופה קפואה",
+          canonicalProductId: "10097",
+          sourceItemName: "אלתית כסופה קפואה",
+          sourceProductId: "sp_semantic_only_silver_salmon",
+        }),
+        rowFixture("פורל ורוד שלם קפוא", {
+          canonicalName: "פורל ורוד שלם קפוא",
+          canonicalProductId: "13074",
+          sourceItemName: "פורל ורוד שלם קפוא",
+          sourceProductId: "sp_semantic_only_trout",
+        }),
+      ],
+      exampleLimit: 10,
+      generatedAt: "2026-07-12T12:00:00.000Z",
+      perPointerLimit: null,
+      pointerSpecs: [pointerSpec("frozen_fish")],
+      semanticSafetyContext: semanticSafetyContext(),
+      source: {
+        databaseName: "fixture",
+        databaseUrlRedacted: "postgresql:///fixture",
+        readOnlyGuard: "BEGIN READ ONLY",
+      },
+    });
+
+    expect(report.semanticDecisions).toHaveLength(2);
+    expect(
+      report.semanticDecisions.map(({ canonicalProductId, decision }) => ({
+        canonicalProductId,
+        status: decision.aggregateStatus,
+      })),
+    ).toEqual([
+      { canonicalProductId: "10097", status: "eligible" },
+      { canonicalProductId: "13074", status: "eligible" },
+    ]);
+    expect(
+      report.anchors.map(({ candidate }) => candidate.canonicalProductId),
+    ).toEqual(["10097", "13074"]);
+  });
+
+  it("binds semantic source-set provenance to the actual source chain and fails closed when it is missing", () => {
+    const buildReport = (sourceChainId: string) =>
+      buildInsightPointerProof({
+        catalogEvidence: [
+          rowFixture("פילה סלמון קפוא", {
+            canonicalName: "פילה סלמון קפוא",
+            canonicalProductId: "cp_chain_bound_fish",
+            sourceChainId,
+            sourceProductId: "sp_chain_bound_fish",
+          }),
+        ],
+        exampleLimit: 3,
+        generatedAt: "2026-07-12T12:00:00.000Z",
+        perPointerLimit: null,
+        pointerSpecs: [pointerSpec("frozen_fish")],
+        semanticSafetyContext: semanticSafetyContext(),
+        source: {
+          databaseName: "fixture",
+          databaseUrlRedacted: "postgresql:///fixture",
+          readOnlyGuard: "BEGIN READ ONLY",
+        },
+      });
+
+    const chainOne = buildReport("11");
+    const chainTwo = buildReport("12");
+    const missingChain = buildReport("");
+
+    expect(chainOne.semanticDecisions[0]?.decision).toMatchObject({
+      aggregateStatus: "eligible",
+      sourceAliases: [expect.objectContaining({ sourceChainId: "11" })],
+      sourceChainIdentityComplete: true,
+      sourceProvenanceComplete: true,
+    });
+    expect(chainOne.semanticDecisions[0]?.decision.sourceSetHash).not.toBe(
+      chainTwo.semanticDecisions[0]?.decision.sourceSetHash,
+    );
+    expect(missingChain.anchors).toHaveLength(0);
+    expect(missingChain.semanticDecisions[0]?.decision).toMatchObject({
+      aggregateStatus: "review_required",
+      importable: false,
+      reasons: expect.arrayContaining(["source_chain_identity_missing"]),
+      sourceAliases: [expect.objectContaining({ sourceChainId: "" })],
+      sourceChainIdentityComplete: false,
+      sourceProvenanceComplete: false,
+    });
+  });
+
+  it("evaluates every alias for one canonical product and fails closed on source conflict or missing canonical truth", () => {
+    const report = buildInsightPointerProof({
+      catalogEvidence: [
+        rowFixture("פילה סלמון קפוא", {
+          canonicalName: "פילה סלמון קפוא",
+          canonicalProductId: "cp_conflicting_aliases",
+          sourceItemCode: "fish-support",
+          sourceProductId: "sp_fish_support",
+        }),
+        rowFixture("מזון לחתול בטעם סלמון", {
+          canonicalName: "פילה סלמון קפוא",
+          canonicalProductId: "cp_conflicting_aliases",
+          sourceItemCode: "fish-conflict",
+          sourceProductId: "sp_fish_conflict",
+        }),
+        rowFixture("פילה סלמון קפוא", {
+          canonicalName: null,
+          canonicalProductId: "cp_missing_canonical_name",
+          sourceItemCode: "source-only-positive",
+          sourceProductId: "sp_source_only_positive",
+        }),
+        rowFixture("פילה סלמון קפוא", {
+          canonicalName: "פילה סלמון קפוא",
+          canonicalProductId: "cp_name_conflict",
+          sourceItemCode: "canonical-name-a",
+          sourceProductId: "sp_name_a",
+        }),
+        rowFixture("פילה דג קפוא", {
+          canonicalName: "פילה דג קפוא",
+          canonicalProductId: "cp_name_conflict",
+          sourceItemCode: "canonical-name-b",
+          sourceProductId: "sp_name_b",
+        }),
+      ],
+      exampleLimit: 10,
+      generatedAt: "2026-07-12T12:00:00.000Z",
+      perPointerLimit: null,
+      pointerSpecs: [pointerSpec("frozen_fish")],
+      semanticSafetyContext: semanticSafetyContext(),
+      source: {
+        databaseName: "fixture",
+        databaseUrlRedacted: "postgresql:///fixture",
+        readOnlyGuard: "BEGIN READ ONLY",
+      },
+    });
+
+    expect(report.anchors).toHaveLength(0);
+    expect(
+      report.semanticDecisions.find(
+        ({ canonicalProductId }) => canonicalProductId === "cp_conflicting_aliases",
+      ),
+    ).toMatchObject({
+      decision: {
+        aggregateStatus: "review_required",
+        sourceAggregate: "conflict",
+        sourceAliases: expect.arrayContaining([
+          expect.objectContaining({ sourceProductId: "sp_fish_support" }),
+          expect.objectContaining({ sourceProductId: "sp_fish_conflict" }),
+        ]),
+      },
+    });
+    expect(
+      report.semanticDecisions.find(
+        ({ canonicalProductId }) =>
+          canonicalProductId === "cp_missing_canonical_name",
+      ),
+    ).toMatchObject({
+      decision: {
+        aggregateStatus: "review_required",
+        canonical: { result: "ambiguous" },
+      },
+    });
+    expect(
+      report.semanticDecisions.find(
+        ({ canonicalProductId }) => canonicalProductId === "cp_name_conflict",
+      ),
+    ).toMatchObject({
+      canonicalNameVariants: ["פילה דג קפוא", "פילה סלמון קפוא"],
+      decision: {
+        aggregateStatus: "review_required",
+        canonicalNameConflict: true,
+      },
+    });
+  });
+
+  it("requires review when a source product has competing canonical assignments", () => {
+    const report = buildInsightPointerProof({
+      catalogEvidence: [
+        rowFixture("פילה סלמון קפוא", {
+          canonicalAssignmentConflict: true,
+          canonicalName: "פילה סלמון קפוא",
+          canonicalProductId: "cp_competing_canonical_assignment",
+          sourceProductId: "sp_competing_canonical_assignment",
+        }),
+      ],
+      exampleLimit: 3,
+      generatedAt: "2026-07-12T12:00:00.000Z",
+      perPointerLimit: null,
+      pointerSpecs: [pointerSpec("frozen_fish")],
+      semanticSafetyContext: semanticSafetyContext(),
+      source: {
+        databaseName: "fixture",
+        databaseUrlRedacted: "postgresql:///fixture",
+        readOnlyGuard: "BEGIN READ ONLY",
+      },
+    });
+
+    expect(report.anchors).toHaveLength(0);
+    expect(report.semanticDecisions[0]?.decision).toMatchObject({
+      aggregateStatus: "review_required",
+      canonicalNameConflict: true,
+      importable: false,
+      reasons: expect.arrayContaining(["canonical_name_conflict"]),
+    });
+  });
+
+  it("blocks a semantic claim when another pointer claims the same canonical product", () => {
+    const fishSpec = pointerSpec("frozen_fish");
+    const report = buildInsightPointerProof({
+      catalogEvidence: [
+        rowFixture("פילה סלמון קפוא", {
+          canonicalName: "פילה סלמון קפוא",
+          canonicalProductId: "cp_cross_pointer_conflict",
+          sourceProductId: "sp_cross_pointer_conflict",
+        }),
+      ],
+      exampleLimit: 3,
+      generatedAt: "2026-07-12T12:00:00.000Z",
+      perPointerLimit: null,
+      pointerSpecs: [
+        fishSpec,
+        {
+          ambiguousTokenGroups: fishSpec.ambiguousTokenGroups,
+          displayTerm: "בדיקת התנגשות",
+          notes: "Legacy conflict fixture.",
+          pointerId: "fixture_other_fish_pointer",
+          reasonCategory: fishSpec.reasonCategory,
+          requiredTokenGroups: fishSpec.requiredTokenGroups,
+          requiredTokens: fishSpec.requiredTokens,
+        },
+      ],
+      semanticSafetyContext: semanticSafetyContext(),
+      source: {
+        databaseName: "fixture",
+        databaseUrlRedacted: "postgresql:///fixture",
+        readOnlyGuard: "BEGIN READ ONLY",
+      },
+    });
+
+    expect(
+      report.semanticDecisions.find(
+        ({ pointerId }) => pointerId === "frozen_fish",
+      )?.decision,
+    ).toMatchObject({
+      aggregateStatus: "blocked",
+      importable: false,
+      reasons: expect.arrayContaining(["unresolved_cross_pointer_conflict"]),
+      unresolvedPointerConflict: true,
+    });
+    expect(
+      report.anchors.filter(({ pointerId }) => pointerId === "frozen_fish"),
+    ).toHaveLength(0);
+  });
+
+  it("blocks semantic activation when the quarantine gate is missing or the exact pair is quarantined", () => {
+    const evidence = [
+      rowFixture("פילה סלמון קפוא", {
+        canonicalName: "פילה סלמון קפוא",
+        canonicalProductId: "25989",
+        sourceProductId: "sp_quarantined",
+      }),
+    ];
+    const baseInput = {
+      catalogEvidence: evidence,
+      exampleLimit: 3,
+      generatedAt: "2026-07-12T12:00:00.000Z",
+      perPointerLimit: null,
+      pointerSpecs: [pointerSpec("frozen_fish")],
+      source: {
+        databaseName: "fixture",
+        databaseUrlRedacted: "postgresql:///fixture",
+        readOnlyGuard: "BEGIN READ ONLY",
+      },
+    };
+
+    const missingGate = buildInsightPointerProof(baseInput);
+    const quarantined = buildInsightPointerProof({
+      ...baseInput,
+      semanticSafetyContext: semanticSafetyContext(["frozen_fish:25989"]),
+    });
+
+    expect(missingGate.anchors).toHaveLength(0);
+    expect(missingGate.semanticDecisions[0]?.decision).toMatchObject({
+      aggregateStatus: "blocked",
+      reasons: expect.arrayContaining(["quarantine_gate_missing"]),
+    });
+    expect(quarantined.anchors).toHaveLength(0);
+    expect(quarantined.semanticDecisions[0]?.decision).toMatchObject({
+      aggregateStatus: "blocked",
+      quarantined: true,
+      reasons: expect.arrayContaining(["quarantined_pointer_canonical_pair"]),
+    });
   });
 
   it("can emit all matching anchors without an artificial per-pointer cap", () => {
@@ -735,6 +1125,16 @@ function starterPointerSpecs() {
   ];
 }
 
+function semanticSafetyContext(quarantinedPairKeys: string[] = []) {
+  const quarantined = new Set(quarantinedPairKeys);
+  return {
+    hasUnresolvedConflict: () => false,
+    isQuarantined: (pointerId: string, canonicalProductId: string) =>
+      quarantined.has(`${pointerId}:${canonicalProductId}`),
+    quarantineRevision: "fixture_quarantine_v1",
+  };
+}
+
 function rowFixture(
   normalizedName: string,
   overrides: Partial<InsightCatalogEvidenceRow> = {},
@@ -753,6 +1153,7 @@ function rowFixture(
     normalizedName,
     priceRowCount: 42,
     seedRank: 0,
+    sourceChainId: "fixture_chain_id",
     sourceItemCode: "7290000000000",
     sourceItemName: normalizedName,
     sourceProductId: "sp_fixture",

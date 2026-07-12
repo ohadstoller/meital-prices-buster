@@ -90,6 +90,7 @@ interface CatalogEvidenceDbRow {
   price_row_count: string | number | null;
   source_item_code: string;
   source_item_name: string;
+  source_chain_id: string;
   source_product_id: string;
   store_count: string | number | null;
 }
@@ -154,6 +155,7 @@ async function queryCatalogEvidenceForSeed(
       WITH source_candidates AS (
         SELECT
           source_products.id,
+          source_products.chain_id::text AS source_chain_id,
           source_products.source_item_code,
           source_products.source_item_name,
           source_products.normalized_name,
@@ -202,6 +204,7 @@ async function queryCatalogEvidenceForSeed(
       )
       SELECT
         source_candidates.id::text AS source_product_id,
+        source_candidates.source_chain_id,
         source_candidates.source_item_code,
         source_candidates.source_item_name,
         source_candidates.normalized_name,
@@ -243,6 +246,7 @@ async function queryCatalogEvidenceForSeed(
     normalizedName: row.normalized_name,
     priceRowCount: numberValue(row.price_row_count),
     seedRank: seed.probableRank,
+    sourceChainId: row.source_chain_id,
     sourceItemCode: row.source_item_code,
     sourceItemName: row.source_item_name,
     sourceProductId: row.source_product_id,

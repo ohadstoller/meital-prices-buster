@@ -1,0 +1,120 @@
+{
+  "artifactKind": "semantic_pointer_corpus_evaluation",
+  "artifactVersion": "1.0",
+  "pointerId": "frozen_fish",
+  "evaluatedAt": "2026-07-12T16:24:41.100Z",
+  "corpusHash": "sha256:8723a8aa1945d95949363dc7b470c1bc8624ef05d7cf91d35de104dd61cbc47b",
+  "hostileCorpusHash": "sha256:a3764903dccdaf556c1b9bd9061175c09167aecd7d087b7c44bfa511cca4b24e",
+  "evaluation": {
+    "confusionMatrix": {
+      "falseNegative": 0,
+      "falsePositive": 0,
+      "trueNegative": 1306,
+      "truePositive": 106
+    },
+    "coverage": {
+      "active_legacy_v1_baseline": {
+        "complete": true,
+        "coveredCount": 1186,
+        "expectedCount": 1186,
+        "missingCaseIds": []
+      },
+      "conflict": {
+        "complete": true,
+        "coveredCount": 129,
+        "expectedCount": 129,
+        "missingCaseIds": []
+      },
+      "contained_token": {
+        "complete": true,
+        "coveredCount": 2,
+        "expectedCount": 2,
+        "missingCaseIds": []
+      },
+      "hostile": {
+        "complete": true,
+        "coveredCount": 756,
+        "expectedCount": 756,
+        "missingCaseIds": []
+      },
+      "must_keep": {
+        "complete": true,
+        "coveredCount": 106,
+        "expectedCount": 106,
+        "missingCaseIds": []
+      },
+      "prefix_negative": {
+        "complete": true,
+        "coveredCount": 69,
+        "expectedCount": 69,
+        "missingCaseIds": []
+      },
+      "quarantined": {
+        "complete": true,
+        "coveredCount": 4,
+        "expectedCount": 4,
+        "missingCaseIds": []
+      },
+      "semantic_v2_candidate": {
+        "complete": true,
+        "coveredCount": 1412,
+        "expectedCount": 1412,
+        "missingCaseIds": []
+      },
+      "source_dependent": {
+        "complete": true,
+        "coveredCount": 870,
+        "expectedCount": 870,
+        "missingCaseIds": []
+      },
+      "unchanged_sample": {
+        "complete": true,
+        "coveredCount": 102,
+        "expectedCount": 102,
+        "missingCaseIds": []
+      },
+      "v1_v2_changed": {
+        "complete": true,
+        "coveredCount": 1309,
+        "expectedCount": 1309,
+        "missingCaseIds": []
+      },
+      "v1_v2_unchanged": {
+        "complete": true,
+        "coveredCount": 103,
+        "expectedCount": 103,
+        "missingCaseIds": []
+      },
+      "v2_only_candidate": {
+        "complete": true,
+        "coveredCount": 226,
+        "expectedCount": 226,
+        "missingCaseIds": []
+      }
+    },
+    "deduplicatedCaseCount": 1412,
+    "duplicateEvidenceCount": 0,
+    "gates": {
+      "coverageComplete": true,
+      "humanReviewComplete": false,
+      "metricsDefined": true,
+      "perfectPrecision": true,
+      "perfectRecall": true,
+      "promotionReady": false
+    },
+    "metrics": {
+      "precision": 1,
+      "precisionDenominator": 106,
+      "recall": 1,
+      "recallDenominator": 106
+    },
+    "review": {
+      "agentReviewedCount": 1412,
+      "attestationErrors": [],
+      "attestationProvided": false,
+      "attestedBy": null,
+      "humanReviewedCount": 0,
+      "requiredHumanReviewCount": 1412
+    }
+  }
+}

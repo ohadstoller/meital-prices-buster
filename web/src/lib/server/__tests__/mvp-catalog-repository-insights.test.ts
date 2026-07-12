@@ -1,6 +1,12 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { loadRuntimeInsights } from "../mvp-catalog-repository";
+import {
+  loadRuntimeInsights,
+  loadRuntimeInsightsForScanEpoch,
+  saveScanSession,
+} from "../mvp-catalog-repository";
 import { queryDatabase } from "../db";
+import type { DatabaseQueryExecutor } from "../db";
+import type { ScanResponse } from "@/types/api";
 
 vi.mock("../db", () => ({
   queryDatabase: vi.fn(),
@@ -111,7 +117,107 @@ describe("loadRuntimeInsights", () => {
       "https://docs.google.com/spreadsheets/d/1yhM3kNsH3lff49xxgHwI9SoDwLhyMTv32aBhNkOF0Gs/export?format=csv&gid=0",
     );
   });
+
+  it("fails a scan epoch closed on DB error and still persists its insight-free session", async () => {
+    const statements: string[] = [];
+    const executor = {
+      query: vi.fn(async (sql: string) => {
+        statements.push(sql.trim());
+        if (sql.includes("information_schema.columns")) {
+          throw new Error("insights schema unavailable");
+        }
+        if (sql.includes("INSERT INTO scan_sessions")) {
+          return { rows: [{ id: "scan_session_db_error" }], rowCount: 1 };
+        }
+        return { rows: [], rowCount: null };
+      }),
+    } as unknown as DatabaseQueryExecutor;
+    const warnSpy = vi.spyOn(console, "warn").mockImplementation(() => undefined);
+
+    try {
+      const rows = await loadRuntimeInsightsForScanEpoch(executor);
+      const sessionId = await saveScanSession(emptyScanResponse(), executor);
+
+      expect(rows).toEqual([]);
+      expect(sessionId).toBe("scan_session_db_error");
+      expect(statements.slice(0, 4)).toEqual([
+        "SAVEPOINT runtime_insight_load",
+        expect.stringContaining("information_schema.columns"),
+        "ROLLBACK TO SAVEPOINT runtime_insight_load",
+        "RELEASE SAVEPOINT runtime_insight_load",
+      ]);
+      expect(statements[4]).toContain("INSERT INTO scan_sessions");
+      expect(fetchMock).not.toHaveBeenCalled();
+    } finally {
+      warnSpy.mockRestore();
+    }
+  });
+
+  it("fails a scan epoch closed on an empty DB insight set and still persists its session", async () => {
+    const statements: string[] = [];
+    const executor = {
+      query: vi.fn(async (sql: string) => {
+        statements.push(sql.trim());
+        if (sql.includes("information_schema.columns")) {
+          return {
+            rows: [
+              { column_name: "id" },
+              { column_name: "canonical_product_id" },
+              { column_name: "product_barcode" },
+              { column_name: "product_name" },
+              { column_name: "category" },
+              { column_name: "insight_text" },
+              { column_name: "reason_category" },
+              { column_name: "active" },
+            ],
+            rowCount: 8,
+          };
+        }
+        if (sql.includes("FROM insights")) {
+          return { rows: [], rowCount: 0 };
+        }
+        if (sql.includes("INSERT INTO scan_sessions")) {
+          return { rows: [{ id: "scan_session_empty_db" }], rowCount: 1 };
+        }
+        return { rows: [], rowCount: null };
+      }),
+    } as unknown as DatabaseQueryExecutor;
+
+    const rows = await loadRuntimeInsightsForScanEpoch(executor);
+    const sessionId = await saveScanSession(emptyScanResponse(), executor);
+
+    expect(rows).toEqual([]);
+    expect(sessionId).toBe("scan_session_empty_db");
+    expect(statements[0]).toBe("SAVEPOINT runtime_insight_load");
+    expect(statements[3]).toBe("RELEASE SAVEPOINT runtime_insight_load");
+    expect(statements[4]).toContain("INSERT INTO scan_sessions");
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
 });
+
+function emptyScanResponse(): ScanResponse {
+  return {
+    sessionId: "",
+    snapshotDate: "2026-07-12",
+    store: {
+      chain: "test-chain",
+      city: "תל אביב",
+      name: "Test store",
+    },
+    summary: {
+      annualProjection: 0,
+      fairTotal: 0,
+      frayerTax: 0,
+      frayerTaxPct: 0,
+      itemCount: 0,
+      outlierCount: 0,
+      paidTotal: 0,
+      topOutliers: [],
+    },
+    products: [],
+    unmatchedProducts: [],
+  };
+}
 
 function insightSheetCsv() {
   return [

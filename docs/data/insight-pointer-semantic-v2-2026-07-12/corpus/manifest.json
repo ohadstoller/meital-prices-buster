@@ -1,0 +1,236 @@
+{
+  "artifactKind": "semantic_pointer_gold_corpus_manifest",
+  "artifactVersion": "1.0",
+  "pointerId": "frozen_fish",
+  "frozenAt": "2026-07-12T16:24:41.100Z",
+  "sourceSnapshots": {
+    "legacyV1": {
+      "path": "docs/data/insight-pointer-expanded-2026-07-09/approved-canonical-importable-rows.jsonl",
+      "fileHash": "sha256:281699ee2cbeebe4da5500642067568090f30a649d18e2319005ab75678b6a97",
+      "activeRowCount": 1186,
+      "canonicalIdsHash": "sha256:497fa981e36670570f65fd42981c86da550f7973250f0dbf5d556bdd79bdd391",
+      "authority": "committed July 9 packet and production read-only baseline before local containment"
+    },
+    "semanticV2": {
+      "path": "docs/data/insight-pointer-semantic-v2-2026-07-12/generated/semantic-decisions.jsonl",
+      "fileHash": "sha256:fdf1990c9d59281a585018cf08d4ae0a31b1ac0ebe84259d4e91d37215d13512",
+      "candidateCount": 1412,
+      "canonicalIdsHash": "sha256:53b012ada54d0643fddb6f85f20966a2f05cfaadc9d6db4901d30493cc7387cb"
+    },
+    "reviewLabels": {
+      "path": "docs/data/insight-pointer-semantic-v2-2026-07-12/corpus/review-labels.jsonl",
+      "fileHash": "sha256:df01446b0f1f560d1386079485967c4a847220c74f7a237a2d354983bf7df623",
+      "recordCount": 1412,
+      "caseIdsHash": "sha256:e9208998d0cde2004aa0b619331e4a5d5bb3778516d98b501e229cdaca82de88",
+      "authority": "Frozen review input keyed by caseId and evidenceHash; normal evaluation never infers labels from classifier output."
+    }
+  },
+  "reviewProvenance": {
+    "reviewerId": "agent:codex-gpt-5.5",
+    "reviewerKind": "agent",
+    "reviewMethod": "field_aware_frozen_fish_policy_matrix_v1",
+    "reviewStatus": "agent_reviewed",
+    "reviewedAt": "2026-07-12T20:00:00.000Z",
+    "reviewLabelsPath": "docs/data/insight-pointer-semantic-v2-2026-07-12/corpus/review-labels.jsonl",
+    "reviewLabelsFileHash": "sha256:df01446b0f1f560d1386079485967c4a847220c74f7a237a2d354983bf7df623",
+    "requiredPromotionReviewerKind": "human",
+    "humanReviewComplete": false,
+    "humanReviewerId": null,
+    "humanReviewWarning": "Agent review is not human approval. Promotion remains fail-closed until a human attests this exact corpusHash and hostileCorpusHash."
+  },
+  "humanAttestation": {
+    "schemaPath": "docs/data/insight-pointer-semantic-v2-2026-07-12/corpus/human-attestation.schema.json",
+    "schemaFileHash": "sha256:c55678c3af26dfa5e8f9b0a0e2f5716a69e939667d41d80f6fec81990204410a",
+    "templatePath": "docs/data/insight-pointer-semantic-v2-2026-07-12/corpus/human-attestation.template.json",
+    "templateFileHash": "sha256:38c9d91858c7ca9934fc59b81375a9d7d137e7712198c4b4feeae1971f82cdd2",
+    "caseCount": 1412,
+    "caseIdsHash": "sha256:c93e6975144e6b44e98b4fa22a4c6b1f85893725921b4599338871ec98ee6559",
+    "attestationPath": null,
+    "currentStatus": "unsigned_unapproved",
+    "validationErrors": []
+  },
+  "sampleContract": {
+    "algorithm": "sha256_per_source_family_v1",
+    "minimumPerSourceFamily": 3,
+    "rate": 0.05,
+    "seed": "frozen_fish_unchanged_source_family_sample_20260712_v1",
+    "eligibleUnchangedPoolCount": 103,
+    "selectedCaseCount": 102,
+    "selectedCaseIds": [
+      "frozen_fish:100619",
+      "frozen_fish:100952",
+      "frozen_fish:10096",
+      "frozen_fish:101067",
+      "frozen_fish:101071",
+      "frozen_fish:101585",
+      "frozen_fish:101621",
+      "frozen_fish:10167",
+      "frozen_fish:102241",
+      "frozen_fish:10233",
+      "frozen_fish:10270",
+      "frozen_fish:10377",
+      "frozen_fish:10378",
+      "frozen_fish:10538",
+      "frozen_fish:11450",
+      "frozen_fish:11662",
+      "frozen_fish:11668",
+      "frozen_fish:11750",
+      "frozen_fish:11761",
+      "frozen_fish:11824",
+      "frozen_fish:11983",
+      "frozen_fish:12288",
+      "frozen_fish:12377",
+      "frozen_fish:12469",
+      "frozen_fish:12498",
+      "frozen_fish:12580",
+      "frozen_fish:12878",
+      "frozen_fish:12894",
+      "frozen_fish:13086",
+      "frozen_fish:13089",
+      "frozen_fish:13091",
+      "frozen_fish:13093",
+      "frozen_fish:13097",
+      "frozen_fish:13555",
+      "frozen_fish:14378",
+      "frozen_fish:14380",
+      "frozen_fish:14383",
+      "frozen_fish:14387",
+      "frozen_fish:14559",
+      "frozen_fish:14563",
+      "frozen_fish:14565",
+      "frozen_fish:14566",
+      "frozen_fish:14580",
+      "frozen_fish:14581",
+      "frozen_fish:14582",
+      "frozen_fish:14714",
+      "frozen_fish:14715",
+      "frozen_fish:14942",
+      "frozen_fish:15105",
+      "frozen_fish:15365",
+      "frozen_fish:16766",
+      "frozen_fish:20091",
+      "frozen_fish:20092",
+      "frozen_fish:20094",
+      "frozen_fish:21681",
+      "frozen_fish:21682",
+      "frozen_fish:22481",
+      "frozen_fish:22660",
+      "frozen_fish:22664",
+      "frozen_fish:37252",
+      "frozen_fish:39602",
+      "frozen_fish:39688",
+      "frozen_fish:41561",
+      "frozen_fish:41969",
+      "frozen_fish:51041",
+      "frozen_fish:76977",
+      "frozen_fish:76991",
+      "frozen_fish:77288",
+      "frozen_fish:87490",
+      "frozen_fish:87491",
+      "frozen_fish:87495",
+      "frozen_fish:8762",
+      "frozen_fish:89978",
+      "frozen_fish:89979",
+      "frozen_fish:89982",
+      "frozen_fish:89985",
+      "frozen_fish:89989",
+      "frozen_fish:90428",
+      "frozen_fish:90668",
+      "frozen_fish:91849",
+      "frozen_fish:95512",
+      "frozen_fish:95968",
+      "frozen_fish:95969",
+      "frozen_fish:96472",
+      "frozen_fish:96501",
+      "frozen_fish:97019",
+      "frozen_fish:97021",
+      "frozen_fish:97023",
+      "frozen_fish:97710",
+      "frozen_fish:97735",
+      "frozen_fish:97738",
+      "frozen_fish:97776",
+      "frozen_fish:9808",
+      "frozen_fish:98141",
+      "frozen_fish:98295",
+      "frozen_fish:98334",
+      "frozen_fish:98392",
+      "frozen_fish:98584",
+      "frozen_fish:98837",
+      "frozen_fish:98838",
+      "frozen_fish:9896",
+      "frozen_fish:99158"
+    ],
+    "sampleHash": "sha256:5893c8d80127921a793b15e59f250d69eae6d41a11eab13f721150bcba36526f"
+  },
+  "coverage": {
+    "active_legacy_v1_baseline": {
+      "caseCount": 1186,
+      "caseIdsHash": "sha256:f665ebce512eacbf29bb017e40fbdc14db8d15c983455795b65e6d21fa5f9bf9"
+    },
+    "conflict": {
+      "caseCount": 129,
+      "caseIdsHash": "sha256:c3b86ccd10e7324adfb719f2e7f17860d67a3a5201a469f95e6dd5d248e95ef7"
+    },
+    "contained_token": {
+      "caseCount": 2,
+      "caseIdsHash": "sha256:3b7b3f4cdaa93b2db9b8b6bd2a8714f7d711b1a04979e52b253ae4c888704e4b"
+    },
+    "hostile": {
+      "caseCount": 756,
+      "caseIdsHash": "sha256:51df79a26cbbc8d5fdaf3c07472621967ba146c2334121d3e51477aa0950c7f7"
+    },
+    "must_keep": {
+      "caseCount": 106,
+      "caseIdsHash": "sha256:461517aac88f503d28dbed4cc4b6c35d39756f8e288ecb5d2df1c8281a7f5223"
+    },
+    "prefix_negative": {
+      "caseCount": 69,
+      "caseIdsHash": "sha256:04c9f186f746a93f19728ab8a609a337dfb6f8e2d1f281b45435ece8c0051a2c"
+    },
+    "quarantined": {
+      "caseCount": 4,
+      "caseIdsHash": "sha256:1b53f2cc029b7f43f6f990ac565182121d24bfc4f6cfa72dbf256e7588da5f6a"
+    },
+    "semantic_v2_candidate": {
+      "caseCount": 1412,
+      "caseIdsHash": "sha256:628513acd68dfe4ff3f74a7815c5779b1fd83cdd876cb7d8bc623dbc72eea0e9"
+    },
+    "source_dependent": {
+      "caseCount": 870,
+      "caseIdsHash": "sha256:c1555275d015d8b6f11be3b99cc82dba1ac54546ccfed922eac62c77bf3588c7"
+    },
+    "unchanged_sample": {
+      "caseCount": 102,
+      "caseIdsHash": "sha256:2f5ba2c829dbb584bcfdfba368b2f4a76894db376616400a0f70680469da3f2c"
+    },
+    "v1_v2_changed": {
+      "caseCount": 1309,
+      "caseIdsHash": "sha256:0aafd4dd716e1eab271256b4318a4875d1c43cb976350c2ef28278f91fac9c99"
+    },
+    "v1_v2_unchanged": {
+      "caseCount": 103,
+      "caseIdsHash": "sha256:78e865cc3ed640095e3f022c07ae44e453cb4e69c8a341e64a945643e4d2b611"
+    },
+    "v2_only_candidate": {
+      "caseCount": 226,
+      "caseIdsHash": "sha256:b6eaa3181ba154e59e0bc4f4b2a135d0530f818aa1f32b29d94a8090f65c71de"
+    }
+  },
+  "hashes": {
+    "casesFileHash": "sha256:c50cbcb236dbf01e8abf6c575facffc874ca7ef7ffe83e63f2b9c236008ce627",
+    "corpusHash": "sha256:8723a8aa1945d95949363dc7b470c1bc8624ef05d7cf91d35de104dd61cbc47b",
+    "hostileCorpusHash": "sha256:a3764903dccdaf556c1b9bd9061175c09167aecd7d087b7c44bfa511cca4b24e"
+  },
+  "counts": {
+    "caseCount": 1412,
+    "legacyV1BaselineCount": 1186,
+    "semanticV2CandidateCount": 1412,
+    "v2OnlyCount": 226,
+    "v1V2ChangedCount": 1309,
+    "sourceDependentCount": 870,
+    "conflictCount": 129,
+    "hostileCount": 756,
+    "mustKeepCount": 106,
+    "unchangedSampleCount": 102
+  }
+}

@@ -1,0 +1,88 @@
+{
+  "artifactKind": "semantic_pointer_exact_pair_quarantine",
+  "artifactVersion": "1.0",
+  "revision": 1,
+  "effectiveAt": "2026-07-12T00:00:00.000Z",
+  "hashAlgorithm": "sha256",
+  "manifestHash": "sha256:f8841ffb9cf99d70235ab52442ecdad70905979f3588b054e21f45a28f5557b3",
+  "entries": [
+    {
+      "pointerId": "frozen_fish",
+      "canonicalProductId": "25989",
+      "canonicalName": "פריכיות טעימות 3 דגנים 135",
+      "canonicalNameHash": "canonical_raw_sha256_05101a4c19eb53acdb19fe7a4ab5d28f3efc61ae28df109d3da9cf9dc7f459c1",
+      "quarantinedAt": "2026-07-12T00:00:00.000Z",
+      "quarantinedBy": "client_report_followup",
+      "reviewDueAt": "2026-07-19T00:00:00.000Z",
+      "reasonCode": "substring_token_collision",
+      "rationale": "The frozen-fish pointer matched the truncated source text דג inside the unrelated canonical word דגנים. Keep this exact pointer and canonical-product pair blocked until a reviewed semantic-v2 release proves the current evidence hashes.",
+      "evidenceRefs": [
+        "canonical_product:25989",
+        "pointer:frozen_fish",
+        "source_product:45999",
+        "canonical_anchor:cp_frozen_fish_25989",
+        "generated:v1:exact_product:cp_frozen_fish_25989:import_tax:pointer_approved_copy_v1",
+        "docs/data/insight-pointer-expanded-2026-07-09/approved-canonical-importable-rows.jsonl#line=2159"
+      ]
+    },
+    {
+      "pointerId": "frozen_fish",
+      "canonicalProductId": "10113",
+      "canonicalName": "פילה עוף קפוא ארוז",
+      "canonicalNameHash": "canonical_raw_sha256_80fe2e739b85782676a88b02444147862db2d4ab0c5c13a3eabe697dcc26b289",
+      "quarantinedAt": "2026-07-12T00:00:00.000Z",
+      "quarantinedBy": "semantic_v2_hostile_control_audit",
+      "reviewDueAt": "2026-07-19T00:00:00.000Z",
+      "reasonCode": "poultry_category_conflict",
+      "rationale": "The canonical product is frozen chicken fillet, not fish. Its generic fillet and frozen tokens are insufficient to establish fish identity, so this exact pointer and canonical-product pair remains blocked as an explicit hostile control.",
+      "evidenceRefs": [
+        "canonical_product:10113",
+        "pointer:frozen_fish",
+        "source_product:10134",
+        "canonical_anchor:cp_frozen_fish_10113",
+        "generated:v1:exact_product:cp_frozen_fish_10113:import_tax:pointer_approved_copy_v1",
+        "docs/data/insight-pointer-expanded-2026-07-09/approved-canonical-importable-rows.jsonl#line=4243"
+      ]
+    },
+    {
+      "pointerId": "frozen_fish",
+      "canonicalProductId": "20175",
+      "canonicalName": "הוריזן פאוץ סלמון לחתול",
+      "canonicalNameHash": "canonical_raw_sha256_2d2125a4887fd642ce69d635f88463bad475987ffb6ad7f990114758db152490",
+      "quarantinedAt": "2026-07-12T00:00:00.000Z",
+      "quarantinedBy": "semantic_v2_hostile_control_audit",
+      "reviewDueAt": "2026-07-19T00:00:00.000Z",
+      "reasonCode": "pet_food_context_conflict",
+      "rationale": "The canonical product is salmon-flavored cat food, not frozen fish for human consumption. The fish-species token cannot override explicit pet-food context, so this exact pair remains blocked as an explicit hostile control.",
+      "evidenceRefs": [
+        "canonical_product:20175",
+        "pointer:frozen_fish",
+        "source_product:20199",
+        "source_product:350885",
+        "canonical_anchor:cp_frozen_fish_20175",
+        "generated:v1:exact_product:cp_frozen_fish_20175:import_tax:pointer_approved_copy_v1",
+        "docs/data/insight-pointer-expanded-2026-07-09/approved-canonical-importable-rows.jsonl#line=18480"
+      ]
+    },
+    {
+      "pointerId": "frozen_fish",
+      "canonicalProductId": "11389",
+      "canonicalName": "תערובת תיבול לדג 80 גרם",
+      "canonicalNameHash": "canonical_raw_sha256_9852cc51a293a36325177ddf5529a5705b07196308575b6330e04315cddf4044",
+      "quarantinedAt": "2026-07-12T00:00:00.000Z",
+      "quarantinedBy": "semantic_v2_hostile_control_audit",
+      "reviewDueAt": "2026-07-19T00:00:00.000Z",
+      "reasonCode": "seasoning_context_conflict",
+      "rationale": "The canonical product is a seasoning mixture intended for fish, not fish itself and not a frozen product. A Hebrew-prefixed fish token cannot establish product identity, so this exact pair remains blocked as an explicit hostile control.",
+      "evidenceRefs": [
+        "canonical_product:11389",
+        "pointer:frozen_fish",
+        "source_product:361047",
+        "canonical_anchor:cp_frozen_fish_11389",
+        "generated:v1:exact_product:cp_frozen_fish_11389:import_tax:pointer_approved_copy_v1",
+        "docs/data/insight-pointer-expanded-2026-07-09/approved-canonical-importable-rows.jsonl#line=6512"
+      ]
+    }
+  ],
+  "releaseRecords": []
+}
