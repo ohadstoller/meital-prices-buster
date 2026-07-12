@@ -313,11 +313,16 @@ export interface ChatStepRequest {
   page: number;
 }
 
+export interface ChatRevealProduct extends MatchedProduct {
+  /** Derived per conversation; absent on responses from older deployments. */
+  showInsight?: boolean;
+}
+
 export interface ChatStepResponse {
   page: number;
   totalPages: number;
   /** Single cheaper-evidence product to reveal on this page. */
-  products: MatchedProduct[];
+  products: ChatRevealProduct[];
   /** True when this is the last reveal page. */
   isFinalPage: boolean;
 }

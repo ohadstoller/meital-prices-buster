@@ -194,17 +194,24 @@ interface ChatStepRequest {
 ### Response
 
 ```typescript
+interface ChatRevealProduct extends MatchedProduct {
+  // Derived per conversation. Older deployments may omit this field.
+  showInsight?: boolean;
+}
+
 interface ChatStepResponse {
   page: number;
   totalPages: number;
-  products: MatchedProduct[];
+  products: ChatRevealProduct[];
   isFinalPage: boolean; // preserve current frontend contract
 }
 ```
 
 ### Notes
 
-- Product page size stays server-configured, default 2-3 products.
+- Product page size stays server-configured; the current reveal size is one product.
+- `showInsight` is derived from the complete ordered session before pagination. The first product with each normalized, nonblank insight body receives `true`; later products with the same body receive `false` without changing their raw `hasInsight` value or payload.
+- Clients must treat an omitted `showInsight` as `true` for backward compatibility, while still requiring `hasInsight` and nonblank insight text before rendering the editorial bubble.
 - Session lookup must filter `expires_at > now()`; expired or missing rows return `SESSION_LOST`.
 - Current frontend code builds chat messages locally from returned products. Do not switch this route to a `messages[]` contract unless the frontend is migrated in the same implementation slice.
 - If Claude/Anthropic is introduced for wording later, it may format text using only already-computed product facts.

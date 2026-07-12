@@ -1,7 +1,12 @@
 "use client";
 
 import { create } from "zustand";
-import type { MatchedProduct, ScanResponse, Store } from "@/types/api";
+import type {
+  ChatRevealProduct,
+  MatchedProduct,
+  ScanResponse,
+  Store,
+} from "@/types/api";
 
 type UnmatchedProduct = NonNullable<ScanResponse["unmatchedProducts"]>[number];
 type IntakeDiagnostics = NonNullable<NonNullable<ScanResponse["intake"]>["diagnostics"]>;
@@ -11,7 +16,7 @@ export type ChatPhase = "intro" | "progressive" | "summary";
 interface ChatRevealPage {
   pageNum: number;
   totalPages: number;
-  products: MatchedProduct[];
+  products: ChatRevealProduct[];
   isFinalPage: boolean;
 }
 
@@ -38,7 +43,7 @@ interface ScanSessionState {
   // Chat pagination
   currentPage: number;
   totalPages: number;
-  revealedProducts: MatchedProduct[];
+  revealedProducts: ChatRevealProduct[];
   chatPhase: ChatPhase;
   chatIntroDone: boolean;
   chatSummaryDone: boolean;
@@ -53,7 +58,7 @@ interface ScanSessionState {
   // Actions
   setUploadPreview: (url: string | null, file?: File | null) => void;
   setScanResult: (result: ScanResponse) => void;
-  appendRevealedProducts: (products: MatchedProduct[]) => void;
+  appendRevealedProducts: (products: ChatRevealProduct[]) => void;
   setPagination: (page: number, totalPages: number) => void;
   setChatPhase: (phase: ChatPhase) => void;
   setChatIntroDone: (done: boolean) => void;

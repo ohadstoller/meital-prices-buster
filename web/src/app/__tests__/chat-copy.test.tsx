@@ -2,7 +2,7 @@ import { act, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import ChatPage from "../chat/page";
 import { useScanSession } from "@/store/scan-session";
-import type { ScanResponse } from "@/types/api";
+import type { ChatRevealProduct, ScanResponse } from "@/types/api";
 import scanHappy from "@/mocks/fixtures/scan-happy.json";
 
 const navigationMocks = vi.hoisted(() => ({
@@ -233,6 +233,108 @@ describe("Chat copy", () => {
     expect(screen.queryByText(/עמוד\s+\d+\s*\/\s*\d+/u)).not.toBeInTheDocument();
     expect(screen.getByRole("button", { name: "עוד משהו" })).toBeInTheDocument();
     expect(screen.queryByRole("button", { name: "עוד 2 ראיות" })).not.toBeInTheDocument();
+  });
+
+  it("shows identical insight copy once across pages while keeping all matched verdict cards", async () => {
+    const { session, reveals } = duplicateInsightScenario();
+    useScanSession.getState().setScanResult(session);
+    vi.stubGlobal("fetch", chatStepFetch(reveals));
+
+    render(<ChatPage />);
+
+    act(() => {
+      vi.advanceTimersByTime(25_000);
+    });
+    await act(async () => {
+      fireEvent.click(screen.getByRole("button", { name: "ספרי לי עוד" }));
+    });
+    act(() => {
+      vi.advanceTimersByTime(25_000);
+    });
+    await act(async () => {
+      fireEvent.click(screen.getByRole("button", { name: "עוד משהו" }));
+    });
+    act(() => {
+      vi.advanceTimersByTime(25_000);
+    });
+    await act(async () => {
+      fireEvent.click(screen.getByRole("button", { name: "עוד משהו" }));
+    });
+    act(() => {
+      vi.advanceTimersByTime(25_000);
+    });
+
+    expect(screen.getByText(reveals[0]!.name)).toBeInTheDocument();
+    expect(screen.getByText(reveals[1]!.name)).toBeInTheDocument();
+    expect(screen.getByText(reveals[2]!.name)).toBeInTheDocument();
+    expect(screen.getAllByText(DUPLICATE_INSIGHT_TEXT)).toHaveLength(1);
+    expect(screen.getAllByText(DISTINCT_INSIGHT_TEXT)).toHaveLength(1);
+    expect(screen.getAllByText("הא, מצאתי משהו שכואב.")).toHaveLength(2);
+    expect(screen.getByText("מצאתי עוד משהו זול")).toBeInTheDocument();
+    expect(screen.getAllByText("מונופול")).toHaveLength(2);
+    expect(
+      screen.getAllByText(/^שורה תחתונה - שילמת \d+% יותר$/u),
+    ).toHaveLength(3);
+    expect(
+      useScanSession
+        .getState()
+        .revealedProducts.map((product) => product.showInsight),
+    ).toEqual([true, false, true]);
+  });
+
+  it("keeps duplicate insight suppression after hydrating a persisted session", async () => {
+    const { session, reveals } = duplicateInsightScenario();
+    useScanSession.getState().reset();
+    navigationMocks.search = `sessionId=${session.sessionId}`;
+    const fetchMock = vi.fn(
+      async (input: unknown, init?: RequestInit): Promise<Response> => {
+        if (input === "/api/scan-session") return jsonResponse(session);
+        return chatStepResponse(reveals, init);
+      },
+    );
+    vi.stubGlobal("fetch", fetchMock);
+
+    render(<ChatPage />);
+
+    await act(async () => {
+      await Promise.resolve();
+      await Promise.resolve();
+    });
+    act(() => {
+      vi.advanceTimersByTime(25_000);
+    });
+    await act(async () => {
+      fireEvent.click(screen.getByRole("button", { name: "ספרי לי עוד" }));
+    });
+    act(() => {
+      vi.advanceTimersByTime(25_000);
+    });
+    await act(async () => {
+      fireEvent.click(screen.getByRole("button", { name: "עוד משהו" }));
+    });
+    act(() => {
+      vi.advanceTimersByTime(25_000);
+    });
+    await act(async () => {
+      fireEvent.click(screen.getByRole("button", { name: "עוד משהו" }));
+    });
+    act(() => {
+      vi.advanceTimersByTime(25_000);
+    });
+
+    expect(fetchMock).toHaveBeenCalledWith(
+      "/api/scan-session",
+      expect.objectContaining({
+        body: JSON.stringify({ sessionId: session.sessionId }),
+        method: "POST",
+      }),
+    );
+    expect(screen.getByText(reveals[0]!.name)).toBeInTheDocument();
+    expect(screen.getByText(reveals[1]!.name)).toBeInTheDocument();
+    expect(screen.getByText(reveals[2]!.name)).toBeInTheDocument();
+    expect(screen.getAllByText(DUPLICATE_INSIGHT_TEXT)).toHaveLength(1);
+    expect(screen.getAllByText(DISTINCT_INSIGHT_TEXT)).toHaveLength(1);
+    expect(screen.getAllByText("מונופול")).toHaveLength(2);
   });
 
   it("keeps positive final summary focused on this receipt and public sharing", async () => {
@@ -478,3 +580,95 @@ describe("Chat copy", () => {
     expect(screen.queryByText(/תחזית שנתית/)).not.toBeInTheDocument();
   });
 });
+
+const DUPLICATE_INSIGHT_TEXT =
+  "כולה קמח, אבל עדיין אין סיבה להציג את אותו הסבר פעמיים.";
+const DISTINCT_INSIGHT_TEXT =
+  "זה הסבר אחר, ולכן הוא צריך להופיע גם אחרי שכפול שהוסתר.";
+
+function duplicateInsightScenario(): {
+  session: ScanResponse;
+  reveals: ChatRevealProduct[];
+} {
+  const insight = {
+    category: "ריכוזיות בשוק הקמח",
+    text: DUPLICATE_INSIGHT_TEXT,
+    reasonCategory: "market_concentration",
+  };
+  const products: ScanResponse["products"] = [
+    {
+      ...fixture.products[0]!,
+      id: "flour_first",
+      name: "קמח רב תכליתי 500 גרם",
+      hasInsight: true,
+      insight,
+    },
+    {
+      ...fixture.products[1]!,
+      id: "flour_duplicate",
+      name: "קמח חיטה מלא 1 קילו",
+      hasInsight: true,
+      insight,
+    },
+    {
+      ...fixture.products[2]!,
+      id: "distinct_product",
+      name: "אבקת כביסה אריאל קולור",
+      hasInsight: true,
+      insight: {
+        category: "ריכוזיות בשוק חומרי הכביסה",
+        text: DISTINCT_INSIGHT_TEXT,
+        reasonCategory: "market_concentration",
+      },
+    },
+  ];
+
+  return {
+    session: {
+      ...fixture,
+      summary: {
+        ...fixture.summary,
+        itemCount: products.length,
+        matchedCount: products.length,
+        receiptLineCount: products.length,
+        unmatchedCount: 0,
+        outlierCount: products.length,
+        topOutliers: products.map(({ id, name, diff }) => ({ id, name, diff })),
+      },
+      products,
+      unmatchedProducts: [],
+    },
+    reveals: [
+      { ...products[0]!, showInsight: true },
+      { ...products[1]!, showInsight: false },
+      { ...products[2]!, showInsight: true },
+    ],
+  };
+}
+
+function chatStepFetch(reveals: ChatRevealProduct[]) {
+  return vi.fn(async (_input: unknown, init?: RequestInit): Promise<Response> =>
+    chatStepResponse(reveals, init),
+  );
+}
+
+function chatStepResponse(
+  reveals: ChatRevealProduct[],
+  init?: RequestInit,
+): Response {
+  const request = JSON.parse(String(init?.body)) as { page: number };
+  const product = reveals[request.page];
+  return jsonResponse({
+    page: request.page,
+    totalPages: reveals.length,
+    products: product ? [product] : [],
+    isFinalPage: request.page >= reveals.length - 1,
+  });
+}
+
+function jsonResponse(body: unknown): Response {
+  return new Response(JSON.stringify(body), {
+    status: 200,
+    headers: { "content-type": "application/json" },
+  });
+}

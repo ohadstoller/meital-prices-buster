@@ -1,4 +1,5 @@
-import type { MatchedProduct } from "@/types/api";
+import { shouldShowInsight } from "@/lib/product-insight-presentation";
+import type { ChatRevealProduct } from "@/types/api";
 
 const singleProductOpeners = [
   "הנה עוד משהו זול שמצאתי",
@@ -13,9 +14,9 @@ const multiProductOpeners = [
   (count: number) => `יש פה עוד ${count} דברים זולים.`,
 ];
 
-export function revealOpenerFor(products: MatchedProduct[], page: number) {
+export function revealOpenerFor(products: ChatRevealProduct[], page: number) {
   if (products.length === 0) return "אין עוד משהו זול יותר להציג.";
-  if (products.some((p) => p.hasInsight)) return "הא, מצאתי משהו שכואב.";
+  if (products.some(shouldShowInsight)) return "הא, מצאתי משהו שכואב.";
 
   if (products.length === 1) {
     return singleProductOpeners[variantIndex(page, singleProductOpeners.length)];

@@ -85,6 +85,47 @@ describe("POST /api/chat-step", () => {
     expect(finalBody.isFinalPage).toBe(true);
   });
 
+  it("annotates unique insight display across the complete list before paging", async () => {
+    const repeatedInsight = "אותו הסבר למספר מוצרים";
+    const insightSession: ScanResponse = {
+      ...session,
+      products: [
+        buildProduct("shared_first", repeatedInsight),
+        buildProduct("shared_later", repeatedInsight),
+        buildProduct("distinct", "הסבר אחר"),
+      ],
+    };
+    const originalProducts = structuredClone(insightSession.products);
+    vi.mocked(loadScanSession).mockResolvedValue(insightSession);
+
+    const responses = await Promise.all(
+      [0, 1, 2].map((page) =>
+        POST(buildRequest({ sessionId: "scan_session_1", page })),
+      ),
+    );
+    const pages = await Promise.all(
+      responses.map((response) => response.json() as Promise<ChatStepResponse>),
+    );
+
+    expect(pages.map((page) => page.totalPages)).toEqual([3, 3, 3]);
+    expect(pages.map((page) => page.products[0]?.showInsight)).toEqual([
+      true,
+      false,
+      true,
+    ]);
+    expect(pages[1]?.products[0]).toMatchObject({
+      id: "shared_later",
+      hasInsight: true,
+      insight: {
+        category: "למה זה יקר",
+        text: repeatedInsight,
+        reasonCategory: "market_concentration",
+      },
+      showInsight: false,
+    });
+    expect(insightSession.products).toEqual(originalProducts);
+  });
+
   it("returns SESSION_LOST when the persisted session is missing or expired", async () => {
     vi.mocked(loadScanSession).mockResolvedValue(null);
 
@@ -106,7 +147,12 @@ describe("POST /api/chat-step", () => {
   });
 });
 
-function buildProduct(id: string): ScanResponse["products"][number] {
+function buildProduct(
+  id: string,
+  insightText?: string,
+): ScanResponse["products"][number] {
+  const hasInsight = insightText !== undefined;
+
   return {
     id,
     name: "MVP matched product",
@@ -118,7 +164,16 @@ function buildProduct(id: string): ScanResponse["products"][number] {
     cheapestStore: "MVP store",
     cheapestCity: "Ramat Gan",
     matchType: "source_code",
-    hasInsight: false,
+    hasInsight,
+    ...(hasInsight
+      ? {
+          insight: {
+            category: "למה זה יקר",
+            text: insightText,
+            reasonCategory: "market_concentration",
+          },
+        }
+      : {}),
   };
 }
 

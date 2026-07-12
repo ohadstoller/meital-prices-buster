@@ -1,4 +1,5 @@
 import type { MatchedProduct } from "@/types/api";
+import { hasDisplayableInsight } from "@/lib/product-insight-displayability";
 
 export function prioritizeProductsWithInsights(
   products: MatchedProduct[],
@@ -6,8 +7,4 @@ export function prioritizeProductsWithInsights(
   const withInsights = products.filter(hasDisplayableInsight);
   const withoutInsights = products.filter((product) => !hasDisplayableInsight(product));
   return [...withInsights, ...withoutInsights];
-}
-
-function hasDisplayableInsight(product: MatchedProduct): boolean {
-  return product.hasInsight === true && Boolean(product.insight?.text?.trim());
 }

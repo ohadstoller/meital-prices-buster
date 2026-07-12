@@ -1,6 +1,6 @@
 import { describe, it, expect, beforeEach } from "vitest";
 import { useScanSession } from "../scan-session";
-import type { ScanResponse } from "@/types/api";
+import type { ChatRevealProduct, ScanResponse } from "@/types/api";
 
 const fixture: ScanResponse = {
   sessionId: "sess_test",
@@ -119,6 +119,30 @@ describe("useScanSession", () => {
     expect(s.revealedProducts).toHaveLength(1);
     expect(s.currentPage).toBe(1);
     expect(s.totalPages).toBe(1);
+  });
+
+  it("retains chat-only insight display flags across revealed products and pages", () => {
+    useScanSession.getState().setScanResult(fixture);
+    const hiddenDuplicate = {
+      ...fixture.products[0]!,
+      showInsight: false,
+    } satisfies ChatRevealProduct;
+
+    useScanSession.getState().appendRevealedProducts([hiddenDuplicate]);
+    useScanSession.getState().appendChatPage(
+      {
+        pageNum: 1,
+        totalPages: 2,
+        products: [hiddenDuplicate],
+        isFinalPage: true,
+      },
+      1,
+    );
+
+    const s = useScanSession.getState();
+    expect(s.revealedProducts[0]?.showInsight).toBe(false);
+    expect(s.chatPages[0]?.products[0]?.showInsight).toBe(false);
+    expect(s.products[0]).not.toHaveProperty("showInsight");
   });
 
   it("reset clears all state back to initial", () => {

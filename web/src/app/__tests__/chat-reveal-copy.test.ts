@@ -1,14 +1,14 @@
 import { describe, expect, it } from "vitest";
 import { revealOpenerFor } from "../chat/reveal-copy";
-import type { MatchedProduct } from "@/types/api";
+import type { ChatRevealProduct } from "@/types/api";
 
-function product(overrides: Partial<MatchedProduct> = {}) {
+function product(overrides: Partial<ChatRevealProduct> = {}) {
   return {
     id: "p1",
     name: "קורנפלקס",
     hasInsight: false,
     ...overrides,
-  } as MatchedProduct;
+  } as ChatRevealProduct;
 }
 
 describe("chat reveal copy", () => {
@@ -36,8 +36,33 @@ describe("chat reveal copy", () => {
   });
 
   it("keeps the insight opener focused", () => {
-    expect(revealOpenerFor([product({ hasInsight: true })], 2)).toBe(
+    expect(
+      revealOpenerFor(
+        [
+          product({
+            hasInsight: true,
+            insight: { category: "ריכוזיות", text: "הסבר חדש" },
+          }),
+        ],
+        2,
+      ),
+    ).toBe(
       "הא, מצאתי משהו שכואב."
     );
+  });
+
+  it("uses a regular opener when a matched insight was already shown", () => {
+    expect(
+      revealOpenerFor(
+        [
+          product({
+            hasInsight: true,
+            insight: { category: "ריכוזיות", text: "אותו הסבר" },
+            showInsight: false,
+          }),
+        ],
+        2,
+      ),
+    ).toBe("יש פה עוד משהו זול יותר");
   });
 });

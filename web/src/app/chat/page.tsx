@@ -19,6 +19,7 @@ import {
   locatedNotCheaperSentence,
   trueUnmatchedSentence,
 } from "@/lib/receipt-display";
+import { shouldShowInsight } from "@/lib/product-insight-presentation";
 import { typingFor } from "@/lib/utils";
 import type { ChatStepRequest, ChatStepResponse } from "@/types/api";
 import type { ScanResponse } from "@/types/api";
@@ -434,23 +435,24 @@ function buildPageItems(
 
   for (const p of data.products) {
     count += 1;
-    const hasInsight = p.hasInsight && !!p.insight;
+    const hasMatchedInsight = p.hasInsight;
+    const showInsight = shouldShowInsight(p);
     items.push({
       key: `p${data.page}-prod-${p.id}`,
       // Evidence cards: heavier compose. With insight following → hold less
       // so the insight feels like the natural follow-up.
-      typingMs: hasInsight ? 2400 : 2000,
-      holdMs: hasInsight ? 900 : 1100,
+      typingMs: showInsight ? 2400 : 2000,
+      holdMs: showInsight ? 900 : 1100,
       node: (
         <ProductCard
           product={p}
           evidenceNum={count}
-          showVerdict={p.hasInsight}
-          stamp={p.hasInsight ? { text: "מונופול" } : null}
+          showVerdict={hasMatchedInsight}
+          stamp={showInsight ? { text: "מונופול" } : null}
         />
       ),
     });
-    if (hasInsight && p.insight) {
+    if (showInsight && p.insight) {
       items.push({
         key: `p${data.page}-ins-${p.id}`,
         // Multiplier 1.2: editorial aside, slightly more deliberate than a
