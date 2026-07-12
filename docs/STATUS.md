@@ -6,8 +6,8 @@ For evidence lookup, start with [`data/INDEX.md`](./data/INDEX.md). For active
 planning context, start with [`PLAN_INDEX.md`](./PLAN_INDEX.md).
 
 - **Last edited:** 2026-07-12
-- **Current fact horizon:** cited local evidence and Railway read-only state through
-  2026-07-12; the semantic-v2 fish branch is not deployed or promoted.
+- **Current fact horizon:** cited local and Railway evidence through 2026-07-12;
+  semantic-v2 fish code is deployed, but its v2 insight rows are not promoted.
 - **Plan source of truth:** [`architecture/00-overview.md`](./architecture/00-overview.md)
   plus the active plan index above.
 - **Live URL:** https://fuckda.store
@@ -26,11 +26,14 @@ The `1,412`-case corpus and bounded metrics are complete under agent review, and
 the quarantine, target-bound packet, atomic migration/rollback, scan epoch, and
 smoke tooling are implemented locally. Two independent follow-up reviews are clear,
 and the full `1,556`-test regression, real two-client PostgreSQL epoch integration,
-TypeScript, ESLint, production build, and diff checks pass. Promotion remains
-blocked by an exact human corpus attestation, target-specific payload approval,
-local migration/browser proof, then a separate deployed production
-session/write/browser proof. Do not apply the matcher to another Inside Category
-term until the fish pilot passes every gate.
+TypeScript, ESLint, production build, and diff checks pass. Commit `d1ce0b1` is on
+`main` and Railway; exact version/health readback plus local and production
+pre-migration API/session/share evidence pass. Production still intentionally shows
+the four legacy false positives because no insight data was promoted. Promotion
+remains blocked by an exact human corpus attestation, target-specific payload
+approval, local migration/browser proof, then production write/browser proof. Do
+not apply the matcher to another Inside Category term until the fish pilot passes
+every gate.
 
 After the AI engineer consultation and review of the external
 `product-matching-logic` repo, we captured a local-first Shufersal experiment

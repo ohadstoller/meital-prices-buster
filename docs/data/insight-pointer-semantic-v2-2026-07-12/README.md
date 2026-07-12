@@ -7,11 +7,14 @@ v1-to-v2 promoter/rollback, session epoch, and live-smoke tooling are implemente
 locally. They have not promoted any v2 row: the exact 1,412-case corpus is still
 agent-reviewed only, human attestation is absent, and `promotionReady=false`.
 
-Production was inspected read-only during this work: `frozen_fish` still had the
-1,186 active v1 rows, zero active v2 rows, and the four known false-positive rows
-active. No production deploy or database write has been performed from this branch.
-The fish pilot must complete its local and production gates before this matcher is
-applied to another Inside Category pointer.
+The reviewed code commit `d1ce0b1f19c7244e8ef66d7674181baec3951ecc` was
+fast-forwarded on top of the Unique Insight Display commit and deployed to Railway.
+Production insight data was not promoted: `frozen_fish` still has the 1,186 active
+v1 rows, zero active v2 rows, and the four known false-positive rows active. A
+production scan session was created only to capture the hash-bound pre-migration
+API/session/share contract. The fish pilot must complete its remaining human,
+migration, and post-write gates before this matcher is applied to another Inside
+Category pointer.
 
 ## Incident and root cause
 
@@ -191,15 +194,42 @@ zero browser warnings or errors.
 - The phase-0 API and 430x932 browser proof above is not a substitute for post-v2
   migration proof.
 - The changed-file intersection with unique-insight display commit `0608468` is
-  empty. The final regression still must cover its presentation, session, chat-step,
-  ordering, and real browser behavior because the scan route is behaviorally coupled.
+  empty. The complete regression and committed-code API/browser proof cover its
+  presentation, session, chat-step, ordering, and real browser behavior because the
+  scan route is behaviorally coupled.
+
+## Committed-code and production pre-migration proof
+
+- Branch and `main` both contain reviewed commit
+  `d1ce0b1f19c7244e8ef66d7674181baec3951ecc`; it is a direct descendant of Unique
+  Insight Display commit `0608468c52f4459c46325e2b65f1c71c900e9650`.
+- Railway deployment `b27993d9-3f7f-423a-902a-c9b522fdcf64` succeeded with image
+  digest `sha256:448283900c4cba4673769797501f38c9576f55c8d05e72416a21ae7721ee22eb`.
+  Public `/api/version` reported the exact commit on `main`; `/api/health` reported
+  the production database reachable with schema and seed ready.
+- The fresh committed local baseline passed scan, persisted session, all six chat
+  pages, and PNG share with file hash
+  `sha256:60c79ff8a63eb9ef1a499c1b02b6c40389e4c59b71f72288b71fd04fa4fb1d48`.
+  A 430x932 in-app browser replay showed all six products, exactly one fish insight
+  and one chocolate insight, and zero console warnings/errors. The four hostile
+  products had no fish insight.
+- The production legacy-v1 baseline passed the same API/session/share contract and
+  is bound to the exact commit, Railway service identity, and file hash
+  `sha256:fcf192c2d61d3a23929b7ea3cd6cf8245dea307afb5d99103c1f056e75b2d5f7`.
+  It intentionally proves the pre-migration defect: the four hostile products still
+  carry the repeated fish insight in production. Its share PNG hash is
+  `sha256:f0f6000a455bc5041b2a3e2c664504e051424182b85be2c6568cc2ff6ce54041`.
+- This evidence does not approve or apply the v1-to-v2 data packet. Fresh baselines
+  must be captured again immediately around the future approved migration because
+  scan sessions and target inventory are time-bound.
 
 ## Current safety boundary
 
 - Exactly four legacy insight rows were deactivated in the explicitly named local
   operating database. Their verified backup is retained in that same local database.
-- Production database state was queried read-only but not changed. No code from this
-  branch has been deployed.
+- Production insight rows remain unchanged. The reviewed dual-namespace code is
+  deployed, and one controlled production scan session was created for the
+  pre-migration contract; no production insight or catalog row was written.
 - The runtime product/price matcher, presentation, pagination, ordering, and chat UI
   are unchanged. The local scan route now holds a transaction-bound insight epoch
   through session persistence and fails closed instead of using the unversioned sheet
@@ -217,9 +247,8 @@ zero browser warnings or errors.
 1. A human must review and attest all `1,412/1,412` cases at the canonical tracked
    `corpus/human-attestation.json` path, binding the exact cases, corpus, hostile
    corpus, and case-ID hashes. Agent review cannot satisfy this gate.
-2. Commit and push the reviewed code. The two independent reviews and full
-   regression/type/lint/build verification are complete, and the changed-file
-   intersection with the Unique Insight Display commit is empty.
+2. Completed: the reviewed code is committed, pushed, deployed at an exact Git SHA,
+   and verified without changing a Unique Insight Display file.
 3. Against the local operating DB, prepare a zero-live-session target-bound proposal,
    review its exact payload hash, finalize the packet, run dry-run and rollback proof,
    apply the atomic write, and verify its backup/readback and zero unrelated diff.
