@@ -1,0 +1,322 @@
+{
+  "artifactKind": "semantic_pointer_collision_risk_universe_manifest",
+  "artifactVersion": "1.0",
+  "asOf": "2026-07-13",
+  "conflictUniverse": {
+    "claimCount": 1489,
+    "claimSetHash": "sha256:8321e68e71ce354953d0de6b52af1e5ccbe62c0c77bdde01146302ccc0658056"
+  },
+  "excludedPointerIds": [
+    "frozen_fish"
+  ],
+  "pointerUniverses": [
+    {
+      "canonicalIdSetHash": "sha256:3ce79adabdc1aacc9be081bdb58f289af3f10b09a49741288d9165aa961c5a37",
+      "candidateCanonicalCount": 504,
+      "pointerId": "beer"
+    },
+    {
+      "canonicalIdSetHash": "sha256:61e904f4405094ec52da65946fa6b84a6971ab37fc9456249a6faf1945d23d2d",
+      "candidateCanonicalCount": 77,
+      "pointerId": "bleach"
+    },
+    {
+      "canonicalIdSetHash": "sha256:9580525c0c70920a261bb910445824ad5226b7d65bb8ca88b591ff7d0f6b414c",
+      "candidateCanonicalCount": 307,
+      "pointerId": "body_wash"
+    },
+    {
+      "canonicalIdSetHash": "sha256:c3f68fcd6641a69e77039da56fd67ccc531a07c2cac5e745d3e3fe4d56410db5",
+      "candidateCanonicalCount": 223,
+      "pointerId": "bottled_water"
+    },
+    {
+      "canonicalIdSetHash": "sha256:226f1f29251384d35479dc7d5ebf66a09deb1ac246733a3b1ac270845c7a0188",
+      "candidateCanonicalCount": 713,
+      "pointerId": "bread"
+    },
+    {
+      "canonicalIdSetHash": "sha256:c9eeef4faf43af10d7072469764856dba7f50b9fe8c4039f4ae84c917a5c7e2b",
+      "candidateCanonicalCount": 132,
+      "pointerId": "breakfast_cereal"
+    },
+    {
+      "canonicalIdSetHash": "sha256:28bb578f939ea77f8afec189757326018c06474b572b60db006554eb2378595d",
+      "candidateCanonicalCount": 118,
+      "pointerId": "burekas"
+    },
+    {
+      "canonicalIdSetHash": "sha256:c78cd03a365dcac896bcd58cd1cc61263307548bb0c467e15a132833d6e1e770",
+      "candidateCanonicalCount": 113,
+      "pointerId": "canned_food"
+    },
+    {
+      "canonicalIdSetHash": "sha256:8b0dd53275fd9c2265161413a1ea09bb0d382aa5d6f3cd9a6e0aadc6decd0347",
+      "candidateCanonicalCount": 66,
+      "pointerId": "canola_oil"
+    },
+    {
+      "canonicalIdSetHash": "sha256:ffdf9321c781c057e5cb238cf182c85a63372062df861ced687e44c5d2033bdd",
+      "candidateCanonicalCount": 770,
+      "pointerId": "carbonated_drinks"
+    },
+    {
+      "canonicalIdSetHash": "sha256:41d66be5b2f3faa3fd1923e3156be5b3a6c09a34766f7b712c3cc489de2b740c",
+      "candidateCanonicalCount": 966,
+      "pointerId": "cheese"
+    },
+    {
+      "canonicalIdSetHash": "sha256:6c45c7e96aa23f483197373a135e4aaba5abe0067c886c464fcaabc174e2ec96",
+      "candidateCanonicalCount": 111,
+      "pointerId": "chicken_breast"
+    },
+    {
+      "canonicalIdSetHash": "sha256:0a31b235da359846becf33f445ae0208b0a5a98bf218167c17d48467b7dd94cb",
+      "candidateCanonicalCount": 213,
+      "pointerId": "chicken_legs"
+    },
+    {
+      "canonicalIdSetHash": "sha256:1ed7297bc25631844d02265b076ddebfbad770b85b71c002efb6e91f0a81d3ae",
+      "candidateCanonicalCount": 1708,
+      "pointerId": "chocolate"
+    },
+    {
+      "canonicalIdSetHash": "sha256:08cf5a70b8a17f8e1368268921cbd0468535808f716c64093f1cebf25a0cd5d6",
+      "candidateCanonicalCount": 286,
+      "pointerId": "chocolate_milk"
+    },
+    {
+      "canonicalIdSetHash": "sha256:15c1c7fd9ccbaa48c455615b0e308e6220a69917768c322a0e29df21c65d455d",
+      "candidateCanonicalCount": 501,
+      "pointerId": "coffee"
+    },
+    {
+      "canonicalIdSetHash": "sha256:f419dcab8c89373c2625bd816494ddcb316b604aac8cb31e947d73f39d44af4a",
+      "candidateCanonicalCount": 17,
+      "pointerId": "corn_schnitzel"
+    },
+    {
+      "canonicalIdSetHash": "sha256:cbeae5484333c8fcda779341f1bc12af1f0d8b17d21ab70e5f4e229eda0cd03e",
+      "candidateCanonicalCount": 18,
+      "pointerId": "cottage_cheese"
+    },
+    {
+      "canonicalIdSetHash": "sha256:a5880db61acb3050663601dcdc278101eada54fe36c58e587d38d582b1d0124e",
+      "candidateCanonicalCount": 244,
+      "pointerId": "cream"
+    },
+    {
+      "canonicalIdSetHash": "sha256:84587d7ac026cc4e751d1bd1491d146fa4c4486a1b64d85e452baf2e89fa1fe5",
+      "candidateCanonicalCount": 750,
+      "pointerId": "deodorant"
+    },
+    {
+      "canonicalIdSetHash": "sha256:6857680e20e712979b13f6cb01b9fd66e92107590f7bd5de99d0ef0b22e1e0d2",
+      "candidateCanonicalCount": 80,
+      "pointerId": "diapers"
+    },
+    {
+      "canonicalIdSetHash": "sha256:211eea151afb0cc7ceed80f500c37ccf7f0c1a779992467c208777787066a81d",
+      "candidateCanonicalCount": 72,
+      "pointerId": "dishwasher_detergent"
+    },
+    {
+      "canonicalIdSetHash": "sha256:a89ebd7949ce0594984a9eaf80eb3bafb85a78052742a6443eb135a617163b4b",
+      "candidateCanonicalCount": 282,
+      "pointerId": "eggs"
+    },
+    {
+      "canonicalIdSetHash": "sha256:9554ede152fc4e83ec8d1b523002bf1888b7463fb4f86081ee249f2e0594a83a",
+      "candidateCanonicalCount": 455,
+      "pointerId": "flour"
+    },
+    {
+      "canonicalIdSetHash": "sha256:29c10751601cdcab321dd833e3a8a1cb6d7a84823077fa10ab77e696fceb96d4",
+      "candidateCanonicalCount": 194,
+      "pointerId": "frozen_schnitzel"
+    },
+    {
+      "canonicalIdSetHash": "sha256:33bcb5dddf52989f80bcb1f1b27b7392b8a5ed09811edda64ddf6d180cd67b7b",
+      "candidateCanonicalCount": 2985,
+      "pointerId": "fruits"
+    },
+    {
+      "canonicalIdSetHash": "sha256:b6de52ea8c54dfafe2f1605f3ec91dc435ef38f2b0360b50604f2683e68bd059",
+      "candidateCanonicalCount": 27,
+      "pointerId": "grapes"
+    },
+    {
+      "canonicalIdSetHash": "sha256:d63c41b193eb89001a9c102597de420861d0d26450f7aa858b0bd200ad28bfa7",
+      "candidateCanonicalCount": 101,
+      "pointerId": "ground_meat"
+    },
+    {
+      "canonicalIdSetHash": "sha256:82ab269cb2949f186e775e16591a39f98885169b37a5c15ce2eb3a41c918568e",
+      "candidateCanonicalCount": 265,
+      "pointerId": "hummus"
+    },
+    {
+      "canonicalIdSetHash": "sha256:c28e5697ddf2bb5aa4ae695507598c7eb99cab002aee45a2e64d05a83c94a72b",
+      "candidateCanonicalCount": 355,
+      "pointerId": "ice_cream"
+    },
+    {
+      "canonicalIdSetHash": "sha256:da2ad5cdd64336af0a419530bd5cce95fd1c6c8df7d14bff69eb3930256b5378",
+      "candidateCanonicalCount": 70,
+      "pointerId": "ketchup"
+    },
+    {
+      "canonicalIdSetHash": "sha256:6e4d61f1a47b4b6e3cda13798e37849dc7e2b3397fc53458a4c191604fb87f83",
+      "candidateCanonicalCount": 54,
+      "pointerId": "laundry_powder"
+    },
+    {
+      "canonicalIdSetHash": "sha256:f8f9e0c02e3ebf72cd2dd8964a4c3a73d8410a31f04f440f94ff3dc582c08bc9",
+      "candidateCanonicalCount": 142,
+      "pointerId": "mayonnaise"
+    },
+    {
+      "canonicalIdSetHash": "sha256:a9c0751509e94792ceb9c197b9c8ba5ef9104d4f0f6a429271f0805b609b7b99",
+      "candidateCanonicalCount": 134,
+      "pointerId": "oat_drink"
+    },
+    {
+      "canonicalIdSetHash": "sha256:1c5ebd2c1cbeef62b9d471c1ccc7d13e0594b7b487d70a5bca89139bd3813dab",
+      "candidateCanonicalCount": 570,
+      "pointerId": "pasta"
+    },
+    {
+      "canonicalIdSetHash": "sha256:909cf43a8f210f4f6533592f57020a116e7b1bc77a5768e449de08b11f136778",
+      "candidateCanonicalCount": 195,
+      "pointerId": "pastrami"
+    },
+    {
+      "canonicalIdSetHash": "sha256:e93b00fa99452f72d8d5dad6ea3e44ba28c850a910dfe4c01db097cb1fb37792",
+      "candidateCanonicalCount": 192,
+      "pointerId": "pita"
+    },
+    {
+      "canonicalIdSetHash": "sha256:8f000dc10c9d07c290b1673a6ca6c4bc1ad8cefabfe181832b4ce9094fa106ff",
+      "candidateCanonicalCount": 280,
+      "pointerId": "pretzels"
+    },
+    {
+      "canonicalIdSetHash": "sha256:c1d14042c0cc0890410babdb9b304b6368d710b7165830a92c215dc44850287a",
+      "candidateCanonicalCount": 62,
+      "pointerId": "ptitim"
+    },
+    {
+      "canonicalIdSetHash": "sha256:b6540b75827767a9f48ac7d98d8079cf5debd1123a2e37bc7401df2ff679da9f",
+      "candidateCanonicalCount": 450,
+      "pointerId": "red_wine"
+    },
+    {
+      "canonicalIdSetHash": "sha256:85f05ec60968e57d7142e37491335ff027f35058bbe8ab30cf13e99f9b5c5539",
+      "candidateCanonicalCount": 380,
+      "pointerId": "rice"
+    },
+    {
+      "canonicalIdSetHash": "sha256:3998a5b22874138c8d155428ce022ef208dff59b39b5b0f517fccc77c108b18e",
+      "candidateCanonicalCount": 244,
+      "pointerId": "sausages"
+    },
+    {
+      "canonicalIdSetHash": "sha256:e659bea28d37e4db0ec1b2f403e56241ee948c89a316bd24f7d4ea738cc55a6e",
+      "candidateCanonicalCount": 749,
+      "pointerId": "shampoo"
+    },
+    {
+      "canonicalIdSetHash": "sha256:47fa4c6266594347129e86bf427384a46eccc271ecc7f2ef03c48e0555b8709d",
+      "candidateCanonicalCount": 43,
+      "pointerId": "soy_drink"
+    },
+    {
+      "canonicalIdSetHash": "sha256:6e8b32a91d1e27834ba7dfc4014c06ba129e2701d196b449a51b23b925f04fc5",
+      "candidateCanonicalCount": 659,
+      "pointerId": "tea"
+    },
+    {
+      "canonicalIdSetHash": "sha256:8d049d0b54516f0146f88f8fcd9d8370be5503c764fd1f70b551eb220b923457",
+      "candidateCanonicalCount": 25,
+      "pointerId": "tomato_paste"
+    },
+    {
+      "canonicalIdSetHash": "sha256:3e98faf5773841d88e5bb6c89a4eb2c4eb677383ca2624d4bd83c147d7496d2d",
+      "candidateCanonicalCount": 223,
+      "pointerId": "toothpaste"
+    },
+    {
+      "canonicalIdSetHash": "sha256:5c0e66c2f6345ad33e0bd5234a0113cfb40f6758c76a525769780ce72e79367e",
+      "candidateCanonicalCount": 465,
+      "pointerId": "tuna"
+    },
+    {
+      "canonicalIdSetHash": "sha256:23b72575fea5daa183901b34736cfa613c908e26a52620d8f09163f749ab0b77",
+      "candidateCanonicalCount": 2875,
+      "pointerId": "vegetables"
+    },
+    {
+      "canonicalIdSetHash": "sha256:7e63e30fa1886962e644a852a8bd3fb8fcf4131224947110e5dceeefa2eeccb8",
+      "candidateCanonicalCount": 209,
+      "pointerId": "wet_wipes"
+    },
+    {
+      "canonicalIdSetHash": "sha256:052261544a2e1b9f125616e075797b8c433b9965392569a68e5d8158c65a1298",
+      "candidateCanonicalCount": 309,
+      "pointerId": "white_wine"
+    }
+  ],
+  "retrieval": {
+    "auditCommand": "pnpm --dir web insights:audit:pointer-risk",
+    "auditMethod": "read_tracked_compact_snapshot_and_verify_manifest_hashes_before_audit",
+    "rawRebuildCommand": "pnpm --dir web insights:audit:pointer-risk --rebuild-source-snapshot",
+    "rawRetrievalCommand": "pnpm --dir web insights:proof:pointers -- --database-url postgresql:///meital_combined_top10_local_20260629 --output-dir docs/data/insight-pointer-expanded-2026-07-09 --no-anchor-limit --example-limit 12 --format json",
+    "requiredTrackedFiles": [
+      "docs/data/insight-pointer-risk-audit-2026-07-13/source-snapshot/manifest.json",
+      "docs/data/insight-pointer-risk-audit-2026-07-13/source-snapshot/candidates.jsonl",
+      "docs/data/insight-pointer-risk-audit-2026-07-13/source-snapshot/conflict-claims.jsonl"
+    ],
+    "verification": "Normal audit verifies tracked compact byte hashes, canonical data hashes, row counts, source snapshot ID, and current pointer-spec hash. Raw rebuild additionally rejects unless both ignored raw files reproduce the hard-coded July 9 SHA-256 hashes."
+  },
+  "sourceSnapshot": {
+    "compactInputs": {
+      "candidates": {
+        "dataHash": "sha256:721dd1106ce26dbb287ff1ac37af8ff3f6912b701c32b4f2922ac1095151d73d",
+        "path": "docs/data/insight-pointer-risk-audit-2026-07-13/source-snapshot/candidates.jsonl",
+        "rowCount": 22169,
+        "sha256": "sha256:ae25b466dffeb0f39a121df97c46b9223031540d8765145f8abb42722fc60f3f"
+      },
+      "conflictClaims": {
+        "dataHash": "sha256:0821cb545e0f877dbac694a4853d3a89af96a9d400c4b9f5ebfad42ea7bba7f2",
+        "path": "docs/data/insight-pointer-risk-audit-2026-07-13/source-snapshot/conflict-claims.jsonl",
+        "rowCount": 1489,
+        "sha256": "sha256:ab2eda82bbc01656b6344f0a18a7b879e2f71cc0f46abf556379316106d658d2"
+      },
+      "manifest": {
+        "path": "docs/data/insight-pointer-risk-audit-2026-07-13/source-snapshot/manifest.json",
+        "sha256": "sha256:f6e4d74522288bc24b9af340fffaee0b7567449f9a93b6b54aed1e0aaea77a49"
+      },
+      "sourceSnapshotId": "sha256:c0d44537623ad3aa793261391e365da16af6e229fe44bc931a358323222a7de6"
+    },
+    "pointerSpecs": {
+      "authority": "current_code_registry:INSIGHT_POINTER_PROOF_SPECS",
+      "sha256": "sha256:55e99ce26f735c98f94ab4e6cfc0f2e8501e8f3f7b73ca6eb5644834278b2f55"
+    },
+    "rawProvenance": {
+      "databaseSnapshot": "meital_combined_top10_local_20260629",
+      "generatedAt": "2026-07-09T11:53:25.818Z",
+      "inputs": {
+        "anchors": {
+          "path": "docs/data/insight-pointer-expanded-2026-07-09/anchors.jsonl",
+          "sha256": "sha256:ffc7a48f36222e46c25ece072960a79caf022e887fe0c8cdee67cb4d98fc41f9"
+        },
+        "approvedCanonicalCandidates": {
+          "path": "docs/data/insight-pointer-expanded-2026-07-09/approved-canonical-candidates.jsonl",
+          "sha256": "sha256:2181cab44337e033b311178d7ef88a6fb9887523b614dfa41f249dcdc2e5c5dd"
+        }
+      }
+    }
+  },
+  "sourceSnapshotId": "sha256:c0d44537623ad3aa793261391e365da16af6e229fe44bc931a358323222a7de6",
+  "universeHash": "sha256:59ea242a1377158ad057d0fffbf2721617cce3a7b7c89b543735e989df6a8911"
+}

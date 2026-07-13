@@ -1,0 +1,89 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://fuckda.store/schemas/inside-category/local-acceptance-request/1.0",
+  "title": "Inside Category local acceptance request",
+  "description": "Structural interchange contract only; the TypeScript semantic validators are normative for hashes, cross-artifact bindings, transitions, and approval gates.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "artifactKind", "artifactVersion", "artifactHash", "requestId", "batchId", "candidate",
+    "evidenceChannel", "localDatabase", "counts", "corpusHashes", "migration", "verification",
+    "proofManifestHash", "reviewPackHash", "reviewedCaseIds", "localSurface", "deferrals",
+    "validatorVersion", "status", "createdAt", "supersedes"
+  ],
+  "properties": {
+    "artifactKind": { "const": "inside_category_local_acceptance_request" },
+    "artifactVersion": { "const": "1.0" },
+    "artifactHash": { "$ref": "#/$defs/hash" },
+    "requestId": { "$ref": "#/$defs/id" },
+    "batchId": { "$ref": "#/$defs/id" },
+    "candidate": {
+      "type": "object", "additionalProperties": false, "required": ["commitSha", "treeSha", "branch"],
+      "properties": {
+        "commitSha": { "$ref": "#/$defs/gitSha" }, "treeSha": { "$ref": "#/$defs/gitSha" }, "branch": { "$ref": "#/$defs/text" }
+      }
+    },
+    "evidenceChannel": {
+      "type": "object", "additionalProperties": false, "required": ["kind", "reference", "hash"],
+      "properties": {
+        "kind": { "enum": ["git_ref", "object_store"] }, "reference": { "$ref": "#/$defs/safeReference" }, "hash": { "$ref": "#/$defs/hash" }
+      }
+    },
+    "localDatabase": {
+      "type": "object", "additionalProperties": false,
+      "required": ["identityHash", "schemaVersion", "migrationVersion", "baselineReferenceHash"],
+      "properties": {
+        "identityHash": { "$ref": "#/$defs/hash" }, "schemaVersion": { "$ref": "#/$defs/text" },
+        "migrationVersion": { "$ref": "#/$defs/text" }, "baselineReferenceHash": { "$ref": "#/$defs/hash" }
+      }
+    },
+    "counts": {
+      "type": "object", "additionalProperties": false, "required": ["before", "after", "beforeHash", "afterHash"],
+      "properties": {
+        "before": { "$ref": "#/$defs/inventoryCounts" }, "after": { "$ref": "#/$defs/inventoryCounts" },
+        "beforeHash": { "$ref": "#/$defs/hash" }, "afterHash": { "$ref": "#/$defs/hash" }
+      }
+    },
+    "corpusHashes": {
+      "type": "object", "additionalProperties": false, "required": ["corpus", "attestation", "evaluation"],
+      "properties": { "corpus": { "$ref": "#/$defs/hash" }, "attestation": { "$ref": "#/$defs/hash" }, "evaluation": { "$ref": "#/$defs/hash" } }
+    },
+    "migration": {
+      "type": "object", "additionalProperties": false, "required": ["packetHash", "readbackHash"],
+      "properties": { "packetHash": { "$ref": "#/$defs/hash" }, "readbackHash": { "$ref": "#/$defs/hash" } }
+    },
+    "verification": {
+      "type": "object", "additionalProperties": false, "required": ["testResultHashes", "buildResultHash"],
+      "properties": { "testResultHashes": { "$ref": "#/$defs/hashMap" }, "buildResultHash": { "$ref": "#/$defs/hash" } }
+    },
+    "proofManifestHash": { "$ref": "#/$defs/hash" },
+    "reviewPackHash": { "$ref": "#/$defs/hash" },
+    "reviewedCaseIds": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "$ref": "#/$defs/text" } },
+    "localSurface": {
+      "type": "object", "additionalProperties": false, "required": ["baseUrl", "environment"],
+      "properties": { "baseUrl": { "$ref": "#/$defs/text" }, "environment": { "$ref": "#/$defs/text" } }
+    },
+    "deferrals": { "$ref": "#/$defs/stringArray" },
+    "validatorVersion": { "$ref": "#/$defs/text" },
+    "status": { "enum": ["pending_human", "approved", "rejected", "superseded"] },
+    "createdAt": { "$ref": "#/$defs/timestamp" },
+    "supersedes": { "oneOf": [{ "$ref": "#/$defs/id" }, { "type": "null" }] }
+  },
+  "$defs": {
+    "hash": { "type": "string", "pattern": "^sha256:[0-9a-f]{64}$" },
+    "gitSha": { "type": "string", "pattern": "^[0-9a-f]{40}$" },
+    "id": { "type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:@/-]{0,255}$" },
+    "text": { "type": "string", "minLength": 1 },
+    "safeReference": { "type": "string", "pattern": "^(?!.*(session|uuid))(?!.*[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12})(?:refs/[A-Za-z0-9_-]+(?:\\.[A-Za-z0-9_-]+)*(?:/[A-Za-z0-9_-]+(?:\\.[A-Za-z0-9_-]+)*)*|human-envelope:[A-Za-z0-9_-]+(?:\\.[A-Za-z0-9_-]+)*(?::[A-Za-z0-9_-]+(?:\\.[A-Za-z0-9_-]+)*)*|generated/inside-category-semantic-v2/(local|production)/[A-Za-z0-9_-]+(?:\\.[A-Za-z0-9_-]+)*(?:/[A-Za-z0-9_-]+(?:\\.[A-Za-z0-9_-]+)*)*)$" },
+    "timestamp": { "type": "string", "format": "date-time", "pattern": "Z$" },
+    "stringArray": { "type": "array", "items": { "$ref": "#/$defs/text" } },
+    "hashMap": { "type": "object", "propertyNames": { "minLength": 1 }, "additionalProperties": { "$ref": "#/$defs/hash" } },
+    "inventoryCounts": {
+      "type": "object", "additionalProperties": false, "required": ["v1", "v2", "quarantined", "unrelated"],
+      "properties": {
+        "v1": { "type": "integer", "minimum": 0 }, "v2": { "type": "integer", "minimum": 0 },
+        "quarantined": { "type": "integer", "minimum": 0 }, "unrelated": { "type": "integer", "minimum": 0 }
+      }
+    }
+  }
+}

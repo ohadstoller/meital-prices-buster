@@ -4,18 +4,39 @@
   "pointerId": "frozen_fish",
   "frozenAt": "2026-07-12T16:24:41.100Z",
   "sourceSnapshots": {
+    "universeManifest": {
+      "authority": "Committed July 9 legacy inventory, July 12 semantic decisions, and separately frozen review-label inventory.",
+      "fileHash": "sha256:d43631b92e740b87f0e5008baa2bfc2ecf566b04205252a572eb394d8144236b",
+      "path": "web/scripts/product-insights/manifests/frozen-fish-universe-manifest.json",
+      "sourceSnapshotId": "frozen-fish-semantic-v2-2026-07-12",
+      "specHash": "spec_sha256_cb059eb18f962b2845165e3d8f0c9b8a4162d3339ce21d2f1b87baeb23308e3b",
+      "canonicalIdCount": 1412,
+      "canonicalIdsHash": "sha256:f3ecd1314ce00be79c8ff0c09956d67394f0a539b599145c0508a749f39501e6"
+    },
     "legacyV1": {
-      "path": "docs/data/insight-pointer-expanded-2026-07-09/approved-canonical-importable-rows.jsonl",
-      "fileHash": "sha256:281699ee2cbeebe4da5500642067568090f30a649d18e2319005ab75678b6a97",
+      "path": "web/scripts/product-insights/snapshots/frozen-fish-legacy-v1.jsonl",
+      "fileHash": "sha256:f6ed9c8e032890a4df5b5ce5cca14f629b09382fe55ba53d9936de73b25aee05",
       "activeRowCount": 1186,
       "canonicalIdsHash": "sha256:497fa981e36670570f65fd42981c86da550f7973250f0dbf5d556bdd79bdd391",
-      "authority": "committed July 9 packet and production read-only baseline before local containment"
+      "authority": "committed July 9 packet and production read-only baseline before local containment",
+      "rawSource": {
+        "path": "docs/data/insight-pointer-expanded-2026-07-09/approved-canonical-importable-rows.jsonl",
+        "fileHash": "sha256:281699ee2cbeebe4da5500642067568090f30a649d18e2319005ab75678b6a97",
+        "recordCount": 22169,
+        "selection": "Rows whose source_key contains :cp_frozen_fish_<canonical_product_id>:, preserving source order and bytes."
+      }
     },
     "semanticV2": {
-      "path": "docs/data/insight-pointer-semantic-v2-2026-07-12/generated/semantic-decisions.jsonl",
+      "path": "web/scripts/product-insights/snapshots/frozen-fish-semantic-v2.jsonl",
       "fileHash": "sha256:fdf1990c9d59281a585018cf08d4ae0a31b1ac0ebe84259d4e91d37215d13512",
       "candidateCount": 1412,
-      "canonicalIdsHash": "sha256:53b012ada54d0643fddb6f85f20966a2f05cfaadc9d6db4901d30493cc7387cb"
+      "canonicalIdsHash": "sha256:53b012ada54d0643fddb6f85f20966a2f05cfaadc9d6db4901d30493cc7387cb",
+      "rawSource": {
+        "path": "docs/data/insight-pointer-semantic-v2-2026-07-12/generated/semantic-decisions.jsonl",
+        "fileHash": "sha256:fdf1990c9d59281a585018cf08d4ae0a31b1ac0ebe84259d4e91d37215d13512",
+        "recordCount": 1412,
+        "selection": "Frozen copy of every semantic decision whose pointerId is frozen_fish."
+      }
     },
     "reviewLabels": {
       "path": "docs/data/insight-pointer-semantic-v2-2026-07-12/corpus/review-labels.jsonl",

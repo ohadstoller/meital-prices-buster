@@ -1,0 +1,83 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://fuckda.store/schemas/inside-category/local-acceptance-proof-manifest/1.0",
+  "title": "Inside Category local acceptance proof manifest",
+  "description": "Structural interchange contract only; the TypeScript semantic validators are normative for exact case coverage, request bindings, artifact availability and hashes, and approval gates.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "artifactKind", "artifactVersion", "artifactHash", "proofId", "batchId", "candidate",
+    "reviewedRuntime", "localDatabase", "pointerCoverage", "assertions", "reviewPackHash",
+    "artifactReferences", "coverageResult", "validatorVersion", "createdAt", "supersedes"
+  ],
+  "properties": {
+    "artifactKind": { "const": "inside_category_local_acceptance_proof_manifest" },
+    "artifactVersion": { "const": "1.0" },
+    "artifactHash": { "$ref": "#/$defs/hash" },
+    "proofId": { "$ref": "#/$defs/id" },
+    "batchId": { "$ref": "#/$defs/id" },
+    "candidate": {
+      "type": "object", "additionalProperties": false, "required": ["commitSha", "treeSha"],
+      "properties": { "commitSha": { "$ref": "#/$defs/gitSha" }, "treeSha": { "$ref": "#/$defs/gitSha" } }
+    },
+    "reviewedRuntime": {
+      "type": "object", "additionalProperties": false, "required": ["commitSha", "environment"],
+      "properties": { "commitSha": { "$ref": "#/$defs/gitSha" }, "environment": { "$ref": "#/$defs/text" } }
+    },
+    "localDatabase": {
+      "type": "object", "additionalProperties": false, "required": ["identityHash", "schemaVersion", "baselineHash"],
+      "properties": {
+        "identityHash": { "$ref": "#/$defs/hash" }, "schemaVersion": { "$ref": "#/$defs/text" }, "baselineHash": { "$ref": "#/$defs/hash" }
+      }
+    },
+    "pointerCoverage": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["pointerId", "positiveCaseIds", "hostileNegativeCaseIds", "unrelatedCaseIds", "parentChildCaseIds"],
+        "properties": {
+          "pointerId": { "$ref": "#/$defs/id" },
+          "positiveCaseIds": { "$ref": "#/$defs/nonEmptyUniqueStringArray" },
+          "hostileNegativeCaseIds": { "$ref": "#/$defs/nonEmptyUniqueStringArray" },
+          "unrelatedCaseIds": { "$ref": "#/$defs/nonEmptyUniqueStringArray" },
+          "parentChildCaseIds": { "$ref": "#/$defs/nonEmptyUniqueStringArray" }
+        }
+      }
+    },
+    "assertions": {
+      "type": "object", "additionalProperties": false,
+      "required": ["uniqueInsightDisplay", "productIdentityUnchanged", "pricesUnchanged", "totalsUnchanged", "receiptOrderingUnchanged"],
+      "properties": {
+        "uniqueInsightDisplay": { "type": "boolean" }, "productIdentityUnchanged": { "type": "boolean" },
+        "pricesUnchanged": { "type": "boolean" }, "totalsUnchanged": { "type": "boolean" }, "receiptOrderingUnchanged": { "type": "boolean" }
+      }
+    },
+    "reviewPackHash": { "$ref": "#/$defs/hash" },
+    "artifactReferences": {
+      "type": "array",
+      "items": {
+        "type": "object", "additionalProperties": false, "required": ["kind", "reference", "hash", "redacted"],
+        "properties": {
+          "kind": { "$ref": "#/$defs/text" }, "reference": { "$ref": "#/$defs/proofArtifactReference" },
+          "hash": { "$ref": "#/$defs/hash" }, "redacted": { "const": true }
+        }
+      }
+    },
+    "coverageResult": { "enum": ["complete", "incomplete"] },
+    "validatorVersion": { "$ref": "#/$defs/text" },
+    "createdAt": { "$ref": "#/$defs/timestamp" },
+    "supersedes": { "oneOf": [{ "$ref": "#/$defs/id" }, { "type": "null" }] }
+  },
+  "$defs": {
+    "hash": { "type": "string", "pattern": "^sha256:[0-9a-f]{64}$" },
+    "gitSha": { "type": "string", "pattern": "^[0-9a-f]{40}$" },
+    "id": { "type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:@/-]{0,255}$" },
+    "text": { "type": "string", "minLength": 1 },
+    "timestamp": { "type": "string", "format": "date-time", "pattern": "Z$" },
+    "proofArtifactReference": {
+      "type": "string",
+      "pattern": "^generated/inside-category-semantic-v2/(?:local|production)/(?!/)(?!\\.\\.?$)(?!\\.\\.?/)(?!.*(?:/\\.\\.?/|/\\.\\.?$))(?!.*//)[A-Za-z0-9._/-]*[A-Za-z0-9._-]$"
+    },
+    "nonEmptyUniqueStringArray": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "$ref": "#/$defs/text" } }
+  }
+}

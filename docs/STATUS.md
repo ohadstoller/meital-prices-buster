@@ -7,7 +7,7 @@ planning context, start with [`PLAN_INDEX.md`](./PLAN_INDEX.md).
 
 - **Last edited:** 2026-07-13
 - **Current fact horizon:** cited local and Railway evidence through 2026-07-13;
-  semantic-v2 fish code is deployed, but its v2 insight rows are not promoted.
+  the frozen-fish semantic-v2 pilot is promoted and post-migration verified.
 - **Plan source of truth:** [`architecture/00-overview.md`](./architecture/00-overview.md)
   plus the active plan index above.
 - **Live URL:** https://fuckda.store
@@ -17,24 +17,34 @@ planning context, start with [`PLAN_INDEX.md`](./PLAN_INDEX.md).
 
 ## Current Planning Note
 
-The active incident lane is the `frozen_fish / דג קפוא` semantic-pointer-v2
-pilot. It fixes the `דג` inside `דגנים` class by requiring field-aware canonical
-fish identity plus frozen-state evidence, while source aliases can corroborate or
-veto but cannot create category truth. Start at
+The `frozen_fish / דג קפוא` semantic-pointer-v2 pilot is complete in production.
+It fixes the `דג` inside `דגנים` class by requiring field-aware canonical fish
+identity plus frozen-state evidence, while source aliases can corroborate or veto
+but cannot create category truth. Start at
 [`data/insight-pointer-semantic-v2-2026-07-12/README.md`](./data/insight-pointer-semantic-v2-2026-07-12/README.md).
-The `1,412`-case corpus and bounded metrics are complete under agent review and now
-carry the exact `human:ohadstoller` corpus attestation. The quarantine, target-bound
-packet, atomic migration/rollback, scan epoch, and smoke tooling are implemented
-locally. Two independent follow-up reviews are clear,
-and the full `1,556`-test regression, real two-client PostgreSQL epoch integration,
-TypeScript, ESLint, production build, and diff checks pass. Commit `d1ce0b1` is on
-`main` and Railway; exact version/health readback plus local and production
-pre-migration API/session/share evidence pass. Production still intentionally shows
-the four legacy false positives because no insight data was promoted. Promotion
-is no longer blocked on corpus attestation. It remains blocked by target-specific
-payload approval, local migration/browser proof, then production write/browser proof.
-Do not apply the matcher to another Inside Category term until the fish pilot passes
-every gate.
+Production readback reports `0` active frozen-fish v1 rows, `106` active v2 rows,
+`0` active v1/v2 overlap, and `0` unexpired affected sessions. Candidate rows match
+the approved packet, unrelated active inventory is unchanged, and bound artifacts
+remain stable. Backup table
+`insights_semantic_v2_backup_20260713t111810791z_5ae64570` contains `1,187` rows;
+the fresh verification was `--verify-only` and performed no write.
+
+The current live app remains Railway deployment
+`1e6c9931-0584-45b0-ac86-ca1d721cb015` at commit
+`c60163df7299d6d8f97da0f9a8831e9337105306`. Fresh production scan, persisted
+session, all chat pages, and PNG share proof passed for six products: only true
+frozen fish and the unrelated chocolate control received insights; frozen chicken,
+salmon cat food, fish seasoning, and three-grain cereal did not. The 430x932 browser
+flow showed all six products, exactly two insight paragraphs, the final summary,
+and zero console warnings/errors.
+
+No other Inside Category pointer has been migrated. The remaining `51` pointers
+are still v1: `29` are the current high-signal batch scope and `22` are
+`medium_signal`, which is a prioritization label rather than a safety verdict. T0
+of the generalized rollout is in progress and must not merge to `main` or deploy;
+T1 will branch from the exact immutable non-`main` T0 closeout commit C only after
+schemas, model calibration, follow-up review, the B-E-C push sequence, exact-C
+evidence verification, and no-Railway-deploy proof close.
 
 After the AI engineer consultation and review of the external
 `product-matching-logic` repo, we captured a local-first Shufersal experiment
@@ -221,6 +231,12 @@ cheapest for `0` rows. No Tiv receipt sample was available.
    fallback remain launch-readiness work.
 10. **Destructive test DB:** configure a separate non-production
    `TEST_DATABASE_URL` before reset-style DB tests or importer reset tests.
+11. **Inside Category semantic-v2 rollout:** the fish pilot is complete, but the
+   generalized rollout is not. T0 still needs all eight schemas/validators and
+   provenance foundation finalized, fast-model calibration, clear follow-up review,
+   a pushed immutable non-`main` baseline, and proof that the append-only evidence
+   ref does not deploy Railway. All 51 remaining pointers stay on v1 until their
+   applicable reviewed batch and approval gates complete.
 
 ## Next Work Queue
 
@@ -247,6 +263,10 @@ cheapest for `0` rows. No Tiv receipt sample was available.
    smoke. Do not promote directly from the local proof.
 8. For launch readiness, keep infrastructure/docs updates tied to verified
    deployment, DB, and smoke evidence.
+9. Finish T0 on non-`main` refs without deploying it. Start T1 only from the exact
+   pushed closeout commit C after the B-E-C verifier and no-deploy proof pass; after
+   the 29 high-signal terms complete, rerun the full audit and obtain explicit human
+   risk acceptance or reprioritization for all 22 medium-signal terms.
 
 ## Guardrails
 

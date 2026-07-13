@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://fuckda.store/schemas/inside-category/review-verdict/1.0",
+  "title": "Inside Category review verdict",
+  "description": "Structural interchange contract only; the TypeScript semantic validators are normative for exact review targets, findings/verdict consistency, and approval gates.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "artifactKind", "artifactVersion", "artifactHash", "reviewId", "batchId",
+    "reviewedCommitSha", "reviewedArtifactHashes", "reviewer", "readOnly", "findings",
+    "verdict", "reviewResultHash", "createdAt", "supersedes"
+  ],
+  "properties": {
+    "artifactKind": { "const": "inside_category_review_verdict" },
+    "artifactVersion": { "const": "1.0" },
+    "artifactHash": { "$ref": "#/$defs/hash" },
+    "reviewId": { "$ref": "#/$defs/id" },
+    "batchId": { "$ref": "#/$defs/id" },
+    "reviewedCommitSha": { "$ref": "#/$defs/gitSha" },
+    "reviewedArtifactHashes": { "$ref": "#/$defs/hashMap" },
+    "reviewer": {
+      "type": "object", "additionalProperties": false, "required": ["modelId", "reasoning", "runtime"],
+      "properties": {
+        "modelId": { "$ref": "#/$defs/text" }, "reasoning": { "$ref": "#/$defs/text" }, "runtime": { "$ref": "#/$defs/text" }
+      }
+    },
+    "readOnly": { "const": true },
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object", "additionalProperties": false, "required": ["id", "severity", "path", "line", "message"],
+        "properties": {
+          "id": { "$ref": "#/$defs/id" }, "severity": { "enum": ["critical", "high", "medium", "low"] },
+          "path": { "$ref": "#/$defs/text" }, "line": { "type": ["integer", "null"], "minimum": 0 }, "message": { "$ref": "#/$defs/text" }
+        }
+      }
+    },
+    "verdict": { "enum": ["approved", "changes_required", "blocked"] },
+    "reviewResultHash": { "$ref": "#/$defs/hash" },
+    "createdAt": { "$ref": "#/$defs/timestamp" },
+    "supersedes": { "oneOf": [{ "$ref": "#/$defs/id" }, { "type": "null" }] }
+  },
+  "$defs": {
+    "hash": { "type": "string", "pattern": "^sha256:[0-9a-f]{64}$" },
+    "gitSha": { "type": "string", "pattern": "^[0-9a-f]{40}$" },
+    "id": { "type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:@/-]{0,255}$" },
+    "text": { "type": "string", "minLength": 1 },
+    "timestamp": { "type": "string", "format": "date-time", "pattern": "Z$" },
+    "hashMap": { "type": "object", "propertyNames": { "minLength": 1 }, "additionalProperties": { "$ref": "#/$defs/hash" } }
+  }
+}

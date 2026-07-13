@@ -10,6 +10,8 @@ Open these first for current backend/OCR direction:
 
 | Area | Current artifact |
 | --- | --- |
+| Inside Category semantic-v2 high-signal rollout (29 terms, 9 end-to-end batches, mandatory local human gate before Railway) | [`docs/plans/inside-category-semantic-v2-high-signal-batches-2026-07-13.md`](./plans/inside-category-semantic-v2-high-signal-batches-2026-07-13.md) and `.omx/plans/prd-inside-category-semantic-v2-high-signal-batches-20260713.md` |
+| Inside Category semantic-v2 live progress, blockers, candidates, and estimates | [`docs/plans/inside-category-semantic-v2-progress-2026-07-14.md`](./plans/inside-category-semantic-v2-progress-2026-07-14.md) |
 | Inside Category semantic matcher remediation (`frozen_fish` pilot) | `.omx/plans/prd-insight-pointer-semantic-v2-remediation-20260712.md`, `.omx/plans/test-spec-insight-pointer-semantic-v2-remediation-20260712.md`, and [`docs/data/insight-pointer-semantic-v2-2026-07-12/README.md`](./data/insight-pointer-semantic-v2-2026-07-12/README.md) |
 | Combined Shufersal plus Rami Levy local catalog DB | [`docs/data/combined-catalog-local-materialization-2026-06-25.md`](./data/combined-catalog-local-materialization-2026-06-25.md) |
 | Rami Levy full local catalog import | [`docs/plans/rami-levy-full-catalog-local-import-2026-06-25.md`](./plans/rami-levy-full-catalog-local-import-2026-06-25.md) |

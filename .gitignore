@@ -71,3 +71,9 @@ meital-raz-petel/
 
 # Local credentials — never commit provider secrets
 /.secrets/
+
+# Inside Category semantic-v2 operational evidence may contain database
+# identities, raw session references, screenshots, logs, and migration packets.
+# Only redacted/hash-bound evidence belongs on the dedicated evidence ref.
+/generated/inside-category-semantic-v2/local/
+/generated/inside-category-semantic-v2/production/

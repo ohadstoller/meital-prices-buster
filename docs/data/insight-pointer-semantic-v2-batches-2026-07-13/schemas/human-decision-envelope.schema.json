@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://fuckda.store/schemas/inside-category/human-decision-envelope/1.0",
+  "title": "Inside Category trusted human decision envelope",
+  "description": "Structural interchange contract only. The TypeScript semantic validators are normative and verify canonical content, the pinned trusted-approver registry, the OpenSSH signature, freshness, subject context, and approval gates.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "artifactKind", "artifactVersion", "artifactHash", "envelopeId", "decisionKind", "decision",
+    "subject", "actor", "rationale", "createdAt", "supersedes", "supersedesArtifactHash", "source"
+  ],
+  "properties": {
+    "artifactKind": { "const": "inside_category_human_decision_envelope" },
+    "artifactVersion": { "const": "1.0" },
+    "artifactHash": { "$ref": "#/$defs/hash" },
+    "envelopeId": { "$ref": "#/$defs/id" },
+    "decisionKind": { "enum": ["corpus_attestation", "local_acceptance", "promotion_payload"] },
+    "decision": { "enum": ["approved", "rejected"] },
+    "subject": {
+      "type": "object", "additionalProperties": false, "required": ["kind", "id", "hash"],
+      "properties": { "kind": { "$ref": "#/$defs/id" }, "id": { "$ref": "#/$defs/id" }, "hash": { "$ref": "#/$defs/hash" } }
+    },
+    "actor": {
+      "type": "object", "additionalProperties": false, "required": ["actorType", "actorId"],
+      "properties": { "actorType": { "const": "human" }, "actorId": { "$ref": "#/$defs/id" } }
+    },
+    "rationale": { "$ref": "#/$defs/text" },
+    "createdAt": { "$ref": "#/$defs/timestamp" },
+    "supersedes": { "oneOf": [{ "$ref": "#/$defs/id" }, { "type": "null" }] },
+    "supersedesArtifactHash": { "oneOf": [{ "$ref": "#/$defs/hash" }, { "type": "null" }] },
+    "source": {
+      "type": "object", "additionalProperties": false,
+      "required": ["adapter", "githubKeyId", "keyFingerprint", "namespace", "principal", "signedContentHash", "signature"],
+      "properties": {
+        "adapter": { "const": "openssh_detached_signature_v1" },
+        "githubKeyId": { "type": "integer", "minimum": 1 },
+        "keyFingerprint": { "type": "string", "pattern": "^SHA256:[A-Za-z0-9+/]{43}$" },
+        "namespace": { "$ref": "#/$defs/sshToken" },
+        "principal": { "$ref": "#/$defs/sshToken" },
+        "signedContentHash": { "$ref": "#/$defs/hash" },
+        "signature": {
+          "type": "string", "maxLength": 32768,
+          "pattern": "^-----BEGIN SSH SIGNATURE-----\\n(?:[A-Za-z0-9+/=]+\\n)+-----END SSH SIGNATURE-----\\n?$"
+        }
+      }
+    }
+  },
+  "$defs": {
+    "hash": { "type": "string", "pattern": "^sha256:[0-9a-f]{64}$" },
+    "id": { "type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:@/-]{0,255}$" },
+    "text": { "type": "string", "minLength": 1 },
+    "timestamp": { "type": "string", "format": "date-time", "pattern": "Z$" },
+    "sshToken": { "type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:@/+\\-=]{0,127}$" }
+  }
+}

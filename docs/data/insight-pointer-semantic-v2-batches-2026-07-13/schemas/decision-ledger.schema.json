@@ -1,0 +1,110 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://fuckda.store/schemas/inside-category/decision-ledger/1.0",
+  "title": "Inside Category decision ledger entry",
+  "description": "Structural interchange contract only; the TypeScript semantic validators are normative for parentDecisionId plus predecessor-artifact-hash supersedes bindings, cross-artifact bindings, transitions, and approval gates.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "artifactKind",
+    "artifactVersion",
+    "artifactHash",
+    "decisionId",
+    "batchId",
+    "pointerId",
+    "parentDecisionId",
+    "createdAt",
+    "baseCommitSha",
+    "worktree",
+    "branch",
+    "dispatcher",
+    "planner",
+    "inputHashes",
+    "semanticDecision",
+    "rationale",
+    "packetId",
+    "reviewIds",
+    "status",
+    "plannerVerdict",
+    "supersedes"
+  ],
+  "properties": {
+    "artifactKind": { "const": "inside_category_decision_ledger_entry" },
+    "artifactVersion": { "const": "1.0" },
+    "artifactHash": { "$ref": "#/$defs/hash" },
+    "decisionId": { "$ref": "#/$defs/id" },
+    "batchId": { "$ref": "#/$defs/id" },
+    "pointerId": { "oneOf": [{ "$ref": "#/$defs/id" }, { "type": "null" }] },
+    "parentDecisionId": { "oneOf": [{ "$ref": "#/$defs/id" }, { "type": "null" }] },
+    "createdAt": { "$ref": "#/$defs/timestamp" },
+    "baseCommitSha": { "$ref": "#/$defs/gitSha" },
+    "worktree": { "$ref": "#/$defs/text" },
+    "branch": { "$ref": "#/$defs/text" },
+    "dispatcher": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["surface", "runtime"],
+      "properties": {
+        "surface": { "$ref": "#/$defs/text" },
+        "runtime": { "$ref": "#/$defs/text" }
+      }
+    },
+    "planner": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["modelId", "reasoning"],
+      "properties": {
+        "modelId": { "$ref": "#/$defs/text" },
+        "reasoning": { "$ref": "#/$defs/text" }
+      }
+    },
+    "inputHashes": { "$ref": "#/$defs/hashMap" },
+    "semanticDecision": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "reference", "referenceHash"],
+      "properties": {
+        "status": { "enum": ["approved", "rejected", "escalated", "not_applicable"] },
+        "reference": { "type": ["string", "null"], "minLength": 1 },
+        "referenceHash": { "oneOf": [{ "$ref": "#/$defs/hash" }, { "type": "null" }] }
+      },
+      "oneOf": [
+        {
+          "required": ["status", "reference", "referenceHash"],
+          "properties": {
+            "status": { "enum": ["approved", "rejected", "escalated"] },
+            "reference": { "$ref": "#/$defs/text" },
+            "referenceHash": { "$ref": "#/$defs/hash" }
+          }
+        },
+        {
+          "required": ["status", "reference", "referenceHash"],
+          "properties": {
+            "status": { "const": "not_applicable" },
+            "reference": { "const": null },
+            "referenceHash": { "const": null }
+          }
+        }
+      ]
+    },
+    "rationale": { "$ref": "#/$defs/text" },
+    "packetId": { "oneOf": [{ "$ref": "#/$defs/id" }, { "type": "null" }] },
+    "reviewIds": { "$ref": "#/$defs/stringArray" },
+    "status": { "enum": ["planned", "dispatched", "returned", "reviewed", "blocked", "complete", "superseded"] },
+    "plannerVerdict": { "enum": ["approved", "rejected", "escalated", "pending"] },
+    "supersedes": { "description": "Null at the root; otherwise the exact artifactHash of parentDecisionId.", "oneOf": [{ "$ref": "#/$defs/hash" }, { "type": "null" }] }
+  },
+  "$defs": {
+    "hash": { "type": "string", "pattern": "^sha256:[0-9a-f]{64}$" },
+    "gitSha": { "type": "string", "pattern": "^[0-9a-f]{40}$" },
+    "id": { "type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:@/-]{0,255}$" },
+    "text": { "type": "string", "minLength": 1 },
+    "timestamp": { "type": "string", "format": "date-time", "pattern": "Z$" },
+    "stringArray": { "type": "array", "items": { "$ref": "#/$defs/text" } },
+    "hashMap": {
+      "type": "object",
+      "propertyNames": { "minLength": 1 },
+      "additionalProperties": { "$ref": "#/$defs/hash" }
+    }
+  }
+}

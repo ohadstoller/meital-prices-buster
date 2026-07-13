@@ -1,22 +1,26 @@
 # Semantic Pointer v2 Pilot: Frozen Fish
 
-Status: Phase-0 local containment is implemented and verified against the local
-operating database. The semantic-v2 classifier, frozen corpus/evaluator,
-hash-bound quarantine-release gate, target-bound promotion-packet builder, atomic
-v1-to-v2 promoter/rollback, session epoch, and live-smoke tooling are implemented
-locally. They have not promoted any v2 row. The exact 1,412-case corpus retains its
-complete agent review and now has the explicit `human:ohadstoller` attestation, so
-`humanReviewComplete=true` and `promotionReady=true`; target-specific payload approval,
-migration, and post-write proof remain outstanding.
+Status: complete in production. The semantic-v2 classifier, frozen
+corpus/evaluator, hash-bound quarantine-release gate, target-bound promotion packet,
+atomic v1-to-v2 promoter/rollback, session epoch, and live-smoke tooling have passed
+their fish-pilot gates. Production now has `0` active `frozen_fish` v1 rows, `106`
+active v2 rows, `0` active v1/v2 overlap, and `0` unexpired affected sessions.
+Candidate rows match the approved packet, unrelated active inventory is unchanged,
+and the bound artifacts remain stable.
 
-The reviewed code commit `d1ce0b1f19c7244e8ef66d7674181baec3951ecc` was
-fast-forwarded on top of the Unique Insight Display commit and deployed to Railway.
-Production insight data was not promoted: `frozen_fish` still has the 1,186 active
-v1 rows, zero active v2 rows, and the four known false-positive rows active. A
-production scan session was created only to capture the hash-bound pre-migration
-API/session/share contract. The fish pilot must complete its remaining payload,
-migration, and post-write gates before this matcher is applied to another Inside
-Category pointer.
+The current Railway deployment is
+`1e6c9931-0584-45b0-ac86-ca1d721cb015` at commit
+`c60163df7299d6d8f97da0f9a8831e9337105306`, a descendant of the Unique Insight
+Display work. Backup table
+`insights_semantic_v2_backup_20260713t111810791z_5ae64570` contains `1,187` rows;
+its hash is retained in the promotion report rather than repeated here. The fresh
+production database verification ran in `--verify-only` mode and performed no write.
+Fresh six-product API/session/chat/share and 430x932 browser proof also passed.
+
+This completion applies only to `frozen_fish`. No other Inside Category pointer has
+been migrated: the remaining `51` pointers are still on v1 and require the
+generalized batch plan, their own reviewed evidence, and their own controlled
+migration gates.
 
 ## Incident and root cause
 
@@ -71,11 +75,13 @@ The committed quarantine manifest is
 [`quarantine-manifest.json`](./quarantine-manifest.json). Regenerated JSON/JSONL audit
 artifacts belong under `generated/` and are intentionally ignored.
 
-## Read-only semantic evidence
+## Historical pre-promotion semantic evidence
 
-The final proof ran against local database
+The following frozen corpus proof ran against local database
 `meital_combined_top10_local_20260629` without writing database rows. Generated audit
-artifacts are under `generated/` and remain intentionally ignored.
+artifacts are under `generated/` and remain intentionally ignored. The `importable`
+and `blocked by missing promotion gates` counts below describe that earlier
+pre-promotion snapshot, not current production.
 
 | Measure | Result |
 | --- | ---: |
@@ -202,7 +208,7 @@ zero browser warnings or errors.
   presentation, session, chat-step, ordering, and real browser behavior because the
   scan route is behaviorally coupled.
 
-## Committed-code and production pre-migration proof
+## Historical committed-code and production pre-migration proof
 
 - Branch and `main` both contain reviewed commit
   `d1ce0b1f19c7244e8ef66d7674181baec3951ecc`; it is a direct descendant of Unique
@@ -223,30 +229,48 @@ zero browser warnings or errors.
   It intentionally proves the pre-migration defect: the four hostile products still
   carry the repeated fish insight in production. Its share PNG hash is
   `sha256:f0f6000a455bc5041b2a3e2c664504e051424182b85be2c6568cc2ff6ce54041`.
-- This evidence does not approve or apply the v1-to-v2 data packet. Fresh baselines
-  must be captured again immediately around the future approved migration because
-  scan sessions and target inventory are time-bound.
+- At that checkpoint this evidence did not approve or apply the v1-to-v2 data packet;
+  the later approved migration therefore captured fresh baselines because scan
+  sessions and target inventory are time-bound.
+
+The bullets above preserve the pre-migration checkpoint. They are superseded for
+current-state questions by the completed production promotion and readback below.
+
+## Completed production migration and proof
+
+- Railway deployment `1e6c9931-0584-45b0-ac86-ca1d721cb015` remains live at exact
+  commit `c60163df7299d6d8f97da0f9a8831e9337105306`.
+- Production verify-only readback reports `0` active `frozen_fish` v1 rows, `106`
+  active v2 rows, `0` active v1/v2 canonical overlap, and `0` unexpired affected
+  sessions.
+- Candidate rows match the target-bound packet, unrelated active inventory is
+  unchanged, and every bound artifact is stable under the database lock.
+- Persisted backup table
+  `insights_semantic_v2_backup_20260713t111810791z_5ae64570` contains `1,187` rows.
+  The fresh verification command used `--verify-only` and made no write.
+- Fresh production scan, persisted session, all chat pages, and PNG share proof
+  passed for the controlled six-product set. Only frozen whole tilapia and the
+  unrelated chocolate control have insights; frozen chicken, salmon cat food, fish
+  seasoning, and three-grain cereal do not have the fish insight.
+- A 430x932 browser replay reached the final summary with all six products, exactly
+  two insight paragraphs, and zero console warnings/errors.
 
 ## Current safety boundary
 
-- Exactly four legacy insight rows were deactivated in the explicitly named local
-  operating database. Their verified backup is retained in that same local database.
-- Production insight rows remain unchanged. The reviewed dual-namespace code is
-  deployed, and one controlled production scan session was created for the
-  pre-migration contract; no production insight or catalog row was written.
+- The fish production pointer is fully v2: `0` active v1 rows and `106` active v2
+  rows. The persisted 1,187-row production backup is retained for rollback evidence.
 - The runtime product/price matcher, presentation, pagination, ordering, and chat UI
-  are unchanged. The local scan route now holds a transaction-bound insight epoch
-  through session persistence and fails closed instead of using the unversioned sheet
-  fallback.
-- Semantic v2 activation remains fail-closed and the legacy generated-pointer
-  importer remains write-frozen. The dedicated promoter cannot run without the exact
-  human corpus attestation and a separately reviewed target-bound payload approval.
+  remain unchanged by the data promotion. The scan route holds a transaction-bound
+  insight epoch through session persistence and fails closed instead of using the
+  unversioned sheet fallback.
+- Future semantic-v2 activations remain fail-closed and the legacy generated-pointer
+  importer remains write-frozen. The dedicated promoter still requires exact corpus,
+  approval, packet, session, lock, backup, and readback evidence for every target.
 - Copy approval and semantic approval remain separate.
-- Presence-only promotion strings are insufficient: current inventory,
-  hostile-corpus, conflict-index, quarantine, and packet evidence must be validated by
-  the future scoped importer before v2 can write.
+- `frozen_fish` is the only migrated pointer. The other 51 Inside Category pointers
+  remain v1 and cannot inherit the fish decision or payload.
 
-## Remaining gates before local or production promotion
+## Closed fish gates and remaining rollout prerequisites
 
 1. Completed: `human:ohadstoller` approved the complete `1,412/1,412` corpus at the
    canonical tracked `corpus/human-attestation.json` path, binding the exact cases,
@@ -254,18 +278,15 @@ zero browser warnings or errors.
    not approve a local or production database payload.
 2. Completed: the reviewed code is committed, pushed, deployed at an exact Git SHA,
    and verified without changing a Unique Insight Display file.
-3. Against the local operating DB, prepare a zero-live-session target-bound proposal,
-   review its exact payload hash, finalize the packet, run dry-run and rollback proof,
-   apply the atomic write, and verify its backup/readback and zero unrelated diff.
-4. Capture fresh local scan/session/chat-step/share and 430x932 browser evidence for
-   the true fish, chocolate control, and all hostile products. Identity, prices,
-   totals, ordering, and unique-insight display must remain unchanged; only the
-   intended fish insight removals may differ.
-5. Deploy the dual-namespace code, verify the exact production commit, capture the
-   legacy production baseline, wait for affected sessions to expire, then prepare and
-   separately approve the production-bound payload. Apply and verify production only
-   after every current hash and session gate still matches.
-6. Run fresh public API/session/share/browser proof and report new-scan migration
-   separately from stale-session exposure. Only after the affected session count is
-   zero is the fish pilot complete; only then may another Inside Category term enter
-   the same one-pointer-at-a-time process.
+3. Completed: local target-bound proposal, payload review, dry-run, rollback proof,
+   atomic migration, backup/readback, and zero-unrelated-diff gates passed.
+4. Completed: fresh local and production scan/session/chat/share plus 430x932 browser
+   proof passed for the true fish, chocolate control, and all four hostile products.
+5. Completed: the production packet was applied under the session/lock gates and the
+   verify-only readback proves `0` v1, `106` v2, `0` overlap, `0` affected sessions,
+   stable artifacts, matching candidates, and unchanged unrelated inventory.
+6. Remaining rollout work is not a fish gate. T0 must finish the generalized schemas,
+   validators, hashing/supersession, human-provenance foundation, model calibration,
+   follow-up review, immutable non-`main` baseline push, and non-deploy evidence-ref
+   proof before T1 begins. Every later pointer still requires its own human-reviewed
+   corpus, controlled migration, deployment, and runtime proof.

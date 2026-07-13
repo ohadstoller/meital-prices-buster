@@ -1,0 +1,67 @@
+{
+  "artifactKind": "semantic_pointer_collision_risk_audit_manifest",
+  "artifactVersion": "1.0",
+  "asOf": "2026-07-13",
+  "counts": {
+    "frozenV1CandidateCount": 20983,
+    "preDedupeOverlapClaimCount": 1489,
+    "pointerCount": 51,
+    "reviewCandidateCount": 4336
+  },
+  "inputs": {
+    "compactSourceSnapshot": {
+      "candidates": {
+        "dataHash": "sha256:721dd1106ce26dbb287ff1ac37af8ff3f6912b701c32b4f2922ac1095151d73d",
+        "path": "docs/data/insight-pointer-risk-audit-2026-07-13/source-snapshot/candidates.jsonl",
+        "rowCount": 22169,
+        "sha256": "sha256:ae25b466dffeb0f39a121df97c46b9223031540d8765145f8abb42722fc60f3f"
+      },
+      "conflictClaims": {
+        "dataHash": "sha256:0821cb545e0f877dbac694a4853d3a89af96a9d400c4b9f5ebfad42ea7bba7f2",
+        "path": "docs/data/insight-pointer-risk-audit-2026-07-13/source-snapshot/conflict-claims.jsonl",
+        "rowCount": 1489,
+        "sha256": "sha256:ab2eda82bbc01656b6344f0a18a7b879e2f71cc0f46abf556379316106d658d2"
+      },
+      "manifest": {
+        "path": "docs/data/insight-pointer-risk-audit-2026-07-13/source-snapshot/manifest.json",
+        "sha256": "sha256:f6e4d74522288bc24b9af340fffaee0b7567449f9a93b6b54aed1e0aaea77a49"
+      },
+      "sourceSnapshotId": "sha256:c0d44537623ad3aa793261391e365da16af6e229fe44bc931a358323222a7de6"
+    },
+    "pointerSpecs": {
+      "authority": "current_code_registry:INSIGHT_POINTER_PROOF_SPECS",
+      "sha256": "sha256:55e99ce26f735c98f94ab4e6cfc0f2e8501e8f3f7b73ca6eb5644834278b2f55"
+    },
+    "rawProvenance": {
+      "databaseSnapshot": "meital_combined_top10_local_20260629",
+      "generatedAt": "2026-07-09T11:53:25.818Z",
+      "inputs": {
+        "anchors": {
+          "path": "docs/data/insight-pointer-expanded-2026-07-09/anchors.jsonl",
+          "sha256": "sha256:ffc7a48f36222e46c25ece072960a79caf022e887fe0c8cdee67cb4d98fc41f9"
+        },
+        "approvedCanonicalCandidates": {
+          "path": "docs/data/insight-pointer-expanded-2026-07-09/approved-canonical-candidates.jsonl",
+          "sha256": "sha256:2181cab44337e033b311178d7ef88a6fb9887523b614dfa41f249dcdc2e5c5dd"
+        }
+      }
+    }
+  },
+  "outputHashes": {
+    "README.md": "sha256:982cf7e5495797a4b195d816f7e5f3449d71f55f9db3c1f907073f3666209b47",
+    "ranked-pointers.jsonl": "sha256:6d1c86267fa2fe401075f5f125d8252b29f3eadfff82ca69664ad707298b78a3",
+    "ranked-pointers.md": "sha256:3cf586d3b40fc6a174fb20fba7dea1fb0187beda78d49d4abae039539f89b1db",
+    "review-queue.jsonl": "sha256:8ade00f4bcf5395331bbd9cec42b63e005db0624a94a85fea61386a991b451b1",
+    "summary.json": "sha256:0c27fdf351b1cd9aa478a3f990ffcdc7776c5b5aa01c2e20035e63dcefb33720",
+    "universe-manifest.json": "sha256:16e01c74ed92d2f6a22b5e5e6ffbe2476117a3196a7c30918492c8df11005a64"
+  },
+  "reportHash": "sha256:20ee63dcb17038ea84647e96d8f41d1417d20de5fcb55a3bf95b2a39173de1eb",
+  "scopeSafety": {
+    "customerFacingClaimsWritten": false,
+    "databaseWritesPerformed": false,
+    "precisionRecallClaimed": false,
+    "runtimeInsightsActivated": false,
+    "runtimeMatchingChanged": false,
+    "storePricesWritten": false
+  }
+}

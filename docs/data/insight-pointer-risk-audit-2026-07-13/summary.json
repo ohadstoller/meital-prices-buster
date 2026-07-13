@@ -1,0 +1,614 @@
+{
+  "artifactKind": "semantic_pointer_collision_risk_audit",
+  "artifactVersion": "1.0",
+  "asOf": "2026-07-13",
+  "audit": {
+    "algorithmVersion": "semantic_pointer_collision_risk_v3",
+    "excludedPointerIds": [
+      "frozen_fish"
+    ],
+    "lexicalSignalIsProbability": false,
+    "summary": {
+      "candidateCount": 20983,
+      "confirmedBugCount": 0,
+      "pointerCount": 51,
+      "reviewCandidateCount": 4336,
+      "signalCounts": {
+        "canonicalMismatch": 1710,
+        "canonicalNameConflict": 0,
+        "incompleteEvidence": 0,
+        "preDedupeOverlap": 1458,
+        "sourceAliasDisagreement": 1550,
+        "sourceDependency": 1674,
+        "sourceOrSplitDependency": 1710,
+        "splitField": 36,
+        "strictContainmentCollision": 62
+      },
+      "signalBandCounts": {
+        "high_signal": 29,
+        "incident": 0,
+        "insufficient_evidence": 0,
+        "lower_signal": 0,
+        "medium_signal": 22
+      }
+    }
+  },
+  "inputs": {
+    "compactSourceSnapshot": {
+      "candidates": {
+        "dataHash": "sha256:721dd1106ce26dbb287ff1ac37af8ff3f6912b701c32b4f2922ac1095151d73d",
+        "path": "docs/data/insight-pointer-risk-audit-2026-07-13/source-snapshot/candidates.jsonl",
+        "rowCount": 22169,
+        "sha256": "sha256:ae25b466dffeb0f39a121df97c46b9223031540d8765145f8abb42722fc60f3f"
+      },
+      "conflictClaims": {
+        "dataHash": "sha256:0821cb545e0f877dbac694a4853d3a89af96a9d400c4b9f5ebfad42ea7bba7f2",
+        "path": "docs/data/insight-pointer-risk-audit-2026-07-13/source-snapshot/conflict-claims.jsonl",
+        "rowCount": 1489,
+        "sha256": "sha256:ab2eda82bbc01656b6344f0a18a7b879e2f71cc0f46abf556379316106d658d2"
+      },
+      "manifest": {
+        "path": "docs/data/insight-pointer-risk-audit-2026-07-13/source-snapshot/manifest.json",
+        "sha256": "sha256:f6e4d74522288bc24b9af340fffaee0b7567449f9a93b6b54aed1e0aaea77a49"
+      },
+      "sourceSnapshotId": "sha256:c0d44537623ad3aa793261391e365da16af6e229fe44bc931a358323222a7de6"
+    },
+    "pointerSpecs": {
+      "authority": "current_code_registry:INSIGHT_POINTER_PROOF_SPECS",
+      "sha256": "sha256:55e99ce26f735c98f94ab4e6cfc0f2e8501e8f3f7b73ca6eb5644834278b2f55"
+    },
+    "rawProvenance": {
+      "databaseSnapshot": "meital_combined_top10_local_20260629",
+      "generatedAt": "2026-07-09T11:53:25.818Z",
+      "inputs": {
+        "anchors": {
+          "path": "docs/data/insight-pointer-expanded-2026-07-09/anchors.jsonl",
+          "sha256": "sha256:ffc7a48f36222e46c25ece072960a79caf022e887fe0c8cdee67cb4d98fc41f9"
+        },
+        "approvedCanonicalCandidates": {
+          "path": "docs/data/insight-pointer-expanded-2026-07-09/approved-canonical-candidates.jsonl",
+          "sha256": "sha256:2181cab44337e033b311178d7ef88a6fb9887523b614dfa41f249dcdc2e5c5dd"
+        }
+      }
+    }
+  },
+  "scopeSafety": {
+    "customerFacingClaimsWritten": false,
+    "databaseWritesPerformed": false,
+    "precisionRecallClaimed": false,
+    "runtimeInsightsActivated": false,
+    "runtimeMatchingChanged": false,
+    "storePricesWritten": false
+  },
+  "topRankedPointers": [
+    {
+      "displayTerm": "תחליב רחצה",
+      "evidence": {
+        "candidateCanonicalCount": 307,
+        "ambiguousCanonicalCount": 0,
+        "canonicalNameConflictCount": 0,
+        "canonicalMismatchCount": 62,
+        "incompleteEvidenceCount": 0,
+        "preDedupeOverlapCanonicalCount": 8,
+        "priceRowFootprint": 20461,
+        "sourceAliasCount": 552,
+        "sourceAliasDisagreementCount": 30,
+        "sourceDependencyCount": 60,
+        "splitFieldCount": 2,
+        "storeFootprint": 19018,
+        "strictContainmentCount": 1
+      },
+      "exposureScore": 62.7,
+      "pointerId": "body_wash",
+      "reviewPriorityScore": 62.9,
+      "reasonCodes": [
+        "observed_source_alias_disagreement",
+        "observed_source_only_dependency",
+        "observed_split_field_match",
+        "observed_strict_containment",
+        "pre_dedupe_cross_pointer_overlap",
+        "short_required_variant"
+      ],
+      "signalBand": "high_signal",
+      "lexicalSignalScore": 63,
+      "signals": {
+        "displayContextGapTokens": [],
+        "requiredVariantCount": 6,
+        "shortestRequiredVariantLength": 2
+      }
+    },
+    {
+      "displayTerm": "יין לבן",
+      "evidence": {
+        "candidateCanonicalCount": 309,
+        "ambiguousCanonicalCount": 0,
+        "canonicalNameConflictCount": 0,
+        "canonicalMismatchCount": 50,
+        "incompleteEvidenceCount": 0,
+        "preDedupeOverlapCanonicalCount": 0,
+        "priceRowFootprint": 8112,
+        "sourceAliasCount": 373,
+        "sourceAliasDisagreementCount": 21,
+        "sourceDependencyCount": 47,
+        "splitFieldCount": 3,
+        "storeFootprint": 7267,
+        "strictContainmentCount": 4
+      },
+      "exposureScore": 52.6,
+      "pointerId": "white_wine",
+      "reviewPriorityScore": 58.2,
+      "reasonCodes": [
+        "observed_source_alias_disagreement",
+        "observed_source_only_dependency",
+        "observed_split_field_match",
+        "observed_strict_containment",
+        "short_required_variant"
+      ],
+      "signalBand": "high_signal",
+      "lexicalSignalScore": 60,
+      "signals": {
+        "displayContextGapTokens": [],
+        "requiredVariantCount": 11,
+        "shortestRequiredVariantLength": 3
+      }
+    },
+    {
+      "displayTerm": "משקאות מוגזים",
+      "evidence": {
+        "candidateCanonicalCount": 770,
+        "ambiguousCanonicalCount": 0,
+        "canonicalNameConflictCount": 0,
+        "canonicalMismatchCount": 29,
+        "incompleteEvidenceCount": 0,
+        "preDedupeOverlapCanonicalCount": 130,
+        "priceRowFootprint": 71404,
+        "sourceAliasCount": 1611,
+        "sourceAliasDisagreementCount": 41,
+        "sourceDependencyCount": 29,
+        "splitFieldCount": 0,
+        "storeFootprint": 65884,
+        "strictContainmentCount": 1
+      },
+      "exposureScore": 92,
+      "pointerId": "carbonated_drinks",
+      "reviewPriorityScore": 56.8,
+      "reasonCodes": [
+        "display_context_not_enforced:משקאות",
+        "observed_source_alias_disagreement",
+        "observed_source_only_dependency",
+        "observed_strict_containment",
+        "pre_dedupe_cross_pointer_overlap",
+        "short_required_variant"
+      ],
+      "signalBand": "high_signal",
+      "lexicalSignalScore": 45,
+      "signals": {
+        "displayContextGapTokens": [
+          "משקאות"
+        ],
+        "requiredVariantCount": 13,
+        "shortestRequiredVariantLength": 3
+      }
+    },
+    {
+      "displayTerm": "משחת שיניים",
+      "evidence": {
+        "candidateCanonicalCount": 223,
+        "ambiguousCanonicalCount": 0,
+        "canonicalNameConflictCount": 0,
+        "canonicalMismatchCount": 90,
+        "incompleteEvidenceCount": 0,
+        "preDedupeOverlapCanonicalCount": 0,
+        "priceRowFootprint": 11560,
+        "sourceAliasCount": 364,
+        "sourceAliasDisagreementCount": 28,
+        "sourceDependencyCount": 80,
+        "splitFieldCount": 10,
+        "storeFootprint": 10387,
+        "strictContainmentCount": 0
+      },
+      "exposureScore": 47.8,
+      "pointerId": "toothpaste",
+      "reviewPriorityScore": 53.2,
+      "reasonCodes": [
+        "observed_source_alias_disagreement",
+        "observed_source_only_dependency",
+        "observed_split_field_match",
+        "short_required_variant"
+      ],
+      "signalBand": "high_signal",
+      "lexicalSignalScore": 55,
+      "signals": {
+        "displayContextGapTokens": [],
+        "requiredVariantCount": 4,
+        "shortestRequiredVariantLength": 2
+      }
+    },
+    {
+      "displayTerm": "יין אדום",
+      "evidence": {
+        "candidateCanonicalCount": 450,
+        "ambiguousCanonicalCount": 0,
+        "canonicalNameConflictCount": 0,
+        "canonicalMismatchCount": 73,
+        "incompleteEvidenceCount": 0,
+        "preDedupeOverlapCanonicalCount": 1,
+        "priceRowFootprint": 13317,
+        "sourceAliasCount": 572,
+        "sourceAliasDisagreementCount": 28,
+        "sourceDependencyCount": 66,
+        "splitFieldCount": 7,
+        "storeFootprint": 11170,
+        "strictContainmentCount": 0
+      },
+      "exposureScore": 64.6,
+      "pointerId": "red_wine",
+      "reviewPriorityScore": 52.2,
+      "reasonCodes": [
+        "observed_source_alias_disagreement",
+        "observed_source_only_dependency",
+        "observed_split_field_match",
+        "pre_dedupe_cross_pointer_overlap",
+        "short_required_variant"
+      ],
+      "signalBand": "medium_signal",
+      "lexicalSignalScore": 48,
+      "signals": {
+        "displayContextGapTokens": [],
+        "requiredVariantCount": 11,
+        "shortestRequiredVariantLength": 3
+      }
+    },
+    {
+      "displayTerm": "משקה שיבולת שועל",
+      "evidence": {
+        "candidateCanonicalCount": 134,
+        "ambiguousCanonicalCount": 0,
+        "canonicalNameConflictCount": 0,
+        "canonicalMismatchCount": 20,
+        "incompleteEvidenceCount": 0,
+        "preDedupeOverlapCanonicalCount": 5,
+        "priceRowFootprint": 8858,
+        "sourceAliasCount": 235,
+        "sourceAliasDisagreementCount": 18,
+        "sourceDependencyCount": 19,
+        "splitFieldCount": 1,
+        "storeFootprint": 7772,
+        "strictContainmentCount": 0
+      },
+      "exposureScore": 34,
+      "pointerId": "oat_drink",
+      "reviewPriorityScore": 49.8,
+      "reasonCodes": [
+        "display_context_not_enforced:משקה",
+        "observed_source_alias_disagreement",
+        "observed_source_only_dependency",
+        "observed_split_field_match",
+        "pre_dedupe_cross_pointer_overlap"
+      ],
+      "signalBand": "high_signal",
+      "lexicalSignalScore": 55,
+      "signals": {
+        "displayContextGapTokens": [
+          "משקה"
+        ],
+        "requiredVariantCount": 2,
+        "shortestRequiredVariantLength": 4
+      }
+    },
+    {
+      "displayTerm": "פירות",
+      "evidence": {
+        "candidateCanonicalCount": 2985,
+        "ambiguousCanonicalCount": 0,
+        "canonicalNameConflictCount": 0,
+        "canonicalMismatchCount": 153,
+        "incompleteEvidenceCount": 0,
+        "preDedupeOverlapCanonicalCount": 469,
+        "priceRowFootprint": 182127,
+        "sourceAliasCount": 4795,
+        "sourceAliasDisagreementCount": 294,
+        "sourceDependencyCount": 153,
+        "splitFieldCount": 0,
+        "storeFootprint": 167564,
+        "strictContainmentCount": 5
+      },
+      "exposureScore": 100,
+      "pointerId": "fruits",
+      "reviewPriorityScore": 49.8,
+      "reasonCodes": [
+        "observed_source_alias_disagreement",
+        "observed_source_only_dependency",
+        "observed_strict_containment",
+        "pre_dedupe_cross_pointer_overlap",
+        "short_required_variant"
+      ],
+      "signalBand": "high_signal",
+      "lexicalSignalScore": 33,
+      "signals": {
+        "displayContextGapTokens": [],
+        "requiredVariantCount": 22,
+        "shortestRequiredVariantLength": 3
+      }
+    },
+    {
+      "displayTerm": "ירקות",
+      "evidence": {
+        "candidateCanonicalCount": 2875,
+        "ambiguousCanonicalCount": 0,
+        "canonicalNameConflictCount": 0,
+        "canonicalMismatchCount": 132,
+        "incompleteEvidenceCount": 0,
+        "preDedupeOverlapCanonicalCount": 33,
+        "priceRowFootprint": 172579,
+        "sourceAliasCount": 4349,
+        "sourceAliasDisagreementCount": 104,
+        "sourceDependencyCount": 132,
+        "splitFieldCount": 0,
+        "storeFootprint": 149095,
+        "strictContainmentCount": 11
+      },
+      "exposureScore": 98,
+      "pointerId": "vegetables",
+      "reviewPriorityScore": 49.3,
+      "reasonCodes": [
+        "observed_source_alias_disagreement",
+        "observed_source_only_dependency",
+        "observed_strict_containment",
+        "pre_dedupe_cross_pointer_overlap",
+        "short_required_variant"
+      ],
+      "signalBand": "high_signal",
+      "lexicalSignalScore": 33,
+      "signals": {
+        "displayContextGapTokens": [],
+        "requiredVariantCount": 20,
+        "shortestRequiredVariantLength": 3
+      }
+    },
+    {
+      "displayTerm": "אבקת כביסה",
+      "evidence": {
+        "candidateCanonicalCount": 54,
+        "ambiguousCanonicalCount": 0,
+        "canonicalNameConflictCount": 0,
+        "canonicalMismatchCount": 18,
+        "incompleteEvidenceCount": 0,
+        "preDedupeOverlapCanonicalCount": 0,
+        "priceRowFootprint": 4728,
+        "sourceAliasCount": 88,
+        "sourceAliasDisagreementCount": 9,
+        "sourceDependencyCount": 14,
+        "splitFieldCount": 4,
+        "storeFootprint": 4268,
+        "strictContainmentCount": 1
+      },
+      "exposureScore": 9.6,
+      "pointerId": "laundry_powder",
+      "reviewPriorityScore": 47.4,
+      "reasonCodes": [
+        "observed_source_alias_disagreement",
+        "observed_source_only_dependency",
+        "observed_split_field_match",
+        "observed_strict_containment"
+      ],
+      "signalBand": "high_signal",
+      "lexicalSignalScore": 60,
+      "signals": {
+        "displayContextGapTokens": [],
+        "requiredVariantCount": 3,
+        "shortestRequiredVariantLength": 4
+      }
+    },
+    {
+      "displayTerm": "דאורדורנט",
+      "evidence": {
+        "candidateCanonicalCount": 750,
+        "ambiguousCanonicalCount": 0,
+        "canonicalNameConflictCount": 0,
+        "canonicalMismatchCount": 73,
+        "incompleteEvidenceCount": 0,
+        "preDedupeOverlapCanonicalCount": 29,
+        "priceRowFootprint": 37186,
+        "sourceAliasCount": 1194,
+        "sourceAliasDisagreementCount": 71,
+        "sourceDependencyCount": 73,
+        "splitFieldCount": 0,
+        "storeFootprint": 34218,
+        "strictContainmentCount": 2
+      },
+      "exposureScore": 87.6,
+      "pointerId": "deodorant",
+      "reviewPriorityScore": 47.4,
+      "reasonCodes": [
+        "observed_source_alias_disagreement",
+        "observed_source_only_dependency",
+        "observed_strict_containment",
+        "pre_dedupe_cross_pointer_overlap",
+        "short_required_variant"
+      ],
+      "signalBand": "high_signal",
+      "lexicalSignalScore": 34,
+      "signals": {
+        "displayContextGapTokens": [],
+        "requiredVariantCount": 7,
+        "shortestRequiredVariantLength": 3
+      }
+    },
+    {
+      "displayTerm": "קפה",
+      "evidence": {
+        "candidateCanonicalCount": 501,
+        "ambiguousCanonicalCount": 0,
+        "canonicalNameConflictCount": 0,
+        "canonicalMismatchCount": 48,
+        "incompleteEvidenceCount": 0,
+        "preDedupeOverlapCanonicalCount": 17,
+        "priceRowFootprint": 47974,
+        "sourceAliasCount": 917,
+        "sourceAliasDisagreementCount": 64,
+        "sourceDependencyCount": 48,
+        "splitFieldCount": 0,
+        "storeFootprint": 42994,
+        "strictContainmentCount": 4
+      },
+      "exposureScore": 81.8,
+      "pointerId": "coffee",
+      "reviewPriorityScore": 46.7,
+      "reasonCodes": [
+        "observed_source_alias_disagreement",
+        "observed_source_only_dependency",
+        "observed_strict_containment",
+        "pre_dedupe_cross_pointer_overlap",
+        "short_required_variant"
+      ],
+      "signalBand": "high_signal",
+      "lexicalSignalScore": 35,
+      "signals": {
+        "displayContextGapTokens": [],
+        "requiredVariantCount": 1,
+        "shortestRequiredVariantLength": 3
+      }
+    },
+    {
+      "displayTerm": "נוזל למדיח",
+      "evidence": {
+        "candidateCanonicalCount": 72,
+        "ambiguousCanonicalCount": 0,
+        "canonicalNameConflictCount": 0,
+        "canonicalMismatchCount": 24,
+        "incompleteEvidenceCount": 0,
+        "preDedupeOverlapCanonicalCount": 0,
+        "priceRowFootprint": 4839,
+        "sourceAliasCount": 109,
+        "sourceAliasDisagreementCount": 7,
+        "sourceDependencyCount": 17,
+        "splitFieldCount": 7,
+        "storeFootprint": 4429,
+        "strictContainmentCount": 0
+      },
+      "exposureScore": 15.4,
+      "pointerId": "dishwasher_detergent",
+      "reviewPriorityScore": 46.6,
+      "reasonCodes": [
+        "observed_source_alias_disagreement",
+        "observed_source_only_dependency",
+        "observed_split_field_match",
+        "short_required_variant"
+      ],
+      "signalBand": "high_signal",
+      "lexicalSignalScore": 57,
+      "signals": {
+        "displayContextGapTokens": [],
+        "requiredVariantCount": 10,
+        "shortestRequiredVariantLength": 2
+      }
+    },
+    {
+      "displayTerm": "מים",
+      "evidence": {
+        "candidateCanonicalCount": 223,
+        "ambiguousCanonicalCount": 0,
+        "canonicalNameConflictCount": 0,
+        "canonicalMismatchCount": 9,
+        "incompleteEvidenceCount": 0,
+        "preDedupeOverlapCanonicalCount": 28,
+        "priceRowFootprint": 16759,
+        "sourceAliasCount": 357,
+        "sourceAliasDisagreementCount": 22,
+        "sourceDependencyCount": 8,
+        "splitFieldCount": 1,
+        "storeFootprint": 15084,
+        "strictContainmentCount": 0
+      },
+      "exposureScore": 51,
+      "pointerId": "bottled_water",
+      "reviewPriorityScore": 45.8,
+      "reasonCodes": [
+        "observed_source_alias_disagreement",
+        "observed_source_only_dependency",
+        "observed_split_field_match",
+        "pre_dedupe_cross_pointer_overlap",
+        "short_required_variant"
+      ],
+      "signalBand": "medium_signal",
+      "lexicalSignalScore": 44,
+      "signals": {
+        "displayContextGapTokens": [],
+        "requiredVariantCount": 16,
+        "shortestRequiredVariantLength": 2
+      }
+    },
+    {
+      "displayTerm": "שוקולד",
+      "evidence": {
+        "candidateCanonicalCount": 1708,
+        "ambiguousCanonicalCount": 0,
+        "canonicalNameConflictCount": 0,
+        "canonicalMismatchCount": 217,
+        "incompleteEvidenceCount": 0,
+        "preDedupeOverlapCanonicalCount": 106,
+        "priceRowFootprint": 118219,
+        "sourceAliasCount": 2996,
+        "sourceAliasDisagreementCount": 168,
+        "sourceDependencyCount": 217,
+        "splitFieldCount": 0,
+        "storeFootprint": 103897,
+        "strictContainmentCount": 3
+      },
+      "exposureScore": 96,
+      "pointerId": "chocolate",
+      "reviewPriorityScore": 42.8,
+      "reasonCodes": [
+        "observed_source_alias_disagreement",
+        "observed_source_only_dependency",
+        "observed_strict_containment",
+        "pre_dedupe_cross_pointer_overlap"
+      ],
+      "signalBand": "high_signal",
+      "lexicalSignalScore": 25,
+      "signals": {
+        "displayContextGapTokens": [],
+        "requiredVariantCount": 2,
+        "shortestRequiredVariantLength": 6
+      }
+    },
+    {
+      "displayTerm": "מגבונים לחים",
+      "evidence": {
+        "candidateCanonicalCount": 209,
+        "ambiguousCanonicalCount": 0,
+        "canonicalNameConflictCount": 0,
+        "canonicalMismatchCount": 24,
+        "incompleteEvidenceCount": 0,
+        "preDedupeOverlapCanonicalCount": 3,
+        "priceRowFootprint": 9673,
+        "sourceAliasCount": 280,
+        "sourceAliasDisagreementCount": 17,
+        "sourceDependencyCount": 24,
+        "splitFieldCount": 0,
+        "storeFootprint": 8767,
+        "strictContainmentCount": 2
+      },
+      "exposureScore": 41.4,
+      "pointerId": "wet_wipes",
+      "reviewPriorityScore": 42.6,
+      "reasonCodes": [
+        "display_context_not_enforced:לחים",
+        "observed_source_alias_disagreement",
+        "observed_source_only_dependency",
+        "observed_strict_containment",
+        "pre_dedupe_cross_pointer_overlap"
+      ],
+      "signalBand": "high_signal",
+      "lexicalSignalScore": 43,
+      "signals": {
+        "displayContextGapTokens": [
+          "לחים"
+        ],
+        "requiredVariantCount": 2,
+        "shortestRequiredVariantLength": 5
+      }
+    }
+  ]
+}

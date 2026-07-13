@@ -1,0 +1,17 @@
+{
+  "artifactKind": "inside_category_trusted_approvers",
+  "artifactVersion": "1.0",
+  "createdAt": "2026-07-13T00:00:00.000Z",
+  "registryHash": "sha256:3a76eb067c293e460896d097e8d17378f02aec94af6d12c06b9b0bec6337846d",
+  "approvers": [
+    {
+      "actorType": "human",
+      "actorId": "human:ohadstoller",
+      "principal": "human:ohadstoller",
+      "githubKeyId": 133106945,
+      "fingerprint": "SHA256:gS6dK3dUHYCHC9QbfucKAc7Yro6V+6moxO7c7Qfz1Ps",
+      "namespace": "meital-inside-category-human-decision-v1",
+      "publicKey": "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIO2vTcdXtL9OyAyyN5qVWnXy/ENJGu2nK8FEv3fjXxE0"
+    }
+  ]
+}

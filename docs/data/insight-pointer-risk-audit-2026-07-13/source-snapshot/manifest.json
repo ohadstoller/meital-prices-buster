@@ -1,0 +1,37 @@
+{
+  "artifactKind": "semantic_pointer_collision_risk_compact_source_snapshot",
+  "artifactVersion": "1.0",
+  "compactInputs": {
+    "candidates": {
+      "dataHash": "sha256:721dd1106ce26dbb287ff1ac37af8ff3f6912b701c32b4f2922ac1095151d73d",
+      "path": "docs/data/insight-pointer-risk-audit-2026-07-13/source-snapshot/candidates.jsonl",
+      "rowCount": 22169,
+      "sha256": "sha256:ae25b466dffeb0f39a121df97c46b9223031540d8765145f8abb42722fc60f3f"
+    },
+    "conflictClaims": {
+      "dataHash": "sha256:0821cb545e0f877dbac694a4853d3a89af96a9d400c4b9f5ebfad42ea7bba7f2",
+      "path": "docs/data/insight-pointer-risk-audit-2026-07-13/source-snapshot/conflict-claims.jsonl",
+      "rowCount": 1489,
+      "sha256": "sha256:ab2eda82bbc01656b6344f0a18a7b879e2f71cc0f46abf556379316106d658d2"
+    }
+  },
+  "pointerSpecs": {
+    "authority": "current_code_registry:INSIGHT_POINTER_PROOF_SPECS",
+    "sha256": "sha256:55e99ce26f735c98f94ab4e6cfc0f2e8501e8f3f7b73ca6eb5644834278b2f55"
+  },
+  "rawProvenance": {
+    "databaseSnapshot": "meital_combined_top10_local_20260629",
+    "generatedAt": "2026-07-09T11:53:25.818Z",
+    "inputs": {
+      "anchors": {
+        "path": "docs/data/insight-pointer-expanded-2026-07-09/anchors.jsonl",
+        "sha256": "sha256:ffc7a48f36222e46c25ece072960a79caf022e887fe0c8cdee67cb4d98fc41f9"
+      },
+      "approvedCanonicalCandidates": {
+        "path": "docs/data/insight-pointer-expanded-2026-07-09/approved-canonical-candidates.jsonl",
+        "sha256": "sha256:2181cab44337e033b311178d7ef88a6fb9887523b614dfa41f249dcdc2e5c5dd"
+      }
+    }
+  },
+  "sourceSnapshotId": "sha256:c0d44537623ad3aa793261391e365da16af6e229fe44bc931a358323222a7de6"
+}

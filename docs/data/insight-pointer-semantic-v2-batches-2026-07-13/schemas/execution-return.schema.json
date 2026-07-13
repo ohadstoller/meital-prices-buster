@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://fuckda.store/schemas/inside-category/execution-return/1.0",
+  "title": "Inside Category execution return",
+  "description": "Structural interchange contract only; the TypeScript semantic validators are normative for hashes, cross-artifact bindings, transitions, and approval gates.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "artifactKind", "artifactVersion", "artifactHash", "returnId", "packetId",
+    "packetHashObserved", "actualExecutioner", "baseCommitShaObserved", "changedPaths",
+    "diffHash", "artifactHashes", "commandResults", "scopeViolation", "escalationType",
+    "uncertainty", "executionResultHash", "completionStatus", "createdAt", "supersedes"
+  ],
+  "properties": {
+    "artifactKind": { "const": "inside_category_execution_return" },
+    "artifactVersion": { "const": "1.0" },
+    "artifactHash": { "$ref": "#/$defs/hash" },
+    "returnId": { "$ref": "#/$defs/id" },
+    "packetId": { "$ref": "#/$defs/id" },
+    "packetHashObserved": { "$ref": "#/$defs/hash" },
+    "actualExecutioner": {
+      "type": "object", "additionalProperties": false, "required": ["runtime", "modelId", "reasoning"],
+      "properties": {
+        "runtime": { "$ref": "#/$defs/text" }, "modelId": { "$ref": "#/$defs/text" }, "reasoning": { "$ref": "#/$defs/text" }
+      }
+    },
+    "baseCommitShaObserved": { "$ref": "#/$defs/gitSha" },
+    "changedPaths": { "$ref": "#/$defs/stringArray" },
+    "diffHash": { "$ref": "#/$defs/hash" },
+    "artifactHashes": { "$ref": "#/$defs/hashMap" },
+    "commandResults": {
+      "type": "array",
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["command", "exitCode", "resultHash", "ignoredLogReference"],
+        "properties": {
+          "command": { "$ref": "#/$defs/text" }, "exitCode": { "type": "integer" },
+          "resultHash": { "$ref": "#/$defs/hash" }, "ignoredLogReference": { "type": ["string", "null"], "minLength": 1 }
+        }
+      }
+    },
+    "scopeViolation": { "type": "boolean" },
+    "escalationType": { "enum": ["ambiguous", "scope_blocked", "blocked", null] },
+    "uncertainty": { "$ref": "#/$defs/stringArray" },
+    "executionResultHash": { "$ref": "#/$defs/hash" },
+    "completionStatus": { "enum": ["completed", "failed", "escalated", "scope_blocked"] },
+    "createdAt": { "$ref": "#/$defs/timestamp" },
+    "supersedes": { "oneOf": [{ "$ref": "#/$defs/id" }, { "type": "null" }] }
+  },
+  "$defs": {
+    "hash": { "type": "string", "pattern": "^sha256:[0-9a-f]{64}$" },
+    "gitSha": { "type": "string", "pattern": "^[0-9a-f]{40}$" },
+    "id": { "type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:@/-]{0,255}$" },
+    "text": { "type": "string", "minLength": 1 },
+    "timestamp": { "type": "string", "format": "date-time", "pattern": "Z$" },
+    "stringArray": { "type": "array", "items": { "$ref": "#/$defs/text" } },
+    "hashMap": { "type": "object", "propertyNames": { "minLength": 1 }, "additionalProperties": { "$ref": "#/$defs/hash" } }
+  }
+}

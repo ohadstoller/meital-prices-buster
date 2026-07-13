@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://fuckda.store/schemas/inside-category/local-acceptance-decision/1.0",
+  "title": "Inside Category local acceptance decision",
+  "description": "Structural interchange contract only; the TypeScript semantic validators are normative for hashes, cross-artifact bindings, transitions, and approval gates.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "artifactKind", "artifactVersion", "artifactHash", "decisionId", "request", "humanDecision",
+    "actor", "normalizedSourceResponse", "source", "provenance", "findingReferences",
+    "validatorResult", "createdAt", "supersedes"
+  ],
+  "properties": {
+    "artifactKind": { "const": "inside_category_local_acceptance_decision" },
+    "artifactVersion": { "const": "1.0" },
+    "artifactHash": { "$ref": "#/$defs/hash" },
+    "decisionId": { "$ref": "#/$defs/id" },
+    "request": {
+      "type": "object", "additionalProperties": false, "required": ["id", "hash"],
+      "properties": { "id": { "$ref": "#/$defs/id" }, "hash": { "$ref": "#/$defs/hash" } }
+    },
+    "humanDecision": { "enum": ["approved", "rejected"] },
+    "actor": {
+      "type": "object", "additionalProperties": false, "required": ["actorType", "actorId"],
+      "properties": { "actorType": { "const": "human" }, "actorId": { "$ref": "#/$defs/id" } }
+    },
+    "normalizedSourceResponse": { "$ref": "#/$defs/text" },
+    "source": {
+      "type": "object", "additionalProperties": false, "required": ["system", "reference", "hash"],
+      "properties": {
+        "system": { "const": "openssh_detached_signature" }, "reference": { "$ref": "#/$defs/safeReference" }, "hash": { "$ref": "#/$defs/hash" }
+      }
+    },
+    "provenance": {
+      "type": "object", "additionalProperties": false, "required": ["adapterVersion", "envelopeId", "envelopeHash"],
+      "properties": {
+        "adapterVersion": { "const": "openssh_detached_signature_v1" }, "envelopeId": { "$ref": "#/$defs/id" }, "envelopeHash": { "$ref": "#/$defs/hash" }
+      }
+    },
+    "findingReferences": { "$ref": "#/$defs/stringArray" },
+    "validatorResult": { "enum": ["human_local_approved", "human_local_rejected"] },
+    "createdAt": { "$ref": "#/$defs/timestamp" },
+    "supersedes": { "oneOf": [{ "$ref": "#/$defs/id" }, { "type": "null" }] }
+  },
+  "$defs": {
+    "hash": { "type": "string", "pattern": "^sha256:[0-9a-f]{64}$" },
+    "id": { "type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:@/-]{0,255}$" },
+    "text": { "type": "string", "minLength": 1 },
+    "safeReference": { "type": "string", "pattern": "^(?!.*(session|uuid))(?!.*[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12})(?:refs/[A-Za-z0-9_-]+(?:\\.[A-Za-z0-9_-]+)*(?:/[A-Za-z0-9_-]+(?:\\.[A-Za-z0-9_-]+)*)*|human-envelope:[A-Za-z0-9_-]+(?:\\.[A-Za-z0-9_-]+)*(?::[A-Za-z0-9_-]+(?:\\.[A-Za-z0-9_-]+)*)*|generated/inside-category-semantic-v2/(local|production)/[A-Za-z0-9_-]+(?:\\.[A-Za-z0-9_-]+)*(?:/[A-Za-z0-9_-]+(?:\\.[A-Za-z0-9_-]+)*)*)$" },
+    "timestamp": { "type": "string", "format": "date-time", "pattern": "Z$" },
+    "stringArray": { "type": "array", "items": { "$ref": "#/$defs/text" } }
+  }
+}
