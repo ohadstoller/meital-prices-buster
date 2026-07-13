@@ -61,9 +61,12 @@ Hashes:
 All 1,412 labels are frozen separately in `review-labels.jsonl` and currently record
 policy-matrix review by `agent:codex-gpt-5.5`. Normal corpus generation requires the
 complete file and rejects missing, extra, duplicate, or evidence-stale labels. This is
-recorded as `reviewerKind=agent` and `reviewStatus=agent_reviewed`; it is not represented as
-human approval. The approved PRD requires human review for promotion, so
-`humanReviewComplete=false` and `promotionReady=false` remain fail-closed.
+recorded as `reviewerKind=agent` and `reviewStatus=agent_reviewed`; the underlying
+labels are not misrepresented as human-authored. On 2026-07-13, `human:ohadstoller`
+explicitly approved the complete hash-bound corpus in `human-attestation.json`.
+The evaluator therefore reports `humanReviewComplete=true` and
+`promotionReady=true`; this attestation does not approve any later target-specific
+database payload.
 
 The explicit `--bootstrap-review-labels` mode is proposal scaffolding only. It may be
 used to create a first review queue, but its output is not an independent evaluation
@@ -71,18 +74,15 @@ until a reviewer checks or corrects it. Changing any label or rationale in the f
 review file changes the cases/corpus hashes; the evaluator then reports real FP/FN
 against the classifier output.
 
-A future human attestation must bind both the exact `corpusHash` and the separately
-scoped `hostileCorpusHash`. Editing labels, evidence, queue membership, sample
-configuration, or source snapshots changes the relevant digest and invalidates that
-attestation.
+The human attestation binds both the exact `corpusHash` and the separately scoped
+`hostileCorpusHash`. Editing labels, evidence, queue membership, sample configuration,
+or source snapshots changes the relevant digest and invalidates that attestation.
 
 The machine-bound shape is in `human-attestation.schema.json`; the intentionally
-invalid unsigned starting point is `human-attestation.template.json`. Only after a
-human reviews and explicitly approves the complete corpus, copy the template to the
-canonical tracked file `human-attestation.json`, set `decision=approve`, a real
-`human:<reviewer-id>`, UTC timestamp, and substantive rationale, and commit that file
-with the promotion packet. Do not create the canonical file before approval. Then
-re-run from the repository root with its repo-relative path:
+invalid unsigned starting point is `human-attestation.template.json`. The approved
+canonical file is `human-attestation.json`, with `decision=approve`, a structured
+human reviewer identity, UTC timestamp, and substantive rationale. Regenerate from
+the repository root with its repo-relative path:
 
 ```bash
 env TSX_TSCONFIG_PATH=web/tsconfig.json node web/node_modules/tsx/dist/cli.mjs \

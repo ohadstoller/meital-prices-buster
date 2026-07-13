@@ -34,9 +34,9 @@
     "reviewLabelsPath": "docs/data/insight-pointer-semantic-v2-2026-07-12/corpus/review-labels.jsonl",
     "reviewLabelsFileHash": "sha256:df01446b0f1f560d1386079485967c4a847220c74f7a237a2d354983bf7df623",
     "requiredPromotionReviewerKind": "human",
-    "humanReviewComplete": false,
-    "humanReviewerId": null,
-    "humanReviewWarning": "Agent review is not human approval. Promotion remains fail-closed until a human attests this exact corpusHash and hostileCorpusHash."
+    "humanReviewComplete": true,
+    "humanReviewerId": "human:ohadstoller",
+    "humanReviewWarning": "Agent-authored labels are not human approval; promotion is fail-closed unless a valid human attestation binds this exact corpusHash and hostileCorpusHash."
   },
   "humanAttestation": {
     "schemaPath": "docs/data/insight-pointer-semantic-v2-2026-07-12/corpus/human-attestation.schema.json",
@@ -45,8 +45,8 @@
     "templateFileHash": "sha256:38c9d91858c7ca9934fc59b81375a9d7d137e7712198c4b4feeae1971f82cdd2",
     "caseCount": 1412,
     "caseIdsHash": "sha256:c93e6975144e6b44e98b4fa22a4c6b1f85893725921b4599338871ec98ee6559",
-    "attestationPath": null,
-    "currentStatus": "unsigned_unapproved",
+    "attestationPath": "docs/data/insight-pointer-semantic-v2-2026-07-12/corpus/human-attestation.json",
+    "currentStatus": "approved",
     "validationErrors": []
   },
   "sampleContract": {

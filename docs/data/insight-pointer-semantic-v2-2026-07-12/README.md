@@ -4,15 +4,17 @@ Status: Phase-0 local containment is implemented and verified against the local
 operating database. The semantic-v2 classifier, frozen corpus/evaluator,
 hash-bound quarantine-release gate, target-bound promotion-packet builder, atomic
 v1-to-v2 promoter/rollback, session epoch, and live-smoke tooling are implemented
-locally. They have not promoted any v2 row: the exact 1,412-case corpus is still
-agent-reviewed only, human attestation is absent, and `promotionReady=false`.
+locally. They have not promoted any v2 row. The exact 1,412-case corpus retains its
+complete agent review and now has the explicit `human:ohadstoller` attestation, so
+`humanReviewComplete=true` and `promotionReady=true`; target-specific payload approval,
+migration, and post-write proof remain outstanding.
 
 The reviewed code commit `d1ce0b1f19c7244e8ef66d7674181baec3951ecc` was
 fast-forwarded on top of the Unique Insight Display commit and deployed to Railway.
 Production insight data was not promoted: `frozen_fish` still has the 1,186 active
 v1 rows, zero active v2 rows, and the four known false-positive rows active. A
 production scan session was created only to capture the hash-bound pre-migration
-API/session/share contract. The fish pilot must complete its remaining human,
+API/session/share contract. The fish pilot must complete its remaining payload,
 migration, and post-write gates before this matcher is applied to another Inside
 Category pointer.
 
@@ -101,9 +103,11 @@ Canonical `25989` is now classified as:
 
 The July 9 legacy packet contains 1,186 `frozen_fish` rows, while this v2 proof marks
 only 106 current catalog canonicals eligible. This is a precision warning, not a claim
-that every non-eligible legacy row is false; the review-required set still needs human
-labels before promotion. Frozen tuna fillets, concatenated state text, and abbreviated
-state text deliberately remain non-importable pending that policy/corpus review.
+that every non-eligible legacy row is false. All 1,412 corpus cases are now labeled and
+covered by the exact human corpus attestation; cases labeled `reject` or `ambiguous`
+remain intentionally non-importable. Frozen tuna fillets, concatenated state text, and
+abbreviated state text remain outside the approved v2 import set under that reviewed
+policy. Any policy change requires a new corpus review and attestation.
 
 The hardened legacy importer verification over all 22,169 current rows accepted
 22,165, blocked the four exact quarantined pairs, and reported 22,165 matching active
@@ -244,9 +248,10 @@ zero browser warnings or errors.
 
 ## Remaining gates before local or production promotion
 
-1. A human must review and attest all `1,412/1,412` cases at the canonical tracked
-   `corpus/human-attestation.json` path, binding the exact cases, corpus, hostile
-   corpus, and case-ID hashes. Agent review cannot satisfy this gate.
+1. Completed: `human:ohadstoller` approved the complete `1,412/1,412` corpus at the
+   canonical tracked `corpus/human-attestation.json` path, binding the exact cases,
+   corpus, hostile-corpus, and case-ID hashes. This is corpus approval only; it does
+   not approve a local or production database payload.
 2. Completed: the reviewed code is committed, pushed, deployed at an exact Git SHA,
    and verified without changing a Unique Insight Display file.
 3. Against the local operating DB, prepare a zero-live-session target-bound proposal,

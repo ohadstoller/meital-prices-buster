@@ -459,7 +459,7 @@ describe("committed frozen_fish gold corpus", () => {
     ).toBe(true);
   });
 
-  it("reports perfect corpus-bounded metrics but remains fail-closed without human review", async () => {
+  it("reports perfect corpus-bounded metrics with the approved human attestation", async () => {
     const { cases, evaluation, manifest } = await readCommittedCorpus();
 
     expect(evaluation.evaluation.confusionMatrix).toEqual({
@@ -476,32 +476,38 @@ describe("committed frozen_fish gold corpus", () => {
     });
     expect(evaluation.evaluation.gates).toEqual({
       coverageComplete: true,
-      humanReviewComplete: false,
+      humanReviewComplete: true,
       metricsDefined: true,
       perfectPrecision: true,
       perfectRecall: true,
-      promotionReady: false,
+      promotionReady: true,
     });
     expect(evaluation.evaluation.review).toEqual({
       agentReviewedCount: 1412,
       attestationErrors: [],
-      attestationProvided: false,
-      attestedBy: null,
-      humanReviewedCount: 0,
-      requiredHumanReviewCount: 1412,
+      attestationProvided: true,
+      attestedBy: "human:ohadstoller",
+      humanReviewedCount: 1412,
+      requiredHumanReviewCount: 0,
     });
     expect(manifest.reviewProvenance).toMatchObject({
       reviewerId: "agent:codex-gpt-5.5",
       reviewerKind: "agent",
-      humanReviewComplete: false,
+      humanReviewComplete: true,
+      humanReviewerId: "human:ohadstoller",
       requiredPromotionReviewerKind: "human",
     });
     expect(cases.every(hasCompleteProvenance)).toBe(true);
   });
 
-  it("ships an unsigned template and exact-hash schema that cannot self-approve", async () => {
-    const { cases, humanAttestationSchema, humanAttestationTemplate, manifest } =
-      await readCommittedCorpus();
+  it("keeps the template unsigned while validating the exact-hash canonical attestation", async () => {
+    const {
+      cases,
+      humanAttestation,
+      humanAttestationSchema,
+      humanAttestationTemplate,
+      manifest,
+    } = await readCommittedCorpus();
     const binding: SemanticPointerCorpusAttestationBinding = {
       caseCount: cases.length,
       caseIdsHash: manifest.humanAttestation.caseIdsHash,
@@ -534,9 +540,19 @@ describe("committed frozen_fish gold corpus", () => {
         binding,
       ),
     ).toMatchObject({ valid: false });
-    expect(manifest.humanAttestation.currentStatus).toBe(
-      "unsigned_unapproved",
-    );
+    expect(
+      validateSemanticPointerCorpusHumanAttestation(
+        humanAttestation,
+        binding,
+      ),
+    ).toMatchObject({
+      valid: true,
+      attestation: {
+        decision: "approve",
+        reviewerId: "human:ohadstoller",
+      },
+    });
+    expect(manifest.humanAttestation.currentStatus).toBe("approved");
   });
 });
 
@@ -544,6 +560,7 @@ async function readCommittedCorpus() {
   const [
     casesText,
     evaluationText,
+    humanAttestationText,
     humanAttestationSchemaText,
     humanAttestationTemplateText,
     manifestText,
@@ -551,6 +568,7 @@ async function readCommittedCorpus() {
   ] = await Promise.all([
     readFile(path.join(corpusDir, "cases.jsonl"), "utf8"),
     readFile(path.join(corpusDir, "evaluation.json"), "utf8"),
+    readFile(path.join(corpusDir, "human-attestation.json"), "utf8"),
     readFile(path.join(corpusDir, "human-attestation.schema.json"), "utf8"),
     readFile(path.join(corpusDir, "human-attestation.template.json"), "utf8"),
     readFile(path.join(corpusDir, "manifest.json"), "utf8"),
@@ -564,6 +582,7 @@ async function readCommittedCorpus() {
       .filter(Boolean)
       .map((line) => JSON.parse(line) as SemanticPointerCorpusCase),
     evaluation: JSON.parse(evaluationText) as CorpusEvaluationArtifact,
+    humanAttestation: JSON.parse(humanAttestationText) as unknown,
     humanAttestationSchema: JSON.parse(
       humanAttestationSchemaText,
     ) as HumanAttestationSchema,

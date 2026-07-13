@@ -1,7 +1,8 @@
 #!/usr/bin/env tsx
 import { createHash } from "node:crypto";
 import { readFile, writeFile } from "node:fs/promises";
-import { fileURLToPath } from "node:url";
+import path from "node:path";
+import { pathToFileURL } from "node:url";
 
 interface SmokeExpectation {
   barcode: string;
@@ -1006,7 +1007,9 @@ function assert(condition: unknown, message: string): asserts condition {
   if (!condition) throw new Error(message);
 }
 
-if (fileURLToPath(import.meta.url) === process.argv[1]) {
+const isDirectExecution =
+  process.argv[1] && pathToFileURL(path.resolve(process.argv[1])).href === import.meta.url;
+if (isDirectExecution) {
   main().catch((error: unknown) => {
     process.stderr.write(error instanceof Error ? `${error.message}\n` : `${String(error)}\n`);
     process.exitCode = 1;

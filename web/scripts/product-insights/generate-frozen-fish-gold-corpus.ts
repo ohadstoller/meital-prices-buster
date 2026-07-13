@@ -319,7 +319,7 @@ export async function generateFrozenFishGoldCorpus(
       humanReviewComplete: evaluation.gates.humanReviewComplete,
       humanReviewerId: evaluation.review.attestedBy,
       humanReviewWarning:
-        "Agent review is not human approval. Promotion remains fail-closed until a human attests this exact corpusHash and hostileCorpusHash.",
+        "Agent-authored labels are not human approval; promotion is fail-closed unless a valid human attestation binds this exact corpusHash and hostileCorpusHash.",
     },
     humanAttestation: {
       schemaPath: path.join(options.outputDir, "human-attestation.schema.json"),

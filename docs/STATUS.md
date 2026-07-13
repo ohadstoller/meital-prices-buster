@@ -5,8 +5,8 @@ preserved at [`archive/status-history-2026-06-23.md`](./archive/status-history-2
 For evidence lookup, start with [`data/INDEX.md`](./data/INDEX.md). For active
 planning context, start with [`PLAN_INDEX.md`](./PLAN_INDEX.md).
 
-- **Last edited:** 2026-07-12
-- **Current fact horizon:** cited local and Railway evidence through 2026-07-12;
+- **Last edited:** 2026-07-13
+- **Current fact horizon:** cited local and Railway evidence through 2026-07-13;
   semantic-v2 fish code is deployed, but its v2 insight rows are not promoted.
 - **Plan source of truth:** [`architecture/00-overview.md`](./architecture/00-overview.md)
   plus the active plan index above.
@@ -22,17 +22,18 @@ pilot. It fixes the `דג` inside `דגנים` class by requiring field-aware ca
 fish identity plus frozen-state evidence, while source aliases can corroborate or
 veto but cannot create category truth. Start at
 [`data/insight-pointer-semantic-v2-2026-07-12/README.md`](./data/insight-pointer-semantic-v2-2026-07-12/README.md).
-The `1,412`-case corpus and bounded metrics are complete under agent review, and
-the quarantine, target-bound packet, atomic migration/rollback, scan epoch, and
-smoke tooling are implemented locally. Two independent follow-up reviews are clear,
+The `1,412`-case corpus and bounded metrics are complete under agent review and now
+carry the exact `human:ohadstoller` corpus attestation. The quarantine, target-bound
+packet, atomic migration/rollback, scan epoch, and smoke tooling are implemented
+locally. Two independent follow-up reviews are clear,
 and the full `1,556`-test regression, real two-client PostgreSQL epoch integration,
 TypeScript, ESLint, production build, and diff checks pass. Commit `d1ce0b1` is on
 `main` and Railway; exact version/health readback plus local and production
 pre-migration API/session/share evidence pass. Production still intentionally shows
 the four legacy false positives because no insight data was promoted. Promotion
-remains blocked by an exact human corpus attestation, target-specific payload
-approval, local migration/browser proof, then production write/browser proof. Do
-not apply the matcher to another Inside Category term until the fish pilot passes
+is no longer blocked on corpus attestation. It remains blocked by target-specific
+payload approval, local migration/browser proof, then production write/browser proof.
+Do not apply the matcher to another Inside Category term until the fish pilot passes
 every gate.
 
 After the AI engineer consultation and review of the external

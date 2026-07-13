@@ -1,0 +1,23 @@
+{
+  "artifactKind": "semantic_pointer_corpus_human_attestation",
+  "artifactVersion": "1.0",
+  "decision": "approve",
+  "evidenceRefs": [
+    "docs/data/insight-pointer-semantic-v2-2026-07-12/corpus/README.md",
+    "docs/data/insight-pointer-semantic-v2-2026-07-12/corpus/evaluation.json"
+  ],
+  "hashes": {
+    "casesFileHash": "sha256:c50cbcb236dbf01e8abf6c575facffc874ca7ef7ffe83e63f2b9c236008ce627",
+    "corpusHash": "sha256:8723a8aa1945d95949363dc7b470c1bc8624ef05d7cf91d35de104dd61cbc47b",
+    "hostileCorpusHash": "sha256:a3764903dccdaf556c1b9bd9061175c09167aecd7d087b7c44bfa511cca4b24e"
+  },
+  "pointerId": "frozen_fish",
+  "rationale": "Approve the complete 1,412-case frozen-fish corpus, its reviewed labels, coverage, and corpus-bounded metrics for the scoped semantic-v2 promotion proposal.",
+  "reviewedAt": "2026-07-13T06:53:17.000Z",
+  "reviewerId": "human:ohadstoller",
+  "scope": {
+    "caseCount": 1412,
+    "caseIdsHash": "sha256:c93e6975144e6b44e98b4fa22a4c6b1f85893725921b4599338871ec98ee6559",
+    "scope": "all_cases"
+  }
+}
