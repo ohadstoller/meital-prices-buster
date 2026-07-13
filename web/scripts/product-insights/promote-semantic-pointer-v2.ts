@@ -474,52 +474,131 @@ export async function readCurrentSemanticPointerCatalogSnapshot(
   pointerId: string,
   context: {
     activeInsightRows: PromotionInsightRow[];
+    catalogSnapshotCache?: Map<
+      string,
+      SemanticPointerPromotionCatalogSnapshot
+    >;
+    catalogProofMode?: "full-spec-reference" | "target-scoped";
     hostileCorpusHash: string;
     quarantineIndex: SemanticPointerQuarantineIndex;
   },
 ): Promise<SemanticPointerPromotionCatalogSnapshot> {
   const catalogEvidence = await queryOperationalCatalogEvidence(client);
-  const generatedCandidateClaims = buildInsightPointerCandidateClaimIndex(
-    catalogEvidence,
-    INSIGHT_POINTER_PROOF_SPECS,
+  const targetPointerSpecs = INSIGHT_POINTER_PROOF_SPECS.filter(
+    (spec) => spec.pointerId === pointerId,
+  );
+  if (targetPointerSpecs.length !== 1 || !targetPointerSpecs[0]?.semanticV2) {
+    throw new Error(
+      `Promotion requires exactly one semantic-v2 pointer spec for ${pointerId}.`,
+    );
+  }
+  const catalogProofMode = context.catalogProofMode ?? "target-scoped";
+  const globalProofSpecsHash = sha256FileContents(
+    stableJson(INSIGHT_POINTER_PROOF_SPECS),
+  );
+  const targetProofSpecsHash = sha256FileContents(
+    stableJson(targetPointerSpecs),
   );
   const activeClaims = activeGeneratedPointerClaimIndex(
     context.activeInsightRows,
   );
-  const report = buildInsightPointerProof({
-    catalogEvidence,
-    exampleLimit: 1,
-    generatedAt: "1970-01-01T00:00:00.000Z",
-    perPointerLimit: null,
-    pointerSpecs: INSIGHT_POINTER_PROOF_SPECS,
-    semanticSafetyContext: {
-      hostileCorpusHash: context.hostileCorpusHash,
-      hasUnresolvedConflict: (candidatePointerId, canonicalProductId) =>
-        Array.from(activeClaims.get(canonicalProductId) ?? []).some(
-          (claimedPointerId) => claimedPointerId !== candidatePointerId,
+  const activeConflictClaims = Array.from(activeClaims.entries())
+    .map(([canonicalProductId, claimedPointerIds]) => ({
+      canonicalProductId,
+      claimedPointerIds: sortedText(
+        Array.from(claimedPointerIds).filter(
+          (claimedPointerId) => claimedPointerId !== pointerId,
         ),
-      isQuarantined: (
-        candidatePointerId,
-        canonicalProductId,
-        currentEvidenceHashes,
-      ) =>
-        isSemanticPointerPairQuarantined(
-          context.quarantineIndex,
+      ),
+    }))
+    .filter(({ claimedPointerIds }) => claimedPointerIds.length > 0)
+    .sort((left, right) =>
+      compareBigintText(left.canonicalProductId, right.canonicalProductId),
+    );
+  const quarantineRevision = `${context.quarantineIndex.revision}:${context.quarantineIndex.manifestHash}`;
+  const snapshotCacheKey = sha256FileContents(
+    stableJson({
+      activeConflictClaims,
+      catalogEvidence,
+      catalogProofMode,
+      globalProofSpecsHash,
+      hostileCorpusHash: context.hostileCorpusHash,
+      pointerId,
+      quarantineRevision,
+      targetProofSpecsHash,
+    }),
+  );
+  const cachedSnapshot = context.catalogSnapshotCache?.get(snapshotCacheKey);
+  if (cachedSnapshot) return structuredClone(cachedSnapshot);
+  const buildReport = (
+    pointerSpecs: typeof INSIGHT_POINTER_PROOF_SPECS,
+    generatedClaims: ReadonlyMap<string, ReadonlySet<string>>,
+  ) =>
+    buildInsightPointerProof({
+      catalogEvidence,
+      exampleLimit: 1,
+      generatedAt: "1970-01-01T00:00:00.000Z",
+      perPointerLimit: null,
+      pointerSpecs,
+      semanticSafetyContext: {
+        hostileCorpusHash: context.hostileCorpusHash,
+        hasUnresolvedConflict: (candidatePointerId, canonicalProductId) =>
+          [generatedClaims, activeClaims].some((claims) =>
+            Array.from(claims.get(canonicalProductId) ?? []).some(
+              (claimedPointerId) => claimedPointerId !== candidatePointerId,
+            ),
+          ),
+        isQuarantined: (
           candidatePointerId,
           canonicalProductId,
           currentEvidenceHashes,
-        ),
-      quarantineRevision: `${context.quarantineIndex.revision}:${context.quarantineIndex.manifestHash}`,
-    },
-    source: {
-      databaseName: null,
-      databaseUrlRedacted: "promotion-current-catalog",
-      readOnlyGuard: "promotion-transaction-snapshot",
-    },
-  });
-  const currentDecisions = report.semanticDecisions.filter(
-    (item) => item.pointerId === pointerId,
-  );
+        ) =>
+          isSemanticPointerPairQuarantined(
+            context.quarantineIndex,
+            candidatePointerId,
+            canonicalProductId,
+            currentEvidenceHashes,
+          ),
+        quarantineRevision,
+      },
+      source: {
+        databaseName: null,
+        databaseUrlRedacted: "promotion-current-catalog",
+        readOnlyGuard: "promotion-transaction-snapshot",
+      },
+    });
+  let generatedCandidateClaims: ReadonlyMap<string, ReadonlySet<string>>;
+  let currentDecisions: ReturnType<typeof buildReport>["semanticDecisions"];
+  if (catalogProofMode === "full-spec-reference") {
+    generatedCandidateClaims = buildInsightPointerCandidateClaimIndex(
+      catalogEvidence,
+      INSIGHT_POINTER_PROOF_SPECS,
+    );
+    currentDecisions = buildReport(
+      INSIGHT_POINTER_PROOF_SPECS,
+      new Map(),
+    ).semanticDecisions.filter((decision) => decision.pointerId === pointerId);
+  } else {
+    const discoveryReport = buildReport(targetPointerSpecs, new Map());
+    const targetCanonicalIds = new Set(
+      discoveryReport.semanticDecisions.flatMap((decision) =>
+        decision.canonicalProductId ? [decision.canonicalProductId] : [],
+      ),
+    );
+    const targetCatalogEvidence = catalogEvidence.filter(
+      (row) =>
+        row.canonicalProductId &&
+        targetCanonicalIds.has(row.canonicalProductId),
+    );
+    generatedCandidateClaims = buildInsightPointerCandidateClaimIndex(
+      targetCatalogEvidence,
+      INSIGHT_POINTER_PROOF_SPECS,
+    );
+    currentDecisions = buildReport(
+      targetPointerSpecs,
+      generatedCandidateClaims,
+    ).semanticDecisions;
+  }
   const sourceOnlyDiscoveryKeys = sortedText(
     currentDecisions.flatMap((item) =>
       item.canonicalProductId
@@ -590,10 +669,12 @@ export async function readCurrentSemanticPointerCatalogSnapshot(
     pointerId,
     sourceOnlyDiscoveryKeys,
   };
-  return {
+  const snapshot = {
     ...snapshotPayload,
     hash: sha256FileContents(stableJson(snapshotPayload)),
   };
+  context.catalogSnapshotCache?.set(snapshotCacheKey, structuredClone(snapshot));
+  return snapshot;
 }
 
 function buildGeneratedCandidateClaimEvidence(
@@ -894,11 +975,16 @@ async function executePromotion(
   initialArtifacts: LoadedPromotionArtifacts,
   database: PromotionDatabaseIdentity,
 ): Promise<PromotionReport> {
+  const catalogSnapshotCache = new Map<
+    string,
+    SemanticPointerPromotionCatalogSnapshot
+  >();
   const preflight = await capturePromotionState(
     client,
     initialArtifacts.packet,
     initialArtifacts.quarantineIndex,
     initialArtifacts.corpusCases,
+    catalogSnapshotCache,
   );
   let transactionOpen = false;
   const operationId = randomUUID();
@@ -916,6 +1002,7 @@ async function executePromotion(
       lockedArtifacts.packet,
       lockedArtifacts.quarantineIndex,
       lockedArtifacts.corpusCases,
+      catalogSnapshotCache,
     );
     assertSameCapturedState(preflight, locked);
     await lockPointerRows(client, locked.pointerRows.map((row) => row.id));
@@ -924,6 +1011,7 @@ async function executePromotion(
       lockedArtifacts.packet,
       lockedArtifacts.quarantineIndex,
       lockedArtifacts.corpusCases,
+      catalogSnapshotCache,
     );
     assertSameCapturedState(locked, relocked);
 
@@ -1045,6 +1133,7 @@ async function executePromotion(
       lockedArtifacts.packet,
       lockedArtifacts.quarantineIndex,
       lockedArtifacts.corpusCases,
+      catalogSnapshotCache,
     );
     assertFinalPromotionState(lockedArtifacts.packet, post);
     assertNoUnexpiredAffectedSessions(post);
@@ -1061,6 +1150,7 @@ async function executePromotion(
         initialArtifacts.packet,
         initialArtifacts.quarantineIndex,
         initialArtifacts.corpusCases,
+        catalogSnapshotCache,
       );
       assertSameCapturedState(preflight, restored);
       if (await tableExists(client, backupTableName)) {
@@ -1086,6 +1176,7 @@ async function executePromotion(
       initialArtifacts.packet,
       initialArtifacts.quarantineIndex,
       initialArtifacts.corpusCases,
+      catalogSnapshotCache,
     );
     assertFinalPromotionState(initialArtifacts.packet, committed);
     assertNoUnexpiredAffectedSessions(committed);
@@ -1367,6 +1458,10 @@ async function capturePromotionState(
   packet: SemanticPointerPromotionPacket,
   quarantineIndex: SemanticPointerQuarantineIndex,
   corpusCases: SemanticPointerCorpusCase[],
+  catalogSnapshotCache?: Map<
+    string,
+    SemanticPointerPromotionCatalogSnapshot
+  >,
 ): Promise<PromotionDatabaseState> {
   const allRows = await fetchAllInsightRows(client);
   const catalogSnapshot = await readCurrentSemanticPointerCatalogSnapshot(
@@ -1374,6 +1469,7 @@ async function capturePromotionState(
     packet.pointerId,
     {
       activeInsightRows: allRows,
+      catalogSnapshotCache,
       hostileCorpusHash: packet.evidence.hostileCorpusHash,
       quarantineIndex,
     },

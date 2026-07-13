@@ -171,6 +171,10 @@ describe("semantic pointer v2 promotion packet", () => {
 
   it("blocks a newly discovered fish canonical outside the reviewed corpus", async () => {
     const reviewed = acceptCorpusCase();
+    const catalogSnapshotCache = new Map<
+      string,
+      SemanticPointerPromotionCatalogSnapshot
+    >();
     const query = vi.fn(async () => ({
       rowCount: 1,
       rows: [
@@ -201,6 +205,7 @@ describe("semantic pointer v2 promotion packet", () => {
       "frozen_fish",
       {
         activeInsightRows: [],
+        catalogSnapshotCache,
         hostileCorpusHash: H("8"),
         quarantineIndex: buildSemanticPointerQuarantineIndex(
           manifest(
@@ -241,6 +246,7 @@ describe("semantic pointer v2 promotion packet", () => {
       "frozen_fish",
       {
         activeInsightRows: [ownV2Claim],
+        catalogSnapshotCache,
         hostileCorpusHash: H("8"),
         quarantineIndex: buildSemanticPointerQuarantineIndex(
           manifest(
@@ -267,12 +273,184 @@ describe("semantic pointer v2 promotion packet", () => {
       },
     );
     expect(afterOwnV2Activation.hash).toBe(snapshot.hash);
+    expect(afterOwnV2Activation).not.toBe(snapshot);
+    expect(afterOwnV2Activation).toEqual(snapshot);
+    expect(catalogSnapshotCache.size).toBe(1);
     expect(afterOwnV2Activation.conflictIndexHash).toBe(
       snapshot.conflictIndexHash,
     );
+    afterOwnV2Activation.entries[0]!.canonicalName = "mutated cache result";
+    const afterCachedResultMutation =
+      await readCurrentSemanticPointerCatalogSnapshot(
+        { query } as unknown as PromotionPgClient,
+        "frozen_fish",
+        {
+          activeInsightRows: [ownV2Claim],
+          catalogSnapshotCache,
+          hostileCorpusHash: H("8"),
+          quarantineIndex: buildSemanticPointerQuarantineIndex(
+            manifest([quarantineEntry("13089", "דגני בוקר")], []),
+          ),
+        },
+      );
+    expect(afterCachedResultMutation).toEqual(snapshot);
     expect(() =>
       assertPromotionCatalogSnapshotMatchesCorpus(snapshot, [reviewed]),
     ).toThrow(/discovery universe/u);
+  });
+
+  it("matches the full-spec reference proof across every snapshot safety input", async () => {
+    const rows = [
+      catalogQueryRow({
+        canonicalName: "דג אמנון קפוא",
+        canonicalProductId: "99998",
+        category: "דגים קפואים",
+        sourceChainId: "1",
+        sourceItemCode: "9999801",
+        sourceItemName: "דג אמנון קפוא",
+        sourceProductId: "9999801",
+      }),
+      catalogQueryRow({
+        canonicalName: "דג אמנון קפוא",
+        canonicalProductId: "99998",
+        category: "קפה",
+        sourceChainId: "2",
+        sourceItemCode: "9999802",
+        sourceItemName: "קפה קלוי",
+        sourceProductId: "9999802",
+      }),
+      catalogQueryRow({
+        canonicalName: "דג אמנון קפוא",
+        canonicalProductId: "99998",
+        category: "גבינות",
+        sourceChainId: "3",
+        sourceItemCode: "9999803",
+        sourceItemName: "גבינה לבנה",
+        sourceProductId: "9999803",
+      }),
+      catalogQueryRow({
+        canonicalName: "מוצר בהסגר",
+        canonicalProductId: "99996",
+        category: "אחר",
+        sourceChainId: "1",
+        sourceItemCode: "9999601",
+        sourceItemName: "מוצר בהסגר",
+        sourceProductId: "9999601",
+      }),
+      catalogQueryRow({
+        canonicalName: "מוצר ששוחרר",
+        canonicalProductId: "99997",
+        category: "אחר",
+        sourceChainId: "1",
+        sourceItemCode: "9999701",
+        sourceItemName: "מוצר ששוחרר",
+        sourceProductId: "9999701",
+      }),
+      catalogQueryRow({
+        canonicalName: null,
+        canonicalProductId: null,
+        category: "דגים קפואים",
+        sourceChainId: "4",
+        sourceItemCode: "9999501",
+        sourceItemName: "דג בקלה קפוא ללא קנוני",
+        sourceProductId: "9999501",
+      }),
+    ];
+    const query = vi.fn(async () => ({
+      rowCount: rows.length,
+      rows,
+    }));
+    const quarantineEntries = [
+      quarantineEntry("99996", "מוצר בהסגר"),
+      quarantineEntry("99997", "מוצר ששוחרר"),
+    ];
+    const quarantinedSnapshot = await readCurrentSemanticPointerCatalogSnapshot(
+      { query } as unknown as PromotionPgClient,
+      "frozen_fish",
+      {
+        activeInsightRows: [],
+        hostileCorpusHash: H("8"),
+        quarantineIndex: buildSemanticPointerQuarantineIndex(
+          manifest(quarantineEntries, []),
+        ),
+      },
+    );
+    const releasedEvidence = quarantinedSnapshot.entries.find(
+      (entry) => entry.canonicalProductId === "99997",
+    );
+    expect(releasedEvidence).toBeDefined();
+    const releasedEntry = quarantineEntries[1]!;
+    const releaseRecord = {
+      canonicalProductId: "99997",
+      classifierVersion: "semantic_v2" as const,
+      decision: "release_after_review" as const,
+      evidenceHashPreconditions: {
+        canonicalNameHash: releasedEvidence!.canonicalNameHash,
+        hostileCorpusHash: H("8"),
+        sourceSetHash: releasedEvidence!.sourceSetHash,
+        specHash: releasedEvidence!.specHash,
+      },
+      expectedQuarantineEntryHash:
+        buildSemanticPointerQuarantineEntryHash(releasedEntry),
+      pointerId: "frozen_fish",
+      rationale: "Human review released the exact evidence-bound pair.",
+      releaseId: "release_99997",
+      reviewedAt: "2026-07-12T11:00:00.000Z",
+      reviewedBy: "human:reviewer.one",
+    } satisfies SemanticPointerQuarantineManifest["releaseRecords"][number];
+    const quarantineIndex = buildSemanticPointerQuarantineIndex(
+      manifest(quarantineEntries, [releaseRecord]),
+    );
+    const malformedActiveClaim = insightRow({
+      canonicalProductId: "99998",
+      id: "77",
+    });
+    malformedActiveClaim.source_key =
+      "generated:v1:exact_product:cp_coffee_99998:import_tax:pointer_approved_copy_v1";
+    malformedActiveClaim.metadata = { pointerId: "cheese" };
+    const optimized = await readCurrentSemanticPointerCatalogSnapshot(
+      { query } as unknown as PromotionPgClient,
+      "frozen_fish",
+      {
+        activeInsightRows: [malformedActiveClaim],
+        catalogProofMode: "target-scoped",
+        hostileCorpusHash: H("8"),
+        quarantineIndex,
+      },
+    );
+    const reference = await readCurrentSemanticPointerCatalogSnapshot(
+      { query } as unknown as PromotionPgClient,
+      "frozen_fish",
+      {
+        activeInsightRows: [malformedActiveClaim],
+        catalogProofMode: "full-spec-reference",
+        hostileCorpusHash: H("8"),
+        quarantineIndex,
+      },
+    );
+
+    expect(optimized).toEqual(reference);
+    expect(JSON.stringify(optimized)).toBe(JSON.stringify(reference));
+    expect(optimized.hash).toBe(reference.hash);
+    expect(optimized.conflictIndexHash).toBe(reference.conflictIndexHash);
+    expect(optimized.sourceOnlyDiscoveryKeys).toContain("source:9999501");
+    expect(
+      optimized.entries.find((entry) => entry.canonicalProductId === "99996")
+        ?.quarantined,
+    ).toBe(true);
+    expect(
+      optimized.entries.find((entry) => entry.canonicalProductId === "99997")
+        ?.quarantined,
+    ).toBe(false);
+    const conflicted = optimized.conflictIndex.find(
+      (entry) => entry.canonicalProductId === "99998",
+    );
+    expect(conflicted?.activeClaimPointerIds).toEqual([
+      "__invalid_generated_pointer_claim__",
+    ]);
+    expect(
+      conflicted?.generatedCandidateClaims.map((claim) => claim.pointerId),
+    ).toEqual(["cheese", "coffee", "frozen_fish"]);
   });
 
   it("keeps corpus and hostile-corpus hashes separately scoped", () => {
@@ -1135,6 +1313,55 @@ function manifest(
   };
   value.manifestHash = buildSemanticPointerQuarantineManifestHash(value);
   return value;
+}
+
+function quarantineEntry(
+  canonicalProductId: string,
+  canonicalName: string,
+): SemanticPointerQuarantineManifest["entries"][number] {
+  return {
+    canonicalName,
+    canonicalNameHash: semanticPointerHash("canonical_raw", canonicalName),
+    canonicalProductId,
+    evidenceRefs: ["client_report"],
+    pointerId: "frozen_fish",
+    quarantinedAt: "2026-07-12T10:00:00.000Z",
+    quarantinedBy: "client_report",
+    rationale: "Exact known false-positive pair.",
+    reasonCode: "false_positive",
+    reviewDueAt: null,
+  };
+}
+
+function catalogQueryRow(input: {
+  canonicalName: string | null;
+  canonicalProductId: string | null;
+  category: string;
+  sourceChainId: string;
+  sourceItemCode: string;
+  sourceItemName: string;
+  sourceProductId: string;
+}): Record<string, string | null> {
+  return {
+    barcode_kind: "ean13",
+    brand: "בדיקה",
+    canonical_assignment_count: input.canonicalProductId ? "1" : "0",
+    canonical_name: input.canonicalName,
+    canonical_product_id: input.canonicalProductId,
+    category: input.category,
+    chain_count: "1",
+    latest_snapshot_date: "2026-07-12",
+    manufacturer_name: "בדיקה",
+    max_price: "20",
+    min_price: "10",
+    normalized_name: input.sourceItemName,
+    price_row_count: "1",
+    source_chain_id: input.sourceChainId,
+    source_item_code: input.sourceItemCode,
+    source_item_name: input.sourceItemName,
+    source_product_id: input.sourceProductId,
+    store_count: "1",
+  };
 }
 
 function acceptCorpusCase(): SemanticPointerCorpusCase {
