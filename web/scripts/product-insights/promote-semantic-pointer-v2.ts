@@ -531,11 +531,12 @@ export async function readCurrentSemanticPointerCatalogSnapshot(
   const cachedSnapshot = context.catalogSnapshotCache?.get(snapshotCacheKey);
   if (cachedSnapshot) return structuredClone(cachedSnapshot);
   const buildReport = (
+    proofCatalogEvidence: typeof catalogEvidence,
     pointerSpecs: typeof INSIGHT_POINTER_PROOF_SPECS,
     generatedClaims: ReadonlyMap<string, ReadonlySet<string>>,
   ) =>
     buildInsightPointerProof({
-      catalogEvidence,
+      catalogEvidence: proofCatalogEvidence,
       exampleLimit: 1,
       generatedAt: "1970-01-01T00:00:00.000Z",
       perPointerLimit: null,
@@ -575,26 +576,39 @@ export async function readCurrentSemanticPointerCatalogSnapshot(
       INSIGHT_POINTER_PROOF_SPECS,
     );
     currentDecisions = buildReport(
+      catalogEvidence,
       INSIGHT_POINTER_PROOF_SPECS,
       new Map(),
     ).semanticDecisions.filter((decision) => decision.pointerId === pointerId);
   } else {
-    const discoveryReport = buildReport(targetPointerSpecs, new Map());
+    const discoveryReport = buildReport(
+      catalogEvidence,
+      targetPointerSpecs,
+      new Map(),
+    );
     const targetCanonicalIds = new Set(
       discoveryReport.semanticDecisions.flatMap((decision) =>
         decision.canonicalProductId ? [decision.canonicalProductId] : [],
       ),
     );
+    const targetSourceOnlyProductIds = new Set(
+      discoveryReport.semanticDecisions.flatMap((decision) =>
+        decision.canonicalProductId ? [] : decision.sourceProductIds,
+      ),
+    );
     const targetCatalogEvidence = catalogEvidence.filter(
       (row) =>
-        row.canonicalProductId &&
-        targetCanonicalIds.has(row.canonicalProductId),
+        (row.canonicalProductId &&
+          targetCanonicalIds.has(row.canonicalProductId)) ||
+        (!row.canonicalProductId &&
+          targetSourceOnlyProductIds.has(row.sourceProductId)),
     );
     generatedCandidateClaims = buildInsightPointerCandidateClaimIndex(
       targetCatalogEvidence,
       INSIGHT_POINTER_PROOF_SPECS,
     );
     currentDecisions = buildReport(
+      targetCatalogEvidence,
       targetPointerSpecs,
       generatedCandidateClaims,
     ).semanticDecisions;
