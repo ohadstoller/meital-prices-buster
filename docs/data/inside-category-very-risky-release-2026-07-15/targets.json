@@ -1,0 +1,497 @@
+{
+  "artifactKind": "inside_category_very_risky_release_target_v1",
+  "sourceInputHash": "sha256:a27df64fc51d5ee12fc2d4fd5613d9b5c17900abb27a2481a116746beb03cb77",
+  "rowCount": 70,
+  "pairs": [
+    {
+      "canonicalProductId": "11903",
+      "pointerId": "לחם",
+      "productName": "קמח חלה 1 קג",
+      "barcode": "7290002973676",
+      "insightId": "4869"
+    },
+    {
+      "canonicalProductId": "13420",
+      "pointerId": "מים",
+      "productName": "מי פה אורביטול להלבנה 1 ליטר",
+      "barcode": "7290005424472",
+      "insightId": "9307"
+    },
+    {
+      "canonicalProductId": "15536",
+      "pointerId": "שוקולד",
+      "productName": "דנונה בר תות קורנפ 175 גרם",
+      "barcode": "7290010471669",
+      "insightId": "7897"
+    },
+    {
+      "canonicalProductId": "16413",
+      "pointerId": "ירקות",
+      "productName": "רסק תפוע 4 * 113 גרם",
+      "barcode": "7290012019258",
+      "insightId": "7488"
+    },
+    {
+      "canonicalProductId": "16414",
+      "pointerId": "ירקות",
+      "productName": "רסק תפוע ללתס 4*113 גרם",
+      "barcode": "7290012019265",
+      "insightId": "6369"
+    },
+    {
+      "canonicalProductId": "17025",
+      "pointerId": "לחם",
+      "productName": "תבנית חלה חפ 4 יח",
+      "barcode": "7290013262011",
+      "insightId": "13367"
+    },
+    {
+      "canonicalProductId": "17969",
+      "pointerId": "ירקות",
+      "productName": "רסק תפוע ובננה 550 גרם",
+      "barcode": "7290014473591",
+      "insightId": "13578"
+    },
+    {
+      "canonicalProductId": "18231",
+      "pointerId": "פירות",
+      "productName": "משחת טפטפים ענבים 50 מל",
+      "barcode": "7290014962521",
+      "insightId": "5045"
+    },
+    {
+      "canonicalProductId": "19123",
+      "pointerId": "לחם",
+      "productName": "קמח חלה נפלאות",
+      "barcode": "7290016144086",
+      "insightId": "6775"
+    },
+    {
+      "canonicalProductId": "19391",
+      "pointerId": "לחם",
+      "productName": "קמח חלה מנופה שדות",
+      "barcode": "7290016517910",
+      "insightId": "17243"
+    },
+    {
+      "canonicalProductId": "21480",
+      "pointerId": "מים",
+      "productName": "שוופס מי סודה 1.5 ליטר",
+      "barcode": "7290019056119",
+      "insightId": "3004"
+    },
+    {
+      "canonicalProductId": "21960",
+      "pointerId": "ירקות",
+      "productName": "ספריי שמן גזר 200 מל",
+      "barcode": "7290019489832",
+      "insightId": "2607"
+    },
+    {
+      "canonicalProductId": "22620",
+      "pointerId": "ירקות",
+      "productName": "נתחי הרינג עם בצל בשמן",
+      "barcode": "7290020076380",
+      "insightId": "11408"
+    },
+    {
+      "canonicalProductId": "23268",
+      "pointerId": "לחם",
+      "productName": "קמח שמרים חלה 1 ק סוגת",
+      "barcode": "7290100703861",
+      "insightId": "3626"
+    },
+    {
+      "canonicalProductId": "23845",
+      "pointerId": "ירקות",
+      "productName": "תח רחצה נקה 7 מלפפו 750 מ",
+      "barcode": "7290104961205",
+      "insightId": "10622"
+    },
+    {
+      "canonicalProductId": "24744",
+      "pointerId": "משקה שיבולת שועל",
+      "productName": "שמפו נקה 7 שיבולת שועל 750",
+      "barcode": "7290108353822",
+      "insightId": "48772"
+    },
+    {
+      "canonicalProductId": "26006",
+      "pointerId": "שוקולד",
+      "productName": "דנונה בר קורנפלקס 172 גרם",
+      "barcode": "7290112346629",
+      "insightId": "7837"
+    },
+    {
+      "canonicalProductId": "27139",
+      "pointerId": "פירות",
+      "productName": "גרוס tinys משפחתי אבטיח",
+      "barcode": "7290115721799",
+      "insightId": "14909"
+    },
+    {
+      "canonicalProductId": "27143",
+      "pointerId": "ענבים",
+      "productName": "גרוס מקלות גלי חמוץ ענב",
+      "barcode": "7290115722062",
+      "insightId": "10459"
+    },
+    {
+      "canonicalProductId": "27631",
+      "pointerId": "ירקות",
+      "productName": "רסק תפוחי עץ ללתס 4*113",
+      "barcode": "7290117266021",
+      "insightId": "3147"
+    },
+    {
+      "canonicalProductId": "28840",
+      "pointerId": "לחם",
+      "productName": "תבנית חלה 5 יחי תבניכל",
+      "barcode": "7290119960590",
+      "insightId": "19936"
+    },
+    {
+      "canonicalProductId": "31425",
+      "pointerId": "לחם",
+      "productName": "7 תבנית חלה עבה במיוחד",
+      "barcode": "7296073727460",
+      "insightId": "10281"
+    },
+    {
+      "canonicalProductId": "31426",
+      "pointerId": "לחם",
+      "productName": "7 תבנית חלה בינונית עבה",
+      "barcode": "7296073727477",
+      "insightId": "10717"
+    },
+    {
+      "canonicalProductId": "34132",
+      "pointerId": "ירקות",
+      "productName": "סמוזי גזר ודלעת אורגנ 100",
+      "barcode": "8024985002783",
+      "insightId": "5117"
+    },
+    {
+      "canonicalProductId": "35896",
+      "pointerId": "משקאות מוגזים",
+      "productName": "מנטוס בטעם פאנטה 4 * 37 גרם",
+      "barcode": "8723400796329",
+      "insightId": "6713"
+    },
+    {
+      "canonicalProductId": "37864",
+      "pointerId": "רסק עגבניות",
+      "productName": "רסק עגב אור 140",
+      "barcode": "7290018265345",
+      "insightId": "50326"
+    },
+    {
+      "canonicalProductId": "40030",
+      "pointerId": "לחם",
+      "productName": "קמח ללחם חלות מנופה",
+      "barcode": "7290118521129",
+      "insightId": "4322"
+    },
+    {
+      "canonicalProductId": "40441",
+      "pointerId": "תה",
+      "productName": "תפוזינה בטעם חצי לימ",
+      "barcode": "7290119777648",
+      "insightId": "11194"
+    },
+    {
+      "canonicalProductId": "40639",
+      "pointerId": "אקנומיקה",
+      "productName": "טבליות אקונומיקה לחי",
+      "barcode": "3560071445508",
+      "insightId": "5189"
+    },
+    {
+      "canonicalProductId": "41906",
+      "pointerId": "ירקות",
+      "productName": "נקטר תפוחי עץ פרימור",
+      "barcode": "7290013608673",
+      "insightId": "8034"
+    },
+    {
+      "canonicalProductId": "42719",
+      "pointerId": "שוקולד",
+      "productName": "דגני חיטה ושיבולת שו",
+      "barcode": "5010029229394",
+      "insightId": "7360"
+    },
+    {
+      "canonicalProductId": "42776",
+      "pointerId": "אקנומיקה",
+      "productName": "טבליות אקונומיקה לחי",
+      "barcode": "3560071445539",
+      "insightId": "5190"
+    },
+    {
+      "canonicalProductId": "42801",
+      "pointerId": "ירקות",
+      "productName": "רסק תפוחי עץ טבעי קל",
+      "barcode": "7290111350030",
+      "insightId": "4860"
+    },
+    {
+      "canonicalProductId": "44479",
+      "pointerId": "ענבים",
+      "productName": "פלמוליב סבון גוף ענב",
+      "barcode": "7290121163439",
+      "insightId": "7922"
+    },
+    {
+      "canonicalProductId": "45715",
+      "pointerId": "שוקולד",
+      "productName": "דגני תירס ושיבולת שו",
+      "barcode": "884912462916",
+      "insightId": "13973"
+    },
+    {
+      "canonicalProductId": "48086",
+      "pointerId": "פירות",
+      "productName": "רקסונה ספריי בניחוח",
+      "barcode": "7290112499509",
+      "insightId": "16903"
+    },
+    {
+      "canonicalProductId": "49404",
+      "pointerId": "פירות",
+      "productName": "גלגל מתנפח אבטיח 60",
+      "barcode": "6903160052015",
+      "insightId": "20523"
+    },
+    {
+      "canonicalProductId": "50504",
+      "pointerId": "לחם",
+      "productName": "קמח חלות כוסמין הנח",
+      "barcode": "7290013536464",
+      "insightId": "9125"
+    },
+    {
+      "canonicalProductId": "50611",
+      "pointerId": "בייגלה",
+      "productName": "תבלין תיבול על בייגל",
+      "barcode": "7290015321853",
+      "insightId": "48964"
+    },
+    {
+      "canonicalProductId": "71663",
+      "pointerId": "ירקות",
+      "productName": "נקטר תפוחי עץ 2 ליטר farm sad",
+      "barcode": "4650345490484",
+      "insightId": "15139"
+    },
+    {
+      "canonicalProductId": "71671",
+      "pointerId": "ירקות",
+      "productName": "נקטר גזר 1 ליטר artshani",
+      "barcode": "4660007026456",
+      "insightId": "18078"
+    },
+    {
+      "canonicalProductId": "71673",
+      "pointerId": "ירקות",
+      "productName": "נקטר גזר ותפוח עץ 1 ליטר artshani",
+      "barcode": "4660007027934",
+      "insightId": "15676"
+    },
+    {
+      "canonicalProductId": "72272",
+      "pointerId": "ירקות",
+      "productName": "נקטר תפוחי עץ ודובדבנים 1 ליטר viko",
+      "barcode": "4780032050964",
+      "insightId": "10869"
+    },
+    {
+      "canonicalProductId": "72275",
+      "pointerId": "ירקות",
+      "productName": "נקטר תפוחי עץ 1 ליטר viko",
+      "barcode": "4780032051053",
+      "insightId": "10868"
+    },
+    {
+      "canonicalProductId": "73003",
+      "pointerId": "ירקות",
+      "productName": "נקטר תפוחי עץ ודובדבנים מפוסטר 950 מל",
+      "barcode": "4823063107075",
+      "insightId": "11652"
+    },
+    {
+      "canonicalProductId": "73006",
+      "pointerId": "ירקות",
+      "productName": "נקטר תפוחי עץ ורימונים מפוסטר 950 מל",
+      "barcode": "4823063110273",
+      "insightId": "12212"
+    },
+    {
+      "canonicalProductId": "73213",
+      "pointerId": "ירקות",
+      "productName": "נקטר תפוחי עץ ענביים 1 ליטר vita naturalis",
+      "barcode": "4840022006651",
+      "insightId": "14704"
+    },
+    {
+      "canonicalProductId": "73226",
+      "pointerId": "ירקות",
+      "productName": "נקטר תפוחי עץ ודומדומניות 200 מל",
+      "barcode": "4840022010665",
+      "insightId": "13571"
+    },
+    {
+      "canonicalProductId": "75561",
+      "pointerId": "ירקות",
+      "productName": "רסק תפוחי עץ 720 גרם צנצנת",
+      "barcode": "7290002881209",
+      "insightId": "8352"
+    },
+    {
+      "canonicalProductId": "7744",
+      "pointerId": "משקאות מוגזים",
+      "productName": "מ ש אורביטול סודה 3*145 גרם",
+      "barcode": "7290000133645",
+      "insightId": "6208"
+    },
+    {
+      "canonicalProductId": "77776",
+      "pointerId": "משקה שיבולת שועל",
+      "productName": "שמפו קיק שיבולת שועל 450 מל os",
+      "barcode": "7290014587854",
+      "insightId": "62154"
+    },
+    {
+      "canonicalProductId": "7841",
+      "pointerId": "פירות",
+      "productName": "משחת טום וגרי ענבים 50 מ",
+      "barcode": "7290000146928",
+      "insightId": "2453"
+    },
+    {
+      "canonicalProductId": "79085",
+      "pointerId": "משקה שיבולת שועל",
+      "productName": "מטרנה ארוחת שיבולת שועל 260 גרם",
+      "barcode": "7290018132609",
+      "insightId": "52447"
+    },
+    {
+      "canonicalProductId": "79527",
+      "pointerId": "ירקות",
+      "productName": "סטייק חציל ברוטב פיקנטי 450 גרם",
+      "barcode": "7290018946619",
+      "insightId": "12214"
+    },
+    {
+      "canonicalProductId": "8040",
+      "pointerId": "משקאות מוגזים",
+      "productName": "משחת אורביטול סודה 145 גרם",
+      "barcode": "7290000289571",
+      "insightId": "14890"
+    },
+    {
+      "canonicalProductId": "8057",
+      "pointerId": "משקה שיבולת שועל",
+      "productName": "שמפו תינוק שיבולת שועל 1 ליטר",
+      "barcode": "7290000297194",
+      "insightId": "44167"
+    },
+    {
+      "canonicalProductId": "82371",
+      "pointerId": "פירות",
+      "productName": "תבנית קרח תחתית סיליקון קטן אבטיח",
+      "barcode": "7860001964298",
+      "insightId": "8927"
+    },
+    {
+      "canonicalProductId": "82448",
+      "pointerId": "קופסת שימורים",
+      "productName": "טונה פחית 560 גרם",
+      "barcode": "792649857076",
+      "insightId": "14488"
+    },
+    {
+      "canonicalProductId": "8256",
+      "pointerId": "קופסת שימורים",
+      "productName": "xl אפרסק משמש פחית 250 מל",
+      "barcode": "7290000433103",
+      "insightId": "2960"
+    },
+    {
+      "canonicalProductId": "8257",
+      "pointerId": "קופסת שימורים",
+      "productName": "xl מנגו אננס פחית 250 מל",
+      "barcode": "7290000433110",
+      "insightId": "2996"
+    },
+    {
+      "canonicalProductId": "83840",
+      "pointerId": "קופסת שימורים",
+      "productName": "נתחי טונה לבנה בשמן זית 112 גרם ortiz פחית",
+      "barcode": "8411320234006",
+      "insightId": "6863"
+    },
+    {
+      "canonicalProductId": "85176",
+      "pointerId": "ירקות",
+      "productName": "רסק תפוחי עץ אורגני בצנצנת 680 גרם",
+      "barcode": null,
+      "insightId": "18168"
+    },
+    {
+      "canonicalProductId": "87281",
+      "pointerId": "לחם",
+      "productName": "קמח חלה יוחננוף מנופ",
+      "barcode": "7290003107544",
+      "insightId": "6782"
+    },
+    {
+      "canonicalProductId": "87305",
+      "pointerId": "ירקות",
+      "productName": "רסק תפוע מתוק יכין",
+      "barcode": "7290004165000",
+      "insightId": "19770"
+    },
+    {
+      "canonicalProductId": "93326",
+      "pointerId": "ירקות",
+      "productName": "שרדונה 750 מל תבור אדמה",
+      "barcode": "7290103681388",
+      "insightId": "16057"
+    },
+    {
+      "canonicalProductId": "93697",
+      "pointerId": "ירקות",
+      "productName": "גמדים גזר ותפוח",
+      "barcode": "7290112342034",
+      "insightId": "19565"
+    },
+    {
+      "canonicalProductId": "93795",
+      "pointerId": "לחם",
+      "productName": "קמח חלות",
+      "barcode": "7290113860681",
+      "insightId": "15785"
+    },
+    {
+      "canonicalProductId": "94315",
+      "pointerId": "פירות",
+      "productName": "גלגל ים 90 סמ אבטיח",
+      "barcode": "7290118343769",
+      "insightId": "12615"
+    },
+    {
+      "canonicalProductId": "95972",
+      "pointerId": "ירקות",
+      "productName": "רסק תפוחי עץ 560 גרם",
+      "barcode": null,
+      "insightId": "19769"
+    },
+    {
+      "canonicalProductId": "97334",
+      "pointerId": "מים",
+      "productName": "אורביטול מי פה 1 ליטר",
+      "barcode": null,
+      "insightId": "8722"
+    }
+  ]
+}
