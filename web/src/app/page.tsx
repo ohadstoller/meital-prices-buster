@@ -211,6 +211,9 @@ function HowItWorksSheet({ onClose }: { onClose: () => void }) {
         >
           הבנתי
         </button>
+        <p className="mt-4 pb-1 text-center text-[11px] leading-5 text-ink-50">
+          פותח על־ידי <bdi dir="ltr" className="font-latin">Dash42</bdi>
+        </p>
       </motion.div>
     </motion.div>
   );

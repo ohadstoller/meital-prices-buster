@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it } from "vitest";
-import { fireEvent, render, screen } from "@testing-library/react";
+import { fireEvent, render, screen, within } from "@testing-library/react";
 import Landing from "../page";
 
 describe("Landing copy", () => {
@@ -65,8 +65,16 @@ describe("Landing copy", () => {
     expect(sheet).toHaveTextContent(
       "איך זה עובד? מעלים קבלה, ואני עוברת עליה עם בינה מלאכותית שמחוברת לנתוני מחירים אמיתיים. אני מחפשת התאמות בטוחות וזולות יותר, ואז מראה לך כמה שילמת מעל מה שמצאתי ולמה זה יקר."
     );
+    const understoodButton = within(sheet).getByRole("button", { name: "הבנתי" });
+    const creditName = within(sheet).getByText("Dash42");
+    const credit = creditName.closest("p");
 
-    fireEvent.click(screen.getByRole("button", { name: "הבנתי" }));
+    expect(credit).toHaveTextContent("פותח על־ידי Dash42");
+    expect(creditName).toHaveAttribute("dir", "ltr");
+    expect(credit?.previousElementSibling).toBe(understoodButton);
+    expect(credit?.querySelector("a, button")).toBeNull();
+
+    fireEvent.click(understoodButton);
 
     expect(
       screen.queryByRole("dialog", { name: "איך זה עובד" })
@@ -83,6 +91,9 @@ describe("Landing copy", () => {
       screen.getByRole("dialog", { name: "איך זה עובד" })
     ).toHaveTextContent(
       "איך זה עובד? מעלים קבלה, ואני עוברת עליה עם בינה מלאכותית שמחוברת לנתוני מחירים אמיתיים. אני מחפשת התאמות בטוחות וזולות יותר, ואז מראה לך כמה שילמת מעל מה שמצאתי ולמה זה יקר."
+    );
+    expect(screen.getByText("Dash42").closest("p")).toHaveTextContent(
+      "פותח על־ידי Dash42"
     );
   });
 });
