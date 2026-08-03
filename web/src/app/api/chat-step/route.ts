@@ -26,7 +26,9 @@ export async function POST(request: Request) {
       requestedPage
     );
     return Response.json(response);
-  } catch {
+  } catch (error) {
+    console.error("[api/chat-step] unhandled request failure", error);
+
     const body: ApiError = {
       error: {
         code: "INTERNAL",

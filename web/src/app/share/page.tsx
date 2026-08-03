@@ -15,6 +15,7 @@ import {
   SHARE_TITLE,
   SHARE_URL,
 } from "@/lib/share-branding";
+import { logClientError } from "@/lib/client-logging";
 import { useScanSession } from "@/store/scan-session";
 
 const SHARE_FILENAME = "meital-receipt-check.png";
@@ -60,7 +61,7 @@ export default function SharePage() {
         setPngUrl(objectUrl);
         setPending(false);
       } catch (e) {
-        console.error(e);
+        logClientError(e);
         if (!active) return;
         setError(e instanceof Error ? e.message : "unknown");
         setPending(false);

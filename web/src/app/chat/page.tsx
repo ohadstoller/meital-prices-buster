@@ -19,6 +19,7 @@ import {
   locatedNotCheaperSentence,
   trueUnmatchedSentence,
 } from "@/lib/receipt-display";
+import { logClientError } from "@/lib/client-logging";
 import { shouldShowInsight } from "@/lib/product-insight-presentation";
 import { typingFor } from "@/lib/utils";
 import type { ChatStepRequest, ChatStepResponse } from "@/types/api";
@@ -292,7 +293,7 @@ export default function ChatPage() {
       session.setPagination(data.page + 1, data.totalPages);
       if (phase === "intro") session.setChatPhase("progressive");
     } catch (err) {
-      console.error(err);
+      logClientError(err);
       router.push("/error?code=OCR_FAILED");
     } finally {
       setPending(false);

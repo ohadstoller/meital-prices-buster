@@ -116,7 +116,8 @@ export async function POST(request: Request) {
         };
       },
     );
-    const debugTrace = parsedRequest.debugRequested
+    const debugTrace =
+      parsedRequest.debugRequested && process.env.NODE_ENV !== "production"
       ? buildScanDebugTrace({
           intake,
           response,
@@ -144,6 +145,8 @@ export async function POST(request: Request) {
         status: error.code === "FILE_TOO_LARGE" ? 413 : 422,
       });
     }
+
+    console.error("[api/scan] unhandled request failure", error);
 
     const body: ApiError = {
       error: {

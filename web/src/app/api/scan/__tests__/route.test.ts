@@ -19,7 +19,7 @@ import {
   isGoogleVisionOcrExecutionAllowed,
 } from "@/lib/server/ocr/google-vision";
 import { resetRateLimitForTests } from "@/lib/server/rate-limit";
-import type { ScanResponse } from "@/types/api";
+import type { ApiError, ScanResponse } from "@/types/api";
 
 vi.mock("@/lib/server/mvp-catalog-repository", () => ({
   loadRuntimeInsightsForScanEpoch: vi.fn(),
@@ -924,6 +924,63 @@ describe("POST /api/scan OCR intake", () => {
       }),
       epochClient,
     );
+  });
+
+  it("does not return a debug trace in production even when requested", async () => {
+    vi.stubEnv("NODE_ENV", "production");
+
+    try {
+      const response = await POST(
+        buildJsonRequest({
+          debug: true,
+          lines: [
+            {
+              id: "manual_production_debug",
+              rawName: "חלב תנובה 3% 1 ליטר",
+              itemCode: "7290004131074",
+              lineTotal: 7.35,
+            },
+          ],
+        }),
+      );
+      const body = (await response.json()) as ScanResponse;
+
+      expect(response.status).toBe(200);
+      expect(body.debugTrace).toBeUndefined();
+    } finally {
+      vi.unstubAllEnvs();
+    }
+  });
+
+  it("logs unexpected scan failures before returning a safe 503 response", async () => {
+    const dependencyError = new Error("database unavailable");
+    const errorSpy = vi.spyOn(console, "error").mockImplementation(() => undefined);
+    vi.mocked(loadTargetedRuntimeCatalog).mockRejectedValueOnce(dependencyError);
+
+    try {
+      const response = await POST(
+        buildJsonRequest({
+          lines: [
+            {
+              id: "manual_failure",
+              rawName: "חלב תנובה 3% 1 ליטר",
+              itemCode: "7290004131074",
+              lineTotal: 7.35,
+            },
+          ],
+        }),
+      );
+      const body = (await response.json()) as ApiError;
+
+      expect(response.status).toBe(503);
+      expect(body.error.code).toBe("INTERNAL");
+      expect(errorSpy).toHaveBeenCalledWith(
+        "[api/scan] unhandled request failure",
+        dependencyError,
+      );
+    } finally {
+      errorSpy.mockRestore();
+    }
   });
 
   it("wires canonical identity lookup as diagnostic-only behind explicit server flags", async () => {

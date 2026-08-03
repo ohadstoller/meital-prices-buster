@@ -148,6 +148,26 @@ describe("POST /api/share", () => {
     expect(body.error.code).toBe("SESSION_LOST");
     expect(loadScanSession).not.toHaveBeenCalled();
   });
+
+  it("logs unexpected share failures before returning a safe 503 response", async () => {
+    const dependencyError = new Error("database unavailable");
+    const errorSpy = vi.spyOn(console, "error").mockImplementation(() => undefined);
+    vi.mocked(loadScanSession).mockRejectedValueOnce(dependencyError);
+
+    try {
+      const response = await POST(buildRequest("scan_session_1"));
+      const body = (await response.json()) as ApiError;
+
+      expect(response.status).toBe(503);
+      expect(body.error.code).toBe("PNG_RENDER");
+      expect(errorSpy).toHaveBeenCalledWith(
+        "[api/share] unhandled request failure",
+        dependencyError,
+      );
+    } finally {
+      errorSpy.mockRestore();
+    }
+  });
 });
 
 function buildRequest(sessionId: string) {

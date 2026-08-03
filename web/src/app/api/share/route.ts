@@ -20,7 +20,9 @@ export async function POST(request: Request) {
     if (!session) return sessionLost();
 
     return pngResponse(renderSharePng(session));
-  } catch {
+  } catch (error) {
+    console.error("[api/share] unhandled request failure", error);
+
     const body: ApiError = {
       error: {
         code: "PNG_RENDER",

@@ -145,6 +145,28 @@ describe("POST /api/chat-step", () => {
     expect(body.error.code).toBe("SESSION_LOST");
     expect(loadScanSession).not.toHaveBeenCalled();
   });
+
+  it("logs unexpected chat failures before returning a safe 503 response", async () => {
+    const dependencyError = new Error("database unavailable");
+    const errorSpy = vi.spyOn(console, "error").mockImplementation(() => undefined);
+    vi.mocked(loadScanSession).mockRejectedValueOnce(dependencyError);
+
+    try {
+      const response = await POST(
+        buildRequest({ sessionId: "scan_session_1", page: 0 }),
+      );
+      const body = (await response.json()) as ApiError;
+
+      expect(response.status).toBe(503);
+      expect(body.error.code).toBe("INTERNAL");
+      expect(errorSpy).toHaveBeenCalledWith(
+        "[api/chat-step] unhandled request failure",
+        dependencyError,
+      );
+    } finally {
+      errorSpy.mockRestore();
+    }
+  });
 });
 
 function buildProduct(

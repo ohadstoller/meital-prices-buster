@@ -7,6 +7,7 @@ import { MeitalAvatar } from "@/components/MeitalAvatar";
 import { ChatHeader } from "@/components/ChatHeader";
 import { useScanSession } from "@/store/scan-session";
 import type { ApiError, ScanResponse, ErrorCode } from "@/types/api";
+import { logScanDebugTrace, resolveClientDebugMode } from "@/lib/client-logging";
 
 const STEPS = [
   "מעלה את הקבלה",
@@ -74,7 +75,7 @@ function ProcessingContent() {
         }
         const data = (await res.json()) as ScanResponse;
         if (cancelled) return;
-        logScanDebugTrace(data);
+        logScanDebugTrace(data, debugEnabled);
         setScanResult(data);
         router.replace("/chat");
       } catch {
@@ -167,62 +168,6 @@ function ProcessingContent() {
       </main>
     </div>
   );
-}
-
-function resolveClientDebugMode(search: ReturnType<typeof useSearchParams>) {
-  const debugParam = search.get("debug");
-  if (debugParam === "0" || debugParam === "false") {
-    sessionStorage.setItem("meital_debug", "0");
-    return false;
-  }
-  if (debugParam === "1" || debugParam === "true") {
-    sessionStorage.setItem("meital_debug", "1");
-    return true;
-  }
-
-  const stored = sessionStorage.getItem("meital_debug");
-  if (stored === "0") return false;
-  if (stored === "1") return true;
-
-  sessionStorage.setItem("meital_debug", "1");
-  return true;
-}
-
-function logScanDebugTrace(data: ScanResponse) {
-  const trace = data.debugTrace;
-  if (!trace) return;
-
-  console.groupCollapsed("[Meital Debug] Scan Summary");
-  console.table([trace.summary]);
-  console.groupEnd();
-
-  console.groupCollapsed("[Meital Debug] Scan / Intake Rows");
-  console.table(trace.intakeRows);
-  console.groupEnd();
-
-  console.groupCollapsed("[Meital Debug] Clean / Normalized Rows");
-  console.table(trace.normalizedRows);
-  console.groupEnd();
-
-  console.groupCollapsed("[Meital Debug] Barcode Matches");
-  console.table(trace.barcodeMatches);
-  console.groupEnd();
-
-  console.groupCollapsed("[Meital Debug] Barcode Misses");
-  console.table(trace.barcodeMisses);
-  console.groupEnd();
-
-  console.groupCollapsed("[Meital Debug] Alias / Runtime Candidates");
-  console.info(trace.aliasCandidates.note);
-  console.table(trace.aliasCandidates.successful);
-  console.table(trace.aliasCandidates.failedTopCandidates);
-  console.groupEnd();
-
-  console.groupCollapsed("[Meital Debug] Final Outcome");
-  console.table(trace.finalRows.cheaper);
-  console.table(trace.finalRows.locatedButNotCheaper);
-  console.table(trace.finalRows.unmatched);
-  console.groupEnd();
 }
 
 function ProcessingFallback() {
