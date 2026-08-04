@@ -100,6 +100,33 @@ describe("live Railway smoke harness", () => {
     });
   });
 
+  it("rejects health responses with incomplete database readiness", async () => {
+    const api = await startFakeApi({
+      healthResponse: {
+        database: {
+          configured: true,
+          reachable: true,
+          schemaReady: true,
+          requiredTablesReady: false,
+          seedReady: false,
+          missingTables: ["store_prices"],
+        },
+      },
+    });
+
+    await expect(
+      execFileAsync(
+        "node",
+        [scriptPath, "--base-url", api.baseUrl],
+        {
+          cwd: repoRoot,
+          encoding: "utf8",
+          timeout: 10_000,
+        },
+      ),
+    ).rejects.toThrow(/Required database tables must be ready/u);
+  });
+
   it("can assert unmatched reason counts for filtered-only API smokes", async () => {
     const api = await startFakeApi({
       scanResponse: {
@@ -477,6 +504,7 @@ async function createSmokeReceiptFixture() {
 }
 
 interface FakeApiOptions {
+  healthResponse?: Record<string, unknown>;
   scanResponse?: Record<string, unknown>;
 }
 
@@ -501,11 +529,14 @@ async function startFakeApi(options: FakeApiOptions = {}) {
     }
 
     if (request.method === "GET" && request.url === "/api/health") {
-      return writeJson(response, {
+      return writeJson(response, options.healthResponse ?? {
         database: {
           configured: true,
           reachable: true,
           schemaReady: true,
+          requiredTablesReady: true,
+          seedReady: true,
+          missingTables: [],
           seedCounts: {
             storePrices: 3216,
           },

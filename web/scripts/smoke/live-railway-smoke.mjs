@@ -4,7 +4,7 @@ import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
 
-const DEFAULT_BASE_URL = "https://web-production-f564a.up.railway.app";
+const DEFAULT_BASE_URL = "https://fuckda.store";
 const PNG_SIGNATURE = [137, 80, 78, 71, 13, 10, 26, 10];
 const EXACT_CODE_OCR_EVIDENCE_STATUSES = new Set([
   "ocr_benchmark_accepted_exact_code_price_lines_only",
@@ -29,7 +29,17 @@ async function main() {
   assert(health.response.ok, `GET /api/health failed with HTTP ${health.response.status}`);
   assert(health.body.database?.configured === true, "Database must be configured.");
   assert(health.body.database?.reachable === true, "Database must be reachable.");
-  assert(health.body.database?.schemaReady === true, "Database schema/seed must be ready.");
+  assert(health.body.database?.schemaReady === true, "Database schema must be ready.");
+  assert(
+    health.body.database?.requiredTablesReady === true,
+    "Required database tables must be ready.",
+  );
+  assert(health.body.database?.seedReady === true, "Database seed must be ready.");
+  assert(
+    Array.isArray(health.body.database?.missingTables) &&
+      health.body.database.missingTables.length === 0,
+    "Database health must not report missing tables.",
+  );
 
   const scan = await postScan(baseUrl, options.receiptPath);
   assert(scan.response.ok, `POST /api/scan failed with HTTP ${scan.response.status}`);

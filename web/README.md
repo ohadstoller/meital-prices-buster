@@ -1,6 +1,6 @@
 # Meital 2.0 — Web App
 
-The Next.js full-stack app for Meital 2.0 (Israeli supermarket receipt analyzer). For project background, locked decisions, and the broader plan, start at [`../docs/architecture/00-overview.md`](../docs/architecture/00-overview.md). For current status (what's done, what's open), see [`../docs/STATUS.md`](../docs/STATUS.md).
+The Next.js full-stack app for Meital 2.0 (Israeli supermarket receipt analyzer). New developers and agents should start with the canonical [`../INSTRUCTIONS.md`](../INSTRUCTIONS.md), then use [`../docs/architecture/00-overview.md`](../docs/architecture/00-overview.md) for architectural principles and [`../docs/STATUS.md`](../docs/STATUS.md) for dated workstream status.
 
 **Stack:** Next.js 16 (App Router) · React 19 · TypeScript · Tailwind v4 · Motion 12 · Zustand · MSW · Vitest
 
@@ -13,17 +13,24 @@ The Next.js full-stack app for Meital 2.0 (Israeli supermarket receipt analyzer)
 ```bash
 # From the repo root, then:
 cd web
-pnpm install
-pnpm dev
+pnpm install --frozen-lockfile
+NEXT_PUBLIC_ENABLE_MOCKS=true pnpm dev
 ```
 
-Open http://localhost:3000. The app runs in `dir="rtl"` with Hebrew copy by default.
+Open http://localhost:3000. This is the clone-ready UI/mock scan path, not OCR
+or DB proof. The app runs in `dir="rtl"` with Hebrew copy by default. Configure
+an explicit local database and set mocks to false for the DB-backed path.
 
-### Environment
+### Minimal local environment
 
 Copy `.env.example` to `.env.local` and fill in only the keys needed for the path
 you are running. MSW is now optional local mock mode; the verified Railway path
 uses the DB-backed API with `NEXT_PUBLIC_ENABLE_MOCKS=false`.
+
+This table is intentionally a minimal local-development subset. For the
+presence-only inventory of active runtime, rate-limit, edge, OCR, and matching
+variable names, see
+[`../INSTRUCTIONS.md`](../INSTRUCTIONS.md#configuration-inventory-names-only).
 
 | Var | Purpose |
 |-----|---------|
@@ -71,17 +78,21 @@ default.
 
 ## Deploy
 
-Production is at https://web-production-f564a.up.railway.app — single Railway
-service, region `sfo`, builder Railpack. The client-owned Railway service is
-source-bound to GitHub branch `main` with root `/web`; manual CLI deploy is the
-fallback path for explicit out-of-band releases.
+Production is at https://fuckda.store — single Railway service, region `sfo`,
+builder Railpack. The client-owned Railway service is source-bound to GitHub
+branch `main` with root `/web`; manual CLI deploy is the fallback path for
+explicit out-of-band releases. The old Railway-generated URL is no longer a
+valid production endpoint.
 
 ```bash
 railway up --detach -m "deploy: <short summary>" # fallback only
 ```
 
-Full runbook (source binding, rollback, logs, env vars, manual fallback) lives
-in [`../docs/architecture/04-infra-railway.md`](../docs/architecture/04-infra-railway.md#deployment-operations).
+The current release, logging, and verification runbook lives in
+[`../INSTRUCTIONS.md`](../INSTRUCTIONS.md#10-railway-production). The older
+infrastructure detail in
+[`../docs/architecture/04-infra-railway.md`](../docs/architecture/04-infra-railway.md#deployment-operations)
+must be reconciled with live state before use.
 
 ## Important: this is NOT the Next.js you know
 

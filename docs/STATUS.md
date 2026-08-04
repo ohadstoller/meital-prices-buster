@@ -1,5 +1,12 @@
 # Meital 2.0 - Current Status
 
+> [!WARNING]
+> This is a **dated 2026-07-13 workstream snapshot**, not current production or
+> migration truth. Start with [`../INSTRUCTIONS.md`](../INSTRUCTIONS.md) for the
+> 2026-08-04 verified deployment, safety boundaries, documentation conflicts,
+> and computer-transfer inventory. Revalidate any “current,” “deployed,” or
+> `.omx` claim below against Git, `/api/version`, `/api/health`, and live state.
+
 This file is the short operational dashboard. The previous long chronology is
 preserved at [`archive/status-history-2026-06-23.md`](./archive/status-history-2026-06-23.md).
 For evidence lookup, start with [`data/INDEX.md`](./data/INDEX.md). For active
@@ -11,7 +18,7 @@ planning context, start with [`PLAN_INDEX.md`](./PLAN_INDEX.md).
 - **Plan source of truth:** [`architecture/00-overview.md`](./architecture/00-overview.md)
   plus the active plan index above.
 - **Live URL:** https://fuckda.store
-- **Railway fallback URL:** https://web-production-f564a.up.railway.app
+- **Historical Railway-generated URL:** no longer live; use https://fuckda.store
 - **Railway model:** client-owned `Meital` project, `web` service rooted at
   `/web`, source target `main`, managed Postgres, managed Redis.
 

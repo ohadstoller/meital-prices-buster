@@ -2,9 +2,18 @@
 
 **Parent:** [00-overview.md](./00-overview.md)
 
+> [!WARNING]
+> This file contains a **partly stale 2026-06-30 infrastructure snapshot and
+> target architecture**. It is not the current operator runbook. For the live
+> domain, service/deployment identity, safe variable handling, release proof,
+> logging commands, and rollback caveats verified on 2026-08-04, use
+> [`../../INSTRUCTIONS.md`](../../INSTRUCTIONS.md#10-railway-production) first.
+> Reconcile every state-changing command here with current CLI help and live
+> Railway state before use.
+
 ---
 
-## Current Deployment State (live)
+## Historical deployment snapshot (2026-06-30)
 
 > Operational summary. Update this section only when infra reality changes.
 > Last docs reconciliation: 2026-06-30. Latest cited Railway auth/source
@@ -245,18 +254,20 @@ railway logs --service web --lines 200
 
 ```bash
 railway status --json                          # current linked context
-railway deployment list --json | head -50      # recent deploys
-railway variable list --service web --json     # env vars
-railway metrics --service web --since 1h --json
-railway logs --service web --lines 200 --json
+railway deployment list --service web --environment production --limit 10 --json
+# Names only. Never display or paste the unfiltered variable payload:
+railway variable list --service web --environment production --json | jq 'keys | sort'
+railway metrics --service web --environment production --since 1h --json
+railway logs --service web --environment production --lines 200 --json
 ```
 
 ### Rollback
 
 ```bash
-# List deployments, find a known-good ID, then:
-railway redeploy --deployment <DEPLOYMENT_ID>
-# Or via dashboard: web service → Deployments → "Rollback" on the desired entry.
+# Installed Railway CLI 5.15.0 cannot select an arbitrary historical deployment
+# with `railway redeploy`. Use the dashboard's verified rollback action, or a
+# separately verified current API path, after confirming the exact target.
+# Dashboard: web service → Deployments → "Rollback" on the desired entry.
 ```
 
 ### Set / unset env vars

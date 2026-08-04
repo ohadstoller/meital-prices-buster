@@ -1,10 +1,17 @@
 # Plan Index
 
+> [!WARNING]
+> This index is a dated planning map, not a live task queue. Entries that name
+> `.omx/plans/...` are local-only references and are absent from a fresh clone
+> unless the old machine's selected `.omx` state is restored separately. Use
+> [`../INSTRUCTIONS.md`](../INSTRUCTIONS.md) for the transfer checklist and
+> verify every “current” plan against Git and `docs/STATUS.md`'s fact date.
+
 The OMX plan files live under `.omx/plans/`, but `.omx/` is locally excluded in
 this checkout. Treat that directory as an archive plus a small current-plan set,
 not as a flat source of active tasks.
 
-## Current Plans
+## Plans considered current at the last index update
 
 Open these first for current backend/OCR direction:
 
