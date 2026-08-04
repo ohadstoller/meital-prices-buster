@@ -5,6 +5,24 @@ import path from "node:path";
 import { pathToFileURL } from "node:url";
 
 const DEFAULT_BASE_URL = "https://fuckda.store";
+const DEFAULT_MANUAL_SCAN_REQUEST = {
+  lines: [
+    {
+      id: "live_release_smoke_milk",
+      rawName: "חלב תנובה 3% 1 ליטר",
+      itemCode: "7290004131074",
+      lineTotal: 999,
+      unitPrice: 999,
+      quantity: 1,
+      priceComparisonBasis: "line_total",
+    },
+  ],
+  store: {
+    chain: "manual-demo",
+    city: "Ramat Gan",
+    name: "Live release smoke synthetic receipt",
+  },
+};
 const PNG_SIGNATURE = [137, 80, 78, 71, 13, 10, 26, 10];
 const EXACT_CODE_OCR_EVIDENCE_STATUSES = new Set([
   "ocr_benchmark_accepted_exact_code_price_lines_only",
@@ -147,7 +165,9 @@ async function main() {
   const summary = {
     artifact: "live_railway_smoke",
     baseUrl,
-    receiptInput: options.receiptPath ? "local_test_receipt_uploaded" : "manual_seed_demo_without_receipt",
+    receiptInput: options.receiptPath
+      ? "local_test_receipt_uploaded"
+      : "synthetic_manual_receipt_lines",
     proofContext: buildProofContext(baseUrl, version.body),
     version: {
       status: version.response.status,
@@ -303,8 +323,9 @@ Runs a live Railway smoke:
   POST /api/share
   optional browser smoke
 
-By default the smoke uses the manual seed-demo scan path. Pass --receipt with
---expect-ocr to verify the guarded Google Vision test-only image path. Pass
+By default the smoke submits deterministic synthetic receipt lines through the
+explicit manual-input contract. Pass --receipt with --expect-ocr to verify the
+guarded Google Vision test-only image path. Pass
 --expect-live-price-comparison to require the exact-source first live subset
 price-comparison flag. Pass --expect-products/--expect-unmatched to pin
 controlled proof counts. Pass --expect-filtered-only when the expected result
@@ -429,7 +450,7 @@ async function postJson(url, body) {
 
 async function postScan(baseUrl, receiptPath) {
   if (!receiptPath) {
-    return postJson(`${baseUrl}/api/scan`, {});
+    return postJson(`${baseUrl}/api/scan`, DEFAULT_MANUAL_SCAN_REQUEST);
   }
 
   const bytes = await readFile(receiptPath);

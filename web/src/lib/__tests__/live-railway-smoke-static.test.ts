@@ -100,6 +100,41 @@ describe("live Railway smoke harness", () => {
     });
   });
 
+  it("submits an explicit deterministic synthetic receipt in default mode", async () => {
+    const api = await startFakeApi();
+
+    await execFileAsync(
+      "node",
+      [scriptPath, "--base-url", api.baseUrl],
+      {
+        cwd: repoRoot,
+        encoding: "utf8",
+        timeout: 10_000,
+      },
+    );
+
+    expect(api.scanRequests).toEqual([
+      {
+        lines: [
+          {
+            id: "live_release_smoke_milk",
+            rawName: "חלב תנובה 3% 1 ליטר",
+            itemCode: "7290004131074",
+            lineTotal: 999,
+            unitPrice: 999,
+            quantity: 1,
+            priceComparisonBasis: "line_total",
+          },
+        ],
+        store: {
+          chain: "manual-demo",
+          city: "Ramat Gan",
+          name: "Live release smoke synthetic receipt",
+        },
+      },
+    ]);
+  });
+
   it("rejects health responses with incomplete database readiness", async () => {
     const api = await startFakeApi({
       healthResponse: {
@@ -509,6 +544,7 @@ interface FakeApiOptions {
 }
 
 async function startFakeApi(options: FakeApiOptions = {}) {
+  const scanRequests: unknown[] = [];
   const server = createServer(async (request, response) => {
     if (request.method === "GET" && request.url === "/api/version") {
       return writeJson(response, {
@@ -545,7 +581,10 @@ async function startFakeApi(options: FakeApiOptions = {}) {
     }
 
     if (request.method === "POST" && request.url === "/api/scan") {
-      await readRequestBody(request);
+      const requestBody = await readRequestBody(request);
+      if (request.headers["content-type"]?.startsWith("application/json")) {
+        scanRequests.push(JSON.parse(requestBody));
+      }
       return writeJson(response, options.scanResponse ?? {
         sessionId: "scan_1",
         products: [{ id: "product_1" }],
@@ -596,6 +635,7 @@ async function startFakeApi(options: FakeApiOptions = {}) {
 
   return {
     baseUrl: `http://127.0.0.1:${address.port}`,
+    scanRequests,
   };
 }
 
